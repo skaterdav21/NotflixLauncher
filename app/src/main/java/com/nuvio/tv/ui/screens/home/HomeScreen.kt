@@ -609,7 +609,7 @@ fun HomeScreen(
         }
 
         // Launcher: settings, notifications and TV inputs at the top right of Home.
-        if (!showHomeLoader) {
+        if (!showHomeLoader && !notflix) {
             HomeTopBarHeader(
                 onNotificationsClick = { showNotificationsDrawer = true },
                 onSettingsClick = { showSettingsDrawer = true },

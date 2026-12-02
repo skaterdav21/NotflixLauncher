@@ -46,8 +46,17 @@ internal class NightModeAudioProcessor : BaseAudioProcessor() {
     private val limiter = PeakLimiter()
     private var frameScratch = FloatArray(0)
 
+    // Last strength the user picked in settings; the Notflix player toggle switches between it and OFF.
+    private var lastActiveMode: NightMode = NightMode.MEDIUM
+
     fun setMode(mode: NightMode) {
         this.mode = mode
+        if (mode != NightMode.OFF) lastActiveMode = mode
+    }
+
+    /** Notflix player toggle: on uses the strength chosen in settings (Medium by default). */
+    fun setNightModeEnabled(enabled: Boolean) {
+        setMode(if (enabled) lastActiveMode else NightMode.OFF)
     }
 
     fun currentMode(): NightMode = mode

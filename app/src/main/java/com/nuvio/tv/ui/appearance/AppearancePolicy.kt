@@ -12,11 +12,13 @@ object AppearancePolicy {
     val NOTFLIX_AVAILABLE = laboratoryAvailable(BuildConfig.FLAVOR, BuildConfig.BUILD_TYPE,
         BuildConfig.APPLICATION_ID, RENDERER_READY)
 
-    /** The full lab build and the public Notflix release; never Nuvio's own packages or other variants. */
+    /** Notflix Launcher's own app ID, plus the lab build and the public Notflix release; never Nuvio's own packages. */
+    private val NOTFLIX_APP_IDS = setOf("com.notflix.tv", "com.nuvio.tv.notflixlauncher")
+
     fun laboratoryAvailable(flavor: String, buildType: String, applicationId: String, rendererReady: Boolean): Boolean =
         rendererReady && flavor == "full" && (
-            (buildType == "debug" && (applicationId == "com.notflix.tv" || applicationId == "com.nuviodebug.com")) ||
-                (buildType == "release" && applicationId == "com.notflix.tv"))
+            (buildType == "debug" && (applicationId in NOTFLIX_APP_IDS || applicationId == "com.nuviodebug.com")) ||
+                (buildType == "release" && applicationId in NOTFLIX_APP_IDS))
 
     fun effective(requested: AppAppearance, available: Boolean = NOTFLIX_AVAILABLE): AppAppearance =
         if (available) requested else AppAppearance.NUVIO

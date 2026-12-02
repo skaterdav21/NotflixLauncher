@@ -1,5 +1,9 @@
 package com.nuvio.tv.ui.appearance
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.collectAsState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.horizontalScroll
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -48,7 +52,9 @@ fun rememberNotflixNavigationShell(
     onExit: () -> Unit,
     longPressBackHeld: MutableState<Boolean>
 ): PresentationShell {
-    val root = currentRoute in rootRoutes
+    // Notflix Launcher: Live TV full screen happens inside the Live TV page, so the top bar steps aside for it.
+    val liveTvFullscreen by com.nuvio.tv.livetv.ui.LiveTvFullscreen.active.collectAsState()
+    val root = currentRoute in rootRoutes && !liveTvFullscreen && !com.nuvio.tv.livetv.ui.LiveTvFullscreen.pending
     val quickPickLabel = if (currentRoute == homeRoute && navigation.homeQuickPick != null) {
         navigation.homeQuickPickLabel?.takeIf { it.isNotBlank() }
     } else null
@@ -94,13 +100,20 @@ fun rememberNotflixNavigationShell(
                 ) {
                     NotflixWordmark(height = 22.dp)
                     Spacer(Modifier.width(18.dp))
-                    destinations.forEach { item ->
-                        key(item.route) {
-                            TopDestination(item.route, item.title, item.route == selectedRoute, navigation,
-                                contentFocusRequester, currentRoute == homeRoute, { onNavigate(item.route) })
+                    // Notflix Launcher adds Live TV, Sports, OneTube, Music, Apps and more: the row scrolls
+                    // instead of clipping when they don't all fit.
+                    Row(
+                        Modifier.weight(1f).horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(5.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        destinations.forEach { item ->
+                            key(item.route) {
+                                TopDestination(item.route, item.title, item.route == selectedRoute, navigation,
+                                    contentFocusRequester, currentRoute == homeRoute, { onNavigate(item.route) })
+                            }
                         }
                     }
-                    Spacer(Modifier.weight(1f))
                     if (quickPickLabel != null) {
                         TopDestination("quick_pick", quickPickLabel, false, navigation, contentFocusRequester,
                             currentRoute == homeRoute) { navigation.homeQuickPick?.invoke() }

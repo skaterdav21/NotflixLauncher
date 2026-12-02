@@ -13,8 +13,10 @@ internal fun PlayerRuntimeController.loadNightModePreference() {
         context.getSharedPreferences(NIGHT_MODE_PREFS, Context.MODE_PRIVATE)
             .getBoolean(NIGHT_MODE_KEY, false)
     }.getOrDefault(false)
-    nightModeAudioProcessor.setNightModeEnabled(enabled)
-    _uiState.update { it.copy(nightModeEnabled = enabled) }
+    // The player-settings night mode (applied when playback starts) stays authoritative; the
+    // Notflix toggle's saved state can only switch it on.
+    if (enabled) nightModeAudioProcessor.setNightModeEnabled(true)
+    _uiState.update { it.copy(nightModeEnabled = nightModeAudioProcessor.isNightModeEnabled()) }
 }
 
 internal fun PlayerRuntimeController.toggleNightMode() {
