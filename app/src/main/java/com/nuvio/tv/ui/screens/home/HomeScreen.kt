@@ -398,7 +398,8 @@ fun HomeScreen(
                 top10KidsRow = top10KidsRow,
                 onOpenIntegrations = onNavigateToNotflixIntegrations,
                 onLongPress = onCatalogItemLongPress,
-                onRetry = { viewModel.onEvent(HomeEvent.OnRetry) }
+                onRetry = { viewModel.onEvent(HomeEvent.OnRetry) },
+                showAppsRow = hasInstalledAppsContent
             )
             !uiState.layoutPreferencesReady -> {
                 Unit

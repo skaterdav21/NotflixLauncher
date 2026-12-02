@@ -176,7 +176,9 @@ fun LiveTvHomeRow(
     /** Line up with the home layout's own rows (Classic 48, Modern 52, Grid 0 as the grid pads). */
     startPadding: androidx.compose.ui.unit.Dp = 48.dp,
     /** The home layout's row-title style, so the title matches the other rows. */
-    titleStyle: androidx.compose.ui.text.TextStyle? = null
+    titleStyle: androidx.compose.ui.text.TextStyle? = null,
+    /** Notflix home: its billboard keeps the first focus, so the row must not take it. */
+    takeInitialFocus: Boolean = above
 ) {
     val context = LocalContext.current
     val prefs = remember {
@@ -195,7 +197,7 @@ fun LiveTvHomeRow(
     if (profileId in settings.homeRowHiddenProfiles || !settings.showInSidebar || !above) return
     if (!LocalLiveTvHomeActions.current.onHome) return
     if (HomeRowFocus.homeShownAt == 0L) HomeRowFocus.homeShownAt = android.os.SystemClock.uptimeMillis()
-    LiveTvHomeRowContent(settings, takeInitialFocus = above, startPadding = startPadding, titleStyle = titleStyle, hideUnlessFocused = hideUnlessFocused && above)
+    LiveTvHomeRowContent(settings, takeInitialFocus = takeInitialFocus, startPadding = startPadding, titleStyle = titleStyle, hideUnlessFocused = hideUnlessFocused && above)
 }
 
 /** The home screen opens on the Live TV row (when it's on top) once per app start. */

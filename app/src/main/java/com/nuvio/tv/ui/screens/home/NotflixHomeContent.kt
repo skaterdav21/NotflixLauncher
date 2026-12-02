@@ -30,6 +30,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.focusGroup
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
@@ -322,7 +323,9 @@ fun NotflixHomeContent(
     top10KidsRow: NotflixCatalogRow? = null,
     /** M66: settings shortcut from the KIDS notice; the host decides the destination. */
     onOpenIntegrations: () -> Unit = {},
-    onRetry: () -> Unit
+    onRetry: () -> Unit,
+    /** Notflix Launcher: the launcher's Apps row (Live TV draws only when it is set to show on Home). */
+    showAppsRow: Boolean = false
 ) {
     val presentation = remember(state, memory) { retainNotflixPresentation(state, memory) }
     val undoFocus = LocalHiddenTitleUndoFocus.current
@@ -727,6 +730,25 @@ fun NotflixHomeContent(
             }
         }
     }
+    // Notflix Launcher: the Live TV and Apps rows sit under Notflix's own rows. Notflix moves
+    // focus row by row itself, so going into and out of them is wired up here.
+    val launcherRowsRequester = remember { FocusRequester() }
+    var launcherRowsFocused by remember { mutableStateOf(false) }
+    val launcherFocusManager = androidx.compose.ui.platform.LocalFocusManager.current
+    fun focusLauncherRows() {
+        scope.launch {
+            val last = column.layoutInfo.totalItemsCount - 1
+            if (last < 0) return@launch
+            column.scrollToItem(last)
+            androidx.compose.runtime.withFrameNanos { }
+            runCatching { launcherRowsRequester.requestFocus() }
+        }
+    }
+    fun returnFromLauncherRows() {
+        val last = rows.indexOfLast { it.tiles.isNotEmpty() || it.phase != NotflixRowPhase.READY }
+        if (last >= 0) request(last, 0) else focusHeroOrFirst()
+    }
+
     fun focusHeroOrFirst() {
         navigation.topFocused = false
         moves.expected = hero?.let { "hero|${notflixMetaKey(it)}" }
@@ -1089,7 +1111,7 @@ fun NotflixHomeContent(
                                 }
                                 Key.DirectionDown -> (rowIndex + 1 until rows.size)
                                     .firstOrNull { rows[it].tiles.isNotEmpty() || rows[it].phase != NotflixRowPhase.READY }
-                                    ?.let { request(it, index) }
+                                    ?.let { request(it, index) } ?: focusLauncherRows()
                                 else -> Unit
                             }
                         }, onClick = { tile ->
@@ -1119,6 +1141,37 @@ fun NotflixHomeContent(
                             if (tile.cw != null) cwOptions = tile.cw
                             else tile.meta?.let { onLongPress(it, rowCatalogBase(state, row.key).ifBlank { it.sourceAddonBaseUrl.orEmpty() }) }
                         }, onRetry = { row.folderTarget?.let { onFolder(it.first, it.second) } ?: onRetry() })
+                }
+            }
+            item("launcher_rows") {
+                Column(
+                    Modifier.fillMaxWidth().padding(top = 8.dp)
+                        .focusRequester(launcherRowsRequester)
+                        .focusGroup()
+                        .onFocusChanged { state ->
+                            val entered = state.hasFocus && !launcherRowsFocused
+                            launcherRowsFocused = state.hasFocus
+                            if (entered) {
+                                navigation.topFocused = false
+                                scope.launch { column.animateScrollToItem((column.layoutInfo.totalItemsCount - 1).coerceAtLeast(0)) }
+                            }
+                        }
+                        .onPreviewKeyEvent { event ->
+                            if (event.type == KeyEventType.KeyDown && event.key == Key.DirectionUp) {
+                                val moved = launcherFocusManager.moveFocus(androidx.compose.ui.focus.FocusDirection.Up)
+                                if (!moved || !launcherRowsFocused) returnFromLauncherRows()
+                                true
+                            } else false
+                        }
+                ) {
+                    com.nuvio.tv.livetv.home.LiveTvHomeRow(
+                        above = true,
+                        startPadding = Spec.GUTTER.dp,
+                        takeInitialFocus = false
+                    )
+                    if (showAppsRow) {
+                        com.nuvio.tv.ui.components.InstalledAppsHomeRow(startPadding = Spec.GUTTER.dp)
+                    }
                 }
             }
             if (rows.none { it.tiles.isNotEmpty() } && rows.none { it.phase == NotflixRowPhase.PENDING }) {
