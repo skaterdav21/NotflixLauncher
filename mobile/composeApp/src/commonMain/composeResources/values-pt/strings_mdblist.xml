@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_mdblist_connected_as">Ligado como %1$s</string>
+    <string name="library_manage_lists">Gerir Listas</string>
+    <string name="library_create_list">Criar Lista</string>
+    <string name="library_edit_list">Editar Lista</string>
+    <string name="library_list_name">Nome</string>
+    <string name="library_list_description">Descrição</string>
+    <string name="library_list_private">Privada</string>
+    <string name="library_list_public">Pública</string>
+    <string name="library_list_delete">Eliminar esta lista?</string>
+    <string name="library_list_delete_action">Apagar</string>
+    <string name="library_list_save_failed">Falha ao guardar a lista</string>
+    <string name="library_lists_empty">Ainda não tens listas pessoais.</string>
+    <string name="library_create_list_action">Criar</string>
+    <string name="library_list_privacy">Privacidade</string>
+    <string name="library_list_delete_failed">Falha ao eliminar a lista</string>
+    <string name="library_list_friends">Amigos</string>
+</resources>

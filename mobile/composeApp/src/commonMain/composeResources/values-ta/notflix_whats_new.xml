@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 10.10: «What&apos;s new», texts of the TV (the items the phone also has). -->
+    <string name="notflix_tv_whats_new_title">Notflix இல் புதியவை</string>
+    <string name="notflix_tv_whats_new_version">பதிப்பு %1$s</string>
+    <string name="notflix_tv_whats_new_ack">புரிந்தது</string>
+    <string-array name="notflix_tv_whats_new_items">
+        <item>Plex Media Server: plex.tv/link-இல் குறியீட்டுடன் உள்நுழையுங்கள்.</item>
+        <item>தனிப்பயன் போஸ்டர்கள் (BetterPoster, RPDB…) டிவிக்கும் தொலைபேசிக்கும் இடையே ஒத்திசைகின்றன, “என் பட்டியல்”, “உங்களுக்காக” வரிசைகளை மறைக்கலாம்.</item>
+        <item>வசனங்கள் அவற்றின் உண்மையான பெயரையும் வடிவத்தையும் காட்டுகின்றன, ASS/SSA-க்குத் தனி பாணியும் விருப்ப ஒலி ஒத்திசைவும் உண்டு.</item>
+        <item>பெற்றோர் வழிகாட்டி கிட்டத்தட்ட எப்போதும், அடுத்த எபிசோட் முன்பே ஏற்றப்பட்டு உடனே தொடங்கும்.</item>
+    </string-array>
+</resources>

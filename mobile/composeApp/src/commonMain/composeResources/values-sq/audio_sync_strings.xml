@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_sync_setting_title">Sinkronizo titrat me audion</string>
+    <string name="audio_sync_setting_description">Rreshton titrat me dialogun kur sinkronizimi automatik nuk gjen një përputhje të besueshme.</string>
+    <string name="audio_sync_model_title">Modeli i të folurit anglisht (%1$d MB)</string>
+    <string name="audio_sync_model_description">Opsional. Njeh të folurit në anglisht dhe e përputh me titra të jashtëm anglisht për sinkronizim më të shpejtë dhe të saktë. Përdor më shumë CPU dhe memorie.</string>
+    <string name="audio_sync_model_downloading">Duke shkarkuar… %1$d%%</string>
+    <string name="audio_sync_model_ready">U shkarkua. Nëse luajtja ngadalësohet, fshije për të sinkronizuar vetëm me zbulimin e zërit.</string>
+    <string name="audio_sync_model_failed">Shkarkimi dështoi. Zgjidh për të provuar sërish. Zbulimi i zërit vazhdon të punojë.</string>
+    <string name="audio_sync_model_download">Shkarko</string>
+    <string name="audio_sync_model_delete">Fshi</string>
+    <string name="audio_sync_sampling_title">Marrja e mostrave audio</string>
+    <string name="audio_sync_sampling_description">Dëgjon dialogun përpara luajtjes që sinkronizimi të gjendet më shpejt.</string>
+    <string name="audio_sync_sampling_off">Joaktiv</string>
+    <string name="audio_sync_sampling_low">I ulët</string>
+    <string name="audio_sync_sampling_high">I lartë</string>
+    <string name="audio_sync_sampling_off_description">Dëgjon vetëm atë që po luhet, ndaj sinkronizimi zgjat më shumë. Nuk punon me luajtësin mpv.</string>
+    <string name="audio_sync_sampling_low_description">Dëgjon përpara disa skena dialogu në një lidhje shtesë, deri në 75 MB për titull. Përdoret edhe në vend të I lartë në rrjete me kufizim.</string>
+    <string name="audio_sync_sampling_high_description">Sinkronizimi më i shpejtë. Dëgjon më shumë skena përpara në disa lidhje, zakonisht deri në 150 MB për titull, dhe përdor më shumë CPU. Disa serverë kufizojnë numrin e lidhjeve.</string>
+    <string name="licenses_attributions_audio_sync_title">Sinkronizimi i titrave me audio</string>
+    <string name="licenses_attributions_audio_sync_body">Zbulimi i zërit përdor peshat Silero VAD v5 (MIT, Silero Team). Njohja opsionale e të folurit përdor sherpa-onnx (Apache-2.0, k2-fsa) dhe modelin e tij anglisht Zipformer GigaSpeech (Apache-2.0).</string>
+    <string name="licenses_attributions_audio_sync_license">Njoftimet e plota vijnë me aplikacionin në licenses/audio_sync_NOTICE.md.</string>
+</resources>

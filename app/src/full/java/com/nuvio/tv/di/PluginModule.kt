@@ -7,6 +7,7 @@ import com.nuvio.tv.core.plugin.cloudstream.ExternalExtensionLoader
 import com.nuvio.tv.core.plugin.cloudstream.ExternalExtensionRunner
 import com.nuvio.tv.core.plugin.cloudstream.ExternalRepoParser
 import com.nuvio.tv.core.sync.PluginSyncService
+import com.nuvio.tv.data.local.NotflixIntegrationConfig
 import com.nuvio.tv.data.local.PluginDataStore
 import dagger.Module
 import dagger.Provides
@@ -20,8 +21,8 @@ object PluginModule {
 
     @Provides
     @Singleton
-    fun providePluginRuntime(): PluginRuntime {
-        return PluginRuntime()
+    fun providePluginRuntime(integrationConfig: NotflixIntegrationConfig): PluginRuntime {
+        return PluginRuntime(integrationConfig)
     }
 
     @Provides

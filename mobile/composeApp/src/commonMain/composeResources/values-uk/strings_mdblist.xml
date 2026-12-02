@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_mdblist_connected_as">Підключено як %1$s</string>
+    <string name="library_manage_lists">Керування списками</string>
+    <string name="library_create_list">Створити список</string>
+    <string name="library_edit_list">Редагувати список</string>
+    <string name="library_list_name">Ім’я</string>
+    <string name="library_list_description">Опис</string>
+    <string name="library_list_private">Приватний</string>
+    <string name="library_list_public">Публічний</string>
+    <string name="library_list_delete">Видалити цей список?</string>
+    <string name="library_list_delete_action">Видалити</string>
+    <string name="library_list_save_failed">Не вдалося зберегти список</string>
+    <string name="library_lists_empty">Поки що немає особистих списків.</string>
+    <string name="library_create_list_action">Створити</string>
+    <string name="library_list_privacy">Приватність</string>
+    <string name="library_list_delete_failed">Не вдалося видалити список</string>
+    <string name="library_list_link">За посиланням</string>
+    <string name="library_list_friends">Для друзів</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_settings_profile_account">Profil in račun</string>
+    <string name="notflix_settings_home">Začetni zaslon</string>
+    <string name="notflix_settings_connected_accounts">Povezani računi</string>
+    <string name="notflix_settings_system">Sistem</string>
+    <string name="notflix_settings_advanced_options">Napredne možnosti</string>
+    <string name="notflix_settings_trailers">Napovedniki</string>
+    <string name="notflix_settings_updates">Posodobitve</string>
+    <string name="notflix_settings_anime_skip">Anime-Skip</string>
+    <string name="notflix_settings_reset_scope">Ponastavile se bodo samo navedene nastavitve. Računi, ključi, profili, kode PIN, knjižnica in napredek se ohranijo. Prazen seznam pomeni, da ni ničesar za ponastavitev.</string>
+    <string name="notflix_settings_playback">Predvajanje</string>
+    <string name="notflix_settings_subtitles">Podnapisi</string>
+    <string name="notflix_settings_addons">Dodatki</string>
+    <string name="notflix_settings_reset">Ponastavi na privzeto</string>
+    <string name="notflix_settings_downloads">Prenosi</string>
+</resources>

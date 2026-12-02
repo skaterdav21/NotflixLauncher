@@ -46,7 +46,9 @@ data class Meta(
     val hasLogo: Boolean? = null,
     val hasLinks: Boolean? = null,
     val hasVideos: Boolean? = null,
-    val seasonPosters: Map<Int, String> = emptyMap()
+    val seasonPosters: Map<Int, String> = emptyMap(),
+    /** M57: origin of [imdbRating] for the label; old data reads as IMDB. */
+    val ratingSource: RatingSource = RatingSource.IMDB
 ) {
     val apiType: String
         get() = type.toApiString(rawType)

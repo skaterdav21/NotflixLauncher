@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Notflix mobile translations. -->
+    <string name="action_back">Назад</string>
+    <string name="settings_appearance_app_language_device">Мова пристрою</string>
+    <string name="lang_albanian">албанська</string>
+    <string name="lang_arabic">арабська</string>
+    <string name="lang_bengali">бенгальська</string>
+    <string name="lang_bosnian">боснійська</string>
+    <string name="lang_bulgarian">болгарська</string>
+    <string name="lang_chinese_simplified">китайська (спрощена)</string>
+    <string name="lang_chinese_traditional">китайська (традиційна)</string>
+    <string name="lang_croatian">хорватська</string>
+    <string name="lang_czech">чеська</string>
+    <string name="lang_danish">данська</string>
+    <string name="lang_dutch">нідерландська</string>
+    <string name="lang_english">Англійська</string>
+    <string name="lang_french">французька</string>
+    <string name="lang_german">німецька</string>
+    <string name="lang_greek">грецька</string>
+    <string name="lang_hebrew">іврит</string>
+    <string name="lang_hindi">Гінді</string>
+    <string name="lang_hungarian">угорська</string>
+    <string name="lang_indonesian">індонезійська</string>
+    <string name="lang_italian">італійська</string>
+    <string name="lang_japanese">Японська</string>
+    <string name="lang_lithuanian">литовська</string>
+    <string name="lang_norwegian">норвезька (букмол)</string>
+    <string name="lang_polish">польська</string>
+    <string name="lang_portuguese_portugal">португальська (Португалія)</string>
+    <string name="lang_portuguese_brazil">португальська (Бразилія)</string>
+    <string name="lang_romanian">румунська</string>
+    <string name="lang_russian">російська</string>
+    <string name="lang_serbian">сербська</string>
+    <string name="lang_slovak">словацька</string>
+    <string name="lang_slovenian">словенська</string>
+    <string name="lang_spanish">Іспанська</string>
+    <string name="lang_spanish_latin_america">іспанська (Латинська Америка)</string>
+    <string name="lang_swedish">шведська</string>
+    <string name="lang_tamil">тамільська</string>
+    <string name="lang_turkish">турецька</string>
+    <string name="lang_ukrainian">українська</string>
+    <string name="lang_urdu">урду</string>
+    <string name="lang_vietnamese">вʼєтнамська</string>
+    <string name="home_empty_no_rows_message">Ваші ввімкнені доповнення не надають каталогів, які можна показати на головній сторінці.</string>
+    <string name="home_empty_no_rows_title">На головній сторінці немає вмісту</string>
+    <string name="cw_airs_today_short">Сьогодні</string>
+    <string name="cw_airs_tomorrow_short">Завтра</string>
+    <string name="compose_player_speed">Швидкість відтворення</string>
+    <string name="random_episode_title">Випадкове відтворення</string>
+    <string name="shuffle_stop">Зупинити випадкове відтворення</string>
+</resources>

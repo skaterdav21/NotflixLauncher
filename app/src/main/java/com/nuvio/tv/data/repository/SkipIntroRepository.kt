@@ -1,9 +1,9 @@
 package com.nuvio.tv.data.repository
 
 import android.util.Log
-import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.core.tmdb.TmdbService
 import com.nuvio.tv.data.local.AnimeSkipSettingsDataStore
+import com.nuvio.tv.data.local.NotflixIntegrationConfig
 import com.nuvio.tv.data.remote.api.AniSkipApi
 import com.nuvio.tv.data.remote.api.AnimeSkipApi
 import com.nuvio.tv.data.remote.api.AnimeSkipRequest
@@ -59,14 +59,15 @@ class SkipIntroRepository @Inject constructor(
     private val animeSkipApi: AnimeSkipApi,
     private val simklResolver: SimklIdResolver,
     private val animeSkipSettingsDataStore: AnimeSkipSettingsDataStore,
-    private val tmdbService: TmdbService
+    private val tmdbService: TmdbService,
+    private val integrationConfig: NotflixIntegrationConfig
 ) {
     private val cache = ConcurrentHashMap<String, List<SkipInterval>>()
     private val animeSkipShowIdCache = ConcurrentHashMap<String, String>()
-    private val introDbConfigured = BuildConfig.INTRODB_API_URL.isNotEmpty()
+    private fun introDbConfigured() = integrationConfig.isIntroDbEnabled()
 
     suspend fun getMovieSkipIntervals(contentId: String?, videoId: String? = null): List<SkipInterval> {
-        if (!introDbConfigured) return emptyList()
+        if (!introDbConfigured()) return emptyList()
         val ids = listOfNotNull(contentId, videoId).distinct()
         val imdbId = ids.firstNotNullOfOrNull { id ->
             id.substringBefore(':').takeIf { it.matches(Regex("tt[0-9]+")) }
@@ -93,7 +94,7 @@ class SkipIntroRepository @Inject constructor(
         cache[cacheKey]?.let { return@coroutineScope it }
 
         val introDbDeferred = async {
-            if (introDbConfigured) fetchFromIntroDb(imdbId, season, episode) else emptyList()
+            if (introDbConfigured()) fetchFromIntroDb(imdbId, season, episode) else emptyList()
         }
         // Resolve IMDB -> season-specific MAL/AniList via Simkl episode mapping
         val simklIdsDeferred = async { simklResolver.resolveIdsForImdbEpisode(imdbId, season, episode) }
@@ -142,7 +143,7 @@ class SkipIntroRepository @Inject constructor(
         val resolvedImdbId = imdbId ?: simklIds?.imdb
 
         val tvdbDeferred = async {
-            if (introDbConfigured && resolvedImdbId != null && imdbSeason == null && simklIds != null) {
+            if (introDbConfigured() && resolvedImdbId != null && imdbSeason == null && simklIds != null) {
                 simklResolver.resolveEpisodeTvdb("mal", malId, episode)
             } else null
         }
@@ -154,7 +155,7 @@ class SkipIntroRepository @Inject constructor(
         }
 
         var introDb = emptyList<SkipInterval>()
-        if (resolvedImdbId != null && introDbConfigured) {
+        if (resolvedImdbId != null && introDbConfigured()) {
             val tvdb = tvdbDeferred.await()
             val introDbSeason = imdbSeason ?: tvdb?.first
             if (introDbSeason != null) {
@@ -188,7 +189,7 @@ class SkipIntroRepository @Inject constructor(
         }
 
         val tvdbDeferred = async {
-            if (introDbConfigured && resolvedImdbId != null && imdbSeason == null && simklIds != null) {
+            if (introDbConfigured() && resolvedImdbId != null && imdbSeason == null && simklIds != null) {
                 simklResolver.resolveEpisodeTvdb("kitsu", kitsuId, episode)
             } else null
         }
@@ -200,7 +201,7 @@ class SkipIntroRepository @Inject constructor(
         }
 
         var introDb = emptyList<SkipInterval>()
-        if (resolvedImdbId != null && introDbConfigured) {
+        if (resolvedImdbId != null && introDbConfigured()) {
             val tvdb = tvdbDeferred.await()
             val introDbSeason = imdbSeason ?: tvdb?.first
             if (introDbSeason != null) {

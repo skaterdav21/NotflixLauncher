@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="autosync_label_synced">অটো-সিঙ্ক হয়েছে</string>
+    <string name="autosync_status_title">অটো সিঙ্ক অবস্থা</string>
+    <string name="autosync_status_synced">সিঙ্ক হয়েছে</string>
+    <string name="autosync_status_not_needed">প্রয়োজন নেই</string>
+    <string name="autosync_status_in_progress">চলমান</string>
+    <string name="autosync_status_no_fit">নাও মিলতে পারে</string>
+    <string name="autosync_status_no_reference">এম্বেডেড সাবটাইটেল নেই</string>
+    <string name="autosync_status_failed">ব্যর্থ</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_offline_send">Skicka till tv</string>
+    <string name="notflix_offline_address">Adress eller QR-länk</string>
+    <string name="notflix_offline_code">Kod på tv:n</string>
+    <string name="notflix_offline_send_instructions">Öppna Nedladdningar → Ta emot från telefon på tv:n och skanna QR-koden. Du kan också klistra in länken eller ange uppgifterna som visas på tv:n.</string>
+    <string name="notflix_offline_send_done">Videon är kopierad. Du kan spela upp den från Nedladdningar på tv:n.</string>
+    <string name="notflix_offline_send_failed">Kopieringen avbröts. Kontrollera Nedladdningar på tv:n. Om videon saknas, starta en ny mottagning.</string>
+    <string name="notflix_offline_paired">Tv:n är redo. Välj en färdig nedladdning att skicka.</string>
+    <string name="notflix_offline_local_missing">Den nedladdade filen finns inte längre på den här telefonen.</string>
+    <string name="notflix_offline_bad_code">Tv:n avvisade koden. Skanna den aktuella QR-koden igen.</string>
+    <string name="notflix_offline_expired">Tv-sessionen har gått ut. Öppna Ta emot från telefon och skanna den nya QR-koden.</string>
+    <string name="notflix_offline_tv_full">Det finns inte tillräckligt med ledigt utrymme på tv:n för den här videon.</string>
+    <string name="notflix_offline_unsupported">Tv:n stöder inte det här videoformatet.</string>
+    <string name="notflix_offline_unreachable">Det gick inte att nå tv:n. Låt Ta emot från telefon vara öppet och kontrollera att telefonen och tv:n är på samma lokala nätverk.</string>
+</resources>

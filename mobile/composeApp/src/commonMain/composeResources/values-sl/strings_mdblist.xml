@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_mdblist_connected_as">Povezan kot %1$s</string>
+    <string name="library_manage_lists">Upravljanje seznamov</string>
+    <string name="library_create_list">Ustvari seznam</string>
+    <string name="library_edit_list">Uredi seznam</string>
+    <string name="library_list_name">Ime</string>
+    <string name="library_list_description">Opis</string>
+    <string name="library_list_private">Zasebno</string>
+    <string name="library_list_public">Javno</string>
+    <string name="library_list_delete">Izbriši ta seznam?</string>
+    <string name="library_list_delete_action">Izbriši</string>
+    <string name="library_list_save_failed">Seznama ni bilo mogoče shraniti</string>
+    <string name="library_lists_empty">Ni še osebnih seznamov.</string>
+    <string name="library_create_list_action">Ustvari</string>
+    <string name="library_list_privacy">Zasebnost</string>
+    <string name="library_list_delete_failed">Seznama ni bilo mogoče izbrisati</string>
+    <string name="library_list_link">Povezava</string>
+    <string name="library_list_friends">Prijatelji</string>
+</resources>

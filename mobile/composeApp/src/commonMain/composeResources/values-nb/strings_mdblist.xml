@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_mdblist_connected_as">Tilkoblet som %1$s</string>
+    <string name="library_manage_lists">Administrer lister</string>
+    <string name="library_list_name">Navn</string>
+    <string name="library_list_description">Beskrivelse</string>
+    <string name="library_list_delete">Slett denne listen?</string>
+    <string name="library_list_delete_action">Slett</string>
+    <string name="library_lists_empty">Ingen personlige lister ennå.</string>
+    <string name="library_create_list_action">Opprett</string>
+    <string name="library_list_privacy">Personvern</string>
+</resources>

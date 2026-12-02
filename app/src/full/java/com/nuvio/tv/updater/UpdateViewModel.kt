@@ -10,6 +10,7 @@ import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.data.BackgroundWork
+import com.nuvio.tv.ui.appearance.AppearanceSnapshot
 import com.nuvio.tv.updater.model.AppUpdate
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -57,7 +58,8 @@ class UpdateViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val updateRepository: UpdateRepository,
     private val updatePreferences: UpdatePreferences,
-    private val downloadStore: UpdateDownloadStore
+    private val downloadStore: UpdateDownloadStore,
+    private val appearanceSnapshot: AppearanceSnapshot
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(UpdateUiState())
@@ -107,12 +109,36 @@ class UpdateViewModel @Inject constructor(
             }
 
             val dismissedTag = updatePreferences.ignoredTag.first()
-            val result = updateRepository.getLatestUpdate(channel)
+            // M54: with the Notflix presentation active the check reads the Notflix repository, and
+            // an unpublished one returns null instead of falling back to NuvioTV.
+            val notflixActive = appearanceSnapshot.isNotflixActive()
+            val result = updateRepository.getLatestUpdate(channel, notflixActive)
             currentCoroutineContext().ensureActive()
             updatePreferences.setLastCheckAtMs(System.currentTimeMillis())
 
             result
                 .onSuccess { update ->
+                    if (update == null) {
+                        _uiState.update {
+                            it.copy(
+                                isChecking = false,
+                                update = null,
+                                isUpdateAvailable = false,
+                                isDownloading = false,
+                                downloadProgress = null,
+                                downloadedApkPath = null,
+                                showBanner = it.installedUpdate != null,
+                                showUnknownSourcesDialog = false,
+                                errorMessage = null,
+                                feedbackMessage = if (showNoUpdateFeedback) {
+                                    context.getString(R.string.notflix_settings_updates_unavailable)
+                                } else {
+                                    null
+                                }
+                            )
+                        }
+                        return@onSuccess
+                    }
                     val remoteNewer = VersionUtils.isRemoteNewer(update.tag, BuildConfig.VERSION_NAME)
                     val downloadedFile = if (remoteNewer) downloadStore.downloadedFileFor(update) else null
                     // The release just installed carries the notes the "updated" banner can show.

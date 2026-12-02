@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_settings_profile_account">Профіль і обліковий запис</string>
+    <string name="notflix_settings_home">Головний екран</string>
+    <string name="notflix_settings_connected_accounts">Підключені облікові записи</string>
+    <string name="notflix_settings_system">Система</string>
+    <string name="notflix_settings_advanced_options">Додаткові параметри</string>
+    <string name="notflix_settings_trailers">Трейлери</string>
+    <string name="notflix_settings_updates">Оновлення</string>
+    <string name="notflix_settings_anime_skip">Anime-Skip</string>
+    <string name="notflix_settings_reset_scope">Буде скинуто лише перелічені налаштування. Облікові записи, ключі, профілі, PIN-коди, бібліотека й прогрес зберігаються. Порожній список означає, що скидати нічого.</string>
+    <string name="notflix_settings_playback">Відтворення</string>
+    <string name="notflix_settings_subtitles">Субтитри</string>
+    <string name="notflix_settings_addons">Адони</string>
+    <string name="notflix_settings_reset">Скинути за замовчуванням</string>
+    <string name="notflix_settings_downloads">Завантаження</string>
+</resources>

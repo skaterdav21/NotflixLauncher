@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_settings_profile_account">Profil i račun</string>
+    <string name="notflix_settings_home">Početni ekran</string>
+    <string name="notflix_settings_connected_accounts">Povezani računi</string>
+    <string name="notflix_settings_system">Sistem</string>
+    <string name="notflix_settings_advanced_options">Napredne opcije</string>
+    <string name="notflix_settings_trailers">Najave</string>
+    <string name="notflix_settings_updates">Ažuriranja</string>
+    <string name="notflix_settings_anime_skip">Anime-Skip</string>
+    <string name="notflix_settings_reset_scope">Vratit će se samo navedene postavke. Računi, ključevi, profili, PIN-ovi, biblioteka i napredak ostaju. Prazna lista znači da nema šta vratiti.</string>
+    <string name="notflix_settings_playback">Playback</string>
+    <string name="notflix_settings_subtitles">Titlovi</string>
+    <string name="notflix_settings_addons">Addoni</string>
+    <string name="notflix_settings_reset">Vrati na Zadano</string>
+    <string name="notflix_settings_downloads">Preuzimanja</string>
+</resources>

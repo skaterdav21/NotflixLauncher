@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 10.10: «What&apos;s new», texts of the TV (the items the phone also has). -->
+    <string name="notflix_tv_whats_new_title">Notflix&apos;te yenilikler</string>
+    <string name="notflix_tv_whats_new_version">Sürüm %1$s</string>
+    <string name="notflix_tv_whats_new_ack">Anladım</string>
+    <string-array name="notflix_tv_whats_new_items">
+        <item>Plex Media Server: plex.tv/link adresinde bir kodla giriş yapın.</item>
+        <item>Özel posterler (BetterPoster, RPDB…) TV ile telefon arasında eşitlenir, “Listem” ve “Sana özel” satırlarını gizleyebilirsin.</item>
+        <item>Altyazılar gerçek adını ve biçimini gösteriyor; ASS/SSA için ayrı stil ve isteğe bağlı sese göre eşitleme var.</item>
+        <item>Neredeyse her zaman ebeveyn rehberi var, sonraki bölüm de hemen başlaması için önceden yükleniyor.</item>
+    </string-array>
+</resources>

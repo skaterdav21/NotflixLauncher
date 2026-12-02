@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_offline_send">テレビに送信</string>
+    <string name="notflix_offline_address">アドレスまたはQRリンク</string>
+    <string name="notflix_offline_code">テレビに表示されたコード</string>
+    <string name="notflix_offline_send_instructions">テレビで ダウンロード → スマホから受信 を開き、QRコードをスキャンしてください。リンクを貼り付けるか、テレビに表示された情報を入力することもできます。</string>
+    <string name="notflix_offline_send_done">動画をコピーしました。テレビの ダウンロード から再生できます。</string>
+    <string name="notflix_offline_send_failed">コピーが中断されました。テレビの ダウンロード を確認してください。動画がない場合は、新しく受信を始めてください。</string>
+    <string name="notflix_offline_paired">テレビの準備ができました。送信する完了済みのダウンロードを選んでください。</string>
+    <string name="notflix_offline_local_missing">ダウンロードしたファイルがこのスマホにありません。</string>
+    <string name="notflix_offline_bad_code">テレビがこのコードを拒否しました。今表示されているQRコードをもう一度スキャンしてください。</string>
+    <string name="notflix_offline_expired">テレビのセッションが期限切れです。スマホから受信 を開き、新しいQRコードをスキャンしてください。</string>
+    <string name="notflix_offline_tv_full">テレビにこの動画を保存する空き容量がありません。</string>
+    <string name="notflix_offline_unsupported">テレビはこの動画形式に対応していません。</string>
+    <string name="notflix_offline_unreachable">テレビに接続できません。スマホから受信 を開いたままにして、スマホとテレビが同じローカルネットワークにあるか確認してください。</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 10.10: «What&apos;s new», texts of the TV (the items the phone also has). -->
+    <string name="notflix_tv_whats_new_title">Novinky v Notflix</string>
+    <string name="notflix_tv_whats_new_version">Verze %1$s</string>
+    <string name="notflix_tv_whats_new_ack">Rozumím</string>
+    <string-array name="notflix_tv_whats_new_items">
+        <item>Plex Media Server: přihlaste se kódem na plex.tv/link.</item>
+        <item>Vlastní plakáty (BetterPoster, RPDB…) synchronizované mezi televizí a telefonem a řady „Můj seznam“ a „Pro vás“ lze skrýt.</item>
+        <item>Titulky ukazují svůj skutečný název a formát, s vlastním stylem pro ASS/SSA a volitelnou synchronizací podle zvuku.</item>
+        <item>Rodičovský průvodce téměř vždy a další díl se předem načte, aby se spustil hned.</item>
+    </string-array>
+</resources>

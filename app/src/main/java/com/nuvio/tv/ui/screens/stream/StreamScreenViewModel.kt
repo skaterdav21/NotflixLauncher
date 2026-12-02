@@ -59,6 +59,7 @@ import com.nuvio.tv.ui.util.localizedGenreLabel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
@@ -76,6 +77,9 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 private const val TAG = "StreamScreenViewModel"
@@ -393,9 +397,14 @@ class StreamScreenViewModel @Inject constructor(
 
     private fun shouldUseDirectAutoPlayFlow(
         playerPreference: PlayerPreference,
-        streamAutoPlayMode: StreamAutoPlayMode
+        streamAutoPlayMode: StreamAutoPlayMode,
+        priorityList: List<com.nuvio.tv.data.local.StreamAutoPlayPriorityRule>
     ): Boolean {
-        return streamAutoPlayMode != StreamAutoPlayMode.MANUAL
+        return when (streamAutoPlayMode) {
+            StreamAutoPlayMode.MANUAL -> false
+            StreamAutoPlayMode.PRIORITY_LIST -> priorityList.isNotEmpty()
+            else -> true
+        }
     }
 
     private fun loadStreams(forceRefresh: Boolean = false) {
@@ -414,6 +423,7 @@ class StreamScreenViewModel @Inject constructor(
         streamLoadJob = newScope.launch {
             streamLoadCompleted = false
             val playerSettings = playerSettingsDataStore.playerSettings.first()
+            val strictPriority = playerSettings.streamAutoPlayMode == StreamAutoPlayMode.PRIORITY_LIST
             if (manualSelection) {
                 directAutoPlayModeInitializedForSession = true
                 directAutoPlayFlowEnabledForSession = false
@@ -421,7 +431,8 @@ class StreamScreenViewModel @Inject constructor(
             } else if (!directAutoPlayModeInitializedForSession) {
                 directAutoPlayFlowEnabledForSession = shouldUseDirectAutoPlayFlow(
                     playerPreference = playerSettings.playerPreference,
-                    streamAutoPlayMode = playerSettings.streamAutoPlayMode
+                    streamAutoPlayMode = playerSettings.streamAutoPlayMode,
+                    priorityList = playerSettings.streamAutoPlayPriorityList
                 )
                 // In MANUAL mode, still enable direct auto-play if a persisted
                 // binge group exists - same behavior as playNextEpisode in the player.
@@ -440,6 +451,14 @@ class StreamScreenViewModel @Inject constructor(
             if (
                 playerSettings.streamAutoPlayMode == StreamAutoPlayMode.REGEX_MATCH &&
                 !StreamAutoPlayPolicy.isRegexSelectionConfigured(playerSettings.streamAutoPlayRegex)
+            ) {
+                directAutoPlayFlowEnabledForSession = false
+                autoPlayHandledForSession = true
+            }
+
+            if (
+                playerSettings.streamAutoPlayMode == StreamAutoPlayMode.PRIORITY_LIST &&
+                playerSettings.streamAutoPlayPriorityList.isEmpty()
             ) {
                 directAutoPlayFlowEnabledForSession = false
                 autoPlayHandledForSession = true
@@ -467,7 +486,7 @@ class StreamScreenViewModel @Inject constructor(
                 }
             }
 
-            if (!autoPlayHandledForSession && playerSettings.streamReuseLastLinkEnabled) {
+            if (!strictPriority && !autoPlayHandledForSession && playerSettings.streamReuseLastLinkEnabled) {
                 val cached = streamLinkCacheDataStore.getValid(
                     contentKey = streamCacheKey,
                     maxAgeMs = playerSettings.streamReuseLastLinkCacheHours * 60L * 60L * 1000L
@@ -541,7 +560,7 @@ class StreamScreenViewModel @Inject constructor(
             autoPlayInstalledAddonNames = installedAddonOrder.toSet()
             val directDebridSourceNames = emptyList<String>()
             val directDebridAvailable = false
-            val persistedBingeGroup = if (playerSettings.streamAutoPlayPreferBingeGroupForNextEpisode &&
+            val persistedBingeGroup = if (!strictPriority && playerSettings.streamAutoPlayPreferBingeGroupForNextEpisode &&
                 playerSettings.streamAutoPlayReuseBingeGroup) {
                 contentId?.let { bingeGroupCacheDataStore.get(it) }
             } else null
@@ -552,7 +571,13 @@ class StreamScreenViewModel @Inject constructor(
                 contentId?.let { bingeGroupCacheDataStore.getInfoHash(it) }
             } else null
 
-            fun applySuccess(addonStreamGroups: List<AddonStreams>, isAllLoaded: Boolean) {
+            val selectionMutex = Mutex()
+            var checkedPriorityRules = 0
+            suspend fun applySuccess(
+                addonStreamGroups: List<AddonStreams>,
+                isAllLoaded: Boolean,
+                completedSources: Set<String> = emptySet()
+            ) = selectionMutex.withLock {
                 val orderedAddonStreams = StreamAutoPlaySelector.orderAddonStreams(
                     addonStreamGroups,
                     installedAddonOrder,
@@ -637,31 +662,39 @@ class StreamScreenViewModel @Inject constructor(
                         selectedPlugins = playerSettings.streamAutoPlaySelectedPlugins,
                         preferredBingeGroup = persistedBingeGroup,
                         preferBingeGroupInSelection = true,
-                        bingeGroupOnly = true
+                        bingeGroupOnly = true,
+                        priorityList = playerSettings.streamAutoPlayPriorityList
                     )
                 } else null
 
-                // Auto-select only after all addons have responded or the
-                // configured timeout has elapsed. This gives slower addons a
-                // chance to return higher-quality streams before the selector
-                // picks from whatever is available.
-                val shouldAutoSelect = !autoPlayHandledForSession && !resolvedAutoPlayTarget && isAllLoaded
+                val rules = playerSettings.streamAutoPlayPriorityList
+                val eligibleRules = if (strictPriority && !isAllLoaded) {
+                    StreamAutoPlaySelector.settledPriorityRules(rules, completedSources, installedAddonOrder)
+                } else rules
+                val hasNewSettledRules = strictPriority && eligibleRules.size > checkedPriorityRules
+                if (hasNewSettledRules) checkedPriorityRules = eligibleRules.size
+                val shouldAutoSelect = !autoPlayHandledForSession && !resolvedAutoPlayTarget &&
+                    (isAllLoaded || hasNewSettledRules)
                 val selectedAutoPlayStream = if (earlyBingeGroupMatch != null) {
                     earlyBingeGroupMatch
                 } else if (!shouldAutoSelect) {
                     null
                 } else {
-                    StreamAutoPlaySelector.selectAutoPlayStream(
-                        streams = allStreams,
-                        mode = playerSettings.streamAutoPlayMode,
-                        regexPattern = playerSettings.streamAutoPlayRegex,
-                        source = playerSettings.streamAutoPlaySource,
-                        installedAddonNames = installedAddonOrder.toSet(),
-                        selectedAddons = playerSettings.streamAutoPlaySelectedAddons,
-                        selectedPlugins = playerSettings.streamAutoPlaySelectedPlugins,
-                        preferredBingeGroup = persistedBingeGroup,
-                        preferBingeGroupInSelection = persistedBingeGroup != null
-                    )
+                    withContext(Dispatchers.Default) {
+                        StreamAutoPlaySelector.selectAutoPlayStream(
+                            streams = allStreams,
+                            mode = playerSettings.streamAutoPlayMode,
+                            regexPattern = playerSettings.streamAutoPlayRegex,
+                            source = playerSettings.streamAutoPlaySource,
+                            installedAddonNames = installedAddonOrder.toSet(),
+                            selectedAddons = playerSettings.streamAutoPlaySelectedAddons,
+                            selectedPlugins = playerSettings.streamAutoPlaySelectedPlugins,
+                            preferredBingeGroup = persistedBingeGroup,
+                            preferBingeGroupInSelection = persistedBingeGroup != null,
+                            priorityList = eligibleRules,
+                            carryPriorityAudioLanguage = true
+                        )
+                    }.takeUnless { autoPlayHandledForSession || resolvedAutoPlayTarget }
                 }
                 if (selectedAutoPlayStream != null) {
                     resolvedAutoPlayTarget = true
@@ -822,7 +855,7 @@ class StreamScreenViewModel @Inject constructor(
                     when (result) {
                         is NetworkResult.Success -> {
                             lastSuccessData = result.data
-                            applySuccess(result.data, isAllLoaded = false)
+                            applySuccess(result.data, isAllLoaded = false, completedSources = result.completedSources)
                             launchDirectDebridPreparationIfNeeded(result.data)
 
                             if (autoSelectTriggered || resolvedAutoPlayTarget || autoPlayHandledForSession) {
@@ -875,7 +908,8 @@ class StreamScreenViewModel @Inject constructor(
                                     selectedPlugins = playerSettings.streamAutoPlaySelectedPlugins,
                                     preferredBingeGroup = persistedBingeGroup,
                                     preferBingeGroupInSelection = true,
-                                    bingeGroupOnly = true
+                                    bingeGroupOnly = true,
+                                    priorityList = playerSettings.streamAutoPlayPriorityList
                                 )
                                 if (earlyMatch != null) {
                                     resolvedAutoPlayTarget = true
@@ -948,8 +982,11 @@ class StreamScreenViewModel @Inject constructor(
             // - unlimited: check each addon response as it arrives; if a match
             //   is found use it immediately; otherwise keep waiting until all
             //   addons finish or the hard timeout (60s) forces a fallback.
-            val timeoutMs = playerSettings.streamAutoPlayTimeoutSeconds * 1_000L
-            if (PlayerSettings.isBoundedTimeout(playerSettings.streamAutoPlayTimeoutSeconds)) {
+            val timeoutSeconds = playerSettings.streamAutoPlayTimeoutSeconds
+            val timeoutMs = if (strictPriority) {
+                StreamAutoPlayPolicy.priorityTimeoutMs(timeoutSeconds)
+            } else timeoutSeconds * 1_000L
+            if (strictPriority || PlayerSettings.isBoundedTimeout(timeoutSeconds)) {
                 delay(timeoutMs)
             }
             timeoutElapsed = true
@@ -1691,7 +1728,8 @@ class StreamScreenViewModel @Inject constructor(
             sources = stream.sources,
             contentLanguage = contentLanguage,
             audioDelayMs = stream.behaviorHints?.audioDelayMs,
-            audioDelayLanguage = stream.behaviorHints?.audioDelayLanguage
+            audioDelayLanguage = stream.behaviorHints?.audioDelayLanguage,
+            autoPlayAudioLanguage = stream.autoPlayAudioLanguage
         )
         StreamSidecarSubtitles.set(playbackUrlFor(playbackInfo), stream.subtitles)
 
@@ -2252,7 +2290,8 @@ data class StreamPlaybackInfo(
     val audioDelayLanguage: String? = null,
     val isServerStream: Boolean = false,
     /** The link was taken from the reuse-last-link cache, not picked fresh from add-ons. */
-    val fromLinkCache: Boolean = false
+    val fromLinkCache: Boolean = false,
+    val autoPlayAudioLanguage: String? = null
 )
 
 /** A debrid result that could not be played: what to show, and whether the results are stale. */

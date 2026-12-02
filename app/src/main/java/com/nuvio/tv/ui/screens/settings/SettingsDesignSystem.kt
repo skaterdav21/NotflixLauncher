@@ -7,11 +7,14 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.annotation.RawRes
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -26,6 +29,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -45,6 +49,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -59,11 +64,14 @@ import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -93,6 +101,14 @@ import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.SettingsUiStyle
 import com.nuvio.tv.ui.components.FocusMarqueeText
 import com.nuvio.tv.ui.components.BrandWordmark
+import com.nuvio.tv.ui.appearance.LocalNotflixPresentation
+import com.nuvio.tv.ui.appearance.NotflixWordmark
+import com.nuvio.tv.ui.appearance.NotflixVisualSpec as Spec
+import com.nuvio.tv.ui.appearance.notflix.NotflixPanelChoice
+import com.nuvio.tv.ui.appearance.notflix.NotflixPanelChoiceRow
+import com.nuvio.tv.ui.appearance.notflix.NotflixPanelChoices
+import com.nuvio.tv.ui.appearance.notflix.NotflixPanelGroupTitle
+import com.nuvio.tv.ui.appearance.notflix.NotflixSidePanel
 import com.nuvio.tv.ui.util.contentTextDirection
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
@@ -133,7 +149,8 @@ internal fun Modifier.settingsOptionRow(fallbackOption: FocusRequester): Modifie
 
 @Composable
 @androidx.compose.runtime.ReadOnlyComposable
-internal fun isFlatSettingsStyle(): Boolean = NuvioTheme.settingsUiStyle != SettingsUiStyle.CLASSIC
+internal fun isFlatSettingsStyle(): Boolean =
+    NuvioTheme.settingsUiStyle != SettingsUiStyle.CLASSIC || notflixSettingsActive()
 
 @Composable
 @androidx.compose.runtime.ReadOnlyComposable
@@ -225,6 +242,22 @@ internal fun SettingsStandaloneScaffold(
     classicContainer: Boolean = true,
     content: @Composable ColumnScope.() -> Unit
 ) {
+    if (notflixSettingsActive()) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(NuvioTheme.colors.Background)
+                .padding(horizontal = Spec.GUTTER.dp, vertical = NuvioTheme.spacing.xl)
+        ) {
+            Column(
+                modifier = Modifier.fillMaxSize(),
+                verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
+            ) {
+                content()
+            }
+        }
+        return
+    }
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -252,6 +285,37 @@ internal fun SettingsBrandPanel(
     modifier: Modifier = Modifier,
     showBuiltInHeader: Boolean = true
 ) {
+    if (notflixSettingsActive()) {
+        Column(
+            modifier = modifier
+                .fillMaxWidth()
+                .padding(horizontal = NotflixSettingsStyle.RowHorizontal, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalAlignment = Alignment.Start
+        ) {
+            NotflixWordmark(height = 20.dp)
+            Text(
+                text = title,
+                color = if (showBuiltInHeader) Spec.Text else Color.Transparent,
+                fontFamily = Spec.BodyFont,
+                fontSize = 18.sp,
+                lineHeight = 23.sp,
+                fontWeight = FontWeight.SemiBold,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+            Text(
+                text = subtitle,
+                color = if (showBuiltInHeader) Spec.Secondary else Color.Transparent,
+                fontFamily = Spec.BodyFont,
+                fontSize = NotflixSettingsStyle.RowSubtitleSize,
+                lineHeight = NotflixSettingsStyle.RowSubtitleLineHeight,
+                maxLines = 4,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+        return
+    }
     val titleColor = if (showBuiltInHeader) NuvioTheme.colors.TextPrimary else Color.Transparent
     val subtitleColor = if (showBuiltInHeader) NuvioTheme.colors.TextSecondary else Color.Transparent
 
@@ -337,6 +401,11 @@ internal fun SettingsWorkspaceSurface(
     classicContainer: Boolean = true,
     content: @Composable BoxScope.() -> Unit
 ) {
+    if (notflixSettingsActive()) {
+        // Plain Background: the Notflix settings have no elevated workspace surface at all.
+        Box(modifier = modifier, content = content)
+        return
+    }
     if (isFlatSettingsStyle() || !classicContainer) {
         Box(
             modifier = modifier.padding(horizontal = NuvioTheme.spacing.md, vertical = NuvioTheme.spacing.sm),
@@ -370,6 +439,20 @@ internal fun SettingsRailButton(
     rawIconRes: Int? = null,
     suppressSelectedVisual: Boolean = false
 ) {
+    if (notflixSettingsActive()) {
+        NotflixSettingsRailItem(
+            title = title,
+            isSelected = isSelected,
+            onClick = onClick,
+            modifier = modifier,
+            focusRequester = focusRequester,
+            onFocused = onFocused,
+            icon = icon,
+            rawIconRes = rawIconRes,
+            suppressSelectedVisual = suppressSelectedVisual
+        )
+        return
+    }
     var isFocused by remember { mutableStateOf(false) }
     val zen = isFlatSettingsStyle()
     val railShape = if (zen) SettingsZenRowShape else RoundedCornerShape(SettingsPillRadius)
@@ -500,6 +583,113 @@ internal fun SettingsRailButton(
 }
 
 @Composable
+private fun NotflixSettingsRailItem(
+    title: String,
+    isSelected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    focusRequester: FocusRequester? = null,
+    onFocused: () -> Unit = {},
+    icon: ImageVector? = null,
+    rawIconRes: Int? = null,
+    suppressSelectedVisual: Boolean = false
+) {
+    var isFocused by remember { mutableStateOf(false) }
+    val appliedModifier = if (focusRequester != null) {
+        modifier.focusRequester(focusRequester)
+    } else {
+        modifier
+    }
+    val showBar = notflixSettingsRailIndicator(isSelected, suppressSelectedVisual)
+    val contentColor = when {
+        isFocused -> Spec.Background
+        isSelected -> Spec.Text
+        else -> Spec.Secondary
+    }
+
+    Card(
+        onClick = onClick,
+        modifier = appliedModifier
+            .fillMaxWidth()
+            .heightIn(min = SettingsRailItemHeight)
+            .onFocusChanged { state ->
+                val nowFocused = state.isFocused
+                if (isFocused != nowFocused) {
+                    isFocused = nowFocused
+                    if (nowFocused) onFocused()
+                }
+            },
+        colors = CardDefaults.colors(
+            containerColor = Color.Transparent,
+            focusedContainerColor = Spec.Text
+        ),
+        border = CardDefaults.border(border = Border.None, focusedBorder = Border.None),
+        shape = CardDefaults.shape(RoundedCornerShape(2.dp)),
+        scale = CardDefaults.scale(focusedScale = 1f, pressedScale = 1f)
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = SettingsRailItemHeight)
+                .clearAndSetSemantics {
+                    contentDescription = title
+                    role = Role.Tab
+                    this.selected = isSelected
+                },
+            contentAlignment = Alignment.CenterStart
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(start = 4.dp, end = 12.dp, top = 10.dp, bottom = 10.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Box(
+                    modifier = Modifier
+                        .width(NotflixSettingsStyle.RailBarWidth)
+                        .height(NotflixSettingsStyle.RailBarHeight)
+                        .background(
+                            if (showBar) Spec.Accent else Color.Transparent,
+                            RoundedCornerShape(2.dp)
+                        )
+                )
+                Spacer(modifier = Modifier.width(11.dp))
+                if (rawIconRes != null) {
+                    Image(
+                        painter = rememberRawSvgPainter(rawIconRes),
+                        contentDescription = null,
+                        modifier = Modifier.size(NotflixSettingsStyle.RailIconSize),
+                        contentScale = ContentScale.Fit,
+                        colorFilter = ColorFilter.tint(contentColor)
+                    )
+                } else if (icon != null) {
+                    Icon(
+                        imageVector = icon,
+                        contentDescription = null,
+                        tint = contentColor,
+                        modifier = Modifier.size(NotflixSettingsStyle.RailIconSize)
+                    )
+                }
+                if (rawIconRes != null || icon != null) {
+                    Spacer(modifier = Modifier.width(10.dp))
+                }
+                FocusMarqueeText(
+                    text = title,
+                    focused = isFocused,
+                    style = MaterialTheme.typography.titleMedium.copy(
+                        fontFamily = Spec.BodyFont,
+                        fontSize = NotflixSettingsStyle.RailTextSize,
+                        lineHeight = NotflixSettingsStyle.RailTextLineHeight,
+                        fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal
+                    ),
+                    color = contentColor
+                )
+            }
+        }
+    }
+}
+
+@Composable
 internal fun SettingsTopBarTab(
     title: String,
     isSelected: Boolean,
@@ -515,6 +705,7 @@ internal fun SettingsTopBarTab(
     var isFocused by remember { mutableStateOf(false) }
     var tabCoordinates by remember { mutableStateOf<LayoutCoordinates?>(null) }
     val glideIndicator = onFocusedTabPositioned != null
+    val notflix = notflixSettingsActive()
     val appliedModifier = if (focusRequester != null) {
         modifier.focusRequester(focusRequester)
     } else {
@@ -523,8 +714,11 @@ internal fun SettingsTopBarTab(
     val showSelected = isSelected && !suppressSelectedVisual
     val contentColor by animateColorAsState(
         targetValue = when {
+            isFocused && notflix -> Spec.Background
             isFocused -> NuvioTheme.colors.OnSecondary
+            showSelected && notflix -> Spec.Text
             showSelected -> NuvioTheme.colors.TextPrimary
+            notflix -> Spec.Secondary
             else -> NuvioTheme.colors.TextSecondary
         },
         animationSpec = tween(durationMillis = 250, easing = FastOutSlowInEasing),
@@ -553,19 +747,19 @@ internal fun SettingsTopBarTab(
                 }
             },
         colors = CardDefaults.colors(
-            containerColor = if (showSelected) {
-                NuvioTheme.colors.Secondary.copy(alpha = 0.18f)
-            } else {
-                Color.Transparent
+            containerColor = when {
+                notflix -> Color.Transparent
+                showSelected -> NuvioTheme.colors.Secondary.copy(alpha = 0.18f)
+                else -> Color.Transparent
             },
-            focusedContainerColor = if (glideIndicator) {
-                Color.Transparent
-            } else {
-                NuvioTheme.colors.Secondary
+            focusedContainerColor = when {
+                notflix -> Spec.Text
+                glideIndicator -> Color.Transparent
+                else -> NuvioTheme.colors.Secondary
             }
         ),
         border = CardDefaults.border(border = Border.None, focusedBorder = Border.None),
-        shape = CardDefaults.shape(RoundedCornerShape(SettingsPillRadius)),
+        shape = CardDefaults.shape(RoundedCornerShape(if (notflix) 2.dp else SettingsPillRadius)),
         scale = CardDefaults.scale(focusedScale = 1f, pressedScale = 1f)
     ) {
         Row(
@@ -609,6 +803,35 @@ internal fun SettingsDetailHeader(
     subtitle: String,
     modifier: Modifier = Modifier
 ) {
+    if (LocalNotflixSettingsFrame.current) return
+    if (notflixSettingsActive()) {
+        Column(
+            modifier = modifier
+                .fillMaxWidth()
+                .padding(bottom = NotflixSettingsStyle.DetailHeaderGap),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            Text(
+                text = title,
+                color = Spec.Text,
+                fontFamily = Spec.BrandFont,
+                fontSize = NotflixSettingsStyle.PageTitleSize,
+                lineHeight = NotflixSettingsStyle.PageTitleLineHeight,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            Text(
+                text = subtitle,
+                color = Spec.Secondary,
+                fontFamily = Spec.BodyFont,
+                fontSize = NotflixSettingsStyle.SecondarySize,
+                lineHeight = NotflixSettingsStyle.SecondaryLineHeight,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+        return
+    }
     when (NuvioTheme.settingsUiStyle) {
         SettingsUiStyle.ZEN -> Column(
             modifier = modifier
@@ -669,6 +892,36 @@ internal fun SettingsGroupCard(
     subtitle: String? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
+    if (notflixSettingsActive()) {
+        Column(
+            modifier = modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(0.dp)
+        ) {
+            if (!title.isNullOrBlank()) {
+                Text(
+                    text = title,
+                    color = Spec.Secondary,
+                    fontFamily = Spec.BodyFont,
+                    fontSize = NotflixSettingsStyle.GroupTitleSize,
+                    lineHeight = NotflixSettingsStyle.GroupTitleLineHeight,
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.padding(bottom = 6.dp)
+                )
+            }
+            if (!subtitle.isNullOrBlank()) {
+                Text(
+                    text = subtitle,
+                    color = Spec.Secondary,
+                    fontFamily = Spec.BodyFont,
+                    fontSize = NotflixSettingsStyle.GroupTitleSize,
+                    lineHeight = NotflixSettingsStyle.GroupTitleLineHeight,
+                    modifier = Modifier.padding(bottom = 6.dp)
+                )
+            }
+            content()
+        }
+        return
+    }
     when (NuvioTheme.settingsUiStyle) {
         SettingsUiStyle.ZEN, SettingsUiStyle.HORIZON -> Column(
             modifier = modifier
@@ -747,8 +1000,25 @@ internal fun SettingsToggleRow(
     enabled: Boolean = true,
     titleTrailingIcon: ImageVector? = null,
     titleTrailingIconTint: Color = NuvioTheme.colors.TextPrimary,
-    expandSubtitleOnFocus: Boolean = false
+    expandSubtitleOnFocus: Boolean = false,
+    settingId: String? = null
 ) {
+    if (!notflixSettingsRowVisible(settingId)) return
+    if (notflixSettingsActive()) {
+        NotflixSettingsToggleRowLayout(
+            title = title,
+            subtitle = subtitle,
+            checked = checked,
+            onToggle = onToggle,
+            modifier = modifier.notflixSettingsRowFocus(settingId ?: title, enabled, onToggle),
+            onFocused = onFocused,
+            enabled = enabled,
+            titleTrailingIcon = titleTrailingIcon,
+            titleTrailingIconTint = titleTrailingIconTint,
+            expandSubtitleOnFocus = expandSubtitleOnFocus
+        )
+        return
+    }
     val contentAlpha = if (enabled) 1f else 0.4f
     var isFocused by remember { mutableStateOf(false) }
 
@@ -839,8 +1109,31 @@ internal fun SettingsActionRow(
     leadingIcon: ImageVector? = null,
     @RawRes leadingRawIconRes: Int? = null,
     leadingArtworkSize: Dp = NuvioTheme.spacing.xl,
-    valueColor: Color = NuvioTheme.colors.TextSecondary
+    valueColor: Color = NuvioTheme.colors.TextSecondary,
+    subtitleModifier: Modifier = Modifier,
+    settingId: String? = null
 ) {
+    if (!notflixSettingsRowVisible(settingId)) return
+    if (notflixSettingsActive()) {
+        NotflixSettingsActionRowLayout(
+            title = title,
+            subtitle = subtitle,
+            value = value,
+            onClick = onClick,
+            modifier = modifier.notflixSettingsRowFocus(settingId ?: title, enabled, onClick),
+            onFocused = onFocused,
+            enabled = enabled,
+            trailingIcon = trailingIcon,
+            titleTrailingIcon = titleTrailingIcon,
+            titleTrailingIconTint = titleTrailingIconTint,
+            leadingIcon = leadingIcon,
+            leadingRawIconRes = leadingRawIconRes,
+            leadingArtworkSize = leadingArtworkSize,
+            valueColor = valueColor,
+            subtitleModifier = subtitleModifier
+        )
+        return
+    }
     val contentAlpha = if (enabled) 1f else 0.4f
     var isFocused by remember { mutableStateOf(false) }
 
@@ -914,7 +1207,8 @@ internal fun SettingsActionRow(
                         style = MaterialTheme.typography.bodySmall,
                         color = NuvioTheme.colors.TextSecondary.copy(alpha = contentAlpha),
                         maxLines = 3,
-                        overflow = TextOverflow.Ellipsis
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = subtitleModifier
                     )
                 }
             }
@@ -943,6 +1237,363 @@ internal fun SettingsActionRow(
 }
 
 @Composable
+private fun NotflixSettingsRowDivider() {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(NotflixSettingsStyle.DividerHeight)
+            .background(NotflixSettingsStyle.Divider)
+    )
+}
+
+/** Title, optional trailing icon and subtitle, shared by the Notflix rows. */
+@Composable
+private fun NotflixSettingsRowText(
+    title: String,
+    subtitle: String?,
+    focused: Boolean,
+    contentAlpha: Float,
+    titleTrailingIcon: ImageVector?,
+    titleTrailingIconTint: Color,
+    subtitleMaxLines: Int,
+    subtitleModifier: Modifier = Modifier,
+    modifier: Modifier = Modifier
+) {
+    val titleColor = (if (focused) Spec.Background else Spec.Text).copy(alpha = contentAlpha)
+    val subtitleColor = (if (focused) NotflixSettingsStyle.InvertedSecondary else Spec.Secondary)
+        .copy(alpha = contentAlpha)
+    Column(modifier = modifier) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = title,
+                color = titleColor,
+                fontFamily = Spec.BodyFont,
+                fontSize = NotflixSettingsStyle.RowTitleSize,
+                lineHeight = NotflixSettingsStyle.RowTitleLineHeight,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f, fill = false)
+            )
+            if (titleTrailingIcon != null) {
+                Spacer(modifier = Modifier.width(8.dp))
+                Icon(
+                    imageVector = titleTrailingIcon,
+                    contentDescription = null,
+                    tint = (if (focused) Spec.Background else titleTrailingIconTint).copy(alpha = contentAlpha),
+                    modifier = Modifier.size(NotflixSettingsStyle.RailIconSize)
+                )
+            }
+        }
+        if (!subtitle.isNullOrBlank()) {
+            Spacer(modifier = Modifier.height(2.dp))
+            Text(
+                text = subtitle,
+                color = subtitleColor,
+                fontFamily = Spec.BodyFont,
+                fontSize = NotflixSettingsStyle.RowSubtitleSize,
+                lineHeight = NotflixSettingsStyle.RowSubtitleLineHeight,
+                maxLines = if (LocalNotflixSettingsFrame.current) 1 else subtitleMaxLines,
+                overflow = TextOverflow.Ellipsis,
+                modifier = subtitleModifier
+            )
+        }
+    }
+}
+
+@Composable
+private fun NotflixSettingsToggleRowLayout(
+    title: String,
+    subtitle: String?,
+    checked: Boolean,
+    onToggle: () -> Unit,
+    modifier: Modifier,
+    onFocused: () -> Unit,
+    enabled: Boolean,
+    titleTrailingIcon: ImageVector?,
+    titleTrailingIconTint: Color,
+    expandSubtitleOnFocus: Boolean
+) {
+    val contentAlpha = if (enabled) 1f else 0.4f
+    var isFocused by remember { mutableStateOf(false) }
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Card(
+            onClick = { if (enabled) onToggle() },
+            modifier = modifier
+                .fillMaxWidth()
+                .heightIn(min = NotflixSettingsStyle.RowMinHeight)
+                .focusProperties { canFocus = enabled }
+                .semantics {
+                    if (!enabled) disabled()
+                    role = Role.Switch
+                    toggleableState = if (checked) ToggleableState.On else ToggleableState.Off
+                    this[Spec.InvertedRowFocus] = isFocused
+                }
+                .onFocusChanged { state ->
+                    val nowFocused = state.isFocused
+                    if (isFocused != nowFocused) {
+                        isFocused = nowFocused
+                        if (nowFocused) onFocused()
+                    }
+                },
+            colors = CardDefaults.colors(
+                containerColor = Color.Transparent,
+                focusedContainerColor = Spec.Text
+            ),
+            border = CardDefaults.border(border = Border.None, focusedBorder = Border.None),
+            shape = CardDefaults.shape(RoundedCornerShape(2.dp)),
+            scale = CardDefaults.scale(focusedScale = 1f, pressedScale = 1f)
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(
+                        horizontal = NotflixSettingsStyle.RowHorizontal,
+                        vertical = NotflixSettingsStyle.RowVertical
+                    ),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                NotflixSettingsRowText(
+                    title = title,
+                    subtitle = subtitle,
+                    focused = isFocused,
+                    contentAlpha = contentAlpha,
+                    titleTrailingIcon = titleTrailingIcon,
+                    titleTrailingIconTint = titleTrailingIconTint,
+                    subtitleMaxLines = if (expandSubtitleOnFocus && isFocused) 8 else 3,
+                    modifier = Modifier.weight(1f)
+                )
+                Spacer(modifier = Modifier.width(16.dp))
+                NotflixSettingsTogglePill(checked = checked, focused = isFocused, enabled = enabled)
+            }
+        }
+        NotflixSettingsRowDivider()
+    }
+}
+
+@Composable
+private fun NotflixSettingsActionRowLayout(
+    title: String,
+    subtitle: String?,
+    value: String?,
+    onClick: () -> Unit,
+    modifier: Modifier,
+    onFocused: () -> Unit,
+    enabled: Boolean,
+    trailingIcon: ImageVector,
+    titleTrailingIcon: ImageVector?,
+    titleTrailingIconTint: Color,
+    leadingIcon: ImageVector?,
+    leadingRawIconRes: Int?,
+    leadingArtworkSize: Dp,
+    valueColor: Color,
+    subtitleModifier: Modifier
+) {
+    val contentAlpha = if (enabled) 1f else 0.4f
+    var isFocused by remember { mutableStateOf(false) }
+    val drawnValue = notflixSettingsRowValue(value)
+    // A caller that names its own value colour (a tracker state, an error) keeps it; the default
+    // secondary colour becomes the Notflix token, darkening when the row is inverted.
+    val defaultValueColor = NuvioTheme.colors.TextSecondary
+    val customValueColor = valueColor != defaultValueColor
+    val drawnValueColor = when {
+        customValueColor -> valueColor.copy(alpha = contentAlpha)
+        isFocused -> Spec.Background.copy(alpha = contentAlpha)
+        else -> Spec.Secondary.copy(alpha = contentAlpha)
+    }
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Card(
+            onClick = { if (enabled) onClick() },
+            modifier = modifier
+                .fillMaxWidth()
+                .focusProperties { canFocus = enabled }
+                .semantics {
+                    if (!enabled) disabled()
+                    role = Role.Button
+                    this[Spec.InvertedRowFocus] = isFocused
+                }
+                .onFocusChanged { state ->
+                    val nowFocused = state.isFocused
+                    if (isFocused != nowFocused) {
+                        isFocused = nowFocused
+                        if (nowFocused) onFocused()
+                    }
+                },
+            colors = CardDefaults.colors(
+                containerColor = Color.Transparent,
+                focusedContainerColor = Spec.Text
+            ),
+            border = CardDefaults.border(border = Border.None, focusedBorder = Border.None),
+            shape = CardDefaults.shape(RoundedCornerShape(2.dp)),
+            scale = CardDefaults.scale(focusedScale = 1f, pressedScale = 1f)
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = NotflixSettingsStyle.RowMinHeight)
+                    .padding(
+                        horizontal = NotflixSettingsStyle.RowHorizontal,
+                        vertical = NotflixSettingsStyle.RowVertical
+                    ),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                if (leadingRawIconRes != null) {
+                    Image(
+                        painter = rememberRawSvgPainter(leadingRawIconRes, leadingArtworkSize),
+                        contentDescription = null,
+                        modifier = Modifier
+                            .size(leadingArtworkSize)
+                            .alpha(contentAlpha),
+                        contentScale = ContentScale.Fit
+                    )
+                    Spacer(modifier = Modifier.width(14.dp))
+                } else if (leadingIcon != null) {
+                    Icon(
+                        imageVector = leadingIcon,
+                        contentDescription = null,
+                        tint = (if (isFocused) Spec.Background else Spec.Secondary).copy(alpha = contentAlpha),
+                        modifier = Modifier.size(NotflixSettingsStyle.RailIconSize)
+                    )
+                    Spacer(modifier = Modifier.width(14.dp))
+                }
+                NotflixSettingsRowText(
+                    title = title,
+                    subtitle = subtitle,
+                    focused = isFocused,
+                    contentAlpha = contentAlpha,
+                    titleTrailingIcon = titleTrailingIcon,
+                    titleTrailingIconTint = titleTrailingIconTint,
+                    subtitleMaxLines = 3,
+                    subtitleModifier = subtitleModifier,
+                    modifier = Modifier.weight(1f)
+                )
+                Spacer(modifier = Modifier.width(12.dp))
+                if (drawnValue != null) {
+                    Text(
+                        text = "$drawnValue ›",
+                        color = drawnValueColor,
+                        fontFamily = Spec.BodyFont,
+                        fontSize = NotflixSettingsStyle.RowValueSize,
+                        lineHeight = NotflixSettingsStyle.RowValueLineHeight,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.widthIn(max = 260.dp)
+                    )
+                } else {
+                    Icon(
+                        imageVector = trailingIcon,
+                        contentDescription = null,
+                        tint = (if (isFocused) Spec.Background else Spec.Secondary).copy(alpha = contentAlpha),
+                        modifier = Modifier.size(NotflixSettingsStyle.RailIconSize)
+                    )
+                }
+            }
+        }
+        NotflixSettingsRowDivider()
+    }
+}
+
+/** 40x22 Notflix switch; the knob travels 120 ms and jumps with reduced motion. */
+@Composable
+private fun NotflixSettingsTogglePill(
+    checked: Boolean,
+    focused: Boolean,
+    enabled: Boolean
+) {
+    val reducedMotion = LocalNotflixPresentation.current.reduceHomeMotion
+    val progress by animateFloatAsState(
+        targetValue = if (checked) 1f else 0f,
+        animationSpec = if (reducedMotion) snap() else tween(NotflixSettingsStyle.ToggleMotionMs),
+        label = "notflix-settings-toggle"
+    )
+    val travel = with(LocalDensity.current) {
+        (NotflixSettingsStyle.ToggleWidth -
+            NotflixSettingsStyle.ToggleKnob -
+            NotflixSettingsStyle.DividerHeight * 2).toPx()
+    }
+    Box(
+        modifier = Modifier
+            .width(NotflixSettingsStyle.ToggleWidth)
+            .height(NotflixSettingsStyle.ToggleHeight)
+            .clip(CircleShape)
+            .background(notflixSettingsToggleTrack(checked, focused, enabled))
+            .border(
+                width = NotflixSettingsStyle.DividerHeight,
+                color = if (focused) Spec.Background.copy(alpha = 0.25f) else Color.Transparent,
+                shape = CircleShape
+            )
+            .padding(NotflixSettingsStyle.DividerHeight),
+        contentAlignment = Alignment.CenterStart
+    ) {
+        Box(
+            modifier = Modifier
+                .offset { IntOffset((travel * progress).toInt(), 0) }
+                .size(NotflixSettingsStyle.ToggleKnob)
+                .clip(CircleShape)
+                .background(notflixSettingsToggleKnob(checked, enabled))
+        )
+    }
+}
+
+@Composable
+internal fun <T> SettingsSingleChoiceRow(
+    title: String,
+    value: String,
+    options: List<SettingsPickerOption<T>>,
+    selectedValue: T,
+    onOptionSelected: (T) -> Unit,
+    subtitle: String? = null,
+    modifier: Modifier = Modifier,
+    focusRequester: FocusRequester? = null,
+    stateKey: Any? = null,
+    optionTestTag: ((T) -> String)? = null,
+    settingId: String? = null,
+    enabled: Boolean = true
+) {
+    if (!notflixSettingsRowVisible(settingId)) return
+    val currentKey = stateKey?.toString().orEmpty()
+    // rememberSaveable inputs reset live state, but do not validate a restored value's inputs.
+    // Save the binding too so a dialog from another profile cannot reopen after recreation.
+    var openedKey by rememberSaveable(currentKey) { mutableStateOf<String?>(null) }
+    val open = openedKey == currentKey
+    var restoreFocus by remember(stateKey) { mutableStateOf(false) }
+    val ownFocus = remember { FocusRequester() }
+    val rowFocus = focusRequester ?: ownFocus
+    LaunchedEffect(open) {
+        if (!open && restoreFocus) {
+            rowFocus.requestFocusAfterFrames(frames = 2)
+            restoreFocus = false
+        }
+    }
+    SettingsActionRow(
+        title = title,
+        settingId = settingId,
+        enabled = enabled,
+        subtitle = subtitle,
+        value = value,
+        onClick = { openedKey = currentKey },
+        modifier = modifier.focusRequester(rowFocus)
+    )
+    if (open) {
+        SettingsSingleChoiceDialog(
+            title = title,
+            subtitle = subtitle,
+            options = options,
+            selectedValue = selectedValue,
+            onOptionSelected = {
+                openedKey = null
+                restoreFocus = true
+                onOptionSelected(it)
+            },
+            onDismiss = {
+                openedKey = null
+                restoreFocus = true
+            },
+            optionTestTag = optionTestTag
+        )
+    }
+}
+
+@Composable
 internal fun <T> SettingsSingleChoiceDialog(
     title: String,
     options: List<SettingsPickerOption<T>>,
@@ -951,8 +1602,36 @@ internal fun <T> SettingsSingleChoiceDialog(
     onDismiss: () -> Unit,
     subtitle: String? = null,
     width: Dp = 420.dp,
-    maxHeight: Dp = 320.dp
+    maxHeight: Dp = 320.dp,
+    optionTestTag: ((T) -> String)? = null
 ) {
+    if (notflixSettingsActive()) {
+        val keys = options.mapIndexed { index, option -> "$index-${option.value}" }
+        NotflixSidePanel(
+            title = title,
+            onDismiss = onDismiss,
+            width = notflixSettingsPanelWidth()
+        ) {
+            if (!subtitle.isNullOrBlank()) {
+                NotflixPanelGroupTitle(subtitle)
+            }
+            NotflixPanelChoices(
+                choices = options.mapIndexed { index, option ->
+                    NotflixPanelChoice(
+                        key = keys[index],
+                        label = notflixSettingsOptionLabel(option.title, option.trailing, option.description),
+                        selected = option.value == selectedValue,
+                        testTag = optionTestTag?.invoke(option.value)
+                    )
+                },
+                onSelect = { choice ->
+                    val index = keys.indexOf(choice.key)
+                    if (index >= 0) onOptionSelected(options[index].value)
+                }
+            )
+        }
+        return
+    }
     val focusRequester = remember { FocusRequester() }
     val focusedIndex = options.indexOfFirst { it.value == selectedValue }
         .let { if (it >= 0) it else 0 }
@@ -984,10 +1663,12 @@ internal fun <T> SettingsSingleChoiceDialog(
                     key = { index, option -> "$index-${option.value}" }
                 ) { index, option ->
                     val isSelected = option.value == selectedValue
+                    val testTag = optionTestTag?.invoke(option.value)
                     Card(
                         onClick = { onOptionSelected(option.value) },
                         modifier = Modifier
                             .fillMaxWidth()
+                            .then(if (testTag != null) Modifier.testTag(testTag) else Modifier)
                             .then(if (index == focusedIndex) Modifier.focusRequester(focusRequester) else Modifier)
                             .semantics {
                                 role = Role.RadioButton
@@ -1062,6 +1743,80 @@ internal fun <T> SettingsMultiChoiceDialog(
 ) {
     val focusRequester = remember { FocusRequester() }
     val selected = remember(selectedValues) { mutableStateListOf<T>().also { it.addAll(selectedValues) } }
+    if (notflixSettingsActive()) {
+        val keys = options.mapIndexed { index, option -> "$index-${option.value}" }
+        val requesters = remember(keys) { keys.associateWith { FocusRequester() } }
+        val firstSelected = options.indexOfFirst { selected.contains(it.value) }
+        val initialKey = keys.getOrNull(if (firstSelected >= 0) firstSelected else 0)
+        LaunchedEffect(keys) {
+            initialKey?.let { key -> requesters[key]?.requestFocusAfterFrames(frames = 2) }
+        }
+        NotflixSidePanel(
+            title = title,
+            onDismiss = onDismiss,
+            width = notflixSettingsPanelWidth()
+        ) {
+            if (!subtitle.isNullOrBlank()) {
+                NotflixPanelGroupTitle(subtitle)
+            }
+            LazyColumn(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f),
+                verticalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
+                itemsIndexed(
+                    items = options,
+                    key = { index, _ -> keys[index] }
+                ) { index, option ->
+                    val isSelected = selected.contains(option.value)
+                    val requester = requesters[keys[index]]
+                    NotflixPanelChoiceRow(
+                        choice = NotflixPanelChoice(
+                            key = keys[index],
+                            label = notflixSettingsOptionLabel(
+                                option.title,
+                                option.trailing,
+                                option.description
+                            ),
+                            selected = isSelected
+                        ),
+                        modifier = if (requester != null) {
+                            Modifier.focusRequester(requester)
+                        } else {
+                            Modifier
+                        },
+                        onClick = {
+                            if (isSelected) {
+                                selected.remove(option.value)
+                            } else if (maxSelections == null || selected.size < maxSelections) {
+                                selected.add(option.value)
+                            }
+                        }
+                    )
+                }
+            }
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 14.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                NotflixSettingsPanelButton(
+                    text = stringResource(R.string.action_clear),
+                    onClick = { selected.clear() }
+                )
+                NotflixSettingsPanelButton(
+                    text = stringResource(R.string.action_save),
+                    primary = true,
+                    onClick = {
+                        onValuesSelected(options.map { it.value }.filter { selected.contains(it) })
+                    }
+                )
+            }
+        }
+        return
+    }
     val firstSelectedIndex = options.indexOfFirst { option -> selectedValues.contains(option.value) }
         .let { if (it >= 0) it else 0 }
     val listState = rememberLazyListState(initialFirstVisibleItemIndex = firstSelectedIndex)
@@ -1193,6 +1948,56 @@ internal fun SettingsDialogActionRow(
     )
 }
 
+/**
+ * Notflix action inside a side panel: the primary one is white with black text, the secondary one
+ * a translucent grey. Focus inverts the secondary and outlines the primary, so focus never depends
+ * on colour alone.
+ */
+@Composable
+private fun NotflixSettingsPanelButton(
+    text: String,
+    onClick: () -> Unit,
+    primary: Boolean = false,
+    enabled: Boolean = true
+) {
+    var focused by remember { mutableStateOf(false) }
+    Box(
+        modifier = Modifier
+            .graphicsLayer { alpha = if (enabled) 1f else .45f }
+            .clip(RoundedCornerShape(2.dp))
+            .background(
+                when {
+                    primary -> Spec.Text
+                    focused -> Spec.Text
+                    else -> Spec.Secondary.copy(alpha = 0.16f)
+                }
+            )
+            .border(
+                width = 2.dp,
+                color = if (primary && focused) Spec.Accent else Color.Transparent,
+                shape = RoundedCornerShape(2.dp)
+            )
+            .onFocusChanged { focused = it.isFocused }
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 9.dp)
+    ) {
+        Text(
+            text = text,
+            color = when {
+                primary -> Spec.Background
+                focused -> Spec.Background
+                else -> Spec.Text
+            },
+            fontFamily = Spec.BodyFont,
+            fontSize = NotflixSettingsStyle.RowValueSize,
+            lineHeight = NotflixSettingsStyle.RowValueLineHeight,
+            fontWeight = FontWeight.Medium,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
+    }
+}
+
 @Composable
 internal fun SettingsDialogActionButton(
     text: String,
@@ -1201,6 +2006,15 @@ internal fun SettingsDialogActionButton(
     enabled: Boolean = true,
     modifier: Modifier = Modifier
 ) {
+    if (notflixSettingsActive()) {
+        NotflixSettingsPanelButton(
+            text = text,
+            onClick = onClick,
+            primary = primary,
+            enabled = enabled
+        )
+        return
+    }
     Button(
         onClick = onClick,
         enabled = enabled,
@@ -1228,6 +2042,43 @@ internal fun SettingsChoiceChip(
     multiSelect: Boolean = false
 ) {
     var isFocused by remember { mutableStateOf(false) }
+    if (notflixSettingsActive()) {
+        Box(
+            modifier = modifier
+                .clip(RoundedCornerShape(3.dp))
+                .background(if (selected) Spec.Text else Color.Transparent)
+                .border(
+                    width = 2.dp,
+                    color = when {
+                        isFocused && selected -> Spec.Accent
+                        isFocused -> Spec.Text
+                        else -> Color.Transparent
+                    },
+                    shape = RoundedCornerShape(3.dp)
+                )
+                .onFocusChanged { state ->
+                    val nowFocused = state.isFocused
+                    if (isFocused != nowFocused) {
+                        isFocused = nowFocused
+                        if (nowFocused) onFocused()
+                    }
+                }
+                .clickable(role = Role.Button, onClick = onClick)
+                .padding(horizontal = 14.dp, vertical = 7.dp)
+        ) {
+            Text(
+                text = label,
+                color = if (selected) Spec.Background else Spec.Secondary,
+                fontFamily = Spec.BodyFont,
+                fontSize = NotflixSettingsStyle.SecondarySize,
+                lineHeight = NotflixSettingsStyle.SecondaryLineHeight,
+                fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+        return
+    }
     val zen = isFlatSettingsStyle()
 
     Card(

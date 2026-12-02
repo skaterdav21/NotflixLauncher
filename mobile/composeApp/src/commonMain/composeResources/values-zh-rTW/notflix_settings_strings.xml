@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_settings_profile_account">個人檔案與帳號</string>
+    <string name="notflix_settings_home">主畫面</string>
+    <string name="notflix_settings_connected_accounts">已連結的帳號</string>
+    <string name="notflix_settings_system">系統</string>
+    <string name="notflix_settings_advanced_options">進階選項</string>
+    <string name="notflix_settings_trailers">預告片</string>
+    <string name="notflix_settings_updates">更新</string>
+    <string name="notflix_settings_anime_skip">Anime-Skip</string>
+    <string name="notflix_settings_reset_scope">只重設列出的偏好設定。帳號、金鑰、個人資料、PIN、媒體庫和觀看進度均會保留。清單為空表示沒有可重設的項目。</string>
+    <string name="notflix_settings_playback">播放</string>
+    <string name="notflix_settings_subtitles">字幕</string>
+    <string name="notflix_settings_addons">擴充套件</string>
+    <string name="notflix_settings_reset">重設為預設</string>
+    <string name="notflix_settings_downloads">下載</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Notflix mobile translations. -->
+    <string name="notflix_tv_whats_new_title">Nyheter i Notflix</string>
+    <string name="notflix_tv_whats_new_version">Version %1$s</string>
+    <string name="notflix_tv_whats_new_ack">Uppfattat</string>
+    <string-array name="notflix_tv_whats_new_items">
+        <item>Plex Media Server: logga in med en kod på plex.tv/link.</item>
+        <item>Egna affischer (BetterPoster, RPDB…) synkas mellan tv och mobil, och du kan dölja raderna ”Min lista” och ”För dig”.</item>
+        <item>Undertexter visar sitt riktiga namn och format, med egen ASS/SSA-stil och valfri synkning efter ljudet.</item>
+        <item>Föräldraguide nästan alltid, och nästa avsnitt förladdas så att det startar direkt.</item>
+    </string-array>
+</resources>

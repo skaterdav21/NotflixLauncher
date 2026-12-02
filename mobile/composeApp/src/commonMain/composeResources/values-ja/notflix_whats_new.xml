@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 10.10: «What&apos;s new», texts of the TV (the items the phone also has). -->
+    <string name="notflix_tv_whats_new_title">Notflixの新機能</string>
+    <string name="notflix_tv_whats_new_version">バージョン %1$s</string>
+    <string name="notflix_tv_whats_new_ack">了解</string>
+    <string-array name="notflix_tv_whats_new_items">
+        <item>Plex Media Server：plex.tv/link でコードを入力してサインイン。</item>
+        <item>カスタムポスター（BetterPoster、RPDB など）をテレビとスマホで同期。「マイリスト」と「あなたにおすすめ」の列は非表示にできます。</item>
+        <item>字幕に本来の名前と形式を表示。ASS/SSA 専用のスタイルと、音声による自動同期（任意）に対応。</item>
+        <item>ペアレンタルガイドがほぼ常に表示され、次のエピソードは先読みされてすぐに始まります。</item>
+    </string-array>
+</resources>

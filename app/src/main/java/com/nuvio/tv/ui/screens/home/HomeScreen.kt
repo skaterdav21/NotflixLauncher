@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.home
 
+import com.nuvio.tv.ui.appearance.LocalNotflixPresentation
+
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.activity.compose.ReportDrawnWhen
@@ -77,6 +79,7 @@ private const val HOME_STABLE_GATE_TIMEOUT_MS = 5_000L
 fun HomeScreen(
     viewModel: HomeViewModel = hiltViewModel(),
     onNavigateToDetail: (String, String, String) -> Unit,
+    onNavigateToBillboardPlay: (String, String, String, Boolean) -> Unit,
     onContinueWatchingClick: (ContinueWatchingItem) -> Unit = { item ->
         onNavigateToDetail(
             when (item) {
@@ -94,13 +97,21 @@ fun HomeScreen(
     onContinueWatchingPlayManually: (ContinueWatchingItem) -> Unit = onContinueWatchingClick,
     onNavigateToCatalogSeeAll: (String, String, String) -> Unit = { _, _, _ -> },
     onNavigateToFolderDetail: (String, String) -> Unit = { _, _ -> },
-    onNavigateToSettings: () -> Unit = {}
+    onNavigateToSettings: () -> Unit = {},
+    /** M66: KIDS notice shortcut to Settings → Integraciones → Notflix. */
+    onNavigateToNotflixIntegrations: () -> Unit = {}
 ) {
     // Launcher: the gear and bell at the top right open these panels.
     var showSettingsDrawer by rememberSaveable { mutableStateOf(false) }
     var showNotificationsDrawer by rememberSaveable { mutableStateOf(false) }
 
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val notflix = LocalNotflixPresentation.current.active
+    val notflixEnriched by viewModel.enrichedPreviews.collectAsStateWithLifecycle()
+    LaunchedEffect(viewModel, notflix) {
+        viewModel.setNotflixPresentation(notflix)
+    }
+
 
     // Home was the only major screen without a lifecycle observer, so nothing ever told it to
     // look at its catalogs again.
@@ -146,6 +157,66 @@ fun HomeScreen(
     // Track that catalog loading has started at least once (isLoading went true→false).
     var catalogLoadingStarted by rememberSaveable { mutableStateOf(false) }
     var posterOptionsTarget by remember { mutableStateOf<HomePosterOptionsTarget?>(null) }
+    val cardPreview = if (notflix) rememberNotflixPreviewSession(viewModel, uiState, posterOptionsTarget != null || uiState.showPosterListPicker) else null
+    // M28: personal rows from official library/recommendations; Notflix only.
+    val personalRows = if (notflix) hiltViewModel<NotflixPersonalRowsViewModel>() else null
+    val myListItems = personalRows?.myList?.collectAsStateWithLifecycle()?.value.orEmpty()
+    val top10MoviesItems = personalRows?.top10Movies?.collectAsStateWithLifecycle()?.value.orEmpty()
+    val top10SeriesItems = personalRows?.top10Series?.collectAsStateWithLifecycle()?.value.orEmpty()
+    val top10KidsItems = personalRows?.top10Kids?.collectAsStateWithLifecycle()?.value.orEmpty()
+    val personalProfile = personalRows?.activeProfileId?.collectAsStateWithLifecycle()?.value
+    val because = personalRows?.becauseYouWatched?.collectAsStateWithLifecycle()?.value?.takeIf { it.profileId == personalProfile }
+    val myListTitle = stringResource(R.string.notflix_my_list)
+    val becauseTitle = because?.let { stringResource(R.string.notflix_for_you) }
+    val countryOverride by NotflixCountryPreference.selectedCountry.collectAsStateWithLifecycle()
+    val homeLocale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
+    val countryName = remember(countryOverride, homeLocale) {
+        val code = NotflixCountryPreference.resolveCountryCode(homeLocale, countryOverride)
+        NotflixCountryPreference.displayCountryName(code, homeLocale)
+    }
+    val top10MoviesTitle = stringResource(R.string.top10_movies_country, countryName)
+    val top10SeriesTitle = stringResource(R.string.top10_series_country, countryName)
+    val top10KidsTitle = stringResource(R.string.top10_kids_country, countryName)
+    val myListRow = remember(myListItems, myListTitle) { notflixPersonalRow(NOTFLIX_MY_LIST_KEY, myListTitle, myListItems) }
+    val becauseRow = remember(because, becauseTitle) {
+        if (because != null && becauseTitle != null) notflixPersonalRow(NOTFLIX_BECAUSE_KEY, becauseTitle, because.items) else null
+    }
+    val top10MoviesRow = remember(top10MoviesItems, top10MoviesTitle) {
+        notflixPersonalRow(NOTFLIX_TOP10_MOVIES_KEY, top10MoviesTitle, top10MoviesItems)
+    }
+    val top10SeriesRow = remember(top10SeriesItems, top10SeriesTitle) {
+        notflixPersonalRow(NOTFLIX_TOP10_SERIES_KEY, top10SeriesTitle, top10SeriesItems)
+    }
+    val top10KidsRow = remember(top10KidsItems, top10KidsTitle) {
+        notflixPersonalRow(NOTFLIX_TOP10_KIDS_KEY, top10KidsTitle, top10KidsItems)
+    }
+    val latestCardUi = androidx.compose.runtime.rememberUpdatedState(uiState)
+    val notflixCardActions = remember(viewModel, uiState.librarySourceMode) {
+        notflixCardActionHost(
+            status = { item ->
+                val key = homeItemStatusKey(item.id, item.apiType)
+                val state = latestCardUi.value
+                // The card dims from the live watched sets, so the action reads them too; movieWatchedStatus is
+                // only loaded for Nuvio posters and went stale here (promoter 09-11: button never flipped).
+                val pending = key in state.movieWatchedPending
+                val isSeries = item.apiType.equals("series", ignoreCase = true) || item.apiType.equals("tv", ignoreCase = true)
+                val live = if (isSeries) item.id in state.fullyWatchedSeriesIds else item.id in state.watchedMovieIds
+                NotflixCardStatus(state.posterLibraryMembership[key], key in state.posterLibraryPending,
+                    if (pending) state.movieWatchedStatus[key] ?: live else live, pending)
+            },
+            manageLists = uiState.librarySourceMode != LibrarySourceMode.LOCAL,
+            onExpanded = { viewModel.refreshPosterLibraryStatus(it) },
+            onLibrary = { item, base ->
+                if (latestCardUi.value.librarySourceMode != LibrarySourceMode.LOCAL) viewModel.openPosterListPicker(item, base)
+                else viewModel.togglePosterLibrary(item, base)
+            },
+            onWatched = { item ->
+                if (item.apiType.equals("movie", ignoreCase = true)) viewModel.togglePosterMovieWatched(item)
+                else viewModel.togglePosterSeriesWatched(item)
+            },
+            onHide = { item -> viewModel.hideTitle(item) }
+        )
+    }
 
     LaunchedEffect(uiState.homeLayout) {
         if (uiState.homeLayout != HomeLayout.MODERN) {
@@ -264,6 +335,8 @@ fun HomeScreen(
 
     val noAddonsError = stringResource(R.string.home_empty_no_sources_title)
     val noCatalogAddonsError = stringResource(R.string.home_error_no_catalog_addons)
+    val ageEmptyText = stringResource(R.string.notflix_age_empty)
+    val ageEmptyNoTmdbText = stringResource(R.string.notflix_age_empty_no_tmdb)
     val hasAnyContent = uiState.catalogRows.isNotEmpty() ||
         (uiState.continueWatchingEnabled && uiState.continueWatchingItems.isNotEmpty()) ||
         uiState.heroItems.isNotEmpty() ||
@@ -288,16 +361,45 @@ fun HomeScreen(
         sharedSplashEnabled = LocalStartupSplashEnabled.current,
         startupComplete = startupLoadingState?.complete != false
     )
-    LaunchedEffect(showStartupLoader, startupLoadingState) {
-        if (!showStartupLoader) {
+    LaunchedEffect(showStartupLoader, startupLoadingState, notflix, uiState.notflixCatalog.configured) {
+        if (!showStartupLoader || (notflix && uiState.layoutPreferencesReady && uiState.notflixCatalog.configured)) {
             startupLoadingState?.complete = true
         }
     }
 
+    HiddenTitleUndoScope(active = notflix) {
     Box(
         modifier = Modifier.fillMaxSize()
     ) {
         when {
+            notflix -> NotflixHomeContent(
+                state = notflixHomeEntryState(uiState), memory = viewModel.notflixMemory, enriched = notflixEnriched,
+                loadLocalizedPoster = viewModel::loadNotflixPoster,
+                onDetail = onNavigateToDetailStable,
+                onPlay = { id, type, base -> onNavigateToBillboardPlay(id, type, base, !effectiveAutoplayEnabled) },
+                onContinue = onContinueWatchingClickStable,
+                onContinueFromBeginning = onContinueWatchingStartFromBeginningStable,
+                onContinueManually = onContinueWatchingPlayManuallyStable,
+                showContinueManually = effectiveAutoplayEnabled,
+                onRemoveContinue = { item -> viewModel.onEvent(HomeEvent.OnRemoveContinueWatching(
+                    item.contentId(), item.season(), item.episode(), item is ContinueWatchingItem.NextUp)) },
+                onFolder = onNavigateToFolderDetailStable,
+                onSeeAllCatalog = onNavigateToCatalogSeeAll,
+                onVisibleRow = viewModel::requestLazyCatalogLoad,
+                onHiddenRow = viewModel::releaseNotflixCollectionRow,
+                onLoadMore = { catalog, addon, type -> viewModel.onEvent(HomeEvent.OnLoadMoreCatalog(catalog, addon, type)) },
+                onFocusedMeta = viewModel::onItemFocus,
+                previewSession = cardPreview,
+                cardActions = notflixCardActions,
+                myListRow = myListRow,
+                becauseRow = becauseRow,
+                top10MoviesRow = top10MoviesRow,
+                top10SeriesRow = top10SeriesRow,
+                top10KidsRow = top10KidsRow,
+                onOpenIntegrations = onNavigateToNotflixIntegrations,
+                onLongPress = onCatalogItemLongPress,
+                onRetry = { viewModel.onEvent(HomeEvent.OnRetry) }
+            )
             !uiState.layoutPreferencesReady -> {
                 Unit
             }
@@ -345,6 +447,28 @@ fun HomeScreen(
                     message = uiState.error ?: stringResource(R.string.error_generic),
                     onRetry = { viewModel.onEvent(HomeEvent.OnRetry) }
                 )
+            }
+
+            !uiState.isLoading && uiState.ageLimit != null &&
+                uiState.catalogRows.none { it.items.isNotEmpty() } &&
+                uiState.continueWatchingItems.isEmpty() && uiState.upcomingItems.isEmpty() &&
+                uiState.heroItems.isEmpty() && !hasCollectionContent -> {
+                if (!homeStableGateReleased) {
+                    Unit
+                } else {
+                    Box(
+                        modifier = Modifier.fillMaxSize(),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = if (uiState.ageTmdbKeyAvailable) ageEmptyText
+                            else ageEmptyText + "\n" + ageEmptyNoTmdbText,
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = NuvioTheme.colors.TextSecondary,
+                            textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                        )
+                    }
+                }
             }
 
             !uiState.isLoading && !hasAnyContent -> {
@@ -452,7 +576,7 @@ fun HomeScreen(
             }
         }
 
-        if (showHomeLoader) {
+        if (showHomeLoader && !notflix) {
             Box(
                 modifier = Modifier.fillMaxSize(),
                 contentAlignment = Alignment.Center
@@ -501,8 +625,18 @@ fun HomeScreen(
         if (showNotificationsDrawer) {
             NotificationsDrawer(onDismiss = { showNotificationsDrawer = false })
         }
+        uiState.hiddenTitleUndo?.takeIf { !notflix || it.profileId == viewModel.profileManager.activeProfileId.value }?.let { undo ->
+            HiddenTitleUndoNotice(
+                undo = undo,
+                onUndo = viewModel::undoHideTitle,
+                autoFocus = !notflix,
+                onFocusChange = { if (notflix) viewModel.setHiddenUndoFocused(undo, it) },
+                modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = NuvioTheme.spacing.xl)
+            )
+        }
     }
 
+    }
     val selectedPoster = posterOptionsTarget
     if (selectedPoster != null) {
         val item = selectedPoster.item

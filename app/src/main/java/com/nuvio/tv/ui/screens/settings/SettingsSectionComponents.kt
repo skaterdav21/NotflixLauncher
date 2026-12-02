@@ -37,6 +37,7 @@ import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.appearance.NotflixVisualSpec
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 internal val SettingsRowContentInset = 18.dp
@@ -84,6 +85,39 @@ internal fun SettingsSectionLabel(
     modifier: Modifier = Modifier,
     description: String? = null
 ) {
+    if (LocalNotflixSettingsRows.current?.hideLabels == true) return
+    if (notflixSettingsActive()) {
+        Column(
+            modifier = modifier
+                .fillMaxWidth()
+                .padding(
+                    start = NotflixSettingsStyle.RowHorizontal,
+                    end = NotflixSettingsStyle.RowHorizontal,
+                    top = 14.dp,
+                    bottom = 4.dp
+                ),
+            verticalArrangement = Arrangement.spacedBy(2.dp)
+        ) {
+            Text(
+                text = text,
+                color = NotflixVisualSpec.Secondary,
+                fontFamily = NotflixVisualSpec.BodyFont,
+                fontSize = NotflixSettingsStyle.GroupTitleSize,
+                lineHeight = NotflixSettingsStyle.GroupTitleLineHeight,
+                fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold
+            )
+            if (!description.isNullOrBlank()) {
+                Text(
+                    text = description,
+                    color = NotflixVisualSpec.Secondary,
+                    fontFamily = NotflixVisualSpec.BodyFont,
+                    fontSize = 13.sp,
+                    lineHeight = 17.sp
+                )
+            }
+        }
+        return
+    }
     Column(
         modifier = modifier
             .fillMaxWidth()
@@ -117,6 +151,7 @@ internal fun SettingsNote(
     modifier: Modifier = Modifier,
     tone: SettingsNoteTone = SettingsNoteTone.Info
 ) {
+    if (LocalNotflixSettingsRows.current?.hideLabels == true) return
     Text(
         text = text,
         style = MaterialTheme.typography.bodySmall,
@@ -143,7 +178,7 @@ internal fun SettingsRailDivider() {
             .fillMaxWidth()
             .padding(start = SettingsRowContentInset, end = SettingsRowContentInset, bottom = 10.dp)
             .height(NuvioTheme.spacing.hairline)
-            .background(NuvioTheme.colors.Border)
+            .background(if (notflixSettingsActive()) NotflixVisualSpec.Divider else NuvioTheme.colors.Border)
     )
 }
 

@@ -63,6 +63,7 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Sync
 import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material.icons.filled.VpnKey
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -104,6 +105,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.appearance.LocalNotflixPresentation
 import com.nuvio.tv.core.build.AppFeaturePolicy
 import com.nuvio.tv.domain.model.ExperienceMode
 import com.nuvio.tv.domain.model.SettingsUiStyle
@@ -118,7 +120,8 @@ private enum class IntegrationSettingsSection {
     Debrid,
     Tmdb,
     MdbList,
-    AnimeSkip
+    AnimeSkip,
+    Notflix
 }
 
 internal enum class SettingsSectionDestination {
@@ -211,7 +214,11 @@ fun SettingsScreen(
     onNavigateToWatchParty: () -> Unit = {},
     profileViewModel: ProfileSettingsViewModel = hiltViewModel(),
     experienceModeViewModel: ExperienceModeSettingsViewModel = hiltViewModel(),
-    partyViewModel: PartyViewModel = hiltViewModel()
+    partyViewModel: PartyViewModel = hiltViewModel(),
+    onNavigateToCollections: () -> Unit = {},
+    collectionManagerReturnToken: Int = 0,
+    initialNotflixIntegrations: Boolean = false,
+    initialNotflixDestination: String? = null
 ) {
     val isPrimaryProfileActive by profileViewModel.isPrimaryProfileActive.collectAsStateWithLifecycle()
     val isWatchPartyAvailable by partyViewModel.party.available.collectAsStateWithLifecycle()
@@ -234,21 +241,57 @@ fun SettingsScreen(
 
     val isEssentialMode = loadedExperienceMode == ExperienceMode.ESSENTIAL
 
-    val visibleCategories = remember(isPrimaryProfileActive, isEssentialMode, isWatchPartyAvailable) {
+    if (LocalNotflixPresentation.current.active) {
+        val settingsProfileId by profileViewModel.settingsProfileId.collectAsStateWithLifecycle()
+        NotflixSettingsProfileScope(settingsProfileId) {
+        NotflixSettingsContent(
+            primary = isPrimaryProfileActive, partyAvailable = isWatchPartyAvailable,
+            integrationsRequested = initialNotflixIntegrations, showBuiltInHeader = showBuiltInHeader,
+            requestedDestination = initialNotflixDestination,
+            experienceModeViewModel = experienceModeViewModel,
+            onNavigateToAddons = onNavigateToAddons, onNavigateToPlugins = onNavigateToPlugins,
+            onNavigateToAuthQrSignIn = onNavigateToAuthQrSignIn, onNavigateToManageProfiles = onNavigateToManageProfiles,
+            onNavigateToSupportersContributors = onNavigateToSupportersContributors,
+            onNavigateToLicensesAttributions = onNavigateToLicensesAttributions,
+            onNavigateToWatchParty = onNavigateToWatchParty, onNavigateToCollections = onNavigateToCollections,
+            collectionManagerReturnToken = collectionManagerReturnToken
+        )
+        }
+        return
+    }
+
+    val isNotflixAppearance = LocalNotflixPresentation.current.active
+    val isLayoutAvailable = visibleLayoutSections(
+        essentialMode = isEssentialMode,
+        focusedPosterHasOptions = true,
+        notflixAppearance = isNotflixAppearance
+    ).isNotEmpty()
+
+    val visibleCategories = remember(
+        isPrimaryProfileActive,
+        isEssentialMode,
+        isWatchPartyAvailable,
+        isLayoutAvailable
+    ) {
         visibleSettingsCategories(
             isPrimaryProfile = isPrimaryProfileActive,
             isEssentialMode = isEssentialMode,
             isDebugBuild = BuildConfig.IS_DEBUG_BUILD,
-            isWatchPartyAvailable = isWatchPartyAvailable
+            isWatchPartyAvailable = isWatchPartyAvailable,
+            isLayoutAvailable = isLayoutAvailable
         )
     }
     val visibleSections = visibleCategories.map { category -> settingsSectionSpec(category) }
 
     val isRtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
     val isHorizonStyle = NuvioTheme.settingsUiStyle == SettingsUiStyle.HORIZON
+    // M66: entry-scoped request; recreation preserves its destination and selected subsection.
+    val notflixIntegrationsRequested = initialNotflixIntegrations
     var selectedCategory by rememberSaveable {
         mutableStateOf(
-            SettingsLaunch.pendingCategory
+            if (notflixIntegrationsRequested && visibleSections.any { it.category == SettingsCategory.INTEGRATION })
+                SettingsCategory.INTEGRATION
+            else SettingsLaunch.pendingCategory
                 ?: visibleSections.firstOrNull()?.category
                 ?: SettingsCategory.APPEARANCE
         )
@@ -288,7 +331,13 @@ fun SettingsScreen(
     val integrationTmdbFocusRequester = remember { FocusRequester() }
     val integrationMdbListFocusRequester = remember { FocusRequester() }
     val integrationAnimeSkipFocusRequester = remember { FocusRequester() }
-    var integrationSection by remember { mutableStateOf(IntegrationSettingsSection.Hub) }
+    val integrationNotflixFocusRequester = remember { FocusRequester() }
+    val integrationSectionState = if (notflixIntegrationsRequested) {
+        rememberSaveable { mutableStateOf(IntegrationSettingsSection.Notflix) }
+    } else {
+        remember { mutableStateOf(IntegrationSettingsSection.Hub) }
+    }
+    var integrationSection by integrationSectionState
     var integrationHubReturnSection by remember { mutableStateOf(IntegrationSettingsSection.Hub) }
     var pendingContentFocusCategory by remember { mutableStateOf<SettingsCategory?>(null) }
     var pendingContentFocusRequestId by remember { mutableLongStateOf(0L) }
@@ -744,6 +793,7 @@ fun SettingsScreen(
                                 integrationTmdbFocusRequester = integrationTmdbFocusRequester,
                                 integrationMdbListFocusRequester = integrationMdbListFocusRequester,
                                 integrationAnimeSkipFocusRequester = integrationAnimeSkipFocusRequester,
+                                integrationNotflixFocusRequester = integrationNotflixFocusRequester,
                                 onNavigateToManageProfiles = onNavigateToManageProfiles,
                                 onNavigateToAddons = onNavigateToAddons,
                                 onNavigateToPlugins = onNavigateToPlugins,
@@ -751,7 +801,9 @@ fun SettingsScreen(
                                 onNavigateToSupportersContributors = onNavigateToSupportersContributors,
                                 onNavigateToLicensesAttributions = onNavigateToLicensesAttributions,
                                 onNavigateToWatchParty = onNavigateToWatchParty,
-                                onNavigateToSportsTeams = onNavigateToSportsTeams
+                                onNavigateToSportsTeams = onNavigateToSportsTeams,
+                                onNavigateToCollections = onNavigateToCollections,
+                                collectionManagerReturnToken = collectionManagerReturnToken
                             )
                         }
                     }
@@ -919,6 +971,7 @@ fun SettingsScreen(
                         integrationTmdbFocusRequester = integrationTmdbFocusRequester,
                         integrationMdbListFocusRequester = integrationMdbListFocusRequester,
                         integrationAnimeSkipFocusRequester = integrationAnimeSkipFocusRequester,
+                        integrationNotflixFocusRequester = integrationNotflixFocusRequester,
                         onNavigateToManageProfiles = onNavigateToManageProfiles,
                         onNavigateToAddons = onNavigateToAddons,
                         onNavigateToPlugins = onNavigateToPlugins,
@@ -926,7 +979,9 @@ fun SettingsScreen(
                         onNavigateToSupportersContributors = onNavigateToSupportersContributors,
                         onNavigateToLicensesAttributions = onNavigateToLicensesAttributions,
                         onNavigateToWatchParty = onNavigateToWatchParty,
-                        onNavigateToSportsTeams = onNavigateToSportsTeams
+                        onNavigateToSportsTeams = onNavigateToSportsTeams,
+                                onNavigateToCollections = onNavigateToCollections,
+                                collectionManagerReturnToken = collectionManagerReturnToken
                     )
                 }
             }
@@ -959,6 +1014,7 @@ private fun SettingsDetailPane(
     integrationTmdbFocusRequester: FocusRequester,
     integrationMdbListFocusRequester: FocusRequester,
     integrationAnimeSkipFocusRequester: FocusRequester,
+    integrationNotflixFocusRequester: FocusRequester,
     onNavigateToManageProfiles: () -> Unit,
     onNavigateToAddons: () -> Unit,
     onNavigateToPlugins: () -> Unit,
@@ -966,7 +1022,9 @@ private fun SettingsDetailPane(
     onNavigateToSupportersContributors: () -> Unit,
     onNavigateToLicensesAttributions: () -> Unit,
     onNavigateToWatchParty: () -> Unit,
-    onNavigateToSportsTeams: () -> Unit = {}
+    onNavigateToSportsTeams: () -> Unit = {},
+    onNavigateToCollections: () -> Unit,
+    collectionManagerReturnToken: Int
 ) {
     when (selectedCategory) {
         SettingsCategory.EXPERIENCE -> EssentialAdvancedSettingsContent(
@@ -994,6 +1052,8 @@ private fun SettingsDetailPane(
             }
         )
         SettingsCategory.APPEARANCE -> ThemeSettingsContent(
+            onNavigateToCollections = onNavigateToCollections,
+            collectionManagerReturnToken = collectionManagerReturnToken,
             initialFocusRequester = if (allowDetailAutofocus) {
                 contentFocusRequesters[SettingsCategory.APPEARANCE]
             } else {
@@ -1073,6 +1133,7 @@ private fun SettingsDetailPane(
             tmdbFocusRequester = integrationTmdbFocusRequester,
             mdbListFocusRequester = integrationMdbListFocusRequester,
             animeSkipFocusRequester = integrationAnimeSkipFocusRequester,
+            notflixFocusRequester = integrationNotflixFocusRequester,
             autoFocusEnabled = allowDetailAutofocus
         )
         SettingsCategory.ABOUT -> AboutSettingsContent(
@@ -1205,7 +1266,7 @@ private fun EssentialAdvancedSettingsContent(
 }
 
 @Composable
-private fun AccountSettingsInline(
+internal fun AccountSettingsInline(
     onNavigateToAuthQrSignIn: () -> Unit,
     initialFocusRequester: FocusRequester?
 ) {
@@ -1246,6 +1307,7 @@ private fun IntegrationSettingsContent(
     tmdbFocusRequester: FocusRequester,
     mdbListFocusRequester: FocusRequester,
     animeSkipFocusRequester: FocusRequester,
+    notflixFocusRequester: FocusRequester,
     autoFocusEnabled: Boolean
 ) {
     BackHandler(enabled = selectedSection != IntegrationSettingsSection.Hub) {
@@ -1271,6 +1333,7 @@ private fun IntegrationSettingsContent(
             IntegrationSettingsSection.Tmdb -> tmdbFocusRequester
             IntegrationSettingsSection.MdbList -> mdbListFocusRequester
             IntegrationSettingsSection.AnimeSkip -> animeSkipFocusRequester
+            IntegrationSettingsSection.Notflix -> notflixFocusRequester
         }
         runCatching { requester.requestFocus() }
     }
@@ -1349,6 +1412,14 @@ private fun IntegrationSettingsContent(
                                     }
                                 )
                             }
+                            item(key = "integration_hub_notflix") {
+                                SettingsActionRow(
+                                    title = stringResource(R.string.notflix_provider_title),
+                                    subtitle = stringResource(R.string.notflix_provider_subtitle),
+                                    leadingIcon = Icons.Default.VpnKey,
+                                    onClick = { onSelectSection(IntegrationSettingsSection.Notflix) }
+                                )
+                            }
                         }
                         SettingsVerticalScrollIndicators(state = integrationHubState)
                     }
@@ -1377,6 +1448,12 @@ private fun IntegrationSettingsContent(
         IntegrationSettingsSection.AnimeSkip -> {
             AnimeSkipSettingsContent(
                 initialFocusRequester = animeSkipFocusRequester
+            )
+        }
+
+        IntegrationSettingsSection.Notflix -> {
+            NotflixProviderSettingsContent(
+                initialFocusRequester = notflixFocusRequester
             )
         }
     }

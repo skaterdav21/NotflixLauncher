@@ -235,6 +235,12 @@ class AddonManagerViewModel @Inject constructor(
         }
     }
 
+    fun renameAddon(baseUrl: String, customName: String) {
+        viewModelScope.launch {
+            addonRepository.renameAddon(baseUrl, customName)
+        }
+    }
+
     fun enterAddonMoveMode(baseUrl: String) {
         val current = _uiState.value.installedAddons
         if (current.size <= 1 || current.none { it.baseUrl == baseUrl }) return

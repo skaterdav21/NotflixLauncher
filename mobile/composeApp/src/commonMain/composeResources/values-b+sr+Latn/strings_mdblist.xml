@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_mdblist_connected_as">Povezan kao %1$s</string>
+    <string name="settings_mdblist_finish_sign_in">Završi odobrenje veze</string>
+    <string name="settings_mdblist_sync_now">Sinhronizuj sada</string>
+    <string name="library_manage_lists">Upravljaj listama</string>
+    <string name="library_create_list">Kreiraj listu</string>
+    <string name="library_edit_list">Izmeni listu</string>
+    <string name="library_list_name">Ime</string>
+    <string name="library_list_description">Opis</string>
+    <string name="library_list_private">Privatno</string>
+    <string name="library_list_public">Javno</string>
+    <string name="library_list_delete">Obrisati ovu listu?</string>
+    <string name="library_list_delete_action">Izbriši</string>
+    <string name="library_list_save_failed">Čuvanje liste nije uspelo</string>
+    <string name="library_lists_empty">Još nema ličnih lista.</string>
+    <string name="library_create_list_action">Kreiraj</string>
+    <string name="library_list_privacy">Privatnost</string>
+    <string name="library_list_delete_failed">Brisanje liste nije uspelo</string>
+    <string name="library_list_link">Preko veze</string>
+    <string name="library_list_friends">Prijatelji</string>
+</resources>

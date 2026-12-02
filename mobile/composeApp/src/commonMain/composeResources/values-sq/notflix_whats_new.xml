@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Notflix mobile translations. -->
+    <string name="notflix_tv_whats_new_title">Të rejat në Notflix</string>
+    <string name="notflix_tv_whats_new_version">Versioni %1$s</string>
+    <string name="notflix_tv_whats_new_ack">Kuptova</string>
+    <string-array name="notflix_tv_whats_new_items">
+        <item>Plex Media Server: hyni me një kod në plex.tv/link.</item>
+        <item>Postera vetjakë (BetterPoster, RPDB…) të sinkronizuar mes televizorit dhe telefonit, dhe mund t&apos;i fshehësh rreshtat «Lista ime» dhe «Për ty».</item>
+        <item>Titrat tregojnë emrin dhe formatin e vërtetë, me stil më vete për ASS/SSA dhe sinkronizim opsional sipas zërit.</item>
+        <item>Udhëzues prindëror pothuajse gjithmonë, dhe episodi tjetër ngarkohet paraprakisht që të nisë menjëherë.</item>
+    </string-array>
+</resources>

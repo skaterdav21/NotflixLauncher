@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Notflix mobile translations. -->
+    <string name="action_back">返回</string>
+    <string name="settings_appearance_app_language_device">裝置語言</string>
+    <string name="lang_albanian">阿爾巴尼亞文</string>
+    <string name="lang_arabic">阿拉伯文</string>
+    <string name="lang_bengali">孟加拉文</string>
+    <string name="lang_bosnian">波士尼亞文</string>
+    <string name="lang_bulgarian">保加利亞文</string>
+    <string name="lang_chinese_simplified">中文 (簡體)</string>
+    <string name="lang_chinese_traditional">中文 (繁體)</string>
+    <string name="lang_croatian">克羅埃西亞文</string>
+    <string name="lang_czech">捷克文</string>
+    <string name="lang_danish">丹麥文</string>
+    <string name="lang_dutch">荷蘭文</string>
+    <string name="lang_english">英語</string>
+    <string name="lang_french">法文</string>
+    <string name="lang_german">德文</string>
+    <string name="lang_greek">希臘文</string>
+    <string name="lang_hebrew">希伯來文</string>
+    <string name="lang_hindi">印地語</string>
+    <string name="lang_hungarian">匈牙利文</string>
+    <string name="lang_indonesian">印尼文</string>
+    <string name="lang_italian">義大利文</string>
+    <string name="lang_japanese">日語</string>
+    <string name="lang_lithuanian">立陶宛文</string>
+    <string name="lang_norwegian">巴克摩挪威文</string>
+    <string name="lang_polish">波蘭文</string>
+    <string name="lang_portuguese_portugal">葡萄牙文 (葡萄牙)</string>
+    <string name="lang_portuguese_brazil">葡萄牙文 (巴西)</string>
+    <string name="lang_romanian">羅馬尼亞文</string>
+    <string name="lang_russian">俄文</string>
+    <string name="lang_serbian">塞爾維亞文</string>
+    <string name="lang_slovak">斯洛伐克文</string>
+    <string name="lang_slovenian">斯洛維尼亞文</string>
+    <string name="lang_spanish">西班牙語</string>
+    <string name="lang_spanish_latin_america">西班牙文 (拉丁美洲)</string>
+    <string name="lang_swedish">瑞典文</string>
+    <string name="lang_tamil">坦米爾文</string>
+    <string name="lang_turkish">土耳其文</string>
+    <string name="lang_ukrainian">烏克蘭文</string>
+    <string name="lang_urdu">烏都文</string>
+    <string name="lang_vietnamese">越南文</string>
+    <string name="home_empty_no_rows_message">已啟用的附加元件未提供可在首頁顯示的目錄。</string>
+    <string name="home_empty_no_rows_title">首頁暫無內容</string>
+    <string name="cw_airs_today_short">今天</string>
+    <string name="cw_airs_tomorrow_short">明天</string>
+    <string name="compose_player_speed">播放速度</string>
+    <string name="random_episode_title">隨機播放</string>
+    <string name="shuffle_stop">停止隨機播放</string>
+</resources>

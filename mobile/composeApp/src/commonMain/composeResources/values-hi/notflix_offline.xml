@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_offline_send">टीवी पर भेजें</string>
+    <string name="notflix_offline_address">पता या QR लिंक</string>
+    <string name="notflix_offline_code">टीवी पर कोड</string>
+    <string name="notflix_offline_send_instructions">टीवी पर डाउनलोड → फ़ोन से प्राप्त करें खोलें और QR स्कैन करें। आप लिंक पेस्ट भी कर सकते हैं या टीवी पर दिख रही जानकारी डाल सकते हैं।</string>
+    <string name="notflix_offline_send_done">वीडियो कॉपी हो गया। आप इसे टीवी पर डाउनलोड से चला सकते हैं।</string>
+    <string name="notflix_offline_send_failed">कॉपी बीच में रुक गई। टीवी पर डाउनलोड देखें। अगर वीडियो नहीं है, तो नया रिसीव सेशन शुरू करें।</string>
+    <string name="notflix_offline_paired">टीवी तैयार है। भेजने के लिए कोई पूरा डाउनलोड चुनें।</string>
+    <string name="notflix_offline_local_missing">डाउनलोड की गई फ़ाइल अब इस फ़ोन पर नहीं है।</string>
+    <string name="notflix_offline_bad_code">टीवी ने यह कोड अस्वीकार कर दिया। मौजूदा QR फिर से स्कैन करें।</string>
+    <string name="notflix_offline_expired">टीवी सेशन की समय-सीमा खत्म हो गई। फ़ोन से प्राप्त करें खोलें और नया QR स्कैन करें।</string>
+    <string name="notflix_offline_tv_full">इस वीडियो के लिए टीवी पर पर्याप्त जगह नहीं है।</string>
+    <string name="notflix_offline_unsupported">टीवी यह वीडियो फ़ॉर्मेट सपोर्ट नहीं करता।</string>
+    <string name="notflix_offline_unreachable">टीवी से कनेक्ट नहीं हो सका। फ़ोन से प्राप्त करें खुला रखें और जाँचें कि फ़ोन और टीवी एक ही लोकल नेटवर्क पर हैं।</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_offline_send">Siųsti į televizorių</string>
+    <string name="notflix_offline_address">Adresas arba QR nuoroda</string>
+    <string name="notflix_offline_code">Kodas televizoriuje</string>
+    <string name="notflix_offline_send_instructions">Televizoriuje atidarykite Atsisiuntimai → Gauti iš telefono ir nuskenuokite QR kodą. Taip pat galite įklijuoti nuorodą arba įvesti televizoriuje rodomus duomenis.</string>
+    <string name="notflix_offline_send_done">Vaizdo įrašas nukopijuotas. Jį galite paleisti televizoriuje iš Atsisiuntimai.</string>
+    <string name="notflix_offline_send_failed">Kopijavimas nutrūko. Patikrinkite Atsisiuntimai televizoriuje. Jei įrašo nėra, pradėkite naują priėmimą.</string>
+    <string name="notflix_offline_paired">Televizorius paruoštas. Pasirinkite baigtą atsisiuntimą siuntimui.</string>
+    <string name="notflix_offline_local_missing">Atsisiųsto failo šiame telefone nebėra.</string>
+    <string name="notflix_offline_bad_code">Televizorius atmetė šį kodą. Dar kartą nuskenuokite dabartinį QR kodą.</string>
+    <string name="notflix_offline_expired">Televizoriaus sesija baigėsi. Atidarykite Gauti iš telefono ir nuskenuokite naują QR kodą.</string>
+    <string name="notflix_offline_tv_full">Televizoriuje nepakanka vietos šiam vaizdo įrašui.</string>
+    <string name="notflix_offline_unsupported">Televizorius nepalaiko šio vaizdo formato.</string>
+    <string name="notflix_offline_unreachable">Nepavyko prisijungti prie televizoriaus. Palikite Gauti iš telefono atidarytą ir patikrinkite, ar telefonas ir televizorius yra tame pačiame vietiniame tinkle.</string>
+</resources>

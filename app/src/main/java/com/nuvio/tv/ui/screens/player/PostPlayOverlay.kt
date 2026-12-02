@@ -83,7 +83,13 @@ fun PostPlayOverlay(
     onContinueStillWatching: () -> Unit,
     onDismissStillWatching: () -> Unit,
     modifier: Modifier = Modifier,
+    onWatchCredits: () -> Unit = {},
 ) {
+    if (com.nuvio.tv.ui.appearance.LocalNotflixPresentation.current.active) {
+        NotflixPostPlayOverlay(mode, controlsVisible, nextEpisodeFocusRequester, progressBarFocusRequester,
+            onPlayNext, onWatchCredits, onContinueStillWatching, onDismissStillWatching, modifier)
+        return
+    }
     val isAutoPlay = mode is PostPlayMode.AutoPlay
     val isAutoPlayPlayable = (mode as? PostPlayMode.AutoPlay)?.nextEpisode?.hasAired == true
 
@@ -440,7 +446,7 @@ private fun NextEpisodeStatusLine(text: String, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun nextEpisodeDisplayLabel(nextEpisode: NextEpisodeInfo): String {
+internal fun nextEpisodeDisplayLabel(nextEpisode: NextEpisodeInfo): String {
     if (nextEpisode.isOtherType) return nextEpisode.title
     val context = LocalContext.current
     val code = stringResource(

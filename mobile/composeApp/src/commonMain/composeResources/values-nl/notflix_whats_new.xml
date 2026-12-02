@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 10.10: «What&apos;s new», texts of the TV (the items the phone also has). -->
+    <string name="notflix_tv_whats_new_title">Wat is er nieuw in Notflix</string>
+    <string name="notflix_tv_whats_new_version">Versie %1$s</string>
+    <string name="notflix_tv_whats_new_ack">Begrepen</string>
+    <string-array name="notflix_tv_whats_new_items">
+        <item>Plex Media Server: log in met een code op plex.tv/link.</item>
+        <item>Eigen posters (BetterPoster, RPDB…) gesynchroniseerd tussen tv en telefoon, en je kunt de rijen ‘Mijn lijst’ en ‘Voor jou’ verbergen.</item>
+        <item>Ondertitels tonen hun echte naam en formaat, met een aparte ASS/SSA-stijl en optionele synchronisatie op audio.</item>
+        <item>Bijna altijd een ouderlijke gids, en de volgende aflevering wordt vooraf geladen zodat die meteen start.</item>
+    </string-array>
+</resources>

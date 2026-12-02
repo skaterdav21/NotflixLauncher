@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="servers_password">पासवर्ड</string>
+    <string name="servers_enabled">सक्षम</string>
+    <string name="servers_status_disabled">अक्षम</string>
+    <string name="servers_resume_row">देखना जारी रखें</string>
+    <string name="servers_failure_remote_playback">घर के नेटवर्क से बाहर, Plex इस सर्वर से चलाने की अनुमति केवल Plex Pass या Remote Watch Pass के साथ देता है।</string>
+    <string name="plex_code_waiting">कोड डाले जाने का इंतज़ार…</string>
+    <string name="plex_servers_title">सर्वर चुनें</string>
+    <string name="plex_servers_subtitle">Plex में %1$s के रूप में साइन इन है।</string>
+    <string name="plex_servers_finding">आपके सर्वर खोजे जा रहे हैं…</string>
+    <string name="plex_servers_checking">हर सर्वर तक पहुँचने का तरीका जाँचा जा रहा है…</string>
+    <string name="plex_servers_none">इस खाते के लिए कोई Plex Media Server उपलब्ध नहीं है।</string>
+    <string name="plex_server_owned">आपका सर्वर</string>
+    <string name="plex_server_shared">आपके साथ साझा</string>
+    <string name="plex_reach_local">घर का नेटवर्क</string>
+    <string name="plex_reach_remote">इंटरनेट</string>
+    <string name="plex_reach_relay_detail">Plex Relay वीडियो गुणवत्ता सीमित करता है</string>
+    <string name="plex_users_title">Plex Home उपयोगकर्ता चुनें</string>
+    <string name="plex_users_subtitle">%1$s पर कौन देख रहा है?</string>
+    <string name="plex_user_admin">एडमिन</string>
+    <string name="plex_user_managed">प्रबंधित उपयोगकर्ता</string>
+    <string name="plex_pin_wrong">गलत PIN. फिर से कोशिश करें।</string>
+    <string name="plex_signing_in">साइन इन हो रहा है…</string>
+    <string name="plex_add_description">अपने Plex खाते से साइन इन करें।</string>
+    <string name="plex_sign_in_subtitle">plex.tv पर साइन इन करें। आपका Plex पासवर्ड Notflix में कभी नहीं डाला जाता।</string>
+    <string name="plex_code_starting">तैयारी हो रही है…</string>
+    <string name="plex_code_instructions">किसी दूसरे डिवाइस पर %1$s खोलें, Plex में साइन इन करें और यह कोड डालें।</string>
+    <string name="plex_code_expired">इस साइन-इन की समय-सीमा खत्म हो गई।</string>
+    <string name="plex_new_code">फिर से शुरू करें</string>
+    <string name="plex_continue">Plex के साथ जारी रखें</string>
+    <string name="plex_browser_waiting">plex.tv पर साइन इन पूरा करें, फिर यहाँ लौटें।</string>
+    <string name="plex_use_code">दूसरे डिवाइस पर साइन इन करें</string>
+    <string name="plex_use_browser">इस डिवाइस पर साइन इन करें</string>
+    <string name="plex_code_copied">कोड कॉपी हो गया</string>
+    <string name="plex_reach_offline_detail">इस डिवाइस से पहुँच नहीं</string>
+    <string name="plex_user_pin">PIN</string>
+    <string name="plex_pin_hint">PIN</string>
+    <string name="plex_pin_title">%1$s का PIN</string>
+</resources>

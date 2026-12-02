@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="autosync_status_title">Statusi i sinkronizimit automatik</string>
+    <string name="autosync_status_synced">I sinkronizuar</string>
+    <string name="autosync_status_not_needed">Nuk nevojitet</string>
+    <string name="autosync_status_in_progress">Në proces</string>
+    <string name="autosync_status_no_fit">Mund të mos përputhet</string>
+    <string name="autosync_status_no_reference">Pa titra të integruara</string>
+    <string name="autosync_status_failed">Dështoi</string>
+</resources>

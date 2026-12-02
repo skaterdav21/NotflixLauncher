@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Notflix mobile translations. -->
+    <string name="action_back">Tillbaka</string>
+    <string name="settings_appearance_app_language_device">Enhetens språk</string>
+    <string name="lang_albanian">albanska</string>
+    <string name="lang_arabic">arabiska</string>
+    <string name="lang_bengali">bengali</string>
+    <string name="lang_bosnian">bosniska</string>
+    <string name="lang_bulgarian">bulgariska</string>
+    <string name="lang_chinese_simplified">kinesiska (förenklad)</string>
+    <string name="lang_chinese_traditional">kinesiska (traditionell)</string>
+    <string name="lang_croatian">kroatiska</string>
+    <string name="lang_czech">tjeckiska</string>
+    <string name="lang_danish">danska</string>
+    <string name="lang_dutch">nederländska</string>
+    <string name="lang_english">engelska</string>
+    <string name="lang_french">franska</string>
+    <string name="lang_german">tyska</string>
+    <string name="lang_greek">grekiska</string>
+    <string name="lang_hebrew">hebreiska</string>
+    <string name="lang_hindi">hindi</string>
+    <string name="lang_hungarian">ungerska</string>
+    <string name="lang_indonesian">indonesiska</string>
+    <string name="lang_italian">italienska</string>
+    <string name="lang_japanese">japanska</string>
+    <string name="lang_lithuanian">litauiska</string>
+    <string name="lang_norwegian">norskt bokmål</string>
+    <string name="lang_polish">polska</string>
+    <string name="lang_portuguese_portugal">portugisiska (Portugal)</string>
+    <string name="lang_portuguese_brazil">portugisiska (Brasilien)</string>
+    <string name="lang_romanian">rumänska</string>
+    <string name="lang_russian">ryska</string>
+    <string name="lang_serbian">serbiska</string>
+    <string name="lang_slovak">slovakiska</string>
+    <string name="lang_slovenian">slovenska</string>
+    <string name="lang_spanish">spanska</string>
+    <string name="lang_spanish_latin_america">spanska (Latinamerika)</string>
+    <string name="lang_swedish">svenska</string>
+    <string name="lang_tamil">tamil</string>
+    <string name="lang_turkish">turkiska</string>
+    <string name="lang_ukrainian">ukrainska</string>
+    <string name="lang_urdu">urdu</string>
+    <string name="lang_vietnamese">vietnamesiska</string>
+    <string name="home_empty_no_rows_message">Dina aktiverade tillägg erbjuder inga kataloger som kan visas på Hem.</string>
+    <string name="home_empty_no_rows_title">Inget innehåll tillgängligt på Hem</string>
+    <string name="cw_airs_today_short">Idag</string>
+    <string name="cw_airs_tomorrow_short">Imorgon</string>
+    <string name="compose_player_speed">Uppspelningshastighet</string>
+    <string name="random_episode_title">Blanda</string>
+    <string name="shuffle_stop">Stoppa blandad uppspelning</string>
+</resources>

@@ -2,6 +2,7 @@ package com.nuvio.tv.ui.screens.home
 
 import android.content.Context
 import androidx.lifecycle.viewModelScope
+import com.nuvio.tv.core.profile.disabledAgeGate
 import com.nuvio.tv.data.remote.api.AddonApi
 import com.nuvio.tv.data.remote.dto.MetaDto
 import com.nuvio.tv.data.remote.dto.MetaResponseDto
@@ -174,7 +175,15 @@ class HomeEnrichmentRepositoryBoundaryTest {
         val watchProgressRepository =
             mockk<com.nuvio.tv.domain.repository.WatchProgressRepository>(relaxed = true) {
                 every { getAllEpisodeProgress(any()) } returns flowOf(emptyMap())
+                every { observeWatchedMovieIds() } returns flowOf(emptySet())
             }
+        val watchedSeriesStateHolder =
+            mockk<com.nuvio.tv.data.local.WatchedSeriesStateHolder>(relaxed = true) {
+                every { fullyWatchedSeriesIds } returns MutableStateFlow(emptySet())
+            }
+        val hiddenTitlesRepository = mockk<com.nuvio.tv.domain.repository.HiddenTitlesRepository> {
+            every { observe(any()) } returns flowOf(emptySet())
+        }
         val viewModel = HomeViewModel(
             episodeShuffleStore = mockk(relaxed = true),
             episodeShuffle = com.nuvio.tv.domain.model.EpisodeShuffle(),
@@ -197,9 +206,12 @@ class HomeEnrichmentRepositoryBoundaryTest {
             mdbListRepository = mockk(relaxed = true),
             imdbEpisodeRatingsRepository = mockk(relaxed = true),
             trailerService = mockk(relaxed = true),
-            watchedSeriesStateHolder = mockk(relaxed = true),
+            watchedSeriesStateHolder = watchedSeriesStateHolder,
             cwEnrichmentCache = cwEnrichmentCache,
             profileManager = profileManager,
+            ageGate = disabledAgeGate(),
+            hiddenTitlesRepository = hiddenTitlesRepository,
+            tmdbAvailability = mockk(relaxed = true),
             tvRecommendationManager = mockk(relaxed = true),
             serverCatalog = mockk(relaxed = true),
             onDemandRepository = mockk(relaxed = true),

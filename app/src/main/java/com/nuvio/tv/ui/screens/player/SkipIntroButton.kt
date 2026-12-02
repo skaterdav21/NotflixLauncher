@@ -43,6 +43,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.platform.testTag
 import androidx.tv.material3.Card
 import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.Icon
@@ -77,6 +78,8 @@ fun SkipIntroButton(
     modifier: Modifier = Modifier
 ) {
 
+    // Notflix: rectangle (outline, no icon, white when focused); same logic, focus and events.
+    val notflix = com.nuvio.tv.ui.appearance.LocalNotflixPresentation.current.active
     var lastType by remember { mutableStateOf(interval?.type) }
     if (interval != null) lastType = interval.type
     val hasActiveInterval = interval != null
@@ -196,11 +199,18 @@ fun SkipIntroButton(
                     isFocused = it.isFocused
                     if (it.isFocused) onFocused?.invoke()
                 },
-            colors = CardDefaults.colors(
+            // Notflix: the container follows the same focus flag as the label (the Card's own focused colour was not applied here).
+            colors = if (notflix) CardDefaults.colors(containerColor = if (isFocused) Color.White else Color.Black.copy(alpha = 0.55f), focusedContainerColor = Color.White)
+                else CardDefaults.colors(
                 containerColor = NuvioPrimitives.neutral875.copy(alpha = 0.85f),
                 focusedContainerColor = NuvioTheme.colors.Secondary
             ),
-            shape = CardDefaults.shape(shape = RoundedCornerShape(NuvioTheme.radii.md))
+            shape = CardDefaults.shape(shape = if (notflix) RoundedCornerShape(4.dp) else RoundedCornerShape(NuvioTheme.radii.md)),
+            border = if (notflix) CardDefaults.border(
+                border = androidx.tv.material3.Border(androidx.compose.foundation.BorderStroke(2.dp, Color.White.copy(alpha = 0.75f)), shape = RoundedCornerShape(4.dp)),
+                focusedBorder = androidx.tv.material3.Border(androidx.compose.foundation.BorderStroke(3.dp, Color.White), shape = RoundedCornerShape(4.dp))
+            ) else CardDefaults.border(),
+            scale = if (notflix) CardDefaults.scale(focusedScale = 1.04f) else CardDefaults.scale()
         ) {
             androidx.compose.foundation.layout.Column(
                 modifier = Modifier.width(IntrinsicSize.Max)
@@ -209,7 +219,7 @@ fun SkipIntroButton(
                     modifier = Modifier.padding(horizontal = 18.dp, vertical = NuvioTheme.spacing.md),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Icon(
+                    if (!notflix) Icon(
                         imageVector = Icons.Default.SkipNext,
                         contentDescription = null,
                         tint = if (isFocused) NuvioTheme.colors.OnSecondary else Color.White,
@@ -217,12 +227,16 @@ fun SkipIntroButton(
                     )
                     Text(
                         text = getSkipLabel(lastType, targetsPostCredits),
-                        color = if (isFocused) NuvioTheme.colors.OnSecondary else Color.White,
-                        fontSize = 14.sp,
-                        modifier = Modifier.padding(start = NuvioTheme.spacing.sm)
+                        color = if (notflix) (if (isFocused) com.nuvio.tv.ui.appearance.NotflixVisualSpec.Background else Color.White)
+                            else if (isFocused) NuvioTheme.colors.OnSecondary else Color.White,
+                        fontSize = if (notflix) 16.sp else 14.sp,
+                        fontFamily = if (notflix) com.nuvio.tv.ui.appearance.NotflixVisualSpec.BodyFont else null,
+                        fontWeight = if (notflix) androidx.compose.ui.text.font.FontWeight.SemiBold else null,
+                        modifier = Modifier.padding(start = if (notflix) 6.dp else NuvioTheme.spacing.sm, end = if (notflix) 6.dp else 0.dp)
+                            .then(if (notflix) Modifier.testTag("notflix-skip-button") else Modifier)
                     )
                 }
-                Box(
+                if (!notflix) Box(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(NuvioTheme.spacing.xs)
@@ -242,7 +256,7 @@ fun SkipIntroButton(
 }
 
 @Composable
-private fun getSkipLabel(type: String?, targetsPostCredits: Boolean): String = when (type?.trim()?.lowercase()) {
+internal fun getSkipLabel(type: String?, targetsPostCredits: Boolean): String = when (type?.trim()?.lowercase()) {
     "op", "opening", "mixed-op", "intro" -> stringResource(R.string.skip_intro)
     "ed", "ending", "mixed-ed", "outro", "credits" ->
         stringResource(if (targetsPostCredits) R.string.skip_to_post_credits else R.string.skip_ending)

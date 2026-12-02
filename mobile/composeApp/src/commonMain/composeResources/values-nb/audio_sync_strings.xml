@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_sync_setting_title">Synkroniser undertekster med lyd</string>
+    <string name="audio_sync_setting_description">Justerer undertekster til dialogen når autosynk ikke finner et pålitelig treff.</string>
+    <string name="audio_sync_model_title">Engelsk talemodell (%1$d MB)</string>
+    <string name="audio_sync_model_description">Valgfritt. Gjenkjenner engelsk tale og matcher mot eksterne engelske undertekster for raskere og mer nøyaktig synk. Bruker mer CPU og minne.</string>
+    <string name="audio_sync_model_downloading">Laster ned… %1$d%%</string>
+    <string name="audio_sync_model_ready">Lastet ned. Hvis avspillingen hakker, slett den for å kun synkronisere med taledeteksjon.</string>
+    <string name="audio_sync_model_failed">Nedlasting mislyktes. Trykk for å prøve igjen. Taledeteksjon fungerer fortsatt.</string>
+    <string name="audio_sync_model_download">Last ned</string>
+    <string name="audio_sync_model_delete">Slett</string>
+    <string name="audio_sync_sampling_title">Lydsampling</string>
+    <string name="audio_sync_sampling_description">Lytter til dialog i forkant av avspillingen slik at synk finnes raskere.</string>
+    <string name="audio_sync_sampling_off">Av</string>
+    <string name="audio_sync_sampling_low">Lav</string>
+    <string name="audio_sync_sampling_high">Høy</string>
+    <string name="audio_sync_sampling_off_description">Lytter bare til det som spilles av, så synkronisering tar lengre tid. Fungerer ikke med mpv-spilleren.</string>
+    <string name="audio_sync_sampling_low_description">Lytter i forkant til noen få dialogscener over én ekstra tilkobling, opptil 75 MB per tittel. Brukes også i stedet for Høy på begrensede nettverk.</string>
+    <string name="audio_sync_sampling_high_description">Raskeste synk. Lytter i forkant til flere scener over flere tilkoblinger, vanligvis opptil 150 MB per tittel, og bruker mer CPU. Noen servere begrenser antall tilkoblinger.</string>
+    <string name="licenses_attributions_audio_sync_title">Lydbasert undertekstsynk</string>
+    <string name="licenses_attributions_audio_sync_body">Taledeteksjon bruker Silero VAD v5-vekter (MIT, Silero Team). Valgfri talegjenkjenning bruker sherpa-onnx (Apache-2.0, k2-fsa) og den engelske Zipformer GigaSpeech-modellen (Apache-2.0).</string>
+    <string name="licenses_attributions_audio_sync_license">Fullstendige merknader følger med appen i licenses/audio_sync_NOTICE.md.</string>
+</resources>

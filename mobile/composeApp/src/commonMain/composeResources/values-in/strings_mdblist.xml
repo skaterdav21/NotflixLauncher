@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_mdblist_connected_as">Terhubung sebagai %1$s</string>
+    <string name="library_manage_lists">Kelola Daftar</string>
+    <string name="library_create_list">Buat Daftar</string>
+    <string name="library_edit_list">Edit Daftar</string>
+    <string name="library_list_name">Nama</string>
+    <string name="library_list_description">Deskripsi</string>
+    <string name="library_list_private">Pribadi</string>
+    <string name="library_list_public">Publik</string>
+    <string name="library_list_delete">Hapus daftar ini?</string>
+    <string name="library_list_delete_action">Hapus</string>
+    <string name="library_list_save_failed">Gagal menyimpan daftar</string>
+    <string name="library_lists_empty">Belum ada daftar pribadi.</string>
+    <string name="library_create_list_action">Buat</string>
+    <string name="library_list_privacy">Privasi</string>
+    <string name="library_list_delete_failed">Gagal menghapus daftar</string>
+    <string name="library_list_link">Tautan</string>
+    <string name="library_list_friends">Teman</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_settings_profile_account">プロフィールとアカウント</string>
+    <string name="notflix_settings_home">ホーム画面</string>
+    <string name="notflix_settings_connected_accounts">接続済みアカウント</string>
+    <string name="notflix_settings_system">システム</string>
+    <string name="notflix_settings_advanced_options">詳細オプション</string>
+    <string name="notflix_settings_trailers">予告編</string>
+    <string name="notflix_settings_updates">アップデート</string>
+    <string name="notflix_settings_anime_skip">Anime-Skip</string>
+    <string name="notflix_settings_reset_scope">一覧の設定だけをリセットします。アカウント、キー、プロフィール、PIN、ライブラリ、視聴状況は保持されます。一覧が空の場合、リセットする項目はありません。</string>
+    <string name="notflix_settings_playback">再生</string>
+    <string name="notflix_settings_subtitles">字幕</string>
+    <string name="notflix_settings_addons">アドオン</string>
+    <string name="notflix_settings_reset">デフォルトにリセット</string>
+    <string name="notflix_settings_downloads">ダウンロード</string>
+</resources>

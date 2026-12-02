@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_offline_send">Naar tv sturen</string>
+    <string name="notflix_offline_address">Adres of QR-link</string>
+    <string name="notflix_offline_code">Code op de tv</string>
+    <string name="notflix_offline_send_instructions">Open op de tv Downloads → Ontvangen van telefoon en scan de QR-code. Je kunt ook de link plakken of de gegevens van de tv invullen.</string>
+    <string name="notflix_offline_send_done">Video gekopieerd. Je kunt hem afspelen via Downloads op de tv.</string>
+    <string name="notflix_offline_send_failed">Het kopiëren is onderbroken. Controleer Downloads op de tv. Ontbreekt de video, start dan een nieuwe ontvangst.</string>
+    <string name="notflix_offline_paired">De tv is klaar. Kies een voltooide download om te versturen.</string>
+    <string name="notflix_offline_local_missing">Het gedownloade bestand staat niet meer op deze telefoon.</string>
+    <string name="notflix_offline_bad_code">De tv heeft deze code geweigerd. Scan de huidige QR-code opnieuw.</string>
+    <string name="notflix_offline_expired">De tv-sessie is verlopen. Open Ontvangen van telefoon en scan de nieuwe QR-code.</string>
+    <string name="notflix_offline_tv_full">Er is niet genoeg vrije ruimte op de tv voor deze video.</string>
+    <string name="notflix_offline_unsupported">De tv ondersteunt dit videoformaat niet.</string>
+    <string name="notflix_offline_unreachable">Kan de tv niet bereiken. Houd Ontvangen van telefoon open en controleer of telefoon en tv op hetzelfde lokale netwerk zitten.</string>
+</resources>

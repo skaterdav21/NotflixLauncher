@@ -66,6 +66,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
@@ -89,6 +90,8 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
@@ -114,6 +117,8 @@ import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.Text
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.BuildConfig
+import com.nuvio.tv.core.profile.requiresPrimaryPin
 import com.nuvio.tv.core.sync.SetProfilePinResult
 import com.nuvio.tv.data.remote.supabase.AvatarCatalogItem
 import com.nuvio.tv.data.remote.supabase.ProfileBackgroundCatalogItem
@@ -131,7 +136,10 @@ import com.nuvio.tv.ui.membership.Membership
 import com.nuvio.tv.ui.util.rememberLongPressKeyTracker
 import com.nuvio.tv.domain.model.ProfileBackgroundSelection
 import com.nuvio.tv.domain.model.resolveProfileBackgroundSelection
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 private object ProfileSelectionSpacing {
     val ScreenPaddingHorizontal = NuvioTheme.spacing.huge
@@ -184,7 +192,7 @@ enum class ProfileSelectionMode {
     Management
 }
 
-private sealed interface ProfilePinOverlayState {
+internal sealed interface ProfilePinOverlayState {
     val profile: UserProfile
 
     data class Unlock(override val profile: UserProfile) : ProfilePinOverlayState
@@ -192,6 +200,19 @@ private sealed interface ProfilePinOverlayState {
     data class VerifyCurrentForChange(override val profile: UserProfile) : ProfilePinOverlayState
     data class VerifyCurrentForRemove(override val profile: UserProfile) : ProfilePinOverlayState
     data class VerifyCurrentForDelete(override val profile: UserProfile) : ProfilePinOverlayState
+
+    /** M52: «Editar perfil» asks for that profile's PIN first, exactly like deleting it. */
+    data class VerifyCurrentForEdit(override val profile: UserProfile) : ProfilePinOverlayState
+
+    /**
+     * M52: changing an age limit needs the primary profile's PIN. The target profile and the new
+     * level travel in the state so the verification can apply them in the ViewModel.
+     */
+    data class UnlockForAgeLimitChange(
+        override val profile: UserProfile,
+        val targetProfileId: Int,
+        val newAgeLimit: com.nuvio.tv.core.profile.AgeLevel?
+    ) : ProfilePinOverlayState
 }
 
 private enum class ProfilePinEntryStage {
@@ -213,12 +234,24 @@ fun ProfileSelectionScreen(
     onProfileThemeFocused: ((com.nuvio.tv.domain.model.AppTheme?) -> Unit)? = null,
     screenMode: ProfileSelectionMode = ProfileSelectionMode.Selection,
     onBackPress: (() -> Unit)? = null,
-    viewModel: ProfileSelectionViewModel = hiltViewModel()
+    viewModel: ProfileSelectionViewModel = hiltViewModel(),
+    onProfileSessionSelected: (Int) -> Unit = {},
+    // Notflix: plain black background and the NOTFLIX wordmark instead of the Nuvio one.
+    notflixSkin: Boolean = false
 ) {
     val context = LocalContext.current
     val profiles by viewModel.profiles.collectAsState()
     val activeProfileId by viewModel.activeProfileId.collectAsState()
     val avatarCatalog by viewModel.avatarCatalog.collectAsState()
+    // M53: the private gallery only exists when the build packaged the asset; otherwise this is empty
+    // and «Elegir foto» shows the public Xperience QR instead. Reading + parsing ~150 KB of assets
+    // must not run on the main thread: it loads on IO while the screen composes, long before the
+    // picker can be opened (an empty list falls back to the public panel, which is also correct).
+    val notflixPrivateAvatars by produceState(initialValue = emptyList<NotflixAvatar>()) {
+        if (BuildConfig.NOTFLIX_PRIVATE_AVATARS) {
+            value = withContext(Dispatchers.IO) { loadNotflixPrivateAvatars(context) }
+        }
+    }
     val profileBackgroundCatalog by viewModel.profileBackgroundCatalog.collectAsState()
     val hasProfileBackgroundAccess by viewModel.hasProfileBackgroundAccess.collectAsState()
     val isCreating by viewModel.isCreating.collectAsState()
@@ -226,6 +259,7 @@ fun ProfileSelectionScreen(
     val isCopyingSettings by viewModel.isCopyingSettings.collectAsState()
     val profileMatchGroups by viewModel.profileMatchGroups.collectAsState()
     val profilePinEnabled by viewModel.profilePinEnabled.collectAsState()
+    val activeAgeLimit by viewModel.activeAgeLimit.collectAsState()
     val isPinOperationInProgress by viewModel.isPinOperationInProgress.collectAsState()
     val avatarImageUrlsById = remember(avatarCatalog, profiles) {
         buildMap {
@@ -252,6 +286,7 @@ fun ProfileSelectionScreen(
     var settingsCopyError by remember { mutableStateOf<String?>(null) }
     var pinOverlayState by remember { mutableStateOf<ProfilePinOverlayState?>(null) }
     var pinOverlayError by remember { mutableStateOf<String?>(null) }
+    var pendingProfileSelection by remember { mutableStateOf<Int?>(null) }
     var profileActionMessage by remember { mutableStateOf<String?>(null) }
     val onProfileFocusedChange = remember(onProfileFocusChanged, onProfileThemeFocused) {
         { profile: UserProfile? ->
@@ -262,6 +297,7 @@ fun ProfileSelectionScreen(
     }
     val focusedProfile = profiles.firstOrNull { it.id == focusedProfileId }
     val profileThemes by viewModel.profileThemes.collectAsState()
+    val kidsProfileIds by viewModel.kidsProfileIds.collectAsState()
     val focusedBrandWordmarkRes = remember(focusedProfileId, profileThemes) {
         val pid = focusedProfileId ?: return@remember null
         val theme = profileThemes[pid]
@@ -272,7 +308,11 @@ fun ProfileSelectionScreen(
             onProfileClicked()
             viewModel.selectProfile(
                 id = profileId,
-                onComplete = onProfileSelected,
+                notflix = notflixSkin,
+                onComplete = {
+                    onProfileSessionSelected(profileId)
+                    onProfileSelected()
+                },
                 onFailure = {
                     onProfileSelectionFailed()
                     profileActionMessage = context.getString(R.string.account_error_generic_retry)
@@ -308,6 +348,13 @@ fun ProfileSelectionScreen(
         targetProfile?.let { profile ->
             focusedProfileId = profile.id
             focusedAvatarColor = parseProfileColor(profile.avatarColorHex)
+        }
+    }
+
+    val profileIds = remember(profiles) { profiles.map { it.id } }
+    LaunchedEffect(notflixSkin, profileIds) {
+        if (notflixSkin) kotlinx.coroutines.coroutineScope {
+            profileIds.forEach { id -> launch { viewModel.loadSelectorAgeLimit(id) } }
         }
     }
 
@@ -372,7 +419,8 @@ fun ProfileSelectionScreen(
 
         ProfileSelectionBackground(
             focusedAvatarColor = overlayProfileColor ?: focusedAvatarColor,
-            profileBackground = profileBackground
+            profileBackground = profileBackground,
+            notflixSkin = notflixSkin
         )
 
         AnimatedContent(
@@ -397,6 +445,7 @@ fun ProfileSelectionScreen(
         ) { activePinOverlay ->
             if (activePinOverlay == null) {
                 ProfileSelectionMainContent(
+                    notflixSkin = notflixSkin,
                     screenTitle = screenTitle,
                     screenSubtitle = screenSubtitle,
                     screenHint = screenHint,
@@ -410,17 +459,32 @@ fun ProfileSelectionScreen(
                     avatarImageUrlsById = avatarImageUrlsById,
                     brandWordmarkRes = focusedBrandWordmarkRes,
                     profileThemes = profileThemes,
+                    kidsProfileIds = kidsProfileIds,
                     onProfileFocused = onProfileFocusedChange,
                     onProfileSelected = { profile ->
                         if (isManagementMode) {
                             suppressOptionsDialogFirstKeyUp = false
                             longPressedProfile = profile
                         } else {
-                            if (profilePinEnabled[profile.id] == true) {
-                                pinOverlayError = null
-                                pinOverlayState = ProfilePinOverlayState.Unlock(profile)
-                            } else {
-                                selectProfile(profile.id)
+                            val primaryProfile = profiles.firstOrNull { it.isPrimary }
+                            val primaryHasPin = profilePinEnabled[1] == true
+                            val leavingLimitedProfile = profile.id != activeProfileId && requiresPrimaryPin(
+                                primaryHasPin = primaryHasPin,
+                                changingAgeLimit = false,
+                                leavingLimitedProfile = activeAgeLimit != null
+                            ) && primaryProfile != null
+                            when {
+                                leavingLimitedProfile -> {
+                                    pinOverlayError = null
+                                    pendingProfileSelection = profile.id
+                                    pinOverlayState = ProfilePinOverlayState.Unlock(primaryProfile)
+                                }
+                                profilePinEnabled[profile.id] == true -> {
+                                    pinOverlayError = null
+                                    pendingProfileSelection = null
+                                    pinOverlayState = ProfilePinOverlayState.Unlock(profile)
+                                }
+                                else -> selectProfile(profile.id)
                             }
                         }
                     },
@@ -434,11 +498,13 @@ fun ProfileSelectionScreen(
                 ProfilePinOverlay(
                     state = activePinOverlay,
                     isWorking = isPinOperationInProgress,
+                    notflixSkin = notflixSkin,
                     errorMessage = pinOverlayError,
                     onClearError = { pinOverlayError = null },
                     onDismiss = {
                         pinOverlayState = null
                         pinOverlayError = null
+                        pendingProfileSelection = null
                     },
                     onSubmit = { pin ->
                         when (activePinOverlay) {
@@ -473,7 +539,18 @@ fun ProfileSelectionScreen(
                                         if (verify.unlocked) {
                                             pinOverlayError = null
                                             pinOverlayState = null
-                                            selectProfile(activePinOverlay.profile.id)
+                                            val pendingId = pendingProfileSelection
+                                            pendingProfileSelection = null
+                                            if (pendingId != null) {
+                                                val target = profiles.firstOrNull { it.id == pendingId }
+                                                if (target != null && target.id != 1 && profilePinEnabled[target.id] == true) {
+                                                    pinOverlayState = ProfilePinOverlayState.Unlock(target)
+                                                } else {
+                                                    selectProfile(pendingId)
+                                                }
+                                            } else {
+                                                selectProfile(activePinOverlay.profile.id)
+                                            }
                                         } else {
                                             pinOverlayError = if (verify.retryAfterSeconds > 0) {
                                                 context.getString(R.string.profile_pin_locked, verify.retryAfterSeconds)
@@ -483,6 +560,54 @@ fun ProfileSelectionScreen(
                                         }
                                     }.onFailure {
                                         pinOverlayError = context.getString(R.string.profile_pin_verify_error)
+                                    }
+                                }
+                            }
+
+                            is ProfilePinOverlayState.VerifyCurrentForEdit -> {
+                                viewModel.verifyProfilePin(activePinOverlay.profile.id, pin) { result ->
+                                    result.onSuccess { verify ->
+                                        if (verify.unlocked) {
+                                            pinOverlayError = null
+                                            pinOverlayState = null
+                                            profileToEdit = activePinOverlay.profile
+                                        } else {
+                                            pinOverlayError = if (verify.retryAfterSeconds > 0) {
+                                                context.getString(R.string.profile_pin_locked, verify.retryAfterSeconds)
+                                            } else {
+                                                context.getString(R.string.profile_pin_incorrect)
+                                            }
+                                        }
+                                    }.onFailure {
+                                        pinOverlayError = context.getString(R.string.profile_pin_verify_error)
+                                    }
+                                }
+                            }
+
+                            is ProfilePinOverlayState.UnlockForAgeLimitChange -> {
+                                viewModel.setAgeLimit(
+                                    profileId = activePinOverlay.targetProfileId,
+                                    level = activePinOverlay.newAgeLimit,
+                                    primaryPin = pin
+                                ) { result ->
+                                    when (result) {
+                                        AgeLimitUpdateResult.Applied -> {
+                                            pinOverlayError = null
+                                            pinOverlayState = null
+                                        }
+                                        is AgeLimitUpdateResult.InvalidPin -> {
+                                            pinOverlayError = if (result.retryAfterSeconds > 0) {
+                                                context.getString(R.string.profile_pin_locked, result.retryAfterSeconds)
+                                            } else {
+                                                context.getString(R.string.profile_pin_incorrect)
+                                            }
+                                        }
+                                        AgeLimitUpdateResult.VerificationFailed -> {
+                                            pinOverlayError = context.getString(R.string.profile_pin_verify_error)
+                                        }
+                                        AgeLimitUpdateResult.AuthorizationRequired -> {
+                                            pinOverlayError = context.getString(R.string.profile_pin_verify_error)
+                                        }
                                     }
                                 }
                             }
@@ -555,7 +680,20 @@ fun ProfileSelectionScreen(
             enter = fadeIn(tween(200)),
             exit = fadeOut(tween(150))
         ) {
-            CreateProfileOverlay(
+            if (notflixSkin) NotflixCreateProfileOverlay(
+                isCreating = isCreating,
+                onDismiss = { if (!isCreating) showCreateProfile = false },
+                privateAvatars = notflixPrivateAvatars,
+                onCreate = { name, colorHex, ageLimit, avatarUrl ->
+                    viewModel.createProfile(name = name, avatarColorHex = colorHex, ageLimit = ageLimit,
+                        avatarUrl = avatarUrl, usesPrimaryLibrary = true) { result ->
+                        when (result) {
+                            is CreateProfileResult.Created -> showCreateProfile = false
+                            CreateProfileResult.Failed -> profileActionMessage = context.getString(R.string.profile_create_error)
+                        }
+                    }
+                }
+            ) else CreateProfileOverlay(
                 profiles = profiles,
                 avatarCatalog = avatarCatalog,
                 isCreating = isCreating,
@@ -595,6 +733,40 @@ fun ProfileSelectionScreen(
 
         // Edit Profile Overlay
         profileToEdit?.let { profile ->
+            if (notflixSkin) {
+                val storedAgeLimit by remember(profile.id) { viewModel.observeAgeLimit(profile.id) }
+                    .collectAsState(initial = null)
+                NotflixEditProfileOverlay(
+                    profile = profile,
+                    avatarCatalog = avatarCatalog,
+                    storedAgeLimit = storedAgeLimit,
+                    isSaving = isSaving,
+                    currentAvatarUrl = viewModel.getAvatarImageUrl(profile.avatarId) ?: profile.avatarUrl,
+                    privateAvatars = notflixPrivateAvatars,
+                    onDismiss = { profileToEdit = null },
+                    onSave = { updated, ageLimit ->
+                        profileToEdit = null
+                        // The rest of the edit always saves; the age limit only after its own check.
+                        viewModel.updateProfile(updated)
+                        // Untouched age (still the stored value, or null before it loads) is left alone: a quick
+                        // name edit must never wipe a KIDS limit. Real changes go through the PIN rule.
+                        if (ageLimit != storedAgeLimit) viewModel.setAgeLimit(profile.id, ageLimit) { result ->
+                            if (result is AgeLimitUpdateResult.AuthorizationRequired) {
+                                val primary = profiles.firstOrNull { it.isPrimary }
+                                if (primary != null) {
+                                    pinOverlayError = null
+                                    pinOverlayState = ProfilePinOverlayState.UnlockForAgeLimitChange(
+                                        profile = primary,
+                                        targetProfileId = profile.id,
+                                        newAgeLimit = ageLimit
+                                    )
+                                }
+                            }
+                        }
+                    }
+                )
+                return@let
+            }
             EditProfileOverlay(
                 profile = profile,
                 avatarCatalog = avatarCatalog,
@@ -648,6 +820,55 @@ fun ProfileSelectionScreen(
 
         // Long-press options dialog (Edit / Delete)
         longPressedProfile?.let { profile ->
+            if (notflixSkin) {
+                NotflixProfileMenuDialog(
+                    profile = profile,
+                    avatarUrl = profile.avatarId?.let { avatarImageUrlsById[it] } ?: profile.avatarUrl,
+                    pinEnabled = profilePinEnabled[profile.id] == true,
+                    canCopySettings = profiles.size > 1,
+                    suppressFirstSelectKeyUp = suppressOptionsDialogFirstKeyUp,
+                    onDismiss = { longPressedProfile = null },
+                    onAction = { action ->
+                        longPressedProfile = null
+                        when (action) {
+                            NotflixProfileMenuAction.Edit -> {
+                                if (profilePinEnabled[profile.id] == true) {
+                                    pinOverlayError = null
+                                    pinOverlayState = ProfilePinOverlayState.VerifyCurrentForEdit(profile)
+                                } else {
+                                    profileToEdit = profile
+                                }
+                            }
+                            NotflixProfileMenuAction.CopySettings -> {
+                                settingsCopyError = null
+                                settingsCopyTarget = profile
+                            }
+                            NotflixProfileMenuAction.SetPin,
+                            NotflixProfileMenuAction.ChangePin -> {
+                                pinOverlayError = null
+                                pinOverlayState = if (profilePinEnabled[profile.id] == true) {
+                                    ProfilePinOverlayState.VerifyCurrentForChange(profile)
+                                } else {
+                                    ProfilePinOverlayState.Set(profile)
+                                }
+                            }
+                            NotflixProfileMenuAction.RemovePin -> {
+                                pinOverlayError = null
+                                pinOverlayState = ProfilePinOverlayState.VerifyCurrentForRemove(profile)
+                            }
+                            NotflixProfileMenuAction.Delete -> {
+                                if (profilePinEnabled[profile.id] == true) {
+                                    pinOverlayError = null
+                                    pinOverlayState = ProfilePinOverlayState.VerifyCurrentForDelete(profile)
+                                } else {
+                                    profileToDelete = profile
+                                }
+                            }
+                        }
+                    }
+                )
+                return@let
+            }
             val primaryDialogFocusRequester = remember(profile.id) { FocusRequester() }
             LaunchedEffect(profile.id) {
                 repeat(2) { withFrameNanos { } }
@@ -790,6 +1011,42 @@ fun ProfileSelectionScreen(
         }
 
         settingsCopyTarget?.let { targetProfile ->
+            if (notflixSkin) {
+                NotflixCopyProfileSettingsDialog(
+                    profiles = profiles,
+                    targetProfile = targetProfile,
+                    avatarImageUrl = { source ->
+                        source.avatarId?.let { avatarImageUrlsById[it] } ?: source.avatarUrl
+                    },
+                    isCopying = isCopyingSettings,
+                    errorMessage = settingsCopyError,
+                    onDismiss = {
+                        settingsCopyError = null
+                        settingsCopyTarget = null
+                    },
+                    onCopy = { sourceProfileId, copyProviderCredentials ->
+                        settingsCopyError = null
+                        val sourceName = profiles.firstOrNull { it.id == sourceProfileId }?.name.orEmpty()
+                        viewModel.copyProfileSettings(
+                            sourceProfileId = sourceProfileId,
+                            targetProfileId = targetProfile.id,
+                            copyProviderCredentials = copyProviderCredentials
+                        ) { result ->
+                            if (result.isSuccess) {
+                                settingsCopyTarget = null
+                                profileActionMessage = context.getString(
+                                    R.string.profile_copy_settings_success,
+                                    sourceName,
+                                    targetProfile.name
+                                )
+                            } else {
+                                settingsCopyError = context.getString(R.string.profile_copy_settings_error)
+                            }
+                        }
+                    }
+                )
+                return@let
+            }
             CopyProfileSettingsDialog(
                 profiles = profiles,
                 targetProfile = targetProfile,
@@ -826,6 +1083,16 @@ fun ProfileSelectionScreen(
 
         // Delete confirmation dialog
         profileToDelete?.let { profile ->
+            if (notflixSkin) {
+                NotflixDeleteProfileDialog(
+                    onDismiss = { profileToDelete = null },
+                    onConfirm = {
+                        viewModel.deleteProfile(profile.id)
+                        profileToDelete = null
+                    }
+                )
+                return@let
+            }
             val primaryDialogFocusRequester = remember(profile.id) { FocusRequester() }
             LaunchedEffect(profile.id) {
                 repeat(2) { withFrameNanos { } }
@@ -861,8 +1128,13 @@ fun ProfileSelectionScreen(
 @Composable
 private fun ProfileSelectionBackground(
     focusedAvatarColor: Color,
-    profileBackground: ProfileBackgroundArtwork?
+    profileBackground: ProfileBackgroundArtwork?,
+    notflixSkin: Boolean = false
 ) {
+    if (notflixSkin && profileBackground == null) {
+        Box(Modifier.fillMaxSize().background(com.nuvio.tv.ui.appearance.NotflixVisualSpec.Background))
+        return
+    }
     val animatedAvatarColor by animateColorAsState(
         targetValue = focusedAvatarColor,
         animationSpec = tween(durationMillis = 520),
@@ -935,6 +1207,7 @@ private fun ProfileSelectionBackground(
 
 @Composable
 private fun ProfileSelectionMainContent(
+    notflixSkin: Boolean = false,
     screenTitle: String,
     screenSubtitle: String,
     screenHint: String,
@@ -947,6 +1220,7 @@ private fun ProfileSelectionMainContent(
     avatarImageUrlsById: Map<String, String>,
     brandWordmarkRes: Int? = null,
     profileThemes: Map<Int, com.nuvio.tv.domain.model.AppTheme> = emptyMap(),
+    kidsProfileIds: Set<Int> = emptySet(),
     onProfileFocused: (UserProfile?) -> Unit,
     onProfileSelected: (UserProfile) -> Unit,
     onProfileLongPress: (UserProfile) -> Unit,
@@ -961,11 +1235,15 @@ private fun ProfileSelectionMainContent(
             ),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        MemberBrandWordmark(
-            height = ProfileSelectionSpacing.LogoHeight,
-            contentDescription = stringResource(R.string.cd_nuvio_logo),
-            drawableOverride = brandWordmarkRes
-        )
+        if (notflixSkin) {
+            com.nuvio.tv.ui.appearance.NotflixWordmark(height = ProfileSelectionSpacing.LogoHeight)
+        } else {
+            MemberBrandWordmark(
+                height = ProfileSelectionSpacing.LogoHeight,
+                contentDescription = stringResource(R.string.cd_nuvio_logo),
+                drawableOverride = brandWordmarkRes
+            )
+        }
 
         Spacer(modifier = Modifier.height(ProfileSelectionSpacing.LogoToHeading))
 
@@ -997,6 +1275,7 @@ private fun ProfileSelectionMainContent(
             profilePinEnabled = profilePinEnabled,
             avatarImageUrlsById = avatarImageUrlsById,
             profileThemes = profileThemes,
+            kidsProfileIds = kidsProfileIds,
             onProfileFocused = onProfileFocused,
             onProfileSelected = onProfileSelected,
             onProfileLongPress = onProfileLongPress,
@@ -1024,6 +1303,7 @@ internal fun ProfileGrid(
     profilePinEnabled: Map<Int, Boolean>,
     avatarImageUrlsById: Map<String, String>,
     profileThemes: Map<Int, com.nuvio.tv.domain.model.AppTheme> = emptyMap(),
+    kidsProfileIds: Set<Int> = emptySet(),
     onProfileFocused: (UserProfile?) -> Unit,
     onProfileSelected: (UserProfile) -> Unit,
     onProfileLongPress: (UserProfile) -> Unit,
@@ -1090,6 +1370,7 @@ internal fun ProfileGrid(
                         enabled = enabled,
                         compact = useCompactCards,
                         profileTheme = profileThemes[profile.id],
+                        kids = profile.id in kidsProfileIds,
                         onFocused = {
                             lastFocusedIndex = index
                             onProfileFocused(profile)
@@ -1133,6 +1414,7 @@ private fun ProfileCard(
     enabled: Boolean,
     compact: Boolean,
     profileTheme: com.nuvio.tv.domain.model.AppTheme? = null,
+    kids: Boolean = false,
     onFocused: () -> Unit,
     onClick: () -> Unit,
     onLongPress: () -> Unit
@@ -1249,7 +1531,12 @@ private fun ProfileCard(
                     ),
                 contentAlignment = Alignment.Center
             ) {
-                ProfileAvatarCircle(
+                // KIDS profiles without their own picture show the KIDS logo instead of the initial.
+                if (kids && avatarImageUrl == null) Box(
+                    Modifier.size(avatarSize).clip(CircleShape).background(parseProfileColor(profile.avatarColorHex)),
+                    contentAlignment = Alignment.Center
+                ) { KidsLogo((avatarSize.value * 0.26f).sp, kColor = Color.White) }
+                else ProfileAvatarCircle(
                     name = profile.name,
                     colorHex = profile.avatarColorHex,
                     size = avatarSize,
@@ -1290,18 +1577,22 @@ private fun ProfileCard(
             )
         )
 
-        Text(
-            text = profile.name,
-            style = MaterialTheme.typography.labelLarge.copy(
-                textDirection = profile.name.contentTextDirection()
-            ),
-            color = nameColor,
-            fontSize = if (compact) 15.sp else 17.sp,
-            fontWeight = nameWeight,
-            textAlign = TextAlign.Center,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(
+                text = profile.name,
+                style = MaterialTheme.typography.labelLarge.copy(
+                    textDirection = profile.name.contentTextDirection()
+                ),
+                color = nameColor,
+                fontSize = if (compact) 15.sp else 17.sp,
+                fontWeight = nameWeight,
+                textAlign = TextAlign.Center,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f, fill = false)
+            )
+            if (kids) KidsLogo(if (compact) 13.sp else 15.sp)
+        }
 
         Spacer(modifier = Modifier.height(ProfileSelectionSpacing.NameToMeta))
 
@@ -1322,7 +1613,7 @@ private fun ProfileCard(
     }
 }
 
-private fun parseProfileColor(colorHex: String): Color {
+internal fun parseProfileColor(colorHex: String): Color {
     return runCatching { Color(android.graphics.Color.parseColor(colorHex)) }
         .getOrDefault(NuvioPrimitives.blue500)
 }
@@ -2150,13 +2441,15 @@ internal fun EditProfileOverlay(
 }
 
 @Composable
-private fun ProfilePinOverlay(
+internal fun ProfilePinOverlay(
     state: ProfilePinOverlayState,
     isWorking: Boolean,
     errorMessage: String?,
     onClearError: () -> Unit,
     onDismiss: () -> Unit,
-    onSubmit: (String) -> Unit
+    onSubmit: (String) -> Unit,
+    // M52: Notflix skin draws the same state machine with its own numeral pad.
+    notflixSkin: Boolean = false
 ) {
     val density = LocalDensity.current
     val keyboardState = rememberKeyboardVisibilityState()
@@ -2242,6 +2535,7 @@ private fun ProfilePinOverlay(
     }
 
     LaunchedEffect(state) {
+        if (notflixSkin) return@LaunchedEffect
         repeat(2) { withFrameNanos { } }
         runCatching { focusRequester.requestFocus() }
         keyboardController?.show()
@@ -2338,6 +2632,8 @@ private fun ProfilePinOverlay(
     ) {
         val headingText = when {
             state is ProfilePinOverlayState.Unlock -> stringResource(R.string.profile_pin_overlay_unlock_heading, state.profile.name)
+            state is ProfilePinOverlayState.UnlockForAgeLimitChange -> stringResource(R.string.profile_pin_overlay_age_limit_verify_heading, state.profile.name)
+            state is ProfilePinOverlayState.VerifyCurrentForEdit -> stringResource(R.string.profile_pin_overlay_edit_verify_heading, state.profile.name)
             state is ProfilePinOverlayState.VerifyCurrentForChange -> stringResource(R.string.profile_pin_overlay_change_verify_heading, state.profile.name)
             state is ProfilePinOverlayState.VerifyCurrentForRemove -> stringResource(R.string.profile_pin_overlay_remove_verify_heading, state.profile.name)
             state is ProfilePinOverlayState.VerifyCurrentForDelete -> stringResource(R.string.profile_pin_overlay_delete_verify_heading, state.profile.name)
@@ -2349,6 +2645,8 @@ private fun ProfilePinOverlay(
             isWorking && isSingleEntryMode -> stringResource(R.string.profile_pin_verifying)
             isWorking -> stringResource(R.string.action_saving)
             state is ProfilePinOverlayState.Unlock -> stringResource(R.string.profile_pin_overlay_unlock_support)
+            state is ProfilePinOverlayState.UnlockForAgeLimitChange -> stringResource(R.string.profile_pin_overlay_age_limit_verify_support)
+            state is ProfilePinOverlayState.VerifyCurrentForEdit -> stringResource(R.string.profile_pin_overlay_edit_verify_support)
             state is ProfilePinOverlayState.VerifyCurrentForChange -> stringResource(R.string.profile_pin_overlay_change_verify_support)
             state is ProfilePinOverlayState.VerifyCurrentForRemove -> stringResource(R.string.profile_pin_overlay_remove_verify_support)
             state is ProfilePinOverlayState.VerifyCurrentForDelete -> stringResource(R.string.profile_pin_overlay_delete_verify_support)
@@ -2359,6 +2657,37 @@ private fun ProfilePinOverlay(
             Color(0xFFFF8E8E)
         } else {
             NuvioTheme.colors.TextSecondary
+        }
+
+        if (notflixSkin) {
+            NotflixPinOverlayContent(
+                heading = headingText,
+                support = supportText,
+                isError = isErrorState,
+                isWorking = isWorking,
+                value = pin,
+                showForgotHint = state is ProfilePinOverlayState.Unlock ||
+                    state is ProfilePinOverlayState.UnlockForAgeLimitChange ||
+                    state is ProfilePinOverlayState.VerifyCurrentForEdit ||
+                    state is ProfilePinOverlayState.VerifyCurrentForChange ||
+                    state is ProfilePinOverlayState.VerifyCurrentForRemove ||
+                    state is ProfilePinOverlayState.VerifyCurrentForDelete,
+                onDigit = { digit ->
+                    if (!isWorking && pin.length < ProfilePinLength) {
+                        pin += digit
+                        if (!errorMessage.isNullOrEmpty()) onClearError()
+                        if (!isSingleEntryMode) internalErrorMessage = null
+                    }
+                },
+                onDelete = {
+                    if (!isWorking && pin.isNotEmpty()) {
+                        pin = pin.dropLast(1)
+                        if (!errorMessage.isNullOrEmpty()) onClearError()
+                        if (!isSingleEntryMode) internalErrorMessage = null
+                    }
+                }
+            )
+            return@Box
         }
 
         Column(
@@ -2410,6 +2739,8 @@ private fun ProfilePinOverlay(
             )
 
             if (state is ProfilePinOverlayState.Unlock ||
+                state is ProfilePinOverlayState.UnlockForAgeLimitChange ||
+                state is ProfilePinOverlayState.VerifyCurrentForEdit ||
                 state is ProfilePinOverlayState.VerifyCurrentForChange ||
                 state is ProfilePinOverlayState.VerifyCurrentForRemove ||
                 state is ProfilePinOverlayState.VerifyCurrentForDelete
@@ -2590,14 +2921,25 @@ private fun EditorSectionDivider() {
 }
 
 @Composable
-private fun ProfileNameField(
+internal fun ProfileNameField(
     value: String,
     onValueChange: (String) -> Unit,
     focusRequester: FocusRequester,
     rightFocusRequester: FocusRequester? = null,
     onFocused: () -> Unit = {},
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    // M52: Notflix draws the same editable field with its own flat surface.
+    notflixSkin: Boolean = false
 ) {
+    if (notflixSkin) {
+        NotflixProfileNameField(
+            value = value,
+            onValueChange = onValueChange,
+            focusRequester = focusRequester,
+            modifier = modifier
+        )
+        return
+    }
     var isFocused by remember { mutableStateOf(false) }
     val focusManager = LocalFocusManager.current
     val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
@@ -2658,7 +3000,8 @@ private fun ProfileNameField(
                 .onFocusChanged {
                     isFocused = it.isFocused
                     if (it.isFocused) onFocused()
-                },
+                }
+                .verticalDpadLeavesField(focusManager),
             textStyle = TextStyle(
                 color = Color.White,
                 fontSize = 16.sp,
@@ -2672,6 +3015,73 @@ private fun ProfileNameField(
                 }
             ),
             cursorBrush = NuvioTheme.focusRing.brush()
+        )
+    }
+}
+
+/**
+ * BasicTextField keeps Up/Down for its cursor even when single-line, so with the keyboard closed the
+ * remote could never leave the name field (promoter 09-11). Up/Down move focus; Left/Right stay with the text.
+ */
+private fun Modifier.verticalDpadLeavesField(focusManager: androidx.compose.ui.focus.FocusManager): Modifier =
+    onPreviewKeyEvent { event ->
+        if (event.type != androidx.compose.ui.input.key.KeyEventType.KeyDown) return@onPreviewKeyEvent false
+        when (event.key) {
+            androidx.compose.ui.input.key.Key.DirectionDown -> focusManager.moveFocus(FocusDirection.Down)
+            androidx.compose.ui.input.key.Key.DirectionUp -> focusManager.moveFocus(FocusDirection.Up)
+            else -> false
+        }
+    }
+
+/** M52: flat Notflix name field; 2 dp ink focus ring, Surface fill and brand body type. */
+@Composable
+private fun NotflixProfileNameField(
+    value: String,
+    onValueChange: (String) -> Unit,
+    focusRequester: FocusRequester,
+    modifier: Modifier = Modifier
+) {
+    val spec = com.nuvio.tv.ui.appearance.NotflixVisualSpec
+    var isFocused by remember { mutableStateOf(false) }
+    val focusManager = LocalFocusManager.current
+    val shape = RoundedCornerShape(2.dp)
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .background(spec.Surface, shape)
+            .border(2.dp, if (isFocused) spec.Text else spec.Divider, shape)
+            .padding(horizontal = 16.dp, vertical = 14.dp)
+    ) {
+        if (value.isEmpty()) {
+            Text(
+                text = stringResource(R.string.profile_name_placeholder),
+                color = spec.Secondary,
+                fontFamily = spec.BodyFont,
+                fontSize = 16.sp
+            )
+        }
+        BasicTextField(
+            value = value,
+            onValueChange = onValueChange,
+            modifier = Modifier
+                .fillMaxWidth()
+                .focusRequester(focusRequester)
+                .onFocusChanged { isFocused = it.isFocused }
+                .verticalDpadLeavesField(focusManager),
+            textStyle = TextStyle(
+                color = spec.Text,
+                fontSize = 16.sp,
+                fontFamily = spec.BodyFont,
+                textDirection = TextDirection.Content
+            ),
+            singleLine = true,
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+            keyboardActions = KeyboardActions(
+                onDone = {
+                    focusManager.moveFocus(FocusDirection.Down)
+                }
+            ),
+            cursorBrush = SolidColor(spec.Accent)
         )
     }
 }

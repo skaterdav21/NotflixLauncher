@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_settings_profile_account">Профиль и аккаунт</string>
+    <string name="notflix_settings_home">Главный экран</string>
+    <string name="notflix_settings_connected_accounts">Подключённые аккаунты</string>
+    <string name="notflix_settings_system">Система</string>
+    <string name="notflix_settings_advanced_options">Дополнительные параметры</string>
+    <string name="notflix_settings_trailers">Трейлеры</string>
+    <string name="notflix_settings_updates">Обновления</string>
+    <string name="notflix_settings_anime_skip">Anime-Skip</string>
+    <string name="notflix_settings_reset_scope">Будут сброшены только перечисленные настройки. Аккаунты, ключи, профили, PIN-коды, библиотека и прогресс сохраняются. Пустой список означает, что сбрасывать нечего.</string>
+    <string name="notflix_settings_playback">Воспроизведение</string>
+    <string name="notflix_settings_subtitles">Субтитры</string>
+    <string name="notflix_settings_addons">Аддоны</string>
+    <string name="notflix_settings_reset">Сбросить по умолчанию</string>
+    <string name="notflix_settings_downloads">Загрузки</string>
+</resources>

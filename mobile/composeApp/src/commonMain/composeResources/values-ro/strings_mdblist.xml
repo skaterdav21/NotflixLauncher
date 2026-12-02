@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_manage_lists">Administrează listele</string>
+    <string name="library_list_name">Nume</string>
+    <string name="library_list_description">Descriere</string>
+    <string name="library_list_delete">Ștergi această listă?</string>
+    <string name="library_list_delete_action">Șterge</string>
+    <string name="library_lists_empty">Încă nu există liste personale.</string>
+    <string name="library_create_list_action">Creează</string>
+    <string name="library_list_privacy">Confidențialitate</string>
+</resources>

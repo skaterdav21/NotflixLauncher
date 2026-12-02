@@ -29,8 +29,11 @@ internal fun PlayerRuntimeController.attachMpvView(view: NuvioMpvSurfaceView?) {
         view.applyHardwareDecodeMode(mpvHardwareDecodeModeSetting)
         registerMpvEventRelay(view)
         view.setMedia(currentStreamUrl, currentHeaders)
+        resetNotflixSharpenForPlayback(view)
+        refreshNotflixSharpenAvailability(view)
         view.setPlaybackSpeed(_uiState.value.playbackSpeed)
         view.applyAudioAmplificationDb(effectiveAudioGainDb(_uiState.value.audioAmplificationDb))
+        view.applyNightModeDrc(_uiState.value.nightModeEnabled)
         view.applyAudioLanguagePreferences(mpvPreferredAudioLanguages)
         view.applySubtitleLanguagePreferences(
             preferred = _uiState.value.subtitleStyle.preferredLanguage,
@@ -137,6 +140,8 @@ internal fun PlayerRuntimeController.initializeMpvPlayer(
             ?: (_uiState.value.pendingSeekPosition?.coerceAtLeast(0L) ?: 0L)
         playbackAnalyticsDiagnostics.setStartupStartPosition(initialResumePosition)
         view.setMedia(url, headers, initialResumePosition)
+        resetNotflixSharpenForPlayback(view)
+        refreshNotflixSharpenAvailability(view)
         playbackAnalyticsDiagnostics.recordRawEventLine(
             "PLAYER_INIT: engine=MPV host=${url.safeMpvTraceHost()} " +
                 "playbackSpeed=${_uiState.value.playbackSpeed} resumePositionMs=$initialResumePosition"
@@ -148,6 +153,7 @@ internal fun PlayerRuntimeController.initializeMpvPlayer(
         }
         view.setPlaybackSpeed(_uiState.value.playbackSpeed)
         view.applyAudioAmplificationDb(effectiveAudioGainDb(_uiState.value.audioAmplificationDb))
+        view.applyNightModeDrc(_uiState.value.nightModeEnabled)
         view.applyAudioLanguagePreferences(mpvPreferredAudioLanguages)
         view.applySubtitleLanguagePreferences(
             preferred = _uiState.value.subtitleStyle.preferredLanguage,
@@ -223,6 +229,8 @@ internal fun PlayerRuntimeController.releaseMpvPlayer() {
     nativeVpnProxy = null
     unregisterMpvEventRelay()
     runCatching { mpvView?.releasePlayer() }
+    notflixSharpenSession = NotflixSharpenSession.forPlayback(available = false)
+    _uiState.update { it.copy(notflixSharpenAvailable = false, notflixSharpenEnabled = false) }
 }
 
 private fun String.safeMpvTraceHost(): String {

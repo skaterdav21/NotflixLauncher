@@ -34,6 +34,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
@@ -50,6 +51,7 @@ fun NextEpisodeEndPromptOverlay(
     val returnFocusRequester = remember { FocusRequester() }
     val focusManager = LocalFocusManager.current
     val nextEpisodeText = nextEpisodeEndPromptLabel(nextEpisode)
+    val notflix = com.nuvio.tv.ui.appearance.LocalNotflixPresentation.current.active
 
     LaunchedEffect(nextEpisode.videoId) {
         focusManager.clearFocus(force = true)
@@ -72,9 +74,11 @@ fun NextEpisodeEndPromptOverlay(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
         ) {
+            if (notflix) com.nuvio.tv.ui.appearance.NotflixWordmark(22.dp)
             Text(
                 text = stringResource(R.string.player_next_episode_prompt_title),
-                style = MaterialTheme.typography.displaySmall.copy(fontWeight = FontWeight.SemiBold),
+                style = MaterialTheme.typography.displaySmall.copy(fontWeight = FontWeight.SemiBold,
+                    fontFamily = if (notflix) com.nuvio.tv.ui.appearance.NotflixVisualSpec.BodyFont else null),
                 color = Color.White,
                 textAlign = TextAlign.Center
             )
@@ -111,6 +115,21 @@ fun NextEpisodeEndPromptOverlay(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+                // Notflix: same events and focus graph, M26 rectangular buttons.
+                if (notflix) {
+                    NotflixPostPlayButton(stringResource(R.string.player_next_episode_prompt_yes), primary = true, fill = 0f, enabled = true,
+                        requester = continueFocusRequester, tag = "notflix-end-prompt-yes",
+                        modifier = Modifier.focusProperties {
+                            if (isRtl) left = returnFocusRequester else right = returnFocusRequester
+                            if (isRtl) right = Cancel else left = Cancel
+                        }, onClick = onContinue)
+                    NotflixPostPlayButton(stringResource(R.string.player_next_episode_prompt_no), primary = false, fill = 0f, enabled = true,
+                        requester = returnFocusRequester, tag = "notflix-end-prompt-no",
+                        modifier = Modifier.focusProperties {
+                            if (isRtl) right = continueFocusRequester else left = continueFocusRequester
+                            if (isRtl) left = Cancel else right = Cancel
+                        }, onClick = onReturnToDetails)
+                } else {
                 PlayerOverlayButton(
                     text = stringResource(R.string.player_next_episode_prompt_yes),
                     onClick = onContinue,
@@ -134,6 +153,7 @@ fun NextEpisodeEndPromptOverlay(
                             if (isRtl) left = Cancel else right = Cancel
                         }
                 )
+                }
             }
         }
     }

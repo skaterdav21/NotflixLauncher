@@ -102,7 +102,12 @@ data class NuvioContrastPair(
 class NuvioColorScheme(
     palette: ThemeColorPalette,
     amoledMode: Boolean = false,
-    amoledSurfacesMode: Boolean = false
+    amoledSurfacesMode: Boolean = false,
+    primary: Color = NuvioPrimitives.neutral500,
+    primaryVariant: Color = NuvioPrimitives.neutral650,
+    textPrimary: Color = NuvioPrimitives.white,
+    textSecondary: Color = NuvioPrimitives.neutral400,
+    textTertiary: Color = NuvioPrimitives.neutral600
 ) {
     private val pureBlack = NuvioPrimitives.black
     private val pureBlackSurfaces = amoledMode && amoledSurfacesMode
@@ -120,17 +125,17 @@ class NuvioColorScheme(
     val PlayerOverlay = palette.playerOverlay
     val Divider = NuvioPrimitives.neutral750
 
-    val Primary = NuvioPrimitives.neutral500
-    val PrimaryVariant = NuvioPrimitives.neutral650
+    val Primary = primary
+    val PrimaryVariant = primaryVariant
     val OnPrimary = NuvioPrimitives.white
     val Secondary = palette.secondary
     val SecondaryVariant = palette.secondaryVariant
     val OnSecondary = palette.onSecondary
     val OnSecondaryVariant = palette.onSecondaryVariant
 
-    val TextPrimary = NuvioPrimitives.white
-    val TextSecondary = NuvioPrimitives.neutral400
-    val TextTertiary = NuvioPrimitives.neutral600
+    val TextPrimary = textPrimary
+    val TextSecondary = textSecondary
+    val TextTertiary = textTertiary
     val TextDisabled = NuvioPrimitives.neutral700
     val TextInverse = NuvioPrimitives.neutral925
 

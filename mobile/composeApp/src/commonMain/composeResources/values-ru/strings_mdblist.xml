@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_mdblist_connected_as">Подключен как %1$s</string>
+    <string name="settings_mdblist_finish_sign_in">Завершить подтверждение подключения</string>
+    <string name="settings_mdblist_sync_now">Синхронизировать сейчас</string>
+    <string name="library_manage_lists">Управление списками</string>
+    <string name="library_create_list">Создать список</string>
+    <string name="library_edit_list">Редактировать список</string>
+    <string name="library_list_name">Имя</string>
+    <string name="library_list_description">Описание</string>
+    <string name="library_list_private">Приватный</string>
+    <string name="library_list_public">Публичный</string>
+    <string name="library_list_delete">Удалить этот список?</string>
+    <string name="library_list_delete_action">Удалить</string>
+    <string name="library_list_save_failed">Не удалось сохранить список</string>
+    <string name="library_lists_empty">Пока нет личных списков.</string>
+    <string name="library_create_list_action">Создать</string>
+    <string name="library_list_privacy">Приватность</string>
+    <string name="library_list_delete_failed">Не удалось удалить список</string>
+    <string name="library_list_link">По ссылке</string>
+    <string name="library_list_friends">Для друзей</string>
+</resources>

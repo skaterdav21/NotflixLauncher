@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_mdb_ratings_connected_account">使用已連接的帳戶</string>
+    <string name="settings_mdblist_connected_as">以 %1$s 身分連線</string>
+    <string name="settings_mdblist_connected_description">在裝置間同步觀看歷史和播放進度</string>
+    <string name="settings_mdblist_sign_in_description">在裝置間同步觀看歷史和播放進度</string>
+    <string name="settings_mdblist_finish_sign_in">完成連線批准</string>
+    <string name="settings_mdblist_approval_description">在您的 MDBList 帳戶中批准連線。</string>
+    <string name="settings_mdblist_missing_credentials">此版本中 MDBList 連線無法使用。</string>
+    <string name="settings_mdblist_sync_now">立即同步</string>
+    <string name="settings_mdblist_unavailable">無法與 MDBList 同步。請重試。</string>
+    <string name="settings_mdblist_rate_limited">已達 MDBList 的請求限制。同步將在限制重設後恢復。</string>
+    <string name="settings_mdblist_auth_expired">此代碼已過期。請重試以取得新代碼。</string>
+    <string name="settings_mdblist_auth_denied">連線已被拒絕。請重試以連接您的帳戶。</string>
+    <string name="settings_mdblist_auth_revoked">您的 MDBList 連線已過期或被撤銷。請重新連線以恢復同步。</string>
+    <string name="settings_mdblist_invalid_response">MDBList 回傳了不完整的回應。請重試。</string>
+    <string name="settings_mdblist_write_required">MDBList 未授予更新觀看歷史的權限。請重新連線並允許寫入存取。</string>
+    <string name="library_manage_lists">管理清單</string>
+    <string name="library_create_list">建立清單</string>
+    <string name="library_edit_list">編輯清單</string>
+    <string name="library_list_name">名稱</string>
+    <string name="library_list_description">描述</string>
+    <string name="library_list_private">私人</string>
+    <string name="library_list_public">公開</string>
+    <string name="library_list_delete">刪除此清單？</string>
+    <string name="library_list_delete_action">刪除</string>
+    <string name="library_list_save_failed">儲存清單失敗</string>
+    <string name="library_lists_empty">尚無個人清單。</string>
+    <string name="settings_mdblist_disconnect_description">停止從此個人資料傳送觀看更新。您的 MDBList 歷史記錄將保留。</string>
+    <string name="settings_mdblist_revoke_failed">已在此裝置上中斷連線。請在您的 MDBList 帳戶設定中移除此應用程式以撤銷其存取權限。</string>
+    <string name="settings_mdblist_account_fallback">MDBList 使用者</string>
+    <string name="settings_mdblist_syncing">正在同步觀看歷史和播放進度…</string>
+    <string name="settings_mdblist_last_synced">上次同步 %1$s</string>
+    <string name="library_create_list_action">建立</string>
+    <string name="library_list_privacy">隱私</string>
+    <string name="library_list_delete_failed">刪除清單失敗</string>
+    <string name="library_list_link">連結</string>
+    <string name="library_list_friends">好友</string>
+</resources>

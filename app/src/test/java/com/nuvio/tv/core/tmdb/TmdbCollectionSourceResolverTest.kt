@@ -2,6 +2,8 @@ package com.nuvio.tv.core.tmdb
 
 import android.content.Context
 import com.nuvio.tv.core.network.NetworkResult
+import com.nuvio.tv.data.local.NotflixIntegrationConfig
+import com.nuvio.tv.data.local.NotflixIntegrationCredentials
 import com.nuvio.tv.data.local.TmdbSettingsDataStore
 import com.nuvio.tv.data.remote.api.TmdbApi
 import com.nuvio.tv.data.remote.api.TmdbDiscoverResponse
@@ -16,6 +18,7 @@ import com.nuvio.tv.domain.model.TmdbCollectionMediaType
 import com.nuvio.tv.domain.model.TmdbCollectionSource
 import com.nuvio.tv.domain.model.TmdbCollectionSourceType
 import com.nuvio.tv.domain.model.TmdbSettings
+import com.nuvio.tv.domain.model.RatingSource
 import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockk
@@ -32,13 +35,16 @@ import retrofit2.http.Query
 
 class TmdbCollectionSourceResolverTest {
     private val context = mockk<Context>(relaxed = true)
+    private val integrationConfig = NotflixIntegrationConfig {
+        NotflixIntegrationCredentials(tmdbApiKey = "test-tmdb-key")
+    }
     private val settings = mockk<TmdbSettingsDataStore> {
         every { this@mockk.settings } returns MutableStateFlow(TmdbSettings(language = "en"))
     }
 
     @Test
     fun `parseTmdbId accepts ids and tmdb urls`() {
-        val resolver = TmdbCollectionSourceResolver(context, mockk(relaxed = true), settings)
+        val resolver = TmdbCollectionSourceResolver(context, mockk(relaxed = true), settings, integrationConfig)
 
         assertEquals(123, resolver.parseTmdbId("123"))
         assertEquals(456, resolver.parseTmdbId("https://www.themoviedb.org/list/456-marvel"))
@@ -92,7 +98,7 @@ class TmdbCollectionSourceResolverTest {
                 totalPages = 3
             )
         )
-        val resolver = TmdbCollectionSourceResolver(context, api, settings)
+        val resolver = TmdbCollectionSourceResolver(context, api, settings, integrationConfig)
         val result = resolver.resolve(
             TmdbCollectionSource(
                 sourceType = TmdbCollectionSourceType.LIST,
@@ -108,6 +114,8 @@ class TmdbCollectionSourceResolverTest {
         assertEquals("series", result.data.items[1].apiType)
         assertEquals(2, result.data.currentPage)
         assertTrue(result.data.hasMore)
+        // M57: TMDB lists carry TMDB's vote_average, so the origin must travel with the item.
+        assertTrue(result.data.items.all { it.ratingSource == RatingSource.TMDB })
     }
 
     @Test
@@ -119,7 +127,7 @@ class TmdbCollectionSourceResolverTest {
                 name = "Weekend Watchlist"
             )
         )
-        val resolver = TmdbCollectionSourceResolver(context, api, settings)
+        val resolver = TmdbCollectionSourceResolver(context, api, settings, integrationConfig)
 
         val metadata = resolver.listImportMetadata(44)
 
@@ -137,7 +145,7 @@ class TmdbCollectionSourceResolverTest {
                 backdropPath = "/collection-backdrop.jpg"
             )
         )
-        val resolver = TmdbCollectionSourceResolver(context, api, settings)
+        val resolver = TmdbCollectionSourceResolver(context, api, settings, integrationConfig)
 
         val metadata = resolver.collectionImportMetadata(10)
 
@@ -155,7 +163,7 @@ class TmdbCollectionSourceResolverTest {
                 logoPath = "/marvel.png"
             )
         )
-        val resolver = TmdbCollectionSourceResolver(context, api, settings)
+        val resolver = TmdbCollectionSourceResolver(context, api, settings, integrationConfig)
 
         val metadata = resolver.companyImportMetadata(420)
 
@@ -173,7 +181,7 @@ class TmdbCollectionSourceResolverTest {
                 logoPath = "/apple.png"
             )
         )
-        val resolver = TmdbCollectionSourceResolver(context, api, settings)
+        val resolver = TmdbCollectionSourceResolver(context, api, settings, integrationConfig)
 
         val metadata = resolver.networkImportMetadata(2552)
 
@@ -222,7 +230,7 @@ class TmdbCollectionSourceResolverTest {
                 )
             )
         }
-        val resolver = TmdbCollectionSourceResolver(context, api, settings)
+        val resolver = TmdbCollectionSourceResolver(context, api, settings, integrationConfig)
         val result = resolver.resolve(
             TmdbCollectionSource(
                 sourceType = TmdbCollectionSourceType.DISCOVER,

@@ -2,11 +2,14 @@ package com.nuvio.tv.ui.screens.home
 
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.core.network.NetworkResult
+import com.nuvio.tv.core.profile.disabledAgeGate
 import com.nuvio.tv.domain.model.CatalogRow
 import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.MetaPreview
+import com.nuvio.tv.domain.model.MDBListRatings
 import com.nuvio.tv.domain.model.PosterShape
+import com.nuvio.tv.domain.model.RatingSource
 import com.nuvio.tv.core.tmdb.TmdbEnrichment
 import com.nuvio.tv.core.tmdb.TmdbMetadataService
 import com.nuvio.tv.core.tmdb.TmdbService
@@ -314,6 +317,68 @@ class HomeEnrichmentRetryTest {
         assertEquals("a not-found answer must not be refetched", 1, calls.get())
     }
 
+    @Test
+    fun `external IMDb replaces the TMDB value and source together`() = runBlocking {
+        val repository = newMetaRepository()
+        coEvery { repository.getMetaFromAllAddons(any(), eq(itemId), eq(sourceUrl)) } returns
+            flowOf(NetworkResult.Success(meta().copy(imdbRating = 9.1f)))
+        val viewModel = newViewModel(repository)
+        val catalogItem = item(itemId).copy(imdbRating = 8.5f, ratingSource = RatingSource.TMDB)
+        viewModel.seedCatalog(catalogItem)
+
+        viewModel.onItemFocusPipeline(catalogItem)
+        withTimeout(5_000) {
+            while (viewModel.enrichedPreviews.value[itemId]?.imdbRating != 9.1f) delay(25)
+        }
+
+        val enriched = viewModel.enrichedPreviews.value.getValue(itemId)
+        assertEquals(RatingSource.IMDB, enriched.ratingSource)
+        assertEquals(enriched, viewModel.findCatalogItemById(itemId))
+    }
+
+    @Test
+    fun `external meta without a rating keeps the TMDB value and source`() = runBlocking {
+        val repository = newMetaRepository()
+        coEvery { repository.getMetaFromAllAddons(any(), eq(itemId), eq(sourceUrl)) } returns
+            flowOf(NetworkResult.Success(meta().copy(imdbRating = null)))
+        val viewModel = newViewModel(repository)
+        val catalogItem = item(itemId).copy(imdbRating = 8.5f, ratingSource = RatingSource.TMDB)
+        viewModel.seedCatalog(catalogItem)
+
+        viewModel.onItemFocusPipeline(catalogItem)
+        withTimeout(5_000) {
+            while (viewModel.enrichedPreviews.value[itemId]?.description != ENRICHED_DESCRIPTION) delay(25)
+        }
+
+        val enriched = viewModel.enrichedPreviews.value.getValue(itemId)
+        assertEquals(8.5f, enriched.imdbRating)
+        assertEquals(RatingSource.TMDB, enriched.ratingSource)
+    }
+
+    @Test
+    fun `MDBList and row rebuild keep the source belonging to the selected value`() {
+        for (imdb in listOf(null, 7.7)) {
+            val viewModel = newViewModel(newMetaRepository())
+            val catalogItem = item(itemId).copy(imdbRating = 8.5f, ratingSource = RatingSource.TMDB)
+            viewModel.seedCatalog(catalogItem)
+            viewModel.addEnrichedPreview(itemId, catalogItem)
+            viewModel.updateCatalogItemMdbListRatings(itemId, MDBListRatings(imdb = imdb, tmdb = 85.0))
+
+            val expectedSource = if (imdb == null) RatingSource.TMDB else RatingSource.IMDB
+            val expectedValue = imdb?.toFloat() ?: 8.5f
+            val enriched = viewModel.enrichedPreviews.value.getValue(itemId)
+            assertEquals(expectedValue, enriched.imdbRating)
+            assertEquals(expectedSource, enriched.ratingSource)
+
+            val row = requireNotNull(viewModel.readCatalogRow("seeded-row"))
+            viewModel.replaceCatalogRow("seeded-row", row.copy(items = listOf(catalogItem)))
+            val rebuilt = requireNotNull(viewModel.findCatalogItemById(itemId))
+            assertEquals(expectedValue, rebuilt.imdbRating)
+            assertEquals(expectedSource, rebuilt.ratingSource)
+            assertEquals(enriched.mdbListRatings, rebuilt.mdbListRatings)
+        }
+    }
+
     private suspend fun focusAndSettle(viewModel: HomeViewModel, item: MetaPreview) {
         viewModel.onItemFocusPipeline(item)
         // Debounce plus the fetch itself; the assertions that need a specific count poll instead.
@@ -439,7 +504,15 @@ class HomeEnrichmentRetryTest {
         val watchProgressRepository =
             mockk<com.nuvio.tv.domain.repository.WatchProgressRepository>(relaxed = true) {
                 every { getAllEpisodeProgress(any()) } returns flowOf(emptyMap())
+                every { observeWatchedMovieIds() } returns flowOf(emptySet())
             }
+        val watchedSeriesStateHolder =
+            mockk<com.nuvio.tv.data.local.WatchedSeriesStateHolder>(relaxed = true) {
+                every { fullyWatchedSeriesIds } returns MutableStateFlow(emptySet())
+            }
+        val hiddenTitlesRepository = mockk<com.nuvio.tv.domain.repository.HiddenTitlesRepository> {
+            every { observe(any()) } returns flowOf(emptySet())
+        }
         val viewModel = HomeViewModel(
             episodeShuffleStore = mockk(relaxed = true),
             episodeShuffle = com.nuvio.tv.domain.model.EpisodeShuffle(),
@@ -462,9 +535,12 @@ class HomeEnrichmentRetryTest {
             mdbListRepository = mockk(relaxed = true),
             imdbEpisodeRatingsRepository = mockk(relaxed = true),
             trailerService = mockk(relaxed = true),
-            watchedSeriesStateHolder = mockk(relaxed = true),
+            watchedSeriesStateHolder = watchedSeriesStateHolder,
             cwEnrichmentCache = cwEnrichmentCache,
             profileManager = profileManager,
+            ageGate = disabledAgeGate(),
+            hiddenTitlesRepository = hiddenTitlesRepository,
+            tmdbAvailability = mockk(relaxed = true),
             tvRecommendationManager = mockk(relaxed = true),
             serverCatalog = mockk(relaxed = true),
             onDemandRepository = mockk(relaxed = true),

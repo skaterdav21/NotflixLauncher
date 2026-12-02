@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="servers_password">Palavra-passe</string>
+    <string name="servers_enabled">Ativado</string>
+    <string name="servers_status_disabled">Desativado</string>
+    <string name="servers_resume_row">Continuar a ver</string>
+    <string name="servers_failure_remote_playback">Fora da rede de casa, o Plex só permite reproduzir a partir deste servidor com Plex Pass ou um Remote Watch Pass.</string>
+    <string name="plex_code_waiting">A aguardar a introdução do código…</string>
+    <string name="plex_servers_title">Escolha um servidor</string>
+    <string name="plex_servers_subtitle">Sessão iniciada no Plex como %1$s.</string>
+    <string name="plex_servers_finding">A procurar os seus servidores…</string>
+    <string name="plex_servers_checking">A verificar como aceder a cada servidor…</string>
+    <string name="plex_servers_none">Não há nenhum Plex Media Server disponível para esta conta.</string>
+    <string name="plex_server_owned">O seu servidor</string>
+    <string name="plex_server_shared">Partilhado consigo</string>
+    <string name="plex_reach_local">Rede de casa</string>
+    <string name="plex_reach_remote">Internet</string>
+    <string name="plex_reach_relay_detail">O Plex Relay limita a qualidade do vídeo</string>
+    <string name="plex_users_title">Escolha um utilizador do Plex Home</string>
+    <string name="plex_users_subtitle">Quem está a ver em %1$s?</string>
+    <string name="plex_user_admin">Administrador</string>
+    <string name="plex_user_managed">Utilizador gerido</string>
+    <string name="plex_pin_wrong">PIN incorreto. Tente novamente.</string>
+    <string name="plex_signing_in">A iniciar sessão…</string>
+    <string name="plex_add_description">Inicie sessão com a sua conta Plex.</string>
+    <string name="plex_sign_in_subtitle">Inicie sessão em plex.tv. A sua palavra-passe do Plex nunca é introduzida no Notflix.</string>
+    <string name="plex_code_starting">A preparar…</string>
+    <string name="plex_code_instructions">Noutro dispositivo, abra %1$s, inicie sessão no Plex e introduza este código.</string>
+    <string name="plex_code_expired">Este início de sessão expirou.</string>
+    <string name="plex_new_code">Recomeçar</string>
+    <string name="plex_continue">Continuar com o Plex</string>
+    <string name="plex_browser_waiting">Termine o início de sessão em plex.tv e depois volte aqui.</string>
+    <string name="plex_use_code">Iniciar sessão noutro dispositivo</string>
+    <string name="plex_use_browser">Iniciar sessão neste dispositivo</string>
+    <string name="plex_code_copied">Código copiado</string>
+    <string name="plex_reach_offline_detail">Inacessível a partir deste dispositivo</string>
+    <string name="plex_user_pin">PIN</string>
+    <string name="plex_pin_hint">PIN</string>
+    <string name="plex_pin_title">PIN de %1$s</string>
+</resources>

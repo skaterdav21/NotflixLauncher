@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Notflix mobile translations. -->
+    <string name="action_back">वापस</string>
+    <string name="settings_appearance_app_language_device">डिवाइस भाषा</string>
+    <string name="lang_albanian">अल्बानियाई</string>
+    <string name="lang_arabic">अरबी</string>
+    <string name="lang_bengali">बंगाली</string>
+    <string name="lang_bosnian">बोस्नियाई</string>
+    <string name="lang_bulgarian">बुल्गारियाई</string>
+    <string name="lang_chinese_simplified">चीनी (सरलीकृत)</string>
+    <string name="lang_chinese_traditional">चीनी (पारंपरिक)</string>
+    <string name="lang_croatian">क्रोएशियाई</string>
+    <string name="lang_czech">चेक</string>
+    <string name="lang_danish">डेनिश</string>
+    <string name="lang_dutch">डच</string>
+    <string name="lang_english">अंग्रेज़ी</string>
+    <string name="lang_french">फ़्रेंच</string>
+    <string name="lang_german">जर्मन</string>
+    <string name="lang_greek">यूनानी</string>
+    <string name="lang_hebrew">हिब्रू</string>
+    <string name="lang_hindi">हिन्दी</string>
+    <string name="lang_hungarian">हंगेरियाई</string>
+    <string name="lang_indonesian">इंडोनेशियाई</string>
+    <string name="lang_italian">इतालवी</string>
+    <string name="lang_japanese">जापानी</string>
+    <string name="lang_lithuanian">लिथुआनियाई</string>
+    <string name="lang_norwegian">नॉर्वेजियाई बोकमाल</string>
+    <string name="lang_polish">पोलिश</string>
+    <string name="lang_portuguese_portugal">पुर्तगाली (पुर्तगाल)</string>
+    <string name="lang_portuguese_brazil">पुर्तगाली (ब्राज़ील)</string>
+    <string name="lang_romanian">रोमानियाई</string>
+    <string name="lang_russian">रूसी</string>
+    <string name="lang_serbian">सर्बियाई</string>
+    <string name="lang_slovak">स्लोवाक</string>
+    <string name="lang_slovenian">स्लोवेनियाई</string>
+    <string name="lang_spanish">स्पेनिश</string>
+    <string name="lang_spanish_latin_america">स्पेनिश (लैटिन अमेरिका)</string>
+    <string name="lang_swedish">स्वीडिश</string>
+    <string name="lang_tamil">तमिल</string>
+    <string name="lang_turkish">तुर्की</string>
+    <string name="lang_ukrainian">यूक्रेनियाई</string>
+    <string name="lang_urdu">उर्दू</string>
+    <string name="lang_vietnamese">वियतनामी</string>
+    <string name="home_empty_no_rows_message">आपके चालू ऐड-ऑन ऐसे कैटलॉग नहीं देते जिन्हें होम पर दिखाया जा सके।</string>
+    <string name="home_empty_no_rows_title">होम पर कोई सामग्री उपलब्ध नहीं है</string>
+    <string name="cw_airs_today_short">आज</string>
+    <string name="cw_airs_tomorrow_short">कल</string>
+    <string name="compose_player_speed">प्लेबैक गति</string>
+    <string name="random_episode_title">बेतरतीब चलाएँ</string>
+    <string name="shuffle_stop">बेतरतीब चलाना बंद करें</string>
+</resources>

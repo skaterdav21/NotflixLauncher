@@ -116,6 +116,7 @@ sealed class MetaDetailsEvent {
     data object OnUserInteraction : MetaDetailsEvent()
     data object OnPlayButtonFocused : MetaDetailsEvent()
     data object OnTrailerButtonClick : MetaDetailsEvent()
+    data class OnPlaySeasonRecap(val seasonNumber: Int) : MetaDetailsEvent()
     data object OnTrailerEnded : MetaDetailsEvent()
     /** User pressed Back while the full-screen trailer was showing. */
     data object OnTrailerBackPress : MetaDetailsEvent()

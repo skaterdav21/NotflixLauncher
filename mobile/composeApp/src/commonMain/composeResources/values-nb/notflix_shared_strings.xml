@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Notflix mobile translations. -->
+    <string name="random_episode_title">Tilfeldig avspilling</string>
+    <string name="shuffle_stop">Stopp tilfeldig avspilling</string>
+</resources>

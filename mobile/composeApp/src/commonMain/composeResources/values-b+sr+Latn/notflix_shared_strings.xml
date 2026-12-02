@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Notflix mobile translations. -->
+    <string name="action_back">Nazad</string>
+    <string name="settings_appearance_app_language_device">Jezik uređaja</string>
+    <string name="lang_albanian">albanski</string>
+    <string name="lang_arabic">arapski</string>
+    <string name="lang_bengali">bengalski</string>
+    <string name="lang_bosnian">bosanski</string>
+    <string name="lang_bulgarian">bugarski</string>
+    <string name="lang_chinese_simplified">kineski (pojednostavljeno kinesko pismo)</string>
+    <string name="lang_chinese_traditional">kineski (tradicionalno kinesko pismo)</string>
+    <string name="lang_croatian">hrvatski</string>
+    <string name="lang_czech">češki</string>
+    <string name="lang_danish">danski</string>
+    <string name="lang_dutch">holandski</string>
+    <string name="lang_english">Engleski</string>
+    <string name="lang_french">francuski</string>
+    <string name="lang_german">nemački</string>
+    <string name="lang_greek">grčki</string>
+    <string name="lang_hebrew">hebrejski</string>
+    <string name="lang_hindi">Hindi</string>
+    <string name="lang_hungarian">mađarski</string>
+    <string name="lang_indonesian">indonežanski</string>
+    <string name="lang_italian">italijanski</string>
+    <string name="lang_japanese">Japanski</string>
+    <string name="lang_lithuanian">litvanski</string>
+    <string name="lang_norwegian">norveški bukmol</string>
+    <string name="lang_polish">poljski</string>
+    <string name="lang_portuguese_portugal">portugalski (Portugalija)</string>
+    <string name="lang_portuguese_brazil">portugalski (Brazil)</string>
+    <string name="lang_romanian">rumunski</string>
+    <string name="lang_russian">ruski</string>
+    <string name="lang_serbian">srpski</string>
+    <string name="lang_slovak">slovački</string>
+    <string name="lang_slovenian">slovenački</string>
+    <string name="lang_spanish">Španski</string>
+    <string name="lang_spanish_latin_america">španski (Latinska Amerika)</string>
+    <string name="lang_swedish">švedski</string>
+    <string name="lang_tamil">tamilski</string>
+    <string name="lang_turkish">turski</string>
+    <string name="lang_ukrainian">ukrajinski</string>
+    <string name="lang_urdu">urdu</string>
+    <string name="lang_vietnamese">vijetnamski</string>
+    <string name="home_empty_no_rows_message">Vaši omogućeni dodaci ne nude kataloge koji mogu da se prikažu na početnoj stranici.</string>
+    <string name="home_empty_no_rows_title">Nema sadržaja na početnoj stranici</string>
+    <string name="cw_airs_today_short">Danas</string>
+    <string name="cw_airs_tomorrow_short">Sutra</string>
+    <string name="compose_player_speed">Brzina reprodukcije</string>
+    <string name="random_episode_title">Nasumična reprodukcija</string>
+    <string name="shuffle_stop">Zaustavi nasumičnu reprodukciju</string>
+</resources>

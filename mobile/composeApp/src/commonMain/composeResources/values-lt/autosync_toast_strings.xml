@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="autosync_status_title">Automatinio sinchronizavimo būsena</string>
+    <string name="autosync_status_synced">Sinchronizuota</string>
+    <string name="autosync_status_not_needed">Nereikia</string>
+    <string name="autosync_status_in_progress">Vyksta</string>
+    <string name="autosync_status_no_fit">Gali neatitikti</string>
+    <string name="autosync_status_no_reference">Nėra įterptų subtitrų</string>
+    <string name="autosync_status_failed">Nepavyko</string>
+</resources>

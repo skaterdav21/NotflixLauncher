@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="servers_password">Kata Sandi</string>
+    <string name="servers_enabled">Diaktifkan</string>
+    <string name="servers_status_disabled">Dinonaktifkan</string>
+    <string name="servers_resume_row">Lanjutkan menonton</string>
+    <string name="servers_failure_remote_playback">Di luar jaringan rumah, Plex hanya mengizinkan pemutaran dari server ini dengan Plex Pass atau Remote Watch Pass.</string>
+    <string name="plex_code_waiting">Menunggu kode dimasukkan…</string>
+    <string name="plex_servers_title">Pilih server</string>
+    <string name="plex_servers_subtitle">Masuk ke Plex sebagai %1$s.</string>
+    <string name="plex_servers_finding">Mencari server Anda…</string>
+    <string name="plex_servers_checking">Memeriksa cara menjangkau setiap server…</string>
+    <string name="plex_servers_none">Tidak ada Plex Media Server yang tersedia untuk akun ini.</string>
+    <string name="plex_server_owned">Server Anda</string>
+    <string name="plex_server_shared">Dibagikan kepada Anda</string>
+    <string name="plex_reach_local">Jaringan rumah</string>
+    <string name="plex_reach_remote">Internet</string>
+    <string name="plex_reach_relay_detail">Plex Relay membatasi kualitas video</string>
+    <string name="plex_users_title">Pilih pengguna Plex Home</string>
+    <string name="plex_users_subtitle">Siapa yang menonton di %1$s?</string>
+    <string name="plex_user_admin">Admin</string>
+    <string name="plex_user_managed">Pengguna terkelola</string>
+    <string name="plex_pin_wrong">PIN salah. Coba lagi.</string>
+    <string name="plex_signing_in">Masuk…</string>
+    <string name="plex_add_description">Masuk dengan akun Plex Anda.</string>
+    <string name="plex_sign_in_subtitle">Masuk di plex.tv. Kata sandi Plex Anda tidak pernah dimasukkan di Notflix.</string>
+    <string name="plex_code_starting">Menyiapkan…</string>
+    <string name="plex_code_instructions">Di perangkat lain, buka %1$s, masuk ke Plex, lalu masukkan kode ini.</string>
+    <string name="plex_code_expired">Proses masuk ini sudah kedaluwarsa.</string>
+    <string name="plex_new_code">Mulai lagi</string>
+    <string name="plex_continue">Lanjutkan dengan Plex</string>
+    <string name="plex_browser_waiting">Selesaikan proses masuk di plex.tv, lalu kembali ke sini.</string>
+    <string name="plex_use_code">Masuk di perangkat lain</string>
+    <string name="plex_use_browser">Masuk di perangkat ini</string>
+    <string name="plex_code_copied">Kode disalin</string>
+    <string name="plex_reach_offline_detail">Tidak dapat dijangkau dari perangkat ini</string>
+    <string name="plex_user_pin">PIN</string>
+    <string name="plex_pin_hint">PIN</string>
+    <string name="plex_pin_title">PIN untuk %1$s</string>
+</resources>

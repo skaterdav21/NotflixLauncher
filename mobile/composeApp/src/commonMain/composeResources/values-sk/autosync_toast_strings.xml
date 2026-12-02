@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="autosync_label_synced">Automaticky synchronizované</string>
+    <string name="autosync_status_title">Stav automatickej synchronizácie</string>
+    <string name="autosync_status_synced">Synchronizované</string>
+    <string name="autosync_status_not_needed">Nie je potrebné</string>
+    <string name="autosync_status_in_progress">Prebieha</string>
+    <string name="autosync_status_no_fit">Nemusí sedieť</string>
+    <string name="autosync_status_no_reference">Žiadne vložené titulky</string>
+    <string name="autosync_status_failed">Zlyhalo</string>
+</resources>

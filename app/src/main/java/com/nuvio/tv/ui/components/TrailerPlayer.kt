@@ -99,6 +99,7 @@ fun TrailerPlayer(
     overscanZoom: Float = 1f,
     autoCropLetterbox: Boolean = false,
     detectLetterbox: Boolean = false,
+    startPositionMs: Long = 0L,
     modifier: Modifier = Modifier,
     enter: EnterTransition = fadeIn(animationSpec = tween(800)),
     exit: ExitTransition = fadeOut(animationSpec = tween(500)),
@@ -167,7 +168,7 @@ fun TrailerPlayer(
         }
     }
 
-    LaunchedEffect(isPlaying, trailerUrl, trailerAudioUrl, trailerPlayer) {
+    LaunchedEffect(isPlaying, trailerUrl, trailerAudioUrl, trailerPlayer, startPositionMs) {
         val player = trailerPlayer ?: return@LaunchedEffect
         player.volume = if (muted) 0f else 1f
         if (isPlaying && trailerUrl != null) {
@@ -199,6 +200,7 @@ fun TrailerPlayer(
             player.prepare()
             resolvedPool?.onMediaLoaded(ownerToken, trailerUrl)
             lastBounds[0]?.let { resolvedPool?.onOwnerBounds(ownerToken, it) }
+            if (startPositionMs > 0L) player.seekTo(startPositionMs)
             player.playWhenReady = true
         } else {
             hasRenderedFirstFrame = false

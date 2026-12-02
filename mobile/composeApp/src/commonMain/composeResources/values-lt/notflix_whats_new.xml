@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Notflix mobile translations. -->
+    <string name="notflix_tv_whats_new_title">Kas naujo Notflix</string>
+    <string name="notflix_tv_whats_new_version">Versija %1$s</string>
+    <string name="notflix_tv_whats_new_ack">Supratau</string>
+    <string-array name="notflix_tv_whats_new_items">
+        <item>Plex Media Server: prisijunkite kodu svetainėje plex.tv/link.</item>
+        <item>Savi plakatai (BetterPoster, RPDB…) sinchronizuojami tarp televizoriaus ir telefono, o eilutes „Mano sąrašas“ ir „Tau“ galima paslėpti.</item>
+        <item>Subtitrai rodo tikrąjį pavadinimą ir formatą, su atskiru ASS/SSA stiliumi ir pasirenkamu sinchronizavimu pagal garsą.</item>
+        <item>Tėvų gidas beveik visada, o kita serija įkeliama iš anksto, kad prasidėtų iš karto.</item>
+    </string-array>
+</resources>

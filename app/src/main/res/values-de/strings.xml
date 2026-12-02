@@ -6,7 +6,6 @@
     <string name="type_series">Serie</string>
     <string name="type_series_plural">Series</string>
     <string name="type_unknown">Unbekannt</string>
-
     <!-- WebConfigServers -->
     <string name="web_manage_addons_title">Manage Addons</string>
     <string name="web_manage_addons_subtitle">Manage addons, catalogs, and collections</string>
@@ -96,14 +95,12 @@
     <string name="web_import_error_source_missing_trakt_id">Collection \"{collection}\", folder \"{folder}\", source {index}: missing Trakt list ID</string>
     <string name="web_import_success">Imported {count} collection(s). Review and hit Save Changes to apply.</string>
     <string name="web_import_invalid_json">Invalid JSON</string>
-
     <!-- HomeScreen -->
     <string name="home_no_addons">Keine Add-ons installiert. Fügen Sie eines hinzu, um zu beginnen.</string>
     <string name="home_no_catalog_addons">Keine Katalog-Add-ons installiert. Installieren Sie ein Katalog-Add-on, um Inhalte anzuzeigen.</string>
-    <string name="auth_notice_nuvio_logged_out">Du wurdest von Nuvio abgemeldet. Bitte logge dich erneut ein.</string>
+    <string name="auth_notice_nuvio_logged_out">Du wurdest von Notflix abgemeldet. Bitte logge dich erneut ein.</string>
     <string name="auth_notice_trakt_logged_out">Du wurdest von Trakt abgemeldet. Bitte logge dich erneut ein.</string>
     <string name="error_generic">Ein Fehler ist aufgetreten</string>
-
     <!-- ErrorState -->
     <string name="action_retry">Wiederholen</string>
     <string name="error_state_generic_issue">Es ist ein Fehler aufgetreten.</string>
@@ -138,7 +135,6 @@
     <string name="error_stream_tried_none">Versuchte Add-ons: %1$s. Keines hat Streams für id=%2$s (type=%3$s) gefunden.</string>
     <string name="error_stream_tried_generic">Versuchte Add-ons: %1$s. Streams konnten nicht geladen werden für id=%2$s (type=%3$s).</string>
     <string name="error_stream_tried_issues">Versuchte Add-ons: %1$s. Streams konnten nicht geladen werden für id=%2$s (type=%3$s). Fehler: %4$s.</string>
-
     <!-- ContinueWatchingSection -->
     <string name="continue_watching">Weiter ansehen</string>
     <string name="cw_upcoming">Demnächst</string>
@@ -172,12 +168,10 @@
     <string name="cw_action_remove">Entfernen</string>
     <string name="cw_dialog_subtitle">Wählen Sie aus, was Sie mit diesem Element tun möchten.</string>
     <string name="home_poster_dialog_subtitle">Titelaktionen</string>
-
     <!-- CatalogRowSection -->
     <string name="catalog_from_addon">aus %1$s</string>
     <string name="action_see_all">Alle anzeigen</string>
     <string name="action_load_more">Mehr laden</string>
-
     <!-- HeroSection -->
     <string name="hero_creator">Ersteller: %1$s</string>
     <string name="hero_director">Regisseur: %1$s</string>
@@ -191,7 +185,6 @@
     <string name="hero_play_trailer">Trailer abspielen</string>
     <string name="hero_press_back_trailer">Zurück drücken, um den Trailer zu verlassen</string>
     <string name="cd_rating">Bewertung</string>
-
     <!-- EpisodesSection -->
     <string name="episodes_season">Staffel %1$d</string>
     <string name="episodes_specials">Specials</string>
@@ -208,7 +201,6 @@
     <string name="episodes_open_comments">Episoden-Kommentare öffnen</string>
     <string name="play_manually">Manuell abspielen</string>
     <string name="episodes_season_actions">Aktionen für Staffel</string>
-
     <!-- MetaDetailsViewModel -->
     <string name="detail_added_to_library">Zur Bibliothek hinzugefügt</string>
     <string name="detail_removed_from_library">Aus Bibliothek entfernt</string>
@@ -224,7 +216,6 @@
     <string name="detail_marked_episodes_watched">Als gesehen markierte Episoden: %1$d</string>
     <string name="detail_marked_episodes_unwatched">Als nicht angesehen markierte Episoden: %1$d</string>
     <string name="detail_marked_previous_watched">Als gesehen markierte vorherige Episoden: %1$d</string>
-
     <!-- MetaDetailsScreen -->
     <string name="detail_btn_play">Abspielen</string>
     <string name="detail_btn_resume">Fortsetzen</string>
@@ -313,19 +304,16 @@
     <string name="detail_lists_subtitle">Wählen Sie aus, welche Listen diesen Titel enthalten sollen.</string>
     <string name="action_save">Speichern</string>
     <string name="action_saving">Speichern…</string>
-
     <!-- AppLanguage -->
     <string name="appearance_language">App-Sprache</string>
     <string name="appearance_language_subtitle">Systemsprache überschreiben</string>
     <string name="appearance_language_system">Systemstandard</string>
     <string name="appearance_language_dialog_title">Sprache auswählen</string>
     <string name="appearance_language_restart_hint">Starten Sie die App neu, um die Sprachänderung zu übernehmen.</string>
-
     <!-- Schriftart -->
     <string name="appearance_font">App-Schriftart</string>
     <string name="appearance_font_subtitle">Bevorzugte Schriftart auswählen</string>
     <string name="appearance_font_dialog_title">Schriftart auswählen</string>
-
     <!-- ThemeSettingsScreen -->
     <string name="appearance_title">Darstellung</string>
     <string name="appearance_subtitle">Wählen Sie Ihr Farbschema, Ihre Schriftart und Ihre Sprache aus</string>
@@ -345,7 +333,6 @@
     <string name="appearance_font_and_language">Schriftart und Farbe</string>
     <string name="appearance_font_and_language_subtitle">Schriftart für die gesamte App auswählen</string>
     <string name="cd_selected">Ausgewählt</string>
-
     <!-- Über den Bildschirm -->
     <string name="about_title">Über</string>
     <string name="about_subtitle">Informationen zur App, Updates und rechtliche Hinweise</string>
@@ -360,27 +347,26 @@
     <string name="about_licenses_attributions">Lizenzen &amp; Quellen</string>
     <string name="about_licenses_attributions_subtitle">Data sources, acknowledgements, and Android licenses</string>
     <string name="licenses_attributions_title">Lizenzen &amp; Quellen</string>
-    <string name="licenses_attributions_subtitle">Data providers, service credits, and Android playback licenses used by Nuvio TV.</string>
+    <string name="licenses_attributions_subtitle">Data providers, service credits, and Android playback licenses used by Notflix TV.</string>
     <string name="licenses_attributions_section_app">APP LIZENZ</string>
     <string name="licenses_attributions_section_data">DATA &amp; SERVICES</string>
     <string name="licenses_attributions_section_playback">ANDROID PLAYBACK LICENSES</string>
-    <string name="licenses_attributions_nuvio_title">Nuvio TV</string>
+    <string name="licenses_attributions_nuvio_title">Notflix TV</string>
     <string name="licenses_attributions_nuvio_body">Source code and license terms are available in the project repository. Licensed under the GNU General Public License v3.0.</string>
     <string name="licenses_attributions_tmdb_title">The Movie Database (TMDB)</string>
-    <string name="licenses_attributions_tmdb_body">Nuvio uses the TMDB API for movie and TV metadata, artwork, trailers, cast, production details, collections, and recommendations. This product uses the TMDB API but is not endorsed or certified by TMDB.</string>
+    <string name="licenses_attributions_tmdb_body">Notflix uses the TMDB API for movie and TV metadata, artwork, trailers, cast, production details, collections, and recommendations. This product uses the TMDB API but is not endorsed or certified by TMDB.</string>
     <string name="licenses_attributions_trakt_title">Trakt</string>
-    <string name="licenses_attributions_trakt_body">Nuvio connects to Trakt for account authentication, watched history, progress sync, library data, ratings, lists, and comments. Nuvio is not affiliated with or endorsed by Trakt.</string>
+    <string name="licenses_attributions_trakt_body">Notflix connects to Trakt for account authentication, watched history, progress sync, library data, ratings, lists, and comments. Notflix is not affiliated with or endorsed by Trakt.</string>
     <string name="licenses_attributions_mdblist_title">MDBList</string>
-    <string name="licenses_attributions_mdblist_body">Nuvio uses MDBList for ratings and external score provider data. Nuvio is not affiliated with or endorsed by MDBList.</string>
+    <string name="licenses_attributions_mdblist_body">Notflix uses MDBList for ratings and external score provider data. Notflix is not affiliated with or endorsed by MDBList.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
-    <string name="licenses_attributions_introdb_body">Nuvio uses the IntroDB API for community-provided intro, recap, credits, and preview timestamps used by skip controls. Nuvio is not affiliated with or endorsed by IntroDB.</string>
+    <string name="licenses_attributions_introdb_body">Notflix uses the IntroDB API for community-provided intro, recap, credits, and preview timestamps used by skip controls. Notflix is not affiliated with or endorsed by IntroDB.</string>
     <string name="licenses_attributions_imdb_title">IMDb Non-Commercial Datasets</string>
-    <string name="licenses_attributions_imdb_body">Nuvio uses IMDb Non-Commercial Datasets, including title.ratings.tsv.gz, for IMDb ratings and vote counts. Information courtesy of IMDb (https://www.imdb.com). Used with permission. IMDb data is for personal and non-commercial use under IMDb terms.</string>
+    <string name="licenses_attributions_imdb_body">Notflix uses IMDb Non-Commercial Datasets, including title.ratings.tsv.gz, for IMDb ratings and vote counts. Information courtesy of IMDb (https://www.imdb.com). Used with permission. IMDb data is for personal and non-commercial use under IMDb terms.</string>
     <string name="licenses_attributions_exoplayer_title">AndroidX Media3 ExoPlayer 1.8.0</string>
     <string name="licenses_attributions_exoplayer_body">Used as an Android playback engine. Licensed under the Apache License, Version 2.0.</string>
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
     <string name="licenses_attributions_libmpv_body">Used as an Android playback engine. The libmpv-android wrapper is licensed under the MIT license; mpv/libmpv and bundled native components retain their upstream license terms.</string>
-
     <!-- SettingsScreen categories -->
     <string name="settings_experience">App-Erlebnis</string>
     <string name="settings_account">Konto</string>
@@ -391,13 +377,13 @@
     <string name="settings_integration">Integrationen</string>
     <string name="settings_playback">Wiedergabe</string>
     <string name="settings_trakt_subtitle">Trakt-Verbindungsbildschirm öffnen</string>
-<string name="settings_network">Netzwerkgeschwindigkeit</string>
-<string name="settings_network_subtitle">Latenz- und Download-Diagnose</string>
-<string name="settings_advanced">Erweitert</string>
-<string name="settings_advanced_subtitle">Netzwerkgeschwindigkeit testen</string>
+    <string name="settings_network">Netzwerkgeschwindigkeit</string>
+    <string name="settings_network_subtitle">Latenz- und Download-Diagnose</string>
+    <string name="settings_advanced">Erweitert</string>
+    <string name="settings_advanced_subtitle">Netzwerkgeschwindigkeit testen</string>
     <string name="experience_mode_essential">Standard</string>
     <string name="experience_mode_advanced">Fortgeschritten</string>
-    <string name="experience_mode_choose_title">Wähle dein Nuvio-Erlebnis</string>
+    <string name="experience_mode_choose_title">Wähle dein Notflix-Erlebnis</string>
     <string name="experience_mode_choose_subtitle">Start simple or unlock every customization. You can switch anytime.</string>
     <string name="experience_mode_essential_card_subtitle">Focused setup, add-ons, playback basics, Trakt, and account settings.</string>
     <string name="experience_mode_advanced_card_subtitle">Full settings, layout controls, catalog order, collections, plug-ins, and diagnostics.</string>
@@ -468,7 +454,7 @@
     <string name="network_latency_label">Latenz</string>
     <string name="network_download_label">Download</string>
     <string name="network_error_prefix">Fehler: %1$s</string>
-    <string name="network_powered_by_fast">Bereitgestellt von fast.com</string>
+    <string name="network_powered_by_fast">Bereitgestellt von Cloudflare</string>
     <string name="network_connection_wifi">WLAN</string>
     <string name="network_connection_ethernet">Ethernet</string>
     <string name="network_connection_offline">Offline</string>
@@ -477,8 +463,8 @@
     <string name="advanced_section_cache">Cache</string>
     <string name="advanced_fast_horizontal_navigation">Fast Horizontal Navigation</string>
     <string name="advanced_fast_horizontal_navigation_subtitle">Increase D-pad repeat speed in rows while keeping repeat throttling enabled.</string>
-    <string name="advanced_nuvio_focus_scroll">Nuvio Focus Scrolling</string>
-    <string name="advanced_nuvio_focus_scroll_subtitle">Use Nuvio\'s custom global focus scroll animation and positioning.</string>
+    <string name="advanced_nuvio_focus_scroll">Notflix Focus Scrolling</string>
+    <string name="advanced_nuvio_focus_scroll_subtitle">Use Notflix\'s custom global focus scroll animation and positioning.</string>
     <string name="advanced_memory_only_vertical_scroll">Memory-only Vertical Scrolling</string>
     <string name="advanced_memory_only_vertical_scroll_subtitle">Skip disk and network image requests while vertically scrolling home rows.</string>
     <string name="advanced_compose_highlighter">Compose Highlighter</string>
@@ -501,7 +487,6 @@
     <string name="settings_tmdb_subtitle">Steuerelemente zur Anreicherung von Metadaten</string>
     <string name="settings_mdblist_subtitle">Externe Bewertungsanbieter</string>
     <string name="settings_animeskip_subtitle">Zeitstempel zum Überspringen von Anime-Intro/Outro</string>
-
     <!-- PlaybackSettingsScreen -->
     <string name="playback_title">Wiedergabeeinstellungen</string>
     <string name="playback_subtitle">Optionen für die Videowiedergabe und Untertitel konfigurieren</string>
@@ -512,15 +497,14 @@
     <string name="sub_opacity">Deckkraft</string>
     <string name="action_none">Keine</string>
     <string name="action_close">Schließen</string>
-
     <!-- SupportersContributorsScreen -->
     <string name="supporters_contributors_title">Unterstützer und Mitwirkende</string>
-    <string name="supporters_contributors_subtitle">Die Menschen, die Nuvio unterstützen, und die Mitwirkenden, die es für TV und Smartphones entwickeln.</string>
+    <string name="supporters_contributors_subtitle">Die Menschen, die Notflix unterstützen, und die Mitwirkenden, die es für TV und Smartphones entwickeln.</string>
     <string name="supporters_contributors_supporters_copy">Unterstützer und Spender tragen dazu bei, das Projekt am Laufen zu halten, die Infrastruktur zu finanzieren und Raum für ambitionierte Funktionen zu schaffen.</string>
-    <string name="supporters_contributors_donate_copy">Nuvio bleibt kostenlos und Open Source. Wenn Sie das Projekt unterstützen möchten, können Sie dazu beitragen, die damit verbundenen Zeit- und Infrastrukturkosten zu decken.</string>
-    <string name="supporters_contributors_donate_button">Spenden Sie an Nuvio</string>
+    <string name="supporters_contributors_donate_copy">Notflix bleibt kostenlos und Open Source. Wenn Sie das Projekt unterstützen möchten, können Sie dazu beitragen, die damit verbundenen Zeit- und Infrastrukturkosten zu decken.</string>
+    <string name="supporters_contributors_donate_button">Spenden Sie an Notflix</string>
     <string name="supporters_contributors_qr_title">Zum Spenden scannen</string>
-    <string name="supporters_contributors_qr_subtitle">Öffnen Sie den Link auf Ihrem Smartphone, um Nuvio zu unterstützen.</string>
+    <string name="supporters_contributors_qr_subtitle">Öffnen Sie den Link auf Ihrem Smartphone, um Notflix zu unterstützen.</string>
     <string name="supporters_contributors_qr_hint">Richten Sie Ihre Kamera auf den QR-Code oder verwenden Sie die Schaltfläche unten.</string>
     <string name="supporters_contributors_back_button">Zurück zu den Details</string>
     <string name="supporters_tab">Unterstützer</string>
@@ -534,7 +518,7 @@
     <string name="sponsors_loading">Lade Sponsoren…</string>
     <string name="sponsors_empty">Keine Sponsoren gefunden.</string>
     <string name="sponsors_error_title">Sponsoren konnten nicht geladen werden</string>
-    <string name="sponsors_detail_copy">Sponsoren helfen dabei, dass Nuvio stetig weiterentwickelt werden kann.</string>
+    <string name="sponsors_detail_copy">Sponsoren helfen dabei, dass Notflix stetig weiterentwickelt werden kann.</string>
     <string name="sponsors_channel_unavailable">Sponsoren-Kanal nicht verfügbar.</string>
     <string name="sponsors_open_channel">Sponsoren-Kanal öffnen</string>
     <string name="contributors_loading">GitHub-Mitwirkende werden geladen…</string>
@@ -545,7 +529,6 @@
     <string name="contributors_show_kofi_qr">Ko-fi-QR-Code anzeigen</string>
     <string name="contributors_hide_kofi_qr">Ko-fi-QR-Code ausblenden</string>
     <string name="contributors_profile_unavailable">GitHub-Profil-Link nicht verfügbar.</string>
-
     <!-- PlaybackSettingsSections -->
     <string name="playback_loading_overlay">Lade-Overlay</string>
     <string name="playback_loading_overlay_sub">Lade-Bildschirm anzeigen, bis das erste Videobild erscheint.</string>
@@ -596,9 +579,8 @@
     <string name="playback_player_ask_desc">Jedes Mal den Player auswählen</string>
     <string name="playback_player_auto">Automatisch (empfohlen)</string>
     <string name="playback_player_auto_desc">ExoPlayer für Filme &amp; Serien · MPV für Anime</string>
-    <string name="playback_engine_exoplayer_desc">Beste Kompatibilität mit neuesten Nuvio-Features.</string>
-    <string name="playback_engine_mvplayer_desc">Uses libmpv with Nuvio OSD controls. Experimental.</string>
-
+    <string name="playback_engine_exoplayer_desc">Beste Kompatibilität mit neuesten Notflix-Features.</string>
+    <string name="playback_engine_mvplayer_desc">Uses libmpv with Notflix OSD controls. Experimental.</string>
     <!-- PlaybackAudioSettings -->
     <string name="audio_trailer_section">Trailer</string>
     <string name="audio_autoplay_trailers">Trailer automatisch abspielen</string>
@@ -638,7 +620,6 @@
     <string name="audio_decoder_prefer_device_desc">Verwenden Sie Hardware-Decoder, sofern verfügbar, und greifen Sie sonst auf FFmpeg zurück. Für die meisten Geräte empfohlen. </string>
     <string name="audio_decoder_prefer_app_desc">Verwenden Sie FFmpeg-Decoder, sofern verfügbar. Bessere Formatunterstützung, aber höhere CPU-Auslastung.</string>
     <string name="audio_decoder_controls">Steuert, ob Hardware- oder Software-Decoder (FFmpeg) für Audio und Video verwendet werden.</string>
-
     <!-- PlaybackSubtitleSettings -->
     <string name="sub_section">Untertitel</string>
     <string name="sub_not_set">Nicht festgelegt</string>
@@ -669,7 +650,6 @@
     <string name="sub_org_none_desc">Untertitel in der Standardreihenfolge der Add-ons anzeigen.</string>
     <string name="sub_org_by_lang_desc">Untertitel nach Sprache gruppieren.</string>
     <string name="sub_org_by_addon_desc">Untertitel nach Addon-Quelle gruppieren.</string>
-
     <!-- PlaybackAutoPlaySettings -->
     <string name="autoplay_reuse_last_link">Letzten Link wiederverwenden</string>
     <string name="autoplay_reuse_last_link_sub">Automatisch den letzen funktionierenden Stream wiederverwenden. (Cache)</string>
@@ -720,7 +700,6 @@
     <string name="autoplay_regex_matches">Übereinstimmungen mit Stream-Name/Titel/Beschreibung/Add-on/URL. Beispiel: 4K|2160p|Remux</string>
     <string name="autoplay_regex_presets">Voreinstellungen</string>
     <string name="autoplay_invalid_regex">Ungültiges Regex-Muster</string>
-
     <!-- LayoutSettingsScreen -->
     <string name="layout_title">Layout-Einstellungen</string>
     <string name="layout_subtitle">Anpassen des Startseiten-Layouts, der Sichtbarkeit von Inhalten und des Verhaltens von Postern</string>
@@ -832,8 +811,6 @@
     <string name="layout_card_radius">Eckenradius</string>
     <string name="layout_reset_default">Auf Standard zurücksetzen</string>
     <string name="layout_custom">Benutzerdefiniert</string>
-
-
     <!-- MDBListSettingsScreen -->
     <string name="mdblist_title">MDBList-Bewertungen</string>
     <string name="mdblist_enable_title">MDBList-Bewertungen aktivieren</string>
@@ -859,7 +836,6 @@
     <string name="mdblist_dialog_placeholder">MDBList-API-Schlüssel eingeben</string>
     <string name="mdblist_not_set">Nicht festgelegt</string>
     <string name="mdblist_invalid_api_key">Ungültiger MDBList-API-Schlüssel</string>
-
     <!-- Anime-Skip -->
     <string name="animeskip_title">Anime überspringen</string>
     <string name="animeskip_subtitle">Konfigurieren Sie Ihre Anime Skip-Client-ID zum Überspringen von Anime-Intros/Outros</string>
@@ -872,7 +848,6 @@
     <string name="animeskip_dialog_placeholder">Client-ID eingeben</string>
     <string name="animeskip_invalid_client_id">Ungültige Client-ID</string>
     <string name="action_clear">Löschen</string>
-
     <!-- TmdbSettingsScreen -->
     <string name="tmdb_title">TMDB-Anreicherung</string>
     <string name="tmdb_subtitle">Wählen Sie aus, welche Metadatenfelder aus TMDB stammen sollen</string>
@@ -904,9 +879,7 @@
     <string name="tmdb_more_like_this_subtitle">TMDB-Empfehlungshintergründe auf der Detailseite</string>
     <string name="tmdb_collections_title">Sammlungen</string>
     <string name="tmdb_collections_subtitle">TMDB-Filmsammlungen in Veröffentlichungsreihenfolge</string>
-
     <string name="tmdb_language_dialog_title">TMDB-Sprache</string>
-
     <!-- TraktScreen -->
     <string name="trakt_description">Synchronisieren Sie Ihre Merkliste, Ihren Fortschritt, Fortsetzen, Scrobbles und persönliche Listen mit Trakt.</string>
     <string name="trakt_connected_as">Verbunden als %1$s</string>
@@ -930,21 +903,21 @@
     <string name="trakt_watch_progress_title">Fortschritt anzeigen</string>
     <string name="trakt_watch_progress_subtitle">Wählen Sie die Fortschrittsquelle für „Weiterschauen”</string>
     <string name="trakt_watch_progress_dialog_title">Fortschritt anzeigen</string>
-    <string name="trakt_watch_progress_dialog_subtitle">Wählen Sie aus, ob zum Fortsetzen und Weitersehen Trakt oder Nuvio Sync verwendet werden soll, während Trakt Scrobbling aktiv bleibt.</string>
+    <string name="trakt_watch_progress_dialog_subtitle">Wählen Sie aus, ob zum Fortsetzen und Weitersehen Trakt oder Notflix Sync verwendet werden soll, während Trakt Scrobbling aktiv bleibt.</string>
     <string name="trakt_watch_progress_source_trakt">Trakt</string>
-    <string name="trakt_watch_progress_source_nuvio">Nuvio Sync</string>
+    <string name="trakt_watch_progress_source_nuvio">Notflix Sync</string>
     <string name="trakt_library_source_title">Bibliothek-Quellen</string>
     <string name="trakt_library_source_subtitle">Choose which library to use for saving and viewing your collection</string>
     <string name="trakt_library_source_dialog_title">Bibliothek-Quellen</string>
     <string name="trakt_library_source_dialog_subtitle">Choose where to save and manage your library items</string>
     <string name="trakt_library_source_trakt">Trakt</string>
-    <string name="trakt_library_source_nuvio">Nuvio Bibliothek</string>
+    <string name="trakt_library_source_nuvio">Notflix Bibliothek</string>
     <string name="trakt_library_source_trakt_selected">Trakt Bibliothek gewählt</string>
-    <string name="trakt_library_source_nuvio_selected">Nuvio Bibliothek gewählt</string>
+    <string name="trakt_library_source_nuvio_selected">Notflix Bibliothek gewählt</string>
     <string name="trakt_setting_on">An</string>
-    <string name="trakt_setting_off">Aus</string> 
+    <string name="trakt_setting_off">Aus</string>
     <string name="trakt_watch_progress_trakt_selected">Quelle für Fortschrittsanzeige auf Trakt eingestellt</string>
-    <string name="trakt_watch_progress_nuvio_selected">Quelle für den Fortschritt beim Ansehen auf Nuvio Sync eingestellt</string>
+    <string name="trakt_watch_progress_nuvio_selected">Quelle für den Fortschritt beim Ansehen auf Notflix Sync eingestellt</string>
     <string name="trakt_continue_watching_window">„Weiterschauen” Zeitrahmen</string>
     <string name="trakt_continue_watching_subtitle">Trakt-Verlauf für „Weiterschauen” berücksichtigt</string>
     <string name="trakt_unaired_next_up">„Kommende Folgen” (unausgestrahlt)</string>
@@ -972,7 +945,7 @@
     <string name="trakt_stat_watched_hours">Gesehene Stunden</string>
     <string name="trakt_disconnect">Trennen</string>
     <string name="trakt_disconnect_title">Trakt trennen?</string>
-    <string name="trakt_disconnect_subtitle">Dadurch wird Ihr Trakt-Konto von Nuvio getrennt.</string>
+    <string name="trakt_disconnect_subtitle">Dadurch wird Ihr Trakt-Konto von Notflix getrennt.</string>
     <string name="trakt_login">Anmelden</string>
     <string name="trakt_retry">Wiederholen</string>
     <string name="trakt_back">Zurück</string>
@@ -984,7 +957,6 @@
     <string name="trakt_hide_unaired">Nicht ausgestrahlte Episoden ausblenden</string>
     <string name="trakt_all_history">Gesamter Verlauf</string>
     <string name="trakt_days_format">%1$d Tage</string>
-
     <!-- DebugSettingsScreen -->
     <string name="debug_title">Debug</string>
     <string name="debug_subtitle">Entwicklertools und Feature-Flags (nur Debug-Builds)</string>
@@ -1006,13 +978,12 @@
     <string name="debug_error_dialog_title">Wiedergabefehler</string>
     <string name="debug_error_dialog_subtitle">Während der Wiedergabe ist ein Fehler aufgetreten.\n\nFehler: Simulierter Testfehler – dies ist kein echter Fehler. Quelle hat HTTP 503 (Dienst nicht verfügbar) zurückgegeben.</string>
     <string name="debug_dismiss">Schließen</string>
-	<string name="debug_section_library">Bibliothek</string>
+    <string name="debug_section_library">Bibliothek</string>
     <string name="debug_generate_library_title">Generiere Bibliothek-Einträge</string>
     <string name="debug_generate_library_subtitle">Fügt für Tests zufällige Filme und Serien der Bibliothek hinzu.</string>
     <string name="debug_generate_library_placeholder">Anzahl Einträge</string>
     <string name="debug_generate_library_button">Generieren</string>
     <string name="debug_generating_library">Generiert\u2026</string>
-
     <!-- ProfileSettingsContent -->
     <string name="profile_title">Profile</string>
     <string name="profile_subtitle">Benutzerprofile für dieses Konto verwalten</string>
@@ -1038,7 +1009,7 @@
     <string name="profile_addons">Add-ons</string>
     <string name="profile_plugins">Plugins</string>
     <string name="profile_choose_avatar">Avatar auswählen</string>
-    <string name="profile_custom_avatar_web_panel_note">Eigene Avatar-URLs können in der Nuvio Web-Oberfläche konfiguriert werden.</string>
+    <string name="profile_custom_avatar_web_panel_note">Eigene Avatar-URLs können in der Notflix Web-Oberfläche konfiguriert werden.</string>
     <string name="profile_avatar_none_selected">Kein Avatar ausgewählt</string>
     <string name="profile_avatar_focus_hint">Avatar fokussieren, um seinen Namen anzuzeigen</string>
     <string name="profile_avatar_category_all">Alle</string>
@@ -1081,10 +1052,8 @@
     <string name="profile_pin_overlay_set_support">Diese PIN wird benötigt, bevor dieses Profil geöffnet werden kann.</string>
     <string name="profile_pin_overlay_confirm_support">Gib dieselben 4 Ziffern erneut ein, um die Einrichtung abzuschließen.</string>
     <string name="profile_pin_overlay_mismatch">Die PINs stimmen nicht überein. Gib erneut eine neue PIN ein.</string>
-    <string name="profile_pin_overlay_forgot_hint">PIN vergessen? Setze sie über dein Nuvio-Konto auf der Nuvio-Website zurück.</string>
-    <string name="profile_pin_overlay_back_hint">Zurück drücken, um abzubrechen</string>	
-
-
+    <string name="profile_pin_overlay_forgot_hint">PIN vergessen? Setze sie über dein Notflix-Konto auf der Notflix-Website zurück.</string>
+    <string name="profile_pin_overlay_back_hint">Zurück drücken, um abzubrechen</string>
     <!-- Essential addon setup wizard -->
     <string name="essential_addon_setup_title">Add-ons einrichten</string>
     <string name="essential_addon_setup_subtitle">Mindestens 1 Add-On einrichten um streamen zu können. You can add more later from Addons.</string>
@@ -1131,7 +1100,6 @@
     <string name="addon_refresh_done_subtitle">Add-Ons gerade neu geladen</string>
     <string name="addon_pending_collections_updated">Sammlungen aktualisiert</string>
     <string name="addon_pending_collections_replace">%1$d Sammlung(en) werden bisherige Sammlungen ersetzen</string>
-
     <!-- Katalogbestellungsbildschirm -->
     <string name="catalog_order_title">Kataloge auf der Startseite neu anordnen</string>
     <string name="catalog_order_subtitle">Hiermit wird die Reihenfolge der Katalogzeilen auf der Startseite (klassisch + modern + Raster) gesteuert. </string>
@@ -1141,8 +1109,6 @@
     <string name="catalog_order_disabled_on_home">Auf der Startseite deaktiviert</string>
     <string name="catalog_order_enable">Aktivieren</string>
     <string name="catalog_order_disable">Deaktivieren</string>
-
-
     <!-- StreamScreen -->
     <string name="stream_retry">Wiederholen</string>
     <string name="stream_no_streams">Keine Streams gefunden</string>
@@ -1151,7 +1117,7 @@
     <string name="stream_type_torrent">Torrent</string>
     <string name="stream_type_youtube">YouTube</string>
     <string name="p2p_consent_title">P2P Streaming</string>
-    <string name="p2p_consent_body">This stream uses peer-to-peer (P2P) technology. By enabling P2P, you acknowledge and agree that:\n\n\u2022 Your IP address will be visible to other peers in the network\n\u2022 You are solely responsible for the content you access\n\u2022 You confirm you have the legal right to stream this content in your jurisdiction\n\u2022 Nuvio does not host, distribute, or control any P2P content\n\u2022 Nuvio bears no liability for any legal consequences arising from your use of P2P streaming\n\nYou use this feature entirely at your own risk. P2P can be disabled anytime in Settings.</string>
+    <string name="p2p_consent_body">This stream uses peer-to-peer (P2P) technology. By enabling P2P, you acknowledge and agree that:\n\n\u2022 Your IP address will be visible to other peers in the network\n\u2022 You are solely responsible for the content you access\n\u2022 You confirm you have the legal right to stream this content in your jurisdiction\n\u2022 Notflix does not host, distribute, or control any P2P content\n\u2022 Notflix bears no liability for any legal consequences arising from your use of P2P streaming\n\nYou use this feature entirely at your own risk. P2P can be disabled anytime in Settings.</string>
     <string name="p2p_consent_enable">P2P aktivieren</string>
     <string name="p2p_consent_cancel">Abbrechen</string>
     <string name="settings_p2p_title">P2P Streaming</string>
@@ -1165,7 +1131,6 @@
     <string name="stream_player_internal">Intern</string>
     <string name="stream_player_external">Extern</string>
     <string name="stream_filter_all">Alle</string>
-
     <!-- PlayerScreen -->
     <string name="player_no_external_player">Kein externer Player gefunden</string>
     <string name="player_loading_preparing">Stream vorbereiten…</string>
@@ -1195,7 +1160,6 @@
     <string name="subtitle_timing_press_back_cancel">Drücke Zurück um abzubrechen</string>
     <string name="subtitle_timing_captured_at">Captured at %1$s</string>
     <string name="subtitle_timing_capturing">Capturing…</string>
-
     <!-- ParentalGuideOverlay -->
     <string name="parental_nudity">Nacktheit</string>
     <string name="parental_violence">Gewalt</string>
@@ -1216,7 +1180,6 @@
     <string name="player_more_speed">Wiedergabegeschwindigkeit</string>
     <string name="player_more_aspect_ratio">Seitenverhältnis</string>
     <string name="player_more_open_external">In externem Player öffnen</string>
-
     <!-- StreamInfoOverlay -->
     <string name="stream_info_section_source">QUELLE</string>
     <string name="stream_info_section_file">DATEI</string>
@@ -1237,14 +1200,12 @@
     <string name="stream_info_subtitle_source_addon">Addon</string>
     <string name="stream_info_subtitle_source_embedded">Eingebettet</string>
     <string name="stream_info_player_engine">Player Engine</string>
-
     <!-- StreamSourcesSidePanel -->
     <string name="sources_title">Quellen</string>
     <string name="sources_reload">Neu laden</string>
     <string name="sources_close">Schließen</string>
     <string name="sources_playing">Wird abgespielt</string>
     <string name="sources_no_streams">Keine Streams gefunden</string>
-
     <!-- EpisodesSidePanel -->
     <string name="episodes_panel_close">Schließen</string>
     <string name="episodes_panel_back">Zurück</string>
@@ -1262,7 +1223,6 @@
     <string name="player_aspect_tunneling_unavailable">Unavailable during tunneled playback</string>
     <string name="player_aspect_mode_slight_zoom">Slight Zoom</string>
     <string name="player_aspect_mode_cinema_zoom">Cinema Zoom</string>
-
     <!-- AudioDialog -->
     <string name="audio_dialog_title">Audio</string>
     <string name="audio_dialog_tab_tracks">Audio</string>
@@ -1276,7 +1236,6 @@
     <string name="audio_mix_range">Bereich: %1$d dB bis %2$d dB</string>
     <string name="audio_mix_range_saved">Bereich: %1$d dB bis %2$d dB (gespeichert)</string>
     <string name="audio_mix_unavailable">Verstärkung ist auf diesem Gerät nicht verfügbar</string>
-
     <!-- SubtitleDialog / SubtitleStyleSidePanel -->
     <string name="subtitle_dialog_title">Untertitel</string>
     <string name="subtitle_no_builtin">Keine integrierten Untertitel verfügbar</string>
@@ -1316,13 +1275,11 @@
     <string name="subtitle_style_off">Aus</string>
     <string name="panel_failed_load_streams">Streams konnten nicht geladen werden</string>
     <string name="panel_failed_load_episodes">Episoden konnten nicht geladen werden</string>
-
     <!-- PauseOverlay -->
     <string name="pause_you_are_watching">Sie sehen gerade</string>
     <string name="pause_cast_label">Besetzung</string>
     <string name="pause_back_to_details">Zurück zu den Details</string>
     <string name="pause_as_character">als %1$s</string>
-
     <!-- PostPlayOverlay -->
     <string name="next_episode_label">Nächste Folge</string>
     <string name="next_episode_finding_source">Quelle wird gesucht…</string>
@@ -1348,8 +1305,6 @@
     <string name="skip_generic">Überspringen</string>
     <string name="display_mode_refresh">Bildwiederholrate</string>
     <string name="display_mode_resolution">Auflösung</string>
-
-
     <!-- SearchScreen -->
     <string name="search_keyboard_hint">Drücken Sie auf der Tastatur auf „Fertig“, um die Suche zu starten</string>
     <string name="search_placeholder">Filme und Serien suchen</string>
@@ -1362,7 +1317,6 @@
     <string name="search_voice_mic_permission">Für die Sprachsuche ist eine Mikrofonberechtigung erforderlich.</string>
     <string name="search_voice_failed">Die Spracherkennung ist fehlgeschlagen. Versuchen Sie es erneut.</string>
     <string name="search_voice_unavailable">Die Sprachsuche ist auf diesem Gerät nicht verfügbar.</string>
-
     <!-- LibraryScreen -->
     <string name="library_syncing">Synchronisierung der Trakt-Bibliothek\u2026</string>
     <string name="library_title">Bibliothek</string>
@@ -1422,14 +1376,13 @@
     <string name="library_delete_subtitle">Dadurch werden die Liste und alle Listenelemente aus Trakt entfernt.</string>
     <string name="library_delete_confirm">Löschen</string>
     <string name="library_source_local">LOKAL</string>
-    <string name="library_source_nuvio">NUVIO</string>
+    <string name="library_source_nuvio">NOTFLIX</string>
     <string name="library_source_trakt">TRAKT</string>
     <string name="library_watchlist">Watchlist</string>
     <string name="library_syncing_library">Synchronisiere Bibliothek\u2026</string>
     <string name="library_type_all">Alle</string>
     <string name="library_empty_trakt_not_auth_title">Trakt ist nicht verbunden</string>
     <string name="library_empty_trakt_not_auth_subtitle">Trakt-Konto in den Einstellungen verbinden, um Trakt-Bibliothek zu sehen</string>
-
     <!-- AccountSettingsContent -->
     <string name="account_loading">Wird geladen\u2026</string>
     <string name="account_sync_description">Synchronisieren Sie Ihre Bibliothek, den Fortschritt, Add-ons und Plugins auf allen Geräten.</string>
@@ -1440,12 +1393,10 @@
     <string name="account_total_label">Gesamt</string>
     <string name="account_loading_sync">Synchronisierungsdaten werden geladen\u2026</string>
     <string name="account_sign_out">Abmelden</string>
-
     <!-- AuthSignInScreen -->
     <string name="auth_signin_title">Anmelden</string>
     <string name="auth_signin_tv_disabled">Die Eingabe von E-Mail-Adresse/Passwort auf dem Fernseher ist deaktiviert. Fahren Sie mit der QR-Anmeldung fort.</string>
     <string name="auth_signin_qr_btn">Mit QR fortfahren</string>
-
     <!-- AuthQrSignInScreen -->
     <string name="auth_qr_title">Mit QR anmelden</string>
     <string name="auth_qr_finishing">Anmeldung wird abgeschlossen\u2026</string>
@@ -1462,7 +1413,6 @@
     <string name="auth_qr_please_wait">Bitte warten\u2026</string>
     <string name="auth_qr_continue">Weiter</string>
     <string name="auth_qr_back">Zurück</string>
-
     <!-- SyncCodeGenerateScreen -->
     <string name="sync_generate_title">Synchronisierungscode generieren</string>
     <string name="sync_generate_subtitle">Erstellen Sie eine PIN, um Ihren Sync-Code zu schützen. Geben Sie den Code an Ihre anderen Geräte weiter.</string>
@@ -1471,7 +1421,6 @@
     <string name="sync_generate_done">Fertig</string>
     <string name="sync_generate_pin_label">Wählen Sie eine PIN (4–8 Zeichen)</string>
     <string name="sync_generate_pin_placeholder">PIN eingeben</string>
-
     <!-- SyncCodeClaimScreen -->
     <string name="sync_claim_title">Gerät verbinden</string>
     <string name="sync_claim_subtitle">Geben Sie den Synchronisierungscode und die PIN Ihres anderen Geräts ein, um dieses Gerät zu verbinden.</string>
@@ -1481,7 +1430,6 @@
     <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
     <string name="sync_claim_pin_label">PIN</string>
     <string name="sync_claim_pin_placeholder">PIN eingeben</string>
-
     <!-- PluginScreen -->
     <string name="plugin_readonly_notice">Verwendet Plugins des primären Profils und kann nicht geändert werden</string>
     <string name="plugin_repositories_section">Repositorys (%1$d)</string>
@@ -1516,7 +1464,6 @@
     <string name="plugin_updated_format">Aktualisiert: %1$s</string>
     <string name="plugin_test_btn">Test</string>
     <string name="plugin_test_results">Testergebnisse (%1$d Streams)</string>
-
     <!-- ProfileSelectionScreen -->
     <string name="profile_selection_title">Wer schaut?</string>
     <string name="profile_selection_subtitle">Wählen Sie ein Profil aus, um fortzufahren</string>
@@ -1528,7 +1475,6 @@
     <string name="profile_delete_confirm_subtitle">Dadurch werden dieses Profil und alle zugehörigen Daten, einschließlich Bibliothek, Verlauf und Add-on-Einstellungen, dauerhaft gelöscht. Dieser Vorgang kann nicht rückgängig gemacht werden.</string>
     <string name="profile_delete_btn">Profil löschen</string>
     <string name="profile_saving">Speichern\u2026</string>
-
     <!-- CastDetailScreen -->
     <string name="cast_detail_error">Es ist ein Fehler aufgetreten</string>
     <string name="cast_detail_retry">Wiederholen</string>
@@ -1536,17 +1482,14 @@
     <string name="cast_detail_born">Geboren: %1$s</string>
     <string name="cast_detail_born_died">Geboren: %1$s — †%2$s</string>
     <string name="cast_detail_age">Alter %1$d</string>
-
     <!-- CatalogSeeAllScreen -->
     <string name="catalog_see_all_from">von %1$s</string>
     <string name="catalog_see_all_empty_title">Keine Artikel verfügbar</string>
     <string name="catalog_see_all_empty_subtitle">Versuchen Sie es mit einem anderen Katalog oder schauen Sie später noch einmal vorbei</string>
-
     <!-- LayoutSelectionScreen -->
-    <string name="layout_selection_welcome">Willkommen bei Nuvio</string>
+    <string name="layout_selection_welcome">Willkommen bei Notflix</string>
     <string name="layout_selection_subtitle">Wählen Sie Ihr Startbildschirm-Layout aus</string>
     <string name="layout_selection_continue">Weiter</string>
-
     <!-- UpdatePromptDialog -->
     <string name="update_title">App-Aktualisierung</string>
     <string name="update_downloading">Update wird heruntergeladen</string>
@@ -1555,19 +1498,17 @@
     <string name="update_unknown_sources">Installationen aus unbekannten Quellen zulassen, um fortzufahren.</string>
     <!-- AccountScreen -->
     <string name="account_title">Konto</string>
-    <string name="account_sign_in_description">Melden Sie sich an, um Ihre Bibliothek, Ihren Fortschritt, Add-ons und Plugins auf allen Geräten zu synchronisieren. Die Bibliothekssynchronisierung verwendet Nuvio Sync, wenn Trakt nicht verbunden ist, und der Fortschritt kann entweder mit Trakt oder Nuvio Sync angezeigt werden.</string>
+    <string name="account_sign_in_description">Melden Sie sich an, um Ihre Bibliothek, Ihren Fortschritt, Add-ons und Plugins auf allen Geräten zu synchronisieren. Die Bibliothekssynchronisierung verwendet Notflix Sync, wenn Trakt nicht verbunden ist, und der Fortschritt kann entweder mit Trakt oder Notflix Sync angezeigt werden.</string>
     <string name="account_sync_code_title">Synchronisierungscode</string>
     <string name="account_sync_code_description">Synchronisieren Sie Geräte, ohne ein Konto zu erstellen.</string>
     <string name="account_linked_devices">Verbundene Geräte (%1$d)</string>
     <string name="account_no_linked_devices">Keine verknüpften Geräte</string>
     <string name="account_unlink">Verknüpfung aufheben</string>
-
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Episodenbewertungen werden geladen...</string>
     <string name="ratings_unavailable">Episodenbewertungen sind nicht verfügbar.</string>
     <string name="ratings_load_error">Episodenbewertungen können nicht geladen werden.</string>
     <string name="ratings_season_summary">Staffel %1$d – %2$d Episoden</string>
-
     <!-- SearchDiscoverSection -->
     <string name="discover_title">Entdecken</string>
     <string name="discover_load_more">Mehr laden</string>
@@ -1581,25 +1522,20 @@
     <string name="discover_empty_no_catalog_subtitle">Wählen Sie einen Entdeckungskatalog zum Durchsuchen aus</string>
     <string name="discover_empty_no_content_title">Kein Inhalt gefunden</string>
     <string name="discover_empty_no_content_subtitle">Versuchen Sie es mit einem anderen Genre oder Katalog</string>
-
     <!-- AddonManagerScreen -->
     <string name="addon_confirm_total_addons">Gesamtzahl der Add-ons: %1$d</string>
     <string name="addon_confirm_total_catalogs">Gesamtzahl der Kataloge: %1$d</string>
     <string name="addon_catalogs_types">Kataloge: %1$d – Typen: %2$s</string>
-
     <!-- PluginScreen -->
     <string name="plugin_and_more">... und %1$d weitere</string>
     <string name="plugin_providers_count">%1$d Anbieter</string>
     <string name="plugin_enabled">Aktiviert</string>
     <string name="plugin_disabled">Deaktiviert</string>
     <string name="plugin_no_repos">Es wurden noch keine Repositorys hinzugefügt.\nFügen Sie ein Repository hinzu, um zu beginnen.</string>
-
     <!-- ProfileSettingsContent -->
     <string name="profile_edit_title_id">Profil bearbeiten %1$d</string>
-
     <!-- PlaybackAudioSettings -->
     <string name="audio_passthrough_info">Audio-Passthrough (TrueHD, DTS, AC-3 usw.) erfolgt automatisch. Bei Anschluss an einen kompatiblen AV-Receiver oder eine Soundbar über HDMI wird verlustfreies Audio ohne Dekodierung und unverändert übertragen.</string>
-
     <!-- SidebarNavigation / MainActivity -->
     <string name="nav_home">Startseite</string>
     <string name="nav_discover">Entdecken</string>
@@ -1612,7 +1548,6 @@
     <string name="action_select">Auswählen</string>
     <string name="settings_rounded_ui">Abgerundete Benutzeroberfläche</string>
     <string name="cd_expand_sidebar">Seitenleiste erweitern</string>
-
     <string name="update_checking">Auf Updates prüfen…</string>
     <string name="update_download_complete">Update heruntergeladen. Bereit zum Installieren.</string>
     <string name="update_up_to_date">System ist aktuell. Letzte Änderungen:</string>
@@ -1622,7 +1557,6 @@
     <string name="update_ignore">Ignorieren</string>
     <string name="watchlist_added">Zur Beobachtungsliste hinzugefügt</string>
     <string name="watchlist_removed">Aus Beobachtungsliste entfernt</string>
-
     <!-- Profile PIN errors -->
     <string name="profile_pin_save_error">PIN konnte nicht gespeichert werden. Bitte erneut versuchen.</string>
     <string name="profile_pin_locked">Profil ist gesperrt. Bitte in %1$ds neu versuchen.</string>
@@ -1630,7 +1564,6 @@
     <string name="profile_pin_verify_error">PIN konnte nicht bestätigt werden. Bitte erneut versuchen.</string>
     <string name="profile_pin_incorrect">Aktuelle PIN ist falsch.</string>
     <string name="profile_pin_current_required">Dieses Profil hat bereits eine PIN. Bitte die aktuelle PIN eingeben um sie anzupassen.</string>
-
     <!-- Account Screen -->
     <string name="account_signin_create_title">Einlogggen / Konto erstellen</string>
     <string name="account_signin_create_desc">E-Mail und Passwort eingeben um ein neues Konto zu erstellen oder dich anzumelden.</string>
@@ -1639,28 +1572,23 @@
     <string name="account_signed_in_as">Einloggen als</string>
     <string name="account_generate_sync_signed_in_desc">Code erstellen damit andere Geräte sich mit diesem Konto synchronisieren können.</string>
     <string name="account_unknown_device">Unbekanntes Gerät</string>
-
     <!-- Sync screens -->
     <string name="sync_claim_linking">Verbinde\u2026</string>
     <string name="sync_generate_generating">Generiere\u2026</string>
     <string name="sync_generate_code_btn">Code generieren</string>
-
     <!-- Search -->
     <string name="search_no_results_title">keine Ergebnisse</string>
     <string name="search_no_results_subtitle">Versuche andere Suchwörter</string>
     <string name="discover_disabled_title">Entdecken ist deaktiviert</string>
     <string name="discover_disabled_subtitle">Schalte Entdecken in den Layout-Einstellungen ein</string>
-
     <!-- Library -->
     <string name="library_list_create_dialog_title">Liste erstellen</string>
     <string name="library_list_edit_dialog_title">Liste bearbeiten</string>
     <string name="library_sync_btn">Synchronisieren</string>
     <string name="library_syncing_btn">Synchronisiere\u2026</string>
-
     <!-- Error messages (shared) -->
     <string name="error_network_required">Mit Wi-Fi oder Ethernet verbinden um diese Funktion nutzen zu können</string>
     <string name="error_server_ports_unavailable">Server konnte nicht gestartet werden. Alle Ports sind in Benutzung.</string>
-
     <!-- Plugin errors -->
     <string name="plugin_error_invalid_url">Bitte eine gültige URL eingeben</string>
     <string name="plugin_error_add_repo">Failed to add repository: %1$s</string>
@@ -1671,7 +1599,6 @@
     <string name="plugin_repo_added_with_providers">Added %1$s with %2$d providers</string>
     <string name="plugin_repo_removed">Repository removed</string>
     <string name="plugin_repo_refreshed">Repository refreshed</string>
-
     <!-- Trakt errors -->
     <string name="trakt_error_code_expired">Geräte-Code abgelaufen. Neustarten.</string>
     <string name="trakt_error_code_used">Geräte-Code wurde bereits verwendet. Neustarten.</string>
@@ -1695,38 +1622,28 @@
     <string name="trakt_status_rate_limited_slowing_polling">Rate limited, slowing down polling...</string>
     <string name="trakt_user_fallback">Trakt user</string>
     <string name="trakt_error_failed_start">Failed to start Trakt auth</string>
-
     <!-- General errors -->
     <string name="error_unknown">Unbekannter Fehler</string>
     <string name="addon_error_not_found">Add-On nicht gefunden</string>
-
     <!-- Account errors -->
     <string name="account_error_signin_required">Bitte zuerst einloggen.</string>
-
     <!-- Search errors -->
     <string name="search_error_no_catalogs">Keine durchsuchbaren Kataloge in installieren Add-Ons gefunden</string>
-
     <!-- Home errors -->
     <string name="home_error_no_addons">Keine Add-Ons installiert</string>
     <string name="home_error_no_catalog_addons">Keine Katalog-Add-Ons installiert</string>
-
     <!-- Player errors -->
     <string name="player_error_no_stream_url">No stream URL provided</string>
     <string name="player_error_failed_start_torrent">Failed to start torrent: %1$s</string>
-
     <!-- Playback subtitle settings -->
     <string name="subtitle_style_weight">Weight</string>
-
     <!-- Plugin screen -->
     <string name="plugin_version">Version %1$s</string>
-
     <!-- Stream screen -->
     <string name="stream_episode_label">S%1$d E%2$d</string>
-
     <!-- Episode ratings -->
     <string name="ratings_season_label">S%1$d</string>
     <string name="ratings_episode_label">E%1$d</string>
-
     <!-- Content descriptions -->
     <string name="cd_play">Abspielen</string>
     <string name="cd_pause">Pausieren</string>
@@ -1757,7 +1674,7 @@
     <string name="cd_preview">Vorschau</string>
     <string name="cd_test">Prüfen</string>
     <string name="cd_unlink">Link aufheben</string>
-    <string name="cd_nuvio_logo">NuvioTV</string>
+    <string name="cd_nuvio_logo">Notflix TV</string>
     <string name="cd_trakt_logo">Trakt Logo</string>
     <string name="cd_trakt_qr">Trakt Aktivierungs-QR</string>
     <string name="cd_imdb">IMDb</string>
@@ -1768,14 +1685,12 @@
     <string name="cd_expand">Expand %1$s</string>
     <string name="cd_collapse">Collapse %1$s</string>
     <string name="cd_qr_login">QR login code</string>
-    <string name="cd_nuvio">Nuvio</string>
-
+    <string name="cd_nuvio">Notflix</string>
     <!-- Debug -->
     <string name="debug_signin_success">Signed in successfully</string>
     <string name="debug_generate_description">Debug-generated %1$s item #%2$d</string>
     <string name="debug_generate_result_failed">Failed: %1$s</string>
     <string name="debug_generate_library_result_added">Added %1$d items to library</string>
-
     <!-- Collection Management -->
     <string name="collections_header">Collections</string>
     <string name="collections_delete_confirm_title">Delete Collection?</string>
@@ -1812,7 +1727,6 @@
     <string name="collections_valid_summary">%1$d collection(s), %2$d folder(s)</string>
     <string name="collections_confirm_import">Confirm Import</string>
     <string name="collections_folder_count">%1$d folder(s)</string>
-
     <!-- Collection Editor -->
     <string name="collections_editor_row_title">Row Title</string>
     <string name="collections_editor_save">Save</string>
@@ -1906,11 +1820,11 @@
     <string name="collections_editor_tmdb_help_discover">Build a live TMDB row using optional filters. Leave fields empty when you do not need that filter.</string>
     <string name="collections_editor_tmdb_search_helper">Examples: Marvel Studios, 420, or https://www.themoviedb.org/company/420.</string>
     <string name="collections_editor_tmdb_collection_helper">Example: Star Wars Collection, Harry Potter Collection, or a collection URL.</string>
-    <string name="collections_editor_tmdb_network_helper">Example IDs: Netflix 213, HBO 49, Disney+ 2739.</string>
+    <string name="collections_editor_tmdb_network_helper">Example IDs: Prime Video 1024, HBO 49, Disney+ 2739.</string>
     <string name="collections_editor_tmdb_list_helper">Example: https://www.themoviedb.org/list/8504994 or 8504994.</string>
     <string name="collections_editor_tmdb_person_id">Person ID</string>
     <string name="collections_editor_tmdb_person_helper">Example: https://www.themoviedb.org/person/31-tom-hanks or 31.</string>
-    <string name="collections_editor_tmdb_title_helper">Shown as the row/tab name. If blank, Nuvio creates one from the source.</string>
+    <string name="collections_editor_tmdb_title_helper">Shown as the row/tab name. If blank, Notflix creates one from the source.</string>
     <string name="collections_editor_tmdb_quick_genres">Quick genres</string>
     <string name="collections_editor_tmdb_quick_languages">Quick languages</string>
     <string name="collections_editor_tmdb_quick_countries">Quick countries</string>
@@ -1936,7 +1850,7 @@
     <string name="collections_editor_tmdb_companies">Company IDs</string>
     <string name="collections_editor_tmdb_companies_helper">Use studio/company IDs. Quick chips fill common examples.</string>
     <string name="collections_editor_tmdb_networks">Network IDs</string>
-    <string name="collections_editor_tmdb_networks_helper">For series only. Use network IDs like Netflix 213 or HBO 49.</string>
+    <string name="collections_editor_tmdb_networks_helper">For series only. Use network IDs like Disney+ 2739 or HBO 49.</string>
     <string name="collections_editor_tmdb_year">Year</string>
     <string name="collections_editor_tmdb_year_helper">Use a four-digit year, for example 2024.</string>
     <string name="collections_editor_sort_original">Original</string>
@@ -1965,7 +1879,7 @@
     <string name="collections_editor_tmdb_placeholder_list">https://www.themoviedb.org/list/8504994 or 8504994</string>
     <string name="collections_editor_tmdb_placeholder_collection">10 for Star Wars Collection</string>
     <string name="collections_editor_tmdb_placeholder_company">Marvel Studios, 420, or company URL</string>
-    <string name="collections_editor_tmdb_placeholder_network">213 for Netflix, 49 for HBO, 2739 for Disney+</string>
+    <string name="collections_editor_tmdb_placeholder_network">1024 for Prime Video, 49 for HBO, 2739 for Disney+</string>
     <string name="collections_editor_tmdb_person_placeholder">31 for Tom Hanks, or person URL</string>
     <string name="collections_editor_trakt_id_placeholder">https://trakt.tv/lists/123456 or 123456</string>
     <string name="collections_editor_url_short_placeholder">https://...</string>
@@ -2025,21 +1939,19 @@
     <string name="collection_editor_folder_count_other">%1$d items</string>
     <string name="collections_editor_delete_folder_title">Delete Folder?</string>
     <string name="collections_editor_delete_folder_subtitle">This will permanently delete \"%1$s\" and its contents.</string>
-    <string name="collections_editor_tmdb_movie_title_placeholder">Marvel Movies, Netflix Originals, Pixar</string>
+    <string name="collections_editor_tmdb_movie_title_placeholder">Marvel Movies, HBO Originals, Pixar</string>
     <string name="collections_editor_tmdb_tv_title_placeholder">Best Action Movies, Korean Dramas, 2024 Animation</string>
     <string name="collections_editor_tmdb_person_title_placeholder">Tom Hanks Movies, Favorite Actors</string>
     <string name="collections_editor_tmdb_director_title_placeholder">Christopher Nolan Movies, Favorite Directors</string>
     <string name="collections_editor_tmdb_keywords_placeholder">9715 for superhero</string>
     <string name="collections_editor_tmdb_companies_placeholder">420 for Marvel Studios</string>
-    <string name="collections_editor_tmdb_networks_placeholder">213 for Netflix</string>
+    <string name="collections_editor_tmdb_networks_placeholder">2739 for Disney+</string>
     <string name="folder_detail_not_found">Folder not found</string>
     <string name="cast_error_load_details_for">Could not load details for %1$s</string>
     <string name="tmdb_entity_error_load_named">Could not load %1$s</string>
     <string name="tmdb_entity_error_load">Could not load TMDB entity</string>
-
     <!-- Catalog see-all fallback -->
     <string name="catalog_see_all_title_fallback">Catalog</string>
-
     <!-- Collection editor: emoji categories -->
     <string name="collections_editor_emoji_category_streaming">Streaming</string>
     <string name="collections_editor_emoji_category_genres">Genres</string>
@@ -2054,7 +1966,7 @@
     <string name="collections_editor_emoji_category_flags">Flags</string>
     <string name="collections_editor_emoji_category_symbols">Symbols</string>
     <!-- Collection editor: TMDB picker placeholders + genres -->
-    <string name="collections_editor_tmdb_network_placeholder_example">213 for Netflix, 49 for HBO, 2739 for Disney+</string>
+    <string name="collections_editor_tmdb_network_placeholder_example">1024 for Prime Video, 49 for HBO, 2739 for Disney+</string>
     <string name="collections_editor_tmdb_collection_placeholder_example">10 for Star Wars Collection</string>
     <string name="collections_editor_tmdb_company_placeholder_example">Marvel Studios, 420, or company URL</string>
     <string name="collections_editor_tmdb_genre_action">Action</string>
@@ -2080,10 +1992,8 @@
     <string name="autoplay_regex_preset_english">English</string>
     <string name="autoplay_regex_preset_no_cam_ts">No CAM/TS</string>
     <string name="autoplay_regex_preset_no_remux_hdr">No REMUX/HDR</string>
-
     <!-- Playback settings sections -->
-    <string name="playback_player_internal_desc">Use NuvioTV\'s built-in player</string>
-
+    <string name="playback_player_internal_desc">Use Notflix TV\'s built-in player</string>
     <!-- Player runtime: torrent overlay + tracks -->
     <string name="player_torrent_peer_info">%1$d seeds · %2$d peers</string>
     <string name="player_torrent_buffered_status">%1$s buffered · %2$s · %3$s</string>
@@ -2092,7 +2002,6 @@
     <string name="player_torrent_connecting_peers">Connecting to peers…</string>
     <string name="player_track_audio_fallback">Audio %1$d</string>
     <string name="player_track_subtitle_fallback">Subtitle %1$d</string>
-
     <!-- Player runtime: error recovery -->
     <string name="player_error_stream_blocked">\n\nThe stream source is blocked or restricted. Try a different source.</string>
     <string name="player_error_stream_removed">\n\nThe stream link has expired or been removed. Try a different source.</string>
@@ -2112,7 +2021,6 @@
     <string name="subtitle_timing_load_lines_failed">Failed to load subtitle lines.</string>
     <string name="subtitle_download_failed_http">Subtitle download failed (HTTP %1$d)</string>
     <string name="subtitle_download_empty_content">Subtitle download returned empty content.</string>
-
     <!-- Collection import errors -->
     <string name="collections_import_error_empty_input">Empty input</string>
     <string name="collections_import_error_expected_array">Invalid format: expected an array</string>
@@ -2130,7 +2038,6 @@
     <string name="collections_import_error_missing_tmdb_type">Collection \"%1$s\", folder \"%2$s\", source %3$d: missing TMDB source type</string>
     <string name="collections_import_error_missing_trakt_list_id">Collection \"%1$s\", folder \"%2$s\", source %3$d: missing Trakt list ID</string>
     <string name="collections_import_error_json_parse">JSON parse error: %1$s</string>
-
     <!-- Library messages -->
     <string name="library_synced">Bibliothek synchronisiert</string>
     <string name="library_error_refresh_failed">Bibliothek-Synchronisierung fehlgeschlagen</string>
@@ -2148,7 +2055,6 @@
     <string name="library_privacy_link">Link</string>
     <string name="library_privacy_friends">Freunde</string>
     <string name="library_privacy_public">Öffentlich</string>
-
     <!-- Trakt errors -->
     <string name="trakt_error_auth_required">Trakt authentication required</string>
     <string name="trakt_library_error_request_failed">Trakt request failed</string>
@@ -2170,7 +2076,6 @@
     <string name="trakt_error_insufficient_ids_mark_watched">Insufficient Trakt IDs to mark watched</string>
     <string name="trakt_error_request_failed">Trakt request failed</string>
     <string name="trakt_error_mark_watched_failed">Failed to mark watched on Trakt (%1$d)</string>
-
     <!-- Detail / poster options errors -->
     <string name="detail_error_update_library_failed">Failed to update library</string>
     <string name="detail_error_load_lists_failed">Failed to load lists</string>
@@ -2179,11 +2084,9 @@
     <string name="detail_error_update_episode_watched_failed">Failed to update episode watched status</string>
     <string name="poster_options_error_load_lists_failed">Failed to load lists</string>
     <string name="poster_options_error_update_lists_failed">Failed to update lists</string>
-
     <!-- Search errors -->
     <string name="search_error_load_addons_failed">Failed to load addons</string>
     <string name="search_error_failed">Search failed</string>
-
     <!-- Stream / TMDB / addons fallbacks -->
     <string name="stream_unknown">Unknown Stream</string>
     <string name="stream_embedded_group">Embedded Streams</string>
@@ -2194,10 +2097,8 @@
     <string name="web_tmdb_company_fallback">TMDB Company %1$d</string>
     <string name="web_tmdb_collection_fallback">TMDB Collection %1$d</string>
     <string name="web_error_invalid_request_body">Invalid request body</string>
-
     <!-- Subtitle preferred language fallback -->
     <string name="language_english">English</string>
-
     <!-- Supporters / contributors / sponsors errors -->
     <string name="supporters_error_load">Unable to load supporters.</string>
     <string name="contributors_error_load">Unable to load contributors.</string>
@@ -2206,21 +2107,16 @@
     <string name="contributors_error_api_http">Contributors API error: %1$d</string>
     <string name="supporters_error_api_http">Donations API error: %1$d</string>
     <string name="sponsors_error_api_http">Sponsors API error: %1$d</string>
-
     <!-- Contributor role badges -->
     <string name="contributor_role_translator">Translator</string>
     <string name="contributor_role_maintainer">Maintainer</string>
-
     <!-- Network / safe API errors -->
     <string name="network_error_empty_response_body">Empty response body</string>
     <string name="network_error_unknown">Unknown error occurred</string>
-
     <!-- Network settings: fast.com errors -->
     <string name="network_fast_error_script_path_missing">fast.com: script path not found</string>
     <string name="network_fast_error_token_missing">fast.com: token not found in bundle</string>
-
     <!-- Torrent service / TorrServer binary errors -->
-
     <!-- Player runtime: stream / external link errors -->
     <string name="player_torrent_starting_engine">Starting P2P engine…</string>
     <string name="player_torrent_rebuffer_status">%1$s buffered</string>
@@ -2228,7 +2124,6 @@
     <string name="player_stream_error_open_external_link_failed">Unable to open external link</string>
     <string name="player_stream_error_invalid_url">Invalid stream URL</string>
     <string name="player_stream_error_missing_content_type">Missing content type</string>
-
     <!-- Meta repository: addon detail error fragments -->
     <string name="meta_error_detail_no_metadata_for_id">returned no metadata for this id</string>
     <string name="meta_error_detail_addon_unreachable">could not reach the addon server</string>
@@ -2236,7 +2131,6 @@
     <string name="meta_error_detail_addon_timeout">the addon request timed out</string>
     <string name="meta_error_detail_addon_cleartext_blocked">the addon uses an insecure HTTP connection blocked by Android</string>
     <string name="meta_error_detail_addon_request_failed">the addon request failed</string>
-
     <!-- Stream repository: addon detail error fragments + fetch -->
     <string name="stream_error_detail_no_streams_for_id">returned no streams for this id</string>
     <string name="stream_error_detail_addon_unreachable">could not reach the addon server</string>
@@ -2245,23 +2139,18 @@
     <string name="stream_error_detail_addon_cleartext_blocked">the addon uses an insecure HTTP connection blocked by Android</string>
     <string name="stream_error_detail_addon_request_failed">the addon request failed</string>
     <string name="stream_error_fetch_failed">Failed to fetch streams</string>
-
     <!-- Trakt: paginated fetch + comments -->
     <string name="trakt_library_error_paginated_fetch_failed">Trakt paginated fetch failed (%1$d)</string>
-
     <!-- Home: poster long-press list picker errors -->
     <string name="home_poster_lists_error_load_failed">Failed to load lists</string>
     <string name="home_poster_lists_error_update_failed">Failed to update lists</string>
-
     <!-- Profile selection: PIN overlay messages -->
     <string name="profile_pin_saved_for_profile">PIN saved for %1$s.</string>
     <string name="profile_pin_lock_removed_for_profile">PIN lock removed for %1$s.</string>
-
     <!-- Trakt: Related / comments / list items error fallbacks -->
     <string name="trakt_related_error_request_failed">Trakt related request failed</string>
     <string name="trakt_comments_error_request_failed">Trakt comments request failed</string>
     <string name="trakt_library_error_fetch_list_items">Failed to fetch list items</string>
-
     <string name="music_downloads_channel_name">"Musik-Downloads"</string>
     <string name="music_party_channel_name">"Musikparty"</string>
     <string name="cw_episodes_left">"%1$d EP übrig"</string>
@@ -2345,4 +2234,80 @@
     <string name="update_ready_closes">"Download abgeschlossen. Die App wird während der Installation des Updates geschlossen, was eine Minute dauern kann. Öffnen Sie es anschließend erneut."</string>
     <string name="update_ready_closes_and_reopens">"Download abgeschlossen. Die App wird während der Installation des Updates geschlossen und erneut geöffnet, was eine Minute dauern kann."</string>
     <string name="settings_vpn">VPN</string>
+    <string name="autoplay_priority_audio_languages_title">Audiosprachen</string>
+    <string name="autoplay_priority_audio_languages_desc">Wähle eine oder mehrere Sprachen. Ohne Auswahl wird jede Sprache akzeptiert.</string>
+    <string name="autoplay_priority_audio_languages_any">Beliebig</string>
+    <string name="autoplay_priority_priority_title">Priorisieren</string>
+    <string name="autoplay_priority_priority_desc">«Qualität» behält die aktuelle Reihenfolge. «Sprache» probiert alle Qualitäten der ersten Sprache, bevor die nächste folgt.</string>
+    <string name="autoplay_priority_priority_quality">Qualität</string>
+    <string name="autoplay_priority_priority_language">Sprache</string>
+    <string name="autoplay_priority_audio_order_title">Ausgewählte Sprachen in Reihenfolge</string>
+    <string name="layout_cw_card_style_title">Stil für Weiterschauen</string>
+    <string name="notflix_for_you">Für dich</string>
+    <string name="notflix_player_seek_backward">%1$d s zurück</string>
+    <string name="notflix_player_seek_forward">%1$d s vor</string>
+    <string name="cd_notflix_sharpen_on">Schärfe an</string>
+    <string name="cd_notflix_sharpen_off">Schärfe aus</string>
+    <string name="notflix_intro_enabled">Intro beim Start</string>
+    <string name="notflix_intro_sound">Intro-Ton</string>
+    <string name="notflix_intro_on">An</string>
+    <string name="notflix_intro_off">Aus</string>
+    <string name="notflix_intro_skip">Intro überspringen</string>
+    <string name="notflix_intro_help">Nur dieses Profil und Gerät. Änderungen gelten beim nächsten App-Start.</string>
+    <string name="notflix_preview_enabled">Trailer auf Karten</string>
+    <string name="notflix_preview_sound">Trailer-Ton</string>
+    <string name="notflix_ui_sounds">Oberflächentöne</string>
+    <string name="notflix_preview_help">Nur dieses Profil und Gerät. Eine stabil fokussierte Karte kann eine Vorschau abspielen. Reduzierte Bewegung hält das Artwork statisch.</string>
+    <string name="notflix_ratings_via_mdblist">Bewertungen · MDBList</string>
+    <string name="notflix_ratings_rt_critics">Rotten Tomatoes · Kritiker</string>
+    <string name="notflix_ratings_rt_audience">Rotten Tomatoes · Publikum</string>
+    <string name="notflix_wikipedia_enabled">Wikipedia-Auszug</string>
+    <string name="notflix_wikipedia_help">Nur dieses Profil und Gerät. Beim Öffnen einer geeigneten Detailseite werden Wikidata und Wikipedia mit ihrer öffentlichen Kennung und dem Artikeltitel abgefragt. Deaktiviere dies, um diese externen Anfragen zu stoppen.</string>
+    <string name="notflix_wikipedia_title">Was Kritiker sagten · Wikipedia</string>
+    <string name="notflix_wikipedia_english">Enzyklopädischer Auszug zur Rezeption · auf Englisch</string>
+    <string name="notflix_wikipedia_spanish">Enzyklopädischer Auszug zur Rezeption · auf Spanisch</string>
+    <string name="notflix_wikipedia_credit">Auszug von Wikipedia-Autoren · CC BY-SA 4.0 · ausgewählt und gekürzt</string>
+    <string name="notflix_wikipedia_source">Quelle und Namensnennung</string>
+    <string name="notflix_wikipedia_section">Abschnitt: %1$s</string>
+    <string name="notflix_wikipedia_revision">Artikelversion: %1$s</string>
+    <string name="notflix_wikipedia_fetched">Abgerufen: %1$s (UTC)</string>
+    <string name="notflix_wikipedia_changes">Ausgewählte Absätze und vollständige Sätze; Referenzen und nicht-textuelle Elemente entfernt. Dies ist kein Rotten Tomatoes-Konsens und keine KI-Zusammenfassung. Keine automatische Übersetzung.</string>
+    <string name="notflix_wikipedia_close">Schließen</string>
+    <string name="notflix_home_collection_title">Notflix-Startseite</string>
+    <string name="notflix_home_folder_popular_movies">Beliebte Filme</string>
+    <string name="notflix_home_folder_popular_series">Beliebte Serien</string>
+    <string name="notflix_home_folder_animated_movies">Animationsfilme</string>
+    <string name="notflix_home_folder_new_movies">Neue Filme</string>
+    <string name="notflix_home_folder_new_series">Neue Serien</string>
+    <string name="notflix_home_folder_family_movies">Familienfilme</string>
+    <string name="notflix_home_folder_action">Action</string>
+    <string name="notflix_home_folder_comedy">Komödie</string>
+    <string name="notflix_home_folder_sci_fi">Sci-Fi</string>
+    <string name="notflix_home_folder_drama_series">Dramaserien</string>
+    <string name="notflix_home_folder_featured_movies">Empfohlene Filme</string>
+    <string name="notflix_kids_folder_animated_series">Animationsserien</string>
+    <string name="notflix_kids_folder_family_series">Familienserien</string>
+    <string name="notflix_kids_tmdb_required">KIDS-Profile benötigen einen TMDB-Schlüssel, um die Altersfreigabe jedes Titels zu kennen.</string>
+    <string name="notflix_collection_help">Erstelle die offizielle Sammlung %1$s mit elf Ordnern. Bestehende Sammlungen und Änderungen bleiben erhalten.</string>
+    <string name="notflix_collection_create">%1$s erstellen</string>
+    <string name="notflix_collection_creating">%1$s wird erstellt…</string>
+    <string name="notflix_collection_manage">Sammlungen verwalten</string>
+    <string name="notflix_collection_created_local">Auf diesem Gerät erstellt. Ohne Konto wurde sie nicht hochgeladen.</string>
+    <string name="notflix_collection_exists">Eine Sammlung mit diesem Namen oder dieser Kennung existiert bereits. Ihre Änderungen wurden beibehalten.</string>
+    <string name="notflix_collection_context_changed">Profil oder Darstellung hat sich geändert. Die Erstellung wurde nicht gestartet.</string>
+    <string name="notflix_collection_account_pending">Die Erstellung mit Konto wartet auf eine sichere Synchronisierung. Keine Sammlung wurde geändert.</string>
+    <string name="notflix_collection_failed">Die Sammlung konnte nicht erstellt werden. Bestehende Sammlungen wurden beibehalten.</string>
+    <string name="notflix_collection_account_checking">Konto wird geprüft…</string>
+    <string name="notflix_collection_account_local">Kein Konto: Die Sammlung wird auf diesem Gerät gespeichert.</string>
+    <string name="notflix_collection_see_all">Alle anzeigen</string>
+    <string name="notflix_collection_empty">%1$s · Keine Titel verfügbar</string>
+    <string name="notflix_collection_unavailable">%1$s · Titel konnten nicht geladen werden</string>
+    <string name="notflix_billboard_play">Abspielen</string>
+    <string name="notflix_billboard_info">Mehr Informationen</string>
+    <string name="notflix_billboard_film">FILM</string>
+    <string name="notflix_billboard_series">SERIE</string>
+    <string name="notflix_billboard_play_description">%1$s abspielen</string>
+    <string name="notflix_billboard_info_description">Mehr Informationen: %1$s</string>
+    <string name="notflix_billboard_select">Titel %1$d von %2$d auswählen</string>
+    <string name="playback_unavailable_message">Kein Quellen-Add-on kann diesen Titel abspielen. Installiere eines unter Einstellungen › Add-ons (Anleitungen auf r/NotflixTV).</string>
 </resources>

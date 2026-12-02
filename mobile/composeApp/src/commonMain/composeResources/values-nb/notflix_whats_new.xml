@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 10.10: «What&apos;s new», texts of the TV (the items the phone also has). -->
+    <string name="notflix_tv_whats_new_title">Nyheter i Notflix</string>
+    <string name="notflix_tv_whats_new_version">Versjon %1$s</string>
+    <string name="notflix_tv_whats_new_ack">Skjønner</string>
+    <string-array name="notflix_tv_whats_new_items">
+        <item>Plex Media Server: logg inn med en kode på plex.tv/link.</item>
+        <item>Egne plakater (BetterPoster, RPDB…) synkronisert mellom tv og mobil, og du kan skjule radene «Min liste» og «For deg».</item>
+        <item>Undertekster viser sitt ekte navn og format, med egen ASS/SSA-stil og valgfri synkronisering etter lyden.</item>
+        <item>Foreldreveiledning nesten alltid, og neste episode forhåndslastes så den starter med en gang.</item>
+    </string-array>
+</resources>

@@ -15,6 +15,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.nuvio.tv.ui.appearance.LocalNotflixPresentation
+import com.nuvio.tv.updater.NotflixUpdateSource
 import com.nuvio.tv.updater.UpdateUiState
 
 @Composable
@@ -71,14 +73,14 @@ fun UpdateBannerHost(
         )
     }
 
-    if (showReleaseNotes && update != null) {
+    if (!notflixWithoutRepository && !staleNotflixUpdate && showReleaseNotes && update != null) {
         UpdateReleaseNotesDialog(
             update = update,
             onDismiss = { showReleaseNotes = false }
         )
     }
 
-    if (state.showUnknownSourcesDialog) {
+    if (!notflixWithoutRepository && state.showUnknownSourcesDialog) {
         UpdateUnknownSourcesDialog(
             onOpenSettings = onOpenUnknownSources,
             onDismiss = onDismissUnknownSources

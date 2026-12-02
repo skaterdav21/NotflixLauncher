@@ -231,6 +231,7 @@ class PlayerRuntimeController(
     internal var currentAddonLogo: String? = navigationArgs.addonLogo
     internal var currentStreamDescription: String? = navigationArgs.streamDescription
     internal var contentLanguage: String? = navigationArgs.contentLanguage
+    internal var autoPlayAudioLanguage: String? = navigationArgs.autoPlayAudioLanguage
     internal var currentVideoCodec: String? = null
     internal var currentVideoWidth: Int? = null
     internal var currentVideoHeight: Int? = null
@@ -631,9 +632,16 @@ class PlayerRuntimeController(
         PlayerSettings.DEFAULT_STILL_WATCHING_EPISODE_THRESHOLD
     internal var mpvHi10pGnextSoftwareFallbackEnabledSetting: Boolean = false
     internal var mpvHardwareDecodeModeSetting: MpvHardwareDecodeMode = MpvHardwareDecodeMode.AUTO_SAFE
+    /** Notflix sharpness experiment: off at the start of every playback (M45). */
+    internal var notflixSharpenSession: NotflixSharpenSession = NotflixSharpenSession.forPlayback()
     internal var mpvPreferredAudioLanguages: List<String> = emptyList()
     internal var currentStreamBingeGroup: String? = navigationArgs.bingeGroup
     internal var recordedPluginPlayIdentity: String? = null
+    /** Notflix: stream URL already checked for a short error clip, and the clips found, by add-on + file. */
+    internal var placeholderCheckedStreamUrl: String? = null
+    internal val placeholderStreamKeys = mutableSetOf<String>()
+    internal var placeholderFallbackAttempts: Int = 0
+    internal var placeholderFallbackJob: kotlinx.coroutines.Job? = null
     // Per-device delay + current stream's behaviorHints.audioDelayMs + the user's tweak on that stream.
     internal var audioDelayParts: AudioDelayParts = AudioDelayParts().withStream(navigationArgs.audioDelayMs ?: 0, navigationArgs.audioDelayLanguage)
     internal var hasAppliedRememberedAudioSelection: Boolean = false
@@ -664,6 +672,8 @@ class PlayerRuntimeController(
     internal var bufferLogJob: Job? = null
     internal val gainAudioProcessor = GainAudioProcessor()
     internal val nightModeAudioProcessor = NightModeAudioProcessor()
+    internal var sleepTimerJob: Job? = null
+    internal var sleepTimerOriginalVolume: Float? = null
     internal var loudnessEnhancer: LoudnessEnhancer? = null
     internal var trackSelector: DefaultTrackSelector? = null
     internal var currentMediaSession: MediaSession? = null
@@ -860,6 +870,7 @@ class PlayerRuntimeController(
         observeDeviceLocalTunneledSurfaceFill()
         observeDeviceLocalReleaseDecoderOnBackground()
         observePlayerStatsHud()
+        loadNightModePreference()
         observeStreamDelayTrackSelection()
     }
 
@@ -922,6 +933,8 @@ class PlayerRuntimeController(
         sourceStreamsScope = null
         episodeStreamsScope?.cancel()
         episodeStreamsScope = null
+        placeholderFallbackJob?.cancel()
+        placeholderFallbackJob = null
     }
 
 }

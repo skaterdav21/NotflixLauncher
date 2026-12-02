@@ -2,6 +2,8 @@ package com.nuvio.tv.data.repository
 
 import android.content.Context
 import com.nuvio.tv.data.local.AuthSessionNoticeDataStore
+import com.nuvio.tv.data.local.NotflixIntegrationConfig
+import com.nuvio.tv.data.local.NotflixIntegrationCredentials
 import com.nuvio.tv.data.local.TraktAuthDataStore
 import com.nuvio.tv.data.local.TraktAuthState
 import com.nuvio.tv.data.remote.api.TraktApi
@@ -31,7 +33,13 @@ class TraktAuthServiceTest {
             context = mockk<Context>(relaxed = true),
             traktApi = traktApi,
             traktAuthDataStore = traktAuthDataStore,
-            authSessionNoticeDataStore = authSessionNoticeDataStore
+            authSessionNoticeDataStore = authSessionNoticeDataStore,
+            integrationConfig = NotflixIntegrationConfig {
+                NotflixIntegrationCredentials(
+                    traktClientId = "test-client-id",
+                    traktClientSecret = "test-client-secret"
+                )
+            }
         )
 
         assertFalse(service.refreshTokenIfNeeded(force = true))

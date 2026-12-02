@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_offline_send">שליחה לטלוויזיה</string>
+    <string name="notflix_offline_address">כתובת או קישור QR</string>
+    <string name="notflix_offline_code">הקוד בטלוויזיה</string>
+    <string name="notflix_offline_send_instructions">בטלוויזיה, פתחו הורדות ← קבלה מהטלפון וסרקו את קוד ה-QR. אפשר גם להדביק את הקישור או להזין את הפרטים שמוצגים בטלוויזיה.</string>
+    <string name="notflix_offline_send_done">הסרטון הועתק. אפשר להפעיל אותו מהורדות בטלוויזיה.</string>
+    <string name="notflix_offline_send_failed">ההעתקה נקטעה. בדקו את הורדות בטלוויזיה. אם הסרטון חסר, התחילו קבלה חדשה.</string>
+    <string name="notflix_offline_paired">הטלוויזיה מוכנה. בחרו הורדה שהושלמה כדי לשלוח.</string>
+    <string name="notflix_offline_local_missing">הקובץ שהורד כבר לא נמצא בטלפון הזה.</string>
+    <string name="notflix_offline_bad_code">הטלוויזיה דחתה את הקוד. סרקו שוב את קוד ה-QR הנוכחי.</string>
+    <string name="notflix_offline_expired">פג תוקף ההפעלה בטלוויזיה. פתחו את קבלה מהטלפון וסרקו את קוד ה-QR החדש.</string>
+    <string name="notflix_offline_tv_full">אין מספיק מקום פנוי בטלוויזיה לסרטון הזה.</string>
+    <string name="notflix_offline_unsupported">הטלוויזיה לא תומכת בפורמט הווידאו הזה.</string>
+    <string name="notflix_offline_unreachable">לא ניתן להתחבר לטלוויזיה. השאירו את קבלה מהטלפון פתוח ובדקו שהטלפון והטלוויזיה באותה רשת מקומית.</string>
+</resources>

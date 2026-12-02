@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Notflix mobile translations. -->
+    <string name="action_back">Atrás</string>
+    <string name="settings_appearance_app_language_device">Idioma del dispositivo</string>
+    <string name="lang_albanian">albanés</string>
+    <string name="lang_arabic">árabe</string>
+    <string name="lang_bengali">bengalí</string>
+    <string name="lang_bosnian">bosnio</string>
+    <string name="lang_bulgarian">búlgaro</string>
+    <string name="lang_chinese_simplified">chino (simplificado)</string>
+    <string name="lang_chinese_traditional">chino (tradicional)</string>
+    <string name="lang_croatian">croata</string>
+    <string name="lang_czech">checo</string>
+    <string name="lang_danish">danés</string>
+    <string name="lang_dutch">neerlandés</string>
+    <string name="lang_english">Inglés</string>
+    <string name="lang_french">francés</string>
+    <string name="lang_german">alemán</string>
+    <string name="lang_greek">griego</string>
+    <string name="lang_hebrew">hebreo</string>
+    <string name="lang_hindi">Hindi</string>
+    <string name="lang_hungarian">húngaro</string>
+    <string name="lang_indonesian">indonesio</string>
+    <string name="lang_italian">italiano</string>
+    <string name="lang_japanese">Japonés</string>
+    <string name="lang_lithuanian">lituano</string>
+    <string name="lang_norwegian">noruego bokmal</string>
+    <string name="lang_polish">polaco</string>
+    <string name="lang_portuguese_portugal">portugués (Portugal)</string>
+    <string name="lang_portuguese_brazil">portugués (Brasil)</string>
+    <string name="lang_romanian">rumano</string>
+    <string name="lang_russian">ruso</string>
+    <string name="lang_serbian">serbio</string>
+    <string name="lang_slovak">eslovaco</string>
+    <string name="lang_slovenian">esloveno</string>
+    <string name="lang_spanish">Español</string>
+    <string name="lang_spanish_latin_america">español (Latinoamérica)</string>
+    <string name="lang_swedish">sueco</string>
+    <string name="lang_tamil">tamil</string>
+    <string name="lang_turkish">turco</string>
+    <string name="lang_ukrainian">ucraniano</string>
+    <string name="lang_urdu">urdu</string>
+    <string name="lang_vietnamese">vietnamita</string>
+    <string name="home_empty_no_rows_message">Los addons instalados no exponen actualmente catálogos compatibles con el tablero sin extras requeridos.</string>
+    <string name="home_empty_no_rows_title">No hay filas de inicio disponibles</string>
+    <string name="cw_airs_today_short">Hoy</string>
+    <string name="cw_airs_tomorrow_short">Mañana</string>
+    <string name="compose_player_speed">Velocidad de Reproducción</string>
+    <string name="random_episode_title">Aleatorio</string>
+    <string name="shuffle_stop">Detener reproducción aleatoria</string>
+</resources>

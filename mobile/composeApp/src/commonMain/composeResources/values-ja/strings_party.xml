@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="party_start_title">一緒に視聴</string>
+    <string name="party_host">ホスト</string>
+    <string name="party_status_offline">オフライン</string>
+</resources>

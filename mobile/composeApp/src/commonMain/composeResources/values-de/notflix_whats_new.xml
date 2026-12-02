@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 10.10: «What&apos;s new», texts of the TV (the items the phone also has). -->
+    <string name="notflix_tv_whats_new_title">Neu in Notflix</string>
+    <string name="notflix_tv_whats_new_version">Version %1$s</string>
+    <string name="notflix_tv_whats_new_ack">Verstanden</string>
+    <string-array name="notflix_tv_whats_new_items">
+        <item>Plex Media Server: Melde dich mit einem Code auf plex.tv/link an.</item>
+        <item>Eigene Poster (BetterPoster, RPDB…) zwischen TV und Handy synchronisiert, und die Reihen „Meine Liste“ und „Für dich“ lassen sich ausblenden.</item>
+        <item>Untertitel zeigen ihren echten Namen und ihr Format, mit eigenem ASS/SSA-Stil und optionaler Synchronisierung per Audio.</item>
+        <item>Fast immer eine Altersfreigabe-Info, und die nächste Folge wird vorgeladen, damit sie sofort startet.</item>
+    </string-array>
+</resources>

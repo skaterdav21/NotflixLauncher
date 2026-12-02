@@ -1,12 +1,11 @@
 <resources>
-    <string name="app_name">நுவியோ</string>
+    <string name="app_name">NotFlix</string>
     <string name="tv_channel_continue_watching">தொடர்ந்து பார்க்கவும்</string>
     <string name="type_movie">திரைப்படம்</string>
     <string name="type_movies">திரைப்படங்கள்</string>
     <string name="type_series">தொடர்</string>
     <string name="type_series_plural">தொடர்கள்</string>
     <string name="type_unknown">தெரியாதது</string>
-
     <!-- WebConfigServers -->
     <string name="web_manage_addons_title">ஆடான்களை நிர்வகிக்கவும்</string>
     <string name="web_manage_addons_subtitle">ஆடான்கள், பட்டியல்கள் மற்றும் தொகுப்புகளை நிர்வகிக்கவும்</string>
@@ -96,14 +95,12 @@
     <string name="web_import_error_source_missing_trakt_id">தொகுப்பு \"{collection}\", கோப்புறை \"{folder}\", மூலம் {index}: Trakt list ID இல்லை</string>
     <string name="web_import_success">{count} தொகுப்பு(கள்) இறக்குமதி செய்யப்பட்டன. சரிபார்த்து மாற்றங்களை சேமிக்கவும்.</string>
     <string name="web_import_invalid_json">தவறான JSON</string>
-
     <!-- HomeScreen -->
     <string name="home_no_addons">ஆடான்கள் எதுவும் நிறுவப்படவில்லை. தொடங்க ஒன்றை சேர்க்கவும்.</string>
     <string name="home_no_catalog_addons">பட்டியல் ஆடான்கள் எதுவும் நிறுவப்படவில்லை. உள்ளடக்கத்தை பார்க்க ஒரு பட்டியல் ஆடானை நிறுவவும்.</string>
     <string name="auth_notice_nuvio_logged_out">நீங்கள் நுவியோவில் இருந்து வெளியேற்றப்பட்டுள்ளீர்கள். மீண்டும் உள்நுழையவும்.</string>
     <string name="auth_notice_trakt_logged_out">நீங்கள் ட்ராக்டில் இருந்து வெளியேற்றப்பட்டுள்ளீர்கள். மீண்டும் இணைக்கவும்.</string>
     <string name="error_generic">ஒரு பிழை ஏற்பட்டது</string>
-
     <!-- ErrorState -->
     <string name="action_retry">மீண்டும் முயற்சி</string>
     <string name="error_state_generic_issue">ஏதோ தவறு ஏற்பட்டது.</string>
@@ -138,8 +135,7 @@
     <string name="error_stream_tried_none">முயற்சித்த stream ஆடான்கள்: %1$s. இவற்றில் எதுவும் id=%2$s (type=%3$s) க்கான streams வழங்கவில்லை.</string>
     <string name="error_stream_tried_generic">முயற்சித்த stream ஆடான்கள்: %1$s. id=%2$s (type=%3$s) க்கான streams ஏற்ற முடியவில்லை.</string>
     <string name="error_stream_tried_issues">முயற்சித்த stream ஆடான்கள்: %1$s. id=%2$s (type=%3$s) க்கான streams ஏற்ற முடியவில்லை. சிக்கல்கள்: %4$s.</string>
-
-        <!-- ContinueWatchingSection -->
+    <!-- ContinueWatchingSection -->
     <string name="continue_watching">தொடர்ந்து பார்க்க</string>
     <string name="cw_upcoming">வரவுள்ளது</string>
     <string name="cw_next_up">அடுத்து</string>
@@ -156,12 +152,10 @@
     <string name="cw_action_remove">நீக்கு</string>
     <string name="cw_dialog_subtitle">இந்த உருப்படிக்கு என்ன செய்ய வேண்டும் என்பதை தேர்வு செய்யவும்.</string>
     <string name="home_poster_dialog_subtitle">தலைப்பு செயல்கள்</string>
-
     <!-- CatalogRowSection -->
     <string name="catalog_from_addon">%1$s இலிருந்து</string>
     <string name="action_see_all">அனைத்தையும் காண்க</string>
     <string name="action_load_more">மேலும் ஏற்று</string>
-
     <!-- HeroSection -->
     <string name="hero_creator">உருவாக்கியவர்: %1$s</string>
     <string name="hero_director">இயக்குனர்: %1$s</string>
@@ -175,7 +169,6 @@
     <string name="hero_play_trailer">ட்ரெய்லர் இயக்கு</string>
     <string name="hero_press_back_trailer">ட்ரெய்லரிலிருந்து வெளியேற பின் அழுத்தவும்</string>
     <string name="cd_rating">மதிப்பீடு</string>
-
     <!-- EpisodesSection -->
     <string name="episodes_season">சீசன் %1$d</string>
     <string name="episodes_specials">சிறப்புகள்</string>
@@ -192,7 +185,6 @@
     <string name="episodes_open_comments">அத்தியாய கருத்துகளை திற</string>
     <string name="play_manually">கைமுறையாக இயக்கு</string>
     <string name="episodes_season_actions">சீசன் செயல்கள்</string>
-
     <!-- MetaDetailsViewModel -->
     <string name="detail_added_to_library">நூலகத்தில் சேர்க்கப்பட்டது</string>
     <string name="detail_removed_from_library">நூலகத்திலிருந்து நீக்கப்பட்டது</string>
@@ -208,7 +200,6 @@
     <string name="detail_marked_episodes_watched">பார்த்ததாக குறிக்கப்பட்ட அத்தியாயங்கள்: %1$d</string>
     <string name="detail_marked_episodes_unwatched">பார்க்காததாக குறிக்கப்பட்ட அத்தியாயங்கள்: %1$d</string>
     <string name="detail_marked_previous_watched">முந்தைய அத்தியாயங்கள் பார்த்ததாக குறிக்கப்பட்டது: %1$d</string>
-
     <!-- MetaDetailsScreen -->
     <string name="detail_btn_play">இயக்கு</string>
     <string name="detail_btn_resume">தொடர்க</string>
@@ -297,19 +288,16 @@
     <string name="detail_lists_subtitle">இந்த தலைப்பை சேர்க்க வேண்டிய பட்டியல்களை தேர்வு செய்யவும்.</string>
     <string name="action_save">சேமி</string>
     <string name="action_saving">சேமிக்கப்படுகிறது…</string>
-
-        <!-- AppLanguage -->
+    <!-- AppLanguage -->
     <string name="appearance_language">செயலி மொழி</string>
     <string name="appearance_language_subtitle">கணினி மொழியை மீறி பயன்படுத்து</string>
     <string name="appearance_language_system">கணினி இயல்புநிலை</string>
     <string name="appearance_language_dialog_title">மொழியை தேர்ந்தெடுக்கவும்</string>
     <string name="appearance_language_restart_hint">மொழி மாற்றத்தை செயல்படுத்த செயலியை மீண்டும் தொடங்கவும்.</string>
-
     <!-- Font -->
     <string name="appearance_font">செயலி எழுத்துரு</string>
     <string name="appearance_font_subtitle">விருப்பமான எழுத்துருவை தேர்ந்தெடுக்கவும்</string>
     <string name="appearance_font_dialog_title">எழுத்துருவை தேர்ந்தெடுக்கவும்</string>
-
     <!-- ThemeSettingsScreen -->
     <string name="appearance_title">தோற்றம்</string>
     <string name="appearance_subtitle">நிறத் தீம், எழுத்துரு மற்றும் மொழியை தேர்ந்தெடுக்கவும்</string>
@@ -329,7 +317,6 @@
     <string name="appearance_font_and_language">எழுத்துரு மற்றும் மொழி</string>
     <string name="appearance_font_and_language_subtitle">செயலி முழுவதும் பயன்படுத்தப்படும் எழுத்துரு மற்றும் மொழியை தேர்ந்தெடுக்கவும்</string>
     <string name="cd_selected">தேர்ந்தெடுக்கப்பட்டது</string>
-
     <!-- AboutScreen -->
     <string name="about_title">பற்றி</string>
     <string name="about_subtitle">செயலி தகவல், புதுப்பிப்புகள் மற்றும் சட்ட இணைப்புகள்</string>
@@ -364,7 +351,6 @@
     <string name="licenses_attributions_exoplayer_body">ஆண்ட்ராய்டு இயக்க இயந்திரமாக பயன்படுத்தப்படுகிறது. அபாச்சி உரிமம் 2.0 கீழ் வழங்கப்படுகிறது.</string>
     <string name="licenses_attributions_libmpv_title">லிப்எம்பிவி / லிப்எம்பிவி-ஆண்ட்ராய்டு</string>
     <string name="licenses_attributions_libmpv_body">ஆண்ட்ராய்டு இயக்க இயந்திரமாக பயன்படுத்தப்படுகிறது.</string>
-
     <!-- SettingsScreen categories -->
     <string name="settings_experience">பயன்பாட்டு முறை</string>
     <string name="settings_account">அக்கவுண்ட்</string>
@@ -452,7 +438,7 @@
     <string name="network_latency_label">தாமதம்</string>
     <string name="network_download_label">பதிவிறக்கம்</string>
     <string name="network_error_prefix">பிழை: %1$s</string>
-    <string name="network_powered_by_fast">fast.com மூலம்</string>
+    <string name="network_powered_by_fast">Cloudflare மூலம்</string>
     <string name="network_connection_wifi">வை-ஃபை</string>
     <string name="network_connection_ethernet">ஈதர்நெட்</string>
     <string name="network_connection_offline">இணைப்பு இல்லை</string>
@@ -485,7 +471,6 @@
     <string name="settings_tmdb_subtitle">மெட்டாடேட்டா மேம்பாட்டு கட்டுப்பாடுகள்</string>
     <string name="settings_mdblist_subtitle">வெளிப்புற மதிப்பீட்டு வழங்குநர்கள்</string>
     <string name="settings_animeskip_subtitle">அனிமே தொடக்கம்/முடிவு தவிர்ப்பு நேரங்கள்</string>
-
     <!-- PlaybackSettingsScreen -->
     <string name="playback_title">இயக்க அமைப்புகள்</string>
     <string name="playback_subtitle">வீடியோ இயக்கம் மற்றும் வசனவரி விருப்பங்களை அமைக்கவும்</string>
@@ -496,15 +481,14 @@
     <string name="sub_opacity">ஒளிபுகா தன்மை</string>
     <string name="action_none">எதுவுமில்லை</string>
     <string name="action_close">மூடு</string>
-
-        <!-- SupportersContributorsScreen -->
+    <!-- SupportersContributorsScreen -->
     <string name="supporters_contributors_title">ஆதரவாளர்கள் &amp; பங்களிப்பாளர்கள்</string>
-    <string name="supporters_contributors_subtitle">Nuvio-க்கு ஆதரவளிக்கும் மற்றும் டிவி, மொபைல் முழுவதும் இதை உருவாக்கும் நபர்கள்.</string>
+    <string name="supporters_contributors_subtitle">Notflix-க்கு ஆதரவளிக்கும் மற்றும் டிவி, மொபைல் முழுவதும் இதை உருவாக்கும் நபர்கள்.</string>
     <string name="supporters_contributors_supporters_copy">ஆதரவாளர்கள் மற்றும் நன்கொடையாளர்கள் இந்த திட்டம் தொடர்ந்து முன்னேற, கட்டமைப்பு செலவுகளை ஏற்க, மற்றும் பெரிய அம்சங்களுக்கு இடமளிக்க உதவுகின்றனர்.</string>
-    <string name="supporters_contributors_donate_copy">Nuvio எப்போதும் இலவசமாகவும் திறந்த மூலமாகவும் இருக்கும். திட்டத்தை ஆதரிக்க விரும்பினால், இதற்கான நேரம் மற்றும் கட்டமைப்பு செலவுகளுக்கு உதவலாம்.</string>
-    <string name="supporters_contributors_donate_button">Nuvio-க்கு நன்கொடை அளிக்கவும்</string>
+    <string name="supporters_contributors_donate_copy">Notflix எப்போதும் இலவசமாகவும் திறந்த மூலமாகவும் இருக்கும். திட்டத்தை ஆதரிக்க விரும்பினால், இதற்கான நேரம் மற்றும் கட்டமைப்பு செலவுகளுக்கு உதவலாம்.</string>
+    <string name="supporters_contributors_donate_button">Notflix-க்கு நன்கொடை அளிக்கவும்</string>
     <string name="supporters_contributors_qr_title">நன்கொடை அளிக்க ஸ்கேன் செய்யவும்</string>
-    <string name="supporters_contributors_qr_subtitle">Nuvio-வை ஆதரிக்க உங்கள் தொலைபேசியில் இணைப்பைத் திறக்கவும்.</string>
+    <string name="supporters_contributors_qr_subtitle">Notflix-வை ஆதரிக்க உங்கள் தொலைபேசியில் இணைப்பைத் திறக்கவும்.</string>
     <string name="supporters_contributors_qr_hint">QR குறியீட்டை கேமராவால் ஸ்கேன் செய்யவும் அல்லது கீழே உள்ள பொத்தானைப் பயன்படுத்தவும்.</string>
     <string name="supporters_contributors_back_button">விவரங்களுக்கு திரும்பு</string>
     <string name="supporters_tab">ஆதரவாளர்கள்</string>
@@ -518,7 +502,7 @@
     <string name="sponsors_loading">ஆதரிப்பாளர்கள் ஏற்றப்படுகிறது…</string>
     <string name="sponsors_empty">இன்னும் ஆதரிப்பாளர்கள் இல்லை.</string>
     <string name="sponsors_error_title">ஆதரிப்பாளர்களை ஏற்ற முடியவில்லை</string>
-    <string name="sponsors_detail_copy">வளர்ச்சியின் பல பகுதிகளில் ஆதரவு வழங்கி Nuvio முன்னேற உதவுகின்றனர்.</string>
+    <string name="sponsors_detail_copy">வளர்ச்சியின் பல பகுதிகளில் ஆதரவு வழங்கி Notflix முன்னேற உதவுகின்றனர்.</string>
     <string name="sponsors_channel_unavailable">ஆதரிப்பாளர் சேனல் கிடைக்கவில்லை.</string>
     <string name="sponsors_open_channel">ஆதரிப்பாளர் சேனலை திற</string>
     <string name="contributors_loading">GitHub பங்களிப்பாளர்கள் ஏற்றப்படுகிறது…</string>
@@ -529,7 +513,6 @@
     <string name="contributors_show_kofi_qr">Ko-fi QR-ஐ காட்டு</string>
     <string name="contributors_hide_kofi_qr">Ko-fi QR-ஐ மறை</string>
     <string name="contributors_profile_unavailable">GitHub சுயவிவர இணைப்பு கிடைக்கவில்லை.</string>
-
     <!-- PlaybackSettingsSections -->
     <string name="playback_loading_overlay">ஏற்றும் மேலடுக்கு</string>
     <string name="playback_loading_overlay_sub">முதல் வீடியோ frame தோன்றும் வரை ஏற்றும் திரையை காட்டு.</string>
@@ -580,10 +563,9 @@
     <string name="playback_player_ask_desc">ஒவ்வொரு முறையும் பிளேயரை தேர்வு செய்</string>
     <string name="playback_player_auto">தானாக (உள்ளடக்கத்திற்கு சிறந்தது)</string>
     <string name="playback_player_auto_desc">திரைப்படங்கள் &amp; தொடர்களுக்கு ExoPlayer · Anime-க்கு MPV</string>
-    <string name="playback_engine_exoplayer_desc">தற்போதைய Nuvio அம்சங்களுடன் சிறந்த பொருத்தம்.</string>
-    <string name="playback_engine_mvplayer_desc">Nuvio OSD கட்டுப்பாடுகளுடன் libmpv பயன்படுத்துகிறது. சோதனை நிலையில் உள்ளது.</string>
-
-        <!-- PlaybackAudioSettings -->
+    <string name="playback_engine_exoplayer_desc">தற்போதைய Notflix அம்சங்களுடன் சிறந்த பொருத்தம்.</string>
+    <string name="playback_engine_mvplayer_desc">Notflix OSD கட்டுப்பாடுகளுடன் libmpv பயன்படுத்துகிறது. சோதனை நிலையில் உள்ளது.</string>
+    <!-- PlaybackAudioSettings -->
     <string name="audio_trailer_section">ட்ரெய்லர்</string>
     <string name="audio_autoplay_trailers">தானியங்கு ட்ரெய்லர் இயக்கம்</string>
     <string name="audio_autoplay_trailers_sub">செயலற்ற நிலையில் சில நேரம் கழித்து விவரத் திரையில் ட்ரெய்லர்களை தானாக இயக்கவும்</string>
@@ -622,7 +604,6 @@
     <string name="audio_decoder_prefer_device_desc">கிடைக்கும் போது வன்பொருள் டிகோடர்களைப் பயன்படுத்து, இல்லையெனில் எப்எப்எம்பிஇஜிக்கு மாறு. பெரும்பாலான சாதனங்களுக்கு பரிந்துரைக்கப்படுகிறது.</string>
     <string name="audio_decoder_prefer_app_desc">கிடைக்கும் போது எப்எப்எம்பிஇஜி டிகோடர்களைப் பயன்படுத்து. சிறந்த வடிவ ஆதரவு, ஆனால் அதிக சிபியூ பயன்பாடு.</string>
     <string name="audio_decoder_controls">ஒலி மற்றும் காணொளிக்காக வன்பொருள் அல்லது மென்பொருள் (எப்எப்எம்பிஇஜி) டிகோடர்கள் பயன்படுத்தப்படுகிறதா என்பதை கட்டுப்படுத்துகிறது</string>
-
     <!-- PlaybackSubtitleSettings -->
     <string name="sub_section">வசன வரிகள்</string>
     <string name="sub_not_set">அமைக்கப்படவில்லை</string>
@@ -653,7 +634,6 @@
     <string name="sub_org_none_desc">ஆட்ஒன் இயல்புநிலை முடிவு வரிசையில் வசனங்களை காட்டு.</string>
     <string name="sub_org_by_lang_desc">வசனங்களை மொழிப்படி குழுவாக்கு.</string>
     <string name="sub_org_by_addon_desc">வசனங்களை ஆட்ஒன் மூலத்தின்படி குழுவாக்கு.</string>
-
     <!-- PlaybackAutoPlaySettings -->
     <string name="autoplay_reuse_last_link">கடைசி இணைப்பை மீண்டும் பயன்படுத்து</string>
     <string name="autoplay_reuse_last_link_sub">கேச் இன்னும் செல்லுபடியாக இருந்தால் இதே படம்/எபிசோடிற்கான கடைசியாக செயல்பட்ட ஸ்ட்ரீமை தானாக இயக்கு</string>
@@ -704,7 +684,6 @@
     <string name="autoplay_regex_matches">ஸ்ட்ரீம் பெயர்/தலைப்பு/விளக்கம்/ஆட்ஒன்/யுஆர்எல் மீது பொருந்தும். உதாரணம்: 4K|2160p|ரீமக்ஸ்</string>
     <string name="autoplay_regex_presets">முன்னமைப்புகள்</string>
     <string name="autoplay_invalid_regex">தவறான ரெஜெக்ஸ் மாதிரி</string>
-
     <!-- LayoutSettingsScreen -->
     <string name="layout_title">தளவமைப்பு அமைப்புகள்</string>
     <string name="layout_subtitle">முகப்பு தளவமைப்பு, உள்ளடக்க காட்சியமைப்பு மற்றும் போஸ்டர் நடத்தையை சரிசெய்</string>
@@ -816,8 +795,6 @@
     <string name="layout_card_radius">மூலை வளைவு</string>
     <string name="layout_reset_default">இயல்புநிலைக்கு மீட்டமை</string>
     <string name="layout_custom">தனிப்பயன்</string>
-
-
     <!-- MDBListSettingsScreen -->
     <string name="mdblist_title">எம்டிபிலிஸ்ட் மதிப்பீடுகள்</string>
     <string name="mdblist_enable_title">எம்டிபிலிஸ்ட் மதிப்பீடுகளை இயக்கு</string>
@@ -843,7 +820,6 @@
     <string name="mdblist_dialog_placeholder">எம்டிபிலிஸ்ட் ஏபிஐ விசையை உள்ளிடவும்</string>
     <string name="mdblist_not_set">அமைக்கப்படவில்லை</string>
     <string name="mdblist_invalid_api_key">தவறான எம்டிபிலிஸ்ட் ஏபிஐ விசை</string>
-
     <!-- Anime-Skip -->
     <string name="animeskip_title">அனிமே ஸ்கிப்</string>
     <string name="animeskip_subtitle">அனிமே தொடக்க மற்றும் முடிவு தவிர்ப்பதற்கான உங்கள் கிளையன்ட் அடையாளத்தை அமை</string>
@@ -856,7 +832,6 @@
     <string name="animeskip_dialog_placeholder">கிளையன்ட் அடையாளத்தை உள்ளிடவும்</string>
     <string name="animeskip_invalid_client_id">தவறான கிளையன்ட் அடையாளம்</string>
     <string name="action_clear">அழி</string>
-
     <!-- TmdbSettingsScreen -->
     <string name="tmdb_title">டிஎம்டிபி மேம்படுத்தல்</string>
     <string name="tmdb_subtitle">எந்த மேட்டாடேட்டா புலங்கள் டிஎம்டிபியிலிருந்து வர வேண்டும் என்பதை தேர்வு செய்</string>
@@ -888,9 +863,7 @@
     <string name="tmdb_more_like_this_subtitle">விவரப் பக்கத்தில் டிஎம்டிபி பரிந்துரை பின்னணிகள்</string>
     <string name="tmdb_collections_title">தொகுப்புகள்</string>
     <string name="tmdb_collections_subtitle">வெளியீட்டு வரிசையில் டிஎம்டிபி திரைப்பட தொகுப்புகள்</string>
-
     <string name="tmdb_language_dialog_title">டிஎம்டிபி மொழி</string>
-
     <!-- TraktScreen -->
     <string name="trakt_description">உங்கள் பார்க்கப்பட்டியல், பார்வை முன்னேற்றம், தொடர்ந்து பார்ப்பது, ஸ்க்ரோபிள்கள் மற்றும் தனிப்பட்ட பட்டியல்களை ட்ராக்ட் உடன் ஒத்திசைக்கவும்.</string>
     <string name="trakt_connected_as">%1$s ஆக இணைக்கப்பட்டுள்ளது</string>
@@ -968,7 +941,6 @@
     <string name="trakt_hide_unaired">ஒளிபரப்பாகாத அத்தியாயங்களை மறை</string>
     <string name="trakt_all_history">முழு வரலாறு</string>
     <string name="trakt_days_format">%1$d நாட்கள்</string>
-
     <!-- DebugSettingsScreen -->
     <string name="debug_title">பிழைத்திருத்தம்</string>
     <string name="debug_subtitle">உருவாக்குநர் கருவிகள் மற்றும் அம்சக் கொடிகள் (பிழைத்திருத்த கட்டமைப்புகள் மட்டும்)</string>
@@ -996,7 +968,6 @@
     <string name="debug_generate_library_placeholder">உருப்படிகளின் எண்ணிக்கை</string>
     <string name="debug_generate_library_button">உருவாக்கு</string>
     <string name="debug_generating_library">உருவாக்கப்படுகிறது…</string>
-
     <!-- ProfileSettingsContent -->
     <string name="profile_title">சுயவிவரங்கள்</string>
     <string name="profile_subtitle">இந்தக் கணக்கிற்கான பயனர் சுயவிவரங்களை நிர்வகிக்கவும்</string>
@@ -1067,8 +1038,6 @@
     <string name="profile_pin_overlay_mismatch">பின்கள் பொருந்தவில்லை. புதிய பினை மீண்டும் உள்ளிடவும்.</string>
     <string name="profile_pin_overlay_forgot_hint">பின் மறந்துவிட்டதா? நுவியோ இணையதளத்தில் உங்கள் நுவியோ கணக்கிலிருந்து மீட்டமைக்கவும்.</string>
     <string name="profile_pin_overlay_back_hint">ரத்து செய்ய பின் பொத்தானை அழுத்தவும்</string>
-
-
     <!-- Essential addon setup wizard -->
     <string name="essential_addon_setup_title">அட்ஆன்களை அமைக்கவும்</string>
     <string name="essential_addon_setup_subtitle">ஸ்ட்ரீமிங் தொடங்க ஒரு அட்ஆனை நிறுவவும். மேலும் பின்னர் அட்ஆன்களில் இருந்து சேர்க்கலாம்.</string>
@@ -1115,7 +1084,6 @@
     <string name="addon_refresh_done_subtitle">அட்ஆன்கள் இப்போதுதான் புதுப்பிக்கப்பட்டன</string>
     <string name="addon_pending_collections_updated">தொகுப்புகள் புதுப்பிக்கப்பட்டன</string>
     <string name="addon_pending_collections_replace">%1$d தொகுப்பு(கள்) தற்போதைய தொகுப்புகளை மாற்றும்</string>
-
     <!-- CatalogOrderScreen -->
     <string name="catalog_order_title">முகப்பு பட்டியல்களை மறுவரிசைப்படுத்து</string>
     <string name="catalog_order_subtitle">இது முகப்பில் பட்டியல் வரிசையை கட்டுப்படுத்தும் (கிளாசிக் + மாடர்ன் + கிரிட்).</string>
@@ -1125,8 +1093,6 @@
     <string name="catalog_order_disabled_on_home">முகப்பில் முடக்கப்பட்டது</string>
     <string name="catalog_order_enable">இயக்கு</string>
     <string name="catalog_order_disable">முடக்கு</string>
-
-
     <!-- StreamScreen -->
     <string name="stream_retry">மீண்டும் முயற்சி</string>
     <string name="stream_no_streams">ஸ்ட்ரீம்கள் எதுவும் கிடைக்கவில்லை</string>
@@ -1149,7 +1115,6 @@
     <string name="stream_player_internal">உள்ளமைவு</string>
     <string name="stream_player_external">வெளிப்புறம்</string>
     <string name="stream_filter_all">அனைத்தும்</string>
-
     <!-- PlayerScreen -->
     <string name="player_no_external_player">வெளிப்புற பிளேயர் எதுவும் கிடைக்கவில்லை</string>
     <string name="player_loading_preparing">ஸ்ட்ரீம் தயாராகிறது…</string>
@@ -1179,7 +1144,6 @@
     <string name="subtitle_timing_press_back_cancel">ரத்து செய்ய பின் அழுத்தவும்</string>
     <string name="subtitle_timing_captured_at">%1$s இல் பதிவு செய்யப்பட்டது</string>
     <string name="subtitle_timing_capturing">பதிவு செய்யப்படுகிறது…</string>
-
     <!-- ParentalGuideOverlay -->
     <string name="parental_nudity">நிர்வாணம்</string>
     <string name="parental_violence">வன்முறை</string>
@@ -1200,7 +1164,6 @@
     <string name="player_more_speed">இயக்க வேகம்</string>
     <string name="player_more_aspect_ratio">திரை விகிதம்</string>
     <string name="player_more_open_external">வெளிப்புற பிளேயரில் திற</string>
-
     <!-- StreamInfoOverlay -->
     <string name="stream_info_section_source">மூலம்</string>
     <string name="stream_info_section_file">கோப்பு</string>
@@ -1221,14 +1184,12 @@
     <string name="stream_info_subtitle_source_addon">ஆடான்</string>
     <string name="stream_info_subtitle_source_embedded">உட்பொதிக்கப்பட்டது</string>
     <string name="stream_info_player_engine">பிளேயர் இயந்திரம்</string>
-
     <!-- StreamSourcesSidePanel -->
     <string name="sources_title">மூலங்கள்</string>
     <string name="sources_reload">மீளேற்று</string>
     <string name="sources_close">மூடு</string>
     <string name="sources_playing">இயங்குகிறது</string>
     <string name="sources_no_streams">ஸ்ட்ரீம்கள் எதுவும் கிடைக்கவில்லை</string>
-
     <!-- EpisodesSidePanel -->
     <string name="episodes_panel_close">மூடு</string>
     <string name="episodes_panel_back">பின்செல்</string>
@@ -1246,7 +1207,6 @@
     <string name="player_aspect_tunneling_unavailable">டனல்டு இயக்கத்தில் கிடைக்காது</string>
     <string name="player_aspect_mode_slight_zoom">சிறிய பெரிதாக்கம்</string>
     <string name="player_aspect_mode_cinema_zoom">சினிமா பெரிதாக்கம்</string>
-
     <!-- AudioDialog -->
     <string name="audio_dialog_title">ஒலி</string>
     <string name="audio_dialog_tab_tracks">ஒலி</string>
@@ -1260,7 +1220,6 @@
     <string name="audio_mix_range">வரம்பு: %1$d டிபி முதல் %2$d டிபி வரை</string>
     <string name="audio_mix_range_saved">வரம்பு: %1$d டிபி முதல் %2$d டிபி வரை (சேமிக்கப்பட்டது)</string>
     <string name="audio_mix_unavailable">இந்த சாதனத்தில் ஒலி வலுப்படுத்தல் கிடைக்காது</string>
-
     <!-- SubtitleDialog / SubtitleStyleSidePanel -->
     <string name="subtitle_dialog_title">வசனங்கள்</string>
     <string name="subtitle_no_builtin">உட்பொதிக்கப்பட்ட வசனங்கள் இல்லை</string>
@@ -1300,13 +1259,11 @@
     <string name="subtitle_style_off">நிறுத்து</string>
     <string name="panel_failed_load_streams">ஸ்ட்ரீம்களை ஏற்ற முடியவில்லை</string>
     <string name="panel_failed_load_episodes">எபிசோடுகளை ஏற்ற முடியவில்லை</string>
-
     <!-- PauseOverlay -->
     <string name="pause_you_are_watching">நீங்கள் பார்க்கிறது</string>
     <string name="pause_cast_label">நடிகர்கள்</string>
     <string name="pause_back_to_details">விவரங்களுக்கு திரும்பு</string>
     <string name="pause_as_character">%1$s ஆக</string>
-
     <!-- PostPlayOverlay -->
     <string name="next_episode_label">அடுத்த எபிசோடு</string>
     <string name="next_episode_finding_source">மூலம் தேடப்படுகிறது…</string>
@@ -1332,8 +1289,6 @@
     <string name="skip_generic">தவிர்</string>
     <string name="display_mode_refresh">புதுப்பிப்பு</string>
     <string name="display_mode_resolution">தெளிவுத்திறன்</string>
-
-
     <!-- SearchScreen -->
     <string name="search_keyboard_hint">தேட விசைப்பலகையில் முடிந்தது என்பதை அழுத்தவும்</string>
     <string name="search_placeholder">திரைப்படங்கள் &amp; தொடர்கள் தேடு</string>
@@ -1346,7 +1301,6 @@
     <string name="search_voice_mic_permission">குரல் தேடலுக்கு மைக்ரோஃபோன் அனுமதி தேவை.</string>
     <string name="search_voice_failed">குரல் அடையாளம் தோல்வியடைந்தது. மீண்டும் முயற்சிக்கவும்.</string>
     <string name="search_voice_unavailable">இந்த சாதனத்தில் குரல் தேடல் கிடைக்காது.</string>
-
     <!-- LibraryScreen -->
     <string name="library_syncing">ட்ராக்ட் நூலகம் ஒத்திசைக்கப்படுகிறது\u2026</string>
     <string name="library_title">நூலகம்</string>
@@ -1413,8 +1367,7 @@
     <string name="library_type_all">அனைத்தும்</string>
     <string name="library_empty_trakt_not_auth_title">ட்ராக்ட் இணைக்கப்படவில்லை</string>
     <string name="library_empty_trakt_not_auth_subtitle">உங்கள் ட்ராக்ட் நூலகத்தை காண அமைப்புகளில் ட்ராக்ட் கணக்கை இணைக்கவும்</string>
-
-        <!-- AccountSettingsContent -->
+    <!-- AccountSettingsContent -->
     <string name="account_loading">ஏற்றப்படுகிறது\u2026</string>
     <string name="account_sync_description">உங்கள் நூலகம், பார்த்த முன்னேற்றம், அடான்கள் மற்றும் பிளகின்களை சாதனங்கள் முழுவதும் ஒத்திசைக்கவும்.</string>
     <string name="account_sync_restart_note">செயலில் உள்ள சாதனங்களுக்கு இடையில் ஒத்திசைவு உடனடி அல்ல. உள்நுழைந்த பிறகு அல்லது வேறு இடத்தில் செய்யப்பட்ட மாற்றங்களை பெற இந்த சாதனத்தை மீண்டும் தொடங்கவும்.</string>
@@ -1424,12 +1377,10 @@
     <string name="account_total_label">மொத்தம்</string>
     <string name="account_loading_sync">ஒத்திசைவு தரவு ஏற்றப்படுகிறது\u2026</string>
     <string name="account_sign_out">வெளியேறு</string>
-
     <!-- AuthSignInScreen -->
     <string name="auth_signin_title">உள்நுழை</string>
     <string name="auth_signin_tv_disabled">தொலைக்காட்சியில் மின்னஞ்சல்/கடவுச்சொல் உள்ளீடு முடக்கப்பட்டுள்ளது. க்யூஆர் உள்நுழைவை தொடரவும்.</string>
     <string name="auth_signin_qr_btn">க்யூஆர் மூலம் தொடர்க</string>
-
     <!-- AuthQrSignInScreen -->
     <string name="auth_qr_title">க்யூஆர் மூலம் உள்நுழை</string>
     <string name="auth_qr_finishing">உள்நுழைவு முடிக்கப்படுகிறது\u2026</string>
@@ -1446,7 +1397,6 @@
     <string name="auth_qr_please_wait">தயவு செய்து காத்திருக்கவும்\u2026</string>
     <string name="auth_qr_continue">தொடர்க</string>
     <string name="auth_qr_back">பின்செல்</string>
-
     <!-- SyncCodeGenerateScreen -->
     <string name="sync_generate_title">ஒத்திசைவு குறியீடு உருவாக்கு</string>
     <string name="sync_generate_subtitle">உங்கள் ஒத்திசைவு குறியீட்டை பாதுகாக்க ஒரு பின் உருவாக்கவும். இந்த குறியீட்டை உங்கள் பிற சாதனங்களுடன் பகிரவும்.</string>
@@ -1455,7 +1405,6 @@
     <string name="sync_generate_done">முடிந்தது</string>
     <string name="sync_generate_pin_label">ஒரு பின் தேர்ந்தெடுக்கவும் (4-8 எழுத்துகள்)</string>
     <string name="sync_generate_pin_placeholder">பின் உள்ளிடவும்</string>
-
     <!-- SyncCodeClaimScreen -->
     <string name="sync_claim_title">சாதனம் இணை</string>
     <string name="sync_claim_subtitle">இந்த சாதனத்தை இணைக்க, உங்கள் மற்ற சாதனத்திலிருந்து ஒத்திசைவு குறியீடும் பின்னும் உள்ளிடவும்.</string>
@@ -1465,7 +1414,6 @@
     <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
     <string name="sync_claim_pin_label">பின்</string>
     <string name="sync_claim_pin_placeholder">பின் உள்ளிடவும்</string>
-
     <!-- PluginScreen -->
     <string name="plugin_readonly_notice">முதன்மை சுயவிவரத்தின் பிளகின்கள் பயன்படுத்தப்படுகின்றன, மாற்ற முடியாது</string>
     <string name="plugin_repositories_section">களஞ்சியங்கள் (%1$d)</string>
@@ -1500,7 +1448,6 @@
     <string name="plugin_updated_format">புதுப்பிக்கப்பட்டது: %1$s</string>
     <string name="plugin_test_btn">சோதனை</string>
     <string name="plugin_test_results">சோதனை முடிவுகள் (%1$d ஸ்ட்ரீம்கள்)</string>
-
     <!-- ProfileSelectionScreen -->
     <string name="profile_selection_title">யார் பார்க்கிறார்கள்?</string>
     <string name="profile_selection_subtitle">தொடர ஒரு சுயவிவரத்தை தேர்ந்தெடுக்கவும்</string>
@@ -1512,7 +1459,6 @@
     <string name="profile_delete_confirm_subtitle">இது இந்த சுயவிவரத்தையும் அதன் அனைத்து தரவுகளையும், நூலகம், பார்வை வரலாறு மற்றும் அடான் அமைப்புகள் உட்பட நிரந்தரமாக நீக்கும். இதை மீட்டெடுக்க முடியாது.</string>
     <string name="profile_delete_btn">சுயவிவரம் நீக்கு</string>
     <string name="profile_saving">சேமிக்கப்படுகிறது\u2026</string>
-
     <!-- CastDetailScreen -->
     <string name="cast_detail_error">ஏதோ தவறு ஏற்பட்டது</string>
     <string name="cast_detail_retry">மீண்டும் முயற்சி</string>
@@ -1520,17 +1466,14 @@
     <string name="cast_detail_born">பிறப்பு: %1$s</string>
     <string name="cast_detail_born_died">பிறப்பு: %1$s — †%2$s</string>
     <string name="cast_detail_age">வயது %1$d</string>
-
     <!-- CatalogSeeAllScreen -->
     <string name="catalog_see_all_from">%1$s இலிருந்து</string>
     <string name="catalog_see_all_empty_title">உருப்படிகள் எதுவும் இல்லை</string>
     <string name="catalog_see_all_empty_subtitle">வேறு கேட்டலாக் முயற்சிக்கவும் அல்லது பின்னர் பார்க்கவும்</string>
-
     <!-- LayoutSelectionScreen -->
     <string name="layout_selection_welcome">நூவியோவிற்கு வரவேற்கிறோம்</string>
     <string name="layout_selection_subtitle">உங்கள் முகப்புத்திரை வடிவமைப்பை தேர்ந்தெடுக்கவும்</string>
     <string name="layout_selection_continue">தொடர்க</string>
-
     <!-- UpdatePromptDialog -->
     <string name="update_title">செயலி புதுப்பிப்பு</string>
     <string name="update_downloading">புதுப்பிப்பு பதிவிறக்கப்படுகிறது</string>
@@ -1545,13 +1488,11 @@
     <string name="account_linked_devices">இணைக்கப்பட்ட சாதனங்கள் (%1$d)</string>
     <string name="account_no_linked_devices">இணைக்கப்பட்ட சாதனங்கள் இல்லை</string>
     <string name="account_unlink">இணைப்பு நீக்கு</string>
-
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">எபிசோட் மதிப்பீடுகள் ஏற்றப்படுகின்றன...</string>
     <string name="ratings_unavailable">எபிசோட் மதிப்பீடுகள் கிடைக்கவில்லை.</string>
     <string name="ratings_load_error">எபிசோட் மதிப்பீடுகளை ஏற்ற முடியவில்லை.</string>
     <string name="ratings_season_summary">சீசன் %1$d - %2$d எபிசோட்கள்</string>
-
     <!-- SearchDiscoverSection -->
     <string name="discover_title">கண்டறிதல்</string>
     <string name="discover_load_more">மேலும் ஏற்று</string>
@@ -1565,26 +1506,21 @@
     <string name="discover_empty_no_catalog_subtitle">உலாவ ஒரு கண்டறிதல் கேட்டலாக் தேர்ந்தெடுக்கவும்</string>
     <string name="discover_empty_no_content_title">உள்ளடக்கம் எதுவும் இல்லை</string>
     <string name="discover_empty_no_content_subtitle">வேறு வகைப்பாடு அல்லது கேட்டலாக் முயற்சிக்கவும்</string>
-
     <!-- AddonManagerScreen -->
     <string name="addon_confirm_total_addons">மொத்த அடான்கள்: %1$d</string>
     <string name="addon_confirm_total_catalogs">மொத்த கேட்டலாக்கள்: %1$d</string>
     <string name="addon_catalogs_types">கேட்டலாக்கள்: %1$d - வகைகள்: %2$s</string>
-
     <!-- PluginScreen -->
     <string name="plugin_and_more">... மேலும் %1$d</string>
     <string name="plugin_providers_count">%1$d வழங்கிகள்</string>
     <string name="plugin_enabled">இயக்கப்பட்டது</string>
     <string name="plugin_disabled">முடக்கப்பட்டது</string>
     <string name="plugin_no_repos">இதுவரை களஞ்சியங்கள் எதுவும் சேர்க்கப்படவில்லை.\nதொடங்க ஒரு களஞ்சியம் சேர்க்கவும்.</string>
-
     <!-- ProfileSettingsContent -->
     <string name="profile_edit_title_id">சுயவிவரம் %1$d திருத்து</string>
-
     <!-- PlaybackAudioSettings -->
     <string name="audio_passthrough_info">ஆடியோ பாஸ்த்ரூ (ட்ரூஎச்டி, டிடிஎஸ், ஏசி-3 போன்றவை) தானாக இயங்கும். ஏற்ற ஏவி ரிசீவர் அல்லது சவுண்ட்பார் எச்டிஎம்ஐ மூலம் இணைக்கப்பட்டால், லாஸ்லெஸ் ஆடியோ டிகோடு செய்யாமல் அப்படியே அனுப்பப்படும்.</string>
     <string name="audio_dv_title">டிவி7 - ஹெவிக் மாற்று</string>
-
     <!-- SidebarNavigation / MainActivity -->
     <string name="nav_home">முகப்பு</string>
     <string name="nav_discover">கண்டறிதல்</string>
@@ -1597,7 +1533,6 @@
     <string name="action_select">தேர்ந்தெடு</string>
     <string name="settings_rounded_ui">வட்டமான இடைமுகம்</string>
     <string name="cd_expand_sidebar">பக்கப்பட்டியை விரிவாக்கு</string>
-
     <string name="update_checking">புதுப்பிப்புகள் சரிபார்க்கப்படுகிறது…</string>
     <string name="update_download_complete">பதிவிறக்கம் முடிந்தது. நிறுவ தயாராக உள்ளது.</string>
     <string name="update_up_to_date">கணினி புதுப்பித்த நிலையில் உள்ளது. சமீபத்திய மாற்றங்கள்:</string>
@@ -1607,7 +1542,6 @@
     <string name="update_ignore">புறக்கணி</string>
     <string name="watchlist_added">பார்ப்புப் பட்டியலில் சேர்க்கப்பட்டது</string>
     <string name="watchlist_removed">பார்ப்புப் பட்டியலிலிருந்து அகற்றப்பட்டது</string>
-
     <!-- Profile PIN errors -->
     <string name="profile_pin_save_error">பின்னை சேமிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.</string>
     <string name="profile_pin_locked">சுயவிவரம் பூட்டப்பட்டுள்ளது. %1$ds இல் மீண்டும் முயற்சிக்கவும்.</string>
@@ -1615,7 +1549,6 @@
     <string name="profile_pin_verify_error">பின்னை சரிபார்க்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.</string>
     <string name="profile_pin_incorrect">தற்போதைய பின் தவறானது.</string>
     <string name="profile_pin_current_required">இந்த சுயவிவரத்தில் ஏற்கனவே பின் உள்ளது. மாற்ற தற்போதைய பின்னை உள்ளிடவும்.</string>
-
     <!-- Account Screen -->
     <string name="account_signin_create_title">உள்நுழை / கணக்கு உருவாக்கு</string>
     <string name="account_signin_create_desc">உங்கள் கணக்கை உருவாக்க அல்லது உள்நுழைய மின்னஞ்சல் மற்றும் கடவுச்சொல்லைப் பயன்படுத்தவும்.</string>
@@ -1624,28 +1557,23 @@
     <string name="account_signed_in_as">உள்நுழைந்தவர்</string>
     <string name="account_generate_sync_signed_in_desc">மற்ற சாதனங்கள் இந்த கணக்குடன் ஒத்திசைக்க ஒரு குறியீடு உருவாக்கவும்.</string>
     <string name="account_unknown_device">அறியாத சாதனம்</string>
-
     <!-- Sync screens -->
     <string name="sync_claim_linking">இணைக்கப்படுகிறது\u2026</string>
     <string name="sync_generate_generating">உருவாக்கப்படுகிறது\u2026</string>
     <string name="sync_generate_code_btn">குறியீடு உருவாக்கு</string>
-
     <!-- Search -->
     <string name="search_no_results_title">முடிவுகள் இல்லை</string>
     <string name="search_no_results_subtitle">வேறு முக்கிய சொற்களுடன் தேட முயற்சிக்கவும்</string>
     <string name="discover_disabled_title">கண்டறிதல் முடக்கப்பட்டுள்ளது</string>
     <string name="discover_disabled_subtitle">வடிவமைப்பு அமைப்புகளில் கண்டறிதலை இயக்கு</string>
-
     <!-- Library -->
     <string name="library_list_create_dialog_title">பட்டியல் உருவாக்கு</string>
     <string name="library_list_edit_dialog_title">பட்டியல் திருத்து</string>
     <string name="library_sync_btn">ஒத்திசை</string>
     <string name="library_syncing_btn">ஒத்திசைக்கப்படுகிறது\u2026</string>
-
     <!-- Error messages (shared) -->
     <string name="error_network_required">இந்த அம்சத்தை பயன்படுத்த வைஃபை அல்லது ஈதர்நெட்டுடன் இணைக்கவும்</string>
     <string name="error_server_ports_unavailable">சர்வரை தொடங்க முடியவில்லை. எல்லா போர்ட்களும் பயன்பாட்டில் உள்ளன.</string>
-
     <!-- Plugin errors -->
     <string name="plugin_error_invalid_url">சரியான யுஆர்எல் உள்ளிடவும்</string>
     <string name="plugin_error_add_repo">களஞ்சியம் சேர்க்க முடியவில்லை: %1$s</string>
@@ -1656,7 +1584,6 @@
     <string name="plugin_repo_added_with_providers">%1$s %2$d வழங்கிகளுடன் சேர்க்கப்பட்டது</string>
     <string name="plugin_repo_removed">களஞ்சியம் அகற்றப்பட்டது</string>
     <string name="plugin_repo_refreshed">களஞ்சியம் புதுப்பிக்கப்பட்டது</string>
-
     <!-- Trakt errors -->
     <string name="trakt_error_code_expired">சாதன குறியீடு காலாவதியானது. மீண்டும் தொடங்கவும்.</string>
     <string name="trakt_error_code_used">சாதன குறியீடு ஏற்கனவே பயன்படுத்தப்பட்டது. மீண்டும் தொடங்கவும்.</string>
@@ -1680,38 +1607,28 @@
     <string name="trakt_status_rate_limited_slowing_polling">வரம்பு விதிக்கப்பட்டது, சரிபார்ப்பு மெதுவாக்கப்படுகிறது...</string>
     <string name="trakt_user_fallback">டிராக்ட் பயனர்</string>
     <string name="trakt_error_failed_start">டிராக்ட் அங்கீகாரத்தை தொடங்க முடியவில்லை</string>
-
-        <!-- General errors -->
+    <!-- General errors -->
     <string name="error_unknown">அறியப்படாத பிழை</string>
     <string name="addon_error_not_found">ஆட்ஒன் கிடைக்கவில்லை</string>
-
     <!-- Account errors -->
     <string name="account_error_signin_required">முதலில் கணக்கில் உள்நுழையவும்.</string>
-
     <!-- Search errors -->
     <string name="search_error_no_catalogs">நிறுவப்பட்ட ஆட்ஒன்களில் தேடக்கூடிய கேட்டலாக்குகள் எதுவும் இல்லை</string>
-
     <!-- Home errors -->
     <string name="home_error_no_addons">ஆட்ஒன்கள் எதுவும் நிறுவப்படவில்லை</string>
     <string name="home_error_no_catalog_addons">கேட்டலாக் ஆட்ஒன்கள் எதுவும் நிறுவப்படவில்லை</string>
-
     <!-- Player errors -->
     <string name="player_error_no_stream_url">ஸ்ட்ரீம் யுஆர்எல் வழங்கப்படவில்லை</string>
     <string name="player_error_failed_start_torrent">டோரண்டை தொடங்க முடியவில்லை: %1$s</string>
-
     <!-- Playback subtitle settings -->
     <string name="subtitle_style_weight">எடை</string>
-
     <!-- Plugin screen -->
     <string name="plugin_version">பதிப்பு %1$s</string>
-
     <!-- Stream screen -->
     <string name="stream_episode_label">S%1$d E%2$d</string>
-
     <!-- Episode ratings -->
     <string name="ratings_season_label">S%1$d</string>
     <string name="ratings_episode_label">E%1$d</string>
-
     <!-- Content descriptions -->
     <string name="cd_play">இயக்கு</string>
     <string name="cd_pause">இடைநிறுத்து</string>
@@ -1754,13 +1671,11 @@
     <string name="cd_collapse">சுருக்கு %1$s</string>
     <string name="cd_qr_login">க்யூஆர் உள்நுழைவு குறியீடு</string>
     <string name="cd_nuvio">நுவியோ</string>
-
     <!-- Debug -->
     <string name="debug_signin_success">வெற்றிகரமாக உள்நுழைந்தது</string>
     <string name="debug_generate_description">டீபக் உருவாக்கிய %1$s உருப்பு #%2$d</string>
     <string name="debug_generate_result_failed">தோல்வி: %1$s</string>
     <string name="debug_generate_library_result_added">நூலகத்தில் %1$d உருப்படிகள் சேர்க்கப்பட்டன</string>
-
     <!-- Collection Management -->
     <string name="collections_header">தொகுப்புகள்</string>
     <string name="collections_delete_confirm_title">தொகுப்பை நீக்கவா?</string>
@@ -1798,7 +1713,6 @@
     <string name="collections_valid_summary">%1$d தொகுப்பு(கள்), %2$d கோப்புறை(கள்)</string>
     <string name="collections_confirm_import">இறக்குமதியை உறுதிப்படுத்து</string>
     <string name="collections_folder_count">%1$d கோப்புறை(கள்)</string>
-
     <!-- Collection Editor -->
     <string name="collections_editor_row_title">வரிசை தலைப்பு</string>
     <string name="collections_editor_save">சேமி</string>
@@ -2023,10 +1937,8 @@
     <string name="cast_error_load_details_for">%1$s-க்கான விவரங்களை ஏற்ற முடியவில்லை</string>
     <string name="tmdb_entity_error_load_named">%1$s-ஐ ஏற்ற முடியவில்லை</string>
     <string name="tmdb_entity_error_load">டிஎம்டிபி உருப்படியை ஏற்ற முடியவில்லை</string>
-
     <!-- Catalog see-all fallback -->
     <string name="catalog_see_all_title_fallback">கேட்டலாக்</string>
-
     <!-- Collection editor: emoji categories -->
     <string name="collections_editor_emoji_category_streaming">ஸ்ட்ரீமிங்</string>
     <string name="collections_editor_emoji_category_genres">வகைகள்</string>
@@ -2067,10 +1979,8 @@
     <string name="autoplay_regex_preset_english">ஆங்கிலம்</string>
     <string name="autoplay_regex_preset_no_cam_ts">CAM/TS இல்லை</string>
     <string name="autoplay_regex_preset_no_remux_hdr">REMUX/HDR இல்லை</string>
-
     <!-- Playback settings sections -->
     <string name="playback_player_internal_desc">நுவியோடிவியின் உள்ளமைந்த பிளேயரை பயன்படுத்து</string>
-
     <!-- Player runtime: torrent overlay + tracks -->
     <string name="player_torrent_peer_info">%1$d விதைகள் · %2$d இணைகள்</string>
     <string name="player_torrent_buffered_status">%1$s சேமிக்கப்பட்டது · %2$s · %3$s</string>
@@ -2079,7 +1989,6 @@
     <string name="player_torrent_connecting_peers">இணைகளுடன் இணைக்கப்படுகிறது…</string>
     <string name="player_track_audio_fallback">ஒலி %1$d</string>
     <string name="player_track_subtitle_fallback">வசனம் %1$d</string>
-
     <!-- Player runtime: error recovery -->
     <string name="player_error_stream_blocked">\n\nஸ்ட்ரீம் மூலம் தடுக்கப்பட்டுள்ளது அல்லது கட்டுப்படுத்தப்பட்டுள்ளது. வேறு மூலத்தை முயற்சிக்கவும்.</string>
     <string name="player_error_stream_removed">\n\nஸ்ட்ரீம் இணைப்பு காலாவதியானது அல்லது அகற்றப்பட்டுள்ளது. வேறு மூலத்தை முயற்சிக்கவும்.</string>
@@ -2099,7 +2008,6 @@
     <string name="subtitle_timing_load_lines_failed">வசன வரிகளை ஏற்ற முடியவில்லை.</string>
     <string name="subtitle_download_failed_http">வசனப் பதிவிறக்கம் தோல்வியடைந்தது (HTTP %1$d)</string>
     <string name="subtitle_download_empty_content">வசனப் பதிவிறக்கம் காலியான உள்ளடக்கத்தை வழங்கியது.</string>
-
     <!-- Collection import errors -->
     <string name="collections_import_error_empty_input">காலியான உள்ளீடு</string>
     <string name="collections_import_error_expected_array">தவறான வடிவம்: அரே எதிர்பார்க்கப்பட்டது</string>
@@ -2117,7 +2025,6 @@
     <string name="collections_import_error_missing_tmdb_type">தொகுப்பு \"%1$s\", கோப்புறை \"%2$s\", மூலம் %3$d: TMDB மூல வகை இல்லை</string>
     <string name="collections_import_error_missing_trakt_list_id">தொகுப்பு \"%1$s\", கோப்புறை \"%2$s\", மூலம் %3$d: Trakt பட்டியல் ஐடி இல்லை</string>
     <string name="collections_import_error_json_parse">JSON பகுப்பாய்வு பிழை: %1$s</string>
-
     <!-- Library messages -->
     <string name="library_synced">நூலகம் ஒத்திசைக்கப்பட்டது</string>
     <string name="library_error_refresh_failed">நூலகத்தைப் புதுப்பிக்க முடியவில்லை</string>
@@ -2135,7 +2042,6 @@
     <string name="library_privacy_link">இணைப்பு</string>
     <string name="library_privacy_friends">நண்பர்கள்</string>
     <string name="library_privacy_public">பொது</string>
-
     <!-- Trakt errors -->
     <string name="trakt_error_auth_required">ட்ராக்ட் அங்கீகாரம் தேவை</string>
     <string name="trakt_library_error_request_failed">ட்ராக்ட் கோரிக்கை தோல்வியடைந்தது</string>
@@ -2157,7 +2063,6 @@
     <string name="trakt_error_insufficient_ids_mark_watched">பார்த்ததாகக் குறிக்க போதுமான ட்ராக்ட் ஐடிகள் இல்லை</string>
     <string name="trakt_error_request_failed">ட்ராக்ட் கோரிக்கை தோல்வியடைந்தது</string>
     <string name="trakt_error_mark_watched_failed">ட்ராக்டில் பார்த்ததாகக் குறிக்க முடியவில்லை (%1$d)</string>
-
     <!-- Detail / poster options errors -->
     <string name="detail_error_update_library_failed">நூலகத்தைப் புதுப்பிக்க முடியவில்லை</string>
     <string name="detail_error_load_lists_failed">பட்டியல்களை ஏற்ற முடியவில்லை</string>
@@ -2166,11 +2071,9 @@
     <string name="detail_error_update_episode_watched_failed">அத்தியாயம் பார்த்த நிலையைப் புதுப்பிக்க முடியவில்லை</string>
     <string name="poster_options_error_load_lists_failed">பட்டியல்களை ஏற்ற முடியவில்லை</string>
     <string name="poster_options_error_update_lists_failed">பட்டியல்களைப் புதுப்பிக்க முடியவில்லை</string>
-
     <!-- Search errors -->
     <string name="search_error_load_addons_failed">ஆடான்களை ஏற்ற முடியவில்லை</string>
     <string name="search_error_failed">தேடல் தோல்வியடைந்தது</string>
-
     <!-- Stream / TMDB / addons fallbacks -->
     <string name="stream_unknown">அறியப்படாத ஸ்ட்ரீம்</string>
     <string name="stream_embedded_group">உட்பொதிக்கப்பட்ட ஸ்ட்ரீம்கள்</string>
@@ -2181,10 +2084,8 @@
     <string name="web_tmdb_company_fallback">டிஎம்டிபி நிறுவனம் %1$d</string>
     <string name="web_tmdb_collection_fallback">டிஎம்டிபி தொகுப்பு %1$d</string>
     <string name="web_error_invalid_request_body">தவறான கோரிக்கை உட்பொருள்</string>
-
     <!-- Subtitle preferred language fallback -->
     <string name="language_english">ஆங்கிலம்</string>
-
     <!-- Supporters / contributors / sponsors errors -->
     <string name="supporters_error_load">ஆதரவாளர்களை ஏற்ற முடியவில்லை.</string>
     <string name="contributors_error_load">பங்களிப்பாளர்களை ஏற்ற முடியவில்லை.</string>
@@ -2193,21 +2094,16 @@
     <string name="contributors_error_api_http">பங்களிப்பாளர்கள் ஏபிஐ பிழை: %1$d</string>
     <string name="supporters_error_api_http">நன்கொடை ஏபிஐ பிழை: %1$d</string>
     <string name="sponsors_error_api_http">ஆதரவுநிதியாளர்கள் ஏபிஐ பிழை: %1$d</string>
-
     <!-- Contributor role badges -->
     <string name="contributor_role_translator">மொழிபெயர்ப்பாளர்</string>
     <string name="contributor_role_maintainer">பராமரிப்பாளர்</string>
-
     <!-- Network / safe API errors -->
     <string name="network_error_empty_response_body">காலியான பதில் உட்பொருள்</string>
     <string name="network_error_unknown">அறியப்படாத பிழை ஏற்பட்டது</string>
-
     <!-- Network settings: fast.com errors -->
     <string name="network_fast_error_script_path_missing">பாஸ்ட்.காம்: ஸ்கிரிப்ட் பாதை கிடைக்கவில்லை</string>
     <string name="network_fast_error_token_missing">பாஸ்ட்.காம்: தொகுப்பில் டோக்கன் கிடைக்கவில்லை</string>
-
     <!-- Torrent service / TorrServer binary errors -->
-
     <!-- Player runtime: stream / external link errors -->
     <string name="player_torrent_starting_engine">பி2பி இயந்திரம் தொடங்குகிறது…</string>
     <string name="player_torrent_rebuffer_status">%1$s இடைநினைவில் சேமிக்கப்பட்டது</string>
@@ -2215,7 +2111,6 @@
     <string name="player_stream_error_open_external_link_failed">வெளிப்புற இணைப்பைத் திறக்க முடியவில்லை</string>
     <string name="player_stream_error_invalid_url">தவறான ஸ்ட்ரீம் யுஆர்எல்</string>
     <string name="player_stream_error_missing_content_type">உள்ளடக்க வகை இல்லை</string>
-
     <!-- Meta repository: addon detail error fragments -->
     <string name="meta_error_detail_no_metadata_for_id">இந்த ஐடிக்கான மெட்டாடேட்டா திரும்ப பெறப்படவில்லை</string>
     <string name="meta_error_detail_addon_unreachable">ஆடான் சர்வரை அணுக முடியவில்லை</string>
@@ -2223,7 +2118,6 @@
     <string name="meta_error_detail_addon_timeout">ஆடான் கோரிக்கையின் நேரம் முடிந்தது</string>
     <string name="meta_error_detail_addon_cleartext_blocked">ஆண்ட்ராய்டால் தடுக்கப்பட்ட பாதுகாப்பற்ற ஹெச்டிடிபி இணைப்பை இந்த ஆடான் பயன்படுத்துகிறது</string>
     <string name="meta_error_detail_addon_request_failed">ஆடான் கோரிக்கை தோல்வியடைந்தது</string>
-
     <!-- Stream repository: addon detail error fragments + fetch -->
     <string name="stream_error_detail_no_streams_for_id">இந்த ஐடிக்கான ஸ்ட்ரீம்கள் எதுவும் திரும்ப பெறப்படவில்லை</string>
     <string name="stream_error_detail_addon_unreachable">ஆடான் சர்வரை அணுக முடியவில்லை</string>
@@ -2232,22 +2126,93 @@
     <string name="stream_error_detail_addon_cleartext_blocked">ஆண்ட்ராய்டால் தடுக்கப்பட்ட பாதுகாப்பற்ற ஹெச்டிடிபி இணைப்பை இந்த ஆடான் பயன்படுத்துகிறது</string>
     <string name="stream_error_detail_addon_request_failed">ஆடான் கோரிக்கை தோல்வியடைந்தது</string>
     <string name="stream_error_fetch_failed">ஸ்ட்ரீம்களைப் பெற முடியவில்லை</string>
-
     <!-- Trakt: paginated fetch + comments -->
     <string name="trakt_library_error_paginated_fetch_failed">ட்ராக்ட் பக்கமிடப்பட்ட பெறுதல் தோல்வியடைந்தது (%1$d)</string>
-
     <!-- Home: poster long-press list picker errors -->
     <string name="home_poster_lists_error_load_failed">பட்டியல்களை ஏற்ற முடியவில்லை</string>
     <string name="home_poster_lists_error_update_failed">பட்டியல்களைப் புதுப்பிக்க முடியவில்லை</string>
-
     <!-- Profile selection: PIN overlay messages -->
     <string name="profile_pin_saved_for_profile">%1$s க்காக பின் சேமிக்கப்பட்டது.</string>
     <string name="profile_pin_lock_removed_for_profile">%1$s க்கான பின் பூட்டு அகற்றப்பட்டது.</string>
-
     <!-- Trakt: Related / comments / list items error fallbacks -->
     <string name="trakt_related_error_request_failed">ட்ராக்ட் தொடர்புடைய கோரிக்கை தோல்வியடைந்தது</string>
     <string name="trakt_comments_error_request_failed">ட்ராக்ட் கருத்துகள் கோரிக்கை தோல்வியடைந்தது</string>
     <string name="trakt_library_error_fetch_list_items">பட்டியல் உருப்படிகளைப் பெற முடியவில்லை</string>
-
     <string name="settings_vpn">VPN</string>
+    <string name="autoplay_priority_audio_languages_title">ஒலி மொழிகள்</string>
+    <string name="autoplay_priority_audio_languages_desc">ஒன்று அல்லது பல மொழிகளைத் தேர்ந்தெடுக்கவும். எதையும் தேர்ந்தெடுக்காவிட்டால், எந்த மொழியும் ஏற்கப்படும்.</string>
+    <string name="autoplay_priority_audio_languages_any">எந்த மொழியும்</string>
+    <string name="autoplay_priority_priority_title">முன்னுரிமை கொடு</string>
+    <string name="autoplay_priority_priority_desc">தரம் தற்போதைய வரிசையைப் பேணுகிறது. மொழி அடுத்த மொழிக்குச் செல்லும் முன் முதல் மொழியின் அனைத்து தரங்களையும் முயற்சிக்கிறது.</string>
+    <string name="autoplay_priority_priority_quality">தரம்</string>
+    <string name="autoplay_priority_priority_language">மொழி</string>
+    <string name="autoplay_priority_audio_order_title">தேர்ந்தெடுத்த மொழிகள், வரிசையில்</string>
+    <string name="layout_cw_card_style_title">தொடர்ந்து பார்ப்பதன் பாணி</string>
+    <string name="notflix_for_you">உங்களுக்காக</string>
+    <string name="notflix_player_seek_backward">%1$d வினாடி பின்னால்</string>
+    <string name="notflix_player_seek_forward">%1$d வினாடி முன்னால்</string>
+    <string name="cd_notflix_sharpen_on">கூர்மை இயக்கத்தில்</string>
+    <string name="cd_notflix_sharpen_off">கூர்மை அணைப்பில்</string>
+    <string name="notflix_intro_enabled">தொடக்கத்தில் முன்னுரை</string>
+    <string name="notflix_intro_sound">முன்னுரை ஒலி</string>
+    <string name="notflix_intro_on">இயக்கு</string>
+    <string name="notflix_intro_off">அணை</string>
+    <string name="notflix_intro_skip">முன்னுரையைத் தவிர்</string>
+    <string name="notflix_intro_help">இந்த சுயவிவரம் மற்றும் சாதனம் மட்டும். மாற்றங்கள் அடுத்த முறை பயன்பாட்டைத் திறக்கும்போது பொருந்தும்.</string>
+    <string name="notflix_preview_enabled">அட்டைகளில் டிரெய்லர்கள்</string>
+    <string name="notflix_preview_sound">டிரெய்லர் ஒலி</string>
+    <string name="notflix_ui_sounds">இடைமுக ஒலிகள்</string>
+    <string name="notflix_preview_help">இந்த சுயவிவரம் மற்றும் சாதனம் மட்டும். நிலையான கவனத்தில் உள்ள அட்டை ஒரு முன்னோட்டத்தை இயக்கலாம். குறைக்கப்பட்ட இயக்கம் படத்தை அசையாமல் வைக்கும்.</string>
+    <string name="notflix_ratings_via_mdblist">மதிப்பீடுகள் · MDBList</string>
+    <string name="notflix_ratings_rt_critics">Rotten Tomatoes · விமர்சகர்கள்</string>
+    <string name="notflix_ratings_rt_audience">Rotten Tomatoes · பார்வையாளர்கள்</string>
+    <string name="notflix_wikipedia_enabled">Wikipedia பகுதி</string>
+    <string name="notflix_wikipedia_help">இந்த சுயவிவரம் மற்றும் சாதனம் மட்டும். தகுதியான விவரங்களைத் திறக்கும்போது அதன் பொது அடையாளம் மற்றும் கட்டுரைத் தலைப்புடன் Wikidata மற்றும் Wikipediaவை வினவும். இந்த வெளிப்புறக் கோரிக்கைகளை நிறுத்த அணைக்கவும்.</string>
+    <string name="notflix_wikipedia_title">விமர்சகர்கள் சொன்னது · Wikipedia</string>
+    <string name="notflix_wikipedia_english">வரவேற்பு பற்றிய கலைக்களஞ்சியப் பகுதி · ஆங்கிலத்தில்</string>
+    <string name="notflix_wikipedia_spanish">வரவேற்பு பற்றிய கலைக்களஞ்சியப் பகுதி · ஸ்பானிஷில்</string>
+    <string name="notflix_wikipedia_credit">Wikipedia பங்களிப்பாளர்களிடமிருந்து பகுதி · CC BY-SA 4.0 · தேர்ந்தெடுக்கப்பட்டு சுருக்கப்பட்டது</string>
+    <string name="notflix_wikipedia_source">மூலம் மற்றும் பண்புக்கூறு</string>
+    <string name="notflix_wikipedia_section">பிரிவு: %1$s</string>
+    <string name="notflix_wikipedia_revision">கட்டுரை பதிப்பு: %1$s</string>
+    <string name="notflix_wikipedia_fetched">பெறப்பட்டது: %1$s (UTC)</string>
+    <string name="notflix_wikipedia_changes">தேர்ந்தெடுத்த பத்திகள் மற்றும் முழு வாக்கியங்கள்; மேற்கோள்கள் மற்றும் உரையல்லாத கூறுகள் நீக்கப்பட்டன. இது Rotten Tomatoes ஒருமித்த கருத்தோ AI சுருக்கமோ அல்ல. தானியங்கி மொழிபெயர்ப்பு இல்லை.</string>
+    <string name="notflix_wikipedia_close">மூடு</string>
+    <string name="notflix_home_collection_title">Notflix முகப்பு</string>
+    <string name="notflix_home_folder_popular_movies">பிரபல திரைப்படங்கள்</string>
+    <string name="notflix_home_folder_popular_series">பிரபல தொடர்கள்</string>
+    <string name="notflix_home_folder_animated_movies">அனிமேஷன் திரைப்படங்கள்</string>
+    <string name="notflix_home_folder_new_movies">புதிய திரைப்படங்கள்</string>
+    <string name="notflix_home_folder_new_series">புதிய தொடர்கள்</string>
+    <string name="notflix_home_folder_family_movies">குடும்ப திரைப்படங்கள்</string>
+    <string name="notflix_home_folder_action">அதிரடி</string>
+    <string name="notflix_home_folder_comedy">நகைச்சுவை</string>
+    <string name="notflix_home_folder_sci_fi">அறிவியல் புனைவு</string>
+    <string name="notflix_home_folder_drama_series">நாடக தொடர்கள்</string>
+    <string name="notflix_home_folder_featured_movies">சிறப்பு திரைப்படங்கள்</string>
+    <string name="notflix_kids_folder_animated_series">அனிமேஷன் தொடர்கள்</string>
+    <string name="notflix_kids_folder_family_series">குடும்பத் தொடர்கள்</string>
+    <string name="notflix_kids_tmdb_required">KIDS சுயவிவரங்களுக்கு ஒவ்வொரு தலைப்பின் வயது மதிப்பீட்டை அறிய TMDB சாவி தேவை.</string>
+    <string name="notflix_collection_help">பதினொரு கோப்புறைகளுடன் அதிகாரப்பூர்வ %1$s தொகுப்பை உருவாக்கவும். ஏற்கனவே உள்ள தொகுப்புகளும் மாற்றங்களும் பாதுகாக்கப்படும்.</string>
+    <string name="notflix_collection_create">%1$s உருவாக்கு</string>
+    <string name="notflix_collection_creating">%1$s உருவாக்கப்படுகிறது…</string>
+    <string name="notflix_collection_manage">தொகுப்புகளை நிர்வகி</string>
+    <string name="notflix_collection_created_local">இந்தச் சாதனத்தில் உருவாக்கப்பட்டது. கணக்கு இல்லாமல் பதிவேற்றப்படவில்லை.</string>
+    <string name="notflix_collection_exists">இந்தப் பெயர் அல்லது அடையாளத்துடன் தொகுப்பு ஏற்கனவே உள்ளது. அதன் திருத்தங்கள் தக்கவைக்கப்பட்டன.</string>
+    <string name="notflix_collection_context_changed">சுயவிவரம் அல்லது தோற்றம் மாறியது. உருவாக்கம் தொடங்கவில்லை.</string>
+    <string name="notflix_collection_account_pending">கணக்குடன் உருவாக்கம் பாதுகாப்பான ஒத்திசைவுக்காகக் காத்திருக்கிறது. எந்தத் தொகுப்பும் மாறவில்லை.</string>
+    <string name="notflix_collection_failed">தொகுப்பை உருவாக்க முடியவில்லை. ஏற்கனவே உள்ள தொகுப்புகள் தக்கவைக்கப்பட்டன.</string>
+    <string name="notflix_collection_account_checking">கணக்கு சரிபார்க்கப்படுகிறது…</string>
+    <string name="notflix_collection_account_local">கணக்கு இல்லை: தொகுப்பு இந்தச் சாதனத்தில் சேமிக்கப்படும்.</string>
+    <string name="notflix_collection_see_all">அனைத்தையும் பார்</string>
+    <string name="notflix_collection_empty">%1$s · தலைப்புகள் இல்லை</string>
+    <string name="notflix_collection_unavailable">%1$s · தலைப்புகளை ஏற்ற முடியவில்லை</string>
+    <string name="notflix_billboard_play">இயக்கு</string>
+    <string name="notflix_billboard_info">மேலும் தகவல்</string>
+    <string name="notflix_billboard_film">திரைப்படம்</string>
+    <string name="notflix_billboard_series">தொடர்</string>
+    <string name="notflix_billboard_play_description">%1$s இயக்கு</string>
+    <string name="notflix_billboard_info_description">மேலும் தகவல்: %1$s</string>
+    <string name="notflix_billboard_select">தலைப்பு %1$d / %2$d தேர்ந்தெடு</string>
+    <string name="playback_unavailable_message">எந்த மூல ஆட்-ஆனும் இந்தத் தலைப்பை இயக்க முடியாது. அமைப்புகள் › ஆட்-ஆன்களில் ஒன்றை நிறுவவும் (வழிகாட்டிகள்: r/NotflixTV).</string>
 </resources>

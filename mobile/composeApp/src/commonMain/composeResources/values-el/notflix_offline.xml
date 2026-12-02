@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_offline_send">Αποστολή στην τηλεόραση</string>
+    <string name="notflix_offline_address">Διεύθυνση ή σύνδεσμος QR</string>
+    <string name="notflix_offline_code">Κωδικός στην τηλεόραση</string>
+    <string name="notflix_offline_send_instructions">Στην τηλεόραση ανοίξτε Λήψεις → Λήψη από το κινητό και σαρώστε τον κωδικό QR. Μπορείτε επίσης να επικολλήσετε τον σύνδεσμο ή να εισαγάγετε τα στοιχεία της τηλεόρασης.</string>
+    <string name="notflix_offline_send_done">Το βίντεο αντιγράφηκε. Μπορείτε να το παίξετε από Λήψεις στην τηλεόραση.</string>
+    <string name="notflix_offline_send_failed">Η αντιγραφή διακόπηκε. Ελέγξτε Λήψεις στην τηλεόραση. Αν λείπει το βίντεο, ξεκινήστε νέα λήψη.</string>
+    <string name="notflix_offline_paired">Η τηλεόραση είναι έτοιμη. Επιλέξτε μια ολοκληρωμένη λήψη για αποστολή.</string>
+    <string name="notflix_offline_local_missing">Το ληφθέν αρχείο δεν υπάρχει πια σε αυτό το τηλέφωνο.</string>
+    <string name="notflix_offline_bad_code">Η τηλεόραση απέρριψε αυτόν τον κωδικό. Σαρώστε ξανά τον τρέχοντα κωδικό QR.</string>
+    <string name="notflix_offline_expired">Η συνεδρία της τηλεόρασης έληξε. Ανοίξτε Λήψη από το κινητό και σαρώστε τον νέο κωδικό QR.</string>
+    <string name="notflix_offline_tv_full">Δεν υπάρχει αρκετός χώρος στην τηλεόραση για αυτό το βίντεο.</string>
+    <string name="notflix_offline_unsupported">Η τηλεόραση δεν υποστηρίζει αυτή τη μορφή βίντεο.</string>
+    <string name="notflix_offline_unreachable">Δεν ήταν δυνατή η σύνδεση με την τηλεόραση. Αφήστε ανοιχτό το Λήψη από το κινητό και ελέγξτε ότι τηλέφωνο και τηλεόραση είναι στο ίδιο τοπικό δίκτυο.</string>
+</resources>

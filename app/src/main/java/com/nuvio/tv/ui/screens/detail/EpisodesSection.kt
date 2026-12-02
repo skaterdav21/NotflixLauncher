@@ -27,6 +27,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyListPrefetchStrategy
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.ui.focus.focusRestorer
@@ -69,6 +72,7 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
@@ -160,6 +164,7 @@ fun SeasonTabs(
     isFocusEnabled: Boolean = true,
     posterStyle: SeasonPosterTabsStyle? = null
 ) {
+    val notflix = com.nuvio.tv.ui.appearance.LocalNotflixPresentation.current.active
     // Move season 0 (specials) to the end
     val sortedSeasons = remember(seasons) {
         val regularSeasons = seasons.filter { it > 0 }.sorted()
@@ -167,6 +172,11 @@ fun SeasonTabs(
         regularSeasons + specials
     }
 
+    if (notflix) {
+        NotflixSeasonSelector(sortedSeasons, selectedSeason, onSeasonSelected, onSeasonLongPress,
+            selectedTabFocusRequester, upFocusRequester, downFocusRequester, isFocusEnabled)
+        return
+    }
     val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val initialSeasonIndex = remember(sortedSeasons, selectedSeason) {
         sortedSeasons.indexOf(selectedSeason).coerceAtLeast(0)
@@ -416,11 +426,11 @@ private fun SeasonTab(
                     text = label,
                     style = MaterialTheme.typography.titleMedium,
                     color = when {
-                        isFocused -> NuvioTheme.colors.OnSecondary
+                        isFocused -> if (notflix) Color.White else NuvioTheme.colors.OnSecondary
                         isSelected -> NuvioTheme.colors.TextPrimary
                         else -> textSecondary
                     },
-                    modifier = Modifier.padding(vertical = 10.dp, horizontal = 20.dp)
+                    modifier = Modifier.padding(vertical = if (notflix) 8.dp else 10.dp, horizontal = if (notflix) 12.dp else 20.dp)
                 )
             }
         }
@@ -489,6 +499,7 @@ private fun SeasonPosterImage(posterUrl: String?, shape: Shape) {
 @Composable
 fun EpisodesRow(
     episodes: List<Video>,
+    panelLeftFocusRequester: FocusRequester? = null,
     episodeProgressMap: Map<Pair<Int, Int>, com.nuvio.tv.domain.model.WatchProgress> = emptyMap(),
     episodeRatings: Map<Pair<Int, Int>, Double> = emptyMap(),
     watchedEpisodes: Set<Pair<Int, Int>> = emptySet(),
@@ -511,6 +522,7 @@ fun EpisodesRow(
     onMarkPreviousEpisodesWatched: (Video) -> Unit = {},
     upFocusRequester: FocusRequester,
     downFocusRequester: FocusRequester? = null,
+    onPanelDownBoundary: (() -> Unit)? = null,
     episodeFocusRequesters: MutableMap<String, FocusRequester> = mutableMapOf(),
     restoreEpisodeId: String? = null,
     restoreFocusToken: Int = 0,
@@ -522,6 +534,7 @@ fun EpisodesRow(
     windowResetKey: String? = null,
     ratingMedia: (Video) -> TrackingMediaReference? = { null }
 ) {
+    val verticalPanel = com.nuvio.tv.ui.appearance.LocalNotflixPresentation.current.active
     val dedupedEpisodes = remember(episodes) { episodes.distinctBy { it.id } }
     var optionsEpisode by remember { mutableStateOf<Video?>(null) }
     // Live TV fork: Record and the Live TV options for the episode whose menu is open.
@@ -529,7 +542,9 @@ fun EpisodesRow(
         optionsEpisode?.id, optionsEpisode?.season, optionsEpisode?.episode
     )
     val isOverlayOpen = optionsEpisode != null
-    val cardMetrics = rememberEpisodeCardMetrics(posterCardCornerRadiusDp)
+    val baseMetrics = rememberEpisodeCardMetrics(posterCardCornerRadiusDp)
+    val cardMetrics = if (verticalPanel) baseMetrics.copy(cardWidth = 288.dp, cardHeight = 78.dp,
+        rowHorizontalPadding = 6.dp, rowVerticalPadding = 6.dp, itemSpacing = 6.dp, cornerRadius = 6.dp) else baseMetrics
     val density = LocalDensity.current
     val rowPrefetchStrategy = remember { LazyListPrefetchStrategy(nestedPrefetchItemCount = 2) }
     val initialEpisodeIndex = remember(dedupedEpisodes, restoreEpisodeId, scrollToEpisodeId, anchorEpisodeId) {
@@ -553,6 +568,25 @@ fun EpisodesRow(
     )
     var lastHorizontalKeyRepeatTime by remember { mutableStateOf(0L) }
     val episodeIds = remember(dedupedEpisodes) { dedupedEpisodes.mapTo(mutableSetOf()) { it.id } }
+    var directionalEpisodeId by remember { mutableStateOf<String?>(null) }
+    var pendingDirectionalEpisodeId by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(pendingDirectionalEpisodeId, dedupedEpisodes, isOverlayOpen) {
+        val target = pendingDirectionalEpisodeId ?: return@LaunchedEffect
+        if (isOverlayOpen) { pendingDirectionalEpisodeId = null; return@LaunchedEffect }
+        val index = dedupedEpisodes.indexOfFirst { it.id == target }
+        if (index < 0) { pendingDirectionalEpisodeId = null; return@LaunchedEffect }
+        val info = lazyListState.layoutInfo
+        val visible = info.visibleItemsInfo.firstOrNull { it.index == index }
+        val height = visible?.size ?: with(density) { cardMetrics.cardHeight.roundToPx() }
+        val end = info.viewportEndOffset - info.afterContentPadding
+        val previousIndex = dedupedEpisodes.indexOfFirst { it.id == directionalEpisodeId }
+        val desiredTop = if (index > previousIndex) (end - height).coerceAtLeast(0) else 0
+        lazyListState.scrollToItem(index, scrollOffset = -desiredTop)
+        if (pendingDirectionalEpisodeId != target) return@LaunchedEffect
+        if (episodeFocusRequesters[target]?.requestFocusAfterFrames(frames = 1) == true && pendingDirectionalEpisodeId == target) {
+            pendingDirectionalEpisodeId = null
+        }
+    }
     LaunchedEffect(episodeIds, episodeFocusRequesters) {
         episodeFocusRequesters.keys.retainAll(episodeIds)
     }
@@ -569,7 +603,7 @@ fun EpisodesRow(
         }
         val index = dedupedEpisodes.indexOfFirst { it.id == restoreEpisodeId }
         if (index >= 0) {
-            val offsetPx = with(density) { (cardMetrics.cardWidth * 2f / 3f - cardMetrics.itemSpacing).roundToPx() }
+            val offsetPx = if (verticalPanel) 0 else with(density) { (cardMetrics.cardWidth * 2f / 3f - cardMetrics.itemSpacing).roundToPx() }
             lazyListState.scrollToItem(index, scrollOffset = -offsetPx)
         }
         repeat(EPISODE_RESTORE_FOCUS_ATTEMPTS) {
@@ -587,7 +621,7 @@ fun EpisodesRow(
         if (scrollToEpisodeId.isNullOrBlank()) return@LaunchedEffect
         val index = dedupedEpisodes.indexOfFirst { it.id == scrollToEpisodeId }
         if (index < 0) return@LaunchedEffect
-        val offsetPx = with(density) { (cardMetrics.cardWidth * 2f / 3f - cardMetrics.itemSpacing).roundToPx() }
+        val offsetPx = if (verticalPanel) 0 else with(density) { (cardMetrics.cardWidth * 2f / 3f - cardMetrics.itemSpacing).roundToPx() }
         lazyListState.scrollToItem(index, scrollOffset = -offsetPx)
         onScrollToEpisodeHandled()
     }
@@ -613,13 +647,13 @@ fun EpisodesRow(
         anchorPlaced = true
     }
 
-    LazyRow(
-        modifier = Modifier
-            .fillMaxWidth()
+    val listModifier = Modifier
+            .then(if (verticalPanel) Modifier.fillMaxSize() else Modifier.fillMaxWidth())
             .onPreviewKeyEvent { event ->
                 val native = event.nativeKeyEvent
-                val isHorizontalKey = native.keyCode == AndroidKeyEvent.KEYCODE_DPAD_LEFT ||
-                    native.keyCode == AndroidKeyEvent.KEYCODE_DPAD_RIGHT
+                val isHorizontalKey = if (verticalPanel) {
+                    native.keyCode == AndroidKeyEvent.KEYCODE_DPAD_UP || native.keyCode == AndroidKeyEvent.KEYCODE_DPAD_DOWN
+                } else native.keyCode == AndroidKeyEvent.KEYCODE_DPAD_LEFT || native.keyCode == AndroidKeyEvent.KEYCODE_DPAD_RIGHT
                 if (
                     isHorizontalKey &&
                     native.action == AndroidKeyEvent.ACTION_DOWN &&
@@ -631,20 +665,45 @@ fun EpisodesRow(
                     }
                     lastHorizontalKeyRepeatTime = now
                 }
+                if (verticalPanel && isHorizontalKey && !isOverlayOpen) {
+                    if (native.action == AndroidKeyEvent.ACTION_UP) return@onPreviewKeyEvent true
+                    if (native.action == AndroidKeyEvent.ACTION_DOWN) {
+                        val from = pendingDirectionalEpisodeId ?: directionalEpisodeId
+                        val index = dedupedEpisodes.indexOfFirst { it.id == from }
+                        val step = if (native.keyCode == AndroidKeyEvent.KEYCODE_DPAD_DOWN) 1 else -1
+                        val nextIndex = index + step
+                        if (pendingDirectionalEpisodeId != null && nextIndex !in dedupedEpisodes.indices) {
+                            return@onPreviewKeyEvent true
+                        }
+                        if (index == dedupedEpisodes.lastIndex && step > 0 && onPanelDownBoundary != null) {
+                            // A held key stops at the last episode. A fresh Down
+                            // explicitly transfers ownership to the next section.
+                            if (native.repeatCount == 0) onPanelDownBoundary()
+                            return@onPreviewKeyEvent true
+                        }
+                        if (index >= 0 && nextIndex in dedupedEpisodes.indices) {
+                            val info = lazyListState.layoutInfo
+                            val target = info.visibleItemsInfo.firstOrNull { it.index == nextIndex }
+                            val fullyVisible = target != null && target.offset >= 0 &&
+                                target.offset + target.size <= info.viewportEndOffset - info.afterContentPadding
+                            if (pendingDirectionalEpisodeId != null || !fullyVisible) {
+                                pendingDirectionalEpisodeId = dedupedEpisodes[nextIndex].id
+                                return@onPreviewKeyEvent true
+                            }
+                        }
+                    }
+                }
                 false
-            },
-        state = lazyListState,
-        contentPadding = PaddingValues(
-            horizontal = cardMetrics.rowHorizontalPadding,
-            vertical = cardMetrics.rowVerticalPadding
-        ),
-        horizontalArrangement = Arrangement.spacedBy(cardMetrics.itemSpacing)
-    ) {
-        items(
+            }
+    val episodeItems: LazyListScope.() -> Unit = {
+        if (verticalPanel && dedupedEpisodes.isEmpty()) {
+            item { Text(stringResource(R.string.episodes_panel_no_episodes), modifier = Modifier.padding(12.dp)) }
+        }
+        itemsIndexed(
             items = dedupedEpisodes,
-            key = { it.id },
-            contentType = { EPISODE_CARD_CONTENT_TYPE }
-        ) { episode ->
+            key = { _, episode -> episode.id },
+            contentType = { _, _ -> EPISODE_CARD_CONTENT_TYPE }
+        ) { index, episode ->
             val seasonEp = remember(episode.season, episode.episode) { episode.season?.let { s -> episode.episode?.let { e -> s to e } } }
             val progress = remember(seasonEp, episodeProgressMap) { seasonEp?.let { episodeProgressMap[it] } }
             val imdbRating = remember(seasonEp, episodeRatings) { seasonEp?.let { episodeRatings[it] } }
@@ -652,7 +711,10 @@ fun EpisodesRow(
             val episodeFocusRequester = remember(episode.id) { episodeFocusRequesters.getOrPut(episode.id) { FocusRequester() } }
             val episodeOnClick = remember(episode, onEpisodeClick) { { onEpisodeClick(episode) } }
             val episodeOnLongPress = remember(episode.id) { { optionsEpisode = episode } }
-            val episodeOnFocused = remember(episode.id) { { onEpisodeFocused(episode.id) } }
+            val episodeOnFocused = remember(episode.id) { {
+                if (verticalPanel) directionalEpisodeId = episode.id
+                onEpisodeFocused(episode.id)
+            } }
             val isRestoreTarget = episode.id == restoreEpisodeId
             val episodeOnFocusRestored = remember(isRestoreTarget, onRestoreFocusHandled) {
                 if (isRestoreTarget) onRestoreFocusHandled else null
@@ -667,14 +729,23 @@ fun EpisodesRow(
                 cardMetrics = cardMetrics,
                 onClick = episodeOnClick,
                 onLongPress = episodeOnLongPress,
-                upFocusRequester = upFocusRequester,
-                downFocusRequester = downFocusRequester,
+                upFocusRequester = if (verticalPanel && index > 0) FocusRequester.Default else upFocusRequester,
+                downFocusRequester = if (verticalPanel && index < dedupedEpisodes.lastIndex) FocusRequester.Default else downFocusRequester,
+                panelLeftFocusRequester = panelLeftFocusRequester,
                 focusRequester = episodeFocusRequester,
                 isFocusEnabled = restoreEpisodeId.isNullOrBlank() || isRestoreTarget,
                 onFocused = episodeOnFocused,
                 onFocusRestored = episodeOnFocusRestored
             )
         }
+    }
+    val padding = PaddingValues(horizontal = cardMetrics.rowHorizontalPadding, vertical = cardMetrics.rowVerticalPadding)
+    if (verticalPanel) {
+        LazyColumn(modifier = listModifier, state = lazyListState, contentPadding = padding,
+            verticalArrangement = Arrangement.spacedBy(cardMetrics.itemSpacing), content = episodeItems)
+    } else {
+        LazyRow(modifier = listModifier, state = lazyListState, contentPadding = padding,
+            horizontalArrangement = Arrangement.spacedBy(cardMetrics.itemSpacing), content = episodeItems)
     }
 
     optionsEpisode?.let { selectedEpisode ->
@@ -766,12 +837,14 @@ private fun EpisodeCard(
     onClick: () -> Unit,
     onLongPress: () -> Unit,
     upFocusRequester: FocusRequester,
+    panelLeftFocusRequester: FocusRequester? = null,
     downFocusRequester: FocusRequester? = null,
     focusRequester: FocusRequester,
     isFocusEnabled: Boolean = true,
     onFocused: (() -> Unit)? = null,
     onFocusRestored: (() -> Unit)? = null
 ) {
+    val verticalPanel = com.nuvio.tv.ui.appearance.LocalNotflixPresentation.current.active
     val context = LocalContext.current
     val density = LocalDensity.current
     val configuration = LocalConfiguration.current
@@ -803,10 +876,10 @@ private fun EpisodeCard(
     val shape = remember(cardMetrics.cornerRadius) { RoundedCornerShape(cardMetrics.cornerRadius) }
     val cardDepthStyle = LocalCardDepthStyle.current
     val thumbnailWidthPx = remember(cardMetrics.cardWidth, density) {
-        with(density) { cardMetrics.cardWidth.roundToPx() }
+        with(density) { (if (verticalPanel) 104.dp else cardMetrics.cardWidth).roundToPx() }
     }
     val thumbnailHeightPx = remember(cardMetrics.cardHeight, density) {
-        with(density) { cardMetrics.cardHeight.roundToPx() }
+        with(density) { (if (verticalPanel) 58.dp else cardMetrics.cardHeight).roundToPx() }
     }
     val overlayBrush = remember {
         Brush.verticalGradient(
@@ -947,6 +1020,7 @@ private fun EpisodeCard(
         },
         modifier = Modifier
             .width(cardMetrics.cardWidth)
+            .then(if (verticalPanel) Modifier.testTag("notflix-detail-episode-${episode.id}") else Modifier)
             .focusRequester(focusRequester)
             .onFocusChanged {
                 isFocused = it.isFocused
@@ -985,6 +1059,10 @@ private fun EpisodeCard(
             }
             .focusProperties {
                 canFocus = isFocusEnabled
+                if (verticalPanel) {
+                    left = panelLeftFocusRequester ?: FocusRequester.Default
+                    right = FocusRequester.Cancel
+                }
                 up = upFocusRequester
                 if (downFocusRequester != null) {
                     down = downFocusRequester
@@ -997,6 +1075,12 @@ private fun EpisodeCard(
             shape = shape
         )
     ) {
+        if (verticalPanel) {
+            NotflixEpisodeVisual(image = thumbnailRequest, title = episode.title.localizeEpisodeTitle(context),
+                episodeNumber = episode.episode, date = formattedDate, runtime = runtimeLabel, rating = ratingLabel,
+                watched = isWatched, unavailable = strUnavailable.takeIf { isUnavailable },
+                showProgress = showProgress, progress = progressPercent)
+        } else {
         Box(
             modifier = Modifier
                 .width(cardMetrics.cardWidth)
@@ -1246,6 +1330,7 @@ private fun EpisodeCard(
                     )
                 }
             }
+        }
         }
     }
 }

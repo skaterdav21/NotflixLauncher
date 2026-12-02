@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_settings_profile_account">Profilis ir paskyra</string>
+    <string name="notflix_settings_home">Pradžios ekranas</string>
+    <string name="notflix_settings_connected_accounts">Susietos paskyros</string>
+    <string name="notflix_settings_system">Sistema</string>
+    <string name="notflix_settings_advanced_options">Išplėstinės parinktys</string>
+    <string name="notflix_settings_trailers">Anonsai</string>
+    <string name="notflix_settings_updates">Atnaujinimai</string>
+    <string name="notflix_settings_anime_skip">Anime-Skip</string>
+    <string name="notflix_settings_reset_scope">Bus atkurti tik išvardyti nustatymai. Paskyros, raktai, profiliai, PIN, biblioteka ir eiga išliks. Tuščias sąrašas reiškia, kad nėra ką atkurti.</string>
+    <string name="notflix_settings_playback">Atkūrimas</string>
+    <string name="notflix_settings_subtitles">Subtitrai</string>
+    <string name="notflix_settings_addons">Priedai</string>
+    <string name="notflix_settings_reset">Atkurti numatytuosius</string>
+    <string name="notflix_settings_downloads">Atsisiuntimai</string>
+</resources>

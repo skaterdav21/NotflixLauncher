@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="servers_password">Lösenord</string>
+    <string name="servers_enabled">Aktiverad</string>
+    <string name="servers_status_disabled">Inaktiverat</string>
+    <string name="servers_resume_row">Fortsätt titta</string>
+    <string name="servers_failure_remote_playback">Utanför hemnätverket tillåter Plex uppspelning från den här servern bara med Plex Pass eller ett Remote Watch Pass.</string>
+    <string name="plex_code_waiting">Väntar på att koden anges…</string>
+    <string name="plex_servers_title">Välj en server</string>
+    <string name="plex_servers_subtitle">Inloggad på Plex som %1$s.</string>
+    <string name="plex_servers_finding">Letar efter dina servrar…</string>
+    <string name="plex_servers_checking">Kontrollerar hur varje server kan nås…</string>
+    <string name="plex_servers_none">Ingen Plex Media Server är tillgänglig för det här kontot.</string>
+    <string name="plex_server_owned">Din server</string>
+    <string name="plex_server_shared">Delad med dig</string>
+    <string name="plex_reach_local">Hemnätverk</string>
+    <string name="plex_reach_remote">Internet</string>
+    <string name="plex_reach_relay_detail">Plex Relay begränsar videokvaliteten</string>
+    <string name="plex_users_title">Välj en Plex Home-användare</string>
+    <string name="plex_users_subtitle">Vem tittar på %1$s?</string>
+    <string name="plex_user_admin">Administratör</string>
+    <string name="plex_user_managed">Hanterad användare</string>
+    <string name="plex_pin_wrong">Fel pinkod. Försök igen.</string>
+    <string name="plex_signing_in">Loggar in…</string>
+    <string name="plex_add_description">Logga in med ditt Plex-konto.</string>
+    <string name="plex_sign_in_subtitle">Logga in på plex.tv. Ditt Plex-lösenord anges aldrig i Notflix.</string>
+    <string name="plex_code_starting">Förbereder…</string>
+    <string name="plex_code_instructions">Öppna %1$s på en annan enhet, logga in på Plex och ange den här koden.</string>
+    <string name="plex_code_expired">Inloggningen har gått ut.</string>
+    <string name="plex_new_code">Börja om</string>
+    <string name="plex_continue">Fortsätt med Plex</string>
+    <string name="plex_browser_waiting">Slutför inloggningen på plex.tv och kom sedan tillbaka hit.</string>
+    <string name="plex_use_code">Logga in på en annan enhet</string>
+    <string name="plex_use_browser">Logga in på den här enheten</string>
+    <string name="plex_code_copied">Koden kopierades</string>
+    <string name="plex_reach_offline_detail">Kan inte nås från den här enheten</string>
+    <string name="plex_user_pin">PIN</string>
+    <string name="plex_pin_hint">PIN</string>
+    <string name="plex_pin_title">Pinkod för %1$s</string>
+</resources>

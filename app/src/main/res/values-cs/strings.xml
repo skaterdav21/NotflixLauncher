@@ -6,7 +6,6 @@
     <string name="type_series">Seriál</string>
     <string name="type_series_plural">Seriály</string>
     <string name="type_unknown">Neznámé</string>
-
     <string name="web_manage_addons_title">Spravovat doplňky</string>
     <string name="web_manage_addons_subtitle">Spravovat doplňky, katalogy a kolekce</string>
     <string name="web_manage_addons_only_subtitle">Instalovat nebo odebrat doplňky</string>
@@ -95,13 +94,11 @@
     <string name="web_import_error_source_missing_trakt_id">Kolekce \"{collection}\", složka \"{folder}\", zdroj {index}: chybějící ID seznamu Trakt</string>
     <string name="web_import_success">Importováno {count} kolekcí. Zkontrolujte a stiskněte Uložit změny pro aplikování.</string>
     <string name="web_import_invalid_json">Neplatný JSON</string>
-
     <string name="home_no_addons">Nejsou nainstalovány žádné doplňky. Přidejte jeden pro začátek.</string>
     <string name="home_no_catalog_addons">Nejsou nainstalovány žádné katalogové doplňky. Nainstalujte katalogový doplněk pro zobrazení obsahu.</string>
-    <string name="auth_notice_nuvio_logged_out">Byli jste odhlášeni z Nuvio. Přihlaste se prosím znovu.</string>
+    <string name="auth_notice_nuvio_logged_out">Byli jste odhlášeni z Notflix. Přihlaste se prosím znovu.</string>
     <string name="auth_notice_trakt_logged_out">Byli jste odhlášeni z Trakt. Připojte se prosím znovu.</string>
     <string name="error_generic">Došlo k chybě</string>
-
     <string name="action_retry">Opakovat</string>
     <string name="error_state_generic_issue">Něco se pokazilo.</string>
     <string name="error_state_possible_fix">Možná oprava: %1$s</string>
@@ -135,7 +132,6 @@
     <string name="error_stream_tried_none">Vyzkoušené streamovací doplňky: %1$s. Žádný z nich nevrátil streamy pro id=%2$s (typ=%3$s).</string>
     <string name="error_stream_tried_generic">Vyzkoušené streamovací doplňky: %1$s. Streamy nemohly být načteny pro id=%2$s (typ=%3$s).</string>
     <string name="error_stream_tried_issues">Vyzkoušené streamovací doplňky: %1$s. Streamy nemohly být načteny pro id=%2$s (typ=%3$s). Problémy: %4$s.</string>
-
     <string name="continue_watching">Pokračovat ve sledování</string>
     <string name="cw_upcoming">Nadcházející</string>
     <string name="cw_next_up">Další díl</string>
@@ -172,11 +168,9 @@
     <string name="cw_action_remove">Odebrat</string>
     <string name="cw_dialog_subtitle">Vyberte, co chcete s touto položkou udělat.</string>
     <string name="home_poster_dialog_subtitle">Akce titulu</string>
-
     <string name="catalog_from_addon">od %1$s</string>
     <string name="action_see_all">Zobrazit vše</string>
     <string name="action_load_more">Načíst další</string>
-
     <string name="hero_creator">Tvůrce: %1$s</string>
     <string name="hero_director">Režisér: %1$s</string>
     <string name="hero_writer">Scenárista: %1$s</string>
@@ -191,7 +185,6 @@
     <string name="hero_synopsis_read_more">Zobrazit více</string>
     <string name="hero_synopsis_dismiss_hint">Zavřete stisknutím tlačítka zpět</string>
     <string name="cd_rating">Hodnocení</string>
-
     <string name="episodes_season">Sezóna %1$d</string>
     <string name="episodes_specials">Speciály</string>
     <string name="episodes_episode">Epizoda</string>
@@ -207,7 +200,6 @@
     <string name="episodes_open_comments">Otevřít komentáře k epizodě</string>
     <string name="play_manually">Přehrát ručně</string>
     <string name="episodes_season_actions">Akce sezóny</string>
-
     <string name="detail_added_to_library">Přidáno do knihovny</string>
     <string name="detail_removed_from_library">Odebráno z knihovny</string>
     <string name="detail_episode_marked_watched">Epizoda označena jako zhlédnutá</string>
@@ -222,7 +214,6 @@
     <string name="detail_marked_episodes_watched">Epizody označené jako zhlédnuté: %1$d</string>
     <string name="detail_marked_episodes_unwatched">Epizody označené jako nezhlédnuté: %1$d</string>
     <string name="detail_marked_previous_watched">Předchozí epizody označené jako zhlédnuté: %1$d</string>
-
     <string name="detail_btn_play">Přehrát</string>
     <string name="detail_btn_resume">Pokračovat</string>
     <string name="detail_btn_play_episode">Přehrát S%1$d E%2$d</string>
@@ -310,17 +301,14 @@
     <string name="detail_lists_subtitle">Vyberte, které seznamy by měly obsahovat tento titul.</string>
     <string name="action_save">Uložit</string>
     <string name="action_saving">Ukládání…</string>
-
     <string name="appearance_language">Jazyk aplikace</string>
     <string name="appearance_language_subtitle">Přepsat jazyk systému</string>
     <string name="appearance_language_system">Výchozí systému</string>
     <string name="appearance_language_dialog_title">Vybrat jazyk</string>
     <string name="appearance_language_restart_hint">Pro aplikování změny jazyka restartujte aplikaci.</string>
-
     <string name="appearance_font">Písmo aplikace</string>
     <string name="appearance_font_subtitle">Vyberte si preferované písmo</string>
     <string name="appearance_font_dialog_title">Vybrat písmo</string>
-
     <string name="appearance_title">Vzhled</string>
     <string name="appearance_subtitle">Vyberte si barevné téma, písmo a jazyk</string>
     <string name="appearance_color_theme">Barevné téma</string>
@@ -347,7 +335,6 @@
     <string name="appearance_font_and_language">Písmo a jazyk</string>
     <string name="appearance_font_and_language_subtitle">Vyberte typ písma a lokalitu používanou v celé aplikaci</string>
     <string name="cd_selected">Vybráno</string>
-
     <string name="about_title">O aplikaci</string>
     <string name="about_subtitle">Informace o aplikaci, aktualizace a právní odkazy</string>
     <string name="about_made_with_love">Vytvořeno s ❤️ týmem Tapframe a přáteli</string>
@@ -361,31 +348,30 @@
     <string name="about_licenses_attributions">Licence a atribuce</string>
     <string name="about_licenses_attributions_subtitle">Zdroje dat, poděkování a licence Android</string>
     <string name="licenses_attributions_title">Licence a atribuce</string>
-    <string name="licenses_attributions_subtitle">Poskytovatelé dat, servisní kredity a licence pro přehrávání Android používané Nuvio TV.</string>
+    <string name="licenses_attributions_subtitle">Poskytovatelé dat, servisní kredity a licence pro přehrávání Android používané Notflix TV.</string>
     <string name="licenses_attributions_section_app">LICENCE APLIKACE</string>
     <string name="licenses_attributions_section_data">DATA A SLUŽBY</string>
     <string name="licenses_attributions_section_playback">LICENCE PRO PŘEHRÁVÁNÍ ANDROID</string>
-    <string name="licenses_attributions_nuvio_title">Nuvio TV</string>
+    <string name="licenses_attributions_nuvio_title">Notflix TV</string>
     <string name="licenses_attributions_nuvio_body">Zdrojový kód a licenční podmínky jsou dostupné v repozitáři projektu. Licencováno pod GNU General Public License v3.0.</string>
     <string name="licenses_attributions_tmdb_title">The Movie Database (TMDB)</string>
-    <string name="licenses_attributions_tmdb_body">Nuvio používá API TMDB pro metadata filmů a seriálů, artwork, trailery, obsazení, produkční detaily, kolekce a doporučení. Tento produkt používá API TMDB, ale není schválen ani certifikován TMDB.</string>
+    <string name="licenses_attributions_tmdb_body">Notflix používá API TMDB pro metadata filmů a seriálů, artwork, trailery, obsazení, produkční detaily, kolekce a doporučení. Tento produkt používá API TMDB, ale není schválen ani certifikován TMDB.</string>
     <string name="licenses_attributions_trakt_title">Trakt</string>
-    <string name="licenses_attributions_trakt_body">Nuvio se připojuje k Trakt pro autentizaci účtu, historii sledování, synchronizaci postupu, data knihovny, hodnocení, seznamy a komentáře. Nuvio není spojen ani schválen Trakt.</string>
+    <string name="licenses_attributions_trakt_body">Notflix se připojuje k Trakt pro autentizaci účtu, historii sledování, synchronizaci postupu, data knihovny, hodnocení, seznamy a komentáře. Notflix není spojen ani schválen Trakt.</string>
     <string name="licenses_attributions_premiumize_title">Premiumize</string>
-    <string name="licenses_attributions_premiumize_body">Nuvio se připojuje k Premiumize kvůli ověření účtu, přístupu ke cloudové knihovně, kontrole cache a funkcím cloudového přehrávání. Nuvio není s Premiumize spjaté ani jím podporované.</string>
+    <string name="licenses_attributions_premiumize_body">Notflix se připojuje k Premiumize kvůli ověření účtu, přístupu ke cloudové knihovně, kontrole cache a funkcím cloudového přehrávání. Notflix není s Premiumize spjaté ani jím podporované.</string>
     <string name="licenses_attributions_torbox_title">TorBox</string>
-    <string name="licenses_attributions_torbox_body">Nuvio se připojuje k TorBox kvůli ověření účtu, přístupu ke cloudové knihovně, kontrole cache a funkcím cloudového přehrávání. Nuvio není s TorBox spjaté ani jím podporované.</string>
+    <string name="licenses_attributions_torbox_body">Notflix se připojuje k TorBox kvůli ověření účtu, přístupu ke cloudové knihovně, kontrole cache a funkcím cloudového přehrávání. Notflix není s TorBox spjaté ani jím podporované.</string>
     <string name="licenses_attributions_mdblist_title">MDBList</string>
-    <string name="licenses_attributions_mdblist_body">Nuvio používá MDBList pro hodnocení a data externích poskytovatelů skóre. Nuvio není spojen ani schválen MDBList.</string>
+    <string name="licenses_attributions_mdblist_body">Notflix používá MDBList pro hodnocení a data externích poskytovatelů skóre. Notflix není spojen ani schválen MDBList.</string>
     <string name="licenses_attributions_introdb_title">IntroDB</string>
-    <string name="licenses_attributions_introdb_body">Nuvio používá API IntroDB pro komunitně poskytované časové značky intra, rekapitulace, titulků a náhledů používané ovládacími prvky přeskočení. Nuvio není spojen ani schválen IntroDB.</string>
+    <string name="licenses_attributions_introdb_body">Notflix používá API IntroDB pro komunitně poskytované časové značky intra, rekapitulace, titulků a náhledů používané ovládacími prvky přeskočení. Notflix není spojen ani schválen IntroDB.</string>
     <string name="licenses_attributions_imdb_title">IMDb nekomerční datové sady</string>
-    <string name="licenses_attributions_imdb_body">Nuvio používá IMDb nekomerční datové sady, včetně title.ratings.tsv.gz, pro hodnocení IMDb a počty hlasů. Informace s laskavým svolením IMDb (https://www.imdb.com). Použito se svolením. Data IMDb jsou pro osobní a nekomerční použití podle podmínek IMDb.</string>
+    <string name="licenses_attributions_imdb_body">Notflix používá IMDb nekomerční datové sady, včetně title.ratings.tsv.gz, pro hodnocení IMDb a počty hlasů. Informace s laskavým svolením IMDb (https://www.imdb.com). Použito se svolením. Data IMDb jsou pro osobní a nekomerční použití podle podmínek IMDb.</string>
     <string name="licenses_attributions_exoplayer_title">AndroidX Media3 ExoPlayer 1.8.0</string>
     <string name="licenses_attributions_exoplayer_body">Používá se jako přehrávací engine Android. Licencováno pod Apache License, Version 2.0.</string>
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
     <string name="licenses_attributions_libmpv_body">Používá se jako přehrávací engine Android. Obal libmpv-android je licencován pod MIT licencí; mpv/libmpv a přibalené nativní komponenty si ponechávají své upstream licenční podmínky.</string>
-
     <!-- SettingsScreen categories -->
     <string name="settings_experience">Zkušenost</string>
     <string name="settings_account">Účet</string>
@@ -406,7 +392,7 @@
     <string name="settings_advanced_subtitle">Výkon, navigace, mezipaměť a diagnostika</string>
     <string name="experience_mode_essential">Základní</string>
     <string name="experience_mode_advanced">Pokročilý</string>
-    <string name="experience_mode_choose_title">Vyberte si režim Nuvio</string>
+    <string name="experience_mode_choose_title">Vyberte si režim Notflix</string>
     <string name="experience_mode_choose_subtitle">Začněte jednoduše nebo si odemkněte veškeré přizpůsobení. Kdykoli můžete přepnout.</string>
     <string name="experience_mode_essential_card_subtitle">Základní nastavení, doplňky, základy přehrávání, Trakt a účet.</string>
     <string name="experience_mode_advanced_card_subtitle">Plné nastavení, ovládání rozvržení, pořadí katalogů, kolekce, pluginy a diagnostika.</string>
@@ -478,7 +464,7 @@
     <string name="network_latency_label">Latence</string>
     <string name="network_download_label">Stahování</string>
     <string name="network_error_prefix">Chyba: %1$s</string>
-    <string name="network_powered_by_fast">Běží na fast.com</string>
+    <string name="network_powered_by_fast">Běží na Cloudflare</string>
     <string name="network_connection_wifi">Wi-Fi</string>
     <string name="network_connection_ethernet">Ethernet</string>
     <string name="network_connection_offline">Offline</string>
@@ -512,8 +498,8 @@
     <string name="buffer_safe_status">Bezpečné: v rámci doporučeného limitu pro vaše zařízení.</string>
     <string name="buffer_unsafe_warning">Varování: přesahuje doporučený bezpečný limit (%1$d MB) pro vaše zařízení %2$s. Může způsobit pády aplikace.</string>
     <string name="buffer_auto_limit_active">Automaticky škálovaný bezpečný limit: %d MB</string>
-    <string name="advanced_nuvio_focus_scroll">Nuvio Focus Scrolling</string>
-    <string name="advanced_nuvio_focus_scroll_subtitle">Použít vlastní globální animaci a umístění posunu fokusu Nuvio.</string>
+    <string name="advanced_nuvio_focus_scroll">Notflix Focus Scrolling</string>
+    <string name="advanced_nuvio_focus_scroll_subtitle">Použít vlastní globální animaci a umístění posunu fokusu Notflix.</string>
     <string name="advanced_memory_only_vertical_scroll">Vertikální posun pouze v paměti</string>
     <string name="advanced_memory_only_vertical_scroll_subtitle">Přeskočit požadavky na obrázky z disku a sítě při vertikálním posouvání domovských řádků.</string>
     <string name="advanced_compose_highlighter">Compose Highlighter</string>
@@ -537,7 +523,6 @@
     <string name="settings_mdblist_subtitle">Externí poskytovatelé hodnocení</string>
     <string name="settings_animeskip_subtitle">Časové značky přeskočení intra/outra anime</string>
     <string name="settings_debrid_subtitle">Experimentální zdroje z cloudových účtů</string>
-
     <string name="playback_title">Nastavení přehrávání</string>
     <string name="playback_subtitle">Konfigurovat možnosti přehrávání videa a titulků</string>
     <string name="cd_decrease">Snížit</string>
@@ -548,18 +533,17 @@
     <string name="sub_opacity">Neprůhlednost</string>
     <string name="action_none">Žádné</string>
     <string name="action_close">Zavřít</string>
-
     <string name="supporters_contributors_title">Podporovatelé a přispěvatelé</string>
-    <string name="supporters_contributors_subtitle">Lidé podporující Nuvio a přispěvatelé, kteří jej budují napříč TV a mobilem.</string>
+    <string name="supporters_contributors_subtitle">Lidé podporující Notflix a přispěvatelé, kteří jej budují napříč TV a mobilem.</string>
     <string name="supporters_contributors_supporters_copy">Podporovatelé a dárci pomáhají udržet projekt v pohybu, financují infrastrukturu a vytvářejí prostor pro ambiciózní funkce.</string>
-    <string name="supporters_contributors_donate_copy">Nuvio zůstane zdarma a open source. Pokud chcete projekt podpořit, můžete pomoci pokrýt čas a infrastrukturu za ním.</string>
+    <string name="supporters_contributors_donate_copy">Notflix zůstane zdarma a open source. Pokud chcete projekt podpořit, můžete pomoci pokrýt čas a infrastrukturu za ním.</string>
     <string name="supporters_contributors_donation_progress_title">Server a údržba tento měsíc</string>
     <string name="supporters_contributors_donation_progress_complete">Pokryto. Další podpora nyní jde na vývoj.</string>
     <string name="supporters_contributors_donation_progress_remaining">Po dosažení 100% jde další podpora na vývoj.</string>
     <string name="supporters_contributors_loading_donation_progress">Načítání stavu financování...</string>
-    <string name="supporters_contributors_donate_button">Přispět Nuvio</string>
+    <string name="supporters_contributors_donate_button">Přispět Notflix</string>
     <string name="supporters_contributors_qr_title">Naskenujte pro darování</string>
-    <string name="supporters_contributors_qr_subtitle">Otevřete odkaz na telefonu a podpořte Nuvio.</string>
+    <string name="supporters_contributors_qr_subtitle">Otevřete odkaz na telefonu a podpořte Notflix.</string>
     <string name="supporters_contributors_qr_hint">Namiřte fotoaparát na QR kód nebo použijte tlačítko níže.</string>
     <string name="supporters_contributors_back_button">Zpět na podrobnosti</string>
     <string name="supporters_tab">Podporovatelé</string>
@@ -573,7 +557,7 @@
     <string name="sponsors_loading">Načítání sponzorů…</string>
     <string name="sponsors_empty">Zatím žádní sponzoři nenalezeni.</string>
     <string name="sponsors_error_title">Nepodařilo se načíst sponzory</string>
-    <string name="sponsors_detail_copy">Sponzoři pomáhají posunout Nuvio vpřed podporou napříč různými částmi vývoje.</string>
+    <string name="sponsors_detail_copy">Sponzoři pomáhají posunout Notflix vpřed podporou napříč různými částmi vývoje.</string>
     <string name="sponsors_channel_unavailable">Kanál sponzora nedostupný.</string>
     <string name="sponsors_open_channel">Otevřít kanál sponzora</string>
     <string name="contributors_loading">Načítání GitHub přispěvatelů…</string>
@@ -584,7 +568,6 @@
     <string name="contributors_show_kofi_qr">Zobrazit Ko-fi QR</string>
     <string name="contributors_hide_kofi_qr">Skrýt Ko-fi QR</string>
     <string name="contributors_profile_unavailable">Odkaz na GitHub profil nedostupný.</string>
-
     <string name="playback_loading_overlay">Překryv načítání</string>
     <string name="playback_loading_overlay_sub">Zobrazit obrazovku načítání, dokud se neobjeví první snímek videa.</string>
     <string name="playback_pause_overlay">Překryv pauzy</string>
@@ -638,9 +621,8 @@
     <string name="playback_player_ask_desc">Vybrat přehrávač pokaždé</string>
     <string name="playback_player_auto">Auto (Nejlepší pro obsah)</string>
     <string name="playback_player_auto_desc">ExoPlayer pro filmy a seriály · MPV pro anime</string>
-    <string name="playback_engine_exoplayer_desc">Nejlepší kompatibilita s aktuálními funkcemi Nuvio.</string>
-    <string name="playback_engine_mvplayer_desc">Používá libmpv s OSD ovládacími prvky Nuvio. Experimentální.</string>
-
+    <string name="playback_engine_exoplayer_desc">Nejlepší kompatibilita s aktuálními funkcemi Notflix.</string>
+    <string name="playback_engine_mvplayer_desc">Používá libmpv s OSD ovládacími prvky Notflix. Experimentální.</string>
     <string name="video_section">Video</string>
     <string name="audio_trailer_section">Trailer</string>
     <string name="audio_autoplay_trailers">Automaticky přehrávat trailery</string>
@@ -718,7 +700,6 @@
     <string name="audio_decoder_prefer_device_desc">Použít hardwarové dekodéry, pokud jsou dostupné, jinak FFmpeg. Doporučeno pro většinu zařízení.</string>
     <string name="audio_decoder_prefer_app_desc">Použít FFmpeg dekodéry, pokud jsou dostupné. Lepší podpora formátů, vyšší zatížení CPU.</string>
     <string name="audio_decoder_controls">Ovládá, zda se použijí hardwarové nebo softwarové (FFmpeg) dekodéry pro audio a video</string>
-
     <string name="sub_section">Titulky</string>
     <string name="sub_not_set">Nenastaveno</string>
     <string name="sub_forced_lang">Vynucené</string>
@@ -748,7 +729,6 @@
     <string name="sub_org_none_desc">Zobrazit titulky ve výchozím pořadí výsledků doplňku.</string>
     <string name="sub_org_by_lang_desc">Seskupit titulky podle jazyka.</string>
     <string name="sub_org_by_addon_desc">Seskupit titulky podle zdroje doplňku.</string>
-
     <string name="autoplay_reuse_last_link">Znovu použít poslední odkaz</string>
     <string name="autoplay_reuse_last_link_sub">Automaticky přehrát váš poslední fungující stream pro stejný film/epizodu, když je mezipaměť stále platná</string>
     <string name="autoplay_last_link_cache">Doba platnosti mezipaměti posledního odkazu</string>
@@ -800,7 +780,6 @@
     <string name="autoplay_regex_matches">Porovnává se s názvem streamu/titulkem/popisem/doplňkem/url. Příklad: 4K|2160p|Remux</string>
     <string name="autoplay_regex_presets">Předvolby</string>
     <string name="autoplay_invalid_regex">Neplatný vzor regex</string>
-
     <string name="layout_title">Nastavení rozvržení</string>
     <string name="layout_subtitle">Upravit domovské rozvržení, viditelnost obsahu a chování plakátů</string>
     <string name="layout_classic">Klasické zobrazení</string>
@@ -940,8 +919,6 @@
     <string name="layout_card_radius">Poloměr rohů</string>
     <string name="layout_reset_default">Obnovit výchozí</string>
     <string name="layout_custom">Vlastní</string>
-
-
     <string name="mdblist_title">Hodnocení MDBList</string>
     <string name="mdblist_enable_title">Povolit hodnocení MDBList</string>
     <string name="mdblist_enable_subtitle">Získávat hodnocení od externích poskytovatelů na obrazovce podrobností metadat</string>
@@ -966,7 +943,6 @@
     <string name="mdblist_dialog_placeholder">Zadejte MDBList API klíč</string>
     <string name="mdblist_not_set">Nenastaveno</string>
     <string name="mdblist_invalid_api_key">Neplatný MDBList API klíč</string>
-
     <string name="debrid_title">Připojené služby</string>
     <string name="debrid_subtitle">Připojte účty pro odkazy a přístup ke knihovně</string>
     <string name="debrid_experimental_notice">Tyto integrace jsou experimentální a mohou být později zachovány, změněny nebo odstraněny.</string>
@@ -1007,7 +983,7 @@
     <string name="debrid_disconnect">Odpojit</string>
     <string name="debrid_device_auth_connected">%1$s je na tomto zařízení připojeno.</string>
     <string name="debrid_device_auth_starting">Spouštění bezpečného přihlášení...</string>
-    <string name="debrid_device_auth_instructions">Naskenujte QR kód a pro schválení Nuvio zadejte tento kód.</string>
+    <string name="debrid_device_auth_instructions">Naskenujte QR kód a pro schválení Notflix zadejte tento kód.</string>
     <string name="debrid_device_auth_code_copied">Kód zkopírován.</string>
     <string name="debrid_device_auth_waiting">Čekání na schválení...</string>
     <string name="debrid_device_auth_failed">Nepodařilo se spustit přihlášení.</string>
@@ -1057,7 +1033,6 @@
     <string name="debrid_stream_codec_h264">H.264 / AVC</string>
     <string name="debrid_stream_codec_hevc">HEVC / H.265</string>
     <string name="debrid_stream_codec_av1">AV1</string>
-
     <!-- Debrid stream filter dialogs (per-resolution / quality / size / multi-choice pickers) -->
     <string name="debrid_stream_per_resolution_limit_title">Limit na rozlišení</string>
     <string name="debrid_stream_per_resolution_limit_subtitle">Omezit opakující se výsledky 2160p, 1080p, 720p po seřazení.</string>
@@ -1089,7 +1064,6 @@
     <string name="debrid_stream_release_groups_required">Vyžadované release groups</string>
     <string name="debrid_stream_release_groups_excluded">Vyloučené release groups</string>
     <string name="debrid_stream_release_groups_input_subtitle">Zadejte jednu skupinu na řádek.</string>
-
     <string name="debrid_formatter_title">Webový editor</string>
     <string name="debrid_formatter_subtitle">Nastavte zobrazení zdrojů, filtry a řazení z jiného zařízení.</string>
     <string name="debrid_formatter_configure">Otevřít webový editor</string>
@@ -1128,7 +1102,6 @@
     <string name="streams_size">VELIKOST %1$s</string>
     <string name="action_import">Importovat</string>
     <string name="action_delete">Odstranit</string>
-
     <!-- Anime-Skip -->
     <string name="animeskip_title">Anime Skip</string>
     <string name="animeskip_subtitle">Konfigurovat vaše Anime Skip Client ID pro přeskakování intra/outra anime</string>
@@ -1141,7 +1114,6 @@
     <string name="animeskip_dialog_placeholder">Zadejte Client ID</string>
     <string name="animeskip_invalid_client_id">Neplatné Client ID</string>
     <string name="action_clear">Vymazat</string>
-
     <string name="tmdb_title">Obohacení TMDB</string>
     <string name="tmdb_subtitle">Vyberte, která pole metadat by měla pocházet z TMDB</string>
     <string name="tmdb_enable_title">Povolit obohacení TMDB</string>
@@ -1172,9 +1144,7 @@
     <string name="tmdb_more_like_this_subtitle">Pozadí doporučení TMDB na stránce podrobností</string>
     <string name="tmdb_collections_title">Kolekce</string>
     <string name="tmdb_collections_subtitle">Filmové kolekce TMDB v pořadí vydání</string>
-
     <string name="tmdb_language_dialog_title">Jazyk TMDB</string>
-
     <string name="trakt_description">Synchronizujte svůj watchlist, postup sledování, pokračovat ve sledování, scrobblování a osobní seznamy s Trakt.</string>
     <string name="trakt_connected_as">Připojeno jako %1$s</string>
     <string name="trakt_account_login">Přihlášení k účtu</string>
@@ -1197,21 +1167,21 @@
     <string name="trakt_watch_progress_title">Postup sledování</string>
     <string name="trakt_watch_progress_subtitle">Vyberte, který zdroj postupu pohání pokračování a pokračovat ve sledování</string>
     <string name="trakt_watch_progress_dialog_title">Postup sledování</string>
-    <string name="trakt_watch_progress_dialog_subtitle">Vyberte, zda má pokračování a pokračovat ve sledování používat Trakt nebo Nuvio Sync, zatímco scrobblování Trakt zůstává aktivní.</string>
+    <string name="trakt_watch_progress_dialog_subtitle">Vyberte, zda má pokračování a pokračovat ve sledování používat Trakt nebo Notflix Sync, zatímco scrobblování Trakt zůstává aktivní.</string>
     <string name="trakt_watch_progress_source_trakt">Trakt</string>
-    <string name="trakt_watch_progress_source_nuvio">Nuvio Sync</string>
+    <string name="trakt_watch_progress_source_nuvio">Notflix Sync</string>
     <string name="trakt_library_source_title">Zdroj knihovny</string>
     <string name="trakt_library_source_subtitle">Vyberte, kterou knihovnu použít pro ukládání a prohlížení vaší sbírky</string>
     <string name="trakt_library_source_dialog_title">Zdroj knihovny</string>
     <string name="trakt_library_source_dialog_subtitle">Vyberte, kam ukládat a spravovat položky knihovny</string>
     <string name="trakt_library_source_trakt">Trakt</string>
-    <string name="trakt_library_source_nuvio">Nuvio knihovna</string>
+    <string name="trakt_library_source_nuvio">Notflix knihovna</string>
     <string name="trakt_library_source_trakt_selected">Vybrána knihovna Trakt</string>
-    <string name="trakt_library_source_nuvio_selected">Vybrána knihovna Nuvio</string>
+    <string name="trakt_library_source_nuvio_selected">Vybrána knihovna Notflix</string>
     <string name="trakt_setting_on">Zapnuto</string>
     <string name="trakt_setting_off">Vypnuto</string>
     <string name="trakt_watch_progress_trakt_selected">Zdroj postupu sledování nastaven na Trakt</string>
-    <string name="trakt_watch_progress_nuvio_selected">Zdroj postupu sledování nastaven na Nuvio Sync</string>
+    <string name="trakt_watch_progress_nuvio_selected">Zdroj postupu sledování nastaven na Notflix Sync</string>
     <string name="trakt_continue_watching_window">Okno Pokračovat ve sledování</string>
     <string name="trakt_continue_watching_subtitle">Historie Trakt zvažovaná pro pokračovat ve sledování</string>
     <string name="trakt_unaired_next_up">Nevysílané epizody Další díl</string>
@@ -1239,7 +1209,7 @@
     <string name="trakt_stat_watched_hours">Zhlédnuté hodiny</string>
     <string name="trakt_disconnect">Odpojit</string>
     <string name="trakt_disconnect_title">Odpojit Trakt?</string>
-    <string name="trakt_disconnect_subtitle">Toto odpojí váš účet Trakt od Nuvio.</string>
+    <string name="trakt_disconnect_subtitle">Toto odpojí váš účet Trakt od Notflix.</string>
     <string name="trakt_login">Přihlásit</string>
     <string name="trakt_retry">Opakovat</string>
     <string name="trakt_back">Zpět</string>
@@ -1251,7 +1221,6 @@
     <string name="trakt_hide_unaired">Skrýt nevysílané epizody</string>
     <string name="trakt_all_history">Celá historie</string>
     <string name="trakt_days_format">%1$d dní</string>
-
     <string name="debug_title">Ladění</string>
     <string name="debug_subtitle">Vývojářské nástroje a příznaky funkcí (pouze ladicí sestavení)</string>
     <string name="debug_section_popup">Testování vyskakovacích oken / dialogů</string>
@@ -1286,7 +1255,6 @@
     <string name="debug_generate_library_placeholder">Počet položek</string>
     <string name="debug_generate_library_button">Generovat</string>
     <string name="debug_generating_library">Generování…</string>
-
     <string name="profile_title">Profily</string>
     <string name="profile_subtitle">Spravovat uživatelské profily pro tento účet</string>
     <string name="profile_manage_button">Spravovat profily</string>
@@ -1311,7 +1279,7 @@
     <string name="profile_addons">doplňky</string>
     <string name="profile_plugins">pluginy</string>
     <string name="profile_choose_avatar">Vybrat avatar</string>
-    <string name="profile_custom_avatar_web_panel_note">Vlastní URL avatarů lze konfigurovat z webového panelu Nuvio.</string>
+    <string name="profile_custom_avatar_web_panel_note">Vlastní URL avatarů lze konfigurovat z webového panelu Notflix.</string>
     <string name="profile_avatar_none_selected">Není vybrán žádný avatar</string>
     <string name="profile_avatar_focus_hint">Zaměřte avatara pro zobrazení jeho jména</string>
     <string name="profile_avatar_category_all">Vše</string>
@@ -1354,10 +1322,8 @@
     <string name="profile_pin_overlay_set_support">Tento PIN bude vyžadován před otevřením tohoto profilu.</string>
     <string name="profile_pin_overlay_confirm_support">Zadejte znovu stejné 4 číslice pro dokončení nastavení.</string>
     <string name="profile_pin_overlay_mismatch">PINy se neshodovaly. Zadejte nový PIN znovu.</string>
-    <string name="profile_pin_overlay_forgot_hint">Zapomněli jste PIN? Resetujte jej ze svého účtu Nuvio na webu nuvio.</string>
+    <string name="profile_pin_overlay_forgot_hint">Zapomněli jste PIN? Resetujte jej ze svého účtu Notflix na webu nuvio.</string>
     <string name="profile_pin_overlay_back_hint">Stiskněte zpět pro zrušení</string>
-
-
     <!-- Essential addon setup wizard -->
     <string name="essential_addon_setup_title">Nastavit doplňky</string>
     <string name="essential_addon_setup_subtitle">Nainstalujte jeden doplněk pro zahájení streamování. Další můžete přidat později v sekci Doplňky.</string>
@@ -1408,7 +1374,6 @@
     <string name="addon_confirm_total_addons">Celkem doplňků: %1$d</string>
     <string name="addon_confirm_total_catalogs">Celkem katalogů: %1$d</string>
     <string name="addon_catalogs_types">Katalogy: %1$d - Typy: %2$s</string>
-
     <string name="catalog_order_title">Změnit pořadí domovských katalogů</string>
     <string name="catalog_order_subtitle">Toto řídí pořadí řádků katalogů na Domově (Klasický + Moderní + Mřížka).</string>
     <string name="catalog_order_follow_addons">Následovat pořadí doplňků</string>
@@ -1417,8 +1382,6 @@
     <string name="catalog_order_disabled_on_home">Zakázáno na Domově</string>
     <string name="catalog_order_enable">Povolit</string>
     <string name="catalog_order_disable">Zakázat</string>
-
-
     <string name="stream_retry">Opakovat</string>
     <string name="stream_no_streams">Nenalezeny žádné streamy</string>
     <string name="stream_no_streams_hint">Zkuste nainstalovat více doplňků pro nalezení streamů</string>
@@ -1431,7 +1394,7 @@
     <string name="stream_type_torrent">Torrent</string>
     <string name="stream_type_youtube">YouTube</string>
     <string name="p2p_consent_title">P2P streamování</string>
-    <string name="p2p_consent_body">Tento stream používá technologii peer-to-peer (P2P). Povolením P2P berete na vědomí a souhlasíte, že:\n\n\u2022 Vaše IP adresa bude viditelná pro ostatní peer v síti\n\u2022 Jste výhradně odpovědní za obsah, ke kterému přistupujete\n\u2022 Potvrzujete, že máte zákonné právo streamovat tento obsah ve vaší jurisdikci\n\u2022 Nuvio nehostuje, nedistribuuje ani nekontroluje žádný P2P obsah\n\u2022 Nuvio nenese žádnou odpovědnost za jakékoli právní důsledky vyplývající z vašeho použití P2P streamování\n\nTuto funkci používáte výhradně na vlastní riziko. P2P lze kdykoli zakázat v Nastavení.</string>
+    <string name="p2p_consent_body">Tento stream používá technologii peer-to-peer (P2P). Povolením P2P berete na vědomí a souhlasíte, že:\n\n\u2022 Vaše IP adresa bude viditelná pro ostatní peer v síti\n\u2022 Jste výhradně odpovědní za obsah, ke kterému přistupujete\n\u2022 Potvrzujete, že máte zákonné právo streamovat tento obsah ve vaší jurisdikci\n\u2022 Notflix nehostuje, nedistribuuje ani nekontroluje žádný P2P obsah\n\u2022 Notflix nenese žádnou odpovědnost za jakékoli právní důsledky vyplývající z vašeho použití P2P streamování\n\nTuto funkci používáte výhradně na vlastní riziko. P2P lze kdykoli zakázat v Nastavení.</string>
     <string name="p2p_consent_enable">Povolit P2P</string>
     <string name="p2p_consent_cancel">Zrušit</string>
     <string name="settings_p2p_title">P2P streamování</string>
@@ -1446,7 +1409,6 @@
     <string name="stream_player_external">Externí</string>
     <string name="stream_filter_all">Vše</string>
     <string name="stream_episode_label">S%1$d E%2$d</string>
-
     <string name="player_no_external_player">Nebyl nalezen žádný externí přehrávač</string>
     <string name="player_loading_preparing">Příprava streamu…</string>
     <string name="player_loading_detecting_format">Detekce formátu streamu…</string>
@@ -1476,7 +1438,6 @@
     <string name="subtitle_timing_press_back_cancel">Stiskněte Zpět pro zrušení</string>
     <string name="subtitle_timing_captured_at">Zachyceno v %1$s</string>
     <string name="subtitle_timing_capturing">Zachytávání…</string>
-
     <!-- ParentalGuideOverlay -->
     <string name="parental_nudity">Nahota</string>
     <string name="parental_violence">Násilí</string>
@@ -1511,8 +1472,6 @@
     <string name="player_more_aspect_ratio">Poměr stran</string>
     <string name="player_more_open_external">Otevřít v externím přehrávači</string>
     <string name="player_error_no_stream_url">Nebyla poskytnuta URL streamu</string>
-
-
     <string name="stream_info_section_source">ZDROJ</string>
     <string name="stream_info_section_file">SOUBOR</string>
     <string name="stream_info_section_video">VIDEO</string>
@@ -1532,13 +1491,11 @@
     <string name="stream_info_subtitle_source_addon">Doplněk</string>
     <string name="stream_info_subtitle_source_embedded">Vložené</string>
     <string name="stream_info_player_engine">Engine přehrávače</string>
-
     <string name="sources_title">Zdroje</string>
     <string name="sources_reload">Znovu načíst</string>
     <string name="sources_close">Zavřít</string>
     <string name="sources_playing">Přehrává se</string>
     <string name="sources_no_streams">Nenalezeny žádné streamy</string>
-
     <string name="episodes_panel_close">Zavřít</string>
     <string name="episodes_panel_back">Zpět</string>
     <string name="episodes_panel_reload">Znovu načíst</string>
@@ -1555,7 +1512,6 @@
     <string name="player_aspect_tunneling_unavailable">Nedostupné při tunelovaném přehrávání</string>
     <string name="player_aspect_mode_slight_zoom">Mírné přiblížení</string>
     <string name="player_aspect_mode_cinema_zoom">Kino přiblížení</string>
-
     <string name="audio_dialog_title">Zvuk</string>
     <string name="audio_dialog_tab_tracks">Zvuk</string>
     <string name="audio_dialog_tab_mix">Mix</string>
@@ -1574,7 +1530,6 @@
     <string name="audio_center_mix_unavailable">Úroveň centrálního kanálu je dostupná jen při aktivním downmixu FFmpeg.</string>
     <string name="audio_maintain_original_audio_on_downmix_title">Zachovat původní zvuk při downmixu</string>
     <string name="audio_maintain_original_audio_on_downmix_subtitle">Je-li vypnuto, normalizace downmixu může snížit celkovou hlasitost.</string>
-
     <string name="subtitle_dialog_title">Titulky</string>
     <string name="subtitle_no_builtin">Žádné vestavěné titulky nejsou k dispozici</string>
     <string name="subtitle_loading_addon">Načítání titulků z doplňků…</string>
@@ -1614,12 +1569,10 @@
     <string name="subtitle_style_weight">Tloušťka</string>
     <string name="panel_failed_load_streams">Nepodařilo se načíst streamy</string>
     <string name="panel_failed_load_episodes">Nepodařilo se načíst epizody</string>
-
     <string name="pause_you_are_watching">Právě sledujete</string>
     <string name="pause_cast_label">Obsazení</string>
     <string name="pause_back_to_details">Zpět na podrobnosti</string>
     <string name="pause_as_character">jako %1$s</string>
-
     <!-- PostPlayOverlay -->
     <string name="next_episode_label">Další epizoda</string>
     <string name="next_episode_finding_source">Hledání zdroje…</string>
@@ -1645,8 +1598,6 @@
     <string name="skip_generic">Přeskočit</string>
     <string name="display_mode_refresh">Obnovit</string>
     <string name="display_mode_resolution">Rozlišení</string>
-
-
     <string name="search_keyboard_hint">Stiskněte Hotovo na klávesnici pro vyhledávání</string>
     <string name="search_placeholder">Hledat filmy a seriály</string>
     <string name="search_start_title">Začněte hledat</string>
@@ -1661,7 +1612,6 @@
     <string name="search_no_results_title">Žádné výsledky</string>
     <string name="search_no_results_subtitle">Zkuste hledat s jinými klíčovými slovy</string>
     <string name="search_error_no_catalogs">V nainstalovaných doplňcích nebyly nalezeny žádné prohledávatelné katalogy</string>
-
     <string name="library_syncing">Synchronizace knihovny Trakt…</string>
     <string name="library_title">Knihovna</string>
     <string name="library_filter_list">Seznam</string>
@@ -1718,7 +1668,7 @@
     <string name="library_delete_subtitle">Toto odebere seznam a všechny položky seznamu z Trakt.</string>
     <string name="library_delete_confirm">Smazat</string>
     <string name="library_source_local">MÍSTNÍ</string>
-    <string name="library_source_nuvio">NUVIO</string>
+    <string name="library_source_nuvio">NOTFLIX</string>
     <string name="library_source_trakt">TRAKT</string>
     <string name="library_source_saved">Uloženo</string>
     <string name="library_source_cloud">Cloud</string>
@@ -1759,11 +1709,9 @@
     <string name="cloud_library_type_usenet">Usenet</string>
     <string name="cloud_library_type_web">Web</string>
     <string name="cloud_library_type_files">Soubory</string>
-
     <!-- Cloud library repository errors -->
     <string name="cloud_library_error_provider_unavailable">Cloudová knihovna není pro %1$s dostupná.</string>
     <string name="cloud_library_error_disabled">Cloudová knihovna je vypnutá.</string>
-
     <!-- AccountSettingsContent -->
     <string name="account_loading">Načítání…</string>
     <string name="account_sync_description">Synchronizujte svou knihovnu, postup sledování, doplňky a pluginy napříč zařízeními.</string>
@@ -1786,7 +1734,6 @@
     <string name="account_signed_in_as">Přihlášen jako</string>
     <string name="account_generate_sync_signed_in_desc">Vytvořte kód, aby se další zařízení mohla synchronizovat s tímto účtem.</string>
     <string name="account_unknown_device">Neznámé zařízení</string>
-
     <string name="auth_signin_title">Přihlásit se</string>
     <string name="auth_signin_tv_disabled">Zadávání e-mailu/hesla na TV je zakázáno. Pokračujte přihlášením pomocí QR.</string>
     <string name="auth_signin_qr_btn">Pokračovat s QR</string>
@@ -1796,7 +1743,6 @@
     <string name="auth_password_placeholder">Heslo</string>
     <string name="auth_email_sign_in">Přihlásit se</string>
     <string name="auth_email_signing_in">Přihlašování\u2026</string>
-
     <string name="auth_qr_title">Přihlásit se pomocí QR</string>
     <string name="auth_qr_tagline">Sledujte svou knihovnu odkudkoli</string>
     <string name="auth_qr_finishing">Dokončování přihlášení…</string>
@@ -1815,7 +1761,6 @@
     <string name="auth_qr_back">Zpět</string>
     <string name="auth_qr_terms_prefix">Registrací / přihlášením souhlasím s</string>
     <string name="auth_qr_terms_link">Podmínkami</string>
-
     <string name="sync_generate_title">Generovat synchronizační kód</string>
     <string name="sync_generate_subtitle">Vytvořte PIN pro ochranu vašeho synchronizačního kódu. Sdílejte kód se svými dalšími zařízeními.</string>
     <string name="sync_generate_code_label">Váš synchronizační kód</string>
@@ -1825,7 +1770,6 @@
     <string name="sync_generate_pin_placeholder">Zadejte PIN</string>
     <string name="sync_generate_generating">Generování…</string>
     <string name="sync_generate_code_btn">Generovat kód</string>
-
     <string name="sync_claim_title">Propojit zařízení</string>
     <string name="sync_claim_subtitle">Zadejte synchronizační kód a PIN z vašeho druhého zařízení pro propojení tohoto zařízení.</string>
     <string name="sync_claim_success">Zařízení úspěšně propojeno! Vaše doplňky a pluginy se nyní budou synchronizovat.</string>
@@ -1835,7 +1779,6 @@
     <string name="sync_claim_pin_label">PIN</string>
     <string name="sync_claim_pin_placeholder">Zadejte PIN</string>
     <string name="sync_claim_linking">Propojování…</string>
-
     <string name="plugin_readonly_notice">Používá pluginy primárního profilu a nelze je změnit</string>
     <string name="plugin_repositories_section">Repozitáře (%1$d)</string>
     <string name="plugin_providers_section">Poskytovatelé (%1$d)</string>
@@ -1881,7 +1824,6 @@
     <string name="plugin_test_no_results">Nebyly nalezeny žádné výsledky</string>
     <string name="plugin_test_found_streams">Nalezeno %1$d streamů</string>
     <string name="plugin_version">Verze %1$s</string>
-
     <string name="profile_selection_title">Kdo se dívá?</string>
     <string name="profile_selection_subtitle">Vyberte profil pro pokračování</string>
     <string name="profile_selection_hint">Podržte pro správu profilu</string>
@@ -1892,22 +1834,18 @@
     <string name="profile_delete_confirm_subtitle">Toto trvale smaže tento profil a všechna jeho data včetně knihovny, historie sledování a nastavení doplňků. Tuto akci nelze vrátit zpět.</string>
     <string name="profile_delete_btn">Smazat profil</string>
     <string name="profile_saving">Ukládání…</string>
-
     <string name="cast_detail_error">Něco se pokazilo</string>
     <string name="cast_detail_retry">Opakovat</string>
     <string name="cast_detail_filmography">Filmografie</string>
     <string name="cast_detail_born">Narozen/a: %1$s</string>
     <string name="cast_detail_born_died">Narozen/a: %1$s — †%2$s</string>
     <string name="cast_detail_age">věk %1$d</string>
-
     <string name="catalog_see_all_from">od %1$s</string>
     <string name="catalog_see_all_empty_title">Žádné položky nejsou k dispozici</string>
     <string name="catalog_see_all_empty_subtitle">Zkuste jiný katalog nebo to zkontrolujte později</string>
-
-    <string name="layout_selection_welcome">Vítejte v Nuvio</string>
+    <string name="layout_selection_welcome">Vítejte v Notflix</string>
     <string name="layout_selection_subtitle">Vyberte rozvržení domovské obrazovky</string>
     <string name="layout_selection_continue">Pokračovat</string>
-
     <string name="update_title">Aktualizace aplikace</string>
     <string name="update_downloading">Stahování aktualizace</string>
     <string name="update_download">Stáhnout</string>
@@ -1915,19 +1853,17 @@
     <string name="update_unknown_sources">Pro pokračování povolte instalace z neznámých zdrojů.</string>
     <!-- AccountScreen -->
     <string name="account_title">Účet</string>
-    <string name="account_sign_in_description">Přihlaste se k synchronizaci knihovny, postupu sledování, doplňků a pluginů napříč zařízeními. Synchronizace knihovny používá Nuvio Sync, když Trakt není připojen, a postup sledování může používat buď Trakt, nebo Nuvio Sync.</string>
+    <string name="account_sign_in_description">Přihlaste se k synchronizaci knihovny, postupu sledování, doplňků a pluginů napříč zařízeními. Synchronizace knihovny používá Notflix Sync, když Trakt není připojen, a postup sledování může používat buď Trakt, nebo Notflix Sync.</string>
     <string name="account_sync_code_title">Synchronizační kód</string>
     <string name="account_sync_code_description">Synchronizovat napříč zařízeními bez vytvoření účtu.</string>
     <string name="account_linked_devices">Propojená zařízení (%1$d)</string>
     <string name="account_no_linked_devices">Žádná propojená zařízení</string>
     <string name="account_unlink">Odpojit</string>
-
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Načítání hodnocení epizod...</string>
     <string name="ratings_unavailable">Hodnocení epizod nejsou k dispozici.</string>
     <string name="ratings_load_error">Nepodařilo se načíst hodnocení epizod.</string>
     <string name="ratings_season_summary">Sezóna %1$d - %2$d epizod</string>
-
     <!-- SearchDiscoverSection -->
     <string name="discover_title">Objevovat</string>
     <string name="discover_load_more">Načíst další</string>
@@ -1941,19 +1877,14 @@
     <string name="discover_empty_no_catalog_subtitle">Vyberte katalog objevování k procházení</string>
     <string name="discover_empty_no_content_title">Nebyl nalezen žádný obsah</string>
     <string name="discover_empty_no_content_subtitle">Zkuste jiný žánr nebo katalog</string>
-
     <!-- AddonManagerScreen -->
-
     <!-- PluginScreen -->
-
     <!-- ProfileSettingsContent -->
     <string name="profile_edit_title_id">Upravit profil %1$d</string>
-
     <!-- PlaybackAudioSettings -->
     <string name="audio_passthrough_info">Zvukový passthrough (TrueHD, DTS, AC-3 atd.) je automatický. Při připojení ke kompatibilnímu AV receiveru nebo soundbaru přes HDMI je bezztrátový zvuk odesílán tak, jak je, bez dekódování.</string>
     <string name="audio_dv_title">DV7 - HEVC fallback</string>
     <string name="audio_dv_sub">Namapovat Dolby Vision Profile 7 na standardní HEVC pro zařízení bez hardwarové podpory DV</string>
-
     <!-- SidebarNavigation / MainActivity -->
     <string name="nav_home">Domů</string>
     <string name="nav_discover">Objevovat</string>
@@ -1966,7 +1897,6 @@
     <string name="action_select">Vybrat</string>
     <string name="settings_rounded_ui">Zakulacené UI</string>
     <string name="cd_expand_sidebar">Rozbalit postranní panel</string>
-
     <string name="update_checking">Kontrola aktualizací…</string>
     <string name="update_download_complete">Stahování dokončeno. Připraveno k instalaci.</string>
     <string name="update_up_to_date">Systém je aktuální. Nejnovější změny:</string>
@@ -1974,12 +1904,10 @@
     <string name="update_open_settings">Otevřít nastavení</string>
     <string name="update_install">Instalovat</string>
     <string name="update_ignore">Ignorovat</string>
-
     <!-- Update flow errors -->
     <string name="update_error_check_failed">Kontrola aktualizací selhala</string>
     <string name="update_error_download_failed">Stahování selhalo</string>
     <string name="update_error_apk_missing">Stažený soubor chybí</string>
-
     <!-- Profile PIN errors -->
     <string name="profile_pin_save_error">PIN nemohl být uložen. Zkuste to znovu.</string>
     <string name="profile_pin_locked">Profil je uzamčen. Zkuste to znovu za %1$ds.</string>
@@ -1987,28 +1915,20 @@
     <string name="profile_pin_verify_error">PIN nemohl být ověřen. Zkuste to znovu.</string>
     <string name="profile_pin_incorrect">Aktuální PIN je nesprávný.</string>
     <string name="profile_pin_current_required">Tento profil již má PIN. Pro změnu zadejte aktuální PIN.</string>
-
     <!-- Account Screen -->
-
     <!-- Sync screens -->
-
     <!-- Search -->
     <string name="discover_disabled_title">Objevování je zakázáno</string>
     <string name="discover_disabled_subtitle">Povolte Objevování ve vyhledávání v nastavení</string>
-
     <!-- Library -->
-
     <!-- Error messages (shared) -->
     <string name="error_network_required">Pro použití této funkce se připojte k Wi-Fi nebo Ethernetu</string>
     <string name="error_server_ports_unavailable">Nepodařilo se spustit server. Všechny porty jsou obsazeny.</string>
-
     <!-- Plugin errors -->
     <string name="plugin_repo_added_with_providers">Přidáno %1$s s %2$d poskytovateli</string>
     <string name="plugin_repo_removed">Repozitář odebrán</string>
     <string name="plugin_repo_refreshed">Repozitář obnoven</string>
-
     <!-- Trakt errors -->
-
     <string name="trakt_error_code_expired">Platnost kódu zařízení vypršela. Začněte znovu.</string>
     <string name="trakt_error_code_used">Kód zařízení již byl použit. Začněte znovu.</string>
     <string name="trakt_error_denied">Autorizace byla na Trakt odmítnuta.</string>
@@ -2031,27 +1951,19 @@
     <string name="trakt_status_rate_limited_slowing_polling">Omezení rychlosti, zpomalování dotazování...</string>
     <string name="trakt_user_fallback">Uživatel Trakt</string>
     <string name="trakt_error_failed_start">Nepodařilo se spustit autentizaci Trakt</string>
-
     <!-- General errors -->
     <string name="error_unknown">Neznámá chyba</string>
     <string name="addon_error_not_found">Doplněk nenalezen</string>
-
     <!-- Account errors -->
-
     <!-- Search errors -->
-
     <!-- Home errors -->
     <string name="home_error_no_addons">Nejsou nainstalovány žádné doplňky</string>
     <string name="home_error_no_catalog_addons">Nejsou nainstalovány žádné katalogové doplňky</string>
-
     <!-- Player errors -->
     <string name="player_error_failed_start_torrent">Nepodařilo se spustit torrent: %1$s</string>
-
     <!-- Playback subtitle settings -->
-
     <string name="ratings_season_label">S%1$d</string>
     <string name="ratings_episode_label">E%1$d</string>
-
     <string name="cd_play">Přehrát</string>
     <string name="cd_pause">Pozastavit</string>
     <string name="cd_subtitles">Titulky</string>
@@ -2081,7 +1993,7 @@
     <string name="cd_preview">Náhled</string>
     <string name="cd_test">Test</string>
     <string name="cd_unlink">Odpojit</string>
-    <string name="cd_nuvio_logo">NuvioTV</string>
+    <string name="cd_nuvio_logo">Notflix TV</string>
     <string name="cd_trakt_logo">Logo Trakt</string>
     <string name="cd_trakt_qr">QR kód aktivace Trakt</string>
     <string name="cd_imdb">IMDb</string>
@@ -2092,13 +2004,11 @@
     <string name="cd_expand">Rozbalit %1$s</string>
     <string name="cd_collapse">Sbalit %1$s</string>
     <string name="cd_qr_login">QR přihlašovací kód</string>
-    <string name="cd_nuvio">Nuvio</string>
-
+    <string name="cd_nuvio">Notflix</string>
     <string name="debug_signin_success">Úspěšně přihlášeno</string>
     <string name="debug_generate_description">Laděním generovaná %1$s položka #%2$d</string>
     <string name="debug_generate_result_failed">Selhalo: %1$s</string>
     <string name="debug_generate_library_result_added">Přidáno %1$d položek do knihovny</string>
-
     <!-- Collection Management -->
     <string name="collections_header">Kolekce</string>
     <string name="collections_delete_confirm_title">Odstranit kolekci?</string>
@@ -2136,7 +2046,6 @@
     <string name="collections_valid_summary">%1$d kolekcí, %2$d složek</string>
     <string name="collections_confirm_import">Potvrdit import</string>
     <string name="collections_folder_count">%1$d složek</string>
-
     <!-- Collection Editor -->
     <string name="collections_editor_row_title">Název řádku</string>
     <string name="collections_editor_save">Uložit</string>
@@ -2230,11 +2139,11 @@
     <string name="collections_editor_tmdb_help_discover">Vytvořte živý řádek TMDB pomocí volitelných filtrů. Ponechte pole prázdná, pokud daný filtr nepotřebujete.</string>
     <string name="collections_editor_tmdb_search_helper">Příklady: Marvel Studios, 420, nebo https://www.themoviedb.org/company/420.</string>
     <string name="collections_editor_tmdb_collection_helper">Příklad: Star Wars kolekce, Harry Potter kolekce, nebo URL kolekce.</string>
-    <string name="collections_editor_tmdb_network_helper">Příklady ID: Netflix 213, HBO 49, Disney+ 2739.</string>
+    <string name="collections_editor_tmdb_network_helper">Příklady ID: Prime Video 1024, HBO 49, Disney+ 2739.</string>
     <string name="collections_editor_tmdb_list_helper">Příklad: https://www.themoviedb.org/list/8504994 nebo 8504994.</string>
     <string name="collections_editor_tmdb_person_id">ID osoby</string>
     <string name="collections_editor_tmdb_person_helper">Příklad: https://www.themoviedb.org/person/31-tom-hanks nebo 31.</string>
-    <string name="collections_editor_tmdb_title_helper">Zobrazuje se jako název řádku/karty. Pokud je prázdné, Nuvio jej vytvoří ze zdroje.</string>
+    <string name="collections_editor_tmdb_title_helper">Zobrazuje se jako název řádku/karty. Pokud je prázdné, Notflix jej vytvoří ze zdroje.</string>
     <string name="collections_editor_tmdb_quick_genres">Rychlé žánry</string>
     <string name="collections_editor_tmdb_quick_languages">Rychlé jazyky</string>
     <string name="collections_editor_tmdb_quick_countries">Rychlé země</string>
@@ -2260,7 +2169,7 @@
     <string name="collections_editor_tmdb_companies">ID společností</string>
     <string name="collections_editor_tmdb_companies_helper">Použijte ID studií/společností. Rychlé čipy vyplňují běžné příklady.</string>
     <string name="collections_editor_tmdb_networks">ID sítí</string>
-    <string name="collections_editor_tmdb_networks_helper">Pouze pro seriály. Použijte ID sítí jako Netflix 213 nebo HBO 49.</string>
+    <string name="collections_editor_tmdb_networks_helper">Pouze pro seriály. Použijte ID sítí jako Disney+ 2739 nebo HBO 49.</string>
     <string name="collections_editor_tmdb_year">Rok</string>
     <string name="collections_editor_tmdb_year_helper">Použijte čtyřmístný rok, například 2024.</string>
     <string name="collections_editor_sort_original">Původní</string>
@@ -2289,7 +2198,7 @@
     <string name="collections_editor_tmdb_placeholder_list">https://www.themoviedb.org/list/8504994 nebo 8504994</string>
     <string name="collections_editor_tmdb_placeholder_collection">10 pro kolekci Star Wars</string>
     <string name="collections_editor_tmdb_placeholder_company">Marvel Studios, 420, nebo URL společnosti</string>
-    <string name="collections_editor_tmdb_placeholder_network">213 pro Netflix, 49 pro HBO, 2739 pro Disney+</string>
+    <string name="collections_editor_tmdb_placeholder_network">1024 pro Prime Video, 49 pro HBO, 2739 pro Disney+</string>
     <string name="collections_editor_tmdb_person_placeholder">31 pro Toma Hankse, nebo URL osoby</string>
     <string name="collections_editor_trakt_id_placeholder">https://trakt.tv/lists/123456 nebo 123456</string>
     <string name="collections_editor_url_short_placeholder">https://...</string>
@@ -2350,21 +2259,19 @@
     <string name="collection_editor_folder_count_other">%1$d položek</string>
     <string name="collections_editor_delete_folder_title">Odstranit složku?</string>
     <string name="collections_editor_delete_folder_subtitle">Toto trvale odstraní \"%1$s\" a její obsah.</string>
-    <string name="collections_editor_tmdb_movie_title_placeholder">Marvel filmy, Netflix Originals, Pixar</string>
+    <string name="collections_editor_tmdb_movie_title_placeholder">Marvel filmy, HBO Originals, Pixar</string>
     <string name="collections_editor_tmdb_tv_title_placeholder">Nejlepší akční filmy, Korejská dramata, Animace 2024</string>
     <string name="collections_editor_tmdb_person_title_placeholder">Filmy Toma Hankse, Oblíbení herci</string>
     <string name="collections_editor_tmdb_director_title_placeholder">Filmy Christophera Nolana, Oblíbení režiséři</string>
     <string name="collections_editor_tmdb_keywords_placeholder">9715 pro superhrdina</string>
     <string name="collections_editor_tmdb_companies_placeholder">420 pro Marvel Studios</string>
-    <string name="collections_editor_tmdb_networks_placeholder">213 pro Netflix</string>
+    <string name="collections_editor_tmdb_networks_placeholder">2739 pro Disney+</string>
     <string name="folder_detail_not_found">Složka nenalezena</string>
     <string name="cast_error_load_details_for">Nepodařilo se načíst podrobnosti pro %1$s</string>
     <string name="tmdb_entity_error_load_named">Nepodařilo se načíst %1$s</string>
     <string name="tmdb_entity_error_load">Nepodařilo se načíst entitu TMDB</string>
-
     <!-- Catalog see-all fallback -->
     <string name="catalog_see_all_title_fallback">Katalog</string>
-
     <!-- Collection editor: emoji categories -->
     <string name="collections_editor_emoji_category_streaming">Streamování</string>
     <string name="collections_editor_emoji_category_genres">Žánry</string>
@@ -2379,7 +2286,7 @@
     <string name="collections_editor_emoji_category_flags">Vlajky</string>
     <string name="collections_editor_emoji_category_symbols">Symboly</string>
     <!-- Collection editor: TMDB picker placeholders + genres -->
-    <string name="collections_editor_tmdb_network_placeholder_example">213 pro Netflix, 49 pro HBO, 2739 pro Disney+</string>
+    <string name="collections_editor_tmdb_network_placeholder_example">1024 pro Prime Video, 49 pro HBO, 2739 pro Disney+</string>
     <string name="collections_editor_tmdb_collection_placeholder_example">10 pro kolekci Star Wars</string>
     <string name="collections_editor_tmdb_company_placeholder_example">Marvel Studios, 420, nebo URL společnosti</string>
     <string name="collections_editor_tmdb_genre_action">Akční</string>
@@ -2405,10 +2312,8 @@
     <string name="autoplay_regex_preset_english">Angličtina</string>
     <string name="autoplay_regex_preset_no_cam_ts">Bez CAM/TS</string>
     <string name="autoplay_regex_preset_no_remux_hdr">Bez REMUX/HDR</string>
-
     <!-- Playback settings sections -->
-    <string name="playback_player_internal_desc">Použít vestavěný přehrávač NuvioTV</string>
-
+    <string name="playback_player_internal_desc">Použít vestavěný přehrávač Notflix TV</string>
     <!-- Player runtime: torrent overlay + tracks -->
     <string name="player_torrent_peer_info">%1$d seedů · %2$d peerů</string>
     <string name="player_torrent_buffered_status">%1$s načteno v bufferu · %2$s · %3$s</string>
@@ -2417,7 +2322,6 @@
     <string name="player_torrent_connecting_peers">Připojování k peerům…</string>
     <string name="player_track_audio_fallback">Zvuk %1$d</string>
     <string name="player_track_subtitle_fallback">Titulky %1$d</string>
-
     <!-- Player runtime: error recovery -->
     <string name="player_error_stream_blocked">\n\nZdroj streamu je blokovaný nebo omezený. Zkuste jiný zdroj.</string>
     <string name="player_error_stream_removed">\n\nPlatnost odkazu na stream vypršela nebo byl odstraněn. Zkuste jiný zdroj.</string>
@@ -2437,7 +2341,6 @@
     <string name="subtitle_timing_load_lines_failed">Načtení řádků titulků selhalo.</string>
     <string name="subtitle_download_failed_http">Stažení titulků selhalo (HTTP %1$d)</string>
     <string name="subtitle_download_empty_content">Stažení titulků vrátilo prázdný obsah.</string>
-
     <!-- Collection import errors -->
     <string name="collections_import_error_empty_input">Prázdný vstup</string>
     <string name="collections_import_error_expected_array">Neplatný formát: očekáváno pole</string>
@@ -2455,7 +2358,6 @@
     <string name="collections_import_error_missing_tmdb_type">Kolekce \"%1$s\", složka \"%2$s\", zdroj %3$d: chybí typ zdroje TMDB</string>
     <string name="collections_import_error_missing_trakt_list_id">Kolekce \"%1$s\", složka \"%2$s\", zdroj %3$d: chybí ID seznamu Trakt</string>
     <string name="collections_import_error_json_parse">Chyba parsování JSON: %1$s</string>
-
     <!-- Library messages -->
     <string name="library_synced">Knihovna synchronizována</string>
     <string name="library_error_refresh_failed">Obnovení knihovny selhalo</string>
@@ -2473,7 +2375,6 @@
     <string name="library_privacy_link">Odkaz</string>
     <string name="library_privacy_friends">Přátelé</string>
     <string name="library_privacy_public">Veřejný</string>
-
     <!-- Trakt errors -->
     <string name="trakt_error_auth_required">Je vyžadována autentizace Trakt</string>
     <string name="trakt_library_error_request_failed">Požadavek na Trakt selhal</string>
@@ -2495,7 +2396,6 @@
     <string name="trakt_error_insufficient_ids_mark_watched">Nedostatek ID Trakt pro označení jako zhlédnuté</string>
     <string name="trakt_error_request_failed">Požadavek na Trakt selhal</string>
     <string name="trakt_error_mark_watched_failed">Označení jako zhlédnuté na Trakt selhalo (%1$d)</string>
-
     <!-- Detail / poster options errors -->
     <string name="detail_error_update_library_failed">Aktualizace knihovny selhala</string>
     <string name="detail_error_load_lists_failed">Načtení seznamů selhalo</string>
@@ -2504,11 +2404,9 @@
     <string name="detail_error_update_episode_watched_failed">Aktualizace stavu zhlédnutí epizody selhala</string>
     <string name="poster_options_error_load_lists_failed">Načtení seznamů selhalo</string>
     <string name="poster_options_error_update_lists_failed">Aktualizace seznamů selhala</string>
-
     <!-- Search errors -->
     <string name="search_error_load_addons_failed">Načtení doplňků selhalo</string>
     <string name="search_error_failed">Vyhledávání selhalo</string>
-
     <!-- Stream / TMDB / addons fallbacks -->
     <string name="stream_unknown">Neznámý stream</string>
     <string name="stream_embedded_group">Vložené streamy</string>
@@ -2519,10 +2417,8 @@
     <string name="web_tmdb_company_fallback">Společnost TMDB %1$d</string>
     <string name="web_tmdb_collection_fallback">Kolekce TMDB %1$d</string>
     <string name="web_error_invalid_request_body">Neplatné tělo požadavku</string>
-
     <!-- Subtitle preferred language fallback -->
     <string name="language_english">Angličtina</string>
-
     <!-- Supporters / contributors / sponsors errors -->
     <string name="supporters_error_load">Podporovatele se nepodařilo načíst.</string>
     <string name="contributors_error_load">Přispěvatele se nepodařilo načíst.</string>
@@ -2531,21 +2427,16 @@
     <string name="contributors_error_api_http">Chyba API přispěvatelů: %1$d</string>
     <string name="supporters_error_api_http">Chyba API darů: %1$d</string>
     <string name="sponsors_error_api_http">Chyba API sponzorů: %1$d</string>
-
     <!-- Contributor role badges -->
     <string name="contributor_role_translator">Překladatel</string>
     <string name="contributor_role_maintainer">Správce</string>
-
     <!-- Network / safe API errors -->
     <string name="network_error_empty_response_body">Prázdné tělo odpovědi</string>
     <string name="network_error_unknown">Došlo k neznámé chybě</string>
-
     <!-- Network settings: fast.com errors -->
     <string name="network_fast_error_script_path_missing">fast.com: cesta ke skriptu nenalezena</string>
     <string name="network_fast_error_token_missing">fast.com: token nenalezen v balíčku</string>
-
     <!-- Torrent service / TorrServer binary errors -->
-
     <!-- Player runtime: stream / external link errors -->
     <string name="player_torrent_starting_engine">Spouštění P2P jádra…</string>
     <string name="player_torrent_rebuffer_status">%1$s v bufferu</string>
@@ -2553,7 +2444,6 @@
     <string name="player_stream_error_open_external_link_failed">Externí odkaz se nepodařilo otevřít</string>
     <string name="player_stream_error_invalid_url">Neplatná URL streamu</string>
     <string name="player_stream_error_missing_content_type">Chybí typ obsahu</string>
-
     <!-- Meta repository: addon detail error fragments -->
     <string name="meta_error_detail_no_metadata_for_id">nevrátil žádná metadata pro toto ID</string>
     <string name="meta_error_detail_addon_unreachable">server doplňku nebyl dostupný</string>
@@ -2561,7 +2451,6 @@
     <string name="meta_error_detail_addon_timeout">vypršel časový limit požadavku na doplněk</string>
     <string name="meta_error_detail_addon_cleartext_blocked">doplněk používá nezabezpečené HTTP připojení blokované Androidem</string>
     <string name="meta_error_detail_addon_request_failed">požadavek na doplněk selhal</string>
-
     <!-- Stream repository: addon detail error fragments + fetch -->
     <string name="stream_error_detail_no_streams_for_id">nevrátil žádné streamy pro toto ID</string>
     <string name="stream_error_detail_addon_unreachable">server doplňku nebyl dostupný</string>
@@ -2570,26 +2459,20 @@
     <string name="stream_error_detail_addon_cleartext_blocked">doplněk používá nezabezpečené HTTP připojení blokované Androidem</string>
     <string name="stream_error_detail_addon_request_failed">požadavek na doplněk selhal</string>
     <string name="stream_error_fetch_failed">Načtení streamů selhalo</string>
-
     <!-- Trakt: paginated fetch + comments -->
     <string name="trakt_library_error_paginated_fetch_failed">Stránkované načítání Trakt selhalo (%1$d)</string>
-
     <!-- Home: poster long-press list picker errors -->
     <string name="home_poster_lists_error_load_failed">Načtení seznamů selhalo</string>
     <string name="home_poster_lists_error_update_failed">Aktualizace seznamů selhala</string>
-
     <!-- Profile selection: PIN overlay messages -->
     <string name="profile_pin_saved_for_profile">PIN uložen pro %1$s.</string>
     <string name="profile_pin_lock_removed_for_profile">Zámek PIN odebrán pro %1$s.</string>
-
     <!-- Trakt: Related / comments / list items error fallbacks -->
     <string name="trakt_related_error_request_failed">Požadavek na související položky Trakt selhal</string>
     <string name="trakt_comments_error_request_failed">Požadavek na komentáře Trakt selhal</string>
     <string name="trakt_library_error_fetch_list_items">Načtení položek seznamu selhalo</string>
-
     <string name="watchlist_removed">Odebráno z watchlistu</string>
     <string name="watchlist_added">Přidáno do watchlistu</string>
-
     <!-- Debrid: filter rule rows (title + subtitle pairs) -->
     <string name="debrid_picker_preferred_resolutions_title">Preferovaná rozlišení</string>
     <string name="debrid_picker_preferred_resolutions_subtitle">Vybraná rozlišení seřadit první, ve výchozím pořadí.</string>
@@ -2637,7 +2520,6 @@
     <string name="debrid_picker_required_release_groups_subtitle">Zobrazit pouze vybrané release groups.</string>
     <string name="debrid_picker_excluded_release_groups_title">Vyloučené release groups</string>
     <string name="debrid_picker_excluded_release_groups_subtitle">Skrýt vybrané release groups.</string>
-
     <!-- Debrid: selection count + size range labels -->
     <string name="debrid_selection_count_any">Jakýkoli</string>
     <plurals name="debrid_selection_count_value">
@@ -2650,14 +2532,11 @@
     <string name="debrid_size_range_up_to">Do %1$dGB</string>
     <string name="debrid_size_range_min_plus">%1$dGB+</string>
     <string name="debrid_size_range_min_max">%1$d-%2$dGB</string>
-
     <!-- Subtitle selection: unknown language fallback -->
     <string name="subtitle_language_unknown">Neznámý</string>
-
     <!-- External playback keep-alive service -->
     <string name="external_playback_notification_text">Přehrávání v externím přehrávači</string>
     <string name="external_playback_channel_description">Udržuje aplikaci aktivní během přehrávání v externím přehrávači</string>
-
     <!-- Web config page: Direct Debrid formatter -->
     <string name="web_debrid_title">Nastavení Direct Debrid</string>
     <string name="web_debrid_intro_title">Přizpůsobit streamy Debrid</string>
@@ -2676,12 +2555,10 @@
     <string name="web_debrid_restore_default">Obnovit výchozí</string>
     <string name="web_debrid_save_settings">Uložit nastavení</string>
     <string name="web_debrid_status_load_error">Nastavení Debrid se nepodařilo načíst</string>
-
     <!-- Web config pages: shared save status -->
     <string name="web_status_saving">Ukládání…</string>
     <string name="web_status_saved_streams">Uloženo. Nové streamy použijí toto nastavení.</string>
     <string name="web_status_could_not_save">Nepodařilo se uložit</string>
-
     <!-- Web config page: stream badge import status -->
     <string name="web_stream_badge_importing">Importování…</string>
     <string name="web_stream_badge_imported">URL odznaku importována.</string>
@@ -2691,7 +2568,6 @@
     <string name="web_stream_badge_error_url_required">Zadejte URL JSON odznaku.</string>
     <string name="web_stream_badge_error_url_scheme">URL odznaku musí začínat http:// nebo https://.</string>
     <string name="web_stream_badge_error_import_limit">Můžete importovat až %1$d URL odznaků.</string>
-
     <!-- Playback — Buffer & Network settings -->
     <string name="playback_section_buffer_network">Buffer a síť</string>
     <string name="playback_section_buffer_network_desc">Kolik obsahu udržovat v paměti a jak získávat streamy.</string>
@@ -2745,7 +2621,6 @@
     <string name="playback_net_connection_count_sub">Počet paralelních TCP spojení. Vyšší hodnoty zvyšují využití paměti a propustnost, ale s klesajícím přínosem.</string>
     <string name="playback_net_chunk_size">Velikost bloku</string>
     <string name="playback_net_chunk_size_sub">Velikost každého staženého bloku na spojení. Větší bloky snižují režii, ale využívají více paměti.</string>
-
     <!-- Playback diagnostics card -->
     <string name="diag_last_playback_title">Diagnostika posledního přehrávání</string>
     <string name="diag_no_data">Zatím žádná data o přehrávání. Přehrajte stream a vraťte se sem pro zobrazení podrobností rozhodnutí DV pro dané přehrávání.</string>
@@ -2784,10 +2659,8 @@
     <string name="diag_value_off">Vypnuto</string>
     <string name="diag_value_conversions_fmt">%1$d z %2$d úspěšných</string>
     <string name="diag_value_never_rendered">Nikdy nevykresleno</string>
-
     <!-- Player errors -->
     <string name="player_error_play_stream_failed">Přehrání vybraného streamu selhalo</string>
-
     <!-- Size and speed units -->
     <string name="unit_size_b">%1$d B</string>
     <string name="unit_size_kb">%1$s KB</string>
@@ -2796,13 +2669,11 @@
     <string name="unit_speed_b_s">%1$d B/s</string>
     <string name="unit_speed_kb_s">%1$s KB/s</string>
     <string name="unit_speed_mb_s">%1$s MB/s</string>
-
     <!-- Misc fallbacks -->
     <string name="playback_estimated_memory_usage">Odhadované využití paměti: %1$d / %2$d MB</string>
     <string name="profile_default_name">Profil %1$d</string>
     <string name="detail_tmdb_fallback_title">TMDB %1$d</string>
     <string name="collections_editor_tmdb_collection_fallback">Kolekce TMDB %1$d</string>
-
     <!-- Stream Throughput Speed & Chunk Diagnostic Test -->
     <string name="stream_test_section_header">Diagnostika propustnosti streamu</string>
     <string name="stream_test_card_title">Spustit test rychlosti posledního přehraného streamu</string>
@@ -2824,6 +2695,81 @@
     <string name="stream_test_error_prefix">Chyba: %1$s</string>
     <string name="stream_test_video_bitrate">Průměrný datový tok videa: %1$s</string>
     <string name="stream_test_error_connection">Připojení selhalo. Platnost posledního přehraného odkazu na stream mohla vypršet, nebo je nedostupný. Přehrajte prosím video znovu a zkuste to opět.</string>
-
     <string name="settings_vpn">VPN</string>
+    <string name="autoplay_priority_audio_languages_title">Jazyky zvuku</string>
+    <string name="autoplay_priority_audio_languages_desc">Vyberte jeden nebo více jazyků. Pokud není vybrán žádný, přijme se jakýkoli jazyk.</string>
+    <string name="autoplay_priority_audio_languages_any">Jakýkoli</string>
+    <string name="autoplay_priority_priority_title">Upřednostnit</string>
+    <string name="autoplay_priority_priority_desc">Kvalita zachovává aktuální pořadí. Jazyk vyzkouší všechny kvality prvního jazyka, než přejde na další.</string>
+    <string name="autoplay_priority_priority_quality">Kvalita</string>
+    <string name="autoplay_priority_priority_language">Jazyk</string>
+    <string name="autoplay_priority_audio_order_title">Vybrané jazyky v pořadí</string>
+    <string name="layout_cw_card_style_title">Styl pokračování ve sledování</string>
+    <string name="notflix_for_you">Pro vás</string>
+    <string name="notflix_player_seek_backward">%1$d s zpět</string>
+    <string name="notflix_player_seek_forward">%1$d s vpřed</string>
+    <string name="cd_notflix_sharpen_on">Ostrost zapnuta</string>
+    <string name="cd_notflix_sharpen_off">Ostrost vypnuta</string>
+    <string name="notflix_intro_enabled">Intro při startu</string>
+    <string name="notflix_intro_sound">Zvuk intra</string>
+    <string name="notflix_intro_on">Zapnuto</string>
+    <string name="notflix_intro_off">Vypnuto</string>
+    <string name="notflix_intro_skip">Přeskočit intro</string>
+    <string name="notflix_intro_help">Jen tento profil a zařízení. Změny platí při příštím spuštění aplikace.</string>
+    <string name="notflix_preview_enabled">Trailery na kartách</string>
+    <string name="notflix_preview_sound">Zvuk trailerů</string>
+    <string name="notflix_ui_sounds">Zvuky rozhraní</string>
+    <string name="notflix_preview_help">Jen tento profil a zařízení. Karta stabilně ve fokusu může přehrát náhled. Snížený pohyb ponechá grafiku statickou.</string>
+    <string name="notflix_ratings_via_mdblist">Hodnocení · MDBList</string>
+    <string name="notflix_ratings_rt_critics">Rotten Tomatoes · Kritici</string>
+    <string name="notflix_ratings_rt_audience">Rotten Tomatoes · Publikum</string>
+    <string name="notflix_wikipedia_enabled">Výňatek z Wikipedia</string>
+    <string name="notflix_wikipedia_help">Jen tento profil a zařízení. Otevření vhodných detailů dotazuje Wikidata a Wikipedia s jejich veřejným identifikátorem a názvem článku. Vypněte, chcete-li tyto externí požadavky zastavit.</string>
+    <string name="notflix_wikipedia_title">Co říkali kritici · Wikipedia</string>
+    <string name="notflix_wikipedia_english">Encyklopedický výňatek o přijetí · v angličtině</string>
+    <string name="notflix_wikipedia_spanish">Encyklopedický výňatek o přijetí · ve španělštině</string>
+    <string name="notflix_wikipedia_credit">Výňatek od přispěvatelů Wikipedia · CC BY-SA 4.0 · vybráno a zkráceno</string>
+    <string name="notflix_wikipedia_source">Zdroj a uvedení autorství</string>
+    <string name="notflix_wikipedia_section">Sekce: %1$s</string>
+    <string name="notflix_wikipedia_revision">Revize článku: %1$s</string>
+    <string name="notflix_wikipedia_fetched">Načteno: %1$s (UTC)</string>
+    <string name="notflix_wikipedia_changes">Vybrané odstavce a celé věty; reference a netextové prvky odstraněny. Nejde o konsenzus Rotten Tomatoes ani o shrnutí AI. Bez automatického překladu.</string>
+    <string name="notflix_wikipedia_close">Zavřít</string>
+    <string name="notflix_home_collection_title">Domů Notflix</string>
+    <string name="notflix_home_folder_popular_movies">Populární filmy</string>
+    <string name="notflix_home_folder_popular_series">Populární seriály</string>
+    <string name="notflix_home_folder_animated_movies">Animované filmy</string>
+    <string name="notflix_home_folder_new_movies">Nové filmy</string>
+    <string name="notflix_home_folder_new_series">Nové seriály</string>
+    <string name="notflix_home_folder_family_movies">Rodinné filmy</string>
+    <string name="notflix_home_folder_action">Akce</string>
+    <string name="notflix_home_folder_comedy">Komedie</string>
+    <string name="notflix_home_folder_sci_fi">Sci-fi</string>
+    <string name="notflix_home_folder_drama_series">Dramatické seriály</string>
+    <string name="notflix_home_folder_featured_movies">Doporučené filmy</string>
+    <string name="notflix_kids_folder_animated_series">Animované seriály</string>
+    <string name="notflix_kids_folder_family_series">Rodinné seriály</string>
+    <string name="notflix_kids_tmdb_required">Profily KIDS potřebují klíč TMDB, aby znaly věkové hodnocení každého titulu.</string>
+    <string name="notflix_collection_help">Vytvořte oficiální kolekci %1$s s jedenácti složkami. Stávající kolekce a úpravy zůstanou zachovány.</string>
+    <string name="notflix_collection_create">Vytvořit %1$s</string>
+    <string name="notflix_collection_creating">Vytváření %1$s…</string>
+    <string name="notflix_collection_manage">Spravovat kolekce</string>
+    <string name="notflix_collection_created_local">Vytvořeno na tomto zařízení. Bez účtu nebylo nahráno.</string>
+    <string name="notflix_collection_exists">Kolekce s tímto názvem nebo identifikátorem již existuje. Její změny byly zachovány.</string>
+    <string name="notflix_collection_context_changed">Profil nebo vzhled se změnil. Vytváření nebylo zahájeno.</string>
+    <string name="notflix_collection_account_pending">Vytváření s účtem čeká na bezpečnou synchronizaci. Žádná kolekce nebyla změněna.</string>
+    <string name="notflix_collection_failed">Kolekci se nepodařilo vytvořit. Stávající kolekce byly zachovány.</string>
+    <string name="notflix_collection_account_checking">Kontrola účtu…</string>
+    <string name="notflix_collection_account_local">Bez účtu: kolekce se uloží na tomto zařízení.</string>
+    <string name="notflix_collection_see_all">Zobrazit vše</string>
+    <string name="notflix_collection_empty">%1$s · Nejsou dostupné žádné tituly</string>
+    <string name="notflix_collection_unavailable">%1$s · Tituly nelze načíst</string>
+    <string name="notflix_billboard_play">Přehrát</string>
+    <string name="notflix_billboard_info">Více informací</string>
+    <string name="notflix_billboard_film">FILM</string>
+    <string name="notflix_billboard_series">SERIÁL</string>
+    <string name="notflix_billboard_play_description">Přehrát %1$s</string>
+    <string name="notflix_billboard_info_description">Více informací: %1$s</string>
+    <string name="notflix_billboard_select">Vybrat titul %1$d z %2$d</string>
+    <string name="playback_unavailable_message">Žádný zdrojový doplněk nemůže přehrát tento titul. Nainstalujte jej v Nastavení › Doplňky (návody na r/NotflixTV).</string>
 </resources>

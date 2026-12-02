@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Notflix mobile translations. -->
+    <string name="compose_player_speed">Скорость воспроизведения</string>
+    <string name="random_episode_title">Случайное воспроизведение</string>
+    <string name="shuffle_stop">Остановить случайное воспроизведение</string>
+</resources>

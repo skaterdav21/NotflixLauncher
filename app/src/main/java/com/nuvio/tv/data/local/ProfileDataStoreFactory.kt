@@ -10,18 +10,30 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.preferencesDataStoreFile
 import com.nuvio.tv.domain.model.DiscoverLocation
+import com.nuvio.tv.domain.model.AppearanceContext
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 import javax.inject.Singleton
 import java.io.File
+import java.io.IOException
+import okio.buffer
+import okio.sink
 
 private class ScopedDataStore(
     val store: DataStore<Preferences>,
@@ -61,6 +73,108 @@ class ProfileDataStoreFactory @Inject constructor(
     private val cache = ConcurrentHashMap<String, ScopedDataStore>()
     private val deletedProfileIds = ConcurrentHashMap.newKeySet<Int>()
     private val lock = Any()
+    // Only the Notflix feature uses this barrier. DataStore/shadow-copy jobs never
+    // acquire it, so cancelling and joining those jobs cannot deadlock against it.
+    private val appearanceMutex = Mutex()
+    private val appearanceGenerations = mutableMapOf<Int, Long>()
+    private val appearanceBlocked = mutableSetOf<Int>()
+    private var appearanceResetting = false
+    private var nextAppearanceGeneration = 0L
+    private val _appearanceRevision = MutableStateFlow(0L)
+    internal val appearanceRevision = _appearanceRevision.asStateFlow()
+    private val _profileDataRevision = MutableStateFlow(0L)
+    internal val profileDataRevision = _profileDataRevision.asStateFlow()
+
+    private fun appearanceMarker(id: Int) =
+        File(context.filesDir, "datastore/${appearanceFileName(id)}.retired")
+
+    private fun appearanceFileName(id: Int) =
+        if (id == 1) NotflixAppearanceStore.FEATURE else "${NotflixAppearanceStore.FEATURE}_p$id"
+
+    internal fun appearanceContext(id: Int): AppearanceContext? = synchronized(lock) {
+        if (id !in 1..6 || appearanceResetting || id in appearanceBlocked ||
+            id in deletedProfileIds || appearanceMarker(id).exists()) return@synchronized null
+        AppearanceContext(id, appearanceGenerations.getOrPut(id) { ++nextAppearanceGeneration })
+    }
+
+    internal fun isAppearanceContextCurrent(value: AppearanceContext): Boolean =
+        appearanceContext(value.profileId) == value
+
+    internal suspend fun <T> withAppearanceContext(value: AppearanceContext, action: suspend () -> T): T =
+        appearanceMutex.withLock {
+            if (!isAppearanceContextCurrent(value)) throw IOException("Retired appearance context")
+            action()
+        }
+
+    /** Before publishing a newly allocated id; never called for an ordinary UI restart. */
+    suspend fun prepareAppearanceProfile(id: Int) {
+        appearanceMutex.withLock { retireAppearanceLocked(id, enableAfter = true) }
+    }
+
+    suspend fun retireAppearanceProfile(id: Int) {
+        appearanceMutex.withLock { retireAppearanceLocked(id, enableAfter = false) }
+    }
+
+    suspend fun beginAppearanceAccountReset() {
+        appearanceMutex.withLock {
+            synchronized(lock) {
+                appearanceResetting = true
+                appearanceGenerations.clear()
+                _appearanceRevision.value++
+            }
+            (1..6).forEach {
+                retireAppearanceLocked(it, enableAfter = false)
+                currentCoroutineContext().ensureActive()
+            }
+        }
+    }
+
+    suspend fun finishAppearanceAccountReset() {
+        appearanceMutex.withLock {
+            // A second targeted pass also catches a failed first removal. Failed ids
+            // remain quarantined; Nuvio's reset and error handling stay independent.
+            (1..6).forEach { retireAppearanceLocked(it, enableAfter = true) }
+            synchronized(lock) {
+                appearanceResetting = false
+                _appearanceRevision.value++
+            }
+        }
+    }
+
+    // Once removed from cache, cancellation must not abandon an unjoined job:
+    // the next pass would otherwise see no owner while shadow IO is still alive.
+    private suspend fun retireAppearanceLocked(id: Int, enableAfter: Boolean) = withContext(NonCancellable + Dispatchers.IO) {
+        if (id !in 1..6) return@withContext
+        val name = appearanceFileName(id)
+        val scoped = synchronized(lock) {
+            appearanceBlocked.add(id)
+            appearanceGenerations.remove(id)
+            _appearanceRevision.value++
+            cache.remove(name)
+        }
+        val marker = appearanceMarker(id)
+        // Survives process death if removal fails. Never a credential/account id.
+        val markerWritten = runCatching {
+            marker.parentFile?.mkdirs()
+            marker.writeText("retired")
+        }.isSuccess
+        scoped?.job?.cancel()
+        scoped?.job?.join()
+        val removed = runCatching {
+            listOf("$name.preferences_pb", "$name.preferences_pb.bak").forEach { leaf ->
+                val file = File(context.filesDir, "datastore/$leaf")
+                if (file.exists() && !file.delete()) throw IOException("Cannot retire $leaf")
+            }
+        }.isSuccess
+        val enabled = enableAfter && removed && runCatching { !marker.exists() || marker.delete() }.getOrDefault(false)
+        synchronized(lock) {
+            if (enabled) appearanceBlocked.remove(id)
+            _appearanceRevision.value++
+        }
+        if (!removed || (enableAfter && !enabled) || (!markerWritten && !enableAfter)) {
+            Log.w("ProfileDataStoreFactory", "Notflix appearance retirement incomplete for profile $id; access remains blocked")
+        }
+    }
     private val retainedStandaloneDataStoreNames = setOf(
         "app_onboarding",
         "auth_session_notice_store",
@@ -79,6 +193,9 @@ class ProfileDataStoreFactory @Inject constructor(
     fun get(profileId: Int, featureName: String): DataStore<Preferences> {
         val fileName = if (profileId == 1) featureName else "${featureName}_p$profileId"
         synchronized(lock) {
+            if (featureName == NotflixAppearanceStore.FEATURE && appearanceContext(profileId) == null) {
+                throw IOException("Notflix appearance is unavailable for this profile")
+            }
             cache[fileName]?.let { return it.store }
             return createAndCache(fileName).store
         }
@@ -86,6 +203,7 @@ class ProfileDataStoreFactory @Inject constructor(
 
     suspend fun clearProfile(profileId: Int) {
         if (profileId == 1) return
+        retireAppearanceProfile(profileId)
         deletedProfileIds.add(profileId)
         val suffix = "_p$profileId"
         val keysToRemove = synchronized(lock) {
@@ -100,6 +218,7 @@ class ProfileDataStoreFactory @Inject constructor(
             scoped.job.cancel()
             scoped.job.join()
         }
+        synchronized(lock) { _profileDataRevision.value++ }
     }
 
     suspend fun clearProfileScopedData() = withContext(Dispatchers.IO) {
@@ -109,6 +228,7 @@ class ProfileDataStoreFactory @Inject constructor(
         }
         deletedProfileIds.clear()
         corruptedFileNames.clear()
+        synchronized(lock) { _profileDataRevision.value++ }
 
         val cachedFileNames = cachedStores.keys.mapTo(mutableSetOf()) { "$it.preferences_pb" }
         val dataStoreDir = File(context.filesDir, "datastore")
@@ -124,6 +244,7 @@ class ProfileDataStoreFactory @Inject constructor(
 
     fun markProfileCreated(profileId: Int) {
         deletedProfileIds.remove(profileId)
+        synchronized(lock) { _appearanceRevision.value++ }
     }
 
     private fun isProfileScopedDataStoreFile(fileName: String): Boolean {
@@ -181,13 +302,15 @@ class ProfileDataStoreFactory @Inject constructor(
         return scoped
     }
 
-    internal fun writeShadowCopy(fileName: String, preferences: Preferences) {
-        val sourceFile = File(File(context.filesDir, "datastore"), "$fileName.preferences_pb")
+    internal suspend fun writeShadowCopy(fileName: String, preferences: Preferences) {
         val backupFile = File(File(context.filesDir, "datastore"), "$fileName.preferences_pb.bak")
         try {
-            if (sourceFile.exists() && sourceFile.length() > 0) {
-                sourceFile.copyTo(backupFile, overwrite = true)
+            // Opening DataStore's file for a copy can block its atomic replacement on Windows.
+            backupFile.sink().buffer().use { sink ->
+                androidx.datastore.preferences.core.PreferencesSerializer.writeTo(preferences, sink)
             }
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.w("ProfileDataStoreFactory", "Failed to write shadow copy for $fileName: ${e.message}")
         }
@@ -225,6 +348,8 @@ private class ShadowCopyDataStore(
     private val factory: ProfileDataStoreFactory
 ) : DataStore<Preferences> {
 
+    private val shadowMutex = Mutex()
+
     @Volatile
     private var shadowWritten = false
 
@@ -235,8 +360,7 @@ private class ShadowCopyDataStore(
                     try {
                         val prefs = delegate.data.first()
                         if (prefs != emptyPreferences()) {
-                            factory.writeShadowCopy(fileName, prefs)
-                            shadowWritten = true
+                            persistShadowCopy()
                         }
                     } catch (_: Exception) { }
                 }
@@ -247,10 +371,15 @@ private class ShadowCopyDataStore(
         val result = delegate.updateData(transform)
         scope.launch(Dispatchers.IO) {
             try {
-                factory.writeShadowCopy(fileName, result)
-                shadowWritten = true
+                persistShadowCopy()
             } catch (_: Exception) { }
         }
         return result
+    }
+
+    private suspend fun persistShadowCopy() = shadowMutex.withLock {
+        // Read after taking the lock so a late backup job cannot restore an older snapshot.
+        factory.writeShadowCopy(fileName, delegate.data.first())
+        shadowWritten = true
     }
 }

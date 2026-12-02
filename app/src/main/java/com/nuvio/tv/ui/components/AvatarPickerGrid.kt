@@ -67,6 +67,7 @@ import coil3.request.ImageRequest
 import coil3.request.crossfade
 import com.nuvio.tv.R
 import com.nuvio.tv.data.remote.supabase.AvatarCatalogItem
+import com.nuvio.tv.ui.appearance.NotflixVisualSpec as Spec
 
 private val PinnedAvatarCategories = listOf("anime", "animation", "tv", "movie", "gaming")
 
@@ -78,7 +79,9 @@ fun AvatarPickerGrid(
     onAvatarFocused: ((AvatarCatalogItem?) -> Unit)? = null,
     entryFocusRequester: FocusRequester? = null,
     leftFocusRequester: FocusRequester? = null,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    // M52: the Notflix profile screens draw the same catalogue with flat chips and tiles.
+    notflixSkin: Boolean = false
 ) {
     val categories = remember(avatars) {
         buildList {
@@ -143,14 +146,24 @@ fun AvatarPickerGrid(
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
         ) {
             categories.forEach { category ->
-                CategoryTab(
-                    label = categoryLabel(category),
-                    isSelected = selectedCategory == category,
-                    focusRequester = categoryRequesters.getValue(category),
-                    downFocusRequester = if (selectedCategory == category) firstAvatarRequester else null,
-                    leftFocusRequester = if (category == categories.first()) leftFocusRequester else null,
-                    onClick = { selectedCategory = category }
-                )
+                if (notflixSkin) {
+                    NotflixCategoryChip(
+                        label = categoryLabel(category),
+                        isSelected = selectedCategory == category,
+                        focusRequester = categoryRequesters.getValue(category),
+                        downFocusRequester = if (selectedCategory == category) firstAvatarRequester else null,
+                        onClick = { selectedCategory = category }
+                    )
+                } else {
+                    CategoryTab(
+                        label = categoryLabel(category),
+                        isSelected = selectedCategory == category,
+                        focusRequester = categoryRequesters.getValue(category),
+                        downFocusRequester = if (selectedCategory == category) firstAvatarRequester else null,
+                        leftFocusRequester = if (category == categories.first()) leftFocusRequester else null,
+                        onClick = { selectedCategory = category }
+                    )
+                }
                 if (category != categories.last()) {
                     Spacer(modifier = Modifier.width(NuvioTheme.spacing.sm))
                 }
@@ -183,21 +196,32 @@ fun AvatarPickerGrid(
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     itemsIndexed(filteredAvatars, key = { _, avatar -> avatar.id }) { index, avatar ->
-                        AvatarGridItem(
-                            avatar = avatar,
-                            isSelected = avatar.id == selectedAvatarId,
-                            focusRequester = avatarRequesters.getValue(avatar.id),
-                            entryFocusRequester = entryFocusRequester.takeIf { avatar.id == entryAvatarId },
-                            upFocusRequester = if (index < columnCount) selectedCategoryRequester else null,
-                            leftFocusRequester = if (index % columnCount == 0) leftFocusRequester else null,
-                            onFocused = { focused ->
-                                if (focused) {
-                                    lastFocusedAvatarId = filteredAvatars[index - index % columnCount].id
-                                    onAvatarFocused?.invoke(avatar)
-                                }
-                            },
-                            onClick = { onAvatarSelected(avatar) }
-                        )
+                        if (notflixSkin) {
+                            NotflixAvatarItem(
+                                avatar = avatar,
+                                isSelected = avatar.id == selectedAvatarId,
+                                focusRequester = avatarRequesters.getValue(avatar.id),
+                                upFocusRequester = if (index < columnCount) selectedCategoryRequester else null,
+                                onFocused = { focused -> if (focused) onAvatarFocused?.invoke(avatar) },
+                                onClick = { onAvatarSelected(avatar) }
+                            )
+                        } else {
+                            AvatarGridItem(
+                                avatar = avatar,
+                                isSelected = avatar.id == selectedAvatarId,
+                                focusRequester = avatarRequesters.getValue(avatar.id),
+                                entryFocusRequester = entryFocusRequester.takeIf { avatar.id == entryAvatarId },
+                                upFocusRequester = if (index < columnCount) selectedCategoryRequester else null,
+                                leftFocusRequester = if (index % columnCount == 0) leftFocusRequester else null,
+                                onFocused = { focused ->
+                                    if (focused) {
+                                        lastFocusedAvatarId = filteredAvatars[index - index % columnCount].id
+                                        onAvatarFocused?.invoke(avatar)
+                                    }
+                                },
+                                onClick = { onAvatarSelected(avatar) }
+                            )
+                        }
                     }
                 }
             }
@@ -348,6 +372,122 @@ private fun AvatarGridItem(
             )
             .clickable(
                 interactionSource = interactionSource,
+                indication = null,
+                onClick = onClick
+            )
+            .semantics {
+                role = Role.Button
+                selected = isSelected
+            },
+        contentAlignment = Alignment.Center
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .clip(CircleShape)
+        ) {
+            AsyncImage(
+                model = ImageRequest.Builder(LocalContext.current)
+                    .data(avatar.imageUrl)
+                    .crossfade(true)
+                    .build(),
+                contentDescription = avatar.displayName,
+                modifier = Modifier.fillMaxSize(),
+                contentScale = ContentScale.Crop
+            )
+        }
+    }
+}
+
+/** M52: flat Notflix category chip; focused inverts to ink fill, selected stays Accent-bordered. */
+@Composable
+private fun NotflixCategoryChip(
+    label: String,
+    isSelected: Boolean,
+    focusRequester: FocusRequester,
+    downFocusRequester: FocusRequester?,
+    onClick: () -> Unit
+) {
+    var isFocused by remember { mutableStateOf(false) }
+    val shape = RoundedCornerShape(2.dp)
+    Box(
+        modifier = Modifier
+            .focusRequester(focusRequester)
+            .then(
+                if (downFocusRequester != null) {
+                    Modifier.focusProperties { down = downFocusRequester }
+                } else {
+                    Modifier
+                }
+            )
+            .border(2.dp, if (isFocused) Spec.Text else Color.Transparent, shape)
+            .padding(3.dp)
+            .background(if (isFocused) Spec.Text else Spec.Surface, shape)
+            .onFocusChanged { isFocused = it.isFocused }
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                onClick = onClick
+            )
+            .semantics {
+                role = Role.Tab
+                selected = isSelected
+            }
+            .padding(horizontal = 14.dp, vertical = 6.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = label,
+            color = when {
+                isFocused -> Spec.Background
+                isSelected -> Spec.Accent
+                else -> Spec.Text
+            },
+            fontFamily = Spec.BodyFont,
+            fontSize = 13.sp,
+            fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium
+        )
+    }
+}
+
+/** M52: flat Notflix avatar tile; no scale animation, 2 dp ink on focus and Accent when selected. */
+@Composable
+private fun NotflixAvatarItem(
+    avatar: AvatarCatalogItem,
+    isSelected: Boolean,
+    focusRequester: FocusRequester,
+    upFocusRequester: FocusRequester?,
+    onFocused: (Boolean) -> Unit,
+    onClick: () -> Unit
+) {
+    var isFocused by remember { mutableStateOf(false) }
+    Box(
+        modifier = Modifier
+            .requiredSize(80.dp)
+            .focusRequester(focusRequester)
+            .then(
+                if (upFocusRequester != null) {
+                    Modifier.focusProperties { up = upFocusRequester }
+                } else {
+                    Modifier
+                }
+            )
+            .onFocusChanged {
+                isFocused = it.isFocused
+                onFocused(it.isFocused)
+            }
+            .clip(CircleShape)
+            .border(
+                width = 2.dp,
+                color = when {
+                    isFocused -> Spec.Text
+                    isSelected -> Spec.Accent
+                    else -> Color.Transparent
+                },
+                shape = CircleShape
+            )
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
                 indication = null,
                 onClick = onClick
             )

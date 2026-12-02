@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 10.10: «What&apos;s new», texts of the TV (the items the phone also has). -->
+    <string name="notflix_tv_whats_new_title">What&apos;s new in Notflix</string>
+    <string name="notflix_tv_whats_new_version">Version %1$s</string>
+    <string name="notflix_tv_whats_new_ack">Got it</string>
+    <string-array name="notflix_tv_whats_new_items">
+        <item>Plex Media Server: sign in with a code at plex.tv/link.</item>
+        <item>Custom posters (BetterPoster, RPDB…) synced between TV and phone, and you can hide the My list and For you rows.</item>
+        <item>Subtitles show their real name and format, with a separate ASS/SSA style and optional audio-based sync.</item>
+        <item>Parental guide almost always, and the next episode is preloaded so it starts at once.</item>
+    </string-array>
+</resources>

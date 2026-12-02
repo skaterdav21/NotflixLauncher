@@ -90,6 +90,7 @@ import coil3.request.ImageRequest
 import coil3.request.crossfade
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.PersonDetail
+import com.nuvio.tv.ui.appearance.LocalNotflixPresentation
 import com.nuvio.tv.ui.components.GridContentCard
 import com.nuvio.tv.ui.components.PosterCardStyle
 import com.nuvio.tv.ui.components.PosterCardDefaults
@@ -112,6 +113,20 @@ fun CastDetailScreen(
     onNavigateToDetail: (itemId: String, itemType: String, addonBaseUrl: String?) -> Unit
 ) {
     val uiState by viewModel.uiState.collectAsState()
+
+    // M47: sólo apariencia Notflix. Mismo ViewModel y mismas acciones; la pantalla oficial sigue
+    // dibujándose igual. `active` se lee aquí, en el ámbito de la pantalla (igual que M46), para que
+    // un cambio de apariencia no deje el contenido Notflix sin componer el oficial.
+    if (LocalNotflixPresentation.current.active) {
+        NotflixCastDetailScreen(
+            viewModel = viewModel,
+            uiState = uiState,
+            onBackPress = onBackPress,
+            onNavigateToDetail = onNavigateToDetail
+        )
+        return
+    }
+
     val watchedMovieIds by viewModel.watchedMovieIds.collectAsState()
     val watchedSeriesIds by viewModel.watchedSeriesIds.collectAsState()
     var isBiographyExpanded by rememberSaveable(viewModel.personId) { mutableStateOf(false) }

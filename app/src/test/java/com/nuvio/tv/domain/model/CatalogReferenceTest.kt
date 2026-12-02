@@ -22,7 +22,7 @@ class CatalogReferenceTest {
             addonName = "AIOMetadata",
             addonBaseUrl = "https://example.com",
             catalogId = "mdblist.123",
-            catalogName = "Netflix Series",
+            catalogName = "Popular Series",
             type = ContentType.SERIES,
             rawType = "Series",
             items = emptyList()
@@ -118,6 +118,6 @@ class CatalogReferenceTest {
         type = ContentType.fromString(rawType),
         rawType = rawType,
         id = "mdblist.123",
-        name = "Netflix Series"
+        name = "Popular Series"
     )
 }

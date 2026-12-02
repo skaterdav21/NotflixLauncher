@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="servers_password">密碼</string>
+    <string name="servers_enabled">已啟用</string>
+    <string name="servers_status_disabled">已停用</string>
+    <string name="servers_resume_row">繼續觀看</string>
+    <string name="servers_failure_remote_playback">在家用網路之外，Plex 只允許擁有 Plex Pass 或 Remote Watch Pass 時從此伺服器播放。</string>
+    <string name="plex_code_waiting">正在等待輸入代碼…</string>
+    <string name="plex_servers_title">選擇伺服器</string>
+    <string name="plex_servers_subtitle">已以 %1$s 身分登入 Plex。</string>
+    <string name="plex_servers_finding">正在尋找你的伺服器…</string>
+    <string name="plex_servers_checking">正在檢查每台伺服器的連線方式…</string>
+    <string name="plex_servers_none">此帳號沒有可用的 Plex Media Server。</string>
+    <string name="plex_server_owned">你的伺服器</string>
+    <string name="plex_server_shared">與你分享</string>
+    <string name="plex_reach_local">家用網路</string>
+    <string name="plex_reach_remote">網際網路</string>
+    <string name="plex_reach_relay_detail">Plex Relay 會限制影片畫質</string>
+    <string name="plex_users_title">選擇 Plex Home 使用者</string>
+    <string name="plex_users_subtitle">誰在 %1$s 上觀看？</string>
+    <string name="plex_user_admin">管理員</string>
+    <string name="plex_user_managed">受管理的使用者</string>
+    <string name="plex_pin_wrong">PIN 錯誤，請再試一次。</string>
+    <string name="plex_signing_in">正在登入…</string>
+    <string name="plex_add_description">使用你的 Plex 帳號登入。</string>
+    <string name="plex_sign_in_subtitle">在 plex.tv 登入。你的 Plex 密碼絕不會在 Notflix 中輸入。</string>
+    <string name="plex_code_starting">正在準備…</string>
+    <string name="plex_code_instructions">在另一台裝置上開啟 %1$s，登入 Plex 並輸入此代碼。</string>
+    <string name="plex_code_expired">此次登入已過期。</string>
+    <string name="plex_new_code">重新開始</string>
+    <string name="plex_continue">使用 Plex 繼續</string>
+    <string name="plex_browser_waiting">在 plex.tv 完成登入後再回到這裡。</string>
+    <string name="plex_use_code">在其他裝置上登入</string>
+    <string name="plex_use_browser">在此裝置上登入</string>
+    <string name="plex_code_copied">已複製代碼</string>
+    <string name="plex_reach_offline_detail">無法從此裝置連線</string>
+    <string name="plex_user_pin">PIN</string>
+    <string name="plex_pin_hint">PIN</string>
+    <string name="plex_pin_title">%1$s 的 PIN</string>
+</resources>

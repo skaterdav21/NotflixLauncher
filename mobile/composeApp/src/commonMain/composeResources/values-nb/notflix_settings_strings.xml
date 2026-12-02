@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_settings_profile_account">Profil og konto</string>
+    <string name="notflix_settings_home">Startskjerm</string>
+    <string name="notflix_settings_connected_accounts">Tilknyttede kontoer</string>
+    <string name="notflix_settings_system">System</string>
+    <string name="notflix_settings_advanced_options">Avanserte alternativer</string>
+    <string name="notflix_settings_trailers">Trailere</string>
+    <string name="notflix_settings_updates">Oppdateringer</string>
+    <string name="notflix_settings_anime_skip">Anime-Skip</string>
+    <string name="notflix_settings_reset_scope">Bare de oppførte innstillingene nullstilles. Kontoer, nøkler, profiler, PIN-koder, bibliotek og fremdrift beholdes. En tom liste betyr at det ikke er noe å nullstille.</string>
+    <string name="notflix_settings_playback">Avspilling</string>
+    <string name="notflix_settings_subtitles">Undertekster</string>
+    <string name="notflix_settings_addons">Tillegg</string>
+    <string name="notflix_settings_reset">Tilbakestill til standardverdier</string>
+    <string name="notflix_settings_downloads">Nedlastinger</string>
+</resources>

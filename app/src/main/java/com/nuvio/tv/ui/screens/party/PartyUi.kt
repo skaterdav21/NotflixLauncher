@@ -51,8 +51,10 @@ import com.nuvio.tv.core.party.PartyMemberStatus
 import com.nuvio.tv.core.party.PartyPresence
 import com.nuvio.tv.core.party.PartyProfile
 import com.nuvio.tv.ui.components.ProfileAvatarCircle
+import com.nuvio.tv.ui.appearance.LocalNotflixPresentation
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
+import com.nuvio.tv.ui.appearance.NotflixVisualSpec as Spec
 
 internal enum class PartyPresenceState {
     Watching,
@@ -302,20 +304,38 @@ internal fun PulsingDot() {
 
 @Composable
 internal fun PartyNote(text: String, modifier: Modifier = Modifier) {
+    val notflix = LocalNotflixPresentation.current.active
     Text(
         text = text,
-        style = MaterialTheme.typography.bodyMedium,
-        color = NuvioTheme.colors.TextTertiary,
+        style = if (notflix) {
+            MaterialTheme.typography.bodyMedium.copy(
+                fontFamily = Spec.BodyFont,
+                fontSize = 16.sp,
+                lineHeight = 21.sp,
+            )
+        } else {
+            MaterialTheme.typography.bodyMedium
+        },
+        color = if (notflix) Spec.Secondary else NuvioTheme.colors.TextTertiary,
         modifier = modifier,
     )
 }
 
 @Composable
 internal fun ExperimentalNote() {
+    val notflix = LocalNotflixPresentation.current.active
     Text(
         text = stringResource(R.string.party_experimental),
-        style = MaterialTheme.typography.bodySmall,
-        color = NuvioTheme.colors.TextTertiary,
+        style = if (notflix) {
+            MaterialTheme.typography.bodySmall.copy(
+                fontFamily = Spec.BodyFont,
+                fontSize = 13.sp,
+                lineHeight = 18.sp,
+            )
+        } else {
+            MaterialTheme.typography.bodySmall
+        },
+        color = if (notflix) Spec.Secondary else NuvioTheme.colors.TextTertiary,
     )
 }
 

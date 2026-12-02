@@ -4,8 +4,10 @@ package com.nuvio.tv.ui.screens.settings
 
 import android.content.Intent
 import android.net.Uri
+import android.view.KeyEvent
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -22,6 +24,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Sync
 import androidx.compose.runtime.Composable
@@ -38,20 +43,30 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.platform.SoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.tv.material3.Border
 import androidx.tv.material3.Button
 import androidx.tv.material3.ButtonDefaults
+import androidx.tv.material3.Card
+import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
@@ -71,14 +86,152 @@ import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.delay
 
 @Composable
+private fun TraktCredentialsSetupContent(
+    logo: Painter,
+    logoContentDescription: String,
+    initialClientId: String,
+    initialClientSecret: String,
+    onSave: (String, String) -> Unit,
+    onClear: () -> Unit,
+    onDismiss: () -> Unit
+) {
+    var clientId by remember(initialClientId) { mutableStateOf(initialClientId) }
+    var clientSecret by remember(initialClientSecret) { mutableStateOf(initialClientSecret) }
+    val clientIdFocus = remember { FocusRequester() }
+    val clientSecretFocus = remember { FocusRequester() }
+    val keyboardController = LocalSoftwareKeyboardController.current
+
+    LaunchedEffect(Unit) {
+        runCatching { clientIdFocus.requestFocus() }
+    }
+
+    TrackingProviderWordmark(logo, logoContentDescription)
+    Text(
+        text = stringResource(R.string.trakt_credentials_help),
+        style = MaterialTheme.typography.bodySmall,
+        color = NuvioTheme.colors.TextSecondary,
+        modifier = Modifier.fillMaxWidth()
+    )
+    TraktCredentialField(
+        label = stringResource(R.string.trakt_credentials_client_id),
+        value = clientId,
+        onValueChange = { clientId = it },
+        focusRequester = clientIdFocus,
+        keyboardController = keyboardController
+    )
+    TraktCredentialField(
+        label = stringResource(R.string.trakt_credentials_client_secret),
+        value = clientSecret,
+        onValueChange = { clientSecret = it },
+        focusRequester = clientSecretFocus,
+        keyboardController = keyboardController
+    )
+
+    SettingsDialogActionRow(horizontalAlignment = Alignment.CenterHorizontally) {
+        SettingsDialogActionButton(
+            text = stringResource(R.string.action_cancel),
+            onClick = onDismiss
+        )
+        SettingsDialogActionButton(
+            text = stringResource(R.string.trakt_credentials_clear),
+            onClick = onClear
+        )
+        SettingsDialogActionButton(
+            text = stringResource(R.string.trakt_credentials_save),
+            onClick = { onSave(clientId, clientSecret) },
+            primary = true,
+            enabled = clientId.isNotBlank()
+        )
+    }
+}
+
+@Composable
+private fun TraktCredentialField(
+    label: String,
+    value: String,
+    onValueChange: (String) -> Unit,
+    focusRequester: FocusRequester,
+    keyboardController: SoftwareKeyboardController?
+) {
+    var focused by remember { mutableStateOf(false) }
+    Card(
+        onClick = { runCatching { focusRequester.requestFocus() } },
+        modifier = Modifier
+            .fillMaxWidth()
+            .onFocusChanged { focused = it.isFocused || it.hasFocus },
+        colors = CardDefaults.colors(
+            containerColor = NuvioTheme.colors.BackgroundElevated,
+            focusedContainerColor = NuvioTheme.colors.BackgroundElevated
+        ),
+        border = CardDefaults.border(
+            border = Border(
+                border = BorderStroke(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border),
+                shape = RoundedCornerShape(10.dp)
+            ),
+            focusedBorder = Border(
+                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
+                shape = RoundedCornerShape(10.dp)
+            )
+        ),
+        shape = CardDefaults.shape(RoundedCornerShape(10.dp)),
+        scale = CardDefaults.scale(focusedScale = 1f)
+    ) {
+        Column(
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = NuvioTheme.spacing.md),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelSmall,
+                color = NuvioTheme.colors.TextTertiary
+            )
+            BasicTextField(
+                value = value,
+                onValueChange = onValueChange,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .focusRequester(focusRequester)
+                    .onKeyEvent { event ->
+                        event.nativeKeyEvent.keyCode == KeyEvent.KEYCODE_DPAD_CENTER &&
+                            event.nativeKeyEvent.action == KeyEvent.ACTION_DOWN
+                    },
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                keyboardActions = KeyboardActions(onDone = { keyboardController?.hide() }),
+                textStyle = MaterialTheme.typography.bodyMedium.copy(
+                    color = NuvioTheme.colors.TextPrimary,
+                    textDirection = TextDirection.Content
+                ),
+                cursorBrush = SolidColor(
+                    if (focused) NuvioTheme.colors.Primary else Color.Transparent
+                ),
+                decorationBox = { innerTextField ->
+                    if (value.isBlank()) {
+                        Text(
+                            text = stringResource(R.string.trakt_credentials_hint),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = NuvioTheme.colors.TextTertiary
+                        )
+                    }
+                    innerTextField()
+                }
+            )
+        }
+    }
+}
+
+@Composable
 internal fun TraktAccountDialog(
     state: TraktUiState,
     onStartConnection: () -> Unit,
     onRetryPolling: () -> Unit,
     onDisconnect: () -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    onSaveCredentials: (String, String) -> Unit = { _, _ -> },
+    onClearCredentials: () -> Unit = {}
 ) {
     val logo = painterResource(R.drawable.trakt_logo_wordmark)
+    var editingCredentials by rememberSaveable { mutableStateOf(false) }
     if (state.mode == TraktConnectionMode.CONNECTED) {
         val glyph = rememberRawSvgPainter(R.raw.trakt_tv_favicon, 150.dp)
         ConnectedTrackingAccountDialog(
@@ -117,28 +270,51 @@ internal fun TraktAccountDialog(
             titleTextAlign = TextAlign.Center,
             suppressFirstKeyUp = false
         ) {
-            val displayUrl = state.verificationUrl ?: TRAKT_ACTIVATION_URL
-            val qrUrl = state.deviceUserCode?.let { "$TRAKT_ACTIVATION_URL/$it" } ?: displayUrl
-            TrackingDeviceAuthContent(
-                providerName = stringResource(R.string.trakt_name),
-                logo = logo,
-                logoContentDescription = stringResource(R.string.cd_trakt_logo),
-                qrContentDescription = stringResource(R.string.cd_trakt_qr),
-                instruction = stringResource(R.string.trakt_awaiting_instruction),
-                userCode = state.deviceUserCode,
-                displayUrl = displayUrl,
-                qrUrl = qrUrl,
-                expiresAtEpochMs = state.deviceCodeExpiresAtMillis,
-                isLoading = state.isLoading,
-                isPolling = state.isPolling,
-                credentialsConfigured = state.credentialsConfigured,
-                statusMessage = state.statusMessage,
-                errorMessage = state.errorMessage,
-                missingCredentialsMessage = stringResource(R.string.trakt_missing_credentials),
-                onStartConnection = onStartConnection,
-                onRetryPolling = onRetryPolling,
-                onDismiss = onDismiss
-            )
+            if (editingCredentials || !state.credentialsConfigured) {
+                TraktCredentialsSetupContent(
+                    logo = logo,
+                    logoContentDescription = stringResource(R.string.cd_trakt_logo),
+                    initialClientId = state.traktClientId,
+                    initialClientSecret = state.traktClientSecret,
+                    onSave = { clientId, clientSecret ->
+                        onSaveCredentials(clientId, clientSecret)
+                        editingCredentials = false
+                    },
+                    onClear = {
+                        onClearCredentials()
+                        editingCredentials = false
+                    },
+                    onDismiss = onDismiss
+                )
+            } else {
+                TrackingDeviceAuthContent(
+                    providerName = stringResource(R.string.trakt_name),
+                    logo = logo,
+                    logoContentDescription = stringResource(R.string.cd_trakt_logo),
+                    qrContentDescription = stringResource(R.string.cd_trakt_qr),
+                    instruction = stringResource(R.string.trakt_awaiting_instruction),
+                    userCode = state.deviceUserCode,
+                    displayUrl = state.verificationUrl ?: TRAKT_ACTIVATION_URL,
+                    qrUrl = state.deviceUserCode?.let { "$TRAKT_ACTIVATION_URL/$it" }
+                        ?: (state.verificationUrl ?: TRAKT_ACTIVATION_URL),
+                    expiresAtEpochMs = state.deviceCodeExpiresAtMillis,
+                    isLoading = state.isLoading,
+                    isPolling = state.isPolling,
+                    credentialsConfigured = state.credentialsConfigured,
+                    statusMessage = state.statusMessage,
+                    errorMessage = state.errorMessage,
+                    missingCredentialsMessage = stringResource(R.string.trakt_missing_credentials),
+                    onStartConnection = onStartConnection,
+                    onRetryPolling = onRetryPolling,
+                    onDismiss = onDismiss
+                )
+                SettingsDialogActionRow(horizontalAlignment = Alignment.CenterHorizontally) {
+                    SettingsDialogActionButton(
+                        text = stringResource(R.string.trakt_credentials_edit),
+                        onClick = { editingCredentials = true }
+                    )
+                }
+            }
         }
     }
 }

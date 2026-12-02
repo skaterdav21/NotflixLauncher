@@ -355,6 +355,7 @@ internal fun PlayerRuntimeController.observeSubtitleSettings() {
 
                 state.copy(
                     subtitleStyle = settings.subtitleStyle,
+                    notflixPlayerButtons = settings.notflixPlayerButtons,
                     loadingOverlayEnabled = settings.loadingOverlayEnabled,
                     showPlayerLoadingStatus = settings.showPlayerLoadingStatus,
                     showPlaybackInfo = settings.showPlaybackInfo,
@@ -431,6 +432,7 @@ internal fun PlayerRuntimeController.observeSubtitleSettings() {
             _uiState.update {
                 it.copy(
                     streamAutoPlayMode = settings.streamAutoPlayMode,
+                    streamAutoPlayPriorityList = settings.streamAutoPlayPriorityList,
                     streamAutoPlayNextEpisodeEnabled = settings.streamAutoPlayNextEpisodeEnabled,
                     streamAutoPlayPreferBingeGroupForNextEpisode = settings.streamAutoPlayPreferBingeGroupForNextEpisode
                 )
@@ -458,12 +460,7 @@ internal fun PlayerRuntimeController.observeSubtitleSettings() {
                 mpvView?.applyHardwareDecodeMode(mpvHardwareDecodeModeSetting)
             }
 
-            val resolvedAudioLanguages = resolvePreferredAudioLanguages(
-                preferredAudioLanguage = settings.preferredAudioLanguage,
-                secondaryPreferredAudioLanguage = settings.secondaryPreferredAudioLanguage,
-                deviceLanguages = resolveDeviceAudioLanguages(),
-                contentOriginalLanguage = contentLanguage
-            )
+            val resolvedAudioLanguages = resolvePlaybackAudioLanguages(settings)
             if (resolvedAudioLanguages != mpvPreferredAudioLanguages) {
                 mpvPreferredAudioLanguages = resolvedAudioLanguages
                 if (isUsingMpvEngine()) {

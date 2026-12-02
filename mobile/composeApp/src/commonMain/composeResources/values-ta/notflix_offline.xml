@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_offline_send">டிவிக்கு அனுப்பு</string>
+    <string name="notflix_offline_address">முகவரி அல்லது QR இணைப்பு</string>
+    <string name="notflix_offline_code">டிவியில் உள்ள குறியீடு</string>
+    <string name="notflix_offline_send_instructions">டிவியில் பதிவிறக்கங்கள் → தொலைபேசியிலிருந்து பெறு ஐத் திறந்து QR ஐ ஸ்கேன் செய்யவும். இணைப்பை ஒட்டலாம் அல்லது டிவியில் காட்டப்படும் விவரங்களை உள்ளிடலாம்.</string>
+    <string name="notflix_offline_send_done">வீடியோ நகலெடுக்கப்பட்டது. டிவியில் பதிவிறக்கங்கள் இலிருந்து இயக்கலாம்.</string>
+    <string name="notflix_offline_send_failed">நகலெடுப்பு இடையில் நின்றது. டிவியில் பதிவிறக்கங்கள் ஐச் சரிபார்க்கவும். வீடியோ இல்லையெனில் புதிய பெறும் அமர்வைத் தொடங்கவும்.</string>
+    <string name="notflix_offline_paired">டிவி தயார். அனுப்ப ஒரு முடிந்த பதிவிறக்கத்தைத் தேர்வுசெய்யவும்.</string>
+    <string name="notflix_offline_local_missing">பதிவிறக்கிய கோப்பு இந்த ஃபோனில் இப்போது இல்லை.</string>
+    <string name="notflix_offline_bad_code">டிவி இந்தக் குறியீட்டை நிராகரித்தது. தற்போதைய QR ஐ மீண்டும் ஸ்கேன் செய்யவும்.</string>
+    <string name="notflix_offline_expired">டிவி அமர்வு காலாவதியானது. தொலைபேசியிலிருந்து பெறு ஐத் திறந்து புதிய QR ஐ ஸ்கேன் செய்யவும்.</string>
+    <string name="notflix_offline_tv_full">இந்த வீடியோவுக்கு டிவியில் போதுமான இடம் இல்லை.</string>
+    <string name="notflix_offline_unsupported">இந்த வீடியோ வடிவத்தை டிவி ஆதரிக்கவில்லை.</string>
+    <string name="notflix_offline_unreachable">டிவியுடன் இணைக்க முடியவில்லை. தொலைபேசியிலிருந்து பெறு ஐத் திறந்தே வைத்து, ஃபோனும் டிவியும் ஒரே லோக்கல் நெட்வொர்க்கில் உள்ளதா எனப் பார்க்கவும்.</string>
+</resources>

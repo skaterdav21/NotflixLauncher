@@ -40,6 +40,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
@@ -85,6 +86,7 @@ internal fun LayoutContinueWatchingSection(
     var showClickActionDialog by rememberSaveable { mutableStateOf(false) }
 
     SettingsToggleRow(
+        settingId = "LayoutCardSettings.layout_cw_enabled",
         title = stringResource(R.string.layout_cw_enabled),
         subtitle = stringResource(R.string.layout_cw_enabled_sub),
         checked = uiState.continueWatchingEnabled,
@@ -92,32 +94,61 @@ internal fun LayoutContinueWatchingSection(
     )
 
     if (uiState.continueWatchingEnabled) {
-        val firstStyleFocusRequester = remember { FocusRequester() }
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .settingsOptionRow(firstStyleFocusRequester),
-            horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
-        ) {
-            listOf(
-                ContinueWatchingCardStyle.CARD,
-                ContinueWatchingCardStyle.WIDE,
-                ContinueWatchingCardStyle.POSTER
-            ).forEachIndexed { index, style ->
-                CwStyleCard(
-                    style = style,
-                    isSelected = uiState.continueWatchingCardStyle == style,
-                    onClick = { onEvent(LayoutSettingsEvent.SetContinueWatchingCardStyle(style)) },
-                    modifier = Modifier
-                        .weight(1f)
-                        .then(if (index == 0) Modifier.focusRequester(firstStyleFocusRequester) else Modifier)
-                )
+        if (notflixSettingsActive()) {
+            // M60 PARTE 3 (promotor 11-11): the card style is one row with the current value that
+            // opens a list, not three buttons side by side.
+            SettingsSingleChoiceRow(
+                settingId = "LayoutCardSettings.layout_cw_card_style_title",
+                title = stringResource(R.string.layout_cw_card_style_title),
+                subtitle = null,
+                value = continueWatchingStyleLabel(uiState.continueWatchingCardStyle),
+                options = listOf(
+                    SettingsPickerOption(
+                        ContinueWatchingCardStyle.CARD,
+                        stringResource(R.string.layout_cw_card_style_card)
+                    ),
+                    SettingsPickerOption(
+                        ContinueWatchingCardStyle.WIDE,
+                        stringResource(R.string.layout_cw_card_style_wide)
+                    ),
+                    SettingsPickerOption(
+                        ContinueWatchingCardStyle.POSTER,
+                        stringResource(R.string.layout_cw_card_style_poster)
+                    )
+                ),
+                selectedValue = uiState.continueWatchingCardStyle,
+                onOptionSelected = { style -> onEvent(LayoutSettingsEvent.SetContinueWatchingCardStyle(style)) },
+                modifier = Modifier.testTag("layout-cw-style")
+            )
+        } else {
+            val firstStyleFocusRequester = remember { FocusRequester() }
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .settingsOptionRow(firstStyleFocusRequester),
+                horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
+            ) {
+                listOf(
+                    ContinueWatchingCardStyle.CARD,
+                    ContinueWatchingCardStyle.WIDE,
+                    ContinueWatchingCardStyle.POSTER
+                ).forEachIndexed { index, style ->
+                    CwStyleCard(
+                        style = style,
+                        isSelected = uiState.continueWatchingCardStyle == style,
+                        onClick = { onEvent(LayoutSettingsEvent.SetContinueWatchingCardStyle(style)) },
+                        modifier = Modifier
+                            .weight(1f)
+                            .then(if (index == 0) Modifier.focusRequester(firstStyleFocusRequester) else Modifier)
+                    )
+                }
             }
         }
 
         val episodeThumbnailsApply = uiState.continueWatchingCardStyle != ContinueWatchingCardStyle.POSTER
         if (episodeThumbnailsApply) {
             SettingsToggleRow(
+                settingId = "LayoutCardSettings.layout_use_episode_thumbnails_cw",
                 title = stringResource(R.string.layout_use_episode_thumbnails_cw),
                 subtitle = stringResource(R.string.layout_use_episode_thumbnails_cw_sub),
                 checked = uiState.useEpisodeThumbnailsInCw,
@@ -126,6 +157,7 @@ internal fun LayoutContinueWatchingSection(
         }
         if (episodeThumbnailsApply && uiState.useEpisodeThumbnailsInCw) {
             SettingsToggleRow(
+                settingId = "LayoutCardSettings.layout_blur_cw_next_up",
                 title = stringResource(R.string.layout_blur_cw_next_up),
                 subtitle = stringResource(R.string.layout_blur_cw_next_up_sub),
                 checked = uiState.blurContinueWatchingNextUp,
@@ -133,24 +165,28 @@ internal fun LayoutContinueWatchingSection(
             )
         }
         SettingsToggleRow(
+            settingId = "LayoutCardSettings.layout_cw_episode_count",
             title = stringResource(R.string.layout_cw_episode_count),
             subtitle = stringResource(R.string.layout_cw_episode_count_sub),
             checked = uiState.showContinueWatchingEpisodeCount,
             onToggle = { onEvent(LayoutSettingsEvent.SetShowContinueWatchingEpisodeCount(!uiState.showContinueWatchingEpisodeCount)) }
         )
         SettingsToggleRow(
+            settingId = "LayoutCardSettings.layout_next_up_furthest_episode",
             title = stringResource(R.string.layout_next_up_furthest_episode),
             subtitle = stringResource(R.string.layout_next_up_furthest_episode_sub),
             checked = uiState.nextUpFromFurthestEpisode,
             onToggle = { onEvent(LayoutSettingsEvent.SetNextUpFromFurthestEpisode(!uiState.nextUpFromFurthestEpisode)) }
         )
         SettingsToggleRow(
+            settingId = "LayoutCardSettings.layout_show_unaired_next_up",
             title = stringResource(R.string.layout_show_unaired_next_up),
             subtitle = stringResource(R.string.layout_show_unaired_next_up_sub),
             checked = uiState.showUnairedNextUp,
             onToggle = { onEvent(LayoutSettingsEvent.SetShowUnairedNextUp(!uiState.showUnairedNextUp)) }
         )
         SettingsActionRow(
+            settingId = "LayoutCardSettings.layout_cw_click_action",
             title = stringResource(R.string.layout_cw_click_action),
             subtitle = stringResource(R.string.layout_cw_click_action_sub),
             value = when (uiState.continueWatchingClickAction) {
@@ -161,6 +197,7 @@ internal fun LayoutContinueWatchingSection(
             onClick = { showClickActionDialog = true }
         )
         SettingsActionRow(
+            settingId = "LayoutCardSettings.layout_cw_sort_mode",
             title = stringResource(R.string.layout_cw_sort_mode),
             subtitle = stringResource(R.string.layout_cw_sort_mode_sub),
             value = when (uiState.continueWatchingSortMode) {
@@ -195,6 +232,15 @@ internal fun LayoutContinueWatchingSection(
     }
 }
 
+@Composable
+private fun continueWatchingStyleLabel(style: ContinueWatchingCardStyle): String = stringResource(
+    when (style) {
+        ContinueWatchingCardStyle.CARD -> R.string.layout_cw_card_style_card
+        ContinueWatchingCardStyle.WIDE -> R.string.layout_cw_card_style_wide
+        ContinueWatchingCardStyle.POSTER -> R.string.layout_cw_card_style_poster
+    }
+)
+
 internal fun LayoutSettingsUiState.focusedPosterHasOptions(): Boolean {
     val modernLandscape = selectedLayout == HomeLayout.MODERN && modernLandscapePostersEnabled
     return selectedLayout != HomeLayout.GRID && (!modernLandscape || AppFeaturePolicy.inAppTrailerPlaybackEnabled)
@@ -213,6 +259,7 @@ internal fun LayoutFocusedPosterSection(
 
     if (!isModernLandscape) {
         SettingsToggleRow(
+            settingId = "LayoutCardSettings.layout_expand_poster",
             title = stringResource(R.string.layout_expand_poster),
             subtitle = stringResource(R.string.layout_expand_poster_sub),
             checked = uiState.focusedPosterBackdropExpandEnabled,
@@ -222,6 +269,7 @@ internal fun LayoutFocusedPosterSection(
         )
         if (uiState.focusedPosterBackdropExpandEnabled) {
             SliderSettingsItem(
+                settingId = "LayoutCardSettings.layout_expand_delay",
                 title = stringResource(R.string.layout_expand_delay),
                 subtitle = stringResource(R.string.layout_expand_delay_sub),
                 value = uiState.focusedPosterBackdropExpandDelaySeconds,
@@ -251,6 +299,7 @@ internal fun LayoutFocusedPosterSection(
         )
         if (uiState.focusedPosterBackdropTrailerEnabled) {
             SettingsToggleRow(
+                settingId = "LayoutCardSettings.layout_trailer_muted",
                 title = stringResource(R.string.layout_trailer_muted),
                 subtitle = stringResource(
                     if (isModern) R.string.layout_trailer_muted_sub_preview else R.string.layout_trailer_muted_sub_expanded
@@ -304,25 +353,26 @@ internal fun LayoutPosterCardSection(
     // The same six sizes as the poster Width below, and a tile is the size of a landscape poster at that preset, so
     // with Landscape Poster Mode on, a tile and a poster at the same preset match. Until one is chosen the tiles
     // follow the poster Width.
-    OptionRow(
+    ChoiceSettingRow(
         title = stringResource(R.string.layout_tile_size),
         selectedValue = uiState.homeTileWidthDp ?: uiState.posterCardWidthDp,
         options = widthOptions,
         onSelected = { width -> onEvent(LayoutSettingsEvent.SetHomeTileWidth(width)) }
     )
-    OptionRow(
+    ChoiceSettingRow(
         title = stringResource(R.string.layout_card_width),
         selectedValue = uiState.posterCardWidthDp,
         options = widthOptions,
         onSelected = { width -> onEvent(LayoutSettingsEvent.SetPosterCardWidth(width)) }
     )
-    OptionRow(
+    ChoiceSettingRow(
         title = stringResource(R.string.layout_card_radius),
         selectedValue = uiState.posterCardCornerRadiusDp,
         options = radiusOptions,
         onSelected = { radius -> onEvent(LayoutSettingsEvent.SetPosterCardCornerRadius(radius)) }
     )
     SettingsToggleRow(
+        settingId = "LayoutCardSettings.layout_landscape_posters",
         title = stringResource(R.string.layout_landscape_posters),
         subtitle = stringResource(R.string.layout_landscape_posters_sub),
         checked = uiState.modernLandscapePostersEnabled,
@@ -331,6 +381,7 @@ internal fun LayoutPosterCardSection(
         }
     )
     SettingsToggleRow(
+        settingId = "LayoutCardSettings.layout_always_show_landscape_clearlogo",
         title = stringResource(R.string.layout_always_show_landscape_clearlogo),
         subtitle = stringResource(R.string.layout_always_show_landscape_clearlogo_sub),
         checked = uiState.alwaysShowLandscapeClearlogo,
@@ -403,6 +454,7 @@ internal fun LayoutCustomPosterSection(
         )
     }
     SettingsActionRow(
+        settingId = "LayoutCardSettings.layout_custom_poster_qr",
         title = stringResource(R.string.layout_custom_poster_qr),
         subtitle = if (isActive) stringResource(R.string.layout_custom_poster_active) else null,
         onClick = onConfigureViaPhone,
@@ -410,6 +462,7 @@ internal fun LayoutCustomPosterSection(
     )
     if (isActive) {
         SettingsActionRow(
+            settingId = "LayoutCardSettings.layout_custom_poster_clear",
             title = stringResource(R.string.layout_custom_poster_clear),
             subtitle = null,
             onClick = { onEvent(LayoutSettingsEvent.ClearCustomPosterSettings) }
@@ -683,6 +736,7 @@ private fun CardDepthStyleControls(
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
     ) {
         SettingsToggleRow(
+            settingId = "LayoutCardSettings.settings_card_depth_enabled",
             title = stringResource(R.string.settings_card_depth_enabled),
             subtitle = stringResource(R.string.settings_card_depth_description),
             checked = style.enabled,
@@ -690,25 +744,26 @@ private fun CardDepthStyleControls(
         )
 
         if (style.enabled) {
-            OptionRow(
+            ChoiceSettingRow(
                 title = stringResource(R.string.settings_card_depth_edge),
                 selectedValue = style.edgeStrength,
                 options = edgeOptions,
                 onSelected = onEdgeStrengthChange
             )
-            OptionRow(
+            ChoiceSettingRow(
                 title = stringResource(R.string.settings_card_depth_sheen),
                 selectedValue = style.sheenStrength,
                 options = sheenOptions,
                 onSelected = onSheenStrengthChange
             )
-            OptionRow(
+            ChoiceSettingRow(
                 title = stringResource(R.string.settings_card_depth_edge_coverage),
                 selectedValue = style.edgeCoverage,
                 options = coverageOptions,
                 onSelected = onEdgeCoverageChange
             )
             SettingsActionRow(
+                settingId = "LayoutCardSettings.settings_card_depth_fine_tune",
                 title = stringResource(R.string.settings_card_depth_fine_tune),
                 subtitle = stringResource(R.string.settings_card_depth_fine_tune_hint_tv),
                 onClick = onFineTune,
@@ -773,6 +828,7 @@ private fun CardDepthFineTuneDialog(
                 verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
             ) {
                 SliderSettingsItem(
+                    settingId = "LayoutCardSettings.settings_card_depth_edge_value",
                     title = stringResource(R.string.settings_card_depth_edge_value),
                     value = style.edgeStrength.coerceAtMost(70),
                     valueText = "${style.edgeStrength}%",
@@ -783,6 +839,7 @@ private fun CardDepthFineTuneDialog(
                     modifier = Modifier.focusRequester(initialFocusRequester)
                 )
                 SliderSettingsItem(
+                    settingId = "LayoutCardSettings.settings_card_depth_sheen_value",
                     title = stringResource(R.string.settings_card_depth_sheen_value),
                     value = style.sheenStrength.coerceAtMost(25),
                     valueText = "${style.sheenStrength}%",
@@ -792,6 +849,7 @@ private fun CardDepthFineTuneDialog(
                     onValueChange = onSheenStrengthChange
                 )
                 SliderSettingsItem(
+                    settingId = "LayoutCardSettings.settings_card_depth_coverage_value",
                     title = stringResource(R.string.settings_card_depth_coverage_value),
                     value = style.edgeCoverage,
                     valueText = "${style.edgeCoverage}%",
@@ -866,6 +924,40 @@ private fun CardDepthPreview(
                 sheenStrength = style.sheenStrength.toFloat(),
                 edgeCoverage = style.edgeCoverage.toFloat()
             )
+    )
+}
+
+/**
+ * M60 PARTE 3 (promotor 11-11): with the Notflix appearance a preset is one row with the current
+ * value that opens a list; the Nuvio appearance keeps the chip row exactly as before.
+ */
+@Composable
+private fun ChoiceSettingRow(
+    title: String,
+    selectedValue: Int,
+    options: List<PresetOption>,
+    onSelected: (Int) -> Unit
+) {
+    if (!notflixSettingsActive()) {
+        OptionRow(
+            title = title,
+            selectedValue = selectedValue,
+            options = options,
+            onSelected = onSelected
+        )
+        return
+    }
+
+    val selectedLabel = options.firstOrNull { it.value == selectedValue }?.label
+        ?: stringResource(R.string.layout_custom)
+
+    SettingsSingleChoiceRow(
+        title = title,
+        subtitle = null,
+        value = selectedLabel,
+        options = options.map { SettingsPickerOption(it.value, it.label) },
+        selectedValue = selectedValue,
+        onOptionSelected = onSelected
     )
 }
 

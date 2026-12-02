@@ -5,6 +5,7 @@ import android.util.Log
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.core.player.PlayerSessionTracker
+import com.nuvio.tv.data.local.hiddenTitleKey
 import com.nuvio.tv.core.util.isEpisodeReleaseAired
 import com.nuvio.tv.core.util.parseEpisodeReleaseInstant
 import com.nuvio.tv.core.util.selectEpisodeReleaseValue
@@ -95,7 +96,8 @@ internal data class CwMetaSummary(
     val imdbRating: Float?,
     val language: String?,
     val country: String?,
-    val videos: List<CwVideoSummary>
+    val videos: List<CwVideoSummary>,
+    val ageRating: String? = null
 ) {
     fun watchableEpisodes(): List<CwVideoSummary> {
         val candidates = videos.filter { it.season != null && it.episode != null && (it.season ?: 0) > 0 }
@@ -209,7 +211,8 @@ private fun Meta.toCwSummary(): CwMetaSummary = CwMetaSummary(
             available = v.available,
             rating = v.rating
         )
-    }
+    },
+    ageRating = ageRating
 )
 
 private data class NextUpTmdbData(
@@ -462,13 +465,25 @@ internal fun HomeViewModel.loadContinueWatchingPipeline() {
                             seedSeason = cached.seedSeason,
                             seedEpisode = cached.seedEpisode,
                             contentLanguage = cached.contentLanguage,
-                            remainingEpisodes = cached.remainingEpisodes
+                            remainingEpisodes = cached.remainingEpisodes,
+                            ageRating = cached.ageRating
                         )
                     }
                 }
                 val inProgressOnly = buildList {
                     val liveInProgress = deduplicateInProgress(
-                        recentItems.filter { shouldTreatAsInProgressForContinueWatching(it) }
+                        recentItems.filter { progress ->
+                            if (!shouldTreatAsInProgressForContinueWatching(progress)) return@filter false
+                            val removedAt = pendingCwExplicitRemovals[progress.contentId]
+                            if (removedAt != null) {
+                                if (progress.lastWatched > removedAt) {
+                                    pendingCwExplicitRemovals.remove(progress.contentId)
+                                } else {
+                                    return@filter false
+                                }
+                            }
+                            true
+                        }
                     )
                     if (liveInProgress.isNotEmpty()) {
                         liveInProgress.forEach { progress ->
@@ -501,24 +516,29 @@ internal fun HomeViewModel.loadContinueWatchingPipeline() {
                                     genres = cached?.genres ?: emptyList(),
                                     releaseInfo = cached?.releaseInfo,
                                     contentLanguage = cached?.contentLanguage,
-                                    remainingEpisodes = if (cached != null &&
-                                        cached.season == progress.season &&
-                                        cached.episode == progress.episode
-                                    ) cached.remainingEpisodes else null
+                                    remainingEpisodes = if (cached != null &&,
+                                        cached.season == progress.season &&,
+                                        cached.episode == progress.episode,
+                                    ) cached.remainingEpisodes else null,
+                                    ageRating = cached?.ageRating
                                 )
                             )
                         }
+                    }
+                    val activeCachedInProgress = cachedInProgress.filterNot { cached ->
+                        val removedAt = pendingCwExplicitRemovals[cached.contentId]
+                        removedAt != null && cached.lastWatched <= removedAt
                     }
                     if (
                         shouldRestoreCachedInProgress(
                             hasLiveInProgress = liveInProgress.isNotEmpty(),
                             hasActiveTrackingProvider = useTrackingProvider,
-                            hasCachedInProgress = cachedInProgress.isNotEmpty(),
+                            hasCachedInProgress = activeCachedInProgress.isNotEmpty(),
                             hasProviderItems = items.isNotEmpty(),
                             hasLoadedRemoteProgress = snapshot.hasLoadedRemoteProgress
                         )
                     ) {
-                        cachedInProgress.forEach { cached ->
+                        activeCachedInProgress.forEach { cached ->
                             add(
                                 ContinueWatchingItem.InProgress(
                                     progress = WatchProgress(
@@ -542,7 +562,8 @@ internal fun HomeViewModel.loadContinueWatchingPipeline() {
                                     episodeImdbRating = cached.episodeImdbRating,
                                     genres = cached.genres,
                                     releaseInfo = cached.releaseInfo,
-                                    remainingEpisodes = cached.remainingEpisodes
+                                    remainingEpisodes = cached.remainingEpisodes,
+                                    ageRating = cached.ageRating
                                 )
                             )
                         }
@@ -610,7 +631,8 @@ internal fun HomeViewModel.loadContinueWatchingPipeline() {
                             seedSeason = cached.seedSeason,
                             seedEpisode = cached.seedEpisode,
                             contentLanguage = cached.contentLanguage,
-                            remainingEpisodes = cached.remainingEpisodes
+                            remainingEpisodes = cached.remainingEpisodes,
+                            ageRating = cached.ageRating
                         )
                     )
                 }
@@ -634,7 +656,10 @@ internal fun HomeViewModel.loadContinueWatchingPipeline() {
                             mode = continueWatchingSortMode
                         )
                     )
-                    val (mainItems, upcomingOnly) = splitUpcomingItems(initialItems, continueWatchingSortMode)
+                    val (mainItems, upcomingOnly) = splitUpcomingItems(
+                        filterContinueWatchingForAge(initialItems),
+                        continueWatchingSortMode
+                    )
 
                     _uiState.update { state ->
                         if (mainItems.isEmpty() && upcomingOnly.isEmpty() && state.continueWatchingItems.isNotEmpty()) {
@@ -670,7 +695,8 @@ internal fun HomeViewModel.loadContinueWatchingPipeline() {
                                     episodeImdbRating = item.episodeImdbRating,
                                     genres = item.genres, releaseInfo = item.releaseInfo,
                                     contentLanguage = item.contentLanguage,
-                                    remainingEpisodes = item.remainingEpisodes
+                                    remainingEpisodes = item.remainingEpisodes,
+                                    ageRating = item.ageRating
                                 )
                             }
                             runCatching {
@@ -730,7 +756,10 @@ internal fun HomeViewModel.loadContinueWatchingPipeline() {
                                         mode = continueWatchingSortMode
                                     )
                                 )
-                                val (partialMain, partialUpcoming) = splitUpcomingItems(partialItems, continueWatchingSortMode)
+                                val (partialMain, partialUpcoming) = splitUpcomingItems(
+                                    filterContinueWatchingForAge(partialItems),
+                                    continueWatchingSortMode
+                                )
                                 _uiState.update { state ->
                                     if (state.continueWatchingItems == partialMain && state.upcomingItems == partialUpcoming) {
                                         state
@@ -1095,7 +1124,8 @@ internal fun HomeViewModel.loadContinueWatchingPipeline() {
                                 seedSeason = cached.seedSeason,
                                 seedEpisode = cached.seedEpisode,
                                 contentLanguage = cached.contentLanguage,
-                                remainingEpisodes = cached.remainingEpisodes
+                                remainingEpisodes = cached.remainingEpisodes,
+                                ageRating = cached.ageRating
                             )
                         )
                     }
@@ -1164,7 +1194,10 @@ internal fun HomeViewModel.loadContinueWatchingPipeline() {
                         mode = continueWatchingSortMode
                     )
                 )
-                val (normalMain, normalUpcoming) = splitUpcomingItems(normalItems, continueWatchingSortMode)
+                val (normalMain, normalUpcoming) = splitUpcomingItems(
+                    filterContinueWatchingForAge(normalItems),
+                    continueWatchingSortMode
+                )
 
                 _uiState.update { state ->
                     // Don't overwrite cached CW with empty data while sources are still loading.
@@ -1176,13 +1209,20 @@ internal fun HomeViewModel.loadContinueWatchingPipeline() {
                     val shouldPreventShrink = !snapshot.hasLoadedRemoteProgress &&
                         state.continueWatchingItems.isNotEmpty() &&
                         normalMain.size < state.continueWatchingItems.size
-                    if (shouldProtectCache || shouldPreventShrink) {
+                    val next = if (shouldProtectCache || shouldPreventShrink) {
                         state
                     } else if (state.continueWatchingItems == normalMain && state.upcomingItems == normalUpcoming) {
                         state
                     } else {
                         state.copy(continueWatchingItems = normalMain, upcomingItems = normalUpcoming)
                     }
+                    // Do not leave the CW row stuck in "updating..." indefinitely when a remote tracker
+                    // (e.g. Trakt) fails or backs off; local progress and explicit user deletions are valid.
+                    val cwReady = snapshot.hasLoadedRemoteProgress ||
+                        !useTrackingProvider ||
+                        !shouldProtectCache ||
+                        pendingCwExplicitRemovals.isNotEmpty()
+                    next.copy(notflixCwPhase = if (cwReady) NotflixRowPhase.READY else NotflixRowPhase.PENDING)
                 }
                 SimklContinueWatchingDisplayLogger.log(
                     buildSimklCwDisplayDiagnosticReport(
@@ -1231,7 +1271,8 @@ internal fun HomeViewModel.loadContinueWatchingPipeline() {
                             isNewSeasonRelease = info.isNewSeasonRelease, seedSeason = info.seedSeason,
                             seedEpisode = info.seedEpisode, contentLanguage = info.contentLanguage,
                             ratingVisible = ratingVisibility.showEpisodeRating(isWatched = false),
-                            remainingEpisodes = info.remainingEpisodes
+                            remainingEpisodes = info.remainingEpisodes,
+                            ageRating = info.ageRating
                         )
                     }
                     val ipSnap = currentItems.mapNotNull { item ->
@@ -1249,7 +1290,8 @@ internal fun HomeViewModel.loadContinueWatchingPipeline() {
                             genres = ip.genres, releaseInfo = ip.releaseInfo,
                             contentLanguage = ip.contentLanguage,
                             ratingVisible = !isSeries || ratingVisibility.showEpisodeRating(isWatched = p.isCompleted()),
-                            remainingEpisodes = ip.remainingEpisodes
+                            remainingEpisodes = ip.remainingEpisodes,
+                            ageRating = ip.ageRating
                         )
                     }
                     if (profileManager.activeProfileId.value == pipelineProfileId) {
@@ -1887,20 +1929,19 @@ private suspend fun HomeViewModel.enrichVisibleContinueWatchingItems(
         }
     }
 
+    val mergedEnrichedItems = mergeConcurrentContinueWatchingEnrichment(
+        currentItems = _uiState.value.continueWatchingItems + _uiState.value.upcomingItems,
+        originalItems = finalItems,
+        enrichedItems = enrichedItems
+    )
+    val allowedMergedItems = filterContinueWatchingForAge(
+        sortContinueWatchingItems(mergedEnrichedItems, continueWatchingSortMode)
+    )
+    val (enrichedMain, enrichedUpcoming) = splitUpcomingItems(
+        allowedMergedItems,
+        continueWatchingSortMode
+    )
     _uiState.update { state ->
-        val mergedEnrichedItems = mergeConcurrentContinueWatchingEnrichment(
-            currentItems = state.continueWatchingItems + state.upcomingItems,
-            originalItems = finalItems,
-            enrichedItems = enrichedItems
-        )
-        val sortedMergedItems = sortContinueWatchingItems(
-            mergedEnrichedItems,
-            continueWatchingSortMode
-        )
-        val (enrichedMain, enrichedUpcoming) = splitUpcomingItems(
-            sortedMergedItems,
-            continueWatchingSortMode
-        )
         if (state.continueWatchingItems == enrichedMain && state.upcomingItems == enrichedUpcoming) {
             state
         } else {
@@ -1992,6 +2033,53 @@ internal fun mergeContinueWatchingItems(
     }
 
     return sortContinueWatchingItems(deduplicated, mode)
+}
+
+/**
+ * Classification of a card, carried from meta, used by the device-local age filter.
+ */
+internal val ContinueWatchingItem.ageRating: String?
+    get() = when (this) {
+        is ContinueWatchingItem.InProgress -> ageRating
+        is ContinueWatchingItem.NextUp -> info.ageRating
+    }
+
+internal val ContinueWatchingItem.contentTypeForAge: String
+    get() = when (this) {
+        is ContinueWatchingItem.InProgress -> progress.contentType
+        is ContinueWatchingItem.NextUp -> info.contentType
+    }
+
+internal val ContinueWatchingItem.contentIdForAge: String
+    get() = when (this) {
+        is ContinueWatchingItem.InProgress -> progress.contentId
+        is ContinueWatchingItem.NextUp -> info.contentId
+    }
+
+/**
+ * Filtra Continuar viendo con la puerta de edad activa. Sin límite devuelve la misma lista
+ * sin resolver ni pedir nada. La clasificación se resuelve por contentId.
+ */
+internal suspend fun HomeViewModel.filterContinueWatchingForAge(
+    items: List<ContinueWatchingItem>
+): List<ContinueWatchingItem> {
+    val hidden = _uiState.value.hiddenTitleKeys
+    val visible = if (hidden.isEmpty()) items else items.filterNot {
+        hiddenTitleKey(it.contentTypeForAge, it.contentIdForAge) in hidden
+    }
+    val limit = ageGate.currentLimit() ?: return visible
+    return coroutineScope {
+        visible.map { item ->
+            async(Dispatchers.IO) {
+                val rating = ageGate.ratingFor(
+                    apiType = item.contentTypeForAge,
+                    id = item.contentIdForAge,
+                    ownRating = item.ageRating
+                )
+                item to com.nuvio.tv.core.profile.isAllowed(limit, rating)
+            }
+        }.awaitAll().filter { it.second }.map { it.first }
+    }
 }
 
 /**
@@ -2110,7 +2198,8 @@ private suspend fun HomeViewModel.buildNextUpItem(
         isNewSeasonRelease = releaseState.isNewSeasonRelease,
         seedSeason = progress.season,
         seedEpisode = progress.episode,
-        contentLanguage = normalizeLanguageCode(seedMeta?.language) ?: countryToLanguageCode(seedMeta?.country)
+        contentLanguage = normalizeLanguageCode(seedMeta?.language) ?: countryToLanguageCode(seedMeta?.country),
+        ageRating = seedMeta?.ageRating
     )
     logNextUpDecision(
         "built contentId=${progress.contentId} name=${progress.name} next=${nextUp.season}x${nextUp.episode} " +
@@ -2225,7 +2314,8 @@ private suspend fun HomeViewModel.enrichInProgressItem(
             ?: normalizeLanguageCode(meta.language)
             ?: countryToLanguageCode(meta.country)
             ?: item.contentLanguage,
-        remainingEpisodes = remainingEpisodes
+        remainingEpisodes = remainingEpisodes,
+        ageRating = item.ageRating ?: meta.ageRating
     )
 }
 
@@ -2343,7 +2433,8 @@ private suspend fun HomeViewModel.enrichNextUpItem(
             ?: countryToLanguageCode(meta.country)
             ?: item.info.contentLanguage,
         imdbRating = episodeRating,
-        remainingEpisodes = remainingEpisodes
+        remainingEpisodes = remainingEpisodes,
+        ageRating = item.info.ageRating ?: meta.ageRating
     )
     if (shouldTraceNextUpSeries(progressSeed)) {
         logNextUpDecision(
@@ -2892,7 +2983,8 @@ private fun HomeViewModel.persistLocalContinueWatchingMetadata(
                 seedEpisode = info.seedEpisode,
                 contentLanguage = info.contentLanguage,
                 ratingVisible = ratingVisibility.showEpisodeRating(isWatched = false),
-                remainingEpisodes = info.remainingEpisodes
+                remainingEpisodes = info.remainingEpisodes,
+                ageRating = info.ageRating
             )
         }
 
@@ -2923,7 +3015,8 @@ private fun HomeViewModel.persistLocalContinueWatchingMetadata(
                 releaseInfo = ip.releaseInfo,
                 contentLanguage = ip.contentLanguage,
                 ratingVisible = !isSeries || ratingVisibility.showEpisodeRating(isWatched = p.isCompleted()),
-                remainingEpisodes = ip.remainingEpisodes
+                remainingEpisodes = ip.remainingEpisodes,
+                ageRating = ip.ageRating
             )
         }
 
@@ -3486,13 +3579,21 @@ internal fun HomeViewModel.removeContinueWatchingPipeline(
                             ) == dismissKey
                         is ContinueWatchingItem.InProgress -> false
                     }
-                }
+                },
+                notflixCwPhase = NotflixRowPhase.READY
             )
         }
         viewModelScope.launch {
             traktSettingsDataStore.addDismissedNextUpKey(dismissKey)
+            cwEnrichmentCache.removeContentId(contentId)
         }
         return
+    }
+    pendingCwExplicitRemovals[contentId] = System.currentTimeMillis()
+    cwEnrichedInProgressOverlay.keys.removeAll { it == contentId || it.startsWith("$contentId:") }
+    cwEnrichedNextUpOverlay.remove(contentId)
+    synchronized(discoveredOlderNextUpItems) {
+        discoveredOlderNextUpItems.removeAll { it.info.contentId == contentId }
     }
     viewModelScope.launch {
         // Optimistic UI: remove the item from the CW list immediately
@@ -3516,9 +3617,11 @@ internal fun HomeViewModel.removeContinueWatchingPipeline(
                         is ContinueWatchingItem.InProgress -> item.progress.contentId == contentId
                         is ContinueWatchingItem.NextUp -> item.info.contentId == contentId
                     }
-                }
+                },
+                notflixCwPhase = NotflixRowPhase.READY
             )
         }
+        cwEnrichmentCache.removeContentId(contentId)
         val targetSeason = if (isNextUp) season else null
         val targetEpisode = if (isNextUp) episode else null
         watchProgressRepository.removeProgress(

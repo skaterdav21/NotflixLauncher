@@ -36,6 +36,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.tv.material3.Button
 import androidx.tv.material3.ButtonDefaults
@@ -46,6 +47,8 @@ import com.nuvio.tv.domain.model.LibraryListTab
 import com.nuvio.tv.domain.model.LibraryListPrivacy
 import kotlinx.coroutines.delay
 import com.nuvio.tv.domain.model.localizedTitle
+import com.nuvio.tv.ui.appearance.NotflixVisualSpec
+import com.nuvio.tv.ui.appearance.notflix.NotflixFlatButton
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.compose.ui.res.stringResource
@@ -68,7 +71,8 @@ internal fun ManageListsDialog(
     onMoveUp: () -> Unit,
     onMoveDown: () -> Unit,
     onDelete: () -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    notflix: Boolean = false
 ) {
     val personalTabs = remember(tabs) { tabs.filter { it.type == LibraryListTab.Type.PERSONAL } }
     val firstFocusRequester = remember { FocusRequester() }
@@ -88,21 +92,27 @@ internal fun ManageListsDialog(
         Box(
             modifier = Modifier
                 .width(620.dp)
-                .background(NuvioTheme.colors.BackgroundElevated, RoundedCornerShape(NuvioTheme.radii.xl))
+                .background(
+                    if (notflix) NotflixVisualSpec.Surface else NuvioTheme.colors.BackgroundElevated,
+                    RoundedCornerShape(if (notflix) 4.dp else NuvioTheme.radii.xl)
+                )
                 .padding(NuvioTheme.spacing.xl)
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 Text(
                     text = stringResource(R.string.library_manage_lists),
-                    style = MaterialTheme.typography.titleLarge,
-                    color = NuvioTheme.colors.TextPrimary
+                    style = if (notflix) MaterialTheme.typography.titleLarge.copy(
+                        fontFamily = NotflixVisualSpec.BrandFont,
+                        fontSize = 30.sp
+                    ) else MaterialTheme.typography.titleLarge,
+                    color = if (notflix) NotflixVisualSpec.Text else NuvioTheme.colors.TextPrimary
                 )
 
                 if (errorMessage != null) {
                     Text(
                         text = errorMessage,
                         style = MaterialTheme.typography.bodyMedium,
-                        color = Color(0xFFFFB6B6)
+                        color = if (notflix) NotflixVisualSpec.Accent else Color(0xFFFFB6B6)
                     )
                 }
 
@@ -110,7 +120,7 @@ internal fun ManageListsDialog(
                     Text(
                         text = stringResource(R.string.library_no_lists),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = NuvioTheme.extendedColors.textSecondary
+                        color = if (notflix) NotflixVisualSpec.Secondary else NuvioTheme.extendedColors.textSecondary
                     )
                 } else {
                     LazyColumn(
@@ -121,89 +131,88 @@ internal fun ManageListsDialog(
                     ) {
                         items(personalTabs, key = { it.key }) { tab ->
                             val selected = tab.key == selectedKey
-                            Button(
-                                onClick = { onSelect(tab.key) },
-                                enabled = !pending,
-                                modifier = (if (tab.key == personalTabs.firstOrNull()?.key) {
-                                    Modifier
-                                        .fillMaxWidth()
-                                        .focusRequester(firstFocusRequester)
-                                } else {
-                                    Modifier.fillMaxWidth()
-                                }).semantics {
-                                    role = Role.Tab
-                                    this.selected = selected
-                                },
-                                colors = ButtonDefaults.colors(
-                                    containerColor = if (selected) NuvioTheme.colors.FocusBackground else NuvioTheme.colors.BackgroundCard,
-                                    contentColor = NuvioTheme.colors.TextPrimary
+                            val focusModifier = if (tab.key == personalTabs.firstOrNull()?.key) {
+                                Modifier
+                                    .fillMaxWidth()
+                                    .focusRequester(firstFocusRequester)
+                            } else {
+                                Modifier.fillMaxWidth()
+                            }
+                            if (notflix) {
+                                NotflixFlatButton(
+                                    label = tab.localizedTitle(),
+                                    onClick = { onSelect(tab.key) },
+                                    modifier = focusModifier,
+                                    trailing = if (selected) "✓" else "",
+                                    primary = selected,
+                                    enabled = !pending
                                 )
-                            ) {
-                                Text(
-                                    text = tab.localizedTitle(),
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
+                            } else {
+                                Button(
+                                    onClick = { onSelect(tab.key) },
+                                    enabled = !pending,
+                                    modifier = focusModifier,
+                                    colors = ButtonDefaults.colors(
+                                        containerColor = if (selected) NuvioTheme.colors.FocusBackground else NuvioTheme.colors.BackgroundCard,
+                                        contentColor = NuvioTheme.colors.TextPrimary
+                                    )
+                                ) {
+                                    Text(
+                                        text = tab.localizedTitle(),
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                }
                             }
                         }
                     }
                 }
 
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Button(
+                    LibraryDialogButton(
+                        notflix = notflix,
+                        label = stringResource(R.string.library_list_create),
                         onClick = onCreate,
                         modifier = if (personalTabs.isEmpty()) Modifier.focusRequester(firstFocusRequester) else Modifier,
                         enabled = !pending,
-                        colors = ButtonDefaults.colors(
-                            containerColor = NuvioTheme.colors.BackgroundCard,
-                            contentColor = NuvioTheme.colors.TextPrimary
-                        )
-                    ) { Text(stringResource(R.string.library_list_create)) }
-                    Button(
+                        primary = true
+                    )
+                    LibraryDialogButton(
+                        notflix = notflix,
+                        label = stringResource(R.string.library_list_edit),
                         onClick = onEdit,
-                        enabled = !pending && selectedKey != null,
-                        colors = ButtonDefaults.colors(
-                            containerColor = NuvioTheme.colors.BackgroundCard,
-                            contentColor = NuvioTheme.colors.TextPrimary
-                        )
-                    ) { Text(stringResource(R.string.library_list_edit)) }
+                        enabled = !pending && selectedKey != null
+                    )
                     if (capabilities.supportsReordering) {
-                        Button(
+                        LibraryDialogButton(
+                            notflix = notflix,
+                            label = stringResource(R.string.library_list_move_up),
                             onClick = onMoveUp,
-                            enabled = !pending && selectedKey != null,
-                            colors = ButtonDefaults.colors(
-                                containerColor = NuvioTheme.colors.BackgroundCard,
-                                contentColor = NuvioTheme.colors.TextPrimary
-                            )
-                        ) { Text(stringResource(R.string.library_list_move_up)) }
-                        Button(
+                            enabled = !pending && selectedKey != null
+                        )
+                        LibraryDialogButton(
+                            notflix = notflix,
+                            label = stringResource(R.string.library_list_move_down),
                             onClick = onMoveDown,
-                            enabled = !pending && selectedKey != null,
-                            colors = ButtonDefaults.colors(
-                                containerColor = NuvioTheme.colors.BackgroundCard,
-                                contentColor = NuvioTheme.colors.TextPrimary
-                            )
-                        ) { Text(stringResource(R.string.library_list_move_down)) }
+                            enabled = !pending && selectedKey != null
+                        )
                     }
                 }
 
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Button(
+                    LibraryDialogButton(
+                        notflix = notflix,
+                        label = stringResource(R.string.library_list_delete),
                         onClick = onDelete,
                         enabled = !pending && selectedKey != null,
-                        colors = ButtonDefaults.colors(
-                            containerColor = Color(0xFF4A2323),
-                            contentColor = NuvioTheme.colors.TextPrimary
-                        )
-                    ) { Text(stringResource(R.string.library_list_delete)) }
-                    Button(
+                        danger = true
+                    )
+                    LibraryDialogButton(
+                        notflix = notflix,
+                        label = stringResource(R.string.library_list_close),
                         onClick = onDismiss,
-                        enabled = !pending,
-                        colors = ButtonDefaults.colors(
-                            containerColor = NuvioTheme.colors.BackgroundCard,
-                            contentColor = NuvioTheme.colors.TextPrimary
-                        )
-                    ) { Text(stringResource(R.string.library_list_close)) }
+                        enabled = !pending
+                    )
                 }
             }
         }
@@ -220,7 +229,8 @@ internal fun ListEditorDialog(
     onDescriptionChanged: (String) -> Unit,
     onPrivacyChanged: (LibraryListPrivacy) -> Unit,
     onSave: () -> Unit,
-    onCancel: () -> Unit
+    onCancel: () -> Unit,
+    notflix: Boolean = false
 ) {
     val nameFocusRequester = remember { FocusRequester() }
     val descriptionFocusRequester = remember { FocusRequester() }
@@ -241,7 +251,10 @@ internal fun ListEditorDialog(
     NuvioDialog(
         onDismiss = onCancel,
         title = if (state.mode == LibraryListEditorState.Mode.CREATE) stringResource(R.string.library_list_create_dialog_title) else stringResource(R.string.library_list_edit_dialog_title),
-        width = 560.dp
+        width = 560.dp,
+        containerBrush = if (notflix) androidx.compose.ui.graphics.SolidColor(NotflixVisualSpec.Surface) else null,
+        containerBorderWidth = if (notflix) 1.dp else NuvioTheme.spacing.hairline,
+        containerCornerRadius = if (notflix) 4.dp else NuvioTheme.radii.xl
     ) {
         androidx.compose.material3.OutlinedTextField(
             value = state.name,
@@ -279,15 +292,15 @@ internal fun ListEditorDialog(
                 textDirection = TextDirection.Content
             ),
             colors = androidx.compose.material3.OutlinedTextFieldDefaults.colors(
-                focusedTextColor = NuvioTheme.colors.TextPrimary,
-                unfocusedTextColor = NuvioTheme.colors.TextPrimary,
-                focusedContainerColor = NuvioTheme.colors.BackgroundCard,
-                unfocusedContainerColor = NuvioTheme.colors.BackgroundCard,
-                focusedBorderColor = NuvioTheme.colors.FocusRing,
-                unfocusedBorderColor = NuvioTheme.colors.Border,
-                focusedLabelColor = NuvioTheme.colors.TextSecondary,
-                unfocusedLabelColor = NuvioTheme.colors.TextTertiary,
-                cursorColor = NuvioTheme.colors.FocusRing,
+                focusedTextColor = if (notflix) NotflixVisualSpec.Text else NuvioTheme.colors.TextPrimary,
+                unfocusedTextColor = if (notflix) NotflixVisualSpec.Text else NuvioTheme.colors.TextPrimary,
+                focusedContainerColor = if (notflix) NotflixVisualSpec.Surface else NuvioTheme.colors.BackgroundCard,
+                unfocusedContainerColor = if (notflix) NotflixVisualSpec.Surface else NuvioTheme.colors.BackgroundCard,
+                focusedBorderColor = if (notflix) NotflixVisualSpec.Text else NuvioTheme.colors.FocusRing,
+                unfocusedBorderColor = if (notflix) NotflixVisualSpec.Secondary.copy(alpha = .4f) else NuvioTheme.colors.Border,
+                focusedLabelColor = if (notflix) NotflixVisualSpec.Secondary else NuvioTheme.colors.TextSecondary,
+                unfocusedLabelColor = if (notflix) NotflixVisualSpec.Secondary.copy(alpha = .7f) else NuvioTheme.colors.TextTertiary,
+                cursorColor = if (notflix) NotflixVisualSpec.Accent else NuvioTheme.colors.FocusRing,
             )
         )
 
@@ -321,15 +334,15 @@ internal fun ListEditorDialog(
                     textDirection = TextDirection.Content
                 ),
                 colors = androidx.compose.material3.OutlinedTextFieldDefaults.colors(
-                    focusedTextColor = NuvioTheme.colors.TextPrimary,
-                    unfocusedTextColor = NuvioTheme.colors.TextPrimary,
-                    focusedContainerColor = NuvioTheme.colors.BackgroundCard,
-                    unfocusedContainerColor = NuvioTheme.colors.BackgroundCard,
-                    focusedBorderColor = NuvioTheme.colors.FocusRing,
-                    unfocusedBorderColor = NuvioTheme.colors.Border,
-                    focusedLabelColor = NuvioTheme.colors.TextSecondary,
-                    unfocusedLabelColor = NuvioTheme.colors.TextTertiary,
-                    cursorColor = NuvioTheme.colors.FocusRing,
+                    focusedTextColor = if (notflix) NotflixVisualSpec.Text else NuvioTheme.colors.TextPrimary,
+                    unfocusedTextColor = if (notflix) NotflixVisualSpec.Text else NuvioTheme.colors.TextPrimary,
+                    focusedContainerColor = if (notflix) NotflixVisualSpec.Surface else NuvioTheme.colors.BackgroundCard,
+                    unfocusedContainerColor = if (notflix) NotflixVisualSpec.Surface else NuvioTheme.colors.BackgroundCard,
+                    focusedBorderColor = if (notflix) NotflixVisualSpec.Text else NuvioTheme.colors.FocusRing,
+                    unfocusedBorderColor = if (notflix) NotflixVisualSpec.Secondary.copy(alpha = .4f) else NuvioTheme.colors.Border,
+                    focusedLabelColor = if (notflix) NotflixVisualSpec.Secondary else NuvioTheme.colors.TextSecondary,
+                    unfocusedLabelColor = if (notflix) NotflixVisualSpec.Secondary.copy(alpha = .7f) else NuvioTheme.colors.TextTertiary,
+                    cursorColor = if (notflix) NotflixVisualSpec.Accent else NuvioTheme.colors.FocusRing,
                 )
             )
         }
@@ -337,41 +350,78 @@ internal fun ListEditorDialog(
         Text(
             text = stringResource(R.string.library_list_privacy),
             style = MaterialTheme.typography.bodyMedium,
-            color = NuvioTheme.extendedColors.textSecondary
+            color = if (notflix) NotflixVisualSpec.Secondary else NuvioTheme.extendedColors.textSecondary
         )
 
         LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             items(capabilities.privacyOptions, key = { it.name }) { privacy ->
                 val selected = privacy == state.privacy
-                Button(
-                    onClick = { onPrivacyChanged(privacy) },
-                    enabled = !pending,
-                    modifier = Modifier.semantics {
-                        role = Role.RadioButton
-                        // `selected` is also a local val here, so compare explicitly
-                        // instead of reading the write-only semantics property.
-                        this.selected = privacy == state.privacy
-                    },
-                    colors = ButtonDefaults.colors(
-                        containerColor = if (selected) NuvioTheme.colors.FocusBackground else NuvioTheme.colors.BackgroundCard,
-                        contentColor = NuvioTheme.colors.TextPrimary
+                if (notflix) {
+                    NotflixFlatButton(
+                        label = privacy.apiValue.replaceFirstChar { it.uppercase() },
+                        onClick = { onPrivacyChanged(privacy) },
+                        trailing = if (selected) "✓" else "",
+                        primary = selected,
+                        enabled = !pending
                     )
-                ) {
-                    Text(privacy.apiValue.replaceFirstChar { it.uppercase() })
+                } else {
+                    Button(
+                        onClick = { onPrivacyChanged(privacy) },
+                        enabled = !pending,
+                        colors = ButtonDefaults.colors(
+                            containerColor = if (selected) NuvioTheme.colors.FocusBackground else NuvioTheme.colors.BackgroundCard,
+                            contentColor = NuvioTheme.colors.TextPrimary
+                        )
+                    ) {
+                        Text(privacy.apiValue.replaceFirstChar { it.uppercase() })
+                    }
                 }
             }
         }
 
-        Button(
+        LibraryDialogButton(
+            notflix = notflix,
+            label = if (pending) stringResource(R.string.action_saving) else stringResource(R.string.action_save),
             onClick = onSave,
-            enabled = !pending,
             modifier = Modifier.fillMaxWidth(),
+            enabled = !pending,
+            primary = true
+        )
+    }
+}
+
+/** One dialog action: Nuvio keeps the tv Button, Notflix uses the flat white action. */
+@OptIn(ExperimentalTvMaterial3Api::class)
+@Composable
+private fun LibraryDialogButton(
+    notflix: Boolean,
+    label: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    primary: Boolean = false,
+    danger: Boolean = false
+) {
+    if (notflix) {
+        NotflixFlatButton(
+            label = label,
+            onClick = onClick,
+            modifier = modifier,
+            trailing = "",
+            primary = primary && enabled,
+            enabled = enabled
+        )
+    } else {
+        Button(
+            onClick = onClick,
+            enabled = enabled,
+            modifier = modifier,
             colors = ButtonDefaults.colors(
-                containerColor = NuvioTheme.colors.BackgroundCard,
+                containerColor = if (danger) Color(0xFF4A2323) else NuvioTheme.colors.BackgroundCard,
                 contentColor = NuvioTheme.colors.TextPrimary
             )
         ) {
-            Text(if (pending) stringResource(R.string.action_saving) else stringResource(R.string.action_save))
+            Text(label)
         }
     }
 }

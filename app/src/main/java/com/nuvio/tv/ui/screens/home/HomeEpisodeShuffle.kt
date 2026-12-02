@@ -1,7 +1,12 @@
 package com.nuvio.tv.ui.screens.home
 
 import androidx.lifecycle.viewModelScope
+import com.nuvio.tv.core.profile.AgeLevel
+import com.nuvio.tv.core.profile.ageLevelOf
+import com.nuvio.tv.core.profile.ageRatingKey
+import com.nuvio.tv.core.profile.isAllowed
 import com.nuvio.tv.data.local.EpisodeShuffleProfile
+import com.nuvio.tv.data.local.hiddenTitleKey
 import com.nuvio.tv.domain.model.ContinueWatchingSortMode
 import com.nuvio.tv.domain.model.EpisodeShuffle
 import com.nuvio.tv.domain.model.ShuffleSurface
@@ -37,7 +42,9 @@ internal fun HomeViewModel.createShuffleHomeState(): StateFlow<HomeUiState> {
         finished
     ) { state, profile, watched, refresh, seeds ->
         val cards = seeds.mapNotNull { seed -> cachedCwMeta(seed.contentType, seed.contentId)?.let(seed::toShuffleCard) }
-        applyHomeShuffle(state, profile, watched, episodeShuffle, refresh.visit, continueWatchingSortMode, cards) { id, type ->
+        applyHomeShuffle(state, profile, watched, episodeShuffle, refresh.visit, continueWatchingSortMode,
+            finished = cards, ageLimit = state.ageLimit, ageRatings = state.ageRatings,
+            hiddenKeys = state.hiddenTitleKeys) { id, type ->
             cachedCwMeta(type, id)?.videos?.map { video ->
                 Video(video.id, video.title.orEmpty(), video.released, video.thumbnail,
                     season = video.season, episode = video.episode, overview = video.overview, available = video.available)
@@ -70,7 +77,8 @@ private fun WatchProgress.toShuffleCard(meta: CwMetaSummary) = ContinueWatchingI
     contentId = contentId, contentType = contentType, name = name.ifBlank { meta.name },
     poster = poster ?: meta.poster, backdrop = backdrop ?: meta.backdropUrl, logo = logo ?: meta.logo,
     videoId = videoId, season = season ?: 1, episode = episode ?: 1, episodeTitle = null, thumbnail = null,
-    lastWatched = lastWatched, sortTimestamp = lastWatched, seedSeason = season, seedEpisode = episode
+    lastWatched = lastWatched, sortTimestamp = lastWatched, seedSeason = season, seedEpisode = episode,
+    ageRating = meta.ageRating
 ))
 
 internal fun applyHomeShuffle(
@@ -81,11 +89,21 @@ internal fun applyHomeShuffle(
     visit: Long,
     sortMode: ContinueWatchingSortMode,
     finished: List<ContinueWatchingItem.NextUp> = emptyList(),
+    ageLimit: AgeLevel? = null,
+    ageRatings: Map<String, AgeLevel?> = emptyMap(),
+    hiddenKeys: Set<String> = emptySet(),
     videos: (String, String) -> List<Video>?
 ): HomeUiState {
     if (!profile.available || profile.shows.values.none { it.enabled }) return state
     val native = state.continueWatchingItems + state.upcomingItems
-    val items = native + finished.filter { card ->
+    val allowedFinished = finished.filter { card ->
+        hiddenTitleKey(card.info.contentType, card.info.contentId) !in hiddenKeys
+    }.filter { card ->
+        val rating = ageLevelOf(card.info.ageRating)
+            ?: ageRatings[ageRatingKey(card.info.contentType, card.info.contentId)]
+        isAllowed(ageLimit, rating)
+    }
+    val items = native + allowedFinished.filter { card ->
         profile.settings(card.info.contentId, card.info.contentType).enabled &&
             native.none { it.contentId() == card.info.contentId }
     }

@@ -5,10 +5,12 @@ import android.util.AttributeSet
 import android.util.Log
 import android.util.TypedValue
 import android.view.SurfaceHolder
+import com.nuvio.tv.data.local.InternalPlayerEngine
 import com.nuvio.tv.data.local.MpvHardwareDecodeMode
 import com.nuvio.tv.data.local.SubtitleStyleSettings
 import `is`.xyz.mpv.MPV
 import `is`.xyz.mpv.Utils
+import java.io.File
 import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.pow
@@ -42,6 +44,8 @@ class NuvioMpvSurfaceView @JvmOverloads constructor(
     private var currentAspectMode: AspectMode = AspectMode.ORIGINAL
     private var pendingAspectRetryCount = 0
     private var styledSubtitlesEnabled = false
+    /** Path of the Notflix sharpen shader while mpv has it listed, null when it is off. */
+    private var notflixSharpenShaderPath: String? = null
     private val aspectReapplyRunnable = Runnable {
         applyAspectModeInternal(currentAspectMode, allowRetry = true)
     }
@@ -72,6 +76,7 @@ class NuvioMpvSurfaceView @JvmOverloads constructor(
 
     fun setMedia(url: String, headers: Map<String, String>, startPositionMs: Long = 0L) {
         ensureInitialized()
+        clearNotflixSharpenForNewMedia()
         val requestKey = buildMediaRequestKey(url = url, headers = headers) +
             "#start=${startPositionMs.coerceAtLeast(0L)}"
         if (hasQueuedInitialMedia && requestKey == lastMediaRequestKey) {
@@ -149,6 +154,7 @@ class NuvioMpvSurfaceView @JvmOverloads constructor(
 
     fun setMediaUsingLoadfile(url: String, headers: Map<String, String>) {
         ensureInitialized()
+        clearNotflixSharpenForNewMedia()
         val requestKey = buildMediaRequestKey(url = url, headers = headers)
         applyHeaders(headers)
         markMediaRequested(url)
@@ -324,6 +330,32 @@ class NuvioMpvSurfaceView @JvmOverloads constructor(
         }
     }
 
+    fun applyNightModeDrc(enabled: Boolean) {
+        if (!initialized) return
+        runCatching {
+            if (enabled) {
+                mpv.command(
+                    "af",
+                    "add",
+                    "@nightdrc:lavfi=[acompressor=threshold=0.1:ratio=4:attack=12:release=180:makeup=1.65]"
+                )
+            } else {
+                mpv.command("af", "remove", "@nightdrc")
+            }
+        }.onFailure {
+            Log.w(TAG, "Failed to toggle night mode DRC on mpv (enabled=$enabled): ${it.message}")
+        }
+    }
+
+    fun setVolumeFraction(fraction: Float, baseAmplificationDb: Int = 0) {
+        if (!initialized) return
+        val clampedFraction = fraction.coerceIn(0f, 1f)
+        val clampedDb = baseAmplificationDb.coerceIn(AUDIO_AMPLIFICATION_MIN_DB, AUDIO_AMPLIFICATION_MAX_DB)
+        val linearScale = 10.0.pow(clampedDb / 20.0)
+        val targetVolumePercent = (100.0 * linearScale * clampedFraction).coerceIn(0.0, MPV_MAX_VOLUME_PERCENT)
+        runCatching { mpv.setPropertyDouble("volume", targetVolumePercent) }
+    }
+
     fun applyAudioLanguagePreferences(languages: List<String>) {
         if (!initialized) return
         val normalized = languages
@@ -365,6 +397,103 @@ class NuvioMpvSurfaceView @JvmOverloads constructor(
             Log.w(TAG, "Failed to apply mpv Hi10P G-NEXT SW fallback (active=$active): ${it.message}")
         }
     }
+
+    /**
+     * The video output mpv is using now (the option value before the first frame). The app sets
+     * `gpu`, or `gpu-next` for the Hi10P software fallback.
+     */
+    fun readVideoOutputName(): String? {
+        if (!initialized) return null
+        return runCatching { mpv.getPropertyString("current-vo") ?: mpv.getPropertyString("vo") }
+            .getOrNull()
+            ?.trim()
+            ?.takeIf { it.isNotEmpty() }
+    }
+
+    /** The hardware decoder actually in use, for the visibility rule and the report. */
+    fun readHardwareDecoderName(): String? {
+        if (!initialized) return null
+        return runCatching { mpv.getPropertyString("hwdec-current") ?: mpv.getPropertyString("hwdec") }
+            .getOrNull()
+            ?.trim()
+            ?.takeIf { it.isNotEmpty() }
+    }
+
+    fun isNotflixSharpenSupported(): Boolean {
+        if (!initialized) return false
+        return isNotflixSharpenAvailable(
+            engine = InternalPlayerEngine.MVP_PLAYER,
+            videoOutput = readVideoOutputName(),
+            hardwareDecoder = readHardwareDecoderName()
+        )
+    }
+
+    /**
+     * Appends the Notflix sharpen shader to mpv's list. Returns false when the asset cannot be
+     * staged or mpv does not list the shader afterwards; the caller then keeps the icon off.
+     */
+    fun applyNotflixSharpen(): Boolean {
+        if (!initialized) return false
+        if (!isNotflixSharpenSupported()) {
+            Log.w(TAG, "Notflix sharpen is not supported by vo=${readVideoOutputName()}")
+            return false
+        }
+        val shaderFile = ensureNotflixSharpenShaderFile() ?: return false
+        val path = shaderFile.absolutePath
+        if (notflixSharpenShaderPath == path && isNotflixSharpenListed(path)) return true
+        return runCatching {
+            mpv.command("change-list", NOTFLIX_SHARPEN_SHADER_LIST, "append", path)
+            val listed = isNotflixSharpenListed(path)
+            if (!listed) {
+                Log.w(TAG, "mpv did not list the Notflix sharpen shader after appending it")
+            } else {
+                notflixSharpenShaderPath = path
+            }
+            listed
+        }.onFailure {
+            Log.w(TAG, "Failed to enable the Notflix sharpen shader: ${it.message}")
+        }.getOrDefault(false)
+    }
+
+    /** Removes the shader from mpv. Safe to call when it was never enabled. */
+    fun removeNotflixSharpen(): Boolean {
+        val path = notflixSharpenShaderPath
+        notflixSharpenShaderPath = null
+        if (!initialized || path == null) return true
+        return runCatching {
+            mpv.command("change-list", NOTFLIX_SHARPEN_SHADER_LIST, "remove", path)
+            true
+        }.onFailure {
+            Log.w(TAG, "Failed to disable the Notflix sharpen shader: ${it.message}")
+        }.getOrDefault(false)
+    }
+
+    fun isNotflixSharpenApplied(): Boolean = notflixSharpenShaderPath != null
+
+    /** A new file starts with the experiment off; only the enabled case touches mpv. */
+    private fun clearNotflixSharpenForNewMedia() {
+        if (notflixSharpenShaderPath == null) return
+        Log.d(TAG, "Clearing the Notflix sharpen shader for a new media load")
+        removeNotflixSharpen()
+    }
+
+    private fun isNotflixSharpenListed(path: String): Boolean =
+        runCatching { mpv.getPropertyString(NOTFLIX_SHARPEN_SHADER_LIST) }
+            .getOrNull()
+            ?.contains(path)
+            ?: false
+
+    /** Copies the shader asset to the app files dir (mpv needs a real path, not an APK asset). */
+    private fun ensureNotflixSharpenShaderFile(): File? = runCatching {
+        val target = File(context.filesDir, NOTFLIX_SHARPEN_SHADER_FILE)
+        val source = context.assets.open(NOTFLIX_SHARPEN_SHADER_ASSET).use { it.readBytes() }
+        if (!target.exists() || target.length() != source.size.toLong() || !target.readBytes().contentEquals(source)) {
+            target.writeBytes(source)
+        }
+        target
+    }.onFailure {
+        Log.w(TAG, "Failed to stage the Notflix sharpen shader asset: ${it.message}")
+    }.getOrNull()
 
     fun setSubtitleDelayMs(delayMs: Int) {
         if (!initialized) return
@@ -841,6 +970,7 @@ class NuvioMpvSurfaceView @JvmOverloads constructor(
         pathAtMediaRequest = null
         appliedHi10pGnextSoftwareFallback = null
         cachedTrackList = null
+        notflixSharpenShaderPath = null
     }
 
     override fun initOptions() {

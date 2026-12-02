@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Notflix mobile translations. -->
+    <string name="action_back">Kthehu</string>
+    <string name="settings_appearance_app_language_device">Gjuha e pajisjes</string>
+    <string name="lang_albanian">shqip</string>
+    <string name="lang_arabic">arabisht</string>
+    <string name="lang_bengali">bengalisht</string>
+    <string name="lang_bosnian">boshnjakisht</string>
+    <string name="lang_bulgarian">bullgarisht</string>
+    <string name="lang_chinese_simplified">kinezisht (i thjeshtuar)</string>
+    <string name="lang_chinese_traditional">kinezisht (tradicional)</string>
+    <string name="lang_croatian">kroatisht</string>
+    <string name="lang_czech">çekisht</string>
+    <string name="lang_danish">danisht</string>
+    <string name="lang_dutch">holandisht</string>
+    <string name="lang_english">Anglisht</string>
+    <string name="lang_french">frëngjisht</string>
+    <string name="lang_german">gjermanisht</string>
+    <string name="lang_greek">greqisht</string>
+    <string name="lang_hebrew">hebraisht</string>
+    <string name="lang_hindi">Hindisht</string>
+    <string name="lang_hungarian">hungarisht</string>
+    <string name="lang_indonesian">indonezisht</string>
+    <string name="lang_italian">italisht</string>
+    <string name="lang_japanese">Japonisht</string>
+    <string name="lang_lithuanian">lituanisht</string>
+    <string name="lang_norwegian">norvegjishte letrare</string>
+    <string name="lang_polish">polonisht</string>
+    <string name="lang_portuguese_portugal">portugalisht (Portugali)</string>
+    <string name="lang_portuguese_brazil">portugalisht (Brazil)</string>
+    <string name="lang_romanian">rumanisht</string>
+    <string name="lang_russian">rusisht</string>
+    <string name="lang_serbian">serbisht</string>
+    <string name="lang_slovak">sllovakisht</string>
+    <string name="lang_slovenian">sllovenisht</string>
+    <string name="lang_spanish">Spanjisht</string>
+    <string name="lang_spanish_latin_america">spanjisht (Amerika Latine)</string>
+    <string name="lang_swedish">suedisht</string>
+    <string name="lang_tamil">tamilisht</string>
+    <string name="lang_turkish">turqisht</string>
+    <string name="lang_ukrainian">ukrainisht</string>
+    <string name="lang_urdu">urduisht</string>
+    <string name="lang_vietnamese">vietnamisht</string>
+    <string name="home_empty_no_rows_message">Shtesat tuaja aktive nuk ofrojnë katalogë që mund të shfaqen në Kryefaqe.</string>
+    <string name="home_empty_no_rows_title">Nuk ka përmbajtje në Kryefaqe</string>
+    <string name="cw_airs_today_short">Sot</string>
+    <string name="cw_airs_tomorrow_short">Nesër</string>
+    <string name="compose_player_speed">Shpejtësia e riprodhimit</string>
+    <string name="random_episode_title">Luaj rastësisht</string>
+    <string name="shuffle_stop">Ndalo luajtjen e rastësishme</string>
+</resources>

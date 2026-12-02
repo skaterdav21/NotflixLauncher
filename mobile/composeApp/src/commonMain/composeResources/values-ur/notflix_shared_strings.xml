@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Notflix mobile translations. -->
+    <string name="random_episode_title">بے ترتیب چلائیں</string>
+    <string name="shuffle_stop">بے ترتیب چلانا بند کریں</string>
+</resources>

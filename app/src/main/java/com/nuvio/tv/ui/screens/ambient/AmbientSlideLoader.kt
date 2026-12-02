@@ -8,6 +8,7 @@ import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.data.local.TmdbSettingsDataStore
 import com.nuvio.tv.data.mediaserver.ServerCatalog
 import com.nuvio.tv.domain.model.AmbientModeSettings
+import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.enabledAddons
 import com.nuvio.tv.domain.model.skipStep
@@ -28,6 +29,7 @@ import javax.inject.Singleton
 private const val ITEMS_PER_CATALOG = 10
 private const val MAX_SLIDES = 30
 private const val MAX_GENRES = 3
+private val AMBIENT_YEAR = Regex("""\d{4}""")
 
 @Singleton
 class AmbientSlideLoader @Inject constructor(
@@ -92,7 +94,14 @@ class AmbientSlideLoader @Inject constructor(
             title = name,
             backdropUrl = backdrop,
             logoUrl = logo?.takeIf { it.isNotBlank() },
-            genres = genres.take(MAX_GENRES).map { localizedGenreLabel(context, it) }
+            genres = genres.take(MAX_GENRES).map { localizedGenreLabel(context, it) },
+            // M51: tipo y año vienen del mismo MetaPreview que ya se pedía; no hay petición nueva.
+            kind = when (type) {
+                ContentType.MOVIE -> AmbientKind.MOVIE
+                ContentType.SERIES -> AmbientKind.SERIES
+                else -> null
+            },
+            year = AMBIENT_YEAR.find(releaseInfo.orEmpty())?.value?.toIntOrNull()
         )
     }
 }

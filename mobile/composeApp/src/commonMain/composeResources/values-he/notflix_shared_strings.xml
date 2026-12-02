@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Notflix mobile translations. -->
+    <string name="home_empty_no_rows_message">התוספים המופעלים שלך אינם מספקים קטלוגים שניתן להציג במסך הבית.</string>
+    <string name="home_empty_no_rows_title">אין תוכן זמין במסך הבית</string>
+    <string name="compose_player_speed">מהירות הפעלה</string>
+    <string name="random_episode_title">ערבוב</string>
+    <string name="shuffle_stop">עצירת ערבוב</string>
+</resources>

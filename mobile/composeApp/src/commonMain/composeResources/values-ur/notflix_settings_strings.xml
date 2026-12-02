@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_settings_profile_account">پروفائل اور اکاؤنٹ</string>
+    <string name="notflix_settings_home">مرکزی اسکرین</string>
+    <string name="notflix_settings_connected_accounts">منسلک اکاؤنٹس</string>
+    <string name="notflix_settings_system">نظام</string>
+    <string name="notflix_settings_advanced_options">مزید اختیارات</string>
+    <string name="notflix_settings_trailers">ٹریلرز</string>
+    <string name="notflix_settings_updates">اپ ڈیٹس</string>
+    <string name="notflix_settings_anime_skip">Anime-Skip</string>
+    <string name="notflix_settings_reset_scope">صرف درج کردہ ترجیحات دوبارہ ترتیب دی جائیں گی۔ اکاؤنٹس، کلیدیں، پروفائلز، پن، لائبریری اور پیش رفت محفوظ رہیں گے۔ خالی فہرست کا مطلب ہے کہ دوبارہ ترتیب دینے کے لیے کچھ نہیں ہے۔</string>
+    <string name="notflix_settings_playback">پلے بیک</string>
+    <string name="notflix_settings_subtitles">ذیلی عنوانات</string>
+    <string name="notflix_settings_addons">ایڈ آنز</string>
+    <string name="notflix_settings_reset">پہلے سے طے شدہ پر بحال کریں</string>
+    <string name="notflix_settings_downloads">ڈاؤن لوڈز</string>
+</resources>

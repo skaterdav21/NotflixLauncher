@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Notflix mobile translations. -->
+    <string name="notflix_tv_whats_new_title">Notflix 新功能</string>
+    <string name="notflix_tv_whats_new_version">版本 %1$s</string>
+    <string name="notflix_tv_whats_new_ack">知道了</string>
+    <string-array name="notflix_tv_whats_new_items">
+        <item>Plex Media Server：在 plex.tv/link 輸入代碼登入。</item>
+        <item>自訂海報（BetterPoster、RPDB 等）在電視與手機間同步，還可以隱藏「我的片單」和「為你推薦」列。</item>
+        <item>字幕顯示真實名稱與格式，ASS/SSA 有獨立樣式，並可選擇依音訊自動同步。</item>
+        <item>幾乎總能看到家長指引，下一集會提前載入，點開即播。</item>
+    </string-array>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_settings_profile_account">الملف الشخصي والحساب</string>
+    <string name="notflix_settings_home">الشاشة الرئيسية</string>
+    <string name="notflix_settings_connected_accounts">الحسابات المتصلة</string>
+    <string name="notflix_settings_system">النظام</string>
+    <string name="notflix_settings_advanced_options">خيارات متقدمة</string>
+    <string name="notflix_settings_trailers">المقاطع الدعائية</string>
+    <string name="notflix_settings_updates">التحديثات</string>
+    <string name="notflix_settings_anime_skip">Anime-Skip</string>
+    <string name="notflix_settings_reset_scope">ستُعاد التفضيلات المدرجة فقط إلى قيمها الافتراضية. تُحفظ الحسابات والمفاتيح والملفات الشخصية وأرقام PIN والمكتبة والتقدم. إذا كانت القائمة فارغة، فلا يوجد ما يُعاد تعيينه.</string>
+    <string name="notflix_settings_playback">وسائط التشغيل</string>
+    <string name="notflix_settings_subtitles">الترجمة</string>
+    <string name="notflix_settings_addons">الإضافات</string>
+    <string name="notflix_settings_reset">استعادة الافتراضي</string>
+    <string name="notflix_settings_downloads">التنزيلات</string>
+</resources>

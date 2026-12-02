@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 10.10: «What&apos;s new», texts of the TV (the items the phone also has). -->
+    <string name="notflix_tv_whats_new_title">Novosti u Notflixu</string>
+    <string name="notflix_tv_whats_new_version">Verzija %1$s</string>
+    <string name="notflix_tv_whats_new_ack">Razumijem</string>
+    <string-array name="notflix_tv_whats_new_items">
+        <item>Plex Media Server: prijavite se kodom na plex.tv/link.</item>
+        <item>Vlastiti posteri (BetterPoster, RPDB…) sinkronizirani između televizora i mobitela, a retke „Moj popis” i „Za tebe” možete sakriti.</item>
+        <item>Titlovi prikazuju svoje pravo ime i format, s posebnim stilom za ASS/SSA i neobaveznom sinkronizacijom prema zvuku.</item>
+        <item>Roditeljski vodič gotovo uvijek, a sljedeća epizoda se unaprijed učitava da krene odmah.</item>
+    </string-array>
+</resources>

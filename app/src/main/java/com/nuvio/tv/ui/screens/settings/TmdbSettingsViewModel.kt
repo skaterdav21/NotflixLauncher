@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.data.local.TmdbSettingsDataStore
 import com.nuvio.tv.data.local.ContinueWatchingEnrichmentCache
+import com.nuvio.tv.data.local.NotflixIntegrationStore
 import com.nuvio.tv.data.trailer.TrailerService
 import com.nuvio.tv.domain.model.TmdbSettings
 import com.nuvio.tv.domain.repository.MetaRepository
@@ -21,7 +22,13 @@ class TmdbSettingsViewModel @Inject constructor(
     private val dataStore: TmdbSettingsDataStore,
     private val trailerService: TrailerService,
     private val metaRepository: MetaRepository,
-    private val cwEnrichmentCache: ContinueWatchingEnrichmentCache
+    private val cwEnrichmentCache: ContinueWatchingEnrichmentCache,
+    private val integrationStore: NotflixIntegrationStore,
+    // M68: the build's own key counts as configured, exactly like the rest of the app.
+    private val integrationConfig: com.nuvio.tv.data.local.NotflixIntegrationConfig =
+        com.nuvio.tv.data.local.NotflixIntegrationConfig {
+            com.nuvio.tv.data.local.NotflixIntegrationCredentials()
+        }
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(TmdbSettingsUiState())
@@ -32,6 +39,15 @@ class TmdbSettingsViewModel @Inject constructor(
             dataStore.settings.collectLatest { settings ->
                 _uiState.update { it.fromSettings(settings) }
             }
+        }
+        viewModelScope.launch {
+            integrationStore.values.collectLatest {
+                _uiState.update { state -> state.copy(apiKeyConfigured = integrationConfig.isTmdbEnabled()) }
+            }
+        }
+        viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+            val configured = integrationConfig.isTmdbEnabled()
+            _uiState.update { it.copy(apiKeyConfigured = configured) }
         }
     }
 
@@ -73,6 +89,7 @@ class TmdbSettingsViewModel @Inject constructor(
 
 data class TmdbSettingsUiState(
     val enabled: Boolean = false,
+    val apiKeyConfigured: Boolean = true,
     val modernHomeEnabled: Boolean = false,
     val enrichContinueWatching: Boolean = true,
     val language: String = "en",

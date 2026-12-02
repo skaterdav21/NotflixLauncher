@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="servers_password">Slaptažodis</string>
+    <string name="servers_enabled">Įjungta</string>
+    <string name="servers_status_disabled">Išjungta</string>
+    <string name="servers_resume_row">Tęsti žiūrėjimą</string>
+    <string name="servers_failure_remote_playback">Už namų tinklo ribų Plex leidžia leisti iš šio serverio tik su Plex Pass arba Remote Watch Pass.</string>
+    <string name="plex_code_waiting">Laukiama, kol bus įvestas kodas…</string>
+    <string name="plex_servers_title">Pasirinkite serverį</string>
+    <string name="plex_servers_subtitle">Prisijungta prie Plex kaip %1$s.</string>
+    <string name="plex_servers_finding">Ieškoma jūsų serverių…</string>
+    <string name="plex_servers_checking">Tikrinama, kaip pasiekti kiekvieną serverį…</string>
+    <string name="plex_servers_none">Šiai paskyrai nėra jokio Plex Media Server.</string>
+    <string name="plex_server_owned">Jūsų serveris</string>
+    <string name="plex_server_shared">Bendrinamas su jumis</string>
+    <string name="plex_reach_local">Namų tinklas</string>
+    <string name="plex_reach_remote">Internetas</string>
+    <string name="plex_reach_relay_detail">Plex Relay riboja vaizdo kokybę</string>
+    <string name="plex_users_title">Pasirinkite Plex Home naudotoją</string>
+    <string name="plex_users_subtitle">Kas žiūri %1$s?</string>
+    <string name="plex_user_admin">Administratorius</string>
+    <string name="plex_user_managed">Valdomas naudotojas</string>
+    <string name="plex_pin_wrong">Neteisingas PIN. Bandykite dar kartą.</string>
+    <string name="plex_signing_in">Prisijungiama…</string>
+    <string name="plex_add_description">Prisijunkite su Plex paskyra.</string>
+    <string name="plex_sign_in_subtitle">Prisijunkite plex.tv. Plex slaptažodis niekada neįvedamas Notflix.</string>
+    <string name="plex_code_starting">Ruošiama…</string>
+    <string name="plex_code_instructions">Kitame įrenginyje atidarykite %1$s, prisijunkite prie Plex ir įveskite šį kodą.</string>
+    <string name="plex_code_expired">Šio prisijungimo galiojimas baigėsi.</string>
+    <string name="plex_new_code">Pradėti iš naujo</string>
+    <string name="plex_continue">Tęsti su Plex</string>
+    <string name="plex_browser_waiting">Užbaikite prisijungimą plex.tv ir grįžkite čia.</string>
+    <string name="plex_use_code">Prisijungti kitame įrenginyje</string>
+    <string name="plex_use_browser">Prisijungti šiame įrenginyje</string>
+    <string name="plex_code_copied">Kodas nukopijuotas</string>
+    <string name="plex_reach_offline_detail">Nepasiekiamas iš šio įrenginio</string>
+    <string name="plex_user_pin">PIN</string>
+    <string name="plex_pin_hint">PIN</string>
+    <string name="plex_pin_title">%1$s PIN</string>
+</resources>

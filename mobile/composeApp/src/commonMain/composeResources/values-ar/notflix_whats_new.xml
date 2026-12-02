@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 10.10: «What&apos;s new», texts of the TV (the items the phone also has). -->
+    <string name="notflix_tv_whats_new_title">الجديد في Notflix</string>
+    <string name="notflix_tv_whats_new_version">الإصدار %1$s</string>
+    <string name="notflix_tv_whats_new_ack">فهمت</string>
+    <string-array name="notflix_tv_whats_new_items">
+        <item>Plex Media Server: سجّل الدخول برمز على plex.tv/link.</item>
+        <item>ملصقات مخصصة (BetterPoster وRPDB…) متزامنة بين التلفاز والهاتف، ويمكنك إخفاء صفّي «قائمتي» و«لك».</item>
+        <item>تعرض الترجمات اسمها وتنسيقها الحقيقيين، مع نمط منفصل لـ ASS/SSA ومزامنة اختيارية حسب الصوت.</item>
+        <item>دليل الوالدين متوفر دائمًا تقريبًا، والحلقة التالية تُحمَّل مسبقًا لتبدأ فورًا.</item>
+    </string-array>
+</resources>

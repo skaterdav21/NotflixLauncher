@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_offline_send">Gửi tới TV</string>
+    <string name="notflix_offline_address">Địa chỉ hoặc liên kết QR</string>
+    <string name="notflix_offline_code">Mã trên TV</string>
+    <string name="notflix_offline_send_instructions">Trên TV, mở Tải xuống → Nhận từ điện thoại rồi quét mã QR. Bạn cũng có thể dán liên kết hoặc nhập thông tin hiển thị trên TV.</string>
+    <string name="notflix_offline_send_done">Đã sao chép video. Bạn có thể phát từ Tải xuống trên TV.</string>
+    <string name="notflix_offline_send_failed">Quá trình sao chép bị gián đoạn. Kiểm tra Tải xuống trên TV. Nếu không thấy video, hãy bắt đầu phiên nhận mới.</string>
+    <string name="notflix_offline_paired">TV đã sẵn sàng. Chọn một bản tải xuống đã xong để gửi.</string>
+    <string name="notflix_offline_local_missing">Tệp đã tải xuống không còn trên điện thoại này.</string>
+    <string name="notflix_offline_bad_code">TV đã từ chối mã này. Hãy quét lại mã QR hiện tại.</string>
+    <string name="notflix_offline_expired">Phiên trên TV đã hết hạn. Mở Nhận từ điện thoại và quét mã QR mới.</string>
+    <string name="notflix_offline_tv_full">TV không đủ dung lượng trống cho video này.</string>
+    <string name="notflix_offline_unsupported">TV không hỗ trợ định dạng video này.</string>
+    <string name="notflix_offline_unreachable">Không kết nối được với TV. Hãy để Nhận từ điện thoại mở và kiểm tra điện thoại và TV cùng một mạng nội bộ.</string>
+</resources>

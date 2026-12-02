@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -71,6 +72,7 @@ import com.nuvio.tv.core.tracking.TrackingRatingState
 import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.MDBListRatings
+import com.nuvio.tv.domain.model.RatingSource
 import com.nuvio.tv.domain.model.Video
 import com.nuvio.tv.domain.model.NextToWatch
 import com.nuvio.tv.domain.model.isWatchedAsOneItem
@@ -83,8 +85,11 @@ import androidx.compose.material.icons.filled.NotificationsNone
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Shuffle
 import androidx.compose.material.icons.filled.Stop
+import androidx.compose.material.icons.filled.ThumbDown
+import androidx.compose.material.icons.filled.ThumbUp
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.ui.platform.LocalConfiguration
@@ -109,6 +114,7 @@ fun HeroContentSection(
     onPlayClick: () -> Unit,
     isPlayEnabled: Boolean = true,
     onPlayLongPress: (() -> Unit)? = null,
+    onDownload: (() -> Unit)? = null,
     isInLibrary: Boolean,
     onToggleLibrary: () -> Unit,
     onLibraryLongPress: () -> Unit,
@@ -119,6 +125,8 @@ fun HeroContentSection(
     onRateClick: () -> Unit = {},
     trailerAvailable: Boolean = false,
     onTrailerClick: () -> Unit = {},
+    previousSeasonForRecap: Int? = null,
+    onPlaySeasonRecap: ((Int) -> Unit)? = null,
     showRandomEpisodeButton: Boolean = false,
     episodeShuffle: com.nuvio.tv.domain.model.EpisodeShuffleSettings = com.nuvio.tv.domain.model.EpisodeShuffleSettings(),
     shuffleActionPending: Boolean = false,
@@ -136,7 +144,8 @@ fun HeroContentSection(
     onHeroActionFocused: () -> Unit = {},
     onPlayFocusRestored: () -> Unit = {},
     onShowFullDescription: () -> Unit = {},
-    onTruncationChanged: (Boolean) -> Unit = {}
+    onTruncationChanged: (Boolean) -> Unit = {},
+    activeProfileId: Int = 1
 ) {
     val context = LocalContext.current
     val isSeriesApi = remember(meta.apiType) {
@@ -170,6 +179,190 @@ fun HeroContentSection(
             !writerLine.isNullOrBlank() -> strWriter.format(writerLine)
             else -> null
         }
+    }
+
+    val notflix = com.nuvio.tv.ui.appearance.LocalNotflixPresentation.current.active
+    val actions: @Composable () -> Unit = {
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            PlayButton(
+                text = if (isPlayEnabled) nextToWatch?.displayText else stringResource(R.string.playback_unavailable),
+                enabled = isPlayEnabled,
+                onClick = onPlayClick,
+                onLongPress = onPlayLongPress,
+                focusRequester = playButtonFocusRequester,
+                restoreFocusToken = restorePlayFocusToken,
+                onFocusRestored = {
+                    onHeroActionFocused()
+                    onPlayFocusRestored()
+                }
+            )
+
+            if (notflix && onDownload != null) {
+                com.nuvio.tv.ui.appearance.notflix.NotflixFlatButton(
+                    label = stringResource(R.string.update_download),
+                    onClick = onDownload,
+                    modifier = Modifier.onFocusChanged { if (it.hasFocus) onHeroActionFocused() },
+                    trailing = ""
+                )
+            }
+
+            ActionIconButton(
+                icon = if (isInLibrary) Icons.Default.Check else null,
+                painter = if (!isInLibrary) {
+                    libraryAddPainter
+                } else {
+                    null
+                },
+                contentDescription = if (isInLibrary) stringResource(R.string.hero_remove_from_library) else stringResource(R.string.hero_add_to_library),
+                onClick = onToggleLibrary,
+                onLongPress = onLibraryLongPress,
+                onFocused = onHeroActionFocused
+            )
+
+            // Live TV fork: the bell puts it on your Calendar (new episodes on Home).
+            com.nuvio.tv.livetv.calendar.rememberCalendarBell(meta)?.let { bell ->
+                ActionIconButton(
+                    icon = if (bell.on) Icons.Default.NotificationsActive
+                    else Icons.Default.NotificationsNone,
+                    contentDescription = if (bell.on) "Turn off the bell" else "Ring the bell: new episodes on Home and in your Calendar",
+                    onClick = bell.toggle,
+                    selected = bell.on,
+                    selectedContainerColor = Color.White,
+                    selectedContentColor = Color.Black,
+                    onFocused = onHeroActionFocused
+                )
+            }
+
+            if (meta.isWatchedAsOneItem()) {
+                ActionIconButton(
+                    icon = if (isMovieWatched) {
+                        Icons.Default.Visibility
+                    } else {
+                        Icons.Default.VisibilityOff
+                    },
+                    contentDescription = if (isMovieWatched) {
+                        stringResource(R.string.hero_mark_unwatched)
+                    } else {
+                        stringResource(R.string.hero_mark_watched)
+                    },
+                    onClick = onToggleMovieWatched,
+                    enabled = !isMovieWatchedPending,
+                    selected = isMovieWatched,
+                    toggleable = true,
+                    selectedContainerColor = Color.White,
+                    selectedContentColor = Color.Black,
+                    onFocused = onHeroActionFocused
+                )
+            }
+
+            if (ratingState.isAvailable) {
+                RatingActionButton(
+                    rating = ratingState.rating,
+                    onClick = onRateClick,
+                    onFocused = onHeroActionFocused
+                )
+            }
+
+            if (trailerAvailable) {
+                ActionIconButtonPainter(
+                    painter = trailerPainter,
+                    contentDescription = stringResource(R.string.hero_play_trailer),
+                    onClick = onTrailerClick,
+                    onFocused = onHeroActionFocused
+                )
+            }
+
+            if (previousSeasonForRecap != null && previousSeasonForRecap >= 1 && onPlaySeasonRecap != null) {
+                ActionIconButton(
+                    icon = Icons.Default.Refresh,
+                    contentDescription = stringResource(R.string.recap_season_button, previousSeasonForRecap),
+                    onClick = { onPlaySeasonRecap(previousSeasonForRecap) },
+                    onFocused = onHeroActionFocused
+                )
+            }
+
+            if (showRandomEpisodeButton) {
+                ActionIconButton(
+                    icon = if (episodeShuffle.enabled) Icons.Default.Stop else Icons.Default.Shuffle,
+                    contentDescription = stringResource(
+                        if (episodeShuffle.enabled) R.string.shuffle_stop else R.string.random_episode_title
+                    ),
+                    onClick = { if (!shuffleActionPending) onRandomEpisodeClick() },
+                    focusRequester = randomEpisodeFocusRequester,
+                    onFocused = onHeroActionFocused
+                )
+            }
+
+            if (notflix) {
+                val feedbackRev by com.nuvio.tv.data.local.NotflixTitleFeedbackStore.revision.collectAsState()
+                val feedback = remember(activeProfileId, meta.apiType, meta.id, feedbackRev) {
+                    com.nuvio.tv.data.local.NotflixTitleFeedbackStore.get(activeProfileId, meta.apiType, meta.id)
+                }
+                ActionIconButton(
+                    icon = Icons.Default.ThumbUp,
+                    contentDescription = stringResource(R.string.extras_like_title),
+                    onClick = {
+                        com.nuvio.tv.data.local.NotflixTitleFeedbackStore.toggleLike(
+                            profileId = activeProfileId,
+                            type = meta.apiType,
+                            id = meta.id,
+                            genres = meta.genres
+                        )
+                    },
+                    selected = feedback == com.nuvio.tv.data.local.NotflixTitleFeedback.LIKE,
+                    selectedContainerColor = com.nuvio.tv.ui.appearance.NotflixVisualSpec.Accent,
+                    selectedContentColor = Color.White,
+                    onFocused = onHeroActionFocused
+                )
+                ActionIconButton(
+                    icon = Icons.Default.ThumbDown,
+                    contentDescription = stringResource(R.string.extras_dislike_title),
+                    onClick = {
+                        com.nuvio.tv.data.local.NotflixTitleFeedbackStore.toggleDislike(
+                            profileId = activeProfileId,
+                            type = meta.apiType,
+                            id = meta.id,
+                            genres = meta.genres
+                        )
+                    },
+                    selected = feedback == com.nuvio.tv.data.local.NotflixTitleFeedback.DISLIKE,
+                    selectedContainerColor = Color.White,
+                    selectedContentColor = Color.Black,
+                    onFocused = onHeroActionFocused
+                )
+            }
+        }
+    }
+    if (notflix && !isTrailerPlaying) {
+        val standards = notflixStandardRatings(
+            standardRating = meta.imdbRating.takeUnless { hideMetaInfoImdb },
+            source = meta.ratingSource,
+            tmdbRating = tmdbRating
+        )
+        val collectedRatings = notflixDetailRatings(mdbListRatings, mdbListRatingOrder,
+            standardImdb = standards.imdb, standardTmdb = standards.tmdb)
+        NotflixDetailHero(name = meta.name, logo = logoModel, showLogo = shouldShowLogo,
+            onLogoError = { logoLoadFailed = true }, creditLine = creditLine,
+            cast = meta.cast.ifEmpty { meta.castMembers.map { it.name } },
+            metadata = { MetaInfoRow(meta, true, showFullReleaseDate, null) },
+            ratings = {
+                if (collectedRatings.isNotEmpty()) {
+                    Spacer(Modifier.height(8.dp))
+                    NotflixRatingsRow(collectedRatings)
+                }
+            },
+            description = {
+                meta.description?.let { description ->
+                    SynopsisDescription(description = description, maxLines = 3,
+                        onShowFullDescription = onShowFullDescription,
+                        upFocusRequester = playButtonFocusRequester,
+                        onFocused = onHeroActionFocused, onTruncationChanged = onTruncationChanged)
+                }
+            }, actions = actions)
+        return
     }
 
     // Animate logo properties for trailer mode
@@ -261,101 +454,7 @@ fun HeroContentSection(
                 exit = fadeOut(tween(NuvioMotion.tokens.durations.overlay))
             ) {
                 Column {
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        PlayButton(
-                            text = if (isPlayEnabled) nextToWatch?.displayText else stringResource(R.string.playback_unavailable),
-                            enabled = isPlayEnabled,
-                            onClick = onPlayClick,
-                            onLongPress = onPlayLongPress,
-                            focusRequester = playButtonFocusRequester,
-                            restoreFocusToken = restorePlayFocusToken,
-                            onFocusRestored = {
-                                onHeroActionFocused()
-                                onPlayFocusRestored()
-                            }
-                        )
-
-                        ActionIconButton(
-                            icon = if (isInLibrary) Icons.Default.Check else null,
-                            painter = if (!isInLibrary) {
-                                libraryAddPainter
-                            } else {
-                                null
-                            },
-                            contentDescription = if (isInLibrary) stringResource(R.string.hero_remove_from_library) else stringResource(R.string.hero_add_to_library),
-                            onClick = onToggleLibrary,
-                            onLongPress = onLibraryLongPress,
-                            onFocused = onHeroActionFocused
-                        )
-
-                        // Live TV fork: the bell puts it on your Calendar (new episodes on Home).
-                        com.nuvio.tv.livetv.calendar.rememberCalendarBell(meta)?.let { bell ->
-                            ActionIconButton(
-                                icon = if (bell.on) Icons.Default.NotificationsActive
-                                else Icons.Default.NotificationsNone,
-                                contentDescription = if (bell.on) "Turn off the bell" else "Ring the bell: new episodes on Home and in your Calendar",
-                                onClick = bell.toggle,
-                                selected = bell.on,
-                                selectedContainerColor = Color.White,
-                                selectedContentColor = Color.Black,
-                                onFocused = onHeroActionFocused
-                            )
-                        }
-
-                        if (meta.isWatchedAsOneItem()) {
-                            ActionIconButton(
-                                icon = if (isMovieWatched) {
-                                    Icons.Default.Visibility
-                                } else {
-                                    Icons.Default.VisibilityOff
-                                },
-                                contentDescription = if (isMovieWatched) {
-                                    stringResource(R.string.hero_mark_unwatched)
-                                } else {
-                                    stringResource(R.string.hero_mark_watched)
-                                },
-                                onClick = onToggleMovieWatched,
-                                enabled = !isMovieWatchedPending,
-                                selected = isMovieWatched,
-                                toggleable = true,
-                                selectedContainerColor = Color.White,
-                                selectedContentColor = Color.Black,
-                                onFocused = onHeroActionFocused
-                            )
-                        }
-
-                        if (ratingState.isAvailable) {
-                            RatingActionButton(
-                                rating = ratingState.rating,
-                                onClick = onRateClick,
-                                onFocused = onHeroActionFocused
-                            )
-                        }
-
-                        if (trailerAvailable) {
-                            ActionIconButtonPainter(
-                                painter = trailerPainter,
-                                contentDescription = stringResource(R.string.hero_play_trailer),
-                                onClick = onTrailerClick,
-                                onFocused = onHeroActionFocused
-                            )
-                        }
-
-                        if (showRandomEpisodeButton) {
-                            ActionIconButton(
-                                icon = if (episodeShuffle.enabled) Icons.Default.Stop else Icons.Default.Shuffle,
-                                contentDescription = stringResource(
-                                    if (episodeShuffle.enabled) R.string.shuffle_stop else R.string.random_episode_title
-                                ),
-                                onClick = { if (!shuffleActionPending) onRandomEpisodeClick() },
-                                focusRequester = randomEpisodeFocusRequester,
-                                onFocused = onHeroActionFocused
-                            )
-                        }
-                    }
+                    actions()
 
                     Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
 
@@ -419,6 +518,7 @@ internal fun PlayButton(
     restoreFocusToken: Int = 0,
     onFocusRestored: () -> Unit = {}
 ) {
+    val notflix = com.nuvio.tv.ui.appearance.LocalNotflixPresentation.current.active
     var longPressTriggered by remember { mutableStateOf(false) }
     val longPressKeyTracker = rememberLongPressKeyTracker()
     val playFallbackLabel = stringResource(R.string.hero_play)
@@ -493,15 +593,15 @@ internal fun PlayButton(
             focusedContentColor = androidx.compose.ui.graphics.Color.Black
         ),
         shape = ButtonDefaults.shape(
-            shape = RoundedCornerShape(NuvioTheme.spacing.xxl)
+            shape = RoundedCornerShape(if (notflix) 4.dp else NuvioTheme.spacing.xxl)
         ),
         border = ButtonDefaults.border(
             focusedBorder = Border(
                 border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                shape = RoundedCornerShape(NuvioTheme.spacing.xxl)
+                shape = RoundedCornerShape(if (notflix) 4.dp else NuvioTheme.spacing.xxl)
             )
         ),
-        contentPadding = PaddingValues(horizontal = NuvioTheme.spacing.xl, vertical = 14.dp)
+        contentPadding = PaddingValues(horizontal = if (notflix) 16.dp else NuvioTheme.spacing.xl, vertical = if (notflix) 10.dp else 14.dp)
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -541,6 +641,7 @@ private fun ActionIconButtonPainter(
     onFocused: () -> Unit = {},
     enabled: Boolean = true
 ) {
+    val notflix = com.nuvio.tv.ui.appearance.LocalNotflixPresentation.current.active
     IconButton(
         onClick = onClick,
         enabled = enabled,
@@ -552,9 +653,9 @@ private fun ActionIconButtonPainter(
             .focusProperties { up = FocusRequester.Cancel },
         colors = IconButtonDefaults.colors(
             containerColor = NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = NuvioTheme.colors.Secondary,
+            focusedContainerColor = if (notflix) Color.White.copy(alpha = .18f) else NuvioTheme.colors.Secondary,
             contentColor = NuvioTheme.colors.TextPrimary,
-            focusedContentColor = NuvioTheme.colors.OnSecondary
+            focusedContentColor = if (notflix) Color.White else NuvioTheme.colors.OnSecondary
         ),
         border = IconButtonDefaults.border(
             focusedBorder = Border(
@@ -592,6 +693,7 @@ private fun ActionIconButton(
     onFocused: () -> Unit = {},
     focusRequester: FocusRequester? = null
 ) {
+    val notflix = com.nuvio.tv.ui.appearance.LocalNotflixPresentation.current.active
     var longPressTriggered by remember { mutableStateOf(false) }
     val longPressKeyTracker = rememberLongPressKeyTracker()
 
@@ -651,9 +753,9 @@ private fun ActionIconButton(
             },
         colors = IconButtonDefaults.colors(
             containerColor = if (selected) selectedContainerColor else NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = NuvioTheme.colors.Secondary,
+            focusedContainerColor = if (notflix) Color.White.copy(alpha = .18f) else NuvioTheme.colors.Secondary,
             contentColor = if (selected) selectedContentColor else NuvioTheme.colors.TextPrimary,
-            focusedContentColor = NuvioTheme.colors.OnSecondary
+            focusedContentColor = if (notflix) Color.White else NuvioTheme.colors.OnSecondary
         ),
         border = IconButtonDefaults.border(
             focusedBorder = Border(
@@ -741,13 +843,22 @@ private fun MetaInfoRow(
             else -> meta.status?.trim()?.takeIf { it.isNotBlank() }?.uppercase()
         }
     }
-    Log.d("HeroBadge", "name=${meta.name} ageRating=${meta.ageRating} status=${meta.status} ageRatingBadge=$ageRatingBadge statusBadge=$statusBadge")
     val secondaryItems = remember(runtimeText, meta.country, meta.language) {
         buildList<String> {
             runtimeText?.takeIf { it.isNotBlank() }?.let { add(it) }
             meta.country?.trim()?.takeIf { it.isNotBlank() }?.let { add(normalizeCountryLabel(it)) }
             meta.language?.trim()?.takeIf { it.isNotBlank() }?.let { add(it.uppercase()) }
         }
+    }
+
+    if (com.nuvio.tv.ui.appearance.LocalNotflixPresentation.current.active) {
+        NotflixDetailMetadata(
+            primary = listOfNotNull(runtimeText, yearText,
+                imdbRating?.takeIf { it.isFinite() && it in 0f..10f }?.let { String.format(Locale.US, "%.1f IMDb", it) },
+                tmdbRating?.takeIf { it.isFinite() && it in 0f..10f }?.let { "TMDB ${(it * 10).toInt()}%" }),
+            genres = genresText,
+            secondary = listOfNotNull(ageRatingBadge, statusBadge, meta.country?.takeIf { it.isNotBlank() }, meta.language?.takeIf { it.isNotBlank() }))
+        return
     }
 
     Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {

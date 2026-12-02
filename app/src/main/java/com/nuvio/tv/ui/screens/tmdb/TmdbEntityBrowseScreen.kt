@@ -80,6 +80,7 @@ import com.nuvio.tv.core.tmdb.TmdbEntityMediaType
 import com.nuvio.tv.core.tmdb.TmdbEntityRail
 import com.nuvio.tv.core.tmdb.TmdbEntityRailType
 import com.nuvio.tv.domain.model.MetaPreview
+import com.nuvio.tv.ui.appearance.LocalNotflixPresentation
 import com.nuvio.tv.ui.components.EmptyScreenState
 import com.nuvio.tv.ui.components.ErrorState
 import com.nuvio.tv.ui.components.GridContentCard
@@ -98,6 +99,22 @@ fun TmdbEntityBrowseScreen(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val watchedMovieIds by viewModel.watchedMovieIds.collectAsStateWithLifecycle()
     val watchedSeriesIds by viewModel.watchedSeriesIds.collectAsStateWithLifecycle()
+
+    // M48: sólo apariencia Notflix. Mismo ViewModel y mismas acciones; la pantalla oficial sigue
+    // dibujándose igual. `active` se lee aquí, en el ámbito de la pantalla (igual que M46 y M47),
+    // para que un cambio de apariencia no deje el contenido Notflix sin componer el oficial.
+    if (LocalNotflixPresentation.current.active) {
+        NotflixEntityBrowseScreen(
+            viewModel = viewModel,
+            uiState = uiState,
+            watchedMovieIds = watchedMovieIds,
+            watchedSeriesIds = watchedSeriesIds,
+            onBackPress = onBackPress,
+            onNavigateToDetail = onNavigateToDetail
+        )
+        return
+    }
+
     val screenMode = when (uiState) {
         TmdbEntityBrowseUiState.Loading -> 0
         is TmdbEntityBrowseUiState.Error -> 1

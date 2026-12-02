@@ -19,6 +19,7 @@ import com.nuvio.tv.core.player.LastPlaybackDiagnostics
 import com.nuvio.tv.data.local.FrameRateMatchingMode
 import com.nuvio.tv.data.local.NextEpisodeThresholdMode
 import com.nuvio.tv.data.local.StreamAutoPlayMode
+import com.nuvio.tv.data.local.StreamAutoPlayPriorityConfig
 import com.nuvio.tv.data.local.StreamAutoPlaySource
 import com.nuvio.tv.data.local.AudioOutputChannels
 import com.nuvio.tv.data.local.AutoSkipSegmentType
@@ -57,6 +58,9 @@ class PlaybackSettingsViewModel @Inject constructor(
 ) : ViewModel() {
 
     val playerSettings: Flow<PlayerSettings> = playerSettingsDataStore.playerSettings
+    fun playerButtonsProfileId(): Int = playerSettingsDataStore.activeProfileId()
+    suspend fun setNotflixPlayerButtons(ids: List<String>, profileId: Int) =
+        playerSettingsDataStore.setNotflixPlayerButtons(ids, profileId)
     val transparentLetterbox: Flow<Boolean> = deviceLocalPlayerPreferences.transparentLetterbox
     val releaseDecoderOnBackground: Flow<Boolean> = deviceLocalPlayerPreferences.releaseDecoderOnBackground
     val trailerSettings: Flow<TrailerSettings> = trailerSettingsDataStore.settings
@@ -564,6 +568,10 @@ class PlaybackSettingsViewModel @Inject constructor(
 
     suspend fun setStreamAutoPlayRegex(regex: String) {
         playerSettingsDataStore.setStreamAutoPlayRegex(regex)
+    }
+
+    suspend fun setStreamAutoPlayPriorityConfig(config: StreamAutoPlayPriorityConfig) {
+        playerSettingsDataStore.setStreamAutoPlayPriorityConfig(config)
     }
 
     suspend fun setPostPlayRecommendationsEnabled(enabled: Boolean) {

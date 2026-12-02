@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Notflix mobile translations. -->
+    <string name="action_back">Tilbage</string>
+    <string name="settings_appearance_app_language_device">Enhedssprog</string>
+    <string name="lang_albanian">albansk</string>
+    <string name="lang_arabic">arabisk</string>
+    <string name="lang_bengali">bengali</string>
+    <string name="lang_bosnian">bosnisk</string>
+    <string name="lang_bulgarian">bulgarsk</string>
+    <string name="lang_chinese_simplified">kinesisk (forenklet)</string>
+    <string name="lang_chinese_traditional">kinesisk (traditionelt)</string>
+    <string name="lang_croatian">kroatisk</string>
+    <string name="lang_czech">tjekkisk</string>
+    <string name="lang_danish">dansk</string>
+    <string name="lang_dutch">nederlandsk</string>
+    <string name="lang_english">Engelsk</string>
+    <string name="lang_french">fransk</string>
+    <string name="lang_german">tysk</string>
+    <string name="lang_greek">græsk</string>
+    <string name="lang_hebrew">hebraisk</string>
+    <string name="lang_hindi">Hindi</string>
+    <string name="lang_hungarian">ungarsk</string>
+    <string name="lang_indonesian">indonesisk</string>
+    <string name="lang_italian">italiensk</string>
+    <string name="lang_japanese">Japansk</string>
+    <string name="lang_lithuanian">litauisk</string>
+    <string name="lang_norwegian">bokmål</string>
+    <string name="lang_polish">polsk</string>
+    <string name="lang_portuguese_portugal">portugisisk (Portugal)</string>
+    <string name="lang_portuguese_brazil">portugisisk (Brasilien)</string>
+    <string name="lang_romanian">rumænsk</string>
+    <string name="lang_russian">russisk</string>
+    <string name="lang_serbian">serbisk</string>
+    <string name="lang_slovak">slovakisk</string>
+    <string name="lang_slovenian">slovensk</string>
+    <string name="lang_spanish">Spansk</string>
+    <string name="lang_spanish_latin_america">spansk (Latinamerika)</string>
+    <string name="lang_swedish">svensk</string>
+    <string name="lang_tamil">tamil</string>
+    <string name="lang_turkish">tyrkisk</string>
+    <string name="lang_ukrainian">ukrainsk</string>
+    <string name="lang_urdu">urdu</string>
+    <string name="lang_vietnamese">vietnamesisk</string>
+    <string name="home_empty_no_rows_message">Dine aktiverede tilføjelser indeholder ingen kataloger, der kan vises på Hjem.</string>
+    <string name="home_empty_no_rows_title">Intet indhold tilgængeligt på Hjem</string>
+    <string name="cw_airs_today_short">I dag</string>
+    <string name="cw_airs_tomorrow_short">I morgen</string>
+    <string name="compose_player_speed">Afspilningshastighed</string>
+    <string name="random_episode_title">Bland</string>
+    <string name="shuffle_stop">Stop blandet afspilning</string>
+</resources>

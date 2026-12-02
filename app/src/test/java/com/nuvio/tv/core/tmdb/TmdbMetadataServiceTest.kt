@@ -1,5 +1,7 @@
 package com.nuvio.tv.core.tmdb
 
+import com.nuvio.tv.data.local.NotflixIntegrationConfig
+import com.nuvio.tv.data.local.NotflixIntegrationCredentials
 import com.nuvio.tv.data.remote.api.TmdbAggregateCastMember
 import com.nuvio.tv.data.remote.api.TmdbAggregateCreditsResponse
 import com.nuvio.tv.data.remote.api.TmdbAggregateRole
@@ -27,8 +29,10 @@ import com.nuvio.tv.data.remote.api.TmdbSeasonResponse
 import com.nuvio.tv.data.remote.api.TmdbTvContentRatingsResponse
 import com.nuvio.tv.data.remote.api.TmdbVideosResponse
 import com.nuvio.tv.domain.model.ContentType
+import com.nuvio.tv.domain.model.RatingSource
 import io.mockk.coEvery
 import io.mockk.coVerify
+import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -49,6 +53,9 @@ import java.util.concurrent.atomic.AtomicInteger
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class TmdbMetadataServiceTest {
+    private val integrationConfig = NotflixIntegrationConfig {
+        NotflixIntegrationCredentials(tmdbApiKey = "test-tmdb-key")
+    }
 
     @Test
     fun `fetchEnrichment maps tmdb ids onto production and network companies`() = runTest {
@@ -69,7 +76,7 @@ class TmdbMetadataServiceTest {
         coEvery { api.getMovieReleaseDates(any(), any()) } returns Response.success(TmdbMovieReleaseDatesResponse())
         coEvery { api.getMovieVideos(any(), any(), any()) } returns Response.success(TmdbVideosResponse(id = 10))
 
-        val service = TmdbMetadataService(api)
+        val service = TmdbMetadataService(api, integrationConfig)
 
         val enrichment = service.fetchEnrichment(
             tmdbId = "10",
@@ -99,7 +106,7 @@ class TmdbMetadataServiceTest {
         coEvery { api.getTvContentRatings(any(), any()) } returns Response.success(TmdbTvContentRatingsResponse())
         coEvery { api.getTvVideos(any(), any(), any()) } returns Response.success(TmdbVideosResponse(id = 20))
 
-        val service = TmdbMetadataService(api)
+        val service = TmdbMetadataService(api, integrationConfig)
 
         val enrichment = service.fetchEnrichment(
             tmdbId = "20",
@@ -127,7 +134,7 @@ class TmdbMetadataServiceTest {
         coEvery { api.getTvContentRatings(any(), any()) } returns Response.success(TmdbTvContentRatingsResponse())
         coEvery { api.getTvVideos(any(), any(), any()) } returns Response.success(TmdbVideosResponse(id = 21))
 
-        val service = TmdbMetadataService(api)
+        val service = TmdbMetadataService(api, integrationConfig)
 
         val enrichment = service.fetchEnrichment(
             tmdbId = "21",
@@ -166,7 +173,7 @@ class TmdbMetadataServiceTest {
         }
         coEvery { api.getMovieVideos(any(), any(), any()) } returns Response.success(TmdbVideosResponse(id = 10))
 
-        val service = TmdbMetadataService(api, StandardTestDispatcher(testScheduler))
+        val service = TmdbMetadataService(api, StandardTestDispatcher(testScheduler), integrationConfig)
 
         val first = async { service.fetchEnrichment(tmdbId = "10", contentType = ContentType.MOVIE, language = "en") }
         val second = async { service.fetchEnrichment(tmdbId = "10", contentType = ContentType.MOVIE, language = "en") }
@@ -219,7 +226,7 @@ class TmdbMetadataServiceTest {
             }
         }
 
-        val service = TmdbMetadataService(api)
+        val service = TmdbMetadataService(api, integrationConfig)
         val resultDeferred = async(Dispatchers.Default) {
             service.fetchEpisodeEnrichment(
                 tmdbId = "42",
@@ -304,7 +311,7 @@ class TmdbMetadataServiceTest {
             )
         }
 
-        val service = TmdbMetadataService(api)
+        val service = TmdbMetadataService(api, integrationConfig)
 
         val data = service.fetchEntityBrowse(
             entityKind = TmdbEntityKind.COMPANY,
@@ -379,7 +386,7 @@ class TmdbMetadataServiceTest {
             api.discoverMovies(any(), any(), any(), any(), any(), any(), any())
         } throws AssertionError("movie discovery must not run for networks")
 
-        val service = TmdbMetadataService(api)
+        val service = TmdbMetadataService(api, integrationConfig)
 
         val data = service.fetchEntityBrowse(
             entityKind = TmdbEntityKind.NETWORK,
@@ -439,7 +446,7 @@ class TmdbMetadataServiceTest {
             )
         )
 
-        val service = TmdbMetadataService(api)
+        val service = TmdbMetadataService(api, integrationConfig)
         val page = service.fetchEntityRailPage(
             entityKind = TmdbEntityKind.NETWORK,
             entityId = 1,
@@ -627,7 +634,7 @@ class TmdbMetadataServiceTest {
         coEvery { api.getMovieReleaseDates(any(), any()) } returns Response.success(TmdbMovieReleaseDatesResponse())
         coEvery { api.getMovieVideos(any(), any(), any()) } returns Response.success(TmdbVideosResponse(id = 100))
 
-        val service = TmdbMetadataService(api)
+        val service = TmdbMetadataService(api, integrationConfig)
         val enrichment = service.fetchEnrichment(
             tmdbId = "100",
             contentType = ContentType.MOVIE,
@@ -666,7 +673,7 @@ class TmdbMetadataServiceTest {
         coEvery { api.getMovieReleaseDates(any(), any()) } returns Response.success(TmdbMovieReleaseDatesResponse())
         coEvery { api.getMovieVideos(any(), any(), any()) } returns Response.success(TmdbVideosResponse(id = 10))
 
-        val service = TmdbMetadataService(api)
+        val service = TmdbMetadataService(api, integrationConfig)
         val enrichment = service.fetchEnrichment(
             tmdbId = "10",
             contentType = ContentType.MOVIE,
@@ -693,7 +700,7 @@ class TmdbMetadataServiceTest {
         coEvery { api.getMovieReleaseDates(any(), any()) } returns Response.success(TmdbMovieReleaseDatesResponse())
         coEvery { api.getMovieVideos(any(), any(), any()) } returns Response.success(TmdbVideosResponse(id = 10))
 
-        val service = TmdbMetadataService(api)
+        val service = TmdbMetadataService(api, integrationConfig)
         val enrichment = service.fetchEnrichment(
             tmdbId = "10",
             contentType = ContentType.MOVIE,
@@ -753,7 +760,7 @@ class TmdbMetadataServiceTest {
         coEvery { api.getTvContentRatings(any(), any()) } returns Response.success(TmdbTvContentRatingsResponse())
         coEvery { api.getTvVideos(any(), any(), any()) } returns Response.success(TmdbVideosResponse(id = 255358))
 
-        val service = TmdbMetadataService(api)
+        val service = TmdbMetadataService(api, integrationConfig)
         val enrichment = service.fetchEnrichment(
             tmdbId = "255358",
             contentType = ContentType.SERIES,
@@ -786,7 +793,7 @@ class TmdbMetadataServiceTest {
         )
         coEvery { api.getPersonCombinedCredits(500, any(), "tr-TR") } returns Response.success(null)
 
-        val service = TmdbMetadataService(api)
+        val service = TmdbMetadataService(api, integrationConfig)
         val detail = service.fetchPersonDetail(personId = 500, language = "tr-TR")
 
         assertNotNull(detail)
@@ -847,7 +854,7 @@ class TmdbMetadataServiceTest {
             )
         )
 
-        val service = TmdbMetadataService(api)
+        val service = TmdbMetadataService(api, integrationConfig)
         val detail = service.fetchPersonDetail(personId = 500, language = "pl-PL")
 
         assertNotNull(detail)
@@ -955,13 +962,15 @@ class TmdbMetadataServiceTest {
         )
         coEvery { api.getMovieImages(any(), any(), any()) } returns Response.success(TmdbImagesResponse())
 
-        val service = TmdbMetadataService(api)
+        val service = TmdbMetadataService(api, integrationConfig)
         val collection = service.fetchMovieCollection(collectionId = 10, language = "tr-TR")
 
         assertEquals("Chainsaw Man Collection", collection.name)
         assertEquals("Movie: Reze Arc", collection.items.single { it.id == "tmdb:1" }.name)
         assertEquals("Chainsaw Man Compilation Movie 1", collection.items.single { it.id == "tmdb:2" }.name)
         assertEquals("Chainsaw Man Compilation Movie 2", collection.items.single { it.id == "tmdb:3" }.name)
+        // M57: every preview built from TMDB data carries the TMDB origin.
+        assertTrue(collection.items.all { it.ratingSource == RatingSource.TMDB })
         coVerify(exactly = 1) { api.getCollectionDetails(10, any(), "en") }
     }
 
@@ -984,12 +993,52 @@ class TmdbMetadataServiceTest {
         )
         coEvery { api.getMovieImages(any(), any(), any()) } returns Response.success(TmdbImagesResponse())
 
-        val service = TmdbMetadataService(api)
+        val service = TmdbMetadataService(api, integrationConfig)
         val collection = service.fetchMovieCollection(collectionId = 10, language = "ja-JP")
 
         assertEquals("チェンソーマン シリーズ", collection.name)
         assertEquals("チェンソーマン総集篇 前篇", collection.items.single().name)
         coVerify(exactly = 0) { api.getCollectionDetails(10, any(), "en") }
+    }
+
+    @Test
+    fun `the localized title of an enrichment in memory is readable without a new request`() = runTest {
+        val api = mockk<TmdbApi>()
+        coEvery { api.getMovieDetails(any(), any(), any()) } returns Response.success(
+            TmdbDetailsResponse(
+                id = 948,
+                title = "La noche de Halloween",
+                originalTitle = "Halloween",
+                originalLanguage = "en",
+                overview = "Quince años después de asesinar a su hermana..."
+            )
+        )
+        coEvery { api.getMovieCredits(any(), any(), any()) } returns Response.success(TmdbCreditsResponse())
+        coEvery { api.getMovieImages(any(), any(), any()) } returns Response.success(TmdbImagesResponse())
+        coEvery { api.getMovieReleaseDates(any(), any()) } returns Response.success(TmdbMovieReleaseDatesResponse())
+        coEvery { api.getMovieVideos(any(), any(), any()) } returns Response.success(TmdbVideosResponse(id = 948))
+        var available = true
+        val configuration = mockk<NotflixIntegrationConfig> {
+            every { isTmdbEnabled() } answers { available }
+            every { tmdbApiKey() } returns "unit-test-key"
+        }
+        val service = TmdbMetadataService(api, configuration)
+
+        // M61: Notflix search only reads what is cached; before the enrichment there is nothing.
+        assertNull(service.cachedLocalizedTitle("948", ContentType.MOVIE, "es"))
+        assertEquals(0L, service.enrichmentVersion.value)
+
+        service.fetchEnrichment(tmdbId = "948", contentType = ContentType.MOVIE, language = "es")
+
+        assertEquals("La noche de Halloween", service.cachedLocalizedTitle("948", ContentType.MOVIE, "es"))
+        assertNull(service.cachedLocalizedTitle("948", ContentType.MOVIE, "fr"))
+        assertEquals(1L, service.enrichmentVersion.value)
+        assertEquals("Quince años después de asesinar a su hermana...",
+            service.cachedEnrichment("948", ContentType.MOVIE, "es")?.description)
+        available = false
+        assertNull(service.cachedLocalizedTitle("948", ContentType.MOVIE, "es"))
+        assertNull(service.cachedEnrichment("948", ContentType.MOVIE, "es"))
+        coVerify(exactly = 1) { api.getMovieDetails(any(), any(), any()) }
     }
 
     private data class MovieDiscoverCall(

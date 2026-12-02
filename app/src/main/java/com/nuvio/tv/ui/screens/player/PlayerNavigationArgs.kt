@@ -43,7 +43,8 @@ internal data class PlayerNavigationArgs(
     val youtubeLive: Boolean = false,
     val fromLinkCache: Boolean = false,
     /** The source was picked by auto source selection (or reused from the link cache). */
-    val autoPlayNav: Boolean = false
+    val autoPlayNav: Boolean = false,
+    val autoPlayAudioLanguage: String? = null
 ) {
     val torrentTrackers: List<String>
         get() {
@@ -109,7 +110,8 @@ internal data class PlayerNavigationArgs(
                 audioSlaveUrl = savedStateHandle.get<String>("audioSlaveUrl")?.takeIf { it.isNotEmpty() },
                 youtubeLive = savedStateHandle.get<String>("youtubeLive")?.toBooleanStrictOrNull() == true,
                 fromLinkCache = savedStateHandle.get<String>("fromLinkCache")?.toBooleanStrictOrNull() == true,
-                autoPlayNav = savedStateHandle.get<String>("autoPlayNav")?.toBooleanStrictOrNull() == true
+                autoPlayNav = savedStateHandle.get<String>("autoPlayNav")?.toBooleanStrictOrNull() == true,
+                autoPlayAudioLanguage = decodedOrNull("autoPlayAudioLanguage")
             )
         }
     }

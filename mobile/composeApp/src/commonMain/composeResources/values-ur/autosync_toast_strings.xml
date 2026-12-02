@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="autosync_status_title">آٹو سنک کی صورتحال</string>
+    <string name="autosync_status_synced">سنک ہو گیا</string>
+    <string name="autosync_status_not_needed">ضرورت نہیں</string>
+    <string name="autosync_status_in_progress">جاری ہے</string>
+    <string name="autosync_status_no_fit">مطابقت نہ ہو</string>
+    <string name="autosync_status_no_reference">ایمبیڈڈ سب ٹائٹلز نہیں</string>
+    <string name="autosync_status_failed">ناکام</string>
+</resources>

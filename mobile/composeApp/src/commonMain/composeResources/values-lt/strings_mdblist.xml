@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_mdblist_connected_as">Prisijungta kaip %1$s</string>
+    <string name="library_manage_lists">Valdyti sąrašus</string>
+    <string name="library_list_name">Vardas</string>
+    <string name="library_list_description">Aprašymas</string>
+    <string name="library_list_delete">Ištrinti šį sąrašą?</string>
+    <string name="library_list_delete_action">Ištrinti</string>
+    <string name="library_lists_empty">Asmeninių sąrašų dar nėra.</string>
+    <string name="library_create_list_action">Sukurti</string>
+    <string name="library_list_privacy">Privatumas</string>
+</resources>

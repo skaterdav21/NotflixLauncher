@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_offline_send">Wyślij na TV</string>
+    <string name="notflix_offline_address">Adres lub link z QR</string>
+    <string name="notflix_offline_code">Kod na telewizorze</string>
+    <string name="notflix_offline_send_instructions">Na telewizorze otwórz Pobrane → Odbierz z telefonu i zeskanuj kod QR. Możesz też wkleić link lub wpisać dane widoczne na telewizorze.</string>
+    <string name="notflix_offline_send_done">Wideo skopiowane. Możesz je odtworzyć z Pobrane na telewizorze.</string>
+    <string name="notflix_offline_send_failed">Kopiowanie zostało przerwane. Sprawdź Pobrane na telewizorze. Jeśli wideo nie ma, rozpocznij nowy odbiór.</string>
+    <string name="notflix_offline_paired">Telewizor jest gotowy. Wybierz ukończone pobieranie do wysłania.</string>
+    <string name="notflix_offline_local_missing">Pobranego pliku nie ma już na tym telefonie.</string>
+    <string name="notflix_offline_bad_code">Telewizor odrzucił ten kod. Zeskanuj ponownie aktualny kod QR.</string>
+    <string name="notflix_offline_expired">Sesja na telewizorze wygasła. Otwórz Odbierz z telefonu i zeskanuj nowy kod QR.</string>
+    <string name="notflix_offline_tv_full">Na telewizorze brakuje miejsca na to wideo.</string>
+    <string name="notflix_offline_unsupported">Telewizor nie obsługuje tego formatu wideo.</string>
+    <string name="notflix_offline_unreachable">Nie można połączyć się z telewizorem. Zostaw Odbierz z telefonu otwarte i sprawdź, czy telefon i telewizor są w tej samej sieci lokalnej.</string>
+</resources>

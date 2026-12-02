@@ -251,7 +251,8 @@ object NetworkModule {
     @Singleton
     @Named("trakt")
     fun provideTraktOkHttpClient(
-        okHttpClient: OkHttpClient
+        okHttpClient: OkHttpClient,
+        integrationConfig: com.nuvio.tv.data.local.NotflixIntegrationConfig
     ): OkHttpClient = okHttpClient.newBuilder()
         .addInterceptor { chain ->
             val request = chain.request()
@@ -259,7 +260,7 @@ object NetworkModule {
             val newRequest = request.newBuilder()
                 .header("Content-Type", "application/json")
                 .header("User-Agent", "Nuvio/$version")
-                .header("trakt-api-key", BuildConfig.TRAKT_CLIENT_ID)
+                .header("trakt-api-key", integrationConfig.traktApiClientId())
                 .header("trakt-api-version", "2")
                 .build()
 
@@ -432,10 +433,15 @@ object NetworkModule {
     @Provides
     @Singleton
     @Named("introDb")
-    fun provideIntroDbRetrofit(okHttpClient: OkHttpClient, moshi: Moshi): Retrofit =
+    fun provideIntroDbRetrofit(
+        okHttpClient: OkHttpClient,
+        moshi: Moshi,
+        introDbBaseUrlInterceptor: com.nuvio.tv.core.network.IntroDbBaseUrlInterceptor
+    ): Retrofit =
         Retrofit.Builder()
-            .baseUrl(BuildConfig.INTRODB_API_URL.ifEmpty { "https://localhost/" })
-            .client(okHttpClient)
+            // Placeholder host; IntroDbBaseUrlInterceptor rewrites it from Settings per request.
+            .baseUrl("https://localhost/")
+            .client(okHttpClient.newBuilder().addInterceptor(introDbBaseUrlInterceptor).build())
             .addConverterFactory(MoshiConverterFactory.create(moshi))
             .build()
 

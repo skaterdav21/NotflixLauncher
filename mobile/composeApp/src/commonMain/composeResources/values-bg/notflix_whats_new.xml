@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 10.10: «What&apos;s new», texts of the TV (the items the phone also has). -->
+    <string name="notflix_tv_whats_new_title">Новости в Notflix</string>
+    <string name="notflix_tv_whats_new_version">Версия %1$s</string>
+    <string name="notflix_tv_whats_new_ack">Разбрах</string>
+    <string-array name="notflix_tv_whats_new_items">
+        <item>Plex Media Server: влезте с код на plex.tv/link.</item>
+        <item>Собствени плакати (BetterPoster, RPDB…) се синхронизират между телевизора и телефона, а редовете „Моят списък“ и „За теб“ могат да се скрият.</item>
+        <item>Субтитрите показват истинското си име и формат, с отделен стил за ASS/SSA и незадължителна синхронизация по звука.</item>
+        <item>Родителски напътствия почти винаги, а следващият епизод се зарежда предварително и тръгва веднага.</item>
+    </string-array>
+</resources>

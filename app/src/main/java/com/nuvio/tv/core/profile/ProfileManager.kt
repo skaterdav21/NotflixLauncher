@@ -3,9 +3,11 @@ package com.nuvio.tv.core.profile
 import android.content.Context
 import com.nuvio.vpn.android.VpnPlaybackProtection
 import com.nuvio.tv.R
+import com.nuvio.tv.core.offline.NotflixOfflineVideos
 import com.nuvio.tv.data.local.ProfileDataStore
 import com.nuvio.tv.data.local.ProfileDataStoreFactory
 import com.nuvio.tv.domain.model.UserProfile
+import com.nuvio.tv.domain.model.PersistedAppearanceProfile
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -17,6 +19,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.stateIn
 import java.io.File
 import javax.inject.Inject
@@ -27,7 +30,8 @@ class ProfileManager @Inject constructor(
     private val profileDataStore: ProfileDataStore,
     private val factory: ProfileDataStoreFactory,
     private val credentialStores: Set<@JvmSuppressWildcards ProfileScopedCredentialStore>,
-    @ApplicationContext private val context: Context
+    @ApplicationContext private val context: Context,
+    private val offlineVideos: NotflixOfflineVideos? = null,
 ) {
     companion object {
         const val MAX_PROFILES = 6
@@ -44,6 +48,14 @@ class ProfileManager @Inject constructor(
     val activeProfileReady: StateFlow<Boolean> = profileDataStore.activeProfileId
         .map { true }
         .stateIn(scope, SharingStarted.Eagerly, false)
+
+    // A persisted id is available before the official UI's session/PIN decision.
+    // Revision also invalidates a stale confirmation after an observed A -> B -> A.
+    private var appearanceProfileRevision = 0L
+    val persistedAppearanceProfile: StateFlow<PersistedAppearanceProfile?> = profileDataStore.activeProfileId
+        .distinctUntilChanged()
+        .map<Int, PersistedAppearanceProfile?> { PersistedAppearanceProfile(it, ++appearanceProfileRevision) }
+        .stateIn(scope, SharingStarted.Eagerly, null)
 
     val hasEverSelectedProfile: StateFlow<Boolean> = profileDataStore.hasEverSelectedProfile
         .stateIn(scope, SharingStarted.Eagerly, false)
@@ -68,6 +80,22 @@ class ProfileManager @Inject constructor(
             val stored = runCatching { profileDataStore.profilesList.first() }.getOrDefault(emptyList())
             ActiveProfile.initBaseline(context, stored.map { it.id })
         }
+    }
+
+    // Promoter (08-11): a profile created on this TV was lost when a server pull, arriving before
+    // the server had it, treated it as deleted elsewhere. Ids stay here until a push succeeds.
+    private val pendingPrefs by lazy { context.getSharedPreferences("profile_sync_pending", Context.MODE_PRIVATE) }
+
+    fun pendingCreatedProfileIds(): Set<Int> =
+        pendingPrefs.getStringSet("ids", emptySet()).orEmpty().mapNotNull { it.toIntOrNull() }.toSet()
+
+    private fun setPendingCreatedProfileIds(ids: Set<Int>) {
+        pendingPrefs.edit().putStringSet("ids", ids.map { it.toString() }.toSet()).apply()
+    }
+
+    fun markProfilesSynced(ids: Set<Int>) {
+        val pending = pendingCreatedProfileIds()
+        if (pending.any { it in ids }) setPendingCreatedProfileIds(pending - ids)
     }
 
     val activeProfile: UserProfile?
@@ -120,6 +148,8 @@ class ProfileManager @Inject constructor(
             avatarId = avatarId
         )
         factory.markProfileCreated(nextId)
+        factory.prepareAppearanceProfile(nextId)
+        setPendingCreatedProfileIds(pendingCreatedProfileIds() + nextId)
         profileDataStore.upsertProfile(profile)
         profiles.first { entries -> entries.any { it.id == nextId } }
         return profile
@@ -128,6 +158,7 @@ class ProfileManager @Inject constructor(
     suspend fun deleteProfile(id: Int): Boolean {
         if (id == 1) return false
         if (profiles.value.none { it.id == id }) return false
+        setPendingCreatedProfileIds(pendingCreatedProfileIds() - id)
         removeLocalProfileData(id)
         profileDataStore.deleteProfile(id)
         return true
@@ -137,17 +168,29 @@ class ProfileManager @Inject constructor(
      * Replaces the profile list with the account's list from the server. Profiles missing from it
      * were deleted on another device, so their local data goes too: profile ids are reused, and
      * the next profile created with the same id would otherwise inherit it.
+     * Profiles created here that the server has not confirmed yet are kept; returns true when
+     * any was kept so the caller pushes them again.
      */
-    suspend fun replaceAllProfiles(remoteProfiles: List<UserProfile>) {
-        val previousIds = profileDataStore.profilesList.first().map { it.id }.toSet()
+    suspend fun replaceAllProfiles(serverProfiles: List<UserProfile>): Boolean {
+        val local = profileDataStore.profilesList.first()
+        val serverIds = serverProfiles.map { it.id }.toSet()
+        markProfilesSynced(serverIds)
+        val pending = pendingCreatedProfileIds()
+        val kept = local.filter { it.id in pending && it.id !in serverIds }
+        val remoteProfiles = (serverProfiles + kept).take(MAX_PROFILES)
+        val previousIds = local.map { it.id }.toSet()
+        val addedIds = remoteProfiles.map { it.id }.toSet() - previousIds
+        addedIds.forEach { id -> factory.prepareAppearanceProfile(id) }
         profileDataStore.replaceAllProfiles(remoteProfiles)
         val remoteIds = remoteProfiles.map { it.id }.toSet()
         (previousIds - remoteIds).forEach { id -> removeLocalProfileData(id) }
         (remoteIds - previousIds).forEach { id -> factory.markProfileCreated(id) }
+        return kept.isNotEmpty()
     }
 
     private suspend fun removeLocalProfileData(id: Int) {
         if (id == 1) return
+        offlineVideos?.clearProfile(id)
         credentialStores.forEach { store -> store.removeProfile(id) }
         deleteProfileDataAsync(id)
     }

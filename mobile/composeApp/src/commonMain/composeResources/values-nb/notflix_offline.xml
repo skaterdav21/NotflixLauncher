@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_offline_send">Send til TV</string>
+    <string name="notflix_offline_address">Adresse eller QR-lenke</string>
+    <string name="notflix_offline_code">Kode på TV-en</string>
+    <string name="notflix_offline_send_instructions">Åpne Nedlastinger → Motta fra telefon på TV-en og skann QR-koden. Du kan også lime inn lenken eller skrive inn opplysningene fra TV-en.</string>
+    <string name="notflix_offline_send_done">Videoen er kopiert. Du kan spille den av fra Nedlastinger på TV-en.</string>
+    <string name="notflix_offline_send_failed">Kopieringen ble avbrutt. Sjekk Nedlastinger på TV-en. Hvis videoen mangler, start et nytt mottak.</string>
+    <string name="notflix_offline_paired">TV-en er klar. Velg en fullført nedlasting som skal sendes.</string>
+    <string name="notflix_offline_local_missing">Den nedlastede filen finnes ikke lenger på denne telefonen.</string>
+    <string name="notflix_offline_bad_code">TV-en avviste koden. Skann den gjeldende QR-koden på nytt.</string>
+    <string name="notflix_offline_expired">TV-økten har utløpt. Åpne Motta fra telefon og skann den nye QR-koden.</string>
+    <string name="notflix_offline_tv_full">Det er ikke nok ledig plass på TV-en til denne videoen.</string>
+    <string name="notflix_offline_unsupported">TV-en støtter ikke dette videoformatet.</string>
+    <string name="notflix_offline_unreachable">Fikk ikke kontakt med TV-en. Hold Motta fra telefon åpen og sjekk at telefonen og TV-en er på samme lokale nettverk.</string>
+</resources>

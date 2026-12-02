@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_settings_profile_account">פרופיל וחשבון</string>
+    <string name="notflix_settings_home">מסך הבית</string>
+    <string name="notflix_settings_connected_accounts">חשבונות מחוברים</string>
+    <string name="notflix_settings_system">מערכת</string>
+    <string name="notflix_settings_advanced_options">אפשרויות מתקדמות</string>
+    <string name="notflix_settings_trailers">קדימונים</string>
+    <string name="notflix_settings_updates">עדכונים</string>
+    <string name="notflix_settings_anime_skip">Anime-Skip</string>
+    <string name="notflix_settings_reset_scope">רק ההעדפות המפורטות יאופסו. החשבונות, המפתחות, הפרופילים, קודי ה-PIN, הספרייה וההתקדמות נשמרים. רשימה ריקה פירושה שאין מה לאפס.</string>
+    <string name="notflix_settings_playback">הפעלה</string>
+    <string name="notflix_settings_subtitles">כתוביות</string>
+    <string name="notflix_settings_addons">תוספים</string>
+    <string name="notflix_settings_reset">איפוס לברירת מחדל</string>
+    <string name="notflix_settings_downloads">הורדות</string>
+</resources>

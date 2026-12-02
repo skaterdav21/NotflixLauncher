@@ -6,7 +6,6 @@
     <string name="type_series">シリーズ</string>
     <string name="type_series_plural">シリーズ</string>
     <string name="type_unknown">不明</string>
-
     <string name="web_manage_addons_title">アドオン管理</string>
     <string name="web_manage_addons_subtitle">アドオン、カタログ、コレクションを管理</string>
     <string name="web_manage_addons_only_subtitle">アドオンのインストールまたは削除</string>
@@ -95,13 +94,11 @@
     <string name="web_import_error_source_missing_trakt_id">コレクション \"{collection}\", フォルダー \"{folder}\", ソース {index}: TraktリストIDが不足しています</string>
     <string name="web_import_success">{count} 個のコレクションをインポートしました。確認して「変更を保存」を押して適用してください。</string>
     <string name="web_import_invalid_json">無効なJSON</string>
-
     <string name="home_no_addons">アドオンがインストールされていません。追加して始めましょう</string>
     <string name="home_no_catalog_addons">カタログアドオンがインストールされていません。コンテンツを表示するにはカタログアドオンをインストールしてください</string>
     <string name="auth_notice_nuvio_logged_out">Nuvioからサインアウトされました。再度サインインしてください</string>
     <string name="auth_notice_trakt_logged_out">Traktからサインアウトされました。再接続してください</string>
     <string name="error_generic">エラーが発生しました</string>
-
     <string name="action_retry">再試行</string>
     <string name="error_state_generic_issue">問題が発生しました</string>
     <string name="error_state_possible_fix">考えられる解決策: %1$s</string>
@@ -135,7 +132,6 @@
     <string name="error_stream_tried_none">試したストリームアドオン: %1$s。id=%2$s (type=%3$s) のストリームを返したものはありませんでした</string>
     <string name="error_stream_tried_generic">試したストリームアドオン: %1$s。id=%2$s (type=%3$s) のストリームを読み込めませんでした</string>
     <string name="error_stream_tried_issues">試したストリームアドオン: %1$s。id=%2$s (type=%3$s) のストリームを読み込めませんでした。問題: %4$s。</string>
-
     <string name="continue_watching">視聴を続ける</string>
     <string name="cw_upcoming">近日公開</string>
     <string name="cw_next_up">次のエピソード</string>
@@ -168,11 +164,9 @@
     <string name="cw_action_remove">削除</string>
     <string name="cw_dialog_subtitle">このアイテムに対する操作を選択してください</string>
     <string name="home_poster_dialog_subtitle">タイトルの操作</string>
-
     <string name="catalog_from_addon">%1$s から</string>
     <string name="action_see_all">すべて表示</string>
     <string name="action_load_more">さらに読み込む</string>
-
     <string name="hero_creator">原作: %1$s</string>
     <string name="hero_director">監督: %1$s</string>
     <string name="hero_writer">脚本: %1$s</string>
@@ -187,7 +181,6 @@
     <string name="hero_synopsis_read_more">もっと見る</string>
     <string name="hero_synopsis_dismiss_hint">戻るボタンで閉じる</string>
     <string name="cd_rating">評価</string>
-
     <string name="episodes_season">シーズン%1$d</string>
     <string name="episodes_specials">スペシャル</string>
     <string name="episodes_episode">エピソード</string>
@@ -203,7 +196,6 @@
     <string name="episodes_open_comments">エピソードコメントを開く</string>
     <string name="play_manually">手動で再生</string>
     <string name="episodes_season_actions">シーズンの操作</string>
-
     <string name="detail_added_to_library">ライブラリに追加しました</string>
     <string name="detail_removed_from_library">ライブラリから削除しました</string>
     <string name="detail_episode_marked_watched">エピソードを視聴済みにしました</string>
@@ -218,7 +210,6 @@
     <string name="detail_marked_episodes_watched">視聴済みにしたエピソード: %1$d</string>
     <string name="detail_marked_episodes_unwatched">未視聴にしたエピソード: %1$d</string>
     <string name="detail_marked_previous_watched">視聴済みにした前のエピソード: %1$d</string>
-
     <string name="playback_unavailable">再生できません</string>
     <string name="playback_unavailable_message">現在の設定では、このタイトルは再生できません。</string>
     <string name="detail_btn_play">再生</string>
@@ -312,17 +303,14 @@
     <string name="detail_lists_subtitle">このタイトルを含めるリストを選択してください</string>
     <string name="action_save">保存</string>
     <string name="action_saving">保存中…</string>
-
     <string name="appearance_language">アプリの言語</string>
     <string name="appearance_language_subtitle">システム言語を変更</string>
     <string name="appearance_language_system">システムのデフォルト</string>
     <string name="appearance_language_dialog_title">言語を選択</string>
     <string name="appearance_language_restart_hint">言語変更を適用するにはアプリを再起動してください</string>
-
     <string name="appearance_font">アプリのフォント</string>
     <string name="appearance_font_subtitle">フォントを選択</string>
     <string name="appearance_font_dialog_title">フォントを選択</string>
-
     <string name="appearance_title">外観</string>
     <string name="appearance_subtitle">カラーテーマ、フォント、言語を選択</string>
     <string name="appearance_color_theme">カラーテーマ</string>
@@ -406,7 +394,6 @@
     <string name="appearance_font_and_language">フォントと言語</string>
     <string name="appearance_font_and_language_subtitle">アプリ全体で使用する書体と言語を選択</string>
     <string name="cd_selected">選択中</string>
-
     <string name="about_title">このアプリについて</string>
     <string name="about_subtitle">アプリ情報、アップデート、法的リンク</string>
     <string name="about_made_with_love">Tapframe と仲間たちが ❤️ を込めて開発</string>
@@ -434,14 +421,14 @@
     <string name="about_licenses_attributions">ライセンス &amp; 帰属</string>
     <string name="about_licenses_attributions_subtitle">データソース、謝辞、Androidライセンス</string>
     <string name="licenses_attributions_title">ライセンス &amp; 帰属</string>
-    <string name="licenses_attributions_subtitle">Nuvio TVが使用するデータプロバイダー、サービス、Android再生ライセンス</string>
+    <string name="licenses_attributions_subtitle">Notflix TVが使用するデータプロバイダー、サービス、Android再生ライセンス</string>
     <string name="licenses_attributions_section_app">アプリライセンス</string>
     <string name="licenses_attributions_section_data">データ &amp; サービス</string>
     <string name="licenses_attributions_section_playback">Android再生ライセンス</string>
     <string name="licenses_attributions_section_ui">UIライブラリ</string>
     <string name="licenses_attributions_haze_title">Haze 1.7.2</string>
     <string name="licenses_attributions_haze_body">背景ぼかしエフェクトに使用。Chris Banes作。Apache License, Version 2.0 の下でライセンスされています。</string>
-    <string name="licenses_attributions_nuvio_title">Nuvio TV</string>
+    <string name="licenses_attributions_nuvio_title">Notflix TV</string>
     <string name="licenses_attributions_nuvio_body">ソースコードとライセンス条項はプロジェクトリポジトリで入手可能です。GNU General Public License v3.0 の下でライセンスされています。</string>
     <string name="licenses_attributions_tmdb_title">The Movie Database (TMDB)</string>
     <string name="licenses_attributions_tmdb_body">Nuvioは映画・TVのメタデータ、アートワーク、予告編、キャスト、制作詳細、コレクション、レコメンドにTMDB APIを使用しています。この製品はTMDB APIを使用していますが、TMDBによって承認または認定されていません。</string>
@@ -463,7 +450,6 @@
     <string name="licenses_attributions_exoplayer_body">Android再生エンジンとして使用。Apache License, Version 2.0 の下でライセンスされています。</string>
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
     <string name="licenses_attributions_libmpv_body">Android再生エンジンとして使用。libmpv-androidラッパーはMITライセンス、mpv/libmpvとバンドルされたネイティブコンポーネントはそれぞれのアップストリームライセンス条項を保持します。</string>
-
     <!-- SettingsScreen categories -->
     <string name="settings_experience">エクスペリエンス</string>
     <string name="settings_account">アカウント</string>
@@ -584,7 +570,7 @@
     <string name="network_latency_label">レイテンシ</string>
     <string name="network_download_label">ダウンロード</string>
     <string name="network_error_prefix">エラー: %1$s</string>
-    <string name="network_powered_by_fast">Powered by fast.com</string>
+    <string name="network_powered_by_fast">Powered by Cloudflare</string>
     <string name="network_connection_wifi">Wi-Fi</string>
     <string name="network_connection_ethernet">有線LAN</string>
     <string name="network_connection_offline">オフライン</string>
@@ -652,7 +638,6 @@
     <string name="settings_mdblist_subtitle">外部評価プロバイダー</string>
     <string name="settings_animeskip_subtitle">アニメのイントロ/アウトロスキップのタイムスタンプ</string>
     <string name="settings_debrid_subtitle">実験的なクラウドアカウントソース</string>
-
     <string name="playback_title">再生設定</string>
     <string name="playback_subtitle">動画再生と字幕オプションを設定</string>
     <string name="cd_decrease">減らす</string>
@@ -664,7 +649,6 @@
     <string name="action_none">なし</string>
     <string name="action_back">戻る</string>
     <string name="action_close">閉じる</string>
-
     <string name="supporters_contributors_title">サポーター &amp; 貢献者</string>
     <string name="supporters_contributors_subtitle">Nuvioを支援するサポーターとTV・モバイルで開発する貢献者</string>
     <string name="supporters_contributors_supporters_copy">サポーターと寄付者はプロジェクトの継続を支え、インフラを維持し、新機能の実現を後押しします</string>
@@ -724,7 +708,6 @@
     <string name="contributors_show_kofi_qr">Ko-fi QRを表示</string>
     <string name="contributors_hide_kofi_qr">Ko-fi QRを非表示</string>
     <string name="contributors_profile_unavailable">GitHubプロフィールリンクは利用できません</string>
-
     <string name="playback_section_player_title">プレーヤー</string>
     <string name="playback_section_player_title_desc">デフォルトプレーヤー、内部エンジン、エラーフォールバック。</string>
     <string name="playback_section_stream_selection">ストリーム選択</string>
@@ -806,8 +789,7 @@
     <string name="playback_player_auto">自動(コンテンツに最適化)</string>
     <string name="playback_player_auto_desc">映画やドラマにはExoPlayer・アニメにはMPV</string>
     <string name="playback_engine_exoplayer_desc">現在のNuvio機能との互換性が最も高い。</string>
-    <string name="playback_engine_mvplayer_desc">Nuvio OSDコントロール付きのlibmpvを使用。実験的。</string>
-
+    <string name="playback_engine_mvplayer_desc">Notflix OSDコントロール付きのlibmpvを使用。実験的。</string>
     <string name="video_section">映像</string>
     <string name="playback_true_black_letterbox">完全な黒いバー</string>
     <string name="playback_true_black_letterbox_sub">映像の周囲のバーを描画しないでHDRが真の黒のままになるようにします。バーに明るい線が現れる場合はオフのままにしてください。</string>
@@ -903,7 +885,6 @@
     <string name="audio_decoder_prefer_device_desc">利用可能な場合はハードウェアデコーダーを使用し、FFmpegにフォールバック。ほとんどのデバイスで推奨</string>
     <string name="audio_decoder_prefer_app_desc">利用可能な場合はFFmpegデコーダーを使用。対応形式は増えますがCPU使用率が上がります</string>
     <string name="audio_decoder_controls">音声と動画にハードウェアまたはソフトウェア(FFmpeg)デコーダーを使用するかを制御</string>
-
     <string name="sub_section">字幕</string>
     <string name="sub_not_set">未設定</string>
     <string name="sub_forced_lang">強制</string>
@@ -950,10 +931,8 @@
     <string name="sub_org_none_desc">デフォルトのアドオン結果順で字幕を表示</string>
     <string name="sub_org_by_lang_desc">言語別に字幕をグループ化</string>
     <string name="sub_org_by_addon_desc">アドオンソース別に字幕をグループ化</string>
-
     <string name="autoplay_preload_next_episode">次のエピソードのソースを事前読み込み</string>
     <string name="autoplay_preload_next_episode_sub">次のエピソードボタンが表示される前にバックグラウンドでソースの検索を開始します。</string>
-
     <string name="autoplay_reuse_last_link">最後のリンクを再利用</string>
     <string name="autoplay_reuse_last_link_sub">キャッシュが有効な間、同じ映画/エピソードの最後に機能したストリームを自動再生</string>
     <string name="autoplay_last_link_cache">最後のリンクのキャッシュ期間</string>
@@ -1011,7 +990,6 @@
     <string name="autoplay_regex_matches">ストリーム名/タイトル/説明/アドオン/URLに対してマッチング。例: 4K|2160p|Remux</string>
     <string name="autoplay_regex_presets">プリセット</string>
     <string name="autoplay_invalid_regex">無効な正規表現パターン</string>
-
     <string name="layout_title">レイアウト設定</string>
     <string name="layout_subtitle">ホームレイアウト、コンテンツ表示、ポスターの動作を調整</string>
     <string name="layout_classic">クラシックビュー</string>
@@ -1190,7 +1168,6 @@
     <string name="layout_card_radius">角の丸み</string>
     <string name="layout_reset_default">デフォルトにリセット</string>
     <string name="layout_custom">カスタム</string>
-
     <!-- Custom Poster URL -->
     <string name="layout_custom_poster_title">カスタムポスターソース</string>
     <string name="layout_custom_poster_description">外部サービスからポスターURLパターンを提供します。指定されたタイトルに対してプレースホルダーに値がない場合、元のポスターが代わりに使用されます。</string>
@@ -1198,7 +1175,6 @@
     <string name="layout_custom_poster_active">✓ カスタムポスターソースアクティブ</string>
     <string name="layout_custom_poster_qr">スマートフォンで設定</string>
     <string name="custom_poster_qr_instruction">スマートフォンでQRコードをスキャンしてポスターURLパターンを貼り付けてください</string>
-
     <!-- Custom Poster URL - Screen Toggles -->
     <string name="layout_custom_poster_screen_home">ホーム</string>
     <string name="layout_custom_poster_screen_continue_watching">視聴を続ける</string>
@@ -1207,7 +1183,6 @@
     <string name="layout_custom_poster_screen_search">検索</string>
     <string name="layout_custom_poster_screen_details">詳細画面</string>
     <string name="layout_custom_poster_screen_tv_recommendations">TVレコメンド</string>
-
     <!-- Custom Poster Web Page -->
     <string name="layout_always_show_landscape_clearlogo">横向きポスターで常にロゴ付きバックドロップを表示</string>
     <string name="layout_always_show_landscape_clearlogo_sub">アドオンからの横向きポスターを無視し、代わりにクリアロゴオーバーレイ付きのバックドロップを使用します。</string>
@@ -1227,8 +1202,6 @@
     <string name="web_custom_poster_none">パターン未設定</string>
     <string name="web_custom_poster_loading">読み込み中…</string>
     <string name="web_custom_poster_placeholders_info">プレースホルダー: {id}はすべてのコンテンツIDを渡します。{imdb_id}、{tmdb_id}、{tvdb_id}、{kitsu_id}は単一のIDタイプを対象とします - 利用できない場合は元のポスターが保持されます。{imdb_id|tmdb_id|kitsu_id}はサポートするIDタイプを宣言します - 一致するものが使用されるか、元のポスターが保持されます。プレースホルダーをオプションにするには ? を追加します(スキップする代わりに空に解決されます): {imdb_id?}。その他のプレースホルダー: {id_type}、{typed_id}、{type}、{shape}。</string>
-
-    
     <string name="mdblist_name">MDBList</string>
     <string name="mdblist_tracking_description">デバイス間で視聴履歴と再生進行状況を同期</string>
     <string name="mdblist_connected_as">%1$s として接続中</string>
@@ -1287,7 +1260,6 @@
     <string name="mdblist_library_lists_summary">%2$d中%1$dを表示</string>
     <string name="tracking_mdblist_features_title">MDBList機能</string>
     <string name="tracking_mdblist_features_subtitle">MDBList固有の設定</string>
-
     <string name="debrid_title">接続サービス</string>
     <string name="debrid_subtitle">リンクとライブラリアクセスのためにアカウントを接続</string>
     <string name="debrid_experimental_notice">これらの連携は実験的であり、今後保持・変更・削除される可能性があります。</string>
@@ -1378,7 +1350,6 @@
     <string name="debrid_stream_codec_h264">H.264 / AVC</string>
     <string name="debrid_stream_codec_hevc">HEVC / H.265</string>
     <string name="debrid_stream_codec_av1">AV1</string>
-
     <!-- Debrid stream filter dialogs (per-resolution / quality / size / multi-choice pickers) -->
     <string name="debrid_stream_per_resolution_limit_title">解像度ごとの制限</string>
     <string name="debrid_stream_per_resolution_limit_subtitle">並べ替え後に2160p、1080p、720pの重複を制限します。</string>
@@ -1410,7 +1381,6 @@
     <string name="debrid_stream_release_groups_required">必須リリースグループ</string>
     <string name="debrid_stream_release_groups_excluded">除外リリースグループ</string>
     <string name="debrid_stream_release_groups_input_subtitle">1行に1グループずつ入力してください。</string>
-
     <string name="debrid_formatter_title">Webエディター</string>
     <string name="debrid_formatter_subtitle">別のデバイスからソース表示、フィルター、並べ替えを設定します。</string>
     <string name="debrid_formatter_configure">Webエディターを開く</string>
@@ -1454,7 +1424,6 @@
     <string name="streams_size">サイズ %1$s</string>
     <string name="action_import">インポート</string>
     <string name="action_delete">削除</string>
-
     <!-- Anime-Skip -->
     <string name="animeskip_title">Anime Skip</string>
     <string name="animeskip_subtitle">アニメのイントロ/アウトロスキップ用のAnime Skip Client IDを設定</string>
@@ -1467,7 +1436,6 @@
     <string name="animeskip_dialog_placeholder">Client IDを入力</string>
     <string name="animeskip_invalid_client_id">無効なClient ID</string>
     <string name="action_clear">クリア</string>
-
     <string name="tmdb_title">TMDB補完</string>
     <string name="tmdb_subtitle">TMDBから取得するメタデータ項目を設定</string>
     <string name="tmdb_enable_title">TMDB補完を有効にする</string>
@@ -1498,9 +1466,7 @@
     <string name="tmdb_more_like_this_subtitle">詳細ページの関連作品バックドロップ</string>
     <string name="tmdb_collections_title">コレクション</string>
     <string name="tmdb_collections_subtitle">TMDB映画コレクション(公開順)</string>
-
     <string name="tmdb_language_dialog_title">TMDB言語</string>
-
     <string name="trakt_description">ウォッチリスト、視聴進行状況、視聴を続ける、スクロブル、個人リストをTraktで同期</string>
     <string name="trakt_connected_as">%1$s としてログイン中</string>
     <string name="trakt_account_login">アカウントログイン</string>
@@ -1525,7 +1491,7 @@
     <string name="trakt_watch_progress_dialog_title">視聴進行状況</string>
     <string name="trakt_watch_progress_dialog_subtitle">Traktのスクロブルが有効な間、再開と視聴を続けるにTraktとNuvio Syncのどちらを使用するか選択してください</string>
     <string name="trakt_watch_progress_source_trakt">Trakt</string>
-    <string name="trakt_watch_progress_source_nuvio">Nuvio Sync</string>
+    <string name="trakt_watch_progress_source_nuvio">Notflix Sync</string>
     <string name="trakt_library_source_title">ライブラリソース</string>
     <string name="trakt_library_source_subtitle">コレクションの保存と表示に使用するライブラリを選択</string>
     <string name="trakt_library_source_dialog_title">ライブラリソース</string>
@@ -1578,7 +1544,6 @@
     <string name="trakt_hide_unaired">未放送エピソードを非表示</string>
     <string name="trakt_all_history">すべての履歴</string>
     <string name="trakt_days_format">%1$d日</string>
-
     <string name="debug_title">デバッグ</string>
     <string name="debug_subtitle">開発者ツールと機能フラグ(デバッグビルドのみ)</string>
     <string name="debug_section_popup">ポップアップ/ダイアログテスト</string>
@@ -1618,7 +1583,6 @@
     <string name="debug_generate_library_placeholder">アイテム数</string>
     <string name="debug_generate_library_button">生成</string>
     <string name="debug_generating_library">生成中\u2026</string>
-
     <string name="profile_title">プロフィール</string>
     <string name="profile_subtitle">このアカウントのユーザープロフィールを管理</string>
     <string name="profile_manage_button">プロフィールを管理</string>
@@ -1717,8 +1681,6 @@
     <string name="profile_pin_overlay_mismatch">PINが一致しませんでした。もう一度新しいPINを入力してください</string>
     <string name="profile_pin_overlay_forgot_hint">PINを忘れた場合はNuvioウェブサイトのアカウントページからリセットできます</string>
     <string name="profile_pin_overlay_back_hint">戻るボタンでキャンセル</string>
-
-    
     <!-- Essential addon setup wizard -->
     <string name="essential_addon_setup_title">アドオンをセットアップ</string>
     <string name="essential_addon_setup_subtitle">ストリーミングを開始するにはアドオンを1つインストールしてください。後でアドオンから追加できます。</string>
@@ -1773,7 +1735,6 @@
     <string name="addon_confirm_total_addons">アドオンの合計: %1$d</string>
     <string name="addon_confirm_total_catalogs">カタログの合計: %1$d</string>
     <string name="addon_catalogs_types">カタログ: %1$d - タイプ: %2$s</string>
-
     <string name="catalog_order_title">ホームカタログを並び替え</string>
     <string name="catalog_order_subtitle">ホームのカタログ行の順序を制御します(クラシック + モダン + グリッド)</string>
     <string name="catalog_order_follow_addons">アドオン順に従う</string>
@@ -1782,8 +1743,6 @@
     <string name="catalog_order_disabled_on_home">ホームで無効</string>
     <string name="catalog_order_enable">有効にする</string>
     <string name="catalog_order_disable">無効にする</string>
-
-    
     <string name="stream_retry">再試行</string>
     <string name="stream_no_streams">ストリームが見つかりません</string>
     <string name="stream_no_streams_hint">より多くのアドオンをインストールしてストリームを見つけてみてください</string>
@@ -1833,7 +1792,6 @@
     <string name="stream_player_external">外部</string>
     <string name="stream_filter_all">すべて</string>
     <string name="stream_episode_label">S%1$d E%2$d</string>
-
     <string name="player_no_external_player">外部プレーヤーが見つかりません</string>
     <string name="player_loading_preparing">ストリームを準備中…</string>
     <string name="player_loading_detecting_format">ストリーム形式を検出中…</string>
@@ -1865,7 +1823,6 @@
     <string name="subtitle_timing_press_back_cancel">戻るボタンでキャンセル</string>
     <string name="subtitle_timing_captured_at">%1$sでキャプチャ</string>
     <string name="subtitle_timing_capturing">キャプチャ中…</string>
-
     <!-- ParentalGuideOverlay -->
     <string name="parental_nudity">ヌード</string>
     <string name="parental_violence">暴力</string>
@@ -1900,8 +1857,6 @@
     <string name="player_more_aspect_ratio">アスペクト比</string>
     <string name="player_more_open_external">外部プレーヤーで開く</string>
     <string name="player_error_no_stream_url">ストリームURLが指定されていません</string>
-
-    
     <string name="stream_info_section_source">SOURCE</string>
     <string name="stream_info_section_file">FILE</string>
     <string name="stream_info_section_video">VIDEO</string>
@@ -1923,13 +1878,11 @@
     <string name="stream_info_subtitle_source_addon">Addon</string>
     <string name="stream_info_subtitle_source_embedded">Embedded</string>
     <string name="stream_info_player_engine">Player Engine</string>
-
     <string name="sources_title">ソース</string>
     <string name="sources_reload">再読み込み</string>
     <string name="sources_close">閉じる</string>
     <string name="sources_playing">再生中</string>
     <string name="sources_no_streams">ストリームが見つかりません</string>
-
     <string name="episodes_panel_close">閉じる</string>
     <string name="episodes_panel_back">戻る</string>
     <string name="episodes_panel_reload">再読み込み</string>
@@ -1946,7 +1899,6 @@
     <string name="player_aspect_tunneling_unavailable">トンネル再生中は利用できません</string>
     <string name="player_aspect_mode_slight_zoom">少しズーム</string>
     <string name="player_aspect_mode_cinema_zoom">シネマズーム</string>
-
     <string name="audio_dialog_title">音声</string>
     <string name="audio_dialog_tab_tracks">音声</string>
     <string name="audio_dialog_tab_mix">ミックス</string>
@@ -1971,7 +1923,6 @@
     <string name="audio_downmix_lfe_level_off">オフ</string>
     <string name="audio_downmix_lfe_level_half">50%</string>
     <string name="audio_downmix_lfe_level_full">100%</string>
-
     <string name="subtitle_dialog_title">字幕</string>
     <string name="subtitle_no_builtin">内蔵字幕はありません</string>
     <string name="subtitle_loading_addon">アドオンの字幕を読み込み中\u2026</string>
@@ -2015,12 +1966,10 @@
     <string name="subtitle_style_weight">太さ</string>
     <string name="panel_failed_load_streams">ストリームの読み込みに失敗しました</string>
     <string name="panel_failed_load_episodes">エピソードの読み込みに失敗しました</string>
-
     <string name="pause_you_are_watching">視聴中</string>
     <string name="pause_cast_label">キャスト</string>
     <string name="pause_back_to_details">詳細に戻る</string>
     <string name="pause_as_character">%1$s 役</string>
-
     <!-- PostPlayOverlay -->
     <string name="next_episode_label">次のエピソード</string>
     <string name="next_episode_finding_source">ソースを検索中…</string>
@@ -2055,8 +2004,6 @@
     <string name="skip_generic">スキップ</string>
     <string name="display_mode_refresh">更新</string>
     <string name="display_mode_resolution">解像度</string>
-
-    
     <string name="search_keyboard_hint">検索するにはキーボードの完了を押してください</string>
     <string name="search_placeholder">映画とシリーズを検索</string>
     <string name="search_start_title">検索を始める</string>
@@ -2072,7 +2019,6 @@
     <string name="search_no_results_title">結果なし</string>
     <string name="search_no_results_subtitle">別のキーワードで検索してみてください</string>
     <string name="search_error_no_catalogs">インストール済みアドオンに検索可能なカタログがありません</string>
-
     <string name="library_syncing">Traktライブラリを同期中\u2026</string>
     <string name="library_title">ライブラリ</string>
     <string name="library_filter_list">リスト</string>
@@ -2152,7 +2098,7 @@
     <string name="library_delete_subtitle">Traktからリストとすべてのリストアイテムが削除されます</string>
     <string name="library_delete_confirm">削除</string>
     <string name="library_source_local">ローカル</string>
-    <string name="library_source_nuvio">NUVIO</string>
+    <string name="library_source_nuvio">NOTFLIX</string>
     <string name="library_source_trakt">TRAKT</string>
     <string name="library_source_saved">保存済み</string>
     <string name="library_source_cloud">クラウド</string>
@@ -2202,11 +2148,9 @@
     <string name="cloud_library_type_usenet">Usenet</string>
     <string name="cloud_library_type_web">Web</string>
     <string name="cloud_library_type_files">ファイル</string>
-
     <!-- Cloud library repository errors -->
     <string name="cloud_library_error_provider_unavailable">%1$sのクラウドライブラリは利用できません。</string>
     <string name="cloud_library_error_disabled">クラウドライブラリは無効です。</string>
-
     <!-- AccountSettingsContent -->
     <string name="account_loading">読み込み中\u2026</string>
     <string name="account_sync_description">デバイス間でライブラリ、視聴進行状況、アドオン、プラグインを同期</string>
@@ -2229,7 +2173,6 @@
     <string name="account_signed_in_as">サインイン中のユーザー</string>
     <string name="account_generate_sync_signed_in_desc">他のデバイスがこのアカウントと同期できるようにコードを作成します。</string>
     <string name="account_unknown_device">不明なデバイス</string>
-
     <string name="auth_signin_title">サインイン</string>
     <string name="auth_signin_tv_disabled">TVでのメール/パスワード入力は無効です。QRサインインで続けてください</string>
     <string name="auth_signin_qr_btn">QRで続ける</string>
@@ -2279,7 +2222,6 @@
     <string name="custom_server_save_failed">サーバー設定を保存できませんでした。</string>
     <string name="custom_server_session_clear_failed">現在のセッションを安全にクリアできませんでした。サーバーは変更されていません。</string>
     <string name="custom_server_restart_failed">サーバーは保存されましたが、アプリを自動的に再起動できませんでした。手動で再起動してください。</string>
-
     <string name="auth_qr_title">QRでサインイン</string>
     <string name="auth_qr_tagline">いつでも、どこでも、ライブラリを視聴</string>
     <string name="auth_qr_finishing">サインインを完了中\u2026</string>
@@ -2299,7 +2241,6 @@
     <string name="auth_qr_back">戻る</string>
     <string name="auth_qr_terms_prefix">サインアップ/ログインすることにより、以下に同意します:</string>
     <string name="auth_qr_terms_link">利用規約</string>
-
     <string name="sync_generate_title">同期コードを生成</string>
     <string name="sync_generate_subtitle">同期コードを保護するPINを作成してください。他のデバイスとコードを共有します</string>
     <string name="sync_generate_code_label">同期コード</string>
@@ -2309,7 +2250,6 @@
     <string name="sync_generate_pin_placeholder">PINを入力</string>
     <string name="sync_generate_generating">生成中\u2026</string>
     <string name="sync_generate_code_btn">コードを生成</string>
-
     <string name="sync_claim_title">デバイスをリンク</string>
     <string name="sync_claim_subtitle">他のデバイスの同期コードとPINを入力してこのデバイスをリンクしてください</string>
     <string name="sync_claim_success">デバイスのリンクに成功しました！アドオンとプラグインが同期されます</string>
@@ -2319,7 +2259,6 @@
     <string name="sync_claim_pin_label">PIN</string>
     <string name="sync_claim_pin_placeholder">PINを入力</string>
     <string name="sync_claim_linking">リンク中\u2026</string>
-
     <string name="plugin_readonly_notice">プライマリプロフィールのプラグインを使用しており、変更できません</string>
     <string name="plugin_repositories_section">リポジトリ (%1$d)</string>
     <string name="plugin_providers_section">プロバイダー (%1$d)</string>
@@ -2365,7 +2304,6 @@
     <string name="plugin_test_no_results">結果が見つかりません</string>
     <string name="plugin_test_found_streams">%1$d個のストリームが見つかりました</string>
     <string name="plugin_version">バージョン %1$s</string>
-
     <string name="profile_selection_title">誰が視聴しますか？</string>
     <string name="profile_selection_subtitle">続けるプロフィールを選択</string>
     <string name="profile_selection_hint">長押ししてプロフィールを管理</string>
@@ -2376,22 +2314,18 @@
     <string name="profile_delete_confirm_subtitle">このプロフィールとすべてのデータ(ライブラリ・視聴履歴・アドオン設定)が完全に削除されます。この操作は取り消せません</string>
     <string name="profile_delete_btn">プロフィールを削除</string>
     <string name="profile_saving">保存中\u2026</string>
-
     <string name="cast_detail_error">エラーが発生しました</string>
     <string name="cast_detail_retry">再試行</string>
     <string name="cast_detail_filmography">出演作品</string>
     <string name="cast_detail_born">生年月日: %1$s</string>
     <string name="cast_detail_born_died">生年月日: %1$s — †%2$s</string>
     <string name="cast_detail_age">%1$d歳</string>
-
     <string name="catalog_see_all_from">%1$s より</string>
     <string name="catalog_see_all_empty_title">利用可能なアイテムがありません</string>
     <string name="catalog_see_all_empty_subtitle">別のカタログを試すか、後でもう一度ご確認ください</string>
-
     <string name="layout_selection_welcome">Nuvioへようこそ</string>
     <string name="layout_selection_subtitle">ホーム画面のレイアウトを選択</string>
     <string name="layout_selection_continue">続ける</string>
-
     <string name="update_title">アプリのアップデート</string>
     <string name="update_available">アップデートが利用可能</string>
     <string name="update_downloading">アップデートをダウンロード中</string>
@@ -2411,13 +2345,11 @@
     <string name="account_linked_devices">リンク済みデバイス (%1$d)</string>
     <string name="account_no_linked_devices">リンク済みデバイスなし</string>
     <string name="account_unlink">リンク解除</string>
-
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">エピソード評価を読み込み中...</string>
     <string name="ratings_unavailable">エピソード評価は利用できません</string>
     <string name="ratings_load_error">エピソード評価を読み込めませんでした</string>
     <string name="ratings_season_summary">シーズン%1$d - %2$dエピソード</string>
-
     <!-- SearchDiscoverSection -->
     <string name="discover_title">ディスカバー</string>
     <string name="discover_load_more">さらに読み込む</string>
@@ -2431,19 +2363,14 @@
     <string name="discover_empty_no_catalog_subtitle">ディスカバーカタログを選択して閲覧</string>
     <string name="discover_empty_no_content_title">コンテンツが見つかりません</string>
     <string name="discover_empty_no_content_subtitle">別のジャンルやカタログを試してください</string>
-
     <!-- AddonManagerScreen -->
-
     <!-- PluginScreen -->
-
     <!-- ProfileSettingsContent -->
     <string name="profile_edit_title_id">プロフィール%1$dを編集</string>
-
     <!-- PlaybackAudioSettings -->
     <string name="audio_passthrough_info">音声パススルー(TrueHD・DTS・AC-3など)は自動で有効になります。対応AVレシーバーやサウンドバーにHDMI接続している場合、ロスレスオーディオはデコードなしでそのまま出力されます</string>
     <string name="audio_dv_title">DV7 - HEVCフォールバック</string>
     <string name="audio_dv_sub">ハードウェアDVサポートがないデバイス用にDolby Vision Profile 7を標準HEVCにマッピング</string>
-
     <!-- SidebarNavigation / MainActivity -->
     <string name="nav_home">ホーム</string>
     <string name="nav_discover">ディスカバー</string>
@@ -2456,7 +2383,6 @@
     <string name="action_select">選択</string>
     <string name="settings_rounded_ui">丸みのあるUI</string>
     <string name="cd_expand_sidebar">サイドバーを展開</string>
-
     <string name="update_checking">アップデートを確認中…</string>
     <string name="update_waiting_for_stable">次回の安定版リリースが利用可能になった時点で受け取ります</string>
     <string name="update_download_complete">ダウンロード完了。インストールの準備ができました</string>
@@ -2466,12 +2392,10 @@
     <string name="update_open_settings">設定を開く</string>
     <string name="update_install">インストール</string>
     <string name="update_ignore">無視</string>
-
     <!-- Update flow errors -->
     <string name="update_error_check_failed">アップデート確認に失敗しました</string>
     <string name="update_error_download_failed">ダウンロードに失敗しました</string>
     <string name="update_error_apk_missing">ダウンロードしたファイルが見つかりません</string>
-
     <!-- Profile PIN errors -->
     <string name="profile_pin_save_error">PINを保存できませんでした。もう一度お試しください。</string>
     <string name="profile_pin_locked">プロフィールはロックされています。%1$ds後にもう一度お試しください。</string>
@@ -2479,28 +2403,20 @@
     <string name="profile_pin_verify_error">PINを確認できませんでした。もう一度お試しください。</string>
     <string name="profile_pin_incorrect">現在のPINが正しくありません。</string>
     <string name="profile_pin_current_required">このプロフィールには既にPINが設定されています。変更するには現在のPINを入力してください。</string>
-
     <!-- Account Screen -->
-
     <!-- Sync screens -->
-
     <!-- Search -->
     <string name="discover_disabled_title">ディスカバーは無効です</string>
     <string name="discover_disabled_subtitle">レイアウト設定でディスカバーを有効にしてください</string>
-
     <!-- Library -->
-
     <!-- Error messages (shared) -->
     <string name="error_network_required">この機能を使用するにはWi-Fiまたは有線LANに接続してください</string>
     <string name="error_server_ports_unavailable">サーバーを起動できませんでした。すべてのポートが使用中です。</string>
-
     <!-- Plugin errors -->
     <string name="plugin_repo_added_with_providers">%1$s を %2$d 個のプロバイダーと共に追加しました</string>
     <string name="plugin_repo_removed">リポジトリを削除しました</string>
     <string name="plugin_repo_refreshed">リポジトリを更新しました</string>
-
     <!-- Trakt errors -->
-
     <string name="trakt_error_code_expired">デバイスコードの有効期限が切れました。やり直してください。</string>
     <string name="trakt_error_code_used">デバイスコードは既に使用されています。やり直してください。</string>
     <string name="trakt_error_denied">Traktで承認が拒否されました。</string>
@@ -2523,27 +2439,19 @@
     <string name="trakt_status_rate_limited_slowing_polling">レート制限中、ポーリング速度を低下させます...</string>
     <string name="trakt_user_fallback">Traktユーザー</string>
     <string name="trakt_error_failed_start">Trakt認証の開始に失敗しました</string>
-
     <!-- General errors -->
     <string name="error_unknown">不明なエラー</string>
     <string name="addon_error_not_found">アドオンが見つかりません</string>
-
     <!-- Account errors -->
-
     <!-- Search errors -->
-
     <!-- Home errors -->
     <string name="home_error_no_addons">アドオンがインストールされていません</string>
     <string name="home_error_no_catalog_addons">カタログアドオンがインストールされていません</string>
-
     <!-- Player errors -->
     <string name="player_error_failed_start_torrent">トレントの開始に失敗しました: %1$s</string>
-
     <!-- Playback subtitle settings -->
-
     <string name="ratings_season_label">S%1$d</string>
     <string name="ratings_episode_label">E%1$d</string>
-
     <string name="cd_play">再生</string>
     <string name="cd_pause">一時停止</string>
     <string name="cd_subtitles">字幕</string>
@@ -2583,7 +2491,7 @@
     <string name="cd_trailer_controls">予告編コントロール</string>
     <string name="cd_seek_bar">シークバー</string>
     <string name="cd_unlink">リンク解除</string>
-    <string name="cd_nuvio_logo">NuvioTV</string>
+    <string name="cd_nuvio_logo">Notflix TV</string>
     <string name="cd_trakt_logo">Traktロゴ</string>
     <string name="cd_trakt_qr">Trakt認証QR</string>
     <string name="cd_imdb">IMDb</string>
@@ -2595,13 +2503,11 @@
     <string name="cd_expand">%1$sを展開</string>
     <string name="cd_collapse">%1$sを折りたたむ</string>
     <string name="cd_qr_login">QRログインコード</string>
-    <string name="cd_nuvio">Nuvio</string>
-
+    <string name="cd_nuvio">Notflix</string>
     <string name="debug_signin_success">サインイン成功</string>
     <string name="debug_generate_description">デバッグ生成 %1$s アイテム #%2$d</string>
     <string name="debug_generate_result_failed">失敗: %1$s</string>
     <string name="debug_generate_library_result_added">%1$d個のアイテムをライブラリに追加しました</string>
-
     <!-- Collection Management -->
     <string name="collections_header">コレクション</string>
     <string name="collections_delete_confirm_title">コレクションを削除しますか？</string>
@@ -2639,7 +2545,6 @@
     <string name="collections_valid_summary">%1$d個のコレクション、%2$d個のフォルダー</string>
     <string name="collections_confirm_import">インポートを確認</string>
     <string name="collections_folder_count">%1$d個のフォルダー</string>
-
     <!-- Collection Editor -->
     <string name="collections_editor_row_title">行タイトル</string>
     <string name="collections_editor_save">保存</string>
@@ -2734,7 +2639,7 @@
     <string name="collections_editor_tmdb_help_discover">オプションフィルターを使用してライブTMDB行を構築します。不要なフィルターは空欄にします。</string>
     <string name="collections_editor_tmdb_search_helper">例: Marvel Studios, 420, https://www.themoviedb.org/company/420 など。</string>
     <string name="collections_editor_tmdb_collection_helper">例: Star Wars Collection, Harry Potter Collection, またはコレクションURL。</string>
-    <string name="collections_editor_tmdb_network_helper">例: Netflix 213, HBO 49, Disney+ 2739。</string>
+    <string name="collections_editor_tmdb_network_helper">例: Prime Video 1024, HBO 49, Disney+ 2739。</string>
     <string name="collections_editor_tmdb_list_helper">例: https://www.themoviedb.org/list/8504994 または 8504994。</string>
     <string name="collections_editor_tmdb_person_id">人物ID</string>
     <string name="collections_editor_tmdb_person_helper">例: https://www.themoviedb.org/person/31-tom-hanks または 31。</string>
@@ -2770,7 +2675,7 @@
     <string name="collections_editor_tmdb_without_companies">除外する制作会社ID</string>
     <string name="collections_editor_tmdb_without_companies_helper">これらのTMDB制作会社番号に関連するタイトルを除外します。</string>
     <string name="collections_editor_tmdb_networks">ネットワークID</string>
-    <string name="collections_editor_tmdb_networks_helper">シリーズ専用。Netflix 213 や HBO 49 などのネットワークIDを使用。</string>
+    <string name="collections_editor_tmdb_networks_helper">シリーズ専用。Disney+ 2739 や HBO 49 などのネットワークIDを使用。</string>
     <string name="collections_editor_tmdb_year">年</string>
     <string name="collections_editor_tmdb_year_helper">4桁の年、例: 2024。</string>
     <string name="collections_editor_sort_original">オリジナル</string>
@@ -2861,7 +2766,7 @@
     <string name="collection_editor_folder_count_other">%1$d個のアイテム</string>
     <string name="collections_editor_delete_folder_title">フォルダーを削除しますか？</string>
     <string name="collections_editor_delete_folder_subtitle">\"%1$s\" とその内容を完全に削除します。</string>
-    <string name="collections_editor_tmdb_movie_title_placeholder">マーベル映画、Netflixオリジナル、ピクサー</string>
+    <string name="collections_editor_tmdb_movie_title_placeholder">マーベル映画、HBOオリジナル、ピクサー</string>
     <string name="collections_editor_tmdb_tv_title_placeholder">ベストアクション映画、韓国ドラマ、2024アニメーション</string>
     <string name="collections_editor_tmdb_person_title_placeholder">トム・ハンクス映画、お気に入りの俳優</string>
     <string name="collections_editor_tmdb_director_title_placeholder">クリストファー・ノーラン映画、お気に入りの監督</string>
@@ -2869,15 +2774,13 @@
     <string name="collections_editor_tmdb_without_keywords_placeholder">9715</string>
     <string name="collections_editor_tmdb_companies_placeholder">マーベル・スタジオは420</string>
     <string name="collections_editor_tmdb_without_companies_placeholder">420</string>
-    <string name="collections_editor_tmdb_networks_placeholder">Netflixは213</string>
+    <string name="collections_editor_tmdb_networks_placeholder">Disney+は2739</string>
     <string name="folder_detail_not_found">フォルダーが見つかりません</string>
     <string name="cast_error_load_details_for">%1$s の詳細を読み込めませんでした</string>
     <string name="tmdb_entity_error_load_named">%1$s を読み込めませんでした</string>
     <string name="tmdb_entity_error_load">TMDBエンティティを読み込めませんでした</string>
-
     <!-- Catalog see-all fallback -->
     <string name="catalog_see_all_title_fallback">カタログ</string>
-
     <!-- Collection editor: emoji categories -->
     <string name="collections_editor_emoji_category_streaming">ストリーミング</string>
     <string name="collections_editor_emoji_category_genres">ジャンル</string>
@@ -2892,7 +2795,7 @@
     <string name="collections_editor_emoji_category_flags">旗</string>
     <string name="collections_editor_emoji_category_symbols">シンボル</string>
     <!-- Collection editor: TMDB picker placeholders + genres -->
-    <string name="collections_editor_tmdb_network_placeholder_example">Netflixは213、HBOは49、Disney+は2739</string>
+    <string name="collections_editor_tmdb_network_placeholder_example">Prime Videoは1024、HBOは49、Disney+は2739</string>
     <string name="collections_editor_tmdb_collection_placeholder_example">スター・ウォーズ・コレクションは10</string>
     <string name="collections_editor_tmdb_company_placeholder_example">マーベル・スタジオ、420、または制作会社URL</string>
     <string name="collections_editor_tmdb_genre_action">アクション</string>
@@ -2918,10 +2821,8 @@
     <string name="autoplay_regex_preset_english">英語</string>
     <string name="autoplay_regex_preset_no_cam_ts">CAM/TSなし</string>
     <string name="autoplay_regex_preset_no_remux_hdr">REMUX/HDRなし</string>
-
     <!-- Playback settings sections -->
     <string name="playback_player_internal_desc">NuvioTVの内蔵プレーヤーを使用</string>
-
     <!-- Player runtime: torrent overlay + tracks -->
     <string name="player_torrent_peer_info">%1$dシード · %2$dピア</string>
     <string name="player_torrent_buffered_status">%1$s バッファ済み · %2$s · %3$s</string>
@@ -2934,7 +2835,6 @@
     <string name="player_torrent_loading_status">%1$s ダウンロード済み · %2$s · %3$s</string>
     <string name="player_track_audio_fallback">音声%1$d</string>
     <string name="player_track_subtitle_fallback">字幕%1$d</string>
-
     <!-- Player runtime: error recovery -->
     <string name="player_error_stream_blocked">\n\nストリームソースがブロックまたは制限されています。別のソースを試してください。</string>
     <string name="player_error_stream_removed">\n\nストリームリンクの有効期限が切れたか削除されました。別のソースを試してください。</string>
@@ -2954,7 +2854,6 @@
     <string name="subtitle_timing_load_lines_failed">字幕行の読み込みに失敗しました。</string>
     <string name="subtitle_download_failed_http">字幕のダウンロードに失敗しました(HTTP %1$d)</string>
     <string name="subtitle_download_empty_content">字幕のダウンロードで空のコンテンツが返されました。</string>
-
     <!-- Collection import errors -->
     <string name="collections_import_error_empty_input">空の入力</string>
     <string name="collections_import_error_expected_array">無効な形式: 配列が必要です</string>
@@ -2972,7 +2871,6 @@
     <string name="collections_import_error_missing_tmdb_type">コレクション \"%1$s\", フォルダー \"%2$s\", ソース%3$d: TMDBソースタイプが不足しています</string>
     <string name="collections_import_error_missing_trakt_list_id">コレクション \"%1$s\", フォルダー \"%2$s\", ソース%3$d: TraktリストIDが不足しています</string>
     <string name="collections_import_error_json_parse">JSON解析エラー: %1$s</string>
-
     <!-- Library messages -->
     <string name="library_synced">ライブラリを同期しました</string>
     <string name="library_error_refresh_failed">ライブラリの更新に失敗しました</string>
@@ -2990,7 +2888,6 @@
     <string name="library_privacy_link">リンク</string>
     <string name="library_privacy_friends">友達</string>
     <string name="library_privacy_public">公開</string>
-
     <!-- Trakt errors -->
     <string name="trakt_error_auth_required">Trakt認証が必要です</string>
     <string name="trakt_library_error_request_failed">Traktリクエストに失敗しました</string>
@@ -3052,7 +2949,6 @@
     <string name="cd_simkl_qr">Simkl認証QR</string>
     <string name="cd_simkl_logo">Simklロゴ</string>
     <string name="trakt_error_mark_watched_failed">Traktで視聴済みにするのに失敗しました (%1$d)</string>
-
     <!-- Detail / poster options errors -->
     <string name="detail_error_update_library_failed">ライブラリの更新に失敗しました</string>
     <string name="detail_error_load_lists_failed">リストの読み込みに失敗しました</string>
@@ -3061,11 +2957,9 @@
     <string name="detail_error_update_episode_watched_failed">エピソードの視聴状態更新に失敗しました</string>
     <string name="poster_options_error_load_lists_failed">リストの読み込みに失敗しました</string>
     <string name="poster_options_error_update_lists_failed">リストの更新に失敗しました</string>
-
     <!-- Search errors -->
     <string name="search_error_load_addons_failed">アドオンの読み込みに失敗しました</string>
     <string name="search_error_failed">検索に失敗しました</string>
-
     <!-- Stream / TMDB / addons fallbacks -->
     <string name="stream_unknown">不明なストリーム</string>
     <string name="stream_embedded_group">埋め込みストリーム</string>
@@ -3076,10 +2970,8 @@
     <string name="web_tmdb_company_fallback">TMDB制作会社%1$d</string>
     <string name="web_tmdb_collection_fallback">TMDBコレクション%1$d</string>
     <string name="web_error_invalid_request_body">無効なリクエスト本文</string>
-
     <!-- Subtitle preferred language fallback -->
     <string name="language_english">英語</string>
-
     <!-- Supporters / contributors / sponsors errors -->
     <string name="supporters_error_load">サポーターを読み込めませんでした。</string>
     <string name="contributors_error_load">貢献者を読み込めませんでした。</string>
@@ -3088,22 +2980,17 @@
     <string name="contributors_error_api_http">貢献者APIエラー: %1$d</string>
     <string name="supporters_error_api_http">寄付APIエラー: %1$d</string>
     <string name="sponsors_error_api_http">スポンサーAPIエラー: %1$d</string>
-
     <!-- Contributor role badges -->
     <string name="contributor_role_translator">翻訳者</string>
     <string name="contributor_role_maintainer">メンテナー</string>
-
     <!-- Network / safe API errors -->
     <string name="network_error_empty_response_body">空の応答本文</string>
     <string name="network_error_unknown">不明なエラーが発生しました</string>
-
     <!-- Network settings: fast.com errors -->
     <string name="network_fast_error_script_path_missing">fast.com: スクリプトパスが見つかりません</string>
     <string name="network_fast_error_token_missing">fast.com: トークンがバンドルに見つかりません</string>
-
     <!-- Torrent service errors -->
     <string name="torrent_error_start_timeout">トレントストリームが%1$d秒以内に開始しませんでした</string>
-
     <!-- Player runtime: stream / external link errors -->
     <string name="player_torrent_starting_engine">P2Pエンジンを起動中…</string>
     <string name="player_torrent_rebuffer_status">%1$s バッファ済み</string>
@@ -3111,7 +2998,6 @@
     <string name="player_stream_error_open_external_link_failed">外部リンクを開けませんでした</string>
     <string name="player_stream_error_invalid_url">無効なストリームURL</string>
     <string name="player_stream_error_missing_content_type">コンテンツタイプが不足しています</string>
-
     <!-- Meta repository: addon detail error fragments -->
     <string name="meta_error_detail_no_metadata_for_id">このIDのメタデータを返しませんでした</string>
     <string name="meta_error_detail_addon_unreachable">アドオンサーバーに到達できませんでした</string>
@@ -3119,7 +3005,6 @@
     <string name="meta_error_detail_addon_timeout">アドオンリクエストがタイムアウトしました</string>
     <string name="meta_error_detail_addon_cleartext_blocked">アドオンはAndroidにブロックされた安全でないHTTP接続を使用しています</string>
     <string name="meta_error_detail_addon_request_failed">アドオンリクエストに失敗しました</string>
-
     <!-- Stream repository: addon detail error fragments + fetch -->
     <string name="stream_error_detail_no_streams_for_id">このIDのストリームを返しませんでした</string>
     <string name="stream_error_detail_addon_unreachable">アドオンサーバーに到達できませんでした</string>
@@ -3128,26 +3013,20 @@
     <string name="stream_error_detail_addon_cleartext_blocked">アドオンはAndroidにブロックされた安全でないHTTP接続を使用しています</string>
     <string name="stream_error_detail_addon_request_failed">アドオンリクエストに失敗しました</string>
     <string name="stream_error_fetch_failed">ストリームの取得に失敗しました</string>
-
     <!-- Trakt: paginated fetch + comments -->
     <string name="trakt_library_error_paginated_fetch_failed">Traktページ分割取得に失敗しました (%1$d)</string>
-
     <!-- Home: poster long-press list picker errors -->
     <string name="home_poster_lists_error_load_failed">リストの読み込みに失敗しました</string>
     <string name="home_poster_lists_error_update_failed">リストの更新に失敗しました</string>
-
     <!-- Profile selection: PIN overlay messages -->
     <string name="profile_pin_saved_for_profile">%1$s のPINを保存しました。</string>
     <string name="profile_pin_lock_removed_for_profile">%1$s のPINロックを削除しました。</string>
-
     <!-- Trakt: Related / comments / list items error fallbacks -->
     <string name="trakt_related_error_request_failed">Trakt関連リクエストに失敗しました</string>
     <string name="trakt_comments_error_request_failed">Traktコメントリクエストに失敗しました</string>
     <string name="trakt_library_error_fetch_list_items">リストアイテムの取得に失敗しました</string>
-
     <string name="watchlist_removed">ウォッチリストから削除しました</string>
     <string name="watchlist_added">ウォッチリストに追加しました</string>
-
     <!-- Debrid: filter rule rows (title + subtitle pairs) -->
     <string name="debrid_picker_preferred_resolutions_title">優先解像度</string>
     <string name="debrid_picker_preferred_resolutions_subtitle">選択した解像度をデフォルト順で最初に並べ替えます。</string>
@@ -3195,7 +3074,6 @@
     <string name="debrid_picker_required_release_groups_subtitle">選択したリリースグループのみ表示します。</string>
     <string name="debrid_picker_excluded_release_groups_title">除外リリースグループ</string>
     <string name="debrid_picker_excluded_release_groups_subtitle">選択したリリースグループを非表示にします。</string>
-
     <!-- Debrid: selection count + size range labels -->
     <string name="debrid_selection_count_any">任意</string>
     <plurals name="debrid_selection_count_value">
@@ -3206,14 +3084,11 @@
     <string name="debrid_size_range_up_to">最大%1$dGB</string>
     <string name="debrid_size_range_min_plus">%1$dGB+</string>
     <string name="debrid_size_range_min_max">%1$d-%2$dGB</string>
-
     <!-- Subtitle selection: unknown language fallback -->
     <string name="subtitle_language_unknown">不明</string>
-
     <!-- External playback keep-alive service -->
     <string name="external_playback_notification_text">外部プレーヤーで再生中</string>
     <string name="external_playback_channel_description">外部プレーヤー再生中にアプリをアクティブに保つ</string>
-
     <!-- Web config page: Direct Debrid formatter -->
     <string name="web_debrid_title">Direct Debrid設定</string>
     <string name="web_debrid_intro_title">Debridストリームをカスタマイズ</string>
@@ -3232,12 +3107,10 @@
     <string name="web_debrid_restore_default">デフォルトに復元</string>
     <string name="web_debrid_save_settings">設定を保存</string>
     <string name="web_debrid_status_load_error">Debrid設定を読み込めませんでした</string>
-
     <!-- Web config pages: shared save status -->
     <string name="web_status_saving">保存中…</string>
     <string name="web_status_saved_streams">保存しました。新しいストリームはこれらの設定を使用します。</string>
     <string name="web_status_could_not_save">保存できませんでした</string>
-
     <!-- Web config page: stream badge import status -->
     <string name="web_stream_badge_importing">インポート中…</string>
     <string name="web_stream_badge_imported">バッジURLをインポートしました。</string>
@@ -3247,7 +3120,6 @@
     <string name="web_stream_badge_error_url_required">バッジJSON URLを入力してください。</string>
     <string name="web_stream_badge_error_url_scheme">バッジURLは http:// または https:// で始まる必要があります。</string>
     <string name="web_stream_badge_error_import_limit">最大%1$d個のバッジURLをインポートできます。</string>
-
     <!-- Playback — Buffer & Network settings -->
     <string name="playback_section_buffer_network">バッファ &amp; ネットワーク</string>
     <string name="playback_section_buffer_network_desc">メモリに保持するコンテンツ量とストリーム取得方法。</string>
@@ -3302,7 +3174,6 @@
     <string name="playback_net_connection_count_sub">並列TCP接続の数。数値を大きくするとメモリ使用量とスループットが増加しますが、逓減します。</string>
     <string name="playback_net_chunk_size">チャンクサイズ</string>
     <string name="playback_net_chunk_size_sub">接続あたりのダウンロードチャンクサイズ。大きなチャンクはオーバーヘッドを減らしますが、メモリ使用量が増えます。</string>
-
     <!-- Playback diagnostics card -->
     <string name="diag_last_playback_title">最後の再生診断</string>
     <string name="diag_no_data">再生データがまだありません。ストリームを再生し、ここに戻ってその再生のDV決定の詳細を確認してください。</string>
@@ -3348,10 +3219,8 @@
     <string name="diag_value_off">オフ</string>
     <string name="diag_value_conversions_fmt">%2$d中%1$d成功</string>
     <string name="diag_value_never_rendered">レンダリングなし</string>
-
     <!-- Player errors -->
     <string name="player_error_play_stream_failed">選択したストリームの再生に失敗しました</string>
-
     <!-- Size and speed units -->
     <string name="unit_size_b">%1$d B</string>
     <string name="unit_size_kb">%1$s KB</string>
@@ -3360,13 +3229,11 @@
     <string name="unit_speed_b_s">%1$d B/s</string>
     <string name="unit_speed_kb_s">%1$s KB/s</string>
     <string name="unit_speed_mb_s">%1$s MB/s</string>
-
     <!-- Misc fallbacks -->
     <string name="playback_estimated_memory_usage">推定メモリ使用量: %1$d / %2$d MB</string>
     <string name="profile_default_name">プロフィール%1$d</string>
     <string name="detail_tmdb_fallback_title">TMDB %1$d</string>
     <string name="collections_editor_tmdb_collection_fallback">TMDBコレクション%1$d</string>
-
     <!-- Stream Throughput Speed & Chunk Diagnostic Test -->
     <string name="stream_test_section_header">ストリームスループット診断</string>
     <string name="stream_test_card_title">最後に再生したストリームの速度テストを実行</string>
@@ -3388,7 +3255,6 @@
     <string name="stream_test_error_prefix">エラー: %1$s</string>
     <string name="stream_test_video_bitrate">平均ビデオビットレート: %1$s</string>
     <string name="stream_test_error_connection">接続に失敗しました。最後に再生したストリームリンクの有効期限が切れたか、到達不能の可能性があります。ビデオを再度再生して再試行してください。</string>
-
     <string name="random_episode_title">シャッフル</string>
     <string name="layout_random_episode_sub">任意のシリーズからエピソードをシャッフルします。オフにするとシャッフルが一時停止します。</string>
     <string name="random_episode_unwatched">未視聴エピソード</string>
@@ -3410,7 +3276,6 @@
     <string name="shuffle_save_failed">シャッフルを更新できませんでした。もう一度お試しください。</string>
     <string name="shuffle_change_selection">エピソードを選択</string>
     <string name="shuffle_badge">エピソードシャッフル有効</string>
-
     <!-- Subtitle AutoSync -->
     <string name="autosync_setting_title">字幕を自動同期</string>
     <string name="autosync_setting_description">選択したアドオン字幕をビデオに埋め込まれた字幕のタイミングに合わせます。</string>
@@ -3423,4 +3288,79 @@
     <string name="autosync_label_synced">自動同期済み</string>
     <string name="stream_resume_from_time">%1$s から再開</string>
     <string name="stream_resume_from_percent">%1$d%% から再開</string>
+    <string name="autoplay_priority_audio_languages_title">音声言語</string>
+    <string name="autoplay_priority_audio_languages_desc">言語を1つ以上選択してください。何も選択しない場合は、すべての言語が許可されます。</string>
+    <string name="autoplay_priority_audio_languages_any">すべて</string>
+    <string name="autoplay_priority_priority_title">優先する</string>
+    <string name="autoplay_priority_priority_desc">「画質」は現在の順序を維持します。「言語」は最初の言語のすべての画質を試してから次へ進みます。</string>
+    <string name="autoplay_priority_priority_quality">画質</string>
+    <string name="autoplay_priority_priority_language">言語</string>
+    <string name="autoplay_priority_audio_order_title">選択した言語（順序どおり）</string>
+    <string name="layout_cw_card_style_title">視聴を続けるのスタイル</string>
+    <string name="notflix_for_you">あなたにおすすめ</string>
+    <string name="notflix_player_seek_backward">%1$d秒戻る</string>
+    <string name="notflix_player_seek_forward">%1$d秒進む</string>
+    <string name="cd_notflix_sharpen_on">シャープネス オン</string>
+    <string name="cd_notflix_sharpen_off">シャープネス オフ</string>
+    <string name="notflix_intro_enabled">起動時にイントロ</string>
+    <string name="notflix_intro_sound">イントロの音</string>
+    <string name="notflix_intro_on">オン</string>
+    <string name="notflix_intro_off">オフ</string>
+    <string name="notflix_intro_skip">イントロをスキップ</string>
+    <string name="notflix_intro_help">このプロフィールとデバイスのみ。変更は次回アプリ起動時に適用されます。</string>
+    <string name="notflix_preview_enabled">カードの予告編</string>
+    <string name="notflix_preview_sound">予告編の音</string>
+    <string name="notflix_ui_sounds">インターフェースの音</string>
+    <string name="notflix_preview_help">このプロフィールとデバイスのみ。安定してフォーカスされたカードはプレビューを1回再生できます。動きを軽減するとアートワークは静止したままです。</string>
+    <string name="notflix_ratings_via_mdblist">評価 · MDBList</string>
+    <string name="notflix_ratings_rt_critics">Rotten Tomatoes · 批評家</string>
+    <string name="notflix_ratings_rt_audience">Rotten Tomatoes · 観客</string>
+    <string name="notflix_wikipedia_enabled">Wikipediaの抜粋</string>
+    <string name="notflix_wikipedia_help">このプロフィールとデバイスのみ。対象の詳細を開くと、公開識別子と記事タイトルでWikidataとWikipediaに問い合わせます。これらの外部リクエストを止めるにはオフにしてください。</string>
+    <string name="notflix_wikipedia_title">批評家の評価 · Wikipedia</string>
+    <string name="notflix_wikipedia_english">百科事典的な反響の抜粋 · 英語</string>
+    <string name="notflix_wikipedia_spanish">百科事典的な反響の抜粋 · スペイン語</string>
+    <string name="notflix_wikipedia_credit">Wikipediaの執筆者による抜粋 · CC BY-SA 4.0 · 抜粋・短縮</string>
+    <string name="notflix_wikipedia_source">出典と帰属</string>
+    <string name="notflix_wikipedia_section">セクション: %1$s</string>
+    <string name="notflix_wikipedia_revision">記事の版: %1$s</string>
+    <string name="notflix_wikipedia_fetched">取得日時: %1$s (UTC)</string>
+    <string name="notflix_wikipedia_changes">抜粋した段落と完全な文。参考文献とテキスト以外の要素は削除されています。これはRotten Tomatoesの総意でもAIの要約でもありません。自動翻訳はありません。</string>
+    <string name="notflix_wikipedia_close">閉じる</string>
+    <string name="notflix_home_collection_title">Notflix ホーム</string>
+    <string name="notflix_home_folder_popular_movies">人気の映画</string>
+    <string name="notflix_home_folder_popular_series">人気のシリーズ</string>
+    <string name="notflix_home_folder_animated_movies">アニメ映画</string>
+    <string name="notflix_home_folder_new_movies">新着映画</string>
+    <string name="notflix_home_folder_new_series">新着シリーズ</string>
+    <string name="notflix_home_folder_family_movies">ファミリー映画</string>
+    <string name="notflix_home_folder_action">アクション</string>
+    <string name="notflix_home_folder_comedy">コメディ</string>
+    <string name="notflix_home_folder_sci_fi">SF</string>
+    <string name="notflix_home_folder_drama_series">ドラマシリーズ</string>
+    <string name="notflix_home_folder_featured_movies">注目の映画</string>
+    <string name="notflix_kids_folder_animated_series">アニメシリーズ</string>
+    <string name="notflix_kids_folder_family_series">ファミリーシリーズ</string>
+    <string name="notflix_kids_tmdb_required">KIDSプロフィールでは、各タイトルの年齢区分を知るためにTMDBキーが必要です。</string>
+    <string name="notflix_collection_help">11 個のフォルダーを含む公式の %1$s コレクションを作成します。既存のコレクションと編集内容は保持されます。</string>
+    <string name="notflix_collection_create">%1$s を作成</string>
+    <string name="notflix_collection_creating">%1$s を作成中…</string>
+    <string name="notflix_collection_manage">コレクションを管理</string>
+    <string name="notflix_collection_created_local">このデバイスで作成されました。アカウントがないためアップロードされていません。</string>
+    <string name="notflix_collection_exists">この名前または識別子のコレクションは既に存在します。その編集内容は保持されています。</string>
+    <string name="notflix_collection_context_changed">プロフィールまたは外観が変更されました。作成は開始されていません。</string>
+    <string name="notflix_collection_account_pending">アカウントでの作成は安全な同期を待っています。コレクションは変更されていません。</string>
+    <string name="notflix_collection_failed">コレクションを作成できませんでした。既存のコレクションは保持されています。</string>
+    <string name="notflix_collection_account_checking">アカウントを確認中…</string>
+    <string name="notflix_collection_account_local">アカウントなし: コレクションはこのデバイスに保存されます。</string>
+    <string name="notflix_collection_see_all">すべて表示</string>
+    <string name="notflix_collection_empty">%1$s · 利用できるタイトルがありません</string>
+    <string name="notflix_collection_unavailable">%1$s · タイトルを読み込めません</string>
+    <string name="notflix_billboard_play">再生</string>
+    <string name="notflix_billboard_info">詳細情報</string>
+    <string name="notflix_billboard_film">映画</string>
+    <string name="notflix_billboard_series">シリーズ</string>
+    <string name="notflix_billboard_play_description">%1$sを再生</string>
+    <string name="notflix_billboard_info_description">詳細情報: %1$s</string>
+    <string name="notflix_billboard_select">タイトル %1$d / %2$d を選択</string>
 </resources>

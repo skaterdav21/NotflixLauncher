@@ -9,6 +9,7 @@ import com.nuvio.tv.data.remote.dto.trakt.TraktHistoryRemoveResponseDto
 import com.nuvio.tv.data.remote.dto.trakt.TraktHistoryAddRequestDto
 import com.nuvio.tv.data.remote.dto.trakt.TraktHistoryAddResponseDto
 import com.nuvio.tv.data.remote.dto.trakt.TraktHistoryItemDto
+import com.nuvio.tv.data.remote.dto.trakt.TraktCalendarShowDto
 import com.nuvio.tv.data.remote.dto.trakt.TraktCommentDto
 import com.nuvio.tv.data.remote.dto.trakt.TraktCreateOrUpdateListRequestDto
 import com.nuvio.tv.data.remote.dto.trakt.TraktListItemDto
@@ -96,6 +97,15 @@ interface TraktApi {
     suspend fun getLastActivities(
         @Header("Authorization") authorization: String
     ): Response<TraktLastActivitiesResponseDto>
+
+    /** Estrenos de las series de la cuenta; [startDate] en formato yyyy-MM-dd. */
+    @GET("calendars/my/shows/{start_date}/{days}")
+    suspend fun getMyShowsCalendar(
+        @Header("Authorization") authorization: String,
+        @Path("start_date") startDate: String,
+        @Path("days") days: Int,
+        @Query("extended") extended: String = "full"
+    ): Response<List<TraktCalendarShowDto>>
 
     @GET("sync/playback/{type}")
     suspend fun getPlayback(

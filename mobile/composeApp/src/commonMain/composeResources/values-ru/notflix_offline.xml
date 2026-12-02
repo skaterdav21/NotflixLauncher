@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_offline_send">Отправить на телевизор</string>
+    <string name="notflix_offline_address">Адрес или QR-ссылка</string>
+    <string name="notflix_offline_code">Код на телевизоре</string>
+    <string name="notflix_offline_send_instructions">На телевизоре откройте Загрузки → Получить с телефона и отсканируйте QR-код. Можно также вставить ссылку или ввести данные с экрана телевизора.</string>
+    <string name="notflix_offline_send_done">Видео скопировано. Его можно включить в разделе Загрузки на телевизоре.</string>
+    <string name="notflix_offline_send_failed">Копирование прервано. Проверьте Загрузки на телевизоре. Если видео нет, начните новый приём.</string>
+    <string name="notflix_offline_paired">Телевизор готов. Выберите завершённую загрузку для отправки.</string>
+    <string name="notflix_offline_local_missing">Загруженного файла больше нет на этом телефоне.</string>
+    <string name="notflix_offline_bad_code">Телевизор отклонил этот код. Отсканируйте текущий QR-код ещё раз.</string>
+    <string name="notflix_offline_expired">Сеанс на телевизоре истёк. Откройте Получить с телефона и отсканируйте новый QR-код.</string>
+    <string name="notflix_offline_tv_full">На телевизоре недостаточно места для этого видео.</string>
+    <string name="notflix_offline_unsupported">Телевизор не поддерживает этот формат видео.</string>
+    <string name="notflix_offline_unreachable">Не удалось подключиться к телевизору. Не закрывайте Получить с телефона и проверьте, что телефон и телевизор в одной локальной сети.</string>
+</resources>

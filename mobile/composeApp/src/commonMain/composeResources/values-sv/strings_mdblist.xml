@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_mdblist_connected_as">Ansluten som %1$s</string>
+    <string name="library_manage_lists">Hantera listor</string>
+    <string name="library_create_list">Skapa lista</string>
+    <string name="library_edit_list">Redigera lista</string>
+    <string name="library_list_name">Namn</string>
+    <string name="library_list_description">Beskrivning</string>
+    <string name="library_list_delete">Radera denna lista?</string>
+    <string name="library_list_delete_action">Ta bort</string>
+    <string name="library_lists_empty">Inga personliga listor ännu.</string>
+    <string name="library_create_list_action">Skapa</string>
+    <string name="library_list_privacy">Sekretess</string>
+</resources>

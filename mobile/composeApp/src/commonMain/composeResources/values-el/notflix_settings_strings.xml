@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_settings_profile_account">Προφίλ και λογαριασμός</string>
+    <string name="notflix_settings_home">Αρχική οθόνη</string>
+    <string name="notflix_settings_connected_accounts">Συνδεδεμένοι λογαριασμοί</string>
+    <string name="notflix_settings_system">Σύστημα</string>
+    <string name="notflix_settings_advanced_options">Σύνθετες επιλογές</string>
+    <string name="notflix_settings_trailers">Τρέιλερ</string>
+    <string name="notflix_settings_updates">Ενημερώσεις</string>
+    <string name="notflix_settings_anime_skip">Anime-Skip</string>
+    <string name="notflix_settings_reset_scope">Θα επαναφερθούν μόνο οι προτιμήσεις της λίστας. Λογαριασμοί, κλειδιά, προφίλ, PIN, βιβλιοθήκη και πρόοδος διατηρούνται. Αν η λίστα είναι κενή, δεν υπάρχει τίποτα για επαναφορά.</string>
+    <string name="notflix_settings_playback">Αναπαραγωγή</string>
+    <string name="notflix_settings_subtitles">Υπότιτλοι</string>
+    <string name="notflix_settings_addons">Πρόσθετα</string>
+    <string name="notflix_settings_reset">Επαναφορά σε προεπιλογή</string>
+    <string name="notflix_settings_downloads">Λήψεις</string>
+</resources>

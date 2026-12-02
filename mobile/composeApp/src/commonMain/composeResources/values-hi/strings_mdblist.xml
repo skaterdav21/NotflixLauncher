@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_mdblist_connected_as">%1$s के रूप में कनेक्टेड</string>
+    <string name="library_manage_lists">लिस्ट मैनेज करें</string>
+    <string name="library_list_name">नाम</string>
+    <string name="library_list_description">विवरण</string>
+    <string name="library_list_delete">क्या इस लिस्ट को हटाएँ?</string>
+    <string name="library_list_delete_action">हटाएँ</string>
+    <string name="library_lists_empty">अभी कोई व्यक्तिगत लिस्ट नहीं है।</string>
+    <string name="library_create_list_action">बनाएँ</string>
+    <string name="library_list_privacy">गोपनीयता</string>
+</resources>

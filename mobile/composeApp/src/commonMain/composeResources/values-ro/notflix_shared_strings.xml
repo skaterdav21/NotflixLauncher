@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Notflix mobile translations. -->
+    <string name="compose_player_speed">Viteză redare</string>
+    <string name="random_episode_title">Redare aleatorie</string>
+    <string name="shuffle_stop">Oprește redarea aleatorie</string>
+</resources>

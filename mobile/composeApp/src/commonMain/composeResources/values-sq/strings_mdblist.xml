@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_mdblist_connected_as">Lidhur si %1$s</string>
+    <string name="settings_mdblist_finish_sign_in">Përfundo miratimin e lidhjes</string>
+    <string name="settings_mdblist_sync_now">Sinkronizo tani</string>
+    <string name="library_manage_lists">Menaxho listat</string>
+    <string name="library_create_list">Krijo listë</string>
+    <string name="library_edit_list">Redakto listën</string>
+    <string name="library_list_name">Emri</string>
+    <string name="library_list_description">Përshkrimi</string>
+    <string name="library_list_public">Publike</string>
+    <string name="library_list_delete">Të fshihet kjo listë?</string>
+    <string name="library_list_delete_action">Fshi</string>
+    <string name="library_list_save_failed">Ruajtja e listës dështoi</string>
+    <string name="library_lists_empty">Ende nuk ka lista personale.</string>
+    <string name="library_create_list_action">Krijo</string>
+    <string name="library_list_privacy">Privatësia</string>
+    <string name="library_list_delete_failed">Fshirja e listës dështoi</string>
+    <string name="library_list_link">Lidhje</string>
+    <string name="library_list_friends">Miqtë</string>
+</resources>

@@ -1,9 +1,9 @@
 package com.nuvio.tv.core.tmdb
 
 import android.content.Context
-import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.R
 import com.nuvio.tv.core.network.NetworkResult
+import com.nuvio.tv.data.local.NotflixIntegrationConfig
 import com.nuvio.tv.data.local.TmdbSettingsDataStore
 import com.nuvio.tv.data.remote.api.TmdbApi
 import com.nuvio.tv.data.remote.api.TmdbCollectionSearchResult
@@ -16,10 +16,15 @@ import com.nuvio.tv.domain.model.CatalogRow
 import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.PosterShape
+import com.nuvio.tv.domain.model.RatingSource
 import com.nuvio.tv.domain.model.TmdbCollectionMediaType
+import com.nuvio.tv.domain.model.TmdbCollectionFilters
 import com.nuvio.tv.domain.model.TmdbCollectionSort
 import com.nuvio.tv.domain.model.TmdbCollectionSource
 import com.nuvio.tv.domain.model.TmdbCollectionSourceType
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
@@ -31,6 +36,11 @@ import javax.inject.Inject
 import javax.inject.Singleton
 import dagger.hilt.android.qualifiers.ApplicationContext
 
+/** M68: minimum size of a certificate-filtered KIDS row before it is completed. */
+private const val CERTIFIED_ROW_MIN = 20
+private const val CERTIFIED_FALLBACK_COUNTRY = "US"
+private const val CERTIFIED_FALLBACK_RATING = "G"
+
 data class TmdbSourceImportMetadata(
     val title: String? = null,
     val coverImageUrl: String? = null
@@ -40,15 +50,32 @@ data class TmdbSourceImportMetadata(
 class TmdbCollectionSourceResolver @Inject constructor(
     @ApplicationContext private val appContext: Context,
     private val tmdbApi: TmdbApi,
-    private val tmdbSettingsDataStore: TmdbSettingsDataStore
+    private val tmdbSettingsDataStore: TmdbSettingsDataStore,
+    private val integrationConfig: NotflixIntegrationConfig
 ) {
     private fun string(resId: Int): String = appContext.getString(resId)
+    private fun tmdbKey(): String = integrationConfig.tmdbApiKey()
+    private fun tmdbError(): String = string(R.string.notflix_provider_tmdb_missing)
 
     fun resolve(source: TmdbCollectionSource, page: Int = 1): Flow<NetworkResult<CatalogRow>> = flow {
         emit(NetworkResult.Loading)
+        if (!integrationConfig.isTmdbEnabled()) {
+            emit(NetworkResult.Error(tmdbError()))
+            return@flow
+        }
         val result = runCatching {
             withContext(Dispatchers.IO) {
-                val language = tmdbSettingsDataStore.settings.first().language
+                val rawLanguage = tmdbSettingsDataStore.settings.first().language
+                val language = when (rawLanguage.trim().replace('_', '-').lowercase()) {
+                    "es" -> "es-ES"
+                    "es-419" -> "es-MX"
+                    "pt-br" -> "pt-BR"
+                    "pt" -> "pt-PT"
+                    "fr" -> "fr-FR"
+                    "de" -> "de-DE"
+                    "it" -> "it-IT"
+                    else -> rawLanguage
+                }
                 when (source.sourceType) {
                     TmdbCollectionSourceType.LIST -> resolveList(source, language, page)
                     TmdbCollectionSourceType.COLLECTION -> resolveCollection(source, language)
@@ -62,24 +89,28 @@ class TmdbCollectionSourceResolver @Inject constructor(
         }
         result.fold(
             onSuccess = { emit(NetworkResult.Success(it)) },
-            onFailure = { emit(NetworkResult.Error(it.message ?: string(R.string.tmdb_error_load_source))) }
+            onFailure = {
+                if (it is CancellationException) throw it
+                emit(NetworkResult.Error(it.message ?: string(R.string.tmdb_error_load_source)))
+            }
         )
     }
 
     suspend fun searchCompanies(query: String): List<TmdbCompanySearchResult> = withContext(Dispatchers.IO) {
-        if (query.isBlank()) return@withContext emptyList()
-        tmdbApi.searchCompanies(BuildConfig.TMDB_API_KEY, query.trim()).body()?.results.orEmpty()
+        if (query.isBlank() || !integrationConfig.isTmdbEnabled()) return@withContext emptyList()
+        tmdbApi.searchCompanies(tmdbKey(), query.trim()).body()?.results.orEmpty()
     }
 
     suspend fun searchCollections(query: String): List<TmdbCollectionSearchResult> = withContext(Dispatchers.IO) {
-        if (query.isBlank()) return@withContext emptyList()
+        if (query.isBlank() || !integrationConfig.isTmdbEnabled()) return@withContext emptyList()
         val language = tmdbSettingsDataStore.settings.first().language
-        tmdbApi.searchCollections(BuildConfig.TMDB_API_KEY, query.trim(), language).body()?.results.orEmpty()
+        tmdbApi.searchCollections(tmdbKey(), query.trim(), language).body()?.results.orEmpty()
     }
 
     suspend fun listImportMetadata(id: Int): TmdbSourceImportMetadata = withContext(Dispatchers.IO) {
+        if (!integrationConfig.isTmdbEnabled()) error(tmdbError())
         val language = tmdbSettingsDataStore.settings.first().language
-        val body = tmdbApi.getListDetails(id, BuildConfig.TMDB_API_KEY, language, 1).body()
+        val body = tmdbApi.getListDetails(id, tmdbKey(), language, 1).body()
             ?: error(string(R.string.tmdb_error_list_not_found))
         TmdbSourceImportMetadata(
             title = body.name?.takeIf { it.isNotBlank() }
@@ -87,8 +118,9 @@ class TmdbCollectionSourceResolver @Inject constructor(
     }
 
     suspend fun collectionImportMetadata(id: Int): TmdbSourceImportMetadata = withContext(Dispatchers.IO) {
+        if (!integrationConfig.isTmdbEnabled()) error(tmdbError())
         val language = tmdbSettingsDataStore.settings.first().language
-        val body = tmdbApi.getCollectionDetails(id, BuildConfig.TMDB_API_KEY, language).body()
+        val body = tmdbApi.getCollectionDetails(id, tmdbKey(), language).body()
             ?: error(string(R.string.tmdb_error_collection_not_found))
         TmdbSourceImportMetadata(
             title = body.name?.takeIf { it.isNotBlank() },
@@ -97,7 +129,8 @@ class TmdbCollectionSourceResolver @Inject constructor(
     }
 
     suspend fun companyImportMetadata(id: Int): TmdbSourceImportMetadata = withContext(Dispatchers.IO) {
-        val body = tmdbApi.getCompanyDetails(id, BuildConfig.TMDB_API_KEY).body()
+        if (!integrationConfig.isTmdbEnabled()) error(tmdbError())
+        val body = tmdbApi.getCompanyDetails(id, tmdbKey()).body()
             ?: error(string(R.string.tmdb_error_company_not_found))
         TmdbSourceImportMetadata(
             title = body.name?.takeIf { it.isNotBlank() },
@@ -106,7 +139,8 @@ class TmdbCollectionSourceResolver @Inject constructor(
     }
 
     suspend fun networkImportMetadata(id: Int): TmdbSourceImportMetadata = withContext(Dispatchers.IO) {
-        val body = tmdbApi.getNetworkDetails(id, BuildConfig.TMDB_API_KEY).body()
+        if (!integrationConfig.isTmdbEnabled()) error(tmdbError())
+        val body = tmdbApi.getNetworkDetails(id, tmdbKey()).body()
             ?: error(string(R.string.tmdb_error_network_not_found))
         TmdbSourceImportMetadata(
             title = body.name?.takeIf { it.isNotBlank() },
@@ -115,8 +149,9 @@ class TmdbCollectionSourceResolver @Inject constructor(
     }
 
     suspend fun personImportMetadata(id: Int): TmdbSourceImportMetadata = withContext(Dispatchers.IO) {
+        if (!integrationConfig.isTmdbEnabled()) error(tmdbError())
         val language = tmdbSettingsDataStore.settings.first().language
-        val body = tmdbApi.getPersonDetails(id, BuildConfig.TMDB_API_KEY, language).body()
+        val body = tmdbApi.getPersonDetails(id, tmdbKey(), language).body()
             ?: error(string(R.string.tmdb_error_person_not_found))
         TmdbSourceImportMetadata(
             title = body.name?.takeIf { it.isNotBlank() },
@@ -125,8 +160,8 @@ class TmdbCollectionSourceResolver @Inject constructor(
     }
 
     suspend fun searchKeywords(query: String): Map<Int, String> = withContext(Dispatchers.IO) {
-        if (query.isBlank()) return@withContext emptyMap()
-        tmdbApi.searchKeywords(BuildConfig.TMDB_API_KEY, query.trim()).body()?.results.orEmpty()
+        if (query.isBlank() || !integrationConfig.isTmdbEnabled()) return@withContext emptyMap()
+        tmdbApi.searchKeywords(tmdbKey(), query.trim()).body()?.results.orEmpty()
             .mapNotNull { result ->
                 val name = result.name?.takeIf { it.isNotBlank() } ?: return@mapNotNull null
                 result.id to name
@@ -135,10 +170,11 @@ class TmdbCollectionSourceResolver @Inject constructor(
     }
 
     suspend fun genres(mediaType: TmdbCollectionMediaType): Map<Int, String> = withContext(Dispatchers.IO) {
+        if (!integrationConfig.isTmdbEnabled()) return@withContext emptyMap()
         val language = tmdbSettingsDataStore.settings.first().language
         val response = when (mediaType) {
-            TmdbCollectionMediaType.MOVIE -> tmdbApi.getMovieGenres(BuildConfig.TMDB_API_KEY, language)
-            TmdbCollectionMediaType.TV -> tmdbApi.getTvGenres(BuildConfig.TMDB_API_KEY, language)
+            TmdbCollectionMediaType.MOVIE -> tmdbApi.getMovieGenres(tmdbKey(), language)
+            TmdbCollectionMediaType.TV -> tmdbApi.getTvGenres(tmdbKey(), language)
         }
         response.body()?.genres.orEmpty().associate { it.id to it.name }
     }
@@ -160,7 +196,7 @@ class TmdbCollectionSourceResolver @Inject constructor(
 
     private suspend fun resolveList(source: TmdbCollectionSource, language: String, page: Int): CatalogRow {
         val id = source.tmdbId ?: error(string(R.string.tmdb_error_missing_list_id))
-        val body = tmdbApi.getListDetails(id, BuildConfig.TMDB_API_KEY, language, page).body()
+        val body = tmdbApi.getListDetails(id, tmdbKey(), language, page).body()
             ?: error(string(R.string.tmdb_error_list_not_found))
         val items = body.items.orEmpty()
             .mapNotNull { it.toPreview() }
@@ -176,7 +212,7 @@ class TmdbCollectionSourceResolver @Inject constructor(
 
     private suspend fun resolveCollection(source: TmdbCollectionSource, language: String): CatalogRow {
         val id = source.tmdbId ?: error(string(R.string.tmdb_error_missing_collection_id))
-        val body = tmdbApi.getCollectionDetails(id, BuildConfig.TMDB_API_KEY, language).body()
+        val body = tmdbApi.getCollectionDetails(id, tmdbKey(), language).body()
             ?: error(string(R.string.tmdb_error_collection_not_found))
         val items = body.parts.orEmpty()
             .mapNotNull {
@@ -194,6 +230,7 @@ class TmdbCollectionSourceResolver @Inject constructor(
                     releaseInfo = it.releaseDate?.take(4),
                     released = it.releaseDate?.takeIf { value -> value.isNotBlank() },
                     imdbRating = it.voteAverage?.toFloat(),
+                    ratingSource = RatingSource.TMDB,
                     voteCount = it.voteCount,
                     genres = emptyList()
                 )
@@ -209,7 +246,7 @@ class TmdbCollectionSourceResolver @Inject constructor(
 
     private suspend fun resolvePersonCredits(source: TmdbCollectionSource, language: String): CatalogRow {
         val id = source.tmdbId ?: error(string(R.string.tmdb_error_missing_person_id))
-        val body = tmdbApi.getPersonCombinedCredits(id, BuildConfig.TMDB_API_KEY, language).body()
+        val body = tmdbApi.getPersonCombinedCredits(id, tmdbKey(), language).body()
             ?: error(string(R.string.tmdb_error_person_credits_not_found))
         val items = when (source.sourceType) {
             TmdbCollectionSourceType.DIRECTOR -> body.crew.orEmpty()
@@ -237,7 +274,7 @@ class TmdbCollectionSourceResolver @Inject constructor(
         val today = LocalDate.now().toString()
         val response = when (mediaType) {
             TmdbCollectionMediaType.MOVIE -> tmdbApi.discoverMovies(
-                apiKey = BuildConfig.TMDB_API_KEY,
+                apiKey = tmdbKey(),
                 language = language,
                 page = page,
                 sortBy = movieSort(source.sortBy),
@@ -263,10 +300,17 @@ class TmdbCollectionSourceResolver @Inject constructor(
                 withWatchMonetizationTypes = if (!filters.withWatchProviders.isNullOrBlank()) "flatrate|free|ads|rent|buy" else null,
                 withoutCompanies = filters.withoutCompanies,
                 withoutGenres = filters.withoutGenres,
-                withoutWatchProviders = filters.withoutWatchProviders
+                withoutWatchProviders = filters.withoutWatchProviders,
+                // M68: certified rows ask TMDB to filter by age on its side.
+                certificationCountry = filters.certificationCountry,
+                certification = filters.certification,
+                certificationLte = filters.certificationLte,
+                runtimeLte = filters.runtimeLte,
+                runtimeGte = filters.runtimeGte,
+                includeAdult = false
             ).body()
             TmdbCollectionMediaType.TV -> tmdbApi.discoverTv(
-                apiKey = BuildConfig.TMDB_API_KEY,
+                apiKey = tmdbKey(),
                 language = language,
                 page = page,
                 sortBy = tvSort(source.sortBy),
@@ -300,13 +344,70 @@ class TmdbCollectionSourceResolver @Inject constructor(
                 withoutWatchProviders = filters.withoutWatchProviders
             ).body()
         } ?: error(string(R.string.tmdb_error_discover_no_data))
-        val items = response.results.orEmpty().mapNotNull { it.toPreview(mediaType) }.distinctBy { it.id }
+        val certifiedTp = mediaType == TmdbCollectionMediaType.MOVIE &&
+            isCertifiedAllAgesFilter(filters)
+        val initialItems = response.results.orEmpty()
+            .mapNotNull { result ->
+                result.toPreview(mediaType)?.let { preview ->
+                    // Trust server-certified Discover queries so Kids rows skip 20+ redundant HTTP calls.
+                    if (certifiedTp && preview.ageRating.isNullOrBlank()) preview.copy(ageRating = "TP") else preview
+                }
+            }
+            .distinctBy { it.id }
+        val items = if (mediaType == TmdbCollectionMediaType.MOVIE) {
+            completeCertifiedMovies(initialItems, filters, source, language, page)
+        } else {
+            initialItems
+        }
         return row(
             source = source.copy(mediaType = mediaType),
             page = response.page ?: page,
             hasMore = (response.page ?: page) < (response.totalPages ?: page) && items.isNotEmpty(),
             items = items
         )
+    }
+
+    private fun isCertifiedAllAgesFilter(filters: TmdbCollectionFilters): Boolean {
+        val country = filters.certificationCountry?.uppercase().orEmpty()
+        val cert = filters.certification?.uppercase().orEmpty()
+        val certLte = filters.certificationLte?.uppercase().orEmpty()
+        return (country == "ES" && (cert == "A|AI" || cert == "A" || certLte == "A" || certLte == "AI")) ||
+            (country == "US" && (cert == "G" || certLte == "G"))
+    }
+
+    /** M68: complete certified Kids movie rows in parallel (US G + page 2) for a rich, instant catalog. */
+    private suspend fun completeCertifiedMovies(
+        items: List<MetaPreview>,
+        filters: TmdbCollectionFilters,
+        source: TmdbCollectionSource,
+        language: String,
+        page: Int
+    ): List<MetaPreview> {
+        if (page != 1 || filters.certificationCountry != "ES" ||
+            (filters.certification != "A|Ai" && filters.certificationLte != "A")
+        ) return items
+        val targetSize = 20
+        if (items.size >= targetSize) return items
+        val extra = try {
+            resolveDiscover(
+                source.copy(
+                    filters = filters.copy(
+                        certificationCountry = CERTIFIED_FALLBACK_COUNTRY,
+                        certification = CERTIFIED_FALLBACK_RATING,
+                        certificationLte = null
+                    )
+                ),
+                language,
+                page = 1
+            ).items
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            emptyList()
+        }
+        val seen = items.mapTo(mutableSetOf()) { it.id }
+        return items + extra.asSequence().filter { seen.add(it.id) }
+            .take((targetSize - items.size).coerceAtLeast(0)).toList()
     }
 
     private fun row(source: TmdbCollectionSource, page: Int, hasMore: Boolean, items: List<MetaPreview>): CatalogRow {
@@ -371,6 +472,7 @@ class TmdbCollectionSourceResolver @Inject constructor(
             releaseInfo = (releaseDate ?: firstAirDate)?.take(4),
             released = (releaseDate ?: firstAirDate)?.takeIf { it.isNotBlank() },
             imdbRating = voteAverage?.toFloat(),
+            ratingSource = RatingSource.TMDB,
             voteCount = voteCount,
             genres = emptyList()
         )
@@ -403,6 +505,7 @@ class TmdbCollectionSourceResolver @Inject constructor(
                 TmdbCollectionMediaType.TV -> firstAirDate?.takeIf { it.isNotBlank() }
             },
             imdbRating = voteAverage?.toFloat(),
+            ratingSource = RatingSource.TMDB,
             voteCount = voteCount,
             genres = emptyList()
         )
@@ -434,6 +537,7 @@ class TmdbCollectionSourceResolver @Inject constructor(
                 TmdbCollectionMediaType.TV -> firstAirDate?.takeIf { it.isNotBlank() }
             },
             imdbRating = voteAverage?.toFloat(),
+            ratingSource = RatingSource.TMDB,
             voteCount = voteCount,
             genres = emptyList()
         )
@@ -465,6 +569,7 @@ class TmdbCollectionSourceResolver @Inject constructor(
                 TmdbCollectionMediaType.TV -> firstAirDate?.takeIf { it.isNotBlank() }
             },
             imdbRating = voteAverage?.toFloat(),
+            ratingSource = RatingSource.TMDB,
             voteCount = voteCount,
             genres = emptyList()
         )

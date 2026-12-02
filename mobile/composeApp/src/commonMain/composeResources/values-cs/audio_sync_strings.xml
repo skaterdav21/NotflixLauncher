@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_sync_setting_title">Synchronizovat titulky podle zvuku</string>
+    <string name="audio_sync_setting_description">Zarovná titulky podle dialogů, když automatická synchronizace nenajde spolehlivou shodu.</string>
+    <string name="audio_sync_model_title">Anglický řečový model (%1$d MB)</string>
+    <string name="audio_sync_model_description">Volitelné. Rozpoznává anglickou řeč a páruje ji s externími anglickými titulky pro rychlejší a přesnější synchronizaci. Využívá více CPU a paměti.</string>
+    <string name="audio_sync_model_downloading">Stahování… %1$d%%</string>
+    <string name="audio_sync_model_ready">Staženo. Pokud se přehrávání zasekává, smažte model a synchronizujte jen detekcí řeči.</string>
+    <string name="audio_sync_model_failed">Stažení selhalo. Klepnutím zkuste znovu. Detekce řeči nadále funguje.</string>
+    <string name="audio_sync_model_download">Stáhnout</string>
+    <string name="audio_sync_model_delete">Smazat</string>
+    <string name="audio_sync_sampling_title">Vzorkování zvuku</string>
+    <string name="audio_sync_sampling_description">Poslouchá dialogy předem, aby synchronizaci našel dříve.</string>
+    <string name="audio_sync_sampling_off">Vypnuto</string>
+    <string name="audio_sync_sampling_low">Nízké</string>
+    <string name="audio_sync_sampling_high">Vysoké</string>
+    <string name="audio_sync_sampling_off_description">Poslouchá jen aktuální přehrávání, synchronizace proto trvá déle. Nefunguje s přehrávačem mpv.</string>
+    <string name="audio_sync_sampling_low_description">Poslouchá předem několik dialogových scén přes jedno spojení navíc, až 75 MB na titul. Používá se i místo Vysokého v měřených sítích.</string>
+    <string name="audio_sync_sampling_high_description">Nejrychlejší synchronizace. Poslouchá více scén přes více spojení, obvykle až 150 MB na titul, a zatěžuje více CPU. Některé servery omezují počet spojení.</string>
+    <string name="licenses_attributions_audio_sync_title">Synchronizace titulků podle zvuku</string>
+    <string name="licenses_attributions_audio_sync_body">Detekce řeči používá váhy Silero VAD v5 (MIT, Silero Team). Volitelné rozpoznávání řeči používá sherpa-onnx (Apache-2.0, k2-fsa) a anglický model Zipformer GigaSpeech (Apache-2.0).</string>
+    <string name="licenses_attributions_audio_sync_license">Úplná oznámení jsou v aplikaci v licenses/audio_sync_NOTICE.md.</string>
+</resources>

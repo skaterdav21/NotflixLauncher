@@ -173,6 +173,7 @@ class LibraryViewModel @Inject constructor(
     private val watchProgressRepository: com.nuvio.tv.domain.repository.WatchProgressRepository,
     private val watchedSeriesStateHolder: com.nuvio.tv.data.local.WatchedSeriesStateHolder,
     private val profileManager: com.nuvio.tv.core.profile.ProfileManager,
+    private val ageGate: com.nuvio.tv.core.profile.ActiveProfileAgeGate,
     val posterOptions: com.nuvio.tv.ui.components.posteroptions.PosterOptionsController,
     @ApplicationContext private val context: Context
 ) : ViewModel() {
@@ -200,6 +201,18 @@ class LibraryViewModel @Inject constructor(
                 if (selectedSortOverride?.first != profileId) selectedSortOverride = null
                 onCloseManageLists()
             }
+        }
+        // Device-local age limit changes re-project the visible library list.
+        viewModelScope.launch {
+            ageGate.snapshot.collect {
+                _uiState.update { state -> state.withVisibleItems() }
+            }
+        }
+        viewModelScope.launch {
+            combine(libraryRepository.libraryItems, ageGate.limit) { items, limit -> items to limit }
+                .collectLatest { (items, limit) ->
+                    if (limit != null) ageGate.prefetch(items.map { it.toAgePreview() })
+                }
         }
         observeCloudLibrarySettings()
         viewModelScope.launch {
@@ -905,12 +918,33 @@ class LibraryViewModel @Inject constructor(
     private fun LibraryEntry.extractYear(): String? =
         releaseInfo?.let { YEAR_REGEX.find(it)?.value }
 
+    private fun LibraryEntry.toAgePreview(): com.nuvio.tv.domain.model.MetaPreview =
+        com.nuvio.tv.domain.model.MetaPreview(
+            id = id,
+            type = com.nuvio.tv.domain.model.ContentType.fromString(type),
+            rawType = type,
+            name = name,
+            poster = poster,
+            posterShape = posterShape,
+            background = background,
+            logo = logo,
+            description = description,
+            releaseInfo = releaseInfo,
+            imdbRating = imdbRating,
+            genres = genres,
+            imdbId = imdbId
+        )
+
     private fun LibraryUiState.withVisibleItems(): LibraryUiState {
+        val ageLimit = ageGate.currentLimit()
+        val ratedItems = if (ageLimit == null) allItems else allItems.filter { entry ->
+            com.nuvio.tv.core.profile.isAllowed(ageLimit, ageGate.knownRating(entry.type, entry.id))
+        }
         val listFiltered = if (sourceMode.providerId != null) {
             val listKey = selectedListKey ?: ""
-            allItems.filter { entry -> entry.listKeys.contains(listKey) }
+            ratedItems.filter { entry -> entry.listKeys.contains(listKey) }
         } else {
-            allItems
+            ratedItems
         }
 
         // Step 2: Type filter

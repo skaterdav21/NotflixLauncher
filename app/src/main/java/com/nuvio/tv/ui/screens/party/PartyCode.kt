@@ -12,6 +12,7 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -59,8 +60,10 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.party.PARTY_CODE_ALPHABET
 import com.nuvio.tv.core.party.PARTY_CODE_LENGTH
+import com.nuvio.tv.ui.appearance.LocalNotflixPresentation
 import com.nuvio.tv.ui.screens.settings.settingsOptionRow
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.appearance.NotflixVisualSpec as Spec
 
 @Composable
 internal fun CodeSlots(
@@ -78,6 +81,7 @@ internal fun CodeSlots(
             repeat(PARTY_CODE_LENGTH) { index ->
                 CodeSlot(
                     char = code.getOrNull(index),
+                    filled = partyCodeSlotFilled(code, index),
                     active = index == activeIndex,
                     textStyle = textStyle,
                     modifier = Modifier
@@ -92,20 +96,39 @@ internal fun CodeSlots(
 @Composable
 private fun CodeSlot(
     char: Char?,
+    filled: Boolean,
     active: Boolean,
     textStyle: TextStyle,
     modifier: Modifier = Modifier,
 ) {
+    val notflix = LocalNotflixPresentation.current.active
+    val reducedMotion = LocalNotflixPresentation.current.reduceHomeMotion
     val lineColor by animateColorAsState(
-        targetValue = when {
-            active -> NuvioTheme.colors.Secondary
-            char != null -> NuvioTheme.colors.TextSecondary
-            else -> NuvioTheme.colors.Border
+        targetValue = if (notflix) {
+            when {
+                filled -> Spec.Accent
+                active -> Spec.Secondary
+                else -> Spec.Divider
+            }
+        } else {
+            when {
+                active -> NuvioTheme.colors.Secondary
+                filled -> NuvioTheme.colors.TextSecondary
+                else -> NuvioTheme.colors.Border
+            }
         },
-        animationSpec = tween(180),
+        animationSpec = if (notflix && reducedMotion) snap() else tween(if (notflix) Spec.FOCUS_MS else 180),
         label = "codeSlotLine",
     )
-    val lineHeight by animateDpAsState(if (active) NuvioTheme.strokes.heavy else NuvioTheme.strokes.medium, tween(180), label = "codeSlotLineHeight")
+    val lineHeight by animateDpAsState(
+        targetValue = if (notflix) {
+            2.dp
+        } else {
+            if (active) NuvioTheme.strokes.heavy else NuvioTheme.strokes.medium
+        },
+        animationSpec = if (notflix && reducedMotion) snap() else tween(180),
+        label = "codeSlotLineHeight",
+    )
     Column(
         modifier = modifier,
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -118,18 +141,23 @@ private fun CodeSlot(
         ) {
             AnimatedContent(
                 targetState = char,
+                // M51 (revisión GLM): con movimiento reducido, sin escala ni muelle (principio 5).
                 transitionSpec = {
-                    (fadeIn(tween(120)) + scaleIn(spring(Spring.DampingRatioMediumBouncy, Spring.StiffnessMedium), initialScale = 0.5f)) togetherWith
-                        fadeOut(tween(90))
+                    if (notflix && reducedMotion) {
+                        fadeIn(tween(120)) togetherWith fadeOut(tween(90))
+                    } else {
+                        (fadeIn(tween(120)) + scaleIn(spring(Spring.DampingRatioMediumBouncy, Spring.StiffnessMedium), initialScale = 0.5f)) togetherWith
+                            fadeOut(tween(90))
+                    }
                 },
                 label = "codeSlotChar",
             ) { value ->
                 if (value != null) {
                     Text(
                         text = value.toString(),
-                        style = textStyle,
+                        style = if (notflix) textStyle.copy(fontFamily = Spec.BodyFont) else textStyle,
                         fontWeight = FontWeight.SemiBold,
-                        color = NuvioTheme.colors.TextPrimary,
+                        color = if (notflix) Spec.Text else NuvioTheme.colors.TextPrimary,
                     )
                 } else if (active) {
                     Caret()
@@ -140,7 +168,7 @@ private fun CodeSlot(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(lineHeight)
-                .clip(CircleShape)
+                .then(if (notflix) Modifier else Modifier.clip(CircleShape))
                 .background(lineColor),
         )
     }
@@ -176,6 +204,7 @@ internal fun CodeKeypad(
     submitFocusRequester: FocusRequester,
     modifier: Modifier = Modifier,
 ) {
+    val notflix = LocalNotflixPresentation.current.active
     Column(
         modifier = modifier.onPreviewKeyEvent { event ->
             val native = event.nativeKeyEvent
@@ -197,56 +226,90 @@ internal fun CodeKeypad(
     ) {
         Column(
             modifier = Modifier.settingsOptionRow(firstKeyFocusRequester),
-            verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
+            verticalArrangement = Arrangement.spacedBy(if (notflix) 8.dp else NuvioTheme.spacing.sm),
         ) {
-            PARTY_CODE_ALPHABET.chunked(KEYPAD_COLUMNS).forEachIndexed { rowIndex, row ->
-                Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+            partyKeypadRows().forEachIndexed { rowIndex, row ->
+                Row(horizontalArrangement = Arrangement.spacedBy(if (notflix) 8.dp else NuvioTheme.spacing.sm)) {
                     row.forEachIndexed { columnIndex, character ->
-                        KeypadButton(
-                            onClick = { onKey(character) },
-                            enabled = enabled,
-                            modifier = Modifier
-                                .weight(1f)
-                                .then(
-                                    if (rowIndex == 0 && columnIndex == 0) Modifier.focusRequester(firstKeyFocusRequester)
-                                    else Modifier
-                                ),
-                        ) {
-                            Text(
-                                text = character.toString(),
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.SemiBold,
+                        val focusModifier = if (rowIndex == 0 && columnIndex == 0) {
+                            Modifier.focusRequester(firstKeyFocusRequester)
+                        } else {
+                            Modifier
+                        }
+                        if (notflix) {
+                            NotflixKeyButton(
+                                onClick = { onKey(character) },
+                                enabled = enabled,
+                                label = character.toString(),
+                                testTag = "notflix-party-key-$character",
+                                modifier = focusModifier.size(52.dp),
                             )
+                        } else {
+                            KeypadButton(
+                                onClick = { onKey(character) },
+                                enabled = enabled,
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .then(focusModifier),
+                            ) {
+                                Text(
+                                    text = character.toString(),
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.SemiBold,
+                                )
+                            }
                         }
                     }
                 }
             }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
-            KeypadButton(
-                onClick = onDelete,
-                enabled = enabled,
-                modifier = Modifier.weight(1f),
-            ) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Rounded.Backspace,
-                    contentDescription = stringResource(R.string.action_delete),
-                    modifier = Modifier.size(20.dp),
+        Row(horizontalArrangement = Arrangement.spacedBy(if (notflix) 8.dp else NuvioTheme.spacing.sm)) {
+            if (notflix) {
+                NotflixKeyButton(
+                    onClick = onDelete,
+                    enabled = enabled,
+                    icon = Icons.AutoMirrored.Rounded.Backspace,
+                    iconDescription = stringResource(R.string.action_delete),
+                    testTag = "notflix-party-delete",
+                    modifier = Modifier.size(52.dp),
                 )
-            }
-            KeypadButton(
-                onClick = onSubmit,
-                enabled = enabled && canSubmit && !busy,
-                primary = true,
-                modifier = Modifier
-                    .weight(3f)
-                    .focusRequester(submitFocusRequester),
-            ) {
-                Text(
-                    text = stringResource(R.string.party_join_action),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold,
+                NotflixKeyButton(
+                    onClick = onSubmit,
+                    enabled = enabled && canSubmit && !busy,
+                    label = stringResource(R.string.party_join_action),
+                    primary = true,
+                    testTag = "notflix-party-join",
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(52.dp)
+                        .focusRequester(submitFocusRequester),
                 )
+            } else {
+                KeypadButton(
+                    onClick = onDelete,
+                    enabled = enabled,
+                    modifier = Modifier.weight(1f),
+                ) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Rounded.Backspace,
+                        contentDescription = stringResource(R.string.action_delete),
+                        modifier = Modifier.size(20.dp),
+                    )
+                }
+                KeypadButton(
+                    onClick = onSubmit,
+                    enabled = enabled && canSubmit && !busy,
+                    primary = true,
+                    modifier = Modifier
+                        .weight(3f)
+                        .focusRequester(submitFocusRequester),
+                ) {
+                    Text(
+                        text = stringResource(R.string.party_join_action),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                }
             }
         }
     }
@@ -281,4 +344,14 @@ private fun KeypadButton(
     }
 }
 
-private const val KEYPAD_COLUMNS = 8
+/** Filas del teclado: 32 caracteres en cuatro filas de ocho, como hoy. */
+internal fun partyKeypadRows(
+    alphabet: String = PARTY_CODE_ALPHABET,
+    columns: Int = PARTY_KEYPAD_COLUMNS
+): List<String> = if (columns <= 0) emptyList() else alphabet.chunked(columns)
+
+/** Una casilla está rellena desde la izquierda: índice dentro del código escrito. */
+internal fun partyCodeSlotFilled(code: String, index: Int): Boolean =
+    index in code.indices && code[index] != ' '
+
+private const val PARTY_KEYPAD_COLUMNS = 8

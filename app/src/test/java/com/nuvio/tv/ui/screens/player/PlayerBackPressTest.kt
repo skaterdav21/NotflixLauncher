@@ -1,6 +1,7 @@
 package com.nuvio.tv.ui.screens.player
 
 import com.nuvio.tv.data.local.StreamAutoPlayMode
+import com.nuvio.tv.data.local.StreamAutoPlayPriorityRule
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -66,6 +67,28 @@ class PlayerBackPressTest {
             playerBackOpensCurrentEpisodeStreams(
                 episodeChangedInPlace = false,
                 autoPlayEnabled = autoPlay
+            )
+        )
+    }
+
+    @Test
+    fun `empty priority list behaves like manual for back`() {
+        assertFalse(
+            playerBackTreatsSkipAsAutoPlay(
+                streamAutoPlayMode = StreamAutoPlayMode.PRIORITY_LIST,
+                preferBingeGroupForNextEpisode = false,
+                priorityList = emptyList()
+            )
+        )
+    }
+
+    @Test
+    fun `configured priority list behaves like autoplay for back`() {
+        assertTrue(
+            playerBackTreatsSkipAsAutoPlay(
+                streamAutoPlayMode = StreamAutoPlayMode.PRIORITY_LIST,
+                preferBingeGroupForNextEpisode = false,
+                priorityList = listOf(StreamAutoPlayPriorityRule())
             )
         )
     }

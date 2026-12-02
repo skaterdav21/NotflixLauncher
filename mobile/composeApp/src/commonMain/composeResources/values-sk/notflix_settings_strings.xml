@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_settings_profile_account">Profil a účet</string>
+    <string name="notflix_settings_home">Domovská obrazovka</string>
+    <string name="notflix_settings_connected_accounts">Prepojené účty</string>
+    <string name="notflix_settings_system">Systém</string>
+    <string name="notflix_settings_advanced_options">Rozšírené možnosti</string>
+    <string name="notflix_settings_trailers">Upútavky</string>
+    <string name="notflix_settings_updates">Aktualizácie</string>
+    <string name="notflix_settings_anime_skip">Anime-Skip</string>
+    <string name="notflix_settings_reset_scope">Obnovia sa iba uvedené predvoľby. Účty, kľúče, profily, PIN kódy, knižnica a priebeh zostanú zachované. Prázdny zoznam znamená, že nie je čo obnoviť.</string>
+    <string name="notflix_settings_playback">Prehrávanie</string>
+    <string name="notflix_settings_subtitles">Titulky</string>
+    <string name="notflix_settings_addons">Doplnky</string>
+    <string name="notflix_settings_reset">Obnoviť predvolené</string>
+    <string name="notflix_settings_downloads">Sťahovania</string>
+</resources>

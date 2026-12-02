@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 10.10: «What&apos;s new», texts of the TV (the items the phone also has). -->
+    <string name="notflix_tv_whats_new_title">Có gì mới trong Notflix</string>
+    <string name="notflix_tv_whats_new_version">Phiên bản %1$s</string>
+    <string name="notflix_tv_whats_new_ack">Đã hiểu</string>
+    <string-array name="notflix_tv_whats_new_items">
+        <item>Plex Media Server: đăng nhập bằng mã tại plex.tv/link.</item>
+        <item>Poster tùy chỉnh (BetterPoster, RPDB…) đồng bộ giữa TV và điện thoại, và bạn có thể ẩn hàng “Danh sách của tôi” và “Dành cho bạn”.</item>
+        <item>Phụ đề hiển thị tên và định dạng thật, với kiểu riêng cho ASS/SSA và đồng bộ theo âm thanh (tùy chọn).</item>
+        <item>Hầu như luôn có hướng dẫn phụ huynh, và tập tiếp theo được tải trước để phát ngay.</item>
+    </string-array>
+</resources>

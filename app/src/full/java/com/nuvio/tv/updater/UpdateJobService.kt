@@ -13,6 +13,7 @@ import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.core.util.hasPendingJob
 import com.nuvio.tv.core.util.scheduleSafely
 import com.nuvio.tv.livetv.data.BackgroundWork
+import com.nuvio.tv.ui.appearance.AppearanceSnapshot
 import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
@@ -49,6 +50,7 @@ class UpdateJobService : JobService() {
         fun updateRepository(): UpdateRepository
         fun updatePreferences(): UpdatePreferences
         fun updateDownloadStore(): UpdateDownloadStore
+        fun appearanceSnapshot(): AppearanceSnapshot
     }
 
     private var jobScope: CoroutineScope? = null
@@ -109,7 +111,9 @@ class UpdateJobService : JobService() {
         downloadStore.clearIfInstalled()
         val channel = preferences.getOrInitializeUpdateChannel()
         playbackPolicy.checkpoint()
-        val update = entryPoint.updateRepository().getLatestUpdate(channel).getOrThrow()
+        // M54: same repository decision as the in-app check; null means nothing to check.
+        val notflixActive = entryPoint.appearanceSnapshot().isNotflixActive()
+        val update = entryPoint.updateRepository().getLatestUpdate(channel, notflixActive).getOrThrow() ?: return
         playbackPolicy.checkpoint()
         preferences.setLastCheckAtMs(System.currentTimeMillis())
         if (!VersionUtils.isRemoteNewer(update.tag, BuildConfig.VERSION_NAME)) return
@@ -133,6 +137,8 @@ class UpdateJobService : JobService() {
     private suspend fun installDownloaded(entryPoint: UpdateJobEntryPoint, playbackPolicy: UpdatePlaybackPolicy) {
         val preferences = entryPoint.updatePreferences()
         if (!canInstallSilently(applicationContext) || !preferences.autoInstallEnabled.first()) return
+        // M54: with Notflix active and no published repository, a pending download is never installed.
+        if (NotflixUpdateSource.resolve(entryPoint.appearanceSnapshot().isNotflixActive()) == null) return
         val (tag, apkFile) = entryPoint.updateDownloadStore().pendingInstall() ?: return
         if (tag == preferences.ignoredTag.first()) return
         playbackPolicy.checkpoint()

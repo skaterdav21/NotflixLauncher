@@ -47,6 +47,7 @@ internal fun PlaybackSubtitlesSection(
 
     SettingsSectionLabel(text = stringResource(R.string.sub_languages_label))
     SettingsActionRow(
+        settingId = "PlaybackSubtitleSettings.sub_preferred_lang",
         title = stringResource(R.string.sub_preferred_lang),
         subtitle = null,
         value = subtitleLanguageLabel(style),
@@ -54,6 +55,7 @@ internal fun PlaybackSubtitlesSection(
         onClick = { onOpenDialog(PlaybackDialog.SUBTITLE_LANGUAGE) }
     )
     SettingsActionRow(
+        settingId = "PlaybackSubtitleSettings.sub_secondary_lang",
         title = stringResource(R.string.sub_secondary_lang),
         subtitle = null,
         value = style.secondaryPreferredLanguage
@@ -62,10 +64,11 @@ internal fun PlaybackSubtitlesSection(
         enabled = languageSelectionEnabled,
         onClick = { onOpenDialog(PlaybackDialog.SECONDARY_SUBTITLE_LANGUAGE) }
     )
-    autoSyncSettingsItems(enabled = enabled) // AutoSync hook
+    if (notflixSettingsGroupVisible("AutoSyncSettingsItems.")) autoSyncSettingsItems(enabled = enabled)
     audioSyncSettingsItems(enabled = enabled)
 
     SettingsToggleRow(
+        settingId = "PlaybackSubtitleSettings.sub_use_forced_subtitles",
         title = stringResource(R.string.sub_use_forced_subtitles),
         subtitle = stringResource(R.string.sub_use_forced_subtitles_desc),
         checked = style.useForcedSubtitles,
@@ -73,6 +76,7 @@ internal fun PlaybackSubtitlesSection(
         enabled = enabled
     )
     SettingsToggleRow(
+        settingId = "PlaybackSubtitleSettings.sub_show_only_preferred_languages",
         title = stringResource(R.string.sub_show_only_preferred_languages),
         subtitle = stringResource(R.string.sub_show_only_preferred_languages_desc),
         checked = style.showOnlyPreferredLanguages,
@@ -80,6 +84,7 @@ internal fun PlaybackSubtitlesSection(
         enabled = enabled
     )
     SettingsToggleRow(
+        settingId = "PlaybackSubtitleSettings.sub_strip_sdh",
         title = stringResource(R.string.sub_strip_sdh),
         subtitle = stringResource(R.string.sub_strip_sdh_desc),
         checked = style.stripSdh,
@@ -95,6 +100,7 @@ internal fun PlaybackSubtitlesSection(
         enabled = enabled
     )
     SettingsToggleRow(
+        settingId = "PlaybackSubtitleSettings.sub_hdr_style",
         title = stringResource(R.string.sub_hdr_style),
         subtitle = stringResource(R.string.sub_hdr_style_sub),
         checked = style.hdrStyleEnabled,
@@ -103,12 +109,14 @@ internal fun PlaybackSubtitlesSection(
     )
     if (style.hdrStyleEnabled) {
         ColorSettingsItem(
+            settingId = "PlaybackSubtitleSettings.sub_hdr_text_color",
             title = stringResource(R.string.sub_hdr_text_color),
             currentColor = Color(style.hdrTextColor),
             onClick = { onOpenDialog(PlaybackDialog.SUBTITLE_HDR_TEXT_COLOR) },
             enabled = enabled
         )
         SliderSettingsItem(
+            settingId = "PlaybackSubtitleSettings.sub_hdr_brightness",
             title = stringResource(R.string.sub_hdr_brightness),
             value = style.hdrBrightness,
             valueText = "${style.hdrBrightness}%",
@@ -129,6 +137,7 @@ internal fun PlaybackSubtitlesSection(
 
     SettingsSectionLabel(text = stringResource(R.string.sub_advanced_section))
     SettingsToggleRow(
+        settingId = "PlaybackSubtitleSettings.sub_libass",
         title = stringResource(R.string.sub_libass),
         subtitle = stringResource(R.string.sub_libass_sub),
         checked = settings.useLibass,
@@ -137,6 +146,7 @@ internal fun PlaybackSubtitlesSection(
     )
     if (settings.useLibass) {
         SettingsActionRow(
+            settingId = "PlaybackSubtitleSettings.sub_libass_render_mode",
             title = stringResource(R.string.sub_libass_render_mode),
             subtitle = if (settings.effectiveTunnelingEnabled)
                 stringResource(R.string.sub_libass_render_mode_tunneled_sub)
@@ -150,6 +160,7 @@ internal fun PlaybackSubtitlesSection(
             enabled = !settings.effectiveTunnelingEnabled
         )
         SettingsActionRow(
+            settingId = "PlaybackSubtitleSettings.sub_libass_render_scale",
             title = stringResource(R.string.sub_libass_render_scale),
             subtitle = stringResource(R.string.sub_libass_render_scale_sub),
             value = settings.libassRenderScale.label,

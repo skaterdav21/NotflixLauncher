@@ -5,6 +5,7 @@ import android.util.Log
 import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.R
 import com.nuvio.tv.data.local.AuthSessionNoticeDataStore
+import com.nuvio.tv.data.local.NotflixIntegrationConfig
 import com.nuvio.tv.data.local.TraktAuthDataStore
 import com.nuvio.tv.data.local.TraktAuthState
 import com.nuvio.tv.data.remote.api.TraktApi
@@ -39,7 +40,8 @@ class TraktAuthService @Inject constructor(
     @ApplicationContext private val context: Context,
     private val traktApi: TraktApi,
     private val traktAuthDataStore: TraktAuthDataStore,
-    private val authSessionNoticeDataStore: AuthSessionNoticeDataStore
+    private val authSessionNoticeDataStore: AuthSessionNoticeDataStore,
+    private val integrationConfig: NotflixIntegrationConfig
 ) {
     private val refreshLeewaySeconds = 60L
     private val writeRequestMutex = Mutex()
@@ -113,18 +115,19 @@ class TraktAuthService @Inject constructor(
         }
     }
 
+    // Trakt development apps only accept localhost redirect URIs, so the old out-of-band value is replaced.
     private fun traktRedirectUri(): String {
-        return BuildConfig.TRAKT_REDIRECT_URI.ifBlank { "urn:ietf:wg:oauth:2.0:oob" }
+        val configured = BuildConfig.TRAKT_REDIRECT_URI.trim()
+        return if (configured.isBlank() || configured == LEGACY_OOB_REDIRECT_URI) DEFAULT_REDIRECT_URI else configured
     }
 
-    fun hasRequiredCredentials(): Boolean {
-        // Trakt now gives new apps no client secret (PKCE instead), so the client id is enough. The secret
-        // is still sent when a build has one (older Trakt apps).
-        return BuildConfig.TRAKT_CLIENT_ID.isNotBlank()
+    private companion object {
+        const val LEGACY_OOB_REDIRECT_URI = "urn:ietf:wg:oauth:2.0:oob"
+        const val DEFAULT_REDIRECT_URI = "http://localhost"
     }
 
-    private fun clientSecretOrNull(): String? = BuildConfig.TRAKT_CLIENT_SECRET.takeIf { it.isNotBlank() }
-
+    // Trakt now gives new apps no client secret (PKCE instead); the secret is still sent when the
+    // configured app has one (older Trakt apps).
     /** PKCE verifier of the sign-in in progress; the matching challenge went out with the device code request. */
     @Volatile private var pkceVerifier: String? = null
 
@@ -138,7 +141,10 @@ class TraktAuthService @Inject constructor(
         return verifier to challenge
     }
 
-    suspend fun getCurrentAuthState(): TraktAuthState = traktAuthDataStore.getCurrentState()
+    fun hasRequiredCredentials(): Boolean = integrationConfig.isTraktConfigured()
+
+    suspend fun getCurrentAuthState(): TraktAuthState =
+        traktAuthDataStore.getCurrentState().also { integrationConfig.setTraktSessionClientId(it.tokenClientId) }
 
     suspend fun startDeviceAuth(): Result<TraktDeviceCodeResponseDto> {
         if (!hasRequiredCredentials()) {
@@ -172,12 +178,14 @@ class TraktAuthService @Inject constructor(
 
         // Issue a request, auto-retrying once on a transient 429 using the
         // Retry-After header when the server supplies a short back-off.
+        // A new connection always uses the current key; it is remembered for the token exchange.
+        val deviceClientId = integrationConfig.traktClientId()
         suspend fun requestOnce(): Response<TraktDeviceCodeResponseDto> {
             val (verifier, challenge) = newPkcePair()
             pkceVerifier = verifier
             return traktApi.requestDeviceCode(
                 TraktDeviceCodeRequestDto(
-                    clientId = BuildConfig.TRAKT_CLIENT_ID,
+                    clientId = deviceClientId,
                     codeChallenge = challenge,
                     codeChallengeMethod = "S256"
                 )
@@ -204,7 +212,7 @@ class TraktAuthService @Inject constructor(
 
         val body = response.body()
         if (response.isSuccessful && body != null) {
-            traktAuthDataStore.saveDeviceFlow(body)
+            traktAuthDataStore.saveDeviceFlow(body, deviceClientId)
             return Result.success(body)
         }
 
@@ -236,8 +244,8 @@ class TraktAuthService @Inject constructor(
             traktApi.requestDeviceToken(
                 TraktDeviceTokenRequestDto(
                     code = deviceCode,
-                    clientId = BuildConfig.TRAKT_CLIENT_ID,
-                    clientSecret = clientSecretOrNull(),
+                    clientId = integrationConfig.traktClientIdFor(state.deviceClientId),
+                    clientSecret = integrationConfig.traktClientSecretFor(state.deviceClientId).ifBlank { null },
                     codeVerifier = pkceVerifier
                 )
             )
@@ -247,7 +255,9 @@ class TraktAuthService @Inject constructor(
 
         val tokenBody = response.body()
         if (response.isSuccessful && tokenBody != null) {
-            traktAuthDataStore.saveToken(tokenBody)
+            val issuedBy = integrationConfig.traktClientIdFor(state.deviceClientId)
+            traktAuthDataStore.saveToken(tokenBody, issuedBy)
+            integrationConfig.setTraktSessionClientId(issuedBy)
             authSessionNoticeDataStore.markTraktAuthenticated()
             resetCircuit()
             traktAuthDataStore.clearDeviceFlow()
@@ -300,8 +310,8 @@ class TraktAuthService @Inject constructor(
                 traktApi.refreshToken(
                     TraktRefreshTokenRequestDto(
                         refreshToken = refreshToken,
-                        clientId = BuildConfig.TRAKT_CLIENT_ID,
-                        clientSecret = clientSecretOrNull(),
+                        clientId = integrationConfig.traktClientIdFor(state.tokenClientId),
+                        clientSecret = integrationConfig.traktClientSecretFor(state.tokenClientId).ifBlank { null },
                         redirectUri = traktRedirectUri()
                     )
                 )
@@ -322,7 +332,8 @@ class TraktAuthService @Inject constructor(
                 return@withLock false
             }
 
-            traktAuthDataStore.saveToken(tokenBody)
+            // Keep the session on the app that issued it; legacy sessions (no stored ID) stay as before.
+            traktAuthDataStore.saveToken(tokenBody, state.tokenClientId)
             authSessionNoticeDataStore.markTraktAuthenticated()
             resetCircuit()
             trace("refreshTokenIfNeeded: success")
@@ -338,8 +349,8 @@ class TraktAuthService @Inject constructor(
                     traktApi.revokeToken(
                         TraktRevokeRequestDto(
                             token = accessToken,
-                            clientId = BuildConfig.TRAKT_CLIENT_ID,
-                            clientSecret = clientSecretOrNull()
+                            clientId = integrationConfig.traktClientIdFor(state.tokenClientId),
+                            clientSecret = integrationConfig.traktClientSecretFor(state.tokenClientId).ifBlank { null }
                         )
                     )
                 }
@@ -347,6 +358,7 @@ class TraktAuthService @Inject constructor(
         }
         authSessionNoticeDataStore.markTraktExplicitLogout()
         traktAuthDataStore.clearAuth()
+        integrationConfig.setTraktSessionClientId(null)
     }
 
     suspend fun fetchUserSettings(): String? {
@@ -563,6 +575,7 @@ class TraktAuthService @Inject constructor(
     private suspend fun invalidateCredentials(statusCode: Int) {
         authSessionNoticeDataStore.markTraktReconnectRequired()
         traktAuthDataStore.clearAuth()
+        integrationConfig.setTraktSessionClientId(null)
         tripCircuit("Token refresh returned $statusCode")
     }
 }

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_offline_send">Dërgo te TV</string>
+    <string name="notflix_offline_address">Adresa ose lidhja QR</string>
+    <string name="notflix_offline_code">Kodi në TV</string>
+    <string name="notflix_offline_send_instructions">Në TV hap Shkarkimet → Merr nga telefoni dhe skano QR-në. Mund të ngjitësh edhe lidhjen ose të fusësh të dhënat që shfaq TV.</string>
+    <string name="notflix_offline_send_done">Videoja u kopjua. Mund ta luash nga Shkarkimet në TV.</string>
+    <string name="notflix_offline_send_failed">Kopjimi u ndërpre. Kontrollo Shkarkimet në TV. Nëse videoja mungon, nis një marrje të re.</string>
+    <string name="notflix_offline_paired">TV është gati. Zgjidh një shkarkim të përfunduar për ta dërguar.</string>
+    <string name="notflix_offline_local_missing">Skedari i shkarkuar nuk është më në këtë telefon.</string>
+    <string name="notflix_offline_bad_code">TV e refuzoi këtë kod. Skano sërish QR-në aktuale.</string>
+    <string name="notflix_offline_expired">Sesioni i TV skadoi. Hap Merr nga telefoni dhe skano QR-në e re.</string>
+    <string name="notflix_offline_tv_full">Nuk ka hapësirë të mjaftueshme në TV për këtë video.</string>
+    <string name="notflix_offline_unsupported">TV nuk e mbështet këtë format video.</string>
+    <string name="notflix_offline_unreachable">Nuk u arrit lidhja me TV. Mbaje Merr nga telefoni të hapur dhe kontrollo që telefoni dhe TV janë në të njëjtin rrjet lokal.</string>
+</resources>

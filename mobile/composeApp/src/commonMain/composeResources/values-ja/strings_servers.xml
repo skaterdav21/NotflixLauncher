@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="servers_password">パスワード</string>
+    <string name="servers_enabled">有効</string>
+    <string name="servers_status_disabled">無効</string>
+    <string name="servers_resume_row">視聴を続ける</string>
+    <string name="servers_failure_remote_playback">Plex では、自宅ネットワークの外からこのサーバーを再生するには Plex Pass または Remote Watch Pass が必要です。</string>
+    <string name="plex_code_waiting">コードの入力を待っています…</string>
+    <string name="plex_servers_title">サーバーを選択</string>
+    <string name="plex_servers_subtitle">%1$s として Plex にサインイン中です。</string>
+    <string name="plex_servers_finding">サーバーを検索中…</string>
+    <string name="plex_servers_checking">各サーバーへの接続方法を確認中…</string>
+    <string name="plex_servers_none">このアカウントで利用できる Plex Media Server はありません。</string>
+    <string name="plex_server_owned">自分のサーバー</string>
+    <string name="plex_server_shared">共有されたサーバー</string>
+    <string name="plex_reach_local">ホームネットワーク</string>
+    <string name="plex_reach_remote">インターネット</string>
+    <string name="plex_reach_relay_detail">Plex Relay では画質が制限されます</string>
+    <string name="plex_users_title">Plex Home ユーザーを選択</string>
+    <string name="plex_users_subtitle">%1$s で視聴するのは誰ですか？</string>
+    <string name="plex_user_admin">管理者</string>
+    <string name="plex_user_managed">管理対象ユーザー</string>
+    <string name="plex_pin_wrong">PIN が違います。もう一度お試しください。</string>
+    <string name="plex_signing_in">サインイン中…</string>
+    <string name="plex_add_description">Plex アカウントでサインインします。</string>
+    <string name="plex_sign_in_subtitle">plex.tv でサインインします。Plex のパスワードを Notflix で入力することはありません。</string>
+    <string name="plex_code_starting">準備中…</string>
+    <string name="plex_code_instructions">別のデバイスで %1$s を開き、Plex にサインインしてこのコードを入力してください。</string>
+    <string name="plex_code_expired">このサインインは有効期限が切れました。</string>
+    <string name="plex_new_code">最初からやり直す</string>
+    <string name="plex_continue">Plex で続行</string>
+    <string name="plex_browser_waiting">plex.tv でサインインを完了してから、ここに戻ってください。</string>
+    <string name="plex_use_code">別のデバイスでサインイン</string>
+    <string name="plex_use_browser">このデバイスでサインイン</string>
+    <string name="plex_code_copied">コードをコピーしました</string>
+    <string name="plex_reach_offline_detail">このデバイスからは接続できません</string>
+    <string name="plex_user_pin">PIN</string>
+    <string name="plex_pin_hint">PIN</string>
+    <string name="plex_pin_title">%1$s の PIN</string>
+</resources>

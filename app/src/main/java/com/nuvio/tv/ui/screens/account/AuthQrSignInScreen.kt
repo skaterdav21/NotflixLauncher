@@ -3,6 +3,7 @@
 package com.nuvio.tv.ui.screens.account
 
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.appearance.NotflixWordmark
 
 import android.content.Intent
 import android.net.Uri
@@ -54,6 +55,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -69,6 +71,7 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.AuthState
+import com.nuvio.tv.ui.appearance.NotflixVisualSpec
 import com.nuvio.tv.ui.components.BrandWordmark
 import com.nuvio.tv.ui.components.SkeletonBar
 import com.nuvio.tv.ui.components.rememberShimmerBrush
@@ -86,12 +89,59 @@ private val AuthPaneBorder = Color.White.copy(alpha = 0.07f)
 private val AuthSecondaryButtonBackground = Color.White.copy(alpha = 0.05f)
 private val AuthSecondaryButtonBorder = Color.White.copy(alpha = 0.09f)
 
+/** Estilo visual de la pantalla QR; oficial intacto cuando [notflix] es false. */
+internal data class AuthQrSkin(
+    val notflix: Boolean,
+    val background: Color,
+    val textPrimary: Color,
+    val textSecondary: Color,
+    val accent: Color,
+    val surface: Color,
+    val paneBackground: Color,
+    val paneBorder: Color,
+    val secondaryButtonBackground: Color,
+    val secondaryButtonBorder: Color,
+    val bodyFont: FontFamily?
+)
+
+internal fun authQrSkin(notflix: Boolean): AuthQrSkin = if (notflix) {
+    AuthQrSkin(
+        notflix = true,
+        background = NotflixVisualSpec.Background,
+        textPrimary = NotflixVisualSpec.Text,
+        textSecondary = NotflixVisualSpec.Secondary,
+        accent = NotflixVisualSpec.Accent,
+        surface = NotflixVisualSpec.Surface,
+        paneBackground = NotflixVisualSpec.Surface.copy(alpha = 0.65f),
+        paneBorder = NotflixVisualSpec.Secondary.copy(alpha = 0.16f),
+        secondaryButtonBackground = NotflixVisualSpec.Secondary.copy(alpha = 0.16f),
+        secondaryButtonBorder = NotflixVisualSpec.Secondary.copy(alpha = 0.32f),
+        bodyFont = NotflixVisualSpec.BodyFont
+    )
+} else {
+    AuthQrSkin(
+        notflix = false,
+        background = Color.Black,
+        textPrimary = AuthTextPrimary,
+        textSecondary = AuthTextSecondary,
+        accent = Color(0xFF7CFF9B),
+        surface = AuthPaneBackground,
+        paneBackground = AuthPaneBackground,
+        paneBorder = AuthPaneBorder,
+        secondaryButtonBackground = AuthSecondaryButtonBackground,
+        secondaryButtonBorder = AuthSecondaryButtonBorder,
+        bodyFont = null
+    )
+}
+
 @Composable
 fun AuthQrSignInScreen(
     onBackPress: () -> Unit = {},
     onContinue: (() -> Unit)? = null,
+    notflixSkin: Boolean = false,
     viewModel: AccountViewModel = hiltViewModel()
 ) {
+    val skin = remember(notflixSkin) { authQrSkin(notflixSkin) }
     val uiState by viewModel.uiState.collectAsState()
     val fullAccount = uiState.authState as? AuthState.FullAccount
     val isSignedIn = fullAccount != null
@@ -174,8 +224,8 @@ fun AuthQrSignInScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.Black)
-            .authGradientBackground()
+            .background(skin.background)
+            .then(if (skin.notflix) Modifier else Modifier.authGradientBackground())
     ) {
         Row(
             modifier = Modifier
@@ -188,17 +238,18 @@ fun AuthQrSignInScreen(
                     .padding(start = 56.dp, end = 56.dp),
                 isSignedIn = isSignedIn,
                 fullAccount = fullAccount,
-                useEmailLogin = useEmailLogin
+                useEmailLogin = useEmailLogin,
+                skin = skin
             )
 
             AuthQrLoginPane(
                 modifier = Modifier
                     .width(460.dp)
                     .fillMaxHeight()
-                    .background(AuthPaneBackground)
+                    .background(skin.paneBackground)
                     .drawBehind {
                         drawLine(
-                            color = AuthPaneBorder,
+                            color = skin.paneBorder,
                             start = Offset(0f, 0f),
                             end = Offset(0f, size.height),
                             strokeWidth = 1.dp.toPx()
@@ -223,7 +274,8 @@ fun AuthQrSignInScreen(
                         leaveAuthScreen()
                     }
                 },
-                initialFocusRequester = loginFocusRequester
+                initialFocusRequester = loginFocusRequester,
+                skin = skin
             )
         }
 
@@ -253,33 +305,50 @@ fun AuthQrSignInScreen(
 }
 
 @Composable
-private fun AuthQrBrandPanel(
+internal fun AuthQrBrandPanel(
     modifier: Modifier,
     isSignedIn: Boolean,
     fullAccount: AuthState.FullAccount?,
-    useEmailLogin: Boolean
+    useEmailLogin: Boolean,
+    skin: AuthQrSkin
 ) {
     Column(
         modifier = modifier,
         horizontalAlignment = Alignment.Start,
         verticalArrangement = Arrangement.Center
     ) {
-        BrandWordmark(
-            contentDescription = stringResource(R.string.cd_nuvio),
-            modifier = Modifier.height(60.dp),
-            contentScale = ContentScale.Fit
-        )
-        Spacer(modifier = Modifier.height(32.dp))
-        Text(
-            text = stringResource(R.string.auth_qr_tagline),
-            modifier = Modifier.widthIn(max = 440.dp),
-            style = MaterialTheme.typography.displayLarge.copy(
-                color = AuthTextPrimary,
-                fontSize = 40.sp,
-                lineHeight = 45.sp,
-                fontWeight = FontWeight.SemiBold
+        if (skin.notflix) {
+            NotflixWordmark(height = 48.dp)
+            Spacer(modifier = Modifier.height(24.dp))
+            Text(
+                text = stringResource(R.string.notflix_auth_qr_tagline),
+                modifier = Modifier.widthIn(max = 440.dp),
+                style = MaterialTheme.typography.bodyLarge.copy(
+                    color = skin.textSecondary,
+                    fontFamily = skin.bodyFont ?: MaterialTheme.typography.bodyLarge.fontFamily,
+                    fontSize = 24.sp,
+                    lineHeight = 33.sp,
+                    fontWeight = FontWeight.Normal
+                )
             )
-        )
+        } else {
+            BrandWordmark(
+                contentDescription = stringResource(R.string.cd_nuvio),
+                modifier = Modifier.height(60.dp),
+                contentScale = ContentScale.Fit
+            )
+            Spacer(modifier = Modifier.height(32.dp))
+            Text(
+                text = stringResource(R.string.auth_qr_tagline),
+                modifier = Modifier.widthIn(max = 440.dp),
+                style = MaterialTheme.typography.displayLarge.copy(
+                    color = skin.textPrimary,
+                    fontSize = 40.sp,
+                    lineHeight = 45.sp,
+                    fontWeight = FontWeight.SemiBold
+                )
+            )
+        }
         if (isSignedIn || useEmailLogin) {
             Spacer(modifier = Modifier.height(18.dp))
             Text(
@@ -290,7 +359,8 @@ private fun AuthQrBrandPanel(
                 },
                 modifier = Modifier.widthIn(max = 400.dp),
                 style = MaterialTheme.typography.bodyLarge.copy(
-                    color = AuthTextSecondary,
+                    color = skin.textSecondary,
+                    fontFamily = skin.bodyFont ?: MaterialTheme.typography.bodyLarge.fontFamily,
                     fontSize = 17.sp,
                     lineHeight = 26.sp,
                     fontWeight = FontWeight.Normal
@@ -302,13 +372,13 @@ private fun AuthQrBrandPanel(
             Text(
                 text = fullAccount.email,
                 style = MaterialTheme.typography.titleMedium,
-                color = Color(0xFF7CFF9B)
+                color = if (skin.notflix) skin.textPrimary else Color(0xFF7CFF9B)
             )
             Spacer(modifier = Modifier.height(6.dp))
             Text(
                 text = fullAccount.userId,
                 style = MaterialTheme.typography.bodySmall,
-                color = AuthTextSecondary
+                color = skin.textSecondary
             )
         }
     }
@@ -324,10 +394,74 @@ private fun AuthQrLoginPane(
     onSignIn: (String, String) -> Unit,
     onRefreshOrSignOut: () -> Unit,
     onBackOrContinue: () -> Unit,
-    initialFocusRequester: FocusRequester
+    initialFocusRequester: FocusRequester,
+    skin: AuthQrSkin
 ) {
     val focusEmail = useEmailLogin && !isSignedIn
     val focusMainAction = !focusEmail && !uiState.isLoading
+    val primaryColors = if (skin.notflix) {
+        ButtonDefaults.colors(
+            containerColor = Color.White,
+            focusedContainerColor = Color.White,
+            contentColor = Color.Black,
+            focusedContentColor = Color.Black,
+            disabledContainerColor = Color.White.copy(alpha = 0.38f),
+            disabledContentColor = Color.Black.copy(alpha = 0.55f)
+        )
+    } else {
+        ButtonDefaults.colors(
+            containerColor = AuthSecondaryButtonBackground,
+            focusedContainerColor = Color.White,
+            contentColor = AuthTextPrimary,
+            focusedContentColor = Color.Black,
+            disabledContainerColor = AuthSecondaryButtonBackground.copy(alpha = 0.45f)
+        )
+    }
+    val secondaryColors = if (skin.notflix) {
+        ButtonDefaults.colors(
+            containerColor = skin.secondaryButtonBackground,
+            focusedContainerColor = skin.surface,
+            contentColor = skin.textPrimary,
+            focusedContentColor = skin.textPrimary
+        )
+    } else {
+        ButtonDefaults.colors(
+            containerColor = AuthSecondaryButtonBackground,
+            focusedContainerColor = Color.White,
+            contentColor = AuthTextPrimary,
+            focusedContentColor = Color.Black
+        )
+    }
+    val shape = RoundedCornerShape(if (skin.notflix) 4.dp else 16.dp)
+    val primaryBorder = if (skin.notflix) {
+        ButtonDefaults.border(
+            focusedBorder = androidx.tv.material3.Border(
+                border = androidx.compose.foundation.BorderStroke(2.dp, NotflixVisualSpec.Text),
+                shape = shape
+            )
+        )
+    } else {
+        ButtonDefaults.border(
+            border = androidx.tv.material3.Border(
+                border = androidx.compose.foundation.BorderStroke(1.dp, AuthSecondaryButtonBorder),
+                shape = shape
+            )
+        )
+    }
+    val secondaryBorder = if (skin.notflix) {
+        ButtonDefaults.border(
+            border = androidx.tv.material3.Border(
+                border = androidx.compose.foundation.BorderStroke(1.dp, skin.secondaryButtonBorder),
+                shape = shape
+            ),
+            focusedBorder = androidx.tv.material3.Border(
+                border = androidx.compose.foundation.BorderStroke(2.dp, NotflixVisualSpec.Text),
+                shape = shape
+            )
+        )
+    } else {
+        primaryBorder
+    }
     Column(
         modifier = modifier.padding(horizontal = 48.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -342,7 +476,8 @@ private fun AuthQrLoginPane(
                 stringResource(R.string.auth_qr_scan_instruction)
             },
             style = MaterialTheme.typography.bodyLarge.copy(
-                color = AuthTextSecondary,
+                color = skin.textSecondary,
+                fontFamily = skin.bodyFont ?: MaterialTheme.typography.bodyLarge.fontFamily,
                 fontSize = 15.sp,
                 lineHeight = 21.sp
             ),
@@ -353,13 +488,15 @@ private fun AuthQrLoginPane(
         if (isSignedIn && !isOnboardingMode) {
             AccountConnectedStatsStrip(
                 stats = uiState.connectedStats,
-                isLoading = uiState.isStatsLoading
+                isLoading = uiState.isStatsLoading,
+                skin = skin
             )
         } else if (isSignedIn && isOnboardingMode) {
             StatusPill(
                 text = stringResource(R.string.auth_qr_finishing),
-                containerColor = AuthSecondaryButtonBackground,
-                contentColor = AuthTextSecondary
+                containerColor = skin.surface,
+                contentColor = skin.textSecondary,
+                fontFamily = skin.bodyFont
             )
         } else if (useEmailLogin) {
             AuthEmailLoginForm(
@@ -368,7 +505,7 @@ private fun AuthQrLoginPane(
                 initialFocusRequester = initialFocusRequester
             )
         } else {
-            AuthQrCodeBlock(uiState = uiState)
+            AuthQrCodeBlock(uiState = uiState, skin = skin)
         }
 
         Spacer(modifier = Modifier.height(28.dp))
@@ -381,27 +518,32 @@ private fun AuthQrLoginPane(
                     onClick = onRefreshOrSignOut,
                     enabled = !uiState.isLoading,
                     modifier = if (focusMainAction) Modifier.focusRequester(initialFocusRequester) else Modifier,
-                    colors = ButtonDefaults.colors(
-                        containerColor = AuthSecondaryButtonBackground,
-                        focusedContainerColor = Color.White,
-                        contentColor = AuthTextPrimary,
-                        focusedContentColor = Color.Black,
-                        disabledContainerColor = AuthSecondaryButtonBackground.copy(alpha = 0.45f)
-                    ),
-                    border = ButtonDefaults.border(
-                        border = androidx.tv.material3.Border(
-                            border = androidx.compose.foundation.BorderStroke(1.dp, AuthSecondaryButtonBorder),
-                            shape = RoundedCornerShape(16.dp)
-                        )
-                    )
+                    colors = primaryColors,
+                    border = primaryBorder,
+                    shape = if (skin.notflix) ButtonDefaults.shape(RoundedCornerShape(4.dp)) else ButtonDefaults.shape()
                 ) {
-                    Text(
-                        when {
-                            isSignedIn -> stringResource(R.string.account_sign_out)
-                            uiState.isLoading -> stringResource(R.string.auth_qr_please_wait)
-                            else -> stringResource(R.string.auth_qr_refresh)
-                        }
-                    )
+                    if (skin.notflix) {
+                        Text(
+                            text = when {
+                                isSignedIn -> stringResource(R.string.account_sign_out)
+                                uiState.isLoading -> stringResource(R.string.auth_qr_please_wait)
+                                else -> stringResource(R.string.auth_qr_refresh)
+                            },
+                            color = Color.Black,
+                            fontFamily = skin.bodyFont,
+                            fontSize = 14.sp,
+                            lineHeight = 20.sp,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    } else {
+                        Text(
+                            when {
+                                isSignedIn -> stringResource(R.string.account_sign_out)
+                                uiState.isLoading -> stringResource(R.string.auth_qr_please_wait)
+                                else -> stringResource(R.string.auth_qr_refresh)
+                            }
+                        )
+                    }
                 }
             }
             Button(
@@ -411,26 +553,27 @@ private fun AuthQrLoginPane(
                 } else {
                     Modifier
                 },
-                colors = ButtonDefaults.colors(
-                    containerColor = AuthSecondaryButtonBackground,
-                    focusedContainerColor = Color.White,
-                    contentColor = AuthTextPrimary,
-                    focusedContentColor = Color.Black
-                ),
-                border = ButtonDefaults.border(
-                    border = androidx.tv.material3.Border(
-                        border = androidx.compose.foundation.BorderStroke(1.dp, AuthSecondaryButtonBorder),
-                        shape = RoundedCornerShape(16.dp)
-                    )
-                )
+                colors = secondaryColors,
+                border = secondaryBorder,
+                shape = if (skin.notflix) ButtonDefaults.shape(RoundedCornerShape(4.dp)) else ButtonDefaults.shape()
             ) {
-                Text(
-                    if (isOnboardingMode) {
-                        if (isSignedIn) stringResource(R.string.auth_qr_continue) else stringResource(R.string.auth_qr_continue_without_account)
-                    } else {
-                        stringResource(R.string.auth_qr_back)
-                    }
-                )
+                val label = if (isOnboardingMode) {
+                    if (isSignedIn) stringResource(R.string.auth_qr_continue) else stringResource(R.string.auth_qr_continue_without_account)
+                } else {
+                    stringResource(R.string.auth_qr_back)
+                }
+                if (skin.notflix) {
+                    Text(
+                        text = label,
+                        color = skin.textPrimary,
+                        fontFamily = skin.bodyFont,
+                        fontSize = 14.sp,
+                        lineHeight = 20.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                } else {
+                    Text(label)
+                }
             }
         }
     }
@@ -516,7 +659,8 @@ private fun AuthEmailLoginForm(
 
 @Composable
 private fun AuthQrCodeBlock(
-    uiState: AccountUiState
+    uiState: AccountUiState,
+    skin: AuthQrSkin
 ) {
     val qrBitmap = remember(uiState.qrLoginBitmap) { uiState.qrLoginBitmap?.asImageBitmap() }
     if (qrBitmap != null) {
@@ -526,20 +670,28 @@ private fun AuthQrCodeBlock(
             modifier = Modifier
                 .size(206.dp)
                 .background(Color.White, RoundedCornerShape(8.dp))
-                .padding(8.dp),
+                .padding(if (skin.notflix) 16.dp else 8.dp),
             contentScale = ContentScale.Fit
         )
     } else {
         Box(
             modifier = Modifier
                 .size(206.dp)
-                .background(AuthSecondaryButtonBackground, RoundedCornerShape(8.dp))
-                .border(1.dp, AuthSecondaryButtonBorder, RoundedCornerShape(8.dp)),
+                .background(
+                    if (skin.notflix) skin.surface else AuthSecondaryButtonBackground,
+                    RoundedCornerShape(8.dp)
+                )
+                .border(
+                    1.dp,
+                    if (skin.notflix) skin.secondaryButtonBorder else AuthSecondaryButtonBorder,
+                    RoundedCornerShape(8.dp)
+                ),
             contentAlignment = Alignment.Center
         ) {
             Text(
                 text = if (uiState.isLoading) stringResource(R.string.auth_qr_generating) else stringResource(R.string.auth_qr_unavailable),
-                color = AuthTextSecondary,
+                color = skin.textSecondary,
+                fontFamily = skin.bodyFont,
                 textAlign = TextAlign.Center
             )
         }
@@ -549,11 +701,12 @@ private fun AuthQrCodeBlock(
         verificationUri = uiState.qrLoginVerificationUri,
         qrLoginCode = uiState.qrLoginUserCode ?: uiState.qrLoginCode,
         expiresAtMillis = uiState.qrLoginExpiresAtMillis,
-        isLoading = uiState.isLoading
+        isLoading = uiState.isLoading,
+        skin = skin
     )
 
     Spacer(modifier = Modifier.height(12.dp))
-    AuthTermsAcknowledgement()
+    AuthTermsAcknowledgement(skin = skin)
 
     val statusText = uiState.error ?: uiState.qrLoginStatus
     if (!statusText.isNullOrBlank()) {
@@ -561,14 +714,18 @@ private fun AuthQrCodeBlock(
         if (uiState.error != null) {
             StatusPill(
                 text = statusText,
-                containerColor = Color(0x33C62828),
-                contentColor = Color(0xFFFF6E6E)
+                containerColor = if (skin.notflix) skin.surface else Color(0x33C62828),
+                contentColor = if (skin.notflix) skin.accent else Color(0xFFFF6E6E),
+                borderColor = if (skin.notflix) skin.secondaryButtonBorder else null,
+                fontFamily = skin.bodyFont
             )
         } else {
             Text(
                 text = statusText,
-                style = MaterialTheme.typography.bodySmall,
-                color = AuthTextSecondary,
+                style = MaterialTheme.typography.bodySmall.copy(
+                    fontFamily = skin.bodyFont ?: MaterialTheme.typography.bodySmall.fontFamily
+                ),
+                color = skin.textSecondary,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth()
             )
@@ -581,7 +738,8 @@ private fun AuthQrManualCodeDetails(
     verificationUri: String?,
     qrLoginCode: String?,
     expiresAtMillis: Long?,
-    isLoading: Boolean
+    isLoading: Boolean,
+    skin: AuthQrSkin
 ) {
     val displayUri = verificationUri?.takeIf { it.isNotBlank() }
     val displayCode = qrLoginCode?.takeIf { it.isNotBlank() }
@@ -594,18 +752,21 @@ private fun AuthQrManualCodeDetails(
             Spacer(modifier = Modifier.height(18.dp))
             Text(
                 text = stringResource(R.string.auth_qr_manual_instruction, displayVerificationUri(displayUri)),
-                style = MaterialTheme.typography.bodyMedium,
-                color = AuthTextSecondary,
+                style = MaterialTheme.typography.bodyMedium.copy(
+                    fontFamily = skin.bodyFont ?: MaterialTheme.typography.bodyMedium.fontFamily
+                ),
+                color = skin.textSecondary,
                 textAlign = TextAlign.Center
             )
             Spacer(modifier = Modifier.height(10.dp))
             Text(
                 text = formatDeviceLoginCode(displayCode),
                 style = MaterialTheme.typography.headlineSmall.copy(
+                    fontFamily = skin.bodyFont ?: MaterialTheme.typography.headlineSmall.fontFamily,
                     fontSize = if (displayCode.length == 6) 24.sp else 14.sp,
                     letterSpacing = if (displayCode.length == 6) 3.sp else 0.sp
                 ),
-                color = AuthTextPrimary,
+                color = skin.textPrimary,
                 fontWeight = FontWeight.SemiBold,
                 textAlign = TextAlign.Center
             )
@@ -672,7 +833,7 @@ private fun displayVerificationUri(value: String): String = value
     .trimEnd('/')
 
 @Composable
-private fun AuthTermsAcknowledgement() {
+private fun AuthTermsAcknowledgement(skin: AuthQrSkin = authQrSkin(notflix = false)) {
     val context = LocalContext.current
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -682,7 +843,8 @@ private fun AuthTermsAcknowledgement() {
         Text(
             text = stringResource(R.string.auth_qr_terms_prefix),
             style = MaterialTheme.typography.bodyMedium.copy(
-                color = AuthTextSecondary,
+                color = skin.textSecondary,
+                fontFamily = skin.bodyFont ?: MaterialTheme.typography.bodyMedium.fontFamily,
                 fontSize = 13.sp,
                 lineHeight = 18.sp
             )
@@ -696,7 +858,8 @@ private fun AuthTermsAcknowledgement() {
                 }
                 .semantics { role = Role.Button },
             style = MaterialTheme.typography.bodyMedium.copy(
-                color = AuthTextPrimary,
+                color = skin.textPrimary,
+                fontFamily = skin.bodyFont ?: MaterialTheme.typography.bodyMedium.fontFamily,
                 fontSize = 13.sp,
                 lineHeight = 18.sp,
                 fontWeight = FontWeight.SemiBold
@@ -709,12 +872,18 @@ private fun AuthTermsAcknowledgement() {
 private fun StatusPill(
     text: String,
     containerColor: Color,
-    contentColor: Color
+    contentColor: Color,
+    borderColor: Color? = null,
+    fontFamily: FontFamily? = null
 ) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .border(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border.copy(alpha = 0.35f), RoundedCornerShape(NuvioTheme.radii.md))
+            .border(
+                NuvioTheme.spacing.hairline,
+                borderColor ?: NuvioTheme.colors.Border.copy(alpha = 0.35f),
+                RoundedCornerShape(NuvioTheme.radii.md)
+            )
             .background(containerColor, RoundedCornerShape(NuvioTheme.radii.md))
             .padding(horizontal = NuvioTheme.spacing.md, vertical = 10.dp)
             .semantics { liveRegion = LiveRegionMode.Polite },
@@ -722,7 +891,9 @@ private fun StatusPill(
     ) {
         Text(
             text = text,
-            style = MaterialTheme.typography.bodySmall,
+            style = MaterialTheme.typography.bodySmall.copy(
+                fontFamily = fontFamily ?: MaterialTheme.typography.bodySmall.fontFamily
+            ),
             color = contentColor,
             textAlign = TextAlign.Center,
             modifier = Modifier.wrapContentHeight()
@@ -733,7 +904,8 @@ private fun StatusPill(
 @Composable
 private fun AccountConnectedStatsStrip(
     stats: AccountConnectedStats?,
-    isLoading: Boolean
+    isLoading: Boolean,
+    skin: AuthQrSkin
 ) {
     val values = if (isLoading) {
         listOf("...", "...", "...", "...")
@@ -751,6 +923,9 @@ private fun AccountConnectedStatsStrip(
         stringResource(R.string.account_stat_library),
         stringResource(R.string.account_stat_progress)
     )
+    val valueColor = if (skin.notflix) skin.textPrimary else NuvioTheme.colors.TextPrimary
+    val labelColor = if (skin.notflix) skin.textSecondary else NuvioTheme.colors.TextSecondary
+    val dividerColor = if (skin.notflix) skin.paneBorder else NuvioTheme.colors.Border.copy(alpha = 0.8f)
 
     Column(
         modifier = Modifier.fillMaxWidth(),
@@ -760,7 +935,7 @@ private fun AccountConnectedStatsStrip(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(NuvioTheme.spacing.hairline)
-                .background(NuvioTheme.colors.Border.copy(alpha = 0.8f))
+                .background(dividerColor)
         )
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -770,6 +945,9 @@ private fun AccountConnectedStatsStrip(
                 AccountStatItem(
                     value = values[index],
                     label = labels[index],
+                    valueColor = valueColor,
+                    labelColor = labelColor,
+                    fontFamily = skin.bodyFont,
                     modifier = Modifier.weight(1f)
                 )
                 if (index != values.lastIndex) {
@@ -777,7 +955,7 @@ private fun AccountConnectedStatsStrip(
                         modifier = Modifier
                             .height(44.dp)
                             .width(NuvioTheme.spacing.hairline)
-                            .background(NuvioTheme.colors.Border.copy(alpha = 0.75f))
+                            .background(dividerColor)
                     )
                 }
             }
@@ -786,7 +964,7 @@ private fun AccountConnectedStatsStrip(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(NuvioTheme.spacing.hairline)
-                .background(NuvioTheme.colors.Border.copy(alpha = 0.8f))
+                .background(dividerColor)
         )
     }
 }
@@ -795,6 +973,9 @@ private fun AccountConnectedStatsStrip(
 private fun AccountStatItem(
     value: String,
     label: String,
+    valueColor: Color,
+    labelColor: Color,
+    fontFamily: FontFamily?,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -803,15 +984,19 @@ private fun AccountStatItem(
     ) {
         Text(
             text = value,
-            style = MaterialTheme.typography.titleMedium,
-            color = NuvioTheme.colors.TextPrimary,
+            style = MaterialTheme.typography.titleMedium.copy(
+                fontFamily = fontFamily ?: MaterialTheme.typography.titleMedium.fontFamily
+            ),
+            color = valueColor,
             textAlign = TextAlign.Center
         )
         Spacer(modifier = Modifier.height(NuvioTheme.spacing.xxs))
         Text(
             text = label,
-            style = MaterialTheme.typography.bodySmall,
-            color = NuvioTheme.colors.TextSecondary,
+            style = MaterialTheme.typography.bodySmall.copy(
+                fontFamily = fontFamily ?: MaterialTheme.typography.bodySmall.fontFamily
+            ),
+            color = labelColor,
             textAlign = TextAlign.Center
         )
     }

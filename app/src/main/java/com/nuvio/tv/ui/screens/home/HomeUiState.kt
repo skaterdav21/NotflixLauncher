@@ -1,6 +1,8 @@
 package com.nuvio.tv.ui.screens.home
 
 import androidx.compose.runtime.Immutable
+import com.nuvio.tv.core.profile.AgeLevel
+import com.nuvio.tv.core.profile.ageRatingKey
 import com.nuvio.tv.core.tracking.TrackingMembershipRemovalConfirmation
 import com.nuvio.tv.data.local.StartupAuthNotice
 import com.nuvio.tv.domain.model.CatalogRow
@@ -18,6 +20,23 @@ import com.nuvio.tv.domain.model.WatchProgress
 
 @Immutable
 data class HomeUiState(
+    val notflixCatalog: NotflixCatalogSnapshot = NotflixCatalogSnapshot(),
+    val notflixCwPhase: NotflixRowPhase = NotflixRowPhase.PENDING,
+    val notflixPresentationActive: Boolean = false,
+    val ageLimit: AgeLevel? = null,
+    val ageRatings: Map<String, AgeLevel?> = emptyMap(),
+    val ageTmdbKeyAvailable: Boolean = true,
+    /** Ids IMDb de películas vistas en el perfil; el estado se calcula fuera de las tarjetas. */
+    val watchedMovieIds: Set<String> = emptySet(),
+    /** Ids de series vistas enteras en el perfil. */
+    val fullyWatchedSeriesIds: Set<String> = emptySet(),
+    /** Claves "apiType:id" ocultas en el perfil activo; solo en el dispositivo. */
+    val hiddenTitleKeys: Set<String> = emptySet(),
+    /** Aviso local de 5 s tras ocultar un título. */
+    val hiddenTitleUndo: HiddenTitleUndo? = null,
+    /** Orden/hidden de filas de Inicio; permite colocar y ocultar la fila «En emisión». */
+    val homeCatalogOrderKeys: List<String> = emptyList(),
+    val disabledHomeCatalogKeys: Set<String> = emptySet(),
     val catalogRows: List<CatalogRow> = emptyList(),
     val continueWatchingItems: List<ContinueWatchingItem> = emptyList(),
     /**
@@ -90,6 +109,28 @@ data class HomeUiState(
     val mdbListRatingOrder: List<String> = com.nuvio.tv.domain.model.MDBListSettings.DEFAULT_RATING_ORDER
 )
 
+/** Predicado puro para la presentación Notflix, calculado fuera de las tarjetas. */
+internal fun HomeUiState.allowsForAge(item: MetaPreview): Boolean =
+    ageLimit == null || com.nuvio.tv.core.profile.isAllowed(
+        ageLimit,
+        com.nuvio.tv.core.profile.ageLevelOf(item.ageRating)
+            ?: ageRatings[ageRatingKey(item.apiType, item.id)]
+    )
+
+/** Aviso de deshacer tras ocultar un título; captura el perfil para no deshacer en otro. */
+data class HiddenTitleUndo(val profileId: Int, val key: String, val title: String)
+
+internal fun MetaPreview.isHiddenTitle(hiddenKeys: Set<String>): Boolean =
+    com.nuvio.tv.data.local.hiddenTitleKey(apiType, id) in hiddenKeys
+
+internal fun com.nuvio.tv.domain.model.CatalogRow.filteredForHiddenTitles(
+    hiddenKeys: Set<String>
+): com.nuvio.tv.domain.model.CatalogRow {
+    if (hiddenKeys.isEmpty()) return this
+    val filtered = items.filterNot { it.isHiddenTitle(hiddenKeys) }
+    return if (filtered.size == items.size) this else copy(items = filtered)
+}
+
 @Immutable
 sealed class ContinueWatchingItem {
     abstract val shufflePlayback: Boolean
@@ -107,7 +148,9 @@ sealed class ContinueWatchingItem {
         val customLandscapePoster: String? = null,
         val mdbListRatings: com.nuvio.tv.domain.model.MDBListRatings? = null,
         /** Episodes in the series not watched yet, for the card's "N left" badge. */
-        val remainingEpisodes: Int? = null
+        val remainingEpisodes: Int? = null,
+        /** Classification carried from meta for device-local age filtering. */
+        val ageRating: String? = null
     ) : ContinueWatchingItem()
 
     @Immutable
@@ -163,7 +206,9 @@ data class NextUpInfo(
     /** Episodes in the series not watched yet, for the card's "N left" badge. */
     val remainingEpisodes: Int? = null,
     /** Live TV fork: a card from the Calendar (a show whose bell is rung, or an upcoming episode). */
-    val fromCalendar: Boolean = false
+    val fromCalendar: Boolean = false,
+    /** Classification carried from meta for device-local age filtering. */
+    val ageRating: String? = null
 )
 
 @Immutable

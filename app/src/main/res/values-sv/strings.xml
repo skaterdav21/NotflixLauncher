@@ -2,14 +2,12 @@
     <string name="type_movie">Film</string>
     <string name="type_series">Serier</string>
     <string name="type_unknown">Okänd</string>
-
     <!-- HomeScreen -->
     <string name="home_no_addons">Inga tillägg installerade. Lägg till ett tillägg för att komma igång.</string>
     <string name="home_no_catalog_addons">Inga tillägg med kataloger installerade. Installera ett katalogtillägg för att se innehåll.</string>
-    <string name="auth_notice_nuvio_logged_out">Du har loggats ut från Nuvio. Logga in igen.</string>
+    <string name="auth_notice_nuvio_logged_out">Du har loggats ut från Notflix. Logga in igen.</string>
     <string name="auth_notice_trakt_logged_out">Du har loggats ut från Trakt. Anslut igen.</string>
     <string name="error_generic">Ett fel uppstod</string>
-
     <!-- ErrorState -->
     <string name="action_retry">Försök igen</string>
     <string name="error_state_generic_issue">Något gick fel.</string>
@@ -40,7 +38,6 @@
     <string name="error_meta_tried_none">Provade metatillägg: %1$s. Inget av dem tillhandahöll metadata för id=%2$s (typ=%3$s).</string>
     <string name="error_meta_tried_generic">Provade metatillägg: %1$s. Metadata kunde inte laddas för id=%2$s (typ=%3$s).</string>
     <string name="error_meta_tried_issues">Provade metatillägg: %1$s. Metadata kunde inte laddas för id=%2$s (typ=%3$s). Problem: %4$s.</string>
-
     <!-- ContinueWatchingSection -->
     <string name="continue_watching">Fortsätt titta</string>
     <string name="cw_upcoming">Kommande</string>
@@ -74,11 +71,9 @@
     <string name="cw_action_remove">Ta bort</string>
     <string name="cw_dialog_subtitle">Välj vad du vill göra med detta objekt.</string>
     <string name="home_poster_dialog_subtitle">Titel händelse</string>
-
     <!-- CatalogRowSection -->
     <string name="catalog_from_addon">Från %1$s</string>
     <string name="action_see_all">Se Allt</string>
-
     <!-- HeroSection -->
     <string name="hero_creator">Skapare: %1$s</string>
     <string name="hero_director">Regissör: %1$s</string>
@@ -92,7 +87,6 @@
     <string name="hero_play_trailer">Spela trailer</string>
     <string name="hero_press_back_trailer">Tryck tillbaka för att avsluta trailer</string>
     <string name="cd_rating">Betyg</string>
-
     <!-- EpisodesSection -->
     <string name="episodes_season">Säsong %1$d</string>
     <string name="episodes_specials">Special</string>
@@ -107,7 +101,6 @@
     <string name="episodes_play">Spela</string>
     <string name="play_manually">Spela manuellt</string>
     <string name="episodes_season_actions">Säsongsåtgärder</string>
-
     <!-- MetaDetailsViewModel -->
     <string name="detail_added_to_library">Lagt till i biblioteket</string>
     <string name="detail_removed_from_library">Borttagen från biblioteket</string>
@@ -122,7 +115,6 @@
     <string name="detail_marked_episodes_watched">Avsnitt markerade som sedda: %1$d</string>
     <string name="detail_marked_episodes_unwatched">Avsnitt markerade som osedda: %1$d</string>
     <string name="detail_marked_previous_watched">Föregående avsnitt markerade som sedda: %1$d</string>
-
     <!-- MetaDetailsScreen -->
     <string name="detail_btn_play">Spela</string>
     <string name="detail_btn_resume">Återuppta</string>
@@ -160,24 +152,20 @@
     <string name="detail_lists_subtitle">Välj vilka listor som ska inkludera denna titel.</string>
     <string name="action_save">Spara</string>
     <string name="action_saving">Sparar…</string>
-
     <!-- AppLanguage -->
     <string name="appearance_language">App Språk</string>
     <string name="appearance_language_subtitle">Overskriv systemets språk</string>
     <string name="appearance_language_system">Systemstandard</string>
     <string name="appearance_language_dialog_title">Välj Språk</string>
     <string name="appearance_language_restart_hint">Starta om appen för att tillämpa språkändringen.</string>
-
     <!-- Font -->
     <string name="appearance_font">Appens typsnitt</string>
     <string name="appearance_font_subtitle">Välj ditt föredragna typsnitt</string>
     <string name="appearance_font_dialog_title">Välj typsnitt</string>
-
     <!-- ThemeSettingsScreen -->
     <string name="appearance_title">Utseende</string>
     <string name="appearance_subtitle">Välj ditt färgtema, typsnitt och språk</string>
     <string name="cd_selected">Vald</string>
-
     <!-- AboutScreen -->
     <string name="about_title">Om appen</string>
     <string name="about_subtitle">Appinformation, uppdateringar, och rättsliga dokument</string>
@@ -189,9 +177,7 @@
     <string name="about_privacy_policy_subtitle">Visa vår integritetspolicy</string>
     <string name="about_supporters_contributors">Supportrar &amp; bidragsgivare</string>
     <string name="about_supporters_contributors_subtitle">Öppen erkänsla och projektcredits</string>
-
     <!-- SettingsScreen categories -->
-
     <string name="settings_account">Konto</string>
     <string name="settings_profiles">Profiler</string>
     <string name="settings_layout">Layout</string>
@@ -217,7 +203,6 @@
     <string name="settings_tmdb_subtitle">Metadataberikning</string>
     <string name="settings_mdblist_subtitle">Externa betygsläggare</string>
     <string name="settings_animeskip_subtitle">Tidsstämplar för att hoppa över anime-intro/outro</string>
-
     <!-- PlaybackSettingsScreen -->
     <string name="playback_title">Uppspelningsinställningar</string>
     <string name="playback_subtitle">Konfigurera videouppspelning och undertextalternativ</string>
@@ -226,15 +211,14 @@
     <string name="action_cancel">Avbryt</string>
     <string name="action_none">Ingen</string>
     <string name="action_close">Stäng</string>
-
     <!-- SupportersContributorsScreen -->
     <string name="supporters_contributors_title">Supportrar &amp; bidragsgivare</string>
-    <string name="supporters_contributors_subtitle">Människorna bakom Nuvio och bidragsgivarna som bygger det för TV och mobil.</string>
+    <string name="supporters_contributors_subtitle">Människorna bakom Notflix och bidragsgivarna som bygger det för TV och mobil.</string>
     <string name="supporters_contributors_supporters_copy">Supportrar och donatorer hjälper projektet framåt, finansierar infrastruktur och skapar utrymme för ambitiösa funktioner.</string>
-    <string name="supporters_contributors_donate_copy">Nuvio förblir gratis och öppen källkod. Om du vill stödja projektet kan du hjälpa till att täcka tiden och infrastrukturen bakom det.</string>
-    <string name="supporters_contributors_donate_button">Donera till Nuvio</string>
+    <string name="supporters_contributors_donate_copy">Notflix förblir gratis och öppen källkod. Om du vill stödja projektet kan du hjälpa till att täcka tiden och infrastrukturen bakom det.</string>
+    <string name="supporters_contributors_donate_button">Donera till Notflix</string>
     <string name="supporters_contributors_qr_title">Skanna för att donera</string>
-    <string name="supporters_contributors_qr_subtitle">Öppna länken på din telefon för att stödja Nuvio.</string>
+    <string name="supporters_contributors_qr_subtitle">Öppna länken på din telefon för att stödja Notflix.</string>
     <string name="supporters_contributors_qr_hint">Rikta kameran mot QR-koden eller använd knappen nedan.</string>
     <string name="supporters_contributors_back_button">Tillbaka till detaljer</string>
     <string name="supporters_tab">Supportrar</string>
@@ -252,7 +236,6 @@
     <string name="contributors_show_kofi_qr">Visa Ko-fi QR</string>
     <string name="contributors_hide_kofi_qr">Dölj Ko-fi QR</string>
     <string name="contributors_profile_unavailable">GitHub-profillänk ej tillgänglig.</string>
-
     <!-- PlaybackSettingsSections -->
     <string name="playback_loading_overlay">Laddningsöverlägg</string>
     <string name="playback_loading_overlay_sub">Visa laddningsskärm tills första videobildrutan visas.</string>
@@ -278,7 +261,6 @@
     <string name="playback_resolution_matching_sub">Tillåt ändring av visningsläge för att matcha videoupplösning.</string>
     <string name="playback_player_external_desc">Öppna alltid strömmar i en extern app</string>
     <string name="playback_player_ask_desc">Välj spelare varje gång</string>
-
     <!-- PlaybackAudioSettings -->
     <string name="audio_trailer_section">Trailer</string>
     <string name="audio_autoplay_trailers">Spela trailers automatiskt</string>
@@ -302,7 +284,6 @@
     <string name="audio_decoder_prefer_device_desc">Använd hårdvaruavkodare när tillgängliga, använd FFmpeg som reserv. Rekommenderas för de flesta enheter.</string>
     <string name="audio_decoder_prefer_app_desc">Använd FFmpeg-avkodare när tillgängliga. Bättre formatstöd men högre CPU-användning.</string>
     <string name="audio_decoder_controls">Styr om hårdvaru- eller mjukvaruavkodare (FFmpeg) används för ljud och video</string>
-
     <!-- PlaybackSubtitleSettings -->
     <string name="sub_section">Undertexter</string>
     <string name="sub_not_set">Ej inställd</string>
@@ -333,7 +314,6 @@
     <string name="sub_org_none_desc">Visa undertexter i standardordning från tillägg.</string>
     <string name="sub_org_by_lang_desc">Gruppera undertexter efter språk.</string>
     <string name="sub_org_by_addon_desc">Gruppera undertexter efter tilläggskälla.</string>
-
     <!-- PlaybackAutoPlaySettings -->
     <string name="autoplay_reuse_last_link">Återanvänd senaste länk</string>
     <string name="autoplay_reuse_last_link_sub">Spela automatiskt din senast fungerande ström för samma film/avsnitt när cachen fortfarande är giltig</string>
@@ -379,7 +359,6 @@
     <string name="autoplay_regex_matches">Matchar mot strömnamn/titel/beskrivning/tillägg/url. Exempel: 4K|2160p|Remux</string>
     <string name="autoplay_regex_presets">Förval</string>
     <string name="autoplay_invalid_regex">Ogiltigt regex-mönster</string>
-
     <!-- LayoutSettingsScreen -->
     <string name="layout_title">Layoutinställningar</string>
     <string name="layout_subtitle">Justera hemlayout, innehållssynlighet och affischbeteende</string>
@@ -461,8 +440,6 @@
     <string name="layout_card_radius">Hörnradie</string>
     <string name="layout_reset_default">Återställ till standard</string>
     <string name="layout_custom">Anpassad</string>
-
-
     <!-- MDBListSettingsScreen -->
     <string name="mdblist_title">MDBList-betyg</string>
     <string name="mdblist_enable_title">Aktivera MDBList-betyg</string>
@@ -488,7 +465,6 @@
     <string name="mdblist_dialog_placeholder">Ange MDBList API-nyckel</string>
     <string name="mdblist_not_set">Ej inställd</string>
     <string name="mdblist_invalid_api_key">Ogiltig MDBList API-nyckel</string>
-
     <!-- Anime-Skip -->
     <string name="animeskip_title">Anime Skip</string>
     <string name="animeskip_subtitle">Konfigurera ditt Anime Skip Client ID för att hoppa över anime-intro/outro</string>
@@ -501,7 +477,6 @@
     <string name="animeskip_dialog_placeholder">Ange Client ID</string>
     <string name="animeskip_invalid_client_id">Ogiltigt Client ID</string>
     <string name="action_clear">Rensa</string>
-
     <!-- TmdbSettingsScreen -->
     <string name="tmdb_title">TMDB-berikning</string>
     <string name="tmdb_subtitle">Välj vilka metadatafält som ska komma från TMDB</string>
@@ -527,9 +502,7 @@
     <string name="tmdb_more_like_this_subtitle">TMDB-rekommendationsbakgrunder på detaljsidan</string>
     <string name="tmdb_collections_title">Samlingar</string>
     <string name="tmdb_collections_subtitle">TMDB-filmsamlingar i premiärordning</string>
-
     <string name="tmdb_language_dialog_title">TMDB-språk</string>
-
     <!-- TraktScreen -->
     <string name="trakt_description">Synkronisera din bevakningslista, tittarframsteg, fortsätt titta, scrobbles och personliga listor med Trakt.</string>
     <string name="trakt_connected_as">Ansluten som %1$s</string>
@@ -546,11 +519,11 @@
     <string name="trakt_watch_progress_title">Tittarframsteg</string>
     <string name="trakt_watch_progress_subtitle">Välj vilken framstegskälla som styr återupptagning och fortsätt titta</string>
     <string name="trakt_watch_progress_dialog_title">Tittarframsteg</string>
-    <string name="trakt_watch_progress_dialog_subtitle">Välj om återupptagning och fortsätt titta ska använda Trakt eller Nuvio Sync medan Trakt-scrobbling förblir aktiv.</string>
+    <string name="trakt_watch_progress_dialog_subtitle">Välj om återupptagning och fortsätt titta ska använda Trakt eller Notflix Sync medan Trakt-scrobbling förblir aktiv.</string>
     <string name="trakt_watch_progress_source_trakt">Trakt</string>
-    <string name="trakt_watch_progress_source_nuvio">Nuvio Sync</string>
+    <string name="trakt_watch_progress_source_nuvio">Notflix Sync</string>
     <string name="trakt_watch_progress_trakt_selected">Tittarframstegskälla satt till Trakt</string>
-    <string name="trakt_watch_progress_nuvio_selected">Tittarframstegskälla satt till Nuvio Sync</string>
+    <string name="trakt_watch_progress_nuvio_selected">Tittarframstegskälla satt till Notflix Sync</string>
     <string name="trakt_continue_watching_window">Fortsätt titta-fönster</string>
     <string name="trakt_continue_watching_subtitle">Trakt-historik som beaktas för fortsätt titta</string>
     <string name="trakt_unaired_next_up">Osända nästa avsnitt</string>
@@ -566,7 +539,7 @@
     <string name="trakt_stat_watched_hours">Tittade timmar</string>
     <string name="trakt_disconnect">Koppla från</string>
     <string name="trakt_disconnect_title">Koppla från Trakt?</string>
-    <string name="trakt_disconnect_subtitle">Detta kopplar från ditt Trakt-konto från Nuvio.</string>
+    <string name="trakt_disconnect_subtitle">Detta kopplar från ditt Trakt-konto från Notflix.</string>
     <string name="trakt_login">Logga in</string>
     <string name="trakt_retry">Försök igen</string>
     <string name="trakt_back">Tillbaka</string>
@@ -578,7 +551,6 @@
     <string name="trakt_hide_unaired">Dölj osända avsnitt</string>
     <string name="trakt_all_history">All historik</string>
     <string name="trakt_days_format">%1$d dagar</string>
-
     <!-- DebugSettingsScreen -->
     <string name="debug_title">Debug</string>
     <string name="debug_subtitle">Utvecklarverktyg och funktionsflaggor (endast debug-byggen)</string>
@@ -600,7 +572,6 @@
     <string name="debug_error_dialog_title">Uppspelningsfel</string>
     <string name="debug_error_dialog_subtitle">Ett fel uppstod under uppspelning.\n\nFel: Testsimulerat fel – detta är inte ett riktigt fel. Källan returnerade HTTP 503 (Tjänst ej tillgänglig).</string>
     <string name="debug_dismiss">Avfärda</string>
-
     <!-- ProfileSettingsContent -->
     <string name="profile_title">Profiler</string>
     <string name="profile_subtitle">Hantera användarprofiler för detta konto</string>
@@ -636,8 +607,6 @@
     <string name="profile_add_new">Lägg till profil</string>
     <string name="profile_cancel">Avbryt</string>
     <string name="profile_save">Spara</string>
-
-
     <!-- AddonManagerScreen -->
     <string name="addon_title">Tillägg</string>
     <string name="addon_readonly_notice">Använder primärprofilens tillägg och kan inte ändras</string>
@@ -664,7 +633,6 @@
     <string name="addon_confirm_no_changes">Inga synliga ändringar upptäckta</string>
     <string name="addon_confirm_reject">Avvisa</string>
     <string name="addon_confirm_confirm">Bekräfta</string>
-
     <!-- CatalogOrderScreen -->
     <string name="catalog_order_title">Ordna om hemkataloger</string>
     <string name="catalog_order_subtitle">Detta styr katalogradordning på Hem (Klassisk + Modern + Rutnät).</string>
@@ -672,8 +640,6 @@
     <string name="catalog_order_disabled_on_home">Inaktiverad på Hem</string>
     <string name="catalog_order_enable">Aktivera</string>
     <string name="catalog_order_disable">Inaktivera</string>
-
-
     <!-- StreamScreen -->
     <string name="stream_retry">Försök igen</string>
     <string name="stream_no_streams">Inga strömmar hittades</string>
@@ -685,10 +651,8 @@
     <string name="stream_player_picker_title">Vilken spelare ska användas?</string>
     <string name="stream_player_internal">Intern</string>
     <string name="stream_player_external">Extern</string>
-
     <!-- PlayerScreen -->
     <string name="player_no_external_player">Ingen extern spelare hittades</string>
-
     <!-- ParentalGuideOverlay -->
     <string name="parental_nudity">Nakenhet</string>
     <string name="parental_violence">Våld</string>
@@ -707,14 +671,12 @@
     <string name="player_more_speed">Uppspelningshastighet</string>
     <string name="player_more_aspect_ratio">Bildförhållande</string>
     <string name="player_more_open_external">Öppna i extern spelare</string>
-
     <!-- StreamSourcesSidePanel -->
     <string name="sources_title">Källor</string>
     <string name="sources_reload">Ladda om</string>
     <string name="sources_close">Stäng</string>
     <string name="sources_playing">Spelar</string>
     <string name="sources_no_streams">Inga strömmar hittades</string>
-
     <!-- EpisodesSidePanel -->
     <string name="episodes_panel_close">Stäng</string>
     <string name="episodes_panel_back">Tillbaka</string>
@@ -729,7 +691,6 @@
     <string name="player_aspect_fit_width">Anpassa bredd</string>
     <string name="player_aspect_fit_height">Anpassa höjd</string>
     <string name="player_aspect_crop">Beskär</string>
-
     <!-- AudioDialog -->
     <string name="audio_dialog_title">Ljud</string>
     <string name="audio_dialog_tab_tracks">Ljud</string>
@@ -741,7 +702,6 @@
     <string name="audio_mix_range">Intervall: %1$d dB till %2$d dB</string>
     <string name="audio_mix_range_saved">Intervall: %1$d dB till %2$d dB (sparat)</string>
     <string name="audio_mix_unavailable">Förstärkning är inte tillgänglig på denna enhet</string>
-
     <!-- SubtitleDialog / SubtitleStyleSidePanel -->
     <string name="subtitle_dialog_title">Undertexter</string>
     <string name="subtitle_no_builtin">Inga inbyggda undertexter tillgängliga</string>
@@ -779,13 +739,11 @@
     <string name="subtitle_style_off">Av</string>
     <string name="panel_failed_load_streams">Kunde inte ladda strömmar</string>
     <string name="panel_failed_load_episodes">Kunde inte ladda avsnitt</string>
-
     <!-- PauseOverlay -->
     <string name="pause_you_are_watching">Du tittar på</string>
     <string name="pause_cast_label">Skådespelare</string>
     <string name="pause_back_to_details">Tillbaka till detaljer</string>
     <string name="pause_as_character">som %1$s</string>
-
     <!-- PostPlayOverlay -->
     <string name="next_episode_label">Nästa avsnitt</string>
     <string name="next_episode_finding_source">Söker källa…</string>
@@ -799,8 +757,6 @@
     <string name="skip_generic">Hoppa över</string>
     <string name="display_mode_refresh">Uppdateringsfrekvens</string>
     <string name="display_mode_resolution">Upplösning</string>
-
-
     <!-- SearchScreen -->
     <string name="search_keyboard_hint">Tryck Klar på tangentbordet för att söka</string>
     <string name="search_placeholder">Sök filmer &amp; serier</string>
@@ -811,7 +767,6 @@
     <string name="search_voice_mic_permission">Mikrofonbehörighet krävs för röstsökning.</string>
     <string name="search_voice_failed">Röstigenkänning misslyckades. Försök igen.</string>
     <string name="search_voice_unavailable">Röstsökning är inte tillgänglig på denna enhet.</string>
-
     <!-- LibraryScreen -->
     <string name="library_syncing">Synkroniserar Trakt-bibliotek\u2026</string>
     <string name="library_title">Bibliotek</string>
@@ -870,11 +825,10 @@
     <string name="library_delete_subtitle">Detta tar bort listan och alla listobjekt från Trakt.</string>
     <string name="library_delete_confirm">Radera</string>
     <string name="library_source_local">LOKAL</string>
-    <string name="library_source_nuvio">NUVIO</string>
+    <string name="library_source_nuvio">NOTFLIX</string>
     <string name="library_source_trakt">TRAKT</string>
     <string name="library_syncing_library">Synkroniserar bibliotek\u2026</string>
     <string name="library_type_all">Alla</string>
-
     <!-- AccountSettingsContent -->
     <string name="account_loading">Laddar\u2026</string>
     <string name="account_sync_description">Synkronisera ditt bibliotek, tittarframsteg, tillägg och plugins mellan enheter.</string>
@@ -885,12 +839,10 @@
     <string name="account_total_label">Totalt</string>
     <string name="account_loading_sync">Laddar synkdata\u2026</string>
     <string name="account_sign_out">Logga ut</string>
-
     <!-- AuthSignInScreen -->
     <string name="auth_signin_title">Logga in</string>
     <string name="auth_signin_tv_disabled">E-post-/lösenordsinmatning på TV är inaktiverad. Fortsätt med QR-inloggning.</string>
     <string name="auth_signin_qr_btn">Fortsätt med QR</string>
-
     <!-- AuthQrSignInScreen -->
     <string name="auth_qr_title">Logga in med QR</string>
     <string name="auth_qr_finishing">Slutför inloggning\u2026</string>
@@ -907,7 +859,6 @@
     <string name="auth_qr_please_wait">Vänta\u2026</string>
     <string name="auth_qr_continue">Fortsätt</string>
     <string name="auth_qr_back">Tillbaka</string>
-
     <!-- SyncCodeGenerateScreen -->
     <string name="sync_generate_title">Generera synkkod</string>
     <string name="sync_generate_subtitle">Skapa en PIN-kod för att skydda din synkkod. Dela koden med dina andra enheter.</string>
@@ -916,7 +867,6 @@
     <string name="sync_generate_done">Klar</string>
     <string name="sync_generate_pin_label">Välj en PIN-kod (4–8 tecken)</string>
     <string name="sync_generate_pin_placeholder">Ange PIN-kod</string>
-
     <!-- SyncCodeClaimScreen -->
     <string name="sync_claim_title">Länka enhet</string>
     <string name="sync_claim_subtitle">Ange synkkoden och PIN-koden från din andra enhet för att länka denna enhet.</string>
@@ -926,7 +876,6 @@
     <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
     <string name="sync_claim_pin_label">PIN-kod</string>
     <string name="sync_claim_pin_placeholder">Ange PIN-kod</string>
-
     <!-- PluginScreen -->
     <string name="plugin_readonly_notice">Använder primärprofilens plugins och kan inte ändras</string>
     <string name="plugin_repositories_section">Arkiv (%1$d)</string>
@@ -950,7 +899,6 @@
     <string name="plugin_updated_format">Uppdaterad: %1$s</string>
     <string name="plugin_test_btn">Testa</string>
     <string name="plugin_test_results">Testresultat (%1$d strömmar)</string>
-
     <!-- ProfileSelectionScreen -->
     <string name="profile_selection_title">Vem tittar?</string>
     <string name="profile_selection_subtitle">Välj en profil för att fortsätta</string>
@@ -962,22 +910,18 @@
     <string name="profile_delete_confirm_subtitle">Detta raderar permanent denna profil och all dess data inklusive bibliotek, tittarhistorik och tilläggsinställningar. Det går inte att ångra.</string>
     <string name="profile_delete_btn">Radera profil</string>
     <string name="profile_saving">Sparar\u2026</string>
-
     <!-- CastDetailScreen -->
     <string name="cast_detail_error">Något gick fel</string>
     <string name="cast_detail_retry">Försök igen</string>
     <string name="cast_detail_filmography">Filmografi</string>
-
     <!-- CatalogSeeAllScreen -->
     <string name="catalog_see_all_from">från %1$s</string>
     <string name="catalog_see_all_empty_title">Inga objekt tillgängliga</string>
     <string name="catalog_see_all_empty_subtitle">Prova en annan katalog eller kom tillbaka senare</string>
-
     <!-- LayoutSelectionScreen -->
-    <string name="layout_selection_welcome">Välkommen till Nuvio</string>
+    <string name="layout_selection_welcome">Välkommen till Notflix</string>
     <string name="layout_selection_subtitle">Välj din hemskärmslayout</string>
     <string name="layout_selection_continue">Fortsätt</string>
-
     <!-- UpdatePromptDialog -->
     <string name="update_title">Appuppdatering</string>
     <string name="update_downloading">Laddar ner uppdatering</string>
@@ -986,19 +930,17 @@
     <string name="update_unknown_sources">Tillåt installation från okända källor för att fortsätta.</string>
     <!-- AccountScreen -->
     <string name="account_title">Konto</string>
-    <string name="account_sign_in_description">Logga in för att synkronisera ditt bibliotek, tittarframsteg, tillägg och plugins mellan enheter. Bibliotekssynk använder Nuvio Sync när Trakt inte är anslutet, och tittarframsteg kan använda antingen Trakt eller Nuvio Sync.</string>
+    <string name="account_sign_in_description">Logga in för att synkronisera ditt bibliotek, tittarframsteg, tillägg och plugins mellan enheter. Bibliotekssynk använder Notflix Sync när Trakt inte är anslutet, och tittarframsteg kan använda antingen Trakt eller Notflix Sync.</string>
     <string name="account_sync_code_title">Synkkod</string>
     <string name="account_sync_code_description">Synkronisera mellan enheter utan att skapa ett konto.</string>
     <string name="account_linked_devices">Länkade enheter (%1$d)</string>
     <string name="account_no_linked_devices">Inga länkade enheter</string>
     <string name="account_unlink">Avlänka</string>
-
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Laddar avsnittsbetyg...</string>
     <string name="ratings_unavailable">Avsnittsbetyg är inte tillgängliga.</string>
     <string name="ratings_load_error">Kunde inte ladda avsnittsbetyg.</string>
     <string name="ratings_season_summary">Säsong %1$d - %2$d avsnitt</string>
-
     <!-- SearchDiscoverSection -->
     <string name="discover_title">Utforska</string>
     <string name="discover_load_more">Ladda fler</string>
@@ -1012,25 +954,20 @@
     <string name="discover_empty_no_catalog_subtitle">Välj en utforskakatalog att bläddra i</string>
     <string name="discover_empty_no_content_title">Inget innehåll hittades</string>
     <string name="discover_empty_no_content_subtitle">Prova en annan genre eller katalog</string>
-
     <!-- AddonManagerScreen -->
     <string name="addon_confirm_total_addons">Totalt antal tillägg: %1$d</string>
     <string name="addon_confirm_total_catalogs">Totalt antal kataloger: %1$d</string>
     <string name="addon_catalogs_types">Kataloger: %1$d - Typer: %2$s</string>
-
     <!-- PluginScreen -->
     <string name="plugin_and_more">... och %1$d till</string>
     <string name="plugin_providers_count">%1$d leverantörer</string>
     <string name="plugin_enabled">Aktiverad</string>
     <string name="plugin_disabled">Inaktiverad</string>
     <string name="plugin_no_repos">Inga arkiv tillagda ännu.\nLägg till ett arkiv för att komma igång.</string>
-
     <!-- ProfileSettingsContent -->
     <string name="profile_edit_title_id">Redigera profil %1$d</string>
-
     <!-- PlaybackAudioSettings -->
     <string name="audio_passthrough_info">Ljudgenomströmning (TrueHD, DTS, AC-3, etc.) är automatisk. När enheten är ansluten till en kompatibel AV-receiver eller soundbar via HDMI skickas förlustfritt ljud som det är utan avkodning.</string>
-
     <!-- SidebarNavigation / MainActivity -->
     <string name="nav_home">Hem</string>
     <string name="nav_discover">Utforska</string>
@@ -1040,25 +977,21 @@
     <string name="nav_settings">Inställningar</string>
     <string name="settings_rounded_ui">Rundat gränssnitt</string>
     <string name="cd_expand_sidebar">Expandera sidofält</string>
-
     <string name="update_close">Stäng</string>
     <string name="update_open_settings">Öppna inställningar</string>
     <string name="update_install">Installera</string>
     <string name="update_ignore">Ignorera</string>
     <string name="watchlist_added">Tillagd i bevakningslistan</string>
     <string name="watchlist_removed">Borttagen från bevakningslistan</string>
-
     <!-- Missing: ErrorState (streams) -->
     <string name="error_stream_no_supported_addon">Inget installerat tillägg stödjer strömmar för \"%1$s\".</string>
     <string name="error_stream_tried_none">Provade strömtillägg: %1$s. Inget av dem returnerade strömmar för id=%2$s (typ=%3$s).</string>
     <string name="error_stream_tried_generic">Provade strömtillägg: %1$s. Strömmar kunde inte laddas för id=%2$s (typ=%3$s).</string>
     <string name="error_stream_tried_issues">Provade strömtillägg: %1$s. Strömmar kunde inte laddas för id=%2$s (typ=%3$s). Problem: %4$s.</string>
-
     <!-- Missing: AddonManager -->
     <string name="addon_install_success">Installerade %1$s</string>
     <string name="addon_error_invalid_url">Ange en giltig tilläggs-URL</string>
     <string name="addon_error_invalid_scheme">Tilläggs-URL måste börja med http eller https</string>
-
     <!-- Missing: Detail comments -->
     <string name="detail_comments_title">Kommentarer</string>
     <string name="detail_comments_subtitle">Recensioner från Trakt</string>
@@ -1074,7 +1007,6 @@
     <string name="detail_comments_likes">%1$d gillar</string>
     <string name="detail_more_like_this_powered_by_tmdb">Drivs av TMDB</string>
     <string name="detail_more_like_this_powered_by_trakt">Drivs av Trakt</string>
-
     <!-- Missing: Layout settings -->
     <string name="layout_blur_cw_next_up">Sudda osedda i Fortsätt titta</string>
     <string name="layout_blur_cw_next_up_sub">Sudda nästa avsnittsminiatyrer i Fortsätt titta för att undvika spoilers.</string>
@@ -1082,7 +1014,6 @@
     <string name="layout_fullscreen_hero_backdrop_sub">Expandera karusellbakgrunden till helskärm.</string>
     <string name="layout_show_full_release_date">Visa fullständigt premiärdatum</string>
     <string name="layout_show_full_release_date_sub">Visa fullständigt premiärdatum istället för bara år för filmer.</string>
-
     <!-- Missing: Trakt comments settings -->
     <string name="trakt_comments_title">Kommentarer</string>
     <string name="trakt_comments_subtitle">Visa Trakt-recensioner på metadatasidor</string>
@@ -1092,7 +1023,6 @@
     <string name="trakt_comments_now_hidden">Trakt-recensioner på metadatasidor är nu dolda</string>
     <string name="trakt_setting_on">På</string>
     <string name="trakt_setting_off">Av</string>
-
     <!-- Missing: TMDB settings -->
     <string name="tmdb_modern_home_title">Aktivera på Modern hem</string>
     <string name="tmdb_modern_home_subtitle">Tillämpa TMDB-berikning även på Modern hems karusell och fokuserade kort</string>
@@ -1105,7 +1035,6 @@
     <string name="tmdb_entity_rail_recent">Senaste</string>
     <string name="tmdb_entity_empty_title">Inga titlar hittades</string>
     <string name="tmdb_entity_empty_subtitle">TMDB har för närvarande inga bläddringsbara titlar för detta val.</string>
-
     <!-- Missing: Stream info -->
     <string name="stream_info_section_source">KÄLLA</string>
     <string name="stream_info_section_file">FIL</string>
@@ -1125,7 +1054,6 @@
     <string name="stream_info_source">Källa</string>
     <string name="stream_info_subtitle_source_addon">Tillägg</string>
     <string name="stream_info_subtitle_source_embedded">Inbäddad</string>
-
     <!-- Missing: Network speed -->
     <string name="settings_network">Nätverkshastighet</string>
     <string name="settings_network_subtitle">Latens- och nedladdningsdiagnostik</string>
@@ -1170,11 +1098,10 @@
     <string name="network_latency_label">Latens</string>
     <string name="network_download_label">Nedladdning</string>
     <string name="network_error_prefix">Fel: %1$s</string>
-    <string name="network_powered_by_fast">Drivs av fast.com</string>
+    <string name="network_powered_by_fast">Drivs av Cloudflare</string>
     <string name="network_connection_wifi">Wi-Fi</string>
     <string name="network_connection_ethernet">Ethernet</string>
     <string name="network_connection_offline">Offline</string>
-
     <!-- Missing: Profile PIN -->
     <string name="profile_pin_title">Profil-PIN-lås</string>
     <string name="profile_pin_enabled_subtitle">Denna profil kräver en 4-siffrig PIN innan byte.</string>
@@ -1205,9 +1132,8 @@
     <string name="profile_pin_overlay_set_support">Denna PIN krävs innan denna profil öppnas.</string>
     <string name="profile_pin_overlay_confirm_support">Ange samma 4 siffror igen för att slutföra.</string>
     <string name="profile_pin_overlay_mismatch">PIN-koderna matchade inte. Ange en ny PIN igen.</string>
-    <string name="profile_pin_overlay_forgot_hint">Glömt PIN? Återställ den från ditt Nuvio-konto på Nuvios webbplats.</string>
+    <string name="profile_pin_overlay_forgot_hint">Glömt PIN? Återställ den från ditt Notflix-konto på Nuvios webbplats.</string>
     <string name="profile_pin_overlay_back_hint">Tryck tillbaka för att avbryta</string>
-
     <!-- Missing: Debug library -->
     <string name="debug_section_library">Bibliotek</string>
     <string name="debug_generate_library_title">Generera biblioteksobjekt</string>
@@ -1215,22 +1141,18 @@
     <string name="debug_generate_library_placeholder">Antal objekt</string>
     <string name="debug_generate_library_button">Generera</string>
     <string name="debug_generating_library">Genererar\u2026</string>
-
     <!-- Missing: Cast detail -->
     <string name="cast_detail_born">Född: %1$s</string>
     <string name="cast_detail_born_died">Född: %1$s — †%2$s</string>
     <string name="cast_detail_age">ålder %1$d</string>
-
     <!-- Missing: Update -->
     <string name="update_checking">Söker efter uppdateringar…</string>
     <string name="update_download_complete">Nedladdning klar. Redo att installera.</string>
     <string name="update_up_to_date">Systemet är uppdaterat. Senaste ändringarna:</string>
     <string name="playback_player_auto">Automatiskt (Bäst för innehåll)</string>
     <string name="playback_player_auto_desc">ExoPlayer för filmer och serier · MPV för anime</string>
-
     <!-- App name -->
     <string name="app_name">Nuvio One</string>
-
     <!-- WebConfigServers -->
     <string name="web_manage_addons_title">Hantera tillägg</string>
     <string name="web_manage_addons_subtitle">Hantera tillägg, kataloger och samlingar</string>
@@ -1287,15 +1209,12 @@
     <string name="web_import_tab_paste">Klistra in</string>
     <string name="web_import_tab_file">Fil</string>
     <string name="web_import_tab_url">URL</string>
-
     <!-- CatalogRowSection -->
     <string name="action_load_more">Ladda mer</string>
-
     <!-- MetaDetailsScreen -->
     <string name="detail_tab_trailer">Trailer</string>
     <string name="detail_trailer_loading">Laddar trailer…</string>
     <string name="detail_trailer_error">Kunde inte ladda trailer just nu.</string>
-
     <!-- ThemeSettingsScreen -->
     <string name="appearance_color_theme">Färgtema</string>
     <string name="appearance_color_theme_subtitle">Välj accentfärgen som används i hela appen</string>
@@ -1305,12 +1224,10 @@
     <string name="appearance_amoled_surfaces_mode_subtitle">Gör även kort, paneler och behållare helt svarta</string>
     <string name="appearance_font_and_language">Typsnitt och språk</string>
     <string name="appearance_font_and_language_subtitle">Välj teckensnitt och språk som används i hela appen</string>
-
     <!-- Advanced settings (Continue Watching cache) -->
     <string name="advanced_clear_cw_cache">Rensa cache för Fortsätt titta</string>
     <string name="advanced_clear_cw_cache_subtitle">Ta bort cachade miniatyrer, titlar och berikande data för Fortsätt titta</string>
     <string name="advanced_clear_cw_cache_done">Cache rensad</string>
-
     <!-- PlaybackSettingsSections -->
     <string name="playback_internal_player_engine">Intern motor</string>
     <string name="playback_engine_exoplayer">ExoPlayer</string>
@@ -1325,9 +1242,8 @@
     <string name="playback_afr_capability_disable_button">Inaktivera AFR</string>
     <string name="playback_afr_capability_disable_resolution_button">Inaktivera upplösningsmatchning</string>
     <string name="playback_afr_capability_disable_both_button">Inaktivera båda</string>
-    <string name="playback_engine_exoplayer_desc">Bästa kompatibilitet med nuvarande Nuvio-funktioner.</string>
+    <string name="playback_engine_exoplayer_desc">Bästa kompatibilitet med nuvarande Notflix-funktioner.</string>
     <string name="playback_engine_mvplayer_desc">Använder libmpv med Nuvios OSD-kontroller. Experimentellt.</string>
-
     <!-- PlaybackAudioSettings -->
     <string name="audio_lang_original">Originalspråk</string>
     <string name="audio_lang_original_hint">Kräver att TMDB-berikning är aktiverad</string>
@@ -1343,17 +1259,13 @@
     <string name="audio_mpv_hwdec_hardware_direct_desc">Använder direkt hårdvaruavkodning. Snabbaste vägen på kompatibla enheter.</string>
     <string name="audio_mpv_hwdec_disabled">Inaktiverad (no)</string>
     <string name="audio_mpv_hwdec_disabled_desc">Inaktiverar hårdvaruavkodning och använder endast mjukvaruavkodning.</string>
-
     <!-- PlaybackSubtitleSettings -->
-
     <!-- LayoutSettingsScreen -->
     <string name="layout_memory_only_scroll">Vertikal rullning endast minne</string>
     <string name="layout_memory_only_scroll_sub">Hoppa över laddning av nya bilder vid vertikal rullning.</string>
-
     <!-- TmdbSettingsScreen -->
     <string name="tmdb_trailers_title">Trailers</string>
     <string name="tmdb_trailers_subtitle">Trailerkandidater från TMDB-videor för trailer-sektionen på detaljsidan</string>
-
     <!-- TraktScreen -->
     <string name="qr_login_scan_prompt">Skanna QR och logga in på din telefon</string>
     <string name="qr_login_start_failed">Kunde inte starta QR-inloggning</string>
@@ -1365,20 +1277,17 @@
     <string name="trakt_library_source_dialog_title">Bibliotekskälla</string>
     <string name="trakt_library_source_dialog_subtitle">Välj var du vill spara och hantera dina biblioteksobjekt</string>
     <string name="trakt_library_source_trakt">Trakt</string>
-    <string name="trakt_library_source_nuvio">Nuvio-bibliotek</string>
+    <string name="trakt_library_source_nuvio">Notflix-bibliotek</string>
     <string name="trakt_library_source_trakt_selected">Trakt-bibliotek valt</string>
-    <string name="trakt_library_source_nuvio_selected">Nuvio-bibliotek valt</string>
-
+    <string name="trakt_library_source_nuvio_selected">Notflix-bibliotek valt</string>
     <!-- ProfileSettingsContent -->
     <string name="profile_edit_header">Redigera profil</string>
-
     <!-- AddonManagerScreen -->
     <string name="addon_manage_collections_from_phone_subtitle">Skanna en QR-kod för att hantera samlingar från din telefon</string>
     <string name="addon_qr_collections_scan_instruction">Skanna med din telefon för att hantera samlingar</string>
-
     <!-- StreamScreen / P2P -->
     <string name="p2p_consent_title">P2P-streaming</string>
-    <string name="p2p_consent_body">Denna ström använder peer-to-peer (P2P)-teknik. Genom att aktivera P2P bekräftar och godkänner du att:\n\n• Din IP-adress kommer att vara synlig för andra peers i nätverket\n• Du är ensam ansvarig för det innehåll du ser\n• Du bekräftar att du har laglig rätt att se detta innehåll i din jurisdiktion\n• Nuvio är inte värd för, distribuerar eller kontrollerar något P2P-innehåll\n• Nuvio bär inget ansvar för rättsliga konsekvenser som uppstår vid din användning av P2P-streaming\n\nDu använder denna funktion helt på egen risk. P2P kan inaktiveras när som helst i Inställningar.</string>
+    <string name="p2p_consent_body">Denna ström använder peer-to-peer (P2P)-teknik. Genom att aktivera P2P bekräftar och godkänner du att:\n\n• Din IP-adress kommer att vara synlig för andra peers i nätverket\n• Du är ensam ansvarig för det innehåll du ser\n• Du bekräftar att du har laglig rätt att se detta innehåll i din jurisdiktion\n• Notflix är inte värd för, distribuerar eller kontrollerar något P2P-innehåll\n• Notflix bär inget ansvar för rättsliga konsekvenser som uppstår vid din användning av P2P-streaming\n\nDu använder denna funktion helt på egen risk. P2P kan inaktiveras när som helst i Inställningar.</string>
     <string name="p2p_consent_enable">Aktivera P2P</string>
     <string name="p2p_consent_cancel">Avbryt</string>
     <string name="settings_p2p_title">P2P-streaming</string>
@@ -1387,7 +1296,6 @@
     <string name="settings_p2p_hide_stats_subtitle">Dölj buffer, seeds, peers och nedladdningshastighet under laddning och uppspelning</string>
     <string name="p2p_download_title">Laddar ner P2P-motor</string>
     <string name="p2p_download_subtitle">Detta är en engångsnedladdning som krävs för P2P-streaming.</string>
-
     <!-- PlayerScreen -->
     <string name="player_loading_preparing">Förbereder ström…</string>
     <string name="player_loading_detecting_format">Identifierar strömformat…</string>
@@ -1405,29 +1313,22 @@
     <string name="player_engine_switching_manual_message">Växlar till %1$s…</string>
     <string name="playback_show_loading_status">Visa laddningsstatus</string>
     <string name="playback_show_loading_status_sub">Visa stegvis förlopp medan spelaren initialiseras.</string>
-
     <!-- Season/episode code shown in player UI -->
     <string name="season_episode_format">S%1$02dE%2$02d</string>
-
     <!-- StreamInfoOverlay -->
     <string name="stream_info_player_engine">Spelarmotor</string>
-
     <!-- Player aspect / engine -->
     <string name="player_aspect_tunneling_unavailable">Ej tillgänglig under tunneluppspelning</string>
     <string name="player_aspect_mode_slight_zoom">Lätt zoom</string>
     <string name="player_aspect_mode_cinema_zoom">Bio-zoom</string>
-
     <!-- SubtitleDialog -->
     <string name="subtitle_built_in">Inbyggt</string>
-
     <!-- SearchScreen -->
     <string name="search_recent_title">Senaste sökningar</string>
     <string name="search_recent_clear">Rensa historik</string>
-
     <!-- LibraryScreen -->
     <string name="library_empty_trakt_not_auth_title">Trakt inte anslutet</string>
     <string name="library_empty_trakt_not_auth_subtitle">Anslut ditt Trakt-konto i Inställningar för att se ditt Trakt-bibliotek</string>
-
     <!-- AccountScreen -->
     <string name="account_signin_create_title">Logga in / Skapa konto</string>
     <string name="account_signin_create_desc">Använd e-post och lösenord för att skapa eller logga in på ditt konto.</string>
@@ -1436,28 +1337,23 @@
     <string name="account_signed_in_as">Inloggad som</string>
     <string name="account_generate_sync_signed_in_desc">Skapa en kod så att andra enheter kan synkronisera med detta konto.</string>
     <string name="account_unknown_device">Okänd enhet</string>
-
     <!-- Sync screens -->
     <string name="sync_claim_linking">Länkar…</string>
     <string name="sync_generate_generating">Genererar…</string>
     <string name="sync_generate_code_btn">Generera kod</string>
-
     <!-- Search -->
     <string name="search_no_results_title">Inga resultat</string>
     <string name="search_no_results_subtitle">Försök söka med andra nyckelord</string>
     <string name="discover_disabled_title">Utforska är inaktiverat</string>
     <string name="discover_disabled_subtitle">Aktivera Sök Utforska i inställningar</string>
-
     <!-- Library -->
     <string name="library_list_create_dialog_title">Skapa lista</string>
     <string name="library_list_edit_dialog_title">Redigera lista</string>
     <string name="library_sync_btn">Synka</string>
     <string name="library_syncing_btn">Synkar…</string>
-
     <!-- Error messages (shared) -->
     <string name="error_network_required">Anslut till Wi-Fi eller Ethernet för att använda denna funktion</string>
     <string name="error_server_ports_unavailable">Kunde inte starta servern. Alla portar är upptagna.</string>
-
     <!-- Plugin errors -->
     <string name="plugin_error_invalid_url">Ange en giltig URL</string>
     <string name="plugin_error_add_repo">Misslyckades att lägga till arkiv: %1$s</string>
@@ -1470,35 +1366,26 @@
     <string name="plugin_risky_enable_cancel">Avbryt</string>
     <string name="plugin_risky_enable_confirm">Aktivera</string>
     <string name="plugin_version">Version %1$s</string>
-
     <!-- Trakt errors -->
     <string name="trakt_error_code_expired">Enhetskoden har gått ut. Börja om.</string>
     <string name="trakt_error_code_used">Enhetskoden har redan använts. Börja om.</string>
     <string name="trakt_error_denied">Auktorisering nekad på Trakt.</string>
-
     <!-- Account errors -->
     <string name="account_error_signin_required">Logga in med ett konto först.</string>
-
     <!-- Search errors -->
     <string name="search_error_no_catalogs">Inga sökbara kataloger hittades i installerade tillägg</string>
-
     <!-- Home errors -->
     <string name="home_error_no_addons">Inga tillägg installerade</string>
     <string name="home_error_no_catalog_addons">Inga katalogtillägg installerade</string>
-
     <!-- Player errors -->
     <string name="player_error_no_stream_url">Ingen ström-URL angiven</string>
-
     <!-- Subtitle style -->
     <string name="subtitle_style_weight">Vikt</string>
-
     <!-- Stream screen -->
     <string name="stream_episode_label">S%1$d E%2$d</string>
-
     <!-- Episode ratings -->
     <string name="ratings_season_label">S%1$d</string>
     <string name="ratings_episode_label">E%1$d</string>
-
     <!-- Profile PIN errors -->
     <string name="profile_pin_save_error">Kunde inte spara PIN. Försök igen.</string>
     <string name="profile_pin_locked">Profilen är låst. Försök igen om %1$ds.</string>
@@ -1508,7 +1395,6 @@
     <string name="profile_pin_current_required">Denna profil har redan en PIN. Ange den nuvarande PIN-koden för att ändra den.</string>
     <string name="profile_pin_overlay_delete_verify_heading">Ange nuvarande PIN för att radera %1$s.</string>
     <string name="profile_pin_overlay_delete_verify_support">Ange den nuvarande 4-siffriga PIN-koden innan du raderar denna profil.</string>
-
     <!-- Content descriptions -->
     <string name="cd_play">Spela</string>
     <string name="cd_pause">Paus</string>
@@ -1539,7 +1425,7 @@
     <string name="cd_preview">Förhandsvisning</string>
     <string name="cd_test">Testa</string>
     <string name="cd_unlink">Avlänka</string>
-    <string name="cd_nuvio_logo">NuvioTV</string>
+    <string name="cd_nuvio_logo">Notflix TV</string>
     <string name="cd_trakt_logo">Trakt-logotyp</string>
     <string name="cd_trakt_qr">Trakt-aktiverings-QR</string>
     <string name="cd_imdb">IMDb</string>
@@ -1550,13 +1436,11 @@
     <string name="cd_expand">Expandera %1$s</string>
     <string name="cd_collapse">Fäll ihop %1$s</string>
     <string name="cd_qr_login">QR-inloggningskod</string>
-    <string name="cd_nuvio">Nuvio</string>
-
+    <string name="cd_nuvio">Notflix</string>
     <!-- Debug -->
     <string name="debug_signin_success">Inloggad</string>
     <string name="debug_generate_description">Debug-genererat %1$s objekt #%2$d</string>
     <string name="debug_generate_result_failed">Misslyckades: %1$s</string>
-
     <!-- Collection Management -->
     <string name="collections_header">Samlingar</string>
     <string name="collections_empty">Inga samlingar ännu. Skapa en för att organisera dina kataloger.</string>
@@ -1583,7 +1467,6 @@
     <string name="collections_valid_summary">%1$d samling(ar), %2$d mapp(ar)</string>
     <string name="collections_confirm_import">Bekräfta import</string>
     <string name="collections_folder_count">%1$d mapp(ar)</string>
-
     <!-- Collection Editor -->
     <string name="collections_editor_row_title">Radnamn</string>
     <string name="collections_editor_save">Spara</string>
@@ -1754,6 +1637,81 @@
     <string name="servers_audio_switch_failed">Det gick inte att byta ljudspår.</string>
     <string name="servers_subtitle_switch_failed">Det gick inte att byta undertextspår.</string>
     <string name="party_phone_chat_note">Öppna Watch Party på din telefon med den här profilen för att chatta.</string>
-
     <string name="settings_vpn">VPN</string>
+    <string name="autoplay_priority_audio_languages_title">Ljudspråk</string>
+    <string name="autoplay_priority_audio_languages_desc">Välj ett eller flera språk. Om inget är valt accepteras alla språk.</string>
+    <string name="autoplay_priority_audio_languages_any">Alla</string>
+    <string name="autoplay_priority_priority_title">Prioritera</string>
+    <string name="autoplay_priority_priority_desc">Kvalitet behåller nuvarande ordning. Språk provar alla kvaliteter för det första språket innan det går vidare till nästa.</string>
+    <string name="autoplay_priority_priority_quality">Kvalitet</string>
+    <string name="autoplay_priority_priority_language">Språk</string>
+    <string name="autoplay_priority_audio_order_title">Valda språk, i ordning</string>
+    <string name="layout_cw_card_style_title">Stil för Fortsätt titta</string>
+    <string name="notflix_for_you">För dig</string>
+    <string name="notflix_player_seek_backward">%1$d s bakåt</string>
+    <string name="notflix_player_seek_forward">%1$d s framåt</string>
+    <string name="cd_notflix_sharpen_on">Skärpa på</string>
+    <string name="cd_notflix_sharpen_off">Skärpa av</string>
+    <string name="notflix_intro_enabled">Intro vid start</string>
+    <string name="notflix_intro_sound">Introljud</string>
+    <string name="notflix_intro_on">På</string>
+    <string name="notflix_intro_off">Av</string>
+    <string name="notflix_intro_skip">Hoppa över intro</string>
+    <string name="notflix_intro_help">Bara den här profilen och enheten. Ändringar gäller vid nästa start av appen.</string>
+    <string name="notflix_preview_enabled">Trailers på kort</string>
+    <string name="notflix_preview_sound">Trailerljud</string>
+    <string name="notflix_ui_sounds">Gränssnittsljud</string>
+    <string name="notflix_preview_help">Bara den här profilen och enheten. Ett stabilt fokuserat kort kan spela en förhandsvisning. Reducerad rörelse håller bilden stilla.</string>
+    <string name="notflix_ratings_via_mdblist">Betyg · MDBList</string>
+    <string name="notflix_ratings_rt_critics">Rotten Tomatoes · Kritiker</string>
+    <string name="notflix_ratings_rt_audience">Rotten Tomatoes · Publik</string>
+    <string name="notflix_wikipedia_enabled">Wikipedia-utdrag</string>
+    <string name="notflix_wikipedia_help">Bara den här profilen och enheten. När en lämplig detaljsida öppnas frågas Wikidata och Wikipedia med dess publika id och artikelns titel. Stäng av för att stoppa dessa externa förfrågningar.</string>
+    <string name="notflix_wikipedia_title">Vad kritikerna sa · Wikipedia</string>
+    <string name="notflix_wikipedia_english">Encyklopediskt utdrag om mottagandet · på engelska</string>
+    <string name="notflix_wikipedia_spanish">Encyklopediskt utdrag om mottagandet · på spanska</string>
+    <string name="notflix_wikipedia_credit">Utdrag från Wikipedias bidragsgivare · CC BY-SA 4.0 · urval och förkortning</string>
+    <string name="notflix_wikipedia_source">Källa och attribution</string>
+    <string name="notflix_wikipedia_section">Avsnitt: %1$s</string>
+    <string name="notflix_wikipedia_revision">Artikelversion: %1$s</string>
+    <string name="notflix_wikipedia_fetched">Hämtad: %1$s (UTC)</string>
+    <string name="notflix_wikipedia_changes">Utvalda stycken och fullständiga meningar; referenser och icke-textliga element borttagna. Detta är ingen Rotten Tomatoes-konsensus och ingen AI-sammanfattning. Ingen automatisk översättning.</string>
+    <string name="notflix_wikipedia_close">Stäng</string>
+    <string name="notflix_home_collection_title">Notflix Hem</string>
+    <string name="notflix_home_folder_popular_movies">Populära filmer</string>
+    <string name="notflix_home_folder_popular_series">Populära serier</string>
+    <string name="notflix_home_folder_animated_movies">Animerade filmer</string>
+    <string name="notflix_home_folder_new_movies">Nya filmer</string>
+    <string name="notflix_home_folder_new_series">Nya serier</string>
+    <string name="notflix_home_folder_family_movies">Familjefilmer</string>
+    <string name="notflix_home_folder_action">Action</string>
+    <string name="notflix_home_folder_comedy">Komedi</string>
+    <string name="notflix_home_folder_sci_fi">Sci-fi</string>
+    <string name="notflix_home_folder_drama_series">Dramaserier</string>
+    <string name="notflix_home_folder_featured_movies">Utvalda filmer</string>
+    <string name="notflix_kids_folder_animated_series">Animerade serier</string>
+    <string name="notflix_kids_folder_family_series">Familjeserier</string>
+    <string name="notflix_kids_tmdb_required">KIDS-profiler behöver en TMDB-nyckel för att känna åldersgränsen för varje titel.</string>
+    <string name="notflix_collection_help">Skapa den officiella %1$s-samlingen med elva mappar. Befintliga samlingar och ändringar bevaras.</string>
+    <string name="notflix_collection_create">Skapa %1$s</string>
+    <string name="notflix_collection_creating">Skapar %1$s…</string>
+    <string name="notflix_collection_manage">Hantera samlingar</string>
+    <string name="notflix_collection_created_local">Skapad på den här enheten. Utan konto har den inte laddats upp.</string>
+    <string name="notflix_collection_exists">En samling med det här namnet eller id:t finns redan. Dess ändringar har bevarats.</string>
+    <string name="notflix_collection_context_changed">Profilen eller utseendet ändrades. Skapandet startade inte.</string>
+    <string name="notflix_collection_account_pending">Skapande med konto väntar på säker synkning. Ingen samling har ändrats.</string>
+    <string name="notflix_collection_failed">Kunde inte skapa samlingen. Befintliga samlingar har bevarats.</string>
+    <string name="notflix_collection_account_checking">Kontrollerar konto…</string>
+    <string name="notflix_collection_account_local">Inget konto: samlingen sparas på den här enheten.</string>
+    <string name="notflix_collection_see_all">Visa alla</string>
+    <string name="notflix_collection_empty">%1$s · Inga titlar tillgängliga</string>
+    <string name="notflix_collection_unavailable">%1$s · Kunde inte läsa in titlarna</string>
+    <string name="notflix_billboard_play">Spela upp</string>
+    <string name="notflix_billboard_info">Mer information</string>
+    <string name="notflix_billboard_film">FILM</string>
+    <string name="notflix_billboard_series">SERIE</string>
+    <string name="notflix_billboard_play_description">Spela upp %1$s</string>
+    <string name="notflix_billboard_info_description">Mer information: %1$s</string>
+    <string name="notflix_billboard_select">Välj titel %1$d av %2$d</string>
+    <string name="playback_unavailable_message">Inget källtillägg kan spela upp den här titeln. Installera ett i Inställningar › Tillägg (guider på r/NotflixTV).</string>
 </resources>

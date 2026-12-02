@@ -13,6 +13,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -34,12 +35,17 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.layout.ContentScale
@@ -47,9 +53,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Border
 import androidx.tv.material3.Card
 import androidx.tv.material3.CardDefaults
@@ -64,6 +72,9 @@ import com.nuvio.tv.R
 import com.nuvio.tv.core.cloud.PremiumizeCloudLibraryPosterUrl
 import com.nuvio.tv.core.cloud.TorboxCloudLibraryPosterUrl
 import com.nuvio.tv.core.cloud.cloudLibraryDisplayArtworkUrl
+import com.nuvio.tv.ui.appearance.NotflixVisualSpec as Spec
+import com.nuvio.tv.ui.appearance.NotflixWordmark
+import com.nuvio.tv.updater.NotflixUpdateSource
 import com.nuvio.tv.ui.util.rememberRawSvgPainter
 
 private const val NuvioRepositoryUrl = "https://github.com/NuvioMedia/NuvioTV"
@@ -93,7 +104,8 @@ private sealed interface LicenseLogo {
 private data class LicenseAttributionItem(
     val title: String,
     val body: String,
-    val url: String,
+    /** Null means the attribution has no link to open; the row then renders as plain text. */
+    val url: String?,
     val logo: LicenseLogo? = null
 )
 
@@ -133,10 +145,34 @@ fun LicensesAttributionsScreen(
 private fun LicensesAttributionsBrandPanel(
     modifier: Modifier = Modifier
 ) {
+    val notflix = notflixSettingsActive()
     Column(
         modifier = modifier,
         verticalArrangement = Arrangement.Center
     ) {
+        if (notflix) {
+            // M54: the Notflix flavour keeps the same information with its own faces.
+            NotflixWordmark(height = 26.dp)
+            Spacer(modifier = Modifier.height(NuvioTheme.spacing.md))
+            Text(
+                text = stringResource(R.string.licenses_attributions_title),
+                color = Spec.Text,
+                fontFamily = Spec.BrandFont,
+                fontSize = 46.sp,
+                lineHeight = 50.sp,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+            Spacer(modifier = Modifier.height(NuvioTheme.spacing.sm))
+            Text(
+                text = stringResource(R.string.licenses_attributions_subtitle),
+                color = Spec.Secondary,
+                fontFamily = Spec.BodyFont,
+                fontSize = 15.sp,
+                lineHeight = 20.sp
+            )
+            return@Column
+        }
         Text(
             text = stringResource(R.string.licenses_attributions_title),
             style = MaterialTheme.typography.headlineLarge,
@@ -159,12 +195,19 @@ private fun LicensesAttributionsDetailsPanel(
     modifier: Modifier = Modifier
 ) {
     val scrollState = rememberScrollState()
-
-    Column(
-        modifier = modifier
+    val notflix = notflixSettingsActive()
+    val panelModifier = if (notflix) {
+        // Flat panel: no rounded card, no border, the rows carry the structure.
+        modifier
+    } else {
+        modifier
             .border(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border.copy(alpha = 0.5f), RoundedCornerShape(18.dp))
             .background(NuvioTheme.colors.BackgroundElevated.copy(alpha = 0.35f), RoundedCornerShape(18.dp))
-            .padding(20.dp)
+    }
+
+    Column(
+        modifier = panelModifier
+            .padding(if (notflix) 0.dp else 20.dp)
     ) {
         Box(
             modifier = Modifier
@@ -180,10 +223,31 @@ private fun LicensesAttributionsDetailsPanel(
                 AttributionSection(
                     title = stringResource(R.string.licenses_attributions_section_app)
                 ) {
-                    AttributionDetailRow(
-                        item = appLicenseItem(),
-                        modifier = Modifier.focusRequester(firstFocusRequester)
-                    )
+                    if (notflix) {
+                        // M54: Notflix itself first, then the upstream credit its GPL-3.0 licence requires.
+                        val notflixItem = notflixAppLicenseItem()
+                        AttributionDetailRow(
+                            item = notflixItem,
+                            modifier = if (notflixItem.url != null) {
+                                Modifier.focusRequester(firstFocusRequester)
+                            } else {
+                                Modifier
+                            }
+                        )
+                        AttributionDetailRow(
+                            item = nuvioCreditItem(),
+                            modifier = if (notflixItem.url == null) {
+                                Modifier.focusRequester(firstFocusRequester)
+                            } else {
+                                Modifier
+                            }
+                        )
+                    } else {
+                        AttributionDetailRow(
+                            item = appLicenseItem(),
+                            modifier = Modifier.focusRequester(firstFocusRequester)
+                        )
+                    }
                     AttributionDetailRow(item = nuvioLicenseItem())
                 }
 
@@ -225,16 +289,28 @@ private fun AttributionSection(
     title: String,
     content: @Composable ColumnScope.() -> Unit
 ) {
+    val notflix = notflixSettingsActive()
     Column(
         modifier = Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
     ) {
-        Text(
-            text = title,
-            style = MaterialTheme.typography.labelMedium,
-            color = NuvioTheme.colors.TextSecondary,
-            fontWeight = FontWeight.Bold
-        )
+        if (notflix) {
+            Text(
+                text = title,
+                color = Spec.Secondary,
+                fontFamily = Spec.BodyFont,
+                fontSize = 13.sp,
+                lineHeight = 17.sp,
+                fontWeight = FontWeight.SemiBold
+            )
+        } else {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.labelMedium,
+                color = NuvioTheme.colors.TextSecondary,
+                fontWeight = FontWeight.Bold
+            )
+        }
         content()
     }
 }
@@ -244,11 +320,17 @@ private fun AttributionDetailRow(
     item: LicenseAttributionItem,
     modifier: Modifier = Modifier
 ) {
+    if (notflixSettingsActive()) {
+        NotflixAttributionDetailRow(item = item, modifier = modifier)
+        return
+    }
     val context = LocalContext.current
 
     Card(
         onClick = {
-            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(item.url)))
+            item.url?.let { url ->
+                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+            }
         },
         modifier = modifier
             .fillMaxWidth()
@@ -294,24 +376,114 @@ private fun AttributionDetailRow(
                     style = MaterialTheme.typography.bodySmall,
                     color = NuvioTheme.colors.TextSecondary
                 )
+                item.url?.let { url ->
+                    Text(
+                        text = url,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = NuvioTheme.colors.Primary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+            }
+
+            if (item.url != null) {
+                Spacer(modifier = Modifier.width(NuvioTheme.spacing.md))
+                Icon(
+                    imageVector = Icons.AutoMirrored.Filled.OpenInNew,
+                    contentDescription = null,
+                    tint = NuvioTheme.colors.TextTertiary,
+                    modifier = Modifier
+                        .padding(top = NuvioTheme.spacing.xxs)
+                        .size(18.dp)
+                )
+            }
+        }
+    }
+}
+
+/**
+ * M54: flat Notflix attribution row. Focus inverts it (white fill, black text) with a 2 dp border
+ * and a 3 dp gap, like the rest of the Notflix panels. A row with no link is not focusable.
+ */
+@Composable
+private fun NotflixAttributionDetailRow(
+    item: LicenseAttributionItem,
+    modifier: Modifier = Modifier
+) {
+    val context = LocalContext.current
+    val url = item.url
+    var focused by remember { mutableStateOf(false) }
+    val shape = RoundedCornerShape(2.dp)
+
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .heightIn(min = 76.dp)
+            .focusProperties { canFocus = url != null }
+            .onFocusChanged { focused = it.isFocused }
+            .border(2.dp, if (focused) Spec.Text else Color.Transparent, shape)
+            .padding(3.dp)
+            .background(if (focused) Spec.Text else Spec.Surface, shape)
+            .clickable(enabled = url != null, role = Role.Button) {
+                url?.let { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(it))) }
+            }
+            .padding(horizontal = 18.dp, vertical = 14.dp)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.Top
+        ) {
+            item.logo?.let { logo ->
+                AttributionLogo(logo = logo)
+                Spacer(modifier = Modifier.width(14.dp))
+            }
+
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)
+            ) {
                 Text(
-                    text = item.url,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = NuvioTheme.colors.Primary,
+                    text = item.title,
+                    color = if (focused) Spec.Background else Spec.Text,
+                    fontFamily = Spec.BodyFont,
+                    fontSize = 17.sp,
+                    lineHeight = 21.sp,
+                    fontWeight = FontWeight.SemiBold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
+                Text(
+                    text = item.body,
+                    color = if (focused) Spec.InvertedSecondary else Spec.Secondary,
+                    fontFamily = Spec.BodyFont,
+                    fontSize = 14.sp,
+                    lineHeight = 19.sp
+                )
+                url?.let {
+                    Text(
+                        text = it,
+                        color = if (focused) Spec.Background else Spec.Accent,
+                        fontFamily = Spec.BodyFont,
+                        fontSize = 12.sp,
+                        lineHeight = 16.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
             }
 
-            Spacer(modifier = Modifier.width(NuvioTheme.spacing.md))
-            Icon(
-                imageVector = Icons.AutoMirrored.Filled.OpenInNew,
-                contentDescription = null,
-                tint = NuvioTheme.colors.TextTertiary,
-                modifier = Modifier
-                    .padding(top = NuvioTheme.spacing.xxs)
-                    .size(18.dp)
-            )
+            if (url != null) {
+                Spacer(modifier = Modifier.width(NuvioTheme.spacing.md))
+                Icon(
+                    imageVector = Icons.AutoMirrored.Filled.OpenInNew,
+                    contentDescription = null,
+                    tint = if (focused) Spec.Background else Spec.Secondary,
+                    modifier = Modifier
+                        .padding(top = NuvioTheme.spacing.xxs)
+                        .size(18.dp)
+                )
+            }
         }
     }
 }
@@ -365,6 +537,22 @@ private fun appLicenseItem() = LicenseAttributionItem(
 @Composable
 private fun nuvioLicenseItem() = LicenseAttributionItem(
     title = stringResource(R.string.licenses_attributions_nuvio_title),
+    body = stringResource(R.string.licenses_attributions_nuvio_body),
+    url = NuvioRepositoryUrl
+)
+
+/** M54: Notflix first; the link only exists once the public repository is published. */
+@Composable
+private fun notflixAppLicenseItem() = LicenseAttributionItem(
+    title = stringResource(R.string.notflix_licenses_notflix_title),
+    body = stringResource(R.string.notflix_licenses_notflix_body),
+    url = NotflixUpdateSource.notflixRepository()?.url
+)
+
+/** M54: the upstream credit its GPL-3.0 licence requires, with the repository it already had. */
+@Composable
+private fun nuvioCreditItem() = LicenseAttributionItem(
+    title = stringResource(R.string.notflix_licenses_nuvio_title),
     body = stringResource(R.string.licenses_attributions_nuvio_body),
     url = NuvioRepositoryUrl
 )

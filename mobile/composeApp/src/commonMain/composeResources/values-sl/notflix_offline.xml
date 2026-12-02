@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_offline_send">Pošlji na TV</string>
+    <string name="notflix_offline_address">Naslov ali povezava QR</string>
+    <string name="notflix_offline_code">Koda na televizorju</string>
+    <string name="notflix_offline_send_instructions">Na televizorju odprite Prenosi → Prejmi iz telefona in skenirajte kodo QR. Lahko tudi prilepite povezavo ali vnesete podatke s televizorja.</string>
+    <string name="notflix_offline_send_done">Videoposnetek je kopiran. Predvajate ga lahko iz Prenosi na televizorju.</string>
+    <string name="notflix_offline_send_failed">Kopiranje je bilo prekinjeno. Preverite Prenosi na televizorju. Če posnetka ni, začnite novo sprejemanje.</string>
+    <string name="notflix_offline_paired">Televizor je pripravljen. Izberite dokončan prenos za pošiljanje.</string>
+    <string name="notflix_offline_local_missing">Prenesene datoteke ni več v tem telefonu.</string>
+    <string name="notflix_offline_bad_code">Televizor je zavrnil to kodo. Znova skenirajte trenutno kodo QR.</string>
+    <string name="notflix_offline_expired">Seja na televizorju je potekla. Odprite Prejmi iz telefona in skenirajte novo kodo QR.</string>
+    <string name="notflix_offline_tv_full">Na televizorju ni dovolj prostora za ta posnetek.</string>
+    <string name="notflix_offline_unsupported">Televizor ne podpira te oblike videa.</string>
+    <string name="notflix_offline_unreachable">Povezava s televizorjem ni mogoča. Pustite Prejmi iz telefona odprto in preverite, ali sta telefon in televizor v istem lokalnem omrežju.</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="party_start_title">一起观看</string>
+    <string name="party_host">主机</string>
+    <string name="party_status_ready">观看中</string>
+    <string name="party_status_offline">离线</string>
+    <string name="party_switch_confirm">切换</string>
+</resources>

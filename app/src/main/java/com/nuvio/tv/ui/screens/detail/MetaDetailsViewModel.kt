@@ -11,6 +11,7 @@ import com.nuvio.tv.core.poster.withCustomPosterUrls
 import com.nuvio.tv.core.tmdb.TmdbMetadataService
 import com.nuvio.tv.core.tmdb.TmdbMovieCollection
 import com.nuvio.tv.core.tmdb.TmdbService
+import com.nuvio.tv.core.tmdb.withLocalizedTmdbText
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.data.local.MDBListSettingsDataStore
 import com.nuvio.tv.data.local.PlayerSettingsDataStore
@@ -32,6 +33,7 @@ import com.nuvio.tv.core.tracking.toggleTrackingMembershipSelection
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.MetaTrailer
 import com.nuvio.tv.domain.model.NextToWatch
+import com.nuvio.tv.domain.model.RatingSource
 import com.nuvio.tv.domain.model.TmdbSettings
 import com.nuvio.tv.domain.model.TraktCommentReview
 import com.nuvio.tv.domain.model.Video
@@ -94,6 +96,7 @@ internal fun shouldContinueTrailerInBackgroundOnBack(
 class MetaDetailsViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val metaRepository: MetaRepository,
+    private val streamRepository: com.nuvio.tv.domain.repository.StreamRepository,
     private val tmdbSettingsDataStore: TmdbSettingsDataStore,
     private val tmdbService: TmdbService,
     private val tmdbMetadataService: TmdbMetadataService,
@@ -140,6 +143,7 @@ class MetaDetailsViewModel @Inject constructor(
 
     private val _posterCardCornerRadiusDp = MutableStateFlow(12)
     val posterCardCornerRadiusDp: StateFlow<Int> = _posterCardCornerRadiusDp.asStateFlow()
+    val activeProfileId: StateFlow<Int> get() = profileManager.activeProfileId
 
     private val localizedContext: Context
         get() = context.withAppLocale()
@@ -149,6 +153,8 @@ class MetaDetailsViewModel @Inject constructor(
 
     private var idleTimerJob: Job? = null
     private var trailerFetchJob: Job? = null
+    private var streamPrewarmJob: Job? = null
+    private var lastPrewarmedKey: String? = null
     private var moreLikeThisJob: Job? = null
     private var collectionJob: Job? = null
 
@@ -382,6 +388,7 @@ class MetaDetailsViewModel @Inject constructor(
             MetaDetailsEvent.OnUserInteraction -> handleUserInteraction()
             MetaDetailsEvent.OnPlayButtonFocused -> handlePlayButtonFocused()
             MetaDetailsEvent.OnTrailerButtonClick -> handleTrailerButtonClick()
+            is MetaDetailsEvent.OnPlaySeasonRecap -> handlePlaySeasonRecap(event.seasonNumber)
             MetaDetailsEvent.OnTrailerEnded -> handleTrailerEnded()
             MetaDetailsEvent.OnTrailerBackPress -> handleTrailerBackPress()
             is MetaDetailsEvent.OnSharedTrailerSelected -> handleSharedTrailerSelected(event.trailer)
@@ -914,6 +921,8 @@ class MetaDetailsViewModel @Inject constructor(
             releaseInfo = enrichment.releaseInfo,
             status = enrichment.status,
             imdbRating = enrichment.rating?.toFloat(),
+            // M57: this fallback meta is built from TMDB's vote_average.
+            ratingSource = RatingSource.TMDB,
             genres = enrichment.genres,
             runtime = enrichment.runtimeMinutes?.toString(),
             director = enrichment.director,
@@ -1039,6 +1048,7 @@ class MetaDetailsViewModel @Inject constructor(
 
         // Start fetching trailer after meta is loaded
         fetchTrailerUrl()
+        scheduleSpeculativeStreamPrewarm()
 
         if (traktCommentsEnabled && traktAuthenticated && supportsComments(meta)) {
             loadComments(meta)
@@ -1549,10 +1559,16 @@ class MetaDetailsViewModel @Inject constructor(
                     return@launch
                 }
 
+                val expectedEpisodes = meta.videos.mapNotNull { video ->
+                    val s = video.season?.takeIf { it > 0 } ?: return@mapNotNull null
+                    val e = video.episode?.takeIf { it > 0 } ?: return@mapNotNull null
+                    s to e
+                }.toSet()
                 val ratings = imdbEpisodeRatingsRepository.getEpisodeRatings(
                     imdbId = imdbId,
                     tmdbId = tmdbId,
-                    addonEpisodes = meta.videos.map { AddonEpisodeAirDate(it.season, it.episode, it.released) }
+                    addonEpisodes = meta.videos.map { AddonEpisodeAirDate(it.season, it.episode, it.released) },
+                    expectedEpisodes = expectedEpisodes
                 )
 
                 _uiState.update { state ->
@@ -1634,10 +1650,8 @@ class MetaDetailsViewModel @Inject constructor(
         }
 
         if (enrichment != null && settings.useBasicInfo) {
-            updated = updated.copy(
-                name = enrichment.localizedTitle ?: updated.name,
-                description = enrichment.description ?: updated.description
-            )
+            // M61: the same localized title and synopsis the home cards show.
+            updated = updated.withLocalizedTmdbText(enrichment)
             if (enrichment.genres.isNotEmpty()) {
                 updated = updated.copy(genres = enrichment.genres)
             }
@@ -1898,6 +1912,25 @@ class MetaDetailsViewModel @Inject constructor(
         val updated = if (allWatched) current + allIds else current - allIds
         if (updated != current) {
             watchedSeriesStateHolder.updateWithValidation(updated, allIds)
+        }
+    }
+
+    private var shownLocaleTag = com.nuvio.tv.LocaleCache.localeTag
+    private var trailerAppLanguage: String? = null
+
+    /** The play button keeps its resolved text; rebuild it when the app language changed with this page open. */
+    fun notifyLocaleChanged(appLanguage: String? = null) {
+        val tag = com.nuvio.tv.LocaleCache.localeTag
+        if (tag != shownLocaleTag) {
+            shownLocaleTag = tag
+            calculateNextToWatch()
+        }
+        if (trailerAppLanguage != appLanguage) {
+            trailerAppLanguage = appLanguage
+            idleTimerJob?.cancel()
+            trailerHasPlayed = false
+            _uiState.update { it.copy(trailerUrl = null, trailerAudioUrl = null) }
+            fetchTrailerUrl()
         }
     }
 
@@ -2519,19 +2552,28 @@ class MetaDetailsViewModel @Inject constructor(
 
             val isWatched = _uiState.value.episodeProgressMap[season to episode]?.isCompleted() == true
                 || _uiState.value.watchedEpisodes.contains(season to episode)
-            runCatching {
+            val key = season to episode
+            val wasOptimisticMark = key in _optimisticMarks
+            val wasOptimisticUnmark = key in _optimisticUnmarks
+            try {
                 if (isWatched) {
-                    _optimisticMarks -= season to episode
-                    _optimisticUnmarks += season to episode
+                    _optimisticMarks -= key
+                    _optimisticUnmarks += key
                     watchProgressRepository.removeFromHistory(_effectiveContentId.value, videoId = video.id, season = season, episode = episode)
                     showMessage(localizedContext.getString(R.string.detail_episode_marked_unwatched))
                 } else {
-                    _optimisticUnmarks -= season to episode
-                    _optimisticMarks += season to episode
+                    _optimisticUnmarks -= key
+                    _optimisticMarks += key
                     watchProgressRepository.markAsCompleted(buildCompletedEpisodeProgress(meta, video))
                     showMessage(localizedContext.getString(R.string.detail_episode_marked_watched))
                 }
-            }.onFailure { error ->
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                if (wasOptimisticMark) _optimisticMarks += key else _optimisticMarks -= key
+                if (wasOptimisticUnmark) _optimisticUnmarks += key else _optimisticUnmarks -= key
+                throw e
+            } catch (error: Exception) {
+                if (wasOptimisticMark) _optimisticMarks += key else _optimisticMarks -= key
+                if (wasOptimisticUnmark) _optimisticUnmarks += key else _optimisticUnmarks -= key
                 showMessage(
                     message = error.message ?: context.getString(com.nuvio.tv.R.string.detail_error_update_episode_watched_failed),
                     isError = true
@@ -2585,6 +2627,8 @@ class MetaDetailsViewModel @Inject constructor(
             }
 
             val optimisticKeys = unwatched.map { it.season!! to it.episode!! }.toSet()
+            val previousMarks = optimisticKeys.filter { it in _optimisticMarks }.toSet()
+            val previousUnmarks = optimisticKeys.filter { it in _optimisticUnmarks }.toSet()
             _optimisticUnmarks -= optimisticKeys
             _optimisticMarks += optimisticKeys
 
@@ -2593,18 +2637,40 @@ class MetaDetailsViewModel @Inject constructor(
                 it.copy(episodeWatchedPendingKeys = it.episodeWatchedPendingKeys + pendingKeys)
             }
 
-            runCatching {
+            var succeeded = false
+            var failureMessage: String? = null
+            try {
                 val progressList = unwatched.map { buildCompletedEpisodeProgress(meta, it) }
                 watchProgressRepository.markAsCompletedBatch(progressList)
-            }.onFailure { error ->
+                succeeded = true
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                _optimisticMarks -= optimisticKeys
+                _optimisticMarks += previousMarks
+                _optimisticUnmarks -= optimisticKeys
+                _optimisticUnmarks += previousUnmarks
+                throw e
+            } catch (error: Exception) {
                 Log.w(TAG, "Failed to batch mark season $season as watched: ${error.message}")
+                _optimisticMarks -= optimisticKeys
+                _optimisticMarks += previousMarks
+                _optimisticUnmarks -= optimisticKeys
+                _optimisticUnmarks += previousUnmarks
+                failureMessage = error.message
+            } finally {
+                _uiState.update {
+                    it.copy(episodeWatchedPendingKeys = it.episodeWatchedPendingKeys - pendingKeys)
+                }
             }
 
-            _uiState.update {
-                it.copy(episodeWatchedPendingKeys = it.episodeWatchedPendingKeys - pendingKeys)
-            }
             reevaluateSeriesWatchedBadge()
-            showMessage(localizedContext.getString(R.string.detail_marked_episodes_watched, unwatched.size))
+            if (succeeded) {
+                showMessage(localizedContext.getString(R.string.detail_marked_episodes_watched, unwatched.size))
+            } else {
+                showMessage(
+                    message = failureMessage ?: context.getString(com.nuvio.tv.R.string.detail_error_update_episode_watched_failed),
+                    isError = true
+                )
+            }
         }
     }
 
@@ -2904,6 +2970,13 @@ class MetaDetailsViewModel @Inject constructor(
         if (isServerItem) return
         if (trailerHandoffActive) return
         val meta = _uiState.value.meta ?: return
+        val appLanguage = trailerAppLanguage
+        val fallbackYtId = if (appLanguage == null) meta.trailerYtIds.firstOrNull() else {
+            meta.trailers.firstNotNullOfOrNull {
+                it.ytId?.takeIf { id -> id.isNotBlank() &&
+                    com.nuvio.tv.data.trailer.matchesNotflixTrailerLanguage(it.lang, appLanguage) }
+            } ?: meta.trailerYtIds.firstOrNull()
+        }
 
         trailerFetchJob?.cancel()
         trailerFetchJob = viewModelScope.launch {
@@ -2918,6 +2991,8 @@ class MetaDetailsViewModel @Inject constructor(
 
             val tmdbId = try {
                 tmdbService.ensureTmdbId(meta.id, meta.apiType, fallbackImdbId = meta.imdbId)
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
             } catch (_: Exception) {
                 null
             }
@@ -2927,8 +3002,9 @@ class MetaDetailsViewModel @Inject constructor(
                     title = meta.name,
                     year = year,
                     tmdbId = tmdbId,
-                    type = meta.apiType
-                ) ?: meta.trailerYtIds.firstOrNull()?.let { ytId ->
+                    type = meta.apiType,
+                    appLanguage = appLanguage
+                ) ?: fallbackYtId?.let { ytId ->
                     trailerService.getTrailerPlaybackSourceFromYouTubeUrl(
                         youtubeUrl = "https://www.youtube.com/watch?v=$ytId",
                         title = meta.name,
@@ -2939,8 +3015,9 @@ class MetaDetailsViewModel @Inject constructor(
                 val externalUrl = if (AppFeaturePolicy.externalTrailerPlaybackEnabled) {
                     trailerService.getExternalTrailerUrl(
                         tmdbId = tmdbId,
-                        type = meta.apiType
-                    ) ?: meta.trailerYtIds.firstOrNull()?.let { ytId ->
+                        type = meta.apiType,
+                        appLanguage = appLanguage
+                    ) ?: fallbackYtId?.let { ytId ->
                         "https://www.youtube.com/watch?v=$ytId"
                     }
                 } else {
@@ -2950,6 +3027,7 @@ class MetaDetailsViewModel @Inject constructor(
             }
             val url = source?.videoUrl
             val audioUrl = source?.audioUrl
+            if (trailerAppLanguage != appLanguage) return@launch
 
             _uiState.update { state ->
                 if (state.trailerUrl == url &&
@@ -3079,6 +3157,95 @@ class MetaDetailsViewModel @Inject constructor(
         )
     }
 
+    private fun scheduleSpeculativeStreamPrewarm() {
+        val state = _uiState.value
+        val meta = state.meta ?: return
+        val isSeries = meta.apiType.equals("series", ignoreCase = true) ||
+            meta.apiType.equals("tv", ignoreCase = true)
+        val next = state.nextToWatch
+        val targetVideoId: String
+        val targetSeason: Int?
+        val targetEpisode: Int?
+        if (isSeries) {
+            targetVideoId = next?.nextVideoId?.takeIf { it.isNotBlank() }
+                ?: state.episodesForSeason.firstOrNull()?.id
+                ?: return
+            targetSeason = next?.nextSeason ?: state.selectedSeason
+            targetEpisode = next?.nextEpisode ?: state.episodesForSeason.firstOrNull()?.episode
+        } else {
+            targetVideoId = meta.id
+            targetSeason = null
+            targetEpisode = null
+        }
+        val key = "${meta.apiType}|$targetVideoId|$targetSeason|$targetEpisode"
+        if (lastPrewarmedKey == key) return
+        lastPrewarmedKey = key
+        streamPrewarmJob?.cancel()
+        streamPrewarmJob = viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+            delay(450L)
+            streamRepository.prewarmStreams(
+                type = meta.apiType,
+                videoId = targetVideoId,
+                season = targetSeason,
+                episode = targetEpisode
+            )
+        }
+    }
+
+    private fun handlePlaySeasonRecap(seasonNumber: Int) {
+        val meta = _uiState.value.meta ?: return
+        if (seasonNumber <= 0) return
+        val title = localizedContext.getString(R.string.recap_season_button, seasonNumber)
+        val recapTrailer = MetaTrailer(
+            name = title,
+            ytId = "recap:$seasonNumber",
+            source = "recap",
+            type = "Recap"
+        )
+        idleTimerJob?.cancel()
+        isPlayButtonFocused = false
+        if (_uiState.value.isTrailerPlaying || _uiState.value.isBackgroundTrailerPlaying) {
+            setTrailerPlaybackState(isPlaying = false, showControls = false, hideLogo = false)
+        }
+        _uiState.update { state ->
+            state.copy(
+                isSharedTrailerOverlayVisible = true,
+                isSharedTrailerLoading = true,
+                sharedTrailerUrl = null,
+                sharedTrailerAudioUrl = null,
+                sharedTrailerErrorMessage = null,
+                selectedSharedTrailer = recapTrailer
+            )
+        }
+        viewModelScope.launch {
+            val lang = localizedContext.resources.configuration.locales[0]?.language
+                ?.takeIf { it.isNotBlank() }
+                ?: java.util.Locale.getDefault().language
+            val source = trailerService.getSeasonRecapPlaybackSource(
+                showTitle = meta.name,
+                seasonNumber = seasonNumber,
+                language = lang
+            )
+            _uiState.update { state ->
+                if (state.selectedSharedTrailer?.ytId != recapTrailer.ytId) {
+                    state
+                } else {
+                    state.copy(
+                        isSharedTrailerOverlayVisible = true,
+                        isSharedTrailerLoading = false,
+                        sharedTrailerUrl = source?.videoUrl,
+                        sharedTrailerAudioUrl = source?.audioUrl,
+                        sharedTrailerErrorMessage = if (source == null) {
+                            localizedContext.getString(R.string.recap_not_found, seasonNumber)
+                        } else {
+                            null
+                        }
+                    )
+                }
+            }
+        }
+    }
+
     private fun handleSharedTrailerSelected(trailer: MetaTrailer) {
         val ytId = trailer.ytId?.trim().orEmpty()
         if (ytId.isBlank()) {
@@ -3161,7 +3328,15 @@ class MetaDetailsViewModel @Inject constructor(
     }
 
     private fun retrySharedTrailer() {
-        _uiState.value.selectedSharedTrailer?.let(::handleSharedTrailerSelected)
+        val selected = _uiState.value.selectedSharedTrailer ?: return
+        if (selected.source == "recap" || selected.ytId?.startsWith("recap:") == true) {
+            val season = selected.ytId?.removePrefix("recap:")?.toIntOrNull()
+            if (season != null && season > 0) {
+                handlePlaySeasonRecap(season)
+                return
+            }
+        }
+        handleSharedTrailerSelected(selected)
     }
 
     private fun dismissSharedTrailerOverlay() {
@@ -3191,7 +3366,13 @@ class MetaDetailsViewModel @Inject constructor(
         }
 
         existing.forEach { trailer -> merged.putIfAbsent(keyOf(trailer), trailer) }
-        incoming.forEach { trailer -> merged.putIfAbsent(keyOf(trailer), trailer) }
+        incoming.forEach { trailer ->
+            val key = keyOf(trailer)
+            val old = merged[key]
+            if (old == null || (old.lang.isNullOrBlank() && !trailer.lang.isNullOrBlank())) {
+                merged[key] = trailer
+            }
+        }
         return merged.values.toList()
     }
 

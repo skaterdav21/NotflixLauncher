@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_settings_profile_account">சுயவிவரம் மற்றும் கணக்கு</string>
+    <string name="notflix_settings_home">முகப்புத் திரை</string>
+    <string name="notflix_settings_connected_accounts">இணைக்கப்பட்ட கணக்குகள்</string>
+    <string name="notflix_settings_system">அமைப்பு</string>
+    <string name="notflix_settings_advanced_options">மேம்பட்ட விருப்பங்கள்</string>
+    <string name="notflix_settings_trailers">முன்னோட்டங்கள்</string>
+    <string name="notflix_settings_updates">புதுப்பிப்புகள்</string>
+    <string name="notflix_settings_anime_skip">Anime-Skip</string>
+    <string name="notflix_settings_reset_scope">பட்டியலிட்ட விருப்பங்கள் மட்டுமே மீட்டமைக்கப்படும். கணக்குகள், விசைகள், சுயவிவரங்கள், PIN, நூலகம் மற்றும் முன்னேற்றம் பாதுகாக்கப்படும். பட்டியல் காலியாக இருந்தால் மீட்டமைக்க எதுவும் இல்லை.</string>
+    <string name="notflix_settings_playback">இயக்கம்</string>
+    <string name="notflix_settings_subtitles">வசனங்கள்</string>
+    <string name="notflix_settings_addons">அட்ஆன்கள்</string>
+    <string name="notflix_settings_reset">இயல்புநிலைக்கு மீட்டமை</string>
+    <string name="notflix_settings_downloads">பதிவிறக்கங்கள்</string>
+</resources>

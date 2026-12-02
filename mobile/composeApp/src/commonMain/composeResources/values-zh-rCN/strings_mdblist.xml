@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_mdb_ratings_connected_account">使用已连接的账户</string>
+    <string name="settings_mdblist_connected_as">以 %1$s 身份连接</string>
+    <string name="settings_mdblist_connected_description">在设备间同步观看历史和播放进度</string>
+    <string name="settings_mdblist_sign_in_description">在设备间同步观看历史和播放进度</string>
+    <string name="settings_mdblist_finish_sign_in">完成连接批准</string>
+    <string name="settings_mdblist_approval_description">在您的 MDBList 账户中批准连接。</string>
+    <string name="settings_mdblist_missing_credentials">此版本中 MDBList 连接不可用。</string>
+    <string name="settings_mdblist_sync_now">立即同步</string>
+    <string name="settings_mdblist_unavailable">无法与 MDBList 同步。请重试。</string>
+    <string name="settings_mdblist_rate_limited">已达 MDBList 的请求限制。同步将在限制重置后恢复。</string>
+    <string name="settings_mdblist_auth_expired">此代码已过期。请重试以获取新代码。</string>
+    <string name="settings_mdblist_auth_denied">连接已被拒绝。请重试以连接您的账户。</string>
+    <string name="settings_mdblist_auth_revoked">您的 MDBList 连接已过期或被撤销。请重新连接以恢复同步。</string>
+    <string name="settings_mdblist_invalid_response">MDBList 返回了不完整的响应。请重试。</string>
+    <string name="settings_mdblist_write_required">MDBList 未授予更新观看历史的权限。请重新连接并允许写入访问。</string>
+    <string name="library_manage_lists">管理列表</string>
+    <string name="library_create_list">创建列表</string>
+    <string name="library_edit_list">编辑列表</string>
+    <string name="library_list_name">名称</string>
+    <string name="library_list_description">描述</string>
+    <string name="library_list_private">私有</string>
+    <string name="library_list_public">公开</string>
+    <string name="library_list_delete">删除此列表？</string>
+    <string name="library_list_delete_action">删除</string>
+    <string name="library_list_save_failed">保存列表失败</string>
+    <string name="library_lists_empty">暂无个人列表。</string>
+    <string name="settings_mdblist_disconnect_description">停止从此个人资料发送观看更新。您的 MDBList 历史记录将保留。</string>
+    <string name="settings_mdblist_revoke_failed">已在此设备上断开连接。请在您的 MDBList 账户设置中移除此应用以撤销其访问权限。</string>
+    <string name="settings_mdblist_account_fallback">MDBList 用户</string>
+    <string name="settings_mdblist_syncing">正在同步观看历史和播放进度…</string>
+    <string name="settings_mdblist_last_synced">上次同步 %1$s</string>
+    <string name="library_create_list_action">创建</string>
+    <string name="library_list_privacy">隐私</string>
+    <string name="library_list_delete_failed">删除列表失败</string>
+    <string name="library_list_link">链接</string>
+    <string name="library_list_friends">好友</string>
+</resources>

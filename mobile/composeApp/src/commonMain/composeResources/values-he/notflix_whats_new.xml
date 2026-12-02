@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 10.10: «What&apos;s new», texts of the TV (the items the phone also has). -->
+    <string name="notflix_tv_whats_new_title">מה חדש ב-Notflix</string>
+    <string name="notflix_tv_whats_new_version">גרסה %1$s</string>
+    <string name="notflix_tv_whats_new_ack">הבנתי</string>
+    <string-array name="notflix_tv_whats_new_items">
+        <item>Plex Media Server: התחברות עם קוד ב-plex.tv/link.</item>
+        <item>פוסטרים מותאמים (BetterPoster, RPDB…) מסונכרנים בין הטלוויזיה לטלפון, ואפשר להסתיר את השורות „הרשימה שלי” ו„בשבילך”.</item>
+        <item>הכתוביות מציגות את שמן ואת הפורמט האמיתיים, עם סגנון נפרד ל-ASS/SSA וסנכרון לפי השמע לבחירה.</item>
+        <item>מדריך הורים כמעט תמיד, והפרק הבא נטען מראש כדי להתחיל מיד.</item>
+    </string-array>
+</resources>

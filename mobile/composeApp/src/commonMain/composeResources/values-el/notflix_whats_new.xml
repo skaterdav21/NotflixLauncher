@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 10.10: «What&apos;s new», texts of the TV (the items the phone also has). -->
+    <string name="notflix_tv_whats_new_title">Τι νέο στο Notflix</string>
+    <string name="notflix_tv_whats_new_version">Έκδοση %1$s</string>
+    <string name="notflix_tv_whats_new_ack">Κατανοητό</string>
+    <string-array name="notflix_tv_whats_new_items">
+        <item>Plex Media Server: συνδεθείτε με κωδικό στο plex.tv/link.</item>
+        <item>Δικές σας αφίσες (BetterPoster, RPDB…) συγχρονίζονται μεταξύ τηλεόρασης και κινητού, και μπορείτε να κρύψετε τις σειρές «Η λίστα μου» και «Για εσένα».</item>
+        <item>Οι υπότιτλοι δείχνουν το πραγματικό τους όνομα και μορφή, με ξεχωριστό στυλ για ASS/SSA και προαιρετικό συγχρονισμό με τον ήχο.</item>
+        <item>Γονικός οδηγός σχεδόν πάντα, και το επόμενο επεισόδιο φορτώνεται από πριν για να ξεκινά αμέσως.</item>
+    </string-array>
+</resources>

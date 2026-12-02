@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Top 10 by country -->
+    <string name="extras_top10_movies_country">Top 10 Movies in %1$s Today</string>
+    <string name="extras_top10_series_country">Top 10 TV Shows in %1$s Today</string>
+    <string name="extras_top10_kids_country">Top 10 Kids in %1$s Today</string>
+
+    <!-- Expanded Kids rows -->
+    <string name="extras_kids_row_adventures">Family Adventures</string>
+    <string name="extras_kids_row_comedy">Kids Comedy</string>
+    <string name="extras_kids_row_fantasy">Fantasy &amp; Magic</string>
+    <string name="extras_kids_row_new_releases">New Family Releases</string>
+    <string name="extras_kids_row_bedtime">Short Bedtime Movies (&lt; 95 min)</string>
+
+    <!-- Quick Pick -->
+    <string name="extras_quick_pick_chip">What to watch?</string>
+    <string name="extras_quick_pick_kids_chip">Kids Pick</string>
+    <string name="extras_quick_pick_title">What to watch today?</string>
+    <string name="extras_quick_pick_kids_title">Kids Quick Pick</string>
+    <string name="extras_quick_pick_short">Under 100 min</string>
+    <string name="extras_quick_pick_bedtime">Bedtime (&lt; 90 min)</string>
+    <string name="extras_quick_pick_top_rated">Top rated (7.5+)</string>
+    <string name="extras_quick_pick_my_list">Unwatched in My List</string>
+    <string name="extras_quick_pick_animation">Animation</string>
+    <string name="extras_quick_pick_surprise">Surprise me!</string>
+    <string name="extras_quick_pick_another">Another pick</string>
+    <string name="extras_quick_pick_play">Play now</string>
+    <string name="extras_quick_pick_details">More info</string>
+    <string name="extras_quick_pick_empty">No matching titles loaded yet.</string>
+
+    <!-- Send to TV + Remote -->
+    <string name="extras_send_to_tv">Send to TV</string>
+    <string name="extras_tv_remote_title">TV Remote &amp; Keyboard</string>
+    <string name="extras_tv_pair_hint">Enter your TV address and code from Notflix TV Search → QR icon</string>
+    <string name="extras_tv_address_label">TV address (e.g. 192.168.1.50:8097)</string>
+    <string name="extras_tv_code_label">Pairing code</string>
+    <string name="extras_tv_connect">Save &amp; Connect</string>
+    <string name="extras_tv_connected">Connected to TV</string>
+    <string name="extras_tv_sent">Sent to TV</string>
+    <string name="extras_tv_failed">Could not reach TV on Wi-Fi</string>
+    <string name="extras_tv_search_placeholder">Type on TV search…</string>
+    <string name="extras_tv_send">Send</string>
+    <string name="extras_tv_disconnect">Unpair TV</string>
+    <string name="extras_tv_back">Back</string>
+    <string name="extras_tv_home">Home</string>
+
+    <!-- Sleep Timer -->
+    <string name="extras_sleep_timer_label">Sleep timer</string>
+    <string name="extras_sleep_timer_off">Off</string>
+    <string name="extras_sleep_timer_end_episode">End of episode</string>
+    <string name="extras_sleep_timer_minutes">%1$d min</string>
+    <string name="extras_sleep_timer_remaining">%1$d min left</string>
+
+    <!-- Night Mode / Clear Dialogue DRC -->
+    <string name="extras_night_mode_label">Night mode</string>
+    <string name="extras_night_mode_subtitle">Clear dialogue &amp; softer loud scenes</string>
+    <string name="extras_night_mode_on">Night mode ON</string>
+    <string name="extras_night_mode_off">Night mode OFF</string>
+
+    <!-- Season Recap -->
+    <string name="extras_recap_season">Season %1$d Recap</string>
+    <string name="extras_recap_not_found">No recap found for Season %1$d</string>
+
+    <!-- Smart Downloads -->
+    <string name="extras_smart_downloads_title">Smart Downloads</string>
+    <string name="extras_smart_downloads_desc">Auto-delete watched episodes and queue the next one on Wi-Fi</string>
+    <string name="extras_smart_downloads_auto_delete">Delete watched episodes</string>
+    <string name="extras_smart_downloads_wifi_only">Wi-Fi only</string>
+    <string name="extras_smart_downloads_cap">Storage limit: %1$d GB</string>
+    <string name="extras_smart_downloads_used">Used: %1$s</string>
+    <string name="extras_download_season">Download Season %1$d</string>
+    <string name="extras_download_season_queued">Queued %1$d episodes for download</string>
+
+    <!-- Calendar Reminders -->
+    <string name="extras_remind_me">Remind me</string>
+    <string name="extras_reminded">Reminded</string>
+    <string name="extras_reminder_added">Reminder saved</string>
+    <string name="extras_reminder_removed">Reminder removed</string>
+    <string name="extras_country_title">Country / Region (Top 10)</string>
+    <string name="extras_country_subtitle">Choose which country's Top 10 appears on Home</string>
+    <string name="extras_country_auto">Automatic (%1$s)</string>
+    <string name="extras_double_tap_seek_title">Double-tap to seek</string>
+    <string name="extras_double_tap_seek_desc">Double-tap left or right side of the screen to skip</string>
+    <string name="extras_seek_backward_title">Seek backward</string>
+    <string name="extras_seek_forward_title">Seek forward</string>
+    <string name="extras_seek_seconds">%1$d s</string>
+    <string name="extras_show_top10_title">Show Top 10 rows</string>
+    <string name="extras_show_top10_desc">Top 10 movies and series in your country on Home</string>
+    <string name="extras_show_addon_name_title">Show add-on name in rows</string>
+    <string name="extras_show_addon_name_desc">Adds the add-on after the row title, like «Popular · Cinemeta»</string>
+    <string name="extras_accent_title">Theme colour</string>
+    <string name="extras_accent_red">Red</string>
+    <string name="extras_accent_blue">Blue</string>
+    <string name="extras_accent_green">Green</string>
+    <string name="extras_accent_purple">Purple</string>
+    <string name="extras_accent_orange">Orange</string>
+    <string name="extras_accent_pink">Pink</string>
+    <string name="extras_like_title">Like</string>
+    <string name="extras_dislike_title">Not for me</string>
+    <string name="extras_addon_rename_title">Rename add-on</string>
+    <string name="notflix_show_my_list_title">Show the “My list” row</string>
+    <string name="notflix_show_my_list_desc">Your saved titles on Home</string>
+    <string name="notflix_show_for_you_title">Show the “For you” row</string>
+    <string name="notflix_show_for_you_desc">Recommendations based on what you watch, on Home</string>
+    <string name="notflix_custom_poster_title">Custom poster source</string>
+    <string name="parental_age_rating">Age rating</string>
+</resources>

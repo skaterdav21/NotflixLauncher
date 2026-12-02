@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_offline_send">Send til tv</string>
+    <string name="notflix_offline_address">Adresse eller QR-link</string>
+    <string name="notflix_offline_code">Kode på tv’et</string>
+    <string name="notflix_offline_send_instructions">Åbn Downloads → Modtag fra telefon på tv’et, og scan QR-koden. Du kan også indsætte linket eller indtaste oplysningerne fra tv’et.</string>
+    <string name="notflix_offline_send_done">Videoen er kopieret. Du kan afspille den fra Downloads på tv’et.</string>
+    <string name="notflix_offline_send_failed">Kopieringen blev afbrudt. Tjek Downloads på tv’et. Hvis videoen mangler, så start en ny modtagelse.</string>
+    <string name="notflix_offline_paired">Tv’et er klar. Vælg en færdig download, der skal sendes.</string>
+    <string name="notflix_offline_local_missing">Den downloadede fil findes ikke længere på denne telefon.</string>
+    <string name="notflix_offline_bad_code">Tv’et afviste koden. Scan den aktuelle QR-kode igen.</string>
+    <string name="notflix_offline_expired">Tv-sessionen er udløbet. Åbn Modtag fra telefon, og scan den nye QR-kode.</string>
+    <string name="notflix_offline_tv_full">Der er ikke nok ledig plads på tv’et til denne video.</string>
+    <string name="notflix_offline_unsupported">Tv’et understøtter ikke dette videoformat.</string>
+    <string name="notflix_offline_unreachable">Kunne ikke få forbindelse til tv’et. Hold Modtag fra telefon åben, og tjek, at telefon og tv er på samme lokale netværk.</string>
+</resources>

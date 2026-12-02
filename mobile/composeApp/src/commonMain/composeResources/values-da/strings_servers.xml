@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="servers_password">Adgangskode</string>
+    <string name="servers_enabled">Aktiveret</string>
+    <string name="servers_status_disabled">Deaktiveret</string>
+    <string name="servers_resume_row">Fortsæt med at se</string>
+    <string name="servers_failure_remote_playback">Uden for hjemmenetværket tillader Plex kun afspilning fra denne server med Plex Pass eller et Remote Watch Pass.</string>
+    <string name="plex_code_waiting">Venter på, at koden indtastes…</string>
+    <string name="plex_servers_title">Vælg en server</string>
+    <string name="plex_servers_subtitle">Logget ind på Plex som %1$s.</string>
+    <string name="plex_servers_finding">Finder dine servere…</string>
+    <string name="plex_servers_checking">Tjekker, hvordan hver server kan nås…</string>
+    <string name="plex_servers_none">Ingen Plex Media Server er tilgængelig for denne konto.</string>
+    <string name="plex_server_owned">Din server</string>
+    <string name="plex_server_shared">Delt med dig</string>
+    <string name="plex_reach_local">Hjemmenetværk</string>
+    <string name="plex_reach_remote">Internet</string>
+    <string name="plex_reach_relay_detail">Plex Relay begrænser videokvaliteten</string>
+    <string name="plex_users_title">Vælg en Plex Home-bruger</string>
+    <string name="plex_users_subtitle">Hvem ser med på %1$s?</string>
+    <string name="plex_user_admin">Administrator</string>
+    <string name="plex_user_managed">Administreret bruger</string>
+    <string name="plex_pin_wrong">Forkert pinkode. Prøv igen.</string>
+    <string name="plex_signing_in">Logger ind…</string>
+    <string name="plex_add_description">Log ind med din Plex-konto.</string>
+    <string name="plex_sign_in_subtitle">Log ind på plex.tv. Din Plex-adgangskode indtastes aldrig i Notflix.</string>
+    <string name="plex_code_starting">Gør klar…</string>
+    <string name="plex_code_instructions">Åbn %1$s på en anden enhed, log ind på Plex, og indtast denne kode.</string>
+    <string name="plex_code_expired">Login er udløbet.</string>
+    <string name="plex_new_code">Start forfra</string>
+    <string name="plex_continue">Fortsæt med Plex</string>
+    <string name="plex_browser_waiting">Afslut login på plex.tv, og kom så tilbage hertil.</string>
+    <string name="plex_use_code">Log ind på en anden enhed</string>
+    <string name="plex_use_browser">Log ind på denne enhed</string>
+    <string name="plex_code_copied">Kode kopieret</string>
+    <string name="plex_reach_offline_detail">Kan ikke nås fra denne enhed</string>
+    <string name="plex_user_pin">PIN</string>
+    <string name="plex_pin_hint">PIN</string>
+    <string name="plex_pin_title">Pinkode til %1$s</string>
+</resources>

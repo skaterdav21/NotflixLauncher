@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_settings_profile_account">Perfil e conta</string>
+    <string name="notflix_settings_home">Tela inicial</string>
+    <string name="notflix_settings_connected_accounts">Contas conectadas</string>
+    <string name="notflix_settings_system">Sistema</string>
+    <string name="notflix_settings_advanced_options">Opções avançadas</string>
+    <string name="notflix_settings_trailers">Trailers</string>
+    <string name="notflix_settings_updates">Atualizações</string>
+    <string name="notflix_settings_anime_skip">Anime-Skip</string>
+    <string name="notflix_settings_reset_scope">Só serão redefinidas as preferências listadas. Contas, chaves, perfis, PINs, biblioteca e progresso serão mantidos. Uma lista vazia significa que não há nada para redefinir.</string>
+    <string name="notflix_settings_playback">Reprodução</string>
+    <string name="notflix_settings_subtitles">Legendas</string>
+    <string name="notflix_settings_addons">Addons</string>
+    <string name="notflix_settings_reset">Redefinir para Padrão</string>
+    <string name="notflix_settings_downloads">Downloads</string>
+</resources>

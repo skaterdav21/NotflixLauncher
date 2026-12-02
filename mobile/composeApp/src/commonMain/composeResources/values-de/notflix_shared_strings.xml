@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Notflix mobile translations. -->
+    <string name="settings_appearance_app_language_device">Gerätesprache</string>
+    <string name="compose_player_speed">Wiedergabegeschwindigkeit</string>
+    <string name="random_episode_title">Zufallswiedergabe</string>
+    <string name="shuffle_stop">Zufallswiedergabe beenden</string>
+</resources>

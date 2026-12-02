@@ -6,6 +6,7 @@
 package com.nuvio.tv.ui.screens.player
 
 import android.view.KeyEvent as AndroidKeyEvent
+import com.nuvio.tv.ui.appearance.NotflixWordmark
 import androidx.annotation.RawRes
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -52,6 +53,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
@@ -485,6 +490,7 @@ private fun PostPlayRecommendationSummary(
     mdbListRatingOrder: List<String> = com.nuvio.tv.domain.model.MDBListSettings.DEFAULT_RATING_ORDER
 ) {
     val context = LocalContext.current
+    val notflix = com.nuvio.tv.ui.appearance.LocalNotflixPresentation.current.active
     val headerVisibility = remember {
         MutableTransitionState(!isTrailerPlaying)
     }
@@ -504,14 +510,17 @@ private fun PostPlayRecommendationSummary(
             exit = fadeOut(tween(240)) + shrinkVertically(shrinkTowards = Alignment.Bottom)
         ) {
             Column {
+                // Notflix: brand above the official "Because you watched" line.
+                if (notflix) NotflixWordmark(height = 16.dp, modifier = Modifier.testTag("notflix-postplay-end-brand"))
                 Text(
                     text = if (currentTitle.isBlank()) {
                         stringResource(R.string.player_post_play_recommended)
                     } else {
                         stringResource(R.string.player_post_play_because, currentTitle)
                     },
-                    style = MaterialTheme.typography.labelMedium,
-                    color = NuvioTheme.extendedColors.textTertiary,
+                    style = if (notflix) MaterialTheme.typography.labelMedium.copy(fontFamily = com.nuvio.tv.ui.appearance.NotflixVisualSpec.BodyFont, fontSize = 15.sp)
+                        else MaterialTheme.typography.labelMedium,
+                    color = if (notflix) com.nuvio.tv.ui.appearance.NotflixVisualSpec.Secondary else NuvioTheme.extendedColors.textTertiary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -554,11 +563,11 @@ private fun PostPlayRecommendationSummary(
                 ) { trailerPlaying ->
                     Text(
                         text = displayedRecommendation.title,
-                        style = if (trailerPlaying) {
+                        style = (if (trailerPlaying) {
                             MaterialTheme.typography.headlineMedium
                         } else {
                             MaterialTheme.typography.displayMedium
-                        },
+                        }).let { if (notflix) it.copy(fontFamily = com.nuvio.tv.ui.appearance.NotflixVisualSpec.BodyFont, fontWeight = FontWeight.Bold) else it },
                         color = NuvioTheme.colors.TextPrimary,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis
@@ -753,7 +762,10 @@ private fun PostPlayRecommendationButton(
     focusRequester: FocusRequester,
     modifier: Modifier = Modifier
 ) {
-    val shape = RoundedCornerShape(NuvioTheme.spacing.xxl)
+    // Notflix: rectangle as in M26 (grey primary, dark translucent secondary, white when focused).
+    val notflix = com.nuvio.tv.ui.appearance.LocalNotflixPresentation.current.active
+    var focused by remember { mutableStateOf(false) }
+    val shape = if (notflix) RoundedCornerShape(4.dp) else RoundedCornerShape(NuvioTheme.spacing.xxl)
     var longPressTriggered by remember { mutableStateOf(false) }
     val longPressKeyTracker = rememberLongPressKeyTracker()
     Button(
@@ -766,6 +778,7 @@ private fun PostPlayRecommendationButton(
         },
         modifier = modifier
             .focusRequester(focusRequester)
+            .onFocusChanged { focused = it.isFocused }
             .onPreviewKeyEvent { event ->
                 val native = event.nativeKeyEvent
                 if (onLongPress != null &&
@@ -796,14 +809,23 @@ private fun PostPlayRecommendationButton(
                 }
                 false
             },
-        colors = ButtonDefaults.colors(
+        colors = if (notflix) ButtonDefaults.colors(
+            // Container follows our focus flag: the component's focused colour was not reliable in M26.
+            containerColor = when { focused -> Color.White; primary -> Color(0xFF8C8C8C); else -> Color.Black.copy(alpha = 0.55f) },
+            focusedContainerColor = Color.White,
+            contentColor = if (primary || focused) Color.Black else Color.White,
+            focusedContentColor = Color.Black
+        ) else ButtonDefaults.colors(
             containerColor = if (primary) Color.White else NuvioTheme.colors.BackgroundCard,
             focusedContainerColor = if (primary) Color.White else NuvioTheme.colors.Secondary,
             contentColor = if (primary) Color.Black else NuvioTheme.colors.TextPrimary,
             focusedContentColor = if (primary) Color.Black else NuvioTheme.colors.OnSecondary
         ),
         shape = ButtonDefaults.shape(shape = shape),
-        border = ButtonDefaults.border(
+        border = if (notflix) ButtonDefaults.border(
+            border = Border(border = androidx.compose.foundation.BorderStroke(2.dp, Color.White.copy(alpha = if (primary) 0f else 0.75f)), shape = shape),
+            focusedBorder = Border(border = androidx.compose.foundation.BorderStroke(3.dp, Color.White), shape = shape)
+        ) else ButtonDefaults.border(
             focusedBorder = Border(
                 border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
                 shape = shape
@@ -834,7 +856,8 @@ private fun PostPlayRecommendationButton(
             ) { currentLabel ->
                 Text(
                     text = currentLabel,
-                    style = MaterialTheme.typography.labelLarge,
+                    style = if (notflix) MaterialTheme.typography.labelLarge.copy(fontFamily = com.nuvio.tv.ui.appearance.NotflixVisualSpec.BodyFont, fontWeight = FontWeight.SemiBold)
+                        else MaterialTheme.typography.labelLarge,
                     maxLines = 1
                 )
             }

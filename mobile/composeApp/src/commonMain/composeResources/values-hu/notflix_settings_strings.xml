@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_settings_profile_account">Profil és fiók</string>
+    <string name="notflix_settings_home">Kezdőképernyő</string>
+    <string name="notflix_settings_connected_accounts">Kapcsolt fiókok</string>
+    <string name="notflix_settings_system">Rendszer</string>
+    <string name="notflix_settings_advanced_options">Speciális beállítások</string>
+    <string name="notflix_settings_trailers">Előzetesek</string>
+    <string name="notflix_settings_updates">Frissítések</string>
+    <string name="notflix_settings_anime_skip">Anime-Skip</string>
+    <string name="notflix_settings_reset_scope">Csak a felsorolt beállítások állnak vissza. A fiókok, kulcsok, profilok, PIN-kódok, könyvtár és előrehaladás megmaradnak. Üres listánál nincs mit visszaállítani.</string>
+    <string name="notflix_settings_playback">Lejátszás</string>
+    <string name="notflix_settings_subtitles">Feliratok</string>
+    <string name="notflix_settings_addons">Bővítmények</string>
+    <string name="notflix_settings_reset">Alapértelmezés visszaállítása</string>
+    <string name="notflix_settings_downloads">Letöltések</string>
+</resources>

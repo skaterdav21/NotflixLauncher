@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 10.10: «What&apos;s new», texts of the TV (the items the phone also has). -->
+    <string name="notflix_tv_whats_new_title">Yang baru di Notflix</string>
+    <string name="notflix_tv_whats_new_version">Versi %1$s</string>
+    <string name="notflix_tv_whats_new_ack">Mengerti</string>
+    <string-array name="notflix_tv_whats_new_items">
+        <item>Plex Media Server: masuk dengan kode di plex.tv/link.</item>
+        <item>Poster kustom (BetterPoster, RPDB…) tersinkron antara TV dan ponsel, dan baris “Daftar saya” serta “Untukmu” bisa disembunyikan.</item>
+        <item>Subtitel menampilkan nama dan format aslinya, dengan gaya ASS/SSA terpisah dan sinkronisasi berdasarkan audio yang opsional.</item>
+        <item>Panduan orang tua hampir selalu ada, dan episode berikutnya dimuat lebih awal agar langsung diputar.</item>
+    </string-array>
+</resources>

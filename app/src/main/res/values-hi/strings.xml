@@ -3,12 +3,10 @@
     <string name="type_movie">फ़िल्म</string>
     <string name="type_series">सीरीज़</string>
     <string name="type_unknown">अज्ञात</string>
-
     <!-- HomeScreen -->
     <string name="home_no_addons">कोई ऐडऑन इंस्टॉल नहीं है। शुरू करने के लिए एक ऐडऑन जोड़ें।</string>
     <string name="home_no_catalog_addons">कोई कैटलॉग ऐडऑन इंस्टॉल नहीं है। कंटेंट देखने के लिए एक कैटलॉग ऐडऑन इंस्टॉल करें।</string>
     <string name="error_generic">कुछ गलत हो गया</string>
-
     <!-- ErrorState -->
     <string name="action_retry">फिर से कोशिश करें</string>
     <string name="error_state_generic_issue">कुछ गलत हो गया।</string>
@@ -39,7 +37,6 @@
     <string name="error_meta_tried_none">आजमाए गए मेटा ऐडऑन: %1$s. इनमें से किसी ने भी id=%2$s (type=%3$s) के लिए मेटाडेटा प्रदान नहीं किया।</string>
     <string name="error_meta_tried_generic">आजमाए गए मेटा ऐडऑन: %1$s. id=%2$s (type=%3$s) के लिए मेटाडेटा लोड नहीं हो सका।</string>
     <string name="error_meta_tried_issues">आजमाए गए मेटा ऐडऑन: %1$s. id=%2$s (type=%3$s) के लिए मेटाडेटा लोड नहीं हो सका। समस्याएँ: %4$s।</string>
-
     <!-- ContinueWatchingSection -->
     <string name="continue_watching">देखना जारी रखें</string>
     <string name="cw_upcoming">आने वाला</string>
@@ -72,11 +69,9 @@
     <string name="cw_action_remove">हटाएँ</string>
     <string name="cw_dialog_subtitle">इस आइटम के साथ क्या करना है चुनें।</string>
     <string name="home_poster_dialog_subtitle">टाइटल एक्शन</string>
-
     <!-- CatalogRowSection -->
     <string name="catalog_from_addon">%1$s से</string>
     <string name="action_see_all">सब देखें</string>
-
     <!-- HeroSection -->
     <string name="hero_creator">निर्माता: %1$s</string>
     <string name="hero_director">निर्देशक: %1$s</string>
@@ -90,7 +85,6 @@
     <string name="hero_play_trailer">ट्रेलर चलाएँ</string>
     <string name="hero_press_back_trailer">ट्रेलर से बाहर निकलने के लिए बैक दबाएँ</string>
     <string name="cd_rating">रेटिंग</string>
-
     <!-- EpisodesSection -->
     <string name="episodes_season">सीज़न %1$d</string>
     <string name="episodes_specials">स्पेशल</string>
@@ -105,7 +99,6 @@
     <string name="episodes_play">चलाएँ</string>
     <string name="play_manually">मैन्युअली चलाएँ</string>
     <string name="episodes_season_actions">सीज़न एक्शन</string>
-
     <!-- MetaDetailsViewModel -->
     <string name="detail_added_to_library">लाइब्रेरी में जोड़ा गया</string>
     <string name="detail_removed_from_library">लाइब्रेरी से हटाया गया</string>
@@ -120,7 +113,6 @@
     <string name="detail_marked_episodes_watched">देखे हुए मार्क किए गए एपिसोड: %1$d</string>
     <string name="detail_marked_episodes_unwatched">अनदेखे मार्क किए गए एपिसोड: %1$d</string>
     <string name="detail_marked_previous_watched">देखे हुए मार्क किए गए पिछले एपिसोड: %1$d</string>
-
     <!-- MetaDetailsScreen -->
     <string name="detail_btn_play">चलाएँ</string>
     <string name="detail_btn_resume">जारी रखें</string>
@@ -158,24 +150,20 @@
     <string name="detail_lists_subtitle">चुनें कि इस टाइटल को किन लिस्ट्स में शामिल करना है।</string>
     <string name="action_save">सेव</string>
     <string name="action_saving">सेव हो रहा है…</string>
-
     <!-- AppLanguage -->
     <string name="appearance_language">ऐप भाषा</string>
     <string name="appearance_language_subtitle">सिस्टम भाषा को ओवरराइड करें</string>
     <string name="appearance_language_system">सिस्टम डिफ़ॉल्ट</string>
     <string name="appearance_language_dialog_title">भाषा चुनें</string>
     <string name="appearance_language_restart_hint">भाषा परिवर्तन लागू करने के लिए ऐप रीस्टार्ट करें।</string>
-
     <!-- Font -->
     <string name="appearance_font">ऐप फ़ॉन्ट</string>
     <string name="appearance_font_subtitle">अपना पसंदीदा फ़ॉन्ट चुनें</string>
     <string name="appearance_font_dialog_title">फ़ॉन्ट चुनें</string>
-
     <!-- ThemeSettingsScreen -->
     <string name="appearance_title">दिखावट</string>
     <string name="appearance_subtitle">अपना रंग थीम, फ़ॉन्ट और भाषा चुनें</string>
     <string name="cd_selected">चयनित</string>
-
     <!-- AboutScreen -->
     <string name="about_title">ऐप के बारे में</string>
     <string name="about_subtitle">ऐप जानकारी, अपडेट और कानूनी लिंक</string>
@@ -187,7 +175,6 @@
     <string name="about_privacy_policy_subtitle">हमारी प्राइवेसी पॉलिसी देखें</string>
     <string name="about_supporters_contributors">समर्थक और योगदानकर्ता</string>
     <string name="about_supporters_contributors_subtitle">ओपन मान्यता और प्रोजेक्ट क्रेडिट</string>
-
     <!-- SettingsScreen categories -->
     <string name="settings_account">अकाउंट</string>
     <string name="settings_profiles">प्रोफाइल</string>
@@ -210,7 +197,6 @@
     <string name="settings_tmdb_subtitle">मेटाडेटा एनरिचमेंट कंट्रोल</string>
     <string name="settings_mdblist_subtitle">बाहरी रेटिंग प्रोवाइडर्स</string>
     <string name="settings_animeskip_subtitle">एनीमे इंट्रो/आउट्रो स्किप टाइमस्टैम्प</string>
-
     <!-- PlaybackSettingsScreen -->
     <string name="playback_title">प्लेबैक सेटिंग्स</string>
     <string name="playback_subtitle">वीडियो प्लेबैक और सबटाइटल विकल्प कॉन्फ़िगर करें</string>
@@ -219,15 +205,14 @@
     <string name="action_cancel">रद्द करें</string>
     <string name="action_none">कोई नहीं</string>
     <string name="action_close">बंद करें</string>
-
     <!-- SupportersContributorsScreen -->
     <string name="supporters_contributors_title">समर्थक और योगदानकर्ता</string>
-    <string name="supporters_contributors_subtitle">वे लोग जो Nuvio को समर्थन देते हैं और TV व मोबाइल पर इसे बनाने में योगदान करते हैं।</string>
+    <string name="supporters_contributors_subtitle">वे लोग जो Notflix को समर्थन देते हैं और TV व मोबाइल पर इसे बनाने में योगदान करते हैं।</string>
     <string name="supporters_contributors_supporters_copy">समर्थक और दानकर्ता प्रोजेक्ट को आगे बढ़ाने, इंफ्रास्ट्रक्चर फंड करने और नए फीचर्स के लिए मदद करते हैं।</string>
-    <string name="supporters_contributors_donate_copy">Nuvio हमेशा मुफ्त और ओपन सोर्स रहेगा। यदि आप प्रोजेक्ट का समर्थन करना चाहते हैं, तो आप इसके विकास और इंफ्रास्ट्रक्चर में मदद कर सकते हैं।</string>
-    <string name="supporters_contributors_donate_button">Nuvio को डोनेट करें</string>
+    <string name="supporters_contributors_donate_copy">Notflix हमेशा मुफ्त और ओपन सोर्स रहेगा। यदि आप प्रोजेक्ट का समर्थन करना चाहते हैं, तो आप इसके विकास और इंफ्रास्ट्रक्चर में मदद कर सकते हैं।</string>
+    <string name="supporters_contributors_donate_button">Notflix को डोनेट करें</string>
     <string name="supporters_contributors_qr_title">डोनेट करने के लिए स्कैन करें</string>
-    <string name="supporters_contributors_qr_subtitle">Nuvio को सपोर्ट करने के लिए अपने फोन पर लिंक खोलें।</string>
+    <string name="supporters_contributors_qr_subtitle">Notflix को सपोर्ट करने के लिए अपने फोन पर लिंक खोलें।</string>
     <string name="supporters_contributors_qr_hint">QR कोड स्कैन करने के लिए कैमरा इस्तेमाल करें या नीचे दिए बटन का उपयोग करें।</string>
     <string name="supporters_contributors_back_button">डिटेल्स पर वापस जाएँ</string>
     <string name="supporters_tab">समर्थक</string>
@@ -245,7 +230,6 @@
     <string name="contributors_show_kofi_qr">Ko-fi QR दिखाएँ</string>
     <string name="contributors_hide_kofi_qr">Ko-fi QR छिपाएँ</string>
     <string name="contributors_profile_unavailable">GitHub प्रोफाइल लिंक उपलब्ध नहीं है।</string>
-
     <!-- PlaybackSettingsSections -->
     <string name="playback_loading_overlay">लोडिंग ओवरले</string>
     <string name="playback_loading_overlay_sub">पहला वीडियो फ्रेम आने तक लोडिंग स्क्रीन दिखाएँ।</string>
@@ -271,7 +255,6 @@
     <string name="playback_resolution_matching_sub">वीडियो रिज़ॉल्यूशन से मेल करने के लिए डिस्प्ले मोड बदलने दें।</string>
     <string name="playback_player_external_desc">स्ट्रीम को हमेशा एक्सटर्नल ऐप में खोलें</string>
     <string name="playback_player_ask_desc">हर बार प्लेयर चुनें</string>
-
     <!-- PlaybackAudioSettings -->
     <string name="audio_trailer_section">ट्रेलर</string>
     <string name="audio_autoplay_trailers">ऑटो-प्ले ट्रेलर</string>
@@ -295,7 +278,6 @@
     <string name="audio_decoder_prefer_device_desc">जहाँ उपलब्ध हो हार्डवेयर डिकोडर उपयोग करें, अन्यथा FFmpeg पर जाएँ। अधिकांश डिवाइस के लिए अनुशंसित।</string>
     <string name="audio_decoder_prefer_app_desc">जहाँ उपलब्ध हो FFmpeg डिकोडर उपयोग करें। बेहतर फॉर्मेट सपोर्ट लेकिन अधिक CPU उपयोग।</string>
     <string name="audio_decoder_controls">यह नियंत्रित करता है कि ऑडियो और वीडियो के लिए हार्डवेयर या सॉफ़्टवेयर (FFmpeg) डिकोडर उपयोग होंगे</string>
-
     <!-- PlaybackSubtitleSettings -->
     <string name="sub_section">सबटाइटल</string>
     <string name="sub_not_set">सेट नहीं</string>
@@ -326,7 +308,6 @@
     <string name="sub_org_none_desc">सबटाइटल को ऐडऑन के डिफ़ॉल्ट परिणाम क्रम में दिखाएँ।</string>
     <string name="sub_org_by_lang_desc">सबटाइटल को भाषा के अनुसार समूहित करें।</string>
     <string name="sub_org_by_addon_desc">सबटाइटल को ऐडऑन स्रोत के अनुसार समूहित करें।</string>
-
     <!-- PlaybackAutoPlaySettings -->
     <string name="autoplay_reuse_last_link">पिछला लिंक फिर उपयोग करें</string>
     <string name="autoplay_reuse_last_link_sub">जब कैश अभी भी मान्य हो तो इसी मूवी/एपिसोड के लिए पिछली काम करने वाली स्ट्रीम ऑटो-प्ले करें</string>
@@ -372,7 +353,6 @@
     <string name="autoplay_regex_matches">स्ट्रीम नाम/टाइटल/डिस्क्रिप्शन/ऐडऑन/url से मैच करता है। उदाहरण: 4K|2160p|Remux</string>
     <string name="autoplay_regex_presets">प्रीसेट</string>
     <string name="autoplay_invalid_regex">अमान्य regex पैटर्न</string>
-
     <!-- LayoutSettingsScreen -->
     <string name="layout_title">लेआउट सेटिंग्स</string>
     <string name="layout_subtitle">होम लेआउट, कंटेंट दृश्यता और पोस्टर व्यवहार समायोजित करें</string>
@@ -454,8 +434,6 @@
     <string name="layout_card_radius">कॉर्नर रेडियस</string>
     <string name="layout_reset_default">डिफ़ॉल्ट पर रीसेट करें</string>
     <string name="layout_custom">कस्टम</string>
-
-
     <!-- MDBListSettingsScreen -->
     <string name="mdblist_title">MDBList रेटिंग्स</string>
     <string name="mdblist_enable_title">MDBList रेटिंग्स सक्षम करें</string>
@@ -481,7 +459,6 @@
     <string name="mdblist_dialog_placeholder">MDBList API Key दर्ज करें</string>
     <string name="mdblist_not_set">सेट नहीं</string>
     <string name="mdblist_invalid_api_key">अमान्य MDBList API Key</string>
-
     <!-- Anime-Skip -->
     <string name="animeskip_title">Anime Skip</string>
     <string name="animeskip_subtitle">एनीमे इंट्रो/आउट्रो स्किप के लिए Anime Skip Client ID कॉन्फ़िगर करें</string>
@@ -494,7 +471,6 @@
     <string name="animeskip_dialog_placeholder">Client ID दर्ज करें</string>
     <string name="animeskip_invalid_client_id">अमान्य Client ID</string>
     <string name="action_clear">क्लियर</string>
-
     <!-- TmdbSettingsScreen -->
     <string name="tmdb_title">TMDB एनरिचमेंट</string>
     <string name="tmdb_subtitle">चुनें कि कौन-से मेटाडेटा फ़ील्ड TMDB से आएँगे</string>
@@ -520,9 +496,7 @@
     <string name="tmdb_more_like_this_subtitle">डिटेल पेज पर TMDB रिकमेंडेशन बैकड्रॉप</string>
     <string name="tmdb_collections_title">कलेक्शन</string>
     <string name="tmdb_collections_subtitle">रिलीज़ क्रम में TMDB मूवी कलेक्शन</string>
-
     <string name="tmdb_language_dialog_title">TMDB भाषा</string>
-
     <!-- TraktScreen -->
     <string name="trakt_description">अपनी वॉचलिस्ट, वॉच प्रोग्रेस, कंटिन्यू वॉचिंग, स्क्रॉबल्स और व्यक्तिगत लिस्ट्स को Trakt के साथ सिंक करें।</string>
     <string name="trakt_connected_as">%1$s के रूप में कनेक्टेड</string>
@@ -551,7 +525,7 @@
     <string name="trakt_stat_watched_hours">देखे गए घंटे</string>
     <string name="trakt_disconnect">डिस्कनेक्ट</string>
     <string name="trakt_disconnect_title">Trakt डिस्कनेक्ट करें?</string>
-    <string name="trakt_disconnect_subtitle">यह आपके Trakt अकाउंट को Nuvio से डिस्कनेक्ट कर देगा।</string>
+    <string name="trakt_disconnect_subtitle">यह आपके Trakt अकाउंट को Notflix से डिस्कनेक्ट कर देगा।</string>
     <string name="trakt_login">लॉगिन</string>
     <string name="trakt_retry">फिर से कोशिश करें</string>
     <string name="trakt_back">वापस</string>
@@ -563,7 +537,6 @@
     <string name="trakt_hide_unaired">अनएयर्ड एपिसोड छुपाएँ</string>
     <string name="trakt_all_history">सारा इतिहास</string>
     <string name="trakt_days_format">%1$d दिन</string>
-
     <!-- DebugSettingsScreen -->
     <string name="debug_title">डीबग</string>
     <string name="debug_subtitle">डेवलपर टूल्स और फीचर फ्लैग्स (केवल डीबग बिल्ड)</string>
@@ -585,7 +558,6 @@
     <string name="debug_error_dialog_title">प्लेबैक एरर</string>
     <string name="debug_error_dialog_subtitle">प्लेबैक के दौरान एक त्रुटि हुई.\n\nError: टेस्ट सिम्युलेटेड एरर - यह वास्तविक विफलता नहीं है. सोर्स ने HTTP 503 (Service Unavailable) लौटाया.</string>
     <string name="debug_dismiss">बंद करें</string>
-
     <!-- ProfileSettingsContent -->
     <string name="profile_title">प्रोफाइल</string>
     <string name="profile_subtitle">इस अकाउंट के लिए यूज़र प्रोफाइल मैनेज करें</string>
@@ -621,8 +593,6 @@
     <string name="profile_add_new">प्रोफाइल जोड़ें</string>
     <string name="profile_cancel">रद्द करें</string>
     <string name="profile_save">सेव करें</string>
-
-
     <!-- AddonManagerScreen -->
     <string name="addon_title">ऐडऑन</string>
     <string name="addon_readonly_notice">प्राइमरी प्रोफाइल के ऐडऑन उपयोग हो रहे हैं और इन्हें बदला नहीं जा सकता</string>
@@ -649,7 +619,6 @@
     <string name="addon_confirm_no_changes">कोई दृश्य बदलाव नहीं मिला</string>
     <string name="addon_confirm_reject">अस्वीकार करें</string>
     <string name="addon_confirm_confirm">पुष्टि करें</string>
-
     <!-- CatalogOrderScreen -->
     <string name="catalog_order_title">होम कैटलॉग क्रम बदलें</string>
     <string name="catalog_order_subtitle">यह होम पर कैटलॉग रो का क्रम नियंत्रित करता है (Classic + Modern + Grid)।</string>
@@ -657,8 +626,6 @@
     <string name="catalog_order_disabled_on_home">होम पर अक्षम</string>
     <string name="catalog_order_enable">सक्षम करें</string>
     <string name="catalog_order_disable">अक्षम करें</string>
-
-
     <!-- StreamScreen -->
     <string name="stream_retry">फिर से कोशिश करें</string>
     <string name="stream_no_streams">कोई स्ट्रीम नहीं मिली</string>
@@ -670,10 +637,8 @@
     <string name="stream_player_picker_title">कौन सा प्लेयर उपयोग किया जाए?</string>
     <string name="stream_player_internal">इंटरनल</string>
     <string name="stream_player_external">एक्सटर्नल</string>
-
     <!-- PlayerScreen -->
     <string name="player_no_external_player">कोई एक्सटर्नल प्लेयर नहीं मिला</string>
-
     <!-- ParentalGuideOverlay -->
     <string name="parental_nudity">नग्नता</string>
     <string name="parental_violence">हिंसा</string>
@@ -692,14 +657,12 @@
     <string name="player_more_speed">प्लेबैक गति</string>
     <string name="player_more_aspect_ratio">आस्पेक्ट रेशियो</string>
     <string name="player_more_open_external">एक्सटर्नल प्लेयर में खोलें</string>
-
     <!-- StreamSourcesSidePanel -->
     <string name="sources_title">सोर्स</string>
     <string name="sources_reload">रीलोड</string>
     <string name="sources_close">बंद करें</string>
     <string name="sources_playing">चल रहा है</string>
     <string name="sources_no_streams">कोई स्ट्रीम नहीं मिली</string>
-
     <!-- EpisodesSidePanel -->
     <string name="episodes_panel_close">बंद करें</string>
     <string name="episodes_panel_back">वापस</string>
@@ -714,10 +677,8 @@
     <string name="player_aspect_fit_width">फिट चौड़ाई</string>
     <string name="player_aspect_fit_height">फिट ऊँचाई</string>
     <string name="player_aspect_crop">क्रॉप</string>
-
     <!-- AudioDialog -->
     <string name="audio_dialog_title">ऑडियो</string>
-
     <!-- SubtitleDialog / SubtitleStyleSidePanel -->
     <string name="subtitle_dialog_title">सबटाइटल</string>
     <string name="subtitle_no_builtin">कोई बिल्ट-इन सबटाइटल उपलब्ध नहीं</string>
@@ -754,13 +715,11 @@
     <string name="subtitle_style_off">बंद</string>
     <string name="panel_failed_load_streams">स्ट्रीम लोड करने में विफल</string>
     <string name="panel_failed_load_episodes">एपिसोड लोड करने में विफल</string>
-
     <!-- PauseOverlay -->
     <string name="pause_you_are_watching">आप देख रहे हैं</string>
     <string name="pause_cast_label">कास्ट</string>
     <string name="pause_back_to_details">डिटेल्स पर वापस जाएँ</string>
     <string name="pause_as_character">%1$s के रूप में</string>
-
     <!-- PostPlayOverlay -->
     <string name="next_episode_label">अगला एपिसोड</string>
     <string name="next_episode_finding_source">सोर्स खोजा जा रहा है…</string>
@@ -774,8 +733,6 @@
     <string name="skip_generic">स्किप करें</string>
     <string name="display_mode_refresh">रिफ्रेश</string>
     <string name="display_mode_resolution">रिज़ॉल्यूशन</string>
-
-
     <!-- SearchScreen -->
     <string name="search_keyboard_hint">खोजने के लिए कीबोर्ड पर Done दबाएँ</string>
     <string name="search_placeholder">मूवी और सीरीज़ खोजें</string>
@@ -786,7 +743,6 @@
     <string name="search_voice_mic_permission">वॉइस सर्च के लिए माइक्रोफोन अनुमति आवश्यक है।</string>
     <string name="search_voice_failed">वॉइस पहचान विफल रही। फिर से कोशिश करें।</string>
     <string name="search_voice_unavailable">इस डिवाइस पर वॉइस सर्च उपलब्ध नहीं है।</string>
-
     <!-- LibraryScreen -->
     <string name="library_syncing">Trakt लाइब्रेरी सिंक हो रही है\u2026</string>
     <string name="library_title">लाइब्रेरी</string>
@@ -815,7 +771,6 @@
     <string name="library_delete_confirm">हटाएँ</string>
     <string name="library_source_local">लोकल</string>
     <string name="library_type_all">सभी</string>
-
     <!-- AccountSettingsContent -->
     <string name="account_loading">लोड हो रहा है\u2026</string>
     <string name="account_sync_description">अपनी लाइब्रेरी, वॉच प्रोग्रेस, ऐडऑन और प्लगइन को डिवाइसों के बीच सिंक करें।</string>
@@ -826,12 +781,10 @@
     <string name="account_total_label">कुल</string>
     <string name="account_loading_sync">सिंक डेटा लोड हो रहा है\u2026</string>
     <string name="account_sign_out">साइन आउट</string>
-
     <!-- AuthSignInScreen -->
     <string name="auth_signin_title">साइन इन</string>
     <string name="auth_signin_tv_disabled">टीवी पर ईमेल/पासवर्ड एंट्री बंद है। QR साइन इन जारी रखें।</string>
     <string name="auth_signin_qr_btn">QR से जारी रखें</string>
-
     <!-- AuthQrSignInScreen -->
     <string name="auth_qr_title">QR से साइन इन</string>
     <string name="auth_qr_finishing">साइन इन पूरा किया जा रहा है\u2026</string>
@@ -848,7 +801,6 @@
     <string name="auth_qr_please_wait">कृपया प्रतीक्षा करें\u2026</string>
     <string name="auth_qr_continue">जारी रखें</string>
     <string name="auth_qr_back">वापस</string>
-
     <!-- SyncCodeGenerateScreen -->
     <string name="sync_generate_title">सिंक कोड बनाएँ</string>
     <string name="sync_generate_subtitle">अपने सिंक कोड की सुरक्षा के लिए एक PIN बनाएँ। यह कोड अपने अन्य डिवाइसों के साथ साझा करें।</string>
@@ -857,7 +809,6 @@
     <string name="sync_generate_done">पूरा</string>
     <string name="sync_generate_pin_label">PIN चुनें (4-8 अक्षर)</string>
     <string name="sync_generate_pin_placeholder">PIN दर्ज करें</string>
-
     <!-- SyncCodeClaimScreen -->
     <string name="sync_claim_title">डिवाइस लिंक करें</string>
     <string name="sync_claim_subtitle">इस डिवाइस को लिंक करने के लिए दूसरे डिवाइस का सिंक कोड और PIN दर्ज करें।</string>
@@ -867,7 +818,6 @@
     <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
     <string name="sync_claim_pin_label">PIN</string>
     <string name="sync_claim_pin_placeholder">PIN दर्ज करें</string>
-
     <!-- PluginScreen -->
     <string name="plugin_readonly_notice">प्राइमरी प्रोफाइल के प्लगइन उपयोग हो रहे हैं और इन्हें बदला नहीं जा सकता</string>
     <string name="plugin_repositories_section">रिपॉजिटरी (%1$d)</string>
@@ -891,7 +841,6 @@
     <string name="plugin_updated_format">अपडेट किया गया: %1$s</string>
     <string name="plugin_test_btn">टेस्ट</string>
     <string name="plugin_test_results">टेस्ट परिणाम (%1$d स्ट्रीम)</string>
-
     <!-- ProfileSelectionScreen -->
     <string name="profile_selection_title">कौन देख रहा है?</string>
     <string name="profile_selection_subtitle">जारी रखने के लिए प्रोफाइल चुनें</string>
@@ -903,22 +852,18 @@
     <string name="profile_delete_confirm_subtitle">यह प्रोफाइल और उससे जुड़ा सभी डेटा स्थायी रूप से हटा देगा जिसमें लाइब्रेरी, वॉच हिस्ट्री और ऐडऑन सेटिंग शामिल हैं। इसे वापस नहीं किया जा सकता।</string>
     <string name="profile_delete_btn">प्रोफाइल हटाएँ</string>
     <string name="profile_saving">सेव हो रहा है\u2026</string>
-
     <!-- CastDetailScreen -->
     <string name="cast_detail_error">कुछ गलत हो गया</string>
     <string name="cast_detail_retry">फिर से कोशिश करें</string>
     <string name="cast_detail_filmography">फिल्मोग्राफी</string>
-
     <!-- CatalogSeeAllScreen -->
     <string name="catalog_see_all_from">%1$s से</string>
     <string name="catalog_see_all_empty_title">कोई आइटम उपलब्ध नहीं</string>
     <string name="catalog_see_all_empty_subtitle">कोई दूसरा कैटलॉग आज़माएँ या बाद में देखें</string>
-
     <!-- LayoutSelectionScreen -->
-    <string name="layout_selection_welcome">Nuvio में आपका स्वागत है</string>
+    <string name="layout_selection_welcome">Notflix में आपका स्वागत है</string>
     <string name="layout_selection_subtitle">अपना होम स्क्रीन लेआउट चुनें</string>
     <string name="layout_selection_continue">जारी रखें</string>
-
     <!-- UpdatePromptDialog -->
     <string name="update_title">ऐप अपडेट</string>
     <string name="update_downloading">अपडेट डाउनलोड हो रहा है</string>
@@ -933,13 +878,11 @@
     <string name="account_linked_devices">लिंक किए गए डिवाइस (%1$d)</string>
     <string name="account_no_linked_devices">कोई लिंक्ड डिवाइस नहीं</string>
     <string name="account_unlink">अनलिंक</string>
-
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">एपिसोड रेटिंग लोड हो रही हैं...</string>
     <string name="ratings_unavailable">एपिसोड रेटिंग उपलब्ध नहीं हैं।</string>
     <string name="ratings_load_error">एपिसोड रेटिंग लोड नहीं हो सकीं।</string>
     <string name="ratings_season_summary">सीज़न %1$d - %2$d एपिसोड</string>
-
     <!-- SearchDiscoverSection -->
     <string name="discover_title">डिस्कवर</string>
     <string name="discover_load_more">और लोड करें</string>
@@ -953,25 +896,20 @@
     <string name="discover_empty_no_catalog_subtitle">ब्राउज़ करने के लिए एक डिस्कवर कैटलॉग चुनें</string>
     <string name="discover_empty_no_content_title">कोई कंटेंट नहीं मिला</string>
     <string name="discover_empty_no_content_subtitle">कोई दूसरा जॉनर या कैटलॉग आज़माएँ</string>
-
     <!-- AddonManagerScreen -->
     <string name="addon_confirm_total_addons">कुल ऐडऑन: %1$d</string>
     <string name="addon_confirm_total_catalogs">कुल कैटलॉग: %1$d</string>
     <string name="addon_catalogs_types">कैटलॉग: %1$d - प्रकार: %2$s</string>
-
     <!-- PluginScreen -->
     <string name="plugin_and_more">... और %1$d</string>
     <string name="plugin_providers_count">%1$d प्रोवाइडर</string>
     <string name="plugin_enabled">सक्षम</string>
     <string name="plugin_disabled">अक्षम</string>
     <string name="plugin_no_repos">अभी तक कोई रिपॉजिटरी नहीं जोड़ी गई।\nशुरू करने के लिए एक रिपॉजिटरी जोड़ें।</string>
-
     <!-- ProfileSettingsContent -->
     <string name="profile_edit_title_id">प्रोफाइल संपादित करें %1$d</string>
-
     <!-- PlaybackAudioSettings -->
     <string name="audio_passthrough_info">ऑडियो पासथ्रू (TrueHD, DTS, AC-3 आदि) स्वचालित है। HDMI के माध्यम से संगत AV रिसीवर या साउंडबार से जुड़ने पर लॉसलेस ऑडियो बिना डिकोड किए सीधे भेजा जाता है।</string>
-
     <!-- SidebarNavigation / MainActivity -->
     <string name="nav_home">होम</string>
     <string name="nav_discover">डिस्कवर</string>
@@ -981,7 +919,6 @@
     <string name="nav_settings">सेटिंग्स</string>
     <string name="settings_rounded_ui">राउंडेड UI</string>
     <string name="cd_expand_sidebar">साइडबार विस्तार करें</string>
-
     <string name="update_close">बंद करें</string>
     <string name="update_open_settings">सेटिंग्स खोलें</string>
     <string name="update_install">इंस्टॉल</string>
@@ -989,4 +926,80 @@
     <string name="playback_player_auto">ऑटो (सामग्री के लिए सर्वश्रेष्ठ)</string>
     <string name="playback_player_auto_desc">ExoPlayer मूवीज़ और टीवी शोज़ के लिए · MPV एनीमे के लिए</string>
     <string name="settings_vpn">VPN</string>
+    <string name="autoplay_priority_audio_languages_title">ऑडियो की भाषाएँ</string>
+    <string name="autoplay_priority_audio_languages_desc">एक या अधिक भाषाएँ चुनें। कोई भाषा न चुनने पर सभी भाषाएँ स्वीकार की जाती हैं।</string>
+    <string name="autoplay_priority_audio_languages_any">कोई भी</string>
+    <string name="autoplay_priority_priority_title">प्राथमिकता दें</string>
+    <string name="autoplay_priority_priority_desc">गुणवत्ता वर्तमान क्रम रखती है। भाषा अगली भाषा पर जाने से पहले पहली भाषा की सभी गुणवत्ताएँ आज़माती है।</string>
+    <string name="autoplay_priority_priority_quality">गुणवत्ता</string>
+    <string name="autoplay_priority_priority_language">भाषा</string>
+    <string name="autoplay_priority_audio_order_title">चयनित भाषाएँ, क्रम में</string>
+    <string name="layout_cw_card_style_title">देखना जारी रखें की शैली</string>
+    <string name="notflix_for_you">आपके लिए</string>
+    <string name="notflix_player_seek_backward">%1$d सेकंड पीछे</string>
+    <string name="notflix_player_seek_forward">%1$d सेकंड आगे</string>
+    <string name="cd_notflix_sharpen_on">तीक्ष्णता चालू</string>
+    <string name="cd_notflix_sharpen_off">तीक्ष्णता बंद</string>
+    <string name="notflix_intro_enabled">शुरू होने पर इंट्रो</string>
+    <string name="notflix_intro_sound">इंट्रो की ध्वनि</string>
+    <string name="notflix_intro_on">चालू</string>
+    <string name="notflix_intro_off">बंद</string>
+    <string name="notflix_intro_skip">इंट्रो छोड़ें</string>
+    <string name="notflix_intro_help">केवल यह प्रोफ़ाइल और डिवाइस। बदलाव अगली बार ऐप खुलने पर लागू होंगे।</string>
+    <string name="notflix_preview_enabled">कार्ड पर ट्रेलर</string>
+    <string name="notflix_preview_sound">ट्रेलर की ध्वनि</string>
+    <string name="notflix_ui_sounds">इंटरफ़ेस की ध्वनियाँ</string>
+    <string name="notflix_preview_help">केवल यह प्रोफ़ाइल और डिवाइस। स्थिर फ़ोकस वाला कार्ड एक पूर्वावलोकन चला सकता है। कम गति पर चित्र स्थिर रहता है।</string>
+    <string name="notflix_ratings_via_mdblist">रेटिंग · MDBList</string>
+    <string name="notflix_ratings_rt_critics">Rotten Tomatoes · समीक्षक</string>
+    <string name="notflix_ratings_rt_audience">Rotten Tomatoes · दर्शक</string>
+    <string name="notflix_wikipedia_enabled">Wikipedia अंश</string>
+    <string name="notflix_wikipedia_help">केवल यह प्रोफ़ाइल और डिवाइस। योग्य विवरण खोलने पर इसकी सार्वजनिक पहचान और लेख शीर्षक के साथ Wikidata और Wikipedia से पूछा जाता है। इन बाहरी अनुरोधों को रोकने के लिए बंद करें।</string>
+    <string name="notflix_wikipedia_title">समीक्षकों ने क्या कहा · Wikipedia</string>
+    <string name="notflix_wikipedia_english">प्रतिक्रिया पर विश्वकोशीय अंश · अंग्रेज़ी में</string>
+    <string name="notflix_wikipedia_spanish">प्रतिक्रिया पर विश्वकोशीय अंश · स्पेनिश में</string>
+    <string name="notflix_wikipedia_credit">Wikipedia योगदानकर्ताओं से अंश · CC BY-SA 4.0 · चयनित और छोटा किया गया</string>
+    <string name="notflix_wikipedia_source">स्रोत और श्रेय</string>
+    <string name="notflix_wikipedia_section">अनुभाग: %1$s</string>
+    <string name="notflix_wikipedia_revision">लेख संस्करण: %1$s</string>
+    <string name="notflix_wikipedia_fetched">प्राप्त: %1$s (UTC)</string>
+    <string name="notflix_wikipedia_changes">चयनित पैराग्राफ़ और पूरे वाक्य; संदर्भ और गैर-पाठ तत्व हटाए गए। यह Rotten Tomatoes की सहमति या AI सारांश नहीं है। कोई स्वचालित अनुवाद नहीं।</string>
+    <string name="notflix_wikipedia_close">बंद करें</string>
+    <string name="notflix_home_collection_title">Notflix होम</string>
+    <string name="notflix_home_folder_popular_movies">लोकप्रिय फ़िल्में</string>
+    <string name="notflix_home_folder_popular_series">लोकप्रिय सीरीज़</string>
+    <string name="notflix_home_folder_animated_movies">एनिमेटेड फ़िल्में</string>
+    <string name="notflix_home_folder_new_movies">नई फ़िल्में</string>
+    <string name="notflix_home_folder_new_series">नई सीरीज़</string>
+    <string name="notflix_home_folder_family_movies">पारिवारिक फ़िल्में</string>
+    <string name="notflix_home_folder_action">एक्शन</string>
+    <string name="notflix_home_folder_comedy">कॉमेडी</string>
+    <string name="notflix_home_folder_sci_fi">साइंस-फ़िक्शन</string>
+    <string name="notflix_home_folder_drama_series">ड्रामा सीरीज़</string>
+    <string name="notflix_home_folder_featured_movies">चुनिंदा फ़िल्में</string>
+    <string name="notflix_kids_folder_animated_series">एनिमेटेड सीरीज़</string>
+    <string name="notflix_kids_folder_family_series">पारिवारिक सीरीज़</string>
+    <string name="notflix_kids_tmdb_required">KIDS प्रोफ़ाइल के लिए हर शीर्षक की आयु रेटिंग जानने हेतु TMDB कुंजी आवश्यक है।</string>
+    <string name="notflix_collection_help">ग्यारह फ़ोल्डरों के साथ आधिकारिक %1$s संग्रह बनाएँ। मौजूदा संग्रह और बदलाव सुरक्षित रहते हैं।</string>
+    <string name="notflix_collection_create">%1$s बनाएँ</string>
+    <string name="notflix_collection_creating">%1$s बनाया जा रहा है…</string>
+    <string name="notflix_collection_manage">संग्रह प्रबंधित करें</string>
+    <string name="notflix_collection_created_local">इस डिवाइस पर बनाया गया। खाते के बिना अपलोड नहीं हुआ।</string>
+    <string name="notflix_collection_exists">इस नाम या पहचानकर्ता वाला संग्रह पहले से है। उसके संपादन सुरक्षित हैं।</string>
+    <string name="notflix_collection_context_changed">प्रोफ़ाइल या रूप बदल गया। निर्माण शुरू नहीं हुआ।</string>
+    <string name="notflix_collection_account_pending">खाते के साथ निर्माण सुरक्षित सिंक की प्रतीक्षा में है। कोई संग्रह नहीं बदला।</string>
+    <string name="notflix_collection_failed">संग्रह नहीं बनाया जा सका। मौजूदा संग्रह सुरक्षित हैं।</string>
+    <string name="notflix_collection_account_checking">खाता जाँचा जा रहा है…</string>
+    <string name="notflix_collection_account_local">खाता नहीं: संग्रह इस डिवाइस पर सहेजा जाएगा।</string>
+    <string name="notflix_collection_see_all">सभी देखें</string>
+    <string name="notflix_collection_empty">%1$s · कोई शीर्षक उपलब्ध नहीं</string>
+    <string name="notflix_collection_unavailable">%1$s · शीर्षक लोड नहीं हो सके</string>
+    <string name="notflix_billboard_play">चलाएँ</string>
+    <string name="notflix_billboard_info">अधिक जानकारी</string>
+    <string name="notflix_billboard_film">फ़िल्म</string>
+    <string name="notflix_billboard_series">शृंखला</string>
+    <string name="notflix_billboard_play_description">%1$s चलाएँ</string>
+    <string name="notflix_billboard_info_description">अधिक जानकारी: %1$s</string>
+    <string name="notflix_billboard_select">शीर्षक %1$d / %2$d चुनें</string>
+    <string name="playback_unavailable_message">कोई भी सोर्स ऐड-ऑन इस शीर्षक को नहीं चला सकता। सेटिंग्स › ऐड-ऑन में एक इंस्टॉल करें (गाइड: r/NotflixTV)।</string>
 </resources>

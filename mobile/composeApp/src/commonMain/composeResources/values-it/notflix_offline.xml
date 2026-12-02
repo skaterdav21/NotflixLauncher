@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_offline_address">Indirizzo o link QR</string>
+    <string name="notflix_offline_bad_code">La TV ha rifiutato questo codice. Scansiona di nuovo il QR attuale.</string>
+    <string name="notflix_offline_code">Codice sulla TV</string>
+    <string name="notflix_offline_expired">La sessione TV è scaduta. Apri Ricevi dal telefono e scansiona il nuovo QR.</string>
+    <string name="notflix_offline_local_missing">Il file scaricato non è presente su questo telefono.</string>
+    <string name="notflix_offline_paired">La TV è pronta. Scegli un download completato da inviare.</string>
+    <string name="notflix_offline_send">Invia alla TV</string>
+    <string name="notflix_offline_send_done">Video copiato. Puoi riprodurlo da Download sulla TV.</string>
+    <string name="notflix_offline_send_failed">La copia è stata interrotta. Controlla Download sulla TV. Se il video manca, avvia una nuova ricezione.</string>
+    <string name="notflix_offline_send_instructions">Apri Download → Ricevi dal telefono sulla TV e scansiona il QR. Puoi anche incollare il link o inserire i dati mostrati sulla TV.</string>
+    <string name="notflix_offline_tv_full">Spazio libero insufficiente sulla TV per questo video.</string>
+    <string name="notflix_offline_unreachable">Impossibile raggiungere la TV. Tieni aperto Ricevi dal telefono e verifica che telefono e TV siano sulla stessa rete locale.</string>
+    <string name="notflix_offline_unsupported">La TV non supporta questo formato video.</string>
+</resources>

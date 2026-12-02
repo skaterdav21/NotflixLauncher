@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Notflix identity. The name is the same in every language. -->
+    <string name="notflix_app_name" translatable="false">NotFlix</string>
+</resources>

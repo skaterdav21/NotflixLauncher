@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.appearance.LocalNotflixPresentation
 import com.nuvio.tv.ui.screens.addon.QrCodeOverlay
 
 @Composable
@@ -49,24 +50,33 @@ fun LayoutSettingsScreen(
 }
 
 @Composable
-fun LayoutSettingsContent(
+internal fun LayoutSettingsContent(
     viewModel: LayoutSettingsViewModel = hiltViewModel(),
     initialFocusRequester: FocusRequester? = null,
-    essentialMode: Boolean = false
+    essentialMode: Boolean = false,
+    sectionOverride: LayoutSection? = null,
+    embeddedDetailRows: Boolean = false
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val streamBadgeUiState by viewModel.streamBadgeUiState.collectAsStateWithLifecycle()
     val customPosterQrState by viewModel.customPosterQrState.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    val sections = visibleLayoutSections(
+    val notflixAppearance = LocalNotflixPresentation.current.active
+    val sections = sectionOverride?.let { listOf(it) } ?: visibleLayoutSections(
         essentialMode = essentialMode,
-        focusedPosterHasOptions = uiState.focusedPosterHasOptions()
+        focusedPosterHasOptions = uiState.focusedPosterHasOptions(),
+        notflixAppearance = notflixAppearance
     )
     var expandedSections by rememberSaveable(essentialMode) {
         mutableStateOf(if (essentialMode) listOf(LayoutSection.HOME_LAYOUT.name) else emptyList())
     }
     val customPosterQrFocusRequester = remember { FocusRequester() }
     val streamBadgeQrFocusRequester = remember { FocusRequester() }
+
+    if (embeddedDetailRows) {
+        LayoutDetailPageSection(uiState, viewModel::onEvent)
+        return
+    }
 
     LaunchedEffect(streamBadgeUiState.serverError) {
         val error = streamBadgeUiState.serverError ?: return@LaunchedEffect
@@ -99,30 +109,43 @@ fun LayoutSettingsContent(
                         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
                     ) {
                         items(items = sections, key = { it.name }) { section ->
-                            val expanded = section.name in expandedSections
-                            SettingsCollapsibleSection(
-                                title = stringResource(section.title),
-                                description = stringResource(section.description),
-                                icon = section.icon,
-                                expanded = expanded,
-                                onToggle = {
-                                    expandedSections = if (expanded) {
-                                        expandedSections - section.name
-                                    } else {
-                                        expandedSections + section.name
-                                    }
-                                },
-                                focusRequester = if (section == sections.first()) initialFocusRequester else null,
-                                modifier = Modifier.testTag(LayoutSettingsTestTags.section(section))
-                            ) {
-                                LayoutSectionContent(
-                                    section = section,
-                                    uiState = uiState,
-                                    streamBadgeUiState = streamBadgeUiState,
-                                    viewModel = viewModel,
-                                    customPosterQrFocusRequester = customPosterQrFocusRequester,
-                                    streamBadgeQrFocusRequester = streamBadgeQrFocusRequester
-                                )
+                            val expanded = sectionOverride != null || section.name in expandedSections
+                            if (sectionOverride != null) {
+                                Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
+                                    LayoutSectionContent(
+                                        section = section,
+                                        uiState = uiState,
+                                        streamBadgeUiState = streamBadgeUiState,
+                                        viewModel = viewModel,
+                                        customPosterQrFocusRequester = customPosterQrFocusRequester,
+                                        streamBadgeQrFocusRequester = streamBadgeQrFocusRequester
+                                    )
+                                }
+                            } else {
+                                SettingsCollapsibleSection(
+                                    title = stringResource(section.title),
+                                    description = stringResource(section.description),
+                                    icon = section.icon,
+                                    expanded = expanded,
+                                    onToggle = {
+                                        expandedSections = if (expanded) {
+                                            expandedSections - section.name
+                                        } else {
+                                            expandedSections + section.name
+                                        }
+                                    },
+                                    focusRequester = if (section == sections.first()) initialFocusRequester else null,
+                                    modifier = Modifier.testTag(LayoutSettingsTestTags.section(section))
+                                ) {
+                                    LayoutSectionContent(
+                                        section = section,
+                                        uiState = uiState,
+                                        streamBadgeUiState = streamBadgeUiState,
+                                        viewModel = viewModel,
+                                        customPosterQrFocusRequester = customPosterQrFocusRequester,
+                                        streamBadgeQrFocusRequester = streamBadgeQrFocusRequester
+                                    )
+                                }
                             }
                         }
                     }

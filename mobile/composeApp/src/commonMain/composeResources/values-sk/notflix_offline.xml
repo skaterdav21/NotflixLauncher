@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_offline_send">Odoslať do TV</string>
+    <string name="notflix_offline_address">Adresa alebo odkaz z QR</string>
+    <string name="notflix_offline_code">Kód na televízore</string>
+    <string name="notflix_offline_send_instructions">Na televízore otvorte Stiahnuté → Prijať z telefónu a naskenujte QR kód. Môžete tiež vložiť odkaz alebo zadať údaje zobrazené na televízore.</string>
+    <string name="notflix_offline_send_done">Video je skopírované. Môžete ho prehrať z Stiahnuté na televízore.</string>
+    <string name="notflix_offline_send_failed">Kopírovanie sa prerušilo. Skontrolujte Stiahnuté na televízore. Ak video chýba, spustite nové prijímanie.</string>
+    <string name="notflix_offline_paired">Televízor je pripravený. Vyberte dokončené sťahovanie na odoslanie.</string>
+    <string name="notflix_offline_local_missing">Stiahnutý súbor už v tomto telefóne nie je.</string>
+    <string name="notflix_offline_bad_code">Televízor tento kód odmietol. Naskenujte znova aktuálny QR kód.</string>
+    <string name="notflix_offline_expired">Relácia na televízore vypršala. Otvorte Prijať z telefónu a naskenujte nový QR kód.</string>
+    <string name="notflix_offline_tv_full">Na televízore nie je dosť voľného miesta pre toto video.</string>
+    <string name="notflix_offline_unsupported">Televízor nepodporuje tento formát videa.</string>
+    <string name="notflix_offline_unreachable">Nepodarilo sa spojiť s televízorom. Nechajte Prijať z telefónu otvorené a skontrolujte, či sú telefón aj televízor v rovnakej lokálnej sieti.</string>
+</resources>

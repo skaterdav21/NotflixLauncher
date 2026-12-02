@@ -1,6 +1,7 @@
 package com.nuvio.tv.ui.screens.search
 
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.appearance.LocalNotflixPresentation
 import com.nuvio.tv.ui.screens.home.HeroBackdropState
 
 import android.Manifest
@@ -145,9 +146,15 @@ fun SearchScreen(
     onOpenOnDemand: (itemId: String, itemType: String, addonBaseUrl: String?, onDemandUid: String) -> Unit = { _, _, _, _ -> },
     onPlayOnDemand: (url: String, title: String, type: String, poster: String?, contentId: String, contentName: String, season: Int?, episode: Int?, episodeName: String?) -> Unit = { _, _, _, _, _, _, _, _, _ -> }
 ) {
-    val uiState by viewModel.uiState.collectAsState()
+    val rawUiState by viewModel.uiState.collectAsState()
+    val ageGateState by viewModel.ageGateState.collectAsState()
+    val hiddenTitleKeys by viewModel.hiddenTitleKeys.collectAsState()
+    val uiState = remember(rawUiState, ageGateState, hiddenTitleKeys) {
+        rawUiState.filteredForAge(ageGateState, hiddenTitleKeys)
+    }
     val watchedMovieIds by viewModel.watchedMovieIds.collectAsState()
     val watchedSeriesIds by viewModel.watchedSeriesIds.collectAsState()
+    val localizedTitles by viewModel.localizedTitles.collectAsState()
     val context = LocalContext.current
     val view = LocalView.current
     val keyboardController = LocalSoftwareKeyboardController.current
@@ -205,7 +212,13 @@ fun SearchScreen(
             Toast.makeText(context, strVoiceNoSpeech, Toast.LENGTH_SHORT).show()
         }
     }
-    val isVoiceSearchAvailable = remember(context) { SpeechRecognizer.isRecognitionAvailable(context) }
+    val isSpeechRecognizerAvailable = remember(context) { SpeechRecognizer.isRecognitionAvailable(context) }
+    val isVoiceIntentAvailable = remember(context) {
+        runCatching {
+            Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).resolveActivity(context.packageManager) != null
+        }.getOrDefault(false)
+    }
+    val isVoiceSearchAvailable = isSpeechRecognizerAvailable || isVoiceIntentAvailable
     val topInputFocusRequester = remember(isVoiceSearchAvailable) {
         if (isVoiceSearchAvailable) voiceFocusRequester else searchFocusRequester
     }
@@ -213,8 +226,8 @@ fun SearchScreen(
     var lastInputWasVoice by remember { mutableStateOf(isVoiceSearchAvailable) }
     val lastInputFocusRequester =
         if (isVoiceSearchAvailable && lastInputWasVoice) voiceFocusRequester else searchFocusRequester
-    val speechRecognizer = remember(context, isVoiceSearchAvailable) {
-        if (isVoiceSearchAvailable) {
+    val speechRecognizer = remember(context, isSpeechRecognizerAvailable) {
+        if (isSpeechRecognizerAvailable) {
             runCatching { SpeechRecognizer.createSpeechRecognizer(context) }.getOrNull()
         } else {
             null
@@ -226,6 +239,19 @@ fun SearchScreen(
             putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, false)
             putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
             putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, context.packageName)
+        }
+    }
+    val voiceIntentLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        isVoiceListening = false
+        val recognized = result.data
+            ?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)
+            ?.firstOrNull()
+            .orEmpty()
+            .trim()
+        if (recognized.isNotEmpty()) {
+            onVoiceQueryResultState.value(recognized)
         }
     }
     val hasRecordAudioPermission by remember(context) {
@@ -310,20 +336,101 @@ fun SearchScreen(
         }
     }
     val launchVoiceSearch: () -> Unit = {
-        if (!isVoiceSearchAvailable || speechRecognizer == null) {
+        if (!isVoiceSearchAvailable) {
             Toast.makeText(context, strVoiceUnavailable, Toast.LENGTH_SHORT).show()
+        } else if (speechRecognizer == null && isVoiceIntentAvailable) {
+            runCatching {
+                voiceIntentLauncher.launch(buildRecognizeIntent())
+            }.onFailure {
+                Toast.makeText(context, strVoiceUnavailable, Toast.LENGTH_SHORT).show()
+            }
         } else if (!recordAudioPermissionGranted) {
             requestAudioPermission.launch(Manifest.permission.RECORD_AUDIO)
         } else {
             isVoiceListening = true
             runCatching {
-                speechRecognizer.cancel()
-                speechRecognizer.startListening(buildRecognizeIntent())
+                speechRecognizer?.cancel()
+                speechRecognizer?.startListening(buildRecognizeIntent())
             }.onFailure {
                 isVoiceListening = false
-                Toast.makeText(context, strVoiceUnavailable, Toast.LENGTH_SHORT).show()
+                if (isVoiceIntentAvailable) {
+                    runCatching { voiceIntentLauncher.launch(buildRecognizeIntent()) }
+                        .onFailure { Toast.makeText(context, strVoiceUnavailable, Toast.LENGTH_SHORT).show() }
+                } else {
+                    Toast.makeText(context, strVoiceUnavailable, Toast.LENGTH_SHORT).show()
+                }
             }
         }
+    }
+
+    // M31: Notflix presentation only. Query, debounce, suggestions, Discover and voice remain the
+    // official SearchViewModel and the official screen stays byte-for-byte on its own path.
+    val pendingCompanionQuery by viewModel.companionPendingSearchQuery.collectAsState()
+    LaunchedEffect(pendingCompanionQuery) {
+        val remoteQuery = viewModel.consumeCompanionSearchQuery()
+        if (!remoteQuery.isNullOrBlank()) {
+            viewModel.onEvent(SearchEvent.QueryChanged(remoteQuery))
+        }
+    }
+    if (LocalNotflixPresentation.current.active) {
+        val language = com.nuvio.tv.data.local.defaultTmdbLanguage(
+            androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
+        )
+        val localizedPosters by viewModel.localizedPosters.collectAsState()
+        val localizedRatings by viewModel.localizedRatings.collectAsState()
+        val checkingKidsSearch by viewModel.checkingKidsSearch.collectAsState()
+        DisposableEffect(viewModel, language) {
+            viewModel.setNotflixSearchActive(true, language)
+            onDispose { viewModel.setNotflixSearchActive(false) }
+        }
+        val personalRows = hiltViewModel<com.nuvio.tv.ui.screens.home.NotflixPersonalRowsViewModel>()
+        val becauseState by personalRows.becauseYouWatched.collectAsState()
+        val profile by personalRows.activeProfileId.collectAsState()
+        val because = becauseState?.takeIf { it.profileId == profile }
+        val startRecommendations = remember(because, ageGateState, hiddenTitleKeys) {
+            notflixSearchStartItems(because?.items.orEmpty(), ageGateState, hiddenTitleKeys)
+        }
+        var showCompanionQr by remember { mutableStateOf(false) }
+        val systemKeyboard by NotflixSearchModePreference.systemKeyboard.collectAsState()
+        NotflixSearchContent(
+            systemKeyboard = systemKeyboard,
+            recommendedResults = startRecommendations,
+            recommendationTitle = because?.let { stringResource(R.string.notflix_for_you) },
+            query = uiState.query,
+            submittedQuery = uiState.submittedQuery,
+            recentSearches = uiState.recentSearches,
+            discoverResults = uiState.discoverResults.takeIf { uiState.discoverProfileId == profile }.orEmpty(),
+            catalogRows = uiState.catalogRows,
+            isSearching = uiState.isSearching || checkingKidsSearch,
+            error = uiState.error,
+            isVoiceSearchAvailable = isVoiceSearchAvailable,
+            isVoiceListening = isVoiceListening,
+            onQueryChange = { viewModel.onEvent(SearchEvent.QueryChanged(it)) },
+            onRecentSearchClick = { viewModel.onEvent(SearchEvent.QueryChanged(it)) },
+            onVoiceSearch = launchVoiceSearch,
+            onOpenCompanion = { showCompanionQr = true },
+            onRetry = { viewModel.onEvent(SearchEvent.Retry) },
+            onRememberSearch = { viewModel.onEvent(SearchEvent.RememberSearchFromTextInput) },
+            onSubmitSearch = { viewModel.onEvent(SearchEvent.SubmitSearch) },
+            // M34: same warm-up the official grid runs when a card gains focus / opens.
+            onItemFocused = { item -> viewModel.prefetchMetaOnFocus(item.id, item.rawType) },
+            onItemSelected = { item ->
+                HeroBackdropState.update(viewModel.getCachedBackdrop(item.id, item.apiType) ?: item.backdropUrl)
+            },
+            onNavigateToDetail = onNavigateToDetail,
+            localizedTitles = localizedTitles,
+            localizedPosters = localizedPosters,
+            localizedRatings = localizedRatings,
+            onRequestTitles = viewModel::requestLocalizedTitles
+        )
+        if (showCompanionQr) {
+            NotflixCompanionQrDialog(
+                url = viewModel.companionUrl(),
+                pairCode = viewModel.companionPairCode(),
+                onDismiss = { showCompanionQr = false }
+            )
+        }
+        return
     }
 
     val posterCardStyle = remember(uiState.posterCardCornerRadiusDp) {

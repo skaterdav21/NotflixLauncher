@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_offline_send">发送到电视</string>
+    <string name="notflix_offline_address">地址或二维码链接</string>
+    <string name="notflix_offline_code">电视上的代码</string>
+    <string name="notflix_offline_send_instructions">在电视上打开 下载 → 从手机接收 并扫描二维码。也可以粘贴链接，或输入电视上显示的信息。</string>
+    <string name="notflix_offline_send_done">视频已复制。可以在电视的 下载 中播放。</string>
+    <string name="notflix_offline_send_failed">复制中断。请检查电视上的 下载。如果没有该视频，请重新开始接收。</string>
+    <string name="notflix_offline_paired">电视已就绪。请选择一个已完成的下载进行发送。</string>
+    <string name="notflix_offline_local_missing">下载的文件已不在这部手机上。</string>
+    <string name="notflix_offline_bad_code">电视拒绝了此代码。请重新扫描当前的二维码。</string>
+    <string name="notflix_offline_expired">电视会话已过期。请打开 从手机接收 并扫描新的二维码。</string>
+    <string name="notflix_offline_tv_full">电视的可用空间不足以存放此视频。</string>
+    <string name="notflix_offline_unsupported">电视不支持此视频格式。</string>
+    <string name="notflix_offline_unreachable">无法连接到电视。请保持 从手机接收 打开，并确认手机和电视在同一局域网中。</string>
+</resources>

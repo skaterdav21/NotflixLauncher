@@ -66,6 +66,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -417,6 +418,18 @@ private fun PluginStreamGroupingCard(
     focusRequester: FocusRequester,
     onGroupStreamsByRepositoryChange: (Boolean) -> Unit
 ) {
+    if (com.nuvio.tv.ui.appearance.LocalNotflixPresentation.current.active) {
+        com.nuvio.tv.ui.screens.settings.SettingsToggleRow(
+            title = stringResource(R.string.plugin_group_by_repository_title),
+            subtitle = stringResource(R.string.plugin_group_by_repository_subtitle),
+            checked = groupStreamsByRepository,
+            onToggle = {
+                if (!isReadOnly) onGroupStreamsByRepositoryChange(!groupStreamsByRepository)
+            },
+            enabled = !isReadOnly
+        )
+        return
+    }
     Surface(
         onClick = {
             if (!isReadOnly) {
@@ -484,6 +497,18 @@ private fun PluginsEnabledCard(
     isReadOnly: Boolean,
     onPluginsEnabledChange: (Boolean) -> Unit
 ) {
+    if (com.nuvio.tv.ui.appearance.LocalNotflixPresentation.current.active) {
+        com.nuvio.tv.ui.screens.settings.SettingsToggleRow(
+            title = stringResource(R.string.plugin_enable_plugins_title),
+            subtitle = stringResource(R.string.plugin_enable_plugins_subtitle),
+            checked = pluginsEnabled,
+            onToggle = {
+                if (!isReadOnly) onPluginsEnabledChange(!pluginsEnabled)
+            },
+            enabled = !isReadOnly
+        )
+        return
+    }
     Surface(
         onClick = {
             if (!isReadOnly) {
@@ -1185,6 +1210,14 @@ private fun RepositoryCard(
     val enabledCount = repoScrapers.count { it.enabled }
     val allEnabled = repoScrapers.isNotEmpty() && enabledCount == repoScrapers.size
     val anyEnabled = enabledCount > 0
+    // M50: Notflix draws the repository as a flat row with white inverted actions and a divider.
+    val notflix = com.nuvio.tv.ui.appearance.LocalNotflixPresentation.current.active
+    val spec = com.nuvio.tv.ui.appearance.NotflixVisualSpec
+    val repoActionContainer = if (notflix) Color.Transparent else NuvioTheme.colors.Surface
+    val repoActionContent = if (notflix) spec.Secondary else NuvioTheme.colors.TextSecondary
+    val repoActionFocusedContainer = if (notflix) spec.Text else NuvioTheme.colors.FocusBackground
+    val repoActionFocusedContent = if (notflix) spec.Background else NuvioTheme.colors.Primary
+    val repoDangerFocusedContent = if (notflix) spec.Background else NuvioTheme.colors.Error
     var isToggleFocused by remember { mutableStateOf(false) }
     var isRefreshFocused by remember { mutableStateOf(false) }
     var isRemoveFocused by remember { mutableStateOf(false) }
@@ -1202,16 +1235,16 @@ private fun RepositoryCard(
         modifier = Modifier
             .fillMaxWidth()
             .graphicsLayer {
-                scaleX = cardScale
-                scaleY = cardScale
+                scaleX = if (notflix) 1f else cardScale
+                scaleY = if (notflix) 1f else cardScale
             }
             .background(
-                color = NuvioTheme.colors.BackgroundCard,
+                color = if (notflix) Color.Transparent else NuvioTheme.colors.BackgroundCard,
                 shape = RoundedCornerShape(18.dp)
             )
             .border(
-                width = if (isCardFocused) NuvioTheme.spacing.xxs else NuvioTheme.spacing.none,
-                color = cardBorderColor,
+                width = if (isCardFocused && !notflix) NuvioTheme.spacing.xxs else NuvioTheme.spacing.none,
+                color = if (notflix) Color.Transparent else cardBorderColor,
                 shape = RoundedCornerShape(18.dp)
             )
     ) {
@@ -1255,14 +1288,18 @@ private fun RepositoryCard(
                                 toggleableState = if (anyEnabled) ToggleableState.On else ToggleableState.Off
                             },
                         colors = ClickableSurfaceDefaults.colors(
-                            containerColor = NuvioTheme.colors.Surface,
-                            focusedContainerColor = NuvioTheme.colors.FocusBackground
+                            containerColor = repoActionContainer,
+                            focusedContainerColor = repoActionFocusedContainer
                         ),
                         border = ClickableSurfaceDefaults.border(
-                            focusedBorder = Border(
-                                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                                shape = RoundedCornerShape(NuvioTheme.radii.md)
-                            )
+                            focusedBorder = if (notflix) {
+                                Border.None
+                            } else {
+                                Border(
+                                    border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
+                                    shape = RoundedCornerShape(NuvioTheme.radii.md)
+                                )
+                            }
                         ),
                         shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
                         scale = ClickableSurfaceDefaults.scale(focusedScale = 1f)
@@ -1275,14 +1312,28 @@ private fun RepositoryCard(
                             Text(
                                 text = "$enabledCount/${repoScrapers.size}",
                                 style = MaterialTheme.typography.bodySmall,
-                                color = if (anyEnabled) NuvioTheme.colors.Secondary else NuvioTheme.colors.TextSecondary
+                                color = if (notflix) {
+                                    when {
+                                        isToggleFocused -> spec.Background
+                                        anyEnabled -> spec.Accent
+                                        else -> spec.Secondary
+                                    }
+                                } else if (anyEnabled) {
+                                    NuvioTheme.colors.Secondary
+                                } else {
+                                    NuvioTheme.colors.TextSecondary
+                                }
                             )
                             Switch(
                                 checked = anyEnabled,
                                 onCheckedChange = null,
                                 colors = SwitchDefaults.colors(
-                                    checkedThumbColor = NuvioTheme.colors.Secondary,
-                                    checkedTrackColor = NuvioTheme.colors.Secondary.copy(alpha = 0.3f)
+                                    checkedThumbColor = if (notflix) Color.White else NuvioTheme.colors.Secondary,
+                                    checkedTrackColor = if (notflix) {
+                                        spec.Accent
+                                    } else {
+                                        NuvioTheme.colors.Secondary.copy(alpha = 0.3f)
+                                    }
                                 )
                             )
                         }
@@ -1296,10 +1347,10 @@ private fun RepositoryCard(
                         .onFocusChanged { isRefreshFocused = it.isFocused }
                         .semantics { role = Role.Button },
                     colors = ButtonDefaults.colors(
-                        containerColor = NuvioTheme.colors.Surface,
-                        contentColor = NuvioTheme.colors.TextSecondary,
-                        focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                        focusedContentColor = NuvioTheme.colors.Primary
+                        containerColor = repoActionContainer,
+                        contentColor = repoActionContent,
+                        focusedContainerColor = repoActionFocusedContainer,
+                        focusedContentColor = repoActionFocusedContent
                     ),
                     shape = ButtonDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md))
                 ) {
@@ -1317,10 +1368,10 @@ private fun RepositoryCard(
                         .onFocusChanged { isRemoveFocused = it.isFocused }
                         .semantics { role = Role.Button },
                     colors = ButtonDefaults.colors(
-                        containerColor = NuvioTheme.colors.Surface,
-                        contentColor = NuvioTheme.colors.TextSecondary,
-                        focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                        focusedContentColor = NuvioTheme.colors.Error
+                        containerColor = repoActionContainer,
+                        contentColor = repoActionContent,
+                        focusedContainerColor = repoActionFocusedContainer,
+                        focusedContentColor = repoDangerFocusedContent
                     ),
                     shape = ButtonDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md))
                 ) {
@@ -1330,6 +1381,15 @@ private fun RepositoryCard(
                     )
                 }
             }
+        }
+        if (notflix) {
+            Box(
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .fillMaxWidth()
+                    .height(1.dp)
+                    .background(spec.Divider)
+            )
         }
     }
 }
@@ -1347,6 +1407,13 @@ private fun ScraperCard(
     var showResults by remember { mutableStateOf(false) }
     var isTestFocused by remember { mutableStateOf(false) }
     var isToggleFocused by remember { mutableStateOf(false) }
+    // M50: same flat Notflix row as the repositories, with the scraper logo at 40 dp.
+    val notflix = com.nuvio.tv.ui.appearance.LocalNotflixPresentation.current.active
+    val spec = com.nuvio.tv.ui.appearance.NotflixVisualSpec
+    val scraperActionContainer = if (notflix) Color.Transparent else NuvioTheme.colors.Surface
+    val scraperActionContent = if (notflix) spec.Secondary else NuvioTheme.colors.TextPrimary
+    val scraperActionFocusedContainer = if (notflix) spec.Text else NuvioTheme.colors.FocusBackground
+    val scraperActionFocusedContent = if (notflix) spec.Background else NuvioTheme.colors.Primary
     val isCardFocused = isTestFocused || isToggleFocused
     val cardBorderColor by animateColorAsState(
         targetValue = if (isCardFocused) NuvioTheme.colors.FocusRing else Color.Transparent,
@@ -1366,16 +1433,16 @@ private fun ScraperCard(
         modifier = Modifier
             .fillMaxWidth()
             .graphicsLayer {
-                scaleX = cardScale
-                scaleY = cardScale
+                scaleX = if (notflix) 1f else cardScale
+                scaleY = if (notflix) 1f else cardScale
             }
             .background(
-                color = NuvioTheme.colors.BackgroundCard,
+                color = if (notflix) Color.Transparent else NuvioTheme.colors.BackgroundCard,
                 shape = RoundedCornerShape(18.dp)
             )
             .border(
-                width = if (isCardFocused) NuvioTheme.spacing.xxs else NuvioTheme.spacing.none,
-                color = cardBorderColor,
+                width = if (isCardFocused && !notflix) NuvioTheme.spacing.xxs else NuvioTheme.spacing.none,
+                color = if (notflix) Color.Transparent else cardBorderColor,
                 shape = RoundedCornerShape(18.dp)
             )
     ) {
@@ -1389,6 +1456,17 @@ private fun ScraperCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
+                if (notflix && !scraper.logo.isNullOrBlank()) {
+                    coil3.compose.AsyncImage(
+                        model = scraper.logo,
+                        contentDescription = null,
+                        modifier = Modifier
+                            .size(40.dp)
+                            .clip(RoundedCornerShape(4.dp)),
+                        contentScale = ContentScale.Fit
+                    )
+                    Spacer(modifier = Modifier.width(14.dp))
+                }
                 Column(modifier = Modifier.weight(1f)) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
@@ -1397,7 +1475,7 @@ private fun ScraperCard(
                         Text(
                             text = scraper.name,
                             style = MaterialTheme.typography.titleMedium,
-                            color = NuvioTheme.colors.TextPrimary
+                            color = if (notflix) spec.Text else NuvioTheme.colors.TextPrimary
                         )
 
                         // Type badges
@@ -1411,7 +1489,7 @@ private fun ScraperCard(
                     Text(
                         text = stringResource(R.string.plugin_version, scraper.version),
                         style = MaterialTheme.typography.bodySmall,
-                        color = NuvioTheme.colors.TextSecondary
+                        color = if (notflix) spec.Secondary else NuvioTheme.colors.TextSecondary
                     )
                 }
 
@@ -1428,10 +1506,10 @@ private fun ScraperCard(
                             .onFocusChanged { isTestFocused = it.isFocused }
                             .semantics { role = Role.Button },
                         colors = ButtonDefaults.colors(
-                            containerColor = NuvioTheme.colors.Surface,
-                            contentColor = NuvioTheme.colors.TextPrimary,
-                            focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                            focusedContentColor = NuvioTheme.colors.Primary
+                            containerColor = scraperActionContainer,
+                            contentColor = scraperActionContent,
+                            focusedContainerColor = scraperActionFocusedContainer,
+                            focusedContentColor = scraperActionFocusedContent
                         ),
                         shape = ButtonDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md))
                     ) {
@@ -1463,14 +1541,18 @@ private fun ScraperCard(
                                     toggleableState = if (scraper.enabled) ToggleableState.On else ToggleableState.Off
                                 },
                             colors = ClickableSurfaceDefaults.colors(
-                                containerColor = NuvioTheme.colors.Surface,
-                                focusedContainerColor = NuvioTheme.colors.FocusBackground
+                                containerColor = scraperActionContainer,
+                                focusedContainerColor = scraperActionFocusedContainer
                             ),
                             border = ClickableSurfaceDefaults.border(
-                                focusedBorder = Border(
-                                    border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                                    shape = RoundedCornerShape(NuvioTheme.radii.md)
-                                )
+                                focusedBorder = if (notflix) {
+                                    Border.None
+                                } else {
+                                    Border(
+                                        border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
+                                        shape = RoundedCornerShape(NuvioTheme.radii.md)
+                                    )
+                                }
                             ),
                             shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
                             scale = ClickableSurfaceDefaults.scale(focusedScale = 1f)
@@ -1483,8 +1565,12 @@ private fun ScraperCard(
                                     checked = scraper.enabled,
                                     onCheckedChange = null,
                                     colors = SwitchDefaults.colors(
-                                        checkedThumbColor = NuvioTheme.colors.Secondary,
-                                        checkedTrackColor = NuvioTheme.colors.Secondary.copy(alpha = 0.3f)
+                                        checkedThumbColor = if (notflix) Color.White else NuvioTheme.colors.Secondary,
+                                        checkedTrackColor = if (notflix) {
+                                            spec.Accent
+                                        } else {
+                                            NuvioTheme.colors.Secondary.copy(alpha = 0.3f)
+                                        }
                                     )
                                 )
                             }
@@ -1561,6 +1647,15 @@ private fun ScraperCard(
                     }
                 }
             }
+        }
+        if (notflix) {
+            Box(
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .fillMaxWidth()
+                    .height(1.dp)
+                    .background(spec.Divider)
+            )
         }
     }
 }

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="autosync_status_title">Стан автосинхронізації</string>
+    <string name="autosync_status_synced">Синхронізовано</string>
+    <string name="autosync_status_not_needed">Не потрібно</string>
+    <string name="autosync_status_in_progress">Виконується</string>
+    <string name="autosync_status_no_fit">Може не збігатися</string>
+    <string name="autosync_status_no_reference">Немає вбудованих субтитрів</string>
+    <string name="autosync_status_failed">Помилка</string>
+</resources>

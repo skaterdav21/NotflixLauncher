@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_offline_send">Изпрати към телевизора</string>
+    <string name="notflix_offline_address">Адрес или QR връзка</string>
+    <string name="notflix_offline_code">Код на телевизора</string>
+    <string name="notflix_offline_send_instructions">На телевизора отворете Изтегляния → Получаване от телефона и сканирайте QR кода. Можете и да поставите връзката или да въведете данните от телевизора.</string>
+    <string name="notflix_offline_send_done">Видеото е копирано. Можете да го пуснете от Изтегляния на телевизора.</string>
+    <string name="notflix_offline_send_failed">Копирането беше прекъснато. Проверете Изтегляния на телевизора. Ако видеото липсва, започнете нова сесия за получаване.</string>
+    <string name="notflix_offline_paired">Телевизорът е готов. Изберете завършено изтегляне за изпращане.</string>
+    <string name="notflix_offline_local_missing">Изтегленият файл вече го няма на този телефон.</string>
+    <string name="notflix_offline_bad_code">Телевизорът отхвърли този код. Сканирайте отново текущия QR код.</string>
+    <string name="notflix_offline_expired">Сесията на телевизора изтече. Отворете Получаване от телефона и сканирайте новия QR код.</string>
+    <string name="notflix_offline_tv_full">На телевизора няма достатъчно свободно място за това видео.</string>
+    <string name="notflix_offline_unsupported">Телевизорът не поддържа този видеоформат.</string>
+    <string name="notflix_offline_unreachable">Няма връзка с телевизора. Оставете Получаване от телефона отворено и проверете дали телефонът и телевизорът са в една и съща локална мрежа.</string>
+</resources>

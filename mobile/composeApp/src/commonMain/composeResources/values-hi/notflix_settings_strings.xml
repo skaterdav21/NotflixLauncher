@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_settings_profile_account">प्रोफ़ाइल और खाता</string>
+    <string name="notflix_settings_home">होम स्क्रीन</string>
+    <string name="notflix_settings_connected_accounts">जुड़े खाते</string>
+    <string name="notflix_settings_system">सिस्टम</string>
+    <string name="notflix_settings_advanced_options">उन्नत विकल्प</string>
+    <string name="notflix_settings_trailers">ट्रेलर</string>
+    <string name="notflix_settings_updates">अपडेट</string>
+    <string name="notflix_settings_anime_skip">Anime-Skip</string>
+    <string name="notflix_settings_reset_scope">केवल सूचीबद्ध प्राथमिकताएँ रीसेट होंगी। खाते, कुंजियाँ, प्रोफ़ाइल, पिन, लाइब्रेरी और प्रगति सुरक्षित रहेंगे। सूची खाली होने पर रीसेट करने के लिए कुछ नहीं है।</string>
+    <string name="notflix_settings_playback">प्लेबैक</string>
+    <string name="notflix_settings_subtitles">सबटाइटल</string>
+    <string name="notflix_settings_addons">ऐडऑन</string>
+    <string name="notflix_settings_reset">डिफ़ॉल्ट पर रीसेट करें</string>
+    <string name="notflix_settings_downloads">डाउनलोड</string>
+</resources>

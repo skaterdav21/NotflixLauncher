@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_sync_setting_title">Synchroniser les sous-titres sur l'audio</string>
+    <string name="audio_sync_setting_description">Aligne les sous-titres sur les dialogues lorsque la synchronisation automatique ne trouve pas de correspondance fiable.</string>
+    <string name="audio_sync_model_title">Modèle vocal anglais (%1$d Mo)</string>
+    <string name="audio_sync_model_description">Facultatif. Reconnaît la parole en anglais et l'associe aux sous-titres externes en anglais pour une synchronisation plus rapide et précise. Utilise plus de CPU et de mémoire.</string>
+    <string name="audio_sync_model_downloading">Téléchargement… %1$d%%</string>
+    <string name="audio_sync_model_ready">Téléchargé. Si la lecture saccade, supprimez-le pour synchroniser uniquement par détection vocale.</string>
+    <string name="audio_sync_model_failed">Échec du téléchargement. Appuyez pour réessayer. La détection vocale continue de fonctionner.</string>
+    <string name="audio_sync_model_download">Télécharger</string>
+    <string name="audio_sync_model_delete">Supprimer</string>
+    <string name="audio_sync_sampling_title">Échantillonnage audio</string>
+    <string name="audio_sync_sampling_description">Écoute les dialogues en avance pour trouver la synchronisation plus vite.</string>
+    <string name="audio_sync_sampling_off">Désactivé</string>
+    <string name="audio_sync_sampling_low">Faible</string>
+    <string name="audio_sync_sampling_high">Élevé</string>
+    <string name="audio_sync_sampling_off_description">Écoute uniquement ce qui est en cours de lecture, la synchronisation prend donc plus de temps. Ne fonctionne pas avec le lecteur mpv.</string>
+    <string name="audio_sync_sampling_low_description">Écoute en avance quelques scènes de dialogue via une connexion supplémentaire, jusqu'à 75 Mo par titre. Utilisé aussi à la place d'Élevé sur les réseaux limités.</string>
+    <string name="audio_sync_sampling_high_description">Synchronisation la plus rapide. Écoute plus de scènes en avance sur plusieurs connexions, généralement jusqu'à 150 Mo par titre, et utilise plus de CPU. Certains serveurs limitent le nombre de connexions.</string>
+    <string name="licenses_attributions_audio_sync_title">Synchronisation audio des sous-titres</string>
+    <string name="licenses_attributions_audio_sync_body">La détection vocale utilise les poids Silero VAD v5 (MIT, Silero Team). La reconnaissance vocale facultative utilise sherpa-onnx (Apache-2.0, k2-fsa) et son modèle anglais Zipformer GigaSpeech (Apache-2.0).</string>
+    <string name="licenses_attributions_audio_sync_license">Les mentions complètes sont fournies avec l'application dans licenses/audio_sync_NOTICE.md.</string>
+</resources>

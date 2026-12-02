@@ -1,0 +1,12 @@
+<resources>
+    <string name="autosync_label_synced">Sincronizzato automaticamente</string>
+
+    <!-- Notflix: completed visible translations -->
+    <string name="autosync_status_title">Stato sincronizzazione auto</string>
+    <string name="autosync_status_synced">Sincronizzato</string>
+    <string name="autosync_status_not_needed">Non necessario</string>
+    <string name="autosync_status_in_progress">In corso</string>
+    <string name="autosync_status_no_fit">Potrebbe non combaciare</string>
+    <string name="autosync_status_no_reference">Nessun sottotitolo integrato</string>
+    <string name="autosync_status_failed">Non riuscito</string>
+</resources>

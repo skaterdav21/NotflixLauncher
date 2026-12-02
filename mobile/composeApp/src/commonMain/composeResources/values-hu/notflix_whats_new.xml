@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 10.10: «What&apos;s new», texts of the TV (the items the phone also has). -->
+    <string name="notflix_tv_whats_new_title">Újdonságok a Notflixben</string>
+    <string name="notflix_tv_whats_new_version">Verzió: %1$s</string>
+    <string name="notflix_tv_whats_new_ack">Értem</string>
+    <string-array name="notflix_tv_whats_new_items">
+        <item>Plex Media Server: jelentkezz be egy kóddal a plex.tv/link oldalon.</item>
+        <item>Egyéni poszterek (BetterPoster, RPDB…) szinkronban a tévé és a telefon között, és elrejtheted a „Saját lista” és a „Neked” sort.</item>
+        <item>A feliratok a valódi nevüket és formátumukat mutatják, külön ASS/SSA stílussal és választható hang alapú szinkronnal.</item>
+        <item>Szülői útmutató szinte mindig, és a következő rész előre betöltődik, így azonnal indul.</item>
+    </string-array>
+</resources>

@@ -249,7 +249,9 @@ internal fun PlayerRuntimeController.initializePlayer(
             if (!applyPcmFallbackOnStartup) {
                 hasTriedAudioPcmFallback = false
             }
-            hasTriedDv7HevcFallback = false
+            if (!applyDv7FallbackOnStartup) {
+                hasTriedDv7HevcFallback = false
+            }
             forceDv7ToHevc = false
             mpvDelayStartAfterAfrSwitch = false
             playerInitializationStartedAtMs = System.currentTimeMillis()
@@ -280,17 +282,14 @@ internal fun PlayerRuntimeController.initializePlayer(
             // Re-apply on every (re)initialization without dropping the user's tweak on the current stream.
             applyEffectiveAudioDelay()
             cachedDecoderPriority = playerSettings.decoderPriority
-            val preferredAudioLanguages = resolvePreferredAudioLanguages(
-                preferredAudioLanguage = playerSettings.preferredAudioLanguage,
-                secondaryPreferredAudioLanguage = playerSettings.secondaryPreferredAudioLanguage,
-                deviceLanguages = resolveDeviceAudioLanguages(),
-                contentOriginalLanguage = contentLanguage
-            )
+            val preferredAudioLanguages = resolvePlaybackAudioLanguages(playerSettings)
             mpvPreferredAudioLanguages = preferredAudioLanguages
             mpvHi10pGnextSoftwareFallbackEnabledSetting =
                 playerSettings.mpvHi10pGnextSoftwareFallbackEnabled
             mpvHardwareDecodeModeSetting = playerSettings.mpvHardwareDecodeMode
-            var effectiveInternalPlayerEngine = overrideInternalPlayerEngine ?: playerSettings.internalPlayerEngine
+            // SAF and DownloadManager return content URIs with Android-granted access.
+            val engineOverride = if (url.startsWith("content://")) InternalPlayerEngine.EXOPLAYER else overrideInternalPlayerEngine
+            var effectiveInternalPlayerEngine = engineOverride ?: playerSettings.internalPlayerEngine
             // YouTube VODs need ExoPlayer: VLC can't consume the generated DASH manifest, and
             // its direct-video fallback starts slowly. YouTube live stays on the chosen engine.
             val youtubeVod = contentType == "youtube" && !navigationArgs.youtubeLive
@@ -304,10 +303,10 @@ internal fun PlayerRuntimeController.initializePlayer(
                 "Stalker playback requires the internal ExoPlayer. Select ExoPlayer in player settings."
             }
             runtimeInternalPlayerEngineOverride =
-                if (youtubeVod) InternalPlayerEngine.EXOPLAYER else overrideInternalPlayerEngine
-            if (overrideInternalPlayerEngine == null && playerSettings.internalPlayerEngine == InternalPlayerEngine.AUTO && !youtubeVod) {
+                if (youtubeVod) InternalPlayerEngine.EXOPLAYER else engineOverride
+            if (engineOverride == null && playerSettings.internalPlayerEngine == InternalPlayerEngine.AUTO && !youtubeVod) {
                 resolvedAutoPlayerEngine = effectiveInternalPlayerEngine
-            } else if (overrideInternalPlayerEngine != null || youtubeVod) {
+            } else if (engineOverride != null || youtubeVod) {
                 resolvedAutoPlayerEngine = null
             }
             currentInternalPlayerEngine = effectiveInternalPlayerEngine
@@ -2128,11 +2127,21 @@ internal suspend fun PlayerRuntimeController.resolveAutoInternalPlayerEngine(): 
     }
 }
 
+internal fun PlayerRuntimeController.resolvePlaybackAudioLanguages(settings: PlayerSettings): List<String> =
+    resolvePreferredAudioLanguages(
+        preferredAudioLanguage = settings.preferredAudioLanguage,
+        secondaryPreferredAudioLanguage = settings.secondaryPreferredAudioLanguage,
+        deviceLanguages = resolveDeviceAudioLanguages(),
+        contentOriginalLanguage = contentLanguage,
+        autoPlayAudioLanguage = autoPlayAudioLanguage
+    )
+
 internal fun resolvePreferredAudioLanguages(
     preferredAudioLanguage: String,
     secondaryPreferredAudioLanguage: String?,
     deviceLanguages: List<String>,
-    contentOriginalLanguage: String? = null
+    contentOriginalLanguage: String? = null,
+    autoPlayAudioLanguage: String? = null
 ): List<String> {
     fun normalize(language: String?): String? {
         val normalized = language?.trim()?.lowercase()?.takeIf { it.isNotBlank() } ?: return null
@@ -2145,7 +2154,7 @@ internal fun resolvePreferredAudioLanguages(
         }
     }
 
-    return when (preferredAudioLanguage.trim().lowercase()) {
+    val configuredLanguages = when (preferredAudioLanguage.trim().lowercase()) {
         AudioLanguageOption.DEFAULT -> listOfNotNull(
             normalize(secondaryPreferredAudioLanguage)
         ).distinct()
@@ -2174,6 +2183,10 @@ internal fun resolvePreferredAudioLanguages(
             normalize(secondaryPreferredAudioLanguage)
         ).distinct()
     }
+    val selectedLanguage = normalize(autoPlayAudioLanguage) ?: return configuredLanguages
+    val iso3 = runCatching { java.util.Locale.forLanguageTag(selectedLanguage).isO3Language }
+        .getOrNull()?.takeIf(String::isNotBlank)
+    return (listOfNotNull(selectedLanguage, iso3) + configuredLanguages).distinct()
 }
 
 internal fun resolveDeviceAudioLanguages(): List<String> {
@@ -2411,7 +2424,10 @@ private class SubtitleOffsetRenderersFactory(
         val playbackSpeedAwareAudioSink = PlaybackSpeedAwareAudioSink(
             sink = AudioSyncTaps.wrapAudioSink(baseAudioSink),
             initialForcePcm = initialForcePcm,
-            forcePcmForBluetooth = bluetoothForcePcm
+            forcePcmForBluetooth = bluetoothForcePcm,
+            forcePcmForAudioProcessing = {
+                nightModeAudioProcessor.isNightModeEnabled() || gainAudioProcessor.isActive()
+            }
         )
         playbackSpeedAwareAudioSink.setInitialPlaybackSpeed(playbackSpeedProvider())
         onPlaybackSpeedAwareAudioSinkCreated(playbackSpeedAwareAudioSink)

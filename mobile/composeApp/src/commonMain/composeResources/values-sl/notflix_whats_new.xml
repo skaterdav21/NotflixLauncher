@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Notflix mobile translations. -->
+    <string name="notflix_tv_whats_new_title">Novosti v Notflix</string>
+    <string name="notflix_tv_whats_new_version">Različica %1$s</string>
+    <string name="notflix_tv_whats_new_ack">Razumem</string>
+    <string-array name="notflix_tv_whats_new_items">
+        <item>Plex Media Server: prijavite se s kodo na plex.tv/link.</item>
+        <item>Lastni plakati (BetterPoster, RPDB…) usklajeni med televizorjem in telefonom, vrsti »Moj seznam« in »Zate« pa lahko skrijete.</item>
+        <item>Podnapisi kažejo svoje pravo ime in obliko, z ločenim slogom za ASS/SSA in neobveznim usklajevanjem po zvoku.</item>
+        <item>Starševski vodnik skoraj vedno, naslednja epizoda pa se vnaprej naloži, da se začne takoj.</item>
+    </string-array>
+</resources>

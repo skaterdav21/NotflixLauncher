@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="servers_password">Пароль</string>
+    <string name="servers_enabled">Увімкнено</string>
+    <string name="servers_status_disabled">Вимкнено</string>
+    <string name="servers_resume_row">Продовжити перегляд</string>
+    <string name="servers_failure_remote_playback">Поза домашньою мережею Plex дозволяє відтворення з цього сервера лише з Plex Pass або Remote Watch Pass.</string>
+    <string name="plex_code_waiting">Очікування введення коду…</string>
+    <string name="plex_servers_title">Виберіть сервер</string>
+    <string name="plex_servers_subtitle">Вхід у Plex виконано як %1$s.</string>
+    <string name="plex_servers_finding">Пошук ваших серверів…</string>
+    <string name="plex_servers_checking">Перевірка доступності кожного сервера…</string>
+    <string name="plex_servers_none">Для цього облікового запису немає доступних Plex Media Server.</string>
+    <string name="plex_server_owned">Ваш сервер</string>
+    <string name="plex_server_shared">Надано вам</string>
+    <string name="plex_reach_local">Домашня мережа</string>
+    <string name="plex_reach_remote">Інтернет</string>
+    <string name="plex_reach_relay_detail">Plex Relay обмежує якість відео</string>
+    <string name="plex_users_title">Виберіть користувача Plex Home</string>
+    <string name="plex_users_subtitle">Хто дивиться на %1$s?</string>
+    <string name="plex_user_admin">Адміністратор</string>
+    <string name="plex_user_managed">Керований користувач</string>
+    <string name="plex_pin_wrong">Неправильний PIN. Спробуйте ще раз.</string>
+    <string name="plex_signing_in">Вхід…</string>
+    <string name="plex_add_description">Увійдіть в обліковий запис Plex.</string>
+    <string name="plex_sign_in_subtitle">Увійдіть на plex.tv. Пароль Plex ніколи не вводиться в Notflix.</string>
+    <string name="plex_code_starting">Підготовка…</string>
+    <string name="plex_code_instructions">На іншому пристрої відкрийте %1$s, увійдіть у Plex і введіть цей код.</string>
+    <string name="plex_code_expired">Термін входу минув.</string>
+    <string name="plex_new_code">Почати знову</string>
+    <string name="plex_continue">Продовжити з Plex</string>
+    <string name="plex_browser_waiting">Завершіть вхід на plex.tv і поверніться сюди.</string>
+    <string name="plex_use_code">Увійти на іншому пристрої</string>
+    <string name="plex_use_browser">Увійти на цьому пристрої</string>
+    <string name="plex_code_copied">Код скопійовано</string>
+    <string name="plex_reach_offline_detail">Недоступний із цього пристрою</string>
+    <string name="plex_user_pin">PIN</string>
+    <string name="plex_pin_hint">PIN</string>
+    <string name="plex_pin_title">PIN для %1$s</string>
+</resources>

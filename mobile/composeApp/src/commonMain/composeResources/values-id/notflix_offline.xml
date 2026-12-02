@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_offline_send">Kirim ke TV</string>
+    <string name="notflix_offline_address">Alamat atau tautan QR</string>
+    <string name="notflix_offline_code">Kode di TV</string>
+    <string name="notflix_offline_send_instructions">Di TV, buka Unduhan → Terima dari ponsel lalu pindai QR-nya. Kamu juga bisa menempelkan tautan atau memasukkan data yang tampil di TV.</string>
+    <string name="notflix_offline_send_done">Video tersalin. Kamu bisa memutarnya dari Unduhan di TV.</string>
+    <string name="notflix_offline_send_failed">Penyalinan terputus. Periksa Unduhan di TV. Jika videonya tidak ada, mulai sesi penerimaan baru.</string>
+    <string name="notflix_offline_paired">TV siap. Pilih unduhan yang sudah selesai untuk dikirim.</string>
+    <string name="notflix_offline_local_missing">File unduhan sudah tidak ada di ponsel ini.</string>
+    <string name="notflix_offline_bad_code">TV menolak kode ini. Pindai lagi QR yang sekarang.</string>
+    <string name="notflix_offline_expired">Sesi TV sudah berakhir. Buka Terima dari ponsel dan pindai QR yang baru.</string>
+    <string name="notflix_offline_tv_full">Ruang kosong di TV tidak cukup untuk video ini.</string>
+    <string name="notflix_offline_unsupported">TV tidak mendukung format video ini.</string>
+    <string name="notflix_offline_unreachable">Tidak bisa terhubung ke TV. Biarkan Terima dari ponsel tetap terbuka dan pastikan ponsel dan TV ada di jaringan lokal yang sama.</string>
+</resources>

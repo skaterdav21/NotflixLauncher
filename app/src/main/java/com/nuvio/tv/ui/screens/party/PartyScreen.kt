@@ -45,6 +45,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.MaterialTheme
@@ -61,6 +62,8 @@ import com.nuvio.tv.core.party.isValidPartyCode
 import com.nuvio.tv.core.party.normalizePartyCode
 import com.nuvio.tv.core.party.partyErrorOf
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
+import com.nuvio.tv.ui.appearance.LocalNotflixPresentation
+import com.nuvio.tv.ui.appearance.NotflixVisualSpec as Spec
 import com.nuvio.tv.ui.screens.settings.SettingsActionRow
 import com.nuvio.tv.ui.screens.settings.SettingsDetailHeader
 import com.nuvio.tv.ui.screens.settings.SettingsGroupCard
@@ -113,32 +116,51 @@ fun PartyScreen(
         joined = null
     }
 
+    // M51: rama Notflix. La lógica (modos, código, unión, salida) es exactamente la misma.
+    val notflix = LocalNotflixPresentation.current.active
+    val reducedMotion = LocalNotflixPresentation.current.reduceHomeMotion
+    val headerSubtitle = shown
+        ?.takeIf { mode != PartyScreenMode.Join }
+        ?.member(shown.hostMemberId)
+        ?.displayName
+        ?.let { stringResource(R.string.party_hosted_by, it) }
+        ?: stringResource(R.string.party_settings_description)
+
     Box(modifier = Modifier.fillMaxSize()) {
-        Crossfade(
-            targetState = backdropMedia?.let { it.background ?: it.poster },
-            animationSpec = tween(NuvioMotion.tokens.durations.hero),
-            label = "partyBackdrop",
-        ) { image ->
-            if (image != null) StreamBackdrop(backdrop = image, isLoading = false)
+        if (!notflix) {
+            Crossfade(
+                targetState = backdropMedia?.let { it.background ?: it.poster },
+                animationSpec = tween(NuvioMotion.tokens.durations.hero),
+                label = "partyBackdrop",
+            ) { image ->
+                if (image != null) StreamBackdrop(backdrop = image, isLoading = false)
+            }
         }
         SettingsStandaloneScaffold(
             title = stringResource(R.string.party_title),
             subtitle = stringResource(R.string.party_settings_description),
             classicContainer = false,
         ) {
-            SettingsDetailHeader(
-                title = stringResource(R.string.party_title),
-                subtitle = shown
-                    ?.takeIf { mode != PartyScreenMode.Join }
-                    ?.member(shown.hostMemberId)
-                    ?.displayName
-                    ?.let { stringResource(R.string.party_hosted_by, it) }
-                    ?: stringResource(R.string.party_settings_description),
-            )
+            if (notflix) {
+                NotflixPartyHeader(
+                    title = stringResource(R.string.notflix_party_title),
+                    subtitle = headerSubtitle,
+                )
+            } else {
+                SettingsDetailHeader(
+                    title = stringResource(R.string.party_title),
+                    subtitle = headerSubtitle,
+                )
+            }
             AnimatedContent(
                 targetState = mode,
+                // M51 (revisión GLM): con movimiento reducido, sin escalas (principio 5 del encargo).
                 transitionSpec = {
-                    (fadeIn(tween(260, delayMillis = 60)) + scaleIn(tween(320), initialScale = 0.96f)) togetherWith fadeOut(tween(140))
+                    if (notflix && reducedMotion) {
+                        fadeIn(tween(120)) togetherWith fadeOut(tween(120))
+                    } else {
+                        (fadeIn(tween(260, delayMillis = 60)) + scaleIn(tween(320), initialScale = 0.96f)) togetherWith fadeOut(tween(140))
+                    }
                 },
                 label = "partyScreenMode",
                 modifier = Modifier
@@ -268,22 +290,34 @@ private fun JoinContent(
 
     LaunchedEffect(preview) { onPreview(preview?.media) }
 
+    val notflix = LocalNotflixPresentation.current.active
+    val reducedMotion = LocalNotflixPresentation.current.reduceHomeMotion
+
     Row(
         modifier = Modifier.fillMaxSize(),
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xxxl),
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        // M51 (revisión GLM): el teclado Notflix mide 8×52 + 7×8 = 472 dp; con dos columnas
+        // weighted cada lado recibe ~416 dp en el lienzo de 960 y la última tecla colapsa a 0.
+        // Con Notflix la columna de unión deja de pesar y el teclado (weight 1f) toma el resto.
         Column(
-            modifier = Modifier
-                .weight(1f)
-                .widthIn(max = 460.dp),
+            modifier = if (notflix) {
+                Modifier.widthIn(max = 340.dp)
+            } else {
+                Modifier.weight(1f).widthIn(max = 460.dp)
+            },
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
         ) {
             AnimatedContent(
                 targetState = preview,
                 contentKey = { it != null },
                 transitionSpec = {
-                    (fadeIn(tween(240, delayMillis = 60)) + slideInVertically(tween(300)) { it / 10 }) togetherWith fadeOut(tween(140))
+                    if (notflix && reducedMotion) {
+                        fadeIn(tween(120)) togetherWith fadeOut(tween(120))
+                    } else {
+                        (fadeIn(tween(240, delayMillis = 60)) + slideInVertically(tween(300)) { it / 10 }) togetherWith fadeOut(tween(140))
+                    }
                 },
                 label = "partyJoinPreview",
             ) { current ->
@@ -291,22 +325,40 @@ private fun JoinContent(
                     PreviewCard(current)
                 } else {
                     Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
-                        SeatsHero(
-                            profile = profile,
-                            size = 64.dp,
-                            ringColor = NuvioTheme.colors.Background,
-                            modifier = Modifier.padding(bottom = NuvioTheme.spacing.xs),
-                        )
+                        if (!notflix) {
+                            SeatsHero(
+                                profile = profile,
+                                size = 64.dp,
+                                ringColor = NuvioTheme.colors.Background,
+                                modifier = Modifier.padding(bottom = NuvioTheme.spacing.xs),
+                            )
+                        }
                         Text(
                             text = stringResource(R.string.party_join_title),
-                            style = MaterialTheme.typography.headlineMedium,
-                            fontWeight = FontWeight.SemiBold,
-                            color = NuvioTheme.colors.TextPrimary,
+                            style = if (notflix) {
+                                MaterialTheme.typography.headlineMedium.copy(
+                                    fontFamily = Spec.BrandFont,
+                                    fontSize = 40.sp,
+                                    lineHeight = 44.sp,
+                                )
+                            } else {
+                                MaterialTheme.typography.headlineMedium
+                            },
+                            fontWeight = if (notflix) FontWeight.Normal else FontWeight.SemiBold,
+                            color = if (notflix) Spec.Text else NuvioTheme.colors.TextPrimary,
                         )
                         Text(
                             text = stringResource(R.string.party_join_description),
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = NuvioTheme.colors.TextSecondary,
+                            style = if (notflix) {
+                                MaterialTheme.typography.bodyLarge.copy(
+                                    fontFamily = Spec.BodyFont,
+                                    fontSize = 16.sp,
+                                    lineHeight = 21.sp,
+                                )
+                            } else {
+                                MaterialTheme.typography.bodyLarge
+                            },
+                            color = if (notflix) Spec.Secondary else NuvioTheme.colors.TextSecondary,
                         )
                     }
                 }
@@ -323,14 +375,26 @@ private fun JoinContent(
             AnimatedContent(
                 targetState = shownError,
                 transitionSpec = {
-                    (fadeIn(tween(180)) + slideInVertically(tween(220)) { -it / 2 }) togetherWith fadeOut(tween(120))
+                    if (notflix && reducedMotion) {
+                        fadeIn(tween(120)) togetherWith fadeOut(tween(120))
+                    } else {
+                        (fadeIn(tween(180)) + slideInVertically(tween(220)) { -it / 2 }) togetherWith fadeOut(tween(120))
+                    }
                 },
                 label = "partyJoinError",
             ) { current ->
                 Text(
                     text = current?.let { stringResource(it.messageRes) }.orEmpty(),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = NuvioTheme.colors.Error,
+                    style = if (notflix) {
+                        MaterialTheme.typography.bodyMedium.copy(
+                            fontFamily = Spec.BodyFont,
+                            fontSize = 16.sp,
+                            lineHeight = 21.sp,
+                        )
+                    } else {
+                        MaterialTheme.typography.bodyMedium
+                    },
+                    color = if (notflix) Spec.Accent else NuvioTheme.colors.Error,
                     minLines = 1,
                 )
             }
@@ -342,8 +406,16 @@ private fun JoinContent(
             ) {
                 Text(
                     text = stringResource(R.string.party_host_hint),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = NuvioTheme.colors.TextTertiary,
+                    style = if (notflix) {
+                        MaterialTheme.typography.bodySmall.copy(
+                            fontFamily = Spec.BodyFont,
+                            fontSize = 13.sp,
+                            lineHeight = 18.sp,
+                        )
+                    } else {
+                        MaterialTheme.typography.bodySmall
+                    },
+                    color = if (notflix) Spec.Secondary else NuvioTheme.colors.TextTertiary,
                 )
             }
         }
@@ -413,6 +485,7 @@ private fun MediaTitle(media: PartyMedia, centered: Boolean = false) {
     var logoFailed by remember(media.logo) { mutableStateOf(false) }
     val logo = media.logo?.takeIf { it.isNotBlank() && !logoFailed }
     val textAlign = if (centered) TextAlign.Center else TextAlign.Start
+    val notflix = LocalNotflixPresentation.current.active
     Column(
         horizontalAlignment = if (centered) Alignment.CenterHorizontally else Alignment.Start,
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
@@ -431,8 +504,16 @@ private fun MediaTitle(media: PartyMedia, centered: Boolean = false) {
         } else if (media.title.isNotBlank()) {
             Text(
                 text = media.title,
-                style = MaterialTheme.typography.headlineLarge,
-                fontWeight = FontWeight.SemiBold,
+                style = if (notflix) {
+                    MaterialTheme.typography.headlineLarge.copy(
+                        fontFamily = Spec.BrandFont,
+                        fontSize = 44.sp,
+                        lineHeight = 48.sp,
+                    )
+                } else {
+                    MaterialTheme.typography.headlineLarge
+                },
+                fontWeight = if (notflix) FontWeight.Normal else FontWeight.SemiBold,
                 color = NuvioTheme.colors.TextPrimary,
                 textAlign = textAlign,
                 maxLines = 2,
@@ -454,6 +535,7 @@ private fun MediaTitle(media: PartyMedia, centered: Boolean = false) {
 
 @Composable
 private fun JoinedContent(party: ActiveParty) {
+    val notflix = LocalNotflixPresentation.current.active
     Column(
         modifier = Modifier.fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -467,8 +549,16 @@ private fun JoinedContent(party: ActiveParty) {
         )
         Text(
             text = stringResource(R.string.party_joined_title),
-            style = MaterialTheme.typography.headlineLarge,
-            fontWeight = FontWeight.SemiBold,
+            style = if (notflix) {
+                MaterialTheme.typography.headlineLarge.copy(
+                    fontFamily = Spec.BrandFont,
+                    fontSize = 56.sp,
+                    lineHeight = 60.sp,
+                )
+            } else {
+                MaterialTheme.typography.headlineLarge
+            },
+            fontWeight = if (notflix) FontWeight.Normal else FontWeight.SemiBold,
             color = NuvioTheme.colors.TextPrimary,
         )
         MediaTitle(

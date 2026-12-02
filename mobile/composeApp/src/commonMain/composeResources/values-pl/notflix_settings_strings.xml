@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_settings_profile_account">Profil i konto</string>
+    <string name="notflix_settings_home">Ekran główny</string>
+    <string name="notflix_settings_connected_accounts">Połączone konta</string>
+    <string name="notflix_settings_system">System</string>
+    <string name="notflix_settings_advanced_options">Opcje zaawansowane</string>
+    <string name="notflix_settings_trailers">Zwiastuny</string>
+    <string name="notflix_settings_updates">Aktualizacje</string>
+    <string name="notflix_settings_anime_skip">Anime-Skip</string>
+    <string name="notflix_settings_reset_scope">Zresetowane zostaną tylko wymienione preferencje. Konta, klucze, profile, kody PIN, biblioteka i postęp zostaną zachowane. Pusta lista oznacza, że nie ma czego resetować.</string>
+    <string name="notflix_settings_playback">Odtwarzanie</string>
+    <string name="notflix_settings_subtitles">Napisy</string>
+    <string name="notflix_settings_addons">Dodatki</string>
+    <string name="notflix_settings_reset">Przywróć domyślne</string>
+    <string name="notflix_settings_downloads">Pobrane</string>
+</resources>

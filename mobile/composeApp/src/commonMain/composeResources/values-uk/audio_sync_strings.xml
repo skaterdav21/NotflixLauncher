@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_sync_setting_title">Синхронізація субтитрів за аудіо</string>
+    <string name="audio_sync_setting_description">Вирівнює субтитри за діалогами, коли автосинхронізація не знаходить надійного збігу.</string>
+    <string name="audio_sync_model_title">Англійська мовленнєва модель (%1$d МБ)</string>
+    <string name="audio_sync_model_description">Необов’язково. Розпізнає англійське мовлення та зіставляє його із зовнішніми англійськими субтитрами для швидшої й точнішої синхронізації. Споживає більше ЦП і пам’яті.</string>
+    <string name="audio_sync_model_downloading">Завантаження… %1$d%%</string>
+    <string name="audio_sync_model_ready">Завантажено. Якщо відтворення гальмує, видаліть модель, щоб синхронізувати лише за виявленням мовлення.</string>
+    <string name="audio_sync_model_failed">Помилка завантаження. Натисніть, щоб повторити. Виявлення мовлення працює й далі.</string>
+    <string name="audio_sync_model_download">Завантажити</string>
+    <string name="audio_sync_model_delete">Видалити</string>
+    <string name="audio_sync_sampling_title">Семплювання аудіо</string>
+    <string name="audio_sync_sampling_description">Прослуховує діалоги наперед, щоб швидше знайти синхронізацію.</string>
+    <string name="audio_sync_sampling_off">Вимк.</string>
+    <string name="audio_sync_sampling_low">Низьке</string>
+    <string name="audio_sync_sampling_high">Високе</string>
+    <string name="audio_sync_sampling_off_description">Слухає лише поточне відтворення, тому синхронізація триває довше. Не працює з плеєром mpv.</string>
+    <string name="audio_sync_sampling_low_description">Прослуховує наперед кілька сцен із діалогами через одне додаткове з’єднання, до 75 МБ на тайтл. Також використовується замість Високого в лімітованих мережах.</string>
+    <string name="audio_sync_sampling_high_description">Найшвидша синхронізація. Прослуховує більше сцен через кілька з’єднань, зазвичай до 150 МБ на тайтл, і більше навантажує ЦП. Деякі сервери обмежують кількість з’єднань.</string>
+    <string name="licenses_attributions_audio_sync_title">Аудіосинхронізація субтитрів</string>
+    <string name="licenses_attributions_audio_sync_body">Виявлення мовлення використовує ваги Silero VAD v5 (MIT, Silero Team). Додаткове розпізнавання мовлення використовує sherpa-onnx (Apache-2.0, k2-fsa) та англійську модель Zipformer GigaSpeech (Apache-2.0).</string>
+    <string name="licenses_attributions_audio_sync_license">Повні примітки постачаються з додатком у licenses/audio_sync_NOTICE.md.</string>
+</resources>

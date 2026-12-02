@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_offline_send">Enviar para a TV</string>
+    <string name="notflix_offline_address">Endereço ou link do QR</string>
+    <string name="notflix_offline_code">Código na TV</string>
+    <string name="notflix_offline_send_instructions">Na TV, abra Transferências → Receber do telemóvel e leia o QR. Também pode colar o link ou introduzir os dados mostrados na TV.</string>
+    <string name="notflix_offline_send_done">Vídeo copiado. Pode vê-lo a partir de Transferências na TV.</string>
+    <string name="notflix_offline_send_failed">A cópia foi interrompida. Verifique Transferências na TV. Se o vídeo não estiver lá, inicie uma nova receção.</string>
+    <string name="notflix_offline_paired">A TV está pronta. Escolha uma transferência concluída para enviar.</string>
+    <string name="notflix_offline_local_missing">O ficheiro transferido já não está neste telemóvel.</string>
+    <string name="notflix_offline_bad_code">A TV recusou este código. Leia novamente o QR atual.</string>
+    <string name="notflix_offline_expired">A sessão da TV expirou. Abra Receber do telemóvel e leia o novo QR.</string>
+    <string name="notflix_offline_tv_full">Não há espaço livre suficiente na TV para este vídeo.</string>
+    <string name="notflix_offline_unsupported">A TV não suporta este formato de vídeo.</string>
+    <string name="notflix_offline_unreachable">Não foi possível ligar à TV. Mantenha Receber do telemóvel aberto e confirme que o telemóvel e a TV estão na mesma rede local.</string>
+</resources>

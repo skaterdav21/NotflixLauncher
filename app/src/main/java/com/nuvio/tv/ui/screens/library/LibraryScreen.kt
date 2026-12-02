@@ -98,6 +98,7 @@ import com.nuvio.tv.domain.model.PosterShape
 import com.nuvio.tv.data.local.PlayerPreference
 import com.nuvio.tv.ui.components.EmptyScreenState
 import com.nuvio.tv.ui.components.GridContentCard
+import com.nuvio.tv.ui.appearance.LocalNotflixPresentation
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.screens.home.HeroBackdropState
 import com.nuvio.tv.ui.screens.stream.PlayerChoiceDialog
@@ -118,7 +119,7 @@ import com.nuvio.tv.R
 
 private const val KEY_REPEAT_THROTTLE_MS = 80L
 
-private enum class LibraryViewMode {
+internal enum class LibraryViewMode {
     Saved,
     Cloud,
     Servers
@@ -138,7 +139,8 @@ fun LibraryScreen(
     showBuiltInHeader: Boolean = true,
     onNavigateToDetail: (String, String, String?) -> Unit,
     onNavigateToCatalogSeeAll: (String, String, String) -> Unit = { _, _, _ -> },
-    onCloudPlaybackResolved: (CloudLibraryPlaybackInfo) -> Unit = {}
+    onCloudPlaybackResolved: (CloudLibraryPlaybackInfo) -> Unit = {},
+    onNavigateToHome: () -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val watchedMovieIds by viewModel.watchedMovieIds.collectAsState()
@@ -211,6 +213,28 @@ fun LibraryScreen(
 
     LaunchedEffect(viewMode, servers.revision) {
         if (viewMode == LibraryViewMode.Servers) serversViewModel.load()
+    }
+
+    // M46: Notflix presentation only. Same ViewModel, same actions and the official screen keeps its
+    // own path byte-for-byte. Media servers keep the official browser (no Notflix design was asked).
+    // The `active` flag is read here, in the screen scope (same as SearchScreen): reading it inside
+    // a helper composable would scope the invalidation there, and an appearance flip while this
+    // screen is composed would drop the Notflix content without ever composing the official one.
+    if (viewMode != LibraryViewMode.Servers && LocalNotflixPresentation.current.active) {
+        NotflixLibraryScreen(
+            viewModel = viewModel,
+            viewMode = viewMode,
+            viewModes = viewModes,
+            onSelectViewMode = { selectedViewMode = it },
+            routeCloudPlayback = routeCloudPlayback,
+            onInternalCloudPlayback = onCloudPlaybackResolved,
+            onExternalCloudPlayback = { info ->
+                scope.launch { viewModel.launchCloudPlaybackExternally(info, activityContext) }
+            },
+            onNavigateToDetail = onNavigateToDetail,
+            onNavigateToHome = onNavigateToHome
+        )
+        return
     }
 
     LaunchedEffect(uiState.isLoading) {
@@ -354,7 +378,7 @@ fun LibraryScreen(
                         uiState.sourceMode == LibrarySourceMode.TRAKT -> "TRAKT"
                         uiState.sourceMode == LibrarySourceMode.SIMKL -> "SIMKL"
                         uiState.sourceMode == LibrarySourceMode.MDBLIST -> "MDBLIST"
-                        uiState.isNuvioAccount -> "NUVIO"
+                        uiState.isNuvioAccount -> stringResource(R.string.library_source_nuvio).uppercase()
                         else -> stringResource(R.string.library_source_local)
                     },
                     style = MaterialTheme.typography.labelLarge,
@@ -829,7 +853,7 @@ private fun CloudLibrarySelectorsRow(
 }
 
 @Composable
-private fun CloudLibraryItemType.localizedLabel(): String =
+internal fun CloudLibraryItemType.localizedLabel(): String =
     when (this) {
         CloudLibraryItemType.Torrent -> stringResource(R.string.cloud_library_type_torrents)
         CloudLibraryItemType.Usenet -> stringResource(R.string.cloud_library_type_usenet)
@@ -1090,7 +1114,7 @@ private fun formatCloudSize(sizeBytes: Long?): String? {
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
-private fun CloudFilePickerDialog(
+internal fun CloudFilePickerDialog(
     item: CloudLibraryItem,
     resolvingFileKey: String?,
     onPlay: (CloudLibraryFile) -> Unit,
@@ -1549,27 +1573,43 @@ private fun LibraryActionsRow(
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
-private fun ConfirmDeleteDialog(
+internal fun ConfirmDeleteDialog(
     pending: Boolean,
     onConfirm: () -> Unit,
-    onCancel: () -> Unit
+    onCancel: () -> Unit,
+    notflix: Boolean = false
 ) {
     NuvioDialog(
         onDismiss = onCancel,
         title = stringResource(R.string.library_delete_title),
         subtitle = stringResource(R.string.library_delete_subtitle),
-        width = 420.dp
+        width = 420.dp,
+        containerBrush = if (notflix) androidx.compose.ui.graphics.SolidColor(
+            com.nuvio.tv.ui.appearance.NotflixVisualSpec.Surface
+        ) else null,
+        containerBorderWidth = if (notflix) 1.dp else NuvioTheme.spacing.hairline,
+        containerCornerRadius = if (notflix) 4.dp else NuvioTheme.radii.xl
     ) {
-        Button(
-            onClick = onConfirm,
-            enabled = !pending,
-            modifier = Modifier.fillMaxWidth(),
-            colors = ButtonDefaults.colors(
-                containerColor = Color(0xFF4A2323),
-                contentColor = NuvioTheme.colors.TextPrimary
+        if (notflix) {
+            com.nuvio.tv.ui.appearance.notflix.NotflixFlatButton(
+                label = stringResource(R.string.library_list_delete),
+                onClick = { if (!pending) onConfirm() },
+                trailing = "",
+                primary = true,
+                modifier = Modifier.fillMaxWidth()
             )
-        ) {
-            Text(stringResource(R.string.library_list_delete))
+        } else {
+            Button(
+                onClick = onConfirm,
+                enabled = !pending,
+                modifier = Modifier.fillMaxWidth(),
+                colors = ButtonDefaults.colors(
+                    containerColor = Color(0xFF4A2323),
+                    contentColor = NuvioTheme.colors.TextPrimary
+                )
+            ) {
+                Text(stringResource(R.string.library_list_delete))
+            }
         }
     }
 }

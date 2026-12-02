@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_mdblist_connected_as">Připojeno jako %1$s</string>
+    <string name="library_manage_lists">Spravovat seznamy</string>
+    <string name="library_create_list">Vytvořit seznam</string>
+    <string name="library_edit_list">Upravit seznam</string>
+    <string name="library_list_name">Název</string>
+    <string name="library_list_description">Popis</string>
+    <string name="library_list_private">Soukromý</string>
+    <string name="library_list_public">Veřejný</string>
+    <string name="library_list_delete">Smazat tento seznam?</string>
+    <string name="library_list_delete_action">Smazat</string>
+    <string name="library_list_save_failed">Uložení seznamu selhalo</string>
+    <string name="library_lists_empty">Zatím žádné osobní seznamy.</string>
+    <string name="library_create_list_action">Vytvořit</string>
+    <string name="library_list_privacy">Soukromí</string>
+    <string name="library_list_delete_failed">Odstranění seznamu selhalo</string>
+    <string name="library_list_link">Odkaz</string>
+    <string name="library_list_friends">Přátelé</string>
+</resources>

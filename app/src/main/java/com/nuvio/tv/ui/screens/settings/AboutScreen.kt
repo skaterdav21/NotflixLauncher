@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -26,10 +27,13 @@ import androidx.compose.material.icons.filled.BugReport
 import androidx.compose.material.icons.filled.OpenInNew
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -37,6 +41,8 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -47,6 +53,9 @@ import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.R
 import com.nuvio.tv.core.build.AppFeaturePolicy
 import com.nuvio.tv.ui.components.MemberBrandWordmark
+import com.nuvio.tv.updater.NotflixUpdateSource
+
+private const val NuvioPrivacyPolicyUrl = "https://nuvio.tv/privacy-policy"
 
 @Composable
 fun AboutScreen(
@@ -71,9 +80,33 @@ fun AboutScreen(
 fun AboutSettingsContent(
     onNavigateToSupportersContributors: () -> Unit = {},
     onNavigateToLicensesAttributions: () -> Unit = {},
-    initialFocusRequester: FocusRequester? = null
+    initialFocusRequester: FocusRequester? = null,
+    onOpenWhatsNew: (() -> Unit)? = null
 ) {
     val context = LocalContext.current
+    val notflix = com.nuvio.tv.ui.appearance.LocalNotflixPresentation.current.active
+    // M54: without a published Notflix repository the update row is only a notice, so the first
+    // focusable row of the page is the privacy policy instead.
+    val updatesFocusable = AppFeaturePolicy.inAppUpdatesEnabled &&
+        (!notflix || NotflixUpdateSource.notflixRepository() != null)
+    val openUrl = { url: String ->
+        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+    }
+    var showNotflixPrivacy by remember { mutableStateOf(false) }
+    var showWhatsNew by rememberSaveable { mutableStateOf(false) }
+    val whatsNewFocus = remember { FocusRequester() }
+    var restoreWhatsNewFocus by remember { mutableStateOf(false) }
+    LaunchedEffect(restoreWhatsNewFocus) {
+        if (restoreWhatsNewFocus) {
+            repeat(2) { withFrameNanos { } }
+            runCatching { whatsNewFocus.requestFocus() }
+            restoreWhatsNewFocus = false
+        }
+    }
+    LaunchedEffect(notflix) {
+        if (!notflix) showWhatsNew = false
+    }
+    val whatsNewItems = stringArrayResource(R.array.notflix_whats_new_items).toList()
     val aboutScrollState = rememberScrollState()
     var firstRowFocused by remember { mutableStateOf(false) }
     var showDebugReportDialog by remember { mutableStateOf(false) }
@@ -121,17 +154,14 @@ fun AboutSettingsContent(
                         CompositionLocalProvider(LocalBringIntoViewSpec provides defaultBringIntoViewSpec) {
                             Spacer(modifier = Modifier.height(NuvioTheme.spacing.xs))
 
-                            MemberBrandWordmark(
-                                height = 40.dp,
-                                contentDescription = stringResource(R.string.cd_nuvio_logo)
-                            )
-
-                            Text(
-                                text = stringResource(R.string.about_made_with_love),
-                                style = MaterialTheme.typography.labelSmall,
-                                color = NuvioTheme.colors.TextSecondary,
-                                textAlign = TextAlign.Center
-                            )
+                            if (com.nuvio.tv.ui.appearance.LocalNotflixPresentation.current.active) {
+                                com.nuvio.tv.ui.appearance.NotflixWordmark(height = 40.dp)
+                            } else {
+                                MemberBrandWordmark(
+                                    height = 40.dp,
+                                    contentDescription = stringResource(R.string.cd_nuvio_logo)
+                                )
+                            }
 
                             Text(
                                 text = stringResource(R.string.about_version, BuildConfig.VERSION_NAME),
@@ -140,17 +170,69 @@ fun AboutSettingsContent(
                                 textAlign = TextAlign.Center
                             )
 
+                            if (!notflix) {
+                                Text(
+                                    text = stringResource(R.string.about_made_with_love),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = NuvioTheme.colors.TextSecondary,
+                                    textAlign = TextAlign.Center
+                                )
+                            }
+
+                            if (notflix) {
+                                // M50: Notflix credits the upstream project it is built on, in place
+                                // of the Nuvio acknowledgement line and its donation entry.
+                                SettingsGroupCard(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    title = stringResource(R.string.notflix_settings_about_based_on)
+                                ) {
+                                    Text(
+                                        text = stringResource(R.string.notflix_settings_about_credit),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = NuvioTheme.colors.TextSecondary,
+                                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)
+                                    )
+                                    // M68: TMDB requires this attribution wherever its API is used.
+                                    Text(
+                                        text = stringResource(R.string.notflix_tmdb_attribution),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = NuvioTheme.colors.TextSecondary,
+                                        modifier = Modifier
+                                            .padding(horizontal = 16.dp)
+                                            .padding(bottom = 12.dp)
+                                            .testTag("notflix-tmdb-attribution")
+                                    )
+                                }
+                                if (whatsNewItems.isNotEmpty()) {
+                                    SettingsActionRow(
+                                        settingId = "AboutScreen.notflix_whats_new_about_title",
+                                        title = stringResource(R.string.notflix_whats_new_about_title),
+                                        subtitle = stringResource(
+                                            R.string.notflix_whats_new_about_subtitle,
+                                            BuildConfig.VERSION_NAME
+                                        ),
+                                        onClick = { if (onOpenWhatsNew != null) onOpenWhatsNew() else showWhatsNew = true },
+                                        modifier = Modifier.focusRequester(whatsNewFocus)
+                                            .testTag("notflix-whats-new-about")
+                                    )
+                                }
+                            }
+
                             Spacer(modifier = Modifier.height(NuvioTheme.spacing.xxs))
 
-                            if (AppFeaturePolicy.inAppUpdatesEnabled) {
-                                UpdateChannelSettings(initialFocusRequester, modifier = firstRowModifier)
+                            if (AppFeaturePolicy.inAppUpdatesEnabled && !LocalNotflixSettingsFrame.current) {
+                                UpdateChannelSettings(
+                                    initialFocusRequester = if (updatesFocusable) initialFocusRequester else null,
+                                    modifier = if (updatesFocusable) firstRowModifier else Modifier
+                                )
                             }
 
                             SettingsActionRow(
+                                settingId = "AboutScreen.about_privacy_policy",
                                 title = stringResource(R.string.about_privacy_policy),
                                 subtitle = stringResource(R.string.about_privacy_policy_subtitle),
                                 trailingIcon = Icons.Default.OpenInNew,
-                                modifier = if (!AppFeaturePolicy.inAppUpdatesEnabled) {
+                                modifier = if (!updatesFocusable) {
                                     firstRowModifier.then(
                                         if (initialFocusRequester != null) Modifier.focusRequester(initialFocusRequester)
                                         else Modifier
@@ -159,16 +241,22 @@ fun AboutSettingsContent(
                                     Modifier
                                 },
                                 onClick = {
-                                    val intent = Intent(
-                                        Intent.ACTION_VIEW,
-                                        Uri.parse("https://nuvio.tv/privacy-policy")
-                                    )
-                                    context.startActivity(intent)
+                                    if (notflix) {
+                                        val repository = NotflixUpdateSource.notflixRepository()
+                                        if (repository != null) {
+                                            openUrl(repository.privacyUrl)
+                                        } else {
+                                            showNotflixPrivacy = true
+                                        }
+                                    } else {
+                                        openUrl(NuvioPrivacyPolicyUrl)
+                                    }
                                 }
                             )
 
-                            if (AppFeaturePolicy.supportNuvioEnabled) {
+                            if (AppFeaturePolicy.supportNuvioEnabled && !notflix) {
                                 SettingsActionRow(
+                                    settingId = "AboutScreen.support_nuvio_name",
                                     title = stringResource(R.string.support_nuvio_name),
                                     subtitle = stringResource(R.string.about_supporters_contributors_subtitle),
                                     trailingIcon = Icons.AutoMirrored.Filled.KeyboardArrowRight,
@@ -177,6 +265,7 @@ fun AboutSettingsContent(
                             }
 
                             SettingsActionRow(
+                                settingId = "AboutScreen.about_licenses_attributions",
                                 title = stringResource(R.string.about_licenses_attributions),
                                 subtitle = stringResource(R.string.about_licenses_attributions_subtitle),
                                 trailingIcon = Icons.AutoMirrored.Filled.KeyboardArrowRight,
@@ -199,5 +288,27 @@ fun AboutSettingsContent(
 
     if (showDebugReportDialog) {
         DebugReportDialog(onDismiss = { showDebugReportDialog = false })
+    }
+
+    // M54: with Notflix active and no repository yet, privacy is explained inside the app.
+    if (showNotflixPrivacy) {
+        NotflixAboutPrivacyPanel(
+            onDismiss = { showNotflixPrivacy = false },
+            onOpenNuvioPrivacy = {
+                showNotflixPrivacy = false
+                openUrl(NuvioPrivacyPolicyUrl)
+            }
+        )
+    }
+    // M58: the About row reopens the same notice as many times as the user wants.
+    if (notflix && showWhatsNew && whatsNewItems.isNotEmpty()) {
+        com.nuvio.tv.ui.appearance.NotflixWhatsNewPanel(
+            versionName = BuildConfig.VERSION_NAME,
+            items = whatsNewItems,
+            onDismiss = {
+                showWhatsNew = false
+                restoreWhatsNewFocus = true
+            }
+        )
     }
 }

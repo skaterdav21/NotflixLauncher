@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_offline_send">Надіслати на телевізор</string>
+    <string name="notflix_offline_address">Адреса або QR-посилання</string>
+    <string name="notflix_offline_code">Код на телевізорі</string>
+    <string name="notflix_offline_send_instructions">На телевізорі відкрийте Завантаження → Отримати з телефона і відскануйте QR-код. Можна також вставити посилання або ввести дані з екрана телевізора.</string>
+    <string name="notflix_offline_send_done">Відео скопійовано. Його можна відтворити в розділі Завантаження на телевізорі.</string>
+    <string name="notflix_offline_send_failed">Копіювання перервано. Перевірте Завантаження на телевізорі. Якщо відео немає, почніть нове отримання.</string>
+    <string name="notflix_offline_paired">Телевізор готовий. Виберіть завершене завантаження для надсилання.</string>
+    <string name="notflix_offline_local_missing">Завантаженого файлу більше немає на цьому телефоні.</string>
+    <string name="notflix_offline_bad_code">Телевізор відхилив цей код. Відскануйте поточний QR-код ще раз.</string>
+    <string name="notflix_offline_expired">Сеанс на телевізорі завершився. Відкрийте Отримати з телефона і відскануйте новий QR-код.</string>
+    <string name="notflix_offline_tv_full">На телевізорі бракує місця для цього відео.</string>
+    <string name="notflix_offline_unsupported">Телевізор не підтримує цей формат відео.</string>
+    <string name="notflix_offline_unreachable">Не вдалося з’єднатися з телевізором. Не закривайте Отримати з телефона і перевірте, що телефон і телевізор в одній локальній мережі.</string>
+</resources>

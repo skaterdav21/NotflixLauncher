@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_settings_profile_account">Profil și cont</string>
+    <string name="notflix_settings_home">Ecran principal</string>
+    <string name="notflix_settings_connected_accounts">Conturi conectate</string>
+    <string name="notflix_settings_system">Sistem</string>
+    <string name="notflix_settings_advanced_options">Opțiuni avansate</string>
+    <string name="notflix_settings_trailers">Trailere</string>
+    <string name="notflix_settings_updates">Actualizări</string>
+    <string name="notflix_settings_anime_skip">Anime-Skip</string>
+    <string name="notflix_settings_reset_scope">Vor fi resetate doar preferințele enumerate. Conturile, cheile, profilurile, PIN-urile, biblioteca și progresul se păstrează. O listă goală înseamnă că nu există nimic de resetat.</string>
+    <string name="notflix_settings_playback">Redare</string>
+    <string name="notflix_settings_subtitles">Subtitrări</string>
+    <string name="notflix_settings_addons">Complementuri</string>
+    <string name="notflix_settings_reset">Resetează la implicit</string>
+    <string name="notflix_settings_downloads">Descărcări</string>
+</resources>

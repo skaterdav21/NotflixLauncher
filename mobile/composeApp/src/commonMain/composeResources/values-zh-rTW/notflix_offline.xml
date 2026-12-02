@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_offline_send">傳送到電視</string>
+    <string name="notflix_offline_address">位址或 QR 連結</string>
+    <string name="notflix_offline_code">電視上的代碼</string>
+    <string name="notflix_offline_send_instructions">在電視上開啟 下載 → 從手機接收 並掃描 QR 碼。也可以貼上連結，或輸入電視上顯示的資訊。</string>
+    <string name="notflix_offline_send_done">影片已複製。可以在電視的 下載 中播放。</string>
+    <string name="notflix_offline_send_failed">複製中斷。請檢查電視上的 下載。如果沒有該影片，請重新開始接收。</string>
+    <string name="notflix_offline_paired">電視已就緒。請選擇一個已完成的下載來傳送。</string>
+    <string name="notflix_offline_local_missing">下載的檔案已不在這支手機上。</string>
+    <string name="notflix_offline_bad_code">電視拒絕了此代碼。請重新掃描目前的 QR 碼。</string>
+    <string name="notflix_offline_expired">電視工作階段已過期。請開啟 從手機接收 並掃描新的 QR 碼。</string>
+    <string name="notflix_offline_tv_full">電視的可用空間不足以存放此影片。</string>
+    <string name="notflix_offline_unsupported">電視不支援此影片格式。</string>
+    <string name="notflix_offline_unreachable">無法連線到電視。請保持 從手機接收 開啟，並確認手機和電視在同一個區域網路中。</string>
+</resources>

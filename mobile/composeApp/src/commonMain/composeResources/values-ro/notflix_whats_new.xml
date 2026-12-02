@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 10.10: «What&apos;s new», texts of the TV (the items the phone also has). -->
+    <string name="notflix_tv_whats_new_title">Noutăți în Notflix</string>
+    <string name="notflix_tv_whats_new_version">Versiunea %1$s</string>
+    <string name="notflix_tv_whats_new_ack">Am înțeles</string>
+    <string-array name="notflix_tv_whats_new_items">
+        <item>Plex Media Server: conectează-te cu un cod pe plex.tv/link.</item>
+        <item>Postere personalizate (BetterPoster, RPDB…) sincronizate între TV și telefon și poți ascunde rândurile „Lista mea” și „Pentru tine”.</item>
+        <item>Subtitrările își arată numele real și formatul, cu stil separat pentru ASS/SSA și sincronizare opțională după audio.</item>
+        <item>Ghid parental aproape mereu, iar episodul următor se preîncarcă pentru a porni imediat.</item>
+    </string-array>
+</resources>

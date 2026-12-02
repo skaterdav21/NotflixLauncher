@@ -4,6 +4,8 @@ import android.content.Context
 import com.nuvio.tv.R
 import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.data.local.AuthSessionNoticeDataStore
+import com.nuvio.tv.data.local.NotflixIntegrationConfig
+import com.nuvio.tv.data.local.NotflixIntegrationCredentials
 import com.nuvio.tv.data.local.TraktAuthDataStore
 import com.nuvio.tv.data.local.TraktAuthState
 import com.nuvio.tv.data.remote.api.TraktApi
@@ -307,7 +309,13 @@ class TraktPublicListSourceResolverTest {
             context = context,
             traktApi = api,
             traktAuthDataStore = authStore,
-            authSessionNoticeDataStore = mockk<AuthSessionNoticeDataStore>(relaxed = true)
+            authSessionNoticeDataStore = mockk<AuthSessionNoticeDataStore>(relaxed = true),
+            integrationConfig = NotflixIntegrationConfig {
+                NotflixIntegrationCredentials(
+                    traktClientId = "test-client-id",
+                    traktClientSecret = "test-client-secret"
+                )
+            }
         )
         return TraktPublicListSourceResolver(
             appContext = context,

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_offline_send">An TV senden</string>
+    <string name="notflix_offline_address">Adresse oder QR-Link</string>
+    <string name="notflix_offline_code">Code auf dem Fernseher</string>
+    <string name="notflix_offline_send_instructions">Öffne auf dem Fernseher Downloads → Vom Handy empfangen und scanne den QR-Code. Du kannst auch den Link einfügen oder die Daten vom Fernseher eingeben.</string>
+    <string name="notflix_offline_send_done">Video kopiert. Du kannst es auf dem Fernseher unter Downloads abspielen.</string>
+    <string name="notflix_offline_send_failed">Das Kopieren wurde unterbrochen. Prüfe Downloads auf dem Fernseher. Fehlt das Video, starte einen neuen Empfang.</string>
+    <string name="notflix_offline_paired">Der Fernseher ist bereit. Wähle einen fertigen Download zum Senden.</string>
+    <string name="notflix_offline_local_missing">Die heruntergeladene Datei ist auf diesem Handy nicht mehr vorhanden.</string>
+    <string name="notflix_offline_bad_code">Der Fernseher hat diesen Code abgelehnt. Scanne den aktuellen QR-Code erneut.</string>
+    <string name="notflix_offline_expired">Die Sitzung auf dem Fernseher ist abgelaufen. Öffne Vom Handy empfangen und scanne den neuen QR-Code.</string>
+    <string name="notflix_offline_tv_full">Auf dem Fernseher ist nicht genug Speicher für dieses Video frei.</string>
+    <string name="notflix_offline_unsupported">Der Fernseher unterstützt dieses Videoformat nicht.</string>
+    <string name="notflix_offline_unreachable">Der Fernseher ist nicht erreichbar. Lass Vom Handy empfangen geöffnet und prüfe, ob Handy und Fernseher im selben lokalen Netzwerk sind.</string>
+</resources>

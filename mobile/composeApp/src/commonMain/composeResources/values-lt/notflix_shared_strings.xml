@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Notflix mobile translations. -->
+    <string name="action_back">Atgal</string>
+    <string name="settings_appearance_app_language_device">Įrenginio kalba</string>
+    <string name="lang_albanian">albanų</string>
+    <string name="lang_arabic">arabų</string>
+    <string name="lang_bengali">bengalų</string>
+    <string name="lang_bosnian">bosnių</string>
+    <string name="lang_bulgarian">bulgarų</string>
+    <string name="lang_chinese_simplified">kinų (supaprastinti)</string>
+    <string name="lang_chinese_traditional">kinų (tradiciniai)</string>
+    <string name="lang_croatian">kroatų</string>
+    <string name="lang_czech">čekų</string>
+    <string name="lang_danish">danų</string>
+    <string name="lang_dutch">olandų</string>
+    <string name="lang_english">anglų</string>
+    <string name="lang_french">prancūzų</string>
+    <string name="lang_german">vokiečių</string>
+    <string name="lang_greek">graikų</string>
+    <string name="lang_hebrew">hebrajų</string>
+    <string name="lang_hindi">hindi</string>
+    <string name="lang_hungarian">vengrų</string>
+    <string name="lang_indonesian">indoneziečių</string>
+    <string name="lang_italian">italų</string>
+    <string name="lang_japanese">japonų</string>
+    <string name="lang_lithuanian">lietuvių</string>
+    <string name="lang_norwegian">norvegų bukmolas</string>
+    <string name="lang_polish">lenkų</string>
+    <string name="lang_portuguese_portugal">portugalų (Portugalija)</string>
+    <string name="lang_portuguese_brazil">portugalų (Brazilija)</string>
+    <string name="lang_romanian">rumunų</string>
+    <string name="lang_russian">rusų</string>
+    <string name="lang_serbian">serbų</string>
+    <string name="lang_slovak">slovakų</string>
+    <string name="lang_slovenian">slovėnų</string>
+    <string name="lang_spanish">ispanų</string>
+    <string name="lang_spanish_latin_america">ispanų (Lotynų Amerika)</string>
+    <string name="lang_swedish">švedų</string>
+    <string name="lang_tamil">tamilų</string>
+    <string name="lang_turkish">turkų</string>
+    <string name="lang_ukrainian">ukrainiečių</string>
+    <string name="lang_urdu">urdų</string>
+    <string name="lang_vietnamese">vietnamiečių</string>
+    <string name="home_empty_no_rows_message">Įjungti priedai nepateikia katalogų, kuriuos būtų galima rodyti pradžios ekrane.</string>
+    <string name="home_empty_no_rows_title">Pradžios ekrane nėra turinio</string>
+    <string name="cw_airs_today_short">Šiandien</string>
+    <string name="cw_airs_tomorrow_short">Rytoj</string>
+    <string name="compose_player_speed">Atkūrimo greitis</string>
+    <string name="random_episode_title">Leisti atsitiktinai</string>
+    <string name="shuffle_stop">Sustabdyti atsitiktinį leidimą</string>
+</resources>

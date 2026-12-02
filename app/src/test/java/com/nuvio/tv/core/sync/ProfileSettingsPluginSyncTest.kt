@@ -9,6 +9,7 @@ import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.data.local.AmbientModeDataStore
 import com.nuvio.tv.data.local.PluginDataStore
 import com.nuvio.tv.data.local.ProfileDataStoreFactory
+import com.nuvio.tv.data.local.NotflixAppearanceStore
 import com.nuvio.tv.domain.model.AmbientModeSettings
 import com.nuvio.tv.domain.model.UserProfile
 import com.squareup.moshi.Moshi
@@ -309,6 +310,59 @@ class ProfileSettingsPluginSyncTest {
             .getValue("theme").jsonObject
         assertEquals("new primary theme", remoteTheme.getValue("value").jsonPrimitive.content)
         assertTrue(harness.remote[2] == null)
+    }
+
+    @Test
+    fun `appearance is excluded from serialized exports imports signatures and local setup copy`() = runTest(dispatcher) {
+        val harness = harness()
+        val feature = NotflixAppearanceStore.FEATURE
+        val key = stringPreferencesKey("appearance")
+        harness.store(1, "theme_settings").edit { it[stringPreferencesKey("theme")] = "original" }
+        harness.service.pushCurrentProfileToRemote().getOrThrow()
+        val before = harness.remote.getValue(1)
+        harness.store(1, feature).edit { it[key] = "notflix" }
+        harness.service.pushCurrentProfileToRemote().getOrThrow()
+        assertEquals(before.toString(), harness.remote.getValue(1).toString())
+        assertFalse(harness.remote.getValue(1).getValue("features").jsonObject.containsKey(feature))
+
+        val incoming = settings(null, theme = "legitimate update")
+        val withInjectedFeature = JsonObject(incoming + ("features" to JsonObject(
+            incoming.getValue("features").jsonObject + (feature to buildJsonObject { put("appearance", encodedString("nuvio")) })
+        )))
+        val signature = ProfileSettingsSyncService::class.java.getDeclaredMethod("buildSettingsSignature", JsonObject::class.java)
+            .apply { isAccessible = true }
+        assertEquals(signature.invoke(harness.service, incoming.getValue("features").jsonObject),
+            signature.invoke(harness.service, withInjectedFeature.getValue("features").jsonObject))
+        // Round-trip the actual wire JSON, through the real importer and a local RPC double.
+        harness.remote[1] = kotlinx.serialization.json.Json.parseToJsonElement(withInjectedFeature.toString()).jsonObject
+        harness.service.pullCurrentProfileFromRemote().getOrThrow()
+        assertEquals("notflix", harness.store(1, feature).value[key])
+        assertEquals("legitimate update", harness.store(1, "theme_settings").value[stringPreferencesKey("theme")])
+
+        harness.service.copyProfileSetup(1, 2).getOrThrow()
+        assertTrue(harness.store(2, feature).value.asMap().isEmpty())
+        harness.store(2, feature).edit { it[key] = "notflix" }
+        harness.store(1, feature).edit { it[key] = "nuvio" }
+        harness.service.copyProfileSetup(1, 2).getOrThrow()
+        assertEquals("notflix", harness.store(2, feature).value[key])
+        assertEquals("legitimate update", harness.store(2, "theme_settings").value[stringPreferencesKey("theme")])
+    }
+
+    @Test
+    fun `appearance changes add no upload watcher but official changes still sync`() = runTest(dispatcher) {
+        val harness = harness(authenticated = true)
+        runCurrent()
+        harness.store(1, NotflixAppearanceStore.FEATURE).edit { it[stringPreferencesKey("appearance")] = "notflix" }
+        runCurrent()
+        advanceTimeBy(2_000)
+        runCurrent()
+        assertTrue(harness.pushes.isEmpty())
+        harness.store(1, "theme_settings").edit { it[stringPreferencesKey("theme")] = "new official choice" }
+        runCurrent()
+        advanceTimeBy(2_000)
+        runCurrent()
+        assertEquals(listOf(1), harness.pushes)
+        assertFalse(harness.remote.getValue(1).getValue("features").jsonObject.containsKey(NotflixAppearanceStore.FEATURE))
     }
 
     private fun harness(profileId: Int = 1, authenticated: Boolean = false): Harness {

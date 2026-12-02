@@ -127,6 +127,10 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
             // granted the permission. Reads system settings, so it runs off the main thread.
             runCatching { com.nuvio.tv.core.launcher.AccessibilityWatchdog.start(this) }
         }
+        com.nuvio.tv.ui.screens.home.NotflixCountryPreference.initialize(this)
+        com.nuvio.tv.ui.appearance.NotflixAccent.initialize(this)
+        com.nuvio.tv.ui.screens.search.NotflixSearchModePreference.initialize(this)
+        com.nuvio.tv.data.local.NotflixTitleFeedbackStore.initialize(this)
     }
 
     @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
@@ -162,6 +166,11 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
 
         val imageLoaderRef: () -> ImageLoader = { SingletonImageLoader.get(this) }
 
+        val activityManager = getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
+        val memoryInfo = ActivityManager.MemoryInfo()
+        activityManager.getMemoryInfo(memoryInfo)
+        val totalRamMb = memoryInfo.totalMem / (1024 * 1024)
+
         return ImageLoader.Builder(this)
             .components {
                 add(HardwareBitmapSettingInterceptor { imagePerformancePreferences.get().hardwareBitmapsEnabled })
@@ -188,10 +197,6 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
                 )
             }
             .memoryCache {
-                val activityManager = getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
-                val memoryInfo = ActivityManager.MemoryInfo()
-                activityManager.getMemoryInfo(memoryInfo)
-                val totalRamMb = memoryInfo.totalMem / (1024 * 1024)
                 // Low-RAM devices (≤2GB): use 0.15 — larger cache reduces GC pressure
                 // from rapid bitmap eviction during scrolling.
                 // Mid-range devices (≤3GB): use 0.20 for decent image caching.

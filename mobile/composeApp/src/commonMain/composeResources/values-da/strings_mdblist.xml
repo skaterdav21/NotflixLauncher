@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_mdblist_connected_as">Tilknyttet som %1$s</string>
+    <string name="library_manage_lists">Administrer lister</string>
+    <string name="library_create_list">Opret liste</string>
+    <string name="library_edit_list">Rediger liste</string>
+    <string name="library_list_name">Navn</string>
+    <string name="library_list_description">Beskrivelse</string>
+    <string name="library_list_private">Privat</string>
+    <string name="library_list_public">Offentlig</string>
+    <string name="library_list_delete">Slet denne liste?</string>
+    <string name="library_list_delete_action">Slet</string>
+    <string name="library_list_save_failed">Kunne ikke gemme liste</string>
+    <string name="library_lists_empty">Ingen personlige lister endnu.</string>
+    <string name="library_create_list_action">Opret</string>
+    <string name="library_list_privacy">Privatliv</string>
+    <string name="library_list_delete_failed">Kunne ikke slette liste</string>
+    <string name="library_list_friends">Venner</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_offline_send">Trimite la TV</string>
+    <string name="notflix_offline_address">Adresă sau link QR</string>
+    <string name="notflix_offline_code">Codul de pe TV</string>
+    <string name="notflix_offline_send_instructions">Pe TV, deschide Descărcări → Primește de pe telefon și scanează codul QR. Poți și să lipești linkul sau să introduci datele afișate pe TV.</string>
+    <string name="notflix_offline_send_done">Videoclip copiat. Îl poți reda din Descărcări pe TV.</string>
+    <string name="notflix_offline_send_failed">Copierea a fost întreruptă. Verifică Descărcări pe TV. Dacă videoclipul lipsește, pornește o nouă recepție.</string>
+    <string name="notflix_offline_paired">TV-ul este pregătit. Alege o descărcare finalizată de trimis.</string>
+    <string name="notflix_offline_local_missing">Fișierul descărcat nu mai există pe acest telefon.</string>
+    <string name="notflix_offline_bad_code">TV-ul a respins acest cod. Scanează din nou codul QR actual.</string>
+    <string name="notflix_offline_expired">Sesiunea TV a expirat. Deschide Primește de pe telefon și scanează noul cod QR.</string>
+    <string name="notflix_offline_tv_full">Nu este destul spațiu liber pe TV pentru acest videoclip.</string>
+    <string name="notflix_offline_unsupported">TV-ul nu acceptă acest format video.</string>
+    <string name="notflix_offline_unreachable">Nu se poate contacta TV-ul. Lasă Primește de pe telefon deschis și verifică dacă telefonul și TV-ul sunt în aceeași rețea locală.</string>
+</resources>

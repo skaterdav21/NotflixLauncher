@@ -3,6 +3,13 @@
 package com.nuvio.tv.ui.screens.settings
 
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.appearance.LocalAppearanceViewModel
+import com.nuvio.tv.ui.appearance.AppearancePolicy
+import com.nuvio.tv.ui.appearance.NotflixHomeCollectionViewModel
+import com.nuvio.tv.ui.appearance.notflixHomeCollectionTexts
+import com.nuvio.tv.domain.model.AppAppearance
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.mutableIntStateOf
 
 import android.app.Activity
 import android.content.Context
@@ -47,6 +54,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -84,6 +92,8 @@ import java.util.Locale
 @Composable
 fun ThemeSettingsScreen(
     viewModel: ThemeSettingsViewModel = hiltViewModel(),
+    collectionManagerReturnToken: Int = 0,
+    onNavigateToCollections: () -> Unit = {},
     onBackPress: () -> Unit
 ) {
     BackHandler { onBackPress() }
@@ -92,16 +102,40 @@ fun ThemeSettingsScreen(
         title = stringResource(R.string.appearance_title),
         subtitle = stringResource(R.string.appearance_subtitle)
     ) {
-        ThemeSettingsContent(viewModel = viewModel)
+        ThemeSettingsContent(viewModel = viewModel, collectionManagerReturnToken = collectionManagerReturnToken,
+            onNavigateToCollections = onNavigateToCollections)
     }
 }
 
 @Composable
 fun ThemeSettingsContent(
     viewModel: ThemeSettingsViewModel = hiltViewModel(),
-    initialFocusRequester: FocusRequester? = null
+    initialFocusRequester: FocusRequester? = null,
+    collectionManagerReturnToken: Int = 0,
+    onNavigateToCollections: () -> Unit = {},
+    embedded: Boolean = false
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val appearanceController = LocalAppearanceViewModel.current
+    val showAppearanceSelector = AppearancePolicy.NOTFLIX_AVAILABLE && appearanceController != null
+    val appearanceState = appearanceController?.state?.collectAsStateWithLifecycle()?.value
+    val notflix = notflixSettingsActive()
+    val unifiedSound = LocalNotflixSettingsFrame.current &&
+        notflixSettingsGroupVisible("AppearanceSelectionContent.notflix_preview_sound")
+    val soundLayoutViewModel = if (unifiedSound) hiltViewModel<LayoutSettingsViewModel>() else null
+    val themeChoiceFocus = remember { FocusRequester() }
+    val styleChoiceFocus = remember { FocusRequester() }
+    val ownCollectionManageFocus = remember { FocusRequester() }
+    var handledCollectionReturn by rememberSaveable { mutableIntStateOf(0) }
+    val restoringCollectionAtEntry = remember { collectionManagerReturnToken != handledCollectionReturn }
+    val collectionReturnTargetsCreator = restoringCollectionAtEntry && appearanceState?.context != null &&
+        appearanceState.effective == AppAppearance.NOTFLIX
+    // Keep the parent's entry requester attached to the productive return target. Otherwise
+    // Settings' delayed entry retry falls back by direction and steals focus after restoration.
+    val collectionManageFocus = if (collectionReturnTargetsCreator) initialFocusRequester ?: ownCollectionManageFocus else ownCollectionManageFocus
+    val selectorInitialFocus = if (collectionReturnTargetsCreator) null else initialFocusRequester
+    val screenLifecycle by androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsStateWithLifecycle()
+
     val appIconState by viewModel.appIconState.collectAsStateWithLifecycle()
     var showFontDialog by remember { mutableStateOf(false) }
     var showLanguageDialog by remember { mutableStateOf(false) }
@@ -152,35 +186,36 @@ fun ThemeSettingsContent(
             val wasEditing = showCustomThemeDialog
             showCustomThemeDialog = false
             restoreCustomThemeFocus = false
-            if (wasEditing) firstThemeFocusRequester.requestFocusAfterFrames()
+            if (wasEditing) (if (notflix) themeChoiceFocus else firstThemeFocusRequester).requestFocusAfterFrames()
         } else if (!showCustomThemeDialog && restoreCustomThemeFocus) {
             restoreCustomThemeFocus = false
-            customThemeFocusRequester.requestFocusAfterFrames()
+            (if (notflix) themeChoiceFocus else customThemeFocusRequester).requestFocusAfterFrames()
         }
     }
     val appliedSettingsUiStyle = NuvioTheme.settingsUiStyle
     LaunchedEffect(Unit) {
         if (viewModel.consumeStyleFocusRestore()) {
-            styleFocusRequesters[appliedSettingsUiStyle]?.requestFocusAfterFrames()
+            (if (notflix) styleChoiceFocus else styleFocusRequesters[appliedSettingsUiStyle])?.requestFocusAfterFrames()
         }
     }
 
     val themeScrollState = rememberScrollState()
     val themeRowState = rememberLazyListState()
     var initialTheme by remember { mutableStateOf<AppTheme?>(null) }
-    LaunchedEffect(uiState.themesLoaded) {
-        if (!uiState.themesLoaded || initialTheme != null) return@LaunchedEffect
-        initialTheme = uiState.selectedTheme
+    LaunchedEffect(uiState.themesLoaded, notflix) {
+        if (!uiState.themesLoaded) return@LaunchedEffect
+        val firstLoad = initialTheme == null
+        if (firstLoad) initialTheme = uiState.selectedTheme
         val selectedIndex = uiState.availableThemes.indexOf(initialTheme)
         if (selectedIndex < 0) return@LaunchedEffect
-        themeRowState.scrollToItem(selectedIndex)
-        initialFocusRequester?.requestFocusAfterFrames()
+        if (!notflix) {
+            themeRowState.scrollToItem(selectedIndex)
+            if (firstLoad) selectorInitialFocus?.requestFocusAfterFrames()
+        }
     }
-    Box(modifier = Modifier.fillMaxSize()) {
+    Box(modifier = if (embedded) Modifier.fillMaxWidth() else Modifier.fillMaxSize()) {
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .verticalScroll(themeScrollState),
+            modifier = if (embedded) Modifier.fillMaxWidth() else Modifier.fillMaxSize().verticalScroll(themeScrollState),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             SettingsDetailHeader(
@@ -188,60 +223,133 @@ fun ThemeSettingsContent(
                 subtitle = stringResource(R.string.appearance_subtitle)
             )
 
-            SettingsGroupCard(
+            if (showAppearanceSelector && appearanceController != null && appearanceState != null &&
+                notflixSettingsGroupVisible("AppearanceSelectionContent.")) {
+                LaunchedEffect(collectionManagerReturnToken, screenLifecycle, appearanceState.context, appearanceState.effective) {
+                    if (collectionManagerReturnToken != handledCollectionReturn &&
+                        screenLifecycle == androidx.lifecycle.Lifecycle.State.RESUMED && appearanceState.context != null) {
+                        if (appearanceState.effective != AppAppearance.NOTFLIX) handledCollectionReturn = collectionManagerReturnToken
+                    }
+                }
+                SettingsGroupCard(modifier = Modifier.fillMaxWidth()) {
+                    AppearanceSelectionContent(appearanceState, selectorInitialFocus,
+                        onSelectHomeMotion = appearanceController::selectHomeMotion,
+                        onSelectCardOpening = appearanceController::selectCardOpening,
+                        onSelectCardSize = appearanceController::selectCardSize,
+                        onSelectIntroEnabled = appearanceController::selectIntroEnabled,
+                        onSelectIntroSoundEnabled = appearanceController::selectIntroSoundEnabled,
+                onSelectPreviewEnabled = appearanceController::selectPreviewEnabled,
+                onSelectPreviewSoundEnabled = { enabled ->
+                    val context = appearanceState.context
+                    if (unifiedSound && soundLayoutViewModel != null && context != null) {
+                        val profileId = soundLayoutViewModel.trailerSoundProfileId()
+                        if (appearanceController.authorizesCollectionCreation(context, appearanceState.selectionGeneration)) {
+                            appearanceController.selectPreviewSoundEnabled(enabled) { authorized ->
+                                soundLayoutViewModel.synchronizeNotflixTrailerSound(enabled, profileId, authorized)
+                            }
+                        }
+                    } else appearanceController.selectPreviewSoundEnabled(enabled)
+                },
+                        onSelectUiSoundsEnabled = appearanceController::selectUiSoundsEnabled,
+                        onSelectWikipediaEnabled = appearanceController::selectWikipediaEnabled,
+                        collectionCreator = {
+                            val collectionCreator: NotflixHomeCollectionViewModel = hiltViewModel()
+                            val collectionState by collectionCreator.state.collectAsStateWithLifecycle()
+                            val collectionAccess by collectionCreator.access.collectAsStateWithLifecycle()
+                            val collectionTexts = notflixHomeCollectionTexts()
+                            NotflixHomeCollectionCreationContent(appearanceState, collectionState.forAppearance(appearanceState),
+                                homeName = collectionTexts.title,
+                                onCreate = { collectionCreator.create(appearanceState, collectionTexts,
+                                    java.time.Year.now().value, appearanceController::authorizesCollectionCreation) },
+                                onManage = {
+                                    appearanceState.context?.let { captured ->
+                                        if (appearanceController.authorizesCollectionCreation(captured, appearanceState.selectionGeneration))
+                                            onNavigateToCollections()
+                                    }
+                                }, manageFocusRequester = collectionManageFocus,
+                                restoreFocusToken = if (collectionManagerReturnToken != handledCollectionReturn) collectionManagerReturnToken else 0,
+                                onFocusRestored = { handledCollectionReturn = it }, access = collectionAccess)
+                        },
+                        onSelect = appearanceController::select)
+                }
+            }
+            if (notflixSettingsGroupVisible("ThemeSettingsScreen.appearance_color_theme", "ThemeSettingsScreen.appearance_amoled")) SettingsGroupCard(
                 modifier = Modifier.fillMaxWidth(),
                 title = stringResource(R.string.appearance_color_theme),
                 subtitle = stringResource(R.string.appearance_color_theme_subtitle)
             ) {
-                Box(modifier = Modifier.fillMaxWidth()) {
-                    LazyRow(
-                        state = themeRowState,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .settingsOptionRow(firstThemeFocusRequester),
-                        contentPadding = PaddingValues(horizontal = NuvioTheme.spacing.xs, vertical = NuvioTheme.spacing.xs),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        itemsIndexed(
-                            items = uiState.availableThemes,
-                            key = { _, theme -> theme.name }
-                        ) { themeIndex, theme ->
-                            ThemeSwatchChip(
-                                theme = theme,
-                                customColors = uiState.customThemeColors,
-                                isSelected = theme == uiState.selectedTheme,
-                                onClick = {
-                                    if (theme == AppTheme.CUSTOM) {
-                                        restoreCustomThemeFocus = true
-                                        showCustomThemeDialog = true
-                                    } else {
-                                        viewModel.onEvent(ThemeSettingsEvent.SelectTheme(theme))
-                                    }
-                                },
-                                modifier = if (
-                                    uiState.themesLoaded &&
-                                    theme == initialTheme &&
-                                    initialFocusRequester != null
-                                ) {
-                                    Modifier.focusRequester(initialFocusRequester)
-                                } else {
-                                    Modifier
-                                }.then(
-                                    if (themeIndex == 0) {
-                                        Modifier.focusRequester(firstThemeFocusRequester)
+                if (notflix) {
+                    SettingsSingleChoiceRow(
+                        settingId = "ThemeSettingsScreen.appearance_color_theme",
+                        title = stringResource(R.string.appearance_color_theme),
+                        value = uiState.selectedTheme.localizedName(),
+                        options = uiState.availableThemes.map { SettingsPickerOption(it, it.localizedName()) },
+                        selectedValue = uiState.selectedTheme,
+                        onOptionSelected = { theme ->
+                            if (theme == AppTheme.CUSTOM) {
+                                restoreCustomThemeFocus = true
+                                showCustomThemeDialog = true
+                            } else {
+                                viewModel.onEvent(ThemeSettingsEvent.SelectTheme(theme))
+                            }
+                        },
+                        focusRequester = themeChoiceFocus,
+                        stateKey = appearanceState?.context,
+                        modifier = Modifier.testTag("appearance-color-theme"),
+                        optionTestTag = { "appearance-color-theme-option-${it.name.lowercase()}" }
+                    )
+                } else {
+                    Box(modifier = Modifier.fillMaxWidth()) {
+                        LazyRow(
+                            state = themeRowState,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .settingsOptionRow(firstThemeFocusRequester),
+                            contentPadding = PaddingValues(horizontal = NuvioTheme.spacing.xs, vertical = NuvioTheme.spacing.xs),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            itemsIndexed(
+                                items = uiState.availableThemes,
+                                key = { _, theme -> theme.name }
+                            ) { themeIndex, theme ->
+                                ThemeSwatchChip(
+                                    theme = theme,
+                                    customColors = uiState.customThemeColors,
+                                    isSelected = theme == uiState.selectedTheme,
+                                    onClick = {
+                                        if (theme == AppTheme.CUSTOM) {
+                                            restoreCustomThemeFocus = true
+                                            showCustomThemeDialog = true
+                                        } else {
+                                            viewModel.onEvent(ThemeSettingsEvent.SelectTheme(theme))
+                                        }
+                                    },
+                                    modifier = if (
+                                        uiState.themesLoaded &&
+                                        theme == initialTheme &&
+                                        initialFocusRequester != null && !showAppearanceSelector
+                                    ) {
+                                        Modifier.focusRequester(initialFocusRequester)
                                     } else {
                                         Modifier
-                                    }
-                                ).then(
-                                    if (theme == AppTheme.CUSTOM) Modifier.focusRequester(customThemeFocusRequester)
-                                    else Modifier
+                                    }.then(
+                                        if (themeIndex == 0) {
+                                            Modifier.focusRequester(firstThemeFocusRequester)
+                                        } else {
+                                            Modifier
+                                        }
+                                    ).then(
+                                        if (theme == AppTheme.CUSTOM) Modifier.focusRequester(customThemeFocusRequester)
+                                        else Modifier
+                                    )
                                 )
-                            )
+                            }
                         }
+                        SettingsHorizontalScrollIndicators(state = themeRowState)
                     }
-                    SettingsHorizontalScrollIndicators(state = themeRowState)
                 }
                 SettingsToggleRow(
+                    settingId = "ThemeSettingsScreen.appearance_amoled_mode",
                     title = stringResource(R.string.appearance_amoled_mode),
                     subtitle = stringResource(R.string.appearance_amoled_mode_subtitle),
                     checked = uiState.amoledMode,
@@ -251,6 +359,7 @@ fun ThemeSettingsContent(
                 )
                 if (uiState.amoledMode) {
                     SettingsToggleRow(
+                        settingId = "ThemeSettingsScreen.appearance_amoled_surfaces_mode",
                         title = stringResource(R.string.appearance_amoled_surfaces_mode),
                         subtitle = stringResource(R.string.appearance_amoled_surfaces_mode_subtitle),
                         checked = uiState.amoledSurfacesMode,
@@ -263,41 +372,59 @@ fun ThemeSettingsContent(
                 }
             }
 
-            SettingsGroupCard(
+            if (notflixSettingsGroupVisible("ThemeSettingsScreen.appearance_settings_style")) SettingsGroupCard(
                 modifier = Modifier.fillMaxWidth(),
                 title = stringResource(R.string.appearance_settings_style),
                 subtitle = stringResource(R.string.appearance_settings_style_subtitle)
             ) {
-                val firstAvailableStyle = uiState.availableSettingsUiStyles.firstOrNull()
-                    ?: SettingsUiStyle.entries.first()
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(IntrinsicSize.Min)
-                        .padding(horizontal = NuvioTheme.spacing.xs, vertical = NuvioTheme.spacing.xs)
-                        .settingsOptionRow(styleFocusRequesters.getValue(firstAvailableStyle)),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    uiState.availableSettingsUiStyles.forEach { style ->
-                        SettingsStyleOptionCard(
-                            style = style,
-                            isSelected = style == uiState.settingsUiStyle,
-                            onClick = { viewModel.onEvent(ThemeSettingsEvent.SelectSettingsUiStyle(style)) },
-                            modifier = Modifier
-                                .weight(1f)
-                                .fillMaxHeight()
-                                .focusRequester(styleFocusRequesters.getValue(style))
-                        )
+                if (notflix) {
+                    SettingsSingleChoiceRow(
+                        settingId = "ThemeSettingsScreen.appearance_settings_style",
+                        title = stringResource(R.string.appearance_settings_style),
+                        value = uiState.settingsUiStyle.localizedName(),
+                        options = uiState.availableSettingsUiStyles.map {
+                            SettingsPickerOption(it, it.localizedName(), description = it.localizedDescription())
+                        },
+                        selectedValue = uiState.settingsUiStyle,
+                        onOptionSelected = { viewModel.onEvent(ThemeSettingsEvent.SelectSettingsUiStyle(it)) },
+                        focusRequester = styleChoiceFocus,
+                        stateKey = appearanceState?.context,
+                        modifier = Modifier.testTag("appearance-settings-style"),
+                        optionTestTag = { "appearance-settings-style-option-${it.name.lowercase()}" }
+                    )
+                } else {
+                    val firstAvailableStyle = uiState.availableSettingsUiStyles.firstOrNull()
+                        ?: SettingsUiStyle.entries.first()
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(IntrinsicSize.Min)
+                            .padding(horizontal = NuvioTheme.spacing.xs, vertical = NuvioTheme.spacing.xs)
+                            .settingsOptionRow(styleFocusRequesters.getValue(firstAvailableStyle)),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        uiState.availableSettingsUiStyles.forEach { style ->
+                            SettingsStyleOptionCard(
+                                style = style,
+                                isSelected = style == uiState.settingsUiStyle,
+                                onClick = { viewModel.onEvent(ThemeSettingsEvent.SelectSettingsUiStyle(style)) },
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .fillMaxHeight()
+                                    .focusRequester(styleFocusRequesters.getValue(style))
+                            )
+                        }
                     }
                 }
             }
 
-            SettingsGroupCard(
+            if (notflixSettingsGroupVisible("ThemeSettingsScreen.appearance_app_icon_and_banner")) SettingsGroupCard(
                 modifier = Modifier.fillMaxWidth(),
                 title = stringResource(R.string.appearance_launcher_artwork),
                 subtitle = stringResource(R.string.appearance_launcher_artwork_subtitle)
             ) {
                 SettingsActionRow(
+                    settingId = "ThemeSettingsScreen.appearance_app_icon_and_banner",
                     title = stringResource(R.string.appearance_app_icon_and_banner),
                     subtitle = stringResource(R.string.appearance_app_icon_and_banner_subtitle),
                     value = appIconState.selected.localizedName(),
@@ -330,20 +457,22 @@ fun ThemeSettingsContent(
                 )
             }
 
-            AmbientModeSettingsCard()
+            if (notflixSettingsGroupVisible("AmbientModeSettings.")) AmbientModeSettingsCard()
 
-            SettingsGroupCard(
+            if (notflixSettingsGroupVisible("ThemeSettingsScreen.appearance_font", "ThemeSettingsScreen.appearance_language")) SettingsGroupCard(
                 modifier = Modifier.fillMaxWidth(),
                 title = stringResource(R.string.appearance_font_and_language),
                 subtitle = stringResource(R.string.appearance_font_and_language_subtitle)
             ) {
                 SettingsActionRow(
+                    settingId = "ThemeSettingsScreen.appearance_font",
                     title = stringResource(R.string.appearance_font),
                     subtitle = stringResource(R.string.appearance_font_subtitle),
                     value = uiState.selectedFont.displayName,
                     onClick = { showFontDialog = true }
                 )
                 SettingsActionRow(
+                    settingId = "ThemeSettingsScreen.appearance_language",
                     title = stringResource(R.string.appearance_language),
                     subtitle = stringResource(R.string.appearance_language_subtitle),
                     value = currentLocaleName,
@@ -351,7 +480,7 @@ fun ThemeSettingsContent(
                 )
             }
         }
-        SettingsVerticalScrollIndicators(state = themeScrollState)
+        if (!embedded) SettingsVerticalScrollIndicators(state = themeScrollState)
     }
 
     if (showCustomThemeDialog && AppTheme.CUSTOM in uiState.availableThemes) {

@@ -43,7 +43,9 @@ data class CachedNextUpItem(
     val contentLanguage: String? = null,
     val ratingVisible: Boolean = true,
     /** The last known "N EP left" count, so the badge can show before the next meta fetch. */
-    val remainingEpisodes: Int? = null
+    val remainingEpisodes: Int? = null,
+    /** Classification carried from meta for device-local age filtering. */
+    val ageRating: String? = null
 )
 
 data class CachedInProgressItem(
@@ -69,7 +71,9 @@ data class CachedInProgressItem(
     val contentLanguage: String? = null,
     val ratingVisible: Boolean = true,
     /** The last known "N EP left" count, so the badge can show before the next meta fetch. */
-    val remainingEpisodes: Int? = null
+    val remainingEpisodes: Int? = null,
+    /** Classification carried from meta for device-local age filtering. */
+    val ageRating: String? = null
 )
 
 /**
@@ -124,12 +128,20 @@ class ContinueWatchingEnrichmentCache @Inject constructor(
             try {
                 val file = nextUpFile()
                 if (!file.exists()) return@withContext emptyList()
-                val items: List<CachedNextUpItem> =
-                    gson.fromJson(file.readText(), object : TypeToken<List<CachedNextUpItem>>() {}.type)
-                        ?: emptyList()
-                // Live TV fork: a cache written by another build of the app (its field names
-                // differ) reads back with missing values; drop it, it's rebuilt straight away.
-                if (items.all { it.intact() }) items else { file.delete(); emptyList() }
+                val parsed: List<CachedNextUpItem> = gson.fromJson(
+                    file.readText(),
+                    object : TypeToken<List<CachedNextUpItem>>() {}.type
+                ) ?: return@withContext emptyList()
+                @Suppress("SENSELESS_COMPARISON")
+                val valid = parsed.filter {
+                    it != null && it.contentId != null && it.contentType != null &&
+                        it.name != null && it.videoId != null && it.genres != null &&
+                        it.intact()
+                }
+                if (valid.size != parsed.size) {
+                    runCatching { file.delete() }
+                }
+                valid
             } catch (e: Exception) {
                 Log.w(TAG, "Failed to read next-up cache: ${e.message}")
                 emptyList()
@@ -176,11 +188,20 @@ class ContinueWatchingEnrichmentCache @Inject constructor(
             try {
                 val file = inProgressFile()
                 if (!file.exists()) return@withContext emptyList()
-                val items: List<CachedInProgressItem> =
-                    gson.fromJson(file.readText(), object : TypeToken<List<CachedInProgressItem>>() {}.type)
-                        ?: emptyList()
-                // Live TV fork: see getNextUpSnapshot.
-                if (items.all { it.intact() }) items else { file.delete(); emptyList() }
+                val parsed: List<CachedInProgressItem> = gson.fromJson(
+                    file.readText(),
+                    object : TypeToken<List<CachedInProgressItem>>() {}.type
+                ) ?: return@withContext emptyList()
+                @Suppress("SENSELESS_COMPARISON")
+                val valid = parsed.filter {
+                    it != null && it.contentId != null && it.contentType != null &&
+                        it.name != null && it.videoId != null && it.genres != null &&
+                        it.intact()
+                }
+                if (valid.size != parsed.size) {
+                    runCatching { file.delete() }
+                }
+                valid
             } catch (e: Exception) {
                 Log.w(TAG, "Failed to read in-progress cache: ${e.message}")
                 emptyList()
@@ -245,6 +266,43 @@ class ContinueWatchingEnrichmentCache @Inject constructor(
                 atomicWrite(noNextUpFile(), gson.toJson(seeds))
             } catch (e: Exception) {
                 Log.w(TAG, "Failed to write no next-up cache: ${e.message}")
+            }
+        }
+    }
+
+    /**
+     * Immediately removes a deleted title from both disk caches so a failing remote
+     * refresh cannot resurrect an item the user explicitly removed from Continue Watching.
+     */
+    suspend fun removeContentId(contentId: String) = withContext(Dispatchers.IO) {
+        mutex.withLock {
+            try {
+                val ipFile = inProgressFile()
+                if (ipFile.exists()) {
+                    val parsed: List<CachedInProgressItem> = gson.fromJson(
+                        ipFile.readText(),
+                        object : TypeToken<List<CachedInProgressItem>>() {}.type
+                    ) ?: emptyList()
+                    val filtered = parsed.filterNot { it?.contentId.equals(contentId, ignoreCase = true) }
+                    if (filtered.size != parsed.size) {
+                        atomicWrite(ipFile, gson.toJson(filtered))
+                        lastInProgressHash = filtered.hashCode()
+                    }
+                }
+                val nuFile = nextUpFile()
+                if (nuFile.exists()) {
+                    val parsed: List<CachedNextUpItem> = gson.fromJson(
+                        nuFile.readText(),
+                        object : TypeToken<List<CachedNextUpItem>>() {}.type
+                    ) ?: emptyList()
+                    val filtered = parsed.filterNot { it?.contentId.equals(contentId, ignoreCase = true) }
+                    if (filtered.size != parsed.size) {
+                        atomicWrite(nuFile, gson.toJson(filtered))
+                        lastNextUpHash = filtered.hashCode()
+                    }
+                }
+            } catch (e: Exception) {
+                Log.w(TAG, "Failed to remove $contentId from CW cache: ${e.message}")
             }
         }
     }

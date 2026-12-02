@@ -89,6 +89,7 @@ class ProfileSyncService @Inject constructor(
                 postgrest.rpc("sync_push_profiles", params)
             }
 
+            profileManager.markProfilesSynced(profiles.map { it.id }.toSet())
             Log.d(TAG, "Pushed ${profiles.size} profiles to remote")
             Result.success(Unit)
         } catch (e: Exception) {
@@ -127,8 +128,9 @@ class ProfileSyncService @Inject constructor(
                 }
 
                 if (profiles.isNotEmpty()) {
-                    profileManager.replaceAllProfiles(profiles)
-                    Log.d(TAG, "Merged ${profiles.size} remote profiles into local store")
+                    val keptLocal = profileManager.replaceAllProfiles(profiles)
+                    Log.d(TAG, "Merged ${profiles.size} remote profiles into local store keptLocal=$keptLocal")
+                    if (keptLocal) pushToRemote()
                 }
 
                 val currentUserId = (authManager.authState.value as? AuthState.FullAccount)?.userId

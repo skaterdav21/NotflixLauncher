@@ -46,16 +46,21 @@ private data class CatalogUpdateResult(
 @OptIn(FlowPreview::class)
 internal fun HomeViewModel.observeCollectionsPipeline() {
     viewModelScope.launch {
-        collectionsDataStore.collections
-            .distinctUntilChanged()
-            .debounce(300)
-            .collectLatest { collections ->
-                // Deduplicate by collection ID (keep last occurrence) to prevent
-                // duplicate LazyColumn keys when users import overlapping collections.
-                collectionsCache = collections.associateBy { it.id }.values.toList()
-                rebuildCatalogOrder(addonsCache)
-                scheduleUpdateCatalogRows()
-            }
+        profileManager.activeProfileId.collectLatest { capturedProfile ->
+            collectionsDataStore.collections
+                .distinctUntilChanged()
+                .debounce { if (_uiState.value.notflixPresentationActive) 0L else 300L }
+                .collectLatest { collections ->
+                    if (profileManager.activeProfileId.value == capturedProfile) {
+                        // Official flow, scoped by its captured profile; never publish an old profile's emission.
+                        collectionsCache = collections.associateBy { it.id }.values.toList()
+                        notflixCollectionsProfile = capturedProfile
+                        configureNotflixCollectionRows()
+                        rebuildCatalogOrder(addonsCache)
+                        scheduleUpdateCatalogRows()
+                    }
+                }
+        }
     }
 }
 
@@ -77,6 +82,7 @@ internal fun HomeViewModel.loadHomeCatalogOrderPreferencePipeline() {
     viewModelScope.launch {
         layoutPreferenceDataStore.homeCatalogOrderKeys.collectLatest { keys ->
             homeCatalogOrderKeys = keys
+            _uiState.update { it.copy(homeCatalogOrderKeys = keys) }
             rebuildCatalogOrder(addonsCache)
             scheduleUpdateCatalogRows()
         }
@@ -99,6 +105,7 @@ internal fun HomeViewModel.loadDisabledHomeCatalogPreferencePipeline() {
             val newKeys = keys.toSet()
             if (newKeys == disabledHomeCatalogKeys) return@collectLatest
             disabledHomeCatalogKeys = newKeys
+            _uiState.update { it.copy(disabledHomeCatalogKeys = newKeys) }
             rebuildCatalogOrder(addonsCache)
             if (addonsCache.isNotEmpty()) {
                 loadAllCatalogsPipeline(addonsCache)
@@ -125,10 +132,18 @@ internal fun HomeViewModel.observeTmdbSettingsPipeline() {
                 val languageChanged = currentTmdbSettings.language != settings.language
                 currentTmdbSettings = settings
                 val tmdbEnabledForLayout = settings.enabled &&
-                    (_uiState.value.homeLayout != HomeLayout.MODERN || settings.modernHomeEnabled)
+                    (_uiState.value.notflixPresentationActive || _uiState.value.homeLayout != HomeLayout.MODERN || settings.modernHomeEnabled)
                 val enrichEnabled = tmdbEnabledForLayout || externalMetaPrefetchEnabled
                 _uiState.update { it.copy(heroEnrichmentEnabled = enrichEnabled) }
                 if (languageChanged) {
+                    if (_uiState.value.notflixPresentationActive) {
+                        tmdbEnrichFocusJob?.cancel()
+                        adjacentItemPrefetchJob?.cancel()
+                        pendingTmdbEnrichItemId = null
+                        pendingAdjacentPrefetchItemId = null
+                        setEnrichingItemId(null)
+                        enrichmentMergedIds.clear()
+                    }
                     // Allow re-enrichment with the updated TMDB metadata selection on next focus.
                     prefetchedTmdbIds.clear()
                     prefetchedExternalMetaIds.clear()
@@ -150,6 +165,7 @@ internal fun HomeViewModel.observeInstalledAddonsPipeline() {
             .distinctUntilChanged()
             .collectLatest { addons ->
                 addonsCache = addons
+                configureNotflixCollectionRows()
                 loadAllCatalogsPipeline(addons)
             }
     }
@@ -174,6 +190,8 @@ internal suspend fun HomeViewModel.loadAllCatalogsPipeline(
     lastHomeCatalogRefreshAtMs = android.os.SystemClock.elapsedRealtime()
     catalogLoadGeneration += 1
     val generation = catalogLoadGeneration
+    synchronized(catalogStateLock) { notflixCatalogLedger.begin(generation) }
+    _uiState.update { it.copy(notflixCatalog = it.notflixCatalog.copy(configured = false)) }
     cancelInFlightCatalogLoads()
 
     // On reload (not first load), keep existing UI data visible while new
@@ -213,6 +231,10 @@ internal suspend fun HomeViewModel.loadAllCatalogsPipeline(
 
     try {
         if (addons.isEmpty()) {
+            synchronized(catalogStateLock) { notflixCatalogLedger.configure(generation, emptyList()) }
+            _uiState.update { it.copy(notflixCatalog = NotflixCatalogSnapshot(
+                profileManager.activeProfileId.value, generation, true)) }
+
             catalogsLoadInProgress = false
             _uiState.update { it.copy(isLoading = false, error = appContext.getString(R.string.home_empty_no_sources_title)) }
             return
@@ -230,6 +252,10 @@ internal suspend fun HomeViewModel.loadAllCatalogsPipeline(
         val hasHeroSelections = heroCatalogSet.isNotEmpty()
 
         if (isCatalogOrderEmpty() && !hasHeroSelections) {
+            synchronized(catalogStateLock) { notflixCatalogLedger.configure(generation, emptyList()) }
+            _uiState.update { it.copy(notflixCatalog = NotflixCatalogSnapshot(
+                profileManager.activeProfileId.value, generation, true)) }
+
             catalogsLoadInProgress = false
             _uiState.update { it.copy(isLoading = false, error = appContext.getString(R.string.home_error_no_catalog_addons)) }
             return
@@ -269,6 +295,10 @@ internal suspend fun HomeViewModel.loadAllCatalogsPipeline(
 
         val allCatalogsToLoad = catalogsToLoad + heroOnlyCatalogs
         if (allCatalogsToLoad.isEmpty()) {
+            synchronized(catalogStateLock) { notflixCatalogLedger.configure(generation, emptyList()) }
+            _uiState.update { it.copy(notflixCatalog = NotflixCatalogSnapshot(
+                profileManager.activeProfileId.value, generation, true)) }
+
             // No home catalogs and no hero catalogs to load —
             // but collections may still exist to render.
             catalogsLoadInProgress = false
@@ -340,6 +370,14 @@ internal suspend fun HomeViewModel.loadAllCatalogsPipeline(
             }
         }
 
+        synchronized(catalogStateLock) {
+            notflixCatalogLedger.configure(generation, (eagerHomeCatalogs + lazyHomeCatalogs).map { (addon, catalog) ->
+                NotflixCatalogLedger.Descriptor(
+                    catalogKey(addon.id, catalog.apiType, catalog.id), displayTitle(addon, catalog),
+                    catalogRowStableKey(addon.id, addon.baseUrl, catalog.apiType, catalog.id)
+                )
+            })
+        }
         lazyHomeCatalogs.forEach { (addon, catalog) ->
             val key = catalogKey(addonId = addon.id, type = catalog.apiType, catalogId = catalog.id)
             synchronized(catalogStateLock) {
@@ -443,6 +481,9 @@ internal fun HomeViewModel.loadCatalogPipeline(
                 HomeViewModel.TAG,
                 "HomeDiag start addon=${addon.id} name=${addon.name} type=${catalog.apiType} catalog=${catalog.id} base=${addon.baseUrl.take(120)}"
             )
+            synchronized(catalogStateLock) {
+                notflixCatalogLedger.outcome(generation, catalogKey(addon.id, catalog.apiType, catalog.id), NotflixRowPhase.PENDING)
+            }
             val supportsSkip = catalog.supportsExtra("skip")
             val skipStep = catalog.skipStep()
             Log.d(
@@ -468,8 +509,11 @@ internal fun HomeViewModel.loadCatalogPipeline(
                             type = catalog.apiType,
                             catalogId = catalog.id
                         )
-                        if (!isRefresh || !mergeRefreshedCatalogRow(key, result.data, requestedByUser, forceReplace)) {
-                            replaceCatalogRow(key, result.data)
+                        synchronized(catalogStateLock) {
+                            if (!isRefresh || !mergeRefreshedCatalogRow(key, result.data, requestedByUser, forceReplace)) {
+                                replaceCatalogRow(key, result.data)
+                            }
+                            notflixCatalogLedger.outcome(generation, key, NotflixRowPhase.READY)
                         }
                         // Trigger MDBList batch for newly loaded catalog data.
                         onCatalogRowItemsChanged(key)
@@ -518,6 +562,7 @@ internal fun HomeViewModel.loadCatalogPipeline(
                         // Remove placeholder on error so it doesn't show forever
                         synchronized(catalogStateLock) {
                             placeholderDescriptors.removeAll { it.catalogKey == errorKey }
+                            notflixCatalogLedger.outcome(generation, errorKey, NotflixRowPhase.ERROR)
                         }
                         if (!hasCountedCompletion) {
                             pendingCatalogLoads = (pendingCatalogLoads - 1).coerceAtLeast(0)
@@ -560,14 +605,11 @@ internal fun HomeViewModel.loadMoreCatalogItemsPipeline(catalogId: String, addon
         return
     }
 
+    val addon = addonsCache.find { it.id == addonId } ?: return
     updateCatalogRow(key) { it.copy(isLoading = true) }
     _loadingCatalogs.update { it + key }
 
     viewModelScope.launch {
-        val addon = addonsCache.find { it.id == addonId }
-        if (addon == null) {
-            return@launch
-        }
 
         val nextSkip = currentRow.nextCatalogSkip()
         catalogRepository.getCatalog(
@@ -603,27 +645,53 @@ internal fun HomeViewModel.loadMoreCatalogItemsPipeline(catalogId: String, addon
 }
 
 internal suspend fun HomeViewModel.updateCatalogRowsPipeline() {
-    val (orderedKeys, catalogSnapshot) = snapshotCatalogState()
+    val generation = catalogLoadGeneration
+    val notflixVisit = notflixCollectionVisit.takeIf { _uiState.value.notflixPresentationActive }
+    val profile = profileManager.activeProfileId.value
+    fun stillCurrent() = notflixVisit == null ||
+        (_uiState.value.notflixPresentationActive && notflixCollectionVisit == notflixVisit &&
+            generation == catalogLoadGeneration && profileManager.activeProfileId.value == profile)
+    val tmdbAvailable = tmdbAvailability.isEnabled()
+    if (_uiState.value.ageTmdbKeyAvailable != tmdbAvailable) {
+        _uiState.update { it.copy(ageTmdbKeyAvailable = tmdbAvailable) }
+    }
+    val (orderedKeys, catalogSnapshot, notflixCaptured) = synchronized(catalogStateLock) {
+        val (order, data) = snapshotCatalogState()
+        Triple(order, data, notflixCatalogLedger.snapshot(generation, profileManager.activeProfileId.value,
+            data, _uiState.value.notflixCatalog))
+    }
     val collectionsSnapshot = collectionsCache.associateBy { "collection_${it.id}" }
     val heroCatalogKeys = currentHeroCatalogKeys
     val currentLayout = _uiState.value.homeLayout
     val currentGridItems = _uiState.value.gridItems
     val heroSectionEnabled = _uiState.value.heroSectionEnabled
     val hideUnreleased = _uiState.value.hideUnreleasedContent
+    val ageLimit = ageGate.currentLimit()
+    val notflixKidsFastPath = _uiState.value.notflixPresentationActive &&
+        com.nuvio.tv.core.profile.isKidsAgeLimit(ageLimit)
+    val hiddenKeys = _uiState.value.hiddenTitleKeys
     val titlesSnapshot = customCatalogTitles
 
     val (displayRows, baseHeroItems, baseGridItems, fullRowsFiltered) = withContext(Dispatchers.Default) {
+        suspend fun filterRowsForPresentation(rows: List<CatalogRow>): List<CatalogRow> {
+            // Notflix Kids Home projects only its own TMDB Kids rows; skip filtering adult addon rows
+            // so they never starve the shared AgeRatingResolver semaphore.
+            if (notflixKidsFastPath) return emptyList()
+            val ageFiltered = if (ageLimit == null) rows else rows.map { ageGate.filterRow(it) }
+            return if (hiddenKeys.isEmpty()) ageFiltered else ageFiltered.map { it.filteredForHiddenTitles(hiddenKeys) }
+        }
+
         val rawRows = orderedKeys.mapNotNull { key ->
             val row = catalogSnapshot[key] ?: return@mapNotNull null
             val custom = titlesSnapshot[key]
             if (!custom.isNullOrBlank()) row.copy(catalogName = custom) else row
         }
-        val orderedRows = if (hideUnreleased) {
+        val orderedRows = filterRowsForPresentation((if (hideUnreleased) {
             val today = LocalDate.now()
             rawRows.map { it.filterReleasedItems(today) }
         } else {
             rawRows
-        }
+        }))
         val selectedHeroCatalogSet = heroCatalogKeys.toSet()
         val orderedKeySet = orderedKeys.toSet()
         val selectedHeroRows = if (selectedHeroCatalogSet.isNotEmpty()) {
@@ -637,12 +705,12 @@ internal suspend fun HomeViewModel.updateCatalogRowsPipeline() {
             val heroOnlyRows = selectedHeroCatalogSet
                 .filter { it !in orderedKeySet }
                 .mapNotNull { catalogSnapshot[it] }
-            val heroOnlyFiltered = if (hideUnreleased) {
+            val heroOnlyFiltered = filterRowsForPresentation(if (hideUnreleased) {
                 val today = LocalDate.now()
                 heroOnlyRows.map { it.filterReleasedItems(today) }
             } else {
                 heroOnlyRows
-            }
+            })
             fromOrdered + heroOnlyFiltered
         } else {
             emptyList()
@@ -654,12 +722,16 @@ internal suspend fun HomeViewModel.updateCatalogRowsPipeline() {
             )
         }
         fun slotShuffled(rows: List<CatalogRow>, filter: (MetaPreview) -> Boolean, currentOrder: List<String>): List<MetaPreview> {
-            val totalCatalogs = rows.size.coerceAtLeast(1)
-            val baseSlot = 7 / totalCatalogs
-            val remainder = 7 % totalCatalogs
+            val targetCount = 7
+            val eligibleRows = rows.filter { row -> row.items.any(filter) }
+            if (eligibleRows.isEmpty()) return emptyList()
+            val totalCatalogs = eligibleRows.size
+            val baseSlot = targetCount / totalCatalogs
+            val remainder = targetCount % totalCatalogs
             val seen = mutableSetOf<String>()
             val result = mutableListOf<MetaPreview>()
-            rows.forEachIndexed { index, row ->
+            val leftovers = mutableListOf<ArrayDeque<MetaPreview>>()
+            eligibleRows.forEachIndexed { index, row ->
                 val slot = baseSlot + if (index < remainder) 1 else 0
                 val existing = currentOrder.filter { id -> row.items.any { it.id == id } }
                 val byId = row.items.filter(filter).associateBy { it.id }
@@ -668,9 +740,32 @@ internal suspend fun HomeViewModel.updateCatalogRowsPipeline() {
                     row = row,
                     candidates = byId.values.filter { it.id !in existing }
                 )
-                // Filter out duplicates but keep taking until slot is filled
-                val unique = (ordered + new).filter { seen.add(it.id) }
-                result += unique.take(slot)
+                val candidates = (ordered + new).distinctBy { it.id }
+                var taken = 0
+                val remaining = ArrayDeque<MetaPreview>()
+                for (item in candidates) {
+                    if (taken < slot && seen.add(item.id)) {
+                        result += item
+                        taken++
+                    } else if (item.id !in seen) {
+                        remaining.addLast(item)
+                    }
+                }
+                if (remaining.isNotEmpty()) leftovers += remaining
+            }
+            // Redistribute any unfilled slots round-robin so sparse/empty catalogs never shrink the carousel.
+            while (result.size < targetCount && leftovers.isNotEmpty()) {
+                val iterator = leftovers.iterator()
+                while (iterator.hasNext() && result.size < targetCount) {
+                    val queue = iterator.next()
+                    var picked: MetaPreview? = null
+                    while (queue.isNotEmpty() && picked == null) {
+                        val candidate = queue.removeFirst()
+                        if (seen.add(candidate.id)) picked = candidate
+                    }
+                    if (picked != null) result += picked
+                    if (queue.isEmpty()) iterator.remove()
+                }
             }
             return result
         }
@@ -691,12 +786,12 @@ internal suspend fun HomeViewModel.updateCatalogRowsPipeline() {
             val nonOrderedRows = catalogSnapshot.keys
                 .filter { it !in orderedKeySet }
                 .mapNotNull { catalogSnapshot[it] }
-            if (hideUnreleased) {
+            filterRowsForPresentation(if (hideUnreleased) {
                 val today = LocalDate.now()
                 nonOrderedRows.map { it.filterReleasedItems(today) }
             } else {
                 nonOrderedRows
-            }
+            })
         }
         val fallbackHeroItemsWithArtwork = slotShuffled(
             allHeroFallbackRows, { it.hasHeroArtwork() }, currentHeroOrder
@@ -742,13 +837,14 @@ internal suspend fun HomeViewModel.updateCatalogRowsPipeline() {
         CatalogUpdateResult(computedDisplayRows, computedHeroItems, emptyList(), orderedRows)
     }
 
+    if (!stillCurrent()) return
     _fullCatalogRows.update { rows ->
         if (rows == fullRowsFiltered) rows else fullRowsFiltered
     }
 
     heroItemOrder = baseHeroItems.map { it.id }
 
-    val (computedHomeRows, nextGridItems) = withContext(Dispatchers.Default) {
+    val computedPresentation = withContext(Dispatchers.Default) {
         val computedHomeRows = buildList {
             val displayRowsByKey = displayRows.associateBy { it.legacyKey() }
             // Build a lookup of placeholder descriptors by key for lazy catalogs
@@ -909,17 +1005,76 @@ internal suspend fun HomeViewModel.updateCatalogRowsPipeline() {
         currentGridItems
     }
 
-        computedHomeRows to nextGridItems
+        val projected = notflixSnapshot(
+            notflixCaptured,
+            orderedKeys,
+            fullRowsFiltered,
+            collectionsSnapshot.values.toList()
+        )
+        val notflixHeroSource = if (projected.heroItems.isNotEmpty() && notflixKidsFastPath) {
+            projected.heroItems
+        } else {
+            val combined = LinkedHashMap<String, MetaPreview>()
+            baseHeroItems.forEach { combined.putIfAbsent("${it.apiType.lowercase()}:${it.id.lowercase()}", it) }
+            if (combined.size < 6) {
+                projected.rows.asSequence()
+                    .flatMap { it.catalog?.items.orEmpty().asSequence() }
+                    .filter { !it.background.isNullOrBlank() || !it.poster.isNullOrBlank() }
+                    .forEach { item ->
+                        if (combined.size < 6) {
+                            combined.putIfAbsent("${item.apiType.lowercase()}:${item.id.lowercase()}", item)
+                        }
+                    }
+            }
+            combined.values.toList()
+        }
+        val computedNotflixRows = projected.copy(heroItems = notflixHeroSource)
+
+        Triple(computedHomeRows, nextGridItems, computedNotflixRows)
     }
 
+    if (!stillCurrent()) return
+    val (computedHomeRows, nextGridItems, notflixRows) = computedPresentation
     // Clear any stale error when content is now available (e.g., hero
     // catalogs loaded after the initial startup race set an error).
     val hasContent = computedHomeRows.isNotEmpty() || baseHeroItems.isNotEmpty() || displayRows.isNotEmpty()
+    if (hasContent && startupGracePeriodActive) {
+        startupGracePeriodActive = false
+        deferredEnrichItem?.let { item ->
+            deferredEnrichItem = null
+            onItemFocusPipeline(item)
+        }
+    }
+
+    val tmdbSettings = currentTmdbSettings
+    val tmdbEnabledForCurrentLayout = tmdbSettings.enabled &&
+        (_uiState.value.notflixPresentationActive || currentLayout != HomeLayout.MODERN || tmdbSettings.modernHomeEnabled)
+    val shouldUseEnrichedHeroItems = tmdbEnabledForCurrentLayout &&
+        (tmdbSettings.useArtwork || tmdbSettings.useBasicInfo || tmdbSettings.useDetails)
+    val heroItemsToEnrich = if (_uiState.value.notflixPresentationActive && notflixRows.heroItems.isNotEmpty()) {
+        notflixRows.heroItems
+    } else {
+        baseHeroItems
+    }
+    val initialHeroSignature = if (shouldUseEnrichedHeroItems && heroItemsToEnrich.isNotEmpty()) {
+        heroEnrichmentSignaturePipeline(heroItemsToEnrich, tmdbSettings)
+    } else null
+    val initialHeroItems = if (initialHeroSignature != null && lastHeroEnrichmentSignature == initialHeroSignature && lastHeroEnrichedItems.isNotEmpty()) {
+        lastHeroEnrichedItems
+    } else {
+        heroItemsToEnrich
+    }
+    val initialNotflixRows = if (_uiState.value.notflixPresentationActive && initialHeroItems.isNotEmpty()) {
+        notflixRows.copy(heroItems = initialHeroItems)
+    } else {
+        notflixRows
+    }
 
     _uiState.update { state ->
         state.copy(
+            notflixCatalog = if (generation == catalogLoadGeneration) initialNotflixRows else state.notflixCatalog,
             catalogRows = if (state.catalogRows == displayRows) state.catalogRows else displayRows,
-            heroItems = if (state.heroItems == baseHeroItems) state.heroItems else baseHeroItems,
+            heroItems = if (state.heroItems == initialHeroItems) state.heroItems else initialHeroItems,
             gridItems = if (state.gridItems == nextGridItems) state.gridItems else nextGridItems,
             homeRows = if (state.homeRows == computedHomeRows) state.homeRows else computedHomeRows,
             isLoading = false,
@@ -927,21 +1082,17 @@ internal suspend fun HomeViewModel.updateCatalogRowsPipeline() {
         )
     }
 
-    val tmdbSettings = currentTmdbSettings
-    val tmdbEnabledForCurrentLayout = tmdbSettings.enabled &&
-        (currentLayout != HomeLayout.MODERN || tmdbSettings.modernHomeEnabled)
-    val shouldUseEnrichedHeroItems = tmdbEnabledForCurrentLayout &&
-        (tmdbSettings.useArtwork || tmdbSettings.useBasicInfo || tmdbSettings.useDetails)
-
-    if (shouldUseEnrichedHeroItems && baseHeroItems.isNotEmpty()) {
+    if (shouldUseEnrichedHeroItems && heroItemsToEnrich.isNotEmpty()) {
         heroEnrichmentJob?.cancel()
         heroEnrichmentJob = viewModelScope.launch {
-            val enrichmentSignature = heroEnrichmentSignaturePipeline(baseHeroItems, tmdbSettings)
-            if (lastHeroEnrichmentSignature == enrichmentSignature) {
+            val enrichmentSignature = initialHeroSignature ?: heroEnrichmentSignaturePipeline(heroItemsToEnrich, tmdbSettings)
+            if (lastHeroEnrichmentSignature == enrichmentSignature && lastHeroEnrichedItems.isNotEmpty()) {
                 val cached = lastHeroEnrichedItems
                 _uiState.update { state ->
                     state.copy(
                         heroItems = if (state.heroItems == cached) state.heroItems else cached,
+                        notflixCatalog = if (state.notflixCatalog.heroItems == cached) state.notflixCatalog
+                            else state.notflixCatalog.copy(heroItems = cached),
                         gridItems = if (currentLayout == HomeLayout.GRID) {
                             val enrichedGrid = replaceGridHeroItemsPipeline(state.gridItems, cached)
                             if (state.gridItems == enrichedGrid) state.gridItems else enrichedGrid
@@ -949,12 +1100,15 @@ internal suspend fun HomeViewModel.updateCatalogRowsPipeline() {
                     )
                 }
             } else {
-                val enrichedItems = enrichHeroItemsPipeline(baseHeroItems, tmdbSettings)
+                val enrichedItems = enrichHeroItemsPipeline(heroItemsToEnrich, tmdbSettings)
+                if (!stillCurrent()) return@launch
                 lastHeroEnrichmentSignature = enrichmentSignature
                 lastHeroEnrichedItems = enrichedItems
                 _uiState.update { state ->
                     state.copy(
                         heroItems = if (state.heroItems == enrichedItems) state.heroItems else enrichedItems,
+                        notflixCatalog = if (state.notflixCatalog.heroItems == enrichedItems) state.notflixCatalog
+                            else state.notflixCatalog.copy(heroItems = enrichedItems),
                         gridItems = if (currentLayout == HomeLayout.GRID) {
                             val enrichedGrid = replaceGridHeroItemsPipeline(state.gridItems, enrichedItems)
                             if (state.gridItems == enrichedGrid) state.gridItems else enrichedGrid

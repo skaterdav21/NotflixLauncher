@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 10.10: «What&apos;s new», texts of the TV (the items the phone also has). -->
+    <string name="notflix_tv_whats_new_title">Notflix میں نیا کیا ہے</string>
+    <string name="notflix_tv_whats_new_version">ورژن %1$s</string>
+    <string name="notflix_tv_whats_new_ack">سمجھ گیا</string>
+    <string-array name="notflix_tv_whats_new_items">
+        <item>Plex Media Server: plex.tv/link پر کوڈ سے سائن ان کریں۔</item>
+        <item>اپنی مرضی کے پوسٹر (BetterPoster، RPDB…) ٹی وی اور فون میں سنک ہوتے ہیں، اور آپ «میری فہرست» اور «آپ کے لیے» قطاریں چھپا سکتے ہیں۔</item>
+        <item>سب ٹائٹل اپنا اصل نام اور فارمیٹ دکھاتے ہیں، ASS/SSA کے الگ انداز اور اختیاری آڈیو سنک کے ساتھ۔</item>
+        <item>والدین کی رہنمائی تقریباً ہمیشہ، اور اگلی قسط پہلے سے لوڈ ہوتی ہے تاکہ فوراً شروع ہو۔</item>
+    </string-array>
+</resources>

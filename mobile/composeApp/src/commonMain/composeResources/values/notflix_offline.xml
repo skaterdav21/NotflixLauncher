@@ -1,0 +1,15 @@
+<resources>
+    <string name="notflix_offline_send">Send to TV</string>
+    <string name="notflix_offline_address">Address or QR link</string>
+    <string name="notflix_offline_code">Code on the TV</string>
+    <string name="notflix_offline_send_instructions">Open Downloads → Receive from phone on the TV and scan its QR. You can also paste the link or enter the details shown on the TV.</string>
+    <string name="notflix_offline_send_done">Video copied. You can play it from Downloads on the TV.</string>
+    <string name="notflix_offline_send_failed">The copy was interrupted. Check Downloads on the TV. If the video is missing, start a new receiving session.</string>
+    <string name="notflix_offline_paired">TV is ready. Choose a completed download to send.</string>
+    <string name="notflix_offline_local_missing">The downloaded file is missing on this phone.</string>
+    <string name="notflix_offline_bad_code">The TV rejected this code. Scan the current QR again.</string>
+    <string name="notflix_offline_expired">The TV session expired. Open Receive from phone and scan the new QR.</string>
+    <string name="notflix_offline_tv_full">There is not enough free space on the TV for this video.</string>
+    <string name="notflix_offline_unsupported">The TV does not accept this video format.</string>
+    <string name="notflix_offline_unreachable">Could not reach the TV. Keep Receive from phone open and check that the phone and TV can reach each other on the local network.</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_settings_profile_account">প্রোফাইল ও অ্যাকাউন্ট</string>
+    <string name="notflix_settings_home">হোম স্ক্রিন</string>
+    <string name="notflix_settings_connected_accounts">সংযুক্ত অ্যাকাউন্ট</string>
+    <string name="notflix_settings_system">সিস্টেম</string>
+    <string name="notflix_settings_advanced_options">উন্নত বিকল্প</string>
+    <string name="notflix_settings_trailers">ট্রেলার</string>
+    <string name="notflix_settings_updates">আপডেট</string>
+    <string name="notflix_settings_anime_skip">Anime-Skip</string>
+    <string name="notflix_settings_reset_scope">শুধু তালিকাভুক্ত পছন্দগুলো পুনরায় সেট হবে। অ্যাকাউন্ট, কী, প্রোফাইল, পিন, লাইব্রেরি ও অগ্রগতি রাখা হবে। তালিকা খালি হলে পুনরায় সেট করার কিছু নেই।</string>
+    <string name="notflix_settings_playback">প্লেব্যাক</string>
+    <string name="notflix_settings_subtitles">সাবটাইটেল</string>
+    <string name="notflix_settings_addons">অ্যাডনসমূহ</string>
+    <string name="notflix_settings_reset">ডিফল্টে রিসেট করুন</string>
+    <string name="notflix_settings_downloads">ডাউনলোড</string>
+</resources>

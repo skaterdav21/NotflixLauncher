@@ -31,6 +31,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
@@ -58,8 +59,17 @@ import com.nuvio.tv.ui.components.LocalCardDepthStyle
 import com.nuvio.tv.ui.components.nuvioCardDepth
 import com.nuvio.tv.ui.components.PosterCardDefaults
 import com.nuvio.tv.ui.components.PosterCardStyle
+import com.nuvio.tv.ui.appearance.LocalNotflixPresentation
+import com.nuvio.tv.domain.model.LibrarySourceMode
+import com.nuvio.tv.ui.components.posteroptions.posterCardStatusKey
 import com.nuvio.tv.ui.screens.home.HomeEvent
 import com.nuvio.tv.ui.screens.home.HomeViewModel
+import com.nuvio.tv.ui.screens.home.NotflixCardStatus
+import com.nuvio.tv.ui.screens.home.allowsForAge
+import com.nuvio.tv.ui.screens.home.notflixCardActionHost
+import com.nuvio.tv.ui.screens.home.rememberNotflixPreviewSession
+import com.nuvio.tv.ui.screens.home.toNotflixCardStatus
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.ui.screens.search.SearchEvent
 import com.nuvio.tv.ui.screens.search.SearchViewModel
 import com.nuvio.tv.domain.model.MetaPreview
@@ -82,6 +92,7 @@ fun CatalogSeeAllScreen(
     viewModel: HomeViewModel = hiltViewModel(),
     posterOptionsViewModel: com.nuvio.tv.ui.components.posteroptions.PosterOptionsViewModel = hiltViewModel(),
     onNavigateToDetail: (String, String, String) -> Unit,
+    onNavigateToPlay: ((String, String, String, Boolean) -> Unit)? = null,
     onBackPress: () -> Unit
 ) {
     val posterOptionsController = searchViewModel?.posterOptions ?: posterOptionsViewModel.controller
@@ -119,11 +130,121 @@ fun CatalogSeeAllScreen(
         isSearchMode -> searchCatalogRow
         else -> homeCatalogRow
     }
+    val catalogItems = remember(catalogRow?.items, uiState.ageLimit, uiState.ageRatings, uiState.hiddenTitleKeys) {
+        val rowItems = catalogRow?.items.orEmpty()
+        val ageItems = if (uiState.ageLimit == null) rowItems else rowItems.filter { uiState.allowsForAge(it) }
+        if (uiState.hiddenTitleKeys.isEmpty()) ageItems else ageItems.filterNot {
+            com.nuvio.tv.data.local.hiddenTitleKey(it.apiType, it.id) in uiState.hiddenTitleKeys
+        }
+    }
+    LaunchedEffect(catalogItems) { viewModel.ageGate.prefetch(catalogItems) }
 
     LaunchedEffect(catalogKey, isSearchMode, catalogRow != null) {
         if (!isSearchMode && serverCatalog == null && catalogRow == null) {
             viewModel.requestLazyCatalogLoad(catalogKey)
         }
+    }
+
+    // Rama Notflix de «Ver todo» (M49). Con apariencia Nuvio no se compone: la pantalla oficial
+    // sigue igual. Los datos, la paginación y el menú de tarjeta son los mismos de siempre.
+    if (LocalNotflixPresentation.current.active) {
+        val loadMoreCatalog: () -> Unit = {
+            val row = catalogRow
+            if (row != null && row.hasMore && !row.isLoading) {
+                when {
+                    serverCatalog != null -> serverCatalog.loadMore()
+                    isSearchMode -> searchViewModel?.onEvent(
+                        SearchEvent.LoadMoreCatalog(row.catalogId, row.addonId, row.apiType)
+                    )
+                    else -> viewModel.onEvent(
+                        HomeEvent.OnLoadMoreCatalog(row.catalogId, row.addonId, row.apiType)
+                    )
+                }
+            }
+        }
+        val catalogFailed = catalogRow == null && serverFailed?.value == true
+        // M63: misma tarjeta abierta que la carpeta; el pedido de tráiler es el de Inicio.
+        val notflixPosterOptions by posterOptionsController.state.collectAsState()
+        val notflixAutoplay by viewModel.effectiveAutoplayEnabled.collectAsStateWithLifecycle(initialValue = false)
+        val notflixResolver = remember(viewModel) {
+            com.nuvio.tv.ui.screens.home.OfficialNotflixPreviewResolver(
+                com.nuvio.tv.ui.screens.home.HomeNotflixPreviewRequestHost(viewModel, requiresHomePresentation = false)
+            )
+        }
+        val notflixPreview = rememberNotflixPreviewSession(
+            resolver = notflixResolver,
+            dialog = notflixPosterOptions.target != null || notflixPosterOptions.listPickerActive,
+            routeActive = true, validContext = { true }, lockContext = true
+        )
+        // M67: mismas acciones y mismos escritores que Inicio. Mi lista y Visto van por el mismo
+        // controlador del menú largo de esta pantalla; Ocultar, por el almacén de títulos ocultos.
+        DisposableEffect(posterOptionsController) { onDispose { posterOptionsController.stopCardStatus() } }
+        val latestNotflixCardStatus = posterOptionsController.cardStatus.collectAsState()
+        val notflixCardActions = remember(posterOptionsController, notflixPosterOptions.librarySourceMode) {
+            notflixCardActionHost(
+                status = { item ->
+                    latestNotflixCardStatus.value[posterCardStatusKey(item.apiType, item.id)]
+                        ?.toNotflixCardStatus() ?: NotflixCardStatus()
+                },
+                manageLists = notflixPosterOptions.librarySourceMode != LibrarySourceMode.LOCAL,
+                onExpanded = { item -> posterOptionsController.refreshCardStatus(item) },
+                onLibrary = { item, base -> posterOptionsController.toggleLibraryFor(item, base) },
+                onWatched = { item -> posterOptionsController.toggleWatchedFor(item) },
+                onHide = { item -> viewModel.hideTitle(item) }
+            )
+        }
+        com.nuvio.tv.ui.screens.home.HiddenTitleUndoScope {
+        Box(Modifier.fillMaxSize()) {
+            NotflixCatalogSeeAllScreen(
+                catalogKey = catalogKey,
+                title = catalogRow?.catalogName?.takeIf { it.isNotBlank() }
+                    ?: stringResource(R.string.catalog_see_all_title_fallback),
+                collectionLabel = notflixCatalogCollectionLabel(
+                    addonName = catalogRow?.addonName,
+                    enabled = uiState.catalogAddonNameEnabled
+                )?.let { stringResource(R.string.catalog_see_all_from, it) },
+                items = catalogItems,
+                isLoading = if (catalogRow == null) !catalogFailed else catalogRow.isLoading,
+                hasMore = catalogRow?.hasMore == true,
+                notFound = catalogFailed,
+                onRetry = if (!isSearchMode && serverCatalog == null) {
+                    { viewModel.requestLazyCatalogLoad(catalogKey) }
+                } else {
+                    null
+                },
+                onLoadMore = loadMoreCatalog,
+                watched = { item ->
+                    notflixCatalogItemWatched(
+                        item = item,
+                        searchMode = isSearchMode,
+                        searchWatchedMovieIds = searchWatchedMovieIds?.value ?: emptySet(),
+                        searchWatchedSeriesIds = searchWatchedSeriesIds?.value ?: emptySet(),
+                        movieWatchedStatus = uiState.movieWatchedStatus
+                    )
+                },
+                onOpen = { item ->
+                    onNavigateToDetail(item.id, item.apiType, catalogRow?.addonBaseUrl.orEmpty())
+                },
+                onLongPress = { item ->
+                    posterOptionsController.show(item, catalogRow?.addonBaseUrl.orEmpty())
+                },
+                onNavigateToDetail = onNavigateToDetail,
+                posterController = posterOptionsController,
+                previewSession = notflixPreview,
+                cardActions = notflixCardActions,
+                onCardPlay = onNavigateToPlay?.let { play ->
+                    { item -> play(item.id, item.apiType, catalogRow?.addonBaseUrl.orEmpty(), !notflixAutoplay) }
+                },
+                canPlay = onNavigateToPlay != null
+            )
+            uiState.hiddenTitleUndo?.takeIf { it.profileId == viewModel.profileManager.activeProfileId.value }?.let { undo ->
+                com.nuvio.tv.ui.screens.home.HiddenTitleUndoNotice(undo, viewModel::undoHideTitle,
+                    Modifier.align(Alignment.BottomCenter).padding(bottom = NuvioTheme.spacing.xl), autoFocus = false,
+                    onFocusChange = { viewModel.setHiddenUndoFocused(undo, it) })
+            }
+        }
+        }
+        return
     }
 
     val gridState = rememberLazyGridState()
@@ -134,8 +255,8 @@ fun CatalogSeeAllScreen(
     var shouldRestoreFocus by rememberSaveable(catalogKey) { mutableStateOf(true) }
     val lifecycleOwner = LocalLifecycleOwner.current
 
-    val focusedItemIndex = remember(catalogRow?.items, focusedItemKey) {
-        val items = catalogRow?.items.orEmpty()
+    val focusedItemIndex = remember(catalogItems, focusedItemKey) {
+        val items = catalogItems
         if (items.isEmpty()) return@remember 0
         val key = focusedItemKey
         if (key.isNullOrBlank()) return@remember 0
@@ -143,7 +264,7 @@ fun CatalogSeeAllScreen(
     }
 
     // Load more when scrolling near the bottom
-    LaunchedEffect(gridState, catalogRow?.items?.size) {
+    LaunchedEffect(gridState, catalogItems.size) {
         snapshotFlow {
             val lastVisible = gridState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0
             val total = gridState.layoutInfo.totalItemsCount
@@ -182,9 +303,9 @@ fun CatalogSeeAllScreen(
         }
     }
 
-    LaunchedEffect(shouldRestoreFocus, catalogRow?.items?.size, focusedItemKey) {
+    LaunchedEffect(shouldRestoreFocus, catalogItems.size, focusedItemKey) {
         if (!shouldRestoreFocus) return@LaunchedEffect
-        val items = catalogRow?.items.orEmpty()
+        val items = catalogItems
         if (items.isEmpty()) return@LaunchedEffect
 
         val targetIndex = focusedItemIndex.coerceIn(0, items.lastIndex)
@@ -229,12 +350,13 @@ fun CatalogSeeAllScreen(
 
         Spacer(modifier = Modifier.height(NuvioTheme.spacing.xl))
 
-        val hasItems = catalogRow?.items?.isNotEmpty() == true
+        val hasItems = catalogItems.isNotEmpty()
         val isCatalogLoading = if (catalogRow == null) serverFailed?.value != true else catalogRow.isLoading
 
         if (hasItems) {
-            val seeAllItemKeys = remember(catalogRow?.items) {
-                catalogRow?.stableItemKeys().orEmpty()
+            val seeAllItemKeys = remember(catalogRow, catalogItems, uiState.ageLimit) {
+                if (uiState.ageLimit == null && catalogRow != null) catalogRow.stableItemKeys()
+                else catalogItems.map(::catalogItemFocusKey)
             }
             Box(modifier = Modifier.fillMaxSize()) {
                 LazyVerticalGrid(
@@ -253,8 +375,8 @@ fun CatalogSeeAllScreen(
                     verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
                 ) {
                     itemsIndexed(
-                        items = catalogRow.items,
-                        key = { index, _ -> seeAllItemKeys.getOrElse(index) { "${catalogRow.stableKey()}_$index" } }
+                        items = catalogItems,
+                        key = { index, _ -> seeAllItemKeys.getOrElse(index) { "${catalogRow?.stableKey() ?: catalogKey}_$index" } }
                     ) { index, item ->
                         val isWatched = if (isSearchMode) {
                             val isSeries = item.apiType.equals("series", ignoreCase = true) || item.apiType.equals("tv", ignoreCase = true)
@@ -288,17 +410,17 @@ fun CatalogSeeAllScreen(
                                 onNavigateToDetail(
                                     item.id,
                                     item.apiType,
-                                    catalogRow.addonBaseUrl
+                                    catalogRow?.addonBaseUrl.orEmpty()
                                 )
                             },
                             onLongPress = {
                                 focusedItemKey = itemFocusKey
-                                posterOptionsController.show(item, catalogRow.addonBaseUrl)
+                                posterOptionsController.show(item, catalogRow?.addonBaseUrl.orEmpty())
                             }
                         )
                     }
 
-                    if (catalogRow.isLoading) {
+                    if (catalogRow?.isLoading == true) {
                         item(key = "loading_more") {
                             val cardShape = remember(posterCardStyle.cornerRadius) {
                                 androidx.compose.foundation.shape.RoundedCornerShape(posterCardStyle.cornerRadius)

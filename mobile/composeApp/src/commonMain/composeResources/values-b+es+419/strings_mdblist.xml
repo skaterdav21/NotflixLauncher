@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_mdb_ratings_connected_account">Usando la cuenta conectada</string>
+    <string name="settings_mdblist_connected_as">Conectado como %1$s</string>
+    <string name="settings_mdblist_connected_description">Sincroniza el historial de reproducción y el progreso de reproducción entre dispositivos</string>
+    <string name="settings_mdblist_sign_in_description">Sincroniza el historial de reproducción y el progreso de reproducción entre dispositivos</string>
+    <string name="settings_mdblist_finish_sign_in">Completar la aprobación de la conexión</string>
+    <string name="settings_mdblist_approval_description">Aprueba la conexión en tu cuenta de MDBList.</string>
+    <string name="settings_mdblist_missing_credentials">La conexión con MDBList no está disponible en esta versión.</string>
+    <string name="settings_mdblist_sync_now">Sincronizar ahora</string>
+    <string name="settings_mdblist_unavailable">No se pudo sincronizar con MDBList. Inténtalo de nuevo.</string>
+    <string name="settings_mdblist_rate_limited">Se alcanzó el límite de solicitudes de MDBList. La sincronización se reanudará cuando se restablezca el límite.</string>
+    <string name="settings_mdblist_auth_expired">Este código ha expirado. Inténtalo de nuevo para obtener un código nuevo.</string>
+    <string name="settings_mdblist_auth_denied">Se rechazó la conexión. Inténtalo de nuevo para conectar tu cuenta.</string>
+    <string name="settings_mdblist_auth_revoked">Tu conexión con MDBList ha expirado o fue revocada. Vuelve a conectarla para reanudar la sincronización.</string>
+    <string name="settings_mdblist_invalid_response">MDBList devolvió una respuesta incompleta. Inténtalo de nuevo.</string>
+    <string name="settings_mdblist_write_required">MDBList no otorgó permisos para actualizar el historial de reproducción. Vuelve a conectar la cuenta y permite el acceso de escritura.</string>
+    <string name="library_manage_lists">Administrar listas</string>
+    <string name="library_create_list">Crear lista</string>
+    <string name="library_edit_list">Editar lista</string>
+    <string name="library_list_name">Nombre</string>
+    <string name="library_list_description">Descripción</string>
+    <string name="library_list_private">Privado</string>
+    <string name="library_list_public">Público</string>
+    <string name="library_list_delete">¿Eliminar esta lista?</string>
+    <string name="library_list_delete_action">Borrar</string>
+    <string name="library_list_save_failed">No se pudo guardar la lista</string>
+    <string name="library_lists_empty">Aún no hay listas personales.</string>
+    <string name="settings_mdblist_disconnect_description">Dejar de enviar las actualizaciones de reproducción desde este perfil. Tu historial de MDBList se conservará.</string>
+    <string name="settings_mdblist_revoke_failed">Se desconectó en este dispositivo. Elimina esta app desde la configuración de tu cuenta de MDBList para revocar su acceso.</string>
+    <string name="settings_mdblist_account_fallback">Usuario de MDBList</string>
+    <string name="settings_mdblist_syncing">Sincronizando el historial de reproducción y el progreso de reproducción…</string>
+    <string name="settings_mdblist_last_synced">Última sincronización: %1$s</string>
+    <string name="library_create_list_action">Crear</string>
+    <string name="library_list_privacy">Privacidad</string>
+    <string name="library_list_delete_failed">No se pudo eliminar la lista</string>
+    <string name="library_list_link">Enlace</string>
+    <string name="library_list_friends">Amigos</string>
+    <!-- Notflix: Spanish base fallback for es-419 -->
+    <string name="settings_mdb_ratings_credentials_required">Conecta MDBList en Seguimiento o introduce una clave API para obtener calificaciones.</string>
+    <string name="settings_mdb_ratings_key_override_description">La clave API sustituye a tu cuenta conectada para obtener calificaciones. Bórrala y guarda para volver a usar la cuenta conectada.</string>
+    <string name="tracking_source_mdblist">MDBList</string>
+    <string name="settings_mdblist_library_description">Lista de seguimiento y tus listas estáticas de películas y series.</string>
+    <string name="settings_mdblist_progress_description">Historial de vistos, progreso de reproducción y Siguiente en MDBList.</string>
+    <string name="library_mdblist_title">Biblioteca de MDBList</string>
+    <string name="library_mdblist_load_failed">No se ha podido cargar tu biblioteca de MDBList</string>
+    <string name="library_mdblist_empty_title">Tu biblioteca de MDBList está vacía</string>
+    <string name="library_mdblist_empty_message">Añade películas y series a tu lista de seguimiento o crea una lista estática.</string>
+    <string name="settings_mdblist_connect">Conectar MDBList</string>
+    <string name="settings_mdblist_open_login">Abrir página de inicio de sesión</string>
+    <string name="settings_mdblist_disconnect">Desconectar MDBList</string>
+    <string name="settings_mdblist_visit">Visitar MDBList</string>
+    <string name="library_list_delete_message">Se eliminarán «%1$s» y todos los elementos de la lista de MDBList.</string>
+    <string name="library_list_private_description">Solo tú puedes ver esta lista.</string>
+    <string name="library_list_public_description">Cualquiera puede ver esta lista.</string>
+</resources>

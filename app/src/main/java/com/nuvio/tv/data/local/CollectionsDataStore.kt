@@ -4,6 +4,11 @@ import android.content.Context
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.google.gson.Gson
+import com.google.gson.JsonArray
+import com.google.gson.JsonElement
+import java.io.IOException
+import java.text.Normalizer
+import java.util.Locale
 import com.google.gson.reflect.TypeToken
 import com.nuvio.tv.R
 import com.nuvio.tv.core.profile.ProfileManager
@@ -37,6 +42,12 @@ data class ValidationResult(
     val collectionCount: Int = 0,
     val folderCount: Int = 0
 )
+
+sealed interface CollectionInsertResult {
+    data object Inserted : CollectionInsertResult
+    data class Exists(val collectionId: String) : CollectionInsertResult
+    data object NotAuthorized : CollectionInsertResult
+}
 
 @Singleton
 class CollectionsDataStore @Inject constructor(
@@ -78,6 +89,52 @@ class CollectionsDataStore @Inject constructor(
             current.add(collection)
             prefs[collectionsKey] = gson.toJson(current.map { it.toSerializable() })
         }
+    }
+
+    /**
+     * Additive creation with an explicit captured destination. The authorization gate runs
+     * inside the serialized transaction before writing; a started operation never changes stores.
+     * Retain the original JSON objects so appending cannot discard unrelated/unknown fields.
+     */
+    suspend fun insertCollectionIfAbsent(
+        profileId: Int,
+        collection: Collection,
+        canStart: () -> Boolean
+    ): CollectionInsertResult {
+        if (profileId !in 1..6 || !canStart()) return CollectionInsertResult.NotAuthorized
+        val destination = store(profileId)
+        var result: CollectionInsertResult = CollectionInsertResult.NotAuthorized
+        destination.edit { prefs ->
+            if (!canStart()) return@edit
+            val raw = prefs[collectionsKey]
+            val current = if (raw == null) JsonArray() else {
+                val parsed = try { gson.fromJson(raw, JsonElement::class.java) } catch (_: Exception) { null }
+                if (parsed == null || !parsed.isJsonArray) throw IOException("Collections data cannot be safely extended")
+                parsed.asJsonArray
+            }
+            fun normalized(value: String) = Normalizer.normalize(value, Normalizer.Form.NFKC)
+                .trim().replace(Regex("\\s+"), " ").lowercase(Locale.ROOT)
+            fun field(item: JsonElement, name: String): String {
+                if (!item.isJsonObject) throw IOException("Collections data cannot be safely extended")
+                val value = item.asJsonObject.get(name)
+                if (value == null || !value.isJsonPrimitive || !value.asJsonPrimitive.isString)
+                    throw IOException("Collections data cannot be safely extended")
+                return value.asString
+            }
+            // Validate all existing identities before appending; never treat malformed data as empty.
+            val identities = current.map { field(it, "id") to field(it, "title") }
+            val collision = identities.firstOrNull {
+                normalized(it.first) == normalized(collection.id) || normalized(it.second) == normalized(collection.title)
+            }
+            if (collision != null) {
+                result = CollectionInsertResult.Exists(collision.first)
+            } else {
+                current.add(gson.toJsonTree(collection.toSerializable()))
+                prefs[collectionsKey] = gson.toJson(current)
+                result = CollectionInsertResult.Inserted
+            }
+        }
+        return result
     }
 
     suspend fun updateCollection(collection: Collection) {
@@ -261,7 +318,13 @@ class CollectionsDataStore @Inject constructor(
         val year: Int? = null,
         val watchRegion: String? = null,
         val withWatchProviders: String? = null,
-        val withoutWatchProviders: String? = null
+        val withoutWatchProviders: String? = null,
+        // M68: server-side age certificate filter for the built-in KIDS Discover rows.
+        val certificationCountry: String? = null,
+        val certification: String? = null,
+        val certificationLte: String? = null,
+        val runtimeLte: Int? = null,
+        val runtimeGte: Int? = null
     )
 
     @androidx.annotation.Keep
@@ -353,7 +416,12 @@ class CollectionsDataStore @Inject constructor(
         year = year,
         watchRegion = watchRegion,
         withWatchProviders = withWatchProviders,
-        withoutWatchProviders = withoutWatchProviders
+        withoutWatchProviders = withoutWatchProviders,
+        certificationCountry = certificationCountry,
+        certification = certification,
+        certificationLte = certificationLte,
+        runtimeLte = runtimeLte,
+        runtimeGte = runtimeGte
     )
 
     private fun SerializableCollection.toDomain() = Collection(
@@ -461,6 +529,11 @@ class CollectionsDataStore @Inject constructor(
         year = year,
         watchRegion = watchRegion,
         withWatchProviders = withWatchProviders,
-        withoutWatchProviders = withoutWatchProviders
+        withoutWatchProviders = withoutWatchProviders,
+        certificationCountry = certificationCountry,
+        certification = certification,
+        certificationLte = certificationLte,
+        runtimeLte = runtimeLte,
+        runtimeGte = runtimeGte
     )
 }

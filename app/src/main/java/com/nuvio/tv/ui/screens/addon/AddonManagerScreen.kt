@@ -198,7 +198,8 @@ fun AddonManagerScreen(
     showBuiltInHeader: Boolean = true,
     onBackPress: () -> Unit = {},
     onNavigateToCatalogOrder: () -> Unit = {},
-    onNavigateToCollections: () -> Unit = {}
+    onNavigateToCollections: () -> Unit = {},
+    @Suppress("UNUSED_PARAMETER") catalogOrderReturnToken: Int = 0
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val addonToggleFocusRequesters = remember { mutableMapOf<String, FocusRequester>() }

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Notflix mobile translations. -->
+    <string name="settings_appearance_app_language_device">Bahasa perangkat</string>
+    <string name="compose_player_speed">Kecepatan Pemutaran</string>
+    <string name="random_episode_title">Acak</string>
+    <string name="shuffle_stop">Hentikan pemutaran acak</string>
+</resources>

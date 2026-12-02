@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_offline_send">إرسال إلى التلفزيون</string>
+    <string name="notflix_offline_address">العنوان أو رابط QR</string>
+    <string name="notflix_offline_code">الرمز على التلفزيون</string>
+    <string name="notflix_offline_send_instructions">افتح التنزيلات ← استلام من الهاتف على التلفزيون وامسح رمز QR. يمكنك أيضًا لصق الرابط أو إدخال البيانات الظاهرة على التلفزيون.</string>
+    <string name="notflix_offline_send_done">تم نسخ الفيديو. يمكنك تشغيله من التنزيلات على التلفزيون.</string>
+    <string name="notflix_offline_send_failed">انقطع النسخ. تحقق من التنزيلات على التلفزيون. إذا لم يظهر الفيديو، ابدأ جلسة استلام جديدة.</string>
+    <string name="notflix_offline_paired">التلفزيون جاهز. اختر تنزيلًا مكتملًا لإرساله.</string>
+    <string name="notflix_offline_local_missing">الملف المُنزَّل لم يعد موجودًا على هذا الهاتف.</string>
+    <string name="notflix_offline_bad_code">رفض التلفزيون هذا الرمز. امسح رمز QR الحالي مرة أخرى.</string>
+    <string name="notflix_offline_expired">انتهت جلسة التلفزيون. افتح استلام من الهاتف وامسح رمز QR الجديد.</string>
+    <string name="notflix_offline_tv_full">لا توجد مساحة كافية على التلفزيون لهذا الفيديو.</string>
+    <string name="notflix_offline_unsupported">التلفزيون لا يدعم صيغة الفيديو هذه.</string>
+    <string name="notflix_offline_unreachable">تعذّر الوصول إلى التلفزيون. أبقِ استلام من الهاتف مفتوحًا وتأكد من أن الهاتف والتلفزيون على الشبكة المحلية نفسها.</string>
+</resources>

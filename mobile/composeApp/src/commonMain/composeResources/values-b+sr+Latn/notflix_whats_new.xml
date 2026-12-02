@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Notflix mobile translations. -->
+    <string name="notflix_tv_whats_new_title">Novosti u Notflix</string>
+    <string name="notflix_tv_whats_new_version">Verzija %1$s</string>
+    <string name="notflix_tv_whats_new_ack">Razumem</string>
+    <string-array name="notflix_tv_whats_new_items">
+        <item>Plex Media Server: prijavite se kodom na plex.tv/link.</item>
+        <item>Sopstveni posteri (BetterPoster, RPDB…) sinhronizovani između televizora i telefona, a redove „Moj spisak“ i „Za tebe“ možete sakriti.</item>
+        <item>Titlovi prikazuju svoje pravo ime i format, sa posebnim stilom za ASS/SSA i opcionom sinhronizacijom po zvuku.</item>
+        <item>Roditeljski vodič skoro uvek, a sledeća epizoda se unapred učitava da krene odmah.</item>
+    </string-array>
+</resources>

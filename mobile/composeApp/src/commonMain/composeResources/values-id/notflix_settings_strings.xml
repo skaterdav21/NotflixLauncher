@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_settings_profile_account">Profil dan akun</string>
+    <string name="notflix_settings_home">Layar utama</string>
+    <string name="notflix_settings_connected_accounts">Akun terhubung</string>
+    <string name="notflix_settings_system">Sistem</string>
+    <string name="notflix_settings_advanced_options">Opsi lanjutan</string>
+    <string name="notflix_settings_trailers">Trailer</string>
+    <string name="notflix_settings_updates">Pembaruan</string>
+    <string name="notflix_settings_anime_skip">Anime-Skip</string>
+    <string name="notflix_settings_reset_scope">Hanya preferensi yang tercantum yang akan direset. Akun, kunci, profil, PIN, pustaka, dan progres tetap tersimpan. Daftar kosong berarti tidak ada yang perlu direset.</string>
+    <string name="notflix_settings_playback">Pemutaran</string>
+    <string name="notflix_settings_subtitles">Subtitle</string>
+    <string name="notflix_settings_addons">Addon</string>
+    <string name="notflix_settings_reset">Setelan Bawaan</string>
+    <string name="notflix_settings_downloads">Unduhan</string>
+</resources>

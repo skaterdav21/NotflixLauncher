@@ -51,6 +51,19 @@
 # Keep all DTO classes used with Moshi/Retrofit
 -keep class com.nuvio.tv.data.remote.dto.** { *; }
 -keep class com.nuvio.tv.domain.model.** { *; }
+# M70: hidden-title names and S3 sync changes are stored as Gson JSON; R8 must keep classes, fields and constructors.
+-keep class com.nuvio.tv.domain.repository.HiddenTitleMetadata { *; }
+-keep class com.nuvio.tv.data.local.HiddenTitleChange { *; }
+# Keep Gson-serialized caches and offline mutation queues against R8 field obfuscation.
+-keep class com.nuvio.tv.data.local.ContinueWatchingEnrichmentCache$** { *; }
+-keep class com.nuvio.tv.data.local.CachedNextUpItem { *; }
+-keep class com.nuvio.tv.data.local.CachedInProgressItem { *; }
+-keep class com.nuvio.tv.core.sync.WatchStateMutationStore$** { *; }
+-keep class com.nuvio.tv.core.sync.PendingProgressUpsert { *; }
+-keep class com.nuvio.tv.core.sync.PendingWatchedUpsert { *; }
+-keep class com.nuvio.tv.data.wikipedia.WikipediaExtract { *; }
+-keep class com.nuvio.tv.data.wikipedia.WikipediaExtractCache$** { *; }
+-keep class com.nuvio.tv.data.wikipedia.WikipediaLabBudget$** { *; }
 
 # ── Kotlin ─────────────────────────────────────────────────────────────────────
 -keepattributes *Annotation*
@@ -80,12 +93,26 @@
 
 # ── ExoPlayer / Media3 ────────────────────────────────────────────────────────
 -dontwarn androidx.media3.**
--keep class androidx.media3.** { *; }
--keep interface androidx.media3.** { *; }
--keep class androidx.media.** { *; }
--keep class androidx.media3.decoder.** { *; }
--keep class androidx.media3.exoplayer.** { *; }
--keep class androidx.media3.ui.** { *; }
+# Lab experiment 09-11 (r8-analyzer): the media3 AARs ship their own consumer rules for the classes
+# they load by reflection, and the default file keeps native method names, so the package-wide keeps
+# that stopped R8 shrinking media3 are off. Restore them from the 2026-11-09_0922 checkpoint if
+# playback breaks. The narrow rules below cover what neither the AARs nor the default file keep.
+# libffmpegJNI calls this private method from C++; the FFmpeg AAR ships no consumer rules.
+-keep class androidx.media3.decoder.ffmpeg.FfmpegAudioDecoder {
+    private java.nio.ByteBuffer growOutputBuffer(androidx.media3.decoder.SimpleDecoderOutputBuffer, int);
+}
+# Read by reflection in NuvioAssMatroskaExtractor (ASS subtitles in MKV).
+-keepclassmembers class androidx.media3.extractor.mkv.MatroskaExtractor {
+    ** extractorOutput;
+    ** subtitleSample;
+}
+# Called by name on runtime classes (PlayerScreen, NotflixIntroDecoder, player initialization).
+-keepclassmembers class androidx.media3.ui.PlayerView {
+    public *** setEnableComposeSurfaceSyncWorkaround(boolean);
+}
+-keepclassmembers class androidx.media3.exoplayer.DefaultRenderersFactory {
+    public *** setMapDV7ToHevc(boolean);
+}
 -keep class com.google.android.exoplayer2.** { *; }
 -keep interface com.google.android.exoplayer2.** { *; }
 -keep class com.google.android.exoplayer2.ext.** { *; }

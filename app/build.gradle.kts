@@ -54,6 +54,8 @@ fun parseBooleanProperty(value: String?): Boolean {
 // The official Nuvio account server and its publishable (public by design) client key, used when a build
 // doesn't set its own NUVIO_SUPABASE_URL / NUVIO_SUPABASE_ANON_KEY, so signing in with a real Nuvio account
 // works without any extra setup.
+// Notflix Launcher: one app ID for every full-flavor build (installs next to Nuvio, Notflix and Nuvio TV Launcher).
+val NOTFLIX_LAUNCHER_APP_ID = "com.nuvio.tv.notflixlauncher"
 val defaultSupabaseUrl = "https://api.nuvio.tv"
 val defaultSupabaseAnonKey = "sb_publishable_1Clq8rlTVACkdcZuqr6_AD__xUUC_EN"
 
@@ -134,6 +136,17 @@ fun truthy(value: String?): Boolean {
 }
 
 val buildingAppBundle = gradle.startParameter.taskNames.any { it.contains("bundle", ignoreCase = true) }
+// M53: the private avatar gallery is third-party material and is only packaged for private builds.
+// The directory is git-ignored, so a public checkout never contains the list.
+val notflixPrivateAvatars = parseBooleanProperty(providers.gradleProperty("notflixPrivateAvatars").orNull)
+// M54: public Notflix repository, a value filled in when it exists. A Gradle property or an environment
+// variable only; never local.properties, so a checkout can never publish it by accident.
+fun notflixRepositoryValue(property: String, environment: String): String =
+    providers.gradleProperty(property).orNull?.trim()?.takeIf { it.isNotBlank() }
+        ?: providers.environmentVariable(environment).orNull?.trim()?.takeIf { it.isNotBlank() }
+        ?: ""
+val notflixGithubOwner = notflixRepositoryValue("notflixGithubOwner", "NOTFLIX_GITHUB_OWNER")
+val notflixGithubRepo = notflixRepositoryValue("notflixGithubRepo", "NOTFLIX_GITHUB_REPO")
 val useDebugReleaseSigning = env("CI_USE_DEBUG_SIGNING").equals("true", ignoreCase = true)
 val useLocalFfmpegDecoder = truthy(
     providers.gradleProperty("useLocalFfmpegDecoder").orNull
@@ -155,7 +168,8 @@ android {
     ndkVersion = "29.0.14206865"
 
     defaultConfig {
-        applicationId = "com.nuvio.tv"
+        // Notflix: its own package so it installs next to the official Nuvio app instead of over it.
+        applicationId = NOTFLIX_LAUNCHER_APP_ID
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         minSdk = 24
         targetSdk = 36
@@ -163,22 +177,21 @@ android {
         versionName = "1.2.0-beta.3"
 
         buildConfigField("String", "PARENTAL_GUIDE_API_URL", "\"${localProperties.getProperty("PARENTAL_GUIDE_API_URL", "")}\"")
-        buildConfigField("String", "INTRODB_API_URL", "\"${localProperties.getProperty("INTRODB_API_URL", "")}\"")
         buildConfigField("String", "TRAILER_API_URL", "\"${localProperties.getProperty("TRAILER_API_URL", "")}\"")
         buildConfigField("String", "IMDB_RATINGS_API_BASE_URL", "\"${localProperties.getProperty("IMDB_RATINGS_API_BASE_URL", "")}\"")
         buildConfigField("String", "IMDB_TAPFRAME_API_BASE_URL", "\"${localProperties.getProperty("IMDB_TAPFRAME_API_BASE_URL", "")}\"")
-        buildConfigField("String", "TRAKT_CLIENT_ID", "\"${localProperties.getProperty("TRAKT_CLIENT_ID", "")}\"")
-        buildConfigField("String", "TRAKT_CLIENT_SECRET", "\"${localProperties.getProperty("TRAKT_CLIENT_SECRET", "")}\"")
         buildConfigField("String", "TRAKT_API_URL", "\"${localProperties.getProperty("TRAKT_API_URL", "https://api.trakt.tv/")}\"")
-        buildConfigField("String", "TRAKT_REDIRECT_URI", "\"${localProperties.getProperty("TRAKT_REDIRECT_URI", "urn:ietf:wg:oauth:2.0:oob")}\"")
+        buildConfigField("String", "TRAKT_REDIRECT_URI", "\"${localProperties.getProperty("TRAKT_REDIRECT_URI", "http://localhost")}\"")
+        // Notflix's own Trakt app: used when the user has not typed their own Client ID.
+        buildConfigField("String", "TRAKT_CLIENT_ID", buildConfigString(resolveProperty(devProperties, localProperties, "TRAKT_CLIENT_ID")))
+        buildConfigField("String", "TRAKT_CLIENT_SECRET", buildConfigString(resolveProperty(devProperties, localProperties, "TRAKT_CLIENT_SECRET")))
         buildConfigField("String", "SIMKL_CLIENT_ID", buildConfigString(resolveProperty(devProperties, localProperties, "SIMKL_CLIENT_ID")))
         buildConfigField("String", "SIMKL_APP_NAME", buildConfigString(resolveProperty(devProperties, localProperties, "SIMKL_APP_NAME", "nuvio")))
         buildConfigField("String", "MDBLIST_CLIENT_ID", buildConfigString(resolveProperty(devProperties, localProperties, "MDBLIST_CLIENT_ID")))
         // Music: Spotify Authorization Code + PKCE. The client ID is public; no secret on the TV.
         buildConfigField("String", "SPOTIFY_CLIENT_ID", buildConfigString(resolveProperty(devProperties, localProperties, "SPOTIFY_CLIENT_ID")))
-        // Static HTTPS page used as the Spotify redirect (e.g. https://user.github.io/repo/spotify-link).
         buildConfigField("String", "SPOTIFY_LINK_BASE_URL", buildConfigString(resolveProperty(devProperties, localProperties, "SPOTIFY_LINK_BASE_URL")))
-        buildConfigField("String", "TMDB_API_KEY", "\"${localProperties.getProperty("TMDB_API_KEY", "")}\"")
+        buildConfigField("String", "TMDB_API_KEY", buildConfigString(resolveProperty(devProperties, localProperties, "TMDB_API_KEY")))
         buildConfigField("String", "TV_LOGIN_WEB_BASE_URL", "\"${localProperties.getProperty("TV_LOGIN_WEB_BASE_URL", "https://nuvio.tv/tv-login")}\"")
         buildConfigField("String", "DEVICE_LOGIN_WEB_BASE_URL", "\"${localProperties.getProperty("DEVICE_LOGIN_WEB_BASE_URL", "https://nuvio.tv/link")}\"")
         buildConfigField("boolean", "DOVI_NATIVE_ENABLED", enableDoviNative.toString())
@@ -206,16 +219,19 @@ android {
         buildConfigField("String", "SENTRY_DSN", buildConfigString(sentryDsn))
         buildConfigField("String", "LASTFM_API_KEY", buildConfigString(lastfmApiKey))
         buildConfigField("String", "LASTFM_SECRET", buildConfigString(lastfmSecret))
+        buildConfigField("boolean", "NOTFLIX_PRIVATE_AVATARS", notflixPrivateAvatars.toString())
 
         // In-app updater (GitHub Releases)
-        // The fork's own releases are the default; -PlivetvUpdateRepo=owner/repo can override it.
-        // Leaving this empty made every "Check for updates" fail silently in release builds.
+        // In-app updater (GitHub Releases). Notflix Launcher publishes its own releases.
         val updateRepo = (findProperty("livetvUpdateRepo") as String?)
             ?.trim()
             ?.takeIf { it.isNotBlank() }
-            ?: "Br0ck25/NuvioTVLauncher"
+            ?: "skaterdav21/NotflixLauncher"
         buildConfigField("String", "GITHUB_OWNER", "\"${updateRepo.substringBefore('/', "")}\"")
         buildConfigField("String", "GITHUB_REPO", "\"${updateRepo.substringAfter('/', "")}\"")
+        // The Notflix skin's updater reads the same repository.
+        buildConfigField("String", "NOTFLIX_GITHUB_OWNER", buildConfigString(notflixGithubOwner.ifBlank { updateRepo.substringBefore('/', "") }))
+        buildConfigField("String", "NOTFLIX_GITHUB_REPO", buildConfigString(notflixGithubRepo.ifBlank { updateRepo.substringAfter('/', "") }))
     }
 
     flavorDimensions += "distribution"
@@ -262,7 +278,17 @@ android {
         debug {
             signingConfig = signingConfigs.getByName("release")
             isDebuggable = parseBooleanProperty(providers.gradleProperty("debuggable").orNull)
-            isMinifyEnabled = false
+            // Notflix lab: -PlabMinify=true builds the lab APK with R8 like a release (faster, lighter),
+            // keeping the same package and lab signature so it installs over the current app.
+            val labMinify = parseBooleanProperty(providers.gradleProperty("labMinify").orNull)
+            isMinifyEnabled = labMinify
+            isShrinkResources = labMinify
+            if (labMinify) {
+                proguardFiles(
+                    getDefaultProguardFile("proguard-android-optimize.txt"),
+                    "proguard-rules.pro"
+                )
+            }
 
             buildConfigField("boolean", "IS_DEBUG_BUILD", "true")
             buildConfigField("String", "SENTRY_ENVIRONMENT", buildConfigString("debug"))
@@ -271,10 +297,9 @@ android {
             buildConfigField("String", "SUPABASE_URL", buildConfigString(resolveProperty(devProperties, localProperties, "NUVIO_SUPABASE_URL", defaultSupabaseUrl)))
             buildConfigField("String", "SUPABASE_ANON_KEY", buildConfigString(resolveProperty(devProperties, localProperties, "NUVIO_SUPABASE_ANON_KEY", defaultSupabaseAnonKey)))
             buildConfigField("String", "SUPABASE_FALLBACK_URL", buildConfigString(resolveProperty(devProperties, localProperties, "NUVIO_SUPABASE_FALLBACK_URL")))
-            buildConfigField("String", "TV_LOGIN_WEB_BASE_URL", "\"${devProperties.getProperty("TV_LOGIN_WEB_BASE_URL", "https://nuvio.tv/tv-login")}\"")
-            buildConfigField("String", "DEVICE_LOGIN_WEB_BASE_URL", "\"${devProperties.getProperty("DEVICE_LOGIN_WEB_BASE_URL", "https://nuvio.tv/link")}\"")
+            buildConfigField("String", "TV_LOGIN_WEB_BASE_URL", buildConfigString(resolveProperty(devProperties, localProperties, "TV_LOGIN_WEB_BASE_URL", "https://nuvio.tv/tv-login")))
+            buildConfigField("String", "DEVICE_LOGIN_WEB_BASE_URL", buildConfigString(resolveProperty(devProperties, localProperties, "DEVICE_LOGIN_WEB_BASE_URL", "https://nuvio.tv/link")))
             buildConfigField("String", "PARENTAL_GUIDE_API_URL", "\"${devProperties.getProperty("PARENTAL_GUIDE_API_URL", "")}\"")
-            buildConfigField("String", "INTRODB_API_URL", "\"${devProperties.getProperty("INTRODB_API_URL", "")}\"")
             buildConfigField("String", "TRAILER_API_URL", "\"${devProperties.getProperty("TRAILER_API_URL", "")}\"")
             buildConfigField("String", "IMDB_RATINGS_API_BASE_URL", "\"${devProperties.getProperty("IMDB_RATINGS_API_BASE_URL", "")}\"")
             buildConfigField("String", "IMDB_TAPFRAME_API_BASE_URL", "\"${devProperties.getProperty("IMDB_TAPFRAME_API_BASE_URL", "")}\"")
@@ -303,13 +328,17 @@ android {
             buildConfigField("String", "SENTRY_ENVIRONMENT", buildConfigString("production"))
 
             // Production environment (from local.properties)
+            buildConfigField("String", "TRAKT_CLIENT_ID", buildConfigString(localProperties.getProperty("TRAKT_CLIENT_ID", "")))
+            buildConfigField("String", "TRAKT_CLIENT_SECRET", buildConfigString(localProperties.getProperty("TRAKT_CLIENT_SECRET", "")))
+            buildConfigField("String", "SIMKL_CLIENT_ID", buildConfigString(localProperties.getProperty("SIMKL_CLIENT_ID", "")))
+            buildConfigField("String", "MDBLIST_CLIENT_ID", buildConfigString(localProperties.getProperty("MDBLIST_CLIENT_ID", "")))
+            buildConfigField("String", "TMDB_API_KEY", buildConfigString(localProperties.getProperty("TMDB_API_KEY", "")))
             buildConfigField("String", "SUPABASE_URL", buildConfigString(localProperties.getProperty("NUVIO_SUPABASE_URL", defaultSupabaseUrl)))
             buildConfigField("String", "SUPABASE_ANON_KEY", buildConfigString(localProperties.getProperty("NUVIO_SUPABASE_ANON_KEY", defaultSupabaseAnonKey)))
             buildConfigField("String", "SUPABASE_FALLBACK_URL", buildConfigString(localProperties.getProperty("NUVIO_SUPABASE_FALLBACK_URL", "")))
             buildConfigField("String", "TV_LOGIN_WEB_BASE_URL", "\"${localProperties.getProperty("TV_LOGIN_WEB_BASE_URL", "https://nuvio.tv/tv-login")}\"")
             buildConfigField("String", "DEVICE_LOGIN_WEB_BASE_URL", "\"${localProperties.getProperty("DEVICE_LOGIN_WEB_BASE_URL", "https://nuvio.tv/link")}\"")
             buildConfigField("String", "PARENTAL_GUIDE_API_URL", "\"${localProperties.getProperty("PARENTAL_GUIDE_API_URL", "")}\"")
-            buildConfigField("String", "INTRODB_API_URL", "\"${localProperties.getProperty("INTRODB_API_URL", "")}\"")
             buildConfigField("String", "TRAILER_API_URL", "\"${localProperties.getProperty("TRAILER_API_URL", "")}\"")
             buildConfigField("String", "IMDB_RATINGS_API_BASE_URL", "\"${localProperties.getProperty("IMDB_RATINGS_API_BASE_URL", "")}\"")
             buildConfigField("String", "IMDB_TAPFRAME_API_BASE_URL", "\"${localProperties.getProperty("IMDB_TAPFRAME_API_BASE_URL", "")}\"")
@@ -380,6 +409,10 @@ android {
     sourceSets {
         getByName("main") {
             jniLibs.srcDirs("src/main/jniLibs")
+            // M53: only -PnotflixPrivateAvatars=true packages the private gallery; the folder is ignored.
+            if (notflixPrivateAvatars) {
+                assets.srcDirs("src/notflixPrivate/assets")
+            }
         }
     }
 
@@ -468,19 +501,16 @@ if (livetvIsTestBuild) {
 
 androidComponents {
     onVariants(selector().withBuildType("debug")) { variant ->
+        // Notflix: the full flavor keeps com.notflix.tv in every build type, so a lab build updates the
+        // installed Notflix instead of appearing as a second app on the TV.
         val isPlaystore = variant.productFlavors.any { it.second == "playstore" }
-        // -PlivetvDebugAppId=<id> installs a debug build next to another copy (own data, own icon).
-        val debugAppId = (findProperty("livetvDebugAppId") as String?)?.takeIf { it.isNotBlank() } ?: "com.nuvio.tv.launcher"
+        val debugAppId = (findProperty("livetvDebugAppId") as String?)?.takeIf { it.isNotBlank() } ?: NOTFLIX_LAUNCHER_APP_ID
         variant.applicationId.set(if (isPlaystore) "com.nuvio.appdebug" else debugAppId)
     }
-    // Live TV fork: release builds get their own app ID too, so they install next to official
-    // Nuvio and update the fork's earlier builds in place.
+    // Release builds get their own app ID so they install next to official Nuvio, Notflix and Nuvio TV Launcher.
     onVariants(selector().withBuildType("release")) { variant ->
         val isPlaystore = variant.productFlavors.any { it.second == "playstore" }
-        // Test builds (-PlivetvTestBuild=true) get their own ID, so they install next to the
-        // real app instead of replacing it.
-        val testBuild = (findProperty("livetvTestBuild") as String?)?.toBoolean() == true
-        if (!isPlaystore) variant.applicationId.set(if (testBuild) "com.nuvio.tv.launcher.test" else "com.nuvio.tv.launcher")
+        if (!isPlaystore) variant.applicationId.set(NOTFLIX_LAUNCHER_APP_ID)
     }
     // Only the full flavor ships the in-app updater.
     onVariants(selector().withFlavor("distribution" to "full")) { variant ->

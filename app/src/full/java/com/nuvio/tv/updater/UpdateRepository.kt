@@ -1,6 +1,5 @@
 package com.nuvio.tv.updater
 
-import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.data.remote.api.GitHubReleaseApi
 import com.nuvio.tv.updater.model.AppUpdate
 import java.net.URLEncoder
@@ -21,25 +20,34 @@ class UpdateRepository @Inject constructor(
     private val okHttpClient: OkHttpClient
 ) {
 
-    suspend fun getLatestUpdate(channel: UpdateChannel): Result<AppUpdate> {
+    /**
+     * M54: null means there is nothing to check. With the Notflix presentation active and no
+     * published repository the caller never reaches the network; Nuvio keeps its own repository.
+     */
+    suspend fun getLatestUpdate(
+        channel: UpdateChannel,
+        notflixActive: Boolean = false
+    ): Result<AppUpdate?> {
         // Test builds are their own app: they update only from the tester-only service, never from
         // the public releases.
         if (BuildConfig.NUVIO_CHANNEL == "test") {
             return runCatching { latestTestBuild(channel) }
         }
+        val source = NotflixUpdateSource.resolve(notflixActive) ?: return Result.success(null)
         return runCatching {
-            val owner = BuildConfig.GITHUB_OWNER
-            val repo = BuildConfig.GITHUB_REPO
+            val owner = source.owner
+            val repo = source.repo
 
-            val releases = when (channel) {
-                UpdateChannel.STABLE -> {
+            val sharedNotflixFeed = source == NotflixUpdateSource.notflixRepository()
+            val releases = when {
+                channel == UpdateChannel.STABLE && !sharedNotflixFeed -> {
                     val response = gitHubReleaseApi.getLatestRelease(owner = owner, repo = repo)
                     if (!response.isSuccessful) {
                         error("GitHub API error: ${response.code()}")
                     }
                     listOf(response.body() ?: error("Empty GitHub release response"))
                 }
-                UpdateChannel.BETA -> {
+                else -> {
                     val response = gitHubReleaseApi.getReleases(owner = owner, repo = repo)
                     if (!response.isSuccessful) {
                         error("GitHub API error: ${response.code()}")
@@ -48,9 +56,14 @@ class UpdateRepository @Inject constructor(
                 }
             }
             val releaseWithAsset = ReleaseSelector
-                .eligibleReleases(releases, channel)
+                .eligibleReleases(releases, channel, sharedNotflixFeed)
                 .firstNotNullOfOrNull { release ->
-                    AbiSelector.chooseBestApkAsset(release.assets)?.let { asset ->
+                    val apk = if (sharedNotflixFeed) {
+                        AbiSelector.chooseNotflixTvApk(release.assets)
+                    } else {
+                        AbiSelector.chooseBestApkAsset(release.assets)
+                    }
+                    apk?.let { asset ->
                         release to asset
                     }
                 }

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_settings_profile_account">Профил и акаунт</string>
+    <string name="notflix_settings_home">Начален екран</string>
+    <string name="notflix_settings_connected_accounts">Свързани акаунти</string>
+    <string name="notflix_settings_system">Система</string>
+    <string name="notflix_settings_advanced_options">Разширени опции</string>
+    <string name="notflix_settings_trailers">Трейлъри</string>
+    <string name="notflix_settings_updates">Актуализации</string>
+    <string name="notflix_settings_anime_skip">Anime-Skip</string>
+    <string name="notflix_settings_reset_scope">Ще се нулират само изброените предпочитания. Акаунтите, ключовете, профилите, ПИН кодовете, библиотеката и напредъкът се запазват. Празният списък означава, че няма какво да се нулира.</string>
+    <string name="notflix_settings_playback">Възпроизвеждане</string>
+    <string name="notflix_settings_subtitles">Субтитри</string>
+    <string name="notflix_settings_addons">Добавки</string>
+    <string name="notflix_settings_reset">Възстанови по подразбиране</string>
+    <string name="notflix_settings_downloads">Изтегляния</string>
+</resources>

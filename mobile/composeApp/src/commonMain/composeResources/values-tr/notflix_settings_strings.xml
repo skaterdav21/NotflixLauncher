@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_settings_profile_account">Profil ve hesap</string>
+    <string name="notflix_settings_home">Ana ekran</string>
+    <string name="notflix_settings_connected_accounts">Bağlı hesaplar</string>
+    <string name="notflix_settings_system">Sistem</string>
+    <string name="notflix_settings_advanced_options">Gelişmiş seçenekler</string>
+    <string name="notflix_settings_trailers">Fragmanlar</string>
+    <string name="notflix_settings_updates">Güncellemeler</string>
+    <string name="notflix_settings_anime_skip">Anime-Skip</string>
+    <string name="notflix_settings_reset_scope">Yalnızca listelenen tercihler sıfırlanır. Hesaplar, anahtarlar, profiller, PIN’ler, kitaplık ve ilerleme korunur. Liste boşsa sıfırlanacak bir şey yoktur.</string>
+    <string name="notflix_settings_playback">Oynatma</string>
+    <string name="notflix_settings_subtitles">Altyazılar</string>
+    <string name="notflix_settings_addons">Eklentiler</string>
+    <string name="notflix_settings_reset">Varsayılana Sıfırla</string>
+    <string name="notflix_settings_downloads">İndirilenler</string>
+</resources>

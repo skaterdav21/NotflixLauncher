@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_mdblist_connected_as">%1$s としてログイン中</string>
+    <string name="library_manage_lists">リストを管理</string>
+    <string name="library_create_list">リストを作成</string>
+    <string name="library_edit_list">リストを編集</string>
+    <string name="library_list_name">名前</string>
+    <string name="library_list_description">説明</string>
+    <string name="library_list_private">非公開</string>
+    <string name="library_list_public">公開</string>
+    <string name="library_list_delete">このリストを削除しますか？</string>
+    <string name="library_list_delete_action">削除</string>
+    <string name="library_list_save_failed">リストの保存に失敗しました</string>
+    <string name="library_lists_empty">個人リストはまだありません</string>
+    <string name="library_create_list_action">作成</string>
+    <string name="library_list_privacy">プライバシー</string>
+    <string name="library_list_delete_failed">リストの削除に失敗しました</string>
+    <string name="library_list_link">リンク</string>
+    <string name="library_list_friends">友達</string>
+</resources>

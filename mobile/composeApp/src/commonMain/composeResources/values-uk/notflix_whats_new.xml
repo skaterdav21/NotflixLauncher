@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Notflix mobile translations. -->
+    <string name="notflix_tv_whats_new_title">Нове в Notflix</string>
+    <string name="notflix_tv_whats_new_version">Версія %1$s</string>
+    <string name="notflix_tv_whats_new_ack">Зрозуміло</string>
+    <string-array name="notflix_tv_whats_new_items">
+        <item>Plex Media Server: увійдіть за кодом на plex.tv/link.</item>
+        <item>Власні постери (BetterPoster, RPDB…) синхронізуються між ТБ і телефоном, а ряди «Мій список» і «Для вас» можна сховати.</item>
+        <item>Субтитри показують справжню назву й формат, з окремим стилем для ASS/SSA і необов&apos;язковою синхронізацією за звуком.</item>
+        <item>Батьківський гід майже завжди, а наступна серія завантажується заздалегідь і запускається одразу.</item>
+    </string-array>
+</resources>

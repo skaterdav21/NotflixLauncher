@@ -1478,7 +1478,6 @@ var TMDB_PRESETS = [
   { title: 'Pixar', source: { provider: 'tmdb', tmdbSourceType: 'COMPANY', title: 'Pixar', tmdbId: 3, mediaType: 'MOVIE', sortBy: 'popularity.desc', filters: {} } },
   { title: 'Lucasfilm', source: { provider: 'tmdb', tmdbSourceType: 'COMPANY', title: 'Lucasfilm', tmdbId: 1, mediaType: 'MOVIE', sortBy: 'popularity.desc', filters: {} } },
   { title: 'Warner Bros.', source: { provider: 'tmdb', tmdbSourceType: 'COMPANY', title: 'Warner Bros.', tmdbId: 174, mediaType: 'MOVIE', sortBy: 'popularity.desc', filters: {} } },
-  { title: 'Netflix', source: { provider: 'tmdb', tmdbSourceType: 'NETWORK', title: 'Netflix', tmdbId: 213, mediaType: 'TV', sortBy: 'popularity.desc', filters: {} } },
   { title: 'HBO', source: { provider: 'tmdb', tmdbSourceType: 'NETWORK', title: 'HBO', tmdbId: 49, mediaType: 'TV', sortBy: 'popularity.desc', filters: {} } },
   { title: 'Disney+', source: { provider: 'tmdb', tmdbSourceType: 'NETWORK', title: 'Disney+', tmdbId: 2739, mediaType: 'TV', sortBy: 'popularity.desc', filters: {} } },
   { title: 'Prime Video', source: { provider: 'tmdb', tmdbSourceType: 'NETWORK', title: 'Prime Video', tmdbId: 1024, mediaType: 'TV', sortBy: 'popularity.desc', filters: {} } },
@@ -2938,14 +2937,12 @@ function tmdbQuickChipsHtml(ci, fi) {
     ['Warner Bros.', 'tmdb-companies', '174']
   ], ci, fi) +
   tmdbChipGroupHtml(i18n.tmdbQuickNetworks, [
-    ['Netflix', 'tmdb-networks', '213'],
     ['HBO', 'tmdb-networks', '49'],
     ['Disney+', 'tmdb-networks', '2739'],
     ['Prime Video', 'tmdb-networks', '1024'],
     ['Hulu', 'tmdb-networks', '453']
   ], ci, fi) +
   tmdbChipGroupHtml(i18n.tmdbQuickWatchProviders, [
-    ['Netflix', 'tmdb-watch-providers', '8'],
     ['Prime Video', 'tmdb-watch-providers', '119'],
     ['Disney+', 'tmdb-watch-providers', '337'],
     ['Apple TV+', 'tmdb-watch-providers', '350'],

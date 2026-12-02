@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 10.10: «What&apos;s new», texts of the TV (the items the phone also has). -->
+    <string name="notflix_tv_whats_new_title">Notflix-এ নতুন</string>
+    <string name="notflix_tv_whats_new_version">সংস্করণ %1$s</string>
+    <string name="notflix_tv_whats_new_ack">বুঝেছি</string>
+    <string-array name="notflix_tv_whats_new_items">
+        <item>Plex Media Server: plex.tv/link-এ কোড দিয়ে সাইন ইন করুন।</item>
+        <item>কাস্টম পোস্টার (BetterPoster, RPDB…) টিভি আর ফোনে সিঙ্ক হয়, আর “আমার তালিকা” ও “তোমার জন্য” সারি লুকানো যায়।</item>
+        <item>সাবটাইটেল তাদের আসল নাম আর ফরম্যাট দেখায়, ASS/SSA-এর আলাদা স্টাইল আর ঐচ্ছিক অডিও-ভিত্তিক সিঙ্ক সহ।</item>
+        <item>প্যারেন্টাল গাইড প্রায় সবসময়, আর পরের পর্ব আগে থেকে লোড হয় যাতে সঙ্গে সঙ্গে শুরু হয়।</item>
+    </string-array>
+</resources>

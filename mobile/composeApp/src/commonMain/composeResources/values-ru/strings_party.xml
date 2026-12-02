@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="party_start_title">Смотреть вместе</string>
+    <string name="party_host">Хост</string>
+    <string name="party_status_ready">Смотрю</string>
+    <string name="party_status_offline">Не в сети</string>
+    <string name="party_switch_confirm">Переключить</string>
+    <string name="party_episode_format">С%1$d Э%2$d</string>
+</resources>

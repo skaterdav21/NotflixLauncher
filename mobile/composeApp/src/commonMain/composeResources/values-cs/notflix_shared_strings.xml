@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Notflix mobile translations. -->
+    <string name="compose_player_speed">Rychlost přehrávání</string>
+    <string name="random_episode_title">Náhodná epizoda</string>
+    <string name="shuffle_stop">Zastavit náhodné přehrávání</string>
+</resources>

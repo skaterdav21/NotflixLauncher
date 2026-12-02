@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="servers_failure_remote_playback">گھر کے نیٹ ورک سے باہر Plex اس سرور سے چلانے کی اجازت صرف Plex Pass یا Remote Watch Pass کے ساتھ دیتا ہے۔</string>
+    <string name="plex_code_waiting">کوڈ درج ہونے کا انتظار…</string>
+    <string name="plex_servers_title">سرور منتخب کریں</string>
+    <string name="plex_servers_subtitle">Plex میں %1$s کے طور پر سائن ان ہیں۔</string>
+    <string name="plex_servers_finding">آپ کے سرور تلاش کیے جا رہے ہیں…</string>
+    <string name="plex_servers_checking">ہر سرور تک رسائی کا طریقہ جانچا جا رہا ہے…</string>
+    <string name="plex_servers_none">اس اکاؤنٹ کے لیے کوئی Plex Media Server دستیاب نہیں۔</string>
+    <string name="plex_server_owned">آپ کا سرور</string>
+    <string name="plex_server_shared">آپ کے ساتھ شیئر کیا گیا</string>
+    <string name="plex_reach_local">گھر کا نیٹ ورک</string>
+    <string name="plex_reach_remote">انٹرنیٹ</string>
+    <string name="plex_reach_relay_detail">Plex Relay ویڈیو کا معیار محدود کرتا ہے</string>
+    <string name="plex_users_title">Plex Home صارف منتخب کریں</string>
+    <string name="plex_users_subtitle">%1$s پر کون دیکھ رہا ہے؟</string>
+    <string name="plex_user_admin">ایڈمن</string>
+    <string name="plex_user_managed">منظم صارف</string>
+    <string name="plex_pin_wrong">غلط PIN۔ دوبارہ کوشش کریں۔</string>
+    <string name="plex_signing_in">سائن ان ہو رہا ہے…</string>
+    <string name="plex_add_description">اپنے Plex اکاؤنٹ سے سائن ان کریں۔</string>
+    <string name="plex_sign_in_subtitle">plex.tv پر سائن ان کریں۔ آپ کا Plex پاس ورڈ Notflix میں کبھی درج نہیں ہوتا۔</string>
+    <string name="plex_code_starting">تیاری ہو رہی ہے…</string>
+    <string name="plex_code_instructions">کسی دوسرے آلے پر %1$s کھولیں، Plex میں سائن ان کریں اور یہ کوڈ درج کریں۔</string>
+    <string name="plex_code_expired">اس سائن ان کی میعاد ختم ہو گئی۔</string>
+    <string name="plex_new_code">دوبارہ شروع کریں</string>
+    <string name="plex_continue">Plex کے ساتھ جاری رکھیں</string>
+    <string name="plex_browser_waiting">plex.tv پر سائن ان مکمل کریں، پھر یہاں واپس آئیں۔</string>
+    <string name="plex_use_code">دوسرے آلے پر سائن ان کریں</string>
+    <string name="plex_use_browser">اس آلے پر سائن ان کریں</string>
+    <string name="plex_code_copied">کوڈ کاپی ہو گیا</string>
+    <string name="plex_reach_offline_detail">اس آلے سے رسائی نہیں</string>
+    <string name="plex_user_pin">PIN</string>
+    <string name="plex_pin_hint">PIN</string>
+    <string name="plex_pin_title">%1$s کا PIN</string>
+</resources>

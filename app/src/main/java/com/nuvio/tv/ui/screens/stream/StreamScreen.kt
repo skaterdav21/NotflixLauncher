@@ -3,6 +3,13 @@
 package com.nuvio.tv.ui.screens.stream
 
 import android.content.Intent
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.unit.sp
+import com.nuvio.tv.ui.appearance.LocalNotflixPresentation
+import com.nuvio.tv.ui.appearance.NotflixVisualSpec
+import com.nuvio.tv.ui.screens.detail.notflixDetailScrim
 import android.net.Uri
 import android.os.Build
 import androidx.activity.compose.BackHandler
@@ -126,6 +133,7 @@ import dev.chrisbanes.haze.hazeSource
 fun StreamScreen(
     viewModel: StreamScreenViewModel = hiltViewModel(),
     startFromBeginning: Boolean = false,
+    downloadSelection: Boolean = false,
     restoreSourceSelection: Boolean = false,
     onSourceSelectionRestoreHandled: () -> Unit = {},
     onBackPress: () -> Unit,
@@ -152,6 +160,11 @@ fun StreamScreen(
     )
     val lifecycleOwner = LocalLifecycleOwner.current
     val context = LocalContext.current
+    val offlineModel: com.nuvio.tv.core.offline.NotflixOfflineViewModel? =
+        if (LocalNotflixPresentation.current.active) hiltViewModel() else null
+    val offlineOwner = offlineModel?.owner?.collectAsStateWithLifecycle()?.value
+    var downloadMode by rememberSaveable { mutableStateOf(downloadSelection) }
+    var savingOffline by remember { mutableStateOf(false) }
     var focusedStreamIndex by rememberSaveable { mutableStateOf(0) }
     var restoreFocusedStream by rememberSaveable { mutableStateOf(false) }
     var pendingRestoreOnResume by rememberSaveable { mutableStateOf(false) }
@@ -400,84 +413,20 @@ fun StreamScreen(
         }
     }
 
-    val showOverlay = uiState.showDirectAutoPlayOverlay || uiState.externalPlayerOverlayVisible
-
     Box(
         modifier = Modifier.fillMaxSize()
     ) {
-        // Full screen backdrop
-        StreamBackdrop(
-            backdrop = uiState.backdrop ?: uiState.poster,
-            isLoading = uiState.isLoading,
-            modifier = if (streamHazeState != null && uiState.autoPlayDecided && !showOverlay) {
-                Modifier.hazeSource(state = streamHazeState)
-            } else {
-                Modifier
-            }
-        )
-
-        if (!uiState.autoPlayDecided) {
-            LoadingOverlay(
-                visible = true,
-                backdropUrl = uiState.backdrop ?: uiState.poster,
-                logoUrl = uiState.logo,
-                title = uiState.title,
-                message = stringResource(R.string.stream_finding_source),
-                modifier = Modifier.fillMaxSize()
-            )
-        } else if (showOverlay) {
-            LoadingOverlay(
-                visible = true,
-                backdropUrl = uiState.backdrop ?: uiState.poster,
-                logoUrl = uiState.logo,
-                title = uiState.title,
-                message = if (uiState.directAutoPlayMessage != null) {
-                    uiState.directAutoPlayMessage
-                } else {
-                    null
-                },
-                progress = uiState.directAutoPlayProgress,
-                modifier = Modifier.fillMaxSize()
-            )
-        } else {
-            // Content overlay
-            Row(
-                modifier = Modifier.fillMaxSize()
-            ) {
-                // Left side - Title/Logo (centered vertically)
-                LeftContentSection(
-                    title = uiState.title,
-                    logo = uiState.logo,
-                    isEpisode = uiState.isEpisode,
-                    season = uiState.season,
-                    episode = uiState.episode,
-                    episodeName = uiState.episodeName,
-                    runtime = uiState.runtime,
-                    genres = uiState.genres,
-                    year = uiState.year,
-                    modifier = Modifier
-                        .weight(0.4f)
-                        .fillMaxHeight()
-                )
-
-                // Right side - Streams container
-                RightStreamSection(
-                    isLoading = uiState.isLoading,
-                    resumeText = resumeText,
-                    error = uiState.error,
-                    streams = uiState.filteredStreams,
-                    availableAddons = uiState.availableAddons,
-                    sourceChips = uiState.sourceChips,
-                    selectedAddonFilter = uiState.selectedAddonFilter,
-                    showFileSizeBadges = streamBadgeSettings.showFileSizeBadges,
-                    showAddonLogo = streamBadgeSettings.showAddonLogo,
-                    badgePlacement = streamBadgeSettings.badgePlacement,
-                    hasBadgeRules = streamBadgeSettings.rules.hasImport,
-                    onAddonFilterSelected = { viewModel.onEvent(StreamScreenEvent.OnAddonFilterSelected(it)) },
-                    onRefresh = { viewModel.onEvent(StreamScreenEvent.OnRefresh) },
-                    sharedStream = sharedStream,
-                    partySource = partySource,
-                    onSharedStreamSelected = { stream ->
+        StreamScreenContent(
+            uiState = uiState,
+            resumeText = resumeText,
+            badgeSettings = streamBadgeSettings,
+            sharedStream = sharedStream.takeUnless { downloadSelection },
+            partySource = partySource.takeUnless { downloadSelection },
+            focusedStreamIndex = focusedStreamIndex,
+            shouldRestoreFocusedStream = restoreFocusedStream,
+            onAddonFilterSelected = { viewModel.onEvent(StreamScreenEvent.OnAddonFilterSelected(it)) },
+            onRefresh = { viewModel.onEvent(StreamScreenEvent.OnRefresh) },
+            onSharedStreamSelected = { stream ->
                         scope.coroutineLaunch {
                             val playbackInfo = viewModel.resolveStreamForPlayback(stream, saveLastLink = false)
                             if (playbackInfo != null) {
@@ -487,7 +436,7 @@ fun StreamScreen(
                             }
                         }
                     },
-                    onStreamSelected = { stream ->
+            onStreamSelected = { stream ->
                         val currentIndex = uiState.filteredStreams.indexOfFirst {
                             it.url == stream.url &&
                                 it.infoHash == stream.infoHash &&
@@ -499,6 +448,25 @@ fun StreamScreen(
                             focusedStreamIndex = currentIndex
                         }
                         scope.coroutineLaunch {
+                            if (downloadSelection || downloadMode) {
+                                if (savingOffline || offlineModel == null || offlineOwner == null) return@coroutineLaunch
+                                savingOffline = true
+                                try {
+                                    require(stream.youTubeIdToResolve() == null)
+                                    val info = requireNotNull(viewModel.resolveStreamForPlayback(stream, saveLastLink = false))
+                                    offlineModel.enqueue(offlineOwner, info)
+                                    downloadMode = false
+                                    Toast.makeText(context, R.string.notflix_offline_started, Toast.LENGTH_SHORT).show()
+                                    if (downloadSelection) onBackPress()
+                                } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                                    throw cancelled
+                                } catch (_: Exception) {
+                                    Toast.makeText(context, R.string.notflix_offline_failed, Toast.LENGTH_LONG).show()
+                                } finally {
+                                    savingOffline = false
+                                }
+                                return@coroutineLaunch
+                            }
                             val playbackInfo = viewModel.resolveStreamForPlayback(stream)
                             if (playbackInfo != null) {
                                 viewModel.persistBingeGroupForStream(stream)
@@ -508,23 +476,21 @@ fun StreamScreen(
                             }
                         }
                     },
-                    focusedStreamIndex = focusedStreamIndex,
-                    shouldRestoreFocusedStream = restoreFocusedStream,
-                    onRestoreFocusedStreamHandled = {
+            onRestoreFocusedStreamHandled = {
                         restoreFocusedStream = false
                         if (restoreSourceSelection) {
                             onSourceSelectionRestoreHandled()
                         }
                     },
-                    onRetry = { viewModel.onEvent(StreamScreenEvent.OnRetry) },
-                    onExpandStreams = { viewModel.expandFilteredStreamsIfNeeded() },
-                    hazeState = streamHazeState,
-                    modifier = Modifier
-                        .weight(0.6f)
-                        .fillMaxHeight()
-                )
-            }
-        }
+            onRetry = { viewModel.onEvent(StreamScreenEvent.OnRetry) },
+            onExpandStreams = { viewModel.expandFilteredStreamsIfNeeded() },
+            downloadSelected = downloadMode && offlineOwner != null,
+            downloadSelection = downloadSelection,
+            onToggleDownload = offlineOwner?.takeUnless { savingOffline || downloadSelection }
+                ?.let { { downloadMode = !downloadMode } },
+            hazeState = streamHazeState,
+            onBackPress = onBackPress
+        )
 
         // Player choice dialog for "Ask every time" preference
         if (showPlayerChoiceDialog && pendingPlaybackInfo != null) {
@@ -571,12 +537,128 @@ fun StreamScreen(
     }
 }
 
+/** UI seam only. The screen above retains resolution, routing, consent and lifecycle. */
+@Composable
+internal fun StreamScreenContent(
+    uiState: StreamScreenUiState,
+    onBackPress: () -> Unit,
+    resumeText: String? = null,
+    badgeSettings: StreamBadgeSettings = StreamBadgeSettings(),
+    sharedStream: SharedStream? = null,
+    partySource: PartySource? = null,
+    focusedStreamIndex: Int = 0,
+    shouldRestoreFocusedStream: Boolean = false,
+    onRestoreFocusedStreamHandled: () -> Unit = {},
+    onAddonFilterSelected: (String?) -> Unit = {},
+    onRefresh: () -> Unit = {},
+    onSharedStreamSelected: (Stream) -> Unit = {},
+    onStreamSelected: (Stream) -> Unit = {},
+    onRetry: () -> Unit = {},
+    onExpandStreams: () -> Unit = {},
+    hazeState: HazeState? = null,
+    downloadSelected: Boolean = false,
+    downloadSelection: Boolean = false,
+    onToggleDownload: (() -> Unit)? = null,
+) {
+    val notflix = LocalNotflixPresentation.current.active
+    val showOverlay = uiState.showDirectAutoPlayOverlay || uiState.externalPlayerOverlayVisible
+    val heading: @Composable (Modifier) -> Unit = { headingModifier ->
+        LeftContentSection(
+                title = uiState.title,
+                logo = uiState.logo,
+                isEpisode = uiState.isEpisode,
+                season = uiState.season,
+                episode = uiState.episode,
+                episodeName = uiState.episodeName,
+                runtime = uiState.runtime,
+                genres = uiState.genres,
+                year = uiState.year,
+                modifier = headingModifier
+            )
+    }
+    val left: @Composable (Modifier) -> Unit = { slotModifier ->
+        if (notflix && downloadSelection) {
+            Box(slotModifier) {
+                heading(Modifier.fillMaxSize())
+                Text(
+                    stringResource(R.string.notflix_offline_choose_source),
+                    modifier = Modifier.align(Alignment.BottomStart)
+                )
+            }
+        } else if (notflix && onToggleDownload != null) {
+            Box(slotModifier) {
+                heading(Modifier.fillMaxSize())
+                com.nuvio.tv.ui.appearance.notflix.NotflixFlatButton(
+                    label = stringResource(if (downloadSelected) R.string.notflix_offline_choose_source else R.string.update_download),
+                    onClick = onToggleDownload,
+                    modifier = Modifier.align(Alignment.BottomStart),
+                    trailing = "",
+                    primary = downloadSelected,
+                )
+            }
+        } else {
+            heading(slotModifier)
+        }
+    }
+    val right: @Composable (Modifier) -> Unit = { slotModifier ->
+            RightStreamSection(
+                isLoading = uiState.isLoading,
+                resumeText = resumeText,
+                error = uiState.error,
+                streams = uiState.filteredStreams,
+                availableAddons = uiState.availableAddons,
+                sourceChips = uiState.sourceChips,
+                selectedAddonFilter = uiState.selectedAddonFilter,
+                showFileSizeBadges = badgeSettings.showFileSizeBadges,
+                showAddonLogo = badgeSettings.showAddonLogo,
+                badgePlacement = badgeSettings.badgePlacement,
+                hasBadgeRules = badgeSettings.rules.hasImport,
+                onAddonFilterSelected = onAddonFilterSelected,
+                onRefresh = onRefresh,
+                sharedStream = sharedStream,
+                partySource = partySource,
+                onSharedStreamSelected = onSharedStreamSelected,
+                onStreamSelected = onStreamSelected,
+                focusedStreamIndex = focusedStreamIndex,
+                shouldRestoreFocusedStream = shouldRestoreFocusedStream,
+                onRestoreFocusedStreamHandled = onRestoreFocusedStreamHandled,
+                onRetry = onRetry,
+                onExpandStreams = onExpandStreams,
+                hazeState = hazeState,
+                modifier = slotModifier
+            )
+    }
+    Box(Modifier.fillMaxSize().testTag("stream_screen_content")) {
+        StreamBackdrop(backdrop = uiState.backdrop ?: uiState.poster, isLoading = uiState.isLoading,
+            modifier = if (!notflix && hazeState != null && uiState.autoPlayDecided && !showOverlay) {
+                Modifier.hazeSource(state = hazeState)
+            } else Modifier)
+        if (!uiState.autoPlayDecided) {
+            LoadingOverlay(visible = true, backdropUrl = uiState.backdrop ?: uiState.poster,
+                logoUrl = uiState.logo, title = uiState.title,
+                message = stringResource(R.string.stream_finding_source), modifier = Modifier.fillMaxSize())
+        } else if (showOverlay) {
+            LoadingOverlay(visible = true, backdropUrl = uiState.backdrop ?: uiState.poster,
+                logoUrl = uiState.logo, title = uiState.title, message = uiState.directAutoPlayMessage,
+                progress = uiState.directAutoPlayProgress, modifier = Modifier.fillMaxSize())
+        } else if (notflix) {
+            NotflixStreamStage(isEpisode = uiState.isEpisode, onBack = onBackPress, left = left, right = right)
+        } else {
+            Row(Modifier.fillMaxSize()) {
+                left(Modifier.weight(0.4f).fillMaxHeight())
+                right(Modifier.weight(0.6f).fillMaxHeight())
+            }
+        }
+    }
+}
+
 @Composable
 internal fun StreamBackdrop(
     backdrop: String?,
     isLoading: Boolean,
     modifier: Modifier = Modifier
 ) {
+    val notflix = LocalNotflixPresentation.current.active
     val context = LocalContext.current
     val backgroundColor = NuvioTheme.colors.Background
     val backdropModel = remember(context, backdrop) {
@@ -595,7 +677,7 @@ internal fun StreamBackdrop(
 
     Box(modifier = modifier
         .fillMaxSize()
-        .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+        .then(if (notflix) Modifier else Modifier.graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen })
     ) {
         // Backdrop image
         if (backdropModel != null) {
@@ -604,13 +686,15 @@ internal fun StreamBackdrop(
                 contentDescription = null,
                 modifier = Modifier
                     .fillMaxSize()
-                    .graphicsLayer { alpha = imageAlpha },
+                    .graphicsLayer { alpha = if (notflix) 1f else imageAlpha },
                 contentScale = ContentScale.Crop,
-                alignment = Alignment.TopEnd
+                alignment = if (notflix) androidx.compose.ui.BiasAlignment(0f, -.6f) else Alignment.TopEnd
             )
         }
 
-        StreamGradientLayer(
+        if (notflix) {
+            Box(Modifier.fillMaxSize().notflixDetailScrim { 1f })
+        } else StreamGradientLayer(
             bgColor = backgroundColor,
             modifier = Modifier.fillMaxSize()
         )
@@ -671,6 +755,14 @@ private fun LeftContentSection(
     }
     val infoText = remember(genres, year) {
         listOfNotNull(genres, year).joinToString(" • ")
+    }
+    if (LocalNotflixPresentation.current.active) {
+        NotflixStreamHeading(title = title, logo = logoModel.takeUnless { logoLoadFailed },
+            onLogoError = { logoLoadFailed = true },
+            episodeLabel = if (isEpisode && season != null && episode != null) stringResource(R.string.stream_episode_label, season, episode) else null,
+            episodeName = episodeName?.localizeEpisodeTitle(context), runtime = runtime,
+            movieInfo = infoText.takeUnless { isEpisode }, modifier = modifier)
+        return
     }
     Box(
         modifier = modifier.padding(start = NuvioTheme.spacing.xxxl, end = NuvioTheme.spacing.xl),
@@ -784,6 +876,7 @@ private fun RightStreamSection(
     hazeState: HazeState?,
     modifier: Modifier = Modifier
 ) {
+    val notflix = LocalNotflixPresentation.current.active
     val isRtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
     var enter by remember { mutableStateOf(false) }
     var firstStreamFocusRequestId by remember { mutableStateOf(0) }
@@ -871,44 +964,7 @@ private fun RightStreamSection(
         }
     }
 
-    Column(
-        modifier = modifier
-            .padding(top = NuvioTheme.spacing.xxxl, end = NuvioTheme.spacing.xxxl, bottom = NuvioTheme.spacing.xxxl)
-    ) {
-        androidx.compose.animation.AnimatedVisibility(
-            visible = enter,
-            enter = fadeIn(animationSpec = tween(260)) +
-                slideInHorizontally(
-                    animationSpec = tween(260),
-                    initialOffsetX = { fullWidth -> (fullWidth * 0.06f).toInt() }
-                ),
-            exit = fadeOut(animationSpec = tween(120))
-        ) {
-            // Content area – resume pill, addon chips and streams all inside one card
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .clip(RoundedCornerShape(NuvioTheme.radii.xl))
-                    .then(
-                        if (hazeState != null) {
-                            Modifier.hazeEffect(state = hazeState) {
-                                blurRadius = NuvioTheme.effects.blurPanel
-                                noiseFactor = 0.04f
-                                inputScale = HazeInputScale.Fixed(0.66f)
-                            }
-                        } else {
-                            Modifier
-                        }
-                    )
-                    .background(
-                        if (hazeState != null) {
-                            Color(0xFF1C1C1E).copy(alpha = 0.65f)
-                        } else {
-                            NuvioTheme.colors.BackgroundCard.copy(alpha = 0.5f)
-                        }
-                    )
-                    .padding(NuvioTheme.spacing.lg)
-            ) {
+    val panelContent: @Composable ColumnScope.() -> Unit = {
                 resumeText?.let { text ->
                     Box(
                         modifier = Modifier
@@ -929,7 +985,7 @@ private fun RightStreamSection(
                 }
 
                 // Addon filter chips
-                Box(modifier = Modifier.height(NuvioTheme.spacing.huge)) {
+                Box(modifier = Modifier.height(if (notflix) 56.dp else NuvioTheme.spacing.huge)) {
                     androidx.compose.animation.AnimatedVisibility(
                         visible = sourceChips.isNotEmpty() || (!isLoading && availableAddons.isNotEmpty()),
                         enter = fadeIn(animationSpec = tween(300)),
@@ -1004,7 +1060,52 @@ private fun RightStreamSection(
                         }
                     }
                 }
-            }
+                }
+    if (notflix) {
+        NotflixStreamPanel(modifier = modifier, content = panelContent)
+        return
+    }
+
+    Column(
+        modifier = modifier
+            .padding(top = NuvioTheme.spacing.xxxl, end = NuvioTheme.spacing.xxxl, bottom = NuvioTheme.spacing.xxxl)
+    ) {
+        androidx.compose.animation.AnimatedVisibility(
+            visible = enter,
+            enter = fadeIn(animationSpec = tween(260)) +
+                slideInHorizontally(
+                    animationSpec = tween(260),
+                    initialOffsetX = { fullWidth -> (fullWidth * 0.06f).toInt() }
+                ),
+            exit = fadeOut(animationSpec = tween(120))
+        ) {
+            // Content area – resume pill, addon chips and streams all inside one card
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .clip(RoundedCornerShape(NuvioTheme.radii.xl))
+                    .then(
+                        if (hazeState != null) {
+                            Modifier.hazeEffect(state = hazeState) {
+                                blurRadius = NuvioTheme.effects.blurPanel
+                                noiseFactor = 0.04f
+                                inputScale = HazeInputScale.Fixed(0.66f)
+                            }
+                        } else {
+                            Modifier
+                        }
+                    )
+                    .background(
+                        if (hazeState != null) {
+                            Color(0xFF1C1C1E).copy(alpha = 0.65f)
+                        } else {
+                            NuvioTheme.colors.BackgroundCard.copy(alpha = 0.5f)
+                        }
+                    )
+                    .padding(NuvioTheme.spacing.lg)
+            ) {
+                panelContent()
+}
         }
     }
 }
@@ -1096,6 +1197,12 @@ private fun EmptyState() {
     }
 }
 
+private const val SHARED_SOURCE_FOCUS_TOKEN = "shared-source"
+
+private fun streamFocusToken(key: String): String =
+    java.security.MessageDigest.getInstance("SHA-256").digest(key.toByteArray(Charsets.UTF_8))
+        .joinToString("") { "%02x".format(it) }
+
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
 private fun StreamsList(
@@ -1122,6 +1229,7 @@ private fun StreamsList(
     onFocusChanged: (Boolean) -> Unit = {},
     onExpandStreams: () -> Unit = {}
 ) {
+    val notflix = LocalNotflixPresentation.current.active
     val isRtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
     val lastKeyRepeatDispatchRef = remember { java.util.concurrent.atomic.AtomicLong(0L) }
     val restoreFocusRequester = remember { FocusRequester() }
@@ -1145,6 +1253,19 @@ private fun StreamsList(
     val sharedFocusRequester = remember { FocusRequester() }
     var sharedCardHasFocus by remember { mutableStateOf(false) }
     val partySourceLabel = stringResource(R.string.party_source)
+    // UI restoration only. Keep an opaque token rather than saving a source URL.
+    var activatedSourceToken by rememberSaveable { mutableStateOf<String?>(null) }
+    val restoreSharedSource = shouldRestoreFocusedStream &&
+        activatedSourceToken == SHARED_SOURCE_FOCUS_TOKEN && sharedStream != null
+    val restoreTargetIndex = remember(focusedStreamIndex, streamKeys, activatedSourceToken) {
+        val fallback = sourceSelectionRestoreTarget(focusedStreamIndex, streamKeys.size)
+        val token = activatedSourceToken
+        when {
+            token == null || token == SHARED_SOURCE_FOCUS_TOKEN -> fallback
+            fallback != null && streamFocusToken(streamKeys[fallback]) == token -> fallback
+            else -> streamKeys.indexOfFirst { streamFocusToken(it) == token }.takeIf { it >= 0 } ?: fallback
+        }
+    }
 
     var focusedStreamKey by remember { mutableStateOf<String?>(null) }
     val prevStreamKeysRef = remember { mutableStateOf(streamKeys) }
@@ -1199,18 +1320,19 @@ private fun StreamsList(
         }
     }
 
-    LaunchedEffect(shouldRestoreFocusedStream, focusedStreamIndex, streams.size) {
+    LaunchedEffect(shouldRestoreFocusedStream, restoreTargetIndex, restoreSharedSource, streamKeys) {
         if (!shouldRestoreFocusedStream) return@LaunchedEffect
-        val targetIndex = sourceSelectionRestoreTarget(focusedStreamIndex, streams.size)
+        val targetIndex = if (restoreSharedSource) 0 else restoreTargetIndex
         if (targetIndex == null) {
             onRestoreFocusedStreamHandled()
             return@LaunchedEffect
         }
         repeat(2) { withFrameNanos { } }
         try {
-            streamListState.scrollToItem(targetIndex)
+            val itemIndex = targetIndex + if (sharedStream != null && !restoreSharedSource) 1 else 0
+            streamListState.scrollToItem(itemIndex)
             withFrameNanos { }
-            restoreFocusRequester.requestFocus()
+            if (restoreSharedSource) sharedFocusRequester.requestFocus() else restoreFocusRequester.requestFocus()
         } catch (_: Exception) {
         }
         onRestoreFocusedStreamHandled()
@@ -1231,6 +1353,7 @@ private fun StreamsList(
     LazyColumn(
         state = streamListState,
         modifier = Modifier
+            .testTag("stream_sources_list")
             .fillMaxSize()
             .onFocusChanged { onFocusChanged(it.hasFocus) }
             .onKeyEvent { event ->
@@ -1268,13 +1391,13 @@ private fun StreamsList(
                     else -> false
                 }
             },
-        verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
-        contentPadding = PaddingValues(start = NuvioTheme.spacing.sm, end = NuvioTheme.spacing.sm, top = NuvioTheme.spacing.sm, bottom = NuvioTheme.spacing.xxl)
+        verticalArrangement = Arrangement.spacedBy(if (notflix) 6.dp else NuvioTheme.spacing.md),
+        contentPadding = if (notflix) PaddingValues(4.dp) else PaddingValues(start = NuvioTheme.spacing.sm, end = NuvioTheme.spacing.sm, top = NuvioTheme.spacing.sm, bottom = NuvioTheme.spacing.xxl)
     ) {
         sharedStream?.let { shared ->
             item(key = "party_shared_stream") {
                 Column(
-                    modifier = Modifier.padding(vertical = NuvioTheme.spacing.xs),
+                    modifier = Modifier.padding(vertical = if (notflix) 2.dp else NuvioTheme.spacing.xs),
                     verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
                 ) {
                     Text(
@@ -1289,7 +1412,10 @@ private fun StreamsList(
                         showFileSizeBadges = showFileSizeBadges,
                         showAddonLogo = showAddonLogo,
                         badgePlacement = badgePlacement,
-                        onClick = { onSharedStreamSelected(shared.stream) },
+                        onClick = {
+                            activatedSourceToken = SHARED_SOURCE_FOCUS_TOKEN
+                            onSharedStreamSelected(shared.stream)
+                        },
                         focusRequester = sharedFocusRequester,
                         onFocusChanged = { focused -> sharedCardHasFocus = focused },
                         onUpKey = {
@@ -1306,7 +1432,7 @@ private fun StreamsList(
             streamKeys[index]
         }) { index, stream ->
             Column(
-                modifier = Modifier.padding(vertical = NuvioTheme.spacing.xs),
+                modifier = Modifier.padding(vertical = if (notflix) 2.dp else NuvioTheme.spacing.xs),
                 verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
             ) {
                 StreamProviderHeader(streamProviderHeader(stream, streams.getOrNull(index - 1)))
@@ -1318,9 +1444,12 @@ private fun StreamsList(
                     badgePlacement = badgePlacement,
                     reserveBadgeSpace = hasBadgeRules && stream.badges.isEmpty(),
                     label = partySourceLabel.takeIf { isPartySource },
-                    onClick = { onStreamSelected(stream) },
+                    onClick = {
+                        activatedSourceToken = streamFocusToken(streamKeys[index])
+                        onStreamSelected(stream)
+                    },
                     focusRequester = when {
-                        shouldRestoreFocusedStream && index == focusedStreamIndex.coerceIn(0, (streams.lastIndex).coerceAtLeast(0)) -> restoreFocusRequester
+                        shouldRestoreFocusedStream && !restoreSharedSource && index == restoreTargetIndex -> restoreFocusRequester
                         else -> streamFocusRequesters.getOrPut(streamKeys[index]) { FocusRequester() }
                     },
                     onFocusChanged = { focused ->
@@ -1359,7 +1488,7 @@ private fun StreamProviderHeader(sourceName: String?) {
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
-private fun StreamCard(
+internal fun StreamCard(
     stream: Stream,
     showFileSizeBadges: Boolean,
     showAddonLogo: Boolean,
@@ -1372,13 +1501,14 @@ private fun StreamCard(
     outlined: Boolean = false,
     label: String? = null
 ) {
+    val notflix = LocalNotflixPresentation.current.active
     val context = LocalContext.current
     val density = LocalDensity.current
     val unknownStreamLabel = stringResource(R.string.stream_unknown)
     val streamName = remember(stream, unknownStreamLabel) { stream.getDisplayNameOrNull() ?: unknownStreamLabel }
     val streamDescription = remember(stream) { stream.getDisplayDescription() }
     val hasBadges = stream.badges.isNotEmpty() || (showFileSizeBadges && stream.behaviorHints?.videoSize != null) || reserveBadgeSpace
-    val cardShape = RoundedCornerShape(NuvioTheme.radii.md)
+    val cardShape = RoundedCornerShape(if (notflix) 6.dp else NuvioTheme.radii.md)
     val hasGradientFocusRing = NuvioTheme.palette.focusRingGradient.size > 1
 
     var isFocused by remember { mutableStateOf(false) }
@@ -1407,6 +1537,7 @@ private fun StreamCard(
     Card(
         onClick = onClick,
         modifier = Modifier
+            .testTag("stream_card")
             .fillMaxWidth()
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .onFocusChanged {
@@ -1419,15 +1550,15 @@ private fun StreamCard(
                 } else false
             } else Modifier),
         colors = CardDefaults.colors(
-            containerColor = NuvioTheme.colors.BackgroundElevated,
-            focusedContainerColor = NuvioTheme.colors.BackgroundElevated
+            containerColor = if (notflix) Color.White.copy(alpha = .025f) else NuvioTheme.colors.BackgroundElevated,
+            focusedContainerColor = if (notflix) Color.White.copy(alpha = .07f) else NuvioTheme.colors.BackgroundElevated
         ),
         shape = CardDefaults.shape(shape = cardShape),
-        border = if (hasGradientFocusRing) {
+        border = if (notflix || hasGradientFocusRing) {
             CardDefaults.border(
                 border = outlineBorder(outlined, cardShape),
                 focusedBorder = Border(
-                    border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
+                    border = if (notflix) BorderStroke(2.dp, Color.White) else NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
                     shape = cardShape
                 )
             )
@@ -1439,9 +1570,9 @@ private fun StreamCard(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(NuvioTheme.spacing.lg),
+                .padding(if (notflix) 10.dp else NuvioTheme.spacing.lg),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
+            horizontalArrangement = Arrangement.spacedBy(if (notflix) 8.dp else NuvioTheme.spacing.lg)
         ) {
             Column(
                 modifier = Modifier.weight(1f),
@@ -1471,6 +1602,8 @@ private fun StreamCard(
                         text = streamName,
                         modifier = Modifier.weight(1f, fill = false),
                         style = MaterialTheme.typography.titleMedium.copy(
+                            fontFamily = if (notflix) NotflixVisualSpec.BodyFont else MaterialTheme.typography.titleMedium.fontFamily,
+                            fontSize = if (notflix) 12.sp else MaterialTheme.typography.titleMedium.fontSize,
                             textDirection = streamName.contentTextDirection()
                         ),
                         color = NuvioTheme.colors.TextPrimary
@@ -1490,7 +1623,11 @@ private fun StreamCard(
                         Text(
                             text = description,
                             modifier = Modifier.align(description.contentTextDirection().toAbsoluteAlignment()),
+                            maxLines = if (notflix && !isFocused) 3 else Int.MAX_VALUE,
+                            overflow = TextOverflow.Ellipsis,
                             style = MaterialTheme.typography.bodySmall.copy(
+                                fontFamily = if (notflix) NotflixVisualSpec.BodyFont else MaterialTheme.typography.bodySmall.fontFamily,
+                                fontSize = if (notflix) 10.sp else MaterialTheme.typography.bodySmall.fontSize,
                                 textDirection = description.contentTextDirection()
                             ),
                             color = NuvioTheme.extendedColors.textSecondary
@@ -1516,7 +1653,8 @@ private fun StreamCard(
 
             if (showAddonLogo) {
                 Column(
-                    horizontalAlignment = Alignment.End
+                    horizontalAlignment = Alignment.End,
+                    modifier = if (notflix) Modifier.widthIn(max = 88.dp) else Modifier
                 ) {
                     if (addonLogoModel != null) {
                         AsyncImage(
@@ -1525,7 +1663,7 @@ private fun StreamCard(
                             // so naming the logo too would duplicate it in the merged card.
                             contentDescription = null,
                             modifier = Modifier
-                                .size(NuvioTheme.spacing.xxl)
+                                .size(if (notflix) 18.dp else NuvioTheme.spacing.xxl)
                                 .clip(RoundedCornerShape(NuvioTheme.radii.xs)),
                             contentScale = ContentScale.Fit
                         )
@@ -1536,10 +1674,12 @@ private fun StreamCard(
                     Text(
                         text = stream.addonName,
                         style = MaterialTheme.typography.labelSmall.copy(
+                            fontSize = if (notflix) 9.sp else MaterialTheme.typography.labelSmall.fontSize,
                             textDirection = stream.addonName.contentTextDirection()
                         ),
                         color = NuvioTheme.extendedColors.textTertiary,
-                        maxLines = 1
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
                 }
             }

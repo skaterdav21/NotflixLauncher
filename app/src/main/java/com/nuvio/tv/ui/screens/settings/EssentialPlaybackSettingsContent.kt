@@ -57,6 +57,11 @@ fun EssentialPlaybackSettingsContent(
             }
             item(key = "playback_basics") {
                 SettingsGroupCard(modifier = Modifier.fillMaxWidth(), title = stringResource(R.string.essential_playback_basics)) {
+                    if (settings != null) {
+                        NotflixPlayerButtonsSetting(settings, viewModel::playerButtonsProfileId) { ids, profile ->
+                            coroutineScope.launch { viewModel.setNotflixPlayerButtons(ids, profile) }
+                        }
+                    }
                     SettingsActionRow(
                         title = stringResource(R.string.essential_stream_selection),
                         subtitle = stringResource(R.string.essential_stream_selection_subtitle),
@@ -64,6 +69,7 @@ fun EssentialPlaybackSettingsContent(
                             StreamAutoPlayMode.FIRST_STREAM -> stringResource(R.string.stream_auto_play_first_stream)
                             StreamAutoPlayMode.MANUAL -> stringResource(R.string.stream_auto_play_manual_short)
                             StreamAutoPlayMode.REGEX_MATCH -> stringResource(R.string.stream_auto_play_smart_match)
+                            StreamAutoPlayMode.PRIORITY_LIST -> stringResource(R.string.autoplay_mode_priority)
                             null -> ""
                         },
                         onClick = {

@@ -2,6 +2,7 @@ package com.nuvio.tv.ui.screens.search
 
 import android.content.Context
 import com.nuvio.tv.core.network.NetworkResult
+import com.nuvio.tv.core.profile.disabledAgeGate
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.data.local.SearchHistoryDataStore
 import com.nuvio.tv.data.local.WatchedSeriesStateHolder
@@ -228,7 +229,17 @@ class SearchViewModelPaginationTest {
             watchedSeriesStateHolder = watchedSeries,
             posterOptions = mockk<PosterOptionsController>(relaxed = true),
             serverCatalog = mockk { every { searchAddons } returns flowOf(emptyList()) },
-            context = mockk<Context>(relaxed = true)
+            ageGate = disabledAgeGate(),
+            profileManager = mockk<com.nuvio.tv.core.profile.ProfileManager>(relaxed = true) {
+                every { activeProfileId } returns MutableStateFlow(1)
+            },
+            hiddenTitlesRepository = mockk<com.nuvio.tv.domain.repository.HiddenTitlesRepository> {
+                every { observe(any()) } returns flowOf(emptySet())
+            },
+            context = mockk<Context>(relaxed = true),
+            tmdbSettingsDataStore = mockk(relaxed = true),
+            tmdbService = mockk(relaxed = true),
+            tmdbMetadataService = mockk(relaxed = true)
         )
     }
 }

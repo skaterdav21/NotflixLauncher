@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_offline_send">TV’ye gönder</string>
+    <string name="notflix_offline_address">Adres veya QR bağlantısı</string>
+    <string name="notflix_offline_code">TV’deki kod</string>
+    <string name="notflix_offline_send_instructions">TV’de İndirilenler → Telefondan al bölümünü açıp QR’yi tara. Bağlantıyı yapıştırabilir veya TV’de görünen bilgileri de girebilirsin.</string>
+    <string name="notflix_offline_send_done">Video kopyalandı. TV’de İndirilenler bölümünden oynatabilirsin.</string>
+    <string name="notflix_offline_send_failed">Kopyalama yarıda kesildi. TV’de İndirilenler bölümünü kontrol et. Video yoksa yeni bir alma oturumu başlat.</string>
+    <string name="notflix_offline_paired">TV hazır. Göndermek için tamamlanmış bir indirme seç.</string>
+    <string name="notflix_offline_local_missing">İndirilen dosya artık bu telefonda yok.</string>
+    <string name="notflix_offline_bad_code">TV bu kodu reddetti. Güncel QR’yi tekrar tara.</string>
+    <string name="notflix_offline_expired">TV oturumunun süresi doldu. Telefondan al bölümünü açıp yeni QR’yi tara.</string>
+    <string name="notflix_offline_tv_full">TV’de bu video için yeterli boş alan yok.</string>
+    <string name="notflix_offline_unsupported">TV bu video biçimini desteklemiyor.</string>
+    <string name="notflix_offline_unreachable">TV’ye ulaşılamadı. Telefondan al açık kalsın ve telefonla TV’nin aynı yerel ağda olduğunu kontrol et.</string>
+</resources>

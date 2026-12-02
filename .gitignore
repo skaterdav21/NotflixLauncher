@@ -19,7 +19,7 @@ __pycache__/
 .externalNativeBuild
 .cxx
 local.properties
-libass-android
+/libass-android
 Stremio addons refer
 nuviotv.jks
 CLAUDE.md
@@ -63,3 +63,17 @@ AGENTS.md
 /PR.md
 docs/
 status-page/
+# M53: private avatar gallery (third-party material, never in git or the public build).
+app/src/notflixPrivate/
+
+# Monorepo mobile/ (Android, iOS, Desktop): keep core/build sources and mobile/scripts tracked; ignore build outputs & secrets.
+!mobile/composeApp/src/**/kotlin/**/core/build/
+!mobile/composeApp/src/**/kotlin/**/core/build/*.kt
+!mobile/scripts/
+!mobile/scripts/**
+mobile/local.properties
+mobile/MPVKit/
+mobile/.gradle/
+mobile/.kotlin/
+mobile/**/*.apk
+mobile/**/*.ipa

@@ -2,6 +2,7 @@ package com.nuvio.tv.ui.screens.library
 
 import com.nuvio.tv.core.auth.AuthManager
 import com.nuvio.tv.core.profile.ProfileManager
+import com.nuvio.tv.core.profile.disabledAgeGate
 import com.nuvio.tv.core.tracking.TrackingLibraryProvider
 import com.nuvio.tv.core.tracking.TrackingLibrarySorter
 import com.nuvio.tv.core.tracking.TrackingLibraryProviderRegistry
@@ -71,6 +72,7 @@ internal class LibraryViewModelTestFixture(sorter: TrackingLibrarySorter? = null
         watchProgressRepository = mockk<WatchProgressRepository> { every { observeWatchedMovieIds() } returns flowOf(emptySet()) },
         watchedSeriesStateHolder = mockk<WatchedSeriesStateHolder> { every { fullyWatchedSeriesIds } returns MutableStateFlow(emptySet()) },
         profileManager = mockk<ProfileManager> { every { activeProfileId } returns profile },
+        ageGate = disabledAgeGate(),
         posterOptions = mockk(relaxed = true), context = mockk(relaxed = true)
     )
 }

@@ -49,6 +49,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -60,7 +61,7 @@ import java.util.Collections
 import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 
-@OptIn(kotlinx.coroutines.FlowPreview::class)
+@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class, kotlinx.coroutines.FlowPreview::class)
 @HiltViewModel
 class HomeViewModel @Inject constructor(
     @ApplicationContext internal val appContext: Context,
@@ -87,6 +88,9 @@ class HomeViewModel @Inject constructor(
     internal val watchedSeriesStateHolder: com.nuvio.tv.data.local.WatchedSeriesStateHolder,
     internal val cwEnrichmentCache: ContinueWatchingEnrichmentCache,
     internal val profileManager: com.nuvio.tv.core.profile.ProfileManager,
+    internal val ageGate: com.nuvio.tv.core.profile.ActiveProfileAgeGate,
+    internal val hiddenTitlesRepository: com.nuvio.tv.domain.repository.HiddenTitlesRepository,
+    internal val tmdbAvailability: com.nuvio.tv.core.profile.TmdbAvailability,
     internal val tvRecommendationManager: TvRecommendationManager,
     internal val serverCatalog: ServerCatalog,
     // Live TV fork: On Demand's own Continue Watching row on Home.
@@ -95,6 +99,11 @@ class HomeViewModel @Inject constructor(
     internal val installedAppsRepository: com.nuvio.tv.core.apps.InstalledAppsRepository? = null,
     internal val trailerPlayerPool: com.nuvio.tv.core.player.TrailerPlayerPool,
     internal val backgroundTrailerController: com.nuvio.tv.core.player.BackgroundTrailerController,
+    /**
+     * M68: loads the KIDS rows from TMDB Discover. Optional with a default so tests that build the
+     * ViewModel by hand keep working; Hilt always injects it in the app.
+     */
+    internal val tmdbCollectionSourceResolver: com.nuvio.tv.core.tmdb.TmdbCollectionSourceResolver? = null,
     internal val metaPreviewEnricher: MetaPreviewEnricher = MetaPreviewEnricher(
         tmdbService,
         tmdbMetadataService,
@@ -128,7 +137,44 @@ class HomeViewModel @Inject constructor(
         }
     }
 
-    internal val _uiState = MutableStateFlow(HomeUiState())
+    // The limit observer below only reacts to changes, so a Home opened on an already limited
+    // profile (KIDS) starts from the current limit or it shows the generic empty message.
+    internal val _uiState = MutableStateFlow(
+        HomeUiState(ageTmdbKeyAvailable = tmdbAvailability.isEnabled(), ageLimit = ageGate.currentLimit())
+    )
+    internal val notflixCatalogLedger = NotflixCatalogLedger()
+    val notflixMemory = NotflixHomeMemory()
+    internal var notflixCollectionVisit = 0L
+    internal var notflixCollectionsProfile: Int? = null
+    internal val notflixCollectionRows = NotflixCollectionRows(viewModelScope,
+        { loadNotflixCollectionRequest(it) }, { collectionRequestStillCurrent(it) }, { scheduleUpdateCatalogRows() },
+        { row -> ageGate.filterRow(row) },
+        loadTmdb = { source, fallback -> loadNotflixTmdbRow(source, fallback) },
+        filterKidsRow = { row, limit, publish ->
+            ageGate.filterKidsProgressively(row.items, limit) { items, complete ->
+                publish(row.copy(items = items), complete)
+            }
+        })
+
+    fun releaseNotflixCollectionRow(key: String) = notflixCollectionRows.release(key)
+    fun retryNotflixCollectionRow(key: String) {
+        configureNotflixCollectionRows()
+        notflixCollectionRows.request(key, retry = true)
+    }
+
+    fun setNotflixPresentation(active: Boolean) {
+        if (_uiState.value.notflixPresentationActive == active) return
+        _uiState.update { it.copy(notflixPresentationActive = active,
+            notflixCatalog = if (active) it.notflixCatalog.copy(configured = false) else it.notflixCatalog) }
+        notflixCollectionVisit++
+        configureNotflixCollectionRows()
+        if (active) {
+            activeTrailerPreviewItemId = null
+            trailerPreviewRequestVersion++
+            trailerPreviewJob?.cancel()
+        }
+        scheduleUpdateCatalogRows()
+    }
     internal val shuffleHomeRefresh = MutableStateFlow(HomeShuffleRefresh())
     val uiState: StateFlow<HomeUiState> by lazy { createShuffleHomeState() }
 
@@ -244,6 +290,7 @@ class HomeViewModel @Inject constructor(
     internal var customCatalogTitles: Map<String, String> = emptyMap()
     internal var currentHeroCatalogKeys: List<String> = emptyList()
     internal var catalogUpdateJob: Job? = null
+    private val notflixCatalogUpdates = NotflixCatalogUpdates(viewModelScope) { updateCatalogRows() }
     internal var hasRenderedFirstCatalog = false
     internal val catalogLoadSemaphore = Semaphore(MAX_CATALOG_LOAD_CONCURRENCY)
     internal var pendingCatalogLoads = 0
@@ -258,6 +305,7 @@ class HomeViewModel @Inject constructor(
     internal val truncatedRowCache = mutableMapOf<String, TruncatedRowCacheEntry>()
     internal val trailerPreviewLoadingIds = mutableSetOf<String>()
     internal val trailerPreviewNegativeCache = mutableSetOf<String>()
+    internal var trailerPreviewAppLanguage: String? = null
     internal val trailerPreviewUrlsState = mutableStateMapOf<String, String>()
     internal val trailerPreviewAudioUrlsState = mutableStateMapOf<String, String>()
     internal val trailerPreviewYoutubeKeys = mutableMapOf<String, String>()
@@ -265,7 +313,20 @@ class HomeViewModel @Inject constructor(
     internal var activeTrailerPreviewItemId: String? = null
     internal var trailerPreviewRequestVersion: Long = 0L
     internal var trailerPreviewJob: Job? = null
-    internal var currentTmdbSettings: TmdbSettings = TmdbSettings()
+    @Volatile internal var currentTmdbSettings: TmdbSettings = TmdbSettings()
+
+    internal suspend fun loadNotflixPoster(item: MetaPreview, language: String): String? {
+        if (!currentTmdbSettings.enabled || !currentTmdbSettings.useArtwork) return null
+        return try {
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                tmdbService.localizedPosterForItem(item.imdbId ?: item.id, item.apiType, language)
+            }
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            null
+        }
+    }
     internal var currentMdbListSettings: MDBListSettings = MDBListSettings()
     internal var heroEnrichmentJob: Job? = null
     internal var lastHeroEnrichmentSignature: String? = null
@@ -317,6 +378,8 @@ class HomeViewModel @Inject constructor(
     @Volatile internal var cwLastCycleStartedAtMs: Long = System.currentTimeMillis()
     /** In-memory cache of enriched InProgress items per contentId+episode key. */
     internal val cwEnrichedInProgressOverlay = ConcurrentHashMap<String, ContinueWatchingItem.InProgress>()
+    /** Tombstones for items the user explicitly removed from Continue Watching (contentId -> removedAtMs). */
+    internal val pendingCwExplicitRemovals = ConcurrentHashMap<String, Long>()
     /** Bumped to force the CW pipeline to re-run (e.g. after cache clear). */
     internal val cwPipelineRefreshTrigger = kotlinx.coroutines.flow.MutableStateFlow(0)
     /** Tracks the active CW pipeline coroutine so it can be cancelled on profile switch. */
@@ -432,9 +495,14 @@ class HomeViewModel @Inject constructor(
             profileManager.activeProfileId.collect { newId ->
                 if (newId != previousProfileId) {
                     previousProfileId = newId
+                    notflixCollectionsProfile = null
+                    notflixCollectionVisit++
+                    notflixCollectionRows.clear()
                     // Cancel old pipeline — prevents racing writes from stale coroutines.
                     cwPipelineJob?.cancel()
                     cwPipelineJob = null
+                    cwDiskRestoreJob?.cancel()
+                    cwDiskRestoreJob = null
                     // Clear all in-memory CW caches so data from the previous
                     // profile doesn't leak into the new one.
                     cwMetaCache.clear()
@@ -452,13 +520,16 @@ class HomeViewModel @Inject constructor(
                     cwEnrichedNextUpOverlay.clear()
                     cwDiskSeededNextUpOverlayIds.clear()
                     cwEnrichedInProgressOverlay.clear()
+                    pendingCwExplicitRemovals.clear()
                     cwLastBadgeEpisodeKeys = emptySet()
                     cwLastShowIdSiblings = emptyMap()
                     cwLastWatchedEpisodeCounts = emptyMap()
                     _uiState.update {
-                        it.copy(layoutPreferencesReady = false, continueWatchingItems = emptyList())
+                        it.copy(layoutPreferencesReady = false, continueWatchingItems = emptyList(),
+                            notflixCatalog = NotflixCatalogSnapshot(), notflixCwPhase = NotflixRowPhase.PENDING)
                     }
                     clearFocusState()
+                    notflixMemory.clear()
                     _gridFocusState.value = HomeScreenFocusState()
                     // Reset so the new profile's pipeline signals first completion correctly.
                     _initialCwResolved.value = false
@@ -471,6 +542,70 @@ class HomeViewModel @Inject constructor(
                     _uiState.update { it.copy(movieWatchedStatus = emptyMap()) }
                 }
             }
+        }
+        // El límite de edad es local y puede cambiar sin cambiar de perfil.
+        // Se reproyecta Inicio y se recarga Continuar viendo para que no queden títulos ocultos.
+        viewModelScope.launch {
+            ageGate.limit.collect { newLimit ->
+                // The gate may have advanced while this ViewModel was initializing.
+                if (newLimit != _uiState.value.ageLimit) {
+                    notflixCollectionVisit++
+                    notflixCollectionRows.clear()
+                    notflixMemory.clear()
+                    _uiState.update {
+                        it.copy(
+                            ageLimit = newLimit,
+                            notflixCatalog = it.notflixCatalog.copy(configured = false)
+                        )
+                    }
+                    scheduleUpdateCatalogRows()
+                    loadContinueWatching()
+                }
+            }
+        }
+        // Al resolverse una clasificación nueva, las filas se vuelven a proyectar.
+        viewModelScope.launch {
+            ageGate.ratings.collect { ratings ->
+                val changed = _uiState.value.ageRatings != ratings
+                _uiState.update { if (changed) it.copy(ageRatings = ratings) else it }
+                if (changed) scheduleUpdateCatalogRows()
+            }
+        }
+        // Visto para atenuar tarjetas Notflix; se calcula aquí, no en cada tarjeta.
+        viewModelScope.launch {
+            watchProgressRepository.observeWatchedMovieIds().collect { ids ->
+                if (_uiState.value.watchedMovieIds != ids) {
+                    _uiState.update { it.copy(watchedMovieIds = ids) }
+                }
+            }
+        }
+        viewModelScope.launch {
+            watchedSeriesStateHolder.fullyWatchedSeriesIds.collect { ids ->
+                if (_uiState.value.fullyWatchedSeriesIds != ids) {
+                    _uiState.update { it.copy(fullyWatchedSeriesIds = ids) }
+                }
+            }
+        }
+        // Títulos ocultos del perfil activo; solo en el dispositivo.
+        viewModelScope.launch {
+            profileManager.activeProfileId
+                .flatMapLatest { hiddenTitlesRepository.observe(it) }
+                .collect { keys ->
+                    val changed = _uiState.value.hiddenTitleKeys != keys
+                    if (!changed) return@collect
+                    notflixCollectionVisit++
+                    notflixCollectionRows.clear()
+                    // Keep Home's focus memory: hiding is done from the focused card, and its record lets
+                    // focus move to the neighbour. The rows already drop hidden titles while reloading.
+                    _uiState.update {
+                        it.copy(
+                            hiddenTitleKeys = keys,
+                            notflixCatalog = it.notflixCatalog.copy(configured = false)
+                        )
+                    }
+                    scheduleUpdateCatalogRows()
+                    loadContinueWatching()
+                }
         }
         viewModelScope.launch {
             delay(STARTUP_GRACE_PERIOD_MS)
@@ -770,6 +905,33 @@ class HomeViewModel @Inject constructor(
         }
     }
 
+    private var hiddenWriteJob: Job? = null
+    private val hiddenUndoTimeout = HiddenTitleUndoTimeout(viewModelScope) { undo ->
+        _uiState.update { if (it.hiddenTitleUndo == undo) it.copy(hiddenTitleUndo = null) else it }
+    }
+    fun setHiddenUndoFocused(undo: HiddenTitleUndo, focused: Boolean) = hiddenUndoTimeout.focus(undo, focused)
+
+    /** Oculta el título en el perfil activo y ofrece deshacer durante 5 s. */
+    fun hideTitle(item: MetaPreview) {
+        val profileId = profileManager.activeProfileId.value
+        val key = com.nuvio.tv.data.local.hiddenTitleKey(item.apiType, item.id)
+        hiddenWriteJob = viewModelScope.launch { hiddenTitlesRepository.hide(profileId, key, item.name, item.poster) }
+        val undo = HiddenTitleUndo(profileId, key, item.name)
+        _uiState.update { it.copy(hiddenTitleUndo = undo) }
+        hiddenUndoTimeout.start(undo)
+    }
+
+    fun undoHideTitle() {
+        val undo = _uiState.value.hiddenTitleUndo ?: return
+        val write = hiddenWriteJob
+        hiddenUndoTimeout.cancel()
+        if (undo.profileId != profileManager.activeProfileId.value) {
+            _uiState.update { it.copy(hiddenTitleUndo = null) }; return
+        }
+        viewModelScope.launch { write?.join(); hiddenTitlesRepository.show(undo.profileId, undo.key) }
+        _uiState.update { it.copy(hiddenTitleUndo = null) }
+    }
+
     fun onEvent(event: HomeEvent) {
         when (event) {
             is HomeEvent.OnItemClick -> navigateToDetail(event.itemId, event.itemType)
@@ -790,12 +952,18 @@ class HomeViewModel @Inject constructor(
         }
     }
 
+    private var cwDiskRestoreJob: kotlinx.coroutines.Job? = null
+
     private fun loadContinueWatching() {
+        val expectedProfileId = profileManager.activeProfileId.value
+        cwDiskRestoreJob?.cancel()
         // Immediately restore last known CW from disk cache for instant display.
-        viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+        cwDiskRestoreJob = viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+            if (profileManager.activeProfileId.value != expectedProfileId) return@launch
             val cachedInProgress = runCatching { cwEnrichmentCache.getInProgressSnapshot() }.getOrDefault(emptyList())
             val cachedNextUp = runCatching { cwEnrichmentCache.getNextUpSnapshot() }.getOrDefault(emptyList())
             if (cachedInProgress.isEmpty() && cachedNextUp.isEmpty()) return@launch
+            if (profileManager.activeProfileId.value != expectedProfileId) return@launch
             val dismissedNextUp = traktSettingsDataStore.dismissedNextUpKeys.first()
             // Render cached items immediately — don't wait for Trakt/allProgress.
             // The pipeline will replace these with live data once it completes.
@@ -824,7 +992,8 @@ class HomeViewModel @Inject constructor(
                         episodeImdbRating = if (cached.ratingVisible) cached.episodeImdbRating else null,
                         genres = cached.genres,
                         releaseInfo = cached.releaseInfo,
-                        remainingEpisodes = cached.remainingEpisodes
+                        remainingEpisodes = cached.remainingEpisodes,
+                        ageRating = cached.ageRating
                     )
                 }
             val nextUpItems = cachedNextUp
@@ -859,7 +1028,8 @@ class HomeViewModel @Inject constructor(
                         seedSeason = cached.seedSeason,
                         seedEpisode = cached.seedEpisode,
                         contentLanguage = cached.contentLanguage,
-                        remainingEpisodes = cached.remainingEpisodes
+                        remainingEpisodes = cached.remainingEpisodes,
+                        ageRating = cached.ageRating
                     )
                 )
             }
@@ -869,8 +1039,12 @@ class HomeViewModel @Inject constructor(
                 nextUpItems = nextUpItems,
                 mode = sortMode
             )
-            if (items.isNotEmpty()) {
-                val (mainItems, upcomingOnly) = splitUpcomingItems(items, sortMode)
+            if (items.isNotEmpty() && profileManager.activeProfileId.value == expectedProfileId) {
+                val (mainItems, upcomingOnly) = splitUpcomingItems(
+                    filterContinueWatchingForAge(items),
+                    sortMode
+                )
+                if (profileManager.activeProfileId.value != expectedProfileId) return@launch
                 _uiState.update { it.copy(continueWatchingItems = mainItems, upcomingItems = upcomingOnly) }
                 _initialCwResolved.value = true
             }
@@ -948,6 +1122,7 @@ class HomeViewModel @Inject constructor(
     }
 
     fun refreshHomeCatalogsIfStale() {
+        refreshNotflixKidsTmdbAvailability()
         if (addonsCache.isEmpty()) return
         val now = android.os.SystemClock.elapsedRealtime()
         if (now - lastHomeCatalogRefreshAtMs < HOME_CATALOG_REFRESH_TTL_MS) return
@@ -965,6 +1140,12 @@ class HomeViewModel @Inject constructor(
         loadMoreCatalogItemsPipeline(catalogId, addonId, type)
 
     internal fun scheduleUpdateCatalogRows() {
+        if (_uiState.value.notflixPresentationActive) {
+            catalogUpdateJob?.cancel()
+            notflixCatalogUpdates.request()
+            return
+        }
+        notflixCatalogUpdates.cancel()
         catalogUpdateJob?.cancel()
         catalogUpdateJob = viewModelScope.launch {
             val debounceMs = when {
@@ -990,6 +1171,12 @@ class HomeViewModel @Inject constructor(
      * Called from the UI when a placeholder catalog row becomes visible.
      */
     fun requestLazyCatalogLoad(catalogKey: String) {
+        // M66: the KIDS home rows (collection_notflix-kids:...) load through the same Notflix rows.
+        if (catalogKey.startsWith("collection_notflix-inicio:") || catalogKey.startsWith("collection_notflix-kids:")) {
+            configureNotflixCollectionRows()
+            notflixCollectionRows.request(catalogKey)
+            return
+        }
         if (catalogKey in lazyLoadRequestedKeys) {
             return
         }

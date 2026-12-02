@@ -1,6 +1,9 @@
+@file:OptIn(androidx.tv.material3.ExperimentalTvMaterial3Api::class)
+
 package com.nuvio.tv.ui.components
 
 import androidx.compose.foundation.background
+import com.nuvio.tv.ui.appearance.NotflixWordmark
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -18,14 +21,17 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.nuvio.tv.ui.theme.brandWordmarkResource
+import androidx.tv.material3.Text
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.request.crossfade
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.appearance.NotflixVisualSpec
 import com.nuvio.tv.ui.theme.NuvioPrimitives
 import com.nuvio.tv.ui.theme.NuvioTheme
 
@@ -36,8 +42,14 @@ fun StartupSplashScreen(
     backgroundCacheKey: String? = null,
     skipGradient: Boolean = false,
     brandWordmarkRes: Int? = null,
+    notflix: Boolean = false,
     modifier: Modifier = Modifier
 ) {
+    if (notflix) {
+        NotflixStartupSplash(modifier = modifier)
+        return
+    }
+
     val avatarColor = remember(profileColorHex) {
         profileColorHex?.let {
             runCatching { Color(android.graphics.Color.parseColor(it)) }.getOrNull()
@@ -121,6 +133,26 @@ fun StartupSplashScreen(
             // stacked, and this gap keeps them visually apart too).
             Spacer(modifier = Modifier.height(56.dp))
             LoadingIndicator(modifier = Modifier.size(NuvioTheme.spacing.xxxl))
+        }
+    }
+}
+
+@Composable
+private fun NotflixStartupSplash(modifier: Modifier = Modifier) {
+    Box(modifier = modifier.fillMaxSize().background(Color.Black)) {
+        Column(
+            modifier = Modifier.fillMaxSize(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
+            NotflixWordmark(height = 52.dp)
+            Spacer(modifier = Modifier.height(NuvioTheme.spacing.xxl))
+            LoadingIndicator(
+                modifier = Modifier
+                    .size(NuvioTheme.spacing.xxxl)
+                    .testTag("notflix_startup_spinner"),
+                color = NotflixVisualSpec.Accent
+            )
         }
     }
 }

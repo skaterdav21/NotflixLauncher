@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_settings_profile_account">Profili dhe llogaria</string>
+    <string name="notflix_settings_home">Ekrani kryesor</string>
+    <string name="notflix_settings_connected_accounts">Llogaritë e lidhura</string>
+    <string name="notflix_settings_system">Sistemi</string>
+    <string name="notflix_settings_advanced_options">Opsione të avancuara</string>
+    <string name="notflix_settings_trailers">Paraqitje</string>
+    <string name="notflix_settings_updates">Përditësime</string>
+    <string name="notflix_settings_anime_skip">Anime-Skip</string>
+    <string name="notflix_settings_reset_scope">Do të rivendosen vetëm parapëlqimet e listuara. Llogaritë, çelësat, profilet, PIN-et, biblioteka dhe ecuria ruhen. Lista bosh do të thotë se nuk ka asgjë për t’u rivendosur.</string>
+    <string name="notflix_settings_playback">Riprodhimi</string>
+    <string name="notflix_settings_subtitles">Titrat</string>
+    <string name="notflix_settings_addons">Shtesa</string>
+    <string name="notflix_settings_reset">Rikthe në parazgjedhje</string>
+    <string name="notflix_settings_downloads">Shkarkimet</string>
+</resources>

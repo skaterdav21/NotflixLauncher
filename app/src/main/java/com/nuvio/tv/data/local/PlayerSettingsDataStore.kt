@@ -378,6 +378,8 @@ data class PlayerSettings(
     val streamAutoPlaySelectedAddons: Set<String> = emptySet(),
     val streamAutoPlaySelectedPlugins: Set<String> = emptySet(),
     val streamAutoPlayRegex: String = "",
+    val streamAutoPlayPriorityList: List<StreamAutoPlayPriorityRule> = emptyList(),
+    val streamAutoPlayPriorityConfig: StreamAutoPlayPriorityConfig = StreamAutoPlayPriorityConfig(),
     val postPlayRecommendationsEnabled: Boolean = true,
     val postPlayMovieThresholdPercent: Int = DEFAULT_POST_PLAY_MOVIE_THRESHOLD_PERCENT,
     val streamAutoPlayNextEpisodeEnabled: Boolean = false,
@@ -395,7 +397,7 @@ data class PlayerSettings(
     val nextEpisodeThresholdPercent: Float = 99f,
     val nextEpisodeThresholdMinutesBeforeEnd: Float = 2f,
     val streamReuseLastLinkEnabled: Boolean = true,
-    val streamReuseLastLinkCacheHours: Int = 1,
+    val streamReuseLastLinkCacheHours: Int = 168,
     val externalPlayerForwardSubtitles: Boolean = false,
     val externalPlayerSendSkipSegments: Boolean = false,
     val subtitleOrganizationMode: SubtitleOrganizationMode = SubtitleOrganizationMode.NONE,
@@ -417,7 +419,8 @@ data class PlayerSettings(
     val enableBufferLogs: Boolean = false,
     val resizeMode: Int = 0,
     // Nuvio ExoPlayer Performance Mode
-    val nuvioPerformanceModeEnabled: Boolean = DEFAULT_NUVIO_PERFORMANCE_MODE_ENABLED
+    val nuvioPerformanceModeEnabled: Boolean = DEFAULT_NUVIO_PERFORMANCE_MODE_ENABLED,
+    val notflixPlayerButtons: List<String> = com.nuvio.tv.domain.model.NotflixPlayerActions.defaults
 ) {
     /** Prefer FFmpeg/extension audio decoder (EXTENSION_RENDERER_MODE_PREFER). */
     val isPreferAppDecoder: Boolean
@@ -506,7 +509,7 @@ data class PlayerSettings(
 }
 
 enum class StreamAutoPlayMode {
-    MANUAL, FIRST_STREAM, REGEX_MATCH
+    MANUAL, FIRST_STREAM, REGEX_MATCH, PRIORITY_LIST
 }
 
 /** Buttons in the player's control row that can be turned off in Playback settings. */
@@ -691,6 +694,7 @@ class PlayerSettingsDataStore @Inject constructor(
 
     // Keys
     private val playerPreferenceKey = stringPreferencesKey("player_preference")
+    private val notflixPlayerButtonsKey = stringPreferencesKey("notflix_player_buttons")
     private val internalPlayerEngineKey = stringPreferencesKey("internal_player_engine")
     private val autoSwitchInternalPlayerOnErrorKey = booleanPreferencesKey("auto_switch_internal_player_on_error")
     private val useLibassKey = booleanPreferencesKey("use_libass")
@@ -751,6 +755,8 @@ class PlayerSettingsDataStore @Inject constructor(
     private val streamAutoPlaySelectedAddonsKey = stringSetPreferencesKey("stream_auto_play_selected_addons")
     private val streamAutoPlaySelectedPluginsKey = stringSetPreferencesKey("stream_auto_play_selected_plugins")
     private val streamAutoPlayRegexKey = stringPreferencesKey("stream_auto_play_regex")
+    private val streamAutoPlayPriorityListKey = stringPreferencesKey("stream_auto_play_priority_list")
+    private val streamAutoPlayPriorityConfigKey = stringPreferencesKey("stream_auto_play_priority_config")
     private val postPlayRecommendationsEnabledKey = booleanPreferencesKey("post_play_recommendations_enabled")
     private val postPlayMovieThresholdPercentKey = intPreferencesKey("post_play_movie_threshold_percent")
     private val streamAutoPlayNextEpisodeEnabledKey = booleanPreferencesKey("stream_auto_play_next_episode_enabled")
@@ -1074,6 +1080,7 @@ class PlayerSettingsDataStore @Inject constructor(
     }.map { prefs ->
         try {
             PlayerSettings(
+                notflixPlayerButtons = com.nuvio.tv.domain.model.NotflixPlayerActions.decode(prefs[notflixPlayerButtonsKey]),
                 playerPreference = prefs[playerPreferenceKey]?.let {
                     runCatching { PlayerPreference.valueOf(it) }.getOrDefault(PlayerPreference.INTERNAL)
                 } ?: PlayerPreference.INTERNAL,
@@ -1168,6 +1175,8 @@ class PlayerSettingsDataStore @Inject constructor(
                 streamAutoPlaySelectedAddons = prefs[streamAutoPlaySelectedAddonsKey] ?: emptySet(),
                 streamAutoPlaySelectedPlugins = prefs[streamAutoPlaySelectedPluginsKey] ?: emptySet(),
                 streamAutoPlayRegex = prefs[streamAutoPlayRegexKey] ?: "",
+                streamAutoPlayPriorityList = priorityRulesFrom(prefs),
+                streamAutoPlayPriorityConfig = priorityConfigFrom(prefs),
                 postPlayRecommendationsEnabled = prefs[postPlayRecommendationsEnabledKey] ?: true,
                 postPlayMovieThresholdPercent = (prefs[postPlayMovieThresholdPercentKey]
                     ?: PlayerSettings.DEFAULT_POST_PLAY_MOVIE_THRESHOLD_PERCENT).coerceIn(
@@ -1221,8 +1230,9 @@ class PlayerSettingsDataStore @Inject constructor(
                     min = 0f,
                     max = 3.5f
                 ),
-                streamReuseLastLinkEnabled = prefs[streamReuseLastLinkEnabledKey] ?: false,
-                streamReuseLastLinkCacheHours = (prefs[streamReuseLastLinkCacheHoursKey] ?: 24).coerceIn(1, 168),
+                // Notflix (promoter, 08-11-2026): replaying a title reuses the link it last played instead of re-running the autoplay filters.
+                streamReuseLastLinkEnabled = prefs[streamReuseLastLinkEnabledKey] ?: true,
+                streamReuseLastLinkCacheHours = (prefs[streamReuseLastLinkCacheHoursKey] ?: 168).coerceIn(1, 168),
                 externalPlayerForwardSubtitles = prefs[externalPlayerForwardSubtitlesKey] ?: false,
                 externalPlayerSendSkipSegments = prefs[externalPlayerSendSkipSegmentsKey] ?: false,
                 subtitleOrganizationMode = parseSubtitleOrganizationMode(prefs[subtitleOrganizationModeKey]),
@@ -1460,6 +1470,13 @@ class PlayerSettingsDataStore @Inject constructor(
         store().edit { it[preferredAudioLanguageKey] = normalizeSelectableLanguageCode(language.ifBlank { AudioLanguageOption.DEVICE }) }
     }
 
+    suspend fun setNotflixPlayerButtons(ids: List<String>, profileId: Int = profileManager.activeProfileId.value) {
+        val normalized = com.nuvio.tv.domain.model.NotflixPlayerActions.normalize(ids)
+        store(profileId).edit { it[notflixPlayerButtonsKey] = normalized.joinToString(",") }
+    }
+
+    fun activeProfileId(): Int = profileManager.activeProfileId.value
+
     suspend fun setSecondaryPreferredAudioLanguage(language: String?) {
         store().edit { prefs ->
             val normalizedLanguage = language?.takeIf { it.isNotBlank() }?.let(::normalizeSecondaryAudioLanguageCode)
@@ -1593,6 +1610,21 @@ class PlayerSettingsDataStore @Inject constructor(
             prefs[streamAutoPlayRegexKey] = regex.trim()
         }
     }
+
+    suspend fun setStreamAutoPlayPriorityConfig(config: StreamAutoPlayPriorityConfig) {
+        store().edit { prefs ->
+            prefs[streamAutoPlayPriorityConfigKey] = encodeStreamAutoPlayPriorityConfig(config)
+        }
+    }
+
+    /** The saved config wins; older installs only have the pair list, which is read exactly as before. */
+    private fun priorityRulesFrom(prefs: androidx.datastore.preferences.core.Preferences): List<StreamAutoPlayPriorityRule> =
+        decodeStreamAutoPlayPriorityConfig(prefs[streamAutoPlayPriorityConfigKey])?.toRules()
+            ?: decodeStreamAutoPlayPriorityList(prefs[streamAutoPlayPriorityListKey])
+
+    private fun priorityConfigFrom(prefs: androidx.datastore.preferences.core.Preferences): StreamAutoPlayPriorityConfig =
+        decodeStreamAutoPlayPriorityConfig(prefs[streamAutoPlayPriorityConfigKey])
+            ?: StreamAutoPlayPriorityConfig.fromRules(decodeStreamAutoPlayPriorityList(prefs[streamAutoPlayPriorityListKey]))
 
     suspend fun setPostPlayRecommendationsEnabled(enabled: Boolean) {
         store().edit { prefs ->

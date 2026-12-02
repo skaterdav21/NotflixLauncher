@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="autosync_status_title">ऑटो सिंक स्थिति</string>
+    <string name="autosync_status_synced">सिंक हो गया</string>
+    <string name="autosync_status_not_needed">आवश्यक नहीं</string>
+    <string name="autosync_status_in_progress">प्रगति में</string>
+    <string name="autosync_status_no_fit">मेल न खाए</string>
+    <string name="autosync_status_no_reference">कोई एम्बेडेड सबटाइटल नहीं</string>
+    <string name="autosync_status_failed">विफल</string>
+</resources>

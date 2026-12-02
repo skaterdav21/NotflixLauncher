@@ -77,6 +77,7 @@ import androidx.tv.material3.Text
 import coil3.compose.AsyncImage
 import com.nuvio.tv.domain.model.FolderViewMode
 import com.nuvio.tv.domain.model.HomeLayout
+import com.nuvio.tv.ui.appearance.LocalNotflixPresentation
 import com.nuvio.tv.ui.components.CatalogRowSection
 import com.nuvio.tv.ui.components.ContentCard
 import com.nuvio.tv.ui.components.GridContentCard
@@ -109,13 +110,29 @@ import kotlinx.coroutines.launch
 fun FolderDetailScreen(
     viewModel: FolderDetailViewModel = hiltViewModel(),
     onNavigateToDetail: (String, String, String) -> Unit,
+    onNavigateToPlay: ((String, String, String, Boolean) -> Unit)? = null,
     onBack: () -> Unit
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val rowsFocusState by viewModel.rowsFocusState.collectAsStateWithLifecycle()
     val followLayoutFocusState by viewModel.followLayoutFocusState.collectAsStateWithLifecycle()
     val tabFocusStates by viewModel.tabFocusStates.collectAsStateWithLifecycle()
+    val autoplayEnabled by viewModel.effectiveAutoplayEnabled.collectAsStateWithLifecycle(initialValue = false)
     val folder = uiState.folder
+
+    // Rama Notflix (M49): página de categoría. Con apariencia Nuvio no se compone y la pantalla
+    // oficial de abajo queda exactamente como estaba.
+    if (LocalNotflixPresentation.current.active) {
+        NotflixFolderDetailScreen(
+            viewModel = viewModel,
+            uiState = uiState,
+            onNavigateToDetail = onNavigateToDetail,
+            onNavigateToPlay = onNavigateToPlay?.let { play ->
+                { id, type, base -> play(id, type, base, !autoplayEnabled) }
+            }
+        )
+        return
+    }
 
     if (uiState.isLoading) {
         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {

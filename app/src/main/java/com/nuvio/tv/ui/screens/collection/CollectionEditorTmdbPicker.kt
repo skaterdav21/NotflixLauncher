@@ -627,7 +627,7 @@ private fun TmdbDiscoverForm(
         }
         TmdbQuickChips(
             label = stringResource(R.string.collections_editor_tmdb_quick_networks),
-            chips = listOf("Netflix" to "213", "HBO" to "49", "Disney+" to "2739", "Prime Video" to "1024", "Hulu" to "453"),
+            chips = listOf("HBO" to "49", "Disney+" to "2739", "Prime Video" to "1024", "Hulu" to "453"),
             onSelect = { onFiltersChange(filters.copy(withNetworks = it)) }
         )
         TmdbFilterField(
@@ -649,7 +649,6 @@ private fun TmdbDiscoverForm(
         TmdbQuickChips(
             label = stringResource(R.string.collections_editor_tmdb_quick_watch_providers),
             chips = listOf(
-                "Netflix" to "8",
                 "Prime Video" to "119",
                 "Disney+" to "337",
                 "Apple TV+" to "350",

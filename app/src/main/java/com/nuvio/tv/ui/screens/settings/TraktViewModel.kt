@@ -7,6 +7,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.data.local.TraktAuthDataStore
 import com.nuvio.tv.data.local.TraktAuthState
 import com.nuvio.tv.data.local.TraktSettingsDataStore
+import com.nuvio.tv.data.local.NotflixIntegrationStore
 import com.nuvio.tv.data.local.MoreLikeThisSourcePreference
 import com.nuvio.tv.data.repository.TraktAuthService
 import com.nuvio.tv.data.repository.TraktProgressService
@@ -32,6 +33,8 @@ enum class TraktConnectionMode {
 data class TraktUiState(
     val mode: TraktConnectionMode = TraktConnectionMode.DISCONNECTED,
     val credentialsConfigured: Boolean = true,
+    val traktClientId: String = "",
+    val traktClientSecret: String = "",
     val isLoading: Boolean = false,
     val isStatsLoading: Boolean = false,
     val isPolling: Boolean = false,
@@ -56,6 +59,7 @@ class TraktViewModel @Inject constructor(
     private val traktAuthDataStore: TraktAuthDataStore,
     private val traktProgressService: TraktProgressService,
     private val traktSettingsDataStore: TraktSettingsDataStore,
+    private val integrationStore: NotflixIntegrationStore,
     @dagger.hilt.android.qualifiers.ApplicationContext private val context: Context
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(TraktUiState())
@@ -67,11 +71,70 @@ class TraktViewModel @Inject constructor(
     private var lastAutoSyncAtMs: Long = 0L
 
     init {
-        _uiState.update {
-            it.copy(credentialsConfigured = traktAuthService.hasRequiredCredentials())
-        }
+        observeIntegrationCredentials()
         observeSettings()
         observeAuthState()
+    }
+
+    private fun observeIntegrationCredentials() {
+        viewModelScope.launch {
+            integrationStore.values.collectLatest { values ->
+                _uiState.update {
+                    it.copy(
+                        // Built-in Notflix app counts too, so "Connect Trakt" works without typing keys.
+                        credentialsConfigured = traktAuthService.hasRequiredCredentials(),
+                        traktClientId = values.traktClientId,
+                        traktClientSecret = values.traktClientSecret
+                    )
+                }
+            }
+        }
+        viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) { integrationStore.read() }
+    }
+
+    fun onSaveCredentials(clientId: String, clientSecret: String) {
+        viewModelScope.launch {
+            runCatching {
+                val current = integrationStore.read()
+                integrationStore.save(
+                    current.copy(
+                        traktClientId = clientId.trim(),
+                        traktClientSecret = clientSecret.trim()
+                    )
+                )
+            }.onFailure {
+                _uiState.update { state ->
+                    state.copy(errorMessage = context.getString(R.string.trakt_credentials_save_failed))
+                }
+            }
+        }
+    }
+
+    fun onClearCredentials() {
+        viewModelScope.launch {
+            connectJob?.cancel()
+            connectJob = null
+            pollJob?.cancel()
+            pollJob = null
+            // Revoke the session while the secret is still stored; otherwise it outlives its credentials.
+            if (traktAuthService.getCurrentAuthState().accessToken != null) {
+                traktAuthService.revokeAndLogout()
+            }
+            traktAuthDataStore.clearDeviceFlow()
+            runCatching {
+                val current = integrationStore.read()
+                integrationStore.save(current.copy(traktClientId = "", traktClientSecret = ""))
+            }
+            _uiState.update {
+                it.copy(
+                    mode = TraktConnectionMode.DISCONNECTED,
+                    isLoading = false,
+                    isPolling = false,
+                    statusMessage = null,
+                    errorMessage = null
+                )
+            }
+        }
     }
 
     fun onContinueWatchingDaysCapSelected(days: Int) {

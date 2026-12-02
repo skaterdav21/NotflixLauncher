@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Top 10 por país -->
+    <string name="extras_top10_movies_country">Top 10 películas en %1$s hoy</string>
+    <string name="extras_top10_series_country">Top 10 series en %1$s hoy</string>
+    <string name="extras_top10_kids_country">Top 10 infantil en %1$s hoy</string>
+
+    <!-- Filas ampliadas del perfil infantil -->
+    <string name="extras_kids_row_adventures">Aventuras en familia</string>
+    <string name="extras_kids_row_comedy">Comedia infantil</string>
+    <string name="extras_kids_row_fantasy">Fantasía y magia</string>
+    <string name="extras_kids_row_new_releases">Estrenos en familia</string>
+    <string name="extras_kids_row_bedtime">Cortas antes de dormir (&lt; 95 min)</string>
+
+    <!-- Elección rápida -->
+    <string name="extras_quick_pick_chip">¿Qué ver hoy?</string>
+    <string name="extras_quick_pick_kids_chip">Elegir peli</string>
+    <string name="extras_quick_pick_title">¿Qué ver hoy?</string>
+    <string name="extras_quick_pick_kids_title">¿Qué vemos hoy?</string>
+    <string name="extras_quick_pick_short">Menos de 100 min</string>
+    <string name="extras_quick_pick_bedtime">Antes de dormir (&lt; 90 min)</string>
+    <string name="extras_quick_pick_top_rated">Mejor valoradas (+7,5)</string>
+    <string name="extras_quick_pick_my_list">Sin ver de Mi lista</string>
+    <string name="extras_quick_pick_animation">Animación</string>
+    <string name="extras_quick_pick_surprise">¡Sorpréndeme!</string>
+    <string name="extras_quick_pick_another">Otra sugerencia</string>
+    <string name="extras_quick_pick_play">Reproducir ya</string>
+    <string name="extras_quick_pick_details">Más información</string>
+    <string name="extras_quick_pick_empty">Aún no hay títulos cargados con este filtro.</string>
+
+    <!-- Enviar a la TV + Mando -->
+    <string name="extras_send_to_tv">Enviar a la TV</string>
+    <string name="extras_tv_remote_title">Mando y teclado TV</string>
+    <string name="extras_tv_pair_hint">Introduce la dirección y el código que aparecen en Notflix TV (Buscar → icono QR)</string>
+    <string name="extras_tv_address_label">Dirección TV (ej. 192.168.1.50:8097)</string>
+    <string name="extras_tv_code_label">Código de enlace</string>
+    <string name="extras_tv_connect">Guardar y conectar</string>
+    <string name="extras_tv_connected">Conectado a la TV</string>
+    <string name="extras_tv_sent">Enviado a la TV</string>
+    <string name="extras_tv_failed">No se pudo conectar con la TV en el Wi-Fi</string>
+    <string name="extras_tv_search_placeholder">Escribir en el buscador de la TV…</string>
+    <string name="extras_tv_send">Enviar</string>
+    <string name="extras_tv_disconnect">Desvincular TV</string>
+    <string name="extras_tv_back">Atrás</string>
+    <string name="extras_tv_home">Inicio</string>
+
+    <!-- Temporizador de apagado -->
+    <string name="extras_sleep_timer_label">Temporizador</string>
+    <string name="extras_sleep_timer_off">Desactivado</string>
+    <string name="extras_sleep_timer_end_episode">Al acabar el episodio</string>
+    <string name="extras_sleep_timer_minutes">%1$d min</string>
+    <string name="extras_sleep_timer_remaining">Quedan %1$d min</string>
+
+    <!-- Modo noche / Diálogos claros DRC -->
+    <string name="extras_night_mode_label">Modo noche</string>
+    <string name="extras_night_mode_subtitle">Diálogos claros y explosiones más suaves</string>
+    <string name="extras_night_mode_on">Modo noche ACTIVADO</string>
+    <string name="extras_night_mode_off">Modo noche DESACTIVADO</string>
+
+    <!-- Resumen de temporada anterior -->
+    <string name="extras_recap_season">Resumen T%1$d</string>
+    <string name="extras_recap_not_found">No se encontró resumen de la temporada %1$d</string>
+
+    <!-- Descargas inteligentes -->
+    <string name="extras_smart_downloads_title">Descargas inteligentes</string>
+    <string name="extras_smart_downloads_desc">Borra episodios vistos y descarga el siguiente por Wi-Fi</string>
+    <string name="extras_smart_downloads_auto_delete">Borrar episodios ya vistos</string>
+    <string name="extras_smart_downloads_wifi_only">Solo por Wi-Fi</string>
+    <string name="extras_smart_downloads_cap">Límite de espacio: %1$d GB</string>
+    <string name="extras_smart_downloads_used">En uso: %1$s</string>
+    <string name="extras_download_season">Descargar T%1$d</string>
+    <string name="extras_download_season_queued">En cola %1$d episodios para descargar</string>
+
+    <!-- Recordatorios de estreno -->
+    <string name="extras_remind_me">Avísame</string>
+    <string name="extras_reminded">Aviso activo</string>
+    <string name="extras_reminder_added">Recordatorio guardado</string>
+    <string name="extras_reminder_removed">Recordatorio eliminado</string>
+    <string name="extras_country_title">País o región (Top 10)</string>
+    <string name="extras_country_subtitle">Elige el país del Top 10 que aparece en Inicio</string>
+    <string name="extras_country_auto">Automático (%1$s)</string>
+    <string name="extras_double_tap_seek_title">Doble toque para saltar</string>
+    <string name="extras_double_tap_seek_desc">Toca dos veces a izquierda o derecha de la pantalla para avanzar o retroceder</string>
+    <string name="extras_seek_backward_title">Salto hacia atrás</string>
+    <string name="extras_seek_forward_title">Salto hacia delante</string>
+    <string name="extras_seek_seconds">%1$d s</string>
+    <string name="extras_show_top10_title">Mostrar filas Top 10</string>
+    <string name="extras_show_top10_desc">Top 10 de películas y series de tu país en Inicio</string>
+    <string name="extras_show_addon_name_title">Mostrar el nombre del complemento en las filas</string>
+    <string name="extras_show_addon_name_desc">Añade el complemento tras el título de la fila, como «Populares · Cinemeta»</string>
+    <string name="extras_accent_title">Color del tema</string>
+    <string name="extras_accent_red">Rojo</string>
+    <string name="extras_accent_blue">Azul</string>
+    <string name="extras_accent_green">Verde</string>
+    <string name="extras_accent_purple">Morado</string>
+    <string name="extras_accent_orange">Naranja</string>
+    <string name="extras_accent_pink">Rosa</string>
+    <string name="extras_like_title">Me gusta</string>
+    <string name="extras_dislike_title">No me interesa</string>
+    <string name="extras_addon_rename_title">Renombrar complemento</string>
+    <string name="notflix_show_my_list_title">Mostrar la fila «Mi lista»</string>
+    <string name="notflix_show_my_list_desc">Tus títulos guardados en Inicio</string>
+    <string name="notflix_show_for_you_title">Mostrar la fila «Para ti»</string>
+    <string name="notflix_show_for_you_desc">Recomendaciones según lo que ves, en Inicio</string>
+    <string name="notflix_custom_poster_title">Fuente de pósters propia</string>
+    <string name="parental_age_rating">Clasificación por edad</string>
+</resources>

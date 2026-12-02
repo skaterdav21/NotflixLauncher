@@ -1,6 +1,7 @@
 package com.nuvio.tv.data.repository
 
 import android.util.Log
+import com.nuvio.tv.core.tmdb.TmdbMetadataService
 import com.nuvio.tv.data.remote.api.ImdbTapframeApi
 import com.nuvio.tv.data.remote.api.SeriesGraphApi
 import kotlinx.coroutines.CoroutineScope
@@ -16,7 +17,8 @@ import javax.inject.Singleton
 @Singleton
 class ImdbEpisodeRatingsRepository @Inject constructor(
     private val imdbTapframeApi: ImdbTapframeApi,
-    private val seriesGraphApi: SeriesGraphApi
+    private val seriesGraphApi: SeriesGraphApi,
+    private val tmdbMetadataService: TmdbMetadataService
 ) {
     private data class CacheEntry(
         val episodes: List<ExternalEpisodeRating>,
@@ -33,7 +35,8 @@ class ImdbEpisodeRatingsRepository @Inject constructor(
     internal suspend fun getEpisodeRatings(
         imdbId: String?,
         tmdbId: Int?,
-        addonEpisodes: List<AddonEpisodeAirDate>
+        addonEpisodes: List<AddonEpisodeAirDate>,
+        @Suppress("UNUSED_PARAMETER") expectedEpisodes: Set<Pair<Int, Int>> = emptySet()
     ): Map<Pair<Int, Int>, Double> {
         return alignEpisodeRatings(addonEpisodes, getExternalEpisodes(imdbId, tmdbId))
     }
@@ -49,10 +52,8 @@ class ImdbEpisodeRatingsRepository @Inject constructor(
         val normalizedTmdbId = tmdbId?.takeIf { it > 0 }
         if (normalizedImdbId == null && normalizedTmdbId == null) return emptyList()
 
-        val cacheKey = when {
-            !normalizedImdbId.isNullOrBlank() -> "imdb:$normalizedImdbId"
-            else -> "tmdb:$normalizedTmdbId"
-        }
+        val seasonsKey = expectedEpisodes.map { it.first }.distinct().sorted().joinToString(",")
+        val cacheKey = "imdb:${normalizedImdbId.orEmpty()}|tmdb:${normalizedTmdbId ?: 0}|s:$seasonsKey"
 
         val now = System.currentTimeMillis()
         cache[cacheKey]?.let { cached ->
@@ -65,7 +66,8 @@ class ImdbEpisodeRatingsRepository @Inject constructor(
                 try {
                     fetchEpisodeRatings(
                         imdbId = normalizedImdbId,
-                        tmdbId = normalizedTmdbId
+                        tmdbId = normalizedTmdbId,
+                        expectedEpisodes = expectedEpisodes
                     ).also { result ->
                         cache[cacheKey] = CacheEntry(
                             episodes = result,
@@ -85,6 +87,10 @@ class ImdbEpisodeRatingsRepository @Inject constructor(
         return deferred.await()
     }
 
+    /**
+     * Per-episode fallback order: 1) IMDb (Tapframe), 2) SeriesGraph, 3) TMDB.
+     * Earlier sources always win; later sources only fill episodes still missing a rating.
+     */
     private suspend fun fetchEpisodeRatings(
         imdbId: String?,
         tmdbId: Int?
@@ -95,8 +101,28 @@ class ImdbEpisodeRatingsRepository @Inject constructor(
             Log.w(tag, "Primary episode ratings empty for imdbId=$imdbId, trying fallback.")
         }
 
-        if (tmdbId != null && tmdbId > 0) {
-            return fetchFromSeriesGraph(tmdbId)
+        val needsMoreAfterImdb = merged.isEmpty() || expectedEpisodes.any { it !in merged }
+        if (tmdbId != null && tmdbId > 0 && needsMoreAfterImdb) {
+            fetchFromSeriesGraph(tmdbId).forEach { (key, value) ->
+                if (key !in merged) merged[key] = value
+            }
+        }
+
+        val missingSeasons = if (expectedEpisodes.isNotEmpty()) {
+            expectedEpisodes.asSequence()
+                .filter { it !in merged }
+                .map { it.first }
+                .filter { it > 0 }
+                .distinct()
+                .sorted()
+                .toList()
+        } else {
+            emptyList()
+        }
+        if (tmdbId != null && tmdbId > 0 && missingSeasons.isNotEmpty()) {
+            fetchFromTmdb(tmdbId, missingSeasons).forEach { (key, value) ->
+                if (key !in merged) merged[key] = value
+            }
         }
 
         return emptyList()

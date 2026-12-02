@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_sync_setting_title">字幕を音声に同期</string>
+    <string name="audio_sync_setting_description">自動同期で信頼できる一致が見つからない場合、字幕を会話音声に合わせます。</string>
+    <string name="audio_sync_model_title">英語音声モデル (%1$d MB)</string>
+    <string name="audio_sync_model_description">任意。英語音声を認識し、外部の英語字幕と照合してより高速かつ正確に同期します。CPUとメモリを多く使用します。</string>
+    <string name="audio_sync_model_downloading">ダウンロード中… %1$d%%</string>
+    <string name="audio_sync_model_ready">ダウンロード済み。再生が重い場合は削除して音声検出のみで同期できます。</string>
+    <string name="audio_sync_model_failed">ダウンロードに失敗しました。選択して再試行してください。音声検出は引き続き動作します。</string>
+    <string name="audio_sync_model_download">ダウンロード</string>
+    <string name="audio_sync_model_delete">削除</string>
+    <string name="audio_sync_sampling_title">音声サンプリング</string>
+    <string name="audio_sync_sampling_description">再生より先の会話を先読みして、より早く同期を見つけます。</string>
+    <string name="audio_sync_sampling_off">オフ</string>
+    <string name="audio_sync_sampling_low">低</string>
+    <string name="audio_sync_sampling_high">高</string>
+    <string name="audio_sync_sampling_off_description">再生中の音声のみを聴くため同期に時間がかかります。mpvプレーヤーでは動作しません。</string>
+    <string name="audio_sync_sampling_low_description">1本の追加接続でいくつかの会話シーンを先読みします（1作品あたり最大75 MB）。従量制ネットワークでは「高」の代わりに使用されます。</string>
+    <string name="audio_sync_sampling_high_description">最速の同期。複数接続でより多くのシーンを先読みし（通常1作品あたり最大150 MB）、CPU使用率も増えます。サーバーによっては接続数制限があります。</string>
+    <string name="licenses_attributions_audio_sync_title">音声による字幕同期</string>
+    <string name="licenses_attributions_audio_sync_body">音声検出にはSilero VAD v5の重み（MIT, Silero Team）を使用します。任意の音声認識にはsherpa-onnx（Apache-2.0, k2-fsa）およびZipformer GigaSpeech英語モデル（Apache-2.0）を使用します。</string>
+    <string name="licenses_attributions_audio_sync_license">完全なライセンス表示はアプリ内の licenses/audio_sync_NOTICE.md に同梱されています。</string>
+</resources>

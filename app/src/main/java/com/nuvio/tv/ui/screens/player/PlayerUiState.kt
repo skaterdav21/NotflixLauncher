@@ -12,6 +12,7 @@ import com.nuvio.tv.data.local.LibassRenderMode
 import com.nuvio.tv.data.local.NightMode
 import com.nuvio.tv.data.local.PlayerControlButton
 import com.nuvio.tv.data.local.StreamAutoPlayMode
+import com.nuvio.tv.data.local.StreamAutoPlayPriorityRule
 import com.nuvio.tv.data.local.SubtitleStyleSettings
 import com.nuvio.tv.data.repository.SkipInterval
 import com.nuvio.tv.domain.model.EpisodeOptionsOverlayStyle
@@ -228,6 +229,7 @@ data class PlayerUiState(
     val postPlayMode: PostPlayMode? = null,
     val postPlayDismissedForCurrentEpisode: Boolean = false,
     val streamAutoPlayMode: StreamAutoPlayMode = StreamAutoPlayMode.MANUAL,
+    val streamAutoPlayPriorityList: List<StreamAutoPlayPriorityRule> = emptyList(),
     val streamAutoPlayNextEpisodeEnabled: Boolean = false,
     val streamAutoPlayPreferBingeGroupForNextEpisode: Boolean = false,
     // Stream source badge
@@ -256,6 +258,10 @@ data class PlayerUiState(
     val tunnelingEnabled: Boolean = false,
     val showAspectRatioIndicator: Boolean = false,
     val aspectRatioIndicatorText: String = "",
+    // Notflix sharpness experiment (mpv GPU shader); available only when mpv and the video
+    // output can run it, and always off at the start of a playback.
+    val notflixSharpenAvailable: Boolean = false,
+    val notflixSharpenEnabled: Boolean = false,
     // Stream info overlay
     val showStreamInfoOverlay: Boolean = false,
     val streamInfoData: StreamInfoData? = null,
@@ -274,7 +280,13 @@ data class PlayerUiState(
     // When true, suppress all torrent stats text (buffer, seeds, peers, speed)
     // from loading overlay, rebuffering indicator, and corner overlay.
     val hideTorrentStats: Boolean = true,
-    val isLive: Boolean = false
+    val isLive: Boolean = false,
+    val notflixPlayerButtons: List<String> = com.nuvio.tv.domain.model.NotflixPlayerActions.defaults,
+    val nightModeEnabled: Boolean = false,
+    val sleepTimerMinutes: Int? = null,
+    val sleepTimerEndOfEpisode: Boolean = false,
+    val sleepTimerRemainingSec: Int? = null,
+    val showSleepTimerDialog: Boolean = false
 ) {
     /** Subtitle style to render with, after applying the HDR override for the current video. */
     val effectiveSubtitleStyle: SubtitleStyleSettings
@@ -451,6 +463,11 @@ sealed class PlayerEvent {
     data class OnSetSubtitleShadowSize(val size: Int) : PlayerEvent()
     data object OnResetSubtitleDefaults : PlayerEvent()
     data object OnToggleAspectRatio : PlayerEvent()
+    data object OnToggleNotflixSharpen : PlayerEvent()
+    data object OnToggleNightMode : PlayerEvent()
+    data object OnShowSleepTimerDialog : PlayerEvent()
+    data object OnDismissSleepTimerDialog : PlayerEvent()
+    data class OnSetSleepTimer(val minutes: Int?, val endOfEpisode: Boolean = false) : PlayerEvent()
     data object OnSwitchInternalPlayerEngine : PlayerEvent()
     data object OnSwitchToMpvPlayer : PlayerEvent()
     data object OnShowStreamInfo : PlayerEvent()

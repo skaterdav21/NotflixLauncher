@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_mdblist_connected_as">Prijavljen kao %1$s</string>
+    <string name="library_manage_lists">Upravljaj Listama</string>
+    <string name="library_create_list">Kreiraj Listu</string>
+    <string name="library_edit_list">Uredi Listu</string>
+    <string name="library_list_name">Ime</string>
+    <string name="library_list_description">Opis</string>
+    <string name="library_list_delete">Izbrisati ovu listu?</string>
+    <string name="library_list_delete_action">Izbriši</string>
+    <string name="library_lists_empty">Još nema ličnih listi.</string>
+    <string name="library_create_list_action">Kreiraj</string>
+    <string name="library_list_privacy">Privatnost</string>
+</resources>

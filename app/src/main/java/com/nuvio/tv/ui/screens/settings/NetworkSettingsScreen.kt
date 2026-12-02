@@ -154,39 +154,6 @@ private fun ConnectionStatusBadge(type: NetworkConnectionKind) {
     }
 }
 
-private suspend fun fetchFastComUrls(context: android.content.Context): List<String> = withContext(Dispatchers.IO) {
-    // 1. Load fast.com page to find the app JS bundle URL
-    val html = (URL("https://fast.com").openConnection() as HttpURLConnection).run {
-        connectTimeout = 10_000
-        readTimeout = 15_000
-        setRequestProperty("User-Agent", "Mozilla/5.0")
-        inputStream.bufferedReader().use { it.readText() }.also { disconnect() }
-    }
-    val scriptPath = Regex("""<script src="(/app[^"]+\.js)"""").find(html)?.groupValues?.get(1)
-        ?: throw Exception(context.getString(com.nuvio.tv.R.string.network_fast_error_script_path_missing))
-
-    // 2. Extract the API token from the JS bundle
-    val js = (URL("https://fast.com$scriptPath").openConnection() as HttpURLConnection).run {
-        connectTimeout = 10_000
-        readTimeout = 30_000
-        setRequestProperty("User-Agent", "Mozilla/5.0")
-        inputStream.bufferedReader().use { it.readText() }.also { disconnect() }
-    }
-    val token = Regex("""token:"([^"]+)"""").find(js)?.groupValues?.get(1)
-        ?: throw Exception(context.getString(com.nuvio.tv.R.string.network_fast_error_token_missing))
-
-    // 3. Fetch CDN URLs from the speed-test API
-    val apiJson = (URL("https://api.fast.com/netflix/speedtest/v2?https=true&token=$token&urlCount=15")
-        .openConnection() as HttpURLConnection).run {
-        connectTimeout = 5_000
-        readTimeout = 10_000
-        setRequestProperty("User-Agent", "Mozilla/5.0")
-        inputStream.bufferedReader().use { it.readText() }.also { disconnect() }
-    }
-    val targets = JSONObject(apiJson).getJSONArray("targets")
-    (0 until targets.length()).map { targets.getJSONObject(it).getString("url") }
-}
-
 @Composable
 fun AdvancedSettingsContent(
     initialFocusRequester: FocusRequester? = null,
@@ -360,15 +327,14 @@ fun AdvancedSettingsContent(
                 }
                 latencyMs = totalMs / 3
 
-                // ── Download: parallel streams from fast.com for 10 s ────────
+                // ── Download: parallel streams from Cloudflare for 10 s ──────
                 testState = NetworkTestState.TestingDownload
                 val (totalBytes, elapsed) = withContext(Dispatchers.IO) {
-                    val urls = fetchFastComUrls(context)
                     val deadline = System.currentTimeMillis() + 10_000L
                     val startTime = System.currentTimeMillis()
 
-                    // Open 4 connections per URL → 60 parallel streams total
-                    val streams = urls.flatMap { url -> List(4) { url } }
+                    // 12 parallel streams from Cloudflare's public speed-test endpoint (it refuses > 25 MB).
+                    val streams = List(12) { "https://speed.cloudflare.com/__down?bytes=25000000" }
                     coroutineScope {
                         val jobs = streams.map { url ->
                             async {
@@ -407,6 +373,7 @@ fun AdvancedSettingsContent(
     }
 
     val networkListState = rememberLazyListState()
+    val redesignedSettings = LocalNotflixSettingsFrame.current
     var showExperienceModeConfirmation by remember { mutableStateOf(false) }
     var showSentryDialog by remember { mutableStateOf(false) }
     Box(modifier = Modifier.fillMaxSize()) {
@@ -436,7 +403,7 @@ fun AdvancedSettingsContent(
             }
         }
 
-        item(key = "experience_mode_settings") {
+        if (!redesignedSettings) item(key = "experience_mode_settings") {
             SettingsGroupCard(
                 modifier = Modifier.fillMaxWidth(),
                 title = stringResource(R.string.experience_mode_group_title)

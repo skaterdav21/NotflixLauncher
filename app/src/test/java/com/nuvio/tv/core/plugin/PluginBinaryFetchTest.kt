@@ -1,6 +1,8 @@
 package com.nuvio.tv.core.plugin
 
 import com.google.gson.JsonParser
+import com.nuvio.tv.data.local.NotflixIntegrationConfig
+import com.nuvio.tv.data.local.NotflixIntegrationCredentials
 import java.util.Base64
 import okhttp3.Call
 import okhttp3.mockwebserver.MockResponse
@@ -62,7 +64,7 @@ class PluginBinaryFetchTest {
             MutableSet::class.java
         ).apply { isAccessible = true }
             .invoke(
-                PluginRuntime(),
+                PluginRuntime(NotflixIntegrationConfig { NotflixIntegrationCredentials(tmdbApiKey = "test-key") }),
                 url,
                 "POST",
                 """{"Content-Type":"application/octet-stream"}""",

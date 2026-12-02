@@ -19,7 +19,11 @@ class ProtectedProfilePreferences(
     private val preferences = context.getSharedPreferences(name, Context.MODE_PRIVATE)
     private val lock = Any()
 
-    fun read(profileId: Int): String? = synchronized(lock) {
+    /**
+     * [removeUnreadable] = true (profiles) drops a value that cannot be decrypted. Device secrets pass
+     * false: a transient Keystore failure must not erase them, so it is reported as an IOException.
+     */
+    fun read(profileId: Int, removeUnreadable: Boolean = true): String? = synchronized(lock) {
         val key = "profile.$profileId"
         val value = preferences.getString(key, null) ?: return@synchronized null
         try {
@@ -29,7 +33,8 @@ class ProtectedProfilePreferences(
             cipher.init(Cipher.DECRYPT_MODE, secretKey(), GCMParameterSpec(128, decode(parts[0])))
             cipher.updateAAD("$keyAlias:$key".toByteArray(Charsets.UTF_8))
             cipher.doFinal(decode(parts[1])).toString(Charsets.UTF_8)
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            if (!removeUnreadable) throw IOException("Unable to decrypt protected value", e)
             if (!preferences.edit().remove(key).commit()) throw IOException("Unable to clear protected credentials")
             null
         }

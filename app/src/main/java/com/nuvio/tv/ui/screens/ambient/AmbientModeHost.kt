@@ -22,6 +22,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.currentStateAsState
+import com.nuvio.tv.ui.appearance.LocalNotflixPresentation
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 
@@ -75,11 +76,14 @@ fun AmbientModeHost(
         enter = fadeIn(tween(900)),
         exit = fadeOut(tween(400))
     ) {
-        AmbientSlideshow(
-            slides = slides,
-            modifier = Modifier
-                .fillMaxSize()
-                .pointerInput(Unit) { detectTapGestures { controller.dismiss() } }
-        )
+        val modifier = Modifier
+            .fillMaxSize()
+            .pointerInput(Unit) { detectTapGestures { controller.dismiss() } }
+        // M51: con apariencia Notflix el salvapantallas es el escaparate de cine; con Nuvio, el actual.
+        if (LocalNotflixPresentation.current.active) {
+            NotflixAmbientSlideshow(slides = slides, modifier = modifier)
+        } else {
+            AmbientSlideshow(slides = slides, modifier = modifier)
+        }
     }
 }

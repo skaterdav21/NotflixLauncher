@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="compose_player_audio_delay">ஒலி தாமதம்</string>
+    <string name="subtitle_customize_ass">ASS/SSA பாணியைத் தனிப்பயனாக்கு</string>
+</resources>

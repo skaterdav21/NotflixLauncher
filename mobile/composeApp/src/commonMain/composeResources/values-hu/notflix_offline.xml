@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_offline_send">Küldés a tévére</string>
+    <string name="notflix_offline_address">Cím vagy QR-hivatkozás</string>
+    <string name="notflix_offline_code">Kód a tévén</string>
+    <string name="notflix_offline_send_instructions">A tévén nyisd meg: Letöltések → Fogadás telefonról, és olvasd be a QR-kódot. Be is illesztheted a hivatkozást, vagy megadhatod a tévén látható adatokat.</string>
+    <string name="notflix_offline_send_done">A videó átmásolva. A tévén a(z) Letöltések menüből játszhatod le.</string>
+    <string name="notflix_offline_send_failed">A másolás megszakadt. Nézd meg a tévén a(z) Letöltések menüt. Ha a videó hiányzik, indíts új fogadást.</string>
+    <string name="notflix_offline_paired">A tévé készen áll. Válassz egy befejezett letöltést a küldéshez.</string>
+    <string name="notflix_offline_local_missing">A letöltött fájl már nincs meg ezen a telefonon.</string>
+    <string name="notflix_offline_bad_code">A tévé elutasította ezt a kódot. Olvasd be újra az aktuális QR-kódot.</string>
+    <string name="notflix_offline_expired">A tévés munkamenet lejárt. Nyisd meg: Fogadás telefonról, és olvasd be az új QR-kódot.</string>
+    <string name="notflix_offline_tv_full">Nincs elég szabad hely a tévén ehhez a videóhoz.</string>
+    <string name="notflix_offline_unsupported">A tévé nem támogatja ezt a videóformátumot.</string>
+    <string name="notflix_offline_unreachable">Nem érhető el a tévé. Hagyd nyitva: Fogadás telefonról, és ellenőrizd, hogy a telefon és a tévé ugyanazon a helyi hálózaton van.</string>
+</resources>

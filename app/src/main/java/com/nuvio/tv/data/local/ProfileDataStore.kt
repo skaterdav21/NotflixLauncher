@@ -29,11 +29,16 @@ private val Context.profileDataStore: DataStore<Preferences> by preferencesDataS
 )
 
 @Singleton
-class ProfileDataStore @Inject constructor(
-    @ApplicationContext private val context: Context,
-    private val moshi: Moshi
+class ProfileDataStore internal constructor(
+    private val context: Context,
+    private val moshi: Moshi,
+    private val dataStore: DataStore<Preferences>
 ) {
-    private val dataStore = context.profileDataStore
+    /** Production keeps its single delegated store; tests can own an isolated file and scope. */
+    @Inject constructor(
+        @ApplicationContext context: Context,
+        moshi: Moshi
+    ) : this(context, moshi, context.profileDataStore)
 
     private val profilesJsonKey = stringPreferencesKey("profiles_json")
     private val activeProfileIdKey = intPreferencesKey("active_profile_id")
