@@ -199,8 +199,20 @@ fun AddonManagerScreen(
     onBackPress: () -> Unit = {},
     onNavigateToCatalogOrder: () -> Unit = {},
     onNavigateToCollections: () -> Unit = {},
-    @Suppress("UNUSED_PARAMETER") catalogOrderReturnToken: Int = 0
+    catalogOrderReturnToken: Int = 0
 ) {
+    // Notflix look: Notflix's own add-on screen (same view model, same saved add-on order).
+    if (com.nuvio.tv.ui.appearance.LocalNotflixPresentation.current.active) {
+        NotflixAddonManagerScreen(
+            viewModel = viewModel,
+            showBuiltInHeader = showBuiltInHeader,
+            onBackPress = onBackPress,
+            onNavigateToCatalogOrder = onNavigateToCatalogOrder,
+            onNavigateToCollections = onNavigateToCollections,
+            catalogOrderReturnToken = catalogOrderReturnToken
+        )
+        return
+    }
     val uiState by viewModel.uiState.collectAsState()
     val addonToggleFocusRequesters = remember { mutableMapOf<String, FocusRequester>() }
     val addonRemoveFocusRequesters = remember { mutableMapOf<String, FocusRequester>() }

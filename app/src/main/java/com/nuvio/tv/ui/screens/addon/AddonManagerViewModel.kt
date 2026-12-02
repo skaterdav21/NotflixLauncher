@@ -241,6 +241,23 @@ class AddonManagerViewModel @Inject constructor(
         }
     }
 
+    // Notflix's add-on screen moves one step at a time (up/down buttons) instead of the
+    // launcher's move mode; both write the same saved order.
+    fun moveAddonUp(baseUrl: String) = reorderAddonOneStep(baseUrl, -1)
+
+    fun moveAddonDown(baseUrl: String) = reorderAddonOneStep(baseUrl, 1)
+
+    private fun reorderAddonOneStep(baseUrl: String, direction: Int) {
+        if (_uiState.value.movingAddonKey != null) return
+        val current = _uiState.value.installedAddons
+        val index = current.indexOfFirst { it.baseUrl == baseUrl }
+        val newIndex = index + direction
+        if (index == -1 || newIndex !in current.indices) return
+        val reordered = current.toMutableList().apply { add(newIndex, removeAt(index)) }
+        _uiState.update { it.copy(installedAddons = reordered) }
+        viewModelScope.launch { addonRepository.setAddonOrder(reordered.map { it.baseUrl }) }
+    }
+
     fun enterAddonMoveMode(baseUrl: String) {
         val current = _uiState.value.installedAddons
         if (current.size <= 1 || current.none { it.baseUrl == baseUrl }) return
