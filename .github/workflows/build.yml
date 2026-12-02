@@ -1,0 +1,130 @@
+name: Build Notflix Launcher
+
+# Every push to main (and every manual run from the Actions tab) builds the APKs and publishes them
+# as a GitHub Release, which is also where the app's in-app updater looks for new versions.
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      VERSION_NAME: 1.0.${{ github.run_number }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost "$AGENT_TOOLSDIRECTORY" || true
+          df -h /
+
+      # All optional. Without them the app still works with add-ons, debrid, Nuvio sync and
+      # Live TV; TMDB and Trakt keys can also be typed in the app (Settings > Integrations).
+      - name: Write app keys
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          TRAKT_CLIENT_ID: ${{ secrets.TRAKT_CLIENT_ID }}
+          TRAKT_CLIENT_SECRET: ${{ secrets.TRAKT_CLIENT_SECRET }}
+          SIMKL_CLIENT_ID: ${{ secrets.SIMKL_CLIENT_ID }}
+          MDBLIST_CLIENT_ID: ${{ secrets.MDBLIST_CLIENT_ID }}
+          PREMIUMIZE_CLIENT_ID: ${{ secrets.PREMIUMIZE_CLIENT_ID }}
+        run: |
+          : > keys.properties
+          add() { if [ -n "$2" ]; then echo "$1=$2" >> keys.properties; fi; }
+          add TMDB_API_KEY "$TMDB_API_KEY"
+          add TRAKT_CLIENT_ID "$TRAKT_CLIENT_ID"
+          add TRAKT_CLIENT_SECRET "$TRAKT_CLIENT_SECRET"
+          add SIMKL_CLIENT_ID "$SIMKL_CLIENT_ID"
+          add MDBLIST_CLIENT_ID "$MDBLIST_CLIENT_ID"
+          add PREMIUMIZE_CLIENT_ID "$PREMIUMIZE_CLIENT_ID"
+          add INTRODB_API_URL "https://api.introdb.app/"
+          cp keys.properties local.properties
+          cp keys.properties local.dev.properties
+          rm keys.properties
+          echo "Keys set:"; cut -d= -f1 local.properties
+
+      # Your own key if you added the KEYSTORE_B64 secret (with KEYSTORE_PASSWORD, KEY_ALIAS,
+      # KEY_PASSWORD); otherwise the fixed key that ships in the repo. Either way every build
+      # updates the previous one in place, as long as you don't switch between them.
+      - name: Signing
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            printf '%s' "$KEYSTORE_B64" | base64 --decode > "$RUNNER_TEMP/key.jks"
+            {
+              echo "NUVIO_RELEASE_STORE_FILE=$RUNNER_TEMP/key.jks"
+              echo "NUVIO_RELEASE_KEY_ALIAS=$KEY_ALIAS"
+              echo "NUVIO_RELEASE_KEY_PASSWORD=$KEY_PASSWORD"
+              echo "NUVIO_RELEASE_STORE_PASSWORD=$KEYSTORE_PASSWORD"
+            } >> "$GITHUB_ENV"
+            echo "Signing with your own key"
+          else
+            cp keystore/livetv-fork.jks "$RUNNER_TEMP/key.jks"
+            {
+              echo "NUVIO_RELEASE_STORE_FILE=$RUNNER_TEMP/key.jks"
+              echo "NUVIO_RELEASE_KEY_ALIAS=livetv"
+              echo "NUVIO_RELEASE_KEY_PASSWORD=livetvfork"
+              echo "NUVIO_RELEASE_STORE_PASSWORD=livetvfork"
+            } >> "$GITHUB_ENV"
+            echo "Signing with the repo's fixed key"
+          fi
+
+      - name: Build APKs
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:assembleFullRelease --stacktrace \
+            -PlivetvBuildNumber=${{ github.run_number }} \
+            -PlivetvVersionName=$VERSION_NAME \
+            -Dorg.gradle.jvmargs="-Xmx6g -XX:MaxMetaspaceSize=1g"
+
+      - name: Collect APKs
+        run: |
+          mkdir -p out
+          for apk in $(find app/build/outputs/apk/full/release -name "*.apk"); do
+            name=$(basename "$apk")
+            case "$name" in
+              *arm64-v8a*) cp "$apk" out/Notflix-arm64-v8a.apk ;;
+              *armeabi-v7a*) cp "$apk" out/Notflix-armeabi-v7a.apk ;;
+              *universal*) cp "$apk" out/Notflix-universal.apk ;;
+              *) cp "$apk" "out/$name" ;;
+            esac
+          done
+          ls -la out
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ env.VERSION_NAME }}
+          name: Notflix Launcher ${{ env.VERSION_NAME }}
+          target_commitish: ${{ github.sha }}
+          body: |
+            Built from ${{ github.sha }}.
+
+            **Which APK?** Google TV / Android TV / Shield / onn / Chromecast: `Notflix-arm64-v8a.apk`. Fire TV or older boxes: `Notflix-armeabi-v7a.apk`. Not sure: `Notflix-universal.apk`.
+          files: out/*.apk
+          make_latest: true

@@ -1,83 +1,91 @@
-name: Sync upstream
+name: Sync with Nuvio TV Launcher and Notflix
 
-# Every 6 hours: try merging each upstream into the launcher branch:
-#   nuvioone = zoga2o3-ops/Nuvio-One (the app this launcher is a fork of: OneTube, Music, Live TV, Sports).
-#   It is followed on the branch Nuvio One releases its betas from (hotfix/17.2.1 at the moment, which is where
-#   their Release workflow runs), not on `main`, which stops well before their latest release. When they start
-#   releasing from another branch, set the repository variable NUVIOONE_SYNC_BRANCH (Settings > Secrets and
-#   variables > Actions > Variables) instead of editing this file.
-# Nuvio and NuvioPlusIPTV are not synced directly: Nuvio One carries their changes. Pull individual fixes by cherry-pick.
-# Clean merge  -> pushed to the branch `sync/<name>` (review it, build it, merge it).
-# Conflicts    -> nothing is pushed; an issue lists the conflicting files.
-# NOTE: GitHub only runs scheduled workflows from the repository's default branch,
-# so this file must also exist there.
+# Once a day, pulls in new work from both projects. A clean merge is pushed to main and a new
+# build is started; a merge that needs a person opens an issue listing the files instead, and
+# main is left untouched.
 on:
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "17 11 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
   issues: write
-
-env:
-  BASE_BRANCH: dev
-  UPSTREAM_BRANCH: ${{ vars.NUVIOONE_SYNC_BRANCH || 'hotfix/17.2.1' }}
+  actions: write
 
 jobs:
   sync:
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - name: nuvioone
-            url: https://github.com/zoga2o3-ops/Nuvio-One.git
-    env:
-      UPSTREAM_URL: ${{ matrix.url }}
-      SYNC_BRANCH: sync/${{ matrix.name }}
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
         with:
-          ref: ${{ env.BASE_BRANCH }}
           fetch-depth: 0
 
-      - name: Merge upstream
+      - name: Merge upstream changes
         id: merge
         run: |
-          git config user.name "upstream-sync"
-          git config user.email "upstream-sync@users.noreply.github.com"
-          git remote add upstream "$UPSTREAM_URL"
-          if ! git fetch -q upstream "$UPSTREAM_BRANCH"; then
-            echo "Could not fetch '$UPSTREAM_BRANCH' from $UPSTREAM_URL. If Nuvio One releases from another branch now," >&2
-            echo "set the repository variable NUVIOONE_SYNC_BRANCH to it." >&2
-            exit 1
-          fi
-          if git merge-base --is-ancestor "upstream/$UPSTREAM_BRANCH" HEAD; then
-            echo "state=uptodate" >> "$GITHUB_OUTPUT"; exit 0
-          fi
-          if git merge --no-edit "upstream/$UPSTREAM_BRANCH" -m "Merge upstream $UPSTREAM_BRANCH"; then
-            echo "state=clean" >> "$GITHUB_OUTPUT"
-          else
-            git diff --name-only --diff-filter=U > "$RUNNER_TEMP/conflicts.txt"
-            git merge --abort
-            echo "state=conflict" >> "$GITHUB_OUTPUT"
-          fi
+          git config user.name "notflix-launcher-sync"
+          git config user.email "actions@users.noreply.github.com"
+          git remote add launcher https://github.com/Br0ck25/NuvioTVLauncher.git
+          git remote add notflix https://github.com/DaoeZ/notflix.git
+          git fetch --no-tags launcher dev
+          git fetch --no-tags notflix main
 
-      - name: Push clean merge
-        if: steps.merge.outputs.state == 'clean'
-        run: git push --force origin HEAD:refs/heads/$SYNC_BRANCH
+          start=$(git rev-parse HEAD)
+          conflicts=""
+          for src in launcher/dev notflix/main; do
+            if git merge-base --is-ancestor "$src" HEAD; then
+              echo "$src: nothing new"
+              continue
+            fi
+            if git merge --no-edit -m "Sync: merge $src" "$src"; then
+              echo "$src: merged cleanly"
+            else
+              files=$(git diff --name-only --diff-filter=U | sed 's/^/- /')
+              git merge --abort
+              conflicts="$conflicts"$'\n'"### $src"$'\n'"$files"$'\n'
+              echo "$src: needs a hand"
+            fi
+          done
 
-      - name: Report conflicts
-        if: steps.merge.outputs.state == 'conflict'
+          # Upstream workflows are not used here; drop any a merge brought back.
+          for wf in .github/workflows/*.yml; do
+            case "$(basename "$wf")" in
+              build.yml|sync-upstream.yml) ;;
+              *) git rm -q "$wf" ;;
+            esac
+          done
+          if ! git diff --cached --quiet; then git commit -qm "Sync: keep only Notflix Launcher workflows"; fi
+
+          {
+            echo "changed=$([ "$(git rev-parse HEAD)" != "$start" ] && echo true || echo false)"
+            echo "conflicts<<EOF"
+            echo "$conflicts"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Push
+        if: steps.merge.outputs.changed == 'true'
+        run: git push origin HEAD:main
+
+      - name: Start a build
+        if: steps.merge.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
+        run: gh workflow run build.yml --ref main
+
+      - name: Report a merge that needs a hand
+        if: steps.merge.outputs.conflicts != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CONFLICTS: ${{ steps.merge.outputs.conflicts }}
         run: |
-          title="Upstream sync has conflicts (${{ matrix.name }})"
-          body="Merging ${{ matrix.name }}/$UPSTREAM_BRANCH into $BASE_BRANCH conflicts in:"$'\n\n'"$(sed 's/^/- /' "$RUNNER_TEMP/conflicts.txt")"
-          # The conflict list always goes in the run summary. Opening an issue is a bonus: it fails when the
-          # repository has Issues turned off, and that must not turn a reported conflict into a failed run.
-          { echo "### $title"; echo; echo "$body"; } >> "$GITHUB_STEP_SUMMARY"
-          echo "$body"
-          n=$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number' 2>/dev/null || true)
-          if [ -n "$n" ]; then gh issue comment "$n" --body "$body" || true; else gh issue create --title "$title" --body "$body" || true; fi
+          title="Upstream update needs a manual merge"
+          body=$(printf 'The daily sync could not merge these updates on its own. Main was left as it was.\n%s\n\nAsk Claude to resolve it, or merge by hand.' "$CONFLICTS")
+          existing=$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "$body"
+          else
+            gh issue create --title "$title" --body "$body"
+          fi
