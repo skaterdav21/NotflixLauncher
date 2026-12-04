@@ -1,0 +1,227 @@
+run 47278589470 commit 8c21256f9e2336404a38175fd2a2cf080f1b444b
+
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/full/java/com/nuvio/tv/updater/UpdateRepository.kt:33:13 Unresolved reference 'BuildConfig'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/full/java/com/nuvio/tv/updater/UpdateRepository.kt:92:19 Unresolved reference 'BuildConfig'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/full/java/com/nuvio/tv/updater/UpdateRepository.kt:96:20 Unresolved reference 'BuildConfig'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/full/java/com/nuvio/tv/updater/ui/UpdateBannerHost.kt:76:10 Unresolved reference 'notflixWithoutRepository'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/full/java/com/nuvio/tv/updater/ui/UpdateBannerHost.kt:76:39 Unresolved reference 'staleNotflixUpdate'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/full/java/com/nuvio/tv/updater/ui/UpdateBannerHost.kt:83:10 Unresolved reference 'notflixWithoutRepository'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:55:26 Unresolved reference 'expectedEpisodes'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:55:49 Unresolved reference 'it'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:70:25 No parameter with name 'expectedEpisodes' found.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:70:44 Unresolved reference 'expectedEpisodes'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:104:34 Unresolved reference 'merged'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:104:54 Unresolved reference 'expectedEpisodes'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:104:77 Unresolved reference 'it'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:104:80 Unresolved reference 'not' for operator '!'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:104:84 Unresolved reference 'merged'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:107:25 Unresolved reference 'not' for operator '!'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:107:29 Unresolved reference 'merged'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:107:37 Unresolved reference 'merged'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:111:34 Unresolved reference 'expectedEpisodes'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:112:13 Unresolved reference 'expectedEpisodes'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:113:27 Unresolved reference 'it'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:113:30 Unresolved reference 'not' for operator '!'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:113:34 Unresolved reference 'merged'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:114:24 Unresolved reference 'it'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:115:27 Unresolved reference 'it'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:120:13 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:123:13 Unresolved reference 'fetchFromTmdb'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:123:61 Cannot infer type for implicit value parameter 'it'. Specify it explicitly.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:123:61 Operator call 'component1()' is ambiguous for destructuring of type 'ERROR CLASS: Cannot infer type for parameter <destruct>'. Applicable candidates:
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:123:61 Operator call 'component2()' is ambiguous for destructuring of type 'ERROR CLASS: Cannot infer type for parameter <destruct>'. Applicable candidates:
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:124:25 Unresolved reference 'not' for operator '!'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:124:29 Unresolved reference 'merged'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:124:37 Unresolved reference 'merged'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/StreamRepositoryImpl.kt:179:21 No value passed for parameter 'priorityBingeGroup'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/StreamRepositoryImpl.kt:179:21 No value passed for parameter 'preferredPluginOnly'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/StreamRepositoryImpl.kt:179:21 No value passed for parameter 'continuePluginOnly'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/addon/NotflixAddonManagerScreen.kt:638:21 Overload resolution ambiguity between candidates:
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/addon/NotflixAddonManagerScreen.kt:732:9 Overload resolution ambiguity between candidates:
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/addon/NotflixAddonManagerScreen.kt:741:9 Conflicting overloads:
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/addon/NotflixAddonManagerScreen.kt:1188:9 Conflicting overloads:
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/detail/EpisodesSection.kt:429:42 Unresolved reference 'notflix'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/detail/EpisodesSection.kt:433:64 Unresolved reference 'notflix'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/detail/EpisodesSection.kt:433:107 Unresolved reference 'notflix'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/home/HomeViewModelContinueWatching.kt:519:57 'if' must have both main and 'else' branches when used as an expression.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/home/HomeViewModelContinueWatching.kt:519:57 Argument type mismatch: actual type is 'Unit', but 'Int?' was expected.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/home/HomeViewModelContinueWatching.kt:519:78 Syntax error: Expecting an element.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/home/HomeViewModelContinueWatching.kt:520:41 Mixing named and positional arguments is not allowed unless the order of the arguments matches the order of the parameters.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/home/HomeViewModelContinueWatching.kt:520:47 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'CachedInProgressItem?'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/home/HomeViewModelContinueWatching.kt:520:76 Syntax error: Expecting an element.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/home/HomeViewModelContinueWatching.kt:521:41 Mixing named and positional arguments is not allowed unless the order of the arguments matches the order of the parameters.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/home/HomeViewModelContinueWatching.kt:521:47 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'CachedInProgressItem?'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/home/HomeViewModelContinueWatching.kt:522:39 Unresolved reference 'cached'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/home/HomeViewModelContinueWatching.kt:522:45 Syntax error: Expecting an element.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/home/HomeViewModelContinueWatching.kt:522:64 Syntax error: Expecting an element.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/home/HomeViewModelContinueWatching.kt:522:68 Syntax error: Expecting ','.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/home/HomeViewModelContinueWatching.kt:525:29 Syntax error: Expecting an element.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/home/NotflixHomeContent.kt:749:46 Unresolved reference 'focusHeroOrFirst'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerScreen.kt:3529:65 Unresolved reference 'viewModel'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerScreen.kt:3837:33 Unresolved reference 'viewModel'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerScreen.kt:4509:9 Conflicting declarations:
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerScreen.kt:4512:9 Conflicting declarations:
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/settings/NotflixPlaybackSettings.kt:33:53 Argument type mismatch: actual type is 'Function1<SuspendFunction1<PlaybackSettingsViewModel, Unit>, Unit>', but 'Boolean' was expected.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/settings/NotflixPlaybackSettings.kt:33:63 Argument type mismatch: actual type is 'Function1<PlaybackDialog, Unit>', but 'Function1<SuspendFunction1<PlaybackSettingsViewModel, Unit>, Unit>' was expected.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/settings/NotflixPlaybackSettings.kt:33:63 No value passed for parameter 'onOpenDialog'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/settings/NotflixPlaybackSettings.kt:41:79 Argument type mismatch: actual type is 'Function1<SuspendFunction1<PlaybackSettingsViewModel, Unit>, Unit>', but 'Boolean' was expected.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/settings/NotflixPlaybackSettings.kt:41:89 Argument type mismatch: actual type is 'Function1<PlaybackDialog, Unit>', but 'Function1<SuspendFunction1<PlaybackSettingsViewModel, Unit>, Unit>' was expected.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/settings/NotflixPlaybackSettings.kt:41:89 No value passed for parameter 'onOpenDialog'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/settings/NotflixPlaybackSettings.kt:42:91 No value passed for parameter 'onOpenDialog'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/settings/SettingsScreen.kt:1316:34 'when' expression must be exhaustive. Add the 'Notflix' branch or an 'else' branch.
+> Task :app:compileFullReleaseKotlin FAILED
+FAILURE: Build failed with an exception.
+* What went wrong:
+Execution failed for task ':app:compileFullReleaseKotlin'.
+
+----- tail -----
+> Task :mediaservicecore:youtubeapi:compileReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :mediaservicecore:youtubeapi:mergeReleaseGeneratedProguardFiles
+> Task :mediaservicecore:youtubeapi:exportReleaseConsumerProguardFiles
+> Task :mediaservicecore:youtubeapi:bundleLibRuntimeToJarRelease
+> Task :mediaservicecore:youtubeapi:processReleaseJavaRes
+> Task :mediaservicecore:youtubeapi:bundleLibCompileToJarRelease
+> Task :mediaservicecore:youtubeapi:createFullJarRelease
+> Task :mediaservicecore:youtubeapi:generateReleaseLintModel
+> Task :mediaservicecore:youtubeapi:extractReleaseAnnotations
+> Task :mediaservicecore:youtubeapi:mergeReleaseConsumerProguardFiles
+> Task :mediaservicecore:youtubeapi:mergeReleaseJavaResource
+> Task :mediaservicecore:youtubeapi:syncReleaseLibJars
+> Task :mediaservicecore:youtubeapi:bundleReleaseLocalLintAar
+> Task :mediaservicecore:youtubeapi:generateReleaseLintVitalModel
+> Task :app:kspFullReleaseKotlin
+> Task :mediaservicecore:youtubeapi:lintVitalAnalyzeRelease
+> Task :app:compileFullReleaseKotlin
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/full/java/com/nuvio/tv/updater/UpdateRepository.kt:33:13 Unresolved reference 'BuildConfig'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/full/java/com/nuvio/tv/updater/UpdateRepository.kt:92:19 Unresolved reference 'BuildConfig'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/full/java/com/nuvio/tv/updater/UpdateRepository.kt:96:20 Unresolved reference 'BuildConfig'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/full/java/com/nuvio/tv/updater/ui/UpdateBannerHost.kt:76:10 Unresolved reference 'notflixWithoutRepository'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/full/java/com/nuvio/tv/updater/ui/UpdateBannerHost.kt:76:39 Unresolved reference 'staleNotflixUpdate'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/full/java/com/nuvio/tv/updater/ui/UpdateBannerHost.kt:83:10 Unresolved reference 'notflixWithoutRepository'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:55:26 Unresolved reference 'expectedEpisodes'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:55:49 Unresolved reference 'it'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:70:25 No parameter with name 'expectedEpisodes' found.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:70:44 Unresolved reference 'expectedEpisodes'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:104:34 Unresolved reference 'merged'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:104:54 Unresolved reference 'expectedEpisodes'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:104:77 Unresolved reference 'it'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:104:80 Unresolved reference 'not' for operator '!'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:104:84 Unresolved reference 'merged'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:107:25 Unresolved reference 'not' for operator '!'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:107:29 Unresolved reference 'merged'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:107:37 Unresolved reference 'merged'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:111:34 Unresolved reference 'expectedEpisodes'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:112:13 Unresolved reference 'expectedEpisodes'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:113:27 Unresolved reference 'it'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:113:30 Unresolved reference 'not' for operator '!'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:113:34 Unresolved reference 'merged'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:114:24 Unresolved reference 'it'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:115:27 Unresolved reference 'it'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:120:13 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:123:13 Unresolved reference 'fetchFromTmdb'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:123:61 Cannot infer type for implicit value parameter 'it'. Specify it explicitly.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:123:61 Operator call 'component1()' is ambiguous for destructuring of type 'ERROR CLASS: Cannot infer type for parameter <destruct>'. Applicable candidates:
+fun <T> Array<out T>.component1(): T
+fun ByteArray.component1(): Byte
+fun ShortArray.component1(): Short
+fun IntArray.component1(): Int
+fun LongArray.component1(): Long
+fun FloatArray.component1(): Float
+fun DoubleArray.component1(): Double
+fun BooleanArray.component1(): Boolean
+fun CharArray.component1(): Char
+fun <T> List<T>.component1(): T
+fun <K, V> Map.Entry<K, V>.component1(): K
+fun UIntArray.component1(): UInt
+fun ULongArray.component1(): ULong
+fun UByteArray.component1(): UByte
+fun UShortArray.component1(): UShort
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:123:61 Operator call 'component2()' is ambiguous for destructuring of type 'ERROR CLASS: Cannot infer type for parameter <destruct>'. Applicable candidates:
+fun <T> Array<out T>.component2(): T
+fun ByteArray.component2(): Byte
+fun ShortArray.component2(): Short
+fun IntArray.component2(): Int
+fun LongArray.component2(): Long
+fun FloatArray.component2(): Float
+fun DoubleArray.component2(): Double
+fun BooleanArray.component2(): Boolean
+fun CharArray.component2(): Char
+fun <T> List<T>.component2(): T
+fun <K, V> Map.Entry<K, V>.component2(): V
+fun UIntArray.component2(): UInt
+fun ULongArray.component2(): ULong
+fun UByteArray.component2(): UByte
+fun UShortArray.component2(): UShort
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:124:25 Unresolved reference 'not' for operator '!'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:124:29 Unresolved reference 'merged'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/ImdbEpisodeRatingsRepository.kt:124:37 Unresolved reference 'merged'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/StreamRepositoryImpl.kt:179:21 No value passed for parameter 'priorityBingeGroup'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/StreamRepositoryImpl.kt:179:21 No value passed for parameter 'preferredPluginOnly'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/data/repository/StreamRepositoryImpl.kt:179:21 No value passed for parameter 'continuePluginOnly'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/addon/NotflixAddonManagerScreen.kt:638:21 Overload resolution ambiguity between candidates:
+fun ConfirmAddonChangesDialog(pendingChange: PendingChangeInfo, onConfirm: () -> Unit, onReject: () -> Unit): Unit
+fun ConfirmAddonChangesDialog(pendingChange: PendingChangeInfo, onConfirm: () -> Unit, onReject: () -> Unit): Unit
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/addon/NotflixAddonManagerScreen.kt:732:9 Overload resolution ambiguity between candidates:
+fun AddonMessageOverlay(message: String?, isError: Boolean): Unit
+fun AddonMessageOverlay(message: String?, isError: Boolean): Unit
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/addon/NotflixAddonManagerScreen.kt:741:9 Conflicting overloads:
+fun AddonMessageOverlay(message: String?, isError: Boolean): Unit
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/addon/NotflixAddonManagerScreen.kt:1188:9 Conflicting overloads:
+fun ConfirmAddonChangesDialog(pendingChange: PendingChangeInfo, onConfirm: () -> Unit, onReject: () -> Unit): Unit
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/detail/EpisodesSection.kt:429:42 Unresolved reference 'notflix'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/detail/EpisodesSection.kt:433:64 Unresolved reference 'notflix'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/detail/EpisodesSection.kt:433:107 Unresolved reference 'notflix'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/home/HomeViewModelContinueWatching.kt:519:57 'if' must have both main and 'else' branches when used as an expression.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/home/HomeViewModelContinueWatching.kt:519:57 Argument type mismatch: actual type is 'Unit', but 'Int?' was expected.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/home/HomeViewModelContinueWatching.kt:519:78 Syntax error: Expecting an element.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/home/HomeViewModelContinueWatching.kt:520:41 Mixing named and positional arguments is not allowed unless the order of the arguments matches the order of the parameters.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/home/HomeViewModelContinueWatching.kt:520:47 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'CachedInProgressItem?'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/home/HomeViewModelContinueWatching.kt:520:76 Syntax error: Expecting an element.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/home/HomeViewModelContinueWatching.kt:521:41 Mixing named and positional arguments is not allowed unless the order of the arguments matches the order of the parameters.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/home/HomeViewModelContinueWatching.kt:521:47 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'CachedInProgressItem?'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/home/HomeViewModelContinueWatching.kt:522:39 Unresolved reference 'cached'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/home/HomeViewModelContinueWatching.kt:522:45 Syntax error: Expecting an element.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/home/HomeViewModelContinueWatching.kt:522:64 Syntax error: Expecting an element.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/home/HomeViewModelContinueWatching.kt:522:68 Syntax error: Expecting ','.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/home/HomeViewModelContinueWatching.kt:525:29 Syntax error: Expecting an element.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/home/NotflixHomeContent.kt:749:46 Unresolved reference 'focusHeroOrFirst'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerScreen.kt:3529:65 Unresolved reference 'viewModel'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerScreen.kt:3837:33 Unresolved reference 'viewModel'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerScreen.kt:4509:9 Conflicting declarations:
+local val accentBrush: Brush
+local val accentBrush: Brush
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerScreen.kt:4512:9 Conflicting declarations:
+local val accentBrush: Brush
+local val accentBrush: Brush
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/settings/NotflixPlaybackSettings.kt:33:53 Argument type mismatch: actual type is 'Function1<SuspendFunction1<PlaybackSettingsViewModel, Unit>, Unit>', but 'Boolean' was expected.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/settings/NotflixPlaybackSettings.kt:33:63 Argument type mismatch: actual type is 'Function1<PlaybackDialog, Unit>', but 'Function1<SuspendFunction1<PlaybackSettingsViewModel, Unit>, Unit>' was expected.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/settings/NotflixPlaybackSettings.kt:33:63 No value passed for parameter 'onOpenDialog'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/settings/NotflixPlaybackSettings.kt:41:79 Argument type mismatch: actual type is 'Function1<SuspendFunction1<PlaybackSettingsViewModel, Unit>, Unit>', but 'Boolean' was expected.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/settings/NotflixPlaybackSettings.kt:41:89 Argument type mismatch: actual type is 'Function1<PlaybackDialog, Unit>', but 'Function1<SuspendFunction1<PlaybackSettingsViewModel, Unit>, Unit>' was expected.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/settings/NotflixPlaybackSettings.kt:41:89 No value passed for parameter 'onOpenDialog'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/settings/NotflixPlaybackSettings.kt:42:91 No value passed for parameter 'onOpenDialog'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/ui/screens/settings/SettingsScreen.kt:1316:34 'when' expression must be exhaustive. Add the 'Notflix' branch or an 'else' branch.
+
+> Task :app:compileFullReleaseKotlin FAILED
+> Task :app:generateSentryProguardUuidFullRelease
+
+[Incubating] Problems report is available at: file:///home/runner/work/NotflixLauncher/NotflixLauncher/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileFullReleaseKotlin'.
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+   > Compilation error. See log for more details
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 6m 33s
+267 actionable tasks: 267 executed
