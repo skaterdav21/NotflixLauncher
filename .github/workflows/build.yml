@@ -25,10 +25,10 @@ jobs:
       VERSION_NAME: 1.0.${{ github.run_number }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
@@ -97,10 +97,30 @@ jobs:
       - name: Build APKs
         run: |
           chmod +x gradlew
-          ./gradlew :app:assembleFullRelease --stacktrace \
+          set -o pipefail
+          ./gradlew :app:assembleFullRelease --continue \
             -PlivetvBuildNumber=${{ github.run_number }} \
             -PlivetvVersionName=$VERSION_NAME \
-            -Dorg.gradle.jvmargs="-Xmx6g -XX:MaxMetaspaceSize=1g"
+            -Dorg.gradle.jvmargs="-Xmx6g -XX:MaxMetaspaceSize=1g" 2>&1 | tee "$RUNNER_TEMP/build.log"
+
+      # A failed build's errors go to the ci-logs branch (readable without signing in), so
+      # they can be fixed without copying logs by hand.
+      - name: Save build errors
+        if: failure()
+        run: |
+          log="$RUNNER_TEMP/build.log"
+          [ -f "$log" ] || exit 0
+          { echo "run ${{ github.run_id }} commit ${{ github.sha }}"; echo
+            grep -E "^e: |^w: .*(Unresolved|Type mismatch)|error:|What went wrong|FAILURE|> Task .* FAILED|Execution failed" "$log" | head -400
+            echo; echo "----- tail -----"; tail -150 "$log"; } > "$RUNNER_TEMP/errors.txt"
+          git config user.name "notflix-launcher-ci"
+          git config user.email "actions@users.noreply.github.com"
+          git fetch -q origin ci-logs 2>/dev/null && git checkout -q -B ci-logs origin/ci-logs || git checkout -q --orphan ci-logs
+          git rm -rqf . 2>/dev/null || true
+          cp "$RUNNER_TEMP/errors.txt" latest.txt
+          git add latest.txt
+          git commit -qm "Build errors from run ${{ github.run_id }}"
+          git push -q origin ci-logs
 
       - name: Collect APKs
         run: |
