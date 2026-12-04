@@ -115,12 +115,12 @@ jobs:
             echo; echo "----- tail -----"; tail -150 "$log"; } > "$RUNNER_TEMP/errors.txt"
           git config user.name "notflix-launcher-ci"
           git config user.email "actions@users.noreply.github.com"
-          git fetch -q origin ci-logs 2>/dev/null && git checkout -q -B ci-logs origin/ci-logs || git checkout -q --orphan ci-logs
-          git rm -rqf . 2>/dev/null || true
+          git checkout -q --orphan ci-logs
+          git rm -rqf --cached . >/dev/null
           cp "$RUNNER_TEMP/errors.txt" latest.txt
-          git add latest.txt
+          git add -f latest.txt
           git commit -qm "Build errors from run ${{ github.run_id }}"
-          git push -q origin ci-logs
+          git push -qf origin ci-logs
 
       - name: Collect APKs
         run: |
