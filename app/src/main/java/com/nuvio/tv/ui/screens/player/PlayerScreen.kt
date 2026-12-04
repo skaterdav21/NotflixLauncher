@@ -3347,6 +3347,7 @@ private fun PlayerControlsOverlay(
         youtubeLoopOn = youtubeLoopOn,
         onYouTubePrevious = onYouTubePrevious,
         onYouTubeNext = onYouTubeNext,
+        viewModel = viewModel,
         actionFocus = actionFocus,
     )
 }
@@ -3420,6 +3421,8 @@ internal fun PlayerControlsContent(
     youtubeLoopOn: Boolean = false,
     onYouTubePrevious: (() -> Unit)? = null,
     onYouTubeNext: (() -> Unit)? = null,
+    /** Launcher additions inside the controls (playback info line, speed long-press) still read the player. */
+    viewModel: PlayerViewModel? = null,
     actionFocus: NotflixPlayerFocus? = null
 ) {
     val notflix = com.nuvio.tv.ui.appearance.LocalNotflixPresentation.current.active
@@ -3526,7 +3529,7 @@ internal fun PlayerControlsContent(
                 exit = fadeOut(animationSpec = tween(NuvioMotion.tokens.durations.fast))
             ) {
                 Column(modifier = Modifier.fillMaxWidth()) {
-                    val playbackInfo = rememberPlaybackInfoText(viewModel, uiState, enabled = uiState.showPlaybackInfo)
+                    val playbackInfo = viewModel?.let { rememberPlaybackInfoText(it, uiState, enabled = uiState.showPlaybackInfo) }
                     playbackInfo?.let { info ->
                         Text(
                             text = info,
@@ -3834,7 +3837,7 @@ internal fun PlayerControlsContent(
                             onLongClick = {
                                 val current = uiState.playbackSpeed
                                 val target = if (abs(current - 1f) < 0.01f) lastNonNormalSpeed else 1f
-                                viewModel.onEvent(PlayerEvent.OnSetPlaybackSpeed(target))
+                                viewModel?.onEvent(PlayerEvent.OnSetPlaybackSpeed(target))
                             },
                             upFocusRequester = progressUpTarget,
                             onDownKey = onMainDown,
@@ -4506,7 +4509,6 @@ private fun ProgressBar(
     /** Each chapter after the first gets a mark where it starts. */
     chapters: List<PlayerChapter> = emptyList()
 ) {
-    val accentBrush = NuvioTheme.palette.accentBrush()
     val seekBarLabel = stringResource(R.string.cd_seek_bar)
     val chrome = LocalNotflixPlayerChrome.current
     val accentBrush = if (chrome) Brush.linearGradient(listOf(NotflixVisualSpec.Accent, NotflixVisualSpec.Accent)) else NuvioTheme.palette.accentBrush()

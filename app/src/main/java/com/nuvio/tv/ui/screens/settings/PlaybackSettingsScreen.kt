@@ -122,7 +122,8 @@ internal fun PlaybackSettingsContent(
                             runCatching { viewModel.clearTorrentCache() }
                                 .onSuccess { torrentCacheClearResult = it }.onFailure { torrentCacheClearFailed = true }
                         }
-                    }, playerButtonsProfileId = viewModel::playerButtonsProfileId, open = openNotflixPage)
+                    }, playerButtonsProfileId = viewModel::playerButtonsProfileId, open = openNotflixPage,
+                    releaseDecoderOnBackground = releaseDecoderOnBackground)
             } else PlaybackSettingsSections(
                 playerSettings = playerSettings,
                 p2p = p2p,

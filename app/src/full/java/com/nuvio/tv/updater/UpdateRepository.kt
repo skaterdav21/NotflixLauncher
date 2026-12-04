@@ -1,5 +1,6 @@
 package com.nuvio.tv.updater
 
+import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.data.remote.api.GitHubReleaseApi
 import com.nuvio.tv.updater.model.AppUpdate
 import java.net.URLEncoder

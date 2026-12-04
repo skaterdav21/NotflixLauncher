@@ -176,7 +176,10 @@ class StreamRepositoryImpl @Inject constructor(
                     debridSettings = sourceConfiguration.debridSettings,
                     hasCompatiblePlugins = sourceConfiguration.pluginsEnabled &&
                         sourceConfiguration.enabledScrapers.any { scraper -> scraper.supportsType(type) },
-                    serverSources = serverStreams.sources(type, videoId, season, episode, false)
+                    serverSources = serverStreams.sources(type, videoId, season, episode, false),
+                    priorityBingeGroup = null,
+                    preferredPluginOnly = false,
+                    continuePluginOnly = false
                 )
             }.first { it !is NetworkResult.Loading }
         }

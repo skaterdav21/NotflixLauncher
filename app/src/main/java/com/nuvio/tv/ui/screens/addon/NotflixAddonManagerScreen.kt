@@ -516,7 +516,7 @@ private fun AddonManagerContent(
             }
 
             item {
-                ManageFromPhoneCard(
+                NfManageFromPhoneCard(
                     subtitle = manageFromPhoneSubtitle,
                     onClick = { actions.startQrMode() },
                     modifier = Modifier.focusRequester(manageFromPhoneFocusRequester)
@@ -525,7 +525,7 @@ private fun AddonManagerContent(
 
             if (canOrderCatalogs) {
                 item {
-                    CatalogOrderEntryCard(
+                    NfCatalogOrderEntryCard(
                         onClick = onNavigateToCatalogOrder,
                         modifier = Modifier.focusRequester(catalogOrderFocusRequester)
                     )
@@ -534,12 +534,12 @@ private fun AddonManagerContent(
 
             if (!isEssential) {
                 item {
-                    CollectionsEntryCard(onClick = onNavigateToCollections)
+                    NfCollectionsEntryCard(onClick = onNavigateToCollections)
                 }
             }
 
             item {
-                RefreshAddonsEntryCard(
+                NfRefreshAddonsEntryCard(
                     subtitle = refreshAddonsSubtitle,
                     onClick = {
                         actions.requestAddonSyncNow()
@@ -582,7 +582,7 @@ private fun AddonManagerContent(
                     key = { _, addon -> addon.baseUrl }
                 ) { index, addon ->
                     val bringIntoViewRequester = remember { BringIntoViewRequester() }
-                    AddonCard(
+                    NfAddonCard(
                         modifier = Modifier.bringIntoViewRequester(bringIntoViewRequester),
                         addon = addon,
                         canMoveUp = index > 0,
@@ -618,7 +618,7 @@ private fun AddonManagerContent(
         // QR Code overlay — Popup renders above the entire screen
         if (uiState.isQrModeActive) {
             Popup(properties = PopupProperties(focusable = true)) {
-                QrCodeOverlay(
+                NfQrCodeOverlay(
                     qrBitmap = uiState.qrCodeBitmap,
                     serverUrl = uiState.serverUrl,
                     instruction = qrInstruction,
@@ -635,7 +635,7 @@ private fun AddonManagerContent(
                 properties = PopupProperties(focusable = true, dismissOnClickOutside = false)
             ) {
                 uiState.pendingChange?.let { pending ->
-                    ConfirmAddonChangesDialog(
+                    NfConfirmAddonChangesDialog(
                         pendingChange = pending,
                         onConfirm = actions.confirmPendingChange,
                         onReject = actions.rejectPendingChange
@@ -729,7 +729,7 @@ private fun AddonManagerContent(
             }
         }
 
-        AddonMessageOverlay(
+        NfAddonMessageOverlay(
             message = uiState.transientMessage,
             isError = uiState.transientMessageIsError
         )
@@ -738,7 +738,7 @@ private fun AddonManagerContent(
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
-private fun AddonMessageOverlay(
+private fun NfAddonMessageOverlay(
     message: String?,
     isError: Boolean
 ) {
@@ -788,7 +788,7 @@ private fun AddonMessageOverlay(
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
-private fun ManageFromPhoneCard(
+private fun NfManageFromPhoneCard(
     subtitle: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
@@ -865,7 +865,7 @@ private fun ManageFromPhoneCard(
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
-private fun CatalogOrderEntryCard(onClick: () -> Unit, modifier: Modifier = Modifier) {
+private fun NfCatalogOrderEntryCard(onClick: () -> Unit, modifier: Modifier = Modifier) {
     if (com.nuvio.tv.ui.appearance.LocalNotflixPresentation.current.active) {
         NotflixAddonEntryRow(
             title = stringResource(R.string.addon_reorder_title),
@@ -937,7 +937,7 @@ private fun CatalogOrderEntryCard(onClick: () -> Unit, modifier: Modifier = Modi
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
-private fun CollectionsEntryCard(onClick: () -> Unit) {
+private fun NfCollectionsEntryCard(onClick: () -> Unit) {
     if (com.nuvio.tv.ui.appearance.LocalNotflixPresentation.current.active) {
         NotflixAddonEntryRow(
             title = stringResource(R.string.collections_card_title),
@@ -1008,7 +1008,7 @@ private fun CollectionsEntryCard(onClick: () -> Unit) {
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
-private fun RefreshAddonsEntryCard(
+private fun NfRefreshAddonsEntryCard(
     subtitle: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
@@ -1085,7 +1085,7 @@ private fun RefreshAddonsEntryCard(
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
-private fun QrCodeOverlay(
+private fun NfQrCodeOverlay(
     qrBitmap: Bitmap?,
     serverUrl: String?,
     instruction: String,
@@ -1185,7 +1185,7 @@ private fun QrCodeOverlay(
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
-private fun ConfirmAddonChangesDialog(
+private fun NfConfirmAddonChangesDialog(
     pendingChange: PendingChangeInfo,
     onConfirm: () -> Unit,
     onReject: () -> Unit
@@ -1475,7 +1475,7 @@ private fun ConfirmAddonChangesDialog(
 
 @OptIn(ExperimentalTvMaterial3Api::class, androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
-private fun AddonCard(
+private fun NfAddonCard(
     modifier: Modifier = Modifier,
     addon: Addon,
     canMoveUp: Boolean,
@@ -1518,7 +1518,7 @@ private fun AddonCard(
                 shape = ClickableSurfaceDefaults.shape(rowShape),
                 scale = ClickableSurfaceDefaults.scale(focusedScale = 1f)
             ) {
-                AddonCardContent(addon = addon, isReadOnly = true)
+                NfAddonCardContent(addon = addon, isReadOnly = true)
             }
             if (notflix) NotflixAddonDivider()
         }
@@ -1537,7 +1537,7 @@ private fun AddonCard(
                 colors = CardDefaults.cardColors(containerColor = container),
                 shape = rowShape
             ) {
-                AddonCardContent(
+                NfAddonCardContent(
                     addon = addon,
                     isReadOnly = false,
                     canMoveUp = canMoveUp,
@@ -1568,7 +1568,7 @@ private fun NotflixAddonDivider() {
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
-private fun AddonCardContent(
+private fun NfAddonCardContent(
     addon: Addon,
     isReadOnly: Boolean,
     canMoveUp: Boolean = false,

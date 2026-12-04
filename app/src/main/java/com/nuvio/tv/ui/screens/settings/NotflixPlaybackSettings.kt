@@ -14,7 +14,8 @@ internal fun NotflixPlaybackSettings(
     page: NotflixSettingsPage, settings: PlayerSettings, p2p: P2pSettingsUi, transparentLetterbox: Boolean,
     onUpdate: PlaybackSettingsUpdate, onOpenDialog: (PlaybackDialog) -> Unit,
     onMemorySettingChanged: () -> Unit, onClearTorrentCache: () -> Unit,
-    playerButtonsProfileId: () -> Int, open: (NotflixSettingsPage) -> Unit
+    playerButtonsProfileId: () -> Int, open: (NotflixSettingsPage) -> Unit,
+    releaseDecoderOnBackground: Boolean = false
 ) {
     if (page == NotflixSettingsPage.BUFFER && !settings.usesExoPlayerEngine) {
         // An asynchronous settings read may invalidate a restored buffer page after first focus.
@@ -30,7 +31,7 @@ internal fun NotflixPlaybackSettings(
                     PlaybackAudioSection(settings, onUpdate, onOpenDialog)
                     PlaybackStreamSelectionSection(settings, onUpdate, onOpenDialog)
                     PlaybackUpNextSection(settings, onUpdate, onOpenDialog)
-                    PlaybackPlayerSection(settings, onUpdate, onOpenDialog)
+                    PlaybackPlayerSection(settings, releaseDecoderOnBackground, onUpdate, onOpenDialog)
                     NotflixPlayerButtonsSetting(settings, playerButtonsProfileId) { buttons, profile ->
                         onUpdate { setNotflixPlayerButtons(buttons, profile) }
                     }
@@ -38,8 +39,8 @@ internal fun NotflixPlaybackSettings(
                 NotflixSettingsPage.SOURCES -> PlaybackStreamSelectionSection(settings, onUpdate, onOpenDialog)
                 NotflixSettingsPage.AUDIO -> PlaybackAudioSection(settings, onUpdate, onOpenDialog)
                 NotflixSettingsPage.UP_NEXT -> PlaybackUpNextSection(settings, onUpdate, onOpenDialog)
-                NotflixSettingsPage.PLAYER -> PlaybackPlayerSection(settings, onUpdate, onOpenDialog)
-                NotflixSettingsPage.INTERFACE -> PlaybackPlayerInterfaceSection(settings, onUpdate)
+                NotflixSettingsPage.PLAYER -> PlaybackPlayerSection(settings, releaseDecoderOnBackground, onUpdate, onOpenDialog)
+                NotflixSettingsPage.INTERFACE -> PlaybackPlayerInterfaceSection(settings, onUpdate, onOpenDialog)
                 NotflixSettingsPage.SKIP -> PlaybackSkipSegmentsSection(settings, onUpdate)
                 NotflixSettingsPage.SUBTITLES, NotflixSettingsPage.SUBTITLES_ADVANCED ->
                     PlaybackSubtitlesSection(settings, onUpdate, onOpenDialog)

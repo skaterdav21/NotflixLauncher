@@ -73,14 +73,14 @@ fun UpdateBannerHost(
         )
     }
 
-    if (!notflixWithoutRepository && !staleNotflixUpdate && showReleaseNotes && update != null) {
+    if (showReleaseNotes && update != null) {
         UpdateReleaseNotesDialog(
             update = update,
             onDismiss = { showReleaseNotes = false }
         )
     }
 
-    if (!notflixWithoutRepository && state.showUnknownSourcesDialog) {
+    if (state.showUnknownSourcesDialog) {
         UpdateUnknownSourcesDialog(
             onOpenSettings = onOpenUnknownSources,
             onDismiss = onDismissUnknownSources

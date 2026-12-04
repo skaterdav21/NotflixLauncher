@@ -516,9 +516,9 @@ internal fun HomeViewModel.loadContinueWatchingPipeline() {
                                     genres = cached?.genres ?: emptyList(),
                                     releaseInfo = cached?.releaseInfo,
                                     contentLanguage = cached?.contentLanguage,
-                                    remainingEpisodes = if (cached != null &&,
-                                        cached.season == progress.season &&,
-                                        cached.episode == progress.episode,
+                                    remainingEpisodes = if (cached != null &&
+                                        cached.season == progress.season &&
+                                        cached.episode == progress.episode
                                     ) cached.remainingEpisodes else null,
                                     ageRating = cached?.ageRating
                                 )

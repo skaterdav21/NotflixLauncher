@@ -730,25 +730,6 @@ fun NotflixHomeContent(
             }
         }
     }
-    // Notflix Launcher: the Live TV and Apps rows sit under Notflix's own rows. Notflix moves
-    // focus row by row itself, so going into and out of them is wired up here.
-    val launcherRowsRequester = remember { FocusRequester() }
-    var launcherRowsFocused by remember { mutableStateOf(false) }
-    val launcherFocusManager = androidx.compose.ui.platform.LocalFocusManager.current
-    fun focusLauncherRows() {
-        scope.launch {
-            val last = column.layoutInfo.totalItemsCount - 1
-            if (last < 0) return@launch
-            column.scrollToItem(last)
-            androidx.compose.runtime.withFrameNanos { }
-            runCatching { launcherRowsRequester.requestFocus() }
-        }
-    }
-    fun returnFromLauncherRows() {
-        val last = rows.indexOfLast { it.tiles.isNotEmpty() || it.phase != NotflixRowPhase.READY }
-        if (last >= 0) request(last, 0) else focusHeroOrFirst()
-    }
-
     fun focusHeroOrFirst() {
         navigation.topFocused = false
         moves.expected = hero?.let { "hero|${notflixMetaKey(it)}" }
@@ -774,6 +755,26 @@ fun NotflixHomeContent(
             }
         }
     }
+
+    // Notflix Launcher: the Live TV and Apps rows sit under Notflix's own rows. Notflix moves
+    // focus row by row itself, so going into and out of them is wired up here.
+    val launcherRowsRequester = remember { FocusRequester() }
+    var launcherRowsFocused by remember { mutableStateOf(false) }
+    val launcherFocusManager = androidx.compose.ui.platform.LocalFocusManager.current
+    fun focusLauncherRows() {
+        scope.launch {
+            val last = column.layoutInfo.totalItemsCount - 1
+            if (last < 0) return@launch
+            column.scrollToItem(last)
+            androidx.compose.runtime.withFrameNanos { }
+            runCatching { launcherRowsRequester.requestFocus() }
+        }
+    }
+    fun returnFromLauncherRows() {
+        val last = rows.indexOfLast { it.tiles.isNotEmpty() || it.phase != NotflixRowPhase.READY }
+        if (last >= 0) request(last, 0) else focusHeroOrFirst()
+    }
+
     fun restore(fromTop: Boolean = false): Boolean {
         val original = memory.focus
         val replacement = original?.rowKey?.let { presentation.notflixCatalog.focusAliases[it] }

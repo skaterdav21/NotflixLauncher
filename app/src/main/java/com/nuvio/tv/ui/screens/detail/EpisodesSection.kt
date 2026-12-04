@@ -426,11 +426,11 @@ private fun SeasonTab(
                     text = label,
                     style = MaterialTheme.typography.titleMedium,
                     color = when {
-                        isFocused -> if (notflix) Color.White else NuvioTheme.colors.OnSecondary
+                        isFocused -> NuvioTheme.colors.OnSecondary
                         isSelected -> NuvioTheme.colors.TextPrimary
                         else -> textSecondary
                     },
-                    modifier = Modifier.padding(vertical = if (notflix) 8.dp else 10.dp, horizontal = if (notflix) 12.dp else 20.dp)
+                    modifier = Modifier.padding(vertical = 10.dp, horizontal = 20.dp)
                 )
             }
         }
