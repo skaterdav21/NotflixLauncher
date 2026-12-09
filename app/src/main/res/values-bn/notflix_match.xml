@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_match_title">Match</string>
+    <string name="notflix_match_subtitle">সবাই মিলে বেছে নিন কী দেখবেন</string>
+    <string name="notflix_match_loading">শিরোনাম প্রস্তুত হচ্ছে…</string>
+    <string name="notflix_match_no_network">Match ব্যবহার করতে টিভিকে বাড়ির নেটওয়ার্কে যুক্ত করুন।</string>
+    <string name="notflix_match_empty">কোনো শিরোনাম লোড করা যায়নি। সংযোগ দেখে আবার চেষ্টা করুন।</string>
+    <string name="notflix_match_nobody">কেউ যোগ দেওয়ার অপেক্ষায়…</string>
+    <string name="notflix_match_start">শুরু করুন</string>
+    <string name="notflix_match_scan">ফোন দিয়ে কোডটি স্ক্যান করুন</string>
+    <string name="notflix_match_open_url">অথবা ব্রাউজারে %1$s খুলুন</string>
+    <string name="notflix_match_same_wifi">ফোনগুলোকে টিভির একই Wi-Fi-তে থাকতে হবে।</string>
+    <string name="notflix_match_voting">ভোট চলছে…</string>
+    <string name="notflix_match_voted">%2$d-এর মধ্যে %1$d</string>
+    <string name="notflix_match_play">চালান</string>
+    <string name="notflix_match_keep">খুঁজতে থাকুন</string>
+    <string name="notflix_match_results">সবাই একমত হয়নি। সবচেয়ে বেশি ভোট:</string>
+    <string name="notflix_match_no_results">আপনারা কোনো কিছুতেই একমত হননি</string>
+    <string name="notflix_match_exit">বের হোন</string>
+    <string name="notflix_match_web_name">তোমার নাম কী?</string>
+    <string name="notflix_match_web_join">যোগ দিন</string>
+    <string name="notflix_match_web_waiting">টিভিতে শুরু হওয়ার অপেক্ষায়…</string>
+    <string name="notflix_match_web_in_room">ঘরে %1$d জন</string>
+    <string name="notflix_match_web_yes">হ্যাঁ</string>
+    <string name="notflix_match_web_no">না</string>
+    <string name="notflix_match_web_done">সব ভোট দেওয়া শেষ! অন্যদের অপেক্ষায়…</string>
+    <string name="notflix_match_web_match">MATCH!</string>
+    <string name="notflix_match_web_look_tv">টিভির দিকে তাকান</string>
+    <string name="notflix_match_web_ended">এই Match সেশন শেষ হয়েছে</string>
+    <string name="notflix_match_web_gone">এই Match ঘরটি আর নেই। টিভির কোডটি আবার স্ক্যান করুন।</string>
+    <string name="notflix_match_web_movie">সিনেমা</string>
+    <string name="notflix_match_web_series">সিরিজ</string>
+    <string name="notflix_match_web_top">সবচেয়ে বেশি ভোট</string>
+    <string name="notflix_match_web_full">ঘর ভর্তি</string>
+</resources>

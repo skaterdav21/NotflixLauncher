@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_match_title">Match</string>
+    <string name="notflix_match_subtitle">Vyberte si společně, na co se podíváte</string>
+    <string name="notflix_match_loading">Připravují se tituly…</string>
+    <string name="notflix_match_no_network">Pro použití Match připojte televizi k domácí síti.</string>
+    <string name="notflix_match_empty">Tituly se nepodařilo načíst. Zkontrolujte připojení a zkuste to znovu.</string>
+    <string name="notflix_match_nobody">Čeká se, až se někdo připojí…</string>
+    <string name="notflix_match_start">Začít</string>
+    <string name="notflix_match_scan">Naskenujte kód telefonem</string>
+    <string name="notflix_match_open_url">nebo otevřete %1$s v prohlížeči</string>
+    <string name="notflix_match_same_wifi">Telefony musí být na stejné Wi-Fi jako televize.</string>
+    <string name="notflix_match_voting">Hlasuje se…</string>
+    <string name="notflix_match_voted">%1$d z %2$d</string>
+    <string name="notflix_match_play">Přehrát</string>
+    <string name="notflix_match_keep">Hledat dál</string>
+    <string name="notflix_match_results">Nikdo se neshodl. Nejvíc hlasů:</string>
+    <string name="notflix_match_no_results">Na ničem jste se neshodli</string>
+    <string name="notflix_match_exit">Odejít</string>
+    <string name="notflix_match_web_name">Jak se jmenuješ?</string>
+    <string name="notflix_match_web_join">Připojit se</string>
+    <string name="notflix_match_web_waiting">Čeká se na spuštění na televizi…</string>
+    <string name="notflix_match_web_in_room">%1$d v místnosti</string>
+    <string name="notflix_match_web_yes">Ano</string>
+    <string name="notflix_match_web_no">Ne</string>
+    <string name="notflix_match_web_done">Hlasoval jsi o všem! Čeká se na ostatní…</string>
+    <string name="notflix_match_web_match">MATCH!</string>
+    <string name="notflix_match_web_look_tv">Podívejte se na televizi</string>
+    <string name="notflix_match_web_ended">Tato relace Match skončila</string>
+    <string name="notflix_match_web_gone">Tato místnost Match už neexistuje. Naskenuj kód z televize znovu.</string>
+    <string name="notflix_match_web_movie">Film</string>
+    <string name="notflix_match_web_series">Seriál</string>
+    <string name="notflix_match_web_top">Nejvíc hlasů</string>
+    <string name="notflix_match_web_full">Místnost je plná</string>
+</resources>

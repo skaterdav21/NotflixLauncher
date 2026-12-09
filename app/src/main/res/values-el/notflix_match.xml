@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_match_title">Match</string>
+    <string name="notflix_match_subtitle">Διαλέξτε μαζί τι θα δείτε</string>
+    <string name="notflix_match_loading">Προετοιμασία τίτλων…</string>
+    <string name="notflix_match_no_network">Συνδέστε την τηλεόραση στο οικιακό δίκτυο για να χρησιμοποιήσετε το Match.</string>
+    <string name="notflix_match_empty">Δεν ήταν δυνατή η φόρτωση τίτλων. Ελέγξτε τη σύνδεση και δοκιμάστε ξανά.</string>
+    <string name="notflix_match_nobody">Αναμονή για κάποιον να συνδεθεί…</string>
+    <string name="notflix_match_start">Έναρξη</string>
+    <string name="notflix_match_scan">Σαρώστε τον κωδικό με το κινητό</string>
+    <string name="notflix_match_open_url">ή ανοίξτε το %1$s στον browser</string>
+    <string name="notflix_match_same_wifi">Τα κινητά πρέπει να είναι στο ίδιο Wi-Fi με την τηλεόραση.</string>
+    <string name="notflix_match_voting">Ψηφοφορία…</string>
+    <string name="notflix_match_voted">%1$d από %2$d</string>
+    <string name="notflix_match_play">Αναπαραγωγή</string>
+    <string name="notflix_match_keep">Συνεχίστε την αναζήτηση</string>
+    <string name="notflix_match_results">Δεν υπήρξε ομοφωνία. Οι πιο ψηφισμένοι:</string>
+    <string name="notflix_match_no_results">Δεν συμφωνήσατε σε τίποτα</string>
+    <string name="notflix_match_exit">Έξοδος</string>
+    <string name="notflix_match_web_name">Πώς σε λένε;</string>
+    <string name="notflix_match_web_join">Είσοδος</string>
+    <string name="notflix_match_web_waiting">Αναμονή για έναρξη στην τηλεόραση…</string>
+    <string name="notflix_match_web_in_room">%1$d στο δωμάτιο</string>
+    <string name="notflix_match_web_yes">Ναι</string>
+    <string name="notflix_match_web_no">Όχι</string>
+    <string name="notflix_match_web_done">Ψήφισες για όλα! Αναμονή για τους άλλους…</string>
+    <string name="notflix_match_web_match">MATCH!</string>
+    <string name="notflix_match_web_look_tv">Κοιτάξτε την τηλεόραση</string>
+    <string name="notflix_match_web_ended">Αυτή η συνεδρία Match τελείωσε</string>
+    <string name="notflix_match_web_gone">Αυτό το δωμάτιο Match δεν υπάρχει πια. Σάρωσε ξανά τον κωδικό της τηλεόρασης.</string>
+    <string name="notflix_match_web_movie">Ταινία</string>
+    <string name="notflix_match_web_series">Σειρά</string>
+    <string name="notflix_match_web_top">Οι πιο ψηφισμένοι</string>
+    <string name="notflix_match_web_full">Το δωμάτιο είναι γεμάτο</string>
+</resources>

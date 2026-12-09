@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_nav_trailers">Трейлери</string>
+    <string name="notflix_show_trailer_feed_title">Показувати вкладку «Трейлери»</string>
+    <string name="notflix_show_trailer_feed_desc">Гортайте трейлери популярних фільмів і серіалів з нижньої панелі</string>
+    <string name="notflix_trailers_empty">Зараз трейлерів немає. Спробуйте пізніше.</string>
+    <string name="notflix_trailers_sound_on">Звук</string>
+    <string name="notflix_trailers_sound_off">Без звуку</string>
+</resources>

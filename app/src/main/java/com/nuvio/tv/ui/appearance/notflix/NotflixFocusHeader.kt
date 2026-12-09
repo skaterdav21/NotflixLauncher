@@ -146,8 +146,12 @@ fun NotflixFocusHeader(
 private fun HeaderArtwork(item: NotflixHeaderItem) {
     val image = item.backdrop?.takeIf { it.isNotBlank() } ?: item.poster?.takeIf { it.isNotBlank() }
     if (image != null) {
+        val ctx = androidx.compose.ui.platform.LocalContext.current
+        val request = remember(ctx, image) {
+            coil3.request.ImageRequest.Builder(ctx).data(image).size(1280, 720).build()
+        }
         AsyncImage(
-            model = image,
+            model = request,
             contentDescription = item.title,
             modifier = Modifier.fillMaxSize(),
             contentScale = ContentScale.Crop,

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_match_title">Match</string>
+    <string name="notflix_match_subtitle">Kartu išsirinkite, ką žiūrėti</string>
+    <string name="notflix_match_loading">Ruošiami pavadinimai…</string>
+    <string name="notflix_match_no_network">Kad naudotumėte Match, prijunkite televizorių prie namų tinklo.</string>
+    <string name="notflix_match_empty">Nepavyko įkelti pavadinimų. Patikrinkite ryšį ir bandykite dar kartą.</string>
+    <string name="notflix_match_nobody">Laukiama, kol kas nors prisijungs…</string>
+    <string name="notflix_match_start">Pradėti</string>
+    <string name="notflix_match_scan">Nuskenuokite kodą telefonu</string>
+    <string name="notflix_match_open_url">arba naršyklėje atidarykite %1$s</string>
+    <string name="notflix_match_same_wifi">Telefonai turi būti tame pačiame „Wi-Fi“ tinkle kaip televizorius.</string>
+    <string name="notflix_match_voting">Balsuojama…</string>
+    <string name="notflix_match_voted">%1$d iš %2$d</string>
+    <string name="notflix_match_play">Leisti</string>
+    <string name="notflix_match_keep">Ieškoti toliau</string>
+    <string name="notflix_match_results">Vieningo sprendimo nėra. Daugiausia balsų:</string>
+    <string name="notflix_match_no_results">Dėl nieko nesutarėte</string>
+    <string name="notflix_match_exit">Išeiti</string>
+    <string name="notflix_match_web_name">Kuo tu vardu?</string>
+    <string name="notflix_match_web_join">Prisijungti</string>
+    <string name="notflix_match_web_waiting">Laukiama pradžios televizoriuje…</string>
+    <string name="notflix_match_web_in_room">Kambaryje: %1$d</string>
+    <string name="notflix_match_web_yes">Taip</string>
+    <string name="notflix_match_web_no">Ne</string>
+    <string name="notflix_match_web_done">Balsavai už viską! Laukiama kitų…</string>
+    <string name="notflix_match_web_match">MATCH!</string>
+    <string name="notflix_match_web_look_tv">Žiūrėkite į televizorių</string>
+    <string name="notflix_match_web_ended">Ši Match sesija baigėsi</string>
+    <string name="notflix_match_web_gone">Šio Match kambario nebėra. Dar kartą nuskenuok kodą televizoriuje.</string>
+    <string name="notflix_match_web_movie">Filmas</string>
+    <string name="notflix_match_web_series">Serialas</string>
+    <string name="notflix_match_web_top">Daugiausia balsų</string>
+    <string name="notflix_match_web_full">Kambarys pilnas</string>
+</resources>

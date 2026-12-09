@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_no_sources_title">Notflix-இல் சொந்த உள்ளடக்கம் இல்லை</string>
+    <string name="notflix_no_sources_body">திரைப்படங்கள், தொடர்களைப் பார்க்க ஆட்ஆன்களைச் சேர்க்கவும்: ஆட்ஆன்கள் பகுதிக்குச் சென்று “அட்ஆன் நிறுவு” என்பதைத் தேர்ந்தெடுத்து இணைப்பை ஒட்டவும் (பொதுவாக manifest.json என முடியும்). தொலைபேசியில் எளிது: அதே திரையிலுள்ள QR குறியீட்டை ஸ்கேன் செய்யவும்.</string>
+    <string name="notflix_no_sources_account">உங்கள் ஆட்ஆன்கள் Nuvio கணக்கில் சேமிக்கப்பட்டிருந்தால் உள்நுழையவும், அவை தானாகவே ஏற்றப்படும்.</string>
+    <string name="notflix_no_sources_action">ஆட்ஆன்களைச் சேர்</string>
+</resources>

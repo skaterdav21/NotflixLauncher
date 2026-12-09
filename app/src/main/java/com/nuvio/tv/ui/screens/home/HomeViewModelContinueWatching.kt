@@ -3625,6 +3625,11 @@ internal fun HomeViewModel.removeContinueWatchingPipeline(
         viewModelScope.launch {
             traktSettingsDataStore.addDismissedNextUpKey(dismissKey)
             cwEnrichmentCache.removeContentId(contentId)
+            watchProgressRepository.removeProgress(
+                contentId = contentId,
+                season = null,
+                episode = null
+            )
         }
         return
     }

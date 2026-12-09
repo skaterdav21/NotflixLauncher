@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_match_title">Match</string>
+    <string name="notflix_match_subtitle">Izaberite zajedno šta ćete gledati</string>
+    <string name="notflix_match_loading">Pripremaju se naslovi…</string>
+    <string name="notflix_match_no_network">Povežite TV s kućnom mrežom da biste koristili Match.</string>
+    <string name="notflix_match_empty">Naslovi se nisu mogli učitati. Provjerite vezu i pokušajte ponovo.</string>
+    <string name="notflix_match_nobody">Čeka se da se neko pridruži…</string>
+    <string name="notflix_match_start">Počni</string>
+    <string name="notflix_match_scan">Skenirajte kod telefonom</string>
+    <string name="notflix_match_open_url">ili otvorite %1$s u pregledniku</string>
+    <string name="notflix_match_same_wifi">Telefoni moraju biti na istoj Wi-Fi mreži kao TV.</string>
+    <string name="notflix_match_voting">Glasanje je u toku…</string>
+    <string name="notflix_match_voted">%1$d od %2$d</string>
+    <string name="notflix_match_play">Pusti</string>
+    <string name="notflix_match_keep">Traži dalje</string>
+    <string name="notflix_match_results">Nema jednoglasnosti. Najviše glasova:</string>
+    <string name="notflix_match_no_results">Niste se složili ni oko čega</string>
+    <string name="notflix_match_exit">Izađi</string>
+    <string name="notflix_match_web_name">Kako se zoveš?</string>
+    <string name="notflix_match_web_join">Pridruži se</string>
+    <string name="notflix_match_web_waiting">Čeka se početak na TV-u…</string>
+    <string name="notflix_match_web_in_room">%1$d u sobi</string>
+    <string name="notflix_match_web_yes">Da</string>
+    <string name="notflix_match_web_no">Ne</string>
+    <string name="notflix_match_web_done">Glasao si za sve! Čekaju se ostali…</string>
+    <string name="notflix_match_web_match">MATCH!</string>
+    <string name="notflix_match_web_look_tv">Pogledajte TV</string>
+    <string name="notflix_match_web_ended">Ova Match sesija je završena</string>
+    <string name="notflix_match_web_gone">Ova Match soba više ne postoji. Ponovo skeniraj kod s TV-a.</string>
+    <string name="notflix_match_web_movie">Film</string>
+    <string name="notflix_match_web_series">Serija</string>
+    <string name="notflix_match_web_top">Najviše glasova</string>
+    <string name="notflix_match_web_full">Soba je puna</string>
+</resources>

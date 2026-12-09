@@ -75,4 +75,9 @@
     <string name="extras_ui_scale_title">इंटरफ़ेस का आकार</string>
     <string name="extras_ui_scale_desc">टीवी पर मेनू, पोस्टर और टेक्स्ट का कुल आकार समायोजित करता है</string>
     <string name="extras_addon_rename_title">ऐड-ऑन का नाम बदलें</string>
+    <string name="notflix_show_my_list_title">“मेरी सूची” पंक्ति दिखाएँ</string>
+    <string name="notflix_show_my_list_desc">होम पर आपके सहेजे गए टाइटल</string>
+    <string name="notflix_show_for_you_title">“आपके लिए” पंक्ति दिखाएँ</string>
+    <string name="notflix_show_for_you_desc">आप जो देखते हैं उसके आधार पर सुझाव, होम पर</string>
+    <string name="parental_age_rating">आयु रेटिंग</string>
 </resources>

@@ -210,7 +210,15 @@ private fun CalendarCard(
                 modifier = Modifier.align(Alignment.Center).padding(8.dp),
             )
             if (!entry.poster.isNullOrBlank()) {
-                AsyncImage(model = entry.poster, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+                val calContext = coil3.compose.LocalPlatformContext.current
+                val calRequest = remember(entry.poster, calContext) {
+                    coil3.request.ImageRequest.Builder(calContext)
+                        .data(entry.poster)
+                        .size(240, 360)
+                        .precision(coil3.size.Precision.INEXACT)
+                        .build()
+                }
+                AsyncImage(model = calRequest, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
             }
             Box(
                 modifier = Modifier

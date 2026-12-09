@@ -111,6 +111,8 @@ class ServerCatalogTest {
 
     @Test
     fun catalogDetailsSettingUsesCompatibleIdsOnly() = runTest {
+        // Add-ons left by another test would resolve the IMDb id first.
+        com.nuvio.app.features.addons.AddonRepository.clearLocalState()
         val provider = FakeServerProvider().apply {
             indexedIds["0"] = TrackingExternalIds(imdb = "tt0111161", tmdb = 278)
             indexedIds["1"] = TrackingExternalIds(tmdb = 550)

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_no_sources_title">Notflix में अपना कोई कंटेंट नहीं है</string>
+    <string name="notflix_no_sources_body">फ़िल्में और सीरीज़ देखने के लिए ऐडऑन जोड़ें: ऐडऑन खोलें, ऐडऑन का लिंक पेस्ट करें (आमतौर पर manifest.json पर खत्म होता है) और “Install Addon” पर टैप करें।</string>
+    <string name="notflix_no_sources_account">अगर आपके ऐडऑन Nuvio खाते में सेव हैं, तो साइन इन करें, वे अपने आप लोड हो जाएँगे।</string>
+    <string name="notflix_no_sources_action">ऐडऑन जोड़ें</string>
+</resources>

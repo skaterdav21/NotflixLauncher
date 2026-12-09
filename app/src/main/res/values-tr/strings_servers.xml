@@ -1,6 +1,6 @@
 <resources>
     <string name="settings_media_servers">Medya sunucuları</string>
-    <string name="settings_media_servers_subtitle">Kendi kütüphanenize göz atmak ve oynatmak için Jellyfin veya Emby bağlayın.</string>
+    <string name="settings_media_servers_subtitle">Kendi kitaplığına göz atmak ve oynatmak için Jellyfin, Emby veya Plex bağla.</string>
     <string name="servers_section_connected">Sunucular</string>
     <string name="servers_section_add">Sunucu ekle</string>
     <string name="servers_empty">Henüz bağlı sunucu yok.</string>
@@ -57,4 +57,34 @@
     <string name="library_servers_empty_title">Hiçbir kütüphane seçilmedi</string>
     <string name="library_servers_empty_message">Hangi kütüphanelerin gösterileceğini Ayarlar\'da, İçerik ve Keşif altındaki Medya sunucuları bölümünden seçin.</string>
     <string name="library_server_load_failed">%1$s yüklenemedi</string>
+    <string name="servers_failure_remote_playback">Ev ağının dışında Plex, bu sunucudan oynatmaya yalnızca Plex Pass veya Remote Watch Pass ile izin verir.</string>
+    <string name="plex_code_waiting">Kodun girilmesi bekleniyor…</string>
+    <string name="plex_servers_title">Bir sunucu seç</string>
+    <string name="plex_servers_subtitle">Plex\'te %1$s olarak oturum açıldı.</string>
+    <string name="plex_servers_finding">Sunucuların aranıyor…</string>
+    <string name="plex_servers_checking">Her sunucuya nasıl erişilebildiği kontrol ediliyor…</string>
+    <string name="plex_servers_none">Bu hesap için kullanılabilir Plex Media Server yok.</string>
+    <string name="plex_server_owned">Senin sunucun</string>
+    <string name="plex_server_shared">Seninle paylaşılan</string>
+    <string name="plex_reach_local">Ev ağı</string>
+    <string name="plex_reach_remote">İnternet</string>
+    <string name="plex_reach_relay_detail">Plex Relay video kalitesini sınırlar</string>
+    <string name="plex_users_title">Bir Plex Home kullanıcısı seç</string>
+    <string name="plex_users_subtitle">%1$s üzerinde kim izliyor?</string>
+    <string name="plex_user_admin">Yönetici</string>
+    <string name="plex_user_managed">Yönetilen kullanıcı</string>
+    <string name="plex_pin_wrong">Yanlış PIN. Tekrar dene.</string>
+    <string name="plex_signing_in">Oturum açılıyor…</string>
+    <string name="plex_add_description">plex.tv/link adresinde bir kodla oturum aç.</string>
+    <string name="plex_sign_in_subtitle">Bu TV\'yi Plex hesabına bağla. Plex şifren buraya asla girilmez.</string>
+    <string name="plex_code_starting">Kod alınıyor…</string>
+    <string name="plex_code_instructions">Telefonunda veya bilgisayarında %1$s adresini aç, Plex\'te oturum aç ve bu kodu gir.</string>
+    <string name="plex_code_expired">Bu kodun süresi doldu.</string>
+    <string name="plex_new_code">Yeni kod</string>
+    <string name="plex_reach_offline">Çevrimdışı</string>
+    <string name="plex_reach_offline_detail">Bu TV\'den erişilemiyor</string>
+    <string name="plex_reach_relay">Plex Relay</string>
+    <string name="plex_user_pin">PIN</string>
+    <string name="plex_pin_hint">PIN</string>
+    <string name="plex_pin_title">%1$s için PIN</string>
 </resources>

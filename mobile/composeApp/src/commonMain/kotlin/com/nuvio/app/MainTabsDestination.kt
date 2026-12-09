@@ -84,6 +84,7 @@ internal fun MainTabsDestination(
             com.notflix.mobile.shell.NotflixMainTabs(
                 selectedTab = selectedTab,
                 visible = initialHomeReady,
+                active = rootRouteActive,
                 maxWidth = maxWidth,
                 maxHeight = maxHeight,
                 onTabSelected = onTabSelected,

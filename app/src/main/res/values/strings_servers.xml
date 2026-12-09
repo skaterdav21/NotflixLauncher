@@ -105,4 +105,12 @@
     <string name="silo_error_temporary_password">Change your temporary password in Silo\'s web app first, then sign in again.</string>
     <string name="silo_error_password_off">This server has password sign-in turned off. Use a code instead.</string>
     <string name="silo_error_too_many_tries">Too many attempts. Wait a moment and try again.</string>
+    <string name="plex_code_starting">Getting a code…</string>
+    <string name="plex_code_expired">This code has expired.</string>
+    <string name="plex_new_code">New code</string>
+    <string name="plex_user_pin">PIN</string>
+    <string name="plex_pin_title">PIN for %1$s</string>
+    <string name="plex_pin_hint">PIN</string>
+    <string name="plex_pin_wrong">Wrong PIN. Try again.</string>
+    <string name="plex_signing_in">Signing in…</string>
 </resources>

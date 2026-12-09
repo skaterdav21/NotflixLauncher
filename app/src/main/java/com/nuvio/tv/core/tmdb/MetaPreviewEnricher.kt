@@ -30,8 +30,30 @@ class MetaPreviewEnricher @Inject constructor(
         items: List<MetaPreview>,
         settings: TmdbSettings,
         mdbSettings: MDBListSettings? = null
+    ): List<MetaPreview> = enrichMarked(items, settings, mdbSettings).map { it.first }
+
+    /**
+     * Notflix billboard: titles whose synopsis TMDB has in the app language go first; the ones left on the
+     * English fallback only fill the carousel when fewer than [minTranslated] translated titles remain.
+     */
+    suspend fun enrichBillboard(
+        items: List<MetaPreview>,
+        settings: TmdbSettings,
+        mdbSettings: MDBListSettings? = null,
+        minTranslated: Int = 4
     ): List<MetaPreview> {
-        if (items.isEmpty()) return items
+        val marked = enrichMarked(items, settings, mdbSettings)
+        val translated = marked.filter { it.second }.map { it.first }
+        return if (translated.size >= minTranslated || translated.size == marked.size) translated
+        else translated + marked.filterNot { it.second }.map { it.first }
+    }
+
+    private suspend fun enrichMarked(
+        items: List<MetaPreview>,
+        settings: TmdbSettings,
+        mdbSettings: MDBListSettings?
+    ): List<Pair<MetaPreview, Boolean>> {
+        if (items.isEmpty()) return emptyList()
         val mdbEnabled = mdbSettings != null &&
             mdbListRepository.isAvailable(mdbSettings) &&
             mdbSettings.showOnHero
@@ -47,7 +69,7 @@ class MetaPreviewEnricher @Inject constructor(
                             throw e
                         } catch (e: Exception) {
                             Log.w(TAG, "Enrichment failed for ${item.id}: ${e.message}")
-                            item
+                            item to true
                         }
                     }
                 }
@@ -59,7 +81,7 @@ class MetaPreviewEnricher @Inject constructor(
         item: MetaPreview,
         settings: TmdbSettings,
         mdbSettings: MDBListSettings?
-    ): MetaPreview = coroutineScope {
+    ): Pair<MetaPreview, Boolean> = coroutineScope {
         val tmdbDeferred = async {
             val tmdbId = tmdbService.ensureTmdbId(item.id, item.apiType, fallbackImdbId = item.imdbId) ?: return@async null
             tmdbId.toIntOrNull()?.let { numericId ->
@@ -98,7 +120,7 @@ class MetaPreviewEnricher @Inject constructor(
             )
         }
 
-        if (enrichment == null) return@coroutineScope enriched
+        if (enrichment == null) return@coroutineScope enriched to true
 
         if (settings.useArtwork) {
             enriched = enriched.copy(
@@ -125,7 +147,7 @@ class MetaPreviewEnricher @Inject constructor(
             )
         }
 
-        enriched
+        enriched to (!settings.useBasicInfo || enrichment.descriptionTranslated)
     }
 
     private fun MetaPreview.toRatingsMeta(): Meta = Meta(

@@ -5,9 +5,11 @@
     <string name="notflix_tv_whats_new_version">संस्करण %1$s</string>
     <string name="notflix_tv_whats_new_ack">समझ गया</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Plex Media Server: plex.tv/link पर कोड से साइन इन करें।</item>
-        <item>कस्टम पोस्टर (BetterPoster, RPDB…) टीवी और फ़ोन के बीच सिंक होते हैं, और आप “मेरी सूची” और “आपके लिए” पंक्तियाँ छिपा सकते हैं।</item>
-        <item>सबटाइटल अपना असली नाम और फ़ॉर्मैट दिखाते हैं, ASS/SSA के लिए अलग स्टाइल और वैकल्पिक ऑडियो-आधारित सिंक के साथ।</item>
-        <item>पैरेंटल गाइड लगभग हमेशा, और अगला एपिसोड पहले से लोड होता है ताकि तुरंत शुरू हो।</item>
+        <item>Contextual (i) help in Settings: tap the info icon on any option to see what it does.</item>
+        <item>Netflix-style Next Episode countdown: starts immediately with a live 5-second bar while loading sources in parallel, and jumps right away when tapped.</item>
+        <item>Smarter end-of-episode credits detection using chapters, subtitle dialogue end, and runtime fallback.</item>
+        <item>Search directly by pasting an IMDb link or tt... ID.</item>
+        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
+        <item>Playback and UI polish: no overlapping "Skip outro" above "Next episode" and lighter background updates.</item>
     </string-array>
 </resources>

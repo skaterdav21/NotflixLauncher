@@ -3426,4 +3426,8 @@
     <string name="player_disc_title_extra">Bonus · %1$d min</string>
     <string name="player_disc_title_subtitles">Titulky %1$s</string>
     <string name="player_disc_title_failed">Tento titul sa nepodarilo prehrať</string>
+    <string name="settings_p2p_cache_memory_only">Len pamäť</string>
+    <string name="settings_p2p_cache_memory_only_description">Dáta torrentu zostávajú v RAM a nikdy sa nezapisujú do úložiska. Pri pretočení späť sa stiahnu znova.</string>
+    <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
+    <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
 </resources>

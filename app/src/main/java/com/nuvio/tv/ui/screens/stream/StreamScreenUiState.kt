@@ -43,6 +43,8 @@ data class StreamScreenUiState(
     val autoPlayStream: Stream? = null,
     val autoPlayPlaybackInfo: StreamPlaybackInfo? = null,
     val error: String? = null,
+    // No enabled add-on, plugin or server can return videos for this title (catalog add-ons only).
+    val noStreamAddons: Boolean = false,
     val playbackErrorMessage: String? = null
 ) {
     val isEpisode: Boolean get() = season != null && episode != null

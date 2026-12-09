@@ -189,13 +189,16 @@
     <string name="notflix_whats_new_about_title">Novità di questa versione</string>
     <string name="notflix_whats_new_about_subtitle">Scopri le modifiche della versione %1$s</string>
     <string-array name="notflix_whats_new_items">
-        <item>Selettore del colore del tema con sfondo scuro coordinato e dimensione interfaccia TV personalizzabile (60%–130%) in Aspetto.</item>
-        <item>Pulsanti «Mi piace» e «Non fa per me» su schede e banner per affinare i consigli per profilo.</item>
-        <item>I voti degli episodi ora usano SeriesGraph e TMDB come riserva così quasi ogni serie mostra le valutazioni.</item>
-        <item>Salto automatico di flussi fittizi o non in cache (fino a 10 tentativi) e avvio automatico episodi più rapido.</item>
-        <item>Rinomina i componenti aggiuntivi, mostra o nascondi le righe Top 10 e scegli tra tastiera Notflix o di sistema.</item>
-        <item>Locandine localizzate migliorate (preferisce copertine con titolo) e correzioni di stabilità.</item>
+        <item>Pannello di aiuto contestuale nelle Impostazioni: scopri subito cosa fa ogni opzione spostandoti con il telecomando.</item>
+        <item>Font esterni .ttf e .otf per i sottotitoli: importa e scegli i tuoi font in Riproduzione (ExoPlayer e MPV).</item>
+        <item>Rilevamento intelligente dei titoli di coda (capitoli, sottotitoli e durata) con conto alla rovescia su «Prossimo episodio».</item>
+        <item>Ricerca diretta incollando un link IMDb o un ID tt...</item>
+        <item>I poster personalizzati (BetterPoster, RPDB) ora si applicano anche a «Per te», «Top 10» e «La mia lista».</item>
+        <item>Correzioni al focus del selettore stagioni, alla ripresa dei film da «Continua a guardare» e alla Modalità Ambiente.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Chiave Notflix</string>
     <string name="notflix_tmdb_attribution">Questo prodotto utilizza l\'API di TMDB ma non è approvato né certificato da TMDB.</string>
+    <string name="notflix_no_stream_addons_title">Nessuno dei tuoi componenti aggiuntivi fornisce video</string>
+    <string name="notflix_show_watch_today_title">Mostra pulsante «Cosa guardo oggi?»</string>
+    <string name="notflix_show_watch_today_desc">Mostra la scorciatoia in alto a destra nella Home.</string>
 </resources>

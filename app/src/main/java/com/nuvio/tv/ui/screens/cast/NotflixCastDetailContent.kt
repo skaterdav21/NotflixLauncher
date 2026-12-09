@@ -482,8 +482,12 @@ private fun NotflixCastBackdrop(backdrop: String?, backdropKey: String?) {
     Box(Modifier.fillMaxSize().testTag("notflix-cast-backdrop")) {
         val url = shownUrl
         if (url != null) {
+            val ctx = androidx.compose.ui.platform.LocalContext.current
+            val request = remember(ctx, url) {
+                coil3.request.ImageRequest.Builder(ctx).data(url).size(1280, 720).build()
+            }
             AsyncImage(
-                model = url,
+                model = request,
                 contentDescription = null,
                 modifier = Modifier.fillMaxSize().graphicsLayer { alpha = fade.value },
                 contentScale = ContentScale.Crop,
@@ -614,8 +618,12 @@ private fun NotflixPersonPhoto(person: PersonDetail) {
     ) {
         val photo = person.profilePhoto
         if (!photo.isNullOrBlank()) {
+            val ctx = androidx.compose.ui.platform.LocalContext.current
+            val request = remember(ctx, photo) {
+                coil3.request.ImageRequest.Builder(ctx).data(photo).size(320, 320).build()
+            }
             AsyncImage(
-                model = photo,
+                model = request,
                 contentDescription = person.name,
                 modifier = Modifier.fillMaxSize(),
                 contentScale = ContentScale.Crop

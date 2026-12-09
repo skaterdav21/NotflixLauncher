@@ -70,6 +70,17 @@ class AgeRatingResolverTest {
     }
 
     @Test
+    fun `a missing rating stays in memory but never on disk`() = runBlocking {
+        val source = FakeSource().apply { lookup = AgeRatingLookup(null, cacheable = true) }
+        val cache = FakeCache()
+        val resolver = AgeRatingResolver(source, cache, TmdbAvailability { true })
+        assertEquals(null, resolver.resolve(meta()))
+        assertEquals(null, resolver.resolve(meta()))
+        assertEquals(1, source.calls)
+        assertEquals(0, cache.puts)
+    }
+
+    @Test
     fun `respects a fresh persistent cache`() = runBlocking {
         val key = ageRatingKey("movie", "tt1")
         val now = System.currentTimeMillis()

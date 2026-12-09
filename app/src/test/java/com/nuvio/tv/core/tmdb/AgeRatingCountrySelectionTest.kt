@@ -71,4 +71,10 @@ class AgeRatingCountrySelectionTest {
         ))
         assertNull(selectTvAgeRating(listOf(tv("BR", "Livre")), "es-ES"))
     }
+
+    @Test
+    fun `multiple certifications in the preferred country pick the strictest one`() {
+        assertEquals("R", selectMovieAgeRating(listOf(movie("US", "PG", "R")), "en-US"))
+        assertEquals("18", selectMovieAgeRating(listOf(movie("ES", "TP", "18")), "es-ES"))
+    }
 }

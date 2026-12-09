@@ -1121,6 +1121,25 @@ internal fun PlayerRuntimeController.currentWatchProgress(
     lastWatched = lastWatched
 )
 
+/** Adds the time played since the last save to the viewing log kept for a future year summary. */
+private fun PlayerRuntimeController.recordNotflixWatchTime() {
+    val played = notflixPlayingClock.take()
+    val id = contentId?.takeIf { it.isNotBlank() } ?: return
+    if (played < 1_000L) return
+    val entry = com.nuvio.tv.data.local.NotflixWatchLogEntry(
+        epochHour = System.currentTimeMillis() / 3_600_000L,
+        type = contentType.orEmpty(),
+        contentId = id,
+        season = currentSeason,
+        episode = currentEpisode,
+        playedMs = played,
+        name = contentName ?: title
+    )
+    scope.launch(kotlinx.coroutines.Dispatchers.IO) {
+        runCatching { com.nuvio.tv.data.local.NotflixWatchLog.record(profileId, entry) }
+    }
+}
+
 internal fun PlayerRuntimeController.saveWatchProgressInternal(position: Long, duration: Long, syncRemote: Boolean = true) {
     // Live TV fork: a recording keeps its own place (kept out of Continue Watching and history).
     if (com.nuvio.tv.livetv.record.RecordingResume.isRecording(contentType)) {
@@ -1137,7 +1156,7 @@ internal fun PlayerRuntimeController.saveWatchProgressInternal(position: Long, d
             )
         }
         return
-    }
+    }    recordNotflixWatchTime()
     if (contentType.equals("cloud", ignoreCase = true)) {
         saveCloudLibraryProgress(position, duration, completed = false)
         return

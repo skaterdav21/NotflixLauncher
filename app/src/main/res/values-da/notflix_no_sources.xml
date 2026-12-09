@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_no_sources_title">Notflix har intet eget indhold</string>
+    <string name="notflix_no_sources_body">For at se film og serier skal du tilføje addons: gå til Addons, vælg “Installér addon” og indsæt linket (det ender som regel på manifest.json). Det er nemmere fra telefonen: scan QR-koden på samme skærm.</string>
+    <string name="notflix_no_sources_account">Hvis dine addons er gemt på en Nuvio-konto, så log ind, og de indlæses af sig selv.</string>
+    <string name="notflix_no_sources_action">Tilføj addons</string>
+</resources>

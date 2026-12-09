@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_nav_trailers">ট্রেলার</string>
+    <string name="notflix_show_trailer_feed_title">ট্রেলার ট্যাব দেখান</string>
+    <string name="notflix_show_trailer_feed_desc">নিচের বার থেকে জনপ্রিয় সিনেমা ও সিরিজের ট্রেলার সোয়াইপ করুন</string>
+    <string name="notflix_trailers_empty">এখন কোনো ট্রেলার নেই। পরে আবার চেষ্টা করুন।</string>
+    <string name="notflix_trailers_sound_on">শব্দ</string>
+    <string name="notflix_trailers_sound_off">নিঃশব্দ</string>
+</resources>

@@ -2,6 +2,7 @@
 <resources>
     <string name="notflix_offline_title">Завантаження</string>
     <string name="notflix_offline_receive">Отримати з телефона</string>
+    <string name="notflix_offline_new_code">Оновити код</string>
     <string name="notflix_offline_pairing">Ручне введення: %1$s · %2$s. Код дійсний 5 хвилин.</string>
     <string name="notflix_offline_scan">Відскануйте камерою телефона, щоб відкрити завантаження Notflix.</string>
     <string name="notflix_offline_expired">Сеанс завершився. Виберіть «Отримати з телефона», щоб під’єднатися знову.</string>
@@ -12,5 +13,4 @@
     <string name="notflix_offline_choose_source">Виберіть джерело для завантаження</string>
     <string name="notflix_offline_started">Завантаження в черзі</string>
     <string name="notflix_offline_failed">Не вдалося відкрити або завантажити цей файл. Спробуйте прямий відеофайл.</string>
-    <string name="notflix_offline_new_code">Оновити код</string>
 </resources>

@@ -206,4 +206,6 @@
     <string name="notflix_tv_calendar_episode">S%1$d:E%2$d</string>
     <string name="notflix_kids_folder_animated_series">Animirane serije</string>
     <string name="notflix_kids_folder_family_series">Obiteljske serije</string>
+    <string name="notflix_postplay_watch_credits">Pogledaj odjavnu špicu</string>
+    <string name="notflix_no_stream_addons_title">Nijedan od tvojih dodataka ne daje videozapise</string>
 </resources>

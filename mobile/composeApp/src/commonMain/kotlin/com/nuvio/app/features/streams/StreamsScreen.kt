@@ -51,6 +51,7 @@ import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -128,6 +129,7 @@ fun StreamsScreen(
         resumeProgressFraction: Float?,
     ) -> Unit = { _, _, _, _ -> },
     onBack: () -> Unit,
+    onAddAddons: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
     val useNativeNavigation = LocalUseNativeNavigation.current
@@ -263,6 +265,7 @@ fun StreamsScreen(
             )
         } else {
             MobileStreamsLayout(
+                onAddAddons = onAddAddons,
                 isEpisode = isEpisode,
                 backgroundMode = streamDisplaySettings.backgroundMode,
                 title = title,
@@ -423,6 +426,7 @@ private fun MobileStreamsLayout(
     appendInstantServiceToDefaultName: Boolean,
     resumePositionMs: Long?,
     resumeProgressFraction: Float?,
+    onAddAddons: (() -> Unit)? = null,
     onStreamSelected: (stream: StreamItem, resumePositionMs: Long?, resumeProgressFraction: Float?) -> Unit,
     onStreamLongPress: (StreamItem) -> Unit,
     onRefresh: () -> Unit,
@@ -478,6 +482,7 @@ private fun MobileStreamsLayout(
                     onStreamLongPress = onStreamLongPress,
                     resumePositionMs = resumePositionMs,
                     resumeProgressFraction = resumeProgressFraction,
+                    onAddAddons = onAddAddons,
                     modifier = Modifier.weight(1f),
                 )
             }
@@ -695,6 +700,7 @@ internal fun StreamList(
     onStreamLongPress: (StreamItem) -> Unit,
     resumePositionMs: Long?,
     resumeProgressFraction: Float?,
+    onAddAddons: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
     val filteredGroups = uiState.filteredGroups
@@ -763,7 +769,7 @@ internal fun StreamList(
 
             !hasAnyStreams && !uiState.isAnyLoading -> {
                 item {
-                    EmptyStateBlock(reason = uiState.emptyStateReason)
+                    EmptyStateBlock(reason = uiState.emptyStateReason, onAddAddons = onAddAddons)
                 }
             }
 
@@ -1109,16 +1115,20 @@ private fun LoadingStateBlock(
 @Composable
 private fun EmptyStateBlock(
     reason: StreamsEmptyStateReason?,
+    onAddAddons: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
     val title: String
     val message: String
+    // No add-on that returns videos (catalog add-ons only): newcomers get the steps and a way to add one.
+    val noStreamAddons = reason == StreamsEmptyStateReason.NoAddonsInstalled ||
+        reason == StreamsEmptyStateReason.NoCompatibleAddons
 
     when (reason) {
         StreamsEmptyStateReason.NoAddonsInstalled,
         StreamsEmptyStateReason.NoCompatibleAddons -> {
-            title = stringResource(Res.string.playback_unavailable)
-            message = stringResource(Res.string.playback_unavailable_message)
+            title = stringResource(Res.string.notflix_no_stream_addons_title)
+            message = stringResource(Res.string.notflix_no_sources_body)
         }
 
         StreamsEmptyStateReason.StreamFetchFailed -> {
@@ -1160,6 +1170,20 @@ private fun EmptyStateBlock(
             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
             textAlign = TextAlign.Center,
         )
+        if (noStreamAddons && onAddAddons != null) {
+            Spacer(modifier = Modifier.height(8.dp))
+            androidx.compose.material3.Button(
+                onClick = onAddAddons,
+                colors = androidx.compose.material3.ButtonDefaults.buttonColors(
+                    containerColor = Color.White,
+                    contentColor = Color.Black,
+                ),
+                shape = androidx.compose.foundation.shape.RoundedCornerShape(4.dp),
+                modifier = Modifier.testTag("streams-add-addons"),
+            ) {
+                Text(stringResource(Res.string.notflix_no_sources_action), fontWeight = FontWeight.SemiBold)
+            }
+        }
     }
 }
 

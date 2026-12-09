@@ -2,6 +2,7 @@
 <resources>
     <string name="notflix_offline_title">Nedlastinger</string>
     <string name="notflix_offline_receive">Motta fra telefon</string>
+    <string name="notflix_offline_new_code">Ny kode</string>
     <string name="notflix_offline_pairing">Manuell inntasting: %1$s · %2$s. Koden er gyldig i 5 minutter.</string>
     <string name="notflix_offline_scan">Skann med telefonkameraet for å åpne Notflix-nedlastinger.</string>
     <string name="notflix_offline_expired">Økten er utløpt. Velg Motta fra telefon for å koble til igjen.</string>
@@ -12,5 +13,4 @@
     <string name="notflix_offline_choose_source">Velg en kilde å laste ned</string>
     <string name="notflix_offline_started">Nedlasting satt i kø</string>
     <string name="notflix_offline_failed">Filen kunne ikke åpnes eller lastes ned. Prøv en direkte videofil.</string>
-    <string name="notflix_offline_new_code">Ny kode</string>
 </resources>

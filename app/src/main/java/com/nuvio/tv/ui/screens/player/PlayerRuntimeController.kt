@@ -378,6 +378,7 @@ class PlayerRuntimeController(
     val playbackTimeline: StateFlow<PlaybackTimelineState> = _playbackTimeline.asStateFlow()
 
     internal val liveWatchClock = LivePlaybackWatchClock()
+    internal val notflixPlayingClock = com.nuvio.tv.data.local.NotflixPlayingClock()
     internal var livePlaybackLatched: Boolean = false
     internal var mpvDurationGrowth = LivePlaybackUiPolicy.DurationGrowth()
 
@@ -432,6 +433,7 @@ class PlayerRuntimeController(
             isPlaying = isPlaying,
             nowElapsedMs = android.os.SystemClock.elapsedRealtime()
         )
+        notflixPlayingClock.tick(isPlaying && hasRenderedFirstFrame, android.os.SystemClock.elapsedRealtime())
         updatePlaybackTimeline(
             currentPosition = currentPosition,
             duration = duration,
@@ -500,6 +502,7 @@ class PlayerRuntimeController(
     /** Cancels previous TEXT-track bounce jobs when subtitle delay is adjusted repeatedly. */
     internal var subtitleTimingRefreshJob: Job? = null
     internal var nextEpisodeAutoPlayJob: Job? = null
+    internal var nextEpisodeCountdownSkipSignal: kotlinx.coroutines.CompletableDeferred<Unit>? = null
     internal var debridResolveJob: Job? = null
     internal var stillWatchingPromptJob: Job? = null
     internal var startupLoadingReportJob: Job? = null
@@ -584,6 +587,8 @@ class PlayerRuntimeController(
     internal var apiSkipIntervals: List<SkipInterval> = emptyList()
     internal var skipDetectionChapters: List<PlayerChapter> = emptyList()
     internal var skipChaptersComputedForDuration: Long = 0L
+    internal var subtitleCreditsLastDialogueEndMs: Long? = null
+    internal var subtitleCreditsCheckedUrl: String? = null
     internal var skipIntroEnabled: Boolean = true
     internal var parentalGuideEnabled: Boolean = false
     internal var autoSkipSegmentTypes: Set<AutoSkipSegmentType> = emptySet()
@@ -625,7 +630,7 @@ class PlayerRuntimeController(
     internal var streamAutoPlayFallbackMaxSources: Int = PlayerSettings.DEFAULT_SOURCE_FALLBACK_MAX_SOURCES
     internal var streamAutoPlayFallbackStartupTimeoutSeconds: Int =
         PlayerSettings.DEFAULT_SOURCE_STARTUP_TIMEOUT_SECONDS
-    internal var streamAutoPlayNextEpisodeEnabledSetting: Boolean = false
+    internal var streamAutoPlayNextEpisodeEnabledSetting: Boolean = true
     internal var streamAutoPlayPreferBingeGroupForNextEpisodeSetting: Boolean = false
     internal var streamAutoPlayTimeoutSecondsSetting: Int = 10
     internal var preloadNextEpisodeSourcesSetting: Boolean = false

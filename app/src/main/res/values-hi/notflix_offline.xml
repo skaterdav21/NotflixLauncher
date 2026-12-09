@@ -2,6 +2,7 @@
 <resources>
     <string name="notflix_offline_title">डाउनलोड</string>
     <string name="notflix_offline_receive">फ़ोन से प्राप्त करें</string>
+    <string name="notflix_offline_new_code">कोड रीफ़्रेश करें</string>
     <string name="notflix_offline_pairing">मैन्युअल एंट्री: %1$s · %2$s. कोड 5 मिनट तक मान्य है।</string>
     <string name="notflix_offline_scan">Notflix डाउनलोड खोलने के लिए अपने फ़ोन के कैमरे से स्कैन करें।</string>
     <string name="notflix_offline_expired">सेशन समाप्त हो गया। फिर से कनेक्ट करने के लिए “फ़ोन से प्राप्त करें” चुनें।</string>
@@ -12,5 +13,4 @@
     <string name="notflix_offline_choose_source">डाउनलोड के लिए कोई सोर्स चुनें</string>
     <string name="notflix_offline_started">डाउनलोड कतार में है</string>
     <string name="notflix_offline_failed">यह फ़ाइल खोली या डाउनलोड नहीं की जा सकी। कोई डायरेक्ट वीडियो फ़ाइल आज़माएँ।</string>
-    <string name="notflix_offline_new_code">कोड रीफ़्रेश करें</string>
 </resources>

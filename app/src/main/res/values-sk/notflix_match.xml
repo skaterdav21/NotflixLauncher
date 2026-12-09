@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_match_title">Match</string>
+    <string name="notflix_match_subtitle">Vyberte si spolu, čo budete pozerať</string>
+    <string name="notflix_match_loading">Pripravujú sa tituly…</string>
+    <string name="notflix_match_no_network">Ak chcete používať Match, pripojte televízor k domácej sieti.</string>
+    <string name="notflix_match_empty">Tituly sa nepodarilo načítať. Skontrolujte pripojenie a skúste to znova.</string>
+    <string name="notflix_match_nobody">Čaká sa, kým sa niekto pripojí…</string>
+    <string name="notflix_match_start">Začať</string>
+    <string name="notflix_match_scan">Naskenujte kód telefónom</string>
+    <string name="notflix_match_open_url">alebo otvorte %1$s v prehliadači</string>
+    <string name="notflix_match_same_wifi">Telefóny musia byť na rovnakej Wi-Fi ako televízor.</string>
+    <string name="notflix_match_voting">Hlasuje sa…</string>
+    <string name="notflix_match_voted">%1$d z %2$d</string>
+    <string name="notflix_match_play">Prehrať</string>
+    <string name="notflix_match_keep">Hľadať ďalej</string>
+    <string name="notflix_match_results">Nikto sa nezhodol. Najviac hlasov:</string>
+    <string name="notflix_match_no_results">Na ničom ste sa nezhodli</string>
+    <string name="notflix_match_exit">Odísť</string>
+    <string name="notflix_match_web_name">Ako sa voláš?</string>
+    <string name="notflix_match_web_join">Pripojiť sa</string>
+    <string name="notflix_match_web_waiting">Čaká sa na spustenie na televízore…</string>
+    <string name="notflix_match_web_in_room">%1$d v miestnosti</string>
+    <string name="notflix_match_web_yes">Áno</string>
+    <string name="notflix_match_web_no">Nie</string>
+    <string name="notflix_match_web_done">Zahlasoval si o všetkom! Čaká sa na ostatných…</string>
+    <string name="notflix_match_web_match">MATCH!</string>
+    <string name="notflix_match_web_look_tv">Pozrite sa na televízor</string>
+    <string name="notflix_match_web_ended">Táto relácia Match sa skončila</string>
+    <string name="notflix_match_web_gone">Táto miestnosť Match už neexistuje. Naskenuj kód z televízora znova.</string>
+    <string name="notflix_match_web_movie">Film</string>
+    <string name="notflix_match_web_series">Seriál</string>
+    <string name="notflix_match_web_top">Najviac hlasov</string>
+    <string name="notflix_match_web_full">Miestnosť je plná</string>
+</resources>

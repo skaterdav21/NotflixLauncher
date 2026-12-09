@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_no_sources_title">Notflix has no content of its own</string>
+    <string name="notflix_no_sources_body">To see movies and series, add add-ons: open Add-ons, paste the add-on link (it usually ends in manifest.json) and tap “Install Addon”.</string>
+    <string name="notflix_no_sources_account">If your add-ons are saved in a Nuvio account, sign in and they load by themselves.</string>
+    <string name="notflix_no_sources_action">Add add-ons</string>
+</resources>

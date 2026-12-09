@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_sub_custom_font_title">Fuente de subtítulos</string>
+    <string name="notflix_sub_custom_font_sub">Importa y aplica fuentes externas .ttf o .otf</string>
+    <string name="notflix_sub_custom_font_default">Por defecto</string>
+    <string name="notflix_sub_custom_font_import">Importar archivo .ttf / .otf</string>
+    <string name="notflix_sub_custom_font_scan_folder">Buscar en carpeta subtitle-fonts</string>
+    <string name="notflix_sub_custom_font_delete">Eliminar</string>
+    <string name="notflix_sub_custom_font_folder_hint">O copia archivos .ttf / .otf en Android/data/com.notflix.tv/files/subtitle-fonts</string>
+</resources>

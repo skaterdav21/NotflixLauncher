@@ -41,13 +41,47 @@ internal fun notflixSettingsGroupVisible(vararg prefixes: String): Boolean =
     LocalNotflixSettingsRows.current?.ids?.any { id -> prefixes.any(id::startsWith) } ?: true
 
 @Composable
-internal fun Modifier.notflixSettingsRowFocus(id: String, enabled: Boolean, onEnter: () -> Unit): Modifier {
+internal fun Modifier.notflixSettingsRowFocus(
+    id: String,
+    enabled: Boolean,
+    onEnter: () -> Unit
+): Modifier = notflixSettingsRowFocus(
+    id = id,
+    enabled = enabled,
+    helpTitle = null,
+    helpSubtitle = null,
+    onEnter = onEnter
+)
+
+@Composable
+internal fun Modifier.notflixSettingsRowFocus(
+    id: String,
+    enabled: Boolean,
+    helpTitle: String?,
+    helpSubtitle: String?,
+    onEnter: () -> Unit
+): Modifier {
     val host = LocalNotflixSettingsFocus.current ?: return this
+    val helpState = LocalNotflixSettingsHelp.current
+    val curatedRes = remember(id) { NotflixSettingsHelpRegistry.helpResFor(id) }
+    val curatedText = curatedRes?.let { stringResource(it) }
     val requester = remember(host, id) { host.requesters.getOrPut(id) { FocusRequester() } }
     SideEffect { if (enabled) host.enabled.add(id) else host.enabled.remove(id) }
     DisposableEffect(host, id) { onDispose { host.enabled.remove(id); host.requesters.remove(id) } }
     return this.focusRequester(requester).onFocusChanged {
-        if (it.isFocused) { host.last = id; host.rememberRow(id) }
+        if (it.isFocused) {
+            host.last = id
+            host.rememberRow(id)
+            if (helpState != null) {
+                val entry = NotflixSettingsHelpRegistry.resolveEntry(
+                    id = id,
+                    title = helpTitle ?: id,
+                    subtitle = helpSubtitle,
+                    curatedDescription = curatedText
+                )
+                if (entry != null) helpState.focused = entry
+            }
+        }
     }.onPreviewKeyEvent { event ->
         if (event.type == KeyEventType.KeyDown && event.key == Key.DirectionRight) {
             if (enabled && event.nativeKeyEvent.repeatCount == 0) onEnter()

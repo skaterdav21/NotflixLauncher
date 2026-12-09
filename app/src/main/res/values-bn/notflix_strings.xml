@@ -189,13 +189,16 @@
     <string name="notflix_whats_new_about_title">এই সংস্করণে নতুন</string>
     <string name="notflix_whats_new_about_subtitle">সংস্করণ %1$s-এর পরিবর্তন দেখুন</string>
     <string-array name="notflix_whats_new_items">
-        <item>অ্যাপিয়ারেন্সে টিন্টেড ডার্ক ব্যাকগ্রাউন্ডসহ থিমের রঙ এবং কাস্টম টিভি ইন্টারফেস সাইজ (60%–130%)।</item>
-        <item>প্রতিটি প্রোফাইলের সুপারিশ উন্নত করতে ডিটেইলস ও ব্যানারে লাইক / আগ্রহী নই বোতাম।</item>
-        <item>পর্বের রেটিং এখন SeriesGraph ও TMDB ব্যাকআপ ব্যবহার করে যাতে প্রায় সব সিরিজে রেটিং দেখায়।</item>
-        <item>ভুয়া বা আনক্যাশড স্ট্রিম স্বয়ংক্রিয়ভাবে এড়িয়ে যাওয়া (১০ বার পর্যন্ত) এবং দ্রুত পর্ব অটোপ্লে।</item>
-        <item>অ্যাড-অন পুনঃনামকরণ, টপ ১০ সারি টগল এবং Notflix বা সিস্টেম কীবোর্ড নির্বাচন।</item>
-        <item>উন্নত স্থানীয় পোস্টার এবং স্থিতিশীলতার উন্নতি।</item>
+        <item>Contextual help panel in Settings: see a clear explanation for every option as you move with the remote.</item>
+        <item>External .ttf and .otf subtitle fonts: import and pick your own fonts in Playback settings (ExoPlayer and MPV).</item>
+        <item>Smarter end-of-episode credits detection (chapters, subtitles, and runtime fallback) with live countdown on Next Episode.</item>
+        <item>Search directly by pasting an IMDb link or tt... ID.</item>
+        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
+        <item>Fixes for Season selector focus, resuming movies from Continue Watching, and Ambient Mode catalogs.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Notflix কী</string>
     <string name="notflix_tmdb_attribution">এই পণ্যটি TMDB API ব্যবহার করে কিন্তু TMDB দ্বারা অনুমোদিত বা প্রত্যয়িত নয়।</string>
+    <string name="notflix_no_stream_addons_title">আপনার কোনো অ্যাড-অন ভিডিও দেয় না</string>
+    <string name="notflix_show_watch_today_title">Show "Watch today" button</string>
+    <string name="notflix_show_watch_today_desc">Show the quick-pick button in the top-right corner of Home.</string>
 </resources>

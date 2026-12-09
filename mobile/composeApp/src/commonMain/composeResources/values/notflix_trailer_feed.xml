@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_nav_trailers">Trailers</string>
+    <string name="notflix_show_trailer_feed_title">Show the Trailers tab</string>
+    <string name="notflix_show_trailer_feed_desc">Swipe through trailers of what is popular, from the bottom bar</string>
+    <string name="notflix_trailers_empty">No trailers right now. Try again later.</string>
+    <string name="notflix_trailers_sound_on">Sound</string>
+    <string name="notflix_trailers_sound_off">Muted</string>
+</resources>

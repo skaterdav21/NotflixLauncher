@@ -525,10 +525,15 @@ class WatchProgressRepositoryImpl @Inject constructor(
         return profileProgressProviderFlow(profileId)
             .flatMapLatest { provider ->
                 if (provider != null) {
-                    provider.allProgress.map { items ->
-                        items
-                            .filter { it.contentId.equals(contentId, ignoreCase = true) }
-                            .maxByOrNull(WatchProgress::lastWatched)
+                    combine(
+                        provider.allProgress.map { items ->
+                            items
+                                .filter { it.contentId.equals(contentId, ignoreCase = true) }
+                                .maxByOrNull(WatchProgress::lastWatched)
+                        },
+                        watchProgressPreferences.getProgress(contentId, profileId)
+                    ) { remote, local ->
+                        resolveMergedItemProgress(remote, local)
                     }
                 } else {
                     watchProgressPreferences.getProgress(contentId, profileId)
@@ -553,21 +558,31 @@ class WatchProgressRepositoryImpl @Inject constructor(
                 if (provider != null) {
                     combine(
                         provider.episodeProgress(contentId),
-                        provider.allProgress
-                    ) { items, allProgress ->
-                        resolveProviderEpisodeProgress(
+                        provider.allProgress,
+                        watchProgressPreferences.getEpisodeProgress(contentId, season, episode, profileId)
+                    ) { items, allProgress, local ->
+                        val remote = resolveProviderEpisodeProgress(
                             contentId = contentId,
                             season = season,
                             episode = episode,
                             episodeProgress = items,
                             allProgress = allProgress
                         )
+                        resolveMergedItemProgress(remote, local)
                     }
                 } else {
                     watchProgressPreferences.getEpisodeProgress(contentId, season, episode, profileId)
                 }
             }
     }
+
+    private fun resolveMergedItemProgress(remote: WatchProgress?, local: WatchProgress?): WatchProgress? =
+        when {
+            remote == null -> local
+            local == null -> remote
+            local.lastWatched >= remote.lastWatched -> local
+            else -> remote
+        }
 
     override fun getAllEpisodeProgress(contentId: String): Flow<Map<Pair<Int, Int>, WatchProgress>> {
         return profileManager.activeProfileId.flatMapLatest { profileId ->

@@ -12,6 +12,7 @@ import com.nuvio.tv.domain.model.resolveContentLanguage
 import com.nuvio.tv.domain.model.normalizeLanguageCode
 import com.nuvio.tv.data.local.AudioLanguageOption
 import com.nuvio.tv.livetv.ondemand.VodHomeIds
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
@@ -386,12 +387,57 @@ internal fun PlayerRuntimeController.evaluatePostPlayOverlayVisibility(positionM
     // Prefer the largest known duration; the per-poll value can drop transiently.
     val effectiveDurationEarly = maxOf(durationMs, lastKnownDuration)
     if (isShortPlaceholderDuration(effectiveDurationEarly)) return
+    // Credits from IntroDB / AniSkip, else chapters (named or trailing generic), else subtitle dialogue tail.
+    val chapterIntervals = PlayerChapters.withChapterCredits(skipIntervals, _uiState.value.chapters, effectiveDurationEarly)
+    if (chapterIntervals.none { it.type in PlayerNextEpisodeRules.OUTRO_SEGMENT_TYPES }) {
+        val activeSubUrl = _uiState.value.selectedAddonSubtitle?.url?.trim()?.takeIf { it.startsWith("http", ignoreCase = true) }
+        if (activeSubUrl != null && activeSubUrl != subtitleCreditsCheckedUrl) {
+            subtitleCreditsCheckedUrl = activeSubUrl
+            subtitleCreditsLastDialogueEndMs = null
+            scope.launch(kotlinx.coroutines.Dispatchers.IO) {
+                val endMs = runCatching {
+                    val conn = (java.net.URL(activeSubUrl).openConnection() as java.net.HttpURLConnection).apply {
+                        connectTimeout = 4_000
+                        readTimeout = 4_000
+                        setRequestProperty("Accept", "text/plain, text/vtt, */*")
+                    }
+                    try {
+                        if (conn.responseCode in 200..299) {
+                            val bytes = conn.inputStream.use { input ->
+                                val buf = java.io.ByteArrayOutputStream()
+                                val chunk = ByteArray(8192)
+                                var total = 0
+                                while (total < 512 * 1024) {
+                                    val n = input.read(chunk)
+                                    if (n <= 0) break
+                                    buf.write(chunk, 0, n)
+                                    total += n
+                                }
+                                buf.toByteArray()
+                            }
+                            NotflixCreditsDetector.extractLastDialogueEndMs(String(bytes, Charsets.UTF_8))
+                        } else null
+                    } finally {
+                        conn.disconnect()
+                    }
+                }.getOrNull()
+                if (subtitleCreditsCheckedUrl == activeSubUrl) {
+                    subtitleCreditsLastDialogueEndMs = endMs
+                }
+            }
+        }
+    }
+    val nextEpisodeIntervals = NotflixCreditsDetector.withSubtitleCredits(
+        intervals = chapterIntervals,
+        lastDialogueEndMs = subtitleCreditsLastDialogueEndMs,
+        durationMs = effectiveDurationEarly
+    )
     // Act only after this stream has reported a position away from its end.
     if (!endDetectionArmed) {
         if (!PlayerNextEpisodeRules.isAwayFromEnd(
                 positionMs = positionMs,
                 durationMs = effectiveDurationEarly,
-                skipIntervals = skipIntervals,
+                skipIntervals = nextEpisodeIntervals,
                 thresholdMode = nextEpisodeThresholdModeSetting,
                 thresholdPercent = nextEpisodeThresholdPercentSetting,
                 thresholdMinutesBeforeEnd = nextEpisodeThresholdMinutesBeforeEndSetting
@@ -414,12 +460,12 @@ internal fun PlayerRuntimeController.evaluatePostPlayOverlayVisibility(positionM
 
     // Preload: start fetching sources for next episode before the button appears.
     if (preloadNextEpisodeSourcesSetting && !nextEpisodePreloadTriggered && state.nextEpisode != null) {
-        val preloadLeadMs = maxOf(streamAutoPlayTimeoutSecondsSetting.toLong() * 1_000L, 10_000L)
-            .coerceAtMost(30_000L)
+        // Two minutes ahead, so slow add-ons have answered and the Next button plays at once (promoter, 28-11).
+        val preloadLeadMs = NEXT_EPISODE_PRELOAD_LEAD_MS
         val shouldPreloadByCard = PlayerNextEpisodeRules.shouldShowNextEpisodeCard(
             positionMs = positionMs + preloadLeadMs,
             durationMs = effectiveDuration,
-            skipIntervals = skipIntervals,
+            skipIntervals = nextEpisodeIntervals,
             thresholdMode = nextEpisodeThresholdModeSetting,
             thresholdPercent = nextEpisodeThresholdPercentSetting,
             thresholdMinutesBeforeEnd = nextEpisodeThresholdMinutesBeforeEndSetting
@@ -434,7 +480,7 @@ internal fun PlayerRuntimeController.evaluatePostPlayOverlayVisibility(positionM
     val shouldShow = PlayerNextEpisodeRules.shouldShowNextEpisodeCard(
         positionMs = positionMs,
         durationMs = effectiveDuration,
-        skipIntervals = skipIntervals,
+        skipIntervals = nextEpisodeIntervals,
         thresholdMode = nextEpisodeThresholdModeSetting,
         thresholdPercent = nextEpisodeThresholdPercentSetting,
         thresholdMinutesBeforeEnd = nextEpisodeThresholdMinutesBeforeEndSetting
@@ -550,6 +596,8 @@ internal fun PlayerRuntimeController.updateActiveSkipInterval(positionMs: Long) 
 private fun SkipInterval.autoSkipKey(): String =
     "$provider:$type:$startTime:$endTime"
 
+private const val NEXT_EPISODE_PRELOAD_LEAD_MS = 120_000L
+
 internal fun PlayerRuntimeController.tryShowParentalGuide() {
     val state = _uiState.value
     if (!state.parentalGuideHasShown && state.parentalWarnings.isNotEmpty() && !playbackStartedForParentalGuide) {
@@ -562,12 +610,42 @@ internal fun PlayerRuntimeController.fetchParentalGuide(id: String?, type: Strin
     if (!parentalGuideEnabled) return
     if (id.isNullOrBlank()) return
 
-    val imdbId = id.split(":").firstOrNull()?.takeIf { it.startsWith("tt") }
+    val knownImdbId = id.split(":").firstOrNull()?.takeIf { it.startsWith("tt") }
         ?: type?.let { metaRepository.getCachedMeta(it, id)?.imdbId }?.takeIf { it.startsWith("tt") }
-        ?: return
+    // Title the age rating belongs to: the series, not the episode.
+    val parts = id.split(":")
+    val baseId = if (parts.firstOrNull() == "tmdb" && parts.size > 1) "tmdb:${parts[1]}" else parts.first()
+    val isSeries = type.equals("series", ignoreCase = true) || type.equals("tv", ignoreCase = true)
 
     scope.launch {
-        val guide = parentalGuideRepository.getParentalGuide(imdbId) ?: return@launch
+        // Titles that only carry a TMDB id still get IMDb's guide through TMDB's id mapping.
+        val imdbId = knownImdbId ?: parts.getOrNull(1)?.toIntOrNull()?.takeIf { parts.first() == "tmdb" }?.let { tmdbId ->
+            runCatching { tmdbService.tmdbToImdb(tmdbId, if (isSeries) "tv" else "movie") }
+                .onFailure { if (it is CancellationException) throw it }.getOrNull()
+        }?.takeIf { it.startsWith("tt") }
+        val guide = imdbId?.let { parentalGuideRepository.getParentalGuide(it) }
+            ?.takeIf { listOfNotNull(it.nudity, it.violence, it.profanity, it.alcohol, it.frightening).isNotEmpty() }
+        if (guide == null) {
+            // No IMDb guide: show the age rating instead, so there is almost always something.
+            val level = parentalGuideRepository.ageLevel(if (isSeries) "series" else "movie", baseId) ?: return@launch
+            val levelLabel = context.getString(when (level) {
+                com.nuvio.tv.core.profile.AgeLevel.TP -> R.string.profile_age_limit_tp
+                com.nuvio.tv.core.profile.AgeLevel.A7 -> R.string.profile_age_limit_7
+                com.nuvio.tv.core.profile.AgeLevel.A12 -> R.string.profile_age_limit_12
+                com.nuvio.tv.core.profile.AgeLevel.A16 -> R.string.profile_age_limit_16
+                com.nuvio.tv.core.profile.AgeLevel.A18 -> R.string.profile_age_limit_18
+                com.nuvio.tv.core.profile.AgeLevel.X -> R.string.profile_age_limit_x
+            })
+            _uiState.update {
+                it.copy(
+                    parentalWarnings = listOf(ParentalWarning(context.getString(R.string.parental_age_rating), levelLabel)),
+                    showParentalGuide = false,
+                    parentalGuideHasShown = false
+                )
+            }
+            if (_uiState.value.isPlaying) tryShowParentalGuide()
+            return@launch
+        }
 
         val labels = mapOf(
             "nudity" to context.getString(R.string.parental_nudity),

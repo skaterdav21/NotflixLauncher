@@ -21,9 +21,19 @@ data class ParentalGuideResult(
 
 @Singleton
 class ParentalGuideRepository @Inject constructor(
-    private val api: ParentalGuideApi
+    private val api: ParentalGuideApi,
+    private val ageRatingResolver: com.nuvio.tv.core.profile.AgeRatingResolver,
 ) {
     private val cache = ConcurrentHashMap<String, ParentalGuideResult>()
+
+    /**
+     * Fallback when IMDb has no parents guide: the title's age rating (TMDB, the same source the
+     * kids profiles use), so the player can still say «+16» (promoter, 28-11).
+     */
+    suspend fun ageLevel(apiType: String, id: String): com.nuvio.tv.core.profile.AgeLevel? =
+        runCatching { ageRatingResolver.resolve(apiType, id) }
+            .onFailure { if (it is kotlinx.coroutines.CancellationException) throw it }
+            .getOrNull()
 
     suspend fun getParentalGuide(imdbId: String): ParentalGuideResult? {
         if (!imdbId.startsWith("tt")) return null

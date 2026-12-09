@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_no_sources_title">Notflix no trae contenido propio</string>
+    <string name="notflix_no_sources_body">Para ver películas y series, añade complementos: ve a Complementos, elige «Instalar complemento» y pega su enlace (suele terminar en manifest.json). Es más cómodo desde el móvil: escanea el código QR de esa misma pantalla.</string>
+    <string name="notflix_no_sources_account">Si tienes tus complementos en una cuenta de Nuvio, inicia sesión y se cargan solos.</string>
+    <string name="notflix_no_sources_action">Añadir complementos</string>
+</resources>

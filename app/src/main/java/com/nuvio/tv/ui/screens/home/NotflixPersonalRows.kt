@@ -60,6 +60,11 @@ internal const val NOTFLIX_TOP10_MOVIES_KEY = "notflix-top10-movies"
 internal const val NOTFLIX_TOP10_SERIES_KEY = "notflix-top10-series"
 internal const val NOTFLIX_TOP10_KIDS_KEY = "notflix-top10-kids"
 
+/** «Para ti» weights: a like counts double what you watched, a My List title half (promoter 03-12). */
+internal const val FOR_YOU_WEIGHT_LIKED = 4
+internal const val FOR_YOU_WEIGHT_WATCHED = 2
+internal const val FOR_YOU_WEIGHT_MY_LIST = 1
+
 /** «Because you watched X»: the anchor title name and official related titles, already filtered. */
 data class NotflixBecause(val anchorTitle: String, val anchorKey: String, val items: List<MetaPreview>, val profileId: Int? = null)
 
@@ -97,6 +102,7 @@ internal fun notflixForYouAnchors(progress: List<WatchProgress>): List<WatchProg
 private data class ForYouHistory(
     val anchors: List<WatchProgress>,
     val likedAnchorKeys: Set<String>,
+    val myListAnchorKeys: Set<String>,
     val dislikedEntries: List<Pair<String, String>>,
     val watchedIds: Set<String>,
     val limit: AgeLevel?,
@@ -235,8 +241,13 @@ class NotflixPersonalRowsViewModel @Inject constructor(
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
+    private val myListAnchors = libraryRepository.libraryItems
+        .map { entries -> notflixMyList(entries, maxItems = 2).map { it.apiType to it.id } }
+        .distinctUntilChanged()
+        .onStart { emit(emptyList()) }
+
     val becauseYouWatched: StateFlow<NotflixBecause?> = profileManager.activeProfileId.flatMapLatest { profile -> combine(
-        watchProgressRepository.allProgress,
+        combine(watchProgressRepository.allProgress, myListAnchors) { p, l -> p to l },
         ageGate.limit,
         tmdbSettingsDataStore.settings.map { Triple(it.enabled, it.useMoreLikeThis, it.language) }
             .onStart {
@@ -245,7 +256,7 @@ class NotflixPersonalRowsViewModel @Inject constructor(
             },
         traktSettingsDataStore.moreLikeThisSource.onStart { emit(MoreLikeThisSourcePreference.TMDB) },
         com.nuvio.tv.data.local.NotflixTitleFeedbackStore.revision
-    ) { progress, limit, tmdbKey, recSource, _ ->
+    ) { (progress, myListEntries), limit, tmdbKey, recSource, _ ->
         val likedEntries = com.nuvio.tv.data.local.NotflixTitleFeedbackStore.likedEntries(profile)
         val dislikedEntries = com.nuvio.tv.data.local.NotflixTitleFeedbackStore.dislikedEntries(profile)
         val dislikedIds = dislikedEntries.mapTo(mutableSetOf()) { it.second }
@@ -268,14 +279,23 @@ class NotflixPersonalRowsViewModel @Inject constructor(
         }
         val watchedAnchors = notflixForYouAnchors(progress)
             .filterNot { it.contentId.trim().lowercase() in dislikedIds }
+        // The two newest My List titles go last, so they only fill places liked and watched titles leave.
+        val listAnchors = myListEntries
+            .filterNot { (_, id) -> id.trim().lowercase() in dislikedIds }
+            .map { (type, id) -> WatchProgress(contentId = id, contentType = type, name = "", poster = null, backdrop = null,
+                logo = null, videoId = id, season = null, episode = null, episodeTitle = null, position = 0L, duration = 0L, lastWatched = 0L) }
         val mergedAnchors = (likedAnchors + watchedAnchors)
             .distinctBy { it.contentId.trim().lowercase() }
             .take(8)
+            .plus(listAnchors)
+            .distinctBy { it.contentId.trim().lowercase() }
+        val watchedKeySet = watchedAnchors.mapTo(mutableSetOf()) { it.contentId.trim().lowercase() }
         val likedKeySet = likedAnchors.mapTo(mutableSetOf()) { it.contentId.trim().lowercase() }
         Triple(
             ForYouHistory(
                 anchors = mergedAnchors,
                 likedAnchorKeys = likedKeySet,
+                myListAnchorKeys = listAnchors.mapTo(mutableSetOf()) { it.contentId.trim().lowercase() } - likedKeySet - watchedKeySet,
                 dislikedEntries = dislikedEntries.take(3),
                 watchedIds = progress.mapTo(mutableSetOf()) { it.contentId.trim().lowercase() },
                 limit = limit
@@ -287,6 +307,7 @@ class NotflixPersonalRowsViewModel @Inject constructor(
         .distinctUntilChanged { a, b ->
             a.first.anchors.map { it.contentId to it.contentType } == b.first.anchors.map { it.contentId to it.contentType } &&
                 a.first.likedAnchorKeys == b.first.likedAnchorKeys &&
+                a.first.myListAnchorKeys == b.first.myListAnchorKeys &&
                 a.first.dislikedEntries == b.first.dislikedEntries &&
                 a.first.watchedIds == b.first.watchedIds && a.first.limit == b.first.limit &&
                 a.second == b.second && a.third == b.third
@@ -320,7 +341,12 @@ class NotflixPersonalRowsViewModel @Inject constructor(
                             async {
                                 try {
                                     val result = withTimeoutOrNull(14_000L) { load(anchor, limit, history.watchedIds) }
-                                    val weight = if (anchor.contentId.trim().lowercase() in history.likedAnchorKeys) 2 else 1
+                                    val key = anchor.contentId.trim().lowercase()
+                                    val weight = when (key) {
+                                        in history.likedAnchorKeys -> FOR_YOU_WEIGHT_LIKED
+                                        in history.myListAnchorKeys -> FOR_YOU_WEIGHT_MY_LIST
+                                        else -> FOR_YOU_WEIGHT_WATCHED
+                                    }
                                     result?.let { it to weight }
                                 } catch (cancelled: CancellationException) {
                                     throw cancelled
@@ -429,13 +455,16 @@ internal fun NotflixBecause.withoutHidden(hidden: Set<String>): NotflixBecause? 
  * so no single recently watched movie floods "For You".
  */
 internal fun mergeBalancedForYou(sources: List<List<MetaPreview>>, limit: Int): List<MetaPreview> =
-    mergeWeightedForYou(sources = sources.map { it to 1 }, limit = limit)
+    mergeWeightedForYou(sources = sources.map { it to FOR_YOU_WEIGHT_WATCHED }, limit = limit)
 
 /**
- * Merges recommendations across multiple weighted anchors:
+ * Merges recommendations across multiple weighted anchors into a diversified playlist:
  * - Disliked titles are excluded completely.
- * - "Like" anchors carry double weight (+4 vs +2) and liked genres add a small boost.
- * - Items similar to "Not interested" titles (related items or shared genres) are penalized and pushed down.
+ * - Each anchor adds its weight: like 4, watched 2, My List 1; liked genres add a boost.
+ * - Greedy MMR-style diversification penalizes repeating the same anchor or primary genre
+ *   back-to-back so liked anchors interleave smoothly instead of forming genre blocks.
+ * - A My List anchor places at most 2 titles while higher-weight anchors still have items.
+ * - Items similar to "Not interested" titles (related items or shared genres) are penalized and pushed to the end.
  */
 internal fun mergeWeightedForYou(
     sources: List<Pair<List<MetaPreview>, Int>>,
@@ -452,74 +481,126 @@ internal fun mergeWeightedForYou(
             .distinctBy { it.apiType.lowercase() to it.id.trim().lowercase() }
             .toList() to weight
     }
-    val scores = mutableMapOf<Pair<String, String>, Int>()
-    val firstByKey = linkedMapOf<Pair<String, String>, MetaPreview>()
-    val firstOrder = mutableMapOf<Pair<String, String>, Int>()
+    data class Candidate(
+        val key: Pair<String, String>,
+        val item: MetaPreview,
+        var rawScore: Int,
+        var primarySource: Int,
+        var primaryWeight: Int,
+        var bestRank: Int,
+        var sourceCount: Int,
+        val firstOrder: Int,
+        val primaryGenre: String?,
+    )
+    val candidates = linkedMapOf<Pair<String, String>, Candidate>()
     var orderCounter = 0
-    for ((list, weight) in deduped) {
-        for (item in list) {
+    deduped.forEachIndexed { srcIdx, (list, weight) ->
+        list.forEachIndexed { rank, item ->
             val key = item.apiType.lowercase() to item.id.trim().lowercase()
-            scores[key] = (scores[key] ?: 0) + (weight * 2)
-            if (key !in firstByKey) {
-                firstByKey[key] = item
-                firstOrder[key] = orderCounter++
+            val existing = candidates[key]
+            if (existing == null) {
+                candidates[key] = Candidate(
+                    key = key,
+                    item = item,
+                    rawScore = weight,
+                    primarySource = srcIdx,
+                    primaryWeight = weight,
+                    bestRank = rank,
+                    sourceCount = 1,
+                    firstOrder = orderCounter++,
+                    primaryGenre = item.genres.firstOrNull()?.trim()?.lowercase()?.takeIf { it.isNotBlank() },
+                )
+            } else {
+                existing.rawScore += weight
+                existing.sourceCount++
+                if (rank < existing.bestRank) existing.bestRank = rank
+                if (weight > existing.primaryWeight) {
+                    existing.primaryWeight = weight
+                    existing.primarySource = srcIdx
+                }
             }
         }
     }
-    for ((key, item) in firstByKey) {
+    for (c in candidates.values) {
         var adjustment = 0
-        if (key in dislikedRelatedKeys) adjustment -= 4
+        if (c.key in dislikedRelatedKeys) adjustment -= 4
         if (likedGenres.isNotEmpty() || dislikedGenres.isNotEmpty()) {
             var likeHits = 0
             var dislikeHits = 0
-            item.genres.forEach { raw ->
+            c.item.genres.forEach { raw ->
                 val g = raw.trim().lowercase()
                 if (g in likedGenres) likeHits++
                 // One "not interested" must not sink a whole genre (most series are Drama): it takes two, and more dislikes than likes.
-        if ((dislikedGenres[g] ?: 0) >= 2 && (dislikedGenres[g] ?: 0) > (likedGenres[g] ?: 0)) dislikeHits++
+                if ((dislikedGenres[g] ?: 0) >= 2 && (dislikedGenres[g] ?: 0) > (likedGenres[g] ?: 0)) dislikeHits++
             }
             adjustment += minOf(likeHits, 2)
             adjustment -= minOf(dislikeHits * 2, 4)
         }
-        if (adjustment != 0) scores[key] = (scores[key] ?: 0) + adjustment
+        c.rawScore += adjustment
     }
-    val result = mutableListOf<MetaPreview>()
-    val emitted = mutableSetOf<Pair<String, String>>()
-    // High-signal hits first (liked anchors or multi-anchor consensus)
-    scores.entries
-        .filter { it.value >= 4 }
-        .sortedWith(compareByDescending<Map.Entry<Pair<String, String>, Int>> { it.value }.thenBy { firstOrder[it.key] ?: Int.MAX_VALUE })
-        .forEach { (key, _) ->
-            if (result.size >= limit) return result
-            val item = firstByKey[key] ?: return@forEach
-            if (emitted.add(key)) result += item
-        }
-    // Fair round-robin for neutral/positive remaining items (non-penalized first)
-    val perAnchorLimit = if (deduped.size >= 3) 3 else Int.MAX_VALUE
-    val perAnchorCount = IntArray(deduped.size)
-    val maxLen = deduped.maxOfOrNull { it.first.size } ?: 0
-    for (idx in 0 until maxLen) {
-        for (srcIdx in deduped.indices) {
-            if (result.size >= limit) return result
-            if (perAnchorCount[srcIdx] >= perAnchorLimit) continue
-            val item = deduped[srcIdx].first.getOrNull(idx) ?: continue
-            val key = item.apiType.lowercase() to item.id.trim().lowercase()
-            if ((scores[key] ?: 0) <= 0) continue
-            if (emitted.add(key)) {
-                result += item
-                perAnchorCount[srcIdx]++
+
+    val positive = candidates.values.filter { it.rawScore > 0 }.toMutableList()
+    val penalized = candidates.values
+        .filter { it.rawScore <= 0 }
+        .sortedWith(compareByDescending<Candidate> { it.rawScore }.thenBy { it.firstOrder })
+
+    val result = ArrayList<MetaPreview>(minOf(limit, candidates.size))
+    val anchorCounts = IntArray(deduped.size)
+    val genreCounts = HashMap<String, Int>()
+    var lastPrimarySource = -1
+    var lastPrimaryGenre: String? = null
+    var secondLastPrimaryGenre: String? = null
+
+    fun isMyListCapped(c: Candidate): Boolean =
+        deduped.size > 1 &&
+            deduped[c.primarySource].second < FOR_YOU_WEIGHT_WATCHED &&
+            c.sourceCount == 1 &&
+            anchorCounts[c.primarySource] >= 2
+
+    while (result.size < limit && positive.isNotEmpty()) {
+        val hasUncapped = positive.any { !isMyListCapped(it) }
+        var bestIdx = 0
+        var bestEff = Double.NEGATIVE_INFINITY
+        var bestOrder = Int.MAX_VALUE
+        for (i in positive.indices) {
+            val c = positive[i]
+            var eff = c.rawScore.toDouble() + 0.35 / (1.0 + c.bestRank * 0.25)
+            if (hasUncapped && isMyListCapped(c)) eff -= 10.0
+            if (deduped.size > 1) {
+                eff -= 1.6 * anchorCounts[c.primarySource]
+                if (c.primarySource == lastPrimarySource && c.sourceCount == 1) eff -= 1.5
+            }
+            val g = c.primaryGenre
+            if (g != null) {
+                eff -= 0.8 * (genreCounts[g] ?: 0)
+                if (g == lastPrimaryGenre) eff -= 1.2
+                else if (g == secondLastPrimaryGenre) eff -= 0.4
+            }
+            if (eff > bestEff + 1e-9 || (kotlin.math.abs(eff - bestEff) <= 1e-9 && c.firstOrder < bestOrder)) {
+                bestEff = eff
+                bestOrder = c.firstOrder
+                bestIdx = i
             }
         }
-    }
-    // Downweighted items only fill remaining slots at the very end, sorted by score descending
-    scores.entries
-        .filter { it.key !in emitted }
-        .sortedWith(compareByDescending<Map.Entry<Pair<String, String>, Int>> { it.value }.thenBy { firstOrder[it.key] ?: Int.MAX_VALUE })
-        .forEach { (key, _) ->
-            if (result.size >= limit) return result
-            val item = firstByKey[key] ?: return@forEach
-            if (emitted.add(key)) result += item
+        val chosen = positive.removeAt(bestIdx)
+        result += chosen.item
+        if (chosen.sourceCount == 1) {
+            anchorCounts[chosen.primarySource]++
+            lastPrimarySource = chosen.primarySource
         }
+        val g = chosen.primaryGenre
+        if (g != null) {
+            genreCounts[g] = (genreCounts[g] ?: 0) + 1
+            secondLastPrimaryGenre = lastPrimaryGenre
+            lastPrimaryGenre = g
+        }
+    }
+
+    // Downweighted items only fill remaining slots at the very end, sorted by score descending
+    for (c in penalized) {
+        if (result.size >= limit) break
+        result += c.item
+    }
     return result
 }
 

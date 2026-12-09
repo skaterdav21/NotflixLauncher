@@ -2,6 +2,7 @@
 <resources>
     <string name="notflix_offline_title">İndirilenler</string>
     <string name="notflix_offline_receive">Telefondan al</string>
+    <string name="notflix_offline_new_code">Kodu yenile</string>
     <string name="notflix_offline_pairing">Elle giriş: %1$s · %2$s. Kod 5 dakika geçerlidir.</string>
     <string name="notflix_offline_scan">Notflix İndirilenler\'i açmak için telefonunuzun kamerasıyla tarayın.</string>
     <string name="notflix_offline_expired">Oturumun süresi doldu. Yeniden bağlanmak için Telefondan al\'ı seçin.</string>
@@ -12,5 +13,4 @@
     <string name="notflix_offline_choose_source">İndirmek için bir kaynak seçin</string>
     <string name="notflix_offline_started">İndirme sıraya alındı</string>
     <string name="notflix_offline_failed">Bu dosya açılamadı veya indirilemedi. Doğrudan bir video dosyası deneyin.</string>
-    <string name="notflix_offline_new_code">Kodu yenile</string>
 </resources>

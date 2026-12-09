@@ -43,7 +43,7 @@ internal object NotflixSettingsLocal {
             NotflixProfileStorage.loadInt(profile, STILL_WATCHING_THRESHOLD)?.let { put(STILL_WATCHING_THRESHOLD, encodeSyncInt(it)) }
         })
         put(LAYOUT, buildJsonObject {
-            CustomPosterUrlStorage.loadPattern()?.trim()?.takeIf(String::isNotBlank)?.let { put(POSTER_PATTERN, encodeSyncString(it)) }
+            put(POSTER_PATTERN, encodeSyncString(CustomPosterUrlStorage.loadPattern().orEmpty().trim()))
             val tvRecommendations = NotflixProfileStorage.loadBoolean(profile, TV_RECOMMENDATIONS_KEY) ?: true
             posterScreensToTv(CustomPosterUrlStorage.loadEnabledScreens(), tvRecommendations)?.let { put(POSTER_SCREENS, encodeSyncString(it)) }
         })
@@ -82,12 +82,21 @@ internal object NotflixSettingsLocal {
     }
 
     /**
-     * A copy without a pattern never removes this phone's pattern (same rule as the Trakt session),
-     * so a TV that never set one cannot wipe a pattern that came from Nuvio. Screens travel with it.
-     * shortcut: clearing the pattern on one device does not clear it on the others.
+     * An untouched copy (key absent) never removes this phone's pattern,
+     * while an explicit clear (empty string) propagates across TV and mobile.
      */
     private fun importPosters(profile: Int, wire: JsonObject) {
-        val pattern = wire.string(POSTER_PATTERN)?.trim()?.takeIf(String::isNotBlank) ?: return
+        if (POSTER_PATTERN !in wire) return
+        val pattern = wire.string(POSTER_PATTERN)?.trim().orEmpty()
+        if (pattern.isEmpty()) {
+            val current = CustomPosterUrlStorage.loadPattern()?.trim().orEmpty()
+            if (current.isNotEmpty()) {
+                CustomPosterUrlStorage.savePattern(null)
+                CustomPosterUrlRepository.onProfileChanged()
+                HomeRepository.applyCurrentSettings()
+            }
+            return
+        }
         val rawScreens = wire.string(POSTER_SCREENS)
         if (rawScreens == null && POSTER_SCREENS in wire) return
         val (screens, tvRecommendations) = posterScreensFromTv(rawScreens)

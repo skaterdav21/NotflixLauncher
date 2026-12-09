@@ -61,4 +61,24 @@ class PlayerChaptersTest {
     fun `previous in the first chapter restarts it`() {
         assertEquals(0L, PlayerChapters.previousStartMs(chapters, 1_000L))
     }
+
+    @Test
+    fun `a credits chapter near the end becomes the outro for the next-episode card`() {
+        val file = listOf(PlayerChapter(0L, "Opening"), PlayerChapter(60_000L, "Episode"),
+            PlayerChapter(2_500_000L, "Ending"), PlayerChapter(2_590_000L, "Preview"))
+        val result = PlayerChapters.withChapterCredits(emptyList(), file, 2_640_000L)
+        assertEquals(1, result.size)
+        assertEquals(2_500.0, result[0].startTime, 0.0)
+        assertEquals(2_590.0, result[0].endTime, 0.0)
+        assertEquals("outro", result[0].type)
+    }
+
+    @Test
+    fun `chapters do not override known credits nor count early in the episode`() {
+        val known = listOf(com.nuvio.tv.data.repository.SkipInterval(2_400.0, 2_500.0, "outro", "introdb"))
+        val file = listOf(PlayerChapter(0L, "Intro"), PlayerChapter(2_500_000L, "Credits"))
+        assertEquals(known, PlayerChapters.withChapterCredits(known, file, 2_640_000L))
+        val early = listOf(PlayerChapter(0L, "Cold open"), PlayerChapter(300_000L, "ED"), PlayerChapter(600_000L, "Part B"))
+        assertTrue(PlayerChapters.withChapterCredits(emptyList(), early, 2_640_000L).isEmpty())
+    }
 }

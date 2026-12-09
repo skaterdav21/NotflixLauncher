@@ -1716,4 +1716,16 @@
     <string name="playback_unavailable_message">Inget källtillägg kan spela upp den här titeln. Installera ett i Inställningar › Tillägg (guider på r/NotflixTV).</string>
     <string name="settings_home_screen_rows">Rader på startskärmen</string>
     <string name="settings_home_screen_rows_subtitle">Välj ordningen på raderna på startskärmen</string>
+    <string name="settings_p2p_cache_memory_only">Endast minne</string>
+    <string name="settings_p2p_cache_memory_only_description">Torrentdata stannar i RAM och skrivs aldrig till lagringen. Spolar du tillbaka laddas de ner igen.</string>
+    <string name="subtitle_style_customize_ass">Anpassa ASS/SSA-stil</string>
+    <string name="autosync_status_title">Status för autosynk</string>
+    <string name="autosync_status_synced">Synkroniserad</string>
+    <string name="autosync_status_not_needed">Behövs inte</string>
+    <string name="autosync_status_in_progress">Pågår</string>
+    <string name="autosync_status_no_fit">Matchar kanske inte</string>
+    <string name="autosync_status_no_reference">Inga inbäddade undertexter</string>
+    <string name="autosync_status_failed">Misslyckades</string>
+    <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
+    <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
 </resources>

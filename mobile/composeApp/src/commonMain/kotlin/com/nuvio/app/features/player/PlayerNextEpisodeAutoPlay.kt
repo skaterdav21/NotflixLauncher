@@ -20,6 +20,7 @@ import com.nuvio.app.features.watching.domain.isShortPlaceholderDuration
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.first
@@ -62,6 +63,7 @@ internal fun PlayerScreenRuntime.isAtNextEpisodeThreshold(): Boolean {
 internal fun PlayerScreenRuntime.cancelNextEpisodeAutoPlay() {
     nextEpisodeAutoPlayJob?.cancel()
     nextEpisodeAutoPlayJob = null
+    nextEpisodeCountdownSkipSignal = null
     nextEpisodeAutoPlayAutomatic = false
     nextEpisodeAutoPlaySearching = false
     nextEpisodeAutoPlaySourceName = null
@@ -142,6 +144,8 @@ internal fun CoroutineScope.launchPlayerNextEpisodeAutoPlay(
     onSourceNameChanged: (String?) -> Unit,
     onCountdownChanged: (Int?) -> Unit,
     onNextEpisodeCardVisibleChanged: (Boolean) -> Unit,
+    automatic: Boolean = true,
+    countdownSkipSignal: CompletableDeferred<Unit>? = null,
 ): Job? {
     val nextVideoId = nextEpisodeInfo?.videoId ?: return null
     val nextVideo = allEpisodes.firstOrNull { video -> video.id == nextVideoId } ?: return null
@@ -232,178 +236,194 @@ internal fun CoroutineScope.launchPlayerNextEpisodeAutoPlay(
             return@launch
         }
 
-        val installedAddonNames = AddonRepository.uiState.value.addons
-            .enabledAddons()
-            .map { it.displayTitle }
-            .toSet()
-        val debridSettings = DebridSettingsRepository.snapshot()
+        // Resolve the next episode stream in parallel with the Netflix-style 5 s countdown
+        // so the button starts counting down and filling white the moment it appears.
+        val resolvedStreamDeferred = async {
+            val installedAddonNames = AddonRepository.uiState.value.addons
+                .enabledAddons()
+                .map { it.displayTitle }
+                .toSet()
+            val debridSettings = DebridSettingsRepository.snapshot()
 
-        val timeoutSeconds = settings.streamAutoPlayTimeoutSeconds
-        var autoSelectTriggered = false
-        var timeoutElapsed = false
-        var selectedStream: StreamItem? = null
-        val autoSelectSettled = CompletableDeferred<Unit>()
+            val timeoutSeconds = settings.streamAutoPlayTimeoutSeconds
+            var autoSelectTriggered = false
+            var timeoutElapsed = false
+            var selectedStream: StreamItem? = null
+            val autoSelectSettled = CompletableDeferred<Unit>()
 
-        fun settleAutoSelect() {
-            if (!autoSelectSettled.isCompleted) {
-                autoSelectSettled.complete(Unit)
-            }
-        }
-
-        fun selectStream(stream: StreamItem) {
-            autoSelectTriggered = true
-            selectedStream = stream
-            settleAutoSelect()
-        }
-
-        fun finishWithoutSelection() {
-            autoSelectTriggered = true
-            settleAutoSelect()
-        }
-
-        fun trySelectStream(streams: List<StreamItem>): StreamItem? =
-            StreamAutoPlaySelector.selectAutoPlayStream(
-                streams = streams,
-                mode = effectiveMode,
-                regexPattern = effectiveRegex,
-                source = effectiveSource,
-                installedAddonNames = installedAddonNames,
-                selectedAddons = effectiveSelectedAddons,
-                selectedPlugins = effectiveSelectedPlugins,
-                preferredBingeGroup = preferredBingeGroup,
-                preferBingeGroupInSelection = settings.streamAutoPlayPreferBingeGroup,
-                bingeGroupOnly = bingeGroupOnlyManualMode,
-                debridEnabled = debridSettings.canResolvePlayableLinks,
-                activeResolverProviderId = debridSettings.activeResolverProviderId,
-            )
-
-        fun tryBingeGroupOnly(streams: List<StreamItem>): StreamItem? {
-            if (preferredBingeGroup == null || !settings.streamAutoPlayPreferBingeGroup) return null
-            return StreamAutoPlaySelector.selectAutoPlayStream(
-                streams = streams,
-                mode = effectiveMode,
-                regexPattern = effectiveRegex,
-                source = effectiveSource,
-                installedAddonNames = installedAddonNames,
-                selectedAddons = effectiveSelectedAddons,
-                selectedPlugins = effectiveSelectedPlugins,
-                preferredBingeGroup = preferredBingeGroup,
-                preferBingeGroupInSelection = true,
-                bingeGroupOnly = true,
-                debridEnabled = debridSettings.canResolvePlayableLinks,
-                activeResolverProviderId = debridSettings.activeResolverProviderId,
-            )
-        }
-
-        val innerJob = launch {
-            PlayerStreamsRepository.episodeStreamsState.collectLatest { state ->
-                if (state.groups.isEmpty() && state.isAnyLoading) return@collectLatest
-
-                val allStreams = state.groups.flatMap { it.streams }
-
-                if (autoSelectTriggered) {
-                    // Already resolved.
-                } else if (timeoutElapsed) {
-                    if (allStreams.isNotEmpty()) {
-                        val candidate = trySelectStream(allStreams)
-                        if (candidate != null) {
-                            selectStream(candidate)
-                        }
-                    }
-                } else if (allStreams.isNotEmpty()) {
-                    val earlyMatch = tryBingeGroupOnly(allStreams)
-                    if (earlyMatch != null) {
-                        selectStream(earlyMatch)
-                    }
+            fun settleAutoSelect() {
+                if (!autoSelectSettled.isCompleted) {
+                    autoSelectSettled.complete(Unit)
                 }
+            }
 
-                if (!autoSelectTriggered && !state.isAnyLoading) {
-                    if (allStreams.isNotEmpty()) {
-                        val candidate = trySelectStream(allStreams)
-                        if (candidate != null) {
-                            selectStream(candidate)
+            fun selectStream(stream: StreamItem) {
+                autoSelectTriggered = true
+                selectedStream = stream
+                settleAutoSelect()
+            }
+
+            fun finishWithoutSelection() {
+                autoSelectTriggered = true
+                settleAutoSelect()
+            }
+
+            fun trySelectStream(streams: List<StreamItem>): StreamItem? =
+                StreamAutoPlaySelector.selectAutoPlayStream(
+                    streams = streams,
+                    mode = effectiveMode,
+                    regexPattern = effectiveRegex,
+                    source = effectiveSource,
+                    installedAddonNames = installedAddonNames,
+                    selectedAddons = effectiveSelectedAddons,
+                    selectedPlugins = effectiveSelectedPlugins,
+                    preferredBingeGroup = preferredBingeGroup,
+                    preferBingeGroupInSelection = settings.streamAutoPlayPreferBingeGroup,
+                    bingeGroupOnly = bingeGroupOnlyManualMode,
+                    debridEnabled = debridSettings.canResolvePlayableLinks,
+                    activeResolverProviderId = debridSettings.activeResolverProviderId,
+                )
+
+            fun tryBingeGroupOnly(streams: List<StreamItem>): StreamItem? {
+                if (preferredBingeGroup == null || !settings.streamAutoPlayPreferBingeGroup) return null
+                return StreamAutoPlaySelector.selectAutoPlayStream(
+                    streams = streams,
+                    mode = effectiveMode,
+                    regexPattern = effectiveRegex,
+                    source = effectiveSource,
+                    installedAddonNames = installedAddonNames,
+                    selectedAddons = effectiveSelectedAddons,
+                    selectedPlugins = effectiveSelectedPlugins,
+                    preferredBingeGroup = preferredBingeGroup,
+                    preferBingeGroupInSelection = true,
+                    bingeGroupOnly = true,
+                    debridEnabled = debridSettings.canResolvePlayableLinks,
+                    activeResolverProviderId = debridSettings.activeResolverProviderId,
+                )
+            }
+
+            val innerJob = launch {
+                PlayerStreamsRepository.episodeStreamsState.collectLatest { state ->
+                    if (state.groups.isEmpty() && state.isAnyLoading) return@collectLatest
+
+                    val allStreams = state.groups.flatMap { it.streams }
+
+                    if (autoSelectTriggered) {
+                        // Already resolved.
+                    } else if (timeoutElapsed) {
+                        if (allStreams.isNotEmpty()) {
+                            val candidate = trySelectStream(allStreams)
+                            if (candidate != null) {
+                                selectStream(candidate)
+                            }
+                        }
+                    } else if (allStreams.isNotEmpty()) {
+                        val earlyMatch = tryBingeGroupOnly(allStreams)
+                        if (earlyMatch != null) {
+                            selectStream(earlyMatch)
                         }
                     }
+
+                    if (!autoSelectTriggered && !state.isAnyLoading) {
+                        if (allStreams.isNotEmpty()) {
+                            val candidate = trySelectStream(allStreams)
+                            if (candidate != null) {
+                                selectStream(candidate)
+                            }
+                        }
+                        if (!autoSelectTriggered) {
+                            finishWithoutSelection()
+                        }
+                        return@collectLatest
+                    }
+
+                    if (autoSelectTriggered) return@collectLatest
+                }
+            }
+
+            val timeoutMs = timeoutSeconds * 1_000L
+            val isBoundedTimeout = timeoutSeconds in 1..30
+
+            if (isBoundedTimeout) {
+                // If streams are already cached (preload), autoSelectSettled
+                // completes immediately. Don't wait the full timeout in that case.
+                val settled = kotlinx.coroutines.withTimeoutOrNull(timeoutMs) { autoSelectSettled.await() }
+                if (settled == null) {
+                    timeoutElapsed = true
                     if (!autoSelectTriggered) {
-                        finishWithoutSelection()
+                        val allStreams = PlayerStreamsRepository.episodeStreamsState.value.groups.flatMap { it.streams }
+                        if (allStreams.isNotEmpty()) {
+                            val candidate = trySelectStream(allStreams)
+                            if (candidate != null) {
+                                selectStream(candidate)
+                            }
+                        }
                     }
-                    return@collectLatest
                 }
-
-                if (autoSelectTriggered) return@collectLatest
-            }
-        }
-
-        val timeoutMs = timeoutSeconds * 1_000L
-        val isBoundedTimeout = timeoutSeconds in 1..30
-
-        if (isBoundedTimeout) {
-            // If streams are already cached (preload), autoSelectSettled
-            // completes immediately. Don't wait the full timeout in that case.
-            val settled = kotlinx.coroutines.withTimeoutOrNull(timeoutMs) { autoSelectSettled.await() }
-            if (settled == null) {
+                innerJob.cancel()
+                if (selectedStream == null && !autoSelectTriggered) {
+                    finishWithoutSelection()
+                }
+            } else {
                 timeoutElapsed = true
                 if (!autoSelectTriggered) {
                     val allStreams = PlayerStreamsRepository.episodeStreamsState.value.groups.flatMap { it.streams }
                     if (allStreams.isNotEmpty()) {
-                        val candidate = trySelectStream(allStreams)
-                        if (candidate != null) {
-                            selectStream(candidate)
-                        }
+                        trySelectStream(allStreams)?.let(::selectStream)
+                    }
+                }
+                val completed = withTimeoutOrNull(NEXT_EPISODE_HARD_TIMEOUT_MS) { autoSelectSettled.await() }
+                innerJob.cancel()
+                if (completed == null && !autoSelectTriggered) {
+                    val allStreams = PlayerStreamsRepository.episodeStreamsState.value.groups.flatMap { it.streams }
+                    if (allStreams.isNotEmpty()) {
+                        selectedStream = trySelectStream(allStreams)
+                    }
+                    finishWithoutSelection()
+                }
+            }
+
+            selectedStream?.let { stream ->
+                when (val result = DirectDebridPlaybackResolver.resolveToPlayableStream(stream, nextVideo.season, nextVideo.episode)) {
+                    is DirectDebridPlayableResult.Success -> result.stream
+                    else -> {
+                        result.toastMessage()?.let { NuvioToastController.show(it) }
+                        PlayerStreamsRepository.loadEpisodeStreams(
+                            type = type,
+                            videoId = nextVideo.id,
+                            season = nextVideo.season,
+                            episode = nextVideo.episode,
+                            forceRefresh = true,
+                        )
+                        null
                     }
                 }
             }
-            innerJob.cancel()
-            if (selectedStream == null && !autoSelectTriggered) {
-                finishWithoutSelection()
-            }
-        } else {
-            timeoutElapsed = true
-            if (!autoSelectTriggered) {
-                val allStreams = PlayerStreamsRepository.episodeStreamsState.value.groups.flatMap { it.streams }
-                if (allStreams.isNotEmpty()) {
-                    trySelectStream(allStreams)?.let(::selectStream)
-                }
-            }
-            val completed = withTimeoutOrNull(NEXT_EPISODE_HARD_TIMEOUT_MS) { autoSelectSettled.await() }
-            innerJob.cancel()
-            if (completed == null && !autoSelectTriggered) {
-                val allStreams = PlayerStreamsRepository.episodeStreamsState.value.groups.flatMap { it.streams }
-                if (allStreams.isNotEmpty()) {
-                    selectedStream = trySelectStream(allStreams)
-                }
-                finishWithoutSelection()
+        }
+
+        if (automatic && countdownSkipSignal?.isCompleted != true) {
+            for (i in 5 downTo 1) { // Notflix: 5 s, as on Netflix (and the TV).
+                if (countdownSkipSignal?.isCompleted == true) break
+                onCountdownChanged(i)
+                val skipped = withTimeoutOrNull(1000) { countdownSkipSignal?.await() }
+                if (skipped != null) break
             }
         }
 
-        val selected = selectedStream?.let { stream ->
-            when (val result = DirectDebridPlaybackResolver.resolveToPlayableStream(stream, nextVideo.season, nextVideo.episode)) {
-                is DirectDebridPlayableResult.Success -> result.stream
-                else -> {
-                    result.toastMessage()?.let { NuvioToastController.show(it) }
-                    PlayerStreamsRepository.loadEpisodeStreams(
-                        type = type,
-                        videoId = nextVideo.id,
-                        season = nextVideo.season,
-                        episode = nextVideo.episode,
-                        forceRefresh = true,
-                    )
-                    null
-                }
-            }
+        if (!resolvedStreamDeferred.isCompleted) {
+            onCountdownChanged(null)
         }
+        val selected = resolvedStreamDeferred.await()
         onSearchingChanged(false)
         if (selected != null) {
             onSourceNameChanged((selected.name?.takeIf { it.isNotBlank() } ?: selected.addonName).trim())
-            for (i in 3 downTo 1) {
-                onCountdownChanged(i)
-                delay(1000)
-            }
             onEpisodeStreamSelected(selected, nextVideo)
             onNextEpisodeCardVisibleChanged(false)
             onCountdownChanged(null)
             onSourceNameChanged(null)
         } else {
+            onCountdownChanged(null)
+            onSourceNameChanged(null)
             onManualSelectionRequired(nextVideo)
             onNextEpisodeCardVisibleChanged(false)
         }

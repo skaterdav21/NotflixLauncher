@@ -209,4 +209,6 @@
     <string name="notflix_tv_calendar_episode">S%1$d:E%2$d</string>
     <string name="notflix_kids_folder_animated_series">مسلسلات رسوم متحركة</string>
     <string name="notflix_kids_folder_family_series">مسلسلات عائلية</string>
+    <string name="notflix_postplay_watch_credits">مشاهدة الاعتمادات</string>
+    <string name="notflix_no_stream_addons_title">لا توجد إضافة من إضافاتك توفر مقاطع فيديو</string>
 </resources>

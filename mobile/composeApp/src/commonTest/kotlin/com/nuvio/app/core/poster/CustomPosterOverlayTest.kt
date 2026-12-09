@@ -159,4 +159,22 @@ class CustomPosterOverlayTest {
         val result = items.withCustomPosterUrls("")
         assertEquals(items, result)
     }
+
+    @Test
+    fun reapplyCustomPosterUrls_applies_betterposter_to_tmdb_for_you_items_and_restores_on_clear() {
+        val betterPosterPattern = "https://api.btttr.cc/key/imdb/poster-default/{imdb_id}.jpg"
+        val items = listOf(
+            MetaPreview(id = "tmdb:1396", type = "series", name = "Breaking Bad", poster = "https://image.tmdb.org/t/p/w500/bb.jpg"),
+            MetaPreview(id = "tt0137523", type = "movie", name = "Fight Club", poster = "https://image.tmdb.org/t/p/w500/fc.jpg"),
+        )
+        val overlaid = items.reapplyCustomPosterUrls(betterPosterPattern)
+        assertEquals("https://api.btttr.cc/key/tmdb/poster-default/series-1396.jpg", overlaid[0].poster)
+        assertEquals("https://image.tmdb.org/t/p/w500/bb.jpg", overlaid[0].rawPosterUrl)
+        assertEquals("https://api.btttr.cc/key/imdb/poster-default/tt0137523.jpg", overlaid[1].poster)
+        assertEquals("https://image.tmdb.org/t/p/w500/fc.jpg", overlaid[1].rawPosterUrl)
+
+        val cleared = overlaid.reapplyCustomPosterUrls("")
+        assertEquals("https://image.tmdb.org/t/p/w500/bb.jpg", cleared[0].poster)
+        assertEquals("https://image.tmdb.org/t/p/w500/fc.jpg", cleared[1].poster)
+    }
 }

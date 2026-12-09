@@ -206,4 +206,6 @@
     <string name="notflix_tv_calendar_episode">S%1$d:E%2$d</string>
     <string name="notflix_kids_folder_animated_series">Seriale animate</string>
     <string name="notflix_kids_folder_family_series">Seriale de familie</string>
+    <string name="notflix_postplay_watch_credits">Vezi genericul</string>
+    <string name="notflix_no_stream_addons_title">Niciunul dintre suplimentele tale nu oferă videoclipuri</string>
 </resources>

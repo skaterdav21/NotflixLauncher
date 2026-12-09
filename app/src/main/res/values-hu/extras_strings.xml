@@ -75,4 +75,9 @@
     <string name="extras_ui_scale_title">Felület mérete</string>
     <string name="extras_ui_scale_desc">A menük, poszterek és szövegek általános méretét állítja a TV-n</string>
     <string name="extras_addon_rename_title">Kiegészítő átnevezése</string>
+    <string name="notflix_show_my_list_title">A(z) „Saját lista” sor megjelenítése</string>
+    <string name="notflix_show_my_list_desc">A mentett címeid a kezdőképernyőn</string>
+    <string name="notflix_show_for_you_title">A(z) „Neked” sor megjelenítése</string>
+    <string name="notflix_show_for_you_desc">Ajánlások aszerint, amit nézel, a kezdőképernyőn</string>
+    <string name="parental_age_rating">Korhatár-besorolás</string>
 </resources>

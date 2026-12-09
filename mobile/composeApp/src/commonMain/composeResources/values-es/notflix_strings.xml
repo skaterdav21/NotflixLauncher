@@ -209,4 +209,6 @@
     <string name="notflix_tv_calendar_episode">T%1$d:E%2$d</string>
     <string name="notflix_kids_folder_animated_series">Series de animación</string>
     <string name="notflix_kids_folder_family_series">Series para ver en familia</string>
+    <string name="notflix_postplay_watch_credits">Ver créditos</string>
+    <string name="notflix_no_stream_addons_title">Ninguno de tus complementos da vídeos</string>
 </resources>

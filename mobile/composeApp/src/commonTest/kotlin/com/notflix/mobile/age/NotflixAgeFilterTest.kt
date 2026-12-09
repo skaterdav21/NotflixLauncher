@@ -45,4 +45,22 @@ class NotflixAgeFilterTest {
         assertTrue(requiresPrimaryPin(primaryHasPin = true, changingAgeLimit = false, leavingLimitedProfile = true))
         assertFalse(requiresPrimaryPin(primaryHasPin = true, changingAgeLimit = false, leavingLimitedProfile = false))
     }
+
+    @Test
+    fun `kids profiles block horror crime reality talk and young thriller war mystery genres`() {
+        assertTrue(isGenreAllowedForAgeLimit(null, listOf("Horror", "Crime"), "movie"))
+        assertTrue(isGenreAllowedForAgeLimit(AgeLevel.A16, listOf("Horror", "Crime"), "movie"))
+        assertTrue(isGenreAllowedForAgeLimit(AgeLevel.TP, emptyList(), "movie"))
+        assertTrue(isGenreAllowedForAgeLimit(AgeLevel.TP, listOf("Animation", "Family"), "movie"))
+
+        assertFalse(isGenreAllowedForAgeLimit(AgeLevel.TP, listOf("Family", "Horror"), "movie"))
+        assertFalse(isGenreAllowedForAgeLimit(AgeLevel.A12, listOf("Comedy", "Terror"), "movie"))
+        assertFalse(isGenreAllowedForAgeLimit(AgeLevel.TP, listOf("Adventure", "Thriller"), "movie"))
+        assertTrue(isGenreAllowedForAgeLimit(AgeLevel.A12, listOf("Adventure", "Thriller"), "movie"))
+
+        assertFalse(isGenreAllowedForAgeLimit(AgeLevel.TP, listOf("Reality"), "series"))
+        assertFalse(isGenreAllowedForAgeLimit(AgeLevel.A12, listOf("Talk", "Comedy"), "series"))
+        assertFalse(isGenreAllowedForAgeLimit(AgeLevel.TP, listOf("Mystery"), "series"))
+        assertTrue(isGenreAllowedForAgeLimit(AgeLevel.A12, listOf("Mystery"), "series"))
+    }
 }

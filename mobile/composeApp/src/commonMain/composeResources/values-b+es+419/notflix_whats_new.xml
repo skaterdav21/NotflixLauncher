@@ -5,9 +5,11 @@
     <string name="notflix_tv_whats_new_version">Versión %1$s</string>
     <string name="notflix_tv_whats_new_ack">Entendido</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Plex Media Server: inicia sesión con un código en plex.tv/link.</item>
-        <item>Pósters propios (BetterPoster, RPDB…) sincronizados entre tele y móvil, y puedes ocultar las filas «Mi lista» y «Para ti».</item>
-        <item>Los subtítulos muestran su nombre real y su formato, con estilo propio para ASS/SSA y sincronización opcional por audio.</item>
-        <item>Guía parental casi siempre, y el siguiente episodio se precarga para que empiece al instante.</item>
+        <item>Ayuda contextual (i) en Ajustes: toca el ícono de información en cualquier opción para ver qué hace.</item>
+        <item>Cuenta regresiva de «Siguiente episodio» al estilo Netflix: arranca al instante con barra blanca de 5 s mientras busca fuente en paralelo y salta al tocar.</item>
+        <item>Detección inteligente de créditos al final del episodio mediante capítulos, fin de diálogo en subtítulos y duración.</item>
+        <item>Búsqueda directa pegando un enlace de IMDb o un identificador tt...</item>
+        <item>Los pósters personalizados (BetterPoster, RPDB) ahora también se aplican en «Para ti», «Top 10» y «Mi lista».</item>
+        <item>Pulido y optimización: ya no se superpone «Saltar outro» encima de «Siguiente episodio» y menor carga en reproducción.</item>
     </string-array>
 </resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_settings_help_kicker">What this setting does</string>
+    <string name="notflix_settings_help_button">More info</string>
+    <string name="notflix_settings_help_section_profile">Manage your account, profiles, kids age limits, hidden titles, and Watch Party.</string>
+    <string name="notflix_settings_help_section_playback">Choose preferred audio languages, automatic source selection, player engine, Next Episode, and skip intro.</string>
+    <string name="notflix_settings_help_section_subtitles">Set preferred subtitle languages, font size, colour, ASS/SSA style, and optional audio sync.</string>
+    <string name="notflix_settings_help_section_home">Customise Home rows, theme colour, custom posters, trailers, and Continue Watching.</string>
+    <string name="notflix_settings_help_section_accounts">Connect Debrid services, Trakt, Simkl, MDBList, TMDB, and intro-skip providers.</string>
+    <string name="notflix_settings_help_section_addons">Install, rename, reorder, or remove Stremio add-ons and local media servers (Plex, Jellyfin, Emby).</string>
+    <string name="notflix_settings_help_section_system">Change app language, updates, layout mode, and general information.</string>
+    <string name="notflix_settings_help_advanced">Fine-tuning options for power users. Default values already work well on most devices.</string>
+    <string name="notflix_settings_help_direct_play">When enabled, a single click or tap on any title in Home starts playback right away using your automatic source, skipping the details page. Long-press to open details.</string>
+    <string name="notflix_settings_help_priority">Rank your preferred add-ons, resolutions, and audio languages so autoplay picks the best working stream for you first.</string>
+    <string name="notflix_settings_help_up_next">Controls the Next Episode card at the end of an episode, source preloading, and whether the next episode starts automatically.</string>
+    <string name="notflix_settings_help_skip">Automatically skip or show a button for intros, recaps, and credits when segment data is available.</string>
+    <string name="notflix_settings_help_p2p">Torrent streaming options, connection limits, and memory-only cache to avoid writing temporary files to storage.</string>
+    <string name="notflix_settings_help_buffer">Adjust how much video is buffered ahead. Only change this if you notice stuttering on slow connections.</string>
+    <string name="notflix_settings_help_trailers">Control automatic trailer playback on Home and details, or show and hide the Trailers tab.</string>
+    <string name="notflix_settings_help_custom_posters">Paste a custom poster URL (such as BetterPoster or RPDB) to replace standard posters across TV and phone.</string>
+    <string name="notflix_settings_help_experience">Switch between the streamlined Essential layout and Advanced mode with all extra controls visible.</string>
+    <string name="notflix_settings_help_config_transfer">Export or import your local preferences as a JSON file. Add-ons and private keys are never included.</string>
+</resources>

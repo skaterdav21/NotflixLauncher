@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_match_title">Match</string>
+    <string name="notflix_match_subtitle">اختاروا معًا ما تشاهدونه</string>
+    <string name="notflix_match_loading">جارٍ تجهيز العناوين…</string>
+    <string name="notflix_match_no_network">اربط التلفاز بشبكة المنزل لاستخدام Match.</string>
+    <string name="notflix_match_empty">تعذّر تحميل العناوين. تحقّق من الاتصال وحاول مجددًا.</string>
+    <string name="notflix_match_nobody">بانتظار انضمام أحد…</string>
+    <string name="notflix_match_start">ابدأ</string>
+    <string name="notflix_match_scan">امسحوا الرمز بالهاتف</string>
+    <string name="notflix_match_open_url">أو افتحوا %1$s في المتصفح</string>
+    <string name="notflix_match_same_wifi">يجب أن تكون الهواتف على شبكة Wi-Fi نفسها التي يتصل بها التلفاز.</string>
+    <string name="notflix_match_voting">جارٍ التصويت…</string>
+    <string name="notflix_match_voted">%1$d من %2$d</string>
+    <string name="notflix_match_play">تشغيل</string>
+    <string name="notflix_match_keep">تابِعوا البحث</string>
+    <string name="notflix_match_results">لا يوجد إجماع. الأكثر تصويتًا:</string>
+    <string name="notflix_match_no_results">لم تتفقوا على أي شيء</string>
+    <string name="notflix_match_exit">خروج</string>
+    <string name="notflix_match_web_name">ما اسمك؟</string>
+    <string name="notflix_match_web_join">انضمام</string>
+    <string name="notflix_match_web_waiting">بانتظار البدء على التلفاز…</string>
+    <string name="notflix_match_web_in_room">%1$d في الغرفة</string>
+    <string name="notflix_match_web_yes">نعم</string>
+    <string name="notflix_match_web_no">لا</string>
+    <string name="notflix_match_web_done">صوّتَّ على كل شيء! بانتظار الآخرين…</string>
+    <string name="notflix_match_web_match">MATCH!</string>
+    <string name="notflix_match_web_look_tv">انظروا إلى التلفاز</string>
+    <string name="notflix_match_web_ended">انتهت جلسة Match</string>
+    <string name="notflix_match_web_gone">غرفة Match هذه لم تعد موجودة. امسح رمز التلفاز مجددًا.</string>
+    <string name="notflix_match_web_movie">فيلم</string>
+    <string name="notflix_match_web_series">مسلسل</string>
+    <string name="notflix_match_web_top">الأكثر تصويتًا</string>
+    <string name="notflix_match_web_full">الغرفة ممتلئة</string>
+</resources>

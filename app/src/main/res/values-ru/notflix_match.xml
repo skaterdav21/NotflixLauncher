@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_match_title">Match</string>
+    <string name="notflix_match_subtitle">Выберите вместе, что посмотреть</string>
+    <string name="notflix_match_loading">Готовим подборку…</string>
+    <string name="notflix_match_no_network">Подключите телевизор к домашней сети, чтобы пользоваться Match.</string>
+    <string name="notflix_match_empty">Не удалось загрузить фильмы и сериалы. Проверьте подключение и попробуйте снова.</string>
+    <string name="notflix_match_nobody">Ждём, пока кто-нибудь присоединится…</string>
+    <string name="notflix_match_start">Начать</string>
+    <string name="notflix_match_scan">Отсканируйте код телефоном</string>
+    <string name="notflix_match_open_url">или откройте %1$s в браузере</string>
+    <string name="notflix_match_same_wifi">Телефоны должны быть в той же сети Wi-Fi, что и телевизор.</string>
+    <string name="notflix_match_voting">Идёт голосование…</string>
+    <string name="notflix_match_voted">%1$d из %2$d</string>
+    <string name="notflix_match_play">Смотреть</string>
+    <string name="notflix_match_keep">Искать дальше</string>
+    <string name="notflix_match_results">Единогласия нет. Больше всего голосов:</string>
+    <string name="notflix_match_no_results">Вы ни о чём не договорились</string>
+    <string name="notflix_match_exit">Выйти</string>
+    <string name="notflix_match_web_name">Как тебя зовут?</string>
+    <string name="notflix_match_web_join">Войти</string>
+    <string name="notflix_match_web_waiting">Ждём запуска на телевизоре…</string>
+    <string name="notflix_match_web_in_room">В комнате: %1$d</string>
+    <string name="notflix_match_web_yes">Да</string>
+    <string name="notflix_match_web_no">Нет</string>
+    <string name="notflix_match_web_done">Ты проголосовал за всё! Ждём остальных…</string>
+    <string name="notflix_match_web_match">MATCH!</string>
+    <string name="notflix_match_web_look_tv">Смотрите на телевизор</string>
+    <string name="notflix_match_web_ended">Сеанс Match завершён</string>
+    <string name="notflix_match_web_gone">Этой комнаты Match больше нет. Отсканируй код на телевизоре ещё раз.</string>
+    <string name="notflix_match_web_movie">Фильм</string>
+    <string name="notflix_match_web_series">Сериал</string>
+    <string name="notflix_match_web_top">Больше всего голосов</string>
+    <string name="notflix_match_web_full">Комната заполнена</string>
+</resources>

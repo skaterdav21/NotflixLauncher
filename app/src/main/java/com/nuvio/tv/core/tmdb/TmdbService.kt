@@ -5,6 +5,7 @@ import com.nuvio.tv.data.local.NotflixIntegrationConfig
 import com.nuvio.tv.data.remote.api.TmdbApi
 import com.nuvio.tv.data.remote.api.TmdbRecommendationResult
 import com.nuvio.tv.data.remote.api.TmdbImage
+import com.nuvio.tv.data.remote.api.TmdbDiscoverResult
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -92,8 +93,8 @@ class TmdbService @Inject constructor(
         val code = language.substringBefore('-').lowercase()
         val key = "$mediaType:$tmdbId:$code"
         localizedPosterCache.get(key)?.let { return it.ifEmpty { null } }
-        val response = if (mediaType == "movie") tmdbApi.getMovieImages(tmdbId, tmdbKey(), "$code,null")
-            else tmdbApi.getTvImages(tmdbId, tmdbKey(), "$code,null")
+        val response = if (mediaType == "movie") tmdbApi.getMovieImages(tmdbId, tmdbKey(), "$code,en,null")
+            else tmdbApi.getTvImages(tmdbId, tmdbKey(), "$code,en,null")
         if (!response.isSuccessful) return null
         val poster = selectNotflixPoster(response.body()?.posters.orEmpty(), code)
         localizedPosterCache.put(key, poster.orEmpty())
@@ -627,6 +628,42 @@ class TmdbService @Inject constructor(
             emptyList()
         }
     }
+
+    /** Notflix Match: this week's TMDB trending movies and series, interleaved. */
+    internal suspend fun fetchTrendingWeek(language: String): List<com.nuvio.tv.domain.model.MetaPreview> =
+        withContext(Dispatchers.IO) {
+            if (!tmdbEnabled()) return@withContext emptyList()
+            val lang = normalizeTmdbRequestLanguage(language)
+            try {
+                val key = tmdbKey()
+                val movies = tmdbApi.getTrending("movie", "week", key, lang, 1).body()?.results.orEmpty()
+                    .map { it.toMatchPreview("movie") }
+                val series = tmdbApi.getTrending("tv", "week", key, lang, 1).body()?.results.orEmpty()
+                    .map { it.toMatchPreview("series") }
+                (0 until maxOf(movies.size, series.size)).flatMap { listOfNotNull(movies.getOrNull(it), series.getOrNull(it)) }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.w(TAG, "fetchTrendingWeek failed: ${e.message}")
+                emptyList()
+            }
+        }
+
+    private fun TmdbDiscoverResult.toMatchPreview(apiType: String) = com.nuvio.tv.domain.model.MetaPreview(
+        id = "tmdb:$id",
+        type = com.nuvio.tv.domain.model.ContentType.fromString(apiType),
+        rawType = apiType,
+        name = title?.takeIf { it.isNotBlank() } ?: name.orEmpty(),
+        poster = posterPath?.let { "https://image.tmdb.org/t/p/w342$it" },
+        posterShape = com.nuvio.tv.domain.model.PosterShape.POSTER,
+        background = backdropPath?.let { "https://image.tmdb.org/t/p/w1280$it" },
+        logo = null,
+        description = overview?.takeIf { it.isNotBlank() },
+        releaseInfo = (releaseDate ?: firstAirDate)?.take(4),
+        imdbRating = voteAverage?.toFloat()?.takeIf { it > 0f },
+        ratingSource = com.nuvio.tv.domain.model.RatingSource.TMDB,
+        genres = emptyList()
+    )
 
     private data class LocalizedBrief(val title: String?, val overview: String?)
     private val localizedBriefCache = android.util.LruCache<String, LocalizedBrief>(300)

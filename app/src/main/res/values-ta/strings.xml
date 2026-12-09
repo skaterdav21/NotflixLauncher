@@ -2217,4 +2217,16 @@
     <string name="playback_unavailable_message">எந்த மூல ஆட்-ஆனும் இந்தத் தலைப்பை இயக்க முடியாது. அமைப்புகள் › ஆட்-ஆன்களில் ஒன்றை நிறுவவும் (வழிகாட்டிகள்: r/NotflixTV).</string>
     <string name="settings_home_screen_rows">முகப்புத் திரை வரிசைகள்</string>
     <string name="settings_home_screen_rows_subtitle">உங்கள் முகப்புத் திரையில் வரிசைகளின் வரிசையைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="settings_p2p_cache_memory_only">நினைவகம் மட்டும்</string>
+    <string name="settings_p2p_cache_memory_only_description">டோரண்ட் தரவு RAM-இல் மட்டுமே இருக்கும், சேமிப்பகத்தில் ஒருபோதும் எழுதப்படாது. பின்னோக்கிச் சென்றால் மீண்டும் பதிவிறக்கப்படும்.</string>
+    <string name="subtitle_style_customize_ass">ASS/SSA பாணியைத் தனிப்பயனாக்கு</string>
+    <string name="autosync_status_title">தானியங்கி ஒத்திசைவு நிலை</string>
+    <string name="autosync_status_synced">ஒத்திசைக்கப்பட்டது</string>
+    <string name="autosync_status_not_needed">தேவையில்லை</string>
+    <string name="autosync_status_in_progress">நடைபெறுகிறது</string>
+    <string name="autosync_status_no_fit">பொருந்தாமல் இருக்கலாம்</string>
+    <string name="autosync_status_no_reference">உட்பொதிக்கப்பட்ட துணைத்தலைப்புகள் இல்லை</string>
+    <string name="autosync_status_failed">தோல்வி</string>
+    <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
+    <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
 </resources>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_match_title">Match</string>
+    <string name="notflix_match_subtitle">Kies samen wat jullie kijken</string>
+    <string name="notflix_match_loading">Titels worden klaargezet…</string>
+    <string name="notflix_match_no_network">Verbind de tv met je thuisnetwerk om Match te gebruiken.</string>
+    <string name="notflix_match_empty">Kon geen titels laden. Controleer de verbinding en probeer het opnieuw.</string>
+    <string name="notflix_match_nobody">Wachten tot iemand meedoet…</string>
+    <string name="notflix_match_start">Starten</string>
+    <string name="notflix_match_scan">Scan de code met je telefoon</string>
+    <string name="notflix_match_open_url">of open %1$s in de browser</string>
+    <string name="notflix_match_same_wifi">Telefoons moeten op dezelfde wifi zitten als de tv.</string>
+    <string name="notflix_match_voting">Er wordt gestemd…</string>
+    <string name="notflix_match_voted">%1$d van %2$d</string>
+    <string name="notflix_match_play">Afspelen</string>
+    <string name="notflix_match_keep">Verder zoeken</string>
+    <string name="notflix_match_results">Niet unaniem. Meeste stemmen:</string>
+    <string name="notflix_match_no_results">Jullie waren het nergens over eens</string>
+    <string name="notflix_match_exit">Afsluiten</string>
+    <string name="notflix_match_web_name">Hoe heet je?</string>
+    <string name="notflix_match_web_join">Meedoen</string>
+    <string name="notflix_match_web_waiting">Wachten tot de tv begint…</string>
+    <string name="notflix_match_web_in_room">%1$d in de kamer</string>
+    <string name="notflix_match_web_yes">Ja</string>
+    <string name="notflix_match_web_no">Nee</string>
+    <string name="notflix_match_web_done">Je hebt overal op gestemd! Wachten op de anderen…</string>
+    <string name="notflix_match_web_match">MATCH!</string>
+    <string name="notflix_match_web_look_tv">Kijk naar de tv</string>
+    <string name="notflix_match_web_ended">Deze Match-sessie is voorbij</string>
+    <string name="notflix_match_web_gone">Deze Match-kamer bestaat niet meer. Scan de code op de tv opnieuw.</string>
+    <string name="notflix_match_web_movie">Film</string>
+    <string name="notflix_match_web_series">Serie</string>
+    <string name="notflix_match_web_top">Meeste stemmen</string>
+    <string name="notflix_match_web_full">De kamer is vol</string>
+</resources>

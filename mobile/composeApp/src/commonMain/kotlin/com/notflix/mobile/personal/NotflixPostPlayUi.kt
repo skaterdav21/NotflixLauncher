@@ -132,6 +132,11 @@ fun NotflixRecommendationsHost(
     onReturn: () -> Unit,
 ) {
     if (!visible || items.isEmpty()) return
+    val titleFilter = com.notflix.mobile.age.rememberTitleFilter()
+    val filteredItems = androidx.compose.runtime.remember(items, titleFilter) {
+        titleFilter.items(items).distinctBy { it.stableKey() }.take(8)
+    }
+    if (filteredItems.isEmpty()) return
     Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.88f)).clickable(enabled = false) {}.testTag("notflix-recommendations")) {
         Column(Modifier.align(Alignment.Center).padding(vertical = 24.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Text(
@@ -146,13 +151,23 @@ fun NotflixRecommendationsHost(
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 24.dp),
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                items(items.distinctBy { it.stableKey() }.take(8), key = { it.stableKey() }, contentType = { "postplay_rec" }) { item ->
+                items(filteredItems, key = { it.stableKey() }, contentType = { "postplay_rec" }) { item ->
                     Column(
                         Modifier.width(110.dp).clickable(role = Role.Button) { onOpen(item) },
                         verticalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
+                        val ppContext = coil3.compose.LocalPlatformContext.current
+                        val ppRequest = androidx.compose.runtime.remember(item.poster, ppContext) {
+                            item.poster?.takeIf { it.isNotBlank() }?.let { url ->
+                                coil3.request.ImageRequest.Builder(ppContext)
+                                    .data(url)
+                                    .size(320, 480)
+                                    .precision(coil3.size.Precision.INEXACT)
+                                    .build()
+                            }
+                        }
                         AsyncImage(
-                            model = item.poster,
+                            model = ppRequest,
                             contentDescription = item.name,
                             contentScale = ContentScale.Crop,
                             modifier = Modifier.fillMaxWidth().aspectRatio(2f / 3f).clip(RoundedCornerShape(6.dp)).background(NotflixColors.Card),

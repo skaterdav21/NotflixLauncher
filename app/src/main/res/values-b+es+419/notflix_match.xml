@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_match_title">Match</string>
+    <string name="notflix_match_subtitle">Elijan qué ver entre todos</string>
+    <string name="notflix_match_loading">Preparando títulos…</string>
+    <string name="notflix_match_no_network">Conecta la TV a la red de tu casa para usar Match.</string>
+    <string name="notflix_match_empty">No se pudieron cargar títulos. Revisa la conexión e inténtalo de nuevo.</string>
+    <string name="notflix_match_nobody">Esperando a que alguien se una…</string>
+    <string name="notflix_match_start">Empezar</string>
+    <string name="notflix_match_scan">Escaneen el código con el celular</string>
+    <string name="notflix_match_open_url">o abran %1$s en el navegador</string>
+    <string name="notflix_match_same_wifi">Los celulares tienen que estar en el mismo wifi que la TV.</string>
+    <string name="notflix_match_voting">Votando…</string>
+    <string name="notflix_match_voted">%1$d de %2$d</string>
+    <string name="notflix_match_play">Reproducir</string>
+    <string name="notflix_match_keep">Seguir buscando</string>
+    <string name="notflix_match_results">No hubo unanimidad. Lo más votado:</string>
+    <string name="notflix_match_no_results">No se pusieron de acuerdo en nada</string>
+    <string name="notflix_match_exit">Salir</string>
+    <string name="notflix_match_web_name">¿Cómo te llamas?</string>
+    <string name="notflix_match_web_join">Entrar</string>
+    <string name="notflix_match_web_waiting">Esperando a que empiece en la TV…</string>
+    <string name="notflix_match_web_in_room">%1$d en la sala</string>
+    <string name="notflix_match_web_yes">Me late</string>
+    <string name="notflix_match_web_no">Paso</string>
+    <string name="notflix_match_web_done">¡Ya votaste todo! Esperando a los demás…</string>
+    <string name="notflix_match_web_match">¡MATCH!</string>
+    <string name="notflix_match_web_look_tv">Miren la TV</string>
+    <string name="notflix_match_web_ended">La sesión de Match terminó</string>
+    <string name="notflix_match_web_gone">Esta sala de Match ya no existe. Escanea otra vez el código de la TV.</string>
+    <string name="notflix_match_web_movie">Película</string>
+    <string name="notflix_match_web_series">Serie</string>
+    <string name="notflix_match_web_top">Lo más votado</string>
+    <string name="notflix_match_web_full">La sala está llena</string>
+</resources>

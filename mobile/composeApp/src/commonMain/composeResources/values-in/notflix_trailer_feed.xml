@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_nav_trailers">Trailer</string>
+    <string name="notflix_show_trailer_feed_title">Tampilkan tab Trailer</string>
+    <string name="notflix_show_trailer_feed_desc">Geser trailer judul populer dari bilah bawah</string>
+    <string name="notflix_trailers_empty">Belum ada trailer. Coba lagi nanti.</string>
+    <string name="notflix_trailers_sound_on">Suara</string>
+    <string name="notflix_trailers_sound_off">Bisu</string>
+</resources>

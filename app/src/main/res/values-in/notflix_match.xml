@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_match_title">Match</string>
+    <string name="notflix_match_subtitle">Pilih bersama mau nonton apa</string>
+    <string name="notflix_match_loading">Menyiapkan judul…</string>
+    <string name="notflix_match_no_network">Sambungkan TV ke jaringan rumah untuk memakai Match.</string>
+    <string name="notflix_match_empty">Judul tidak dapat dimuat. Periksa koneksi lalu coba lagi.</string>
+    <string name="notflix_match_nobody">Menunggu seseorang bergabung…</string>
+    <string name="notflix_match_start">Mulai</string>
+    <string name="notflix_match_scan">Pindai kode dengan ponsel</string>
+    <string name="notflix_match_open_url">atau buka %1$s di browser</string>
+    <string name="notflix_match_same_wifi">Ponsel harus berada di Wi-Fi yang sama dengan TV.</string>
+    <string name="notflix_match_voting">Sedang memilih…</string>
+    <string name="notflix_match_voted">%1$d dari %2$d</string>
+    <string name="notflix_match_play">Putar</string>
+    <string name="notflix_match_keep">Terus cari</string>
+    <string name="notflix_match_results">Tidak ada kata sepakat. Paling banyak dipilih:</string>
+    <string name="notflix_match_no_results">Kalian tidak sepakat soal apa pun</string>
+    <string name="notflix_match_exit">Keluar</string>
+    <string name="notflix_match_web_name">Siapa namamu?</string>
+    <string name="notflix_match_web_join">Gabung</string>
+    <string name="notflix_match_web_waiting">Menunggu TV memulai…</string>
+    <string name="notflix_match_web_in_room">%1$d di ruangan</string>
+    <string name="notflix_match_web_yes">Ya</string>
+    <string name="notflix_match_web_no">Tidak</string>
+    <string name="notflix_match_web_done">Kamu sudah memilih semuanya! Menunggu yang lain…</string>
+    <string name="notflix_match_web_match">MATCH!</string>
+    <string name="notflix_match_web_look_tv">Lihat ke TV</string>
+    <string name="notflix_match_web_ended">Sesi Match ini sudah selesai</string>
+    <string name="notflix_match_web_gone">Ruang Match ini sudah tidak ada. Pindai lagi kode di TV.</string>
+    <string name="notflix_match_web_movie">Film</string>
+    <string name="notflix_match_web_series">Serial</string>
+    <string name="notflix_match_web_top">Paling banyak dipilih</string>
+    <string name="notflix_match_web_full">Ruangan sudah penuh</string>
+</resources>

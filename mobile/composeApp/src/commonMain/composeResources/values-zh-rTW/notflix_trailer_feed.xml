@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_nav_trailers">預告片</string>
+    <string name="notflix_show_trailer_feed_title">顯示「預告片」分頁</string>
+    <string name="notflix_show_trailer_feed_desc">在底部列中滑動觀看熱門作品的預告片</string>
+    <string name="notflix_trailers_empty">目前沒有預告片，請稍後再試。</string>
+    <string name="notflix_trailers_sound_on">聲音</string>
+    <string name="notflix_trailers_sound_off">靜音</string>
+</resources>

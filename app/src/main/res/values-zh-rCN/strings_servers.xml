@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="servers_failure_remote_playback">在家庭网络之外，Plex 仅允许拥有 Plex Pass 或 Remote Watch Pass 时从此服务器播放。</string>
+    <string name="plex_code_waiting">正在等待输入代码…</string>
+    <string name="plex_servers_title">选择服务器</string>
+    <string name="plex_servers_subtitle">已以 %1$s 身份登录 Plex。</string>
+    <string name="plex_servers_finding">正在查找你的服务器…</string>
+    <string name="plex_servers_checking">正在检查每台服务器的连接方式…</string>
+    <string name="plex_servers_none">此账号没有可用的 Plex Media Server。</string>
+    <string name="plex_server_owned">你的服务器</string>
+    <string name="plex_server_shared">与你共享</string>
+    <string name="plex_reach_local">家庭网络</string>
+    <string name="plex_reach_remote">互联网</string>
+    <string name="plex_reach_relay_detail">Plex Relay 会限制视频画质</string>
+    <string name="plex_users_title">选择 Plex Home 用户</string>
+    <string name="plex_users_subtitle">谁在 %1$s 上观看？</string>
+    <string name="plex_user_admin">管理员</string>
+    <string name="plex_user_managed">受管理用户</string>
+    <string name="plex_pin_wrong">PIN 错误，请重试。</string>
+    <string name="plex_signing_in">正在登录…</string>
+    <string name="plex_add_description">在 plex.tv/link 使用代码登录。</string>
+    <string name="plex_sign_in_subtitle">将这台电视关联到你的 Plex 账号。你的 Plex 密码绝不会在这里输入。</string>
+    <string name="plex_code_starting">正在获取代码…</string>
+    <string name="plex_code_instructions">在手机或电脑上打开 %1$s，登录 Plex 并输入此代码。</string>
+    <string name="plex_code_expired">此代码已过期。</string>
+    <string name="plex_new_code">新代码</string>
+    <string name="plex_reach_offline">离线</string>
+    <string name="plex_reach_offline_detail">无法从这台电视访问</string>
+    <string name="plex_reach_relay">Plex Relay</string>
+    <string name="plex_user_pin">PIN</string>
+    <string name="plex_pin_hint">PIN</string>
+    <string name="plex_pin_title">%1$s 的 PIN</string>
+</resources>

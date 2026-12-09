@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_no_sources_title">A Notflixnek nincs saját tartalma</string>
+    <string name="notflix_no_sources_body">Filmek és sorozatok nézéséhez adj hozzá bővítményeket: nyisd meg a Bővítményeket, válaszd ezt: „Bővítmény telepítése”, és illeszd be a linket (általában manifest.json-ra végződik). Telefonról kényelmesebb: olvasd be a QR-kódot ugyanezen a képernyőn.</string>
+    <string name="notflix_no_sources_account">Ha a bővítményeid egy Nuvio-fiókban vannak, jelentkezz be, és maguktól betöltődnek.</string>
+    <string name="notflix_no_sources_action">Bővítmények hozzáadása</string>
+</resources>

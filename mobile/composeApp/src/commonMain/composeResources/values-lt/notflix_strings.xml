@@ -207,4 +207,6 @@
     <string name="notflix_tv_calendar_episode">S%1$d:E%2$d</string>
     <string name="notflix_kids_folder_animated_series">Animaciniai serialai</string>
     <string name="notflix_kids_folder_family_series">Šeimos serialai</string>
+    <string name="notflix_postplay_watch_credits">Žiūrėti titrus</string>
+    <string name="notflix_no_stream_addons_title">Nė vienas tavo priedas neteikia vaizdo įrašų</string>
 </resources>

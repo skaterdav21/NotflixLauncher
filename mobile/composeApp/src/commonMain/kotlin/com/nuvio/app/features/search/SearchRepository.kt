@@ -75,6 +75,11 @@ object SearchRepository {
     private var discoverSources: List<DiscoverCatalogOption> = emptyList()
     private var lastDiscoverRequestKey: DiscoverRequestKey? = null
 
+    private val IMDB_ID_IN_QUERY = Regex("""\b(tt\d{5,10})\b""", RegexOption.IGNORE_CASE)
+
+    internal fun extractImdbIdFromQuery(query: String): String? =
+        IMDB_ID_IN_QUERY.find(query.trim())?.groupValues?.getOrNull(1)?.lowercase()
+
     fun search(
         query: String,
         addons: List<ManagedAddon>,
@@ -85,6 +90,8 @@ object SearchRepository {
             clear()
             return
         }
+        val imdbId = extractImdbIdFromQuery(normalizedQuery)
+        val effectiveQuery = imdbId ?: normalizedQuery
 
         val enabledAddons = addons.enabledAddons()
         val hasPendingAddonManifests = enabledAddons.hasPendingEnabledManifests()
@@ -108,9 +115,9 @@ object SearchRepository {
 
         val requests = buildSearchRequests(
             addons = activeAddons,
-            query = normalizedQuery,
+            query = effectiveQuery,
         )
-        if (requests.isEmpty() && serverSearches.isEmpty()) {
+        if (requests.isEmpty() && serverSearches.isEmpty() && imdbId == null) {
             activeJob?.cancel()
             lastRequestKey = null
             _uiState.value = SearchUiState(
@@ -121,7 +128,7 @@ object SearchRepository {
         }
 
         val requestKey = buildString {
-            append(normalizedQuery.lowercase())
+            append(effectiveQuery.lowercase())
             append('|')
             append(HomeCatalogSettingsRepository.snapshot().hideUnreleasedContent)
             append('|')
@@ -137,11 +144,46 @@ object SearchRepository {
                 append(ref.connection.selectedLibraries(ref.kind).joinToString(",") { it.id })
             }
         }
+        val imdbLoader: List<suspend () -> HomeCatalogSection> = if (imdbId != null) {
+            listOf(suspend {
+                val meta = com.nuvio.app.features.details.MetaDetailsRepository.fetch("movie", imdbId)
+                    ?: com.nuvio.app.features.details.MetaDetailsRepository.fetch("series", imdbId)
+                    ?: error("No IMDb match for $imdbId")
+                val preview = MetaPreview(
+                    id = meta.id.ifBlank { imdbId },
+                    type = meta.type.ifBlank { "movie" },
+                    name = meta.name,
+                    poster = meta.poster,
+                    banner = meta.background,
+                    logo = meta.logo,
+                    description = meta.description,
+                    releaseInfo = meta.releaseInfo,
+                    imdbRating = meta.imdbRating,
+                    genres = meta.genres,
+                    runtime = meta.runtime,
+                )
+                HomeCatalogSection(
+                    key = "imdb:$imdbId",
+                    title = "IMDb",
+                    subtitle = imdbId,
+                    addonName = "IMDb",
+                    target = com.nuvio.app.features.catalog.CatalogTarget.Addon(
+                        manifestUrl = "imdb",
+                        contentType = preview.type,
+                        catalogId = "imdb",
+                    ),
+                    items = listOf(preview),
+                )
+            })
+        } else {
+            emptyList()
+        }
         val loaders: List<suspend () -> HomeCatalogSection> =
-            requests.map { request -> suspend { request.toSection(forceRefresh = forceRefresh) } } +
+            imdbLoader +
+                requests.map { request -> suspend { request.toSection(forceRefresh = forceRefresh) } } +
                 serverSearches.map { ref ->
                     suspend {
-                        ServerCatalog.searchSection(ref, normalizedQuery).also { section ->
+                        ServerCatalog.searchSection(ref, effectiveQuery).also { section ->
                             require(section.items.isNotEmpty()) {
                                 getString(Res.string.search_error_no_results_for_catalog, section.title)
                             }

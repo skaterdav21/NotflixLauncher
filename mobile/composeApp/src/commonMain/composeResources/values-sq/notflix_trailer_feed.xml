@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_nav_trailers">Trailerat</string>
+    <string name="notflix_show_trailer_feed_title">Shfaq skedën Trailerat</string>
+    <string name="notflix_show_trailer_feed_desc">Rrëshqit nëpër trailerat e titujve të njohur nga shiriti i poshtëm</string>
+    <string name="notflix_trailers_empty">Nuk ka trailera tani. Provo më vonë.</string>
+    <string name="notflix_trailers_sound_on">Zëri</string>
+    <string name="notflix_trailers_sound_off">Pa zë</string>
+</resources>

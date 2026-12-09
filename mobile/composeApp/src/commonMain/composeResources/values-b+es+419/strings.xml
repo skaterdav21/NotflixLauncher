@@ -322,7 +322,7 @@
     <string name="compose_settings_page_playback">Reproducción</string>
     <string name="compose_settings_page_privacy_policy">Política de privacidad</string>
     <string name="compose_settings_page_root">Configuración</string>
-    <string name="compose_settings_page_streams">Fuentes</string>
+    <string name="compose_settings_page_streams">Streams</string>
     <string name="compose_settings_page_tmdb_enrichment">Enriquecimiento de TMDB</string>
     <string name="compose_settings_page_tracking">Seguimiento</string>
     <string name="compose_settings_root_account_description">Estado de cuenta y sincronización</string>
@@ -1447,7 +1447,7 @@
     <string name="compose_settings_page_notifications">Notificaciones</string>
     <string name="compose_settings_page_plugins">Plugins</string>
     <string name="compose_settings_page_poster_customization">Personalización de póster</string>
-    <string name="settings_appearance_section_streams">CORRIENTES</string>
+    <string name="settings_appearance_section_streams">STREAMS</string>
     <string name="compose_settings_page_supporters_contributors">Patrocinadores y colaboradores</string>
     <string name="compose_settings_page_trakt">Trakt</string>
     <string name="compose_settings_root_about_section">ACERCA DE</string>
@@ -2480,4 +2480,15 @@
     <string name="subtitle_customize_ass">Personalizar estilo ASS/SSA</string>
     <string name="subtitle_shadow_size">Tamaño de la sombra</string>
     <string name="subtitle_reset_appearance">Restablecer apariencia</string>
+    <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
+    <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
+    <string name="notflix_config_export_title">Exportar configuración (JSON)</string>
+    <string name="notflix_config_export_sub">Guarda o comparte solo tus preferencias de Notflix (sin complementos ni claves privadas).</string>
+    <string name="notflix_config_export_done">Configuración exportada</string>
+    <string name="notflix_config_import_title">Importar configuración (JSON)</string>
+    <string name="notflix_config_import_sub">Restaura tus preferencias de Notflix desde una copia JSON local.</string>
+    <string name="notflix_config_import_done">Configuración importada</string>
+    <string name="notflix_config_import_error">No se pudo importar la configuración</string>
+    <string name="notflix_config_import_hint">Pega una copia JSON de preferencias de Notflix.</string>
+    <string name="notflix_config_import_action">Importar</string>
 </resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_no_sources_title">В Notflix нет собственного контента</string>
+    <string name="notflix_no_sources_body">Чтобы смотреть фильмы и сериалы, добавьте аддоны: откройте Аддоны, вставьте ссылку аддона (обычно она заканчивается на manifest.json) и нажмите «Установить аддон».</string>
+    <string name="notflix_no_sources_account">Если ваши аддоны сохранены в аккаунте Nuvio, войдите в него, и они загрузятся сами.</string>
+    <string name="notflix_no_sources_action">Добавить аддоны</string>
+</resources>

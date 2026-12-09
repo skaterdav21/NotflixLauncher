@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_no_sources_title">O Notflix não traz conteúdo próprio</string>
+    <string name="notflix_no_sources_body">Para ver filmes e séries, adicione addons: abra Addons, cole o link do addon (geralmente termina em manifest.json) e toque em “Instalar Addon”.</string>
+    <string name="notflix_no_sources_account">Se seus addons estiverem salvos em uma conta Nuvio, entre nela e eles carregam sozinhos.</string>
+    <string name="notflix_no_sources_action">Adicionar addons</string>
+</resources>

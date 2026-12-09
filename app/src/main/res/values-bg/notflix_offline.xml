@@ -2,6 +2,7 @@
 <resources>
     <string name="notflix_offline_title">Изтегляния</string>
     <string name="notflix_offline_receive">Получаване от телефона</string>
+    <string name="notflix_offline_new_code">Нов код</string>
     <string name="notflix_offline_pairing">Ръчно въвеждане: %1$s · %2$s. Кодът е валиден 5 минути.</string>
     <string name="notflix_offline_scan">Сканирайте с камерата на телефона, за да отворите Изтегляния в Notflix.</string>
     <string name="notflix_offline_expired">Сесията изтече. Изберете „Получаване от телефона“, за да се свържете отново.</string>
@@ -12,5 +13,4 @@
     <string name="notflix_offline_choose_source">Изберете източник за изтегляне</string>
     <string name="notflix_offline_started">Изтеглянето е в опашката</string>
     <string name="notflix_offline_failed">Този файл не можа да бъде отворен или изтеглен. Опитайте с директен видеофайл.</string>
-    <string name="notflix_offline_new_code">Нов код</string>
 </resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_no_sources_title">У Notflix немає власного контенту</string>
+    <string name="notflix_no_sources_body">Щоб дивитися фільми й серіали, додайте адони: відкрийте Адони, виберіть «Встановити адон» і вставте посилання (зазвичай закінчується на manifest.json). З телефона зручніше: відскануйте QR-код на цьому ж екрані.</string>
+    <string name="notflix_no_sources_account">Якщо ваші адони збережено в обліковому записі Nuvio, увійдіть, і вони завантажаться самі.</string>
+    <string name="notflix_no_sources_action">Додати адони</string>
+</resources>

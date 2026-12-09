@@ -974,8 +974,12 @@ private fun NotflixSearchPoster(
         var posterIndex by remember(candidates) { mutableIntStateOf(0) }
         val poster = candidates.getOrNull(posterIndex)
         if (poster != null) {
+            val ctx = androidx.compose.ui.platform.LocalContext.current
+            val request = remember(ctx, poster) {
+                coil3.request.ImageRequest.Builder(ctx).data(poster).size(320, 480).build()
+            }
             AsyncImage(
-                model = poster,
+                model = request,
                 contentDescription = title,
                 modifier = Modifier.fillMaxSize(),
                 contentScale = ContentScale.Crop,

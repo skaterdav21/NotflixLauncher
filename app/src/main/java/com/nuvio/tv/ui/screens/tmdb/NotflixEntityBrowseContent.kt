@@ -498,8 +498,12 @@ private fun NotflixEntityBackdrop(backdrop: String?, backdropKey: String?) {
     Box(Modifier.fillMaxSize().testTag("notflix-entity-backdrop")) {
         val url = shownUrl
         if (url != null) {
+            val ctx = androidx.compose.ui.platform.LocalContext.current
+            val request = remember(ctx, url) {
+                coil3.request.ImageRequest.Builder(ctx).data(url).size(1280, 720).build()
+            }
             AsyncImage(
-                model = url,
+                model = request,
                 contentDescription = null,
                 modifier = Modifier.fillMaxSize().graphicsLayer { alpha = fade.value },
                 contentScale = ContentScale.Crop,

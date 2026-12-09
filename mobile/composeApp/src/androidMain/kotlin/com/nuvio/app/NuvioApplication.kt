@@ -6,6 +6,7 @@ import android.content.Context
 import android.os.Build
 import coil3.ImageLoader
 import coil3.SingletonImageLoader
+import coil3.bitmapFactoryMaxParallelism
 import coil3.disk.DiskCache
 import coil3.gif.AnimatedImageDecoder
 import coil3.gif.GifDecoder
@@ -13,6 +14,8 @@ import coil3.memory.MemoryCache
 import coil3.network.cachecontrol.CacheControlCacheStrategy
 import coil3.network.ktor3.KtorNetworkFetcherFactory
 import coil3.request.CachePolicy
+import coil3.request.allowHardware
+import coil3.request.allowRgb565
 import coil3.request.crossfade
 import coil3.size.Precision
 import coil3.svg.SvgDecoder
@@ -46,6 +49,9 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
             // Disable global crossfade so memory-cache hits paint on Frame 0 during fast scroll.
             .crossfade(false)
             .precision(Precision.INEXACT)
+            .allowHardware(Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
+            .allowRgb565(true)
+            .bitmapFactoryMaxParallelism(if (totalRamMb <= 3072) 3 else 6)
             .diskCachePolicy(CachePolicy.ENABLED)
             .memoryCachePolicy(CachePolicy.ENABLED)
             .memoryCache {
@@ -56,7 +62,7 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
             .diskCache {
                 DiskCache.Builder()
                     .directory(cacheDir.resolve("image_cache").toOkioPath())
-                    .maxSizeBytes(150L * 1024L * 1024L)
+                    .maxSizeBytes(250L * 1024L * 1024L)
                     .build()
             }
             .components {

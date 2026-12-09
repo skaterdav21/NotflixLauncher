@@ -2312,4 +2312,16 @@
     <string name="playback_unavailable_message">Kein Quellen-Add-on kann diesen Titel abspielen. Installiere eines unter Einstellungen › Add-ons (Anleitungen auf r/NotflixTV).</string>
     <string name="settings_home_screen_rows">Startbildschirm-Reihen</string>
     <string name="settings_home_screen_rows_subtitle">Lege die Reihenfolge der Reihen auf deinem Startbildschirm fest</string>
+    <string name="settings_p2p_cache_memory_only">Nur Arbeitsspeicher</string>
+    <string name="settings_p2p_cache_memory_only_description">Torrent-Daten bleiben im RAM und werden nie in den Speicher geschrieben. Beim Zurückspulen werden sie erneut geladen.</string>
+    <string name="subtitle_style_customize_ass">ASS/SSA-Stil anpassen</string>
+    <string name="autosync_status_title">Auto-Sync-Status</string>
+    <string name="autosync_status_synced">Synchronisiert</string>
+    <string name="autosync_status_not_needed">Nicht nötig</string>
+    <string name="autosync_status_in_progress">Läuft</string>
+    <string name="autosync_status_no_fit">Passt evtl. nicht</string>
+    <string name="autosync_status_no_reference">Keine eingebetteten Untertitel</string>
+    <string name="autosync_status_failed">Fehlgeschlagen</string>
+    <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
+    <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
 </resources>

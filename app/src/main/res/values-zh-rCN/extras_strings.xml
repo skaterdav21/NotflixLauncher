@@ -75,4 +75,9 @@
     <string name="extras_ui_scale_title">界面大小</string>
     <string name="extras_ui_scale_desc">调整电视上菜单、海报和文字的整体大小</string>
     <string name="extras_addon_rename_title">重命名插件</string>
+    <string name="notflix_show_my_list_title">显示“我的列表”行</string>
+    <string name="notflix_show_my_list_desc">在首页显示你保存的内容</string>
+    <string name="notflix_show_for_you_title">显示“为你推荐”行</string>
+    <string name="notflix_show_for_you_desc">在首页显示根据你的观看推荐的内容</string>
+    <string name="parental_age_rating">年龄分级</string>
 </resources>

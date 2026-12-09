@@ -115,7 +115,9 @@ fun HomeScreen(
     /** M66: KIDS notice shortcut to Settings → Integraciones → Notflix. */
     onNavigateToNotflixIntegrations: () -> Unit = {},
     onOpenMusic: () -> Unit = {},
-    onOpenLibrary: () -> Unit = {} // Launcher: the gear panel's Library button
+    onOpenLibrary: () -> Unit = {}, // Launcher: the gear panel's Library button
+    /** Empty Home without add-ons: shortcut to the add-on manager (install by link or QR). */
+    onNavigateToAddons: () -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val notflix = LocalNotflixPresentation.current.active
@@ -401,6 +403,7 @@ fun HomeScreen(
             notflix -> NotflixHomeContent(
                 state = notflixHomeEntryState(uiState), memory = viewModel.notflixMemory, enriched = notflixEnriched,
                 loadLocalizedPoster = viewModel::loadNotflixPoster,
+                localizePick = viewModel::localizeNotflixPick,
                 onDetail = onNavigateToDetailStable,
                 onPlay = { id, type, base -> onNavigateToBillboardPlay(id, type, base, !effectiveAutoplayEnabled) },
                 onContinue = onContinueWatchingClickStable,
@@ -423,6 +426,7 @@ fun HomeScreen(
                 top10SeriesRow = top10SeriesRow,
                 top10KidsRow = top10KidsRow,
                 onOpenIntegrations = onNavigateToNotflixIntegrations,
+                onOpenAddons = onNavigateToAddons,
                 onLongPress = onCatalogItemLongPress,
                 onRetry = { viewModel.onEvent(HomeEvent.OnRetry) },
                 showAppsRow = hasInstalledAppsContent

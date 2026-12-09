@@ -71,6 +71,19 @@ fun List<MetaPreview>.withCustomPosterUrls(
 }
 
 /**
+ * Re-applies (or clears) a custom poster URL overlay on a [MetaPreview].
+ * Restores the original poster from [MetaPreview.rawPosterUrl] before applying [pattern].
+ */
+fun MetaPreview.reapplyCustomPosterUrl(pattern: String): MetaPreview {
+    val restored = if (rawPosterUrl != null) copy(poster = rawPosterUrl) else this
+    if (pattern.isBlank()) return restored
+    return restored.withCustomPosterUrl(pattern)
+}
+
+fun List<MetaPreview>.reapplyCustomPosterUrls(pattern: String): List<MetaPreview> =
+    map { it.reapplyCustomPosterUrl(pattern) }
+
+/**
  * Applies a custom poster URL pattern to a [Meta] (detail screen).
  * Same logic as [MetaPreview.withCustomPosterUrl].
  */

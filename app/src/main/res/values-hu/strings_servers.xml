@@ -105,4 +105,12 @@
     <string name="silo_error_temporary_password">Először módosítsd az ideiglenes jelszavadat a Silo webes felületén, majd jelentkezz be újra.</string>
     <string name="silo_error_password_off">Ezen a szerveren ki van kapcsolva a jelszavas bejelentkezés. Használj helyette kódot.</string>
     <string name="silo_error_too_many_tries">Túl sok próbálkozás. Várj egy kicsit, és próbáld újra.</string>
+    <string name="plex_pin_wrong">Hibás PIN-kód. Próbáld újra.</string>
+    <string name="plex_signing_in">Bejelentkezés…</string>
+    <string name="plex_code_starting">Kód lekérése…</string>
+    <string name="plex_code_expired">Ez a kód lejárt.</string>
+    <string name="plex_new_code">Új kód</string>
+    <string name="plex_user_pin">PIN</string>
+    <string name="plex_pin_hint">PIN</string>
+    <string name="plex_pin_title">%1$s PIN-kódja</string>
 </resources>

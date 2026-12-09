@@ -205,4 +205,6 @@
     <string name="notflix_tv_calendar_episode">S%1$d:E%2$d</string>
     <string name="notflix_kids_folder_animated_series">Serialet e animuara</string>
     <string name="notflix_kids_folder_family_series">Serialet familjare</string>
+    <string name="notflix_postplay_watch_credits">Shiko kreditet</string>
+    <string name="notflix_no_stream_addons_title">Asnjë nga shtesat e tua nuk jep video</string>
 </resources>

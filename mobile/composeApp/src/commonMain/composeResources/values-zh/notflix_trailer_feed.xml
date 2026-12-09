@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_nav_trailers">预告片</string>
+    <string name="notflix_show_trailer_feed_title">显示“预告片”标签</string>
+    <string name="notflix_show_trailer_feed_desc">在底部栏中滑动观看热门作品的预告片</string>
+    <string name="notflix_trailers_empty">暂无预告片，请稍后再试。</string>
+    <string name="notflix_trailers_sound_on">声音</string>
+    <string name="notflix_trailers_sound_off">静音</string>
+</resources>

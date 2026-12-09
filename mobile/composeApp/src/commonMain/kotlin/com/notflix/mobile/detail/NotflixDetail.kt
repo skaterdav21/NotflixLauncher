@@ -191,6 +191,32 @@ fun NotflixDetailContent(
     var savedSeason by rememberSaveable(meta.id) { mutableStateOf<Int?>(null) }
     val season = savedSeason?.takeIf { it in episodesBySeason } ?: NotflixDetailRules.initialSeason(seasons, preferredSeason)
     val episodes = season?.let { episodesBySeason[it] }.orEmpty()
+    val prefetchContext = coil3.compose.LocalPlatformContext.current
+    LaunchedEffect(episodes, related, prefetchContext) {
+        val loader = coil3.SingletonImageLoader.get(prefetchContext)
+        episodes.take(4).forEach { ep ->
+            ep.thumbnail?.takeIf { it.isNotBlank() }?.let { url ->
+                loader.enqueue(
+                    coil3.request.ImageRequest.Builder(prefetchContext)
+                        .data(url)
+                        .size(360, 204)
+                        .precision(coil3.size.Precision.INEXACT)
+                        .build(),
+                )
+            }
+        }
+        related.take(6).forEach { sim ->
+            (sim.poster ?: sim.rawPosterUrl)?.takeIf { it.isNotBlank() }?.let { url ->
+                loader.enqueue(
+                    coil3.request.ImageRequest.Builder(prefetchContext)
+                        .data(url)
+                        .size(320, 480)
+                        .precision(coil3.size.Precision.INEXACT)
+                        .build(),
+                )
+            }
+        }
+    }
 
     val ratingMedia = remember(meta) { meta.ratingReference() }
     val ratingState by rememberRatingState(ratingMedia)
@@ -410,8 +436,19 @@ fun NotflixDetailContent(
                                         fontSize = 17.sp, lineHeight = 18.sp, maxLines = 3,
                                         overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(7.dp),
                                     )
+                                    val similarContext = coil3.compose.LocalPlatformContext.current
+                                    val similarUrl = item.poster ?: item.rawPosterUrl
+                                    val similarRequest = remember(similarUrl, similarContext) {
+                                        similarUrl?.takeIf { it.isNotBlank() }?.let { url ->
+                                            coil3.request.ImageRequest.Builder(similarContext)
+                                                .data(url)
+                                                .size(320, 480)
+                                                .precision(coil3.size.Precision.INEXACT)
+                                                .build()
+                                        }
+                                    }
                                     AsyncImage(
-                                        model = item.poster ?: item.rawPosterUrl,
+                                        model = similarRequest,
                                         contentDescription = null,
                                         contentScale = ContentScale.Crop,
                                         modifier = Modifier.fillMaxSize(),
@@ -475,6 +512,13 @@ fun NotflixDetailContent(
     }
 }
 
+private val DetailHeaderScrim = Brush.verticalGradient(
+    0f to Color.Black.copy(alpha = 0.45f),
+    0.3f to Color.Transparent,
+    0.75f to Color.Transparent,
+    1f to NotflixColors.Background,
+)
+
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun DetailHeader(
@@ -507,23 +551,25 @@ private fun DetailHeader(
     val myListLabel = stringResource(if (isSaved) Res.string.notflix_in_my_list else Res.string.notflix_my_list)
     Column {
         Box(Modifier.fillMaxWidth().aspectRatio(if (compact) 2.2f else 16f / 9f).background(NotflixColors.Card)) {
+            val platformContext = coil3.compose.LocalPlatformContext.current
+            val headerImageUrl = meta.background ?: meta.poster
+            val headerRequest = remember(headerImageUrl, platformContext) {
+                headerImageUrl?.takeIf { it.isNotBlank() }?.let { url ->
+                    coil3.request.ImageRequest.Builder(platformContext)
+                        .data(url)
+                        .size(1280, 720)
+                        .precision(coil3.size.Precision.INEXACT)
+                        .build()
+                }
+            }
             AsyncImage(
-                model = meta.background ?: meta.poster,
+                model = headerRequest,
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
                 alignment = Alignment.TopCenter,
                 modifier = Modifier.fillMaxSize(),
             )
-            Box(
-                Modifier.fillMaxSize().background(
-                    Brush.verticalGradient(
-                        0f to Color.Black.copy(alpha = 0.45f),
-                        0.3f to Color.Transparent,
-                        0.75f to Color.Transparent,
-                        1f to NotflixColors.Background,
-                    ),
-                ),
-            )
+            Box(Modifier.fillMaxSize().background(DetailHeaderScrim))
             RoundIcon(
                 Icons.AutoMirrored.Filled.ArrowBack, stringResource(Res.string.notflix_detail_back), onBack,
                 Modifier.align(Alignment.TopStart).windowInsetsPadding(WindowInsets.statusBars).padding(start = 10.dp, top = 6.dp)
@@ -937,8 +983,18 @@ private fun EpisodeRow(
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(width = 116.dp, height = 66.dp).clip(RoundedCornerShape(5.dp)).background(NotflixColors.Card)) {
+                val epContext = coil3.compose.LocalPlatformContext.current
+                val epThumbRequest = remember(video.thumbnail, epContext) {
+                    video.thumbnail?.takeIf { it.isNotBlank() }?.let { url ->
+                        coil3.request.ImageRequest.Builder(epContext)
+                            .data(url)
+                            .size(360, 204)
+                            .precision(coil3.size.Precision.INEXACT)
+                            .build()
+                    }
+                }
                 AsyncImage(
-                    model = video.thumbnail,
+                    model = epThumbRequest,
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
                     modifier = Modifier.fillMaxSize(),

@@ -189,13 +189,16 @@
     <string name="notflix_whats_new_about_title">Τι νέο σε αυτή την έκδοση</string>
     <string name="notflix_whats_new_about_subtitle">Δείτε τις αλλαγές της έκδοσης %1$s</string>
     <string-array name="notflix_whats_new_items">
-        <item>Επιλογέας χρώματος θέματος με διακριτικό χρωματισμένο φόντο και προσαρμόσιμο μέγεθος διεπαφής TV (60%–130%) στην Εμφάνιση.</item>
-        <item>Κουμπιά «Μου αρέσει» και «Δεν με ενδιαφέρει» σε λεπτομέρειες και banner για καλύτερες προτάσεις ανά προφίλ.</item>
-        <item>Οι βαθμολογίες επεισοδίων χρησιμοποιούν πλέον SeriesGraph και TMDB ως εναλλακτική ώστε σχεδόν κάθε σειρά να έχει βαθμολογία.</item>
-        <item>Αυτόματη παράλειψη ψεύτικων ή μη αποθηκευμένων ροών (έως 10 προσπάθειες) και ταχύτερη αυτόματη αναπαραγωγή επεισοδίων.</item>
-        <item>Μετονομασία πρόσθετων, εμφάνιση/απόκρυψη σειρών Top 10 και επιλογή πληκτρολογίου Notflix ή συστήματος.</item>
-        <item>Βελτιωμένες τοπικές αφίσες και διορθώσεις σταθερότητας.</item>
+        <item>Contextual help panel in Settings: see a clear explanation for every option as you move with the remote.</item>
+        <item>External .ttf and .otf subtitle fonts: import and pick your own fonts in Playback settings (ExoPlayer and MPV).</item>
+        <item>Smarter end-of-episode credits detection (chapters, subtitles, and runtime fallback) with live countdown on Next Episode.</item>
+        <item>Search directly by pasting an IMDb link or tt... ID.</item>
+        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
+        <item>Fixes for Season selector focus, resuming movies from Continue Watching, and Ambient Mode catalogs.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Κλειδί Notflix</string>
     <string name="notflix_tmdb_attribution">Αυτό το προϊόν χρησιμοποιεί το API του TMDB αλλά δεν υποστηρίζεται ούτε πιστοποιείται από το TMDB.</string>
+    <string name="notflix_no_stream_addons_title">Κανένα από τα πρόσθετά σου δεν παρέχει βίντεο</string>
+    <string name="notflix_show_watch_today_title">Show "Watch today" button</string>
+    <string name="notflix_show_watch_today_desc">Show the quick-pick button in the top-right corner of Home.</string>
 </resources>

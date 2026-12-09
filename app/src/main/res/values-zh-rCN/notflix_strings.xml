@@ -189,13 +189,16 @@
     <string name="notflix_whats_new_about_title">此版本的新功能</string>
     <string name="notflix_whats_new_about_subtitle">查看版本 %1$s 的更改</string>
     <string-array name="notflix_whats_new_items">
-        <item>外观设置新增主题色（搭配微调深色背景）与可自定义的电视界面大小（60%–130%）。</item>
-        <item>详情页和横幅新增「喜欢 / 不感兴趣」按钮，按个人资料精准优化推荐。</item>
-        <item>剧集评分现已接入 SeriesGraph 和 TMDB 作为后备来源，几乎每部剧集都能显示评分。</item>
-        <item>自动跳过占位视频或未缓存链接（最多尝试 10 次），剧集自动播放更快。</item>
-        <item>支持重命名插件、开关 Top 10 榜单行，并可在 Notflix 键盘与系统键盘间切换。</item>
-        <item>优化本地化海报（优先显示带片名的封面）并提升稳定性。</item>
+        <item>Contextual help panel in Settings: see a clear explanation for every option as you move with the remote.</item>
+        <item>External .ttf and .otf subtitle fonts: import and pick your own fonts in Playback settings (ExoPlayer and MPV).</item>
+        <item>Smarter end-of-episode credits detection (chapters, subtitles, and runtime fallback) with live countdown on Next Episode.</item>
+        <item>Search directly by pasting an IMDb link or tt... ID.</item>
+        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
+        <item>Fixes for Season selector focus, resuming movies from Continue Watching, and Ambient Mode catalogs.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Notflix 密钥</string>
     <string name="notflix_tmdb_attribution">本产品使用 TMDB API，但未经 TMDB 认可或认证。</string>
+    <string name="notflix_no_stream_addons_title">你的插件都不提供视频</string>
+    <string name="notflix_show_watch_today_title">Show "Watch today" button</string>
+    <string name="notflix_show_watch_today_desc">Show the quick-pick button in the top-right corner of Home.</string>
 </resources>

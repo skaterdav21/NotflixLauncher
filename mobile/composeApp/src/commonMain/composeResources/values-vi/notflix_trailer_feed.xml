@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_nav_trailers">Trailer</string>
+    <string name="notflix_show_trailer_feed_title">Hiện thẻ Trailer</string>
+    <string name="notflix_show_trailer_feed_desc">Vuốt xem trailer của các tựa phim nổi bật từ thanh dưới cùng</string>
+    <string name="notflix_trailers_empty">Hiện chưa có trailer. Hãy thử lại sau.</string>
+    <string name="notflix_trailers_sound_on">Âm thanh</string>
+    <string name="notflix_trailers_sound_off">Tắt tiếng</string>
+</resources>

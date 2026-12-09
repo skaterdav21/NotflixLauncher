@@ -814,12 +814,14 @@ internal fun StreamDestination(
             ?.let { SharedStream(label = sharedLabel, stream = it.toStreamItem()) }
     }
 
+    val addonsTitle = stringResource(Res.string.compose_settings_page_addons)
     Box(modifier = Modifier.fillMaxSize()) {
         CompositionLocalProvider(
             LocalStreamHighlight provides streamHighlight,
             LocalSharedStream provides sharedStream,
         ) {
             StreamsScreen(
+                onAddAddons = { navController.navigate(AddonsSettingsRoute(addonsTitle)) },
                 showLoadingScreen = showLoadingScreen,
                 type = launch.type,
                 videoId = effectiveVideoId,

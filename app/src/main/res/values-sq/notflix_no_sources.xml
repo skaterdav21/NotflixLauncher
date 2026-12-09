@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_no_sources_title">Notflix nuk ka përmbajtje të vetën</string>
+    <string name="notflix_no_sources_body">Për të parë filma dhe seriale, shtoni shtesa: shkoni te Shtesat, zgjidhni “Instalo shtesën” dhe ngjitni lidhjen (zakonisht mbaron me manifest.json). Është më e lehtë nga telefoni: skanoni kodin QR në të njëjtin ekran.</string>
+    <string name="notflix_no_sources_account">Nëse shtesat i keni të ruajtura në një llogari Nuvio, hyni dhe ngarkohen vetë.</string>
+    <string name="notflix_no_sources_action">Shto shtesa</string>
+</resources>

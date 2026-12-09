@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_no_sources_title">Notflix neturi savo turinio</string>
+    <string name="notflix_no_sources_body">Kad matytumėte filmus ir serialus, pridėkite priedų: atidarykite Priedai, įklijuokite priedo nuorodą (dažniausiai baigiasi manifest.json) ir bakstelėkite „Install Addon“.</string>
+    <string name="notflix_no_sources_account">Jei priedai išsaugoti Nuvio paskyroje, prisijunkite ir jie įsikels patys.</string>
+    <string name="notflix_no_sources_action">Pridėti priedų</string>
+</resources>

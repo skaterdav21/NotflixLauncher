@@ -105,4 +105,12 @@
     <string name="silo_error_temporary_password">Modifiez d’abord votre mot de passe temporaire dans l’application web de Silo, puis reconnectez-vous.</string>
     <string name="silo_error_password_off">La connexion par mot de passe est désactivée sur ce serveur. Utilisez plutôt un code.</string>
     <string name="silo_error_too_many_tries">Trop de tentatives. Patientez un instant, puis réessayez.</string>
+    <string name="plex_pin_wrong">PIN incorrect. Réessayez.</string>
+    <string name="plex_signing_in">Connexion…</string>
+    <string name="plex_code_starting">Obtention d\'un code…</string>
+    <string name="plex_code_expired">Ce code a expiré.</string>
+    <string name="plex_new_code">Nouveau code</string>
+    <string name="plex_user_pin">PIN</string>
+    <string name="plex_pin_hint">PIN</string>
+    <string name="plex_pin_title">PIN de %1$s</string>
 </resources>

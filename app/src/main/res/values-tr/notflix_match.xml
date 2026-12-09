@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_match_title">Match</string>
+    <string name="notflix_match_subtitle">Ne izleyeceğinizi birlikte seçin</string>
+    <string name="notflix_match_loading">Başlıklar hazırlanıyor…</string>
+    <string name="notflix_match_no_network">Match\'i kullanmak için TV\'yi ev ağına bağlayın.</string>
+    <string name="notflix_match_empty">Başlıklar yüklenemedi. Bağlantıyı kontrol edip tekrar deneyin.</string>
+    <string name="notflix_match_nobody">Birinin katılması bekleniyor…</string>
+    <string name="notflix_match_start">Başlat</string>
+    <string name="notflix_match_scan">Kodu telefonla tarayın</string>
+    <string name="notflix_match_open_url">veya tarayıcıda %1$s adresini açın</string>
+    <string name="notflix_match_same_wifi">Telefonlar TV ile aynı Wi-Fi ağında olmalı.</string>
+    <string name="notflix_match_voting">Oylama sürüyor…</string>
+    <string name="notflix_match_voted">%1$d / %2$d</string>
+    <string name="notflix_match_play">Oynat</string>
+    <string name="notflix_match_keep">Aramaya devam et</string>
+    <string name="notflix_match_results">Oybirliği çıkmadı. En çok oy alanlar:</string>
+    <string name="notflix_match_no_results">Hiçbir şeyde anlaşamadınız</string>
+    <string name="notflix_match_exit">Çık</string>
+    <string name="notflix_match_web_name">Adın ne?</string>
+    <string name="notflix_match_web_join">Katıl</string>
+    <string name="notflix_match_web_waiting">TV\'de başlaması bekleniyor…</string>
+    <string name="notflix_match_web_in_room">Odada %1$d kişi</string>
+    <string name="notflix_match_web_yes">Evet</string>
+    <string name="notflix_match_web_no">Hayır</string>
+    <string name="notflix_match_web_done">Her şeye oy verdin! Diğerleri bekleniyor…</string>
+    <string name="notflix_match_web_match">MATCH!</string>
+    <string name="notflix_match_web_look_tv">TV\'ye bakın</string>
+    <string name="notflix_match_web_ended">Bu Match oturumu sona erdi</string>
+    <string name="notflix_match_web_gone">Bu Match odası artık yok. TV\'deki kodu yeniden tara.</string>
+    <string name="notflix_match_web_movie">Film</string>
+    <string name="notflix_match_web_series">Dizi</string>
+    <string name="notflix_match_web_top">En çok oy alanlar</string>
+    <string name="notflix_match_web_full">Oda dolu</string>
+</resources>

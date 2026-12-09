@@ -2,6 +2,7 @@
 <resources>
     <string name="notflix_offline_title">Download</string>
     <string name="notflix_offline_receive">Ricevi dal telefono</string>
+    <string name="notflix_offline_new_code">Nuovo codice</string>
     <string name="notflix_offline_pairing">Inserimento manuale: %1$s · %2$s. Il codice è valido per 5 minuti.</string>
     <string name="notflix_offline_scan">Scansiona con la fotocamera del telefono per aprire i Download di Notflix.</string>
     <string name="notflix_offline_expired">La sessione è scaduta. Seleziona Ricevi dal telefono per riconnetterti.</string>
@@ -12,5 +13,4 @@
     <string name="notflix_offline_choose_source">Scegli una sorgente da scaricare</string>
     <string name="notflix_offline_started">Download in coda</string>
     <string name="notflix_offline_failed">Impossibile aprire o scaricare questo file. Prova un file video diretto.</string>
-    <string name="notflix_offline_new_code">Nuovo codice</string>
 </resources>

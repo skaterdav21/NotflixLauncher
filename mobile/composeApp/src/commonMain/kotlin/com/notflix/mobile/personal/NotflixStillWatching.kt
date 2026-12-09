@@ -131,3 +131,22 @@ object NotflixPostPlayRules {
         com.notflix.mobile.sync.NotflixSettingsSync.localChanged(profileId)
     }
 }
+
+/**
+ * Optional "Direct Play (Solo Play)" mode: tapping a movie or series tile on Home starts playback
+ * immediately instead of opening the detail page; long-pressing opens the detail page. Off by default.
+ */
+object NotflixDirectPlay {
+    const val ENABLED_KEY = "notflix_direct_play_enabled"
+
+    private val _revision = MutableStateFlow(0)
+    val revision: StateFlow<Int> = _revision.asStateFlow()
+
+    fun enabled(profileId: Int = ProfileRepository.activeProfileId): Boolean =
+        runCatching { NotflixProfileStorage.loadBoolean(profileId, ENABLED_KEY) }.getOrNull() ?: false
+
+    fun setEnabled(value: Boolean, profileId: Int = ProfileRepository.activeProfileId) {
+        runCatching { NotflixProfileStorage.saveBoolean(profileId, ENABLED_KEY, value) }
+        _revision.value++
+    }
+}

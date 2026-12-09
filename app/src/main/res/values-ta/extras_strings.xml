@@ -75,4 +75,9 @@
     <string name="extras_ui_scale_title">இடைமுக அளவு</string>
     <string name="extras_ui_scale_desc">டிவியில் மெனுக்கள், போஸ்டர்கள் மற்றும் எழுத்துகளின் ஒட்டுமொத்த அளவை மாற்றுகிறது</string>
     <string name="extras_addon_rename_title">சேர்க்கைக்கு மறுபெயரிடு</string>
+    <string name="notflix_show_my_list_title">“என் பட்டியல்” வரிசையைக் காட்டு</string>
+    <string name="notflix_show_my_list_desc">முகப்பில் நீங்கள் சேமித்த தலைப்புகள்</string>
+    <string name="notflix_show_for_you_title">“உங்களுக்காக” வரிசையைக் காட்டு</string>
+    <string name="notflix_show_for_you_desc">நீங்கள் பார்ப்பதை வைத்துப் பரிந்துரைகள், முகப்பில்</string>
+    <string name="parental_age_rating">வயது மதிப்பீடு</string>
 </resources>

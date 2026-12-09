@@ -6,7 +6,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.*
+import nuvio.composeapp.generated.resources.Res
+import nuvio.composeapp.generated.resources.notflix_settings_help_button
+import org.jetbrains.compose.resources.stringResource
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.mapSaver
 import androidx.compose.ui.Alignment
@@ -75,6 +79,21 @@ internal fun NotflixSettingsRow(title: String, value: String?, enabled: Boolean,
         ) {
             Text(title, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge,
                 fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onSurface.copy(alpha = if (enabled) 1f else .45f))
+            val helpRes = remember(id) { NotflixSettingsHelpRegistry.helpResFor(id) }
+            if (helpRes != null) {
+                val helpText = stringResource(helpRes)
+                IconButton(
+                    onClick = { frame.helpSheet = NotflixSettingsHelpEntry(row, title, helpText) },
+                    modifier = Modifier.size(32.dp),
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.Info,
+                        contentDescription = stringResource(Res.string.notflix_settings_help_button),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f),
+                        modifier = Modifier.size(18.dp),
+                    )
+                }
+            }
             trailing?.invoke(this)
             Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(20.dp))

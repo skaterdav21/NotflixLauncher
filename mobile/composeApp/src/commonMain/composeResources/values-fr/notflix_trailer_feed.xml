@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_nav_trailers">Bandes-annonces</string>
+    <string name="notflix_show_trailer_feed_title">Afficher l'onglet Bandes-annonces</string>
+    <string name="notflix_show_trailer_feed_desc">Faites défiler les bandes-annonces des titres populaires, depuis la barre du bas</string>
+    <string name="notflix_trailers_empty">Aucune bande-annonce pour le moment. Réessayez plus tard.</string>
+    <string name="notflix_trailers_sound_on">Son</string>
+    <string name="notflix_trailers_sound_off">Muet</string>
+</resources>

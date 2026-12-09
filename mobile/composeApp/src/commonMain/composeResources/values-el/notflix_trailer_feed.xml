@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_nav_trailers">Τρέιλερ</string>
+    <string name="notflix_show_trailer_feed_title">Εμφάνιση της καρτέλας Τρέιλερ</string>
+    <string name="notflix_show_trailer_feed_desc">Σύρετε στα τρέιλερ των δημοφιλών τίτλων από την κάτω γραμμή</string>
+    <string name="notflix_trailers_empty">Δεν υπάρχουν τρέιλερ τώρα. Δοκιμάστε αργότερα.</string>
+    <string name="notflix_trailers_sound_on">Ήχος</string>
+    <string name="notflix_trailers_sound_off">Σίγαση</string>
+</resources>

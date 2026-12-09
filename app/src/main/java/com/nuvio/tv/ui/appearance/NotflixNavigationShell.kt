@@ -34,8 +34,44 @@ import com.nuvio.tv.R
 import com.nuvio.tv.core.ui.rememberNotflixConfirmSound
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.tv.material3.Text
+import androidx.compose.runtime.withFrameNanos
+import com.nuvio.tv.ui.components.ProfileAvatarCircle
+import com.nuvio.tv.ui.screens.profile.NotflixPanelRow
+import com.nuvio.tv.ui.screens.profile.NotflixProfilePanel
+
+/** Profile menu: the destinations moved out of the bar, then «Switch profile» when there are several. */
+@Composable
+private fun NotflixProfileMenu(
+    profile: NotflixShellProfile,
+    destinations: List<NotflixDestination>,
+    selectedRoute: String?,
+    onDismiss: () -> Unit,
+    onPick: (String?) -> Unit
+) {
+    val first = remember { FocusRequester() }
+    LaunchedEffect(Unit) {
+        repeat(2) { withFrameNanos { } }
+        runCatching { first.requestFocus() }
+    }
+    NotflixProfilePanel(title = profile.name, onDismiss = onDismiss, width = 420.dp, suppressFirstSelectKeyUp = true) {
+        destinations.forEachIndexed { index, item ->
+            NotflixPanelRow(item.title, { onPick(item.route) },
+                modifier = (if (index == 0) Modifier.focusRequester(first) else Modifier)
+                    .testTag("notflix-profile-menu-${item.route}"),
+                selected = item.route == selectedRoute)
+        }
+        if (profile.canSwitch) {
+            NotflixPanelRow(stringResource(R.string.notflix_switch_profile), { onPick(null) },
+                modifier = (if (destinations.isEmpty()) Modifier.focusRequester(first) else Modifier)
+                    .testTag("notflix-profile-menu-switch"))
+        }
+    }
+}
 
 data class NotflixDestination(val route: String, val title: String)
+
+/** The active profile drawn as an avatar at the end of the bar; its menu holds the less used destinations. */
+data class NotflixShellProfile(val name: String, val colorHex: String, val avatarUrl: String?, val canSwitch: Boolean)
 
 @Composable
 fun rememberNotflixNavigationShell(
@@ -50,7 +86,9 @@ fun rememberNotflixNavigationShell(
     onSwitchProfile: () -> Unit,
     onNavigate: (String) -> Unit,
     onExit: () -> Unit,
-    longPressBackHeld: MutableState<Boolean>
+    longPressBackHeld: MutableState<Boolean>,
+    menuRoutes: Set<String> = emptySet(),
+    profile: NotflixShellProfile? = null
 ): PresentationShell {
     // Notflix Launcher: Live TV full screen happens inside the Live TV page, so the top bar steps aside for it.
     val liveTvFullscreen by com.nuvio.tv.livetv.ui.LiveTvFullscreen.active.collectAsState()
@@ -58,11 +96,26 @@ fun rememberNotflixNavigationShell(
     val quickPickLabel = if (currentRoute == homeRoute && navigation.homeQuickPick != null) {
         navigation.homeQuickPickLabel?.takeIf { it.isNotBlank() }
     } else null
+    val barDestinations = if (profile == null) destinations else destinations.filter { it.route !in menuRoutes }
+    val menuDestinations = if (profile == null) emptyList() else destinations.filter { it.route in menuRoutes }
+    val showProfile = profile != null || profileName != null
+    var menuOpen by remember { mutableStateOf(false) }
     SideEffect {
         navigation.selectedRoute = selectedRoute
-        navigation.topOrder = destinations.map { it.route } +
+        navigation.topOrder = barDestinations.map { it.route } +
             (if (quickPickLabel != null) listOf("quick_pick") else emptyList()) +
-            (if (profileName != null) listOf("profile") else emptyList())
+            (if (showProfile) listOf("profile") else emptyList())
+    }
+    if (menuOpen && profile != null) {
+        NotflixProfileMenu(profile, menuDestinations, selectedRoute,
+            onDismiss = {
+                menuOpen = false
+                navigation.topRequesters["profile"]?.let { runCatching { it.requestFocus() } }
+            },
+            onPick = { route ->
+                menuOpen = false
+                if (route == null) onSwitchProfile() else onNavigate(route)
+            })
     }
     BackHandler(root) {
         if (longPressBackHeld.value) return@BackHandler
@@ -107,7 +160,7 @@ fun rememberNotflixNavigationShell(
                         horizontalArrangement = Arrangement.spacedBy(5.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        destinations.forEach { item ->
+                        barDestinations.forEach { item ->
                             key(item.route) {
                                 TopDestination(item.route, item.title, item.route == selectedRoute, navigation,
                                     contentFocusRequester, currentRoute == homeRoute, { onNavigate(item.route) })
@@ -116,9 +169,15 @@ fun rememberNotflixNavigationShell(
                     }
                     if (quickPickLabel != null) {
                         TopDestination("quick_pick", quickPickLabel, false, navigation, contentFocusRequester,
-                            currentRoute == homeRoute) { navigation.homeQuickPick?.invoke() }
+                            currentRoute == homeRoute, onClick = { navigation.homeQuickPick?.invoke() })
                     }
-                    if (profileName != null) {
+                    if (profile != null) {
+                        TopDestination("profile", profile.name, selectedRoute in menuRoutes, navigation, contentFocusRequester,
+                            currentRoute == homeRoute, { menuOpen = true }) { focused ->
+                            ProfileAvatarCircle(name = profile.name, colorHex = profile.colorHex, size = 30.dp,
+                                isSelected = focused, avatarImageUrl = profile.avatarUrl)
+                        }
+                    } else if (profileName != null) {
                         TopDestination("profile", profileName, false, navigation, contentFocusRequester,
                             currentRoute == homeRoute, onSwitchProfile)
                     }
@@ -131,7 +190,8 @@ fun rememberNotflixNavigationShell(
 @Composable
 private fun TopDestination(
     route: String, title: String, active: Boolean, navigation: NotflixNavigationState,
-    contentFocusRequester: FocusRequester, isHome: Boolean, onClick: () -> Unit
+    contentFocusRequester: FocusRequester, isHome: Boolean, onClick: () -> Unit,
+    icon: (@Composable (focused: Boolean) -> Unit)? = null
 ) {
     val requester = remember { FocusRequester() }
     val confirmSound = rememberNotflixConfirmSound()
@@ -173,7 +233,8 @@ private fun TopDestination(
             .semantics { selected = active }.testTag("notflix-destination-$route"),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text(title, color = if (active || focused) NotflixVisualSpec.Text else NotflixVisualSpec.Secondary,
+        if (icon != null) icon(focused)
+        else Text(title, color = if (active || focused) NotflixVisualSpec.Text else NotflixVisualSpec.Secondary,
             fontFamily = NotflixVisualSpec.BodyFont, fontSize = 15.sp, lineHeight = 19.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
         Spacer(Modifier.height(2.dp))
         Box(Modifier.width(24.dp).height(2.dp).background(if (active) NotflixVisualSpec.Accent else Color.Transparent))

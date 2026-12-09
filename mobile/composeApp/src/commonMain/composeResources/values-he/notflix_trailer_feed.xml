@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_nav_trailers">טריילרים</string>
+    <string name="notflix_show_trailer_feed_title">הצגת הכרטיסייה טריילרים</string>
+    <string name="notflix_show_trailer_feed_desc">החליקו בין טריילרים של כותרים פופולריים מהסרגל התחתון</string>
+    <string name="notflix_trailers_empty">אין טריילרים כרגע. נסו שוב מאוחר יותר.</string>
+    <string name="notflix_trailers_sound_on">קול</string>
+    <string name="notflix_trailers_sound_off">מושתק</string>
+</resources>

@@ -26,6 +26,7 @@ import com.nuvio.app.features.profiles.MAX_PROFILES
 import com.nuvio.app.features.search.SearchRepository
 import com.nuvio.app.features.servers.ServerRepository
 import com.nuvio.app.features.settings.ThemeSettingsRepository
+import com.nuvio.app.features.settings.ThemeSettingsStorage
 import com.nuvio.app.features.streams.StreamContextStore
 import com.nuvio.app.features.streams.StreamBadgeSettingsRepository
 import com.nuvio.app.features.streams.StreamLaunchStore
@@ -98,9 +99,12 @@ internal object LocalAccountDataCleaner {
     }
 
     internal fun wipePlatformStorage(wipeStorage: () -> Unit = PlatformLocalAccountDataCleaner::wipe) {
+        // The app language belongs to the device, not the account: signing out must not reset it.
+        val appLanguage = runCatching { ThemeSettingsStorage.loadSelectedAppLanguage() }.getOrNull()
         try {
             wipeStorage()
         } finally {
+            appLanguage?.let { runCatching { ThemeSettingsStorage.saveSelectedAppLanguage(it) } }
             ContinueWatchingEnrichmentCache.clearLocalState()
         }
     }

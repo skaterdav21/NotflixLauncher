@@ -2,6 +2,7 @@
 <resources>
     <string name="notflix_offline_title">Downloads</string>
     <string name="notflix_offline_receive">Modtag fra telefon</string>
+    <string name="notflix_offline_new_code">Ny kode</string>
     <string name="notflix_offline_pairing">Manuel indtastning: %1$s · %2$s. Koden er gyldig i 5 minutter.</string>
     <string name="notflix_offline_scan">Scan med telefonens kamera for at åbne Notflix Downloads.</string>
     <string name="notflix_offline_expired">Sessionen er udløbet. Vælg Modtag fra telefon for at oprette forbindelse igen.</string>
@@ -12,5 +13,4 @@
     <string name="notflix_offline_choose_source">Vælg en kilde at downloade</string>
     <string name="notflix_offline_started">Download sat i kø</string>
     <string name="notflix_offline_failed">Filen kunne ikke åbnes eller downloades. Prøv en direkte videofil.</string>
-    <string name="notflix_offline_new_code">Ny kode</string>
 </resources>

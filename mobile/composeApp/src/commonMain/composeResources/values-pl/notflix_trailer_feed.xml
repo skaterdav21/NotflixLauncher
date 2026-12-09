@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_nav_trailers">Zwiastuny</string>
+    <string name="notflix_show_trailer_feed_title">Pokaż kartę Zwiastuny</string>
+    <string name="notflix_show_trailer_feed_desc">Przewijaj zwiastuny popularnych tytułów z dolnego paska</string>
+    <string name="notflix_trailers_empty">Brak zwiastunów. Spróbuj później.</string>
+    <string name="notflix_trailers_sound_on">Dźwięk</string>
+    <string name="notflix_trailers_sound_off">Wyciszono</string>
+</resources>

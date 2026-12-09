@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_settings_help_kicker">O que este ajuste faz</string>
+    <string name="notflix_settings_help_button">Mais informações</string>
+    <string name="notflix_settings_help_section_profile">Gerencie sua conta, perfis, limites de idade infantis, títulos ocultos e Watch Party.</string>
+    <string name="notflix_settings_help_section_playback">Escolha idiomas de áudio, seleção automática de fontes, player, Próximo episódio e pular abertura.</string>
+    <string name="notflix_settings_help_section_subtitles">Configure idiomas de legenda, tamanho, cor, estilo ASS/SSA e sincronização por áudio opcional.</string>
+    <string name="notflix_settings_help_section_home">Personalize filas do Início, cor do tema, pôsteres próprios, trailers e Continuar assistindo.</string>
+    <string name="notflix_settings_help_section_accounts">Conecte serviços Debrid, Trakt, Simkl, MDBList, TMDB e provedores de pular abertura.</string>
+    <string name="notflix_settings_help_section_addons">Instale, renomeie, ordene ou remova extensões do Stremio e servidores locais (Plex, Jellyfin, Emby).</string>
+    <string name="notflix_settings_help_section_system">Altere idioma do app, atualizações, modo de experiência e informações gerais.</string>
+    <string name="notflix_settings_help_advanced">Opções avançadas de ajuste fino. Os padrões já funcionam bem na maioria dos aparelhos.</string>
+    <string name="notflix_settings_help_direct_play">Com um clique ou toque em qualquer pôster do Início, a reprodução começa na hora sem abrir os detalhes. Segure para abrir os detalhes.</string>
+    <string name="notflix_settings_help_priority">Ordene suas extensões, qualidades e idiomas de áudio favoritos para a reprodução automática.</string>
+    <string name="notflix_settings_help_up_next">Controla o cartão de Próximo episódio, pré-carregamento de fontes e início automático.</string>
+    <string name="notflix_settings_help_skip">Pula automaticamente ou mostra um botão em aberturas, resumos e créditos.</string>
+    <string name="notflix_settings_help_p2p">Opções de streaming por torrent, limites de conexão e cache apenas na memória RAM.</string>
+    <string name="notflix_settings_help_buffer">Ajusta quanto vídeo é pré-carregado. Altere apenas se notar travamentos em conexões lentas.</string>
+    <string name="notflix_settings_help_trailers">Controla trailers automáticos no Início e detalhes, ou ativa/desativa a aba Trailers.</string>
+    <string name="notflix_settings_help_custom_posters">Cole uma URL de pôsteres próprios (BetterPoster, RPDB…) sincronizada entre TV e celular.</string>
+    <string name="notflix_settings_help_experience">Alterne entre o modo Essencial mais limpo e o modo Avançado com todos os controles.</string>
+    <string name="notflix_settings_help_config_transfer">Exporte ou importe suas preferências locais em JSON, sem extensões nem chaves privadas.</string>
+</resources>

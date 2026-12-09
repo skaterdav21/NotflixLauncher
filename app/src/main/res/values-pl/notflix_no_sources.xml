@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_no_sources_title">Notflix nie ma własnych treści</string>
+    <string name="notflix_no_sources_body">Aby oglądać filmy i seriale, dodaj dodatki: przejdź do Dodatków, wybierz „Zainstaluj dodatek” i wklej link (zwykle kończy się na manifest.json). Wygodniej z telefonu: zeskanuj kod QR na tym samym ekranie.</string>
+    <string name="notflix_no_sources_account">Jeśli Twoje dodatki są zapisane na koncie Nuvio, zaloguj się, a wczytają się same.</string>
+    <string name="notflix_no_sources_action">Dodaj dodatki</string>
+</resources>

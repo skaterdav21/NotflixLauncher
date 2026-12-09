@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="servers_failure_remote_playback">Utanför hemnätverket tillåter Plex uppspelning från den här servern bara med Plex Pass eller ett Remote Watch Pass.</string>
+    <string name="plex_code_waiting">Väntar på att koden anges…</string>
+    <string name="plex_servers_title">Välj en server</string>
+    <string name="plex_servers_subtitle">Inloggad på Plex som %1$s.</string>
+    <string name="plex_servers_finding">Letar efter dina servrar…</string>
+    <string name="plex_servers_checking">Kontrollerar hur varje server kan nås…</string>
+    <string name="plex_servers_none">Ingen Plex Media Server är tillgänglig för det här kontot.</string>
+    <string name="plex_server_owned">Din server</string>
+    <string name="plex_server_shared">Delad med dig</string>
+    <string name="plex_reach_local">Hemnätverk</string>
+    <string name="plex_reach_remote">Internet</string>
+    <string name="plex_reach_relay_detail">Plex Relay begränsar videokvaliteten</string>
+    <string name="plex_users_title">Välj en Plex Home-användare</string>
+    <string name="plex_users_subtitle">Vem tittar på %1$s?</string>
+    <string name="plex_user_admin">Administratör</string>
+    <string name="plex_user_managed">Hanterad användare</string>
+    <string name="plex_pin_wrong">Fel pinkod. Försök igen.</string>
+    <string name="plex_signing_in">Loggar in…</string>
+    <string name="plex_add_description">Logga in med en kod på plex.tv/link.</string>
+    <string name="plex_sign_in_subtitle">Koppla den här tv:n till ditt Plex-konto. Ditt Plex-lösenord anges aldrig här.</string>
+    <string name="plex_code_starting">Hämtar en kod…</string>
+    <string name="plex_code_instructions">Öppna %1$s på mobilen eller datorn, logga in på Plex och ange den här koden.</string>
+    <string name="plex_code_expired">Koden har gått ut.</string>
+    <string name="plex_new_code">Ny kod</string>
+    <string name="plex_reach_offline">Offline</string>
+    <string name="plex_reach_offline_detail">Kan inte nås från den här tv:n</string>
+    <string name="plex_reach_relay">Plex Relay</string>
+    <string name="plex_user_pin">PIN</string>
+    <string name="plex_pin_hint">PIN</string>
+    <string name="plex_pin_title">Pinkod för %1$s</string>
+</resources>

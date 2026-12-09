@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_no_sources_title">Notflix nemá vlastní obsah</string>
+    <string name="notflix_no_sources_body">Chcete-li sledovat filmy a seriály, přidejte doplňky: přejděte do Doplňků, zvolte „Instalovat doplněk“ a vložte odkaz (obvykle končí na manifest.json). Pohodlnější je to z telefonu: naskenujte QR kód na stejné obrazovce.</string>
+    <string name="notflix_no_sources_account">Pokud máte doplňky uložené v účtu Nuvio, přihlaste se a načtou se samy.</string>
+    <string name="notflix_no_sources_action">Přidat doplňky</string>
+</resources>

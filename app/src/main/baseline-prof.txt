@@ -37823,3 +37823,11 @@ Lcom/liskovsoft/googlecommon/**;
 HSPLcom/liskovsoft/googlecommon/**;->**(**)**
 Lcom/nuvio/tv/core/sync/**;
 HSPLcom/nuvio/tv/core/sync/**;->**(**)**
+
+# Notflix TV hot UI classes (AOT compiled on install for faster cold start and smooth D-pad scrolling)
+Lcom/nuvio/tv/ui/screens/home/Notflix*;
+HSPLcom/nuvio/tv/ui/screens/home/Notflix*;->**(**)**
+Lcom/nuvio/tv/ui/appearance/Notflix*;
+HSPLcom/nuvio/tv/ui/appearance/Notflix*;->**(**)**
+Lcom/nuvio/tv/ui/screens/detail/Notflix*;
+HSPLcom/nuvio/tv/ui/screens/detail/Notflix*;->**(**)**

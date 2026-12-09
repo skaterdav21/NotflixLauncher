@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_match_title">Match</string>
+    <string name="notflix_match_subtitle">Alegeți împreună ce vă uitați</string>
+    <string name="notflix_match_loading">Se pregătesc titlurile…</string>
+    <string name="notflix_match_no_network">Conectează televizorul la rețeaua de acasă pentru a folosi Match.</string>
+    <string name="notflix_match_empty">Nu s-au putut încărca titluri. Verifică conexiunea și încearcă din nou.</string>
+    <string name="notflix_match_nobody">Se așteaptă să intre cineva…</string>
+    <string name="notflix_match_start">Începe</string>
+    <string name="notflix_match_scan">Scanați codul cu telefonul</string>
+    <string name="notflix_match_open_url">sau deschideți %1$s în browser</string>
+    <string name="notflix_match_same_wifi">Telefoanele trebuie să fie pe aceeași rețea Wi-Fi ca televizorul.</string>
+    <string name="notflix_match_voting">Se votează…</string>
+    <string name="notflix_match_voted">%1$d din %2$d</string>
+    <string name="notflix_match_play">Redă</string>
+    <string name="notflix_match_keep">Continuă căutarea</string>
+    <string name="notflix_match_results">Nu ați fost unanimi. Cele mai votate:</string>
+    <string name="notflix_match_no_results">Nu v-ați înțeles la nimic</string>
+    <string name="notflix_match_exit">Ieșire</string>
+    <string name="notflix_match_web_name">Cum te numești?</string>
+    <string name="notflix_match_web_join">Intră</string>
+    <string name="notflix_match_web_waiting">Se așteaptă pornirea pe televizor…</string>
+    <string name="notflix_match_web_in_room">%1$d în cameră</string>
+    <string name="notflix_match_web_yes">Da</string>
+    <string name="notflix_match_web_no">Nu</string>
+    <string name="notflix_match_web_done">Ai votat tot! Se așteaptă ceilalți…</string>
+    <string name="notflix_match_web_match">MATCH!</string>
+    <string name="notflix_match_web_look_tv">Uitați-vă la televizor</string>
+    <string name="notflix_match_web_ended">Această sesiune Match s-a încheiat</string>
+    <string name="notflix_match_web_gone">Această cameră Match nu mai există. Scanează din nou codul de pe televizor.</string>
+    <string name="notflix_match_web_movie">Film</string>
+    <string name="notflix_match_web_series">Serial</string>
+    <string name="notflix_match_web_top">Cele mai votate</string>
+    <string name="notflix_match_web_full">Camera este plină</string>
+</resources>

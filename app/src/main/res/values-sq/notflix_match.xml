@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_match_title">Match</string>
+    <string name="notflix_match_subtitle">Zgjidhni së bashku çfarë të shikoni</string>
+    <string name="notflix_match_loading">Po përgatiten titujt…</string>
+    <string name="notflix_match_no_network">Lidheni televizorin me rrjetin e shtëpisë për të përdorur Match.</string>
+    <string name="notflix_match_empty">Titujt nuk u ngarkuan. Kontrolloni lidhjen dhe provoni përsëri.</string>
+    <string name="notflix_match_nobody">Në pritje që të bashkohet dikush…</string>
+    <string name="notflix_match_start">Fillo</string>
+    <string name="notflix_match_scan">Skanoni kodin me telefon</string>
+    <string name="notflix_match_open_url">ose hapni %1$s në shfletues</string>
+    <string name="notflix_match_same_wifi">Telefonat duhet të jenë në të njëjtin Wi-Fi me televizorin.</string>
+    <string name="notflix_match_voting">Po votohet…</string>
+    <string name="notflix_match_voted">%1$d nga %2$d</string>
+    <string name="notflix_match_play">Luaj</string>
+    <string name="notflix_match_keep">Vazhdo kërkimin</string>
+    <string name="notflix_match_results">Nuk ka unanimitet. Më të votuarat:</string>
+    <string name="notflix_match_no_results">Nuk u morët vesh për asgjë</string>
+    <string name="notflix_match_exit">Dil</string>
+    <string name="notflix_match_web_name">Si e ke emrin?</string>
+    <string name="notflix_match_web_join">Hyr</string>
+    <string name="notflix_match_web_waiting">Në pritje të fillimit në televizor…</string>
+    <string name="notflix_match_web_in_room">%1$d në dhomë</string>
+    <string name="notflix_match_web_yes">Po</string>
+    <string name="notflix_match_web_no">Jo</string>
+    <string name="notflix_match_web_done">I votove të gjitha! Në pritje të të tjerëve…</string>
+    <string name="notflix_match_web_match">MATCH!</string>
+    <string name="notflix_match_web_look_tv">Shikoni televizorin</string>
+    <string name="notflix_match_web_ended">Ky sesion Match përfundoi</string>
+    <string name="notflix_match_web_gone">Kjo dhomë Match nuk ekziston më. Skano përsëri kodin në televizor.</string>
+    <string name="notflix_match_web_movie">Film</string>
+    <string name="notflix_match_web_series">Serial</string>
+    <string name="notflix_match_web_top">Më të votuarat</string>
+    <string name="notflix_match_web_full">Dhoma është plot</string>
+</resources>

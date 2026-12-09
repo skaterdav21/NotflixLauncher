@@ -156,7 +156,8 @@ fun StreamScreen(
     onSourceSelectionRestoreHandled: () -> Unit = {},
     onBackPress: () -> Unit,
     onStreamSelected: (StreamPlaybackInfo) -> Unit,
-    onAutoPlayResolved: (StreamPlaybackInfo) -> Unit
+    onAutoPlayResolved: (StreamPlaybackInfo) -> Unit,
+    onNavigateToAddons: () -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val watchProgress by viewModel.watchProgress.collectAsStateWithLifecycle()
@@ -564,6 +565,7 @@ fun StreamScreen(
                         }
                     },
             onRetry = { viewModel.onEvent(StreamScreenEvent.OnRetry) },
+            onAddAddons = onNavigateToAddons,
             onExpandStreams = { viewModel.expandFilteredStreamsIfNeeded() },
             downloadSelected = notflixOfflineMode && offlineOwner != null,
             downloadSelection = downloadSelection,
@@ -659,6 +661,7 @@ internal fun StreamScreenContent(
     onSharedStreamSelected: (Stream) -> Unit = {},
     onStreamSelected: (Stream) -> Unit = {},
     onRetry: () -> Unit = {},
+    onAddAddons: () -> Unit = {},
     onExpandStreams: () -> Unit = {},
     hazeState: HazeState? = null,
     downloadSelected: Boolean = false,
@@ -728,6 +731,8 @@ internal fun StreamScreenContent(
                 shouldRestoreFocusedStream = shouldRestoreFocusedStream,
                 onRestoreFocusedStreamHandled = onRestoreFocusedStreamHandled,
                 onRetry = onRetry,
+                noStreamAddons = uiState.noStreamAddons,
+                onAddAddons = onAddAddons,
                 onExpandStreams = onExpandStreams,
                 hazeState = hazeState,
                 modifier = slotModifier
@@ -993,6 +998,8 @@ private fun RightStreamSection(
     shouldRestoreFocusedStream: Boolean,
     onRestoreFocusedStreamHandled: () -> Unit,
     onRetry: () -> Unit,
+    noStreamAddons: Boolean = false,
+    onAddAddons: () -> Unit = {},
     onExpandStreams: () -> Unit = {},
     hazeState: HazeState?,
     modifier: Modifier = Modifier
@@ -1193,7 +1200,7 @@ private fun RightStreamSection(
                             )
                         }
                         sharedStream == null && streams.isEmpty() -> {
-                            EmptyState()
+                            EmptyState(noStreamAddons = noStreamAddons, onAddAddons = onAddAddons)
                         }
                         else -> {
                             StreamsList(
@@ -1343,7 +1350,12 @@ private fun ErrorState(
 }
 
 @Composable
-private fun EmptyState() {
+private fun EmptyState(noStreamAddons: Boolean = false, onAddAddons: () -> Unit = {}) {
+    // Only catalog add-ons (e.g. Cinemeta) and nothing that returns videos: newcomers get the steps, not a bare "no sources".
+    if (noStreamAddons) {
+        NoStreamAddonsState(onAddAddons)
+        return
+    }
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
@@ -1364,6 +1376,58 @@ private fun EmptyState() {
             color = NuvioTheme.extendedColors.textSecondary,
             textAlign = TextAlign.Center
         )
+    }
+}
+
+@OptIn(ExperimentalTvMaterial3Api::class)
+@Composable
+private fun NoStreamAddonsState(onAddAddons: () -> Unit) {
+    val requester = remember { FocusRequester() }
+    LaunchedEffect(Unit) { runCatching { requester.requestFocus() } }
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+        modifier = Modifier.padding(NuvioTheme.spacing.xxl).widthIn(max = 560.dp)
+    ) {
+        Text(
+            text = stringResource(R.string.notflix_no_stream_addons_title),
+            style = MaterialTheme.typography.titleLarge,
+            color = NuvioTheme.colors.TextPrimary,
+            textAlign = TextAlign.Center
+        )
+        Spacer(modifier = Modifier.height(NuvioTheme.spacing.md))
+        Text(
+            text = stringResource(R.string.notflix_no_sources_body),
+            style = MaterialTheme.typography.bodyMedium,
+            color = NuvioTheme.extendedColors.textSecondary,
+            textAlign = TextAlign.Center
+        )
+        Spacer(modifier = Modifier.height(NuvioTheme.spacing.xl))
+        var isFocused by remember { mutableStateOf(false) }
+        Card(
+            onClick = onAddAddons,
+            modifier = Modifier.focusRequester(requester).onFocusChanged { isFocused = it.isFocused }
+                .testTag("stream-no-stream-addons-action"),
+            colors = CardDefaults.colors(
+                containerColor = NuvioTheme.colors.BackgroundCard,
+                focusedContainerColor = NuvioTheme.colors.Secondary
+            ),
+            border = CardDefaults.border(
+                focusedBorder = Border(
+                    border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
+                    shape = RoundedCornerShape(NuvioTheme.radii.sm)
+                )
+            ),
+            shape = CardDefaults.shape(shape = RoundedCornerShape(NuvioTheme.radii.sm)),
+            scale = CardDefaults.scale(focusedScale = 1.02f)
+        ) {
+            Text(
+                text = stringResource(R.string.notflix_no_sources_action),
+                style = MaterialTheme.typography.labelLarge,
+                color = if (isFocused) NuvioTheme.colors.OnSecondary else NuvioTheme.colors.TextPrimary,
+                modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp)
+            )
+        }
     }
 }
 

@@ -3335,4 +3335,16 @@
     <string name="notflix_billboard_select">Изберете заглавие %1$d от %2$d</string>
     <string name="settings_home_screen_rows">Редове на началния екран</string>
     <string name="settings_home_screen_rows_subtitle">Изберете реда на редовете на началния екран</string>
+    <string name="settings_p2p_cache_memory_only">Само памет</string>
+    <string name="settings_p2p_cache_memory_only_description">Данните на торента остават в RAM и никога не се записват в хранилището. При превъртане назад се изтеглят отново.</string>
+    <string name="subtitle_style_customize_ass">Персонализиране на стила ASS/SSA</string>
+    <string name="autosync_status_title">Статус на автосинхронизация</string>
+    <string name="autosync_status_synced">Синхронизирано</string>
+    <string name="autosync_status_not_needed">Не е нужно</string>
+    <string name="autosync_status_in_progress">В процес</string>
+    <string name="autosync_status_no_fit">Може да не съвпада</string>
+    <string name="autosync_status_no_reference">Няма вградени субтитри</string>
+    <string name="autosync_status_failed">Неуспешно</string>
+    <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
+    <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
 </resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_nav_trailers">Előzetesek</string>
+    <string name="notflix_show_trailer_feed_title">Előzetesek lap megjelenítése</string>
+    <string name="notflix_show_trailer_feed_desc">Lapozz a népszerű címek előzetesei között az alsó sávból</string>
+    <string name="notflix_trailers_empty">Most nincsenek előzetesek. Próbáld később.</string>
+    <string name="notflix_trailers_sound_on">Hang</string>
+    <string name="notflix_trailers_sound_off">Némítva</string>
+</resources>

@@ -329,8 +329,24 @@ class HomeViewModel @Inject constructor(
     internal var trailerPreviewJob: Job? = null
     @Volatile internal var currentTmdbSettings: TmdbSettings = TmdbSettings()
 
+    /** «¿Qué ver hoy?» pick in the app language: TMDB title and synopsis, and the same poster rule as the rows. */
+    internal suspend fun localizeNotflixPick(item: MetaPreview): MetaPreview {
+        val settings = currentTmdbSettings
+        if (!settings.enabled) return item
+        // Both calls already fall back to the item on network errors.
+        val text = metaPreviewEnricher.enrich(listOf(item), settings.copy(useArtwork = false)).first()
+        val poster = loadNotflixPoster(item, settings.language)
+        return text.copy(poster = poster ?: text.poster)
+    }
+
     internal suspend fun loadNotflixPoster(item: MetaPreview, language: String): String? {
         if (!currentTmdbSettings.enabled || !currentTmdbSettings.useArtwork) return null
+        // A custom poster (BetterPoster, RPDB…) the item really carries is the user's choice: TMDB must not
+        // cover it. Items the pattern could not resolve keep the TMDB poster, or they would be left blank.
+        val state = _uiState.value
+        val customApplied = !item.rawPosterUrl.isNullOrBlank() && !item.poster.isNullOrBlank() && item.poster != item.rawPosterUrl
+        if (customApplied && com.nuvio.tv.core.poster.patternForScreen(state.customPosterUrlPattern,
+                com.nuvio.tv.core.poster.CustomPosterScreen.HOME, state.customPosterEnabledScreens).isNotBlank()) return null
         return try {
             kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                 tmdbService.localizedPosterForItem(item.imdbId ?: item.id, item.apiType, language)
@@ -346,6 +362,7 @@ class HomeViewModel @Inject constructor(
     internal var lastHeroEnrichmentSignature: String? = null
     internal var lastHeroEnrichedItems: List<MetaPreview> = emptyList()
     internal var heroItemOrder: List<String> = emptyList()
+    internal var heroItemOrderDay: Long = -1L // Notflix: the billboard order is kept for one day.
     internal val modernCarouselRowBuildCache = ModernCarouselRowBuildCache()
     internal val prefetchedExternalMetaIds: MutableSet<String> = Collections.newSetFromMap(createLruMap(MAX_PREFETCH_CACHE_SIZE))
     internal val backgroundMetaPrefetchedIds: MutableSet<String> = Collections.newSetFromMap(createLruMap(MAX_PREFETCH_CACHE_SIZE))

@@ -3291,4 +3291,16 @@
     <string name="notflix_billboard_select">শিরোনাম %1$d / %2$d বাছুন</string>
     <string name="settings_home_screen_rows">হোম স্ক্রিনের সারি</string>
     <string name="settings_home_screen_rows_subtitle">আপনার হোম স্ক্রিনে সারিগুলোর ক্রম বেছে নিন</string>
+    <string name="settings_p2p_cache_memory_only">শুধু মেমরি</string>
+    <string name="settings_p2p_cache_memory_only_description">টরেন্টের ডেটা RAM-এ থাকে এবং কখনো স্টোরেজে লেখা হয় না। পিছিয়ে গেলে আবার ডাউনলোড হয়।</string>
+    <string name="subtitle_style_customize_ass">ASS/SSA স্টাইল কাস্টমাইজ করুন</string>
+    <string name="autosync_status_title">অটো সিঙ্ক অবস্থা</string>
+    <string name="autosync_status_synced">সিঙ্ক হয়েছে</string>
+    <string name="autosync_status_not_needed">প্রয়োজন নেই</string>
+    <string name="autosync_status_in_progress">চলমান</string>
+    <string name="autosync_status_no_fit">নাও মিলতে পারে</string>
+    <string name="autosync_status_no_reference">এম্বেডেড সাবটাইটেল নেই</string>
+    <string name="autosync_status_failed">ব্যর্থ</string>
+    <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
+    <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
 </resources>

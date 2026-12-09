@@ -3572,4 +3572,8 @@
     <string name="subtitle_style_customize_ass">Dostosuj styl ASS/SSA</string>
     <string name="settings_home_screen_rows">Rzędy ekranu głównego</string>
     <string name="settings_home_screen_rows_subtitle">Wybierz kolejność rzędów na ekranie głównym</string>
+    <string name="settings_p2p_cache_memory_only">Tylko pamięć RAM</string>
+    <string name="settings_p2p_cache_memory_only_description">Dane torrenta zostają w pamięci RAM i nie są zapisywane w pamięci urządzenia. Przewinięcie do tyłu pobiera je ponownie.</string>
+    <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
+    <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
 </resources>

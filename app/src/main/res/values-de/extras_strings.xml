@@ -75,4 +75,9 @@
     <string name="extras_ui_scale_title">Oberflächengröße</string>
     <string name="extras_ui_scale_desc">Passt die Gesamtgröße von Menüs, Postern und Text auf dem Fernseher an</string>
     <string name="extras_addon_rename_title">Add-on umbenennen</string>
+    <string name="notflix_show_my_list_title">Reihe „Meine Liste“ anzeigen</string>
+    <string name="notflix_show_my_list_desc">Deine gespeicherten Titel auf der Startseite</string>
+    <string name="notflix_show_for_you_title">Reihe „Für dich“ anzeigen</string>
+    <string name="notflix_show_for_you_desc">Empfehlungen nach dem, was du schaust, auf der Startseite</string>
+    <string name="parental_age_rating">Altersfreigabe</string>
 </resources>

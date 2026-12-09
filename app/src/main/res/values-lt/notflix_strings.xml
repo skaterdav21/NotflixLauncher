@@ -193,13 +193,16 @@
     <string name="notflix_whats_new_about_title">Kas naujo šioje versijoje</string>
     <string name="notflix_whats_new_about_subtitle">Peržiūrėkite %1$s versijos pakeitimus</string>
     <string-array name="notflix_whats_new_items">
-        <item>Temos spalvos pasirinkimas su tamsiu atspalviu fonu ir pritaikomu TV sąsajos dydžiu (60 %–130 %) skiltyje Išvaizda.</item>
-        <item>Mygtukai «Patinka» ir «Nedomina» aprašymuose ir juostoje tikslesnėms rekomendacijoms pagal profilį.</item>
-        <item>Serijų įvertinimai dabar naudoja SeriesGraph ir TMDB kaip atsarginius šaltinius, todėl įvertinimai rodomi beveik visiems serialams.</item>
-        <item>Automatinis netikrų ar neišsaugotų talpykloje srautų praleidimas (iki 10 bandymų) ir greitesnis serijų automatinis paleidimas.</item>
-        <item>Priedų pervadinimas, Top 10 eilučių perjungiklis ir Notflix arba sistemos paieškos klaviatūros pasirinkimas.</item>
-        <item>Patobulinti lokalizuoti plakatai ir stabilumo pataisymai.</item>
+        <item>Contextual help panel in Settings: see a clear explanation for every option as you move with the remote.</item>
+        <item>External .ttf and .otf subtitle fonts: import and pick your own fonts in Playback settings (ExoPlayer and MPV).</item>
+        <item>Smarter end-of-episode credits detection (chapters, subtitles, and runtime fallback) with live countdown on Next Episode.</item>
+        <item>Search directly by pasting an IMDb link or tt... ID.</item>
+        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
+        <item>Fixes for Season selector focus, resuming movies from Continue Watching, and Ambient Mode catalogs.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Notflix raktas</string>
     <string name="notflix_tmdb_attribution">Šis produktas naudoja TMDB API, tačiau jo nepalaiko ir nesertifikuoja TMDB.</string>
+    <string name="notflix_no_stream_addons_title">Nė vienas tavo priedas neteikia vaizdo įrašų</string>
+    <string name="notflix_show_watch_today_title">Show "Watch today" button</string>
+    <string name="notflix_show_watch_today_desc">Show the quick-pick button in the top-right corner of Home.</string>
 </resources>

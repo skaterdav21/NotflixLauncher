@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -139,15 +140,18 @@ internal fun BoxScope.PlayerPlaybackOverlays(
     }
 
     if (notflix) {
-        val bottom = if (controlsVisible || showNext) overlayBottomPadding else {
+        // Above the timeline while the controls show, down in the corner once they hide (promoter 03-12).
+        val bottomTarget = if (controlsVisible) overlayBottomPadding else {
             WindowInsets.safeDrawing.asPaddingValues().calculateBottomPadding() + 24.dp
         }
+        val bottom by androidx.compose.animation.core.animateDpAsState(bottomTarget, label = "notflix-corner-buttons")
         Column(
             Modifier.align(Alignment.BottomEnd).padding(end = sliderEdgePadding, bottom = bottom),
             horizontalAlignment = Alignment.End,
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            if (!playerControlsLocked && initialLoadCompleted && !hideNotflixSkip && errorMessage == null) {
+            if (!playerControlsLocked && initialLoadCompleted && !hideNotflixSkip && errorMessage == null && !(isSeries && showNext)) {
+                // Notflix never stacks Skip (e.g. Skip outro) above the Next episode buttons, same as TV.
                 NotflixSkipSegmentButton(
                     interval = activeSkipInterval,
                     skipsToPostCredits = skipsToPostCredits,
@@ -155,7 +159,16 @@ internal fun BoxScope.PlayerPlaybackOverlays(
                     onSkip = { activeSkipInterval?.let(onSkipInterval) },
                 )
             }
-            nextCard(Modifier)
+            if (isSeries && !playerControlsLocked) {
+                com.notflix.mobile.personal.NotflixNextEpisodeButtons(
+                    nextEpisode = nextEpisodeInfo,
+                    visible = showNext,
+                    isAutoPlaySearching = nextEpisodeAutoPlaySearching,
+                    autoPlayCountdownSec = nextEpisodeAutoPlayCountdown,
+                    onPlayNext = onPlayNextEpisode,
+                    onDismiss = onDismissNextEpisode,
+                )
+            }
         }
     } else if (!playerControlsLocked) {
         SkipIntroButton(

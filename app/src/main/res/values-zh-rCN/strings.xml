@@ -3165,4 +3165,16 @@
     <string name="notflix_billboard_select">选择标题 %1$d / %2$d</string>
     <string name="settings_home_screen_rows">主屏幕行</string>
     <string name="settings_home_screen_rows_subtitle">选择主屏幕上各行的顺序</string>
+    <string name="settings_p2p_cache_memory_only">仅内存</string>
+    <string name="settings_p2p_cache_memory_only_description">种子数据只保存在内存中，从不写入存储。后退时会重新下载。</string>
+    <string name="subtitle_style_customize_ass">自定义 ASS/SSA 样式</string>
+    <string name="autosync_status_title">自动同步状态</string>
+    <string name="autosync_status_synced">已同步</string>
+    <string name="autosync_status_not_needed">无需同步</string>
+    <string name="autosync_status_in_progress">进行中</string>
+    <string name="autosync_status_no_fit">可能不匹配</string>
+    <string name="autosync_status_no_reference">无内嵌字幕</string>
+    <string name="autosync_status_failed">失败</string>
+    <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
+    <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
 </resources>

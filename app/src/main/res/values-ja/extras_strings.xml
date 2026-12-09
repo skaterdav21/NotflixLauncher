@@ -75,4 +75,9 @@
     <string name="extras_ui_scale_title">インターフェースサイズ</string>
     <string name="extras_ui_scale_desc">テレビのメニュー、ポスター、文字の全体サイズを調整します</string>
     <string name="extras_addon_rename_title">アドオン名を変更</string>
+    <string name="notflix_show_my_list_title">「マイリスト」の列を表示</string>
+    <string name="notflix_show_my_list_desc">保存したタイトルをホームに表示</string>
+    <string name="notflix_show_for_you_title">「あなたにおすすめ」の列を表示</string>
+    <string name="notflix_show_for_you_desc">視聴内容にもとづくおすすめをホームに表示</string>
+    <string name="parental_age_rating">年齢区分</string>
 </resources>

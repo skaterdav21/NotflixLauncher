@@ -133,6 +133,7 @@ fun HomeScreen(
     continueWatchingDisintegrationRequest: DisintegrationRequest<String>? = null,
     onFolderClick: ((collectionId: String, folderId: String) -> Unit)? = null,
     onFirstCatalogRendered: (() -> Unit)? = null,
+    onAddonsClick: (() -> Unit)? = null,
 ) {
     LaunchedEffect(Unit) {
         AddonRepository.initialize()
@@ -1029,6 +1030,8 @@ fun HomeScreen(
                 collections = notflixCollections,
                 onFolderClick = onFolderClick,
                 listState = homeListState,
+                noSources = !hasActiveAddons && !hasServerLibraries,
+                onAddAddonsClick = onAddonsClick,
             )
             return@BoxWithConstraints
         }

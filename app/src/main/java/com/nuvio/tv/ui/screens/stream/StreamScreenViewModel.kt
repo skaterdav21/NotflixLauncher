@@ -28,6 +28,7 @@ import com.nuvio.tv.core.tracking.TrackingScrobbleEvent
 import com.nuvio.tv.core.tracking.buildTrackingMediaReference
 import com.nuvio.tv.core.util.parseRuntimeMinutes
 import com.nuvio.tv.core.streams.StreamBadgePresentation
+import com.nuvio.tv.core.streams.supportsStreamResource
 import com.nuvio.tv.core.streams.YouTubeStreamResolver
 import com.nuvio.tv.data.local.BadStreamLinks
 import com.nuvio.tv.core.player.isDebridSource
@@ -779,6 +780,10 @@ class StreamScreenViewModel @Inject constructor(
             val installedAddonOrder = installedAddons.map { it.displayName }
             autoPlayInstalledAddonNames = installedAddonOrder.toSet()
             addonOrderNames = installedAddonOrder
+            val noStreamAddons = !isNativeServerRequest && serverSourceNames.isEmpty() &&
+                installedAddons.none { it.supportsStreamResource(contentType, videoId) } &&
+                !(pluginManager.pluginsEnabled.first() && pluginManager.enabledScrapers.first().isNotEmpty())
+            updateUiStateIfChanged { it.copy(noStreamAddons = noStreamAddons) }
             val directDebridSourceNames = emptyList<String>()
             val directDebridAvailable = false
             val persistedBingeGroup = if (!strictPriority && playerSettings.streamAutoPlayPreferBingeGroupForNextEpisode &&

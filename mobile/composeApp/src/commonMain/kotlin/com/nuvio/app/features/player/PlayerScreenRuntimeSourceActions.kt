@@ -506,6 +506,10 @@ internal fun PlayerScreenRuntime.playNextEpisode(automatic: Boolean = false) {
         controlsVisible = true
         return
     }
+    if (!automatic && (nextEpisodeAutoPlayCountdown != null || nextEpisodeAutoPlaySearching)) {
+        nextEpisodeCountdownSkipSignal?.complete(Unit)
+        return
+    }
     if (nextEpisodeAutoPlaySearching || nextEpisodeAutoPlayCountdown != null) return
     nextEpisodePreloadTriggered = false
     val playbackKey = activePlaybackKey
@@ -518,6 +522,8 @@ internal fun PlayerScreenRuntime.playNextEpisode(automatic: Boolean = false) {
             ))
     if (!isCurrentRequest()) return
     nextEpisodeAutoPlayAutomatic = automatic
+    val skipSignal = kotlinx.coroutines.CompletableDeferred<Unit>()
+    nextEpisodeCountdownSkipSignal = skipSignal
 
     scope.launchPlayerNextEpisodeAutoPlay(
         previousJob = nextEpisodeAutoPlayJob,
@@ -556,6 +562,8 @@ internal fun PlayerScreenRuntime.playNextEpisode(automatic: Boolean = false) {
         onNextEpisodeCardVisibleChanged = {
             if (playbackKey == activePlaybackKey) showNextEpisodeCard = it
         },
+        automatic = automatic,
+        countdownSkipSignal = skipSignal,
     )?.let { job ->
         nextEpisodeAutoPlayJob = job
     }

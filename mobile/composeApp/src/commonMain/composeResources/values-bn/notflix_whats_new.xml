@@ -5,9 +5,11 @@
     <string name="notflix_tv_whats_new_version">সংস্করণ %1$s</string>
     <string name="notflix_tv_whats_new_ack">বুঝেছি</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Plex Media Server: plex.tv/link-এ কোড দিয়ে সাইন ইন করুন।</item>
-        <item>কাস্টম পোস্টার (BetterPoster, RPDB…) টিভি আর ফোনে সিঙ্ক হয়, আর “আমার তালিকা” ও “তোমার জন্য” সারি লুকানো যায়।</item>
-        <item>সাবটাইটেল তাদের আসল নাম আর ফরম্যাট দেখায়, ASS/SSA-এর আলাদা স্টাইল আর ঐচ্ছিক অডিও-ভিত্তিক সিঙ্ক সহ।</item>
-        <item>প্যারেন্টাল গাইড প্রায় সবসময়, আর পরের পর্ব আগে থেকে লোড হয় যাতে সঙ্গে সঙ্গে শুরু হয়।</item>
+        <item>Contextual (i) help in Settings: tap the info icon on any option to see what it does.</item>
+        <item>Netflix-style Next Episode countdown: starts immediately with a live 5-second bar while loading sources in parallel, and jumps right away when tapped.</item>
+        <item>Smarter end-of-episode credits detection using chapters, subtitle dialogue end, and runtime fallback.</item>
+        <item>Search directly by pasting an IMDb link or tt... ID.</item>
+        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
+        <item>Playback and UI polish: no overlapping "Skip outro" above "Next episode" and lighter background updates.</item>
     </string-array>
 </resources>

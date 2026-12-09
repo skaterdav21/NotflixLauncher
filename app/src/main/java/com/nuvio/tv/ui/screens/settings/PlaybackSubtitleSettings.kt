@@ -1,6 +1,8 @@
 package com.nuvio.tv.ui.screens.settings
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.res.stringResource
@@ -64,8 +66,10 @@ internal fun PlaybackSubtitlesSection(
         enabled = languageSelectionEnabled,
         onClick = { onOpenDialog(PlaybackDialog.SECONDARY_SUBTITLE_LANGUAGE) }
     )
-    if (notflixSettingsGroupVisible("AutoSyncSettingsItems.")) autoSyncSettingsItems(enabled = enabled)
-    audioSyncSettingsItems(enabled = enabled)
+    if (notflixSettingsGroupVisible("AutoSyncSettingsItems.")) {
+        autoSyncSettingsItems(enabled = enabled)
+        audioSyncSettingsItems(enabled = enabled)
+    }
 
     SettingsToggleRow(
         settingId = "PlaybackSubtitleSettings.sub_use_forced_subtitles",
@@ -106,6 +110,11 @@ internal fun PlaybackSubtitlesSection(
         checked = style.hdrStyleEnabled,
         onToggle = { onUpdate { setSubtitleHdrStyleEnabled(!style.hdrStyleEnabled) } },
         enabled = enabled
+    )
+    TvCustomSubtitleFontRow(
+        selectedFontId = style.customFontId,
+        enabled = enabled,
+        onSelectFont = { fontId -> onUpdate { setSubtitleCustomFontId(fontId) } }
     )
     if (style.hdrStyleEnabled) {
         ColorSettingsItem(
@@ -166,6 +175,104 @@ internal fun PlaybackSubtitlesSection(
             value = settings.libassRenderScale.label,
             onClick = { onOpenDialog(PlaybackDialog.LIBASS_RENDER_SCALE) }
         )
+    }
+}
+
+@Composable
+private fun TvCustomSubtitleFontRow(
+    selectedFontId: String?,
+    enabled: Boolean,
+    onSelectFont: (String?) -> Unit
+) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    var showDialog by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+    var installed by androidx.compose.runtime.remember {
+        androidx.compose.runtime.mutableStateOf(com.nuvio.tv.ui.screens.player.SubtitleFonts.installed(context))
+    }
+    var statusMessage by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf<String?>(null) }
+    val selectedName = installed.firstOrNull { it.id == selectedFontId }?.name
+        ?: stringResource(R.string.notflix_sub_custom_font_default)
+
+    val importFont = com.nuvio.tv.ui.screens.player.rememberTvSubtitleFontImporter(
+        onResult = { res ->
+            res.onSuccess { font ->
+                installed = com.nuvio.tv.ui.screens.player.SubtitleFonts.installed(context)
+                onSelectFont(font.id)
+                statusMessage = font.name
+            }.onFailure { err ->
+                statusMessage = err.message
+            }
+        },
+        onPickerUnavailable = {
+            val scanned = com.nuvio.tv.ui.screens.player.SubtitleFonts.importFromExternalFolder(context)
+            installed = com.nuvio.tv.ui.screens.player.SubtitleFonts.installed(context)
+            if (scanned.isNotEmpty()) {
+                onSelectFont(scanned.first().id)
+                statusMessage = scanned.first().name
+            } else {
+                statusMessage = context.getString(R.string.notflix_sub_custom_font_folder_hint)
+            }
+        }
+    )
+
+    SettingsActionRow(
+        settingId = "PlaybackSubtitleSettings.sub_custom_font",
+        title = stringResource(R.string.notflix_sub_custom_font_title),
+        subtitle = stringResource(R.string.notflix_sub_custom_font_sub),
+        value = selectedName,
+        onClick = {
+            installed = com.nuvio.tv.ui.screens.player.SubtitleFonts.installed(context)
+            statusMessage = null
+            showDialog = true
+        },
+        enabled = enabled
+    )
+
+    if (showDialog) {
+        com.nuvio.tv.ui.components.NuvioDialog(
+            onDismiss = { showDialog = false },
+            title = stringResource(R.string.notflix_sub_custom_font_title),
+            subtitle = statusMessage ?: stringResource(R.string.notflix_sub_custom_font_folder_hint),
+            width = 460.dp
+        ) {
+            androidx.compose.foundation.layout.Column(
+                verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)
+            ) {
+                SettingsActionRow(
+                    title = stringResource(R.string.notflix_sub_custom_font_default),
+                    subtitle = null,
+                    value = if (selectedFontId == null) "✓" else null,
+                    onClick = { onSelectFont(null); showDialog = false }
+                )
+                installed.forEach { font ->
+                    SettingsActionRow(
+                        title = font.name,
+                        subtitle = font.familyName.takeIf { it != font.name },
+                        value = if (selectedFontId == font.id) "✓" else null,
+                        onClick = { onSelectFont(font.id); showDialog = false }
+                    )
+                }
+                SettingsActionRow(
+                    title = stringResource(R.string.notflix_sub_custom_font_import),
+                    subtitle = null,
+                    onClick = { importFont() }
+                )
+                SettingsActionRow(
+                    title = stringResource(R.string.notflix_sub_custom_font_scan_folder),
+                    subtitle = null,
+                    onClick = {
+                        val scanned = com.nuvio.tv.ui.screens.player.SubtitleFonts.importFromExternalFolder(context)
+                        installed = com.nuvio.tv.ui.screens.player.SubtitleFonts.installed(context)
+                        if (scanned.isNotEmpty()) {
+                            onSelectFont(scanned.first().id)
+                            statusMessage = scanned.first().name
+                        } else {
+                            statusMessage = context.getString(R.string.notflix_sub_custom_font_folder_hint)
+                        }
+                    }
+                )
+            }
+        }
     }
 }
 

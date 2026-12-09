@@ -75,4 +75,9 @@
     <string name="extras_ui_scale_title">Veličina interfejsa</string>
     <string name="extras_ui_scale_desc">Prilagođava ukupnu veličinu menija, postera i teksta na TV-u</string>
     <string name="extras_addon_rename_title">Preimenuj dodatak</string>
+    <string name="notflix_show_my_list_title">Prikaži red „Moj spisak“</string>
+    <string name="notflix_show_my_list_desc">Vaši sačuvani naslovi na početnoj</string>
+    <string name="notflix_show_for_you_title">Prikaži red „Za tebe“</string>
+    <string name="notflix_show_for_you_desc">Preporuke prema onome što gledate, na početnoj</string>
+    <string name="parental_age_rating">Dobna kategorija</string>
 </resources>

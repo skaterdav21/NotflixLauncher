@@ -2,6 +2,7 @@
 <resources>
     <string name="notflix_offline_title">Unduhan</string>
     <string name="notflix_offline_receive">Terima dari ponsel</string>
+    <string name="notflix_offline_new_code">Perbarui kode</string>
     <string name="notflix_offline_pairing">Entri manual: %1$s · %2$s. Kode berlaku selama 5 menit.</string>
     <string name="notflix_offline_scan">Pindai dengan kamera ponsel untuk membuka Unduhan Notflix.</string>
     <string name="notflix_offline_expired">Sesi telah berakhir. Pilih Terima dari ponsel untuk menyambung kembali.</string>
@@ -12,5 +13,4 @@
     <string name="notflix_offline_choose_source">Pilih sumber untuk diunduh</string>
     <string name="notflix_offline_started">Unduhan masuk antrean</string>
     <string name="notflix_offline_failed">File ini tidak dapat dibuka atau diunduh. Coba file video langsung.</string>
-    <string name="notflix_offline_new_code">Perbarui kode</string>
 </resources>

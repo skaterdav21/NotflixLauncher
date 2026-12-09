@@ -2575,4 +2575,15 @@
     <string name="subtitle_customize_ass">Customize ASS/SSA styling</string>
     <string name="subtitle_shadow_size">Shadow size</string>
     <string name="subtitle_reset_appearance">Reset appearance</string>
+    <string name="notflix_direct_play_title">Direct play (Play only)</string>
+    <string name="notflix_direct_play_sub">Start playback right away when selecting a title. Long-press to open details.</string>
+    <string name="notflix_config_export_title">Export configuration (JSON)</string>
+    <string name="notflix_config_export_sub">Save or share your Notflix preferences only (no add-ons or private keys).</string>
+    <string name="notflix_config_export_done">Configuration exported</string>
+    <string name="notflix_config_import_title">Import configuration (JSON)</string>
+    <string name="notflix_config_import_sub">Restore your Notflix preferences from a local JSON backup.</string>
+    <string name="notflix_config_import_done">Configuration imported</string>
+    <string name="notflix_config_import_error">Could not import configuration</string>
+    <string name="notflix_config_import_hint">Paste a Notflix JSON preferences backup.</string>
+    <string name="notflix_config_import_action">Import</string>
 </resources>

@@ -3430,4 +3430,16 @@
     <string name="notflix_billboard_select">Titel %1$d van %2$d selecteren</string>
     <string name="settings_home_screen_rows">Rijen op startscherm</string>
     <string name="settings_home_screen_rows_subtitle">Kies de volgorde van de rijen op je startscherm</string>
+    <string name="settings_p2p_cache_memory_only">Alleen geheugen</string>
+    <string name="settings_p2p_cache_memory_only_description">Torrentgegevens blijven in het RAM en worden nooit naar de opslag geschreven. Terugspoelen downloadt ze opnieuw.</string>
+    <string name="subtitle_style_customize_ass">ASS/SSA-stijl aanpassen</string>
+    <string name="autosync_status_title">Auto Sync-status</string>
+    <string name="autosync_status_synced">Gesynchroniseerd</string>
+    <string name="autosync_status_not_needed">Niet nodig</string>
+    <string name="autosync_status_in_progress">Bezig</string>
+    <string name="autosync_status_no_fit">Komt mogelijk niet overeen</string>
+    <string name="autosync_status_no_reference">Geen ingesloten ondertitels</string>
+    <string name="autosync_status_failed">Mislukt</string>
+    <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
+    <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
 </resources>

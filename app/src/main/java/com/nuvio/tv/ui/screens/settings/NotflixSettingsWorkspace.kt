@@ -68,6 +68,7 @@ internal fun NotflixSettingsWorkspace(
     val host = remember(route) {
         NotflixSettingsFocus { id -> memory[route] = id }.apply { last = memory[route] }
     }
+    val helpState = remember { NotflixSettingsHelpState() }
     val contentRequester = remember(route) { FocusRequester() }
     val open: (NotflixSettingsPage) -> Unit = { destination ->
         if (notflixSettingsPageAllowed(destination, primary, partyAvailable)) {
@@ -130,15 +131,24 @@ internal fun NotflixSettingsWorkspace(
         .padding(start = 26.dp, end = 26.dp, top = if (showBuiltInHeader) 16.dp else 68.dp, bottom = 16.dp)
         .testTag("notflix-settings-workspace")) {
         val compact = maxHeight < 400.dp
+        val showHelpPanel = !compact && maxWidth >= 820.dp
         Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(if (compact) 16.dp else 24.dp)) {
             Column(Modifier.width(if (compact) 184.dp else 218.dp).fillMaxHeight().focusGroup()
                 .testTag("notflix-settings-menu"), verticalArrangement = Arrangement.spacedBy(if (compact) 2.dp else 4.dp)) {
                 if (!compact) Text(stringResource(R.string.nav_settings), color = Spec.Text,
                     fontFamily = Spec.BrandFont, fontSize = 24.sp, modifier = Modifier.padding(bottom = 10.dp))
                 sections.forEach { section -> key(section) {
+                    val sectionTitle = stringResource(section.title)
+                    val sectionHelp = stringResource(NotflixSettingsHelpRegistry.sectionHelpRes(section))
                     NotflixSettingsMenuRow(section, selectedSection == section, compact,
                         Modifier.weight(1f).heightIn(max = 52.dp).focusRequester(menuRequesters.getValue(section)),
-                        onFocused = {},
+                        onFocused = {
+                            helpState.focused = NotflixSettingsHelpEntry(
+                                id = "section.${section.name}",
+                                title = sectionTitle,
+                                description = sectionHelp
+                            )
+                        },
                         onEnter = {
                             if (selectedSection != section) path = emptyList()
                             sectionName = section.name
@@ -170,10 +180,19 @@ internal fun NotflixSettingsWorkspace(
                         } else false
                     }) {
                     holder.SaveableStateProvider(route) {
-                        CompositionLocalProvider(LocalNotflixSettingsFrame provides true,
-                            LocalNotflixSettingsFocus provides host) { content(page, open) }
+                        CompositionLocalProvider(
+                            LocalNotflixSettingsFrame provides true,
+                            LocalNotflixSettingsFocus provides host,
+                            LocalNotflixSettingsHelp provides helpState
+                        ) { content(page, open) }
                     }
                 }
+            }
+            if (showHelpPanel) {
+                NotflixSettingsHelpPanel(
+                    state = helpState,
+                    modifier = Modifier.width(268.dp).fillMaxHeight()
+                )
             }
         }
     }

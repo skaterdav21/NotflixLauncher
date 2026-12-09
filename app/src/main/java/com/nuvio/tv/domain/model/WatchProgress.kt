@@ -45,7 +45,8 @@ data class WatchProgress(
         const val SOURCE_SIMKL_PLAYBACK = "simkl_playback"
         const val SOURCE_REMOTE_PLAYBACK = "remote_playback"
         const val SOURCE_REMOTE_HISTORY = "remote_history"
-        const val COMPLETED_THRESHOLD = 0.90f
+        const val STARTED_THRESHOLD = 0.02f
+        const val COMPLETED_THRESHOLD = 0.85f
         const val SIMKL_COMPLETED_THRESHOLD = 0.80f
     }
 

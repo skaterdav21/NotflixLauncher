@@ -76,6 +76,19 @@ internal fun rememberNotflixBillboardRotation(
     return fraction
 }
 
+private val BillboardHorizontalScrim = Brush.horizontalGradient(
+    0f to Spec.Background.copy(.92f),
+    .28f / .75f to Spec.Background.copy(.60f),
+    .58f / .75f to Spec.Background.copy(.08f),
+    1f to Color.Transparent
+)
+
+private val BillboardVerticalScrim = Brush.verticalGradient(
+    0f to Color.Transparent,
+    (.86f - .58f) / .42f to Spec.Background.copy(.75f),
+    1f to Spec.Background
+)
+
 /** Image-only motion; actions remain outside crossfades so focus and held keys keep their identity. */
 @Composable
 internal fun NotflixBillboard(
@@ -88,11 +101,12 @@ internal fun NotflixBillboard(
 ) {
 
     var interacting by remember { mutableStateOf(false) }
-    val fraction by (rotationProgress ?: rememberNotflixBillboardRotation(binding, notflixMetaKey(item),
-        manualEpoch, eligible, interacting, count, onAdvance, liveAllowed))
+    // Keep as State<Float> so 60fps progress updates only invalidate draw/graphicsLayer phases, never composition.
+    val fractionState = rotationProgress ?: rememberNotflixBillboardRotation(binding, notflixMetaKey(item),
+        manualEpoch, eligible, interacting, count, onAdvance, liveAllowed)
     DisposableEffect(Unit) { onDispose { onInteraction(false) } }
     LocalBillboardFrameObserver.current?.let { observer ->
-        SideEffect { observer({ fraction }, { if (reduced) 1f else 1.02f + fraction * .035f }) }
+        SideEffect { observer({ fractionState.value }, { if (reduced) 1f else 1.02f + fractionState.value * .035f }) }
     }
     val identity = notflixMetaKey(item)
     val latestItem by rememberUpdatedState(item)
@@ -126,19 +140,16 @@ internal fun NotflixBillboard(
             NotflixRetainedBackdrop(item.background ?: item.landscapePoster, binding, reduced,
                 Modifier.matchParentSize().testTag("notflix-editorial-art"), alignment = BiasAlignment(0f, -.6f),
                 imageLayer = { current ->
-                    val phase = if (current) fraction else 1f
+                    val phase = if (current) fractionState.value else 1f
                     scaleX = if (reduced) 1f else 1.02f + phase * .035f
                     scaleY = scaleX
                     translationX = if (reduced) 0f else -size.width * phase * .01f
                 })
         }
         // Perf: each scrim only covers the band where it is not transparent (same look, less fill rate).
-        Box(Modifier.fillMaxHeight().fillMaxWidth(.75f).background(Brush.horizontalGradient(
-            0f to Spec.Background.copy(.92f), .28f / .75f to Spec.Background.copy(.60f),
-            .58f / .75f to Spec.Background.copy(.08f), 1f to Color.Transparent)))
+        Box(Modifier.fillMaxHeight().fillMaxWidth(.75f).background(BillboardHorizontalScrim))
         // The top darkening comes from the Notflix bar gradient that already sits over this band.
-        Box(Modifier.align(Alignment.BottomStart).fillMaxWidth().fillMaxHeight(.42f).background(Brush.verticalGradient(
-            0f to Color.Transparent, (.86f - .58f) / .42f to Spec.Background.copy(.75f), 1f to Spec.Background)))
+        Box(Modifier.align(Alignment.BottomStart).fillMaxWidth().fillMaxHeight(.42f).background(BillboardVerticalScrim))
         Column(Modifier.align(Alignment.BottomStart).width(420.dp).padding(start = Spec.GUTTER.dp, bottom = 32.dp)
             .testTag("notflix-editorial-copy"), verticalArrangement = Arrangement.spacedBy(7.dp)) {
             Box(Modifier.fillMaxWidth().graphicsLayer { alpha = if (reduced) 1f else copyAlpha.value }
@@ -171,7 +182,7 @@ internal fun NotflixBillboard(
                     Box(Modifier.fillMaxWidth().height(3.dp).drawWithContent {
                         drawRect(Spec.Secondary.copy(.55f))
                         if (position == index) {
-                            val fill = if (reduced) 1f else fraction.coerceAtLeast(.04f)
+                            val fill = if (reduced) 1f else fractionState.value.coerceAtLeast(.04f)
                             drawRect(Spec.Text, size = Size(size.width * fill, size.height))
                         }
                     })

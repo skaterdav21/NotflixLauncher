@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_no_sources_title">Notflix nema vlastiti sadržaj</string>
+    <string name="notflix_no_sources_body">Za gledanje filmova i serija dodajte dodatke: otvorite Dodatke, zalijepite link dodatka (obično završava s manifest.json) i dodirnite „Install Addon”.</string>
+    <string name="notflix_no_sources_account">Ako su vam dodaci sačuvani na Nuvio računu, prijavite se i učitat će se sami.</string>
+    <string name="notflix_no_sources_action">Dodaj dodatke</string>
+</resources>

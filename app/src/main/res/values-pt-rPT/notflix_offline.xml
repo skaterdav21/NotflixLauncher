@@ -2,6 +2,7 @@
 <resources>
     <string name="notflix_offline_title">Transferências</string>
     <string name="notflix_offline_receive">Receber do telemóvel</string>
+    <string name="notflix_offline_new_code">Atualizar código</string>
     <string name="notflix_offline_pairing">Introdução manual: %1$s · %2$s. O código é válido durante 5 minutos.</string>
     <string name="notflix_offline_scan">Leia com a câmara do telemóvel para abrir as Transferências do Notflix.</string>
     <string name="notflix_offline_expired">A sessão expirou. Selecione Receber do telemóvel para voltar a ligar.</string>
@@ -12,5 +13,4 @@
     <string name="notflix_offline_choose_source">Escolha uma fonte para transferir</string>
     <string name="notflix_offline_started">Transferência em fila</string>
     <string name="notflix_offline_failed">Não foi possível abrir ou transferir este ficheiro. Experimente um ficheiro de vídeo direto.</string>
-    <string name="notflix_offline_new_code">Atualizar código</string>
 </resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_nav_trailers">ट्रेलर</string>
+    <string name="notflix_show_trailer_feed_title">ट्रेलर टैब दिखाएं</string>
+    <string name="notflix_show_trailer_feed_desc">नीचे की पट्टी से लोकप्रिय फ़िल्मों और सीरीज़ के ट्रेलर स्वाइप करें</string>
+    <string name="notflix_trailers_empty">अभी कोई ट्रेलर नहीं है। बाद में फिर कोशिश करें।</string>
+    <string name="notflix_trailers_sound_on">आवाज़</string>
+    <string name="notflix_trailers_sound_off">म्यूट</string>
+</resources>

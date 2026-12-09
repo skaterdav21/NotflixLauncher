@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_nav_trailers">Fragmanlar</string>
+    <string name="notflix_show_trailer_feed_title">Fragmanlar sekmesini göster</string>
+    <string name="notflix_show_trailer_feed_desc">Popüler yapımların fragmanlarını alt çubuktan kaydırarak izleyin</string>
+    <string name="notflix_trailers_empty">Şu anda fragman yok. Daha sonra tekrar deneyin.</string>
+    <string name="notflix_trailers_sound_on">Ses</string>
+    <string name="notflix_trailers_sound_off">Sessiz</string>
+</resources>

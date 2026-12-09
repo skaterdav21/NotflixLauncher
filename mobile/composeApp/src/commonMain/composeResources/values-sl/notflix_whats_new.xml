@@ -5,9 +5,11 @@
     <string name="notflix_tv_whats_new_version">Različica %1$s</string>
     <string name="notflix_tv_whats_new_ack">Razumem</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Plex Media Server: prijavite se s kodo na plex.tv/link.</item>
-        <item>Lastni plakati (BetterPoster, RPDB…) usklajeni med televizorjem in telefonom, vrsti »Moj seznam« in »Zate« pa lahko skrijete.</item>
-        <item>Podnapisi kažejo svoje pravo ime in obliko, z ločenim slogom za ASS/SSA in neobveznim usklajevanjem po zvoku.</item>
-        <item>Starševski vodnik skoraj vedno, naslednja epizoda pa se vnaprej naloži, da se začne takoj.</item>
+        <item>Contextual (i) help in Settings: tap the info icon on any option to see what it does.</item>
+        <item>Netflix-style Next Episode countdown: starts immediately with a live 5-second bar while loading sources in parallel, and jumps right away when tapped.</item>
+        <item>Smarter end-of-episode credits detection using chapters, subtitle dialogue end, and runtime fallback.</item>
+        <item>Search directly by pasting an IMDb link or tt... ID.</item>
+        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
+        <item>Playback and UI polish: no overlapping "Skip outro" above "Next episode" and lighter background updates.</item>
     </string-array>
 </resources>

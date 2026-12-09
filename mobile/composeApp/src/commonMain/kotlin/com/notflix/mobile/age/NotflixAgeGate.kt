@@ -29,9 +29,9 @@ fun interface AgeRatingSource {
 }
 
 /**
- * Resolves the rating a catalog does not carry (port of the TV's `AgeRatingResolver`): at most 4
+ * Resolves the rating a catalog does not carry (port of the TV's `AgeRatingResolver`): at most 10
  * requests at once, one per title, results kept for the session.
- * shortcut: no persistent 30-day cache like the TV; add one if the cold-start lookups are noticeable.
+ * shortcut: ratings found are kept on disk with no expiry; add one if ratings change after release.
  */
 class AgeRatingResolver(private val source: AgeRatingSource) {
     private val _ratings = MutableStateFlow<Map<String, AgeLevel?>>(emptyMap())
@@ -141,17 +141,16 @@ object NotflixAgeRatings {
         val raw = runCatching {
             NotflixProfileStorage.load(PERSISTENT_CACHE_PROFILE_ID, "$PERSISTENT_KEY_PREFIX$key")
         }.getOrNull() ?: return false to null
-        return if (raw == "NONE") true to null
-        else true to AgeLevel.entries.firstOrNull { it.name == raw }
+        // Only real ratings are kept on disk: "no rating yet" is asked again in a later session,
+        // or a kids profile would hide that title for good once it gets one.
+        val level = AgeLevel.entries.firstOrNull { it.name == raw } ?: return false to null
+        return true to level
     }
 
     private fun savePersisted(key: String, level: AgeLevel?) {
+        if (level == null) return
         runCatching {
-            NotflixProfileStorage.save(
-                PERSISTENT_CACHE_PROFILE_ID,
-                "$PERSISTENT_KEY_PREFIX$key",
-                level?.name ?: "NONE",
-            )
+            NotflixProfileStorage.save(PERSISTENT_CACHE_PROFILE_ID, "$PERSISTENT_KEY_PREFIX$key", level.name)
         }
     }
 

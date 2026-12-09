@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_no_sources_title">Notflix tidak punya konten sendiri</string>
+    <string name="notflix_no_sources_body">Untuk menonton film dan serial, tambahkan addon: buka Addon, tempel tautan addon (biasanya berakhir dengan manifest.json), lalu ketuk “Pasang Addon”.</string>
+    <string name="notflix_no_sources_account">Jika addon Anda tersimpan di akun Nuvio, masuklah dan addon akan dimuat sendiri.</string>
+    <string name="notflix_no_sources_action">Tambah addon</string>
+</resources>

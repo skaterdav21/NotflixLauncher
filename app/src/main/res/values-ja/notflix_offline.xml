@@ -2,6 +2,7 @@
 <resources>
     <string name="notflix_offline_title">ダウンロード</string>
     <string name="notflix_offline_receive">スマホから受信</string>
+    <string name="notflix_offline_new_code">コードを更新</string>
     <string name="notflix_offline_pairing">手動入力: %1$s · %2$s。コードの有効期限は5分です。</string>
     <string name="notflix_offline_scan">スマホのカメラでスキャンすると Notflix のダウンロードが開きます。</string>
     <string name="notflix_offline_expired">セッションの有効期限が切れました。「スマホから受信」を選んで再接続してください。</string>
@@ -12,5 +13,4 @@
     <string name="notflix_offline_choose_source">ダウンロードするソースを選択</string>
     <string name="notflix_offline_started">ダウンロードを待機中</string>
     <string name="notflix_offline_failed">このファイルを開けないか、ダウンロードできませんでした。直接リンクの動画ファイルをお試しください。</string>
-    <string name="notflix_offline_new_code">コードを更新</string>
 </resources>

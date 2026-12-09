@@ -1,0 +1,1990 @@
+{
+  "version": 1,
+  "status": "Boceto pendiente de aprobación; sin cambios en la app",
+  "valuesAreExamples": true,
+  "sections": [
+    {
+      "id": "profile",
+      "title": "Perfil y cuenta",
+      "icon": "user-round",
+      "help": "Tu cuenta, perfiles y límites"
+    },
+    {
+      "id": "playback",
+      "title": "Reproducción",
+      "icon": "play",
+      "help": "Audio, fuentes y controles"
+    },
+    {
+      "id": "subtitles",
+      "title": "Subtítulos",
+      "icon": "captions",
+      "help": "Idiomas y aspecto del texto"
+    },
+    {
+      "id": "home",
+      "title": "Pantalla de inicio",
+      "icon": "layout-grid",
+      "help": "Idioma, apariencia y contenido"
+    },
+    {
+      "id": "accounts",
+      "title": "Cuentas conectadas",
+      "icon": "link",
+      "help": "Trakt, Simkl y otros servicios"
+    },
+    {
+      "id": "addons",
+      "title": "Complementos",
+      "icon": "puzzle",
+      "help": "Catálogos, colecciones y servidores"
+    },
+    {
+      "id": "system",
+      "title": "Sistema",
+      "icon": "settings",
+      "help": "Descargas, avisos y actualizaciones"
+    }
+  ],
+  "pages": {
+    "profile": {
+      "id": "profile",
+      "title": "Perfil y cuenta",
+      "rows": [
+        {
+          "label": "Cuenta",
+          "target": "account",
+          "help": "Acceso y sesión de Nuvio",
+          "value": "Gestionar",
+          "advanced": false
+        },
+        {
+          "label": "Perfiles",
+          "target": "profiles",
+          "help": "Cambiar de perfil y administrar los existentes",
+          "value": "",
+          "advanced": false
+        },
+        {
+          "label": "Límite de edad",
+          "target": "age",
+          "help": "Se conservan las reglas de PIN",
+          "value": "Sin límite",
+          "advanced": false
+        },
+        {
+          "label": "Títulos ocultos",
+          "target": "hidden",
+          "help": "Volver a mostrar lo que has ocultado",
+          "value": "",
+          "advanced": false
+        },
+        {
+          "label": "Ver en grupo",
+          "target": "party",
+          "help": "Solo aparece cuando está disponible",
+          "value": "",
+          "advanced": false
+        }
+      ],
+      "kind": "page"
+    },
+    "account": {
+      "id": "account",
+      "title": "Cuenta",
+      "rows": [
+        {
+          "label": "Estado",
+          "kind": "reference",
+          "value": "Sin conectar",
+          "help": ""
+        },
+        {
+          "label": "Iniciar sesión",
+          "kind": "reference",
+          "value": "",
+          "help": "Acceso actual de Nuvio"
+        },
+        {
+          "label": "Cerrar sesión",
+          "kind": "reference",
+          "value": "",
+          "help": "Con su confirmación actual"
+        }
+      ],
+      "kind": "page"
+    },
+    "profiles": {
+      "id": "profiles",
+      "title": "Perfiles",
+      "rows": [
+        {
+          "label": "Perfil actual",
+          "kind": "reference",
+          "value": "Perfil de ejemplo",
+          "help": ""
+        },
+        {
+          "label": "Cambiar de perfil",
+          "kind": "reference",
+          "value": "",
+          "help": ""
+        },
+        {
+          "label": "Administrar perfiles",
+          "kind": "reference",
+          "value": "",
+          "help": ""
+        },
+        {
+          "label": "PIN del perfil",
+          "kind": "reference",
+          "value": "",
+          "help": "Con las restricciones actuales"
+        }
+      ],
+      "kind": "page"
+    },
+    "age": {
+      "id": "age",
+      "title": "Límite de edad",
+      "rows": [
+        {
+          "label": "Límite",
+          "kind": "reference",
+          "value": "Sin límite",
+          "help": ""
+        },
+        {
+          "label": "Cambiar el límite",
+          "kind": "reference",
+          "value": "",
+          "help": "Pide el PIN cuando corresponda"
+        }
+      ],
+      "kind": "page"
+    },
+    "hidden": {
+      "id": "hidden",
+      "title": "Títulos ocultos",
+      "rows": [
+        {
+          "label": "No hay títulos ocultos",
+          "kind": "reference",
+          "value": "",
+          "help": "Lista de ejemplo; se conserva la pantalla de carteles"
+        }
+      ],
+      "kind": "page"
+    },
+    "party": {
+      "id": "party",
+      "title": "Ver en grupo",
+      "rows": [
+        {
+          "label": "Crear o unirse a una sesión",
+          "kind": "reference",
+          "value": "",
+          "help": "Solo si la función está disponible"
+        }
+      ],
+      "kind": "page"
+    },
+    "playback": {
+      "id": "playback",
+      "title": "Reproducción",
+      "rows": [
+        {
+          "label": "Idiomas del audio",
+          "target": "audio-languages",
+          "help": "Pista preferida y alternativa",
+          "value": "Español",
+          "advanced": false
+        },
+        {
+          "label": "Selección automática de fuente",
+          "target": "source-mode",
+          "help": "Cómo se elige qué enlace reproducir",
+          "value": "Manual",
+          "advanced": false
+        },
+        {
+          "label": "Lista de prioridad",
+          "target": "priority",
+          "help": "Orden de complementos, calidad e idiomas",
+          "value": "Sin reglas",
+          "advanced": false
+        },
+        {
+          "label": "Siguiente episodio automático",
+          "kind": "toggle",
+          "value": true,
+          "help": "Continúa la serie cuando termina el episodio"
+        },
+        {
+          "label": "Saltar intro y créditos",
+          "target": "skip",
+          "help": "Cuándo se omiten los segmentos",
+          "value": "",
+          "advanced": false
+        },
+        {
+          "label": "Reproductor",
+          "target": "player-choice",
+          "help": "Interno o una aplicación externa",
+          "value": "Interno",
+          "advanced": false
+        },
+        {
+          "label": "Botones del reproductor",
+          "target": "buttons",
+          "help": "Elige qué acciones aparecen y en qué orden",
+          "value": "",
+          "advanced": false
+        },
+        {
+          "label": "Opciones avanzadas",
+          "target": "playback-advanced",
+          "help": "Gestos, audio, vídeo, red y más",
+          "value": "",
+          "advanced": true
+        }
+      ],
+      "kind": "page"
+    },
+    "audio-languages": {
+      "id": "audio-languages",
+      "title": "Idiomas del audio",
+      "rows": [
+        {
+          "label": "Idioma preferido",
+          "target": "audio-first",
+          "help": "La primera pista que se intentará usar",
+          "value": "Español",
+          "advanced": false
+        },
+        {
+          "label": "Idioma secundario",
+          "target": "audio-second",
+          "help": "Si no está disponible el preferido",
+          "value": "Inglés",
+          "advanced": false
+        }
+      ],
+      "kind": "page"
+    },
+    "audio-first": {
+      "id": "audio-first",
+      "title": "Idioma preferido",
+      "rows": [
+        {
+          "label": "Idioma del dispositivo",
+          "kind": "option"
+        },
+        {
+          "label": "Original",
+          "kind": "option"
+        },
+        {
+          "label": "Español",
+          "kind": "option"
+        },
+        {
+          "label": "Inglés",
+          "kind": "option"
+        },
+        {
+          "label": "Francés",
+          "kind": "option"
+        },
+        {
+          "label": "Alemán",
+          "kind": "option"
+        }
+      ],
+      "kind": "choice"
+    },
+    "audio-second": {
+      "id": "audio-second",
+      "title": "Idioma secundario",
+      "rows": [
+        {
+          "label": "Sin preferencia",
+          "kind": "option"
+        },
+        {
+          "label": "Español",
+          "kind": "option"
+        },
+        {
+          "label": "Inglés",
+          "kind": "option"
+        },
+        {
+          "label": "Francés",
+          "kind": "option"
+        },
+        {
+          "label": "Alemán",
+          "kind": "option"
+        }
+      ],
+      "kind": "choice"
+    },
+    "source-mode": {
+      "id": "source-mode",
+      "title": "Selección automática de fuente",
+      "rows": [
+        {
+          "label": "Manual",
+          "kind": "option"
+        },
+        {
+          "label": "Primera fuente",
+          "kind": "option"
+        },
+        {
+          "label": "Patrón de texto",
+          "kind": "option"
+        },
+        {
+          "label": "Lista de prioridad",
+          "kind": "option"
+        }
+      ],
+      "kind": "choice"
+    },
+    "priority": {
+      "id": "priority",
+      "title": "Lista de prioridad",
+      "rows": [
+        {
+          "label": "Complementos, en orden",
+          "kind": "reference",
+          "value": "Cualquiera",
+          "help": ""
+        },
+        {
+          "label": "Calidades, en orden",
+          "kind": "reference",
+          "value": "4K · 1080p · Resto",
+          "help": ""
+        },
+        {
+          "label": "Idiomas del audio",
+          "kind": "reference",
+          "value": "Cualquiera",
+          "help": "Filtro del enlace; no cambia la pista de audio"
+        },
+        {
+          "label": "Priorizar",
+          "kind": "reference",
+          "value": "Calidad",
+          "help": ""
+        },
+        {
+          "label": "Solo fuentes en caché",
+          "kind": "reference",
+          "value": "Desactivado",
+          "help": ""
+        }
+      ],
+      "kind": "page"
+    },
+    "skip": {
+      "id": "skip",
+      "title": "Saltar intro y créditos",
+      "rows": [
+        {
+          "label": "Salto automático",
+          "kind": "reference",
+          "value": "Desactivado",
+          "help": ""
+        },
+        {
+          "label": "Segmentos que se omiten",
+          "kind": "reference",
+          "value": "Intro y créditos",
+          "help": ""
+        }
+      ],
+      "kind": "page"
+    },
+    "player-choice": {
+      "id": "player-choice",
+      "title": "Reproductor",
+      "rows": [
+        {
+          "label": "Interno",
+          "kind": "option"
+        },
+        {
+          "label": "Externo",
+          "kind": "option"
+        }
+      ],
+      "kind": "choice"
+    },
+    "buttons": {
+      "id": "buttons",
+      "title": "Botones del reproductor",
+      "rows": [
+        {
+          "label": "Elegir y ordenar botones",
+          "kind": "reference",
+          "value": "",
+          "help": "El mismo editor que ya usa Notflix"
+        },
+        {
+          "label": "Más opciones",
+          "kind": "reference",
+          "value": "",
+          "help": "Las acciones restantes siguen disponibles"
+        }
+      ],
+      "kind": "page"
+    },
+    "playback-advanced": {
+      "id": "playback-advanced",
+      "title": "Opciones avanzadas",
+      "rows": [
+        {
+          "label": "Fuentes",
+          "target": "sources",
+          "help": "Reglas y reutilización del último enlace",
+          "value": "",
+          "advanced": false
+        },
+        {
+          "label": "Audio",
+          "target": "audio",
+          "help": "Salida y decodificación del sonido",
+          "value": "",
+          "advanced": false
+        },
+        {
+          "label": "Vídeo",
+          "target": "video",
+          "help": "Imagen y opciones del motor disponible",
+          "value": "",
+          "advanced": false
+        },
+        {
+          "label": "Búfer y red",
+          "target": "buffer",
+          "help": "Solo donde la plataforma lo permita",
+          "value": "",
+          "advanced": false
+        },
+        {
+          "label": "P2P",
+          "target": "p2p",
+          "help": "Conexión entre usuarios, si está disponible",
+          "value": "",
+          "advanced": false
+        },
+        {
+          "label": "Reproductor externo",
+          "target": "external-player",
+          "help": "Aplicación y datos que se le envían",
+          "value": "",
+          "advanced": false
+        },
+        {
+          "label": "Controles y gestos",
+          "target": "controls",
+          "help": "Deslizar, doble toque y velocidad",
+          "value": "",
+          "advanced": false
+        },
+        {
+          "label": "Al terminar",
+          "target": "end",
+          "help": "¿Sigues viendo? y recomendaciones",
+          "value": "",
+          "advanced": false
+        }
+      ],
+      "kind": "page"
+    },
+    "sources": {
+      "id": "sources",
+      "title": "Fuentes",
+      "rows": [
+        {
+          "label": "Selección de fuentes",
+          "kind": "reference",
+          "value": "",
+          "help": "Opciones actuales que no están en la página básica"
+        },
+        {
+          "label": "Reutilizar el último enlace",
+          "kind": "reference",
+          "value": "Activado",
+          "help": ""
+        },
+        {
+          "label": "Aspecto de las fuentes",
+          "target": "streams",
+          "help": "Logos, tamaño e insignias",
+          "value": "",
+          "advanced": false
+        }
+      ],
+      "kind": "page"
+    },
+    "audio": {
+      "id": "audio",
+      "title": "Audio",
+      "rows": [
+        {
+          "label": "Salida del audio",
+          "kind": "reference",
+          "value": "",
+          "help": "Opciones disponibles para cada motor"
+        },
+        {
+          "label": "Mezclar canales",
+          "kind": "reference",
+          "value": "",
+          "help": "Solo si el motor lo admite"
+        },
+        {
+          "label": "Recordar desfase de audio",
+          "kind": "reference",
+          "value": "Desactivado",
+          "help": ""
+        }
+      ],
+      "kind": "page"
+    },
+    "video": {
+      "id": "video",
+      "title": "Vídeo",
+      "rows": [
+        {
+          "label": "Opciones de vídeo",
+          "kind": "reference",
+          "value": "",
+          "help": "Solo las disponibles en Android o iOS y el motor elegido"
+        }
+      ],
+      "kind": "page"
+    },
+    "buffer": {
+      "id": "buffer",
+      "title": "Búfer y red",
+      "rows": [
+        {
+          "label": "Búfer del reproductor",
+          "kind": "reference",
+          "value": "",
+          "help": "Solo en Android; opciones actuales"
+        }
+      ],
+      "kind": "page"
+    },
+    "p2p": {
+      "id": "p2p",
+      "title": "P2P",
+      "rows": [
+        {
+          "label": "Opciones de P2P",
+          "kind": "reference",
+          "value": "",
+          "help": "Solo si la compilación y la plataforma lo ofrecen"
+        }
+      ],
+      "kind": "page"
+    },
+    "external-player": {
+      "id": "external-player",
+      "title": "Reproductor externo",
+      "rows": [
+        {
+          "label": "Aplicación preferida",
+          "kind": "reference",
+          "value": "Preguntar",
+          "help": ""
+        },
+        {
+          "label": "Enviar subtítulos",
+          "kind": "reference",
+          "value": "Activado",
+          "help": ""
+        },
+        {
+          "label": "Enviar segmentos para saltar",
+          "kind": "reference",
+          "value": "Activado",
+          "help": ""
+        }
+      ],
+      "kind": "page"
+    },
+    "controls": {
+      "id": "controls",
+      "title": "Controles y gestos",
+      "rows": [
+        {
+          "label": "Gestos táctiles",
+          "kind": "toggle",
+          "value": true,
+          "help": "Desliza o toca dos veces para controlar el vídeo"
+        },
+        {
+          "label": "Mantener pulsado para acelerar",
+          "kind": "toggle",
+          "value": true,
+          "help": "Aumenta la velocidad mientras mantienes el dedo"
+        },
+        {
+          "label": "Velocidad al mantener pulsado",
+          "target": "hold-speed",
+          "help": "Solo cuando está activado",
+          "value": "2×",
+          "advanced": false
+        },
+        {
+          "label": "Mostrar capítulos",
+          "kind": "toggle",
+          "value": true,
+          "help": ""
+        },
+        {
+          "label": "Más opciones de interfaz",
+          "kind": "reference",
+          "value": "",
+          "help": "Las opciones actuales de capas y controles"
+        }
+      ],
+      "kind": "page"
+    },
+    "hold-speed": {
+      "id": "hold-speed",
+      "title": "Velocidad al mantener pulsado",
+      "rows": [
+        {
+          "label": "1,5×",
+          "kind": "option"
+        },
+        {
+          "label": "2×",
+          "kind": "option"
+        },
+        {
+          "label": "2,5×",
+          "kind": "option"
+        },
+        {
+          "label": "3×",
+          "kind": "option"
+        }
+      ],
+      "kind": "choice"
+    },
+    "end": {
+      "id": "end",
+      "title": "Al terminar",
+      "rows": [
+        {
+          "label": "¿Sigues viendo?",
+          "kind": "toggle",
+          "value": true,
+          "help": "Pregunta después de varios episodios automáticos"
+        },
+        {
+          "label": "Preguntar tras",
+          "target": "episode-threshold",
+          "help": "Número de episodios consecutivos",
+          "value": "3 episodios",
+          "advanced": false
+        },
+        {
+          "label": "Recomendaciones al terminar",
+          "kind": "toggle",
+          "value": true,
+          "help": "Se muestran cerca del final"
+        }
+      ],
+      "kind": "page"
+    },
+    "episode-threshold": {
+      "id": "episode-threshold",
+      "title": "Preguntar tras",
+      "rows": [
+        {
+          "label": "2 episodios",
+          "kind": "option"
+        },
+        {
+          "label": "3 episodios",
+          "kind": "option"
+        },
+        {
+          "label": "4 episodios",
+          "kind": "option"
+        },
+        {
+          "label": "5 episodios",
+          "kind": "option"
+        },
+        {
+          "label": "6 episodios",
+          "kind": "option"
+        }
+      ],
+      "kind": "choice"
+    },
+    "streams": {
+      "id": "streams",
+      "title": "Aspecto de las fuentes",
+      "rows": [
+        {
+          "label": "Logos de complementos",
+          "kind": "reference",
+          "value": "Activado",
+          "help": ""
+        },
+        {
+          "label": "Tamaño e insignias",
+          "kind": "reference",
+          "value": "",
+          "help": "Conservar solo los controles que usa la vista actual"
+        }
+      ],
+      "kind": "page"
+    },
+    "subtitles": {
+      "id": "subtitles",
+      "title": "Subtítulos",
+      "rows": [
+        {
+          "label": "Idioma preferido",
+          "target": "subtitle-first",
+          "help": "Idioma de los subtítulos",
+          "value": "Español",
+          "advanced": false
+        },
+        {
+          "label": "Idioma secundario",
+          "target": "subtitle-second",
+          "help": "Si no está disponible el preferido",
+          "value": "Inglés",
+          "advanced": false
+        },
+        {
+          "label": "Subtítulos forzados",
+          "kind": "toggle",
+          "value": true,
+          "help": "Para diálogos en otro idioma"
+        },
+        {
+          "label": "Quitar indicaciones de sonido",
+          "kind": "toggle",
+          "value": false,
+          "help": "Oculta las descripciones como «música»"
+        },
+        {
+          "label": "Tamaño",
+          "target": "subtitle-size",
+          "help": "Tamaño del texto al reproducir",
+          "value": "Normal",
+          "advanced": false
+        },
+        {
+          "label": "Color",
+          "target": "subtitle-color",
+          "help": "Color de las letras",
+          "value": "Blanco",
+          "advanced": false
+        },
+        {
+          "label": "Contorno",
+          "target": "subtitle-outline",
+          "help": "Borde para distinguir las letras",
+          "value": "Con contorno",
+          "advanced": false
+        },
+        {
+          "label": "Posición",
+          "target": "subtitle-position",
+          "help": "Altura en la pantalla",
+          "value": "Abajo",
+          "advanced": false
+        },
+        {
+          "label": "Opciones avanzadas",
+          "target": "subtitle-advanced",
+          "help": "Fuente, estilo y renderizado",
+          "value": "",
+          "advanced": true
+        }
+      ],
+      "kind": "page"
+    },
+    "subtitle-first": {
+      "id": "subtitle-first",
+      "title": "Idioma preferido",
+      "rows": [
+        {
+          "label": "Idioma del dispositivo",
+          "kind": "option"
+        },
+        {
+          "label": "Español",
+          "kind": "option"
+        },
+        {
+          "label": "Inglés",
+          "kind": "option"
+        },
+        {
+          "label": "Francés",
+          "kind": "option"
+        },
+        {
+          "label": "Alemán",
+          "kind": "option"
+        }
+      ],
+      "kind": "choice"
+    },
+    "subtitle-second": {
+      "id": "subtitle-second",
+      "title": "Idioma secundario",
+      "rows": [
+        {
+          "label": "Sin preferencia",
+          "kind": "option"
+        },
+        {
+          "label": "Español",
+          "kind": "option"
+        },
+        {
+          "label": "Inglés",
+          "kind": "option"
+        },
+        {
+          "label": "Francés",
+          "kind": "option"
+        },
+        {
+          "label": "Alemán",
+          "kind": "option"
+        }
+      ],
+      "kind": "choice"
+    },
+    "subtitle-size": {
+      "id": "subtitle-size",
+      "title": "Tamaño",
+      "rows": [
+        {
+          "label": "Pequeño",
+          "kind": "option"
+        },
+        {
+          "label": "Normal",
+          "kind": "option"
+        },
+        {
+          "label": "Grande",
+          "kind": "option"
+        },
+        {
+          "label": "Muy grande",
+          "kind": "option"
+        }
+      ],
+      "kind": "choice"
+    },
+    "subtitle-color": {
+      "id": "subtitle-color",
+      "title": "Color",
+      "rows": [
+        {
+          "label": "Blanco",
+          "kind": "option"
+        },
+        {
+          "label": "Amarillo",
+          "kind": "option"
+        },
+        {
+          "label": "Verde",
+          "kind": "option"
+        }
+      ],
+      "kind": "choice"
+    },
+    "subtitle-outline": {
+      "id": "subtitle-outline",
+      "title": "Contorno",
+      "rows": [
+        {
+          "label": "Sin contorno",
+          "kind": "option"
+        },
+        {
+          "label": "Con contorno",
+          "kind": "option"
+        }
+      ],
+      "kind": "choice"
+    },
+    "subtitle-position": {
+      "id": "subtitle-position",
+      "title": "Posición",
+      "rows": [
+        {
+          "label": "Abajo",
+          "kind": "option"
+        },
+        {
+          "label": "Centro",
+          "kind": "option"
+        },
+        {
+          "label": "Arriba",
+          "kind": "option"
+        }
+      ],
+      "kind": "choice"
+    },
+    "subtitle-advanced": {
+      "id": "subtitle-advanced",
+      "title": "Opciones avanzadas",
+      "rows": [
+        {
+          "label": "Tipo de letra",
+          "kind": "reference",
+          "value": "",
+          "help": "Si la plataforma lo permite"
+        },
+        {
+          "label": "Estilo y renderizado",
+          "kind": "reference",
+          "value": "",
+          "help": "Se mantienen los ajustes avanzados compatibles"
+        }
+      ],
+      "kind": "page"
+    },
+    "home": {
+      "id": "home",
+      "title": "Pantalla de inicio",
+      "rows": [
+        {
+          "label": "Idioma de la app",
+          "target": "app-language",
+          "help": "Idioma de los menús",
+          "value": "Español",
+          "advanced": false
+        },
+        {
+          "label": "Apariencia",
+          "target": "appearance",
+          "help": "Cambiar entre Notflix y Nuvio",
+          "value": "Notflix",
+          "advanced": false
+        },
+        {
+          "label": "Tráilers",
+          "target": "trailers",
+          "help": "Todas las opciones de tráiler que utiliza el móvil",
+          "value": "",
+          "advanced": false
+        },
+        {
+          "label": "Seguir viendo",
+          "target": "continue-watching",
+          "help": "Orden, próximos episodios y presentación",
+          "value": "",
+          "advanced": false
+        },
+        {
+          "label": "Wikipedia",
+          "kind": "toggle",
+          "value": true,
+          "help": "Información adicional de los títulos"
+        },
+        {
+          "label": "Opciones avanzadas",
+          "target": "home-advanced",
+          "help": "Icono, contenido y ficha",
+          "value": "",
+          "advanced": true
+        }
+      ],
+      "kind": "page"
+    },
+    "app-language": {
+      "id": "app-language",
+      "title": "Idioma de la app",
+      "rows": [
+        {
+          "label": "Idioma del dispositivo",
+          "kind": "option"
+        },
+        {
+          "label": "Árabe",
+          "kind": "option"
+        },
+        {
+          "label": "Bengalí",
+          "kind": "option"
+        },
+        {
+          "label": "Búlgaro",
+          "kind": "option"
+        },
+        {
+          "label": "Croata",
+          "kind": "option"
+        },
+        {
+          "label": "Checo",
+          "kind": "option"
+        },
+        {
+          "label": "Neerlandés",
+          "kind": "option"
+        },
+        {
+          "label": "Inglés",
+          "kind": "option"
+        },
+        {
+          "label": "Francés",
+          "kind": "option"
+        },
+        {
+          "label": "Alemán",
+          "kind": "option"
+        },
+        {
+          "label": "Griego",
+          "kind": "option"
+        },
+        {
+          "label": "Hebreo",
+          "kind": "option"
+        },
+        {
+          "label": "Húngaro",
+          "kind": "option"
+        },
+        {
+          "label": "Indonesio",
+          "kind": "option"
+        },
+        {
+          "label": "Italiano",
+          "kind": "option"
+        },
+        {
+          "label": "Polaco",
+          "kind": "option"
+        },
+        {
+          "label": "Portugués (Brasil)",
+          "kind": "option"
+        },
+        {
+          "label": "Portugués (Portugal)",
+          "kind": "option"
+        },
+        {
+          "label": "Rumano",
+          "kind": "option"
+        },
+        {
+          "label": "Ruso",
+          "kind": "option"
+        },
+        {
+          "label": "Eslovaco",
+          "kind": "option"
+        },
+        {
+          "label": "Español",
+          "kind": "option"
+        },
+        {
+          "label": "Tamil",
+          "kind": "option"
+        },
+        {
+          "label": "Turco",
+          "kind": "option"
+        },
+        {
+          "label": "Urdu",
+          "kind": "option"
+        },
+        {
+          "label": "Noruego",
+          "kind": "option"
+        },
+        {
+          "label": "Japonés",
+          "kind": "option"
+        },
+        {
+          "label": "Vietnamita",
+          "kind": "option"
+        },
+        {
+          "label": "Albanés",
+          "kind": "option"
+        },
+        {
+          "label": "Bosnio",
+          "kind": "option"
+        },
+        {
+          "label": "Chino (simplificado)",
+          "kind": "option"
+        },
+        {
+          "label": "Chino (tradicional)",
+          "kind": "option"
+        },
+        {
+          "label": "Danés",
+          "kind": "option"
+        },
+        {
+          "label": "Hindi",
+          "kind": "option"
+        },
+        {
+          "label": "Lituano",
+          "kind": "option"
+        },
+        {
+          "label": "Serbio",
+          "kind": "option"
+        },
+        {
+          "label": "Esloveno",
+          "kind": "option"
+        },
+        {
+          "label": "Español (Latinoamérica)",
+          "kind": "option"
+        },
+        {
+          "label": "Sueco",
+          "kind": "option"
+        },
+        {
+          "label": "Ucraniano",
+          "kind": "option"
+        }
+      ],
+      "kind": "choice"
+    },
+    "appearance": {
+      "id": "appearance",
+      "title": "Apariencia",
+      "rows": [
+        {
+          "label": "Notflix",
+          "kind": "option"
+        },
+        {
+          "label": "Nuvio",
+          "kind": "option"
+        }
+      ],
+      "kind": "choice"
+    },
+    "trailers": {
+      "id": "trailers",
+      "title": "Tráilers",
+      "rows": [
+        {
+          "label": "Opciones de tráiler en la ficha",
+          "kind": "reference",
+          "value": "",
+          "help": "Reunir aquí las que utiliza la ficha Notflix"
+        },
+        {
+          "label": "Idioma",
+          "kind": "reference",
+          "value": "Sigue el idioma de la app",
+          "help": ""
+        },
+        {
+          "label": "Reproducción",
+          "kind": "reference",
+          "value": "Pantalla completa",
+          "help": ""
+        }
+      ],
+      "kind": "page"
+    },
+    "continue-watching": {
+      "id": "continue-watching",
+      "title": "Seguir viendo",
+      "rows": [
+        {
+          "label": "Próximos episodios",
+          "kind": "reference",
+          "value": "Separados",
+          "help": ""
+        },
+        {
+          "label": "Orden y presentación",
+          "kind": "reference",
+          "value": "",
+          "help": "Se conserva el comportamiento actual"
+        }
+      ],
+      "kind": "page"
+    },
+    "home-advanced": {
+      "id": "home-advanced",
+      "title": "Opciones avanzadas",
+      "rows": [
+        {
+          "label": "Icono de la app",
+          "target": "app-icon",
+          "help": "Icono en la pantalla del dispositivo",
+          "value": "",
+          "advanced": false
+        },
+        {
+          "label": "Contenido de inicio",
+          "target": "home-content",
+          "help": "Filtros que afectan al contenido que se carga",
+          "value": "",
+          "advanced": false
+        },
+        {
+          "label": "Búsqueda",
+          "target": "search-settings",
+          "help": "Historial de búsquedas en este dispositivo",
+          "value": "",
+          "advanced": false
+        },
+        {
+          "label": "Ficha",
+          "target": "detail",
+          "help": "Opciones de la ficha que realmente usa Notflix",
+          "value": "",
+          "advanced": false
+        },
+        {
+          "label": "Carteles",
+          "target": "posters",
+          "help": "Solo si el control afecta a los carteles de Notflix",
+          "value": "",
+          "advanced": false
+        }
+      ],
+      "kind": "page"
+    },
+    "app-icon": {
+      "id": "app-icon",
+      "title": "Icono de la app",
+      "rows": [
+        {
+          "label": "Icono",
+          "kind": "reference",
+          "value": "Notflix",
+          "help": ""
+        },
+        {
+          "label": "Elegir icono",
+          "kind": "reference",
+          "value": "",
+          "help": "Se conserva el selector del dispositivo"
+        }
+      ],
+      "kind": "page"
+    },
+    "home-content": {
+      "id": "home-content",
+      "title": "Contenido de inicio",
+      "rows": [
+        {
+          "label": "Contenido y filtros",
+          "kind": "reference",
+          "value": "",
+          "help": "Controles existentes; se verificará cada consumidor"
+        }
+      ],
+      "kind": "page"
+    },
+    "detail": {
+      "id": "detail",
+      "title": "Ficha",
+      "rows": [
+        {
+          "label": "Información y presentación",
+          "kind": "reference",
+          "value": "",
+          "help": "Solo controles que use la ficha Notflix; los tráilers están en Tráilers"
+        }
+      ],
+      "kind": "page"
+    },
+    "posters": {
+      "id": "posters",
+      "title": "Carteles",
+      "rows": [
+        {
+          "label": "Personalizar carteles",
+          "kind": "reference",
+          "value": "",
+          "help": "Pendiente de confirmar qué controles usa Notflix"
+        }
+      ],
+      "kind": "page"
+    },
+    "accounts": {
+      "id": "accounts",
+      "title": "Cuentas conectadas",
+      "rows": [
+        {
+          "label": "Trakt",
+          "target": "trakt",
+          "help": "Cuenta para listas, vistos y progreso",
+          "value": "Sin conectar",
+          "advanced": false
+        },
+        {
+          "label": "Simkl",
+          "target": "simkl",
+          "help": "Cuenta para listas, vistos y progreso",
+          "value": "Sin conectar",
+          "advanced": false
+        },
+        {
+          "label": "MDBList",
+          "target": "mdblist",
+          "help": "Listas y valoraciones",
+          "value": "Configurar",
+          "advanced": false
+        },
+        {
+          "label": "TMDB",
+          "target": "tmdb",
+          "help": "Datos de los títulos y su idioma",
+          "value": "Configurar",
+          "advanced": false
+        },
+        {
+          "label": "AnimeSkip",
+          "target": "intro-services",
+          "help": "Detección de segmentos",
+          "value": "",
+          "advanced": false
+        },
+        {
+          "label": "Servicios debrid",
+          "target": "debrid",
+          "help": "Servicios conectados a tus fuentes",
+          "value": "",
+          "advanced": false
+        },
+        {
+          "label": "Opciones avanzadas",
+          "target": "accounts-advanced",
+          "help": "Biblioteca, progreso y configuración propia",
+          "value": "",
+          "advanced": true
+        }
+      ],
+      "kind": "page"
+    },
+    "trakt": {
+      "id": "trakt",
+      "title": "Trakt",
+      "rows": [
+        {
+          "label": "Estado",
+          "kind": "reference",
+          "value": "Sin conectar",
+          "help": ""
+        },
+        {
+          "label": "Conectar con código",
+          "kind": "reference",
+          "value": "",
+          "help": "Se conserva el acceso de Trakt existente"
+        }
+      ],
+      "kind": "page"
+    },
+    "simkl": {
+      "id": "simkl",
+      "title": "Simkl",
+      "rows": [
+        {
+          "label": "Estado",
+          "kind": "reference",
+          "value": "Sin conectar",
+          "help": ""
+        },
+        {
+          "label": "Conectar con código",
+          "kind": "reference",
+          "value": "",
+          "help": "Se conserva el acceso de Simkl existente"
+        }
+      ],
+      "kind": "page"
+    },
+    "mdblist": {
+      "id": "mdblist",
+      "title": "MDBList",
+      "rows": [
+        {
+          "label": "Cuenta y listas",
+          "kind": "reference",
+          "value": "Configurar",
+          "help": ""
+        },
+        {
+          "label": "Valoraciones",
+          "kind": "reference",
+          "value": "Configurar",
+          "help": ""
+        }
+      ],
+      "kind": "page"
+    },
+    "tmdb": {
+      "id": "tmdb",
+      "title": "TMDB",
+      "rows": [
+        {
+          "label": "Datos de los títulos",
+          "kind": "reference",
+          "value": "Activado",
+          "help": ""
+        },
+        {
+          "label": "Idioma",
+          "kind": "reference",
+          "value": "Idioma de la app",
+          "help": ""
+        },
+        {
+          "label": "Configuración propia",
+          "kind": "reference",
+          "value": "",
+          "help": "En Cuentas conectadas → Opciones avanzadas"
+        }
+      ],
+      "kind": "page"
+    },
+    "intro-services": {
+      "id": "intro-services",
+      "title": "AnimeSkip",
+      "rows": [
+        {
+          "label": "AnimeSkip",
+          "kind": "reference",
+          "value": "Configurar"
+        },
+        {
+          "label": "Identificador de AnimeSkip",
+          "kind": "reference",
+          "value": "Configurar"
+        }
+      ],
+      "kind": "page"
+    },
+    "debrid": {
+      "id": "debrid",
+      "title": "Servicios debrid",
+      "rows": [
+        {
+          "label": "Servicios conectados",
+          "kind": "reference",
+          "value": "",
+          "help": "Se conservan los proveedores y accesos existentes"
+        }
+      ],
+      "kind": "page"
+    },
+    "accounts-advanced": {
+      "id": "accounts-advanced",
+      "title": "Opciones avanzadas",
+      "rows": [
+        {
+          "label": "Biblioteca y progreso",
+          "target": "library-progress",
+          "help": "Qué servicio se usa para cada dato",
+          "value": "",
+          "advanced": false
+        },
+        {
+          "label": "Configuración propia",
+          "target": "own-keys",
+          "help": "Claves y direcciones admitidas actualmente",
+          "value": "",
+          "advanced": false
+        }
+      ],
+      "kind": "page"
+    },
+    "library-progress": {
+      "id": "library-progress",
+      "title": "Biblioteca y progreso",
+      "rows": [
+        {
+          "label": "Origen de Mi lista",
+          "kind": "reference",
+          "value": "Nuvio",
+          "help": ""
+        },
+        {
+          "label": "Origen del progreso",
+          "kind": "reference",
+          "value": "Nuvio",
+          "help": ""
+        },
+        {
+          "label": "Preferencias de seguimiento",
+          "kind": "reference",
+          "value": "",
+          "help": "Sin añadir la sincronización Notflix de M5"
+        }
+      ],
+      "kind": "page"
+    },
+    "own-keys": {
+      "id": "own-keys",
+      "title": "Configuración propia",
+      "rows": [
+        {
+          "label": "TMDB",
+          "kind": "reference",
+          "value": "",
+          "help": "Clave propia, si se configura"
+        },
+        {
+          "label": "Otros servicios",
+          "kind": "reference",
+          "value": "",
+          "help": "Solo los campos admitidos actualmente"
+        }
+      ],
+      "kind": "page"
+    },
+    "addons": {
+      "id": "addons",
+      "title": "Complementos",
+      "rows": [
+        {
+          "label": "Complementos",
+          "target": "addon-manager",
+          "help": "Instalar, activar y ordenar",
+          "value": "",
+          "advanced": false
+        },
+        {
+          "label": "Catálogos de inicio",
+          "target": "catalogs",
+          "help": "Elegir catálogos y cambiar su orden",
+          "value": "",
+          "advanced": false
+        },
+        {
+          "label": "Colecciones",
+          "target": "collections",
+          "help": "Administrar las colecciones existentes",
+          "value": "",
+          "advanced": false
+        },
+        {
+          "label": "Inicio Notflix",
+          "target": "home-collection",
+          "help": "La colección que organiza tus filas",
+          "value": "",
+          "advanced": false
+        },
+        {
+          "label": "Servidores multimedia",
+          "target": "servers",
+          "help": "Acceso a tus servidores",
+          "value": "",
+          "advanced": false
+        },
+        {
+          "label": "Plugins",
+          "target": "plugins",
+          "help": "Solo en compilaciones compatibles",
+          "value": "",
+          "advanced": false
+        }
+      ],
+      "kind": "page"
+    },
+    "addon-manager": {
+      "id": "addon-manager",
+      "title": "Complementos",
+      "rows": [
+        {
+          "label": "Administrar complementos",
+          "kind": "reference",
+          "value": "",
+          "help": "El gestor actual; no se crea otro"
+        }
+      ],
+      "kind": "page"
+    },
+    "catalogs": {
+      "id": "catalogs",
+      "title": "Catálogos de inicio",
+      "rows": [
+        {
+          "label": "Elegir y ordenar catálogos",
+          "kind": "reference",
+          "value": "",
+          "help": "Las fuentes y catálogos de la cuenta"
+        }
+      ],
+      "kind": "page"
+    },
+    "collections": {
+      "id": "collections",
+      "title": "Colecciones",
+      "rows": [
+        {
+          "label": "Administrar colecciones",
+          "kind": "reference",
+          "value": "",
+          "help": "El mismo gestor y los mismos datos"
+        }
+      ],
+      "kind": "page"
+    },
+    "home-collection": {
+      "id": "home-collection",
+      "title": "Inicio Notflix",
+      "rows": [
+        {
+          "label": "Organizar Inicio Notflix",
+          "kind": "reference",
+          "value": "",
+          "help": "La misma colección existente; no se crea automáticamente"
+        }
+      ],
+      "kind": "page"
+    },
+    "servers": {
+      "id": "servers",
+      "title": "Servidores multimedia",
+      "rows": [
+        {
+          "label": "Administrar servidores",
+          "target": "server",
+          "help": "Añadir o editar los servidores actuales",
+          "value": "",
+          "advanced": false
+        }
+      ],
+      "kind": "page"
+    },
+    "server": {
+      "id": "server",
+      "title": "Servidor multimedia",
+      "rows": [
+        {
+          "label": "Editar servidor",
+          "kind": "reference",
+          "value": "",
+          "help": "Se conserva su formulario y sus validaciones"
+        }
+      ],
+      "kind": "page"
+    },
+    "plugins": {
+      "id": "plugins",
+      "title": "Plugins",
+      "rows": [
+        {
+          "label": "Administrar plugins",
+          "kind": "reference",
+          "value": "",
+          "help": "Solo cuando la distribución lo admite"
+        }
+      ],
+      "kind": "page"
+    },
+    "system": {
+      "id": "system",
+      "title": "Sistema",
+      "rows": [
+        {
+          "label": "Actualizaciones",
+          "target": "updates",
+          "help": "Versión y canal de actualización",
+          "value": "",
+          "advanced": false
+        },
+        {
+          "label": "Novedades",
+          "target": "news",
+          "help": "Qué ha cambiado en Notflix",
+          "value": "",
+          "advanced": false
+        },
+        {
+          "label": "Notificaciones",
+          "target": "notifications",
+          "help": "Avisos de nuevos episodios",
+          "value": "",
+          "advanced": false
+        },
+        {
+          "label": "Descargas",
+          "target": "downloads",
+          "help": "Abrir las descargas del dispositivo",
+          "value": "",
+          "advanced": false
+        },
+        {
+          "label": "Acerca de",
+          "target": "about",
+          "help": "Versión, privacidad y licencias",
+          "value": "",
+          "advanced": false
+        },
+        {
+          "label": "Opciones avanzadas",
+          "target": "system-advanced",
+          "help": "Inicio, diagnósticos y caché",
+          "value": "",
+          "advanced": true
+        }
+      ],
+      "kind": "page"
+    },
+    "updates": {
+      "id": "updates",
+      "title": "Actualizaciones",
+      "rows": [
+        {
+          "label": "Buscar actualizaciones",
+          "kind": "reference",
+          "value": "",
+          "help": "Se conserva el actualizador actual"
+        },
+        {
+          "label": "Canal de actualización",
+          "kind": "reference",
+          "value": "",
+          "help": "Sin cambiar la publicación ni el repositorio en M3"
+        }
+      ],
+      "kind": "page"
+    },
+    "news": {
+      "id": "news",
+      "title": "Novedades",
+      "rows": [
+        {
+          "label": "Novedades de Notflix",
+          "kind": "reference",
+          "value": "",
+          "help": "El texto de la versión instalada"
+        }
+      ],
+      "kind": "page"
+    },
+    "notifications": {
+      "id": "notifications",
+      "title": "Notificaciones",
+      "rows": [
+        {
+          "label": "Avisos de nuevos episodios",
+          "kind": "toggle",
+          "value": false,
+          "help": "Solo si el dispositivo los permite"
+        },
+        {
+          "label": "Permisos de notificaciones",
+          "kind": "reference",
+          "value": "",
+          "help": "El permiso del sistema sigue siendo obligatorio"
+        }
+      ],
+      "kind": "page"
+    },
+    "downloads": {
+      "id": "downloads",
+      "title": "Descargas",
+      "rows": [
+        {
+          "label": "Descargas del dispositivo",
+          "kind": "reference",
+          "value": "",
+          "help": "El mismo gestor que abre Mi Notflix"
+        },
+        {
+          "label": "Activas y completadas",
+          "kind": "reference",
+          "value": "",
+          "help": "La política de wifi y la vía de descarga se deciden en M4"
+        }
+      ],
+      "kind": "page"
+    },
+    "about": {
+      "id": "about",
+      "title": "Acerca de",
+      "rows": [
+        {
+          "label": "Versión",
+          "kind": "reference",
+          "value": "Versión instalada",
+          "help": ""
+        },
+        {
+          "label": "Privacidad y licencias",
+          "target": "licenses",
+          "help": "",
+          "value": "",
+          "advanced": false
+        },
+        {
+          "label": "Créditos",
+          "target": "contributors",
+          "help": "Solo si la política de la app lo muestra",
+          "value": "",
+          "advanced": false
+        }
+      ],
+      "kind": "page"
+    },
+    "licenses": {
+      "id": "licenses",
+      "title": "Privacidad y licencias",
+      "rows": [
+        {
+          "label": "Licencias y atribuciones",
+          "kind": "reference",
+          "value": "",
+          "help": "Se conserva el contenido existente"
+        }
+      ],
+      "kind": "page"
+    },
+    "contributors": {
+      "id": "contributors",
+      "title": "Créditos",
+      "rows": [
+        {
+          "label": "Colaboradores y agradecimientos",
+          "kind": "reference",
+          "value": "",
+          "help": "Solo cuando la política actual lo permite"
+        }
+      ],
+      "kind": "page"
+    },
+    "system-advanced": {
+      "id": "system-advanced",
+      "title": "Opciones avanzadas",
+      "rows": [
+        {
+          "label": "Recordar último perfil",
+          "kind": "toggle",
+          "value": true,
+          "help": "Usa el último perfil al volver a abrir"
+        },
+        {
+          "label": "Informes de errores",
+          "kind": "reference",
+          "value": "Desactivado",
+          "help": ""
+        },
+        {
+          "label": "Ayuda de diagnóstico",
+          "kind": "reference",
+          "value": "",
+          "help": ""
+        },
+        {
+          "label": "Borrar caché de Seguir viendo",
+          "kind": "reference",
+          "value": "",
+          "help": "Mantener confirmación y el alcance actual"
+        }
+      ],
+      "kind": "page"
+    },
+    "search-settings": {
+      "id": "search-settings",
+      "title": "Búsqueda",
+      "kind": "page",
+      "rows": [
+        {
+          "label": "Recordar búsquedas recientes",
+          "kind": "toggle",
+          "value": true,
+          "help": "Muestra tus búsquedas anteriores"
+        }
+      ]
+    }
+  },
+  "legacyPages": {
+    "Root": "root",
+    "Layout": "home-advanced",
+    "About": "about",
+    "Account": "account",
+    "SupportersContributors": "contributors",
+    "LicensesAttributions": "licenses",
+    "Playback": "playback",
+    "PlaybackPlayer": "playback-advanced",
+    "PlaybackStreamSelection": "sources",
+    "PlaybackUpNext": "end",
+    "PlaybackSkipSegments": "skip",
+    "PlaybackInterface": "controls",
+    "PlaybackAudio": "audio",
+    "PlaybackSubtitles": "subtitles",
+    "PlaybackVideo": "video",
+    "PlaybackBuffer": "buffer",
+    "PlaybackP2p": "p2p",
+    "Appearance": "home",
+    "Streams": "streams",
+    "Advanced": "system-advanced",
+    "Notifications": "notifications",
+    "ContinueWatching": "continue-watching",
+    "PosterCustomization": "posters",
+    "ContentDiscovery": "addons",
+    "Addons": "addon-manager",
+    "Plugins": "plugins",
+    "MediaServers": "servers",
+    "MediaServer": "server",
+    "Homescreen": "home-content",
+    "MetaScreen": "detail",
+    "Integrations": "accounts",
+    "TmdbEnrichment": "tmdb",
+    "MdbListRatings": "mdblist",
+    "Debrid": "debrid",
+    "TraktAuthentication": "accounts"
+  },
+  "notes": [
+    "Los valores son ejemplos del boceto, no datos leídos de una cuenta ni nuevos valores por defecto.",
+    "Los controles se presentan solo si existen, se usan con Notflix y la plataforma/motor los admite.",
+    "Los campos de perfiles y edad conservan sus permisos y el PIN, también al restablecer.",
+    "Restablecer al final de cada sección requiere confirmación y afecta solo a preferencias de esa sección, nunca cuenta, claves, perfiles, listas o progreso. Antes de implementarlo se verificará el soporte y el alcance por almacén.",
+    "Los últimos niveles referencian pantallas existentes; el boceto no reproduce todos sus controles.",
+    "El selector de idioma del boceto contiene las mismas 39 variantes y dispositivo que M2. Otras listas de valores son muestras; al implementar se reutilizan las listas completas actuales.",
+    "No se añaden funciones de la tele inexistentes en el móvil: intro, apertura o tamaño de tarjetas de TV.",
+    "No se añade un interruptor de wifi ni una nueva descarga: M4 decide la vía y la política de datos.",
+    "La sincronización propia sigue pendiente de M5; no se muestra como conectada.",
+    "Los nombres y grupos de filas se cotejarán con los recursos de TV antes de programar.",
+    "Búsquedas recientes pasa de ContentDiscovery a Pantalla de inicio → Opciones avanzadas → Búsqueda. AnimeSkip tiene configuración actual; no se inventan campos de IntroDB."
+  ]
+}

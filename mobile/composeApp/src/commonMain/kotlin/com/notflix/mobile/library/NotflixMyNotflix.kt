@@ -239,7 +239,17 @@ fun NotflixMyNotflixContent(
                                 .semantics { contentDescription = item.name },
                         ) {
                             PosterFallbackTitle(item.name)
-                            AsyncImage(model = item.poster, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+                            val myContext = coil3.compose.LocalPlatformContext.current
+                            val myRequest = remember(item.poster, myContext) {
+                                item.poster?.takeIf { it.isNotBlank() }?.let { url ->
+                                    coil3.request.ImageRequest.Builder(myContext)
+                                        .data(url)
+                                        .size(320, 480)
+                                        .precision(coil3.size.Precision.INEXACT)
+                                        .build()
+                                }
+                            }
+                            AsyncImage(model = myRequest, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
                         }
                     }
                     repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }

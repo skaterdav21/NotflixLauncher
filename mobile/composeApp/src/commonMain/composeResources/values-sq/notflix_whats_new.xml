@@ -5,9 +5,11 @@
     <string name="notflix_tv_whats_new_version">Versioni %1$s</string>
     <string name="notflix_tv_whats_new_ack">Kuptova</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Plex Media Server: hyni me një kod në plex.tv/link.</item>
-        <item>Postera vetjakë (BetterPoster, RPDB…) të sinkronizuar mes televizorit dhe telefonit, dhe mund t&apos;i fshehësh rreshtat «Lista ime» dhe «Për ty».</item>
-        <item>Titrat tregojnë emrin dhe formatin e vërtetë, me stil më vete për ASS/SSA dhe sinkronizim opsional sipas zërit.</item>
-        <item>Udhëzues prindëror pothuajse gjithmonë, dhe episodi tjetër ngarkohet paraprakisht që të nisë menjëherë.</item>
+        <item>Contextual (i) help in Settings: tap the info icon on any option to see what it does.</item>
+        <item>Netflix-style Next Episode countdown: starts immediately with a live 5-second bar while loading sources in parallel, and jumps right away when tapped.</item>
+        <item>Smarter end-of-episode credits detection using chapters, subtitle dialogue end, and runtime fallback.</item>
+        <item>Search directly by pasting an IMDb link or tt... ID.</item>
+        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
+        <item>Playback and UI polish: no overlapping "Skip outro" above "Next episode" and lighter background updates.</item>
     </string-array>
 </resources>

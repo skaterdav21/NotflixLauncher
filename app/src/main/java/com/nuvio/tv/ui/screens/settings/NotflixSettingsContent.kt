@@ -110,6 +110,8 @@ internal fun NotflixSettingsContent(
 
             NotflixSettingsPage.SYSTEM -> Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                // Only the app language row of the theme screen is placed here (inventory).
+                NotflixProjection(page) { ThemeSettingsContent(embedded = true) }
                 children.forEach { child ->
                     if (child == NotflixSettingsPage.EXPERIENCE) NotflixExperienceModeRow(experienceModeViewModel)
                     else if (child != NotflixSettingsPage.UPDATES || AppFeaturePolicy.inAppUpdatesEnabled) NotflixSettingsLink(child, open)

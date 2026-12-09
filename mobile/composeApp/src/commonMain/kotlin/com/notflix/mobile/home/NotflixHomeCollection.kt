@@ -115,9 +115,11 @@ internal object NotflixHomeCollection {
         )
     }
 
+    private val MULTI_SPACE_REGEX = Regex("\\s+")
+
     /** As the TV's store: an existing collection with the same identifier or name (spaces and case aside) wins. */
     fun collides(existing: List<Collection>, preset: Collection): Boolean {
-        fun normalized(value: String) = value.trim().replace(Regex("\\s+"), " ").lowercase()
+        fun normalized(value: String) = value.trim().replace(MULTI_SPACE_REGEX, " ").lowercase()
         return existing.any { normalized(it.id) == normalized(preset.id) || normalized(it.title) == normalized(preset.title) }
     }
 

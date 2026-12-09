@@ -53,14 +53,26 @@ class AmbientSlideLoader @Inject constructor(
         val hideUnreleased = layoutPreferenceDataStore.hideUnreleasedContent.first()
 
         val rows = chosen.map { entry -> async { fetchItems(entry, hideUnreleased) } }.awaitAll()
-        val items = rows.interleave().distinctBy { "${it.apiType}:${it.id}" }.take(MAX_SLIDES)
+        var items = rows.interleave().distinctBy { "${it.apiType}:${it.id}" }.take(MAX_SLIDES)
+        if (items.isEmpty()) {
+            val chosenKeys = chosen.mapTo(mutableSetOf()) { it.key }
+            val fallbackCatalogs = catalogs
+                .filter { it.key !in chosenKeys && it.catalog.shouldShowOnHome() }
+                .take(AmbientModeSettings.MAX_CATALOGS)
+            if (fallbackCatalogs.isNotEmpty()) {
+                val fallbackRows = fallbackCatalogs.map { entry -> async { fetchItems(entry, hideUnreleased) } }.awaitAll()
+                items = fallbackRows.interleave().distinctBy { "${it.apiType}:${it.id}" }.take(MAX_SLIDES)
+            }
+        }
 
         val tmdbSettings = tmdbSettingsDataStore.settings.value
         val useTmdb = tmdbSettings.enabled &&
             (tmdbSettings.useArtwork || tmdbSettings.useBasicInfo || tmdbSettings.useDetails)
         val enriched = if (useTmdb) metaPreviewEnricher.enrich(items, tmdbSettings) else items
 
-        enriched.mapNotNull { it.toSlide() }.shuffled()
+        val backdropSlides = enriched.mapNotNull { it.toSlide(allowPosterFallback = false) }
+        val slides = backdropSlides.ifEmpty { enriched.mapNotNull { it.toSlide(allowPosterFallback = true) } }
+        slides.shuffled()
     }
 
     private suspend fun fetchItems(entry: AmbientCatalog, hideUnreleased: Boolean): List<MetaPreview> {
@@ -85,9 +97,10 @@ class AmbientSlideLoader @Inject constructor(
         return (0 until longest).flatMap { index -> mapNotNull { it.getOrNull(index) } }
     }
 
-    private fun MetaPreview.toSlide(): AmbientSlide? {
+    private fun MetaPreview.toSlide(allowPosterFallback: Boolean = false): AmbientSlide? {
         val backdrop = background?.takeIf { it.isNotBlank() }
             ?: landscapePoster?.takeIf { it.isNotBlank() }
+            ?: (if (allowPosterFallback) poster?.takeIf { it.isNotBlank() } else null)
             ?: return null
         return AmbientSlide(
             id = "$apiType:$id",

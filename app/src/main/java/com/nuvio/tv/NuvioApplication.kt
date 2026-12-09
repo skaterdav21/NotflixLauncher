@@ -137,6 +137,8 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
         com.nuvio.tv.ui.appearance.NotflixAccent.initialize(this)
         com.nuvio.tv.ui.screens.search.NotflixSearchModePreference.initialize(this)
         com.nuvio.tv.data.local.NotflixTitleFeedbackStore.initialize(this)
+        com.nuvio.tv.data.local.NotflixWatchLog.initialize(this)
+        com.nuvio.tv.data.local.NotflixDirectPlayPreference.initialize(this)
     }
 
     @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
@@ -148,6 +150,7 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
             }
             OkHttpClient.Builder()
                 .dispatcher(imageDispatcher)
+                .connectionPool(okhttp3.ConnectionPool(16, 2, TimeUnit.MINUTES))
                 .dns(IPv4FirstDns())
                 .socketFactory(NoDelaySocketFactory)
                 .connectTimeout(4, TimeUnit.SECONDS)

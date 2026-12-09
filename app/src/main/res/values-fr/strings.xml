@@ -3538,4 +3538,9 @@
     <string name="autosync_status_failed">Échoué</string>
     <string name="settings_home_screen_rows">Rangées de l\'écran d\'accueil</string>
     <string name="settings_home_screen_rows_subtitle">Choisissez l\'ordre des rangées sur votre écran d\'accueil</string>
+    <string name="settings_p2p_cache_memory_only">Mémoire uniquement</string>
+    <string name="settings_p2p_cache_memory_only_description">Les données du torrent restent en RAM et ne sont jamais écrites dans le stockage. Revenir en arrière les télécharge à nouveau.</string>
+    <string name="subtitle_style_customize_ass">Personnaliser le style ASS/SSA</string>
+    <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
+    <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
 </resources>

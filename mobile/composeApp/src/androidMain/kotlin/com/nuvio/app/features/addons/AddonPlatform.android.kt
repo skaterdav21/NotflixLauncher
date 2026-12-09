@@ -137,6 +137,13 @@ private fun Map<String, String>.withoutAcceptEncoding(): Map<String, String> =
         .filterNot { (key, _) -> key.equals("Accept-Encoding", ignoreCase = true) }
         .associate { (key, value) -> key to value }
 
+/** Notflix: a 401 from Trakt with our token lets TraktAuthRepository renew it (shortcut: Android only; iOS has no hook yet). */
+private fun reportTraktUnauthorized(url: String, code: Int, headers: Map<String, String>) {
+    if (code != 401 || !url.startsWith("https://api.trakt.tv")) return
+    val token = headers.getHeaderIgnoreCase("Authorization")?.removePrefix("Bearer ")?.trim() ?: return
+    com.nuvio.app.features.trakt.TraktAuthRepository.onUnauthorized(token)
+}
+
 private fun Map<String, String>.getHeaderIgnoreCase(name: String): String? =
     entries.firstOrNull { (key, _) -> key.equals(name, ignoreCase = true) }?.value
 
@@ -211,6 +218,7 @@ private suspend fun executeTextRequest(
     }.build()
 
     AddonHttpClientProvider.get().newCall(request).execute().use { response ->
+        reportTraktUnauthorized(url, response.code, sanitizedHeaders)
         val payload = readResponseBody(response.body)
         if (!response.isSuccessful) {
             error(runBlocking { getString(Res.string.network_request_failed_http, response.code) })
@@ -329,6 +337,7 @@ actual suspend fun httpRequestRaw(
         }
         try {
             call.execute().use { response ->
+                reportTraktUnauthorized(url, response.code, sanitizedHeaders)
                 val contentType = response.body?.contentType()
                 val readResult = response.body?.byteStream()?.use { stream ->
                     readAtMostBytes(stream, maxResponseBodyBytes.coerceAtLeast(0))

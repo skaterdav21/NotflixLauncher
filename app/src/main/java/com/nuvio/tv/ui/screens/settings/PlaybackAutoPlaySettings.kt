@@ -31,6 +31,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -102,6 +103,16 @@ internal fun PlaybackStreamSelectionSection(
     } else {
         settings.streamAutoPlaySource
     }
+
+    val directPlayContext = androidx.compose.ui.platform.LocalContext.current
+    val directPlayEnabled by com.nuvio.tv.data.local.NotflixDirectPlayPreference.enabled.collectAsState()
+    SettingsToggleRow(
+        settingId = "PlaybackAutoPlaySettings.notflix_direct_play_title",
+        title = stringResource(R.string.notflix_direct_play_title),
+        subtitle = stringResource(R.string.notflix_direct_play_sub),
+        checked = directPlayEnabled,
+        onToggle = { com.nuvio.tv.data.local.NotflixDirectPlayPreference.setEnabled(directPlayContext, !directPlayEnabled) }
+    )
 
     SettingsActionRow(
         settingId = "PlaybackAutoPlaySettings.autoplay_stream_selection",

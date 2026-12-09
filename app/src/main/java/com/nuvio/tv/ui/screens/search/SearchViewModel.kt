@@ -59,6 +59,7 @@ import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
@@ -187,6 +188,7 @@ class SearchViewModel @Inject constructor(
         const val MAX_SUGGESTIONS = 8
         /** Splits titles and queries into words. */
         private val WORD_SEPARATOR = Regex("[^\\p{L}\\p{N}]+")
+        private val IMDB_ID_IN_QUERY = Regex("""\b(tt\d{5,10})\b""", RegexOption.IGNORE_CASE)
         const val MAX_RECENT_SEARCHES = 8
     }
 
@@ -903,11 +905,14 @@ class SearchViewModel @Inject constructor(
                 if (showingRealRows) state else state.copy(catalogRows = placeholderRows)
             }
 
-            val jobs = searchTargets.map { (addon, catalog) ->
-                launch {
-                    loadCatalog(addon, catalog, query, generation)
-                }
-            } + if (searchTmdb) listOf(launch { loadNotflixTmdbResults(query, generation) }) else emptyList()
+            val imdbId = extractImdbIdFromQuery(query)
+            val effectiveQuery = imdbId ?: query
+            val jobs = (if (imdbId != null) listOf(launch { loadImdbDirectResult(imdbId, query, generation) }) else emptyList()) +
+                searchTargets.map { (addon, catalog) ->
+                    launch {
+                        loadCatalog(addon, catalog, effectiveQuery, generation)
+                    }
+                } + if (searchTmdb) listOf(launch { loadNotflixTmdbResults(effectiveQuery, generation) }) else emptyList()
             pendingCatalogResponses = jobs.size
             activeSearchJobs = jobs
 
@@ -993,6 +998,62 @@ class SearchViewModel @Inject constructor(
         )
         val key = row.stableKey()
         catalogOrder.add(key)
+        catalogsMap[key] = row
+        scheduleCatalogRowsUpdate()
+    }
+
+    private fun extractImdbIdFromQuery(query: String): String? =
+        IMDB_ID_IN_QUERY.find(query.trim())?.groupValues?.getOrNull(1)?.lowercase()
+
+    private suspend fun loadImdbDirectResult(imdbId: String, query: String, generation: Long) {
+        val meta = try {
+            val movieResult = metaRepository.getMetaFromAllAddons(type = "movie", id = imdbId)
+                .firstOrNull { it !is NetworkResult.Loading }
+            val movie = (movieResult as? NetworkResult.Success)?.data
+            movie ?: run {
+                val seriesResult = metaRepository.getMetaFromAllAddons(type = "series", id = imdbId)
+                    .firstOrNull { it !is NetworkResult.Loading }
+                (seriesResult as? NetworkResult.Success)?.data
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            null
+        }
+        if (!isCurrentSearch(generation, query)) return
+        pendingCatalogResponses = (pendingCatalogResponses - 1).coerceAtLeast(0)
+        if (meta == null) return
+        val preview = MetaPreview(
+            id = meta.id.ifBlank { imdbId },
+            type = meta.type,
+            rawType = meta.rawType,
+            name = meta.name,
+            poster = meta.poster,
+            posterShape = meta.posterShape,
+            background = meta.background,
+            logo = meta.logo,
+            description = meta.description,
+            releaseInfo = meta.releaseInfo,
+            imdbRating = meta.imdbRating,
+            imdbId = imdbId,
+            genres = meta.genres,
+            released = meta.released
+        )
+        val filtered = ageGate.filter(listOf(preview))
+        if (filtered.isEmpty()) return
+        val row = CatalogRow(
+            addonId = "notflix-imdb-direct",
+            addonName = "IMDb",
+            addonBaseUrl = "",
+            catalogId = "imdb-direct",
+            catalogName = "IMDb",
+            type = meta.type,
+            items = filtered,
+            hasMore = false
+        )
+        val key = row.stableKey()
+        catalogOrder.remove(key)
+        catalogOrder.add(0, key)
         catalogsMap[key] = row
         scheduleCatalogRowsUpdate()
     }

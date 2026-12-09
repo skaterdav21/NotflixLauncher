@@ -190,13 +190,16 @@
     <string name="notflix_whats_new_about_title">Novedades de esta versión</string>
     <string name="notflix_whats_new_about_subtitle">Consulta los cambios de la versión %1$s</string>
     <string-array name="notflix_whats_new_items">
-        <item>Selector de color del tema con fondo teñido y tamaño de interfaz personalizable en la tele (60 %–130 %) en Apariencia.</item>
-        <item>Botones «Me gusta» y «No me interesa» en fichas y banner para afinar tus recomendaciones por perfil.</item>
-        <item>Las notas de episodios ahora usan SeriesGraph y TMDB como respaldo para que casi todas las series tengan puntuación.</item>
-        <item>Salto automático de vídeos trampa y enlaces sin caché (hasta 10 intentos) y autoarranque más rápido de episodios.</item>
-        <item>Renombra complementos en Complementos, oculta o muestra filas Top 10 y elige entre teclado Notflix o teclado del sistema.</item>
-        <item>Mejora en pósters traducidos (evita portadas sin título cuando hay carátula con texto) y correcciones de estabilidad.</item>
+        <item>Panel de ayuda contextual en Ajustes: al moverte con el mando verás qué hace cada opción al instante.</item>
+        <item>Fuentes externas .ttf y .otf para subtítulos: importa y elige tus propias tipografías desde Reproducción (ExoPlayer y MPV).</item>
+        <item>Detección inteligente de créditos al final del episodio (capítulos, subtítulos y duración) con cuenta atrás en «Siguiente episodio».</item>
+        <item>Búsqueda directa pegando un enlace de IMDb o un identificador tt...</item>
+        <item>Los pósters personalizados (BetterPoster, RPDB) ahora también se aplican en «Para ti», «Top 10» y «Mi lista».</item>
+        <item>Correcciones en el foco del selector de temporadas, reanudación de películas desde «Seguir viendo» y catálogos en Modo Ambiente.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Clave de Notflix</string>
     <string name="notflix_tmdb_attribution">Este producto usa la API de TMDB pero no está respaldado ni certificado por TMDB.</string>
+    <string name="notflix_no_stream_addons_title">Ninguno de tus complementos da vídeos</string>
+    <string name="notflix_show_watch_today_title">Mostrar botón «¿Qué veo hoy?»</string>
+    <string name="notflix_show_watch_today_desc">Muestra el acceso rápido en la esquina superior derecha de Inicio.</string>
 </resources>

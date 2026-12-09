@@ -189,13 +189,16 @@
     <string name="notflix_whats_new_about_title">Novidades desta versão</string>
     <string name="notflix_whats_new_about_subtitle">Veja as alterações da versão %1$s</string>
     <string-array name="notflix_whats_new_items">
-        <item>Seletor de cor do tema com fundo escuro matizado e tamanho personalizável da interface na TV (60%–130%) em Aspeto.</item>
-        <item>Botões «Gosto» e «Não me interessa» nos detalhes e no banner para afinar recomendações por perfil.</item>
-        <item>As avaliações de episódios usam agora SeriesGraph e TMDB como alternativa para quase todas as séries mostrarem nota.</item>
-        <item>Salto automático de streams falsos ou sem cache (até 10 tentativas) e reprodução automática mais rápida de episódios.</item>
-        <item>Mude o nome dos suplementos, mostre/oculte linhas Top 10 e escolha entre o teclado Notflix ou do sistema.</item>
-        <item>Pósteres localizados melhorados e correções de estabilidade.</item>
+        <item>Painel de ajuda contextual nas Definições: vê o que faz cada opção ao navegar com o comando.</item>
+        <item>Tipos de letra externos .ttf e .otf para legendas: importa e escolhe as tuas fontes em Reprodução (ExoPlayer e MPV).</item>
+        <item>Deteção inteligente de créditos finais (capítulos, legendas e duração) com contagem decrescente em «Próximo episódio».</item>
+        <item>Pesquisa direta ao colar uma ligação IMDb ou um ID tt...</item>
+        <item>Os pósteres personalizados (BetterPoster, RPDB) aplicam-se agora também em «Para ti», «Top 10» e «A minha lista».</item>
+        <item>Correções no foco do seletor de temporadas, retoma de filmes em «Continuar a ver» e catálogos no Modo Ambiente.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Chave Notflix</string>
     <string name="notflix_tmdb_attribution">Este produto utiliza a API do TMDB, mas não é apoiado nem certificado pelo TMDB.</string>
+    <string name="notflix_no_stream_addons_title">Nenhum dos teus complementos fornece vídeos</string>
+    <string name="notflix_show_watch_today_title">Show "Watch today" button</string>
+    <string name="notflix_show_watch_today_desc">Show the quick-pick button in the top-right corner of Home.</string>
 </resources>

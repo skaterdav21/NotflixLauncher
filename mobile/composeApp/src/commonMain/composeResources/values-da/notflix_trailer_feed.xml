@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_nav_trailers">Trailere</string>
+    <string name="notflix_show_trailer_feed_title">Vis fanen Trailere</string>
+    <string name="notflix_show_trailer_feed_desc">Swipe gennem trailere for populære titler fra bundlinjen</string>
+    <string name="notflix_trailers_empty">Ingen trailere lige nu. Prøv igen senere.</string>
+    <string name="notflix_trailers_sound_on">Lyd</string>
+    <string name="notflix_trailers_sound_off">Lydløs</string>
+</resources>

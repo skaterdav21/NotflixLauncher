@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="servers_failure_remote_playback">Mimo domácí síť Plex povoluje přehrávání z tohoto serveru jen s Plex Pass nebo Remote Watch Pass.</string>
+    <string name="plex_code_waiting">Čekání na zadání kódu…</string>
+    <string name="plex_servers_title">Vyberte server</string>
+    <string name="plex_servers_subtitle">Přihlášeno do Plexu jako %1$s.</string>
+    <string name="plex_servers_finding">Hledání serverů…</string>
+    <string name="plex_servers_checking">Ověřování dostupnosti jednotlivých serverů…</string>
+    <string name="plex_servers_none">Pro tento účet není k dispozici žádný Plex Media Server.</string>
+    <string name="plex_server_owned">Váš server</string>
+    <string name="plex_server_shared">Sdíleno s vámi</string>
+    <string name="plex_reach_local">Domácí síť</string>
+    <string name="plex_reach_remote">Internet</string>
+    <string name="plex_reach_relay_detail">Plex Relay omezuje kvalitu videa</string>
+    <string name="plex_users_title">Vyberte uživatele Plex Home</string>
+    <string name="plex_users_subtitle">Kdo se dívá na %1$s?</string>
+    <string name="plex_user_admin">Správce</string>
+    <string name="plex_user_managed">Spravovaný uživatel</string>
+    <string name="plex_pin_wrong">Nesprávný PIN. Zkuste to znovu.</string>
+    <string name="plex_signing_in">Přihlašování…</string>
+    <string name="plex_add_description">Přihlaste se kódem na plex.tv/link.</string>
+    <string name="plex_sign_in_subtitle">Propojte tuto televizi s účtem Plex. Heslo k Plexu se sem nikdy nezadává.</string>
+    <string name="plex_code_starting">Získávání kódu…</string>
+    <string name="plex_code_instructions">Na telefonu nebo počítači otevřete %1$s, přihlaste se do Plexu a zadejte tento kód.</string>
+    <string name="plex_code_expired">Platnost kódu vypršela.</string>
+    <string name="plex_new_code">Nový kód</string>
+    <string name="plex_reach_offline">Offline</string>
+    <string name="plex_reach_offline_detail">Z této televize nedostupné</string>
+    <string name="plex_reach_relay">Plex Relay</string>
+    <string name="plex_user_pin">PIN</string>
+    <string name="plex_pin_hint">PIN</string>
+    <string name="plex_pin_title">PIN pro %1$s</string>
+</resources>

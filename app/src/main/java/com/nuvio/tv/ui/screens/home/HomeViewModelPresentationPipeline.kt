@@ -1194,7 +1194,11 @@ private fun HomeViewModel.updateCatalogItemArtworkOnly(itemId: String, meta: Met
 internal suspend fun HomeViewModel.enrichHeroItemsPipeline(
     items: List<MetaPreview>,
     settings: TmdbSettings
-): List<MetaPreview> = metaPreviewEnricher.enrich(items, settings, currentMdbListSettings)
+): List<MetaPreview> = if (_uiState.value.notflixPresentationActive) {
+    metaPreviewEnricher.enrichBillboard(items, settings, currentMdbListSettings)
+} else {
+    metaPreviewEnricher.enrich(items, settings, currentMdbListSettings)
+}
 
 internal fun HomeViewModel.replaceGridHeroItemsPipeline(
     gridItems: List<GridItem>,

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="servers_failure_remote_playback">Außerhalb seines Heimnetzes erlaubt Plex die Wiedergabe von diesem Server nur mit Plex Pass oder einem Remote Watch Pass.</string>
+    <string name="plex_code_waiting">Warten auf die Eingabe des Codes…</string>
+    <string name="plex_servers_title">Server auswählen</string>
+    <string name="plex_servers_subtitle">Bei Plex angemeldet als %1$s.</string>
+    <string name="plex_servers_finding">Deine Server werden gesucht…</string>
+    <string name="plex_servers_checking">Erreichbarkeit der Server wird geprüft…</string>
+    <string name="plex_servers_none">Für dieses Konto ist kein Plex Media Server verfügbar.</string>
+    <string name="plex_server_owned">Dein Server</string>
+    <string name="plex_server_shared">Mit dir geteilt</string>
+    <string name="plex_reach_local">Heimnetz</string>
+    <string name="plex_reach_remote">Internet</string>
+    <string name="plex_reach_relay_detail">Plex Relay begrenzt die Videoqualität</string>
+    <string name="plex_users_title">Plex-Home-Benutzer auswählen</string>
+    <string name="plex_users_subtitle">Wer schaut auf %1$s?</string>
+    <string name="plex_user_admin">Administrator</string>
+    <string name="plex_user_managed">Verwalteter Benutzer</string>
+    <string name="plex_pin_wrong">Falsche PIN. Versuche es erneut.</string>
+    <string name="plex_signing_in">Anmeldung läuft…</string>
+    <string name="plex_add_description">Melde dich mit einem Code auf plex.tv/link an.</string>
+    <string name="plex_sign_in_subtitle">Verknüpfe diesen Fernseher mit deinem Plex-Konto. Dein Plex-Passwort wird hier nie eingegeben.</string>
+    <string name="plex_code_starting">Code wird abgerufen…</string>
+    <string name="plex_code_instructions">Öffne auf deinem Handy oder Computer %1$s, melde dich bei Plex an und gib diesen Code ein.</string>
+    <string name="plex_code_expired">Dieser Code ist abgelaufen.</string>
+    <string name="plex_new_code">Neuer Code</string>
+    <string name="plex_reach_offline">Offline</string>
+    <string name="plex_reach_offline_detail">Von diesem Fernseher nicht erreichbar</string>
+    <string name="plex_reach_relay">Plex Relay</string>
+    <string name="plex_user_pin">PIN</string>
+    <string name="plex_pin_hint">PIN</string>
+    <string name="plex_pin_title">PIN für %1$s</string>
+</resources>

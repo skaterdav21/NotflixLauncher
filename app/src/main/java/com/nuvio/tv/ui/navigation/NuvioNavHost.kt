@@ -709,7 +709,8 @@ private fun PlaybackNavHost(
                 },
                 onNavigateToNotflixIntegrations = {
                     navController.openNotflixIntegrations()
-                }
+                },
+                onNavigateToAddons = { navController.navigate(Screen.AddonManager.route) }
             )
             }
             }
@@ -1085,6 +1086,7 @@ private fun PlaybackNavHost(
                 ?.toBooleanStrictOrNull() == true
             val downloadSelection = streamArgs?.getString("downloadSelection") == "true"
             StreamScreen(
+                onNavigateToAddons = { navController.navigate(Screen.AddonManager.route) },
                 downloadSelection = downloadSelection,
                 startFromBeginning = startFromBeginning,
                 downloadMode = downloadMode,
@@ -2529,6 +2531,10 @@ private fun PlaybackNavHost(
                     },
                 )
             }
+        }
+
+        composable(Screen.Match.route) {
+            com.nuvio.tv.ui.screens.match.NotflixMatchScreen(onBackPress = { navController.popBackStack() })
         }
 
         rootComposable(Screen.Settings.route) { entry ->

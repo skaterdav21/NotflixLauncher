@@ -206,4 +206,6 @@
     <string name="notflix_tv_calendar_episode">S%1$d:E%2$d</string>
     <string name="notflix_kids_folder_animated_series">סדרות אנימציה</string>
     <string name="notflix_kids_folder_family_series">סדרות משפחתיות</string>
+    <string name="notflix_postplay_watch_credits">צפה בקרדיטים</string>
+    <string name="notflix_no_stream_addons_title">אף אחת מההרחבות שלך לא מספקת סרטונים</string>
 </resources>

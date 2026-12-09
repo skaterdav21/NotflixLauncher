@@ -271,8 +271,12 @@ private fun CalendarCard(
                 .background(Spec.Background)
         ) {
             if (!poster.isNullOrBlank()) {
+                val ctx = androidx.compose.ui.platform.LocalContext.current
+                val request = remember(ctx, poster) {
+                    coil3.request.ImageRequest.Builder(ctx).data(poster).size(240, 360).build()
+                }
                 AsyncImage(
-                    model = poster,
+                    model = request,
                     contentDescription = null,
                     modifier = Modifier.fillMaxSize(),
                     contentScale = ContentScale.Crop

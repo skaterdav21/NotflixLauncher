@@ -164,7 +164,9 @@ data class SubtitleStyleSettings(
     val shadowOpacity: Int = SHADOW_OPACITY_DEFAULT,
     val shadowSize: Int = SHADOW_SIZE_DEFAULT,
     val fileColorBrightness: Float = 1f,
-    val customizeAss: Boolean = false
+    val customizeAss: Boolean = false,
+    /** Notflix: a font file imported from Notflix Settings (null = the built-in choice above). */
+    val customFontId: String? = null
 ) {
     /**
      * The style to render with: on HDR/Dolby Vision video with the override enabled, the HDR text
@@ -197,6 +199,7 @@ data class SubtitleStyleSettings(
     }
 
     companion object {
+        const val ASS_SIZE_DEFAULT = 100
         const val HDR_BRIGHTNESS_MIN = 0
         const val HDR_BRIGHTNESS_MAX = 100
         const val HDR_BRIGHTNESS_DEFAULT = 40
@@ -404,7 +407,7 @@ data class PlayerSettings(
     val streamLowQualityGroups: com.nuvio.tv.core.player.LowQualityGroups = com.nuvio.tv.core.player.LowQualityGroups.PUSH_DOWN,
     val postPlayRecommendationsEnabled: Boolean = true,
     val postPlayMovieThresholdPercent: Int = DEFAULT_POST_PLAY_MOVIE_THRESHOLD_PERCENT,
-    val streamAutoPlayNextEpisodeEnabled: Boolean = false,
+    val streamAutoPlayNextEpisodeEnabled: Boolean = true, // Notflix: the next episode starts by itself, as on Netflix.
     val streamAutoPlayNextEpisodeFallbackEnabled: Boolean = true,
     val streamAutoPlayFallbackOnFailure: Boolean = false,
     val streamAutoPlayFallbackMaxSources: Int = DEFAULT_SOURCE_FALLBACK_MAX_SOURCES,
@@ -412,7 +415,7 @@ data class PlayerSettings(
     val streamAutoPlayPreferBingeGroupForNextEpisode: Boolean = true,
     val streamAutoPlayReuseBingeGroup: Boolean = false,
     val streamAutoPlayTimeoutSeconds: Int = 10,
-    val preloadNextEpisodeSources: Boolean = false,
+    val preloadNextEpisodeSources: Boolean = true,
     val stillWatchingEnabled: Boolean = false,
     val stillWatchingEpisodeThreshold: Int = DEFAULT_STILL_WATCHING_EPISODE_THRESHOLD,
     val nextEpisodeThresholdMode: NextEpisodeThresholdMode = NextEpisodeThresholdMode.PERCENTAGE,
@@ -904,7 +907,7 @@ class PlayerSettingsDataStore @Inject constructor(
     private val assSubtitleBackgroundRadiusKey = intPreferencesKey("ass_subtitle_background_radius")
     private val assSubtitleShadowEnabledKey = booleanPreferencesKey("ass_subtitle_shadow_enabled")
     private val assSubtitleShadowOpacityKey = intPreferencesKey("ass_subtitle_shadow_opacity")
-    private val assSubtitleShadowSizeKey = intPreferencesKey("ass_subtitle_shadow_size")
+    private val assSubtitleShadowSizeKey = intPreferencesKey("ass_subtitle_shadow_size")    private val subtitleCustomFontIdKey = stringPreferencesKey("subtitle_custom_font_id")
 
     // Buffer settings keys
     private val minBufferMsKey = intPreferencesKey("min_buffer_ms")
@@ -1287,7 +1290,7 @@ class PlayerSettingsDataStore @Inject constructor(
                     PlayerSettings.MIN_POST_PLAY_MOVIE_THRESHOLD_PERCENT,
                     PlayerSettings.MAX_POST_PLAY_MOVIE_THRESHOLD_PERCENT
                 ),
-                streamAutoPlayNextEpisodeEnabled = prefs[streamAutoPlayNextEpisodeEnabledKey] ?: false,
+                streamAutoPlayNextEpisodeEnabled = prefs[streamAutoPlayNextEpisodeEnabledKey] ?: true,
                 streamAutoPlayNextEpisodeFallbackEnabled = prefs[streamAutoPlayNextEpisodeFallbackEnabledKey] ?: true,
                 streamAutoPlayFallbackOnFailure = prefs[streamAutoPlayFallbackOnFailureKey] ?: false,
                 streamAutoPlayFallbackMaxSources = prefs[streamAutoPlayFallbackMaxSourcesKey]
@@ -1309,7 +1312,7 @@ class PlayerSettingsDataStore @Inject constructor(
                 streamAutoPlayTimeoutSeconds = PlayerSettings.applyLegacyTimeoutSentinelMigration(
                     prefs[streamAutoPlayTimeoutSecondsKey]
                 ),
-                preloadNextEpisodeSources = prefs[preloadNextEpisodeSourcesKey] ?: false,
+                preloadNextEpisodeSources = prefs[preloadNextEpisodeSourcesKey] ?: true,
                 stillWatchingEnabled = prefs[stillWatchingEnabledKey] ?: false,
                 stillWatchingEpisodeThreshold = prefs[stillWatchingEpisodeThresholdKey]
                     ?.coerceIn(
@@ -1406,7 +1409,8 @@ class PlayerSettingsDataStore @Inject constructor(
                         shadowOpacity = (prefs[subtitleShadowOpacityKey] ?: SubtitleStyleSettings.SHADOW_OPACITY_DEFAULT)
                             .coerceIn(0, 100),
                         shadowSize = (prefs[subtitleShadowSizeKey] ?: SubtitleStyleSettings.SHADOW_SIZE_DEFAULT)
-                            .coerceIn(SubtitleStyleSettings.SHADOW_SIZE_MIN, SubtitleStyleSettings.SHADOW_SIZE_MAX)
+                            .coerceIn(SubtitleStyleSettings.SHADOW_SIZE_MIN, SubtitleStyleSettings.SHADOW_SIZE_MAX),
+                        customFontId = prefs[subtitleCustomFontIdKey]?.takeIf { it.isNotBlank() }
                     )
                 },
                 bufferSettings = BufferSettings(
@@ -2128,6 +2132,12 @@ class PlayerSettingsDataStore @Inject constructor(
                 SubtitleStyleSettings.OUTLINE_WIDTH_MIN,
                 SubtitleStyleSettings.OUTLINE_WIDTH_MAX
             )
+        }
+    }    suspend fun setSubtitleCustomFontId(fontId: String?) {
+        store().edit { prefs ->
+            val clean = fontId?.trim()?.takeIf { it.isNotEmpty() }
+            if (clean == null) prefs.remove(subtitleCustomFontIdKey)
+            else prefs[subtitleCustomFontIdKey] = clean
         }
     }
     suspend fun setSubtitleHdrStyleEnabled(enabled: Boolean) { store().edit { it[subtitleHdrStyleEnabledKey] = enabled } }

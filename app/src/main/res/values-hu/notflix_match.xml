@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_match_title">Match</string>
+    <string name="notflix_match_subtitle">Válasszátok ki együtt, mit nézzetek</string>
+    <string name="notflix_match_loading">Címek előkészítése…</string>
+    <string name="notflix_match_no_network">A Match használatához csatlakoztasd a tévét az otthoni hálózathoz.</string>
+    <string name="notflix_match_empty">Nem sikerült címeket betölteni. Ellenőrizd a kapcsolatot, és próbáld újra.</string>
+    <string name="notflix_match_nobody">Várakozás, hogy valaki csatlakozzon…</string>
+    <string name="notflix_match_start">Indítás</string>
+    <string name="notflix_match_scan">Olvassátok be a kódot a telefonnal</string>
+    <string name="notflix_match_open_url">vagy nyissátok meg a(z) %1$s címet a böngészőben</string>
+    <string name="notflix_match_same_wifi">A telefonoknak ugyanazon a Wi-Fi-n kell lenniük, mint a tévének.</string>
+    <string name="notflix_match_voting">Szavazás folyik…</string>
+    <string name="notflix_match_voted">%1$d / %2$d</string>
+    <string name="notflix_match_play">Lejátszás</string>
+    <string name="notflix_match_keep">Keresés tovább</string>
+    <string name="notflix_match_results">Nincs egyhangú döntés. A legtöbb szavazat:</string>
+    <string name="notflix_match_no_results">Semmiben sem értettetek egyet</string>
+    <string name="notflix_match_exit">Kilépés</string>
+    <string name="notflix_match_web_name">Hogy hívnak?</string>
+    <string name="notflix_match_web_join">Belépés</string>
+    <string name="notflix_match_web_waiting">Várakozás a tévén való indításra…</string>
+    <string name="notflix_match_web_in_room">%1$d a szobában</string>
+    <string name="notflix_match_web_yes">Igen</string>
+    <string name="notflix_match_web_no">Nem</string>
+    <string name="notflix_match_web_done">Mindenre szavaztál! Várakozás a többiekre…</string>
+    <string name="notflix_match_web_match">MATCH!</string>
+    <string name="notflix_match_web_look_tv">Nézzétek a tévét</string>
+    <string name="notflix_match_web_ended">Ez a Match-munkamenet véget ért</string>
+    <string name="notflix_match_web_gone">Ez a Match-szoba már nem létezik. Olvasd be újra a tévé kódját.</string>
+    <string name="notflix_match_web_movie">Film</string>
+    <string name="notflix_match_web_series">Sorozat</string>
+    <string name="notflix_match_web_top">Legtöbb szavazat</string>
+    <string name="notflix_match_web_full">A szoba megtelt</string>
+</resources>

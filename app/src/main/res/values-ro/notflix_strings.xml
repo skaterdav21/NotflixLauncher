@@ -191,13 +191,16 @@
     <string name="notflix_whats_new_about_title">Noutăți în această versiune</string>
     <string name="notflix_whats_new_about_subtitle">Vezi modificările din versiunea %1$s</string>
     <string-array name="notflix_whats_new_items">
-        <item>Selector de culoare a temei cu fundal întunecat nuanțat și dimensiune personalizabilă a interfeței TV (60%–130%) în Aspect.</item>
-        <item>Butoane «Îmi place» și «Nu mă interesează» pe detalii și banner pentru recomandări mai bune per profil.</item>
-        <item>Notele episoadelor folosesc acum SeriesGraph și TMDB ca rezervă, astfel încât aproape orice serial afișează note.</item>
-        <item>Sărire automată peste fluxuri false sau fără cache (până la 10 încercări) și redare automată mai rapidă a episoadelor.</item>
-        <item>Redenumește extensiile, activează/dezactivează rândurile Top 10 și alege tastatura Notflix sau de sistem.</item>
-        <item>Afișe localizate îmbunătățite și remedieri de stabilitate.</item>
+        <item>Contextual help panel in Settings: see a clear explanation for every option as you move with the remote.</item>
+        <item>External .ttf and .otf subtitle fonts: import and pick your own fonts in Playback settings (ExoPlayer and MPV).</item>
+        <item>Smarter end-of-episode credits detection (chapters, subtitles, and runtime fallback) with live countdown on Next Episode.</item>
+        <item>Search directly by pasting an IMDb link or tt... ID.</item>
+        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
+        <item>Fixes for Season selector focus, resuming movies from Continue Watching, and Ambient Mode catalogs.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Cheie Notflix</string>
     <string name="notflix_tmdb_attribution">Acest produs folosește API-ul TMDB, dar nu este aprobat sau certificat de TMDB.</string>
+    <string name="notflix_no_stream_addons_title">Niciunul dintre suplimentele tale nu oferă videoclipuri</string>
+    <string name="notflix_show_watch_today_title">Show "Watch today" button</string>
+    <string name="notflix_show_watch_today_desc">Show the quick-pick button in the top-right corner of Home.</string>
 </resources>

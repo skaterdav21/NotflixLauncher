@@ -75,4 +75,9 @@
     <string name="extras_ui_scale_title">Tamanho da interface</string>
     <string name="extras_ui_scale_desc">Ajusta o tamanho geral de menus, pôsteres e textos na TV</string>
     <string name="extras_addon_rename_title">Renomear complemento</string>
+    <string name="notflix_show_my_list_title">Mostrar a fileira “Minha lista”</string>
+    <string name="notflix_show_my_list_desc">Seus títulos salvos no Início</string>
+    <string name="notflix_show_for_you_title">Mostrar a fileira “Para você”</string>
+    <string name="notflix_show_for_you_desc">Recomendações com base no que você assiste, no Início</string>
+    <string name="parental_age_rating">Classificação indicativa</string>
 </resources>

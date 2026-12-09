@@ -205,4 +205,6 @@
     <string name="notflix_tv_calendar_episode">S%1$d:E%2$d</string>
     <string name="notflix_kids_folder_animated_series">एनिमेटेड सीरीज़</string>
     <string name="notflix_kids_folder_family_series">पारिवारिक सीरीज़</string>
+    <string name="notflix_postplay_watch_credits">क्रेडिट देखें</string>
+    <string name="notflix_no_stream_addons_title">आपका कोई भी ऐड-ऑन वीडियो नहीं देता</string>
 </resources>

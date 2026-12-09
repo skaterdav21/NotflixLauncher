@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_match_title">Match</string>
+    <string name="notflix_match_subtitle">みんなで観るものを決めよう</string>
+    <string name="notflix_match_loading">タイトルを準備中…</string>
+    <string name="notflix_match_no_network">Match を使うにはテレビを家のネットワークにつないでください。</string>
+    <string name="notflix_match_empty">タイトルを読み込めませんでした。接続を確認してもう一度お試しください。</string>
+    <string name="notflix_match_nobody">参加者を待っています…</string>
+    <string name="notflix_match_start">スタート</string>
+    <string name="notflix_match_scan">スマホでコードを読み取ってください</string>
+    <string name="notflix_match_open_url">またはブラウザで %1$s を開いてください</string>
+    <string name="notflix_match_same_wifi">スマホはテレビと同じ Wi-Fi につないでください。</string>
+    <string name="notflix_match_voting">投票中…</string>
+    <string name="notflix_match_voted">%1$d / %2$d</string>
+    <string name="notflix_match_play">再生</string>
+    <string name="notflix_match_keep">探し続ける</string>
+    <string name="notflix_match_results">全員一致はなし。得票の多い順:</string>
+    <string name="notflix_match_no_results">何も意見が合いませんでした</string>
+    <string name="notflix_match_exit">終了</string>
+    <string name="notflix_match_web_name">お名前は？</string>
+    <string name="notflix_match_web_join">参加</string>
+    <string name="notflix_match_web_waiting">テレビで開始されるのを待っています…</string>
+    <string name="notflix_match_web_in_room">ルームに %1$d 人</string>
+    <string name="notflix_match_web_yes">観たい</string>
+    <string name="notflix_match_web_no">パス</string>
+    <string name="notflix_match_web_done">全部投票しました！ほかの人を待っています…</string>
+    <string name="notflix_match_web_match">MATCH!</string>
+    <string name="notflix_match_web_look_tv">テレビを見て！</string>
+    <string name="notflix_match_web_ended">この Match セッションは終了しました</string>
+    <string name="notflix_match_web_gone">この Match ルームはもうありません。テレビのコードをもう一度読み取ってください。</string>
+    <string name="notflix_match_web_movie">映画</string>
+    <string name="notflix_match_web_series">シリーズ</string>
+    <string name="notflix_match_web_top">得票の多い順</string>
+    <string name="notflix_match_web_full">ルームが満員です</string>
+</resources>

@@ -1,6 +1,6 @@
 <resources>
     <string name="settings_media_servers">Servidores multimedia</string>
-    <string name="settings_media_servers_subtitle">Conecta Jellyfin o Emby para explorar y reproducir tu propia biblioteca.</string>
+    <string name="settings_media_servers_subtitle">Conecta Jellyfin, Emby o Plex para explorar y reproducir tu propia biblioteca.</string>
     <string name="servers_section_connected">Servidores</string>
     <string name="servers_section_add">Añadir servidor</string>
     <string name="servers_empty">Aún no hay servidores conectados.</string>
@@ -57,4 +57,34 @@
     <string name="library_servers_empty_title">No hay bibliotecas seleccionadas</string>
     <string name="library_servers_empty_message">Elige qué bibliotecas mostrar en Ajustes > Contenido y exploración > Servidores multimedia.</string>
     <string name="library_server_load_failed">No se ha podido cargar %1$s</string>
+    <string name="servers_failure_remote_playback">Plex solo permite reproducir desde este servidor fuera de su red de casa con Plex Pass o un Remote Watch Pass.</string>
+    <string name="plex_code_waiting">Esperando a que se introduzca el código…</string>
+    <string name="plex_servers_title">Elige un servidor</string>
+    <string name="plex_servers_subtitle">Sesión iniciada en Plex como %1$s.</string>
+    <string name="plex_servers_finding">Buscando tus servidores…</string>
+    <string name="plex_servers_checking">Comprobando cómo se puede acceder a cada servidor…</string>
+    <string name="plex_servers_none">Esta cuenta no tiene ningún Plex Media Server disponible.</string>
+    <string name="plex_server_owned">Tu servidor</string>
+    <string name="plex_server_shared">Compartido contigo</string>
+    <string name="plex_reach_local">Red de casa</string>
+    <string name="plex_reach_remote">Internet</string>
+    <string name="plex_reach_relay_detail">Plex Relay limita la calidad del vídeo</string>
+    <string name="plex_users_title">Elige un usuario de Plex Home</string>
+    <string name="plex_users_subtitle">¿Quién está viendo en %1$s?</string>
+    <string name="plex_user_admin">Administrador</string>
+    <string name="plex_user_managed">Usuario gestionado</string>
+    <string name="plex_pin_wrong">PIN incorrecto. Inténtalo de nuevo.</string>
+    <string name="plex_signing_in">Iniciando sesión…</string>
+    <string name="plex_add_description">Inicia sesión con un código en plex.tv/link.</string>
+    <string name="plex_sign_in_subtitle">Vincula esta TV a tu cuenta de Plex. Tu contraseña de Plex nunca se escribe aquí.</string>
+    <string name="plex_code_starting">Obteniendo un código…</string>
+    <string name="plex_code_instructions">En tu móvil u ordenador, abre %1$s, inicia sesión en Plex y escribe este código.</string>
+    <string name="plex_code_expired">Este código ha caducado.</string>
+    <string name="plex_new_code">Nuevo código</string>
+    <string name="plex_reach_offline">Sin conexión</string>
+    <string name="plex_reach_offline_detail">No se puede acceder desde esta TV</string>
+    <string name="plex_reach_relay">Plex Relay</string>
+    <string name="plex_user_pin">PIN</string>
+    <string name="plex_pin_hint">PIN</string>
+    <string name="plex_pin_title">PIN de %1$s</string>
 </resources>

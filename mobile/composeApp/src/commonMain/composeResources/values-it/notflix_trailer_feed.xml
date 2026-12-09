@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_nav_trailers">Trailer</string>
+    <string name="notflix_show_trailer_feed_title">Mostra la scheda Trailer</string>
+    <string name="notflix_show_trailer_feed_desc">Scorri i trailer dei titoli più popolari, dalla barra in basso</string>
+    <string name="notflix_trailers_empty">Nessun trailer al momento. Riprova più tardi.</string>
+    <string name="notflix_trailers_sound_on">Audio</string>
+    <string name="notflix_trailers_sound_off">Muto</string>
+</resources>

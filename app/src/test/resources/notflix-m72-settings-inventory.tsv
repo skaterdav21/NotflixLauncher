@@ -55,6 +55,7 @@ PlaybackSubtitleSettings.sub_bold	app/src/main/java/com/nuvio/tv/ui/screens/sett
 PlaybackSubtitleSettings.sub_text_color	app/src/main/java/com/nuvio/tv/ui/screens/settings/PlaybackSubtitleSettings.kt:124
 PlaybackSubtitleSettings.sub_bg_color	app/src/main/java/com/nuvio/tv/ui/screens/settings/PlaybackSubtitleSettings.kt:130
 PlaybackSubtitleSettings.sub_outline	app/src/main/java/com/nuvio/tv/ui/screens/settings/PlaybackSubtitleSettings.kt:137
+PlaybackSubtitleSettings.sub_custom_font	app/src/main/java/com/nuvio/tv/ui/screens/settings/PlaybackSubtitleSettings.kt:261
 PlaybackSubtitleSettings.sub_outline_color	app/src/main/java/com/nuvio/tv/ui/screens/settings/PlaybackSubtitleSettings.kt:145
 PlaybackSubtitleSettings.sub_hdr_style	app/src/main/java/com/nuvio/tv/ui/screens/settings/PlaybackSubtitleSettings.kt:152
 PlaybackSubtitleSettings.sub_hdr_text_color	app/src/main/java/com/nuvio/tv/ui/screens/settings/PlaybackSubtitleSettings.kt:160
@@ -277,3 +278,4 @@ SettingsScreen.integration_mdblist	app/src/main/java/com/nuvio/tv/ui/screens/set
 SettingsScreen.integration_animeskip	app/src/main/java/com/nuvio/tv/ui/screens/settings/SettingsScreen.kt:1161
 SettingsScreen.integration_notflix	app/src/main/java/com/nuvio/tv/ui/screens/settings/SettingsScreen.kt:1169
 SettingsScreen.experience_mode_switch_to_advanced	app/src/main/java/com/nuvio/tv/ui/screens/settings/SettingsScreen.kt:1023
+PlaybackAutoPlaySettings.notflix_direct_play_title	app/src/main/java/com/nuvio/tv/ui/screens/settings/PlaybackAutoPlaySettings.kt:102

@@ -26,7 +26,10 @@ data class NotflixTitleFilter(
     fun items(items: List<MetaPreview>): List<MetaPreview> {
         if (!isActive) return items
         NotflixAgeRatings.prefetch(items, age.limit)
-        return items.filter { allows(it.type, it.id, it.ageRating) }
+        return items.filter {
+            allows(it.type, it.id, it.ageRating) &&
+                com.notflix.mobile.age.isGenreAllowedForAgeLimit(age.limit, it.genres, it.type)
+        }
     }
 
     /** Rows that only held filtered titles disappear; rows that were empty already stay. */

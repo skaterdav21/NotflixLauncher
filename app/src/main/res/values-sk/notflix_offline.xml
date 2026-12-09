@@ -2,6 +2,7 @@
 <resources>
     <string name="notflix_offline_title">Stiahnuté</string>
     <string name="notflix_offline_receive">Prijať z telefónu</string>
+    <string name="notflix_offline_new_code">Obnoviť kód</string>
     <string name="notflix_offline_pairing">Ručné zadanie: %1$s · %2$s. Kód platí 5 minút.</string>
     <string name="notflix_offline_scan">Naskenujte fotoaparátom telefónu a otvorte Stiahnuté v Notflixe.</string>
     <string name="notflix_offline_expired">Relácia vypršala. Ak sa chcete znova pripojiť, vyberte Prijať z telefónu.</string>
@@ -12,5 +13,4 @@
     <string name="notflix_offline_choose_source">Vyberte zdroj na stiahnutie</string>
     <string name="notflix_offline_started">Sťahovanie zaradené do frontu</string>
     <string name="notflix_offline_failed">Tento súbor sa nepodarilo otvoriť ani stiahnuť. Skúste priamy videosúbor.</string>
-    <string name="notflix_offline_new_code">Obnoviť kód</string>
 </resources>

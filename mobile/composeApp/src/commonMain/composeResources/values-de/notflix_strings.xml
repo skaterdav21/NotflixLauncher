@@ -205,4 +205,6 @@
     <string name="notflix_tv_calendar_episode">S%1$d:F%2$d</string>
     <string name="notflix_kids_folder_animated_series">Animationsserien</string>
     <string name="notflix_kids_folder_family_series">Familienserien</string>
+    <string name="notflix_postplay_watch_credits">Abspann ansehen</string>
+    <string name="notflix_no_stream_addons_title">Keines deiner Add-ons liefert Videos</string>
 </resources>

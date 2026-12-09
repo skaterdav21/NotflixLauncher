@@ -57,13 +57,14 @@ class TmdbImagesTest {
     }
 
     @Test
-    fun explorePrefersSpanishThenTextlessArtwork() {
+    fun explorePrefersSpanishAndNeverTextlessArtwork() {
         val english = TmdbImage("/english.jpg", "en")
         val neutral = TmdbImage("/textless.jpg")
         val spanish = TmdbImage("/spanish.jpg", "es")
 
         assertEquals("/spanish.jpg", listOf(english, neutral, spanish).selectLocalizedOrNeutralPoster("es-ES"))
-        assertEquals("/textless.jpg", listOf(english, neutral).selectLocalizedOrNeutralPoster("es-ES"))
+        // A textless poster hides the title: without a Spanish one the caller keeps the titled poster.
+        assertNull(listOf(english, neutral).selectLocalizedOrNeutralPoster("es-ES"))
         assertNull(listOf(english).selectLocalizedOrNeutralPoster("es-ES"))
     }
 

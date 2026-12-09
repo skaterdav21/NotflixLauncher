@@ -7,6 +7,7 @@ import com.nuvio.app.features.details.MetaCompany
 import com.nuvio.app.features.details.MetaDetails
 import com.nuvio.app.features.details.MetaPerson
 import com.nuvio.app.features.details.MetaTrailer
+import com.nuvio.app.features.details.youtubePlaybackUrl
 import com.nuvio.app.features.details.MetaVideo
 import com.nuvio.app.features.details.MoreLikeThisSource
 import com.nuvio.app.features.details.PersonDetail
@@ -624,7 +625,7 @@ object TmdbMetadataService {
         kidsOnly: Boolean = false,
     ): List<MetaPreview> = withContext(Dispatchers.Default) {
         val settings = TmdbSettingsRepository.snapshot()
-        if (!settings.enabled) return@withContext emptyList()
+        if (TmdbSettingsRepository.effectiveApiKey().isBlank()) return@withContext emptyList()
         val region = countryCode.trim().uppercase().takeIf { it.length == 2 } ?: "US"
         val rawNormalized = normalizeTmdbLanguage(language.ifBlank { settings.language })
         val normalizedLang = when (rawNormalized) {
@@ -764,6 +765,57 @@ object TmdbMetadataService {
             top10Cache[cacheKey] = Top10CacheEntry(items = mapped, fetchedAt = TimeSource.Monotonic.markNow())
         }
         mapped
+    }
+
+    /** Notflix trailer feed: what is trending this week, movies and series taking turns, in [language]. */
+    /**
+     * The Trailers tab's pool: the week's trends plus popular, in theatres, upcoming and on-air titles, the
+     * lists taking turns. [page] (1–3) changes the selection between visits so the feed is not always the same.
+     */
+    suspend fun fetchTrendingPreviews(language: String, page: Int = 1): List<MetaPreview> = withContext(Dispatchers.Default) {
+        val settings = TmdbSettingsRepository.snapshot()
+        if (TmdbSettingsRepository.effectiveApiKey().isBlank()) return@withContext emptyList()
+        val lang = normalizeTmdbLanguage(language.ifBlank { settings.language })
+        // Titles made in the app language nearly always have a trailer in it (promoter 01-12: Polish, Italian…).
+        val original = mapOf("with_original_language" to lang.substringBefore('-'), "sort_by" to "popularity.desc")
+            .takeIf { lang.substringBefore('-') != "en" }
+        val lists = coroutineScope {
+            listOfNotNull(
+                Triple(TmdbEntityMediaType.MOVIE, "trending/movie/week", emptyMap<String, String>()),
+                Triple(TmdbEntityMediaType.TV, "trending/tv/week", emptyMap<String, String>()),
+                Triple(TmdbEntityMediaType.MOVIE, "movie/popular", emptyMap<String, String>()),
+                Triple(TmdbEntityMediaType.TV, "tv/popular", emptyMap<String, String>()),
+                Triple(TmdbEntityMediaType.MOVIE, "movie/now_playing", emptyMap<String, String>()),
+                Triple(TmdbEntityMediaType.MOVIE, "movie/upcoming", emptyMap<String, String>()),
+                Triple(TmdbEntityMediaType.TV, "tv/on_the_air", emptyMap<String, String>()),
+                original?.let { Triple(TmdbEntityMediaType.MOVIE, "discover/movie", it) },
+                original?.let { Triple(TmdbEntityMediaType.TV, "discover/tv", it) },
+            ).map { (mediaType, endpoint, extra) ->
+                async {
+                    fetch<TmdbDiscoverResponse>(endpoint = endpoint, query = mapOf("language" to lang, "page" to page.toString()) + extra)
+                        ?.results.orEmpty()
+                        .filter { it.id > 0 }
+                        .mapNotNull { mapEntityDiscoverResult(it, mediaType, lang, emptyMap()) }
+                }
+            }.awaitAll()
+        }
+        (0 until (lists.maxOfOrNull { it.size } ?: 0))
+            .flatMap { index -> lists.mapNotNull { it.getOrNull(index) } }
+            .distinctBy { "${it.type}:${it.id}" }
+    }
+
+    /** YouTube address of the best trailer of one TMDB title in [language]; null when it has none. */
+    suspend fun fetchFeedTrailerUrl(id: String, type: String, language: String): String? = withContext(Dispatchers.Default) {
+        val tmdbId = id.removePrefix("tmdb:").toIntOrNull() ?: return@withContext null
+        val media = if (type.equals("series", ignoreCase = true) || type.equals("tv", ignoreCase = true)) "tv" else "movie"
+        // Only trailers in the app language, any country (es finds Spain's and Latin America's); titles without
+        // one leave the feed (promoter 01-12: 8 or 9 of 12 were in English).
+        val lang = normalizeTmdbLanguage(language.ifBlank { TmdbSettingsRepository.snapshot().language }).substringBefore('-')
+        val videos = fetchTmdbVideos("$media/$tmdbId/videos", lang)
+            .filter { it.iso6391.equals(lang, ignoreCase = true) }
+        com.nuvio.app.features.details.selectHeroTrailer(
+            videos.map { it.toMetaTrailer(seasonNumber = null, displayName = it.name) },
+        )?.youtubePlaybackUrl()
     }
 
     private data class LocalizedBrief(val title: String?, val overview: String?)
@@ -2219,21 +2271,25 @@ private fun Double.formatRating(): String =
 
 private fun Int.formatRuntime(): String = "${this}m"
 
+private fun strictestAgeRating(candidates: List<String?>): String? =
+    candidates
+        .mapNotNull { raw -> raw?.trim()?.takeIf { it.isNotBlank() } }
+        .mapNotNull { raw -> com.notflix.mobile.age.ageLevelOf(raw)?.let { raw to it } }
+        .maxByOrNull { it.second.ordinal }
+        ?.first
+
 private fun List<TmdbMovieReleaseDateCountry>.selectMovieAgeRating(normalizedLanguage: String): String? {
     val preferredRegions = preferredAgeRatingRegions(normalizedLanguage)
     val byRegion = associateBy { it.iso31661?.uppercase() }
     preferredRegions.forEach { region ->
-        val rating = byRegion[region]
-            ?.releaseDates
-            .orEmpty()
-            .mapNotNull { it.certification?.trim() }
-            .firstOrNull(String::isNotBlank)
+        val regionRatings = byRegion[region]?.releaseDates.orEmpty().map { it.certification }
+        val rating = strictestAgeRating(regionRatings)
+            ?: regionRatings.mapNotNull { it?.trim() }.firstOrNull(String::isNotBlank)
         if (!rating.isNullOrBlank()) return rating
     }
-    return asSequence()
-        .flatMap { it.releaseDates.asSequence() }
-        .mapNotNull { it.certification?.trim() }
-        .firstOrNull(String::isNotBlank)
+    val allRatings = flatMap { country -> country.releaseDates.map { it.certification } }
+    return strictestAgeRating(allRatings)
+        ?: allRatings.mapNotNull { it?.trim() }.firstOrNull(String::isNotBlank)
 }
 
 private fun List<TmdbTvContentRating>.selectTvAgeRating(normalizedLanguage: String): String? {
@@ -2243,7 +2299,9 @@ private fun List<TmdbTvContentRating>.selectTvAgeRating(normalizedLanguage: Stri
         val rating = byRegion[region]?.rating?.trim()
         if (!rating.isNullOrBlank()) return rating
     }
-    return mapNotNull { it.rating?.trim() }.firstOrNull(String::isNotBlank)
+    val allRatings = map { it.rating }
+    return strictestAgeRating(allRatings)
+        ?: allRatings.mapNotNull { it?.trim() }.firstOrNull(String::isNotBlank)
 }
 
 private fun TmdbCompany.toMetaCompany(): MetaCompany? {

@@ -75,4 +75,9 @@
     <string name="extras_ui_scale_title">Kích thước giao diện</string>
     <string name="extras_ui_scale_desc">Điều chỉnh kích thước tổng thể của menu, áp phích và chữ trên TV</string>
     <string name="extras_addon_rename_title">Đổi tên tiện ích bổ sung</string>
+    <string name="notflix_show_my_list_title">Hiện hàng “Danh sách của tôi”</string>
+    <string name="notflix_show_my_list_desc">Các tựa bạn đã lưu trên Trang chủ</string>
+    <string name="notflix_show_for_you_title">Hiện hàng “Dành cho bạn”</string>
+    <string name="notflix_show_for_you_desc">Gợi ý dựa trên những gì bạn xem, trên Trang chủ</string>
+    <string name="parental_age_rating">Phân loại độ tuổi</string>
 </resources>

@@ -291,7 +291,11 @@ class AvatarRepository @Inject constructor(
 
     private fun avatarImageUrl(storagePath: String): String {
         if (storagePath.startsWith("http://") || storagePath.startsWith("https://")) return storagePath
-        val baseUrl = serverConfiguration.avatarPublicBaseUrl.orEmpty().trimEnd('/')
+        val baseUrl = serverConfiguration.avatarPublicBaseUrl.orEmpty().trimEnd('/').ifEmpty {
+            serverConfiguration.backendUrl.trim().trimEnd('/').takeIf { it.isNotBlank() }
+                ?.let { "$it/storage/v1/object/public/avatars" }
+                .orEmpty()
+        }
         return if (baseUrl.isNotEmpty()) "$baseUrl/$storagePath" else storagePath
     }
 

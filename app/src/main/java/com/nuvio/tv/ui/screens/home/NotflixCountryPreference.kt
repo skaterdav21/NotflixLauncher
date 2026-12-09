@@ -33,17 +33,57 @@ object NotflixCountryPreference {
     /** Home shows the Top 10 rows; off for people who only want their own catalogs. */
     val showTop10: StateFlow<Boolean> = _showTop10.asStateFlow()
 
+    private const val SHOW_MY_LIST_KEY = "my_list_row_visible"
+    private val _showMyList = MutableStateFlow(true)
+    val showMyList: StateFlow<Boolean> = _showMyList.asStateFlow()
+
+    private const val SHOW_FOR_YOU_KEY = "for_you_row_visible"
+    private val _showForYou = MutableStateFlow(true)
+    val showForYou: StateFlow<Boolean> = _showForYou.asStateFlow()
+
+    private const val SHOW_WATCH_TODAY_KEY = "watch_today_button_visible"
+    private val _showWatchToday = MutableStateFlow(true)
+    val showWatchToday: StateFlow<Boolean> = _showWatchToday.asStateFlow()
+
+    private const val LANDSCAPE_POSTERS_KEY = "notflix_landscape_posters"
+    private val _landscapePosters = MutableStateFlow(false)
+    val landscapePosters: StateFlow<Boolean> = _landscapePosters.asStateFlow()
+
     fun initialize(context: Context) {
         val sp = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         prefs = sp
         val stored = sp.getString(KEY, null)?.trim()?.uppercase().orEmpty()
         _selectedCountry.value = if (stored.length == 2) stored else AUTO
         _showTop10.value = sp.getBoolean(SHOW_TOP10_KEY, true)
+        _showMyList.value = sp.getBoolean(SHOW_MY_LIST_KEY, true)
+        _showForYou.value = sp.getBoolean(SHOW_FOR_YOU_KEY, true)
+        _showWatchToday.value = sp.getBoolean(SHOW_WATCH_TODAY_KEY, true)
+        _landscapePosters.value = sp.getBoolean(LANDSCAPE_POSTERS_KEY, false)
     }
 
     fun setShowTop10(show: Boolean) {
         _showTop10.value = show
         prefs?.edit()?.putBoolean(SHOW_TOP10_KEY, show)?.apply()
+    }
+
+    fun setShowMyList(show: Boolean) {
+        _showMyList.value = show
+        prefs?.edit()?.putBoolean(SHOW_MY_LIST_KEY, show)?.apply()
+    }
+
+    fun setShowForYou(show: Boolean) {
+        _showForYou.value = show
+        prefs?.edit()?.putBoolean(SHOW_FOR_YOU_KEY, show)?.apply()
+    }
+
+    fun setShowWatchToday(show: Boolean) {
+        _showWatchToday.value = show
+        prefs?.edit()?.putBoolean(SHOW_WATCH_TODAY_KEY, show)?.apply()
+    }
+
+    fun setLandscapePosters(enabled: Boolean) {
+        _landscapePosters.value = enabled
+        prefs?.edit()?.putBoolean(LANDSCAPE_POSTERS_KEY, enabled)?.apply()
     }
 
     fun select(code: String) {

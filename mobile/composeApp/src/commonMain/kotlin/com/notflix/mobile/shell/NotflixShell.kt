@@ -29,12 +29,17 @@ import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.VideoLibrary
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.movableContentOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -55,6 +60,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.notflix.mobile.appearance.NotflixColors
 import com.notflix.mobile.appearance.isNotflixAppearance
 import com.nuvio.app.AppScreenTab
@@ -67,13 +73,17 @@ import nuvio.composeapp.generated.resources.notflix_nav_home
 import nuvio.composeapp.generated.resources.notflix_nav_my
 import nuvio.composeapp.generated.resources.notflix_nav_search
 import nuvio.composeapp.generated.resources.notflix_nav_settings
+import nuvio.composeapp.generated.resources.notflix_nav_trailers
 import nuvio.composeapp.generated.resources.notflix_wordmark
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
-/** The three Notflix destinations. "Mi Notflix" gathers Nuvio's Library and Settings tabs. */
-enum class NotflixDestination { HOME, SEARCH, MY_NOTFLIX }
+/**
+ * The Notflix destinations. "Mi Notflix" gathers Nuvio's Library and Settings tabs; "Trailers" is
+ * Notflix's own and is drawn over the tab host, so Nuvio's four tabs stay as they are.
+ */
+enum class NotflixDestination { HOME, SEARCH, TRAILERS, MY_NOTFLIX }
 
 /** Pure mapping between the Notflix bar and Nuvio's four tabs. */
 object NotflixNavigation {
@@ -88,6 +98,8 @@ object NotflixNavigation {
         NotflixDestination.HOME -> AppScreenTab.Home
         NotflixDestination.SEARCH -> AppScreenTab.Search
         NotflixDestination.MY_NOTFLIX -> AppScreenTab.Library
+        // Never sent to Nuvio: the shell opens the feed itself.
+        NotflixDestination.TRAILERS -> AppScreenTab.Home
     }
 
     /** Side rail instead of the bottom bar when the window is wider than tall (a phone on its side). */
@@ -100,11 +112,15 @@ private data class NotflixBarItem(
     val label: StringResource,
 )
 
-private val BarItems = listOf(
+private val AllBarItems = listOf(
     NotflixBarItem(NotflixDestination.HOME, Icons.Filled.Home, Res.string.notflix_nav_home),
     NotflixBarItem(NotflixDestination.SEARCH, Icons.Filled.Search, Res.string.notflix_nav_search),
+    NotflixBarItem(NotflixDestination.TRAILERS, Icons.Filled.VideoLibrary, Res.string.notflix_nav_trailers),
     NotflixBarItem(NotflixDestination.MY_NOTFLIX, Icons.Filled.Person, Res.string.notflix_nav_my),
 )
+
+private fun barItems(trailers: Boolean) =
+    if (trailers) AllBarItems else AllBarItems.filterNot { it.destination == NotflixDestination.TRAILERS }
 
 /** The NotFlix TV wordmark, in the width and height available on mobile. */
 @Composable
@@ -136,6 +152,7 @@ fun rememberNotflixMovableTabs(tabs: @Composable (Modifier) -> Unit): @Composabl
 fun NotflixMainTabs(
     selectedTab: AppScreenTab,
     visible: Boolean,
+    active: Boolean = true,
     maxWidth: Dp,
     maxHeight: Dp,
     onTabSelected: (AppScreenTab) -> Unit,
@@ -143,9 +160,30 @@ fun NotflixMainTabs(
     tabs: @Composable (Modifier) -> Unit,
 ) {
     val rail = NotflixNavigation.useRail(maxWidth.value, maxHeight.value)
-    val selected = NotflixNavigation.destinationOf(selectedTab)
+    val profileState by com.nuvio.app.features.profiles.ProfileRepository.state.collectAsStateWithLifecycle()
+    val rowsRevision by com.notflix.mobile.home.NotflixHomeRowsPreference.revision.collectAsStateWithLifecycle()
+    val trailersEnabled = remember(profileState, rowsRevision) {
+        com.notflix.mobile.trailers.NotflixTrailerFeed.supported &&
+            com.notflix.mobile.home.NotflixHomeRowsPreference.showTrailerFeed(
+                com.nuvio.app.features.profiles.ProfileRepository.activeProfileId,
+            )
+    }
+    var trailersOpen by rememberSaveable { mutableStateOf(false) }
+    // Any other way to a tab (settings gear, a deep link) leaves the feed.
+    LaunchedEffect(selectedTab) { trailersOpen = false }
+    val showTrailers = trailersOpen && trailersEnabled
+    val selected = if (showTrailers) NotflixDestination.TRAILERS else NotflixNavigation.destinationOf(selectedTab)
+    val items = barItems(trailersEnabled)
     val navBarScrollState = rememberNuvioNavBarScrollState()
-    val onSelect: (NotflixDestination) -> Unit = { onTabSelected(NotflixNavigation.tabFor(it)) }
+    val onSelect: (NotflixDestination) -> Unit = { destination ->
+        if (destination == NotflixDestination.TRAILERS) {
+            trailersOpen = true
+        } else {
+            trailersOpen = false
+            onTabSelected(NotflixNavigation.tabFor(destination))
+        }
+    }
+    com.nuvio.app.core.ui.PlatformBackHandler(enabled = showTrailers && active) { trailersOpen = false }
 
     // [tabs] is movable (rememberNotflixMovableTabs): turning the phone swaps the bottom bar for
     // the side rail, and the tab host travels with its state instead of being rebuilt.
@@ -160,12 +198,19 @@ fun NotflixMainTabs(
             ) {
                 tabs(Modifier.fillMaxSize())
             }
+            if (showTrailers) {
+                com.notflix.mobile.trailers.NotflixTrailerFeedScreen(
+                    onOpenDetails = { NotflixNavigationActions.openPreview?.invoke(it) },
+                    playing = active,
+                    modifier = Modifier.fillMaxSize(),
+                )
+            }
             com.notflix.mobile.hidden.NotflixHiddenUndoBar(
                 Modifier.align(Alignment.BottomCenter).padding(horizontal = 16.dp, vertical = 12.dp),
             )
             // "Mi Notflix" is the library; its settings sit behind a gear, as App Settings does
             // in the reference app.
-            if (selectedTab == AppScreenTab.Library) {
+            if (selectedTab == AppScreenTab.Library && !showTrailers) {
                 NotflixSettingsShortcut(
                     onClick = { onTabSelected(AppScreenTab.Settings) },
                     modifier = Modifier
@@ -187,13 +232,13 @@ fun NotflixMainTabs(
     ) {
         if (rail) {
             Row(Modifier.fillMaxSize()) {
-                NotflixRail(selected, onSelect)
+                NotflixRail(items, selected, onSelect)
                 body(Modifier.weight(1f).fillMaxHeight())
             }
         } else {
             Column(Modifier.fillMaxSize()) {
                 body(Modifier.weight(1f).fillMaxWidth())
-                NotflixBottomBar(selected, onSelect)
+                NotflixBottomBar(items, selected, onSelect)
             }
         }
     }
@@ -217,7 +262,7 @@ private fun NotflixSettingsShortcut(onClick: () -> Unit, modifier: Modifier = Mo
 }
 
 @Composable
-private fun NotflixBottomBar(selected: NotflixDestination, onSelect: (NotflixDestination) -> Unit) {
+private fun NotflixBottomBar(items: List<NotflixBarItem>, selected: NotflixDestination, onSelect: (NotflixDestination) -> Unit) {
     Column(
         Modifier
             .fillMaxWidth()
@@ -233,7 +278,7 @@ private fun NotflixBottomBar(selected: NotflixDestination, onSelect: (NotflixDes
             horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            BarItems.forEach { item ->
+            items.forEach { item ->
                 NotflixBarButton(item, item.destination == selected, Modifier.weight(1f)) { onSelect(item.destination) }
             }
         }
@@ -241,7 +286,7 @@ private fun NotflixBottomBar(selected: NotflixDestination, onSelect: (NotflixDes
 }
 
 @Composable
-private fun NotflixRail(selected: NotflixDestination, onSelect: (NotflixDestination) -> Unit) {
+private fun NotflixRail(items: List<NotflixBarItem>, selected: NotflixDestination, onSelect: (NotflixDestination) -> Unit) {
     Row(Modifier.fillMaxHeight().background(NotflixColors.Background).testTag("notflix-navigation")) {
         Column(
             Modifier
@@ -251,7 +296,7 @@ private fun NotflixRail(selected: NotflixDestination, onSelect: (NotflixDestinat
             verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            BarItems.forEach { item ->
+            items.forEach { item ->
                 NotflixBarButton(item, item.destination == selected, Modifier.fillMaxWidth().height(64.dp)) {
                     onSelect(item.destination)
                 }

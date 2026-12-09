@@ -75,4 +75,9 @@
     <string name="extras_ui_scale_title">Dimensione interfaccia</string>
     <string name="extras_ui_scale_desc">Regola la dimensione generale di menu, locandine e testi sulla TV</string>
     <string name="extras_addon_rename_title">Rinomina componente aggiuntivo</string>
+    <string name="notflix_show_my_list_title">Mostra la fila «La mia lista»</string>
+    <string name="notflix_show_my_list_desc">I titoli che hai salvato nella Home</string>
+    <string name="notflix_show_for_you_title">Mostra la fila «Per te»</string>
+    <string name="notflix_show_for_you_desc">Consigli in base a ciò che guardi, nella Home</string>
+    <string name="parental_age_rating">Classificazione per età</string>
 </resources>

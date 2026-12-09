@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_match_title">Match</string>
+    <string name="notflix_match_subtitle">Cùng nhau chọn xem gì</string>
+    <string name="notflix_match_loading">Đang chuẩn bị danh sách…</string>
+    <string name="notflix_match_no_network">Kết nối TV với mạng trong nhà để dùng Match.</string>
+    <string name="notflix_match_empty">Không tải được nội dung. Hãy kiểm tra kết nối rồi thử lại.</string>
+    <string name="notflix_match_nobody">Đang chờ có người tham gia…</string>
+    <string name="notflix_match_start">Bắt đầu</string>
+    <string name="notflix_match_scan">Quét mã bằng điện thoại</string>
+    <string name="notflix_match_open_url">hoặc mở %1$s trong trình duyệt</string>
+    <string name="notflix_match_same_wifi">Điện thoại phải dùng cùng Wi-Fi với TV.</string>
+    <string name="notflix_match_voting">Đang bình chọn…</string>
+    <string name="notflix_match_voted">%1$d/%2$d</string>
+    <string name="notflix_match_play">Phát</string>
+    <string name="notflix_match_keep">Tiếp tục tìm</string>
+    <string name="notflix_match_results">Không ai đồng ý hết. Được bình chọn nhiều nhất:</string>
+    <string name="notflix_match_no_results">Mọi người không thống nhất được gì</string>
+    <string name="notflix_match_exit">Thoát</string>
+    <string name="notflix_match_web_name">Bạn tên gì?</string>
+    <string name="notflix_match_web_join">Tham gia</string>
+    <string name="notflix_match_web_waiting">Đang chờ TV bắt đầu…</string>
+    <string name="notflix_match_web_in_room">%1$d người trong phòng</string>
+    <string name="notflix_match_web_yes">Có</string>
+    <string name="notflix_match_web_no">Bỏ qua</string>
+    <string name="notflix_match_web_done">Bạn đã bình chọn hết! Đang chờ mọi người…</string>
+    <string name="notflix_match_web_match">MATCH!</string>
+    <string name="notflix_match_web_look_tv">Nhìn lên TV nào</string>
+    <string name="notflix_match_web_ended">Phiên Match này đã kết thúc</string>
+    <string name="notflix_match_web_gone">Phòng Match này không còn nữa. Hãy quét lại mã trên TV.</string>
+    <string name="notflix_match_web_movie">Phim</string>
+    <string name="notflix_match_web_series">Phim bộ</string>
+    <string name="notflix_match_web_top">Nhiều bình chọn nhất</string>
+    <string name="notflix_match_web_full">Phòng đã đầy</string>
+</resources>

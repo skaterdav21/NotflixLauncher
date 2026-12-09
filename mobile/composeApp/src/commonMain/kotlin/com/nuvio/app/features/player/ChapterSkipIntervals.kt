@@ -21,10 +21,17 @@ internal object ChapterSkipIntervals {
     private const val MAX_DURATION_SEC = 240.0 // 4 minutes max for OP/ED/recap
 
     private val OPENING_PATTERN = Regex("^\\s*(op(ening)?)(\\s*(credits|theme))?\\s*\\d*\\s*$", RegexOption.IGNORE_CASE)
-    private val ENDING_PATTERN = Regex("^\\s*(ed|ending)(\\s*(credits|theme))?\\s*\\d*\\s*$", RegexOption.IGNORE_CASE)
-    private val CREDITS_PATTERN = Regex("^\\s*(end|closing)?\\s*credits\\s*$", RegexOption.IGNORE_CASE)
+    private val ENDING_PATTERN = Regex("^\\s*(ed|ending|outro|final)(\\s*(credits|theme))?\\s*\\d*\\s*$", RegexOption.IGNORE_CASE)
+    private val CREDITS_PATTERN = Regex("^\\s*((end|closing)?\\s*credits|cr[eé]ditos(\\s+finales)?|g[eé]n[eé]rique(\\s+de\\s+fin)?|abspann|titoli\\s+di\\s+coda)\\s*$", RegexOption.IGNORE_CASE)
     private val RECAP_PATTERN = Regex("^\\s*(recap|previously(\\s+on.*)?)\\s*$", RegexOption.IGNORE_CASE)
     private val INTRO_PATTERN = Regex("^\\s*intro\\s*$", RegexOption.IGNORE_CASE)
+    private val GENERIC_CHAPTER_PATTERN = Regex(
+        "^\\s*((chapter|cap[ií]tulo|chapitre|kapitel|scene|escena|part|parte|act|acto|track|segment)\\s*\\d+|\\d{1,2}:\\d{2}(:\\d{2}(\\.\\d+)?)?|\\d+)\\s*$",
+        RegexOption.IGNORE_CASE
+    )
+
+    private const val TRAILING_GENERIC_MIN_MS = 35_000L
+    private const val TRAILING_GENERIC_MAX_MS = 300_000L
 
     private val POST_CREDITS_PATTERN = Regex("(post|mid|after)[\\s-]credits", RegexOption.IGNORE_CASE)
 
@@ -58,7 +65,7 @@ internal object ChapterSkipIntervals {
             }
         }
 
-        return resolved.mapNotNull { c ->
+        val explicit = resolved.mapNotNull { c ->
             val skipType = c.type?.skipIntervalType ?: return@mapNotNull null
             val startSec = c.chapter.startMs / 1000.0
             val endSec = c.endMs / 1000.0
@@ -72,6 +79,24 @@ internal object ChapterSkipIntervals {
                 provider = PROVIDER
             )
         }
+        // Layer 1b: generic trailing chapter ("Chapter 6", timestamp, or blank) when >= 4 chapters
+        // and no named ending/credits chapter was found.
+        if (chapters.size >= 4 && explicit.none { it.type == "outro" }) {
+            val last = chapters.last()
+            val title = last.title?.trim().orEmpty()
+            val isGeneric = title.isEmpty() || GENERIC_CHAPTER_PATTERN.matches(title)
+            val remainingMs = durationMs - last.startMs
+            val maxPercentMs = durationMs * 15L / 100L
+            if (isGeneric && remainingMs in TRAILING_GENERIC_MIN_MS..minOf(TRAILING_GENERIC_MAX_MS, maxPercentMs)) {
+                return explicit + SkipInterval(
+                    startTime = last.startMs / 1000.0,
+                    endTime = durationMs / 1000.0,
+                    type = "outro",
+                    provider = "chapters-trailing",
+                )
+            }
+        }
+        return explicit
     }
 
     private fun classifyTitle(title: String?): ChapterType? {

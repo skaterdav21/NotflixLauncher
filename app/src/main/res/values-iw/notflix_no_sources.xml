@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_no_sources_title">ל-Notflix אין תוכן משלו</string>
+    <string name="notflix_no_sources_body">כדי לצפות בסרטים ובסדרות, הוסיפו תוספים: עברו אל תוספים, בחרו ב„התקנת תוסף” והדביקו את הקישור (בדרך כלל מסתיים ב-manifest.json). נוח יותר מהטלפון: סרקו את קוד ה-QR באותו מסך.</string>
+    <string name="notflix_no_sources_account">אם התוספים שלכם שמורים בחשבון Nuvio, התחברו והם ייטענו מעצמם.</string>
+    <string name="notflix_no_sources_action">הוספת תוספים</string>
+</resources>

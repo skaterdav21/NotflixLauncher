@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -47,7 +48,7 @@ internal fun NotflixEpisodeVisual(
     }) {
         Row(Modifier.fillMaxSize().padding(6.dp), horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically) {
-            val fallback = ColorPainter(NotflixVisualSpec.Surface)
+            val fallback = remember { ColorPainter(NotflixVisualSpec.Surface) }
             AsyncImage(image, contentDescription = null, contentScale = ContentScale.Crop,
                 placeholder = fallback, error = fallback, fallback = fallback,
                 modifier = Modifier.width(104.dp).height(58.dp).clip(RoundedCornerShape(4.dp)).testTag("notflix_episode_thumbnail"))

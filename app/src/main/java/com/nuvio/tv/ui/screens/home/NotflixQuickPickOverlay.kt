@@ -53,6 +53,8 @@ internal fun filterQuickPickCandidates(
             val isSeries = item.apiType.equals("series", true) || item.apiType.equals("tv", true)
             if (isSeries) item.id in watchedSeriesIds else item.id in watchedMovieIds
         }
+        // My List is the user's own choice; elsewhere skip titles rated poorly (a 3.0 soap from 1992).
+        .filter { filter == QuickPickFilter.MY_LIST_UNWATCHED || isNotflixRecommendable(it) }
 
     return when (filter) {
         QuickPickFilter.SURPRISE -> base.toList()
@@ -78,6 +80,9 @@ internal fun filterQuickPickCandidates(
     }
 }
 
+/** Billboard and «¿Qué ver hoy?»: unrated titles pass; a known rating must be at least 6.0. */
+internal fun isNotflixRecommendable(item: MetaPreview): Boolean = (item.imdbRating ?: 10f) >= 6f
+
 internal fun parseRuntimeMinutes(runtime: String?): Int? =
     com.nuvio.tv.core.util.parseRuntimeMinutes(runtime)
 
@@ -91,6 +96,7 @@ internal fun NotflixQuickPickDialog(
     watchedMovieIds: Set<String>,
     watchedSeriesIds: Set<String>,
     isKids: Boolean,
+    localize: (suspend (MetaPreview) -> MetaPreview)? = null,
     onDismiss: () -> Unit,
     onPlay: ((MetaPreview) -> Unit)?,
     onDetails: (MetaPreview) -> Unit
@@ -122,9 +128,15 @@ internal fun NotflixQuickPickDialog(
         else candidates.indices.sortedBy { idx -> ((idx * 2654435761L) xor candidates[idx].id.hashCode().toLong()) }
             .map { candidates[it] }
     }
-    val picked = remember(orderedCandidates, pickSeed) {
+    val rawPick = remember(orderedCandidates, pickSeed) {
         if (orderedCandidates.isEmpty()) null else orderedCandidates[Math.floorMod(pickSeed, orderedCandidates.size)]
     }
+    // Row tiles carry the add-on's English text and poster; show the pick in the app language once TMDB answers.
+    val localized by produceState<MetaPreview?>(null, rawPick) {
+        value = null
+        value = rawPick?.let { localize?.invoke(it) }
+    }
+    val picked = localized?.takeIf { it.id == rawPick?.id } ?: rawPick
     val initialFocus = remember { FocusRequester() }
     LaunchedEffect(Unit) {
         androidx.compose.runtime.withFrameNanos { }
@@ -189,8 +201,15 @@ internal fun NotflixQuickPickDialog(
                     horizontalArrangement = Arrangement.spacedBy(18.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
+                    val qpContext = androidx.compose.ui.platform.LocalContext.current
+                    val qpUrl = picked.poster ?: picked.background
+                    val qpRequest = remember(qpContext, qpUrl) {
+                        qpUrl?.takeIf { it.isNotBlank() }?.let {
+                            coil3.request.ImageRequest.Builder(qpContext).data(it).size(320, 480).build()
+                        }
+                    }
                     AsyncImage(
-                        model = picked.poster ?: picked.background,
+                        model = qpRequest,
                         contentDescription = picked.name,
                         contentScale = ContentScale.Crop,
                         modifier = Modifier

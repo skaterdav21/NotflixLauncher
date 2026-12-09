@@ -3481,4 +3481,9 @@
     <string name="autosync_status_no_fit">Pode não corresponder</string>
     <string name="autosync_status_no_reference">Sem legendas incorporadas</string>
     <string name="autosync_status_failed">Falhou</string>
+    <string name="settings_p2p_cache_memory_only">Apenas memória</string>
+    <string name="settings_p2p_cache_memory_only_description">Os dados do torrent ficam na RAM e nunca são gravados no armazenamento. Recuar no vídeo volta a transferi-los.</string>
+    <string name="subtitle_style_customize_ass">Personalizar estilo ASS/SSA</string>
+    <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
+    <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
 </resources>

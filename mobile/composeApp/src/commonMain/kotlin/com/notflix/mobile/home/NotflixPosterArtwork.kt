@@ -143,12 +143,20 @@ internal fun rememberNotflixPoster(
 }
 
 @Composable
-internal fun rememberNotflixPosterRequest(poster: NotflixPosterArt): ImageRequest? {
+internal fun rememberNotflixPosterRequest(
+    poster: NotflixPosterArt,
+    widthPx: Int? = null,
+    heightPx: Int? = null,
+): ImageRequest? {
     val context = LocalPlatformContext.current
-    return remember(poster.url, poster.fallbackUrl, context) {
+    return remember(poster.url, poster.fallbackUrl, widthPx, heightPx, context) {
         poster.url?.let { url ->
             ImageRequest.Builder(context).data(url)
                 .apply {
+                    if (widthPx != null && heightPx != null && widthPx > 0 && heightPx > 0) {
+                        size(widthPx, heightPx)
+                        precision(coil3.size.Precision.INEXACT)
+                    }
                     poster.fallbackUrl?.let {
                         memoryCacheKeyExtras(mapOf(CustomPosterFallbackInterceptor.FALLBACK_URL_KEY to it))
                     }
@@ -160,7 +168,7 @@ internal fun rememberNotflixPosterRequest(poster: NotflixPosterArt): ImageReques
 internal fun nearbyPosters(lastVisible: Int, itemCount: Int): IntRange =
     (lastVisible + 1) until minOf(lastVisible + 3, itemCount)
 
-private val posterPrefetchSlots = Semaphore(2)
+private val posterPrefetchSlots = Semaphore(3)
 
 @Composable
 internal fun PrefetchNotflixRowPosters(
@@ -168,10 +176,12 @@ internal fun PrefetchNotflixRowPosters(
     state: LazyListState,
     items: List<MetaPreview>,
     options: NotflixPosterOptions,
+    widthPx: Int = 360,
+    heightPx: Int = 540,
 ) {
     val context = LocalPlatformContext.current
     if (!LocalScreenActive.current) return
-    LaunchedEffect(homeListState, state, items, options, context) {
+    LaunchedEffect(homeListState, state, items, options, widthPx, heightPx, context) {
         val loader = SingletonImageLoader.get(context)
         val prefetched = mutableSetOf<String>()
         snapshotFlow {
@@ -179,7 +189,7 @@ internal fun PrefetchNotflixRowPosters(
             else state.layoutInfo.visibleItemsInfo.lastOrNull()?.index
         }.collectLatest { lastVisible ->
             if (lastVisible == null) return@collectLatest
-            delay(80)
+            delay(50)
             for (index in nearbyPosters(lastVisible, items.size)) {
                 val item = items[index]
                 posterPrefetchSlots.withPermit {
@@ -191,11 +201,17 @@ internal fun PrefetchNotflixRowPosters(
                     val catalog = item.poster?.takeIf(String::isNotBlank) ?: item.rawPosterUrl?.takeIf(String::isNotBlank)
                     val url = chooseNotflixPoster(catalog, artwork?.localizedOrNeutralPoster, artwork?.poster, pending = false)
                     if (url != null && url !in prefetched) {
-                        // Warm Coil's memory cache at thumbnail bounds so scrolled-in cards paint on Frame 0.
+                        // Warm Coil's memory cache at the exact card bounds so scrolled-in cards paint on Frame 0.
+                        val fallbackUrl = (item.rawPosterUrl?.takeIf { it.isNotBlank() } ?: catalog)?.takeIf { it != url }
                         val result = loader.execute(
                             ImageRequest.Builder(context).data(url)
-                                .size(360, 540)
+                                .size(widthPx, heightPx)
                                 .precision(coil3.size.Precision.INEXACT)
+                                .apply {
+                                    fallbackUrl?.let {
+                                        memoryCacheKeyExtras(mapOf(CustomPosterFallbackInterceptor.FALLBACK_URL_KEY to it))
+                                    }
+                                }
                                 .build(),
                         )
                         if (result is coil3.request.SuccessResult) prefetched.add(url)

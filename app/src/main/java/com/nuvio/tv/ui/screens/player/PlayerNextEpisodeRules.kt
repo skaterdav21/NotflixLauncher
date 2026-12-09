@@ -153,7 +153,7 @@ object PlayerNextEpisodeRules {
         return isEpisodeReleaseAired(raw, clock) ?: true
     }
 
-    val OUTRO_SEGMENT_TYPES = setOf("outro", "ed", "mixed-ed")
+    val OUTRO_SEGMENT_TYPES = setOf("outro", "ed", "mixed-ed", "ending", "credits")
 
     const val POST_OUTRO_AUTOPLAY_GAP_MS = 5_000L
 

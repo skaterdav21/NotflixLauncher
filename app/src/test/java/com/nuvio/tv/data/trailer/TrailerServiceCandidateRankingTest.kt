@@ -19,7 +19,7 @@ import retrofit2.Response
 
 class TrailerServiceCandidateRankingTest {
     @Test
-    fun `Notflix looks for another Spanish region before giving up and rejects English and unknown language`() = runTest {
+    fun `Notflix looks for another Spanish region before falling back to English and rejects unknown language`() = runTest {
         val requests = mutableListOf<String>()
         val spanish = TmdbVideoResult(site = "YouTube", type = "Teaser", key = "spanish1234", iso6391 = "es")
         val english = TmdbVideoResult(site = "YouTube", type = "Trailer", key = "english1234", iso6391 = "en")
@@ -31,7 +31,9 @@ class TrailerServiceCandidateRankingTest {
         }
         assertEquals(listOf("es-ES", "es-MX"), requests)
         assertEquals(listOf(spanish), videos)
-        assertEquals(emptyList<TmdbVideoResult>(), findNotflixTrailerCandidates("es-419") { listOf(english) })
+        // 1.0.5: with no Spanish trailer at all, the English one is shown.
+        assertEquals(listOf(english), findNotflixTrailerCandidates("es-419") { listOf(english) })
+        assertEquals(emptyList<TmdbVideoResult>(), findNotflixTrailerCandidates("es-419") { listOf(unknown) })
     }
 
     @Test

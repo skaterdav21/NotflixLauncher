@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_nav_trailers">ٹریلرز</string>
+    <string name="notflix_show_trailer_feed_title">ٹریلرز ٹیب دکھائیں</string>
+    <string name="notflix_show_trailer_feed_desc">نیچے کی بار سے مقبول فلموں اور سیریز کے ٹریلرز سوائپ کریں</string>
+    <string name="notflix_trailers_empty">ابھی کوئی ٹریلر نہیں۔ بعد میں دوبارہ کوشش کریں۔</string>
+    <string name="notflix_trailers_sound_on">آواز</string>
+    <string name="notflix_trailers_sound_off">خاموش</string>
+</resources>

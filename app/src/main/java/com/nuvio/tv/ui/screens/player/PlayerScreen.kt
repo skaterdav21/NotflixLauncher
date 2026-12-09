@@ -2500,6 +2500,7 @@ fun PlayerScreen(
                         if (allowed) viewModel.onEvent(event)
                     },
                     isStyleDisabledByLibass = isAssStyleRestricted,
+                    supportsAssStyleCustomization = supportsAssStyleCustomization,
                     modifier = Modifier
                         // Bottom-right corner, close to the right edge, with a buffer above the bottom edge.
                         .align(Alignment.BottomEnd)
@@ -3210,11 +3211,11 @@ private fun PlayerView.applySubtitleStyleIfNeeded(
         setFixedTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, scaledFontSize)
         setApplyEmbeddedFontSizes(false)
 
-        val typeface = if (subtitleStyle.bold) {
-            android.graphics.Typeface.DEFAULT_BOLD
-        } else {
-            android.graphics.Typeface.DEFAULT
-        }
+        val typeface = SubtitleFonts.loadTypeface(
+            context = context,
+            customFontId = subtitleStyle.customFontId,
+            bold = subtitleStyle.bold
+        )
 
         val edgeType = if (subtitleStyle.outlineEnabled) {
             androidx.media3.ui.CaptionStyleCompat.EDGE_TYPE_OUTLINE
@@ -3342,16 +3343,6 @@ private fun PlayerView.syncLibassOverlay(
     post { syncLibassOverlayGeometry() }
 }
 
-private fun android.widget.FrameLayout.hasAssOverlayChild(): Boolean {
-    for (index in 0 until childCount) {
-        val child = getChildAt(index)
-        if (child is AssSubtitleSurfaceView) {
-            return true
-        }
-    }
-    return false
-}
-
 private fun android.widget.FrameLayout.findAssOverlayChild(): AssSubtitleSurfaceView? {
     for (index in 0 until childCount) {
         val child = getChildAt(index)
@@ -3361,6 +3352,8 @@ private fun android.widget.FrameLayout.findAssOverlayChild(): AssSubtitleSurface
     }
     return null
 }
+
+private fun android.widget.FrameLayout.hasAssOverlayChild(): Boolean = findAssOverlayChild() != null
 
 private fun android.widget.FrameLayout.removeAssOverlayChildren() {
     for (index in childCount - 1 downTo 0) {

@@ -1304,6 +1304,7 @@ internal fun MainAppContent(
                         item.nextUpSeedEpisodeNumber,
                     ),
                 )
+                WatchProgressRepository.removeProgress(contentId = item.parentMetaId)
             } else {
                 WatchProgressRepository.removeProgress(contentId = item.parentMetaId)
             }

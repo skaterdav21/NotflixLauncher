@@ -40,6 +40,11 @@ class NotflixCompanionServer private constructor(
         if (session.method == Method.OPTIONS) {
             return cors(newFixedLengthResponse(Response.Status.OK, MIME_PLAINTEXT, ""))
         }
+        // Match uses its own room token, never the remote pairing code.
+        if (NotflixMatchHttp.handles(uri)) {
+            val parsed by lazy { if (session.method == Method.POST) parseBodyJson(session) else null }
+            return NotflixMatchHttp.serve(session) { parsed }
+        }
         val suppliedCode = session.headers["x-notflix-code"]?.trim()
             ?: session.parms["code"]?.trim()
             ?: session.parms["t"]?.trim()

@@ -3181,4 +3181,16 @@
     <string name="playback_unavailable_message">Ни одно дополнение источников не может воспроизвести этот контент. Установите его в Настройки › Дополнения (руководства на r/NotflixTV).</string>
     <string name="settings_home_screen_rows">Ряды главного экрана</string>
     <string name="settings_home_screen_rows_subtitle">Выберите порядок рядов на главном экране</string>
+    <string name="settings_p2p_cache_memory_only">Только память</string>
+    <string name="settings_p2p_cache_memory_only_description">Данные торрента остаются в ОЗУ и никогда не записываются в хранилище. При перемотке назад они загружаются заново.</string>
+    <string name="subtitle_style_customize_ass">Настроить стиль ASS/SSA</string>
+    <string name="autosync_status_title">Статус автосинхронизации</string>
+    <string name="autosync_status_synced">Синхронизировано</string>
+    <string name="autosync_status_not_needed">Не требуется</string>
+    <string name="autosync_status_in_progress">Выполняется</string>
+    <string name="autosync_status_no_fit">Может не совпадать</string>
+    <string name="autosync_status_no_reference">Нет встроенных субтитров</string>
+    <string name="autosync_status_failed">Ошибка</string>
+    <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
+    <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
 </resources>

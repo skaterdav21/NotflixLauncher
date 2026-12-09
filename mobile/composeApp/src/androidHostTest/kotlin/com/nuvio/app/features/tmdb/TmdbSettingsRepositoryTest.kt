@@ -36,7 +36,8 @@ class TmdbSettingsRepositoryTest {
 
     @Test
     fun enrichmentCanBeEnabledAndReloadedWithoutAPersonalKey() {
-        assertFalse(TmdbSettingsRepository.snapshot().enabled)
+        // Notflix turns TMDB on by default when the build carries its key.
+        assertEquals(com.notflix.mobile.tmdb.notflixTmdbEnabledByDefault(), TmdbSettingsRepository.snapshot().enabled)
 
         TmdbSettingsRepository.setEnabled(true)
         TmdbSettingsRepository.onProfileChanged()
@@ -55,7 +56,7 @@ class TmdbSettingsRepositoryTest {
 
         assertEquals("personal-key", TmdbSettingsRepository.snapshot().apiKey)
         assertEquals("personal-key", TmdbSettingsRepository.effectiveApiKey())
-        assertFalse(TmdbSettingsRepository.snapshot().enabled)
+        assertEquals(com.notflix.mobile.tmdb.notflixTmdbEnabledByDefault("personal-key"), TmdbSettingsRepository.snapshot().enabled)
         assertNull(TmdbSettingsStorage.exportToSyncPayload()["tmdb_api_key"])
     }
 

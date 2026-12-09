@@ -136,7 +136,7 @@ object PlayerNextEpisodeRules {
         return d1.compareTo(d2)
     }
 
-    val OUTRO_SEGMENT_TYPES = setOf("outro", "ed", "mixed-ed")
+    val OUTRO_SEGMENT_TYPES = setOf("outro", "ed", "mixed-ed", "ending", "credits")
 
     private const val POST_CREDITS_GAP_MS = 5_000L
 

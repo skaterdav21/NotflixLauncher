@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_match_title">Match</string>
+    <string name="notflix_match_subtitle">Scegliete insieme cosa guardare</string>
+    <string name="notflix_match_loading">Preparazione dei titoli…</string>
+    <string name="notflix_match_no_network">Collega la TV alla rete di casa per usare Match.</string>
+    <string name="notflix_match_empty">Impossibile caricare i titoli. Controlla la connessione e riprova.</string>
+    <string name="notflix_match_nobody">In attesa che qualcuno si unisca…</string>
+    <string name="notflix_match_start">Inizia</string>
+    <string name="notflix_match_scan">Scansionate il codice con il telefono</string>
+    <string name="notflix_match_open_url">oppure aprite %1$s nel browser</string>
+    <string name="notflix_match_same_wifi">I telefoni devono essere sulla stessa rete Wi-Fi della TV.</string>
+    <string name="notflix_match_voting">Votazione in corso…</string>
+    <string name="notflix_match_voted">%1$d di %2$d</string>
+    <string name="notflix_match_play">Riproduci</string>
+    <string name="notflix_match_keep">Continua a cercare</string>
+    <string name="notflix_match_results">Nessuna unanimità. I più votati:</string>
+    <string name="notflix_match_no_results">Non vi siete messi d\'accordo su niente</string>
+    <string name="notflix_match_exit">Esci</string>
+    <string name="notflix_match_web_name">Come ti chiami?</string>
+    <string name="notflix_match_web_join">Entra</string>
+    <string name="notflix_match_web_waiting">In attesa che la TV inizi…</string>
+    <string name="notflix_match_web_in_room">%1$d nella stanza</string>
+    <string name="notflix_match_web_yes">Sì</string>
+    <string name="notflix_match_web_no">No</string>
+    <string name="notflix_match_web_done">Hai votato tutto! In attesa degli altri…</string>
+    <string name="notflix_match_web_match">MATCH!</string>
+    <string name="notflix_match_web_look_tv">Guardate la TV</string>
+    <string name="notflix_match_web_ended">Questa sessione Match è terminata</string>
+    <string name="notflix_match_web_gone">Questa stanza Match non esiste più. Scansiona di nuovo il codice sulla TV.</string>
+    <string name="notflix_match_web_movie">Film</string>
+    <string name="notflix_match_web_series">Serie</string>
+    <string name="notflix_match_web_top">I più votati</string>
+    <string name="notflix_match_web_full">La stanza è piena</string>
+</resources>

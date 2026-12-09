@@ -2774,4 +2774,16 @@
     <string name="playback_unavailable_message">Žádný zdrojový doplněk nemůže přehrát tento titul. Nainstalujte jej v Nastavení › Doplňky (návody na r/NotflixTV).</string>
     <string name="settings_home_screen_rows">Řádky domovské obrazovky</string>
     <string name="settings_home_screen_rows_subtitle">Vyberte pořadí řádků na domovské obrazovce</string>
+    <string name="settings_p2p_cache_memory_only">Jen paměť</string>
+    <string name="settings_p2p_cache_memory_only_description">Data torrentu zůstávají v RAM a nikdy se nezapisují do úložiště. Při přetočení zpět se stáhnou znovu.</string>
+    <string name="subtitle_style_customize_ass">Přizpůsobit styl ASS/SSA</string>
+    <string name="autosync_status_title">Stav automatické synchronizace</string>
+    <string name="autosync_status_synced">Synchronizováno</string>
+    <string name="autosync_status_not_needed">Není potřeba</string>
+    <string name="autosync_status_in_progress">Probíhá</string>
+    <string name="autosync_status_no_fit">Nemusí odpovídat</string>
+    <string name="autosync_status_no_reference">Žádné vložené titulky</string>
+    <string name="autosync_status_failed">Selhalo</string>
+    <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
+    <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
 </resources>

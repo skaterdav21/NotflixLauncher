@@ -112,11 +112,11 @@ data class HomeUiState(
 
 /** Predicado puro para la presentación Notflix, calculado fuera de las tarjetas. */
 internal fun HomeUiState.allowsForAge(item: MetaPreview): Boolean =
-    ageLimit == null || com.nuvio.tv.core.profile.isAllowed(
+    ageLimit == null || (com.nuvio.tv.core.profile.isAllowed(
         ageLimit,
         com.nuvio.tv.core.profile.ageLevelOf(item.ageRating)
             ?: ageRatings[ageRatingKey(item.apiType, item.id)]
-    )
+    ) && com.nuvio.tv.core.profile.isGenreAllowedForAgeLimit(ageLimit, item.genres, item.apiType))
 
 /** Aviso de deshacer tras ocultar un título; captura el perfil para no deshacer en otro. */
 data class HiddenTitleUndo(val profileId: Int, val key: String, val title: String)

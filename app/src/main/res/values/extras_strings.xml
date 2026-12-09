@@ -90,4 +90,9 @@
     <string name="extras_ui_scale_title">Interface size</string>
     <string name="extras_ui_scale_desc">Adjusts the overall size of menus, posters and text on TV</string>
     <string name="extras_addon_rename_title">Rename add-on</string>
+    <string name="notflix_show_my_list_title">Show the “My list” row</string>
+    <string name="notflix_show_my_list_desc">Your saved titles on Home</string>
+    <string name="notflix_show_for_you_title">Show the “For you” row</string>
+    <string name="notflix_show_for_you_desc">Recommendations based on what you watch, on Home</string>
+    <string name="parental_age_rating">Age rating</string>
 </resources>

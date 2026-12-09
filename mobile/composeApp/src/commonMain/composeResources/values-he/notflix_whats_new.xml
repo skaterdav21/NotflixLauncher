@@ -5,9 +5,11 @@
     <string name="notflix_tv_whats_new_version">גרסה %1$s</string>
     <string name="notflix_tv_whats_new_ack">הבנתי</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Plex Media Server: התחברות עם קוד ב-plex.tv/link.</item>
-        <item>פוסטרים מותאמים (BetterPoster, RPDB…) מסונכרנים בין הטלוויזיה לטלפון, ואפשר להסתיר את השורות „הרשימה שלי” ו„בשבילך”.</item>
-        <item>הכתוביות מציגות את שמן ואת הפורמט האמיתיים, עם סגנון נפרד ל-ASS/SSA וסנכרון לפי השמע לבחירה.</item>
-        <item>מדריך הורים כמעט תמיד, והפרק הבא נטען מראש כדי להתחיל מיד.</item>
+        <item>Contextual (i) help in Settings: tap the info icon on any option to see what it does.</item>
+        <item>Netflix-style Next Episode countdown: starts immediately with a live 5-second bar while loading sources in parallel, and jumps right away when tapped.</item>
+        <item>Smarter end-of-episode credits detection using chapters, subtitle dialogue end, and runtime fallback.</item>
+        <item>Search directly by pasting an IMDb link or tt... ID.</item>
+        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
+        <item>Playback and UI polish: no overlapping "Skip outro" above "Next episode" and lighter background updates.</item>
     </string-array>
 </resources>

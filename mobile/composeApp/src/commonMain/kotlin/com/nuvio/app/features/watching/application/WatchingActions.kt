@@ -28,6 +28,10 @@ object WatchingActions {
     suspend fun togglePosterWatched(preview: MetaPreview) {
         if (!preview.type.isSeriesLikeType()) {
             WatchedRepository.toggleWatched(preview.toWatchedItem(markedAtEpochMs = 0L))
+            // Marked as watched: the half-watched progress goes too, so it leaves Continue Watching (promoter 03-12).
+            if (WatchedRepository.isWatched(id = preview.id, type = preview.type)) {
+                WatchProgressRepository.removeProgress(preview.id)
+            }
             return
         }
 
@@ -88,6 +92,8 @@ object WatchingActions {
                 videoIds = releasedMainEpisodes.map(meta::episodePlaybackId),
                 parentMetaId = meta.id,
             )
+            // Progress saved under another video id (other add-on, specials) would keep it in Continue Watching.
+            WatchProgressRepository.removeProgress(meta.id)
         }
     }
 

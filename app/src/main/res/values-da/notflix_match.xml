@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_match_title">Match</string>
+    <string name="notflix_match_subtitle">Vælg sammen, hvad I skal se</string>
+    <string name="notflix_match_loading">Gør titler klar…</string>
+    <string name="notflix_match_no_network">Forbind tv\'et til hjemmenetværket for at bruge Match.</string>
+    <string name="notflix_match_empty">Kunne ikke hente titler. Tjek forbindelsen, og prøv igen.</string>
+    <string name="notflix_match_nobody">Venter på, at nogen deltager…</string>
+    <string name="notflix_match_start">Start</string>
+    <string name="notflix_match_scan">Scan koden med telefonen</string>
+    <string name="notflix_match_open_url">eller åbn %1$s i browseren</string>
+    <string name="notflix_match_same_wifi">Telefonerne skal være på samme wi-fi som tv\'et.</string>
+    <string name="notflix_match_voting">Der stemmes…</string>
+    <string name="notflix_match_voted">%1$d af %2$d</string>
+    <string name="notflix_match_play">Afspil</string>
+    <string name="notflix_match_keep">Bliv ved med at lede</string>
+    <string name="notflix_match_results">Ingen enighed. Flest stemmer:</string>
+    <string name="notflix_match_no_results">I var ikke enige om noget</string>
+    <string name="notflix_match_exit">Afslut</string>
+    <string name="notflix_match_web_name">Hvad hedder du?</string>
+    <string name="notflix_match_web_join">Deltag</string>
+    <string name="notflix_match_web_waiting">Venter på, at tv\'et starter…</string>
+    <string name="notflix_match_web_in_room">%1$d i rummet</string>
+    <string name="notflix_match_web_yes">Ja</string>
+    <string name="notflix_match_web_no">Nej</string>
+    <string name="notflix_match_web_done">Du har stemt om alt! Venter på de andre…</string>
+    <string name="notflix_match_web_match">MATCH!</string>
+    <string name="notflix_match_web_look_tv">Kig på tv\'et</string>
+    <string name="notflix_match_web_ended">Denne Match-session er slut</string>
+    <string name="notflix_match_web_gone">Dette Match-rum findes ikke længere. Scan koden på tv\'et igen.</string>
+    <string name="notflix_match_web_movie">Film</string>
+    <string name="notflix_match_web_series">Serie</string>
+    <string name="notflix_match_web_top">Flest stemmer</string>
+    <string name="notflix_match_web_full">Rummet er fyldt</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_nav_trailers">Trailrar</string>
+    <string name="notflix_show_trailer_feed_title">Visa fliken Trailrar</string>
+    <string name="notflix_show_trailer_feed_desc">Svep genom trailrar för populära titlar från fältet längst ned</string>
+    <string name="notflix_trailers_empty">Inga trailrar just nu. Försök igen senare.</string>
+    <string name="notflix_trailers_sound_on">Ljud</string>
+    <string name="notflix_trailers_sound_off">Ljud av</string>
+</resources>

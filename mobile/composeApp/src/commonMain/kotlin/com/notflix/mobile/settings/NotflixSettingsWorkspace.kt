@@ -39,6 +39,7 @@ internal class NotflixSettingsFrame(titleState: MutableState<String> = mutableSt
     var active by mutableStateOf(true)
     var openLayers = 0
     val modalFocus = mutableListOf<FocusRequester>()
+    var helpSheet by mutableStateOf<NotflixSettingsHelpEntry?>(null)
     fun restoreAfterOverlay(origin: String) {
         val ownerScope = scope ?: return focus.restore(origin)
         ownerScope.launch {
@@ -322,6 +323,10 @@ private fun NotflixSettingsBody(
 
 @Composable
 private fun NotflixSettingsOpenEditors() {
+    val frame = LocalNotflixSettingsFrame.current
+    frame?.helpSheet?.let { entry ->
+        NotflixSettingsHelpSheet(entry = entry, onDismiss = { frame.helpSheet = null })
+    }
     val open = com.notflix.mobile.shell.NotflixOpenScreens
     if (open.age) com.notflix.mobile.age.NotflixAgeLimitDialog { open.age = false }
     if (open.hidden) com.notflix.mobile.hidden.NotflixHiddenTitlesDialog { open.hidden = false }

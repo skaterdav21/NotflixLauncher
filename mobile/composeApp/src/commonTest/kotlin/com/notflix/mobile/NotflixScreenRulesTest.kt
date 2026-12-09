@@ -278,9 +278,10 @@ class NotflixScreenRulesTest {
         val featured = (1..8).map { preview("h$it", "movie") } + preview("h1", "movie") + preview("s1", "series")
         assertEquals((1..6).map { "h$it" }, NotflixHomeRules.heroes(featured, rows, NotflixTypeFilter.ALL, null).map { it.id }.take(6))
         assertEquals(6, NotflixHomeRules.heroes(featured, rows, NotflixTypeFilter.ALL, null).size)
-        assertEquals(listOf("s1"), NotflixHomeRules.heroes(featured, rows, NotflixTypeFilter.SERIES, null).map { it.id })
-        // No featured title for the chip: the first matching row title, alone.
-        assertEquals(listOf("show"), NotflixHomeRules.heroes(listOf(film), rows, NotflixTypeFilter.SERIES, null).map { it.id })
+        // With fewer than 6 featured titles for the chip, tops up to 6 with distinct filtered row titles.
+        assertEquals(listOf("s1", "show", "anime"), NotflixHomeRules.heroes(featured, rows, NotflixTypeFilter.SERIES, null).map { it.id })
+        // No featured title for the chip: falls back to up to 6 distinct matching row titles.
+        assertEquals(listOf("show", "anime"), NotflixHomeRules.heroes(listOf(film), rows, NotflixTypeFilter.SERIES, null).map { it.id })
     }
 
     @Test
@@ -304,6 +305,17 @@ class NotflixScreenRulesTest {
 
         assertEquals(listOf(valid), NotflixHomeRules.heroes(listOf(file), listOf(catalog), NotflixTypeFilter.ALL, null))
         assertTrue(NotflixHomeRules.heroes(listOf(noArt, file), emptyList(), NotflixTypeFilter.ALL, null).isEmpty())
+    }
+
+    @Test
+    fun the_billboard_skips_debrid_cloud_and_non_media_entries() {
+        val downloadsOther = preview("rd:downloads", "other").copy(name = "Downloads")
+        val downloadsSeries = preview("debrid-1", "series").copy(name = "Downloads")
+        val valid = preview("tt0133093", "movie").copy(name = "The Matrix")
+        val catalog = section("catalog", downloadsOther, downloadsSeries, valid)
+
+        assertEquals(listOf(valid), NotflixHomeRules.heroes(listOf(downloadsOther, downloadsSeries), listOf(catalog), NotflixTypeFilter.ALL, null))
+        assertTrue(NotflixHomeRules.heroes(listOf(downloadsOther, downloadsSeries), emptyList(), NotflixTypeFilter.SERIES, null).isEmpty())
     }
 
     @Test

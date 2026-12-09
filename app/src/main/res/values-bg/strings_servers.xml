@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="servers_failure_remote_playback">Извън домашната мрежа Plex позволява възпроизвеждане от този сървър само с Plex Pass или Remote Watch Pass.</string>
+    <string name="plex_code_waiting">Изчакване на въвеждането на кода…</string>
+    <string name="plex_servers_title">Изберете сървър</string>
+    <string name="plex_servers_subtitle">Влезли сте в Plex като %1$s.</string>
+    <string name="plex_servers_finding">Търсене на сървърите ви…</string>
+    <string name="plex_servers_checking">Проверка на достъпа до всеки сървър…</string>
+    <string name="plex_servers_none">За този профил няма наличен Plex Media Server.</string>
+    <string name="plex_server_owned">Вашият сървър</string>
+    <string name="plex_server_shared">Споделен с вас</string>
+    <string name="plex_reach_local">Домашна мрежа</string>
+    <string name="plex_reach_remote">Интернет</string>
+    <string name="plex_reach_relay_detail">Plex Relay ограничава качеството на видеото</string>
+    <string name="plex_users_title">Изберете потребител на Plex Home</string>
+    <string name="plex_users_subtitle">Кой гледа на %1$s?</string>
+    <string name="plex_user_admin">Администратор</string>
+    <string name="plex_user_managed">Управляван потребител</string>
+    <string name="plex_pin_wrong">Грешен ПИН. Опитайте отново.</string>
+    <string name="plex_signing_in">Влизане…</string>
+    <string name="plex_add_description">Влезте с код на plex.tv/link.</string>
+    <string name="plex_sign_in_subtitle">Свържете този телевизор с профила си в Plex. Паролата ви за Plex никога не се въвежда тук.</string>
+    <string name="plex_code_starting">Получаване на код…</string>
+    <string name="plex_code_instructions">На телефона или компютъра отворете %1$s, влезте в Plex и въведете този код.</string>
+    <string name="plex_code_expired">Този код е изтекъл.</string>
+    <string name="plex_new_code">Нов код</string>
+    <string name="plex_reach_offline">Офлайн</string>
+    <string name="plex_reach_offline_detail">Недостъпен от този телевизор</string>
+    <string name="plex_reach_relay">Plex Relay</string>
+    <string name="plex_user_pin">PIN</string>
+    <string name="plex_pin_hint">PIN</string>
+    <string name="plex_pin_title">ПИН за %1$s</string>
+</resources>

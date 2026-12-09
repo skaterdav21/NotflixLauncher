@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_no_sources_title">Notflix heeft geen eigen inhoud</string>
+    <string name="notflix_no_sources_body">Voeg add-ons toe om films en series te zien: ga naar Add-ons, kies ‘Add-on installeren’ en plak de link (die eindigt meestal op manifest.json). Met je telefoon gaat het makkelijker: scan de QR-code op hetzelfde scherm.</string>
+    <string name="notflix_no_sources_account">Staan je add-ons in een Nuvio-account, log dan in en ze laden vanzelf.</string>
+    <string name="notflix_no_sources_action">Add-ons toevoegen</string>
+</resources>

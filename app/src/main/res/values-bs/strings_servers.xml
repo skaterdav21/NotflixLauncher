@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="servers_failure_remote_playback">Izvan kućne mreže Plex dozvoljava reprodukciju s ovog servera samo uz Plex Pass ili Remote Watch Pass.</string>
+    <string name="plex_code_waiting">Čeka se unos koda…</string>
+    <string name="plex_servers_title">Odaberite server</string>
+    <string name="plex_servers_subtitle">Prijavljeni ste na Plex kao %1$s.</string>
+    <string name="plex_servers_finding">Traženje vaših servera…</string>
+    <string name="plex_servers_checking">Provjera dostupnosti svakog servera…</string>
+    <string name="plex_servers_none">Za ovaj račun nije dostupan nijedan Plex Media Server.</string>
+    <string name="plex_server_owned">Vaš server</string>
+    <string name="plex_server_shared">Podijeljeno s vama</string>
+    <string name="plex_reach_local">Kućna mreža</string>
+    <string name="plex_reach_remote">Internet</string>
+    <string name="plex_reach_relay_detail">Plex Relay ograničava kvalitet videa</string>
+    <string name="plex_users_title">Odaberite Plex Home korisnika</string>
+    <string name="plex_users_subtitle">Ko gleda na %1$s?</string>
+    <string name="plex_user_admin">Administrator</string>
+    <string name="plex_user_managed">Upravljani korisnik</string>
+    <string name="plex_pin_wrong">Pogrešan PIN. Pokušajte ponovo.</string>
+    <string name="plex_signing_in">Prijava…</string>
+    <string name="plex_add_description">Prijavite se kodom na plex.tv/link.</string>
+    <string name="plex_sign_in_subtitle">Povežite ovaj televizor s Plex računom. Plex lozinka se ovdje nikada ne unosi.</string>
+    <string name="plex_code_starting">Preuzimanje koda…</string>
+    <string name="plex_code_instructions">Na telefonu ili računaru otvorite %1$s, prijavite se na Plex i unesite ovaj kod.</string>
+    <string name="plex_code_expired">Ovaj kod je istekao.</string>
+    <string name="plex_new_code">Novi kod</string>
+    <string name="plex_reach_offline">Van mreže</string>
+    <string name="plex_reach_offline_detail">Nedostupno s ovog televizora</string>
+    <string name="plex_reach_relay">Plex Relay</string>
+    <string name="plex_user_pin">PIN</string>
+    <string name="plex_pin_hint">PIN</string>
+    <string name="plex_pin_title">PIN za %1$s</string>
+</resources>

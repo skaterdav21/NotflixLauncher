@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_nav_trailers">Trailers</string>
+    <string name="notflix_show_trailer_feed_title">Mostrar a aba Trailers</string>
+    <string name="notflix_show_trailer_feed_desc">Deslize pelos trailers do que está em alta, na barra inferior</string>
+    <string name="notflix_trailers_empty">Nenhum trailer no momento. Tente mais tarde.</string>
+    <string name="notflix_trailers_sound_on">Som</string>
+    <string name="notflix_trailers_sound_off">Sem som</string>
+</resources>

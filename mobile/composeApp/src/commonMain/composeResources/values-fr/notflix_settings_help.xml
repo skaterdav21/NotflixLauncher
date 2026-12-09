@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_settings_help_kicker">À quoi sert ce réglage</string>
+    <string name="notflix_settings_help_button">Plus d’infos</string>
+    <string name="notflix_settings_help_section_profile">Gérez votre compte, vos profils, le contrôle parental, les titres masqués et Watch Party.</string>
+    <string name="notflix_settings_help_section_playback">Choisissez les langues audio, la sélection automatique de source, le lecteur, l’épisode suivant et le saut d’intro.</string>
+    <string name="notflix_settings_help_section_subtitles">Réglez les langues des sous-titres, la taille, la couleur, le style ASS/SSA et la synchro audio.</string>
+    <string name="notflix_settings_help_section_home">Personnalisez les rangées de l’Accueil, la couleur du thème, les affiches personnalisées et les bandes-annonces.</string>
+    <string name="notflix_settings_help_section_accounts">Connectez Debrid, Trakt, Simkl, MDBList, TMDB et les services de saut d’intro.</string>
+    <string name="notflix_settings_help_section_addons">Installez, renommez, triez ou supprimez vos extensions Stremio et serveurs locaux (Plex, Jellyfin, Emby).</string>
+    <string name="notflix_settings_help_section_system">Changez la langue de l’application, les mises à jour, le mode d’expérience et les informations générales.</string>
+    <string name="notflix_settings_help_advanced">Réglages fins pour utilisateurs avancés. Les valeurs par défaut conviennent à la plupart des appareils.</string>
+    <string name="notflix_settings_help_direct_play">Lance la lecture dès un clic ou un appui sur un titre depuis l’Accueil sans ouvrir la fiche. Appui long pour ouvrir la fiche.</string>
+    <string name="notflix_settings_help_priority">Classez vos extensions, qualités et langues audio préférées pour la lecture automatique.</string>
+    <string name="notflix_settings_help_up_next">Contrôle la carte Épisode suivant, le préchargement des sources et l’enchaînement automatique.</string>
+    <string name="notflix_settings_help_skip">Passe automatiquement ou affiche un bouton pour les intros, résumés et génériques.</string>
+    <string name="notflix_settings_help_p2p">Réglages de lecture torrent, limites de connexions et cache uniquement en mémoire.</string>
+    <string name="notflix_settings_help_buffer">Ajuste la durée mise en mémoire tampon. À modifier uniquement en cas de saccades.</string>
+    <string name="notflix_settings_help_trailers">Contrôle la lecture automatique des bandes-annonces et l’affichage de l’onglet Bandes-annonces.</string>
+    <string name="notflix_settings_help_custom_posters">Collez une URL d’affiches personnalisées (BetterPoster, RPDB…) synchronisée entre TV et mobile.</string>
+    <string name="notflix_settings_help_experience">Choisissez entre le mode Essentiel épuré et le mode Avancé avec toutes les options.</string>
+    <string name="notflix_settings_help_config_transfer">Exportez ou importez vos préférences locales en JSON, sans extensions ni clés privées.</string>
+</resources>

@@ -105,7 +105,12 @@ private fun NotflixNextEpisode(
                     right = nextRequester
                     progressBarFocusRequester?.let { down = it }
                 }, onClick = onWatchCredits)
-            NotflixPostPlayButton(stringResource(R.string.notflix_postplay_next_episode), primary = true, fill = fill,
+            val nextButtonLabel = if (playable && mode.countdownSec != null) {
+                "${stringResource(R.string.notflix_postplay_next_episode)} (${mode.countdownSec}s)"
+            } else {
+                stringResource(R.string.notflix_postplay_next_episode)
+            }
+            NotflixPostPlayButton(nextButtonLabel, primary = true, fill = fill,
                 enabled = playable, requester = nextRequester, tag = "notflix-postplay-next-button",
                 modifier = Modifier.focusProperties {
                     left = creditsRequester

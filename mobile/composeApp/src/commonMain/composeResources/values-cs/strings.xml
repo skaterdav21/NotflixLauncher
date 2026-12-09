@@ -2345,4 +2345,15 @@
     <string name="subtitle_preview">Náhled</string>
     <string name="subtitle_font_default">Výchozí</string>
     <string name="subtitle_customize_ass">Přizpůsobit styl ASS/SSA</string>
+    <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
+    <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
+    <string name="notflix_config_export_title">Exportar configuración (JSON)</string>
+    <string name="notflix_config_export_sub">Guarda o comparte solo tus preferencias de Notflix (sin complementos ni claves privadas).</string>
+    <string name="notflix_config_export_done">Configuración exportada</string>
+    <string name="notflix_config_import_title">Importar configuración (JSON)</string>
+    <string name="notflix_config_import_sub">Restaura tus preferencias de Notflix desde una copia JSON local.</string>
+    <string name="notflix_config_import_done">Configuración importada</string>
+    <string name="notflix_config_import_error">No se pudo importar la configuración</string>
+    <string name="notflix_config_import_hint">Pega una copia JSON de preferencias de Notflix.</string>
+    <string name="notflix_config_import_action">Importar</string>
 </resources>

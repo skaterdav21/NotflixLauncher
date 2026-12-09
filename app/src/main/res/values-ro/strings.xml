@@ -840,4 +840,16 @@
     <string name="playback_unavailable_message">Nicio extensie de surse nu poate reda acest titlu. Instalează una în Setări › Extensii (ghiduri pe r/NotflixTV).</string>
     <string name="settings_home_screen_rows">Rândurile ecranului de pornire</string>
     <string name="settings_home_screen_rows_subtitle">Alege ordinea rândurilor de pe ecranul de pornire</string>
+    <string name="settings_p2p_cache_memory_only">Doar memorie</string>
+    <string name="settings_p2p_cache_memory_only_description">Datele torrentului rămân în RAM și nu sunt scrise niciodată în stocare. Derularea înapoi le descarcă din nou.</string>
+    <string name="subtitle_style_customize_ass">Personalizează stilul ASS/SSA</string>
+    <string name="autosync_status_title">Stare sincronizare automată</string>
+    <string name="autosync_status_synced">Sincronizat</string>
+    <string name="autosync_status_not_needed">Nu este necesar</string>
+    <string name="autosync_status_in_progress">În curs</string>
+    <string name="autosync_status_no_fit">S-ar putea să nu corespundă</string>
+    <string name="autosync_status_no_reference">Fără subtitrări integrate</string>
+    <string name="autosync_status_failed">Eșuat</string>
+    <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
+    <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
 </resources>

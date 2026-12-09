@@ -3559,4 +3559,16 @@
     <string name="notflix_billboard_select">%1$d / %2$d başlığı seç</string>
     <string name="settings_home_screen_rows">Ana Ekran Satırları</string>
     <string name="settings_home_screen_rows_subtitle">Ana ekranınızdaki satırların sırasını seçin</string>
+    <string name="settings_p2p_cache_memory_only">Yalnızca bellek</string>
+    <string name="settings_p2p_cache_memory_only_description">Torrent verileri RAM\'de kalır ve depolamaya asla yazılmaz. Geri sarmak verileri yeniden indirir.</string>
+    <string name="subtitle_style_customize_ass">ASS/SSA stilini özelleştir</string>
+    <string name="autosync_status_title">Oto Senkronizasyon Durumu</string>
+    <string name="autosync_status_synced">Senkronize</string>
+    <string name="autosync_status_not_needed">Gerekli değil</string>
+    <string name="autosync_status_in_progress">Devam ediyor</string>
+    <string name="autosync_status_no_fit">Eşleşmeyebilir</string>
+    <string name="autosync_status_no_reference">Gömülü altyazı yok</string>
+    <string name="autosync_status_failed">Başarısız</string>
+    <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
+    <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
 </resources>

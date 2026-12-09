@@ -252,4 +252,30 @@ class NotflixSettingsSyncServiceTest {
         assertEquals("b-only", b[stringPreferencesKey("audio_output_channels")])
         assertEquals(null, b[stringPreferencesKey("stream_auto_play_regex")]) // A cleared it, so B follows
     }
+    @Test fun customPosterSourceTravelsButOtherLayoutStaysAndAnEmptyCopyKeepsIt() = runBlocking {
+        val (tvA, syncA) = device()
+        val (tvB, syncB) = device()
+        val layout = NotflixSettingsSyncService.LAYOUT_FEATURE
+        tvA.get(1, layout).edit {
+            it[stringPreferencesKey("custom_poster_url_pattern")] = "https://poster.example/{imdb_id}"
+            it[stringPreferencesKey("custom_poster_enabled_screens")] = "home,details"
+            it[stringPreferencesKey("home_layout")] = "a-only"
+        }
+        tvB.get(1, layout).edit { it[stringPreferencesKey("home_layout")] = "b-only" }
+        val blob = syncA.exportFeatures(1)
+        assertFalse("home_layout" in blob[layout]!!.jsonObject)
+        syncB.importFeatures(1, blob)
+        val b = tvB.get(1, layout).data.first()
+        assertEquals("https://poster.example/{imdb_id}", b[stringPreferencesKey("custom_poster_url_pattern")])
+        assertEquals("home,details", b[stringPreferencesKey("custom_poster_enabled_screens")])
+        assertEquals("b-only", b[stringPreferencesKey("home_layout")])
+        // An untouched device (key absent) does not wipe this one's.
+        val (_, syncEmpty) = device()
+        syncB.importFeatures(1, syncEmpty.exportFeatures(1))
+        assertEquals("https://poster.example/{imdb_id}", tvB.get(1, layout).data.first()[stringPreferencesKey("custom_poster_url_pattern")])
+        // An explicit clear (empty string) DOES propagate to other devices.
+        tvA.get(1, layout).edit { it[stringPreferencesKey("custom_poster_url_pattern")] = "" }
+        syncB.importFeatures(1, syncA.exportFeatures(1))
+        assertEquals("", tvB.get(1, layout).data.first()[stringPreferencesKey("custom_poster_url_pattern")])
+    }
 }

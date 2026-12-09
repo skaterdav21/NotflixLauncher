@@ -157,7 +157,15 @@ internal fun NotflixHiddenTitlesDialog(onDismiss: () -> Unit) {
                     ) {
                         PosterFallbackTitle(item.name)
                         if (item.poster != null) {
-                            AsyncImage(model = item.poster, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+                            val hidContext = coil3.compose.LocalPlatformContext.current
+                            val hidRequest = remember(item.poster, hidContext) {
+                                coil3.request.ImageRequest.Builder(hidContext)
+                                    .data(item.poster)
+                                    .size(240, 360)
+                                    .precision(coil3.size.Precision.INEXACT)
+                                    .build()
+                            }
+                            AsyncImage(model = hidRequest, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
                         }
                     }
                     Text(item.name, color = NotflixColors.Text, fontSize = 13.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="servers_failure_remote_playback">În afara rețelei de acasă, Plex permite redarea de pe acest server doar cu Plex Pass sau un Remote Watch Pass.</string>
+    <string name="plex_code_waiting">Se așteaptă introducerea codului…</string>
+    <string name="plex_servers_title">Alege un server</string>
+    <string name="plex_servers_subtitle">Conectat la Plex ca %1$s.</string>
+    <string name="plex_servers_finding">Se caută serverele tale…</string>
+    <string name="plex_servers_checking">Se verifică accesul la fiecare server…</string>
+    <string name="plex_servers_none">Niciun Plex Media Server nu este disponibil pentru acest cont.</string>
+    <string name="plex_server_owned">Serverul tău</string>
+    <string name="plex_server_shared">Partajat cu tine</string>
+    <string name="plex_reach_local">Rețea de acasă</string>
+    <string name="plex_reach_remote">Internet</string>
+    <string name="plex_reach_relay_detail">Plex Relay limitează calitatea video</string>
+    <string name="plex_users_title">Alege un utilizator Plex Home</string>
+    <string name="plex_users_subtitle">Cine se uită pe %1$s?</string>
+    <string name="plex_user_admin">Administrator</string>
+    <string name="plex_user_managed">Utilizator gestionat</string>
+    <string name="plex_pin_wrong">PIN greșit. Încearcă din nou.</string>
+    <string name="plex_signing_in">Se conectează…</string>
+    <string name="plex_add_description">Conectează-te cu un cod pe plex.tv/link.</string>
+    <string name="plex_sign_in_subtitle">Asociază acest televizor cu contul Plex. Parola Plex nu se introduce niciodată aici.</string>
+    <string name="plex_code_starting">Se obține un cod…</string>
+    <string name="plex_code_instructions">Pe telefon sau calculator, deschide %1$s, conectează-te la Plex și introdu acest cod.</string>
+    <string name="plex_code_expired">Acest cod a expirat.</string>
+    <string name="plex_new_code">Cod nou</string>
+    <string name="plex_reach_offline">Offline</string>
+    <string name="plex_reach_offline_detail">Inaccesibil de pe acest televizor</string>
+    <string name="plex_reach_relay">Plex Relay</string>
+    <string name="plex_user_pin">PIN</string>
+    <string name="plex_pin_hint">PIN</string>
+    <string name="plex_pin_title">PIN pentru %1$s</string>
+</resources>

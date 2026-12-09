@@ -1,6 +1,6 @@
 <resources>
     <string name="settings_media_servers">Διακομιστές πολυμέσων</string>
-    <string name="settings_media_servers_subtitle">Συνδέστε το Jellyfin ή το Emby για να περιηγηθείτε και να αναπαράγετε τη δική σας βιβλιοθήκη.</string>
+    <string name="settings_media_servers_subtitle">Συνδέστε Jellyfin, Emby ή Plex για να περιηγηθείτε και να αναπαράγετε τη δική σας βιβλιοθήκη.</string>
     <string name="servers_section_connected">Διακομιστές</string>
     <string name="servers_section_add">Προσθήκη διακομιστή</string>
     <string name="servers_empty">Δεν έχουν συνδεθεί ακόμα διακομιστές.</string>
@@ -57,4 +57,34 @@
     <string name="library_servers_empty_title">Δεν έχουν επιλεγεί βιβλιοθήκες</string>
     <string name="library_servers_empty_message">Επιλέξτε ποιες βιβλιοθήκες θα εμφανίζονται στις Ρυθμίσεις, στην ενότητα Περιεχόμενο &amp; Ανακάλυψη και έπειτα Διακομιστές πολυμέσων.</string>
     <string name="library_server_load_failed">Αποτυχία φόρτωσης: %1$s</string>
+    <string name="servers_failure_remote_playback">Εκτός οικιακού δικτύου, το Plex επιτρέπει αναπαραγωγή από αυτόν τον διακομιστή μόνο με Plex Pass ή Remote Watch Pass.</string>
+    <string name="plex_code_waiting">Αναμονή για εισαγωγή του κωδικού…</string>
+    <string name="plex_servers_title">Επιλέξτε διακομιστή</string>
+    <string name="plex_servers_subtitle">Συνδεδεμένοι στο Plex ως %1$s.</string>
+    <string name="plex_servers_finding">Αναζήτηση των διακομιστών σας…</string>
+    <string name="plex_servers_checking">Έλεγχος πρόσβασης σε κάθε διακομιστή…</string>
+    <string name="plex_servers_none">Δεν υπάρχει διαθέσιμος Plex Media Server για αυτόν τον λογαριασμό.</string>
+    <string name="plex_server_owned">Ο διακομιστής σας</string>
+    <string name="plex_server_shared">Κοινόχρηστος με εσάς</string>
+    <string name="plex_reach_local">Οικιακό δίκτυο</string>
+    <string name="plex_reach_remote">Διαδίκτυο</string>
+    <string name="plex_reach_relay_detail">Το Plex Relay περιορίζει την ποιότητα βίντεο</string>
+    <string name="plex_users_title">Επιλέξτε χρήστη Plex Home</string>
+    <string name="plex_users_subtitle">Ποιος βλέπει στο %1$s;</string>
+    <string name="plex_user_admin">Διαχειριστής</string>
+    <string name="plex_user_managed">Διαχειριζόμενος χρήστης</string>
+    <string name="plex_pin_wrong">Λάθος PIN. Δοκιμάστε ξανά.</string>
+    <string name="plex_signing_in">Σύνδεση…</string>
+    <string name="plex_add_description">Συνδεθείτε με κωδικό στο plex.tv/link.</string>
+    <string name="plex_sign_in_subtitle">Συνδέστε αυτήν την τηλεόραση με τον λογαριασμό σας Plex. Ο κωδικός πρόσβασης του Plex δεν εισάγεται ποτέ εδώ.</string>
+    <string name="plex_code_starting">Λήψη κωδικού…</string>
+    <string name="plex_code_instructions">Στο κινητό ή τον υπολογιστή σας, ανοίξτε το %1$s, συνδεθείτε στο Plex και εισαγάγετε αυτόν τον κωδικό.</string>
+    <string name="plex_code_expired">Αυτός ο κωδικός έληξε.</string>
+    <string name="plex_new_code">Νέος κωδικός</string>
+    <string name="plex_reach_offline">Εκτός σύνδεσης</string>
+    <string name="plex_reach_offline_detail">Μη προσβάσιμος από αυτήν την τηλεόραση</string>
+    <string name="plex_reach_relay">Plex Relay</string>
+    <string name="plex_user_pin">PIN</string>
+    <string name="plex_pin_hint">PIN</string>
+    <string name="plex_pin_title">PIN για %1$s</string>
 </resources>

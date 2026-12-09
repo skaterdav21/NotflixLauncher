@@ -75,4 +75,9 @@
     <string name="extras_ui_scale_title">Arayüz boyutu</string>
     <string name="extras_ui_scale_desc">TV’deki menü, afiş ve metinlerin genel boyutunu ayarlar</string>
     <string name="extras_addon_rename_title">Eklentiyi yeniden adlandır</string>
+    <string name="notflix_show_my_list_title">“Listem” satırını göster</string>
+    <string name="notflix_show_my_list_desc">Kaydettiğin içerikler ana sayfada</string>
+    <string name="notflix_show_for_you_title">“Sana özel” satırını göster</string>
+    <string name="notflix_show_for_you_desc">İzlediklerine göre öneriler, ana sayfada</string>
+    <string name="parental_age_rating">Yaş sınırı</string>
 </resources>

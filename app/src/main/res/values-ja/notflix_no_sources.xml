@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_no_sources_title">Notflix には独自のコンテンツはありません</string>
+    <string name="notflix_no_sources_body">映画やシリーズを見るにはアドオンを追加してください。アドオンを開き、「アドオンをインストール」を選んでリンクを貼り付けます（通常 manifest.json で終わります）。スマホからのほうが簡単です。同じ画面の QR コードを読み取ってください。</string>
+    <string name="notflix_no_sources_account">アドオンを Nuvio アカウントに保存している場合は、ログインすると自動で読み込まれます。</string>
+    <string name="notflix_no_sources_action">アドオンを追加</string>
+</resources>

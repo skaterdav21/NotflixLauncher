@@ -20,7 +20,10 @@ class TmdbMetadataServiceGatingTest {
         val service = TmdbMetadataService(
             api,
             Dispatchers.Unconfined,
-            NotflixIntegrationConfig { NotflixIntegrationCredentials() }
+            // No built-in key either: the build may carry Notflix's own TMDB key.
+            NotflixIntegrationConfig(builtInTraktClientId = "", builtInTraktClientSecret = "", builtInTmdbApiKey = "") {
+                NotflixIntegrationCredentials()
+            }
         )
 
         assertNull(service.fetchEnrichment("10", ContentType.MOVIE))

@@ -2,6 +2,7 @@
 <resources>
     <string name="notflix_offline_title">下載</string>
     <string name="notflix_offline_receive">從手機接收</string>
+    <string name="notflix_offline_new_code">重新整理代碼</string>
     <string name="notflix_offline_pairing">手動輸入：%1$s · %2$s。代碼有效期為 5 分鐘。</string>
     <string name="notflix_offline_scan">用手機相機掃描即可開啟 Notflix 下載。</string>
     <string name="notflix_offline_expired">工作階段已過期。請選擇「從手機接收」重新連線。</string>
@@ -12,5 +13,4 @@
     <string name="notflix_offline_choose_source">選擇要下載的來源</string>
     <string name="notflix_offline_started">已加入下載佇列</string>
     <string name="notflix_offline_failed">無法開啟或下載此檔案。請嘗試直接的影片檔案。</string>
-    <string name="notflix_offline_new_code">重新整理代碼</string>
 </resources>

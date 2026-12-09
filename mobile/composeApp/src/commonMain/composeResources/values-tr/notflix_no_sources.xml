@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_no_sources_title">Notflix’in kendi içeriği yok</string>
+    <string name="notflix_no_sources_body">Film ve dizi izlemek için eklenti ekleyin: Eklentiler’i açın, eklentinin bağlantısını yapıştırın (genellikle manifest.json ile biter) ve “Eklentiyi kur” düğmesine dokunun.</string>
+    <string name="notflix_no_sources_account">Eklentileriniz bir Nuvio hesabında kayıtlıysa giriş yapın, kendiliğinden yüklenirler.</string>
+    <string name="notflix_no_sources_action">Eklenti ekle</string>
+</resources>

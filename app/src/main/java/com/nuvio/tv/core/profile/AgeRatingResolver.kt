@@ -119,7 +119,9 @@ class AgeRatingResolver @Inject constructor(
                     if (lookup.cacheable) {
                         val now = System.currentTimeMillis()
                         _ratings.update { it + (key to lookup.level) }
-                        try {
+                        // Only real ratings go to disk: a kids profile would hide a title that
+                        // gets its rating later until the entry expired.
+                        if (lookup.level != null) try {
                             cache.put(key, lookup.level, now)
                         } catch (cancelled: CancellationException) {
                             throw cancelled
@@ -163,7 +165,7 @@ class AgeRatingResolver @Inject constructor(
             }
             val fresh = stored
                 .filterValues { cached ->
-                    cached.storedAtMs <= now && now - cached.storedAtMs <= CACHE_TTL_MS
+                    cached.level != null && cached.storedAtMs <= now && now - cached.storedAtMs <= CACHE_TTL_MS
                 }
             if (fresh.isNotEmpty()) {
                 _ratings.update { current -> fresh.mapValues { it.value.level } + current }

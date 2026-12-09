@@ -75,4 +75,9 @@
     <string name="extras_ui_scale_title">Ukuran antarmuka</string>
     <string name="extras_ui_scale_desc">Menyesuaikan ukuran keseluruhan menu, poster, dan teks di TV</string>
     <string name="extras_addon_rename_title">Ubah nama add-on</string>
+    <string name="notflix_show_my_list_title">Tampilkan baris “Daftar saya”</string>
+    <string name="notflix_show_my_list_desc">Judul yang kamu simpan di Beranda</string>
+    <string name="notflix_show_for_you_title">Tampilkan baris “Untukmu”</string>
+    <string name="notflix_show_for_you_desc">Rekomendasi berdasarkan tontonanmu, di Beranda</string>
+    <string name="parental_age_rating">Rating usia</string>
 </resources>

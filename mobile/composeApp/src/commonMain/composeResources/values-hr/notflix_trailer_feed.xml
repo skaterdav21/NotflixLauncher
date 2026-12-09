@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_nav_trailers">Najave</string>
+    <string name="notflix_show_trailer_feed_title">Prikaži karticu Najave</string>
+    <string name="notflix_show_trailer_feed_desc">Listajte najave popularnih naslova s donje trake</string>
+    <string name="notflix_trailers_empty">Trenutačno nema najava. Pokušajte kasnije.</string>
+    <string name="notflix_trailers_sound_on">Zvuk</string>
+    <string name="notflix_trailers_sound_off">Utišano</string>
+</resources>

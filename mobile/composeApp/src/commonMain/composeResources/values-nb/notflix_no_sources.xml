@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_no_sources_title">Notflix har ikke eget innhold</string>
+    <string name="notflix_no_sources_body">For å se filmer og serier må du legge til tillegg: åpne Tillegg, lim inn lenken til tillegget (den slutter som regel på manifest.json) og trykk på «Installer tillegg».</string>
+    <string name="notflix_no_sources_account">Hvis tilleggene dine er lagret i en Nuvio-konto, logg inn, så lastes de av seg selv.</string>
+    <string name="notflix_no_sources_action">Legg til tillegg</string>
+</resources>

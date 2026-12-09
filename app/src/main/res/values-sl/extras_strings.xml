@@ -75,4 +75,9 @@
     <string name="extras_ui_scale_title">Velikost vmesnika</string>
     <string name="extras_ui_scale_desc">Prilagodi splošno velikost menijev, plakatov in besedila na TV-ju</string>
     <string name="extras_addon_rename_title">Preimenuj dodatek</string>
+    <string name="notflix_show_my_list_title">Prikaži vrsto »Moj seznam«</string>
+    <string name="notflix_show_my_list_desc">Vaši shranjeni naslovi na začetnem zaslonu</string>
+    <string name="notflix_show_for_you_title">Prikaži vrsto »Zate«</string>
+    <string name="notflix_show_for_you_desc">Priporočila glede na to, kar gledate, na začetnem zaslonu</string>
+    <string name="parental_age_rating">Starostna omejitev</string>
 </resources>

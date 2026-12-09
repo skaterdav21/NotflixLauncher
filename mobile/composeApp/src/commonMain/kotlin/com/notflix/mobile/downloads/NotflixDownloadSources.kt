@@ -70,7 +70,7 @@ internal fun NotflixDownloadSources(
     val state by StreamsRepository.uiState.collectAsStateWithLifecycle()
     val settings by DebridSettingsRepository.uiState.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
-    var wifiOnly by rememberSaveable(route.launchId) { mutableStateOf(true) }
+    var wifiOnly by rememberSaveable(route.launchId) { mutableStateOf(false) }
     var selecting by remember(route.launchId) { mutableStateOf(false) }
     val downloadsTitle = stringResource(Res.string.compose_settings_root_downloads_title)
     val unsupportedMessage = stringResource(Res.string.downloads_enqueue_unsupported_format)

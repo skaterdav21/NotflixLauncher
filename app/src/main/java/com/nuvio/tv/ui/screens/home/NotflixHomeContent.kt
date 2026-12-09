@@ -59,6 +59,7 @@ import androidx.tv.material3.Text
 import coil3.compose.AsyncImage
 import com.nuvio.tv.LocalContentFocusRequester
 import com.nuvio.tv.R
+import com.nuvio.tv.core.poster.reapplyCustomPosterUrls
 import com.nuvio.tv.core.player.LocalTrailerPlayerPool
 import com.nuvio.tv.core.player.TrailerPlayerPool
 import com.nuvio.tv.core.ui.rememberNotflixConfirmSound
@@ -149,6 +150,25 @@ private class NotflixFocusMoves {
     var requestLoop = false
 }
 
+internal fun NotflixCatalogRow.withHomeCustomPosters(pattern: String): NotflixCatalogRow {
+    val row = catalog ?: return this
+    val portraitItems = row.items.map { item ->
+        if (item.posterShape == PosterShape.POSTER) item else item.copy(posterShape = PosterShape.POSTER)
+    }
+    val updated = portraitItems.reapplyCustomPosterUrls(pattern)
+    return if (updated == row.items) this else copy(catalog = row.copy(items = updated))
+}
+
+internal fun formatCwRemainingCaption(episodeLabel: String?, remainingMs: Long, durationMs: Long): String? {
+    val minutes = if (durationMs > 0L && remainingMs > 0L) ((remainingMs + 59_999L) / 60_000L).coerceAtLeast(1L) else null
+    val remText = minutes?.let { "$it min" }
+    return when {
+        !episodeLabel.isNullOrBlank() && remText != null -> "$episodeLabel · $remText"
+        !episodeLabel.isNullOrBlank() -> episodeLabel
+        else -> remText
+    }
+}
+
 internal fun notflixRows(state: HomeUiState, keepPendingCw: Boolean, cwTitle: String, episodePattern: String, seeAll: String,
     myListRow: NotflixCatalogRow? = null, becauseRow: NotflixCatalogRow? = null,
     airingTitle: String = "", airingCaption: (AiringEntry) -> String = { "" },
@@ -156,7 +176,8 @@ internal fun notflixRows(state: HomeUiState, keepPendingCw: Boolean, cwTitle: St
     airingZone: java.time.ZoneId = java.time.ZoneId.systemDefault(),
     top10MoviesRow: NotflixCatalogRow? = null,
     top10SeriesRow: NotflixCatalogRow? = null,
-    top10KidsRow: NotflixCatalogRow? = null): List<NotflixDisplayRow> = buildList {
+    top10KidsRow: NotflixCatalogRow? = null,
+    landscapePosters: Boolean = false): List<NotflixDisplayRow> = buildList {
     if (notflixKidsNeedsTmdbKey(state)) return@buildList
     val hiddenKeys = state.hiddenTitleKeys
     val alertByContentId = state.continueWatchingItems.asSequence()
@@ -175,16 +196,19 @@ internal fun notflixRows(state: HomeUiState, keepPendingCw: Boolean, cwTitle: St
             state.continueWatchingItems.map { item ->
                 when (item) {
                     is ContinueWatchingItem.InProgress -> item.progress.let { p ->
+                        val epLabel = p.season?.let { episodePattern.format(it, p.episode ?: "?") }
+                        val caption = formatCwRemainingCaption(epLabel, p.remainingTime, p.duration)
                         NotflixTile(continueWatchingItemKey(item), "${p.contentType}:${p.contentId}", p.name,
                             p.poster, item.episodeThumbnail ?: p.backdrop,
-                            p.season?.let { episodePattern.format(it, p.episode ?: "?") }, cw = item, progress = p.progressPercentage)
+                            epLabel, cw = item, progress = p.progressPercentage, caption = caption)
                     }
                     is ContinueWatchingItem.NextUp -> item.info.let { p ->
+                        val epLabel = episodePattern.format(p.season, p.episode)
                         NotflixTile(continueWatchingItemKey(item), "${p.contentType}:${p.contentId}", p.name,
-                            p.poster, p.thumbnail ?: p.backdrop, episodePattern.format(p.season, p.episode), cw = item)
+                            p.poster, p.thumbnail ?: p.backdrop, epLabel, cw = item, caption = epLabel)
                     }
                 }
-            }, wide = true))
+            }, wide = landscapePosters))
     }
     if (airing.isNotEmpty() && NOTFLIX_AIRING_ROW_KEY !in state.disabledHomeCatalogKeys) {
         add(NotflixDisplayRow(
@@ -192,6 +216,7 @@ internal fun notflixRows(state: HomeUiState, keepPendingCw: Boolean, cwTitle: St
             loadKey = NOTFLIX_AIRING_ROW_KEY,
             title = airingTitle,
             phase = NotflixRowPhase.READY,
+            wide = landscapePosters,
             tiles = airing.map { (entry, meta) ->
                 NotflixTile(
                     key = "airing:${entry.info.contentType}:${entry.info.contentId}",
@@ -281,7 +306,7 @@ internal fun notflixRows(state: HomeUiState, keepPendingCw: Boolean, cwTitle: St
         add(NotflixDisplayRow(row.key, row.loadKey, row.title, row.phase,
             if (row.folderTarget != null && row.phase == NotflixRowPhase.PENDING && tiles.isEmpty()) emptyList()
             else tiles + listOfNotNull(folderAction, catalogAction),
-            wide = row.collection?.let { notflixCollectionRowIsWide(it.folders) } == true,
+            wide = row.collection?.let { notflixCollectionRowIsWide(it.folders) } ?: (landscapePosters && !isRankedRow),
             folderTarget = row.folderTarget,
             empty = row.catalog?.let { catalog ->
                 catalog.items.isEmpty() || catalog.items.none {
@@ -299,6 +324,7 @@ fun NotflixHomeContent(
     memory: NotflixHomeMemory,
     enriched: Map<String, MetaPreview> = emptyMap(),
     loadLocalizedPoster: (suspend (MetaPreview, String) -> String?)? = null,
+    localizePick: (suspend (MetaPreview) -> MetaPreview)? = null,
     navigation: NotflixNavigationState = requireNotNull(LocalNotflixPresentation.current.navigation),
     onDetail: (String, String, String) -> Unit,
     onPlay: ((String, String, String) -> Unit)? = null,
@@ -323,6 +349,7 @@ fun NotflixHomeContent(
     top10KidsRow: NotflixCatalogRow? = null,
     /** M66: settings shortcut from the KIDS notice; the host decides the destination. */
     onOpenIntegrations: () -> Unit = {},
+    onOpenAddons: () -> Unit = {},
     onRetry: () -> Unit,
     /** Notflix Launcher: the launcher's Apps row (Live TV draws only when it is set to show on Home). */
     showAppsRow: Boolean = false
@@ -343,6 +370,9 @@ fun NotflixHomeContent(
     val locale = LocalConfiguration.current.locales[0]
     val countryOverride by NotflixCountryPreference.selectedCountry.collectAsState()
     val showTop10 by NotflixCountryPreference.showTop10.collectAsState()
+    val showMyList by NotflixCountryPreference.showMyList.collectAsState()
+    val showForYou by NotflixCountryPreference.showForYou.collectAsState()
+    val landscapePosters by NotflixCountryPreference.landscapePosters.collectAsState()
     val countryName = remember(locale, countryOverride) {
         val code = NotflixCountryPreference.resolveCountryCode(locale, countryOverride)
         NotflixCountryPreference.displayCountryName(code, locale)
@@ -406,16 +436,31 @@ fun NotflixHomeContent(
     // M32: rows only care whether focus sits on Continue watching. Keying the whole list by the
     // focused row rebuilt every tile on each Up/Down; this derived flag changes only at that row.
     val keepPendingCw by remember { derivedStateOf { focused?.rowKey == "cw" } }
+    val homePosterPattern = remember(state.customPosterUrlPattern, state.customPosterEnabledScreens) {
+        com.nuvio.tv.core.poster.patternForScreen(
+            state.customPosterUrlPattern,
+            com.nuvio.tv.core.poster.CustomPosterScreen.HOME,
+            state.customPosterEnabledScreens,
+        )
+    }
+    val styledMyListRow = remember(myListRow, homePosterPattern) { myListRow?.withHomeCustomPosters(homePosterPattern) }
+    val styledBecauseRow = remember(becauseRow, homePosterPattern) { becauseRow?.withHomeCustomPosters(homePosterPattern) }
+    val styledTop10Movies = remember(effectiveTop10Movies, homePosterPattern) { effectiveTop10Movies?.withHomeCustomPosters(homePosterPattern) }
+    val styledTop10Series = remember(effectiveTop10Series, homePosterPattern) { effectiveTop10Series?.withHomeCustomPosters(homePosterPattern) }
+    val styledTop10Kids = remember(effectiveTop10Kids, homePosterPattern) { effectiveTop10Kids?.withHomeCustomPosters(homePosterPattern) }
     val rows = remember(presentation.notflixCatalog, presentation.continueWatchingItems, state.upcomingItems, state.continueWatchingEnabled,
-        state.notflixCwPhase, keepPendingCw, cwTitle, episodePattern, seeAll, myListRow, becauseRow,
-        effectiveTop10Movies, effectiveTop10Series, effectiveTop10Kids, showTop10,
+        state.notflixCwPhase, keepPendingCw, cwTitle, episodePattern, seeAll, styledMyListRow, styledBecauseRow,
+        styledTop10Movies, styledTop10Series, styledTop10Kids, showTop10, showMyList, showForYou, landscapePosters,
         state.ageLimit, state.ageTmdbKeyAvailable, state.ageRatings, state.watchedMovieIds, state.fullyWatchedSeriesIds,
         state.hiddenTitleKeys, state.disabledHomeCatalogKeys, airingTitle, airingCaption) {
-        notflixRows(presentation, keepPendingCw, cwTitle, episodePattern, seeAll, myListRow, becauseRow,
+        // Only the rows hide: the "My list" quick pick keeps using myListRow.
+        notflixRows(presentation, keepPendingCw, cwTitle, episodePattern, seeAll,
+            styledMyListRow.takeIf { showMyList }, styledBecauseRow.takeIf { showForYou },
             airingTitle, airingCaption,
-            top10MoviesRow = effectiveTop10Movies.takeIf { showTop10 },
-            top10SeriesRow = effectiveTop10Series.takeIf { showTop10 },
-            top10KidsRow = effectiveTop10Kids.takeIf { showTop10 })
+            top10MoviesRow = styledTop10Movies.takeIf { showTop10 },
+            top10SeriesRow = styledTop10Series.takeIf { showTop10 },
+            top10KidsRow = styledTop10Kids.takeIf { showTop10 },
+            landscapePosters = landscapePosters)
     }
     val heroes = remember(
         state.heroSectionEnabled,
@@ -482,6 +527,9 @@ fun NotflixHomeContent(
     val retryRequester = remember { FocusRequester() }
     // M66: the KIDS notice without the TMDB key leads with «Integraciones»; retrying cannot fix it.
     val kidsIntegrationsRequester = remember { FocusRequester() }
+    val addonsRequester = remember { FocusRequester() }
+    // No add-on and no server: newcomers get the steps instead of a bare error.
+    val noSources = state.ageLimit == null && state.error == stringResource(R.string.home_empty_no_sources_title)
     val scope = rememberCoroutineScope()
     val moves = remember { NotflixFocusMoves() }
     val latestRows by rememberUpdatedState(rows)
@@ -748,6 +796,10 @@ fun NotflixHomeContent(
                     moves.expected = "kids-integrations|kids-integrations"
                     runCatching { kidsIntegrationsRequester.requestFocus() }
                 }
+                else if (noSources) {
+                    moves.expected = "add-addons|add-addons"
+                    runCatching { addonsRequester.requestFocus() }
+                }
                 else if (state.notflixCatalog.configured) {
                     moves.expected = "retry|retry"
                     runCatching { retryRequester.requestFocus() }
@@ -901,8 +953,9 @@ fun NotflixHomeContent(
         }
     }
     var showQuickPick by remember { mutableStateOf(false) }
+    val showWatchToday by NotflixCountryPreference.showWatchToday.collectAsState()
     val isKidsMode = com.nuvio.tv.core.profile.isKidsAgeLimit(state.ageLimit)
-    val quickPickAvailable = rows.any { it.tiles.isNotEmpty() } && fullscreenTrailer == null
+    val quickPickAvailable = showWatchToday && rows.any { it.tiles.isNotEmpty() } && fullscreenTrailer == null
     val quickPickBarLabel = stringResource(if (isKidsMode) R.string.quick_pick_kids_title else R.string.quick_pick_title)
     DisposableEffect(navigation, quickPickAvailable, quickPickBarLabel) {
         if (quickPickAvailable) {
@@ -1005,6 +1058,18 @@ fun NotflixHomeContent(
                             if (action == BillboardAction.PLAY) onPlay?.invoke(hero.id, hero.apiType, hero.sourceAddonBaseUrl.orEmpty())
                             else onDetail(hero.id, hero.apiType, hero.sourceAddonBaseUrl.orEmpty())
                         }
+                        val billboardContext = LocalContext.current
+                        LaunchedEffect(selectedEditorial, heroes) {
+                            if (heroes.size <= 1) return@LaunchedEffect
+                            val next = heroes[(selectedEditorial + 1) % heroes.size]
+                            val loader = SingletonImageLoader.get(billboardContext)
+                            (next.background ?: next.landscapePoster)?.takeIf { it.isNotBlank() }?.let { url ->
+                                loader.enqueue(ImageRequest.Builder(billboardContext).data(url).size(1280, 720).build())
+                            }
+                            next.logo?.takeIf { it.isNotBlank() }?.let { logo ->
+                                loader.enqueue(ImageRequest.Builder(billboardContext).data(logo).build())
+                            }
+                        }
                         NotflixBillboard(hero, selectedEditorial, heroes.size, previewSession?.binding, reducedHome,
                             eligible = rotationReady,
                             manualEpoch = manualEditorialEpoch, infoRequester = heroRequester, playRequester = heroPlayRequester,
@@ -1045,6 +1110,11 @@ fun NotflixHomeContent(
                     NotflixRow(row, horizontal, enriched, expanded, requesters,
                         loadLocalizedPoster = loadLocalizedPoster,
                         posterLanguage = locale.toLanguageTag(),
+                        cwCustomPosterActive = com.nuvio.tv.core.poster.patternForScreen(
+                            state.customPosterUrlPattern,
+                            com.nuvio.tv.core.poster.CustomPosterScreen.CONTINUE_WATCHING,
+                            state.customPosterEnabledScreens
+                        ).isNotBlank(),
                         preview = previewSession, onActualFocus = ::recordActualFocus,
                         cardActions = cardActions, canPlay = onPlay != null, forward = !rtl, cursor = { cardCursor },
                         onCursor = { navigation.interacted = true; cardCursor = it },
@@ -1123,8 +1193,12 @@ fun NotflixHomeContent(
                             when {
                                 tile.meta != null -> {
                                     HeroBackdropState.update(tile.backdrop ?: tile.meta.backdropUrl)
-                                    onDetail(tile.meta.id, tile.meta.apiType,
-                                        rowCatalogBase(state, row.key).ifBlank { tile.meta.sourceAddonBaseUrl.orEmpty() })
+                                    val base = rowCatalogBase(state, row.key).ifBlank { tile.meta.sourceAddonBaseUrl.orEmpty() }
+                                    if (com.nuvio.tv.data.local.NotflixDirectPlayPreference.enabled.value && onPlay != null) {
+                                        onPlay(tile.meta.id, tile.meta.apiType, base)
+                                    } else {
+                                        onDetail(tile.meta.id, tile.meta.apiType, base)
+                                    }
                                 }
                                 tile.cw != null -> onContinue(tile.cw)
                                 tile.folder != null -> onFolder(tile.folder.first, tile.folder.second)
@@ -1140,7 +1214,15 @@ fun NotflixHomeContent(
                             moves.expected = "${row.key}|${tile.key}"
                             recordTile(rowIndex, row, row.tiles.indexOfFirst { it.key == tile.key }, tile)
                             if (tile.cw != null) cwOptions = tile.cw
-                            else tile.meta?.let { onLongPress(it, rowCatalogBase(state, row.key).ifBlank { it.sourceAddonBaseUrl.orEmpty() }) }
+                            else tile.meta?.let {
+                                val base = rowCatalogBase(state, row.key).ifBlank { it.sourceAddonBaseUrl.orEmpty() }
+                                if (com.nuvio.tv.data.local.NotflixDirectPlayPreference.enabled.value) {
+                                    HeroBackdropState.update(tile.backdrop ?: it.backdropUrl)
+                                    onDetail(it.id, it.apiType, base)
+                                } else {
+                                    onLongPress(it, base)
+                                }
+                            }
                         }, onRetry = { row.folderTarget?.let { onFolder(it.first, it.second) } ?: onRetry() })
                 }
             }
@@ -1188,6 +1270,19 @@ fun NotflixHomeContent(
                                     Text(stringResource(R.string.notflix_age_empty_no_tmdb), color = Spec.Secondary, fontSize = 16.sp)
                                 }
                             }
+                        } else if (noSources) {
+                            Text(stringResource(R.string.notflix_no_sources_title), color = Spec.Text, fontSize = 22.sp, fontWeight = FontWeight.SemiBold)
+                            Text(stringResource(R.string.notflix_no_sources_body), color = Spec.Secondary, fontSize = 16.sp, lineHeight = 22.sp)
+                            Text(stringResource(R.string.notflix_no_sources_account), color = Spec.Secondary, fontSize = 16.sp, lineHeight = 22.sp)
+                            NotflixAction(stringResource(R.string.notflix_no_sources_action),
+                                Modifier.focusRequester(addonsRequester).onFocusChanged {
+                                    if (it.isFocused && acceptFocus("add-addons|add-addons")) {
+                                        navigation.topFocused = false
+                                        focused = NotflixFocusRecord("add-addons", "add-addons", "", 0, -1)
+                                        memory.focus = focused
+                                    }
+                                }.testTag("notflix-add-addons"),
+                                onClick = onOpenAddons)
                         } else {
                             Text(if (!state.notflixCatalog.configured) stringResource(R.string.notflix_loading_catalogs)
                                 else state.error ?: stringResource(R.string.notflix_no_content),
@@ -1254,6 +1349,7 @@ fun NotflixHomeContent(
             watchedMovieIds = state.watchedMovieIds,
             watchedSeriesIds = state.fullyWatchedSeriesIds,
             isKids = isKidsMode,
+            localize = localizePick,
             onDismiss = { showQuickPick = false; restore() },
             onPlay = onPlay?.let { play ->
                 { meta ->
@@ -1308,6 +1404,7 @@ private fun NotflixRow(
     requesters: MutableMap<String, FocusRequester>, preview: NotflixPreviewSession?, onActualFocus: (String, Boolean) -> Unit,
     loadLocalizedPoster: (suspend (MetaPreview, String) -> String?)?,
     posterLanguage: String,
+    cwCustomPosterActive: Boolean = false,
     cardActions: NotflixCardActionsHost?, canPlay: Boolean, forward: Boolean, cursor: () -> NotflixCardCursor?,
     onCursor: (NotflixCardCursor?) -> Unit, onAction: (NotflixTile, NotflixCardAction) -> Unit,
     onFocused: (Int, NotflixTile) -> Unit,
@@ -1316,11 +1413,60 @@ private fun NotflixRow(
     onOpenFullscreen: (NotflixTile, String) -> Unit
 ) {
     val density = LocalDensity.current
+    val context = LocalContext.current
     val reducedMotion = LocalNotflixPresentation.current.reduceHomeMotion
     val cardSize = LocalNotflixPresentation.current.cardSize
+    val (prefetchW, prefetchH) = remember(density, cardSize, row.wide) {
+        with(density) {
+            if (row.wide) {
+                Spec.wideWidth(cardSize).dp.roundToPx() to Spec.wideHeight(cardSize).dp.roundToPx()
+            } else {
+                Spec.posterWidth(cardSize).dp.roundToPx() to Spec.posterHeight(cardSize).dp.roundToPx()
+            }
+        }
+    }
+    LaunchedEffect(horizontal, row.tiles, prefetchW, prefetchH, row.wide) {
+        if (row.tiles.isEmpty()) return@LaunchedEffect
+        val loader = SingletonImageLoader.get(context)
+        val warmed = HashSet<String>()
+        snapshotFlow {
+            if (horizontal.isScrollInProgress) null
+            else horizontal.layoutInfo.visibleItemsInfo.lastOrNull()?.index
+        }.distinctUntilChanged().collectLatest { lastVisible ->
+            if (lastVisible == null) return@collectLatest
+            delay(60)
+            val start = lastVisible + 1
+            val end = minOf(lastVisible + 3, row.tiles.lastIndex)
+            for (i in start..end) {
+                val t = row.tiles[i]
+                val url = (if (row.wide || Spec.CARD_LANDSCAPE) t.backdrop ?: t.poster else t.poster)
+                    ?.takeIf { it.isNotBlank() } ?: continue
+                if (warmed.add(url)) {
+                    val fallbackPoster = t.meta?.rawPosterUrl
+                    loader.enqueue(
+                        ImageRequest.Builder(context).data(url).size(prefetchW, prefetchH).apply {
+                            if (!fallbackPoster.isNullOrBlank() && fallbackPoster != url) {
+                                memoryCacheKeyExtras(
+                                    mapOf(com.nuvio.tv.core.image.CustomPosterFallbackInterceptor.FALLBACK_URL_KEY to fallbackPoster)
+                                )
+                            }
+                        }.build()
+                    )
+                }
+            }
+        }
+    }
     LaunchedEffect(expanded, reducedMotion, cardSize) {
         val target = row.tiles.indexOfFirst { "${row.key}|${it.key}" == expanded }
         if (target >= 0) {
+            val focusedTile = row.tiles[target]
+            val backdropUrl = (focusedTile.backdrop ?: focusedTile.meta?.background ?: focusedTile.meta?.landscapePoster)
+                ?.takeIf { it.isNotBlank() }
+            if (backdropUrl != null) {
+                SingletonImageLoader.get(context).enqueue(
+                    ImageRequest.Builder(context).data(backdropUrl).size(1280, 720).build()
+                )
+            }
             withFrameNanos { }
             val info = horizontal.layoutInfo.visibleItemsInfo.firstOrNull { it.index == target }
             if (info != null) {
@@ -1362,10 +1508,30 @@ private fun NotflixRow(
                 }
             }) { index, original ->
                 val localizedPoster by androidx.compose.runtime.produceState<String?>(
-                    null, original.meta?.id, posterLanguage, loadLocalizedPoster
+                    null, original.meta?.id, original.canonical, posterLanguage, loadLocalizedPoster, cwCustomPosterActive
                 ) {
                     value = null
-                    if (!row.wide) original.meta?.let { value = loadLocalizedPoster?.invoke(it, posterLanguage) }
+                    if (!row.wide) {
+                        val lookupMeta = original.meta ?: original.cw?.takeIf { !cwCustomPosterActive }?.let { cw ->
+                            val id = cw.contentId()
+                            val apiType = cw.contentType()
+                            MetaPreview(
+                                id = id,
+                                type = com.nuvio.tv.domain.model.ContentType.fromString(apiType),
+                                rawType = apiType,
+                                name = original.title,
+                                poster = original.poster,
+                                posterShape = PosterShape.POSTER,
+                                background = original.backdrop,
+                                logo = null,
+                                description = null,
+                                releaseInfo = null,
+                                imdbRating = null,
+                                genres = emptyList()
+                            )
+                        }
+                        lookupMeta?.let { value = loadLocalizedPoster?.invoke(it, posterLanguage) }
+                    }
                 }
                 val poster = localizedPoster ?: original.poster
                 val tile = original.meta?.let { base ->
@@ -1673,6 +1839,12 @@ internal fun NotflixCard(tile: NotflixTile, identity: String, wide: Boolean, exp
     }
 }
 
+private val CardTitleScrim = Brush.verticalGradient(
+    0f to Color.Transparent,
+    .5f to Color.Transparent,
+    1f to Spec.Background.copy(.8f)
+)
+
 @Composable
 private fun CardArtwork(tile: NotflixTile, image: String?, showTitle: Boolean, modifier: Modifier,
     contentAlpha: () -> Float = { 1f }, sharpImage: String? = null, trailerFocused: Boolean = false,
@@ -1689,9 +1861,14 @@ private fun CardArtwork(tile: NotflixTile, image: String?, showTitle: Boolean, m
             }
         }
     }
-    val baseRequest = remember(context, image, reqW, reqH) {
+    val fallbackPoster = tile.meta?.rawPosterUrl
+    val baseRequest = remember(context, image, reqW, reqH, fallbackPoster) {
         image?.takeIf { it.isNotBlank() }?.let {
-            ImageRequest.Builder(context).data(it).size(reqW, reqH).build()
+            ImageRequest.Builder(context).data(it).size(reqW, reqH).apply {
+                // A custom poster (BetterPoster…) that fails falls back to the catalog's own, as ContentCard does.
+                if (!fallbackPoster.isNullOrBlank() && fallbackPoster != it) memoryCacheKeyExtras(
+                    mapOf(com.nuvio.tv.core.image.CustomPosterFallbackInterceptor.FALLBACK_URL_KEY to fallbackPoster))
+            }.build()
         }
     }
     var failed by remember(image) { mutableStateOf(false) }
@@ -1723,7 +1900,7 @@ private fun CardArtwork(tile: NotflixTile, image: String?, showTitle: Boolean, m
         preview()
         if (showTitle || image.isNullOrBlank() || failed) {
             // M29: lighter scrim so landscape art keeps its colour; only the lower half darkens behind the title.
-            Box(Modifier.matchParentSize().background(Brush.verticalGradient(0f to Color.Transparent, .5f to Color.Transparent, 1f to Spec.Background.copy(.8f))))
+            Box(Modifier.matchParentSize().background(CardTitleScrim))
             val logo = tile.meta?.logo
             if (showTitle && !logo.isNullOrBlank() && !logoFailed) AsyncImage(logo, tile.title,
                 Modifier.align(Alignment.BottomStart).padding(10.dp).widthIn(max = 170.dp).height(40.dp),

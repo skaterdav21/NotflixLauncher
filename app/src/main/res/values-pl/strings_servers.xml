@@ -1,6 +1,6 @@
 <resources>
     <string name="settings_media_servers">Serwery mediów</string>
-    <string name="settings_media_servers_subtitle">Połącz Jellyfin lub Emby, aby przeglądać i odtwarzać własną bibliotekę.</string>
+    <string name="settings_media_servers_subtitle">Połącz Jellyfin, Emby lub Plex, aby przeglądać i odtwarzać własną bibliotekę.</string>
     <string name="servers_section_connected">Serwery</string>
     <string name="servers_section_add">Dodaj serwer</string>
     <string name="servers_empty">Brak połączonych serwerów.</string>
@@ -105,4 +105,12 @@
     <string name="silo_error_temporary_password">Najpierw zmień tymczasowe hasło w aplikacji webowej Silo, a potem zaloguj się ponownie.</string>
     <string name="silo_error_password_off">Ten serwer ma wyłączone logowanie hasłem. Użyj kodu.</string>
     <string name="silo_error_too_many_tries">Zbyt wiele prób. Odczekaj chwilę i spróbuj ponownie.</string>
+    <string name="plex_pin_wrong">Błędny PIN. Spróbuj ponownie.</string>
+    <string name="plex_signing_in">Logowanie…</string>
+    <string name="plex_code_starting">Pobieranie kodu…</string>
+    <string name="plex_code_expired">Ten kod wygasł.</string>
+    <string name="plex_new_code">Nowy kod</string>
+    <string name="plex_user_pin">PIN</string>
+    <string name="plex_pin_hint">PIN</string>
+    <string name="plex_pin_title">PIN dla %1$s</string>
 </resources>

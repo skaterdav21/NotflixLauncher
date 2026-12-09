@@ -147,7 +147,8 @@ internal object NotflixSettingsCatalog {
     val subtitleBasic = setOf("PlaybackSubtitleSettings.sub_preferred_lang", "PlaybackSubtitleSettings.sub_secondary_lang",
         "PlaybackSubtitleSettings.sub_use_forced_subtitles", "PlaybackSubtitleSettings.sub_strip_sdh",
         "PlaybackSubtitleSettings.sub_size", "PlaybackSubtitleSettings.sub_vertical_offset",
-        "PlaybackSubtitleSettings.sub_text_color", "PlaybackSubtitleSettings.sub_outline")
+        "PlaybackSubtitleSettings.sub_text_color", "PlaybackSubtitleSettings.sub_outline",
+        "PlaybackSubtitleSettings.sub_custom_font")
     val homeBasic = setOf("AppearanceSelectionContent.notflix_home_motion_title", "AppearanceSelectionContent.notflix_card_open_title",
         "AppearanceSelectionContent.notflix_card_size_title", "AppearanceSelectionContent.notflix_ui_sounds",
         "AppearanceSelectionContent.notflix_wikipedia_enabled")

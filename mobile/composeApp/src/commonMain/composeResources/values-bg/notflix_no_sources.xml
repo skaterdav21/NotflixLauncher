@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_no_sources_title">Notflix няма собствено съдържание</string>
+    <string name="notflix_no_sources_body">За да гледате филми и сериали, добавете добавки: отворете Добавки, поставете връзката на добавката (обикновено завършва на manifest.json) и докоснете „Инсталирай добавка“.</string>
+    <string name="notflix_no_sources_account">Ако добавките ви са запазени в профил в Nuvio, влезте и те ще се заредят сами.</string>
+    <string name="notflix_no_sources_action">Добавяне на добавки</string>
+</resources>

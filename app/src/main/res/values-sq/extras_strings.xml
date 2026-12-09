@@ -75,4 +75,9 @@
     <string name="extras_ui_scale_title">Madhësia e ndërfaqes</string>
     <string name="extras_ui_scale_desc">Rregullon madhësinë e përgjithshme të menyve, posterëve dhe tekstit në TV</string>
     <string name="extras_addon_rename_title">Riemërto shtojcën</string>
+    <string name="notflix_show_my_list_title">Shfaq rreshtin «Lista ime»</string>
+    <string name="notflix_show_my_list_desc">Titujt e tu të ruajtur në kreu</string>
+    <string name="notflix_show_for_you_title">Shfaq rreshtin «Për ty»</string>
+    <string name="notflix_show_for_you_desc">Rekomandime sipas asaj që shikon, në kreu</string>
+    <string name="parental_age_rating">Kategoria e moshës</string>
 </resources>

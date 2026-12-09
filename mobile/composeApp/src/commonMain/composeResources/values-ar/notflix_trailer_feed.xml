@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_nav_trailers">الإعلانات</string>
+    <string name="notflix_show_trailer_feed_title">إظهار علامة تبويب الإعلانات</string>
+    <string name="notflix_show_trailer_feed_desc">تصفّح إعلانات الأعمال الرائجة بالسحب من الشريط السفلي</string>
+    <string name="notflix_trailers_empty">لا توجد إعلانات حاليًا. حاول لاحقًا.</string>
+    <string name="notflix_trailers_sound_on">الصوت</string>
+    <string name="notflix_trailers_sound_off">صامت</string>
+</resources>

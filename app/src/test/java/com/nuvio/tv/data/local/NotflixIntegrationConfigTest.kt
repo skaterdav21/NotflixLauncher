@@ -8,7 +8,9 @@ import org.junit.Test
 /** M35: optional provider keys are off when empty and read on every call when present. */
 class NotflixIntegrationConfigTest {
     private fun config(tmdb: String = "", introDb: String = "") =
-        NotflixIntegrationConfig { NotflixIntegrationCredentials(tmdb, introDb) }
+        NotflixIntegrationConfig(builtInTraktClientId = "", builtInTraktClientSecret = "", builtInTmdbApiKey = "") {
+            NotflixIntegrationCredentials(tmdb, introDb)
+        }
 
     @Test
     fun emptyTmdbKeyDisablesTheProvider() {

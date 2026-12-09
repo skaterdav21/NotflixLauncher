@@ -189,13 +189,16 @@
     <string name="notflix_whats_new_about_title">このバージョンの新機能</string>
     <string name="notflix_whats_new_about_subtitle">バージョン %1$s の変更点を見る</string>
     <string-array name="notflix_whats_new_items">
-        <item>外観設定にテーマカラー（色味付きダーク背景）とカスタマイズ可能なTVインターフェースサイズ（60%〜130%）を追加。</item>
-        <item>詳細画面とバナーに「いいね」「興味なし」ボタンを追加し、プロフィールごとのおすすめ精度を向上。</item>
-        <item>エピソード評価にSeriesGraphとTMDBのフォールバックを追加し、ほぼすべての作品で評価を表示。</item>
-        <item>ダミーや未キャッシュのストリームを自動スキップ（最大10回）し、エピソードの自動再生を高速化。</item>
-        <item>アドオン名の変更、Top 10行の表示切替、Notflixまたはシステム検索キーボードの選択に対応。</item>
-        <item>ローカライズされたポスター表示の改善と安定性の向上。</item>
+        <item>Contextual help panel in Settings: see a clear explanation for every option as you move with the remote.</item>
+        <item>External .ttf and .otf subtitle fonts: import and pick your own fonts in Playback settings (ExoPlayer and MPV).</item>
+        <item>Smarter end-of-episode credits detection (chapters, subtitles, and runtime fallback) with live countdown on Next Episode.</item>
+        <item>Search directly by pasting an IMDb link or tt... ID.</item>
+        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
+        <item>Fixes for Season selector focus, resuming movies from Continue Watching, and Ambient Mode catalogs.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Notflixキー</string>
     <string name="notflix_tmdb_attribution">この製品はTMDB APIを使用していますが、TMDBによって承認または認定されていません。</string>
+    <string name="notflix_no_stream_addons_title">どのアドオンも動画を提供していません</string>
+    <string name="notflix_show_watch_today_title">Show "Watch today" button</string>
+    <string name="notflix_show_watch_today_desc">Show the quick-pick button in the top-right corner of Home.</string>
 </resources>

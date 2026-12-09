@@ -105,4 +105,12 @@
     <string name="silo_error_temporary_password">יש להחליף קודם את הסיסמה הזמנית באפליקציית הווב של Silo, ואז להתחבר שוב.</string>
     <string name="silo_error_password_off">בשרת הזה ההתחברות באמצעות סיסמה כבויה. יש להשתמש בקוד במקום זאת.</string>
     <string name="silo_error_too_many_tries">יותר מדי ניסיונות. יש להמתין רגע ולנסות שוב.</string>
+    <string name="plex_pin_wrong">קוד PIN שגוי. נסו שוב.</string>
+    <string name="plex_signing_in">מתחבר…</string>
+    <string name="plex_code_starting">מקבל קוד…</string>
+    <string name="plex_code_expired">תוקף הקוד הזה פג.</string>
+    <string name="plex_new_code">קוד חדש</string>
+    <string name="plex_user_pin">PIN</string>
+    <string name="plex_pin_hint">PIN</string>
+    <string name="plex_pin_title">PIN עבור %1$s</string>
 </resources>

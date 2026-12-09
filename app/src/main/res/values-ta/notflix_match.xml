@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_match_title">Match</string>
+    <string name="notflix_match_subtitle">சேர்ந்து என்ன பார்ப்பது என்று தேர்ந்தெடுங்கள்</string>
+    <string name="notflix_match_loading">தலைப்புகள் தயாராகின்றன…</string>
+    <string name="notflix_match_no_network">Match-ஐப் பயன்படுத்த டிவியை வீட்டு நெட்வொர்க்குடன் இணைக்கவும்.</string>
+    <string name="notflix_match_empty">தலைப்புகளை ஏற்ற முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.</string>
+    <string name="notflix_match_nobody">யாராவது சேர காத்திருக்கிறது…</string>
+    <string name="notflix_match_start">தொடங்கு</string>
+    <string name="notflix_match_scan">போனில் குறியீட்டை ஸ்கேன் செய்யவும்</string>
+    <string name="notflix_match_open_url">அல்லது உலாவியில் %1$s-ஐத் திறக்கவும்</string>
+    <string name="notflix_match_same_wifi">போன்கள் டிவி இருக்கும் அதே Wi-Fi-ல் இருக்க வேண்டும்.</string>
+    <string name="notflix_match_voting">வாக்களிப்பு நடக்கிறது…</string>
+    <string name="notflix_match_voted">%2$d-ல் %1$d</string>
+    <string name="notflix_match_play">இயக்கு</string>
+    <string name="notflix_match_keep">தொடர்ந்து தேடு</string>
+    <string name="notflix_match_results">ஒருமித்த முடிவு இல்லை. அதிக வாக்குகள்:</string>
+    <string name="notflix_match_no_results">எதிலும் ஒத்துப்போகவில்லை</string>
+    <string name="notflix_match_exit">வெளியேறு</string>
+    <string name="notflix_match_web_name">உங்கள் பெயர் என்ன?</string>
+    <string name="notflix_match_web_join">சேர்</string>
+    <string name="notflix_match_web_waiting">டிவியில் தொடங்கக் காத்திருக்கிறது…</string>
+    <string name="notflix_match_web_in_room">அறையில் %1$d பேர்</string>
+    <string name="notflix_match_web_yes">ஆம்</string>
+    <string name="notflix_match_web_no">இல்லை</string>
+    <string name="notflix_match_web_done">எல்லாவற்றுக்கும் வாக்களித்துவிட்டீர்கள்! மற்றவர்களுக்காகக் காத்திருக்கிறது…</string>
+    <string name="notflix_match_web_match">MATCH!</string>
+    <string name="notflix_match_web_look_tv">டிவியைப் பாருங்கள்</string>
+    <string name="notflix_match_web_ended">இந்த Match அமர்வு முடிந்தது</string>
+    <string name="notflix_match_web_gone">இந்த Match அறை இனி இல்லை. டிவியின் குறியீட்டை மீண்டும் ஸ்கேன் செய்யவும்.</string>
+    <string name="notflix_match_web_movie">திரைப்படம்</string>
+    <string name="notflix_match_web_series">தொடர்</string>
+    <string name="notflix_match_web_top">அதிக வாக்குகள்</string>
+    <string name="notflix_match_web_full">அறை நிரம்பியுள்ளது</string>
+</resources>

@@ -14,9 +14,10 @@ class NotflixLocalizedPosterTest {
     }
 
     @Test
-    fun `textless artwork is preferred when the localized poster is missing`() {
-        assertEquals(searchImageUrl("/neutral.jpg"),
+    fun `without a localized poster the English one is used and textless artwork never is`() {
+        // 1.0.5: a textless poster hides the title, so the titled English one wins.
+        assertEquals(searchImageUrl("/en.jpg"),
             selectNotflixPoster(listOf(TmdbImage("/en.jpg", "en"), TmdbImage("/neutral.jpg")), "es"))
-        assertNull(selectNotflixPoster(listOf(TmdbImage("/en.jpg", "en")), "es"))
+        assertNull(selectNotflixPoster(listOf(TmdbImage("/neutral.jpg")), "es"))
     }
 }

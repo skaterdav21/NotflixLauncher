@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_no_sources_title">Notflix-এ নিজস্ব কোনো কনটেন্ট নেই</string>
+    <string name="notflix_no_sources_body">মুভি ও সিরিজ দেখতে অ্যাডঅন যোগ করুন: অ্যাডঅনে যান, “অ্যাডন ইনস্টল করুন” বেছে নিন এবং লিংকটি পেস্ট করুন (সাধারণত manifest.json দিয়ে শেষ হয়)। ফোন থেকে সহজ: একই স্ক্রিনের QR কোড স্ক্যান করুন।</string>
+    <string name="notflix_no_sources_account">আপনার অ্যাডঅন Nuvio অ্যাকাউন্টে সংরক্ষিত থাকলে সাইন ইন করুন, সেগুলো নিজে থেকেই লোড হবে।</string>
+    <string name="notflix_no_sources_action">অ্যাডঅন যোগ করুন</string>
+</resources>

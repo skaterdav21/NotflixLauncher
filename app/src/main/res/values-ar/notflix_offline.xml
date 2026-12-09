@@ -2,6 +2,7 @@
 <resources>
     <string name="notflix_offline_title">التنزيلات</string>
     <string name="notflix_offline_receive">استلام من الهاتف</string>
+    <string name="notflix_offline_new_code">تحديث الرمز</string>
     <string name="notflix_offline_pairing">إدخال يدوي: %1$s · %2$s. الرمز صالح لمدة 5 دقائق.</string>
     <string name="notflix_offline_scan">امسح بكاميرا هاتفك لفتح تنزيلات Notflix.</string>
     <string name="notflix_offline_expired">انتهت الجلسة. اختر «استلام من الهاتف» لإعادة الاتصال.</string>
@@ -12,5 +13,4 @@
     <string name="notflix_offline_choose_source">اختر مصدرًا للتنزيل</string>
     <string name="notflix_offline_started">أُضيف التنزيل إلى قائمة الانتظار</string>
     <string name="notflix_offline_failed">تعذّر فتح هذا الملف أو تنزيله. جرّب ملف فيديو مباشرًا.</string>
-    <string name="notflix_offline_new_code">تحديث الرمز</string>
 </resources>

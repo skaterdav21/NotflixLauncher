@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_nav_trailers">டிரெய்லர்கள்</string>
+    <string name="notflix_show_trailer_feed_title">டிரெய்லர்கள் தாவலைக் காட்டு</string>
+    <string name="notflix_show_trailer_feed_desc">கீழ்ப் பட்டியிலிருந்து பிரபலமான படைப்புகளின் டிரெய்லர்களை ஸ்வைப் செய்யுங்கள்</string>
+    <string name="notflix_trailers_empty">இப்போது டிரெய்லர்கள் இல்லை. பின்னர் முயலுங்கள்.</string>
+    <string name="notflix_trailers_sound_on">ஒலி</string>
+    <string name="notflix_trailers_sound_off">முடக்கப்பட்டது</string>
+</resources>

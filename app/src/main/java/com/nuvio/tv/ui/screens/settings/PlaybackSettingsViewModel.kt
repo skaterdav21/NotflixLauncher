@@ -396,6 +396,10 @@ class PlaybackSettingsViewModel @Inject constructor(
         playerSettingsDataStore.setSubtitleHdrStyleEnabled(enabled)
     }
 
+    suspend fun setSubtitleCustomFontId(fontId: String?) {
+        playerSettingsDataStore.setSubtitleCustomFontId(fontId)
+    }
+
     suspend fun setSubtitleHdrTextColor(color: Int) {
         playerSettingsDataStore.setSubtitleHdrTextColor(color)
     }

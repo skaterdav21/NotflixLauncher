@@ -3382,4 +3382,16 @@
     <string name="notflix_billboard_select">Seleziona titolo %1$d di %2$d</string>
     <string name="settings_home_screen_rows">Righe della schermata Home</string>
     <string name="settings_home_screen_rows_subtitle">Scegli l\'ordine delle righe nella schermata Home</string>
+    <string name="settings_p2p_cache_memory_only">Solo memoria</string>
+    <string name="settings_p2p_cache_memory_only_description">I dati del torrent restano in RAM e non vengono mai scritti nella memoria. Tornando indietro vengono scaricati di nuovo.</string>
+    <string name="subtitle_style_customize_ass">Personalizza stile ASS/SSA</string>
+    <string name="autosync_status_title">Stato sincronizzazione auto</string>
+    <string name="autosync_status_synced">Sincronizzato</string>
+    <string name="autosync_status_not_needed">Non necessario</string>
+    <string name="autosync_status_in_progress">In corso</string>
+    <string name="autosync_status_no_fit">Potrebbe non combaciare</string>
+    <string name="autosync_status_no_reference">Nessun sottotitolo integrato</string>
+    <string name="autosync_status_failed">Non riuscito</string>
+    <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
+    <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
 </resources>

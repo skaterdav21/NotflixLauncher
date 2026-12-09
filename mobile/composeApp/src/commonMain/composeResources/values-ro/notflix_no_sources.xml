@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_no_sources_title">Notflix nu are conținut propriu</string>
+    <string name="notflix_no_sources_body">Pentru a vedea filme și seriale, adaugă suplimente: deschide Suplimente, lipește linkul suplimentului (de obicei se termină cu manifest.json) și atinge „Instalează extensia”.</string>
+    <string name="notflix_no_sources_account">Dacă ai suplimentele salvate într-un cont Nuvio, conectează-te și se încarcă singure.</string>
+    <string name="notflix_no_sources_action">Adaugă suplimente</string>
+</resources>

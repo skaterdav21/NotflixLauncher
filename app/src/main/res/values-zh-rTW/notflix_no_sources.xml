@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_no_sources_title">Notflix 本身不提供內容</string>
+    <string name="notflix_no_sources_body">要觀看電影和影集，請新增擴充套件：前往「擴充套件」，選擇「安裝擴充套件」並貼上連結（通常以 manifest.json 結尾）。用手機更方便：掃描同一畫面上的 QR 碼。</string>
+    <string name="notflix_no_sources_account">如果你的擴充套件儲存在 Nuvio 帳戶中，登入後會自動載入。</string>
+    <string name="notflix_no_sources_action">新增擴充套件</string>
+</resources>

@@ -2,6 +2,7 @@
 <resources>
     <string name="notflix_offline_title">הורדות</string>
     <string name="notflix_offline_receive">קבלה מהטלפון</string>
+    <string name="notflix_offline_new_code">רענון קוד</string>
     <string name="notflix_offline_pairing">הזנה ידנית: %1$s · %2$s. הקוד תקף ל-5 דקות.</string>
     <string name="notflix_offline_scan">סרקו במצלמת הטלפון כדי לפתוח את ההורדות של Notflix.</string>
     <string name="notflix_offline_expired">פג תוקף ההפעלה. בחרו ״קבלה מהטלפון״ כדי להתחבר מחדש.</string>
@@ -12,5 +13,4 @@
     <string name="notflix_offline_choose_source">בחרו מקור להורדה</string>
     <string name="notflix_offline_started">ההורדה נוספה לתור</string>
     <string name="notflix_offline_failed">לא ניתן לפתוח או להוריד את הקובץ. נסו קובץ וידאו ישיר.</string>
-    <string name="notflix_offline_new_code">רענון קוד</string>
 </resources>

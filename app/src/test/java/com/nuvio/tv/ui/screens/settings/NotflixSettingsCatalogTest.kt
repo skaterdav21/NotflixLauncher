@@ -53,7 +53,11 @@ class NotflixSettingsCatalogTest {
                 NotflixSettingsPage.HOME -> NotflixSettingsCatalog.homeBasic.size
                 else -> 0
             }
-            val limit = if (root == NotflixSettingsPage.HOME) 10 else 8
+            val limit = when (root) {
+                NotflixSettingsPage.HOME -> 10
+                NotflixSettingsPage.SUBTITLES -> 9
+                else -> 8
+            }
             assertTrue(root.name, basic + (extras[root] ?: 0) + links.count { !it.name.endsWith("_ADVANCED") } <= limit)
         }
         assertEquals(NotflixSettingsCatalog.subtitleBasic, NotflixSettingsCatalog.ids(NotflixSettingsPage.SUBTITLES))

@@ -75,4 +75,9 @@
     <string name="extras_ui_scale_title">Sąsajos dydis</string>
     <string name="extras_ui_scale_desc">Reguliuoja bendrą meniu, plakatų ir teksto dydį televizoriuje</string>
     <string name="extras_addon_rename_title">Pervadinti priedą</string>
+    <string name="notflix_show_my_list_title">Rodyti eilutę „Mano sąrašas“</string>
+    <string name="notflix_show_my_list_desc">Jūsų išsaugoti pavadinimai pradžios ekrane</string>
+    <string name="notflix_show_for_you_title">Rodyti eilutę „Tau“</string>
+    <string name="notflix_show_for_you_desc">Rekomendacijos pagal tai, ką žiūrite, pradžios ekrane</string>
+    <string name="parental_age_rating">Amžiaus cenzas</string>
 </resources>

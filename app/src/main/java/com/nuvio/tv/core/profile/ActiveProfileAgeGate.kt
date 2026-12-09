@@ -32,7 +32,7 @@ fun AgeGateSnapshot.ratingOf(item: MetaPreview): AgeLevel? =
     ageLevelOf(item.ageRating) ?: ratings[ageRatingKey(item.apiType, item.id)]
 
 fun AgeGateSnapshot.allows(item: MetaPreview): Boolean =
-    isAllowed(limit, ratingOf(item))
+    isAllowed(limit, ratingOf(item)) && isGenreAllowedForAgeLimit(limit, item.genres, item.apiType)
 
 /**
  * Único punto que combina el límite del perfil activo con las clasificaciones resueltas.
@@ -69,7 +69,8 @@ class ActiveProfileAgeGate @Inject constructor(
     fun knownRating(apiType: String, id: String): AgeLevel? =
         resolver.known(ageRatingKey(apiType, id))
 
-    fun isAllowedNow(item: MetaPreview): Boolean = isAllowed(_limit.value, knownRating(item))
+    fun isAllowedNow(item: MetaPreview): Boolean =
+        isAllowed(_limit.value, knownRating(item)) && isGenreAllowedForAgeLimit(_limit.value, item.genres, item.apiType)
 
     fun isAllowedNow(apiType: String, id: String, ownRating: String?): Boolean =
         isAllowed(_limit.value, ageLevelOf(ownRating) ?: resolver.known(ageRatingKey(apiType, id)))
@@ -94,7 +95,7 @@ class ActiveProfileAgeGate @Inject constructor(
                     item to (ageLevelOf(item.ageRating) ?: resolver.resolve(item))
                 }
             }.awaitAll()
-                .filter { (_, rating) -> isAllowed(limit, rating) }
+                .filter { (item, rating) -> isAllowed(limit, rating) && isGenreAllowedForAgeLimit(limit, item.genres, item.apiType) }
                 .map { it.first }
         }
     }

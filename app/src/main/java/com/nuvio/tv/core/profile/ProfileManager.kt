@@ -220,6 +220,7 @@ class ProfileManager @Inject constructor(
 
         VpnPlaybackProtection.removeUserProfile(profileId)
         factory.clearProfile(profileId)
+        com.nuvio.tv.data.local.NotflixWatchLog.clear(profileId)
 
         val suffixWithExtension = "_p${profileId}.preferences_pb"
         val dataStoreDir = File(context.filesDir, "datastore")

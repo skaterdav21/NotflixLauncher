@@ -189,13 +189,16 @@
     <string name="notflix_whats_new_about_title">Novidades desta versão</string>
     <string name="notflix_whats_new_about_subtitle">Veja as mudanças da versão %1$s</string>
     <string-array name="notflix_whats_new_items">
-        <item>Seletor de cor do tema com fundo escuro tingido e tamanho personalizável da interface na TV (60%–130%) em Aparência.</item>
-        <item>Botões «Gostei» e «Não é para mim» nos detalhes e no banner para refinar recomendações por perfil.</item>
-        <item>As notas de episódios agora usam SeriesGraph e TMDB como reserva para que quase toda série exiba avaliação.</item>
-        <item>Pulo automático de streams falsos ou sem cache (até 10 tentativas) e reprodução automática mais rápida de episódios.</item>
-        <item>Renomeie complementos, ative/desative filas Top 10 e escolha entre o teclado Notflix ou do sistema.</item>
-        <item>Pôsteres localizados aprimorados e correções de estabilidade.</item>
+        <item>Painel de ajuda contextual nas Configurações: veja o que faz cada opção ao navegar com o controle remoto.</item>
+        <item>Fontes externas .ttf e .otf para legendas: importe e escolha suas próprias fontes em Reprodução (ExoPlayer e MPV).</item>
+        <item>Detecção inteligente de créditos finais (capítulos, legendas e duração) com contagem regressiva em «Próximo episódio».</item>
+        <item>Busca direta colando um link do IMDb ou um ID tt...</item>
+        <item>Os pôsteres personalizados (BetterPoster, RPDB) agora também aparecem em «Para você», «Top 10» e «Minha lista».</item>
+        <item>Correções no foco do seletor de temporadas, retomada de filmes em «Continuar assistindo» e catálogos no Modo Ambiente.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Chave Notflix</string>
     <string name="notflix_tmdb_attribution">Este produto usa a API do TMDB, mas não é endossado nem certificado pelo TMDB.</string>
+    <string name="notflix_no_stream_addons_title">Nenhum dos seus complementos fornece vídeos</string>
+    <string name="notflix_show_watch_today_title">Mostrar botão «O que assistir hoje?»</string>
+    <string name="notflix_show_watch_today_desc">Mostra o atalho no canto superior direito do Início.</string>
 </resources>

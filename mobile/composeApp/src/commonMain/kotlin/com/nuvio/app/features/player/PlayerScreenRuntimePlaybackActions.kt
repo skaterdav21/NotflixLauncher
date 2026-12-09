@@ -390,9 +390,29 @@ internal fun PlayerScreenRuntime.flushWatchProgress(
         TrackingScrobbleAction.STOP -> emitStopScrobbleForCurrentProgress()
         TrackingScrobbleAction.START -> Unit
     }
+    recordNotflixWatchTime()
     WatchProgressRepository.flushPlaybackProgress(
         session = playbackSession,
         snapshot = playbackSnapshot,
+    )
+}
+
+/** Adds the time played since the last save to the viewing log kept for a future year summary. */
+internal fun PlayerScreenRuntime.recordNotflixWatchTime() {
+    val played = notflixPlayingClock.take()
+    if (played < 1_000L) return
+    val session = playbackSession
+    com.notflix.mobile.personal.NotflixWatchLog.record(
+        session.profileId,
+        com.notflix.mobile.personal.NotflixWatchLogEntry(
+            epochHour = WatchProgressClock.nowEpochMs() / 3_600_000L,
+            type = session.parentMetaType,
+            contentId = session.parentMetaId,
+            season = session.seasonNumber,
+            episode = session.episodeNumber,
+            playedMs = played,
+            name = session.title,
+        ),
     )
 }
 
@@ -453,6 +473,7 @@ internal fun PlayerScreenRuntime.persistPlaybackProgressTick() {
     val now = WatchProgressClock.nowEpochMs()
     if (now - lastProgressPersistEpochMs < PlaybackProgressPersistIntervalMs) return
     lastProgressPersistEpochMs = now
+    recordNotflixWatchTime()
     WatchProgressRepository.upsertPlaybackProgress(
         session = playbackSession,
         snapshot = playbackSnapshot,

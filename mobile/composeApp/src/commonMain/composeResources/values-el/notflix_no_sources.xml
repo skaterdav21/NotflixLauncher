@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_no_sources_title">Το Notflix δεν έχει δικό του περιεχόμενο</string>
+    <string name="notflix_no_sources_body">Για να δείτε ταινίες και σειρές, προσθέστε πρόσθετα: ανοίξτε τα Πρόσθετα, επικολλήστε τον σύνδεσμο του πρόσθετου (συνήθως τελειώνει σε manifest.json) και πατήστε «Εγκατάσταση πρόσθετου».</string>
+    <string name="notflix_no_sources_account">Αν τα πρόσθετά σας είναι αποθηκευμένα σε λογαριασμό Nuvio, συνδεθείτε και φορτώνονται μόνα τους.</string>
+    <string name="notflix_no_sources_action">Προσθήκη πρόσθετων</string>
+</resources>

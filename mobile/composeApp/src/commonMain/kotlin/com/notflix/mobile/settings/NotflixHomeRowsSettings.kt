@@ -22,6 +22,8 @@ import nuvio.composeapp.generated.resources.notflix_show_for_you_desc
 import nuvio.composeapp.generated.resources.notflix_show_for_you_title
 import nuvio.composeapp.generated.resources.notflix_show_my_list_desc
 import nuvio.composeapp.generated.resources.notflix_show_my_list_title
+import nuvio.composeapp.generated.resources.notflix_show_trailer_feed_desc
+import nuvio.composeapp.generated.resources.notflix_show_trailer_feed_title
 import org.jetbrains.compose.resources.stringResource
 
 /** Theme colour: six fixed accents, red by default (a free colour wheel allows unreadable picks). */
@@ -80,6 +82,15 @@ internal fun NotflixHomeRowsSettings() {
         isTablet = false,
         onCheckedChange = { NotflixHomeRowsPreference.setShowForYou(profileId, it) },
     )
+    if (com.notflix.mobile.trailers.NotflixTrailerFeed.supported) {
+        SettingsSwitchRow(
+            title = stringResource(Res.string.notflix_show_trailer_feed_title),
+            description = stringResource(Res.string.notflix_show_trailer_feed_desc),
+            checked = remember(profileId, revision) { NotflixHomeRowsPreference.showTrailerFeed(profileId) },
+            isTablet = false,
+            onCheckedChange = { NotflixHomeRowsPreference.setShowTrailerFeed(profileId, it) },
+        )
+    }
     SettingsSwitchRow(
         title = stringResource(Res.string.extras_show_addon_name_title),
         description = stringResource(Res.string.extras_show_addon_name_desc),

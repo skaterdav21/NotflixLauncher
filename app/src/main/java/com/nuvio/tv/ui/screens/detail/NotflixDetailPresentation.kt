@@ -187,18 +187,19 @@ internal fun NotflixSeasonSelector(
     fun choose(season: Int) { onSelected(season); scope.launch { selectedFocus.requestFocusAfterFrames() } }
     fun selectKey(code: Int) = code == android.view.KeyEvent.KEYCODE_DPAD_CENTER ||
         code == android.view.KeyEvent.KEYCODE_ENTER || code == android.view.KeyEvent.KEYCODE_NUMPAD_ENTER
+    val rowFocusable = enabled && !open
     Row(Modifier.fillMaxWidth().padding(8.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        Button(onClick = { previous?.let { choose(it) } }, enabled = enabled && previous != null,
+        Button(onClick = { previous?.let { choose(it) } }, enabled = rowFocusable && previous != null,
             modifier = Modifier.width(68.dp).height(36.dp).testTag("notflix-detail-prev")
-                .focusProperties { canFocus = enabled && previous != null; left = heroFocus ?: FocusRequester.Cancel
+                .focusProperties { canFocus = rowFocusable && previous != null; left = heroFocus ?: FocusRequester.Cancel
                     up = heroFocus ?: FocusRequester.Default; down = episodeFocus ?: FocusRequester.Default },
             colors = colors, shape = ButtonDefaults.shape(shape), border = border, scale = ButtonDefaults.scale(focusedScale = 1f),
             contentPadding = PaddingValues(4.dp)) {
             Text(stringResource(R.string.notflix_season_previous), fontFamily = NotflixVisualSpec.BodyFont, fontSize = 11.sp, maxLines = 1)
         }
-        Button(onClick = { if (longTriggered) longTriggered = false else open = true }, enabled = enabled,
+        Button(onClick = { if (longTriggered) longTriggered = false else open = true }, enabled = rowFocusable,
             modifier = Modifier.weight(1f).height(36.dp).focusRequester(selectedFocus).testTag("notflix-detail-season-$selected")
-                .focusProperties { canFocus = enabled
+                .focusProperties { canFocus = rowFocusable
                     if (previous == null) left = heroFocus ?: FocusRequester.Cancel
                     up = heroFocus ?: FocusRequester.Default; down = episodeFocus ?: FocusRequester.Default }
                 .onPreviewKeyEvent { event ->
@@ -221,9 +222,9 @@ internal fun NotflixSeasonSelector(
             Text((if (selected == 0) stringResource(R.string.episodes_specials) else stringResource(R.string.episodes_season, selected)) + " ▾",
                 fontFamily = NotflixVisualSpec.BodyFont, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
-        Button(onClick = { next?.let { choose(it) } }, enabled = enabled && next != null,
+        Button(onClick = { next?.let { choose(it) } }, enabled = rowFocusable && next != null,
             modifier = Modifier.width(68.dp).height(36.dp).testTag("notflix-detail-next")
-                .focusProperties { canFocus = enabled && next != null; right = FocusRequester.Cancel
+                .focusProperties { canFocus = rowFocusable && next != null; right = FocusRequester.Cancel
                     up = heroFocus ?: FocusRequester.Default; down = episodeFocus ?: FocusRequester.Default },
             colors = colors, shape = ButtonDefaults.shape(shape), border = border, scale = ButtonDefaults.scale(focusedScale = 1f),
             contentPadding = PaddingValues(4.dp)) {
@@ -233,9 +234,22 @@ internal fun NotflixSeasonSelector(
     if (open) {
         val choiceFocus = remember { FocusRequester() }
         NuvioDialog(onDismiss = { close() }, title = stringResource(R.string.notflix_choose_season), width = 320.dp) {
-            androidx.compose.foundation.lazy.LazyColumn(Modifier.heightIn(max = 320.dp),
+            val dialogView = androidx.compose.ui.platform.LocalView.current
+            LaunchedEffect(selected) {
+                dialogView.requestFocus()
+                repeat(12) {
+                    withFrameNanos { }
+                    if (runCatching { choiceFocus.requestFocus() }.getOrDefault(false)) return@LaunchedEffect
+                }
+            }
+            androidx.compose.foundation.lazy.LazyColumn(
+                Modifier.heightIn(max = 320.dp).focusGroup().focusProperties {
+                    left = FocusRequester.Cancel
+                    right = FocusRequester.Cancel
+                },
                 state = androidx.compose.foundation.lazy.rememberLazyListState(initialFirstVisibleItemIndex = index.coerceAtLeast(0)),
-                verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
                 items(seasons.size, key = { seasons[it] }) { position ->
                     val season = seasons[position]
                     Button(onClick = { open = false; choose(season) },
@@ -247,7 +261,6 @@ internal fun NotflixSeasonSelector(
                 }
             }
         }
-        LaunchedEffect(Unit) { choiceFocus.requestFocusAfterFrames() }
     }
 }
 

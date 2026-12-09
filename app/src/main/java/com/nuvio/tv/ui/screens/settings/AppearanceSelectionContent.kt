@@ -198,6 +198,42 @@ fun AppearanceSelectionContent(
                     modifier = Modifier.testTag("top10-show-toggle"),
                     expandSubtitleOnFocus = true
                 )
+                val showMyList by com.nuvio.tv.ui.screens.home.NotflixCountryPreference.showMyList.collectAsState()
+                SettingsToggleRow(
+                    title = stringResource(R.string.notflix_show_my_list_title),
+                    subtitle = stringResource(R.string.notflix_show_my_list_desc),
+                    checked = showMyList,
+                    onToggle = { com.nuvio.tv.ui.screens.home.NotflixCountryPreference.setShowMyList(!showMyList) },
+                    modifier = Modifier.testTag("my-list-show-toggle"),
+                    expandSubtitleOnFocus = true
+                )
+                val showForYou by com.nuvio.tv.ui.screens.home.NotflixCountryPreference.showForYou.collectAsState()
+                SettingsToggleRow(
+                    title = stringResource(R.string.notflix_show_for_you_title),
+                    subtitle = stringResource(R.string.notflix_show_for_you_desc),
+                    checked = showForYou,
+                    onToggle = { com.nuvio.tv.ui.screens.home.NotflixCountryPreference.setShowForYou(!showForYou) },
+                    modifier = Modifier.testTag("for-you-show-toggle"),
+                    expandSubtitleOnFocus = true
+                )
+                val showWatchToday by com.nuvio.tv.ui.screens.home.NotflixCountryPreference.showWatchToday.collectAsState()
+                SettingsToggleRow(
+                    title = stringResource(R.string.notflix_show_watch_today_title),
+                    subtitle = stringResource(R.string.notflix_show_watch_today_desc),
+                    checked = showWatchToday,
+                    onToggle = { com.nuvio.tv.ui.screens.home.NotflixCountryPreference.setShowWatchToday(!showWatchToday) },
+                    modifier = Modifier.testTag("watch-today-show-toggle"),
+                    expandSubtitleOnFocus = true
+                )
+                val landscapePosters by com.nuvio.tv.ui.screens.home.NotflixCountryPreference.landscapePosters.collectAsState()
+                SettingsToggleRow(
+                    title = stringResource(R.string.layout_landscape_posters),
+                    subtitle = stringResource(R.string.layout_landscape_posters_sub),
+                    checked = landscapePosters,
+                    onToggle = { com.nuvio.tv.ui.screens.home.NotflixCountryPreference.setLandscapePosters(!landscapePosters) },
+                    modifier = Modifier.testTag("landscape-posters-toggle"),
+                    expandSubtitleOnFocus = true
+                )
                 val countryOverride by com.nuvio.tv.ui.screens.home.NotflixCountryPreference.selectedCountry.collectAsState()
                 val locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
                 val autoCode = remember(locale) { com.nuvio.tv.ui.screens.home.notflixSystemCountryCode(locale) }

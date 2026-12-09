@@ -175,6 +175,7 @@ internal class PlayerScreenRuntime(
         initialPositionMs <= 0L && ((initialProgressFraction ?: 0f) <= 0f),
     )
     var lastProgressPersistEpochMs by mutableStateOf(0L)
+    val notflixPlayingClock = com.notflix.mobile.personal.NotflixPlayingClock()
     var previousIsPlaying by mutableStateOf(false)
     var hasRequestedScrobbleStartForCurrentItem by mutableStateOf(false)
     var scrobbleStartRequestGeneration by mutableStateOf(0L)
@@ -199,6 +200,9 @@ internal class PlayerScreenRuntime(
     var playerMeta by mutableStateOf<MetaDetails?>(null)
     var skipIntervals by mutableStateOf<List<SkipInterval>>(emptyList())
     var chapterSkipIntervals: List<SkipInterval> = emptyList()
+    var subtitleCreditsLastDialogueEndMs: Long? = null
+    var subtitleCreditsCheckedUrl: String? = null
+    var nextEpisodeCountdownSkipSignal: kotlinx.coroutines.CompletableDeferred<Unit>? = null
     var apiSkipIntervals: List<SkipInterval> = emptyList()
     var skipDetectionChapters: List<PlayerChapter> = emptyList()
     var skipChaptersComputedForDuration: Long = 0L

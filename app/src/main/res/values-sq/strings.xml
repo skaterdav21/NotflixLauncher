@@ -2960,4 +2960,16 @@
     <string name="playback_unavailable_message">Asnjë shtojcë burimesh nuk mund ta luajë këtë titull. Instaloni një te Cilësimet › Shtojcat (udhëzues në r/NotflixTV).</string>
     <string name="settings_home_screen_rows">Rreshtat e ekranit kryesor</string>
     <string name="settings_home_screen_rows_subtitle">Zgjidhni renditjen e rreshtave në ekranin kryesor</string>
+    <string name="settings_p2p_cache_memory_only">Vetëm memorie</string>
+    <string name="settings_p2p_cache_memory_only_description">Të dhënat e torrentit mbeten në RAM dhe nuk shkruhen kurrë në hapësirën ruajtëse. Kthimi prapa i shkarkon përsëri.</string>
+    <string name="subtitle_style_customize_ass">Përshtat stilin ASS/SSA</string>
+    <string name="autosync_status_title">Statusi i sinkronizimit automatik</string>
+    <string name="autosync_status_synced">I sinkronizuar</string>
+    <string name="autosync_status_not_needed">Nuk nevojitet</string>
+    <string name="autosync_status_in_progress">Në proces</string>
+    <string name="autosync_status_no_fit">Mund të mos përputhet</string>
+    <string name="autosync_status_no_reference">Pa titra të integruara</string>
+    <string name="autosync_status_failed">Dështoi</string>
+    <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
+    <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
 </resources>

@@ -673,7 +673,8 @@ internal suspend fun findNotflixTrailerCandidates(
     // Fallback to English TMDB trailers if no trailer exists in the app's language.
     if (base != "en") {
         val enVideos = rankTmdbVideoCandidates(
-            fetch(TMDB_TRAILER_FALLBACK_LANGUAGE),
+            // A video with no language could be in any language: only real English trailers.
+            fetch(TMDB_TRAILER_FALLBACK_LANGUAGE).filter { matchesNotflixTrailerLanguage(it.iso6391, TMDB_TRAILER_FALLBACK_LANGUAGE) },
             preferredLanguageCode = TMDB_TRAILER_FALLBACK_LANGUAGE
         )
         if (enVideos.isNotEmpty()) return enVideos

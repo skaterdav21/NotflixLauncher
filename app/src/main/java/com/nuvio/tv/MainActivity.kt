@@ -65,6 +65,7 @@ import androidx.compose.material.icons.filled.ChevronLeft
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Explore
+import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.runtime.SideEffect
@@ -232,6 +233,7 @@ import com.nuvio.tv.ui.appearance.NotflixNavigationState
 import com.nuvio.tv.ui.appearance.NotflixDestination
 import com.nuvio.tv.ui.appearance.NotflixPresentationTheme
 import com.nuvio.tv.ui.appearance.rememberNotflixNavigationShell
+import com.nuvio.tv.ui.appearance.NotflixShellProfile
 import com.nuvio.tv.domain.model.AppAppearance
 import com.nuvio.tv.ui.appearance.AppearanceViewModel
 import com.nuvio.tv.ui.appearance.AppearancePolicy
@@ -1577,6 +1579,7 @@ open class MainActivity : ComponentActivity() {
                     val strNavDownloads = stringResource(R.string.notflix_offline_title)
                     // M46: nombre de la pestaña Biblioteca en la apariencia Notflix.
                     val strNavMyList = stringResource(R.string.notflix_my_list)
+                    val strNavMatch = stringResource(R.string.notflix_match_title)
                     val strNavSettings = stringResource(R.string.nav_settings)
                     val strNavApps = stringResource(R.string.apps_title)
                     // Live TV fork: Home first and Settings at the bottom; the pages between in the
@@ -1650,7 +1653,7 @@ open class MainActivity : ComponentActivity() {
                         }
                     }
                     // Calendario solo existe en la apariencia Notflix y va entre Biblioteca y Configuración.
-                    val shellDrawerItems = remember(drawerItems, strNavCalendar, strNavMyList, strNavDownloads, notflixActive) {
+                    val shellDrawerItems = remember(drawerItems, strNavCalendar, strNavMyList, strNavDownloads, strNavMatch, notflixActive) {
                         if (!notflixActive) {
                             drawerItems
                         } else {
@@ -1669,6 +1672,13 @@ open class MainActivity : ComponentActivity() {
                                                 route = Screen.Calendar.route,
                                                 label = strNavCalendar,
                                                 icon = Icons.Default.DateRange
+                                            )
+                                        )
+                                        add(
+                                            DrawerItem(
+                                                route = Screen.Match.route,
+                                                label = strNavMatch,
+                                                icon = Icons.Default.Favorite
                                             )
                                         )
                                     }
@@ -1800,7 +1810,12 @@ open class MainActivity : ComponentActivity() {
                                             navigateToDrawerRoute(navController, currentRoute, target, resetSearch = true)
                                         },
                                         onExit = handleExitApp,
-                                        longPressBackHeld = longPressBackHeld
+                                        longPressBackHeld = longPressBackHeld,
+                                        // Notflix: Downloads, Calendar and Settings live in the profile menu so the bar fits.
+                                        menuRoutes = setOf(Screen.Downloads.route, Screen.Calendar.route, Screen.Settings.route),
+                                        profile = activeProfile?.let {
+                                            NotflixShellProfile(it.name, it.avatarColorHex, activeProfileAvatarImageUrl, profiles.size > 1)
+                                        }
                                     )
                                 } else if (modernSidebarEnabled) {
                                     rememberModernSidebarShell(

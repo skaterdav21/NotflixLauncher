@@ -105,4 +105,12 @@
     <string name="silo_profiles_title">من يشاهد؟</string>
     <string name="silo_use_code">استخدم رمزًا</string>
     <string name="silo_use_password">استخدام كلمة المرور</string>
+    <string name="plex_pin_wrong">رمز PIN غير صحيح. حاول مرة أخرى.</string>
+    <string name="plex_signing_in">جارٍ تسجيل الدخول…</string>
+    <string name="plex_code_starting">جارٍ الحصول على رمز…</string>
+    <string name="plex_code_expired">انتهت صلاحية هذا الرمز.</string>
+    <string name="plex_new_code">رمز جديد</string>
+    <string name="plex_user_pin">PIN</string>
+    <string name="plex_pin_hint">PIN</string>
+    <string name="plex_pin_title">رمز PIN لـ %1$s</string>
 </resources>

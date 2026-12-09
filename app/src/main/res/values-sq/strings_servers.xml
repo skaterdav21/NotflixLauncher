@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="servers_failure_remote_playback">Jashtë rrjetit të shtëpisë, Plex lejon luajtjen nga ky server vetëm me Plex Pass ose Remote Watch Pass.</string>
+    <string name="plex_code_waiting">Në pritje të futjes së kodit…</string>
+    <string name="plex_servers_title">Zgjidh një server</string>
+    <string name="plex_servers_subtitle">Je futur në Plex si %1$s.</string>
+    <string name="plex_servers_finding">Po kërkohen serverët e tu…</string>
+    <string name="plex_servers_checking">Po kontrollohet si mund të arrihet çdo server…</string>
+    <string name="plex_servers_none">Asnjë Plex Media Server nuk është i disponueshëm për këtë llogari.</string>
+    <string name="plex_server_owned">Serveri yt</string>
+    <string name="plex_server_shared">Ndarë me ty</string>
+    <string name="plex_reach_local">Rrjeti i shtëpisë</string>
+    <string name="plex_reach_remote">Internet</string>
+    <string name="plex_reach_relay_detail">Plex Relay kufizon cilësinë e videos</string>
+    <string name="plex_users_title">Zgjidh një përdorues Plex Home</string>
+    <string name="plex_users_subtitle">Kush po shikon në %1$s?</string>
+    <string name="plex_user_admin">Administrator</string>
+    <string name="plex_user_managed">Përdorues i menaxhuar</string>
+    <string name="plex_pin_wrong">PIN i gabuar. Provo përsëri.</string>
+    <string name="plex_signing_in">Po hyhet…</string>
+    <string name="plex_add_description">Hyr me një kod te plex.tv/link.</string>
+    <string name="plex_sign_in_subtitle">Lidhe këtë televizor me llogarinë tënde Plex. Fjalëkalimi i Plex nuk futet kurrë këtu.</string>
+    <string name="plex_code_starting">Po merret një kod…</string>
+    <string name="plex_code_instructions">Në telefon ose kompjuter, hap %1$s, hyr në Plex dhe fut këtë kod.</string>
+    <string name="plex_code_expired">Ky kod ka skaduar.</string>
+    <string name="plex_new_code">Kod i ri</string>
+    <string name="plex_reach_offline">Jashtë linje</string>
+    <string name="plex_reach_offline_detail">I paarritshëm nga ky televizor</string>
+    <string name="plex_reach_relay">Plex Relay</string>
+    <string name="plex_user_pin">PIN</string>
+    <string name="plex_pin_hint">PIN</string>
+    <string name="plex_pin_title">PIN për %1$s</string>
+</resources>

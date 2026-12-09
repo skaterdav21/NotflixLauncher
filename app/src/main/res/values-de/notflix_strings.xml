@@ -189,13 +189,16 @@
     <string name="notflix_whats_new_about_title">Neu in dieser Version</string>
     <string name="notflix_whats_new_about_subtitle">Sieh dir die Änderungen der Version %1$s an</string>
     <string-array name="notflix_whats_new_items">
-        <item>Farbthema-Auswahl mit getöntem dunklem Hintergrund und anpassbarer TV-Oberflächengröße (60 %–130 %) unter Darstellung.</item>
-        <item>«Gefällt mir» und «Nicht mein Fall» in Details und Banner für bessere Empfehlungen je Profil.</item>
-        <item>Episodenbewertungen nutzen jetzt SeriesGraph und TMDB als Rückfall, sodass fast jede Serie Bewertungen zeigt.</item>
-        <item>Automatisches Überspringen von Platzhalter- oder nicht zwischengespeicherten Streams (bis zu 10 Versuche) und schnellerer Episoden-Autoplay.</item>
-        <item>Add-ons umbenennen, Top-10-Reihen ein-/ausblenden und zwischen Notflix- oder Systemtastatur wählen.</item>
-        <item>Verbesserte lokalisierte Poster (bevorzugt Cover mit Titel) und Stabilitätskorrekturen.</item>
+        <item>Kontext-Hilfe in den Einstellungen: Sieh beim Navigieren mit der Fernbedienung sofort, was jede Option bewirkt.</item>
+        <item>Externe .ttf- und .otf-Untertitelschriften: eigene Schriften unter Wiedergabe importieren und auswählen (ExoPlayer und MPV).</item>
+        <item>Schlauere Abspann-Erkennung am Episodenende (Kapitel, Untertitel und Laufzeit) mit Countdown auf „Nächste Folge“.</item>
+        <item>Direktsuche durch Einfügen eines IMDb-Links oder einer tt...-ID.</item>
+        <item>Eigene Poster (BetterPoster, RPDB) gelten jetzt auch für „Für dich“, „Top 10“ und „Meine Liste“.</item>
+        <item>Korrekturen beim Fokus der Staffelauswahl, beim Fortsetzen von Filmen aus „Weiterschauen“ und im Ambient-Modus.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Notflix-Schlüssel</string>
     <string name="notflix_tmdb_attribution">Dieses Produkt verwendet die TMDB-API, wird jedoch nicht von TMDB unterstützt oder zertifiziert.</string>
+    <string name="notflix_no_stream_addons_title">Keines deiner Add-ons liefert Videos</string>
+    <string name="notflix_show_watch_today_title">Schaltfläche „Was schauen?“ anzeigen</string>
+    <string name="notflix_show_watch_today_desc">Zeigt den Schnellzugriff oben rechts auf der Startseite.</string>
 </resources>

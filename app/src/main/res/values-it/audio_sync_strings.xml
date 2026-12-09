@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_sync_setting_title">Sincronizza sottotitoli con audio</string>
+    <string name="audio_sync_setting_description">Allinea i sottotitoli ai dialoghi quando la sincronizzazione automatica non trova una corrispondenza affidabile.</string>
+    <string name="audio_sync_model_title">Modello vocale inglese (%1$d MB)</string>
+    <string name="audio_sync_model_description">Facoltativo. Riconosce il parlato inglese e lo abbina ai sottotitoli esterni in inglese per una sincronizzazione più rapida e precisa. Usa più CPU e memoria.</string>
+    <string name="audio_sync_model_downloading">Download… %1$d%%</string>
+    <string name="audio_sync_model_ready">Scaricato. Se la riproduzione rallenta, eliminalo per sincronizzare solo con il rilevamento vocale.</string>
+    <string name="audio_sync_model_failed">Download non riuscito. Tocca per riprovare. Il rilevamento vocale continua a funzionare.</string>
+    <string name="audio_sync_model_download">Scarica</string>
+    <string name="audio_sync_model_delete">Elimina</string>
+    <string name="audio_sync_sampling_title">Campionamento audio</string>
+    <string name="audio_sync_sampling_description">Ascolta i dialoghi in anticipo per trovare prima la sincronizzazione.</string>
+    <string name="audio_sync_sampling_off">Disattivo</string>
+    <string name="audio_sync_sampling_low">Basso</string>
+    <string name="audio_sync_sampling_high">Alto</string>
+    <string name="audio_sync_sampling_off_description">Ascolta solo ciò che è in riproduzione, quindi la sincronizzazione richiede più tempo. Non funziona con il player mpv.</string>
+    <string name="audio_sync_sampling_low_description">Ascolta in anticipo alcune scene di dialogo su una connessione extra, fino a 75 MB per titolo. Usato anche al posto di Alto su reti a consumo.</string>
+    <string name="audio_sync_sampling_high_description">Sincronizzazione più rapida. Ascolta più scene in anticipo su più connessioni, di solito fino a 150 MB per titolo, e usa più CPU. Alcuni server limitano il numero di connessioni.</string>
+    <string name="licenses_attributions_audio_sync_title">Sincronizzazione audio sottotitoli</string>
+    <string name="licenses_attributions_audio_sync_body">Il rilevamento vocale usa i pesi Silero VAD v5 (MIT, Silero Team). Il riconoscimento vocale facoltativo usa sherpa-onnx (Apache-2.0, k2-fsa) e il suo modello inglese Zipformer GigaSpeech (Apache-2.0). Le note complete sono incluse nell\'app in licenses/audio_sync_NOTICE.md.</string>
+</resources>

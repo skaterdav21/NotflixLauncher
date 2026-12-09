@@ -189,13 +189,16 @@
     <string name="notflix_whats_new_about_title">इस संस्करण में नया</string>
     <string name="notflix_whats_new_about_subtitle">संस्करण %1$s के बदलाव देखें</string>
     <string-array name="notflix_whats_new_items">
-        <item>दिखावट में टिंटेड डार्क बैकग्राउंड के साथ थीम रंग और कस्टम टीवी इंटरफ़ेस आकार (60%–130%)।</item>
-        <item>प्रोफ़ाइल के अनुसार सुझाव बेहतर करने के लिए विवरण और बैनर पर «पसंद है» और «मेरे लिए नहीं» बटन।</item>
-        <item>एपिसोड रेटिंग अब SeriesGraph और TMDB बैकअप का उपयोग करती हैं ताकि लगभग हर शो में रेटिंग दिखे।</item>
-        <item>नकली या अनकैश्ड स्ट्रीम को स्वतः छोड़ना (10 प्रयास तक) और तेज़ एपिसोड ऑटोप्ले।</item>
-        <item>ऐड-ऑन का नाम बदलें, Top 10 पंक्तियाँ दिखाएँ/छिपाएँ और Notflix या सिस्टम कीबोर्ड चुनें।</item>
-        <item>बेहतर स्थानीय पोस्टर और स्थिरता सुधार।</item>
+        <item>Contextual help panel in Settings: see a clear explanation for every option as you move with the remote.</item>
+        <item>External .ttf and .otf subtitle fonts: import and pick your own fonts in Playback settings (ExoPlayer and MPV).</item>
+        <item>Smarter end-of-episode credits detection (chapters, subtitles, and runtime fallback) with live countdown on Next Episode.</item>
+        <item>Search directly by pasting an IMDb link or tt... ID.</item>
+        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
+        <item>Fixes for Season selector focus, resuming movies from Continue Watching, and Ambient Mode catalogs.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Notflix कुंजी</string>
     <string name="notflix_tmdb_attribution">यह उत्पाद TMDB API का उपयोग करता है लेकिन TMDB द्वारा समर्थित या प्रमाणित नहीं है।</string>
+    <string name="notflix_no_stream_addons_title">आपका कोई भी ऐड-ऑन वीडियो नहीं देता</string>
+    <string name="notflix_show_watch_today_title">Show "Watch today" button</string>
+    <string name="notflix_show_watch_today_desc">Show the quick-pick button in the top-right corner of Home.</string>
 </resources>

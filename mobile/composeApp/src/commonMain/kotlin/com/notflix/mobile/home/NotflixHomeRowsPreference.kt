@@ -12,6 +12,7 @@ internal object NotflixHomeRowsPreference {
     private const val SHOW_ADDON_NAME_KEY = "notflix_home_show_addon_name"
     private const val SHOW_MY_LIST_KEY = "notflix_home_show_my_list"
     private const val SHOW_FOR_YOU_KEY = "notflix_home_show_for_you"
+    private const val SHOW_TRAILER_FEED_KEY = "notflix_show_trailer_feed"
 
     private val _revision = MutableStateFlow(0)
     /** Bumps on every change so Home and Settings redraw. */
@@ -28,6 +29,11 @@ internal object NotflixHomeRowsPreference {
     fun showForYou(profileId: Int): Boolean = NotflixProfileStorage.loadBoolean(profileId, SHOW_FOR_YOU_KEY) ?: true
 
     fun setShowForYou(profileId: Int, show: Boolean) = save(profileId, SHOW_FOR_YOU_KEY, show)
+
+    /** The "Trailers" tab of the bottom bar; on by default, some people do not want it (promoter 30-11). */
+    fun showTrailerFeed(profileId: Int): Boolean = NotflixProfileStorage.loadBoolean(profileId, SHOW_TRAILER_FEED_KEY) ?: true
+
+    fun setShowTrailerFeed(profileId: Int, show: Boolean) = save(profileId, SHOW_TRAILER_FEED_KEY, show)
 
     fun showAddonName(profileId: Int): Boolean = NotflixProfileStorage.loadBoolean(profileId, SHOW_ADDON_NAME_KEY) ?: true
 

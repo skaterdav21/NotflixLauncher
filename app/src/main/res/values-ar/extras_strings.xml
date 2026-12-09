@@ -75,4 +75,9 @@
     <string name="extras_ui_scale_title">حجم الواجهة</string>
     <string name="extras_ui_scale_desc">يضبط الحجم العام للقوائم والملصقات والنصوص على التلفاز</string>
     <string name="extras_addon_rename_title">إعادة تسمية الإضافة</string>
+    <string name="notflix_show_my_list_title">إظهار صف «قائمتي»</string>
+    <string name="notflix_show_my_list_desc">العناوين التي حفظتها في الصفحة الرئيسية</string>
+    <string name="notflix_show_for_you_title">إظهار صف «لك»</string>
+    <string name="notflix_show_for_you_desc">توصيات حسب ما تشاهده، في الصفحة الرئيسية</string>
+    <string name="parental_age_rating">التصنيف العمري</string>
 </resources>

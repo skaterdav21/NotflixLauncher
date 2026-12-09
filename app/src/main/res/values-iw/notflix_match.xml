@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_match_title">Match</string>
+    <string name="notflix_match_subtitle">בחרו יחד מה לראות</string>
+    <string name="notflix_match_loading">מכינים כותרים…</string>
+    <string name="notflix_match_no_network">חברו את הטלוויזיה לרשת הביתית כדי להשתמש ב-Match.</string>
+    <string name="notflix_match_empty">לא ניתן היה לטעון כותרים. בדקו את החיבור ונסו שוב.</string>
+    <string name="notflix_match_nobody">ממתינים שמישהו יצטרף…</string>
+    <string name="notflix_match_start">התחלה</string>
+    <string name="notflix_match_scan">סרקו את הקוד בטלפון</string>
+    <string name="notflix_match_open_url">או פתחו את %1$s בדפדפן</string>
+    <string name="notflix_match_same_wifi">הטלפונים צריכים להיות באותה רשת Wi-Fi כמו הטלוויזיה.</string>
+    <string name="notflix_match_voting">מצביעים…</string>
+    <string name="notflix_match_voted">%1$d מתוך %2$d</string>
+    <string name="notflix_match_play">הפעלה</string>
+    <string name="notflix_match_keep">להמשיך לחפש</string>
+    <string name="notflix_match_results">אין הסכמה פה אחד. הכי הרבה קולות:</string>
+    <string name="notflix_match_no_results">לא הסכמתם על שום דבר</string>
+    <string name="notflix_match_exit">יציאה</string>
+    <string name="notflix_match_web_name">איך קוראים לך?</string>
+    <string name="notflix_match_web_join">הצטרפות</string>
+    <string name="notflix_match_web_waiting">ממתינים שהטלוויזיה תתחיל…</string>
+    <string name="notflix_match_web_in_room">%1$d בחדר</string>
+    <string name="notflix_match_web_yes">כן</string>
+    <string name="notflix_match_web_no">לא</string>
+    <string name="notflix_match_web_done">הצבעת על הכול! ממתינים לאחרים…</string>
+    <string name="notflix_match_web_match">MATCH!</string>
+    <string name="notflix_match_web_look_tv">הסתכלו על הטלוויזיה</string>
+    <string name="notflix_match_web_ended">סשן ה-Match הסתיים</string>
+    <string name="notflix_match_web_gone">חדר ה-Match הזה כבר לא קיים. סרקו שוב את הקוד בטלוויזיה.</string>
+    <string name="notflix_match_web_movie">סרט</string>
+    <string name="notflix_match_web_series">סדרה</string>
+    <string name="notflix_match_web_top">הכי הרבה קולות</string>
+    <string name="notflix_match_web_full">החדר מלא</string>
+</resources>

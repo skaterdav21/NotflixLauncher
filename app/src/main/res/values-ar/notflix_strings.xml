@@ -197,13 +197,16 @@
     <string name="notflix_whats_new_about_title">الجديد في هذا الإصدار</string>
     <string name="notflix_whats_new_about_subtitle">اطّلع على تغييرات الإصدار %1$s</string>
     <string-array name="notflix_whats_new_items">
-        <item>منتقي لون السمة مع خلفية داكنة متناغمة وحجم واجهة قابل للتخصيص على التلفاز (60%–130%) في المظهر.</item>
-        <item>زرا «أعجبني» و«لا يهمني» في التفاصيل واللافتة لتحسين التوصيات لكل ملف شخصي.</item>
-        <item>تقييمات الحلقات تستعين الآن بـ SeriesGraph وTMDB لتظهر التقييمات لمعظم المسلسلات.</item>
-        <item>تخطٍ تلقائي للروابط الوهمية أو غير المخزنة مؤقتاً (حتى 10 محاولات) وتشغيل تلقائي أسرع للحلقات.</item>
-        <item>إعادة تسمية الإضافات، وإظهار أو إخفاء صفوف أفضل 10، والاختيار بين لوحة مفاتيح Notflix أو النظام.</item>
-        <item>تحسين الملصقات المترجمة وإصلاحات للاستقرار.</item>
+        <item>Contextual help panel in Settings: see a clear explanation for every option as you move with the remote.</item>
+        <item>External .ttf and .otf subtitle fonts: import and pick your own fonts in Playback settings (ExoPlayer and MPV).</item>
+        <item>Smarter end-of-episode credits detection (chapters, subtitles, and runtime fallback) with live countdown on Next Episode.</item>
+        <item>Search directly by pasting an IMDb link or tt... ID.</item>
+        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
+        <item>Fixes for Season selector focus, resuming movies from Continue Watching, and Ambient Mode catalogs.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">مفتاح Notflix</string>
     <string name="notflix_tmdb_attribution">يستخدم هذا المنتج واجهة برمجة تطبيقات TMDB ولكنه غير معتمد أو مصادق عليه من TMDB.</string>
+    <string name="notflix_no_stream_addons_title">لا توجد إضافة من إضافاتك توفر مقاطع فيديو</string>
+    <string name="notflix_show_watch_today_title">Show "Watch today" button</string>
+    <string name="notflix_show_watch_today_desc">Show the quick-pick button in the top-right corner of Home.</string>
 </resources>

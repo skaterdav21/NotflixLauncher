@@ -171,6 +171,7 @@ sealed class Screen(val route: String) {
     /** Launcher: installed apps. */
     data object Apps : Screen("apps")
     data object Downloads : Screen("downloads")
+    data object Match : Screen("notflix_match")
     data object Settings : Screen("settings")
     data object LiveTv : Screen("live_tv")
     data object LiveTvPlayer : Screen("live_tv_player")

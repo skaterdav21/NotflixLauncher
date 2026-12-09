@@ -105,4 +105,12 @@
     <string name="silo_error_temporary_password">Thay đổi mật khẩu tạm thời trong ứng dụng web Silo trước, sau đó đăng nhập lại.</string>
     <string name="silo_error_password_off">Máy chủ này đã tắt đăng nhập bằng mật khẩu. Vui lòng sử dụng mã thay thế.</string>
     <string name="silo_error_too_many_tries">Quá nhiều lần thử. Vui lòng đợi một lúc rồi thử lại.</string>
+    <string name="plex_pin_wrong">Sai PIN. Hãy thử lại.</string>
+    <string name="plex_signing_in">Đang đăng nhập…</string>
+    <string name="plex_code_starting">Đang lấy mã…</string>
+    <string name="plex_code_expired">Mã này đã hết hạn.</string>
+    <string name="plex_new_code">Mã mới</string>
+    <string name="plex_user_pin">PIN</string>
+    <string name="plex_pin_hint">PIN</string>
+    <string name="plex_pin_title">PIN của %1$s</string>
 </resources>

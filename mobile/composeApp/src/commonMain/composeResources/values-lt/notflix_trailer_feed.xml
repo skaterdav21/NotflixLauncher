@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_nav_trailers">Anonsai</string>
+    <string name="notflix_show_trailer_feed_title">Rodyti skirtuką Anonsai</string>
+    <string name="notflix_show_trailer_feed_desc">Slinkite populiarių pavadinimų anonsus apatinėje juostoje</string>
+    <string name="notflix_trailers_empty">Šiuo metu anonsų nėra. Bandykite vėliau.</string>
+    <string name="notflix_trailers_sound_on">Garsas</string>
+    <string name="notflix_trailers_sound_off">Nutildyta</string>
+</resources>

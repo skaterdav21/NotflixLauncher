@@ -2,6 +2,7 @@
 <resources>
     <string name="notflix_offline_title">Preuzimanja</string>
     <string name="notflix_offline_receive">Primi s telefona</string>
+    <string name="notflix_offline_new_code">Osvježi kod</string>
     <string name="notflix_offline_pairing">Ručni unos: %1$s · %2$s. Kôd vrijedi 5 minuta.</string>
     <string name="notflix_offline_scan">Skenirajte kamerom telefona da otvorite Notflix preuzimanja.</string>
     <string name="notflix_offline_expired">Sesija je istekla. Odaberite Primi s telefona da se ponovo povežete.</string>
@@ -12,5 +13,4 @@
     <string name="notflix_offline_choose_source">Odaberite izvor za preuzimanje</string>
     <string name="notflix_offline_started">Preuzimanje je na čekanju</string>
     <string name="notflix_offline_failed">Ova datoteka se nije mogla otvoriti ili preuzeti. Pokušajte s direktnom video datotekom.</string>
-    <string name="notflix_offline_new_code">Osvježi kod</string>
 </resources>

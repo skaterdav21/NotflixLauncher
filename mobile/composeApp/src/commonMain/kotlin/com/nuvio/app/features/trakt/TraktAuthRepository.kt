@@ -197,6 +197,28 @@ object TraktAuthRepository : TrackingAuthProvider {
     private fun isTraktAuthCallback(url: String): Boolean =
         url == TraktConfig.REDIRECT_URI || url.startsWith("${TraktConfig.REDIRECT_URI}?")
 
+    private var unauthorizedToken: String? = null
+
+    /**
+     * Notflix (promoter 01-12): Trakt answered 401 to [accessToken]. As the TV does, renew it once and
+     * pull again; a renewal Trakt rejects disconnects Trakt (refreshTokenIfNeeded), so Continue watching
+     * falls back to Notflix sync and asks to reconnect instead of staying empty with a dead token.
+     */
+    fun onUnauthorized(accessToken: String) {
+        if (accessToken.isBlank() || accessToken != authState.accessToken || accessToken == unauthorizedToken) return
+        unauthorizedToken = accessToken
+        val profileId = currentProfileId
+        scope.launch {
+            val renewed = refreshTokenIfNeeded(force = true, profileId = profileId)
+            when {
+                renewed -> com.nuvio.app.core.sync.SyncManager.requestForegroundPull(profileId, force = true)
+                authState.accessToken == accessToken && authState.refreshToken.isNullOrBlank() -> invalidateCredentials(profileId)
+                // Network or Trakt down: the next 401 tries again.
+                authState.accessToken == accessToken -> unauthorizedToken = null
+            }
+        }
+    }
+
     suspend fun authorizedHeaders(profileId: Int = currentProfileId): Map<String, String>? {
         ensureLoaded(profileId)
         if (!authState.isAuthenticated) return null

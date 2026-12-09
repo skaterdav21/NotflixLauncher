@@ -2207,4 +2207,16 @@
     <string name="playback_unavailable_message">Noben dodatek z viri ne more predvajati tega naslova. Namestite ga v Nastavitve › Dodatki (vodniki na r/NotflixTV).</string>
     <string name="settings_home_screen_rows">Vrstice začetnega zaslona</string>
     <string name="settings_home_screen_rows_subtitle">Izberite vrstni red vrstic na začetnem zaslonu</string>
+    <string name="settings_p2p_cache_memory_only">Samo pomnilnik</string>
+    <string name="settings_p2p_cache_memory_only_description">Podatki torrenta ostanejo v RAM-u in se nikoli ne zapišejo v shrambo. Previjanje nazaj jih znova prenese.</string>
+    <string name="subtitle_style_customize_ass">Prilagodi slog ASS/SSA</string>
+    <string name="autosync_status_title">Stanje samodejne sinhronizacije</string>
+    <string name="autosync_status_synced">Sinhronizirano</string>
+    <string name="autosync_status_not_needed">Ni potrebno</string>
+    <string name="autosync_status_in_progress">V teku</string>
+    <string name="autosync_status_no_fit">Morda se ne ujema</string>
+    <string name="autosync_status_no_reference">Ni vgrajenih podnapisov</string>
+    <string name="autosync_status_failed">Neuspešno</string>
+    <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
+    <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
 </resources>

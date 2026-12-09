@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_nav_trailers">Trailery</string>
+    <string name="notflix_show_trailer_feed_title">Zobrazit kartu Trailery</string>
+    <string name="notflix_show_trailer_feed_desc">Listujte trailery populárních titulů ze spodní lišty</string>
+    <string name="notflix_trailers_empty">Teď nejsou žádné trailery. Zkuste to později.</string>
+    <string name="notflix_trailers_sound_on">Zvuk</string>
+    <string name="notflix_trailers_sound_off">Ztlumeno</string>
+</resources>

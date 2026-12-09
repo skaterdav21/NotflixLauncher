@@ -60,8 +60,8 @@ class NotflixAppearancePolicyTest {
     }
 
     @Test
-    fun the_bar_has_three_destinations_over_nuvios_four_tabs() {
-        assertEquals(3, NotflixDestination.entries.size)
+    fun the_bar_has_four_destinations_over_nuvios_four_tabs() {
+        assertEquals(4, NotflixDestination.entries.size)
         assertEquals(NotflixDestination.HOME, NotflixNavigation.destinationOf(AppScreenTab.Home))
         assertEquals(NotflixDestination.SEARCH, NotflixNavigation.destinationOf(AppScreenTab.Search))
         assertEquals(NotflixDestination.MY_NOTFLIX, NotflixNavigation.destinationOf(AppScreenTab.Library))
@@ -70,7 +70,8 @@ class NotflixAppearancePolicyTest {
 
     @Test
     fun every_destination_opens_a_tab_that_maps_back_to_it() {
-        for (destination in NotflixDestination.entries) {
+        // The trailer feed is drawn by the shell itself, over the tabs: no Nuvio tab maps back to it.
+        for (destination in NotflixDestination.entries - NotflixDestination.TRAILERS) {
             assertEquals(destination, NotflixNavigation.destinationOf(NotflixNavigation.tabFor(destination)))
         }
         assertEquals(AppScreenTab.Library, NotflixNavigation.tabFor(NotflixDestination.MY_NOTFLIX))

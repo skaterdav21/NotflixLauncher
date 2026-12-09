@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_no_sources_title">لا يحتوي Notflix على محتوى خاص به</string>
+    <string name="notflix_no_sources_body">لمشاهدة الأفلام والمسلسلات، أضف إضافات: انتقل إلى الإضافات، واختر «تثبيت إضافة» والصق الرابط (ينتهي عادةً بـ manifest.json). الأسهل من هاتفك: امسح رمز QR في الشاشة نفسها.</string>
+    <string name="notflix_no_sources_account">إذا كانت إضافاتك محفوظة في حساب Nuvio، فسجّل الدخول وستُحمَّل تلقائيًا.</string>
+    <string name="notflix_no_sources_action">إضافة إضافات</string>
+</resources>

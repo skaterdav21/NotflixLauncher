@@ -5,9 +5,11 @@
     <string name="notflix_tv_whats_new_version">Version %1$s</string>
     <string name="notflix_tv_whats_new_ack">Verstanden</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Plex Media Server: Melde dich mit einem Code auf plex.tv/link an.</item>
-        <item>Eigene Poster (BetterPoster, RPDB…) zwischen TV und Handy synchronisiert, und die Reihen „Meine Liste“ und „Für dich“ lassen sich ausblenden.</item>
-        <item>Untertitel zeigen ihren echten Namen und ihr Format, mit eigenem ASS/SSA-Stil und optionaler Synchronisierung per Audio.</item>
-        <item>Fast immer eine Altersfreigabe-Info, und die nächste Folge wird vorgeladen, damit sie sofort startet.</item>
+        <item>Kontext-Hilfe (i) in den Einstellungen: Tippe auf das Info-Symbol einer Option, um eine kurze Erklärung zu sehen.</item>
+        <item>„Nächste Folge“-Countdown wie bei Netflix: startet sofort mit 5-Sekunden-Balken während die Quelle parallel geladen wird und springt beim Tippen sofort weiter.</item>
+        <item>Schlauere Abspann-Erkennung über Kapitel, Dialogende in Untertiteln und Laufzeit.</item>
+        <item>Direktsuche durch Einfügen eines IMDb-Links oder einer tt...-ID.</item>
+        <item>Eigene Poster (BetterPoster, RPDB) gelten jetzt auch für „Für dich“, „Top 10“ und „Meine Liste“.</item>
+        <item>Feinschliff und Optimierung: kein überlappendes „Outro überspringen“ mehr über „Nächste Folge“ und geringere Last bei der Wiedergabe.</item>
     </string-array>
 </resources>

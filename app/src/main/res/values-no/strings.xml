@@ -1129,4 +1129,16 @@
     <string name="playback_unavailable_message">Ingen kildetillegg kan spille av denne tittelen. Installer et i Innstillinger › Tillegg (guider på r/NotflixTV).</string>
     <string name="settings_home_screen_rows">Rader på startskjermen</string>
     <string name="settings_home_screen_rows_subtitle">Velg rekkefølgen på radene på startskjermen</string>
+    <string name="settings_p2p_cache_memory_only">Bare minne</string>
+    <string name="settings_p2p_cache_memory_only_description">Torrentdata blir i RAM og skrives aldri til lagringen. Spoler du tilbake, lastes de ned på nytt.</string>
+    <string name="subtitle_style_customize_ass">Tilpass ASS/SSA-stil</string>
+    <string name="autosync_status_title">Status for autosynk</string>
+    <string name="autosync_status_synced">Synkronisert</string>
+    <string name="autosync_status_not_needed">Ikke nødvendig</string>
+    <string name="autosync_status_in_progress">Pågår</string>
+    <string name="autosync_status_no_fit">Passer kanskje ikke</string>
+    <string name="autosync_status_no_reference">Ingen innebygde undertekster</string>
+    <string name="autosync_status_failed">Mislyktes</string>
+    <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
+    <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
 </resources>

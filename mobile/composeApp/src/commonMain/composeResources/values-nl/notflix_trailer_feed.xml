@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_nav_trailers">Trailers</string>
+    <string name="notflix_show_trailer_feed_title">Tabblad Trailers tonen</string>
+    <string name="notflix_show_trailer_feed_desc">Swipe door trailers van populaire titels, via de onderste balk</string>
+    <string name="notflix_trailers_empty">Nu geen trailers. Probeer het later opnieuw.</string>
+    <string name="notflix_trailers_sound_on">Geluid</string>
+    <string name="notflix_trailers_sound_off">Gedempt</string>
+</resources>

@@ -569,11 +569,14 @@ private fun PlayerRuntimeController.recordingResumeProgress(): WatchProgress? {
 
 internal fun PlayerRuntimeController.loadSavedProgressFor(season: Int?, episode: Int?) {
     val isCloudLibraryPlayback = contentType.equals("cloud", ignoreCase = true)
-    val progressContentId = contentId
-    if (!isCloudLibraryPlayback && progressContentId == null) return
+    val rawContentId = contentId
+    if (!isCloudLibraryPlayback && rawContentId == null) return
 
     scope.launch {
         pendingResumeProgress = null
+        val progressContentId = rawContentId?.let {
+            watchProgressRepository.normalizeParentContentId(it, currentVideoId, profileId)
+        }
         val local = if (com.nuvio.tv.livetv.record.RecordingResume.isRecording(contentType)) {
             recordingResumeProgress()
         } else if (isCloudLibraryPlayback) {
@@ -622,7 +625,9 @@ internal fun PlayerRuntimeController.loadSavedProgressFor(season: Int?, episode:
  */
 internal suspend fun PlayerRuntimeController.loadSavedProgressSuspend(season: Int?, episode: Int?) {
     val isCloudLibraryPlayback = contentType.equals("cloud", ignoreCase = true)
-    val progressContentId = contentId
+    val progressContentId = contentId?.let {
+        watchProgressRepository.normalizeParentContentId(it, currentVideoId, profileId)
+    }
     if (!isCloudLibraryPlayback && progressContentId == null) return
 
     pendingResumeProgress = null
@@ -783,7 +788,7 @@ internal fun PlayerRuntimeController.tryApplyPendingResumeProgress(player: Playe
         else -> 0L
     }
 
-    if (target > 0L) {
+    if (target > 0L && kotlin.math.abs(player.currentPosition - target) > 2_500L) {
         player.seekTo(target)
     }
     _uiState.update { it.copy(pendingSeekPosition = null) }

@@ -189,13 +189,16 @@
     <string name="notflix_whats_new_about_title">Nyheter i denne versjonen</string>
     <string name="notflix_whats_new_about_subtitle">Se endringene i versjon %1$s</string>
     <string-array name="notflix_whats_new_items">
-        <item>Temafargevelger med tonet mørk bakgrunn og tilpassbar TV-grensesnittstørrelse (60 %–130 %) i Utseende.</item>
-        <item>«Liker» og «Ikke for meg» på detaljer og banner for bedre anbefalinger per profil.</item>
-        <item>Episodevurderinger bruker nå SeriesGraph og TMDB som reserve slik at nesten alle serier viser vurdering.</item>
-        <item>Automatisk hopping over falske eller ikke-bufrede strømmer (opptil 10 forsøk) og raskere autoavspilling av episoder.</item>
-        <item>Gi tillegg nytt navn, vis/skjul Topp 10-rader og velg mellom Notflix- eller systemtastatur.</item>
-        <item>Forbedrede lokaliserte plakater og stabilitetsrettelser.</item>
+        <item>Contextual help panel in Settings: see a clear explanation for every option as you move with the remote.</item>
+        <item>External .ttf and .otf subtitle fonts: import and pick your own fonts in Playback settings (ExoPlayer and MPV).</item>
+        <item>Smarter end-of-episode credits detection (chapters, subtitles, and runtime fallback) with live countdown on Next Episode.</item>
+        <item>Search directly by pasting an IMDb link or tt... ID.</item>
+        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
+        <item>Fixes for Season selector focus, resuming movies from Continue Watching, and Ambient Mode catalogs.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Notflix-nøkkel</string>
     <string name="notflix_tmdb_attribution">Dette produktet bruker TMDB API, men er ikke godkjent eller sertifisert av TMDB.</string>
+    <string name="notflix_no_stream_addons_title">Ingen av tilleggene dine gir videoer</string>
+    <string name="notflix_show_watch_today_title">Show "Watch today" button</string>
+    <string name="notflix_show_watch_today_desc">Show the quick-pick button in the top-right corner of Home.</string>
 </resources>

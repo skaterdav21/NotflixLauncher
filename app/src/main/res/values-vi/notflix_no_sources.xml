@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_no_sources_title">Notflix không có nội dung riêng</string>
+    <string name="notflix_no_sources_body">Để xem phim và chương trình, hãy thêm tiện ích: vào Tiện ích, chọn “Thiết lập tiện ích” và dán liên kết (thường kết thúc bằng manifest.json). Dùng điện thoại sẽ dễ hơn: quét mã QR trên cùng màn hình.</string>
+    <string name="notflix_no_sources_account">Nếu tiện ích của bạn được lưu trong tài khoản Nuvio, hãy đăng nhập và chúng sẽ tự tải.</string>
+    <string name="notflix_no_sources_action">Thêm tiện ích</string>
+</resources>

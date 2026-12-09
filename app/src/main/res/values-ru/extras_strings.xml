@@ -75,4 +75,9 @@
     <string name="extras_ui_scale_title">Размер интерфейса</string>
     <string name="extras_ui_scale_desc">Настраивает общий размер меню, постеров и текста на ТВ</string>
     <string name="extras_addon_rename_title">Переименовать дополнение</string>
+    <string name="notflix_show_my_list_title">Показывать ряд «Мой список»</string>
+    <string name="notflix_show_my_list_desc">Сохранённые вами названия на главной</string>
+    <string name="notflix_show_for_you_title">Показывать ряд «Для вас»</string>
+    <string name="notflix_show_for_you_desc">Рекомендации на основе того, что вы смотрите, на главной</string>
+    <string name="parental_age_rating">Возрастной рейтинг</string>
 </resources>

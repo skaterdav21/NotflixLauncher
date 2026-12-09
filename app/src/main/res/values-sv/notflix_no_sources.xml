@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_no_sources_title">Notflix har inget eget innehåll</string>
+    <string name="notflix_no_sources_body">Lägg till tillägg för att se filmer och serier: gå till Tillägg, välj ”Installera tillägg” och klistra in länken (den slutar oftast på manifest.json). Det är enklare från mobilen: skanna QR-koden på samma skärm.</string>
+    <string name="notflix_no_sources_account">Om dina tillägg finns sparade på ett Nuvio-konto, logga in så laddas de av sig själva.</string>
+    <string name="notflix_no_sources_action">Lägg till tillägg</string>
+</resources>

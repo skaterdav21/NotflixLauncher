@@ -601,17 +601,15 @@ class LayoutPreferenceDataStore @Inject constructor(
 
     suspend fun setCustomPosterUrlPattern(pattern: String) {
         store().edit { prefs ->
-            if (pattern.isBlank()) {
-                prefs.remove(customPosterUrlPatternKey)
-            } else {
-                prefs[customPosterUrlPatternKey] = pattern.trim()
-            }
+            // Store explicit empty string on clear so NotflixSettingsSyncService distinguishes
+            // "explicitly cleared by the user" from "untouched fresh device" (key absent).
+            prefs[customPosterUrlPatternKey] = pattern.trim()
         }
     }
 
     suspend fun clearCustomPosterSettings() {
         store().edit { prefs ->
-            prefs.remove(customPosterUrlPatternKey)
+            prefs[customPosterUrlPatternKey] = ""
             prefs.remove(customPosterEnabledScreensKey)
         }
     }

@@ -324,8 +324,19 @@ internal fun NotflixQuickPickScreen(
                         .clip(RoundedCornerShape(12.dp))
                         .background(NotflixColors.Card),
                 ) {
+                    val qpContext = coil3.compose.LocalPlatformContext.current
+                    val qpUrl = picked.banner ?: picked.poster
+                    val qpRequest = remember(qpUrl, qpContext) {
+                        qpUrl?.takeIf { it.isNotBlank() }?.let { url ->
+                            coil3.request.ImageRequest.Builder(qpContext)
+                                .data(url)
+                                .size(720, 405)
+                                .precision(coil3.size.Precision.INEXACT)
+                                .build()
+                        }
+                    }
                     AsyncImage(
-                        model = picked.banner ?: picked.poster,
+                        model = qpRequest,
                         contentDescription = picked.name,
                         contentScale = ContentScale.Crop,
                         modifier = Modifier.fillMaxSize(),

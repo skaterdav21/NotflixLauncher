@@ -75,4 +75,9 @@
     <string name="extras_ui_scale_title">Grensesnittstørrelse</string>
     <string name="extras_ui_scale_desc">Justerer den samlede størrelsen på menyer, plakater og tekst på TV</string>
     <string name="extras_addon_rename_title">Gi tillegg nytt navn</string>
+    <string name="notflix_show_my_list_title">Vis raden «Min liste»</string>
+    <string name="notflix_show_my_list_desc">De lagrede titlene dine på startsiden</string>
+    <string name="notflix_show_for_you_title">Vis raden «For deg»</string>
+    <string name="notflix_show_for_you_desc">Anbefalinger basert på det du ser, på startsiden</string>
+    <string name="parental_age_rating">Aldersgrense</string>
 </resources>

@@ -549,6 +549,10 @@ private fun PlayerScreenRuntime.BindPlayerUiVisibilityEffects() {
         snapshotSignals.isEnded,
         snapshotSignals.durationMs,
     ) {
+        notflixPlayingClock.tick(
+            playing = playbackSnapshot.isPlaying && !playbackSnapshot.isLoading,
+            nowMs = com.nuvio.app.features.watchprogress.WatchProgressClock.nowEpochMs(),
+        )
         ServerPlayback.onPlaybackSnapshot(
             url = activeSourceUrl,
             positionMs = playbackSnapshot.positionMs,
@@ -845,9 +849,13 @@ private fun PlayerScreenRuntime.BindPlayerMetadataAndSkipEffects() {
         }
     }
 
+    val playbackSecond = playbackSnapshot.positionMs / 1_000L
     LaunchedEffect(
         activePlaybackKey,
-        playbackSnapshot,
+        playbackSecond,
+        playbackSnapshot.durationMs,
+        playbackSnapshot.isLoading,
+        playbackSnapshot.isEnded,
         playbackSnapshotKey,
         initialSeekApplied,
         isScrubbingTimeline,

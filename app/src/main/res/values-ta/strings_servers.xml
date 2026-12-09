@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="servers_failure_remote_playback">வீட்டு நெட்வொர்க்கிற்கு வெளியே, Plex Pass அல்லது Remote Watch Pass இருந்தால் மட்டுமே இந்தச் சர்வரிலிருந்து இயக்க Plex அனுமதிக்கிறது.</string>
+    <string name="plex_code_waiting">குறியீடு உள்ளிடப்படும் வரை காத்திருக்கிறது…</string>
+    <string name="plex_servers_title">சர்வரைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="plex_servers_subtitle">Plex-இல் %1$s ஆக உள்நுழைந்துள்ளீர்கள்.</string>
+    <string name="plex_servers_finding">உங்கள் சர்வர்கள் தேடப்படுகின்றன…</string>
+    <string name="plex_servers_checking">ஒவ்வொரு சர்வரையும் அணுகும் வழி சரிபார்க்கப்படுகிறது…</string>
+    <string name="plex_servers_none">இந்தக் கணக்கிற்கு Plex Media Server எதுவும் இல்லை.</string>
+    <string name="plex_server_owned">உங்கள் சர்வர்</string>
+    <string name="plex_server_shared">உங்களுடன் பகிரப்பட்டது</string>
+    <string name="plex_reach_local">வீட்டு நெட்வொர்க்</string>
+    <string name="plex_reach_remote">இணையம்</string>
+    <string name="plex_reach_relay_detail">Plex Relay வீடியோ தரத்தைக் கட்டுப்படுத்துகிறது</string>
+    <string name="plex_users_title">Plex Home பயனரைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="plex_users_subtitle">%1$s-இல் யார் பார்க்கிறார்கள்?</string>
+    <string name="plex_user_admin">நிர்வாகி</string>
+    <string name="plex_user_managed">நிர்வகிக்கப்படும் பயனர்</string>
+    <string name="plex_pin_wrong">தவறான PIN. மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="plex_signing_in">உள்நுழைகிறது…</string>
+    <string name="plex_add_description">plex.tv/link-இல் குறியீட்டுடன் உள்நுழையவும்.</string>
+    <string name="plex_sign_in_subtitle">இந்த டிவியை உங்கள் Plex கணக்குடன் இணைக்கவும். உங்கள் Plex கடவுச்சொல் இங்கு ஒருபோதும் உள்ளிடப்படாது.</string>
+    <string name="plex_code_starting">குறியீடு பெறப்படுகிறது…</string>
+    <string name="plex_code_instructions">உங்கள் ஃபோன் அல்லது கணினியில் %1$s-ஐத் திறந்து, Plex-இல் உள்நுழைந்து இந்தக் குறியீட்டை உள்ளிடவும்.</string>
+    <string name="plex_code_expired">இந்தக் குறியீடு காலாவதியானது.</string>
+    <string name="plex_new_code">புதிய குறியீடு</string>
+    <string name="plex_reach_offline">ஆஃப்லைன்</string>
+    <string name="plex_reach_offline_detail">இந்த டிவியிலிருந்து அணுக முடியாது</string>
+    <string name="plex_reach_relay">Plex Relay</string>
+    <string name="plex_user_pin">PIN</string>
+    <string name="plex_pin_hint">PIN</string>
+    <string name="plex_pin_title">%1$s-க்கான PIN</string>
+</resources>

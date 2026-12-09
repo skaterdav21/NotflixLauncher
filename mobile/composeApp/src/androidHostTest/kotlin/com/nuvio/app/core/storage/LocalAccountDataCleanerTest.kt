@@ -42,6 +42,19 @@ class LocalAccountDataCleanerTest {
     }
 
     @Test
+    fun signingOutKeepsTheAppLanguage() {
+        val context = RuntimeEnvironment.getApplication()
+        com.nuvio.app.features.settings.ThemeSettingsStorage.initialize(context)
+        com.nuvio.app.features.settings.ThemeSettingsStorage.saveSelectedAppLanguage("es")
+
+        LocalAccountDataCleaner.wipePlatformStorage { PlatformLocalAccountDataCleaner.wipe() }
+
+        assertEquals("es", com.nuvio.app.features.settings.ThemeSettingsStorage.loadSelectedAppLanguage())
+        com.nuvio.app.features.settings.ThemeSettingsRepository.clearLocalState()
+        assertEquals("es", com.nuvio.app.features.settings.ThemeSettingsRepository.selectedAppLanguage.value.code)
+    }
+
+    @Test
     fun storageWipeClearsSnapshotsReloadedDuringAccountCleanup() {
         val initialGeneration = ContinueWatchingEnrichmentCache.generation.value
         assertTrue(save("old account", initialGeneration))

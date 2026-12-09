@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_nav_trailers">予告編</string>
+    <string name="notflix_show_trailer_feed_title">予告編タブを表示</string>
+    <string name="notflix_show_trailer_feed_desc">下のバーから人気作品の予告編をスワイプで楽しめます</string>
+    <string name="notflix_trailers_empty">現在、予告編はありません。後でもう一度お試しください。</string>
+    <string name="notflix_trailers_sound_on">サウンド</string>
+    <string name="notflix_trailers_sound_off">ミュート</string>
+</resources>

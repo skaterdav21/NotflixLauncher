@@ -3431,4 +3431,16 @@
     <string name="notflix_billboard_select">Pilih judul %1$d dari %2$d</string>
     <string name="settings_home_screen_rows">Baris Layar Beranda</string>
     <string name="settings_home_screen_rows_subtitle">Pilih urutan baris di layar beranda Anda</string>
+    <string name="settings_p2p_cache_memory_only">Hanya memori</string>
+    <string name="settings_p2p_cache_memory_only_description">Data torrent tetap di RAM dan tidak pernah ditulis ke penyimpanan. Memundurkan video akan mengunduhnya lagi.</string>
+    <string name="subtitle_style_customize_ass">Sesuaikan gaya ASS/SSA</string>
+    <string name="autosync_status_title">Status Sinkronisasi Otomatis</string>
+    <string name="autosync_status_synced">Tersinkron</string>
+    <string name="autosync_status_not_needed">Tidak perlu</string>
+    <string name="autosync_status_in_progress">Sedang berjalan</string>
+    <string name="autosync_status_no_fit">Mungkin tidak cocok</string>
+    <string name="autosync_status_no_reference">Tidak ada subtitle tertanam</string>
+    <string name="autosync_status_failed">Gagal</string>
+    <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
+    <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
 </resources>

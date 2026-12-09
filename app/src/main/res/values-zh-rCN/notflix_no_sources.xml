@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_no_sources_title">Notflix 本身不提供内容</string>
+    <string name="notflix_no_sources_body">要观看电影和剧集，请添加扩展：前往“扩展”，选择“安装扩展”并粘贴链接（通常以 manifest.json 结尾）。用手机更方便：扫描同一屏幕上的二维码。</string>
+    <string name="notflix_no_sources_account">如果你的扩展保存在 Nuvio 账户中，登录后会自动加载。</string>
+    <string name="notflix_no_sources_action">添加扩展</string>
+</resources>

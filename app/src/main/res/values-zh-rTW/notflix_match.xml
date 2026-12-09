@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_match_title">Match</string>
+    <string name="notflix_match_subtitle">一起決定看什麼</string>
+    <string name="notflix_match_loading">正在準備片單…</string>
+    <string name="notflix_match_no_network">請將電視連接到家用網路以使用 Match。</string>
+    <string name="notflix_match_empty">無法載入片單。請檢查網路連線後再試一次。</string>
+    <string name="notflix_match_nobody">正在等待有人加入…</string>
+    <string name="notflix_match_start">開始</string>
+    <string name="notflix_match_scan">用手機掃描 QR 碼</string>
+    <string name="notflix_match_open_url">或在瀏覽器中開啟 %1$s</string>
+    <string name="notflix_match_same_wifi">手機需要和電視連到同一個 Wi-Fi。</string>
+    <string name="notflix_match_voting">投票中…</string>
+    <string name="notflix_match_voted">%1$d / %2$d</string>
+    <string name="notflix_match_play">播放</string>
+    <string name="notflix_match_keep">繼續找</string>
+    <string name="notflix_match_results">沒有全員一致。得票最多：</string>
+    <string name="notflix_match_no_results">你們什麼都沒達成共識</string>
+    <string name="notflix_match_exit">離開</string>
+    <string name="notflix_match_web_name">你叫什麼名字？</string>
+    <string name="notflix_match_web_join">加入</string>
+    <string name="notflix_match_web_waiting">正在等待電視開始…</string>
+    <string name="notflix_match_web_in_room">房間裡有 %1$d 人</string>
+    <string name="notflix_match_web_yes">想看</string>
+    <string name="notflix_match_web_no">跳過</string>
+    <string name="notflix_match_web_done">你已經全部投完！正在等待其他人…</string>
+    <string name="notflix_match_web_match">MATCH!</string>
+    <string name="notflix_match_web_look_tv">快看電視</string>
+    <string name="notflix_match_web_ended">本次 Match 已結束</string>
+    <string name="notflix_match_web_gone">這個 Match 房間已不存在。請重新掃描電視上的 QR 碼。</string>
+    <string name="notflix_match_web_movie">電影</string>
+    <string name="notflix_match_web_series">影集</string>
+    <string name="notflix_match_web_top">得票最多</string>
+    <string name="notflix_match_web_full">房間已滿</string>
+</resources>

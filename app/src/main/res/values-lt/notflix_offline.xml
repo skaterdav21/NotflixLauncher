@@ -2,6 +2,7 @@
 <resources>
     <string name="notflix_offline_title">Atsisiuntimai</string>
     <string name="notflix_offline_receive">Gauti iš telefono</string>
+    <string name="notflix_offline_new_code">Atnaujinti kodą</string>
     <string name="notflix_offline_pairing">Rankinis įvedimas: %1$s · %2$s. Kodas galioja 5 minutes.</string>
     <string name="notflix_offline_scan">Nuskaitykite telefono kamera, kad atidarytumėte Notflix atsisiuntimus.</string>
     <string name="notflix_offline_expired">Seansas baigėsi. Pasirinkite „Gauti iš telefono“, kad prisijungtumėte iš naujo.</string>
@@ -12,5 +13,4 @@
     <string name="notflix_offline_choose_source">Pasirinkite šaltinį atsisiuntimui</string>
     <string name="notflix_offline_started">Atsisiuntimas įtrauktas į eilę</string>
     <string name="notflix_offline_failed">Nepavyko atidaryti ar atsisiųsti šio failo. Pabandykite tiesioginį vaizdo failą.</string>
-    <string name="notflix_offline_new_code">Atnaujinti kodą</string>
 </resources>

@@ -32,8 +32,6 @@ tools
 AGENTS.md
 PERFORMANCE_FINDINGS.md
 scripts/*
-!scripts/build-ios-ipa.sh
-!scripts/prepare-ios-dependencies.sh
 !scripts/sign-ios-device-app.py
 iosApp/Configuration/DeviceSigning.local.json
 

@@ -3909,4 +3909,8 @@
     <string name="anilist_phone_input_prompt">Paste the AniList access token, or the address of the page AniList sent you to.</string>
     <string name="anilist_phone_input_placeholder">Token or address</string>
     <string name="anilist_no_network">Connect to your home network to send the token from a phone.</string>
+    <string name="settings_p2p_cache_memory_only">Memory only</string>
+    <string name="settings_p2p_cache_memory_only_description">Torrent data stays in RAM and is never written to storage. Seeking back downloads it again.</string>
+    <string name="notflix_direct_play_title">Direct play (Play only)</string>
+    <string name="notflix_direct_play_sub">Start playback right away when selecting a title. Long-press to open details.</string>
 </resources>

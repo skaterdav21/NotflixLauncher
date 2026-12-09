@@ -3567,4 +3567,9 @@
     <string name="autosync_status_title">حالة المزامنة التلقائية</string>
     <string name="settings_home_screen_rows">صفوف الشاشة الرئيسية</string>
     <string name="settings_home_screen_rows_subtitle">اختر ترتيب الصفوف على شاشتك الرئيسية</string>
+    <string name="settings_p2p_cache_memory_only">الذاكرة فقط</string>
+    <string name="settings_p2p_cache_memory_only_description">تبقى بيانات التورنت في الذاكرة العشوائية ولا تُكتب أبدًا في التخزين. الرجوع للخلف يعيد تنزيلها.</string>
+    <string name="subtitle_style_customize_ass">تخصيص تنسيق ASS/SSA</string>
+    <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
+    <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
 </resources>

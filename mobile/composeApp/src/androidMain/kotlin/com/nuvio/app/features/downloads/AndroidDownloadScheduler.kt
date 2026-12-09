@@ -54,36 +54,31 @@ internal class AndroidDownloadScheduler(val context: Context) {
         val previous = store.get(item.fileName)
         val transfer = store.begin(item)
         val existing = previous?.generation == transfer.generation
-        if (existing && Build.VERSION.SDK_INT >= 34) return transfer
         try {
-            if (Build.VERSION.SDK_INT >= 34) {
-                check(jobScheduler().schedule(buildJob(transfer)) == JobScheduler.RESULT_SUCCESS) {
-                    "Android could not start the download. Open the app and try again."
-                }
-            } else {
-                val work = OneTimeWorkRequestBuilder<DownloadsTransferWorker>()
-                    .setInputData(workDataOf(FILE_NAME to item.fileName, GENERATION to transfer.generation))
-                    .setConstraints(
-                        Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).apply {
-                            if (item.allowMobileData == false && Build.VERSION.SDK_INT >= 28) {
-                                setRequiredNetworkRequest(wifiDownloadNetworkRequest(), NetworkType.CONNECTED)
-                            }
-                        }.build(),
-                    )
-                    .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 30, TimeUnit.SECONDS)
-                    .build()
-                val operation = WorkManager.getInstance(context).enqueueUniqueWork(
-                    workName(transfer), if (existing) ExistingWorkPolicy.KEEP else ExistingWorkPolicy.REPLACE, work,
+            // Use WorkManager across all Android versions (including API 34+): user-initiated JobScheduler
+            // jobs are frequently stopped by Android 14/15/16 OEM ROMs (HyperOS/ColorOS/OneUI) with quota/user reasons.
+            val work = OneTimeWorkRequestBuilder<DownloadsTransferWorker>()
+                .setInputData(workDataOf(FILE_NAME to item.fileName, GENERATION to transfer.generation))
+                .setConstraints(
+                    Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).apply {
+                        if (item.allowMobileData == false && Build.VERSION.SDK_INT >= 28) {
+                            setRequiredNetworkRequest(wifiDownloadNetworkRequest(), NetworkType.CONNECTED)
+                        }
+                    }.build(),
                 )
-                operation.result.addListener({
-                    try {
-                        operation.result.get()
-                    } catch (error: Exception) {
-                        fail(transfer, error)
-                        notifyCurrent(item.fileName)
-                    }
-                }, ContextCompat.getMainExecutor(context))
-            }
+                .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 30, TimeUnit.SECONDS)
+                .build()
+            val operation = WorkManager.getInstance(context).enqueueUniqueWork(
+                workName(transfer), if (existing) ExistingWorkPolicy.KEEP else ExistingWorkPolicy.REPLACE, work,
+            )
+            operation.result.addListener({
+                try {
+                    operation.result.get()
+                } catch (error: Exception) {
+                    fail(transfer, error)
+                    notifyCurrent(item.fileName)
+                }
+            }, ContextCompat.getMainExecutor(context))
         } catch (error: Exception) {
             fail(transfer, error)
         }
@@ -112,15 +107,10 @@ internal class AndroidDownloadScheduler(val context: Context) {
         context.getSystemService(JobScheduler::class.java).forNamespace(JOB_NAMESPACE)
 
     fun restore(item: DownloadItem): DownloadItem {
-        var transfer = store.get(item.fileName)?.takeIf { it.item.id == item.id }
+        val transfer = store.get(item.fileName)?.takeIf { it.item.id == item.id }
             ?: return if (item.status == DownloadStatus.Downloading) {
                 item.copy(status = DownloadStatus.Paused, errorMessage = null)
             } else item
-        if (transfer.item.status == DownloadStatus.Downloading && Build.VERSION.SDK_INT >= 34 &&
-            jobScheduler().getPendingJob(transfer.jobId) == null) {
-            pause(item.fileName)
-            transfer = store.get(item.fileName) ?: transfer
-        }
         return transfer.item
     }
 
@@ -152,8 +142,10 @@ internal class AndroidDownloadScheduler(val context: Context) {
     }
 
     private fun cancelScheduled(transfer: AndroidDownloadTransfer) {
-        if (Build.VERSION.SDK_INT >= 34) jobScheduler().cancel(transfer.jobId)
-        else WorkManager.getInstance(context).cancelUniqueWork(workName(transfer))
+        WorkManager.getInstance(context).cancelUniqueWork(workName(transfer))
+        if (Build.VERSION.SDK_INT >= 34) {
+            runCatching { jobScheduler().cancel(transfer.jobId) }
+        }
     }
 
     suspend fun execute(
@@ -289,8 +281,7 @@ internal class AndroidDownloadScheduler(val context: Context) {
 
 internal fun NetworkCapabilities.isDownloadWifi(): Boolean =
     hasTransport(NetworkCapabilities.TRANSPORT_WIFI) &&
-        hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
-        hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_VPN)
+        hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
 
 internal fun wifiDownloadNetworkRequest(): NetworkRequest =
     NetworkRequest.Builder()

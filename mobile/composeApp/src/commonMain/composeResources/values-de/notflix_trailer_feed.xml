@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_nav_trailers">Trailer</string>
+    <string name="notflix_show_trailer_feed_title">Tab „Trailer“ anzeigen</string>
+    <string name="notflix_show_trailer_feed_desc">Wische durch Trailer zu beliebten Titeln, über die untere Leiste</string>
+    <string name="notflix_trailers_empty">Gerade keine Trailer. Versuche es später erneut.</string>
+    <string name="notflix_trailers_sound_on">Ton</string>
+    <string name="notflix_trailers_sound_off">Stumm</string>
+</resources>

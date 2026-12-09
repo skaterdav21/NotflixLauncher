@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_no_sources_title">Notflix میں اپنا کوئی مواد نہیں</string>
+    <string name="notflix_no_sources_body">فلمیں اور سیریز دیکھنے کے لیے ایڈ آن شامل کریں: ایڈ آنز کھولیں، ایڈ آن کا لنک پیسٹ کریں (عموماً manifest.json پر ختم ہوتا ہے) اور “Addon انسٹال کریں” دبائیں۔</string>
+    <string name="notflix_no_sources_account">اگر آپ کے ایڈ آنز Nuvio اکاؤنٹ میں محفوظ ہیں تو سائن ان کریں، وہ خود لوڈ ہو جائیں گے۔</string>
+    <string name="notflix_no_sources_action">ایڈ آن شامل کریں</string>
+</resources>

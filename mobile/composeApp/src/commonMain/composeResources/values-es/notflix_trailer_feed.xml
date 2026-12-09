@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notflix_nav_trailers">Tráileres</string>
+    <string name="notflix_show_trailer_feed_title">Mostrar la pestaña Tráileres</string>
+    <string name="notflix_show_trailer_feed_desc">Desliza por los tráileres de lo más popular, desde la barra inferior</string>
+    <string name="notflix_trailers_empty">Ahora mismo no hay tráileres. Vuelve a intentarlo más tarde.</string>
+    <string name="notflix_trailers_sound_on">Sonido</string>
+    <string name="notflix_trailers_sound_off">Silencio</string>
+</resources>
