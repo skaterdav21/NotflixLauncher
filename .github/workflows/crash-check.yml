@@ -59,8 +59,7 @@ jobs:
           arch: ${{ matrix.arch }}
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
-          script: |
-            adb install -r -g Notflix-universal.apk || adb install -r Notflix-universal.apk ; adb shell getprop ro.product.cpu.abilist ; adb logcat -c ; PKG=$(adb shell pm list packages | grep -o 'com.nuvio.tv.notflixlauncher[a-z.]*' | head -1) ; echo "package $PKG" ; adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 || adb shell monkey -p $PKG -c android.intent.category.LEANBACK_LAUNCHER 1 ; sleep 25 ; adb exec-out screencap -p > shot1.png ; adb shell uiautomator dump /sdcard/ui1.xml ; adb pull /sdcard/ui1.xml ui1.xml || true ; adb shell input keyevent KEYCODE_DPAD_CENTER ; sleep 4 ; adb shell input tap 540 960 ; sleep 20 ; adb exec-out screencap -p > shot2.png ; adb shell uiautomator dump /sdcard/ui2.xml ; adb pull /sdcard/ui2.xml ui2.xml || true ; adb shell input keyevent KEYCODE_DPAD_CENTER ; sleep 15 ; adb exec-out screencap -p > shot3.png ; adb logcat -d -v threadtime > logcat.txt ; true
+          script: bash repo/.github/scripts/crash_drive.sh Notflix-universal.apk
 
       - name: Save crash to ci-logs
         if: always()
@@ -68,22 +67,23 @@ jobs:
           out="crash-${{ matrix.target }}-${{ matrix.api }}-${{ matrix.arch }}.txt"
           {
             echo "Crash check ${{ matrix.target }} API ${{ matrix.api }} ${{ matrix.arch }} run ${{ github.run_id }}"
-            grep -m3 "abilist\|INSTALL_FAILED" logcat.txt || true
-            echo "== Crashes"
-            grep -n -A60 "FATAL EXCEPTION\|AndroidRuntime: Process\|Fatal signal" logcat.txt | head -400 || true
-            echo "== App log tail"
-            grep -i "nuvio\|notflix\|AndroidRuntime\|ActivityManager" logcat.txt | tail -150 || true
-            echo "== Screens"
-            for f in ui1.xml ui2.xml; do echo "-- $f"; [ -f $f ] && grep -o 'text="[^"]*"' $f | grep -v 'text=""' | head -40; done
+            cat steps.txt
+            echo "== App crashes"
+            grep -n -B2 -A70 "Process: com.nuvio" logcat.txt | head -300 || true
+            echo "== App errors"
+            grep -E " [EF] " logcat.txt | grep -iE "nuvio|notflix|compose|hilt" | tail -60 || true
           } > /tmp/$out
           cd repo
           git config user.name ci; git config user.email ci@users.noreply.github.com
-          git fetch origin ci-logs && git checkout ci-logs || git checkout --orphan ci-logs
-          git rm -rq --cached . 2>/dev/null || true
-          cp /tmp/$out $out
-          git add $out
-          git commit -qm "crash check ${{ matrix.target }}" || true
-          for i in 1 2 3; do git pull -q --rebase origin ci-logs 2>/dev/null; git push -q origin HEAD:ci-logs && break; sleep 5; done
+          for i in 1 2 3 4 5; do
+            if git fetch -q origin ci-logs; then git checkout -qf -B ci-logs FETCH_HEAD
+            else git checkout -q --orphan ci-logs; git rm -rq --cached . >/dev/null 2>&1; fi
+            cp /tmp/$out $out
+            git add $out
+            git commit -qm "crash check $out" || true
+            git push -q origin HEAD:ci-logs && break
+            sleep $((RANDOM % 10 + 3))
+          done
 
       - uses: actions/upload-artifact@v4
         if: always()
@@ -91,5 +91,5 @@ jobs:
           name: crash-${{ matrix.target }}-${{ matrix.api }}-${{ matrix.arch }}
           path: |
             logcat.txt
-            shot*.png
+            steps.txt
             ui*.xml
