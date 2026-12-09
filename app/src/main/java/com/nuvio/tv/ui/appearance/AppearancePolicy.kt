@@ -7,13 +7,14 @@ import com.nuvio.tv.domain.model.NotflixCardSize
 import com.nuvio.tv.BuildConfig
 
 object AppearancePolicy {
+    /** Notflix Launcher's own app ID, plus the lab build and the public Notflix release; never Nuvio's own packages.
+     *  Declared first: NOTFLIX_AVAILABLE below reads it while the object initializes. */
+    private val NOTFLIX_APP_IDS = setOf("com.notflix.tv", "com.nuvio.tv.notflixlauncher")
+
     // Open only after the B renderer/harness is verified, never for other variants.
     private const val RENDERER_READY = true
     val NOTFLIX_AVAILABLE = laboratoryAvailable(BuildConfig.FLAVOR, BuildConfig.BUILD_TYPE,
         BuildConfig.APPLICATION_ID, RENDERER_READY)
-
-    /** Notflix Launcher's own app ID, plus the lab build and the public Notflix release; never Nuvio's own packages. */
-    private val NOTFLIX_APP_IDS = setOf("com.notflix.tv", "com.nuvio.tv.notflixlauncher")
 
     fun laboratoryAvailable(flavor: String, buildType: String, applicationId: String, rendererReady: Boolean): Boolean =
         rendererReady && flavor == "full" && (
