@@ -1,0 +1,81 @@
+name: Crash check
+
+# Installs the latest release in emulators, opens it, picks the first profile with OK,
+# and saves any crash to the ci-logs branch (crash-<target>.txt).
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to test (blank = latest)
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: android-tv
+            api: 34
+          - target: google_apis
+            api: 34
+    steps:
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Download APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="${{ github.event.inputs.tag }}"
+          gh release download $tag -R ${{ github.repository }} -p 'Notflix-universal.apk' -D .
+          ls -la
+
+      - name: Run in emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: ${{ matrix.target }}
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: |
+            adb install -r -g Notflix-universal.apk || adb install -r Notflix-universal.apk ; adb shell getprop ro.product.cpu.abilist ; adb logcat -c ; PKG=$(adb shell pm list packages | grep -o 'com.nuvio.tv.notflixlauncher[a-z.]*' | head -1) ; echo "package $PKG" ; adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 || adb shell monkey -p $PKG -c android.intent.category.LEANBACK_LAUNCHER 1 ; sleep 25 ; adb exec-out screencap -p > shot1.png ; adb shell uiautomator dump /sdcard/ui1.xml ; adb pull /sdcard/ui1.xml ui1.xml || true ; adb shell input keyevent KEYCODE_DPAD_CENTER ; sleep 4 ; adb shell input tap 540 960 ; sleep 20 ; adb exec-out screencap -p > shot2.png ; adb shell uiautomator dump /sdcard/ui2.xml ; adb pull /sdcard/ui2.xml ui2.xml || true ; adb shell input keyevent KEYCODE_DPAD_CENTER ; sleep 15 ; adb exec-out screencap -p > shot3.png ; adb logcat -d -v threadtime > logcat.txt ; true
+
+      - name: Save crash to ci-logs
+        if: always()
+        run: |
+          out="crash-${{ matrix.target }}.txt"
+          {
+            echo "Crash check ${{ matrix.target }} API ${{ matrix.api }} run ${{ github.run_id }}"
+            echo "== Crashes"
+            grep -n -A60 "FATAL EXCEPTION\|AndroidRuntime: Process\|Fatal signal" logcat.txt | head -400 || true
+            echo "== App log tail"
+            grep -i "nuvio\|notflix\|AndroidRuntime\|ActivityManager" logcat.txt | tail -150 || true
+            echo "== Screens"
+            for f in ui1.xml ui2.xml; do echo "-- $f"; [ -f $f ] && grep -o 'text="[^"]*"' $f | grep -v 'text=""' | head -40; done
+          } > /tmp/$out
+          git config user.name ci; git config user.email ci@users.noreply.github.com
+          git fetch origin ci-logs && git checkout ci-logs || git checkout --orphan ci-logs
+          git rm -rq --cached . 2>/dev/null || true
+          cp /tmp/$out $out
+          git add $out
+          git commit -qm "crash check ${{ matrix.target }}" || true
+          for i in 1 2 3; do git pull -q --rebase origin ci-logs 2>/dev/null; git push -q origin HEAD:ci-logs && break; sleep 5; done
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: crash-${{ matrix.target }}
+          path: |
+            logcat.txt
+            shot*.png
+            ui*.xml
