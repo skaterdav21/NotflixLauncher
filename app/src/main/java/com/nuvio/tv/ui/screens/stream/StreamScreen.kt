@@ -494,27 +494,7 @@ fun StreamScreen(
                 }
             }
 
-        StreamScreenContent(
-            uiState = uiState,
-            resumeText = resumeText,
-            badgeSettings = streamBadgeSettings,
-            sharedStream = sharedStream.takeUnless { downloadSelection },
-            partySource = partySource.takeUnless { downloadSelection },
-            focusedStreamIndex = focusedStreamIndex,
-            shouldRestoreFocusedStream = restoreFocusedStream,
-            onAddonFilterSelected = { viewModel.onEvent(StreamScreenEvent.OnAddonFilterSelected(it)) },
-            onRefresh = { viewModel.onEvent(StreamScreenEvent.OnRefresh) },
-            onSharedStreamSelected = { stream ->
-                        scope.coroutineLaunch {
-                            val playbackInfo = viewModel.resolveStreamForPlayback(stream, saveLastLink = false)
-                            if (playbackInfo != null) {
-                                pendingRestoreOnResume = true
-                                routePlayback(playbackInfo)
-                                viewModel.onEvent(StreamScreenEvent.OnAutoPlayConsumed)
-                            }
-                        }
-                    },
-            onStreamSelected = { stream ->
+        val selectStream: (Stream) -> Unit = { stream ->
                         val currentIndex = uiState.filteredStreams.indexOfFirst {
                             it.url == stream.url &&
                                 it.infoHash == stream.infoHash &&
@@ -557,7 +537,53 @@ fun StreamScreen(
                                 viewModel.onEvent(StreamScreenEvent.OnAutoPlayConsumed)
                             }
                         }
+                    }
+
+        StreamScreenContent(
+            uiState = uiState,
+            resumeText = resumeText,
+            badgeSettings = streamBadgeSettings,
+            sharedStream = sharedStream.takeUnless { downloadSelection },
+            partySource = partySource.takeUnless { downloadSelection },
+            focusedStreamIndex = focusedStreamIndex,
+            shouldRestoreFocusedStream = restoreFocusedStream,
+            onAddonFilterSelected = { viewModel.onEvent(StreamScreenEvent.OnAddonFilterSelected(it)) },
+            onRefresh = { viewModel.onEvent(StreamScreenEvent.OnRefresh) },
+            onSharedStreamSelected = { stream ->
+                        scope.coroutineLaunch {
+                            val playbackInfo = viewModel.resolveStreamForPlayback(stream, saveLastLink = false)
+                            if (playbackInfo != null) {
+                                pendingRestoreOnResume = true
+                                routePlayback(playbackInfo)
+                                viewModel.onEvent(StreamScreenEvent.OnAutoPlayConsumed)
+                            }
+                        }
                     },
+            onStreamSelected = selectStream,
+            onMarkNotWorking = { viewModel.markNotWorking(it) },
+            shownStreamCount = viewModel.shownStreamCount(),
+            canPlayBest = viewModel.canPlayBest(),
+            bestDetail = bestDetail,
+            onPlayBest = {
+                // Ranking a long list is heavy: do it off the main thread, then play on it.
+                // A tap while the last one is still ranking is ignored, so it cannot play twice.
+                if (playBestBusy.compareAndSet(false, true)) {
+                    scope.coroutineLaunch {
+                        try {
+                            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+                                viewModel.bestMatchStream()
+                            }?.let(selectStream)
+                        } finally {
+                            playBestBusy.set(false)
+                        }
+                    }
+                }
+            },
+            onListSortSelected = { viewModel.onEvent(StreamScreenEvent.OnListSortSelected(it)) },
+            onInstantOnlyChanged = { viewModel.onEvent(StreamScreenEvent.OnInstantOnlyChanged(it)) },
+            onListFiltersChanged = { viewModel.onEvent(StreamScreenEvent.OnListFiltersChanged(it)) },
+            onRememberChanged = { viewModel.onEvent(StreamScreenEvent.OnRememberListChoicesChanged(it)) },
+            onClearFilters = { viewModel.onEvent(StreamScreenEvent.OnClearListFilters) },
             onRestoreFocusedStreamHandled = {
                         restoreFocusedStream = false
                         if (restoreSourceSelection) {
@@ -667,6 +693,17 @@ internal fun StreamScreenContent(
     downloadSelected: Boolean = false,
     downloadSelection: Boolean = false,
     onToggleDownload: (() -> Unit)? = null,
+    // Launcher: Play best, Sort and Filters above the list, and hold OK to mark a source not working.
+    onMarkNotWorking: (Stream) -> Unit = {},
+    shownStreamCount: Int = uiState.filteredStreams.size,
+    canPlayBest: Boolean = false,
+    bestDetail: String? = null,
+    onPlayBest: () -> Unit = {},
+    onListSortSelected: (com.nuvio.tv.data.local.StreamListSort) -> Unit = {},
+    onInstantOnlyChanged: (Boolean) -> Unit = {},
+    onListFiltersChanged: (com.nuvio.tv.core.player.StreamListFilters) -> Unit = {},
+    onRememberChanged: (Boolean) -> Unit = {},
+    onClearFilters: () -> Unit = {},
 ) {
     val notflix = LocalNotflixPresentation.current.active
     val showOverlay = uiState.showDirectAutoPlayOverlay || uiState.externalPlayerOverlayVisible
@@ -723,6 +760,22 @@ internal fun StreamScreenContent(
                 hasBadgeRules = badgeSettings.rules.hasImport,
                 onAddonFilterSelected = onAddonFilterSelected,
                 onRefresh = onRefresh,
+                listSort = uiState.listSort,
+                playBestEnabled = uiState.playBestEnabled,
+                instantOnly = uiState.instantOnly,
+                listFilters = uiState.listFilters,
+                rememberListChoices = uiState.rememberListChoices,
+                totalStreamCount = uiState.allStreams.size,
+                shownStreamCount = shownStreamCount,
+                canPlayBest = canPlayBest,
+                onPlayBest = onPlayBest,
+                bestDetail = bestDetail,
+                onListSortSelected = onListSortSelected,
+                onInstantOnlyChanged = onInstantOnlyChanged,
+                onListFiltersChanged = onListFiltersChanged,
+                onRememberChanged = onRememberChanged,
+                onClearFilters = onClearFilters,
+                onMarkNotWorking = onMarkNotWorking,
                 sharedStream = sharedStream,
                 partySource = partySource,
                 onSharedStreamSelected = onSharedStreamSelected,

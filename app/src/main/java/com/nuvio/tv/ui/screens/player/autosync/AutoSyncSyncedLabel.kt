@@ -1,5 +1,13 @@
 package com.nuvio.tv.ui.screens.player.autosync
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import kotlinx.coroutines.delay
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
@@ -170,6 +178,44 @@ internal fun AutoSyncStatusIndicator(subtitleUrl: String?, modifier: Modifier = 
                 ),
                 color = color,
             )
+        }
+    }
+}
+
+/**
+ * Small top-right note while AutoSync works on the add-on subtitle, then whether it synced.
+ * It stays up while the sync runs, and clears itself after a few seconds once it finishes, so
+ * the viewer can keep watching and still see that the subtitle needs switching.
+ */
+@Composable
+internal fun AutoSyncToast(modifier: Modifier = Modifier) {
+    val status by AutoSyncSyncedSubtitle.status.collectAsState()
+    val current = status ?: return
+    var visible by remember(current) { mutableStateOf(true) }
+    // Synced / not needed clear quickly; failed or no fit stays a little longer so it can be read.
+    val hideAfterMs: Long? = when (current.state) {
+        AutoSyncState.IN_PROGRESS -> null
+        AutoSyncState.SYNCED, AutoSyncState.NOT_NEEDED -> 3_000L
+        else -> 8_000L
+    }
+    LaunchedEffect(current) {
+        if (hideAfterMs != null) {
+            delay(hideAfterMs)
+            visible = false
+        }
+    }
+    AnimatedVisibility(
+        visible = visible,
+        modifier = modifier,
+        enter = fadeIn(animationSpec = tween(150)),
+        exit = fadeOut(animationSpec = tween(300)),
+    ) {
+        Box(
+            modifier = Modifier
+                .background(Color(0xCC000000), RoundedCornerShape(12.dp))
+                .padding(horizontal = 12.dp, vertical = 8.dp),
+        ) {
+            AutoSyncStatusIndicator(subtitleUrl = current.url)
         }
     }
 }

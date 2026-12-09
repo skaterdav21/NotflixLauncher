@@ -22,6 +22,13 @@ internal fun playerPanelShape(original: Shape): Shape = if (LocalNotflixPresenta
 internal fun playerPanelColor(original: Color): Color =
     if (LocalNotflixPresentation.current.active) NotflixVisualSpec.Surface.copy(alpha = .96f) else original
 
+/** The same for the launcher's glass panels, which fill with a gradient. */
+@Composable
+internal fun playerPanelColor(original: androidx.compose.ui.graphics.Brush): androidx.compose.ui.graphics.Brush =
+    if (LocalNotflixPresentation.current.active) {
+        androidx.compose.ui.graphics.SolidColor(NotflixVisualSpec.Surface.copy(alpha = .96f))
+    } else original
+
 @Composable
 internal fun NotflixPlayerStage(
     title: @Composable () -> Unit,

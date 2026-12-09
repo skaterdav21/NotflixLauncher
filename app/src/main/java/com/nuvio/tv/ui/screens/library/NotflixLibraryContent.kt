@@ -612,6 +612,7 @@ private fun NotflixLibraryModeRow(
                         LibraryViewMode.Saved -> R.string.library_source_saved
                         LibraryViewMode.Cloud -> R.string.library_source_cloud
                         LibraryViewMode.Servers -> R.string.library_source_servers
+                        LibraryViewMode.Downloads -> R.string.vod_downloads_title
                     }
                 ),
                 selected = mode == viewMode,

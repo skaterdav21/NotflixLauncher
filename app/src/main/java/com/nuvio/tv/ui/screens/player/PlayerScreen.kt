@@ -3510,7 +3510,6 @@ private fun PlayerControlsOverlay(
         onSkipIntro = onSkipIntro,
         youtubeActionsFocusRequester = youtubeActionsFocusRequester,
         onShowQualityDialog = onShowQualityDialog,
-        onShowYouTubePanel = onShowYouTubePanel,
         onShowYouTubeRecommendations = onShowYouTubeRecommendations,
         showYouTubeButton = showYouTubeButton,
         youtubeLive = youtubeLive,
@@ -3536,6 +3535,14 @@ private fun PlayerControlsOverlay(
         onYouTubeNext = onYouTubeNext,
         viewModel = viewModel,
         actionFocus = actionFocus,
+        rightmostControlFocusRequester = rightmostControlFocusRequester,
+        onDownloadClick = onDownloadClick,
+        onYouTubeSavePlaylist = onYouTubeSavePlaylist,
+        onYouTubeHideChannel = onYouTubeHideChannel,
+        youtubeChannelHidden = youtubeChannelHidden,
+        youtubeSubscribers = youtubeSubscribers,
+        onShowZoomDialog = onShowZoomDialog,
+        onMarkCurrentLinkNotWorking = onMarkCurrentLinkNotWorking,
     )
 }
 
@@ -3610,7 +3617,15 @@ internal fun PlayerControlsContent(
     onYouTubeNext: (() -> Unit)? = null,
     /** Launcher additions inside the controls (playback info line, speed long-press) still read the player. */
     viewModel: PlayerViewModel? = null,
-    actionFocus: NotflixPlayerFocus? = null
+    actionFocus: NotflixPlayerFocus? = null,
+    rightmostControlFocusRequester: FocusRequester = remember { FocusRequester() },
+    onDownloadClick: () -> Unit = {},
+    onYouTubeSavePlaylist: (() -> Unit)? = null,
+    onYouTubeHideChannel: (() -> Unit)? = null,
+    youtubeChannelHidden: Boolean = false,
+    youtubeSubscribers: String? = null,
+    onShowZoomDialog: () -> Unit = {},
+    onMarkCurrentLinkNotWorking: () -> Unit = {}
 ) {
     val notflix = com.nuvio.tv.ui.appearance.LocalNotflixPresentation.current.active
     val sourceFocusRequester = remember { FocusRequester() }

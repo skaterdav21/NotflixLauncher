@@ -211,7 +211,6 @@ data class SubtitleStyleSettings(
         const val SHADOW_SIZE_MIN = 1
         const val SHADOW_SIZE_MAX = 8
         const val SHADOW_SIZE_DEFAULT = 2
-        const val ASS_SIZE_DEFAULT = 100
 
         /** Maps the 0-100 setting onto 30%-100% of full brightness, so 0 still leaves readable text. */
         private fun hdrBrightnessFactor(brightness: Int): Float =
@@ -907,7 +906,8 @@ class PlayerSettingsDataStore @Inject constructor(
     private val assSubtitleBackgroundRadiusKey = intPreferencesKey("ass_subtitle_background_radius")
     private val assSubtitleShadowEnabledKey = booleanPreferencesKey("ass_subtitle_shadow_enabled")
     private val assSubtitleShadowOpacityKey = intPreferencesKey("ass_subtitle_shadow_opacity")
-    private val assSubtitleShadowSizeKey = intPreferencesKey("ass_subtitle_shadow_size")    private val subtitleCustomFontIdKey = stringPreferencesKey("subtitle_custom_font_id")
+    private val assSubtitleShadowSizeKey = intPreferencesKey("ass_subtitle_shadow_size")
+    private val subtitleCustomFontIdKey = stringPreferencesKey("subtitle_custom_font_id")
 
     // Buffer settings keys
     private val minBufferMsKey = intPreferencesKey("min_buffer_ms")
@@ -2133,7 +2133,8 @@ class PlayerSettingsDataStore @Inject constructor(
                 SubtitleStyleSettings.OUTLINE_WIDTH_MAX
             )
         }
-    }    suspend fun setSubtitleCustomFontId(fontId: String?) {
+    }
+    suspend fun setSubtitleCustomFontId(fontId: String?) {
         store().edit { prefs ->
             val clean = fontId?.trim()?.takeIf { it.isNotEmpty() }
             if (clean == null) prefs.remove(subtitleCustomFontIdKey)

@@ -1156,7 +1156,8 @@ internal fun PlayerRuntimeController.saveWatchProgressInternal(position: Long, d
             )
         }
         return
-    }    recordNotflixWatchTime()
+    }
+    recordNotflixWatchTime()
     if (contentType.equals("cloud", ignoreCase = true)) {
         saveCloudLibraryProgress(position, duration, completed = false)
         return

@@ -163,7 +163,8 @@ internal fun SubtitleQuickMenu(
                 installedAddonOrder = installedSubtitleAddonOrder,
                 selectedOptionId = selectedOptionId,
                 builtInLabel = builtInLabel,
-                forcedLabel = forcedLabel
+                forcedLabel = forcedLabel,
+                unknownLabel = unknownLabel
             )
             if (options.isEmpty()) {
                 null
@@ -1125,8 +1126,7 @@ private fun SubtitleStyleRail(
     }
     RailColumn(
         width = 260.dp,
-        title = stringResource(R.string.subtitle_style_title),
-        modifier = styleRailModifier
+        title = stringResource(R.string.subtitle_style_title)
     ) {
         LazyColumn(
             state = listState,
