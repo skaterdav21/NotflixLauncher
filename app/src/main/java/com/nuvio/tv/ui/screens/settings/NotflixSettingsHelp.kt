@@ -65,6 +65,7 @@ internal object NotflixSettingsHelpRegistry {
         NotflixSettingsSection.PLAYBACK -> R.string.notflix_settings_help_section_playback
         NotflixSettingsSection.SUBTITLES -> R.string.notflix_settings_help_section_subtitles
         NotflixSettingsSection.HOME -> R.string.notflix_settings_help_section_home
+        NotflixSettingsSection.LAUNCHER -> R.string.notflix_settings_help_section_launcher
         NotflixSettingsSection.ACCOUNTS -> R.string.notflix_settings_help_section_accounts
         NotflixSettingsSection.ADDONS -> R.string.notflix_settings_help_section_addons
         NotflixSettingsSection.SYSTEM -> R.string.notflix_settings_help_section_system
@@ -78,6 +79,7 @@ internal object NotflixSettingsHelpRegistry {
             id == "navigate.PLAYBACK" -> R.string.notflix_settings_help_section_playback
             id == "navigate.SUBTITLES" -> R.string.notflix_settings_help_section_subtitles
             id == "navigate.HOME" -> R.string.notflix_settings_help_section_home
+            id == "navigate.LAUNCHER" -> R.string.notflix_settings_help_section_launcher
             id == "navigate.ACCOUNTS" -> R.string.notflix_settings_help_section_accounts
             id == "navigate.ADDONS" -> R.string.notflix_settings_help_section_addons
             id == "navigate.SYSTEM" -> R.string.notflix_settings_help_section_system

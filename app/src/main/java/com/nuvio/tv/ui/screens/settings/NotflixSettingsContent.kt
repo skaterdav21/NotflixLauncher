@@ -26,7 +26,8 @@ internal fun NotflixSettingsContent(
     onNavigateToAuthQrSignIn: () -> Unit, onNavigateToManageProfiles: () -> Unit,
     onNavigateToSupportersContributors: () -> Unit, onNavigateToLicensesAttributions: () -> Unit,
     onNavigateToWatchParty: () -> Unit, onNavigateToCollections: () -> Unit, collectionManagerReturnToken: Int,
-    requestedDestination: String? = null
+    requestedDestination: String? = null,
+    onNavigateToSportsTeams: () -> Unit = {}
 ) {
     var showNews by rememberSaveable { mutableStateOf(false) }
     var handledNewsDestination by rememberSaveable { mutableStateOf<String?>(null) }
@@ -127,6 +128,22 @@ internal fun NotflixSettingsContent(
                 children.forEach { NotflixSettingsLink(it, open) }
             }
             NotflixSettingsPage.DEBUG -> if (BuildConfig.IS_DEBUG_BUILD) DebugSettingsContent()
+
+            // Notflix Launcher: the launcher's settings, whole.
+            NotflixSettingsPage.LAUNCHER -> NotflixSettingsLinks(children, open)
+            NotflixSettingsPage.LAUNCHER_HOME_BUTTON -> DefaultLauncherSettingsContent(initialFocusRequester = null)
+            NotflixSettingsPage.LAUNCHER_REMOTE -> ButtonMapperSettingsContent(initialFocusRequester = null)
+            NotflixSettingsPage.LAUNCHER_MENU -> SideMenuSettingsContent(initialFocusRequester = null)
+            NotflixSettingsPage.LAUNCHER_LIVE_TV -> LiveTvSettingsContent(page = LiveTvPage.HUB, initialFocusRequester = null)
+            NotflixSettingsPage.LAUNCHER_ON_DEMAND -> LiveTvSettingsContent(page = LiveTvPage.ON_DEMAND, initialFocusRequester = null)
+            NotflixSettingsPage.LAUNCHER_SPORTS -> SportsSettingsContent(onOpenTeams = onNavigateToSportsTeams, initialFocusRequester = null)
+            NotflixSettingsPage.LAUNCHER_ONETUBE -> YouTubeSettingsContent(initialFocusRequester = null)
+            NotflixSettingsPage.LAUNCHER_CALENDAR -> CalendarSettingsContent(initialFocusRequester = null)
+            NotflixSettingsPage.LAUNCHER_LIBRARY -> LibrarySettingsContent(initialFocusRequester = null)
+            NotflixSettingsPage.LAUNCHER_VPN -> VpnSettingsContent(initialFocusRequester = null)
+            NotflixSettingsPage.LAUNCHER_APPEARANCE -> ThemeSettingsContent(onNavigateToCollections = onNavigateToCollections,
+                collectionManagerReturnToken = collectionManagerReturnToken, initialFocusRequester = null)
+            NotflixSettingsPage.LAUNCHER_LAYOUT -> LayoutSettingsContent(initialFocusRequester = null)
             NotflixSettingsPage.NEWS, NotflixSettingsPage.ADDON_MANAGER,
             NotflixSettingsPage.COLLECTION_MANAGER, NotflixSettingsPage.PLUGINS -> Unit
         }

@@ -163,7 +163,8 @@ fun rememberNotflixNavigationShell(
                         barDestinations.forEach { item ->
                             key(item.route) {
                                 TopDestination(item.route, item.title, item.route == selectedRoute, navigation,
-                                    contentFocusRequester, currentRoute == homeRoute, { onNavigate(item.route) })
+                                    contentFocusRequester, currentRoute == homeRoute, { onNavigate(item.route) },
+                                    switchOnFocus = true)
                             }
                         }
                     }
@@ -191,7 +192,9 @@ fun rememberNotflixNavigationShell(
 private fun TopDestination(
     route: String, title: String, active: Boolean, navigation: NotflixNavigationState,
     contentFocusRequester: FocusRequester, isHome: Boolean, onClick: () -> Unit,
-    icon: (@Composable (focused: Boolean) -> Unit)? = null
+    icon: (@Composable (focused: Boolean) -> Unit)? = null,
+    /** Notflix Launcher: a page tab opens its page when the highlight rests on it, no OK needed. */
+    switchOnFocus: Boolean = false
 ) {
     val requester = remember { FocusRequester() }
     val confirmSound = rememberNotflixConfirmSound()
@@ -200,6 +203,15 @@ private fun TopDestination(
     DisposableEffect(route, requester) {
         navigation.topRequesters[route] = requester
         onDispose { navigation.topRequesters.remove(route) }
+    }
+    // A short pause first, so sliding across the bar doesn't load every page on the way.
+    val currentOnClick by androidx.compose.runtime.rememberUpdatedState(onClick)
+    LaunchedEffect(focused, active, switchOnFocus) {
+        if (!switchOnFocus || !focused || active) return@LaunchedEffect
+        kotlinx.coroutines.delay(350)
+        navigation.topFocused = true
+        navigation.homeCancelFocus?.invoke()
+        currentOnClick()
     }
     Column(
         Modifier.widthIn(max = if (route == "profile") 120.dp else 150.dp).focusRequester(requester).onFocusChanged {

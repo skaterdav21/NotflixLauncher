@@ -607,6 +607,23 @@ fun SearchScreen(
             submitCurrentQuery(title)
         }
     }
+    // Notflix Launcher: a search sent by Google Assistant, Nuvio Remote or the remote's Search key.
+    LaunchedEffect(Unit) {
+        VoiceSearchBridge.query.collect { words ->
+            if (words == null) return@collect
+            VoiceSearchBridge.consumeQuery()
+            viewModel.onEvent(SearchEvent.QueryChanged(words))
+            submitCurrentQuery(words)
+        }
+    }
+    LaunchedEffect(Unit) {
+        VoiceSearchBridge.listen.collect { start ->
+            if (!start) return@collect
+            VoiceSearchBridge.consumeListen()
+            kotlinx.coroutines.delay(400) // let the page settle before the microphone opens
+            launchVoiceSearch()
+        }
+    }
     val handleQueryChanged: (String) -> Unit = { nextQuery ->
         // A real edit is user intent. An IME that re-commits the same text on dismiss is not.
         if (nextQuery != uiState.query) backToFieldLatched = false

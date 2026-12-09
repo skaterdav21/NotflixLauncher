@@ -618,6 +618,7 @@ open class MainActivity : ComponentActivity() {
         val launchEpisode = intent?.getIntExtra("episode", -1)?.takeIf { it >= 0 }
         val launchEpisodeTitle = intent?.getStringExtra("episodeTitle")
         captureDeepLinkIntent(intent)
+        if (savedInstanceState == null) com.nuvio.tv.ui.screens.search.VoiceSearchBridge.capture(intent) // Notflix Launcher: voice/remote search
 
         launcher.onCreate(savedInstanceState, intent)
 
@@ -1384,6 +1385,15 @@ open class MainActivity : ComponentActivity() {
                         }
                     }
 
+                    // Notflix Launcher: a search from Google Assistant, Nuvio Remote or the Search key.
+                    val openSearchRequest by com.nuvio.tv.ui.screens.search.VoiceSearchBridge.openSearch.collectAsState()
+                    LaunchedEffect(navController, layoutChosen, openSearchRequest) {
+                        if (!openSearchRequest || !layoutChosen) return@LaunchedEffect
+                        com.nuvio.tv.ui.screens.search.VoiceSearchBridge.openSearch.value = false
+                        if (navController.currentDestination?.route != Screen.Search.route) {
+                            navController.navigate(Screen.Search.route) { launchSingleTop = true }
+                        }
+                    }
                     val pendingLaunch by pendingLaunchIntent.collectAsState()
                     LaunchedEffect(navController, layoutChosen, pendingLaunch) {
                         val intent = pendingLaunch ?: return@LaunchedEffect
@@ -2138,6 +2148,7 @@ open class MainActivity : ComponentActivity() {
         setIntent(intent)
         captureDeepLinkIntent(intent)
         captureLaunchIntent(intent)
+        com.nuvio.tv.ui.screens.search.VoiceSearchBridge.capture(intent) // Notflix Launcher: voice/remote search
         launcher.onNewIntent(intent)
     }
 
@@ -2229,6 +2240,8 @@ open class MainActivity : ComponentActivity() {
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         if (NotflixIntroProcess.coordinator.key(event.action, event.keyCode, event.repeatCount)) return true
         if (launcher.onDispatchKeyEvent(event)) return true
+        // Notflix Launcher: the remote's Search / voice key opens Search with the microphone on.
+        if (com.nuvio.tv.ui.screens.search.VoiceSearchBridge.onKey(event)) return true
         // Live TV fork: remember when the remote was last used (the home screen's Live TV row
         // only claims the first highlight while nobody has pressed anything yet).
         if (event.action == KeyEvent.ACTION_DOWN) com.nuvio.tv.livetv.home.LiveTvHomeFocus.lastKeyAt = android.os.SystemClock.uptimeMillis()

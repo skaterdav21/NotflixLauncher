@@ -8,6 +8,8 @@ internal enum class NotflixSettingsSection(@param:StringRes val title: Int) {
     PLAYBACK(R.string.settings_playback),
     SUBTITLES(R.string.subtitle_dialog_title),
     HOME(R.string.notflix_settings_home),
+    /** Notflix Launcher: every Nuvio TV Launcher / Nuvio One setting (Home button, remote, Live TV, OneTube…). */
+    LAUNCHER(R.string.notflix_settings_launcher),
     ACCOUNTS(R.string.notflix_settings_connected_accounts),
     ADDONS(R.string.addon_title),
     SYSTEM(R.string.notflix_settings_system)
@@ -70,7 +72,47 @@ internal enum class NotflixSettingsPage(val section: NotflixSettingsSection, @pa
     EXPERIENCE(NotflixSettingsSection.SYSTEM, R.string.settings_experience),
     ABOUT(NotflixSettingsSection.SYSTEM, R.string.about_title),
     SYSTEM_ADVANCED(NotflixSettingsSection.SYSTEM, R.string.notflix_settings_advanced_options),
-    DEBUG(NotflixSettingsSection.SYSTEM, R.string.settings_debug)
+    DEBUG(NotflixSettingsSection.SYSTEM, R.string.settings_debug),
+    // Notflix Launcher: the launcher's own settings pages, shown whole (not trimmed to Notflix's inventory).
+    LAUNCHER(NotflixSettingsSection.LAUNCHER, R.string.notflix_settings_launcher),
+    LAUNCHER_HOME_BUTTON(NotflixSettingsSection.LAUNCHER, R.string.settings_default_launcher),
+    LAUNCHER_REMOTE(NotflixSettingsSection.LAUNCHER, R.string.settings_remote_buttons),
+    LAUNCHER_MENU(NotflixSettingsSection.LAUNCHER, R.string.notflix_settings_launcher_menu),
+    LAUNCHER_LIVE_TV(NotflixSettingsSection.LAUNCHER, R.string.iptv_settings_live_tv),
+    LAUNCHER_ON_DEMAND(NotflixSettingsSection.LAUNCHER, R.string.iptv_settings_on_demand),
+    LAUNCHER_SPORTS(NotflixSettingsSection.LAUNCHER, R.string.notflix_settings_launcher_sports),
+    LAUNCHER_ONETUBE(NotflixSettingsSection.LAUNCHER, R.string.notflix_settings_launcher_onetube),
+    LAUNCHER_CALENDAR(NotflixSettingsSection.LAUNCHER, R.string.notflix_settings_launcher_calendar),
+    LAUNCHER_LIBRARY(NotflixSettingsSection.LAUNCHER, R.string.settings_library),
+    LAUNCHER_VPN(NotflixSettingsSection.LAUNCHER, R.string.settings_vpn),
+    LAUNCHER_APPEARANCE(NotflixSettingsSection.LAUNCHER, R.string.appearance_title),
+    LAUNCHER_LAYOUT(NotflixSettingsSection.LAUNCHER, R.string.settings_layout)
+}
+
+/** Notflix Launcher: the launcher settings page for a classic Settings category, for shortcuts into Settings. */
+internal fun SettingsCategory.notflixLauncherPage(): NotflixSettingsPage? = when (this) {
+    SettingsCategory.DEFAULT_LAUNCHER -> NotflixSettingsPage.LAUNCHER_HOME_BUTTON
+    SettingsCategory.REMOTE_BUTTONS -> NotflixSettingsPage.LAUNCHER_REMOTE
+    SettingsCategory.SIDE_MENU -> NotflixSettingsPage.LAUNCHER_MENU
+    SettingsCategory.LIVE_TV -> NotflixSettingsPage.LAUNCHER_LIVE_TV
+    SettingsCategory.ON_DEMAND -> NotflixSettingsPage.LAUNCHER_ON_DEMAND
+    SettingsCategory.SPORTS -> NotflixSettingsPage.LAUNCHER_SPORTS
+    SettingsCategory.YOUTUBE -> NotflixSettingsPage.LAUNCHER_ONETUBE
+    SettingsCategory.CALENDAR -> NotflixSettingsPage.LAUNCHER_CALENDAR
+    SettingsCategory.LIBRARY -> NotflixSettingsPage.LAUNCHER_LIBRARY
+    SettingsCategory.VPN -> NotflixSettingsPage.LAUNCHER_VPN
+    SettingsCategory.APPEARANCE -> NotflixSettingsPage.LAUNCHER_APPEARANCE
+    SettingsCategory.LAYOUT -> NotflixSettingsPage.LAUNCHER_LAYOUT
+    SettingsCategory.INTEGRATION -> NotflixSettingsPage.ACCOUNTS
+    SettingsCategory.PLAYBACK -> NotflixSettingsPage.PLAYBACK
+    SettingsCategory.ACCOUNT -> NotflixSettingsPage.ACCOUNT
+    SettingsCategory.PROFILES -> NotflixSettingsPage.PROFILES
+    SettingsCategory.WATCH_PARTY -> NotflixSettingsPage.PARTY
+    SettingsCategory.ABOUT -> NotflixSettingsPage.ABOUT
+    SettingsCategory.ADVANCED -> NotflixSettingsPage.SYSTEM_ADVANCED
+    SettingsCategory.TRACKING -> NotflixSettingsPage.LIBRARY_PROGRESS
+    SettingsCategory.CONTENT_DISCOVERY -> NotflixSettingsPage.ADDON_SERVICES
+    else -> null
 }
 
 internal fun notflixSettingsChildren(page: NotflixSettingsPage, primary: Boolean = true,
@@ -102,6 +144,11 @@ internal fun notflixSettingsChildren(page: NotflixSettingsPage, primary: Boolean
         NotflixSettingsPage.SYSTEM -> listOf(NotflixSettingsPage.UPDATES, NotflixSettingsPage.NEWS,
             NotflixSettingsPage.EXPERIENCE, NotflixSettingsPage.ABOUT, NotflixSettingsPage.SYSTEM_ADVANCED)
         NotflixSettingsPage.SYSTEM_ADVANCED -> if (debug) listOf(NotflixSettingsPage.DEBUG) else emptyList()
+        NotflixSettingsPage.LAUNCHER -> listOf(NotflixSettingsPage.LAUNCHER_HOME_BUTTON, NotflixSettingsPage.LAUNCHER_REMOTE,
+            NotflixSettingsPage.LAUNCHER_MENU, NotflixSettingsPage.LAUNCHER_LIVE_TV, NotflixSettingsPage.LAUNCHER_ON_DEMAND,
+            NotflixSettingsPage.LAUNCHER_SPORTS, NotflixSettingsPage.LAUNCHER_ONETUBE, NotflixSettingsPage.LAUNCHER_CALENDAR,
+            NotflixSettingsPage.LAUNCHER_LIBRARY, NotflixSettingsPage.LAUNCHER_VPN, NotflixSettingsPage.LAUNCHER_APPEARANCE,
+            NotflixSettingsPage.LAUNCHER_LAYOUT)
         else -> emptyList()
     }
     return children.filter { notflixSettingsPageAllowed(it, primary, party) }
