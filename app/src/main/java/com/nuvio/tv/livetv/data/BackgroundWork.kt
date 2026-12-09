@@ -16,6 +16,11 @@ import kotlinx.coroutines.sync.withLock
  * player closes. Updates you start yourself (Update now) aren't held back.
  */
 object BackgroundWork {
+    /** Published by the current UI lifecycle, including when the recorder is created after Resume. */
+    val appResumed = MutableStateFlow(false)
+    /** A visible idle conversion keeps the display awake until its work has stopped. */
+    val recordingConversionActive = MutableStateFlow(false)
+
     /** Nuvio's player is open (set from the app's navigation). */
     val nuvioPlaying = MutableStateFlow(false)
 
@@ -122,6 +127,7 @@ object BackgroundWork {
 
     /** Waits while Nuvio's player is open, or while the start-in-full-screen hold is on. */
     suspend fun awaitIdle() {
+        com.nuvio.tv.core.launcher.LauncherInFront.await() // Fork: also waits while another app is in front
         if (nuvioPlaying.value || liveHold.value) {
             kotlinx.coroutines.flow.combine(nuvioPlaying, liveHold) { a, b -> !a && !b }.first { it }
         }

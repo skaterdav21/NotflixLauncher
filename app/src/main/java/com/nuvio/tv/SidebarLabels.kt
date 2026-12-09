@@ -50,7 +50,9 @@ internal fun SidebarLabel(
     modifier: Modifier = Modifier,
     /** Tells apart labels with the same text in different places (e.g. with an arrow beside it). */
     key: String = text,
-    textAlign: TextAlign? = null
+    textAlign: TextAlign? = null,
+    /** Launcher: false for an app's own name, which takes the shared size and is cut short rather than shrinking every label. */
+    sharesSize: Boolean = true
 ) {
     val style = LocalTextStyle.current
     val maxSize = if (style.fontSize.type == TextUnitType.Sp) style.fontSize else 16.sp
@@ -71,8 +73,8 @@ internal fun SidebarLabel(
                 else (floor(maxSize.value * avail / width.toFloat() * 2f) / 2f).coerceAtLeast(MIN_LABEL_SP)
             }
         }
-        DisposableEffect(key, fit) {
-            SidebarLabelSizes.report(key, fit)
+        DisposableEffect(key, fit, sharesSize) {
+            if (sharesSize) SidebarLabelSizes.report(key, fit)
             onDispose { }
         }
         Text(

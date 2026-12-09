@@ -263,6 +263,7 @@ internal fun PlayerRuntimeController.initializePlayer(
             val playerSettings = playerSettingsDataStore.playerSettings.first()
             currentPlayerSettingsForReport = playerSettings
             rememberAudioDelayPerDeviceEnabled = playerSettings.rememberAudioDelayPerDevice
+            rememberVideoZoomEnabled = playerSettings.rememberVideoZoom
             // Always watch output-device changes so Bluetooth connect/disconnect can switch
             // PCM/passthrough policy in place (Media3 1.8.0 BT semantics; do not rebuild).
             registerAudioDelayRouteCallback()
@@ -287,6 +288,8 @@ internal fun PlayerRuntimeController.initializePlayer(
             mpvHi10pGnextSoftwareFallbackEnabledSetting =
                 playerSettings.mpvHi10pGnextSoftwareFallbackEnabled
             mpvHardwareDecodeModeSetting = playerSettings.mpvHardwareDecodeMode
+            mpvAnimeUpscalerEnabledSetting = playerSettings.mpvAnimeUpscalerEnabled
+            mpvAnimeLineSharpenEnabledSetting = playerSettings.mpvAnimeLineSharpenEnabled
             // SAF and DownloadManager return content URIs with Android-granted access.
             val engineOverride = if (url.startsWith("content://")) InternalPlayerEngine.EXOPLAYER else overrideInternalPlayerEngine
             var effectiveInternalPlayerEngine = engineOverride ?: playerSettings.internalPlayerEngine
@@ -298,6 +301,30 @@ internal fun PlayerRuntimeController.initializePlayer(
             }
             if (effectiveInternalPlayerEngine == InternalPlayerEngine.AUTO) {
                 effectiveInternalPlayerEngine = if (isStalker) InternalPlayerEngine.EXOPLAYER else resolveAutoInternalPlayerEngine()
+            }
+            // Narrow on purpose: only a saved download, and only one this screen's own route
+            // marked as a download. Recordings play through the Live TV player, and ordinary
+            // streaming is never a file:// URL, so neither is affected by this.
+            if (navigationArgs.localDownload && currentStreamUrl.startsWith("file://", ignoreCase = true)) {
+                localFileNeedsMpv(currentStreamUrl, currentFilename)?.let { needsMpv ->
+                    if (needsMpv) effectiveInternalPlayerEngine = InternalPlayerEngine.MVP_PLAYER
+                }
+            }
+            // A download on the share in a container ExoPlayer misreads (this AVI parsed as half a
+            // second long and then ended): mpv plays it, through a loopback server that serves the
+            // file off the share, because mpv cannot open smb:// itself.
+            if (navigationArgs.localDownload && currentStreamUrl.startsWith("smb://", ignoreCase = true) &&
+                localFileNeedsMpv(currentStreamUrl, currentFilename) == true
+            ) {
+                val smbPath = com.nuvio.tv.core.downloads.SmbDownloadDataSource.pathOf(Uri.parse(currentStreamUrl))
+                val smbConfig = com.nuvio.tv.livetv.record.SmbSettings.load(context)
+                if (smbPath != null && smbConfig != null) {
+                    currentStreamUrl = com.nuvio.tv.core.downloads.SmbLoopbackServer.urlFor(smbConfig, smbPath)
+                    effectiveInternalPlayerEngine = InternalPlayerEngine.MVP_PLAYER
+                    // Old AVIs (DivX/Xvid with B-frames) go out of sync after a seek through the
+                    // device's hardware MPEG-4 decoder. At 640x480 software is cheap and exact.
+                    mpvHardwareDecodeModeSetting = com.nuvio.tv.data.local.MpvHardwareDecodeMode.DISABLED
+                }
             }
             require(!isStalker || effectiveInternalPlayerEngine == InternalPlayerEngine.EXOPLAYER) {
                 "Stalker playback requires the internal ExoPlayer. Select ExoPlayer in player settings."
@@ -599,6 +626,7 @@ internal fun PlayerRuntimeController.initializePlayer(
                     .setInitialBitrateEstimate(ADAPTIVE_INITIAL_BITRATE_ESTIMATE_BPS)
                     .build()
             }
+            throughputMeter = rawBandwidthMeter
             val bandwidthMeter = SafeBandwidthMeter(rawBandwidthMeter, isHls)
 
             val resolvedStreamMime = currentStreamMimeType ?: PlayerMediaSourceFactory.inferMimeType(
@@ -628,9 +656,20 @@ internal fun PlayerRuntimeController.initializePlayer(
                     PlayerRuntimeController.TAG,
                     "BUFFER_GATE: engine=exo-native-perf master=on parallelOverheadMb=$parallelOverheadMb; NuvioExoPlayerPerformanceHelper.buildLoadControl host=${diagnosticHost}"
                 )
-                NuvioExoPlayerPerformanceHelper.buildLoadControl(context, parallelOverheadMb)
+                NuvioExoPlayerPerformanceHelper.buildLoadControl(
+                    context,
+                    parallelOverheadMb,
+                    bufferForPlaybackMsOverride = if (youtubeVod) {
+                        com.nuvio.tv.youtube.OneTubeStartupBufferPolicy.initialBufferMs(
+                            NuvioExoPlayerPerformanceHelper.bufferForPlaybackMs
+                        )
+                    } else null
+                )
             } else if (playerSettings.bufferEngineEnabled) {
                 val bufferSettings = playerSettings.bufferSettings
+                val initialBufferMs = if (youtubeVod) {
+                    com.nuvio.tv.youtube.OneTubeStartupBufferPolicy.initialBufferMs(bufferSettings.bufferForPlaybackMs)
+                } else bufferSettings.bufferForPlaybackMs
                 // Managed (default) caps the buffer at the device budget; off uses Target Buffer Size.
                 // Stay full here even on a DV display; first frame tightens only for confirmed DV7.
                 val budgetManaged = playerSettings.bufferBudgetManaged
@@ -641,6 +680,9 @@ internal fun PlayerRuntimeController.initializePlayer(
                         .coerceAtLeast(MemoryBudget.MIN_BUFFER_MB)
                 }
                 val budgetBytes = budgetMbEffective.toLong() * 1024L * 1024L
+                if (youtubeVod) {
+                    Log.i(PlayerRuntimeController.TAG, "OneTube VOD startup buffer=$initialBufferMs ms (configured=${bufferSettings.bufferForPlaybackMs} ms)")
+                }
                 // Build with the user's back buffer so seek-back works immediately. First frame
                 // lowers it to 0 only for confirmed DV7 on low-RAM; everything else keeps it.
                 configuredBackBufferMs = bufferSettings.backBufferDurationMs
@@ -668,7 +710,7 @@ internal fun PlayerRuntimeController.initializePlayer(
                 BitrateAwareLoadControl(
                     minBufferMs = bufferSettings.minBufferMs,
                     maxBufferMs = bufferSettings.maxBufferMs,
-                    bufferForPlaybackMs = bufferSettings.bufferForPlaybackMs,
+                    bufferForPlaybackMs = initialBufferMs,
                     bufferForPlaybackAfterRebufferMs = bufferSettings.bufferForPlaybackAfterRebufferMs,
                     // Allow buffering past the byte budget until the minimum time threshold is
                     // met. Without this, high-bitrate remux files (e.g. 100+ Mbps UHD MKV with
@@ -694,6 +736,18 @@ internal fun PlayerRuntimeController.initializePlayer(
                     .build()
             }
             _loadControl = loadControl
+            playbackBufferMemoryGuard?.detach()
+            playbackBufferMemoryGuard = (loadControl as? BitrateAwareLoadControl)?.let { budgetControl ->
+                com.nuvio.tv.core.player.PlaybackBufferMemoryGuard(
+                    context = context,
+                    control = budgetControl,
+                    managedBudget = !(playerSettings.bufferEngineEnabled && !playerSettings.bufferBudgetManaged),
+                    outsideBudgetMb = parallelOverheadMb,
+                    fourKInAppMemory = currentVideoTrackWidth >= 3840 ||
+                        currentFilename.orEmpty().contains("2160p", ignoreCase = true) ||
+                        currentFilename.orEmpty().contains("4k", ignoreCase = true),
+                ).also { it.attach() }
+            }
 
             // The cache wraps whichever upstream data source it is given, so it does not depend on
             // either buffer engine. The low-RAM plus confirmed DV7 case is handled dynamically at
@@ -966,8 +1020,15 @@ internal fun PlayerRuntimeController.initializePlayer(
             }
             com.nuvio.tv.core.player.dvmkv.DolbyVisionCompatibility.setHdr10BaseLayerModeActive(isHdr10BaseLayerModeActive)
             isMapDv7ToHevcActiveForCurrentPlayback = mapDv7ToHevcEnabled
+            // The decoder rescue below has to follow the mode that is actually active this
+            // playback, not just AUTO's decision. It used to read dv7AutoResult, which is null
+            // whenever a mode is picked by hand, so choosing "Convert to DV8.1" yourself never
+            // armed the fallback: on a box whose DV decoder doesn't advertise Profile 8 the
+            // standard selector found nothing and the HEVC base layer played, i.e. HDR10 on a
+            // display the user had set to Dolby Vision. isExperimentalDv7ToDv81Active... is the
+            // same condition the conversion itself uses, so the two can't disagree.
             val convertToDv81Active = !mapDv7ToHevcEnabled &&
-                    dv7AutoResult?.decision == DolbyVisionBaseLayerPolicy.Decision.CONVERT_TO_DV81
+                    isExperimentalDv7ToDv81ActiveForCurrentPlayback
             val forceSoftwareVideo = forceSoftwareVideoDecoderForStreamUrl == currentStreamUrl
             if (forceSoftwareVideo) {
                 Log.i(PlayerRuntimeController.TAG, "VIDEO_DECODER: retrying this stream with a software decoder")
@@ -1005,6 +1066,12 @@ internal fun PlayerRuntimeController.initializePlayer(
                 playerSettings.audioOutputChannels
             }
             nightModeAudioProcessor.setMode(playerSettings.nightMode)
+            val playbackEq = com.nuvio.tv.core.audio.SevenBandEqualizerSettings.current(
+                com.nuvio.tv.core.audio.EqualizerOwner.PLAYBACK
+            )
+            sevenBandEqualizerAudioProcessor.setGainsDb(
+                if (playbackEq.isEnabled) playbackEq.gainsDb else List(7) { 0 }
+            )
             if (isBluetoothAudioOutput) {
                 Log.i(
                     PlayerRuntimeController.TAG,
@@ -1037,6 +1104,7 @@ internal fun PlayerRuntimeController.initializePlayer(
                 },
                 gainAudioProcessor = gainAudioProcessor,
                 nightModeAudioProcessor = nightModeAudioProcessor,
+                sevenBandEqualizerAudioProcessor = sevenBandEqualizerAudioProcessor,
                 downmixEnabled = effectiveDownmixEnabled,
                 audioOutputChannels = effectiveAudioOutputChannels,
                 downmixNormalizationEnabled = !playerSettings.maintainOriginalAudioOnDownmix,
@@ -1118,9 +1186,16 @@ internal fun PlayerRuntimeController.initializePlayer(
                     extractorsFactory = effectiveExtractorsFactory,
                     subtitleParserFactory = null
                 )
-                val playerDataSourceFactory = prepared?.policy?.let {
-                    androidx.media3.datasource.DefaultDataSource.Factory(context, it.httpFactory())
-                } ?: PlayerPlaybackNetworking.createDataSourceFactory(context, headers)
+                val playerDataSourceFactory = com.nuvio.tv.core.downloads.DownloadAwareDataSourceFactory(
+                    httpFactory = {
+                        prepared?.policy?.let {
+                            androidx.media3.datasource.DefaultDataSource.Factory(context, it.httpFactory())
+                        } ?: PlayerPlaybackNetworking.createDataSourceFactory(context, headers)
+                    },
+                    context = context,
+                    // Read when the file is opened, not now: the share's settings are a file read.
+                    configProvider = { com.nuvio.tv.livetv.record.SmbSettings.load(context) }
+                )
                 ExoPlayer.Builder(context)
                     .setBandwidthMeter(bandwidthMeter)
                     .setTrackSelector(trackSelector!!)
@@ -1149,9 +1224,16 @@ internal fun PlayerRuntimeController.initializePlayer(
                 com.nuvio.tv.libass.media.AssHandler.setRenderScale(
                     playerSettings.libassRenderScale.scale
                 )
-                val playerDataSourceFactory = prepared?.policy?.let {
-                    androidx.media3.datasource.DefaultDataSource.Factory(context, it.httpFactory())
-                } ?: PlayerPlaybackNetworking.createDataSourceFactory(context, headers)
+                val playerDataSourceFactory = com.nuvio.tv.core.downloads.DownloadAwareDataSourceFactory(
+                    httpFactory = {
+                        prepared?.policy?.let {
+                            androidx.media3.datasource.DefaultDataSource.Factory(context, it.httpFactory())
+                        } ?: PlayerPlaybackNetworking.createDataSourceFactory(context, headers)
+                    },
+                    context = context,
+                    // Read when the file is opened, not now: the share's settings are a file read.
+                    configProvider = { com.nuvio.tv.livetv.record.SmbSettings.load(context) }
+                )
                 ExoPlayer.Builder(context)
                     .setBandwidthMeter(bandwidthMeter)
                     .setLoadControl(loadControl)
@@ -1173,8 +1255,20 @@ internal fun PlayerRuntimeController.initializePlayer(
             activePlayerUsesLibass = useLibass
             libassPipelineSwitchInFlight = false
 
+            // Anime4K on ExoPlayer (ported from NuvioMobile-Enhanced). Empty unless one of the two options is on.
+            // The single video-effect slot is shared with libass, so the anime passes go first when both are on.
+            val animeEffects = AnimeShaderFiles.exoVideoEffects(
+                context,
+                mpvAnimeUpscalerEnabledSetting,
+                mpvAnimeLineSharpenEnabledSetting
+            )
+            var animeEffectsSetWithLibass = false
+
             if (useLibass) {
                 _exoPlayer?.getAssHandlerCompat()?.let { handler ->
+                    handler.applyAssFontScaleCompat(
+                        (_uiState.value.effectiveAssSubtitleStyle.size / 100f).coerceIn(0.5f, 3.0f)
+                    )
                     // Apply video effects only when an ASS track has been detected for
                     // this stream. On first init, no tracks are known yet so effects are
                     // skipped. When tracks scan finds ASS, the player is rebuilt and this
@@ -1185,7 +1279,8 @@ internal fun PlayerRuntimeController.initializePlayer(
                     if (shouldApplyEffects) {
                         val effect = com.nuvio.tv.libass.media.effect.AssVideoEffectAsync(handler)
                         activeAssVideoEffect = effect
-                        _exoPlayer?.setVideoEffects(listOf(effect))
+                        animeEffectsSetWithLibass = true
+                        _exoPlayer?.setVideoEffects(animeEffects + effect)
                     } else {
                         activeAssVideoEffect = null
                     }
@@ -1195,6 +1290,11 @@ internal fun PlayerRuntimeController.initializePlayer(
                 }
             }
 
+            // Anime4K alone (no libass effect on this stream): it takes the video-effect slot.
+            if (animeEffects.isNotEmpty() && !animeEffectsSetWithLibass) {
+                _exoPlayer?.setVideoEffects(animeEffects)
+            }
+
             _exoPlayer?.apply {
                 val audioAttributes = AudioAttributes.Builder()
                     .setUsage(C.USAGE_MEDIA)
@@ -1202,6 +1302,9 @@ internal fun PlayerRuntimeController.initializePlayer(
                     .build()
                 setAudioAttributes(audioAttributes, true)
                 setPlaybackSpeed(_uiState.value.playbackSpeed)
+                repeatMode =
+                    if (repeatOneRequested) androidx.media3.common.Player.REPEAT_MODE_ONE
+                    else androidx.media3.common.Player.REPEAT_MODE_OFF
                 if (applyPcmFallbackOnStartup) {
                     pendingAudioPcmFallbackRebuild = false
                     hasTriedAudioPcmFallback = true
@@ -2095,6 +2198,32 @@ internal fun PlayerRuntimeController.initializePlayer(
     }
 }
 
+/**
+ * Whether a local file has to be played by libmpv rather than ExoPlayer.
+ *
+ * ExoPlayer opens MP4, Matroska, WebM, TS, MPEG and MOV, and decodes what Android's MediaCodec
+ * offers for them. It has no AVI extractor at all, which is the case that matters here: a
+ * downloaded AVI simply never starts. libmpv carries ffmpeg, so it reads AVI and the older codecs
+ * inside it (DivX, XviD, MS-MPEG4) in software.
+ *
+ * Null means "nothing known about this one" — the caller then keeps whatever engine was chosen,
+ * rather than guessing at a file it cannot see the inside of.
+ */
+internal fun localFileNeedsMpv(url: String, filename: String?): Boolean? {
+    val name = (filename?.takeIf { it.isNotBlank() } ?: url).lowercase(java.util.Locale.US)
+    val path = name.substringBefore('?').substringBefore('#')
+    val extension = path.substringAfterLast('.', missingDelimiterValue = "")
+    return when (extension) {
+        // Containers Media3 opens less reliably, and whose codecs (DivX/Xvid, old WMV, RealVideo)
+        // Android's decoders often lack. Note Media3 *does* ship an AviExtractor, so AVI is not a
+        // container ExoPlayer cannot read — this is a codec-coverage judgement, not a hard fact.
+        "avi", "divx", "flv", "wmv", "asf", "rmvb", "rm", "vob", "ogm", "3gp", "3g2" -> true
+        // Media3 has a real extractor and Android decodes the usual codecs inside.
+        "mp4", "m4v", "mkv", "webm", "ts", "mts", "m2ts", "mov", "mpeg", "mpg", "m2v" -> false
+        else -> null
+    }
+}
+
 internal suspend fun PlayerRuntimeController.resolveAutoInternalPlayerEngine(): InternalPlayerEngine {
     val streamMetadataText = buildString {
         currentFilename?.let { appendLine(it) }
@@ -2330,6 +2459,7 @@ private class SubtitleOffsetRenderersFactory(
     private val videoBoundsFractionProvider: () -> RectF?,
     private val gainAudioProcessor: GainAudioProcessor,
     private val nightModeAudioProcessor: NightModeAudioProcessor,
+    private val sevenBandEqualizerAudioProcessor: SevenBandEqualizerAudioProcessor,
     private val downmixEnabled: Boolean,
     private val audioOutputChannels: com.nuvio.tv.data.local.AudioOutputChannels,
     private val downmixNormalizationEnabled: Boolean,
@@ -2417,7 +2547,7 @@ private class SubtitleOffsetRenderersFactory(
         }
             .setEnableFloatOutput(enableFloatOutput)
             .setEnableAudioTrackPlaybackParams(enableAudioTrackPlaybackParams)
-            .setAudioProcessors(arrayOf(gainAudioProcessor, nightModeAudioProcessor))
+            .setAudioProcessors(arrayOf(gainAudioProcessor, nightModeAudioProcessor, sevenBandEqualizerAudioProcessor))
         val baseAudioSink = builder.build()
         // Audio sync hook: tap the base sink so the returned sink stays a PlaybackSpeedAwareAudioSink
         // and buildAudioRenderers keeps installing PlaybackSpeedAwareAudioRenderer.
@@ -2427,7 +2557,8 @@ private class SubtitleOffsetRenderersFactory(
             forcePcmForBluetooth = bluetoothForcePcm,
             forcePcmForAudioProcessing = {
                 nightModeAudioProcessor.isNightModeEnabled() || gainAudioProcessor.isActive()
-            }
+            },
+            forcePcmForEqualizer = { sevenBandEqualizerAudioProcessor.isEqualizerEnabled() }
         )
         playbackSpeedAwareAudioSink.setInitialPlaybackSpeed(playbackSpeedProvider())
         onPlaybackSpeedAwareAudioSinkCreated(playbackSpeedAwareAudioSink)

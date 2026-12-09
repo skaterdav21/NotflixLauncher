@@ -13,9 +13,26 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Divider
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.collectAsState
+import kotlinx.coroutines.flow.MutableStateFlow
+import com.nuvio.tv.core.curio.CurioReactions
+import com.nuvio.tv.core.curio.curioRatingOf
+import com.nuvio.tv.ui.screens.curio.MenuRateButton
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -46,6 +63,11 @@ import com.nuvio.tv.domain.model.isSeriesLikeType
 import com.nuvio.tv.domain.model.localizedMembershipTitle
 import com.nuvio.tv.domain.model.LibrarySourceMode
 import com.nuvio.tv.ui.components.NuvioDialog
+import androidx.compose.ui.platform.LocalContext
+import dagger.hilt.android.EntryPointAccessors
+import kotlinx.coroutines.launch
+import com.nuvio.tv.core.curio.CurioStoreEntryPoint
+import com.nuvio.tv.core.curio.curioRatingKey
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
@@ -62,7 +84,11 @@ fun PosterOptionsDialog(
     onToggleWatched: () -> Unit,
     /** Live TV fork: the Calendar's bell for a show ("Ring the bell…"), when offered. */
     bellLabel: String? = null,
-    onBell: () -> Unit = {}
+    onBell: () -> Unit = {},
+    /** Curio ratings: Rate, opening Not for me, Like it and Love it. Offered for films and series. */
+    showRate: Boolean = false,
+    onRate: (com.nuvio.tv.core.curio.CurioReaction) -> Unit = {},
+    currentRating: com.nuvio.tv.core.curio.CurioReaction? = null,
 ) {
     val primaryFocusRequester = remember { FocusRequester() }
 
@@ -139,6 +165,10 @@ fun PosterOptionsDialog(
                     stringResource(R.string.hero_mark_watched)
                 }
             )
+        }
+
+        if (showRate) {
+            MenuRateButton(currentRating = currentRating, onRate = onRate)
         }
     }
 }
@@ -247,10 +277,31 @@ fun PosterOptionsHost(
     calendarBell: Boolean = false
 ) {
     val target = state.target
+    // Lives as long as the host, not the dialog: the bell dismisses the dialog on tap, and a scope made
+    // inside the dialog would be cancelled before the save finished. Curio's ratings from the poster menu
+    // run here too, for the same reason.
+    val hostScope = rememberCoroutineScope()
+    // Curio ratings from the poster menu. The store is reached through its entry point, so callers need no change.
+    val context = LocalContext.current
+    val curioStore = remember(context) {
+        runCatching {
+            EntryPointAccessors.fromApplication(context.applicationContext, CurioStoreEntryPoint::class.java).curioStore()
+        }.getOrNull()
+    }
+    val curioReactions = remember(curioStore) { curioStore?.reactions ?: MutableStateFlow(CurioReactions()) }
+    val reactionsNow by curioReactions.collectAsState()
     if (target != null) {
+        val rateKey = curioRatingKey(target.apiType, state.originalItemId ?: target.id)
         val isSeries = isSeriesLikeType(target.apiType)
         val bell = if (calendarBell && isSeries) {
-            com.nuvio.tv.livetv.calendar.rememberShowBell(target.id, null, target.name, target.poster, target.background)
+            com.nuvio.tv.livetv.calendar.rememberShowBell(
+                id = target.id,
+                imdbId = null,
+                name = target.name,
+                poster = target.poster,
+                background = target.background,
+                scope = hostScope,
+            )
         } else null
         PosterOptionsDialog(
             title = target.name,
@@ -284,7 +335,16 @@ fun PosterOptionsHost(
             onBell = {
                 bell?.toggle?.invoke()
                 controller.dismiss()
-            }
+            },
+            showRate = rateKey != null && curioStore != null && com.nuvio.tv.launcher.rememberCurioOn(), // Launcher: not with Curio off
+            // Rating keeps the menu open, so Rate shows the rating that was chosen, as on the Curio page.
+            currentRating = rateKey?.let { curioRatingOf(reactionsNow, it) },
+            onRate = { reaction ->
+                val store = curioStore
+                if (store != null && rateKey != null) {
+                    hostScope.launch { runCatching { store.react(rateKey, reaction) } }
+                }
+            },
         )
     }
 

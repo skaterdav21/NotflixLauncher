@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_rows_pick_sports_many">Several leagues</string>
+    <string name="home_rows_pick_sports_many_hint">One row with the leagues you pick</string>
+    <string name="home_rows_pick_sports_many_title">Pick leagues</string>
+    <string name="home_rows_pick_sports_many_subtitle">Tick the leagues this row shows</string>
+    <string name="home_rows_pick_sports_many_add">Add row · %1$d leagues</string>
+    <string name="home_rows_sports_several">Several leagues…</string>
+</resources>

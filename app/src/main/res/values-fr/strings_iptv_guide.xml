@@ -82,4 +82,6 @@
     <string name="iptv_vod_sort_group">"Trier %1$s"</string>
     <string name="iptv_vod_default_sort">"Par défaut (%1$s)"</string>
     <string name="iptv_guide_no_guide_available">"Aucun guide de programme disponible"</string>
+    <string name="iptv_guide_add_favorite_group">"Ajouter aux groupes favoris"</string>
+    <string name="iptv_guide_remove_favorite_group">"Retirer des groupes favoris"</string>
 </resources>

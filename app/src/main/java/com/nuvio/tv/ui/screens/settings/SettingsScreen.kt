@@ -55,6 +55,7 @@ import androidx.compose.material.icons.filled.LiveTv
 import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Movie
+import androidx.compose.material.icons.filled.VideoLibrary
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.People
@@ -184,6 +185,7 @@ private fun settingsSectionSpec(category: SettingsCategory): SettingsSectionSpec
     SettingsCategory.DEBUG -> SettingsSectionSpec(category, stringResource(R.string.settings_debug), Icons.Default.BugReport, destination = SettingsSectionDestination.Inline)
     // Live TV fork
     SettingsCategory.LIVE_TV -> SettingsSectionSpec(category, stringResource(R.string.iptv_settings_live_tv), Icons.Default.LiveTv, destination = SettingsSectionDestination.Inline)
+    SettingsCategory.LIBRARY -> SettingsSectionSpec(category, stringResource(R.string.settings_library), Icons.Default.VideoLibrary, destination = SettingsSectionDestination.Inline)
     SettingsCategory.ON_DEMAND -> SettingsSectionSpec(category, stringResource(R.string.iptv_settings_on_demand), Icons.Default.Movie, destination = SettingsSectionDestination.Inline)
     SettingsCategory.SPORTS -> SettingsSectionSpec(category, "Sports", Icons.Default.EmojiEvents, destination = SettingsSectionDestination.Inline)
     SettingsCategory.YOUTUBE -> SettingsSectionSpec(category, "OneTube", Icons.Default.PlayCircle, destination = SettingsSectionDestination.Inline)
@@ -267,11 +269,13 @@ fun SettingsScreen(
         notflixAppearance = isNotflixAppearance
     ).isNotEmpty()
 
+    val mobileSettingsView = com.nuvio.tv.mobile.rememberIsMobileView()
     val visibleCategories = remember(
         isPrimaryProfileActive,
         isEssentialMode,
         isWatchPartyAvailable,
-        isLayoutAvailable
+        isLayoutAvailable,
+        mobileSettingsView
     ) {
         visibleSettingsCategories(
             isPrimaryProfile = isPrimaryProfileActive,
@@ -279,12 +283,12 @@ fun SettingsScreen(
             isDebugBuild = BuildConfig.IS_DEBUG_BUILD,
             isWatchPartyAvailable = isWatchPartyAvailable,
             isLayoutAvailable = isLayoutAvailable
-        )
+        ).filter { !mobileSettingsView || it != SettingsCategory.DEFAULT_LAUNCHER && it != SettingsCategory.REMOTE_BUTTONS && it != SettingsCategory.SIDE_MENU } // Fork: a phone has no launcher role or remote buttons
     }
     val visibleSections = visibleCategories.map { category -> settingsSectionSpec(category) }
 
     val isRtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
-    val isHorizonStyle = NuvioTheme.settingsUiStyle == SettingsUiStyle.HORIZON
+    val isHorizonStyle = NuvioTheme.settingsUiStyle == SettingsUiStyle.HORIZON || com.nuvio.tv.mobile.rememberIsMobileView() // Fork: phone uses the top tab rail
     // M66: entry-scoped request; recreation preserves its destination and selected subsection.
     val notflixIntegrationsRequested = initialNotflixIntegrations
     var selectedCategory by rememberSaveable {
@@ -296,6 +300,7 @@ fun SettingsScreen(
                 ?: SettingsCategory.APPEARANCE
         )
     }
+    var mobileDetailOpen by rememberSaveable { mutableStateOf(SettingsLaunch.pendingCategory != null) } // Fork: phone shows a list first
     // A shortcut only chooses the first screen; the next visit starts normally.
     LaunchedEffect(Unit) { SettingsLaunch.pendingCategory = null }
     val railFocusRequesters = remember(visibleSections) {
@@ -313,6 +318,7 @@ fun SettingsScreen(
             SettingsCategory.TRACKING to FocusRequester(),
             SettingsCategory.VPN to FocusRequester(),
             SettingsCategory.LIVE_TV to FocusRequester(),
+            SettingsCategory.LIBRARY to FocusRequester(),
             SettingsCategory.ON_DEMAND to FocusRequester(),
             SettingsCategory.SPORTS to FocusRequester(),
             SettingsCategory.YOUTUBE to FocusRequester(),
@@ -468,6 +474,7 @@ fun SettingsScreen(
 
     fun openSearchResult(result: SettingsSearchResult) {
         showSettingsSearch = false
+        mobileDetailOpen = true // Fork: a search hit opens its section on the phone
         restoreSearchFocus = false
         pendingPlaybackSection = result.playbackSection
         when (result.route) {
@@ -536,10 +543,10 @@ fun SettingsScreen(
             .fillMaxSize()
             .background(NuvioTheme.colors.Background)
             .padding(
-                start = NuvioTheme.spacing.xxl,
-                end = NuvioTheme.spacing.xxl,
-                top = if (showBuiltInHeader) NuvioTheme.spacing.xl else 68.dp,
-                bottom = NuvioTheme.spacing.xl
+                start = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxl, 0.dp), // Fork: full width on the phone
+                end = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxl, 0.dp),
+                top = com.nuvio.tv.mobile.mobileDp(if (showBuiltInHeader) NuvioTheme.spacing.xl else 68.dp, 0.dp),
+                bottom = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xl, 0.dp)
             )
     ) {
         SettingsWorkspaceSurface(
@@ -598,7 +605,18 @@ fun SettingsScreen(
                 }
             }
 
-            if (isHorizonStyle) {
+            if (com.nuvio.tv.mobile.rememberIsMobileView() && !mobileDetailOpen) { // Fork: the phone's Settings list (mobile/MobileSettingsList.kt)
+                com.nuvio.tv.mobile.MobileSettingsList(
+                    entries = visibleSections.mapIndexed { index, section ->
+                        com.nuvio.tv.mobile.MobileSettingsEntry(
+                            title = section.title, icon = section.icon, rawIconRes = section.rawIconRes,
+                            startsGroup = visibleCategories.startsNewGroup(index),
+                            onClick = { onSectionClick(section); mobileDetailOpen = true },
+                        )
+                    },
+                    onSearch = { showSettingsSearch = true },
+                )
+            } else if (isHorizonStyle) {
                 var topBarCoordinates by remember { mutableStateOf<LayoutCoordinates?>(null) }
                 var focusedTabBounds by remember { mutableStateOf<Rect?>(null) }
                 val density = LocalDensity.current
@@ -610,6 +628,7 @@ fun SettingsScreen(
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
+                            .then(if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier.size(0.dp) else Modifier) // Fork: no tab rail on the phone
                             .onGloballyPositioned { topBarCoordinates = it }
                     ) {
                         focusedTabBounds?.let { bounds ->
@@ -738,6 +757,12 @@ fun SettingsScreen(
                         SettingsHorizontalScrollIndicators(state = railListState)
                     }
 
+                    if (com.nuvio.tv.mobile.rememberIsMobileView()) { // Fork: back arrow and section name above the opened section
+                        com.nuvio.tv.mobile.MobileSettingsHeader(
+                            title = visibleSections.firstOrNull { it.category == selectedCategory }?.title ?: "",
+                            onBack = { mobileDetailOpen = false },
+                        )
+                    }
                     Box(
                         modifier = Modifier
                             .weight(1f)
@@ -1175,6 +1200,13 @@ private fun SettingsDetailPane(
             page = LiveTvPage.HUB,
             initialFocusRequester = if (allowDetailAutofocus) {
                 contentFocusRequesters[SettingsCategory.LIVE_TV]
+            } else {
+                null
+            }
+        )
+        SettingsCategory.LIBRARY -> LibrarySettingsContent(
+            initialFocusRequester = if (allowDetailAutofocus) {
+                contentFocusRequesters[SettingsCategory.LIBRARY]
             } else {
                 null
             }

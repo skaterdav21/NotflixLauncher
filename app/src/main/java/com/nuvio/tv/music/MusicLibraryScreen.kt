@@ -71,6 +71,7 @@ private enum class LibraryFilter(@androidx.annotation.StringRes val labelRes: In
     RECENTS(R.string.music_section_recently_played),
     LIKED(R.string.music_p2_liked_songs),
     PLAYLISTS(R.string.music_section_playlists),
+    ARTISTS(R.string.music_library_followed_artists),
     DOWNLOADS(R.string.music_downloads_title)
 }
 
@@ -82,12 +83,14 @@ internal fun MusicLibraryScreen(
     accountName: String?,
     accountLiked: List<Song>,
     accountPlaylists: List<MusicAccountPlaylist>,
+    accountArtists: List<MusicAccountArtist>,
     accountLoading: Boolean,
     onRefreshAccount: () -> Unit,
     onSignIn: () -> Unit,
     onManageAccount: () -> Unit,
     onPlayAccountLiked: (Int) -> Unit,
     onOpenAccountPlaylist: (MusicAccountPlaylist) -> Unit,
+    onOpenAccountArtist: (MusicAccountArtist) -> Unit,
     onCreatePlaylist: () -> Unit,
     onPlayLiked: (Int) -> Unit,
     onPlayRecents: (Int) -> Unit,
@@ -173,6 +176,14 @@ internal fun MusicLibraryScreen(
                 count = playlistCount,
                 selected = filter == LibraryFilter.PLAYLISTS,
                 onSelect = { filter = LibraryFilter.PLAYLISTS }
+            )
+            Spacer(Modifier.height(6.dp))
+            LibraryFilterRow(
+                icon = Icons.Default.Person,
+                label = stringResource(LibraryFilter.ARTISTS.labelRes),
+                count = accountArtists.size,
+                selected = filter == LibraryFilter.ARTISTS,
+                onSelect = { filter = LibraryFilter.ARTISTS }
             )
             Spacer(Modifier.height(6.dp))
             LibraryFilterRow(
@@ -268,6 +279,21 @@ internal fun MusicLibraryScreen(
                             } else {
                                 null
                             }
+                        )
+                    }
+                    LibraryFilter.ARTISTS -> {
+                        val firstArtist = accountArtists.firstOrNull()
+                        LibraryHeroModel(
+                            badge = stringResource(R.string.music_p2_collection),
+                            title = stringResource(R.string.music_library_followed_artists),
+                            subtitle = when {
+                                accountName == null -> stringResource(R.string.music_p2_sign_in_to_youtube_music)
+                                accountArtists.isNotEmpty() -> "${accountArtists.size} artists · the ones you follow on YouTube Music"
+                                else -> stringResource(R.string.music_library_followed_artists_empty)
+                            },
+                            artworkUrl = firstArtist?.thumbnailUrl,
+                            primaryLabel = stringResource(R.string.music_action_play),
+                            onPrimary = null
                         )
                     }
                     LibraryFilter.DOWNLOADS -> {
@@ -483,6 +509,45 @@ internal fun MusicLibraryScreen(
                                 onClick = onCreatePlaylist
                             )
                         )
+                    }
+                }
+
+                LibraryFilter.ARTISTS -> {
+                    item(key = "artists-header") {
+                        LibrarySectionHeader(
+                            icon = Icons.Default.Person,
+                            title = stringResource(R.string.music_library_followed_artists),
+                            count = accountArtists.size,
+                            horizontalPadding = 0.dp
+                        )
+                    }
+                    when {
+                        accountName == null -> item(key = "artists-signin") {
+                            LibraryHint(
+                                icon = Icons.Default.AccountCircle,
+                                text = stringResource(R.string.music_p2_sign_in_to_youtube_music),
+                                horizontalPadding = 0.dp
+                            )
+                        }
+                        accountArtists.isEmpty() -> item(key = "artists-empty") {
+                            LibraryHint(
+                                icon = Icons.Default.Person,
+                                text = stringResource(R.string.music_library_followed_artists_empty),
+                                horizontalPadding = 0.dp
+                            )
+                        }
+                        else -> item(key = "artists-grid") {
+                            LibraryTileGrid(
+                                items = accountArtists.map { artist ->
+                                    LibraryTile(
+                                        artworkUrl = artist.thumbnailUrl,
+                                        title = artist.name,
+                                        subtitle = stringResource(R.string.music_p2_artist),
+                                        onClick = { onOpenAccountArtist(artist) }
+                                    )
+                                }
+                            )
+                        }
                     }
                 }
 

@@ -2,6 +2,7 @@ package com.nuvio.tv.core.player
 
 import com.nuvio.tv.core.build.AppFeaturePolicy
 import com.nuvio.tv.data.local.AUDIO_LANGUAGES
+import com.nuvio.tv.data.local.BadStreamLinks
 import com.nuvio.tv.data.local.StreamAutoPlayMode
 import com.nuvio.tv.data.local.StreamAutoPlayPriorityRule
 import com.nuvio.tv.data.local.StreamAutoPlayQuality
@@ -97,7 +98,8 @@ object StreamAutoPlaySelector {
      */
     fun selectEarlyBingeGroupMatch(streams: List<Stream>, targetBingeGroup: String): Stream? {
         if (targetBingeGroup.isBlank()) return null
-        val visible = streams.filter { !it.isExternal() }
+        // Links marked as not working on this TV are never picked, not even to carry on a binge group.
+        val visible = streams.filter { !it.isExternal() && !BadStreamLinks.isBad(it) }
         val exact = visible.firstOrNull { it.behaviorHints?.bingeGroup == targetBingeGroup }
         if (exact != null) return exact
         if (scraperIdFromPluginBingeGroup(targetBingeGroup) == null) return null
@@ -116,7 +118,9 @@ object StreamAutoPlaySelector {
         preferBingeGroupInSelection: Boolean = false,
         bingeGroupOnly: Boolean = false,
         priorityList: List<StreamAutoPlayPriorityRule> = emptyList(),
-        carryPriorityAudioLanguage: Boolean = false
+        carryPriorityAudioLanguage: Boolean = false,
+        qualityRules: com.nuvio.tv.domain.model.DebridStreamPreferences? = null,
+        lowQualityGroups: LowQualityGroups = LowQualityGroups.PUSH_DOWN
     ): Stream? {
         if (streams.isEmpty()) return null
 
@@ -133,7 +137,18 @@ object StreamAutoPlaySelector {
         // filter would otherwise drop a plugin result set and open the sidebar.
         val targetBingeGroup = preferredBingeGroup?.trim().orEmpty()
         if (preferBingeGroupInSelection && targetBingeGroup.isNotEmpty()) {
-            val bingeGroupMatch = selectBingeGroupMatch(streams, targetBingeGroup)
+            val sameGroup = if (mode == StreamAutoPlayMode.QUALITY_RANK) {
+                streams.filter {
+                    !it.isExternal() && it.behaviorHints?.bingeGroup == targetBingeGroup && isPlayable(it)
+                }
+            } else {
+                emptyList()
+            }
+            val bingeGroupMatch = if (sameGroup.size > 1) {
+                StreamQualityRank.rank(sameGroup, qualityRules, lowQualityGroups).firstOrNull()
+            } else {
+                selectBingeGroupMatch(streams, targetBingeGroup)
+            }
             if (bingeGroupMatch != null) return bingeGroupMatch
             // When bingeGroupOnly is set (MANUAL mode with only binge-group
             // preference enabled), don't fall back to a non-matching stream —
@@ -147,7 +162,7 @@ object StreamAutoPlaySelector {
             StreamAutoPlaySource.ALL_SOURCES -> streams
             StreamAutoPlaySource.INSTALLED_ADDONS_ONLY -> streams.filter { it.serverTarget != null || it.addonName in installedAddonNames }
             StreamAutoPlaySource.ENABLED_PLUGINS_ONLY -> streams.filter { it.addonName !in installedAddonNames }
-        }.filterNot {
+        }.filterNot { BadStreamLinks.isBad(it) }.filterNot {
             // Live TV fork: provider copies (📡 On Demand) aren't picked automatically, except to
             // carry on a show you're already watching from your provider (same binge group), or
             // when set to be allowed in Live TV settings (with On Demand as the first tab).
@@ -174,6 +189,8 @@ object StreamAutoPlaySelector {
         return when (mode) {
             StreamAutoPlayMode.MANUAL -> null
             StreamAutoPlayMode.FIRST_STREAM -> candidateStreams.firstOrNull { isPlayable(it) }
+            StreamAutoPlayMode.QUALITY_RANK ->
+                StreamQualityRank.rank(candidateStreams.filter { isPlayable(it) }, qualityRules, lowQualityGroups).firstOrNull()
             StreamAutoPlayMode.REGEX_MATCH -> {
                 val pattern = regexPattern.trim()
 

@@ -5,6 +5,7 @@
 
 package com.nuvio.tv.ui.screens.player
 
+import com.nuvio.tv.mobile.mobileTap
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
@@ -728,7 +729,7 @@ private fun EpisodesSeasonTabs(
 
             Card(
                 onClick = { onSeasonSelected(season) },
-                modifier = Modifier
+                modifier = Modifier.mobileTap(onClick = { onSeasonSelected(season) }) // Fork: a finger tap in the mobile view
                     .then(if (index == focusEntryIndex) Modifier.focusRequester(selectedTabFocusRequester) else Modifier)
                     .semantics {
                         role = Role.Tab
@@ -810,7 +811,7 @@ private fun EpisodeItem(
     Card(
         onClick = onClick,
         onLongClick = onLongClick,
-        modifier = Modifier
+        modifier = Modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
             .fillMaxWidth()
             .then(if (requestInitialFocus) Modifier.focusRequester(focusRequester) else Modifier)
             .onFocusChanged { isFocused = it.isFocused }

@@ -92,7 +92,8 @@ internal fun PlayerRuntimeController.tryRefreshExpiredLinkAfterError(errorMessag
         }
         val wasAutoSelected = failedUrl == autoSelectedSourceUrl
         // Saves the fresh link for reuse and resumes from the saved position.
-        switchToSourceStream(refreshed)
+        // Same link, fresh address: keep the key of the link that was playing.
+        switchToSourceStream(refreshed, listedKey = com.nuvio.tv.core.player.PlaybackLinkCheck.lastArmedKey())
         if (wasAutoSelected) autoSelectedSourceUrl = currentStreamUrl
     }
     return true

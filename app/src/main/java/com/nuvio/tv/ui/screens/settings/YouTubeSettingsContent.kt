@@ -206,6 +206,7 @@ internal fun YouTubeSettingsContent(
                     YouTubeSettings.setAutoplayNext(context, autoplay)
                 }
             )
+            com.nuvio.tv.youtube.OneTubeBackgroundSettingRow() // Launcher
             SettingsActionRow(
                 title = "Device compatibility",
                 subtitle = YouTubeSettings.compatibilityDescription(context, compatibility),

@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
@@ -29,12 +30,21 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
@@ -56,7 +66,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 @Composable
 fun InstalledAppCard(
     app: InstalledApp,
-    loadImage: suspend (InstalledApp) -> Bitmap?,
+    loadImage: suspend (InstalledApp, com.nuvio.tv.core.apps.AppTileShape) -> Bitmap?,
     onClick: () -> Unit,
     onLongClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -77,36 +87,99 @@ fun InstalledAppCard(
     /** The same corner, focus ring and focus zoom as the poster cards, so an app tile is not bigger than its neighbours. */
     cornerRadius: Dp = PosterCardDefaults.Style.cornerRadius,
     focusedBorderWidth: Dp = PosterCardDefaults.Style.focusedBorderWidth,
-    focusedScale: Float = PosterCardDefaults.Style.focusedScale
+    focusedScale: Float = PosterCardDefaults.Style.focusedScale,
+    /** The Apps page and gear panel: their own tile shape (Settings → Launcher), not the Home row's. */
+    menu: Boolean = false
 ) {
-    val image by produceState<Bitmap?>(initialValue = null, app.packageName, app.iconKey) { value = loadImage(app) }
-    Column(modifier = rootModifier.width(width)) {
+    val tileShape = com.nuvio.tv.core.apps.rememberAppTileShape(menu)
+    val nameMode = com.nuvio.tv.core.apps.rememberAppNameMode()
+    val image by produceState<Bitmap?>(initialValue = null, app.packageName, app.iconKey, tileShape) { value = loadImage(app, tileShape) }
+    var focused by remember { mutableStateOf(false) }
+    val isPill = tileShape == com.nuvio.tv.core.apps.AppTileShape.PILL
+    // Launcher: the tile shape setting. Banners keep the original tile; pills are a capsule as wide as a banner; the
+    // other shapes are as tall as the banner.
+    val cardShape: androidx.compose.ui.graphics.Shape = when (tileShape) {
+        com.nuvio.tv.core.apps.AppTileShape.BANNER -> RoundedCornerShape(cornerRadius)
+        com.nuvio.tv.core.apps.AppTileShape.ROUNDED_SQUARE -> RoundedCornerShape(maxOf(cornerRadius, 20.dp))
+        com.nuvio.tv.core.apps.AppTileShape.CIRCLE -> CircleShape
+        com.nuvio.tv.core.apps.AppTileShape.SQUARE -> androidx.compose.ui.graphics.RectangleShape
+        com.nuvio.tv.core.apps.AppTileShape.PILL -> RoundedCornerShape(50)
+    }
+    val bannerArt = app.isTvApp && !tileShape.usesIcon
+    // The name under the tile: always on other screens; on Home only for the icon shapes, as the App names setting says
+    // (a banner carries its own name, a pill shows it inside). Its room is kept while hidden, so the row doesn't jump.
+    val nameUnder = !isPill && (showLabel || (tileShape.usesIcon && nameMode != com.nuvio.tv.core.apps.AppNameMode.OFF))
+    val nameShown = showLabel || nameMode == com.nuvio.tv.core.apps.AppNameMode.ALWAYS || focused
+    Column(
+        modifier = rootModifier.width(com.nuvio.tv.core.apps.AppTileShapeStore.widthFor(width, tileShape)),
+        horizontalAlignment = if (tileShape.usesIcon) Alignment.CenterHorizontally else Alignment.Start
+    ) {
         Card(
             onClick = onClick,
             onLongClick = onLongClick,
             modifier = modifier
+                .onFocusChanged { focused = it.isFocused }
                 .fillMaxSize()
-                .aspectRatio(16f / 9f),
-            shape = CardDefaults.shape(RoundedCornerShape(cornerRadius)),
-            colors = CardDefaults.colors(containerColor = NuvioTheme.colors.BackgroundCard),
+                .aspectRatio(
+                    when {
+                        isPill -> 2.9f
+                        tileShape.usesIcon -> 1f
+                        else -> 16f / 9f
+                    }
+                ),
+            shape = CardDefaults.shape(cardShape),
+            // The square shapes have no card colour behind the icon: it fills the shape itself. A pill is a glass capsule.
+            colors = CardDefaults.colors(
+                containerColor = when {
+                    isPill -> Color.White.copy(alpha = 0.08f)
+                    tileShape.usesIcon -> Color.Transparent
+                    else -> NuvioTheme.colors.BackgroundCard
+                }
+            ),
             border = CardDefaults.border(
-                border = if (moving) Border(BorderStroke(4.dp, NuvioTheme.colors.Secondary), shape = RoundedCornerShape(cornerRadius)) else Border.None,
+                border = when {
+                    moving -> Border(BorderStroke(4.dp, NuvioTheme.colors.Secondary), shape = cardShape)
+                    isPill -> Border(BorderStroke(1.dp, Color.White.copy(alpha = 0.10f)), shape = cardShape)
+                    else -> Border.None
+                },
                 focusedBorder = if (quietFocus) Border.None else Border(
                     BorderStroke(if (moving) 4.dp else focusedBorderWidth, if (moving) NuvioTheme.colors.Secondary else NuvioTheme.colors.FocusRing),
-                    shape = RoundedCornerShape(cornerRadius)
+                    shape = cardShape
                 )
             ),
             scale = CardDefaults.scale(focusedScale = if (quietFocus) 1f else if (moving) 1.14f else focusedScale)
         ) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                image?.let {
-                    Image(
-                        bitmap = it.asImageBitmap(),
-                        contentDescription = app.label,
-                        // A banner fills the card; a square icon is shown whole.
-                        contentScale = if (app.isTvApp) ContentScale.Crop else ContentScale.Fit,
-                        modifier = if (app.isTvApp) Modifier.fillMaxSize() else Modifier.padding(10.dp).fillMaxSize()
-                    )
+                if (isPill) {
+                    Row(
+                        modifier = Modifier.fillMaxSize().padding(6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Box(Modifier.fillMaxHeight().aspectRatio(1f).clip(CircleShape)) {
+                            image?.let {
+                                Image(bitmap = it.asImageBitmap(), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+                            }
+                        }
+                        Text(
+                            text = app.label,
+                            style = MaterialTheme.typography.titleSmall,
+                            color = NuvioTheme.colors.TextPrimary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f).padding(end = 10.dp)
+                        )
+                    }
+                } else {
+                    image?.let {
+                        Image(
+                            bitmap = it.asImageBitmap(),
+                            contentDescription = app.label,
+                            // A banner fills the card; a square icon is shown whole.
+                            contentScale = if (bannerArt || tileShape.usesIcon) ContentScale.Crop else ContentScale.Fit,
+                            modifier = if (bannerArt || tileShape.usesIcon) Modifier.fillMaxSize() else Modifier.padding(10.dp).fillMaxSize()
+                        )
+                    }
                 }
                 if (showHiddenBadges && (app.hidden || app.hiddenOnPage)) {
                     Row(
@@ -119,13 +192,20 @@ fun InstalledAppCard(
                 }
             }
         }
-        if (showLabel) Text(
+        // Launcher: on Home, a name shown only for the highlighted icon tile may be wider than the tile (only one shows
+        // at a time), so it isn't cut down to a few letters; names always shown stay within their tile, on two lines.
+        val nameOverflows = !showLabel && tileShape.usesIcon && nameMode != com.nuvio.tv.core.apps.AppNameMode.ALWAYS
+        if (nameUnder) Text(
             text = app.label,
             style = MaterialTheme.typography.labelMedium,
-            color = NuvioTheme.colors.TextSecondary,
-            maxLines = 1,
+            color = if (focused) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextSecondary,
+            maxLines = if (nameOverflows) 1 else if (!showLabel && tileShape.usesIcon) 2 else 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.padding(top = 6.dp, start = 2.dp, end = 2.dp)
+            textAlign = if (tileShape.usesIcon) TextAlign.Center else TextAlign.Start,
+            modifier = Modifier
+                .then(if (nameOverflows) Modifier.wrapContentWidth(unbounded = true).widthIn(max = 260.dp) else Modifier)
+                .padding(top = 8.dp, start = 2.dp, end = 2.dp)
+                .alpha(if (nameShown) 1f else 0f)
         )
     }
 }

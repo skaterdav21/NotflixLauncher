@@ -30,13 +30,15 @@ class AmbientModeDataStore @Inject constructor(
     private val enabledKey = booleanPreferencesKey("ambient_enabled")
     private val timeoutMinutesKey = intPreferencesKey("ambient_timeout_minutes")
     private val catalogKeysKey = stringPreferencesKey("ambient_catalog_keys")
+    private val showDuringMusicKey = booleanPreferencesKey("ambient_show_during_music")
 
     val settings: Flow<AmbientModeSettings> = profileManager.activeProfileId.flatMapLatest { pid ->
         factory.get(pid, FEATURE).data.map { prefs ->
             AmbientModeSettings(
                 enabled = prefs[enabledKey] ?: true,
                 timeoutMinutes = prefs[timeoutMinutesKey] ?: AmbientModeSettings.DEFAULT_TIMEOUT_MINUTES,
-                catalogKeys = decodeKeys(prefs[catalogKeysKey])
+                catalogKeys = decodeKeys(prefs[catalogKeysKey]),
+                showDuringMusic = prefs[showDuringMusicKey] ?: false
             )
         }
     }.distinctUntilChanged()
@@ -47,6 +49,10 @@ class AmbientModeDataStore @Inject constructor(
 
     suspend fun setTimeoutMinutes(minutes: Int) {
         store().edit { it[timeoutMinutesKey] = minutes }
+    }
+
+    suspend fun setShowDuringMusic(enabled: Boolean) {
+        store().edit { it[showDuringMusicKey] = enabled }
     }
 
     suspend fun setCatalogKeys(keys: List<String>) {

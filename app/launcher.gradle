@@ -1,0 +1,131 @@
+// Launcher layer's Gradle settings, applied from the end of build.gradle.kts (see LAUNCHER_RULES.md).
+// Nuvio One's build.gradle.kts keeps its own values; this script overrides what the launcher changes,
+// so a Nuvio One update to build.gradle.kts rarely conflicts with us.
+//
+// This is a Groovy script on purpose: a Kotlin script applied with apply(from = ...) cannot see the Android Gradle
+// plugin's classes (no ApplicationExtension import, no type-safe `android` accessor), while Groovy reaches the
+// `android` and `androidComponents` extensions dynamically.
+
+// Where the in-app updater looks for new releases (-PlivetvUpdateRepo=<owner/repo> still overrides).
+def launcherUpdateRepo = (project.findProperty("livetvUpdateRepo") as String)?.trim()
+if (!launcherUpdateRepo) launcherUpdateRepo = "skaterdav21/NotflixLauncher" // Notflix Launcher
+def slash = launcherUpdateRepo.indexOf('/')
+def launcherOwner = slash >= 0 ? launcherUpdateRepo.substring(0, slash) : ""
+def launcherRepoName = slash >= 0 ? launcherUpdateRepo.substring(slash + 1) : ""
+android.defaultConfig.buildConfigField("String", "GITHUB_OWNER", "\"${launcherOwner}\"".toString())
+android.defaultConfig.buildConfigField("String", "GITHUB_REPO", "\"${launcherRepoName}\"".toString())
+
+// App ids. These run after build.gradle.kts's own onVariants callbacks, so the last set() wins.
+androidComponents.onVariants(androidComponents.selector().withBuildType("debug")) { variant ->
+    def isPlaystore = variant.productFlavors.any { it.second == "playstore" }
+    // -PlivetvDebugAppId=<id> installs a debug build next to another copy (own data, own icon).
+    def debugAppId = (project.findProperty("livetvDebugAppId") as String)?.trim() ?: "com.nuvio.tv.notflixlauncher" // Notflix Launcher
+    variant.applicationId.set(isPlaystore ? "com.nuvio.appdebug" : debugAppId)
+}
+androidComponents.onVariants(androidComponents.selector().withBuildType("release")) { variant ->
+    def isPlaystore = variant.productFlavors.any { it.second == "playstore" }
+    // Test builds (-PlivetvTestBuild=true) get their own ID, so they install next to the real app.
+    def testBuild = (project.findProperty("livetvTestBuild") as String)?.toBoolean() == true
+    if (!isPlaystore) variant.applicationId.set(testBuild ? "com.nuvio.tv.notflixlauncher.test" : "com.nuvio.tv.notflixlauncher") // Notflix Launcher
+}
+
+// The official Nuvio account server and its publishable (public by design) client key, used when a build
+// doesn't set its own NUVIO_SUPABASE_URL / NUVIO_SUPABASE_ANON_KEY, so signing in with a real Nuvio account
+// works without any extra setup. Same lookup order as build.gradle.kts: debug reads local.dev.properties then
+// local.properties; release reads the environment, then local.properties.
+def launcherDefaultSupabaseUrl = "https://api.nuvio.tv"
+def launcherDefaultSupabaseAnonKey = "sb_publishable_1Clq8rlTVACkdcZuqr6_AD__xUUC_EN"
+def launcherProps = { String fileName ->
+    def props = new Properties()
+    def file = rootProject.file(fileName)
+    if (file.exists()) file.withInputStream { props.load(it) }
+    props
+}
+def launcherLocalProps = launcherProps("local.properties")
+def launcherDevProps = launcherProps("local.dev.properties")
+// The first non-blank value among the sources (each a closure from a key to a value), else the fallback.
+def launcherSupabase = { String key, String fallback, List sources ->
+    for (source in sources) {
+        def value = source(key)?.toString()?.trim()
+        if (value) return value
+    }
+    fallback
+}
+def debugSources = [{ k -> launcherDevProps.getProperty(k) }, { k -> launcherLocalProps.getProperty(k) }]
+def releaseSources = [{ k -> System.getenv(k) }, { k -> launcherLocalProps.getProperty(k) }]
+def debugType = android.buildTypes.getByName("debug")
+debugType.buildConfigField("String", "SUPABASE_URL", "\"${launcherSupabase("NUVIO_SUPABASE_URL", launcherDefaultSupabaseUrl, debugSources)}\"".toString())
+debugType.buildConfigField("String", "SUPABASE_ANON_KEY", "\"${launcherSupabase("NUVIO_SUPABASE_ANON_KEY", launcherDefaultSupabaseAnonKey, debugSources)}\"".toString())
+def releaseType = android.buildTypes.getByName("release")
+releaseType.buildConfigField("String", "SUPABASE_URL", "\"${launcherSupabase("NUVIO_SUPABASE_URL", launcherDefaultSupabaseUrl, releaseSources)}\"".toString())
+releaseType.buildConfigField("String", "SUPABASE_ANON_KEY", "\"${launcherSupabase("NUVIO_SUPABASE_ANON_KEY", launcherDefaultSupabaseAnonKey, releaseSources)}\"".toString())
+
+// On-device ADB client used by the phone-driven Home button setup (runs the commands on this TV).
+dependencies.add("fullImplementation", "com.github.MuntashirAkon:libadb-android:3.0.0")
+// libadb-android only exposes BouncyCastle at runtime; used to create the ADB identity cert.
+dependencies.add("fullImplementation", "org.bouncycastle:bcprov-jdk15to18:1.78")
+dependencies.add("testImplementation", "org.robolectric:robolectric:4.17")
+// Icon pack tests parse appfilter.xml; Android's XmlPullParser is not on the JVM test classpath.
+dependencies.add("testImplementation", "net.sf.kxml:kxml2:2.3.0")
+
+// Nuvio One's SMB library (jcifs-ng) pulls org.bouncycastle:bcprov-jdk18on:1.76, the same classes as the
+// bcprov-jdk15to18:1.78 above. Two copies fail the duplicate-class check, so the full flavor keeps the newer one.
+// (The playstore flavor has no launcher libraries and keeps jcifs-ng's own copy.)
+configurations.matching { it.name.startsWith("full") }.configureEach {
+    exclude(group: "org.bouncycastle", module: "bcprov-jdk18on")
+}
+
+// Our manifest entries (HOME / ALL_APPS filters, services, boot receiver, app queries) live in
+// src/launcher/AndroidManifest.xml. It is merged for every build type, because a source set takes one manifest.
+android.buildTypes.configureEach { buildType ->
+    android.sourceSets.maybeCreate(buildType.name).manifest.srcFile("src/launcher/AndroidManifest.xml")
+}
+
+// ---- APK size (see "APK size" in LAUNCHER_RULES.md). CI fails the build if any of these come back. ----
+def launcherTestAbi = (project.findProperty("livetvTestAbi") as String)?.trim()
+def jniLibs = android.packaging.jniLibs
+// TV boxes are ARM: no x86 copies, even in the all-in-one APK. Kept only for an x86_64 (emulator) test APK.
+if (launcherTestAbi != "x86_64") {
+    jniLibs.excludes.addAll(["lib/x86/**", "lib/x86_64/**"])
+    // A pick-first rule beats an exclude, so Nuvio One's "lib/*/x.so" pick-firsts would keep the x86 copies:
+    // rewrite each one per ARM ABI (also covers pick-firsts Nuvio One adds later).
+    def wildcard = jniLibs.pickFirsts.findAll { it.startsWith("lib/*/") }
+    jniLibs.pickFirsts.removeAll(wildcard)
+    wildcard.each { rule ->
+        def name = rule.substring("lib/*/".length())
+        ["armeabi-v7a", "arm64-v8a"].each { abi -> jniLibs.pickFirsts.add("lib/${abi}/${name}".toString()) }
+    }
+}
+// The HTTP VPN library (Nuvio One's vpn-android) is compiled from Go for four ABIs, but the x86 copies are left out
+// above: skip compiling those two (half the Go work). Only preBuild depends on them; an x86_64 test APK keeps them.
+if (launcherTestAbi != "x86_64") {
+    rootProject.findProject(":vpn-android")?.tasks?.matching { it.name in ["compileHttpTunnelAmd64", "compileHttpTunnel386"] }
+        ?.configureEach { enabled = false }
+}
+// The same for the recording tool's commercial finder (Comskip), compiled for four ABIs by native/dvr.
+if (launcherTestAbi != "x86_64") {
+    tasks.matching { it.name in ["buildRecordingComskipx86", "buildRecordingComskipx86_64"] }.configureEach { enabled = false }
+}
+// Only the languages the app is translated into (its own values-xx folders, plus English). Its libraries bring
+// translations for about 80 more, which only sit in resources.arsc: nothing else in the app is in those languages.
+def appLocales = file("src/main/res").listFiles().findAll { it.isDirectory() && it.name.startsWith("values-") }
+    .collect { it.name.substring("values-".length()) }
+    .findAll { it ==~ /[a-z]{2,3}(-r[A-Z]{2})?/ || it.startsWith("b+") }
+android.defaultConfig.resourceConfigurations.addAll(["en"] + appLocales)
+// Nuvio One 1.2.0-beta.5 packages its Usenet engine (libnuvio_usenet.so, a Go program, about 9 MB for the two ARM ABIs)
+// but nothing in the app starts it yet: its Kotlin side (core/usenet, UsenetSidecar) is only in a test. Leave the
+// engine out, and skip fetching it, until that package exists in src/main; then this turns itself off.
+if (!file("src/main/java/com/nuvio/tv/core/usenet").exists()) {
+    jniLibs.excludes.add("lib/*/libnuvio_usenet.so")
+    tasks.matching { it.name.startsWith("buildUsenet") }.configureEach { enabled = false }
+}
+// The built-in VLC player's native libraries (VLC carries its own FFmpeg). With them left out the app moves a
+// saved VLC choice to Auto and hides the option (LauncherVlc). -PincludeVlc=true puts VLC back.
+if ((project.findProperty("includeVlc") as String)?.toBoolean() != true) {
+    jniLibs.excludes.addAll(["lib/*/libvlc.so", "lib/*/libvlcjni.so"])
+}
+// Audio sync's speech engine (sherpa-onnx + ONNX Runtime) is downloaded with the speech model instead of bundled
+// (SherpaRuntime; its Kotlin API is vendored in com/k2fsa/sherpa/onnx). Drop Nuvio One's AAR and its download task.
+def isSherpaAar = { dep -> dep instanceof FileCollectionDependency && dep.files.files.any { it.name.startsWith("sherpa-onnx") } }
+configurations.named("implementation").configure { conf -> conf.dependencies.removeAll(conf.dependencies.findAll(isSherpaAar)) }
+tasks.matching { it.name == "downloadAudioSyncRuntime" }.configureEach { enabled = false }

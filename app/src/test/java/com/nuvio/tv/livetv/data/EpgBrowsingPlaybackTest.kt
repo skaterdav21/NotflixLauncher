@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.data
 
+import android.app.Application
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.async
 import kotlinx.coroutines.runBlocking
@@ -17,7 +18,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(manifest = Config.NONE, sdk = [34])
+@Config(application = Application::class, manifest = Config.NONE, sdk = [34])
 class EpgBrowsingPlaybackTest {
     private lateinit var database: EpgDatabase
 
@@ -83,6 +84,18 @@ class EpgBrowsingPlaybackTest {
     @Test fun `mandatory program and channel reads remain available during movies`() {
         BackgroundWork.updatePlaybackRoute("player/movie")
         assertNotNull(database.program("channel-a", 0))
+        assertEquals(600, database.channelRange("channel-a", 0, 600_000).size)
+    }
+
+    @Test fun `future browsing reads only requested channels and a revisit reads the stored rows`() {
+        val future = database.range(500_000, 510_000, light = true, channels = listOf("channel-a", "channel-alias"))
+        assertEquals(setOf("channel-a", "channel-alias"), future.keys)
+        assertEquals(10, future.getValue("channel-a").size)
+        assertSame(future["channel-a"], future["channel-alias"])
+
+        // Releasing an in-memory window does not delete catch-up, search or scheduling data.
+        val revisited = database.range(500_000, 510_000, light = true, channels = listOf("channel-a"))
+        assertEquals(future["channel-a"], revisited["channel-a"])
         assertEquals(600, database.channelRange("channel-a", 0, 600_000).size)
     }
 }

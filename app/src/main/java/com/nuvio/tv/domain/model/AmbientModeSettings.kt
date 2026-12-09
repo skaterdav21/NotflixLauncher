@@ -3,7 +3,9 @@ package com.nuvio.tv.domain.model
 data class AmbientModeSettings(
     val enabled: Boolean = true,
     val timeoutMinutes: Int = DEFAULT_TIMEOUT_MINUTES,
-    val catalogKeys: List<String> = emptyList()
+    val catalogKeys: List<String> = emptyList(),
+    /** Keep the screensaver allowed while music plays in the background. Off by default. */
+    val showDuringMusic: Boolean = false
 ) {
     companion object {
         const val DEFAULT_TIMEOUT_MINUTES = 5

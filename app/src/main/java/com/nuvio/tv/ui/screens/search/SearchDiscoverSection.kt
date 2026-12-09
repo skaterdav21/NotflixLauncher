@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.search
 
+import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.screens.home.HeroBackdropState
 
@@ -133,7 +134,7 @@ internal fun DiscoverSection(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = NuvioTheme.spacing.xxxl),
+            .padding(horizontal = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 16.dp)), // Fork: narrower margins on the phone
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
     ) {
         Text(
@@ -334,6 +335,7 @@ private fun DiscoverDropdownPicker(
         Card(
             onClick = { onExpandedChange(!expanded) },
             modifier = Modifier
+                .mobileTap(onClick = { onExpandedChange(!expanded) }) // Fork: a finger tap in the mobile view
                 .fillMaxWidth()
                 .onSizeChanged { anchorSize = it }
                 .onFocusChanged { state ->
@@ -600,7 +602,7 @@ internal fun DiscoverGrid(
 
     LazyVerticalGrid(
         state = gridState,
-        columns = GridCells.Adaptive(
+        columns = if (com.nuvio.tv.mobile.rememberIsMobileView()) GridCells.Fixed(3) else GridCells.Adaptive( // Fork: 3 posters across on the phone
             minSize = if (globalLandscape) posterCardStyle.height else adaptiveStyle.width
         ),
         modifier = Modifier.fillMaxSize()

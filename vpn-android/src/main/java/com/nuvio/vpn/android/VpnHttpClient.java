@@ -35,6 +35,9 @@ public final class VpnHttpClient implements Call.Factory {
 
     public VpnHttpClient(OkHttpClient baseline) { this.baseline = baseline; }
 
+    /** Factory for playlist and guide refreshes: same routing as {@link #wrap}. */
+    public static VpnHttpClient wrapForRefresh(OkHttpClient baseline) { return wrap(baseline); }
+
     // Small shared cache keeps range/subtitle/probe callers from creating a pool per request.
     private static final java.util.LinkedHashMap<OkHttpClient, VpnHttpClient> factories =
             new java.util.LinkedHashMap<>(16, 0.75f, true);
@@ -126,6 +129,10 @@ public final class VpnHttpClient implements Call.Factory {
     /** Use the original URLConnection except where HTTP-only routing needs an explicit proxy. */
     public static HttpURLConnection openConnection(URL address) throws IOException {
         return openConnection(address, Connections.baseline);
+    }
+    /** A connection through [client] (its own DNS, say), with the same VPN routing as [openConnection]. */
+    public static HttpURLConnection openConnectionWith(URL address, OkHttpClient client) throws IOException {
+        return openConnection(address, client);
     }
     public static HttpURLConnection openConnection(URL address, OkHttpClient baseline) throws IOException {
         VpnPlaybackProtection.beforeRequest(address.toString());

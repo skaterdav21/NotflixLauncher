@@ -2205,4 +2205,6 @@
     <string name="notflix_billboard_info_description">Več informacij: %1$s</string>
     <string name="notflix_billboard_select">Izberi naslov %1$d od %2$d</string>
     <string name="playback_unavailable_message">Noben dodatek z viri ne more predvajati tega naslova. Namestite ga v Nastavitve › Dodatki (vodniki na r/NotflixTV).</string>
+    <string name="settings_home_screen_rows">Vrstice začetnega zaslona</string>
+    <string name="settings_home_screen_rows_subtitle">Izberite vrstni red vrstic na začetnem zaslonu</string>
 </resources>

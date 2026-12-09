@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.mobileTap
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
@@ -90,7 +91,7 @@ internal fun ThemeColorPicker(
                 val swatchDescription = stringResource(R.string.cd_color_swatch, formatHexColor(swatch))
                 Card(
                     onClick = { onColorChanged(swatch) },
-                    modifier = Modifier
+                    modifier = Modifier.mobileTap(onClick = { onColorChanged(swatch) }) // Fork: a finger tap in the mobile view
                         .size(30.dp)
                         .then(if (index == 0) Modifier.focusRequester(firstSwatchFocusRequester) else Modifier)
                         .semantics {
@@ -154,7 +155,7 @@ private fun ColorChannelSlider(
     val shape = RoundedCornerShape(10.dp)
     Card(
         onClick = {},
-        modifier = Modifier
+        modifier = Modifier.mobileTap(onClick = {}) // Fork: a finger tap in the mobile view
             .fillMaxWidth()
             .onPreviewKeyEvent { event ->
                 val native = event.nativeKeyEvent

@@ -5,6 +5,7 @@
 
 package com.nuvio.tv.ui.screens.player
 
+import com.nuvio.tv.mobile.mobileTap
 import android.view.KeyEvent as AndroidKeyEvent
 import com.nuvio.tv.ui.appearance.NotflixWordmark
 import androidx.annotation.RawRes
@@ -727,7 +728,7 @@ private fun PostPlayRecommendationNavigationButton(
     IconButton(
         onClick = onClick,
         enabled = enabled,
-        modifier = modifier
+        modifier = modifier.mobileTap(onClick = { if (enabled) onClick() }) // Fork: a finger tap in the mobile view
             .size(NuvioTheme.spacing.xxxl)
             .focusRequester(focusRequester),
         colors = IconButtonDefaults.colors(

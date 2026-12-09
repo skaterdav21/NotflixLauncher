@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="speed_test_prompt_title">Check your connection speed?</string>
+    <string name="speed_test_prompt_body">Play best can skip links your connection can\'t keep up with. A quick test takes about 10 seconds, and it only asks once. You can run it again in Settings.</string>
+    <string name="speed_test_prompt_run">Test now</string>
+    <string name="speed_test_prompt_not_now">Not now</string>
+    <string name="speed_test_prompt_running">Testing your connection…</string>
+    <string name="speed_test_result_title">Speed test result</string>
+    <string name="speed_test_result_body">Download speed: %1$d Mbps. Play best will avoid links this connection can\'t keep up with.</string>
+    <string name="speed_test_result_failed">The test couldn\'t finish. Play best still works, and you can run the test again in Settings.</string>
+    <string name="speed_test_result_continue">Play best</string>
+</resources>

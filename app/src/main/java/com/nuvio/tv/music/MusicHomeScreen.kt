@@ -63,6 +63,8 @@ internal fun MusicHomeScreen(
     recentSongs: List<Song> = emptyList(),
     localPlaylists: List<StoredPlaylist> = emptyList(),
     accountPlaylists: List<MusicAccountPlaylist> = emptyList(),
+    homeRows: MusicHomeRowConfig = MusicHomeRowConfig(),
+    gemini: MusicGeminiUiState = MusicGeminiUiState(),
     onPlayCurated: (List<Song>, Int) -> Unit = { _, _ -> },
     onPlayMix: (MusicCuratedMix) -> Unit = {},
     onOpenLocalPlaylist: (StoredPlaylist) -> Unit = {},
@@ -89,6 +91,8 @@ internal fun MusicHomeScreen(
             recentSongs = recentSongs,
             localPlaylists = localPlaylists,
             accountPlaylists = accountPlaylists,
+            homeRows = homeRows,
+            gemini = gemini,
             onPlayCurated = onPlayCurated,
             onPlayMix = onPlayMix,
             onOpenLocalPlaylist = onOpenLocalPlaylist,
@@ -107,6 +111,8 @@ private fun MusicHomeFeed(
     recentSongs: List<Song>,
     localPlaylists: List<StoredPlaylist>,
     accountPlaylists: List<MusicAccountPlaylist>,
+    homeRows: MusicHomeRowConfig,
+    gemini: MusicGeminiUiState,
     onPlayCurated: (List<Song>, Int) -> Unit,
     onPlayMix: (MusicCuratedMix) -> Unit,
     onOpenLocalPlaylist: (StoredPlaylist) -> Unit,
@@ -158,72 +164,111 @@ private fun MusicHomeFeed(
             }
         }
         val curation = state.curation
-        if (curation.quickPicks.isNotEmpty()) {
-            item(key = "curated-quick") {
-                MusicCuratedSongsRow(
-                    title = stringResource(R.string.music_home_quick_picks),
-                    subtitle = stringResource(R.string.music_home_quick_picks_sub),
-                    songs = curation.quickPicks,
-                    onPlay = onPlayCurated
-                )
+        homeRows.visibleRows().forEach { row ->
+            when (row) {
+                MusicHomeRow.QUICK_PICKS -> if (curation.quickPicks.isNotEmpty()) {
+                    item(key = "curated-quick") {
+                        MusicCuratedSongsRow(
+                            title = stringResource(R.string.music_home_quick_picks),
+                            subtitle = stringResource(R.string.music_home_quick_picks_sub),
+                            songs = curation.quickPicks,
+                            onPlay = onPlayCurated
+                        )
+                    }
+                }
+                MusicHomeRow.DAILY_MIXES -> if (curation.dailyMixes.isNotEmpty()) {
+                    item(key = "curated-mixes") {
+                        MusicCuratedMixesRow(
+                            mixes = curation.dailyMixes,
+                            title = stringResource(R.string.music_home_daily_mixes),
+                            subtitle = stringResource(R.string.music_home_daily_mixes_sub),
+                            onPlay = onPlayMix
+                        )
+                    }
+                }
+                MusicHomeRow.JUMP_BACK -> if (jumpBackSongs.isNotEmpty()) {
+                    item(key = "curated-recents") {
+                        MusicCuratedSongsRow(
+                            title = stringResource(R.string.music_home_jump_back),
+                            songs = jumpBackSongs,
+                            onPlay = onPlayCurated
+                        )
+                    }
+                }
+                MusicHomeRow.ON_REPEAT -> if (curation.onRepeat.isNotEmpty()) {
+                    item(key = "curated-repeat") {
+                        MusicCuratedSongsRow(
+                            title = stringResource(R.string.music_home_on_repeat),
+                            subtitle = stringResource(R.string.music_home_on_repeat_sub),
+                            songs = curation.onRepeat,
+                            onPlay = onPlayCurated
+                        )
+                    }
+                }
+                MusicHomeRow.BECAUSE -> curation.because.forEachIndexed { index, feed ->
+                    item(key = "curated-because-$index") {
+                        MusicCuratedSongsRow(
+                            title = feed.title,
+                            songs = feed.tracks,
+                            onPlay = onPlayCurated
+                        )
+                    }
+                }
+                MusicHomeRow.FORGOTTEN -> if (curation.forgotten.isNotEmpty()) {
+                    item(key = "curated-forgotten") {
+                        MusicCuratedSongsRow(
+                            title = stringResource(R.string.music_home_forgotten),
+                            subtitle = stringResource(R.string.music_home_forgotten_sub),
+                            songs = curation.forgotten,
+                            onPlay = onPlayCurated
+                        )
+                    }
+                }
+                MusicHomeRow.GEMINI_TRACKS -> if (gemini.tracks.isNotEmpty()) {
+                    item(key = "gemini-tracks") {
+                        MusicCuratedSongsRow(
+                            title = stringResource(R.string.music_gemini_picks_title),
+                            subtitle = stringResource(R.string.music_gemini_picks_subtitle),
+                            songs = gemini.tracks,
+                            onPlay = onPlayCurated
+                        )
+                    }
+                }
+                MusicHomeRow.GEMINI_ALBUMS -> if (gemini.albums.isNotEmpty()) {
+                    item(key = "gemini-albums") {
+                        MusicCuratedMixesRow(
+                            mixes = gemini.albums,
+                            title = stringResource(R.string.music_gemini_albums_title),
+                            subtitle = null,
+                            onPlay = onPlayMix
+                        )
+                    }
+                }
+                MusicHomeRow.PLAYLISTS -> if (localPlaylists.isNotEmpty()) {
+                    item(key = "curated-playlists") {
+                        MusicCuratedPlaylistsRow(
+                            playlists = localPlaylists,
+                            onOpen = onOpenLocalPlaylist
+                        )
+                    }
+                }
+                MusicHomeRow.ACCOUNT_PLAYLISTS -> if (accountPlaylists.isNotEmpty()) {
+                    item(key = "curated-account-playlists") {
+                        MusicCuratedAccountPlaylistsRow(
+                            playlists = accountPlaylists,
+                            onOpen = onOpenAccountPlaylist
+                        )
+                    }
+                }
             }
         }
-        if (curation.dailyMixes.isNotEmpty()) {
-            item(key = "curated-mixes") {
-                MusicCuratedMixesRow(mixes = curation.dailyMixes, onPlay = onPlayMix)
-            }
-        }
-        if (jumpBackSongs.isNotEmpty()) {
-            item(key = "curated-recents") {
-                MusicCuratedSongsRow(
-                    title = stringResource(R.string.music_home_jump_back),
-                    songs = jumpBackSongs,
-                    onPlay = onPlayCurated
-                )
-            }
-        }
-        if (curation.onRepeat.isNotEmpty()) {
-            item(key = "curated-repeat") {
-                MusicCuratedSongsRow(
-                    title = stringResource(R.string.music_home_on_repeat),
-                    subtitle = stringResource(R.string.music_home_on_repeat_sub),
-                    songs = curation.onRepeat,
-                    onPlay = onPlayCurated
-                )
-            }
-        }
-        curation.because.forEachIndexed { index, feed ->
-            item(key = "curated-because-$index") {
-                MusicCuratedSongsRow(
-                    title = feed.title,
-                    songs = feed.tracks,
-                    onPlay = onPlayCurated
-                )
-            }
-        }
-        if (curation.forgotten.isNotEmpty()) {
-            item(key = "curated-forgotten") {
-                MusicCuratedSongsRow(
-                    title = stringResource(R.string.music_home_forgotten),
-                    subtitle = stringResource(R.string.music_home_forgotten_sub),
-                    songs = curation.forgotten,
-                    onPlay = onPlayCurated
-                )
-            }
-        }
-        if (localPlaylists.isNotEmpty()) {
-            item(key = "curated-playlists") {
-                MusicCuratedPlaylistsRow(
-                    playlists = localPlaylists,
-                    onOpen = onOpenLocalPlaylist
-                )
-            }
-        }
-        if (accountPlaylists.isNotEmpty()) {
-            item(key = "curated-account-playlists") {
-                MusicCuratedAccountPlaylistsRow(
-                    playlists = accountPlaylists,
-                    onOpen = onOpenAccountPlaylist
+        if (gemini.generating) {
+            item(key = "gemini-building") {
+                Text(
+                    text = stringResource(R.string.music_gemini_generating),
+                    color = MusicPalette.textMuted,
+                    fontSize = 10.5.sp,
+                    modifier = Modifier.padding(horizontal = 26.dp)
                 )
             }
         }
@@ -303,14 +348,13 @@ internal fun MusicCuratedSongsRow(
 @Composable
 private fun MusicCuratedMixesRow(
     mixes: List<MusicCuratedMix>,
+    title: String,
+    subtitle: String?,
     onPlay: (MusicCuratedMix) -> Unit
 ) {
     if (mixes.isEmpty()) return
     Column(Modifier.fillMaxWidth()) {
-        MusicSectionHeader(
-            title = stringResource(R.string.music_home_daily_mixes),
-            subtitle = stringResource(R.string.music_home_daily_mixes_sub)
-        )
+        MusicSectionHeader(title = title, subtitle = subtitle)
         Spacer(Modifier.height(10.dp))
         LazyRow(
             contentPadding = PaddingValues(horizontal = 27.dp),
@@ -445,19 +489,19 @@ private fun MusicHero(
                 contentAlignment = Alignment.Center
             ) {
                 Box(
-                    Modifier.size(212.dp),
+                    Modifier.size(com.nuvio.tv.mobile.mobileDp(212.dp, 140.dp)), // Fork: smaller record on a phone
                     contentAlignment = Alignment.Center
                 ) {
                     MusicVinyl(
                         colors = colors,
                         modifier = Modifier
-                            .size(187.dp)
-                            .offset(x = 55.dp, y = 7.dp),
+                            .size(com.nuvio.tv.mobile.mobileDp(187.dp, 124.dp))
+                            .offset(x = com.nuvio.tv.mobile.mobileDp(55.dp, 34.dp), y = 7.dp),
                         spinning = true
                     )
                     MusicArtwork(
                         url = item.thumbnailUrl,
-                        modifier = Modifier.size(212.dp),
+                        modifier = Modifier.size(com.nuvio.tv.mobile.mobileDp(212.dp, 140.dp)),
                         cornerRadius = 14.dp,
                         iconSize = 52.dp,
                         artworkPx = 1080
@@ -482,8 +526,8 @@ private fun MusicHero(
                     text = item.title,
                     color = MusicPalette.text,
                     fontFamily = MusicDisplay,
-                    fontSize = 44.sp,
-                    lineHeight = 42.sp,
+                    fontSize = com.nuvio.tv.mobile.mobileSp(44.sp, 30.sp),
+                    lineHeight = com.nuvio.tv.mobile.mobileSp(42.sp, 30.sp),
                     fontWeight = FontWeight.Bold,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
@@ -499,8 +543,9 @@ private fun MusicHero(
                     )
                 }
                 Spacer(Modifier.height(19.dp))
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
+                @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+                androidx.compose.foundation.layout.FlowRow( // Fork: the buttons wrap instead of squeezing on a phone
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     HeroAction(

@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.mobileTap
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -58,7 +59,7 @@ internal fun DebugMemberTierCard(
                 val shape = RoundedCornerShape(NuvioTheme.radii.sm)
                 Card(
                     onClick = { onTierSelected(tier) },
-                    modifier = Modifier
+                    modifier = Modifier.mobileTap(onClick = { onTierSelected(tier) }) // Fork: a finger tap in the mobile view
                         .weight(1f)
                         .semantics {
                             role = Role.RadioButton

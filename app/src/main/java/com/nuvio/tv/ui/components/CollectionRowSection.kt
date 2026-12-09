@@ -347,7 +347,8 @@ private fun FolderCard(
             }
 
             // GIF overlay: show on top of cover image or emoji, visible only once loaded
-            val focusGifUrl = if (isFocused && folder.focusGifEnabled) folder.focusGifUrl else null
+            val gifFocus = com.nuvio.tv.ui.screens.home.rememberSettledFocus(isFocused) // Fork: GIF only on the card focus stops on
+            val focusGifUrl = if (gifFocus && folder.focusGifEnabled) folder.focusGifUrl else null
             if (!focusGifUrl.isNullOrBlank()) {
                 var gifLoaded by remember(focusGifUrl) { mutableStateOf(false) }
                 val gifAlpha by animateFloatAsState(

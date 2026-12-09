@@ -90,6 +90,7 @@ object MusicPlayer {
     private var player: ExoPlayer? = null
     private var session: MediaSession? = null
     private var trackSelector: DefaultTrackSelector? = null
+    private var musicEqualizerRenderersFactory: MusicEqualizerRenderersFactory? = null
     private var audioSessionId: Int = C.AUDIO_SESSION_ID_UNSET
     private var resolutionJob: Job? = null
     private var prefetchJob: Job? = null
@@ -179,7 +180,11 @@ object MusicPlayer {
             }
         }
 
+        MusicEqualizer.apply()
+        val renderersFactory = MusicEqualizerRenderersFactory(app, MusicEqualizer.audioProcessor)
+        musicEqualizerRenderersFactory = renderersFactory
         val exoPlayer = ExoPlayer.Builder(app)
+            .setRenderersFactory(renderersFactory)
             .setTrackSelector(selector)
             .setMediaSourceFactory(
                 DefaultMediaSourceFactory(
@@ -209,20 +214,43 @@ object MusicPlayer {
         session = MediaSession.Builder(app, exoPlayer)
             .setCallback(mediaSessionCallback)
             .build()
-        MusicEqualizer.attach(audioSessionId)
-        MusicEqualizer.apply(MusicSettings.equalizerPreset.value)
         ensureTicker()
+    }
+
+    /** True for a song the Hide explicit songs setting keeps out of the queue. */
+    private fun Song.isHiddenAsExplicit(): Boolean =
+        MusicSettings.hideExplicit.value && isExplicit == true
+
+    /**
+     * Turns Hide explicit songs on or off. Turning it on also clears explicit songs out of what
+     * is still to come in the queue; the song playing now is left alone.
+     */
+    fun setHideExplicit(enabled: Boolean) {
+        MusicSettings.setHideExplicit(enabled)
+        if (!enabled) return
+        val current = _state.value
+        val playing = current.queue.getOrNull(current.index)
+        val kept = current.queue.filterIndexed { i, s -> i == current.index || !s.isHiddenAsExplicit() }
+        if (kept.size == current.queue.size) return
+        val newIndex = if (playing == null) 0 else kept.indexOfFirst { it === playing }.coerceAtLeast(0)
+        _state.update { it.copy(queue = kept, index = newIndex) }
+        originalQueue = originalQueue.filterNot { it.isHiddenAsExplicit() && it.videoId != playing?.videoId }
+        persistQueue()
     }
 
     /** Plays [songs] from [startIndex]. The list becomes the up-next queue. */
     fun playQueue(songs: List<Song>, startIndex: Int = 0) {
         if (player == null) appContext?.let { init(it) }
-        val playable = songs.filter { it.videoId.isNotBlank() }
+        val startSong = songs.getOrNull(startIndex)
+        // Explicit songs are left out when the setting is on, so a playlist, a shuffle and a
+        // radio all come out clean. If the song picked is one of them, play from the top.
+        val playable = songs.filter { it.videoId.isNotBlank() && !it.isHiddenAsExplicit() }
         if (playable.isEmpty()) return
         resumeVideoId = null
         resumePositionMs = 0L
         originalQueue = playable
-        val safeStart = startIndex.coerceIn(0, playable.lastIndex)
+        val pickedAt = startSong?.let { s -> playable.indexOfFirst { it.videoId == s.videoId } } ?: -1
+        val safeStart = if (pickedAt >= 0) pickedAt else if (startSong?.isHiddenAsExplicit() == true) 0 else startIndex.coerceIn(0, playable.lastIndex)
         val shuffled = _state.value.shuffle
         val queue = if (shuffled) {
             val picked = playable[safeStart]
@@ -237,6 +265,20 @@ object MusicPlayer {
                 error = null
             )
         }
+        playCurrent()
+    }
+
+    /**
+     * Launcher: plays [song] alone, from [positionMs]. Used for a OneTube video carried on as audio
+     * (OneTubeBackground); like any new track, it becomes the queue.
+     */
+    fun playFrom(song: Song, positionMs: Long) {
+        if (player == null) appContext?.let { init(it) }
+        if (song.videoId.isBlank()) return
+        originalQueue = listOf(song)
+        _state.update { it.copy(queue = listOf(song), index = 0, error = null) }
+        resumeVideoId = song.videoId
+        resumePositionMs = positionMs.coerceAtLeast(0L)
         playCurrent()
     }
 
@@ -272,6 +314,8 @@ object MusicPlayer {
      */
     fun onLeaveMusicScreen() {
         if (MusicSettings.keepPlayingWhileBrowsing.value) return
+        // Launcher: a OneTube video carried on as audio has its own setting (OneTube → background).
+        if (com.nuvio.tv.youtube.OneTubeBackground.owns(_state.value.song)) return
         if (_state.value.isPlaying || _state.value.isBuffering) pause()
     }
 
@@ -283,6 +327,13 @@ object MusicPlayer {
     fun next(auto: Boolean = false) {
         val current = _state.value
         if (current.queue.isEmpty()) return
+        // Launcher: a OneTube video carried on as audio ends like the video would: no repeat, no music radio after it.
+        if (auto && com.nuvio.tv.youtube.OneTubeBackground.owns(current.song)) {
+            player?.pause()
+            _state.update { it.copy(isPlaying = false, positionMs = it.durationMs) }
+            com.nuvio.tv.youtube.OneTubeBackground.onAudioEnded()
+            return
+        }
         // Repeat-one only applies when the track ends on its own; pressing Next still moves on.
         if (auto && current.repeatMode == RepeatMode.ONE) {
             resetListenTracking()
@@ -385,7 +436,7 @@ object MusicPlayer {
      * Used by Party Mode, where additions arrive from phones rather than the TV screen.
      */
     fun enqueue(song: Song): QueueAddResult {
-        if (song.videoId.isBlank()) return QueueAddResult.INVALID
+        if (song.videoId.isBlank() || song.isHiddenAsExplicit()) return QueueAddResult.INVALID
         if (player == null) appContext?.let { init(it) }
         val current = _state.value
         if (current.queue.any { it.videoId == song.videoId }) {
@@ -502,9 +553,21 @@ object MusicPlayer {
         player?.volume = 1f
     }
 
-    fun setEqualizerPreset(preset: MusicEqualizerPreset) {
+    fun setEqualizerPreset(preset: com.nuvio.tv.core.audio.SevenBandPreset) {
+        val wasEnabled = MusicEqualizer.audioProcessor.isEqualizerEnabled()
         MusicSettings.setEqualizerPreset(preset)
-        MusicEqualizer.apply(preset)
+        refreshEqualizerActivation(wasEnabled)
+    }
+
+    fun setEqualizerBand(index: Int, gainDb: Int) {
+        val wasEnabled = MusicEqualizer.audioProcessor.isEqualizerEnabled()
+        MusicSettings.setEqualizerBand(index, gainDb)
+        refreshEqualizerActivation(wasEnabled)
+    }
+
+    private fun refreshEqualizerActivation(wasEnabled: Boolean) {
+        if (wasEnabled == MusicEqualizer.audioProcessor.isEqualizerEnabled()) return
+        musicEqualizerRenderersFactory?.notifyEqualizerRequirementChanged()
     }
 
     /** [minutes] null or zero clears the timer; otherwise playback pauses when it expires. */
@@ -626,6 +689,7 @@ object MusicPlayer {
         runCatching { player?.release() }
         player = null
         trackSelector = null
+        musicEqualizerRenderersFactory = null
         audioSessionId = C.AUDIO_SESSION_ID_UNSET
         _state.value = State()
     }
@@ -672,12 +736,12 @@ object MusicPlayer {
                 currentHeaders = MusicWebDav.headersFor(localUri)
                 appContext?.let { MusicPlaybackService.start(it) }
                 p.setMediaItem(song.toMediaItem(localUri))
-                p.prepare()
                 applyResumePosition(p, song)
+                p.prepare()
                 if (paused) p.playWhenReady = false else {
                     p.play()
                     startFadeIn()
-                    MusicLibrary.recordPlayed(song)
+                    if (!com.nuvio.tv.youtube.OneTubeBackground.owns(song)) MusicLibrary.recordPlayed(song)
                 }
                 _state.update {
                     it.copy(isBuffering = false, playbackSource = sourceLabel(song))
@@ -691,12 +755,12 @@ object MusicPlayer {
                 currentHeaders = emptyMap()
                 appContext?.let { MusicPlaybackService.start(it) }
                 p.setMediaItem(downloaded)
-                p.prepare()
                 applyResumePosition(p, song)
+                p.prepare()
                 if (paused) p.playWhenReady = false else {
                     p.play()
                     startFadeIn()
-                    MusicLibrary.recordPlayed(song)
+                    if (!com.nuvio.tv.youtube.OneTubeBackground.owns(song)) MusicLibrary.recordPlayed(song)
                 }
                 _state.update {
                     it.copy(isBuffering = false, playbackSource = "Download")
@@ -710,12 +774,12 @@ object MusicPlayer {
                     currentHeaders = stream.headers
                     appContext?.let { MusicPlaybackService.start(it) }
                     p.setMediaItem(song.toMediaItem(stream.url, stream.mimeType))
-                    p.prepare()
                     applyResumePosition(p, song)
+                    p.prepare()
                     if (paused) p.playWhenReady = false else {
                         p.play()
                         startFadeIn()
-                        MusicLibrary.recordPlayed(song)
+                        if (!com.nuvio.tv.youtube.OneTubeBackground.owns(song)) MusicLibrary.recordPlayed(song)
                     }
                     _state.update {
                         it.copy(isBuffering = false, playbackSource = sourceLabel(song, stream))
@@ -770,7 +834,7 @@ object MusicPlayer {
             val addon = scope.async(Dispatchers.IO) {
                 runCatching { MusicAddonRegistry.substitute(song) }.getOrNull()
             }
-            val substitute = withTimeoutOrNull(2_500L) { addon.await() }
+            val substitute = withTimeoutOrNull(6_000L) { addon.await() }
             if (substitute != null) {
                 youtube.cancel()
                 Result.success(
@@ -802,7 +866,8 @@ object MusicPlayer {
         fadeJob?.cancel()
         fadeOutStarted = false
         val p = player ?: return
-        val seconds = MusicSettings.fadeSeconds.value
+        // Launcher: a OneTube video carried on as audio picks up mid-sentence: no fade.
+        val seconds = if (com.nuvio.tv.youtube.OneTubeBackground.owns(_state.value.song)) 0 else MusicSettings.fadeSeconds.value
         if (seconds <= 0) {
             p.volume = 1f
             return
@@ -883,7 +948,7 @@ object MusicPlayer {
             when (playbackState) {
                 Player.STATE_BUFFERING -> _state.update { it.copy(isBuffering = true) }
                 Player.STATE_READY -> {
-                    player?.audioSessionId?.takeIf { it > 0 }?.let { MusicEqualizer.attach(it) }
+                    MusicEqualizer.apply()
                     val duration = player?.duration?.takeIf { it > 0L }
                         ?: _state.value.song?.durationMillis()
                         ?: 0L
@@ -952,6 +1017,7 @@ object MusicPlayer {
         resumePositionMs = resumeAt
     }
 
+    // Launcher: called before prepare(), so loading starts at the resume point and nothing from the start plays first.
     private fun applyResumePosition(p: ExoPlayer, song: Song) {
         val id = resumeVideoId ?: return
         if (id != song.videoId) return
@@ -960,6 +1026,9 @@ object MusicPlayer {
         resumePositionMs = 0L
         if (position > 0L) runCatching { p.seekTo(position) }
     }
+
+    /** Launcher: where the track is right now, to the millisecond (the state's position ticks less often). */
+    fun currentPositionMs(): Long = player?.currentPosition ?: _state.value.positionMs
 
     /**
      * Hardware and Bluetooth Next/Previous become player commands. The player holds one item

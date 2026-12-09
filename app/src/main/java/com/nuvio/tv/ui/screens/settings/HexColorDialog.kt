@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.mobileTap
 import android.view.KeyEvent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -136,7 +137,7 @@ internal fun HexColorEditor(
                     row.forEachIndexed { columnIndex, character ->
                         Button(
                             onClick = { enter(character) },
-                            modifier = Modifier
+                            modifier = Modifier.mobileTap(onClick = { enter(character) }) // Fork: a finger tap in the mobile view
                                 .weight(1f)
                                 .height(36.dp)
                                 .then(
@@ -159,7 +160,7 @@ internal fun HexColorEditor(
         ) {
             Button(
                 onClick = { digits = ""; replaceOnInput = false },
-                modifier = Modifier.weight(1f).height(36.dp).focusRequester(clearFocusRequester)
+                modifier = Modifier.mobileTap(onClick = { digits = ""; replaceOnInput = false }).weight(1f).height(36.dp).focusRequester(clearFocusRequester)
             ) { Text(stringResource(R.string.custom_theme_hex_clear)) }
             Button(onClick = ::delete, modifier = Modifier.weight(1f).height(36.dp)) {
                 Text(stringResource(R.string.custom_theme_hex_delete))
@@ -171,7 +172,7 @@ internal fun HexColorEditor(
         ) {
             Button(
                 onClick = onDismiss,
-                modifier = Modifier.weight(1f).height(36.dp).focusRequester(cancelFocusRequester)
+                modifier = Modifier.mobileTap(onClick = { onDismiss() }).weight(1f).height(36.dp).focusRequester(cancelFocusRequester)
             ) {
                 Text(stringResource(R.string.action_cancel))
             }

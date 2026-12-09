@@ -3239,4 +3239,6 @@
     <string name="notflix_billboard_play_description">Reproduciraj %1$s</string>
     <string name="notflix_billboard_info_description">Više informacija: %1$s</string>
     <string name="notflix_billboard_select">Odaberi naslov %1$d od %2$d</string>
+    <string name="settings_home_screen_rows">Retci početnog zaslona</string>
+    <string name="settings_home_screen_rows_subtitle">Odaberite redoslijed redaka na početnom zaslonu</string>
 </resources>

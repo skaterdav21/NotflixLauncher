@@ -51,14 +51,8 @@ fun parseBooleanProperty(value: String?): Boolean {
     return normalized == "1" || normalized == "true" || normalized == "yes" || normalized == "on"
 }
 
-// The official Nuvio account server and its publishable (public by design) client key, used when a build
-// doesn't set its own NUVIO_SUPABASE_URL / NUVIO_SUPABASE_ANON_KEY, so signing in with a real Nuvio account
-// works without any extra setup.
 // Notflix Launcher: one app ID for every full-flavor build (installs next to Nuvio, Notflix and Nuvio TV Launcher).
 val NOTFLIX_LAUNCHER_APP_ID = "com.nuvio.tv.notflixlauncher"
-val defaultSupabaseUrl = "https://api.nuvio.tv"
-val defaultSupabaseAnonKey = "sb_publishable_1Clq8rlTVACkdcZuqr6_AD__xUUC_EN"
-
 fun resolveProperty(dev: Properties, local: Properties, key: String, fallback: String = ""): String {
     return dev.getProperty(key)?.trim()?.takeIf { it.isNotBlank() }
         ?: local.getProperty(key)?.trim()?.takeIf { it.isNotBlank() }
@@ -127,7 +121,95 @@ if (debugReportDiscordWebhook.isNullOrBlank()) {
     )
 }
 
+/**
+ * Keys a release build must carry, or features ship silently broken.
+ *
+ * A local release once went out with an empty Discord webhook while CI had it, so debug reports
+ * stopped working for everyone. The same shape of mistake silently disables Simkl, MDBList,
+ * Premiumize, Trakt, TMDB or Last.fm — each one just looks like "not configured" in the app.
+ * Gradle supplies these from the environment on CI and from local.properties on a workstation;
+ * a build is refused when one is missing rather than quietly shipping without it.
+ */
+val requiredReleaseKeys = listOf(
+    "TMDB_API_KEY",
+    "TRAKT_CLIENT_ID",
+    "TRAKT_CLIENT_SECRET",
+    "SIMKL_CLIENT_ID",
+    "MDBLIST_CLIENT_ID",
+    "PREMIUMIZE_CLIENT_ID",
+    "LASTFM_API_KEY",
+    "LASTFM_SECRET",
+    "DEBUG_REPORT_DISCORD_WEBHOOK",
+    "NUVIO_SUPABASE_URL",
+    "NUVIO_SUPABASE_ANON_KEY",
+    "NUVIO_SUPABASE_FALLBACK_URL",
+    // Google Drive sync and Music uploads are switched off, with no message, when these are
+    // empty: DriveSyncState.available is just pinged false and the sign-in is never offered.
+    // That is how a build went out without them and Drive sync stayed silently broken.
+    "GOOGLE_DRIVE_CLIENT_ID",
+    "GOOGLE_DRIVE_CLIENT_SECRET",
+    // The base addresses of the extra services. Each one defaults to "", and an empty base
+    // URL turns its feature off without saying so: no episode ratings, no trailers, no
+    // playback reports, no IntroDB skip data, no support/avatar links.
+    "PLAYBACK_REPORTS_BASE_URL",
+    "TRAILER_API_URL",
+    "IMDB_RATINGS_API_BASE_URL",
+    "IMDB_TAPFRAME_API_BASE_URL",
+    "INTRODB_API_URL",
+    "AVATAR_PUBLIC_BASE_URL",
+    "SUPPORTERS_API_BASE_URL",
+    "SUPPORT_URL",
+    // The Dolby Vision Profile 7 -> 8.1 bridge is native code. The flag is read from
+    // properties (not an environment variable), so a release built without it ships the stub
+    // bridge, and DV7 conversion then falls back to HDR10 with nothing to show why.
+    "DOVI_NATIVE_ENABLED",
+    "DOVI_EXTRACTOR_HOOK_READY"
+)
+
+fun missingReleaseKeys(): List<String> = requiredReleaseKeys.filter { name ->
+    val fromEnv = providers.environmentVariable(name).orNull?.trim()?.takeIf { it.isNotEmpty() }
+    val fromFile = localProperties.getProperty(name)?.trim()?.takeIf { it.isNotEmpty() }
+        ?: devProperties.getProperty(name)?.trim()?.takeIf { it.isNotEmpty() }
+    val value = fromEnv ?: fromFile
+    if (value == null) {
+        logger.lifecycle("  missing: $name")
+        true
+    } else false
+}
+
+// Only asked for when a release is being put together, so ordinary debug builds stay quick.
+gradle.taskGraph.whenReady {
+    val buildingRelease = allTasks.any { task ->
+        task.name.startsWith("assemble") && task.name.contains("Release", ignoreCase = true)
+    }
+    // Fork: our CI does not hold every Nuvio One key (Trakt secret, Premiumize, ...), so it sets
+    // ALLOW_MISSING_RELEASE_KEYS=true and the missing ones are only listed.
+    if (buildingRelease && !truthy(env("ALLOW_MISSING_RELEASE_KEYS"))) {
+        val missing = missingReleaseKeys()
+        if (missing.isNotEmpty()) {
+            throw GradleException(
+                "Refusing to build a release without: ${missing.joinToString(", ")}.\n" +
+                    "Put them in local.properties (or the environment, which CI uses). " +
+                    "Shipping without them silently disables those integrations."
+            )
+        }
+        logger.lifecycle("Release keys: all ${requiredReleaseKeys.size} present.")
+    }
+}
+
 fun env(name: String): String? = providers.environmentVariable(name).orNull
+
+// Release-like local/test builds may receive the official client config from the environment,
+// matching CI, while production secrets remain out of source control.
+val releaseSupabaseUrl = env("NUVIO_SUPABASE_URL")?.trim()?.takeIf { it.isNotBlank() }
+    ?: localProperties.getProperty("NUVIO_SUPABASE_URL", "").trim().takeIf { it.isNotBlank() }.orEmpty()
+val releaseSupabaseAnonKey = env("NUVIO_SUPABASE_ANON_KEY")?.trim()?.takeIf { it.isNotBlank() }
+    ?: localProperties.getProperty("NUVIO_SUPABASE_ANON_KEY", "").trim().takeIf { it.isNotBlank() }.orEmpty()
+val releaseSupabaseFallbackUrl = env("NUVIO_SUPABASE_FALLBACK_URL")?.trim()?.takeIf { it.isNotBlank() }
+    ?: localProperties.getProperty("NUVIO_SUPABASE_FALLBACK_URL", "").trim().takeIf { it.isNotBlank() }.orEmpty()
+if (releaseSupabaseUrl.isBlank() || releaseSupabaseAnonKey.isBlank()) {
+    logger.warn("Nuvio account auth is not configured for this release build; QR login will be unavailable.")
+}
 
 fun truthy(value: String?): Boolean {
     return value.equals("true", ignoreCase = true) ||
@@ -162,6 +244,8 @@ val releaseKeyPasswordValue = env("NUVIO_RELEASE_KEY_PASSWORD")
 val releaseStorePasswordValue = env("NUVIO_RELEASE_STORE_PASSWORD")
     ?: localProperties.getProperty("NUVIO_RELEASE_STORE_PASSWORD", "815787")
 
+val dvrMpvVersion = "0.2.1"
+
 android {
     namespace = "com.nuvio.tv"
     compileSdk = 36
@@ -170,11 +254,17 @@ android {
     defaultConfig {
         // Notflix: its own package so it installs next to the official Nuvio app instead of over it.
         applicationId = NOTFLIX_LAUNCHER_APP_ID
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        testInstrumentationRunner = providers.gradleProperty("nuvioTestInstrumentationRunner")
+            .orElse("androidx.test.runner.AndroidJUnitRunner")
+            .get()
         minSdk = 24
         targetSdk = 36
-        versionCode = 1080
-        versionName = "1.2.0-beta.3"
+        versionCode = 1081
+        versionName = "1.2.0-beta.4"
+        // Faster Rewind Anytime start (picture first, rewind history saved alongside): on in every
+        // build; -PfastTsRewind=false turns it off.
+        buildConfigField("boolean", "FAST_TS_REWIND",
+            (providers.gradleProperty("fastTsRewind").orNull?.toBoolean() ?: true).toString())
 
         buildConfigField("String", "PARENTAL_GUIDE_API_URL", "\"${localProperties.getProperty("PARENTAL_GUIDE_API_URL", "")}\"")
         buildConfigField("String", "TRAILER_API_URL", "\"${localProperties.getProperty("TRAILER_API_URL", "")}\"")
@@ -188,6 +278,9 @@ android {
         buildConfigField("String", "SIMKL_CLIENT_ID", buildConfigString(resolveProperty(devProperties, localProperties, "SIMKL_CLIENT_ID")))
         buildConfigField("String", "SIMKL_APP_NAME", buildConfigString(resolveProperty(devProperties, localProperties, "SIMKL_APP_NAME", "nuvio")))
         buildConfigField("String", "MDBLIST_CLIENT_ID", buildConfigString(resolveProperty(devProperties, localProperties, "MDBLIST_CLIENT_ID")))
+        // AniList: the same registered client the Nuvio mobile app uses (a client id is public, not a
+        // secret). A value in local.properties still overrides it.
+        buildConfigField("String", "ANILIST_CLIENT_ID", buildConfigString(resolveProperty(devProperties, localProperties, "ANILIST_CLIENT_ID", "53329")))
         // Music: Spotify Authorization Code + PKCE. The client ID is public; no secret on the TV.
         buildConfigField("String", "SPOTIFY_CLIENT_ID", buildConfigString(resolveProperty(devProperties, localProperties, "SPOTIFY_CLIENT_ID")))
         buildConfigField("String", "SPOTIFY_LINK_BASE_URL", buildConfigString(resolveProperty(devProperties, localProperties, "SPOTIFY_LINK_BASE_URL")))
@@ -196,6 +289,12 @@ android {
         buildConfigField("String", "DEVICE_LOGIN_WEB_BASE_URL", "\"${localProperties.getProperty("DEVICE_LOGIN_WEB_BASE_URL", "https://nuvio.tv/link")}\"")
         buildConfigField("boolean", "DOVI_NATIVE_ENABLED", enableDoviNative.toString())
         buildConfigField("boolean", "DOVI_EXTRACTOR_HOOK_READY", doviExtractorHookReady.toString())
+        // libnuvioseekthumb (seek thumbnails) is always built; dovi_bridge only when enabled.
+        externalNativeBuild {
+            cmake {
+                arguments("-DNUVIO_BUILD_DOVI=${if (enableDoviNative) "ON" else "OFF"}")
+            }
+        }
         if (enableDoviNative) {
             externalNativeBuild {
                 cmake {
@@ -257,11 +356,9 @@ android {
         }
     }
 
-    if (enableDoviNative) {
-        externalNativeBuild {
-            cmake {
-                path = file("src/main/cpp/CMakeLists.txt")
-            }
+    externalNativeBuild {
+        cmake {
+            path = file("src/main/cpp/CMakeLists.txt")
         }
     }
 
@@ -276,6 +373,8 @@ android {
 
     buildTypes {
         debug {
+            buildConfigField("boolean", "FAST_TS_REWIND",
+                (providers.gradleProperty("fastTsRewind").orNull?.toBoolean() ?: true).toString())
             signingConfig = signingConfigs.getByName("release")
             isDebuggable = parseBooleanProperty(providers.gradleProperty("debuggable").orNull)
             // Notflix lab: -PlabMinify=true builds the lab APK with R8 like a release (faster, lighter),
@@ -294,8 +393,8 @@ android {
             buildConfigField("String", "SENTRY_ENVIRONMENT", buildConfigString("debug"))
 
             // Dev environment (from local.dev.properties)
-            buildConfigField("String", "SUPABASE_URL", buildConfigString(resolveProperty(devProperties, localProperties, "NUVIO_SUPABASE_URL", defaultSupabaseUrl)))
-            buildConfigField("String", "SUPABASE_ANON_KEY", buildConfigString(resolveProperty(devProperties, localProperties, "NUVIO_SUPABASE_ANON_KEY", defaultSupabaseAnonKey)))
+            buildConfigField("String", "SUPABASE_URL", buildConfigString(resolveProperty(devProperties, localProperties, "NUVIO_SUPABASE_URL")))
+            buildConfigField("String", "SUPABASE_ANON_KEY", buildConfigString(resolveProperty(devProperties, localProperties, "NUVIO_SUPABASE_ANON_KEY")))
             buildConfigField("String", "SUPABASE_FALLBACK_URL", buildConfigString(resolveProperty(devProperties, localProperties, "NUVIO_SUPABASE_FALLBACK_URL")))
             buildConfigField("String", "TV_LOGIN_WEB_BASE_URL", buildConfigString(resolveProperty(devProperties, localProperties, "TV_LOGIN_WEB_BASE_URL", "https://nuvio.tv/tv-login")))
             buildConfigField("String", "DEVICE_LOGIN_WEB_BASE_URL", buildConfigString(resolveProperty(devProperties, localProperties, "DEVICE_LOGIN_WEB_BASE_URL", "https://nuvio.tv/link")))
@@ -333,9 +432,9 @@ android {
             buildConfigField("String", "SIMKL_CLIENT_ID", buildConfigString(localProperties.getProperty("SIMKL_CLIENT_ID", "")))
             buildConfigField("String", "MDBLIST_CLIENT_ID", buildConfigString(localProperties.getProperty("MDBLIST_CLIENT_ID", "")))
             buildConfigField("String", "TMDB_API_KEY", buildConfigString(localProperties.getProperty("TMDB_API_KEY", "")))
-            buildConfigField("String", "SUPABASE_URL", buildConfigString(localProperties.getProperty("NUVIO_SUPABASE_URL", defaultSupabaseUrl)))
-            buildConfigField("String", "SUPABASE_ANON_KEY", buildConfigString(localProperties.getProperty("NUVIO_SUPABASE_ANON_KEY", defaultSupabaseAnonKey)))
-            buildConfigField("String", "SUPABASE_FALLBACK_URL", buildConfigString(localProperties.getProperty("NUVIO_SUPABASE_FALLBACK_URL", "")))
+            buildConfigField("String", "SUPABASE_URL", buildConfigString(releaseSupabaseUrl))
+            buildConfigField("String", "SUPABASE_ANON_KEY", buildConfigString(releaseSupabaseAnonKey))
+            buildConfigField("String", "SUPABASE_FALLBACK_URL", buildConfigString(releaseSupabaseFallbackUrl))
             buildConfigField("String", "TV_LOGIN_WEB_BASE_URL", "\"${localProperties.getProperty("TV_LOGIN_WEB_BASE_URL", "https://nuvio.tv/tv-login")}\"")
             buildConfigField("String", "DEVICE_LOGIN_WEB_BASE_URL", "\"${localProperties.getProperty("DEVICE_LOGIN_WEB_BASE_URL", "https://nuvio.tv/link")}\"")
             buildConfigField("String", "PARENTAL_GUIDE_API_URL", "\"${localProperties.getProperty("PARENTAL_GUIDE_API_URL", "")}\"")
@@ -370,15 +469,25 @@ android {
 
     splits {
         abi {
-            // Live TV fork: test builds are one APK for every device (no per-processor copies),
-            // which is all a test needs and builds quicker.
+            // Test builds default to one APK for convenience. Allow an ABI-specific test APK for
+            // low-storage devices such as Fire TV, where the universal APK is too large to install.
+            val isTestBuild = (findProperty("livetvTestBuild") as String?)?.toBoolean() == true
+            val testAbiSplitsEnabled = (findProperty("livetvTestAbiSplits") as String?)?.toBoolean() == true
+            val requestedTestAbi = (findProperty("livetvTestAbi") as String?)?.takeIf { it.isNotBlank() }
             isEnable = !buildingAppBundle &&
-                (findProperty("livetvTestBuild") as String?)?.toBoolean() != true
+                (!isTestBuild || testAbiSplitsEnabled)
             reset()
             // Live TV fork: TV boxes are all ARM. The x86 copies (for PC emulators) only made
             // the all-in-one APK, the one most people install, far bigger.
-            include("armeabi-v7a", "arm64-v8a")
-            isUniversalApk = true
+            if (isTestBuild && testAbiSplitsEnabled && requestedTestAbi != null) {
+                require(requestedTestAbi in setOf("armeabi-v7a", "arm64-v8a", "x86_64")) {
+                    "Unsupported test ABI: $requestedTestAbi"
+                }
+                include(requestedTestAbi)
+            } else {
+                include("armeabi-v7a", "arm64-v8a")
+            }
+            isUniversalApk = !(isTestBuild && testAbiSplitsEnabled && requestedTestAbi != null)
         }
     }
 
@@ -413,12 +522,17 @@ android {
             if (notflixPrivateAvatars) {
                 assets.srcDirs("src/notflixPrivate/assets")
             }
+            jniLibs.srcDir(layout.buildDirectory.dir("generated/usenet/jniLibs"))
+            jniLibs.srcDir(layout.buildDirectory.dir("generated/dvr/jniLibs"))
+            assets.srcDir(rootProject.file("native/dvr/licenses"))
+            assets.srcDir(rootProject.file("native/usenet/licenses"))
         }
     }
 
     packaging {
         jniLibs {
             useLegacyPackaging = true
+            keepDebugSymbols += "**/libnuvio_usenet.so"
             // Audio Sync uses the JNI API; these unused native APIs duplicate runtime code.
             excludes += listOf("lib/*/libsherpa-onnx-c-api.so", "lib/*/libsherpa-onnx-cxx-api.so")
             // Keep one consistent native set across dependencies.
@@ -553,6 +667,12 @@ configurations.all {
     exclude(group = "androidx.media3", module = "media3-extractor")
 }
 
+// Host tests need Robolectric's OpenJDK Conscrypt provider. The full app's Android
+// provider has the same class names but requires an Android-only JNI library.
+configurations.matching { it.name.contains("UnitTest") }.configureEach {
+    exclude(group = "org.conscrypt", module = "conscrypt-android")
+}
+
 baselineProfile {
     automaticGenerationDuringBuild = false
     saveInSrc = true
@@ -660,7 +780,17 @@ dependencies {
     implementation(libs.retrofit)
     implementation(libs.retrofit.moshi)
     implementation(libs.okhttp)
+    // Bounded-time matching for native stream profile rules.
+    implementation(libs.re2j)
     implementation(libs.okhttp.logging)
+    // Live TV: recording to a network folder (NAS / shared folder on a computer)
+    implementation(libs.smbj)
+    constraints {
+        // smbj pulls in BouncyCastle 1.85, whose Java 25 classes break the release build's Compose mapping step
+        implementation(libs.bouncycastle.bcprov) {
+            version { strictly(libs.versions.bouncycastle.get()) }
+        }
+    }
     implementation(libs.moshi)
     ksp(libs.moshi.codegen)
 
@@ -693,6 +823,7 @@ dependencies {
     implementation(libs.media3.session)
     implementation(libs.media3.container)
     implementation("androidx.media3:media3-effect:1.8.0")
+    implementation("androidx.media3:media3-transformer:1.8.0")
 
     // Transitive dependencies required by forked local AARs (not bundled in AARs):
     // - Guava: needed by lib-common (ImmutableList/ImmutableSet in Tracks, Player API)
@@ -745,19 +876,6 @@ dependencies {
     add("fullImplementation", "com.fasterxml.jackson.module:jackson-module-kotlin:2.17.0")
     add("fullImplementation", libs.nicehttp)
     add("fullImplementation", libs.conscrypt.android)
-    // On-device ADB client used by the phone-driven Home button setup (runs the commands on this TV).
-    add("fullImplementation", "com.github.MuntashirAkon:libadb-android:3.0.0")
-    // libadb-android only exposes BouncyCastle at runtime; used to create the ADB identity cert.
-    add("fullImplementation", "org.bouncycastle:bcprov-jdk15to18:1.78")
-    // Nuvio One's SMB library (jcifs-ng) pulls org.bouncycastle:bcprov-jdk18on:1.76, the same classes as the
-    // bcprov-jdk15to18:1.78 above. Two copies fail the duplicate-class check, so the full flavor keeps the newer one.
-    // (The playstore flavor has no launcher libraries and keeps jcifs-ng's own copy.)
-    configurations.matching { it.name.startsWith("full") }.configureEach {
-        exclude(group = "org.bouncycastle", module = "bcprov-jdk18on")
-    }
-    testImplementation("org.robolectric:robolectric:4.17")
-    // Icon pack tests parse appfilter.xml; Android's XmlPullParser is not on the JVM test classpath.
-    testImplementation("net.sf.kxml:kxml2:2.3.0")
     add("fullImplementation", "com.github.recloudstream.cloudstream:library:${libs.versions.cloudstream.get()}") {
         exclude(group = "org.mozilla", module = "rhino")
         exclude(group = "com.github.AmarullisVFX", module = "newpipeextractor")
@@ -799,6 +917,7 @@ dependencies {
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     androidTestImplementation(libs.androidx.test.ext.junit)
     androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.androidx.test.espresso.core)
     testImplementation("junit:junit:4.13.2")
     testImplementation(kotlin("test"))
     testImplementation("org.json:json:20240303")
@@ -810,3 +929,14 @@ dependencies {
     debugImplementation("androidx.compose.ui:ui-tooling")
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 }
+
+extra["usenetSdkDirectory"] = android.sdkDirectory.absolutePath
+extra["usenetNdkVersion"] = android.ndkVersion
+apply(from = rootProject.file("native/usenet/android.gradle.kts"))
+
+extra["dvrSdk"] = android.sdkDirectory.absolutePath
+extra["dvrNdk"] = android.ndkVersion
+extra["dvrMpvVersion"] = dvrMpvVersion
+apply(from = rootProject.file("native/dvr/android.gradle.kts"))
+// Launcher layer: app id, update repo, default account server and extra dependencies (see LAUNCHER_RULES.md).
+apply(from = "launcher.gradle")

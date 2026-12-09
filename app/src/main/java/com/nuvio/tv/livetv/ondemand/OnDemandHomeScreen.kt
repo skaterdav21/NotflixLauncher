@@ -567,12 +567,12 @@ fun OnDemandHomeScreen(
             item = item,
             viewModel = viewModel,
             onDismiss = { providerItem = null },
-            onPlay = { url, title, poster, season, episode, episodeName ->
+            onPlay = { url, title, poster, season, episode, episodeName, adult ->
                 providerItem = null
                 // Played with the title's id, so Nuvio tracks progress: resumes, and Continue Watching.
                 onPlay(
                     url, title, if (item.kind == VodKind.SERIES) "series" else "movie", poster,
-                    VodHomeIds.metaId(item.uid), OnDemandDatabase.displayTitle(item.name), season, episode, episodeName
+                    if (adult) "" else VodHomeIds.metaId(item.uid), OnDemandDatabase.displayTitle(item.name), season, episode, episodeName
                 )
             }
         )
@@ -702,3 +702,22 @@ internal fun splitFixYear(text: String): Pair<String, Int?> {
 }
 
 private val FIX_YEAR = Regex("\\s*\\(?((?:19|20)\\d{2})\\)?\\s*$")
+
+/** Fix Match for an On Demand title: search and pick the right movie or show. */
+@Composable
+internal fun FixMatchFor(item: VodItem, viewModel: OnDemandViewModel, onDone: () -> Unit) {
+    val pin = viewModel.pinnedNow(item)
+    com.nuvio.tv.livetv.ui.FixMatchDialog(
+        title = OnDemandDatabase.displayTitle(item.name),
+        initialQuery = pin?.meta?.name ?: OnDemandDatabase.displayTitle(item.name).let { OnDemandDatabase.withoutTrailingYear(it) ?: it },
+        initialSeries = item.kind == VodKind.SERIES,
+        initialYear = if (pin == null) item.year else null,
+        scopeNote = stringResource(R.string.iptv_od_fix_scope),
+        hasFix = pin != null,
+        current = com.nuvio.tv.livetv.data.TitleMatchFixes.currentOf(pin),
+        search = { q, kind, year -> viewModel.searchMatches(q, kind, year) },
+        onPick = { c -> onDone(); viewModel.pickMatch(item, c) },
+        onReset = { onDone(); viewModel.pickMatch(item, null) },
+        onDismiss = onDone
+    )
+}

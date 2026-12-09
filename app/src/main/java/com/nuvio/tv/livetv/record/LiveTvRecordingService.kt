@@ -28,8 +28,17 @@ class LiveTvRecordingService : Service() {
         private const val CHANNEL_ID = "livetv_recording"
         private const val NOTIFICATION_ID = 7341
 
-        fun start(context: Context) {
-            val intent = Intent(context, LiveTvRecordingService::class.java)
+        /**
+         * Already running in the foreground. Each start makes Android wait, on the app's main
+         * thread, for every settings save still going to storage; with storage busy (a fast
+         * catch-up download) that froze the app, so a running service isn't started again.
+         */
+        @Volatile private var running = false
+
+        @Volatile private var scanNotification = false
+        fun start(context: Context, scanning: Boolean = false) {
+            if (running && scanNotification == scanning) return
+            val intent = Intent(context, LiveTvRecordingService::class.java).putExtra("commercialScan", scanning)
             runCatching {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) context.startForegroundService(intent)
                 else context.startService(intent)
@@ -37,6 +46,7 @@ class LiveTvRecordingService : Service() {
         }
 
         fun stop(context: Context) {
+            running = false
             runCatching { context.stopService(Intent(context, LiveTvRecordingService::class.java)) }
         }
     }
@@ -57,6 +67,7 @@ class LiveTvRecordingService : Service() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        scanNotification = intent?.getBooleanExtra("commercialScan", false) == true
         val notification: Notification = NotificationCompat.Builder(this, CHANNEL_ID)
             .setContentTitle(getString(R.string.app_name))
             .setContentText(withAppLocale().getString(R.string.iptv_rec_notif_recording_title))
@@ -70,6 +81,7 @@ class LiveTvRecordingService : Service() {
             } else {
                 startForeground(NOTIFICATION_ID, notification)
             }
+            running = true
         } catch (e: Exception) {
             // Not allowed right now (Android 12+ from the background): recording still runs while
             // the app is open.
@@ -94,6 +106,7 @@ class LiveTvRecordingService : Service() {
     }
 
     override fun onDestroy() {
+        running = false
         runCatching { wakeLock?.takeIf { it.isHeld }?.release() }
         runCatching { wifiLock?.takeIf { it.isHeld }?.release() }
         wakeLock = null

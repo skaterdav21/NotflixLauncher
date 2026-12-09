@@ -3363,4 +3363,6 @@
     <string name="notflix_billboard_play_description">%1$sを再生</string>
     <string name="notflix_billboard_info_description">詳細情報: %1$s</string>
     <string name="notflix_billboard_select">タイトル %1$d / %2$d を選択</string>
+    <string name="settings_home_screen_rows">ホーム画面の行</string>
+    <string name="settings_home_screen_rows_subtitle">ホーム画面の行の並び順を選択します</string>
 </resources>

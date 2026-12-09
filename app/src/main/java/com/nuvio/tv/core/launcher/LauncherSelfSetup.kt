@@ -17,6 +17,17 @@ internal object LauncherSelfSetup {
         AccessibilityWatchdog.setOptIn(context, true)
     }
 
+    private const val SET_UP_FROM_PHONE = "set_up_from_phone"
+
+    /** The phone setup paired with this TV and ran: updates repeat the compile and background settings by themselves. */
+    fun markSetUpFromPhone(context: Context) {
+        LauncherSetup.preferences(context).edit().putBoolean(SET_UP_FROM_PHONE, true).apply()
+    }
+
+    /** Also true for TVs set up before this flag existed (they opted in to the watchdog). */
+    fun wasSetUpFromPhone(context: Context): Boolean =
+        LauncherSetup.preferences(context).getBoolean(SET_UP_FROM_PHONE, false) || AccessibilityWatchdog.isOptedIn(context)
+
     fun status(context: Context) = LauncherSelfSetupStatus(
         secureSettingsGranted = AccessibilityWatchdog.canWriteSecureSettings(context),
         isDefaultHome = LauncherSetup.isDefaultHome(context),

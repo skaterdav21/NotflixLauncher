@@ -24,6 +24,7 @@ class SettingsCatalogTest {
                 SettingsCategory.SIDE_MENU,
                 SettingsCategory.CONTENT_DISCOVERY,
                 SettingsCategory.PLAYBACK,
+                SettingsCategory.LIBRARY,
                 SettingsCategory.LIVE_TV,
                 SettingsCategory.ON_DEMAND,
                 SettingsCategory.SPORTS,

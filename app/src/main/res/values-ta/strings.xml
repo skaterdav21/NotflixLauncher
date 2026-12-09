@@ -2215,4 +2215,6 @@
     <string name="notflix_billboard_info_description">மேலும் தகவல்: %1$s</string>
     <string name="notflix_billboard_select">தலைப்பு %1$d / %2$d தேர்ந்தெடு</string>
     <string name="playback_unavailable_message">எந்த மூல ஆட்-ஆனும் இந்தத் தலைப்பை இயக்க முடியாது. அமைப்புகள் › ஆட்-ஆன்களில் ஒன்றை நிறுவவும் (வழிகாட்டிகள்: r/NotflixTV).</string>
+    <string name="settings_home_screen_rows">முகப்புத் திரை வரிசைகள்</string>
+    <string name="settings_home_screen_rows_subtitle">உங்கள் முகப்புத் திரையில் வரிசைகளின் வரிசையைத் தேர்ந்தெடுக்கவும்</string>
 </resources>

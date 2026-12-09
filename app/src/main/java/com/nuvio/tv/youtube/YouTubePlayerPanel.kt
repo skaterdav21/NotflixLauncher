@@ -2,6 +2,8 @@ package com.nuvio.tv.youtube
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
+import com.nuvio.tv.ui.components.GlassBackdropLayer
+import com.nuvio.tv.ui.components.rememberGlassBackdrop
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.slideInVertically
@@ -10,12 +12,15 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -45,6 +50,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
@@ -61,9 +67,15 @@ import androidx.compose.ui.res.stringResource
 import coil3.compose.AsyncImage
 import com.nuvio.tv.R
 
-private enum class PanelMode { HOME, MAIN, PLAYLISTS, COMMENTS, REPLIES, RELATED }
+private enum class PanelMode { HOME, PLAYLISTS, COMMENTS, REPLIES }
 
-private val PanelBg = Color(0xF2111114)
+/** The sheet's corners. */
+private val SheetShape = RoundedCornerShape(28.dp)
+
+/** Liquid glass: a see-through dark fill, a little lighter toward the top, with a bright rim. */
+private val GlassFill = Brush.verticalGradient(listOf(Color(0xD92A2A33), Color(0xE6101014)))
+private val GlassRim = Brush.verticalGradient(listOf(Color(0x99FFFFFF), Color(0x1AFFFFFF)))
+
 private val RowBg = Color(0xFF1C1C1E)
 private val Accent = Color(0xFFFF0033)
 
@@ -72,20 +84,24 @@ private class PanelEntry(
     val title: String,
     val detail: String?,
     val titleLines: Int = 2,
+    val thumbnail: String? = null,
+    val extraDetail: String? = null,
     /** Holding OK on the row, when it has something to do for that. */
     val onLongClick: (() -> Unit)? = null,
     val onClick: () -> Unit = {}
 )
 
 /**
- * The YouTube panel over the player: what you can do about the video that's playing. Opened from the
- * YouTube button in the controls; Back goes up a level, then closes it.
+ * The OneTube sheet over the player: comments, replies and playlists, rising from the bottom of the screen.
+ * The video's actions live in the player controls. Back goes up a level, then closes the sheet.
  */
 @Composable
 fun BoxScope.YouTubePlayerPanel(
     videoId: String,
     viewModel: YouTubePlayerViewModel,
     onClose: () -> Unit,
+    /** Up from the top of the related list: back to the video, with its controls showing. */
+    onReturnToVideo: () -> Unit = onClose,
     onOpenChannel: (channelId: String, name: String) -> Unit,
     onPlayVideo: (YtItem) -> Unit = {},
     onSeekTo: (Long) -> Unit = {},
@@ -93,17 +109,22 @@ fun BoxScope.YouTubePlayerPanel(
     startWithRecommendations: Boolean = false,
     /** Opened by the player's Comments button: show the comments list first. */
     startInComments: Boolean = false,
+    /** Opened by the player's Save to playlist button: show the playlists first. */
+    startInPlaylists: Boolean = false,
     /** 0 = video at full screen, 1 = recommendations fill the screen. */
     scrollFraction: Float = 0f,
     onScrollFractionChange: (Float) -> Unit = {}
 ) {
     val state by viewModel.state.collectAsState()
-    var mode by remember(videoId, startWithRecommendations, startInComments) {
+    // Frosted copy of the video behind the panel, taken once when it opens.
+    val backdrop = rememberGlassBackdrop()
+    var mode by remember(videoId, startWithRecommendations, startInComments, startInPlaylists) {
         mutableStateOf(
             when {
                 startInComments -> PanelMode.COMMENTS
+                startInPlaylists -> PanelMode.PLAYLISTS
                 startWithRecommendations -> PanelMode.HOME
-                else -> PanelMode.MAIN
+                else -> PanelMode.COMMENTS
             }
         )
     }
@@ -114,6 +135,7 @@ fun BoxScope.YouTubePlayerPanel(
     LaunchedEffect(videoId) {
         viewModel.load(videoId)
         if (startInComments) viewModel.loadComments()
+        if (startInPlaylists) viewModel.loadPlaylists()
         if (com.nuvio.tv.ui.screens.player.YouTubePageScrollUi.ENABLED) {
             viewModel.loadRelated()
         }
@@ -125,22 +147,27 @@ fun BoxScope.YouTubePlayerPanel(
                 viewModel.clearReplies()
                 mode = PanelMode.COMMENTS
             }
-            PanelMode.COMMENTS, PanelMode.PLAYLISTS, PanelMode.RELATED -> mode = PanelMode.MAIN
-            PanelMode.HOME -> onClose()
-            PanelMode.MAIN -> onClose()
+            PanelMode.COMMENTS, PanelMode.PLAYLISTS, PanelMode.HOME -> onClose()
         }
     }
     BackHandler { goBack() }
 
     val panelLayout = if (mode == PanelMode.HOME) {
-        // Transparent: the bottom sheet carries its own background, so the video shows above it.
-        Modifier.fillMaxSize()
+        // Sized to its content at the bottom, so the video stays visible above it with no empty glass below the cards.
+        Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(start = 32.dp, end = 32.dp, bottom = 24.dp)
     } else {
-        Modifier.align(Alignment.CenterEnd).fillMaxHeight().width(440.dp)
+        // A glass panel on the right, so the video stays visible on the left.
+        Modifier
+            .align(Alignment.CenterEnd)
+            .fillMaxHeight(0.86f)
+            .width(460.dp)
+            .padding(end = 32.dp, top = 24.dp, bottom = 24.dp)
     }
     Box(
         panelLayout
-            .then(if (mode == PanelMode.HOME) Modifier else Modifier.background(PanelBg))
+            .clip(SheetShape)
+            .background(GlassFill)
+            .border(1.dp, GlassRim, SheetShape)
             // Taking Back on the panel itself, before the activity's back dispatcher, is what makes
             // one press move one level while the panel has the remote.
             .onPreviewKeyEvent { e ->
@@ -151,6 +178,7 @@ fun BoxScope.YouTubePlayerPanel(
                 true
             }
     ) {
+        GlassBackdropLayer(backdrop)
         if (mode == PanelMode.HOME) {
             val info = state.info
             // One fluid move: the page rises from below while the video and its controls scroll up.
@@ -162,30 +190,51 @@ fun BoxScope.YouTubePlayerPanel(
             )
             val rootFocus = remember { FocusRequester() }
             val firstItemFocus = remember { FocusRequester() }
-            LaunchedEffect(Unit) {
-                runCatching { rootFocus.requestFocus() }
-                started = true
+            val upToVideo = remember { FocusRequester() }
+            LaunchedEffect(Unit) { started = true }
+            // Focus goes straight onto the first card, so the remote can move down through the list. It is
+            // asked again when the cards arrive, because the first one isn't on screen until then.
+            LaunchedEffect(info?.chapters?.size, state.related.size) {
+                runCatching { firstItemFocus.requestFocus() }
+                    .onFailure { runCatching { rootFocus.requestFocus() } }
             }
             Box(
                 Modifier
-                    .fillMaxSize()
+                    .fillMaxWidth()
                     .graphicsLayer { translationY = (1f - pageScroll) * size.height }
                     .focusRequester(rootFocus)
                     .focusable()
             ) {
                 Box(
                     Modifier
-                        .fillMaxSize()
-                        .background(Color(0xFF111114))
+                        .fillMaxWidth()
+                        // Fades in from the video above, so the list reads as a continuation of the page.
+                        .background(
+                            Brush.verticalGradient(
+                                listOf(Color(0x00111114), Color(0xEB111114), Color(0xFF111114)),
+                                startY = 0f,
+                                endY = 260f
+                            )
+                        )
                         .padding(horizontal = 24.dp, vertical = 20.dp)
                 ) {
+                    // A hairline above the list: Up from its top row lands here, which returns to the video.
+                    Box(
+                        Modifier
+                            .fillMaxWidth()
+                            .height(1.dp)
+                            .focusRequester(upToVideo)
+                            .focusable()
+                            .onFocusChanged { if (it.isFocused) onReturnToVideo() }
+                    )
                     RecommendationsContent(
                         title = info?.title.orEmpty(),
                         chapters = info?.chapters.orEmpty(),
                         related = state.related,
                         loading = state.loading || state.relatedLoading,
                         firstItemFocusRequester = firstItemFocus,
-                        firstItemUpFocusRequester = null,
+                        firstItemUpFocusRequester = upToVideo,
+                        onUpFromTop = onReturnToVideo,
                         onSeekTo = { startMs ->
                             onSeekTo(startMs)
                             onClose()
@@ -193,34 +242,28 @@ fun BoxScope.YouTubePlayerPanel(
                         onOpenChannel = { item ->
                             item.channelId?.let { onOpenChannel(it, item.title) }
                         },
-                        onPlayVideo = onPlayVideo,
-                        onOpenActions = { mode = PanelMode.MAIN }
+                        onPlayVideo = onPlayVideo
                     )
                 }
             }
         } else {
             Column(Modifier.fillMaxSize().padding(24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 val info = state.info
+                // The sheet's grab handle.
+                Box(
+                    Modifier
+                        .align(Alignment.CenterHorizontally)
+                        .width(44.dp)
+                        .height(5.dp)
+                        .clip(RoundedCornerShape(3.dp))
+                        .background(Color.White.copy(alpha = 0.35f))
+                )
 
             // The heading for this level. The list below it is always there, so it always owns the remote.
             when (mode) {
                 PanelMode.HOME -> Text(stringResource(R.string.onetube_chapters_recommendations), color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-                PanelMode.MAIN -> {
-                    Text(
-                        info?.title ?: "OneTube",
-                        color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold,
-                        maxLines = 2, overflow = TextOverflow.Ellipsis
-                    )
-                    info?.let {
-                        Text(
-                            listOfNotNull(it.author.takeIf(String::isNotBlank), it.subscribers).joinToString("  ·  "),
-                            color = Color.Gray, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis
-                        )
-                    }
-                }
                 PanelMode.PLAYLISTS -> Text(stringResource(R.string.onetube_save_to_playlist), color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
                 PanelMode.COMMENTS -> Text(stringResource(R.string.onetube_comments), color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-                PanelMode.RELATED -> Text(stringResource(R.string.onetube_related_videos), color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
                 PanelMode.REPLIES -> {
                     Text(stringResource(R.string.onetube_replies), color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
                     replyingTo?.let {
@@ -234,11 +277,9 @@ fun BoxScope.YouTubePlayerPanel(
 
             val busy = when (mode) {
                 PanelMode.HOME -> state.loading && info == null || state.relatedLoading && state.related.isEmpty()
-                PanelMode.MAIN -> state.loading && info == null
                 PanelMode.PLAYLISTS -> state.playlists == null
                 PanelMode.COMMENTS -> state.commentsLoading && state.comments.isEmpty()
                 PanelMode.REPLIES -> state.repliesLoading && state.replies.isEmpty()
-                PanelMode.RELATED -> state.relatedLoading && state.related.isEmpty()
             }
             if (busy) {
                 Box(Modifier.fillMaxWidth().padding(16.dp), Alignment.Center) { CircularProgressIndicator(color = Accent) }
@@ -263,34 +304,11 @@ fun BoxScope.YouTubePlayerPanel(
                     state.related.forEach { item ->
                         add(PanelEntry(
                             title = item.title,
-                            detail = listOfNotNull(item.author, item.badge).joinToString("  ·  "),
+                            detail = item.author,
+                            extraDetail = listOfNotNull(item.meta, item.postTime, item.badge).distinct().joinToString("  ·  ").takeIf { it.isNotBlank() },
+                            thumbnail = item.thumbnail,
                             onClick = { onPlayVideo(item) }
                         ))
-                    }
-                    add(PanelEntry(stringResource(R.string.onetube_video_actions), null) { mode = PanelMode.MAIN })
-                }
-                PanelMode.MAIN -> if (info == null) emptyList() else buildList {
-                    add(PanelEntry(if (info.liked) stringResource(R.string.onetube_liked) else stringResource(R.string.onetube_like), info.likeCount) { viewModel.toggleLike() })
-                    add(PanelEntry(if (info.disliked) stringResource(R.string.onetube_disliked) else stringResource(R.string.onetube_dislike), null) { viewModel.toggleDislike() })
-                    add(PanelEntry(if (info.subscribed) stringResource(R.string.onetube_subscribed) else stringResource(R.string.onetube_subscribe), info.author.takeIf(String::isNotBlank)) {
-                        viewModel.toggleSubscribe()
-                    })
-                    add(PanelEntry(stringResource(R.string.onetube_save_to_playlist), null) {
-                        mode = PanelMode.PLAYLISTS
-                        viewModel.loadPlaylists()
-                    })
-                    add(PanelEntry(stringResource(R.string.onetube_comments), null) {
-                        commentsIndex = 0
-                        mode = PanelMode.COMMENTS
-                        viewModel.loadComments()
-                    })
-                    add(PanelEntry(stringResource(R.string.onetube_related_videos), null) {
-                        mode = PanelMode.RELATED
-                        viewModel.loadRelated()
-                    })
-                    info.channelId?.let { channel ->
-                        add(PanelEntry(stringResource(R.string.onetube_open_channel), info.author.takeIf(String::isNotBlank)) { onOpenChannel(channel, info.author) })
-                        add(PanelEntry(stringResource(R.string.onetube_hide_channel), stringResource(R.string.onetube_hide_channel_sub)) { viewModel.hideChannel() })
                     }
                 }
                 PanelMode.PLAYLISTS -> state.playlists.orEmpty().map { row ->
@@ -325,31 +343,15 @@ fun BoxScope.YouTubePlayerPanel(
                         titleLines = 6
                     )
                 }
-                PanelMode.RELATED -> state.related.map { item ->
-                    PanelEntry(
-                        title = item.title,
-                        detail = listOfNotNull(item.author, item.badge).joinToString("  ·  "),
-                        titleLines = 2,
-                        onClick = {
-                            if (item.kind == YtKind.CHANNEL) {
-                                item.channelId?.let { onOpenChannel(it, item.title) }
-                            } else {
-                                onPlayVideo(item)
-                            }
-                        }
-                    )
-                }
             }
 
             if (!busy && entries.isEmpty()) {
                 Text(
                     when (mode) {
                         PanelMode.HOME -> if (state.relatedLoading) stringResource(R.string.onetube_loading_recommendations) else stringResource(R.string.onetube_no_chapters)
-                        PanelMode.MAIN -> stringResource(R.string.onetube_details_failed)
                         PanelMode.PLAYLISTS -> stringResource(R.string.onetube_no_playlists)
                         PanelMode.COMMENTS -> stringResource(R.string.onetube_no_comments)
                         PanelMode.REPLIES -> stringResource(R.string.onetube_no_replies)
-                        PanelMode.RELATED -> stringResource(R.string.onetube_no_related)
                     },
                     color = Color.Gray, fontSize = 14.sp
                 )
@@ -385,9 +387,6 @@ fun BoxScope.YouTubePlayerPanel(
             state.message?.let {
                 Text(it, color = Color(0xFFFFC107), fontSize = 13.sp)
             }
-            if (mode == PanelMode.MAIN && !state.signedIn && info != null) {
-                Text(stringResource(R.string.onetube_sign_in_actions), color = Color.Gray, fontSize = 12.sp)
-            }
             if (mode == PanelMode.COMMENTS && entries.isNotEmpty()) {
                 Text(
                     if (state.signedIn) stringResource(R.string.onetube_hold_ok_like) else stringResource(R.string.onetube_sign_in_like_comments),
@@ -407,12 +406,12 @@ private fun RecommendationsContent(
     loading: Boolean,
     firstItemFocusRequester: FocusRequester,
     firstItemUpFocusRequester: FocusRequester? = null,
+    onUpFromTop: () -> Unit = {},
     onSeekTo: (Long) -> Unit,
     onOpenChannel: (YtItem) -> Unit,
-    onPlayVideo: (YtItem) -> Unit,
-    onOpenActions: () -> Unit
+    onPlayVideo: (YtItem) -> Unit
 ) {
-    Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(
                 text = title.ifBlank { stringResource(R.string.onetube_up_next) },
@@ -427,7 +426,7 @@ private fun RecommendationsContent(
         }
 
         LazyColumn(
-            modifier = Modifier.weight(1f).fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().heightIn(max = 420.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             if (chapters.isNotEmpty()) {
@@ -444,6 +443,7 @@ private fun RecommendationsContent(
                                 thumbnail = null,
                                 focusRequester = if (index == 0) firstItemFocusRequester else null,
                                 upFocusRequester = if (index == 0) firstItemUpFocusRequester else null,
+                                onUpFromTop = onUpFromTop,
                                 onClick = { onSeekTo(startMs) }
                             )
                         }
@@ -470,6 +470,7 @@ private fun RecommendationsContent(
                                     channel = item,
                                     focusRequester = focusRequester,
                                     upFocusRequester = upFocusRequester,
+                                    onUpFromTop = onUpFromTop,
                                     onClick = { onOpenChannel(item) }
                                 )
                             } else {
@@ -479,25 +480,12 @@ private fun RecommendationsContent(
                                     thumbnail = item.thumbnail,
                                     focusRequester = focusRequester,
                                     upFocusRequester = upFocusRequester,
+                                    onUpFromTop = onUpFromTop,
                                     onClick = { onPlayVideo(item) }
                                 )
                             }
                         }
                     }
-                }
-            }
-
-            item {
-                Box(
-                    Modifier
-                        .clip(RoundedCornerShape(10.dp))
-                        .background(RowBg)
-                        .border(2.dp, Color.Transparent, RoundedCornerShape(10.dp))
-                        .clickable(onClick = onOpenActions)
-                        .focusable()
-                        .padding(horizontal = 16.dp, vertical = 10.dp)
-                ) {
-                    Text(stringResource(R.string.onetube_video_actions), color = Color.White, fontSize = 14.sp)
                 }
             }
         }
@@ -511,21 +499,39 @@ private fun RecommendationCard(
     thumbnail: String?,
     focusRequester: FocusRequester?,
     upFocusRequester: FocusRequester? = null,
+    onUpFromTop: () -> Unit = {},
     onClick: () -> Unit
 ) {
-    var focused by remember { mutableStateOf(false) }
+    val interaction = remember { MutableInteractionSource() }
+    val focused by interaction.collectIsFocusedAsState()
     val focusModifier = if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier
     Column(
         modifier = Modifier
             .then(focusModifier)
             .then(if (upFocusRequester != null) Modifier.focusProperties { up = upFocusRequester } else Modifier)
+            // Up from a top-row card closes the sheet directly. Focus search was losing the hairline
+            // target and dropping focus onto the player controls.
+            .then(if (upFocusRequester != null) Modifier.onPreviewKeyEvent { e ->
+                if (e.key == Key.DirectionUp) {
+                    if (e.type == KeyEventType.KeyDown) onUpFromTop()
+                    true
+                } else {
+                    false
+                }
+            } else Modifier)
             .width(220.dp)
             .clip(RoundedCornerShape(10.dp))
             .background(RowBg)
-            .border(2.dp, if (focused) Color.White else Color.Transparent, RoundedCornerShape(10.dp))
-            .clickable(onClick = onClick)
-            .focusable()
-            .onFocusChanged { focused = it.isFocused }
+            .border(3.dp, if (focused) Color.White else Color.Transparent, RoundedCornerShape(10.dp))
+            // The focused card grows a little, so it's clear where the remote is.
+            .graphicsLayer {
+                val scale = if (focused) 1.06f else 1f
+                scaleX = scale
+                scaleY = scale
+            }
+            // No ripple or dim: the selection border is the focus indication.
+            .clickable(interactionSource = interaction, indication = null, onClick = onClick)
+            .focusable(interactionSource = interaction)
     ) {
         Box(
             Modifier
@@ -564,21 +570,39 @@ private fun ChannelRecommendationCard(
     channel: YtItem,
     focusRequester: FocusRequester?,
     upFocusRequester: FocusRequester? = null,
+    onUpFromTop: () -> Unit = {},
     onClick: () -> Unit
 ) {
-    var focused by remember { mutableStateOf(false) }
+    val interaction = remember { MutableInteractionSource() }
+    val focused by interaction.collectIsFocusedAsState()
     val focusModifier = if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier
     Column(
         modifier = Modifier
             .then(focusModifier)
             .then(if (upFocusRequester != null) Modifier.focusProperties { up = upFocusRequester } else Modifier)
+            // Up from a top-row card closes the sheet directly. Focus search was losing the hairline
+            // target and dropping focus onto the player controls.
+            .then(if (upFocusRequester != null) Modifier.onPreviewKeyEvent { e ->
+                if (e.key == Key.DirectionUp) {
+                    if (e.type == KeyEventType.KeyDown) onUpFromTop()
+                    true
+                } else {
+                    false
+                }
+            } else Modifier)
             .width(220.dp)
             .clip(RoundedCornerShape(10.dp))
             .background(RowBg)
-            .border(2.dp, if (focused) Color.White else Color.Transparent, RoundedCornerShape(10.dp))
-            .clickable(onClick = onClick)
-            .focusable()
-            .onFocusChanged { focused = it.isFocused }
+            .border(3.dp, if (focused) Color.White else Color.Transparent, RoundedCornerShape(10.dp))
+            // The focused card grows a little, so it's clear where the remote is.
+            .graphicsLayer {
+                val scale = if (focused) 1.06f else 1f
+                scaleX = scale
+                scaleY = scale
+            }
+            // No ripple or dim: the selection border is the focus indication.
+            .clickable(interactionSource = interaction, indication = null, onClick = onClick)
+            .focusable(interactionSource = interaction)
     ) {
         Box(
             Modifier
@@ -759,17 +783,40 @@ private fun NavigableList(
         ) {
             itemsIndexed(entries) { index, entry ->
                 val isSelected = index == selected && !onHeader
-                Column(
+                Row(
                     Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(10.dp))
                         .background(if (isSelected) Color(0xFF2A2A2E) else RowBg)
                         .border(2.dp, if (isSelected) Color.White else Color.Transparent, RoundedCornerShape(10.dp))
-                        .padding(horizontal = 14.dp, vertical = 11.dp)
+                        .padding(8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(entry.title, color = Color.White, fontSize = 15.sp, maxLines = entry.titleLines, overflow = TextOverflow.Ellipsis)
-                    if (!entry.detail.isNullOrBlank()) {
-                        Text(entry.detail, color = Color.Gray, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    if (!entry.thumbnail.isNullOrBlank()) {
+                        AsyncImage(
+                            model = entry.thumbnail,
+                            contentDescription = null,
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier
+                                .width(124.dp)
+                                .height(70.dp)
+                                .clip(RoundedCornerShape(6.dp))
+                                .background(Color(0xFF303034))
+                        )
+                    }
+                    Column(
+                        Modifier
+                            .weight(1f)
+                            .padding(horizontal = if (entry.thumbnail.isNullOrBlank()) 6.dp else 0.dp, vertical = 3.dp)
+                    ) {
+                        Text(entry.title, color = Color.White, fontSize = 15.sp, maxLines = entry.titleLines, overflow = TextOverflow.Ellipsis)
+                        if (!entry.detail.isNullOrBlank()) {
+                            Text(entry.detail, color = Color.Gray, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        }
+                        if (!entry.extraDetail.isNullOrBlank()) {
+                            Text(entry.extraDetail, color = Color.Gray, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        }
                     }
                 }
             }

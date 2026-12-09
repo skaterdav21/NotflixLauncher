@@ -21,6 +21,8 @@ internal object StreamSidecarSubtitles {
 
     fun forUrl(url: String): List<Subtitle> {
         val storedUrl = playbackUrl ?: return emptyList()
-        return if (storedUrl == url) subtitles else emptyList()
+        // Compared decoded: a saved download's path reaches the player with its spaces plain,
+        // but was stored with them as %20, and they are the same file.
+        return if (storedUrl == url || android.net.Uri.decode(storedUrl) == android.net.Uri.decode(url)) subtitles else emptyList()
     }
 }

@@ -679,7 +679,7 @@ class FolderDetailViewModel @Inject constructor(
                         catalogRows = allRows,
                         continueWatchingItems = emptyList(),
                         upcomingItems = emptyList(),
-                        useLandscapePosters = state.modernLandscapePostersEnabled,
+                        useLandscapePosters = state.modernLandscapePostersEnabled && !com.nuvio.tv.mobile.MobileMode.scaffoldShown, // Fork: vertical posters on a phone
                         showCatalogTypeSuffix = state.catalogTypeSuffixEnabled,
                         showFullReleaseDate = state.showFullReleaseDate,
                         showImdbRatings = state.homeImdbRatingsVisibility.showRatings,
@@ -1479,7 +1479,7 @@ class FolderDetailViewModel @Inject constructor(
 
             var enrichment: com.nuvio.tv.core.tmdb.TmdbEnrichment? = null
             if (tmdbEnabled) {
-                val tmdbId = runCatching { tmdbService.ensureTmdbId(item.id, item.apiType) }.getOrNull()
+                val tmdbId = runCatching { tmdbService.ensureTmdbId(item.id, item.apiType, fallbackImdbId = item.imdbId) }.getOrNull()
                 if (tmdbId != null) {
                     enrichment = runCatching {
                         tmdbMetadataService.fetchEnrichment(
@@ -1811,7 +1811,7 @@ class FolderDetailViewModel @Inject constructor(
             try {
                 var tmdbEnriched = false
                 if (tmdbEnabled) {
-                    val tmdbId = runCatching { tmdbService.ensureTmdbId(item.id, item.apiType) }.getOrNull()
+                    val tmdbId = runCatching { tmdbService.ensureTmdbId(item.id, item.apiType, fallbackImdbId = item.imdbId) }.getOrNull()
                     if (tmdbId != null) {
                         val enrichment = runCatching {
                             tmdbMetadataService.fetchEnrichment(

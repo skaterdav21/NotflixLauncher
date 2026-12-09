@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.account
 
+import com.nuvio.tv.mobile.mobileTap
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -91,7 +92,7 @@ internal fun ServerOptionsMenuHost(
     Box(modifier = modifier) {
         IconButton(
             onClick = { expanded = true },
-            modifier = Modifier.size(48.dp),
+            modifier = Modifier.mobileTap(onClick = { expanded = true }).size(48.dp),
             colors = IconButtonDefaults.colors(
                 containerColor = Color.Transparent,
                 focusedContainerColor = Color.Transparent,
@@ -272,7 +273,7 @@ private fun ServerConnectionDialog(
         ) {
             Button(
                 onClick = onDismiss,
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.mobileTap(onClick = { onDismiss() }).weight(1f),
                 colors = ButtonDefaults.colors(
                     containerColor = NuvioTheme.colors.BackgroundCard,
                     contentColor = NuvioTheme.colors.TextPrimary
@@ -283,7 +284,7 @@ private fun ServerConnectionDialog(
             Button(
                 onClick = { onDiscover(serverUrl) },
                 enabled = canDiscover,
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.mobileTap(onClick = { if (canDiscover) onDiscover(serverUrl) }).weight(1f),
                 colors = ButtonDefaults.colors(
                     containerColor = NuvioTheme.colors.BackgroundCard,
                     contentColor = NuvioTheme.colors.TextPrimary

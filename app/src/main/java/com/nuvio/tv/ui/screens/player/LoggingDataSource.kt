@@ -34,7 +34,7 @@ class LoggingDataSource(
             len
         } catch (e: Exception) {
             val elapsed = (SystemClock.elapsedRealtime() - t0).coerceAtLeast(0L)
-            val line = "[$site] file=$uriName pos=${dataSpec.position} FAILED ${e.javaClass.simpleName}: ${e.message} ms=$elapsed"
+            val line = "[$site] uri=${dataSpec.uri} file=$uriName pos=${dataSpec.position} reqLen=${dataSpec.length} FAILED ${e.javaClass.simpleName}: ${e.message} ms=$elapsed"
             Log.w("DS_OPEN", line)
             recordEvent(line)
             throw e

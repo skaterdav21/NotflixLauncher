@@ -37,6 +37,12 @@ internal fun AmbientModeSettingsCard(
             onToggle = { viewModel.setEnabled(!settings.enabled) }
         )
         if (settings.enabled) {
+            SettingsToggleRow(
+                title = stringResource(R.string.ambient_mode_music_title),
+                subtitle = stringResource(R.string.ambient_mode_music_subtitle),
+                checked = settings.showDuringMusic,
+                onToggle = { viewModel.setShowDuringMusic(!settings.showDuringMusic) }
+            )
             SettingsActionRow(
                 title = stringResource(R.string.ambient_mode_timeout),
                 subtitle = stringResource(R.string.ambient_mode_timeout_subtitle),

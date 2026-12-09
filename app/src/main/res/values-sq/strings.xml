@@ -2958,4 +2958,6 @@
     <string name="notflix_billboard_info_description">Më shumë informacion: %1$s</string>
     <string name="notflix_billboard_select">Zgjidh titullin %1$d nga %2$d</string>
     <string name="playback_unavailable_message">Asnjë shtojcë burimesh nuk mund ta luajë këtë titull. Instaloni një te Cilësimet › Shtojcat (udhëzues në r/NotflixTV).</string>
+    <string name="settings_home_screen_rows">Rreshtat e ekranit kryesor</string>
+    <string name="settings_home_screen_rows_subtitle">Zgjidhni renditjen e rreshtave në ekranin kryesor</string>
 </resources>

@@ -108,7 +108,18 @@ private fun rememberMovieBell(meta: Meta): CalendarBell? {
  * episodes on the Calendar and on Home. Null when the Calendar is switched off.
  */
 @Composable
-fun rememberShowBell(id: String, imdbId: String?, name: String, poster: String?, background: String?): CalendarBell? {
+fun rememberShowBell(
+    id: String,
+    imdbId: String?,
+    name: String,
+    poster: String?,
+    background: String?,
+    /**
+     * The scope the save runs in. A caller that dismisses itself on tap (the search hold-OK menu) must pass
+     * a scope that outlives that dismissal, or the save is cancelled before it is written.
+     */
+    scope: kotlinx.coroutines.CoroutineScope? = null,
+): CalendarBell? {
     val context = LocalContext.current
     val repo = remember { repoOf(context) } ?: return null
     val follows by repo.follows.collectAsState()
@@ -117,10 +128,11 @@ fun rememberShowBell(id: String, imdbId: String?, name: String, poster: String?,
     if (SideMenuPages.CALENDAR in SideMenuPages.hidden(settings.sideMenuHidden)) return null
     val imdb = imdbId?.takeIf { it.startsWith("tt") } ?: id.takeIf { it.startsWith("tt") }
     val existing = follows.firstOrNull { it.id == id || (imdb != null && (it.imdbId == imdb || it.id == imdb)) }
-    val scope = rememberCoroutineScope()
+    val ownScope = rememberCoroutineScope()
+    val bellScope = scope ?: ownScope
     return CalendarBell(on = existing != null, toggle = {
         val follow = existing ?: CalendarFollow(id = imdb ?: id, type = "series", name = name, poster = poster, background = background, imdbId = imdb)
-        scope.launch {
+        bellScope.launch {
             val on = repo.toggleFollow(follow)
             LiveTvNotice.show(if (on) "Bell on: new episodes of $name will show on Home and in your Calendar" else "Bell turned off for $name")
         }

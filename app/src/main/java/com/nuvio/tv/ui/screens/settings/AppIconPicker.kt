@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.mobileTap
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -143,7 +144,7 @@ internal fun AppIconChangeConfirmationDialog(
         ) {
             Button(
                 onClick = onDismiss,
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.mobileTap(onClick = { onDismiss() }).weight(1f),
                 colors = ButtonDefaults.colors(
                     containerColor = NuvioTheme.colors.BackgroundCard,
                     contentColor = NuvioTheme.colors.TextPrimary
@@ -153,7 +154,7 @@ internal fun AppIconChangeConfirmationDialog(
             }
             Button(
                 onClick = onConfirm,
-                modifier = Modifier
+                modifier = Modifier.mobileTap(onClick = { onConfirm() }) // Fork: a finger tap in the mobile view
                     .weight(1f)
                     .focusRequester(confirmFocusRequester),
                 colors = ButtonDefaults.colors(
@@ -179,7 +180,7 @@ private fun AppIconOptionCard(
     val shape = RoundedCornerShape(12.dp)
     Card(
         onClick = { if (enabled) onClick() },
-        modifier = modifier
+        modifier = modifier.mobileTap(onClick = { if (enabled) onClick() }) // Fork: a finger tap in the mobile view
             .alpha(if (enabled) 1f else 0.55f)
             .semantics {
                 role = Role.RadioButton

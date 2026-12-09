@@ -11,6 +11,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -19,19 +20,26 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
 /**
- * Runs the on-device setup and lets it be driven from either the TV's own fields or a phone on the
- * same network. The phone path exists because the TV's "Pair device with pairing code" popup (and
- * its code) goes away when the user leaves Settings, so the code can't be typed into Nuvio on the TV.
+ * Runs the on-device setup and lets a phone on the same network drive it, as a wizard (see [LauncherSetupPage]).
+ * The phone path exists because the TV's "Pair device with pairing code" popup (and its code) goes away when the
+ * user leaves Settings, so the code can't be typed into Nuvio on the TV. The page polls [statusBody], which also
+ * reports the TV's debugging switches, so each step moves on by itself as the user flips it.
  */
 internal class PhonePairingSession(
     context: Context,
-    private val setup: LocalAdbSetup
+    private val setup: LocalAdbSetup,
+    /** First run (PhoneSetupHost): after setup the phone offers Nuvio sign-in, then the extras. */
+    private val firstRun: Boolean = false
 ) {
     sealed interface State {
         data object Idle : State
-        data object Working : State
-        data class Done(val message: String? = null) : State
-        data class Failed(val message: String) : State
+        /** [step] is running; earlier steps are done. */
+        data class Working(val step: SetupStep? = null) : State
+        /** Wireless debugging needs this TV paired: the phone asks for the 6-digit code. */
+        data object NeedsCode : State
+        /** [tool]: the result of one of the page's extra tools, not of the setup. */
+        data class Done(val message: String? = null, val tool: Boolean = false) : State
+        data class Failed(val message: String, val tool: Boolean = false) : State
     }
 
     private val appContext = context.applicationContext
@@ -40,6 +48,7 @@ internal class PhonePairingSession(
     private val gson = Gson()
     private val mutableState = MutableStateFlow<State>(State.Idle)
     private var server: Server? = null
+    private val watcher = AdbServiceWatcher(appContext)
 
     val state: StateFlow<State> = mutableState.asStateFlow()
 
@@ -64,6 +73,7 @@ internal class PhonePairingSession(
                 ComponentName(appContext, com.nuvio.tv.core.notification.LauncherNotificationListenerService::class.java).flattenToString()
             )
         )
+        if (DebuggingStatus.usesWirelessDebugging(appContext)) watcher.start()
         for (port in START_PORT until START_PORT + MAX_ATTEMPTS) {
             val candidate = Server(port)
             if (runCatching { candidate.start(NanoHTTPD.SOCKET_READ_TIMEOUT, false) }.isSuccess) {
@@ -74,60 +84,65 @@ internal class PhonePairingSession(
         }
     }
 
-    /** Returns false when a run is already in progress or the input is invalid. */
-    fun submit(pairingPort: Int?, pairingCode: String?, connectPort: Int?): Boolean {
-        // Both blank means "already paired, just connect"; otherwise both must be valid.
-        val pairing = pairingPort != null || !pairingCode.isNullOrBlank()
-        if (pairing && (pairingPort == null || pairingPort !in 1..65535 || pairingCode == null || !CODE.matches(pairingCode))) {
-            return false
-        }
+    /**
+     * Connects and runs the whole setup. With no code it tries an earlier pairing (or network debugging) first,
+     * and asks for the code only if the TV needs one. False when a run is already going or the code is malformed.
+     */
+    fun submit(pairingCode: String?): Boolean {
+        if (pairingCode != null && !CODE.matches(pairingCode)) return false
         if (!begin()) return false
         scope.launch {
-            val result = guarded { setup.setUp(pairingPort, pairingCode, connectPort) }
+            val result = guarded {
+                setup.setUp(watcher.pairingPort, pairingCode, null) { step -> mutableState.value = State.Working(step) }
+            }
+            // After Home and notifications: what the TV plays and the line speed, about 10 seconds, never failing the setup.
+            val checks = if (result.isSuccess) {
+                mutableState.value = State.Working(SetupStep.CHECKS)
+                PhoneSetupChecks.afterSetup(appContext)
+            } else ""
             mutableState.value = result.fold(
-                onSuccess = { State.Done(completionMessage()) },
-                onFailure = { State.Failed(friendlyError(it)) }
+                onSuccess = { State.Done(listOf(completionMessage(), checks).filter { it.isNotEmpty() }.joinToString("\n\n")) },
+                onFailure = { if (it is PairingCodeNeededException) State.NeedsCode else State.Failed(friendlyError(it)) }
             )
         }
         return true
     }
 
-    /** Runs one button of the page on this TV. False when something is already running. */
-    fun runAction(action: DeviceAction, connectPort: Int?): Boolean {
+    /** Runs one of the page's extra tools on this TV. False when something is already running. */
+    fun runAction(action: DeviceAction): Boolean {
         if (!begin()) return false
         scope.launch {
-            val result = guarded { setup.run(action, connectPort) }
+            val result = guarded { setup.run(action, null) }
             mutableState.value = result.fold(
-                onSuccess = { State.Done(it) },
-                onFailure = { State.Failed(friendlyError(it)) }
+                onSuccess = { State.Done(it, tool = true) },
+                onFailure = { State.Failed(friendlyError(it), tool = true) }
             )
         }
         return true
     }
 
-    /** What the phone page says after pairing and setup: what worked, and what is still left to do. */
+    /** Only what still needs the person: everything else just worked. */
     private fun completionMessage(): String {
-        val home = LauncherSetup.homeAppSet(appContext)
-        val works = LauncherSetup.homeWorks(appContext)
-        val override = LauncherAccessibilityService.isServiceEnabled(appContext)
+        val works = LauncherSetup.homeWorks(appContext) ||
+            (LauncherSetup.homeAppSet(appContext) && LauncherAccessibilityService.isServiceEnabled(appContext))
         val notifications = com.nuvio.tv.core.notification.LauncherNotificationListenerService.isAccessGranted(appContext)
-        fun yn(b: Boolean) = if (b) "yes" else "no"
         val left = buildList {
-            if (!home) add("press \"Make this the Home app\"")
-            if (!override) add("press \"Turn on Home button override\"")
-            if (!notifications) add("press \"Turn on notifications\"")
+            if (!works) add("Home still opens the TV's own launcher. Try \"Turn on Home button override\" under More options.")
+            if (!notifications) add("Notifications didn't switch on. Try again under More options.")
         }
-        val next = if (left.isEmpty()) "Everything is set up. Press Home on the TV to try it." else "Next: " + left.joinToString(", ") + "."
-        return "Paired. Home app: ${yn(home)}. Home button override: ${yn(override)}. Notifications: ${yn(notifications)}. " +
-            (if (works) "The Home button opens this launcher. " else "") + next
+        return if (left.isEmpty()) "Press Home on your remote to try it." else left.joinToString(" ")
     }
 
-    /** Marks the session busy. A run that has been "working" for over a minute is treated as lost. */
+    @Volatile private var lastRequestMs = System.currentTimeMillis()
+    /** How long since the phone last asked anything (its page asks every second while open). */
+    fun idleForMs(): Long = System.currentTimeMillis() - lastRequestMs
+
+    /** Marks the session busy. A run that has been "working" for over two minutes is treated as lost. */
     private fun begin(): Boolean = synchronized(this) {
         val now = System.currentTimeMillis()
         if (mutableState.value is State.Working && now - workingSince < STALE_MS) return false
         workingSince = now
-        mutableState.value = State.Working
+        mutableState.value = State.Working()
         true
     }
 
@@ -136,75 +151,117 @@ internal class PhonePairingSession(
         try {
             withTimeout(RUN_TIMEOUT_MS) { block() }
         } catch (e: kotlinx.coroutines.TimeoutCancellationException) {
-            Result.failure(IllegalStateException("The TV did not answer in time. Check that Wireless debugging is still on, then try again.", e))
+            Result.failure(IllegalStateException("The TV didn't answer in time. Check that debugging is still on, then try again.", e))
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
         } catch (e: Throwable) {
             Result.failure(e)
         }
 
+    /**
+     * The TV's dialog went away. The phone may still be mid-setup or about to read the result, so the server keeps
+     * answering until the run finishes, then a few seconds more: closing at once used to cancel the last steps and
+     * leave the phone on "working" while the TV already said "You're all set".
+     */
     fun stop() {
-        runCatching { server?.stop() }
-        server = null
-        phoneUrl = null
-        scope.cancel()
+        if (stopping) return
+        stopping = true
+        shutdownScope.launch {
+            val started = System.currentTimeMillis()
+            while (mutableState.value is State.Working && System.currentTimeMillis() - started < RUN_TIMEOUT_MS) delay(250)
+            delay(RESULT_GRACE_MS)
+            runCatching { server?.stop() }
+            server = null
+            phoneUrl = null
+            watcher.stop()
+            scope.cancel()
+        }
+    }
+
+    @Volatile private var stopping = false
+    /** Outlives the dialog, for the delayed shutdown above. */
+    private val shutdownScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+
+    /** Everything the phone wizard shows, read fresh on each poll. Network checks run on NanoHTTPD's own thread. */
+    private fun statusBody(): Map<String, Any?> {
+        val wireless = DebuggingStatus.usesWirelessDebugging(appContext)
+        val debuggingOn = if (wireless) {
+            DebuggingStatus.wirelessDebuggingOn(appContext) || watcher.wirelessDebuggingSeen || DebuggingStatus.networkDebuggingOpen()
+        } else {
+            DebuggingStatus.networkDebuggingOpen()
+        }
+        val base = mapOf(
+            "devOptions" to (DebuggingStatus.developerOptionsOn(appContext) || debuggingOn),
+            "debugging" to debuggingOn,
+            "wireless" to wireless,
+            "pairingOpen" to (watcher.pairingPort != null),
+            "setUpBefore" to LauncherSelfSetup.wasSetUpFromPhone(appContext),
+            "devPath" to DebuggingStatus.developerOptionsPath(appContext),
+            "debugName" to DebuggingStatus.debuggingName(appContext),
+            "debugPath" to DebuggingStatus.debuggingPath(appContext),
+            "stockTools" to (DebuggingStatus.family(appContext).let { it == TvFamily.GOOGLE_TV || it == TvFamily.SHIELD }),
+            "firstRun" to firstRun,
+            "signInUrl" to PhoneSignInBridge.url.value,
+            "signedIn" to PhoneSignInBridge.signedIn.value
+        )
+        val state = when (val s = mutableState.value) {
+            State.Idle -> mapOf("state" to "idle")
+            is State.Working -> mapOf("state" to "working", "step" to s.step?.id)
+            State.NeedsCode -> mapOf("state" to "needs_code")
+            is State.Done -> mapOf("state" to "done", "message" to (s.message ?: "Done."), "tool" to s.tool)
+            is State.Failed -> mapOf("state" to "failed", "message" to s.message, "tool" to s.tool)
+        }
+        return base + state
     }
 
     private inner class Server(port: Int) : NanoHTTPD(port) {
-        override fun serve(session: IHTTPSession): Response = when {
+        override fun serve(session: IHTTPSession): Response {
+            lastRequestMs = System.currentTimeMillis()
+            return route(session)
+        }
+
+        private fun route(session: IHTTPSession): Response = when {
             session.method == Method.GET && session.uri == "/" ->
                 newFixedLengthResponse(Response.Status.OK, "text/html", pageHtml)
             session.method == Method.GET && session.uri == "/api/status" -> json(Response.Status.OK, statusBody())
-            session.method == Method.POST && session.uri == "/api/pair" -> handlePair(session)
+            session.method == Method.POST && session.uri == "/api/setup" -> handleSetup(session)
             session.method == Method.POST && session.uri == "/api/run" -> handleRun(session)
+            session.method == Method.POST && session.uri == "/api/skip-signin" ->
+                json(Response.Status.OK, mapOf("ok" to PhoneSignInBridge.skip()))
             else -> newFixedLengthResponse(Response.Status.NOT_FOUND, MIME_PLAINTEXT, "Not found")
         }
 
-        private fun handlePair(session: IHTTPSession): Response {
+        private fun handleSetup(session: IHTTPSession): Response {
             runCatching { session.parseBody(HashMap()) }
-            val rawPort = session.parms["port"]?.trim().orEmpty()
-            val rawCode = session.parms["code"]?.trim().orEmpty()
-            val port = rawPort.toIntOrNull()
-            val bothBlank = rawPort.isEmpty() && rawCode.isEmpty()
-            if (!bothBlank && (port == null || !CODE.matches(rawCode))) {
-                return json(Response.Status.BAD_REQUEST, mapOf("state" to "failed", "message" to "Enter the port and the 6-digit code."))
+            val code = session.parms["code"]?.trim()?.ifEmpty { null }
+            if (code != null && !CODE.matches(code)) {
+                return json(Response.Status.BAD_REQUEST, mapOf("state" to "failed", "message" to "Enter the 6-digit code."))
             }
-            val connect = session.parms["connect"]?.trim()?.toIntOrNull()
-            return if (submit(port, rawCode.ifEmpty { null }, connect)) {
-                json(Response.Status.OK, statusBody())
-            } else {
-                json(Response.Status.CONFLICT, mapOf("state" to "failed", "message" to "Setup is already running or the values are invalid."))
-            }
+            return if (submit(code)) json(Response.Status.OK, statusBody())
+            else json(Response.Status.CONFLICT, mapOf("state" to "failed", "message" to "Setup is already running."))
         }
 
         private fun handleRun(session: IHTTPSession): Response {
             runCatching { session.parseBody(HashMap()) }
-            val action = DeviceAction.fromId(session.parms["action"]?.trim())
+            val id = session.parms["action"]?.trim()
+            val action = DeviceAction.fromId(id)
                 ?: return json(Response.Status.BAD_REQUEST, mapOf("state" to "failed", "message" to "Unknown action."))
-            val connect = session.parms["connect"]?.trim()?.toIntOrNull()
-            return if (runAction(action, connect)) {
-                json(Response.Status.OK, statusBody())
-            } else {
-                json(Response.Status.CONFLICT, mapOf("state" to "failed", "message" to "Something is already running. Wait a moment."))
-            }
+            return if (runAction(action)) json(Response.Status.OK, statusBody())
+            else json(Response.Status.CONFLICT, mapOf("state" to "failed", "message" to "Something is already running. Wait a moment."))
         }
 
-        private fun statusBody(): Map<String, String> = when (val s = mutableState.value) {
-            State.Idle -> mapOf("state" to "waiting")
-            State.Working -> mapOf("state" to "working")
-            is State.Done -> mapOf("state" to "done", "message" to (s.message ?: "Done. Check your TV for the result."))
-            is State.Failed -> mapOf("state" to "failed", "message" to s.message)
-        }
-
-        private fun json(status: Response.Status, body: Map<String, String>): Response =
+        private fun json(status: Response.Status, body: Map<String, Any?>): Response =
             newFixedLengthResponse(status, "application/json", gson.toJson(body))
     }
 
     private companion object {
         const val START_PORT = 8091
         const val MAX_ATTEMPTS = 10
-        const val RUN_TIMEOUT_MS = 45_000L
-        const val STALE_MS = 60_000L
+        /** Long enough for network debugging's "Allow debugging?" prompt to be answered on the remote. */
+        const val RUN_TIMEOUT_MS = 120_000L
+        const val STALE_MS = 150_000L
+        /** How long the phone can still read the result after the TV's dialog has closed. */
+        const val RESULT_GRACE_MS = 8_000L
         val CODE = Regex("\\d{6}")
     }
 }
@@ -215,11 +272,11 @@ private fun friendlyError(t: Throwable): String {
     val low = raw.lowercase()
     return when {
         "econnrefused" in low || "connection refused" in low || "failed to connect" in low ->
-            "Could not connect to the TV. Check the port, and that the Wireless debugging pairing popup is still open on the TV, then try again."
+            "Couldn't connect to the TV. Check that debugging is still on, then try again."
         "timeout" in low || "timed out" in low ->
-            "The TV did not answer in time. Make sure Wireless debugging is on and the TV is on the same Wi-Fi, then try again."
+            "The TV didn't answer in time. If it asked \"Allow debugging?\", choose Allow, then try again."
         "unreachable" in low || "no route" in low ->
-            "The TV could not be reached on the network. Check that it is on the same Wi-Fi."
+            "The TV couldn't be reached. Check that your phone is on the same Wi-Fi."
         else -> raw
     }
 }

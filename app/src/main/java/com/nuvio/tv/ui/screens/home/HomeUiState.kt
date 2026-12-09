@@ -48,6 +48,7 @@ data class HomeUiState(
     /** YouTube fork: videos started on the YouTube page, shown only when that row is switched on. */
     val youtubeContinueWatchingItems: List<ContinueWatchingItem> = emptyList(),
     val upcomingItems: List<ContinueWatchingItem> = emptyList(),
+    val upcomingRowEnabled: Boolean = true,
     val isLoading: Boolean = true,
     val layoutPreferencesReady: Boolean = false,
     val error: String? = null,
@@ -169,7 +170,8 @@ val ContinueWatchingItem.shuffleFocusKey: String?
     }
 
 fun ContinueWatchingClickAction.opensDetails(item: ContinueWatchingItem): Boolean = when (this) {
-    ContinueWatchingClickAction.STREAM -> false
+    // An episode that has not aired cannot play; open its details instead.
+    ContinueWatchingClickAction.STREAM -> item is ContinueWatchingItem.NextUp && !item.info.hasAired
     ContinueWatchingClickAction.DETAILS -> true
     ContinueWatchingClickAction.DETAILS_FOR_UPCOMING -> item is ContinueWatchingItem.NextUp && !item.info.hasAired
 }
@@ -218,6 +220,10 @@ sealed class HomeRow {
 
     @Immutable
     data class CollectionRow(val collection: Collection) : HomeRow()
+
+    /** Live TV, Sports, or On Demand row configured independently from addon catalogs. */
+    @Immutable
+    data class LiveRow(val key: String, val title: String) : HomeRow()
 
     /** Launcher: the installed apps, placed like any other row. */
     @Immutable
@@ -270,6 +276,9 @@ sealed class GridItem {
         val addonBaseUrl: String,
         val type: String
     ) : GridItem()
+    /** A full-width Live TV or Sports row embedded in the poster grid. */
+    @Immutable
+    data class LiveRow(val key: String, val title: String) : GridItem()
     @Immutable
     data class CollectionHeader(
         val collectionId: String,
@@ -302,7 +311,8 @@ sealed class HomeEvent {
 
 /** Upcoming episodes stay in Next Up but cannot be marked until they air. */
 internal fun ContinueWatchingItem.canMarkWatched(): Boolean = when (this) {
-    is ContinueWatchingItem.InProgress -> true
+    // A YouTube video has no watched flag to set; its card offers Remove instead.
+    is ContinueWatchingItem.InProgress -> progress.contentType != "youtube"
     is ContinueWatchingItem.NextUp -> info.hasAired
 }
 

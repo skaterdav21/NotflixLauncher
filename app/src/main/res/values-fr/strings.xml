@@ -726,7 +726,7 @@
     <string name="playback_external_player_label">Lecteur externe</string>
     <string name="playback_afr_mode">Adaptation de la fréquence d’images</string>
     <string name="playback_dv_hdr_label">Dolby Vision et HDR</string>
-    <string name="playback_mpv_decoding_label">Décodage MPV</string>
+    <string name="playback_mpv_decoding_label">Décodage mpv</string>
     <string name="playback_network_label">Réseau</string>
     <string name="sub_languages_label">Langues</string>
     <string name="sub_style_label">Style</string>
@@ -759,7 +759,7 @@
     <string name="playback_player_ask">Demander à chaque fois</string>
     <string name="playback_internal_player_engine">Moteur interne</string>
     <string name="playback_engine_exoplayer">ExoPlayer</string>
-    <string name="playback_engine_mvplayer">Libmpv (bêta)</string>
+    <string name="playback_engine_mvplayer">libmpv (bêta)</string>
     <string name="playback_auto_switch_internal_player_on_error">Changer automatiquement de moteur en cas d’erreur au démarrage</string>
     <string name="playback_auto_switch_internal_player_on_error_sub">Si le démarrage du flux échoue, bascule automatiquement entre ExoPlayer et libmpv.</string>
     <string name="playback_auto_switch_internal_player_blocked_by_fallback">Désactivez le repli vers la source correspondante suivante pour l’utiliser.</string>
@@ -799,7 +799,7 @@
     <string name="playback_player_external_desc">Toujours ouvrir les flux dans une application externe</string>
     <string name="playback_player_ask_desc">Choisir le lecteur à chaque fois</string>
     <string name="playback_player_auto">Auto (le mieux adapté au contenu)</string>
-    <string name="playback_player_auto_desc">ExoPlayer pour les films et les séries · MPV pour les animés</string>
+    <string name="playback_player_auto_desc">ExoPlayer pour les films et les séries · mpv pour les animés</string>
     <string name="playback_engine_exoplayer_desc">Meilleure compatibilité avec les fonctionnalités actuelles de Notflix.</string>
     <string name="playback_engine_mvplayer_desc">Utilise libmpv avec les commandes OSD de Notflix. Expérimental.</string>
     <string name="video_section">Vidéo</string>
@@ -881,9 +881,9 @@
     <string name="dv7_libdovi_mode_3_sub" translatable="false">Convert Profile 5 (DV5) streams to Profile 8.1. Same conversion the Convert DV5 to DV8.1 toggle uses.</string>
     <string name="dv7_libdovi_mode_4_title" translatable="false">Mode 4 — 8.4 (static)</string>
     <string name="dv7_libdovi_mode_4_sub" translatable="false">Convert to static profile 8.4.</string>
-    <string name="audio_mpv_hi10p_gnext_sw_title">Repli logiciel G-NEXT pour Hi10P (MPV uniquement)</string>
+    <string name="audio_mpv_hi10p_gnext_sw_title">Repli logiciel G-NEXT pour Hi10P (mpv uniquement)</string>
     <string name="audio_mpv_hi10p_gnext_sw_subtitle">Utilise le décodage logiciel G-NEXT lorsque les détails du flux identifient du H.264 Hi10P. Désactivé par défaut&#160;; à activer uniquement si la lecture Hi10P se fige ou échoue.</string>
-    <string name="audio_mpv_hwdec_title">Décodage matériel (MPV uniquement)</string>
+    <string name="audio_mpv_hwdec_title">Décodage matériel (mpv uniquement)</string>
     <string name="audio_mpv_hwdec_dialog_subtitle">Choisissez comment libmpv doit utiliser les décodeurs matériels.</string>
     <string name="audio_mpv_hwdec_legacy_direct_copy">Ancien mode (direct -&gt; copy)</string>
     <string name="audio_mpv_hwdec_legacy_direct_copy_desc">Comportement par défaut précédent&#160;: essaie d’abord le décodage matériel direct, puis le copy-back.</string>
@@ -1900,7 +1900,7 @@
     <string name="player_subtitle_delay">Délai des sous-titres</string>
     <string name="player_error_title">Erreur de lecture</string>
     <string name="player_go_back">Retour</string>
-    <string name="player_switch_to_mpv">Passer au lecteur MPV</string>
+    <string name="player_switch_to_mpv">Passer au lecteur mpv</string>
     <string name="player_report_issue">Signaler un problème</string>
     <string name="player_report_issue_sending">Envoi du rapport de lecture…</string>
     <string name="player_report_issue_sending_button">Envoi en cours…</string>
@@ -3496,4 +3496,46 @@
     <string name="notflix_billboard_play_description">Lire %1$s</string>
     <string name="notflix_billboard_info_description">Plus d’informations : %1$s</string>
     <string name="notflix_billboard_select">Sélectionner le titre %1$d sur %2$d</string>
+    <string name="advanced_hardware_bitmaps">Décodage matériel des images</string>
+    <string name="advanced_hardware_bitmaps_subtitle">Conserver les images décodées uniquement dans la mémoire graphique. Utilise moins de RAM, mais le chargement de nouvelles images peut provoquer des saccades sur les GPU les moins puissants.</string>
+    <string name="layout_season_posters">Affiches de saison</string>
+    <string name="layout_season_posters_sub">Afficher les saisons sous forme d’affiches plutôt que d’onglets de texte lorsqu’elles sont disponibles.</string>
+    <string name="layout_trailer_subtitles">Sous-titres des bandes-annonces</string>
+    <string name="layout_trailer_subtitles_sub">Afficher des sous-titres sur les bandes-annonces dans la langue de sous-titres que vous préférez, lorsqu’ils sont disponibles.</string>
+    <string name="layout_trailer_continue_in_details">Poursuivre la bande-annonce dans la page de détail</string>
+    <string name="layout_trailer_continue_in_details_sub">Garder la bande-annonce en lecture à l’ouverture de la page de détail.</string>
+    <string name="layout_trailer_hero_media_no_expand">Média du hero (sans extension)</string>
+    <string name="mdblist_subtitle">Configurer les notes externes affichées dans le hero de la page de détail</string>
+    <string name="mdblist_rating_order_subtitle">Les 3 premières notes activées et disponibles sont affichées dans le hero moderne. Utilisez le bouton de réorganisation pour modifier leur ordre.</string>
+    <string name="tmdb_season_posters_title">Affiches de saison</string>
+    <string name="tmdb_season_posters_subtitle">Affiches de saison issues de TMDB pour les onglets de saison de la page de détail</string>
+    <string name="catalog_order_pinned">Épinglé</string>
+    <string name="catalog_order_pinned_to_top">Épinglé en haut</string>
+    <string name="catalog_order_pin_to_move_toast">Retirez l’épingle de la collection pour la déplacer</string>
+    <string name="cast_detail_filter_all">Tout</string>
+    <string name="plugin_repo_delete_confirm_title">Supprimer le dépôt&#160;?</string>
+    <string name="plugin_repo_delete_confirm_message">Voulez-vous vraiment le supprimer&#160;?</string>
+    <string name="plugin_repo_delete_no">Non</string>
+    <string name="plugin_repo_delete_yes">Oui</string>
+    <string name="cd_reorder">Réorganiser</string>
+    <string name="collections_pinned">Épinglé</string>
+    <string name="collections_editor_unsaved_title">Enregistrer les modifications&#160;?</string>
+    <string name="collections_editor_unsaved_subtitle">Cette collection contient des modifications non enregistrées.</string>
+    <string name="collections_editor_unsaved_incomplete_title">Modifications non enregistrées</string>
+    <string name="collections_editor_unsaved_missing_title_and_folder">Saisissez un titre et ajoutez au moins un dossier pour enregistrer cette collection.</string>
+    <string name="collections_editor_unsaved_missing_title">Saisissez un titre de collection pour enregistrer vos modifications.</string>
+    <string name="collections_editor_unsaved_missing_folder">Ajoutez au moins un dossier pour enregistrer cette collection.</string>
+    <string name="collections_editor_folder_unsaved_title">Enregistrer les modifications du dossier&#160;?</string>
+    <string name="collections_editor_folder_unsaved_subtitle">Ce dossier contient des modifications non enregistrées.</string>
+    <string name="collections_editor_folder_unsaved_incomplete_title">Modifications du dossier non enregistrées</string>
+    <string name="collections_editor_folder_unsaved_missing_source">Ajoutez au moins une source pour enregistrer ce dossier.</string>
+    <string name="autosync_status_title">État de la synchronisation automatique</string>
+    <string name="autosync_status_synced">Synchronisé</string>
+    <string name="autosync_status_not_needed">Non nécessaire</string>
+    <string name="autosync_status_in_progress">En cours</string>
+    <string name="autosync_status_no_fit">Peut ne pas correspondre</string>
+    <string name="autosync_status_no_reference">Aucun sous-titre intégré</string>
+    <string name="autosync_status_failed">Échoué</string>
+    <string name="settings_home_screen_rows">Rangées de l\'écran d\'accueil</string>
+    <string name="settings_home_screen_rows_subtitle">Choisissez l\'ordre des rangées sur votre écran d\'accueil</string>
 </resources>

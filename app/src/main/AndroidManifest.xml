@@ -9,74 +9,6 @@
             <action android:name="android.speech.RecognitionService" />
         </intent>
         <intent>
-            <action android:name="android.settings.HOME_SETTINGS" />
-        </intent>
-        <!-- Launcher: installed apps are listed through these, and the Home chooser needs the HOME query. -->
-        <intent>
-            <action android:name="android.intent.action.MAIN" />
-            <category android:name="android.intent.category.HOME" />
-        </intent>
-        <intent>
-            <action android:name="android.intent.action.MAIN" />
-            <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
-        </intent>
-        <intent>
-            <action android:name="android.intent.action.MAIN" />
-            <category android:name="android.intent.category.LAUNCHER" />
-        </intent>
-        <!-- Icon Pack and Theme discovery on Android 11+ -->
-        <intent>
-            <action android:name="org.adw.launcher.THEMES" />
-        </intent>
-        <intent>
-            <action android:name="com.novalauncher.THEME" />
-        </intent>
-        <intent>
-            <action android:name="com.gau.go.launcherex.theme" />
-        </intent>
-        <intent>
-            <action android:name="com.fede.launcher.THEME_ICONPACK" />
-        </intent>
-        <intent>
-            <action android:name="com.teslacoilsw.launcher.THEME" />
-        </intent>
-        <intent>
-            <action android:name="com.anddoes.launcher.THEME" />
-        </intent>
-        <intent>
-            <action android:name="com.dlto.atom.launcher.THEME" />
-        </intent>
-        <intent>
-            <action android:name="com.actionlauncher.THEME" />
-        </intent>
-        <intent>
-            <action android:name="mobi.bbase.ahome.THEME" />
-        </intent>
-        <intent>
-            <action android:name="com.sonymobile.home.ICON_PACK" />
-        </intent>
-        <intent>
-            <action android:name="com.spocky.projengmenu.ACTION_THEME" />
-        </intent>
-        <intent>
-            <action android:name="com.spocky.projengmenu.THEME" />
-        </intent>
-        <intent>
-            <action android:name="com.spocky.projectivy.THEME" />
-        </intent>
-        <intent>
-            <action android:name="com.spocky.projectivy.ICON_PACK" />
-        </intent>
-        <intent>
-            <action android:name="com.projectivy.intent.action.ICON_PACK" />
-        </intent>
-        <intent>
-            <action android:name="com.projectivy.theme.ICON_PACK" />
-        </intent>
-        <intent>
-            <action android:name="org.adw.launcher.icons.ACTION_PICK_ICON" />
-        </intent>
-        <intent>
             <action android:name="android.speech.action.RECOGNIZE_SPEECH" />
         </intent>
     </queries>
@@ -101,16 +33,25 @@
     <!-- Android 13+: granted automatically (SCHEDULE_EXACT_ALARM isn't on Android 14+), so
          recordings start on time and can run in the background with the app closed. -->
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <!-- Live TV fork: recordings to a folder the user picks on a USB drive (Android 11+), for boxes
+         that don't give apps their own folder on the drive. Only asked for when a folder is picked. -->
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
+        tools:ignore="ScopedStorage" />
 
     <!-- Music fork: scanning audio on the device and USB drives. -->
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
     <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <!-- Launcher: the Apps row wallpaper picture browser. -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
 
     <uses-feature
         android:name="android.hardware.touchscreen"
         android:required="false" />
     <uses-feature
         android:name="android.hardware.microphone"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.wifi"
         android:required="false" />
     <uses-feature
         android:name="android.software.leanback"
@@ -187,42 +128,13 @@
 
         <!-- Live TV fork: keeps recordings going while the app is in the background. -->
         <service
+            android:name=".livetv.ondemand.VodDownloadService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+        <service
             android:name=".livetv.record.LiveTvRecordingService"
             android:exported="false"
             android:foregroundServiceType="dataSync" />
-
-        <!-- Launcher: brings the app up on the Home button when Android won't deliver it as the Home app,
-             and re-enables itself after a reboot or update. Authorised by the user (or the phone setup). -->
-        <receiver
-            android:name=".core.launcher.LauncherBootReceiver"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.BOOT_COMPLETED" />
-                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
-            </intent-filter>
-        </receiver>
-
-        <service
-            android:name=".core.launcher.LauncherAccessibilityService"
-            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.accessibilityservice.AccessibilityService" />
-            </intent-filter>
-            <meta-data
-                android:name="android.accessibilityservice"
-                android:resource="@xml/launcher_accessibility_service_config" />
-        </service>
-
-        <service
-            android:name=".core.notification.LauncherNotificationListenerService"
-            android:label="@string/app_name"
-            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.service.notification.NotificationListenerService" />
-            </intent-filter>
-        </service>
 
         <service
             android:name=".core.player.ExternalPlaybackKeepAliveService"
@@ -251,20 +163,9 @@
             android:name=".MainActivity"
             android:exported="true"
             android:launchMode="singleTask"
+            android:supportsPictureInPicture="true"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density|uiMode|keyboard|keyboardHidden|navigation|layoutDirection|fontScale|locale"
             android:theme="@style/Theme.MyApplication.Launcher">
-            <!-- Makes the app selectable as the device's Home app (same as FLauncher / ArcLauncher). -->
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-
-                <category android:name="android.intent.category.HOME" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-            <!-- The remote's Apps button, when Android sends it to the Home app. -->
-            <intent-filter>
-                <action android:name="android.intent.action.ALL_APPS" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
 

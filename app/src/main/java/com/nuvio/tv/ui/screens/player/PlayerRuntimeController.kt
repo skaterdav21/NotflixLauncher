@@ -228,6 +228,8 @@ class PlayerRuntimeController(
     internal var currentFilename: String? = navigationArgs.filename
         ?: streamFilenameFromUrl(initialStreamUrl)
     internal var currentAddonName: String? = navigationArgs.addonName
+    /** The ExoPlayer bandwidth meter for this playback, sampled into [com.nuvio.tv.core.player.StreamThroughputStore]. */
+    internal var throughputMeter: androidx.media3.exoplayer.upstream.BandwidthMeter? = null
     internal var currentAddonLogo: String? = navigationArgs.addonLogo
     internal var currentStreamDescription: String? = navigationArgs.streamDescription
     internal var contentLanguage: String? = navigationArgs.contentLanguage
@@ -331,6 +333,8 @@ class PlayerRuntimeController(
     internal var currentSeason: Int? = initialSeason
     internal var currentEpisode: Int? = initialEpisode
     internal var currentEpisodeTitle: String? = initialEpisodeTitle
+    /** Live TV fork: loop the current movie/episode; mirrors [PlayerUiState.repeatOne]. */
+    internal var repeatOneRequested: Boolean = false
 
     internal val _uiState = MutableStateFlow(
         PlayerUiState(
@@ -553,6 +557,7 @@ class PlayerRuntimeController(
     internal var effectiveBackBufferDurationMs: Int = 0
     /** Custom LoadControl for this playback (null when using stock); used to resolve the back buffer at first frame. */
     internal var currentBitrateAwareLoadControl: BitrateAwareLoadControl? = null
+    internal var playbackBufferMemoryGuard: com.nuvio.tv.core.player.PlaybackBufferMemoryGuard? = null
     /** Parallel chunk buffer overhead (MB) currently deducted from the target buffer size. */
     internal var currentParallelChunkOverheadMb: Int = 0
     /** Back buffer (ms) the user configured, captured at build to restore once DV7 status is known. */
@@ -634,6 +639,8 @@ class PlayerRuntimeController(
     internal var mpvHardwareDecodeModeSetting: MpvHardwareDecodeMode = MpvHardwareDecodeMode.AUTO_SAFE
     /** Notflix sharpness experiment: off at the start of every playback (M45). */
     internal var notflixSharpenSession: NotflixSharpenSession = NotflixSharpenSession.forPlayback()
+    internal var mpvAnimeUpscalerEnabledSetting: Boolean = false
+    internal var mpvAnimeLineSharpenEnabledSetting: Boolean = false
     internal var mpvPreferredAudioLanguages: List<String> = emptyList()
     internal var currentStreamBingeGroup: String? = navigationArgs.bingeGroup
     internal var recordedPluginPlayIdentity: String? = null
@@ -648,6 +655,7 @@ class PlayerRuntimeController(
     internal var hasInitializedAudioAmplificationForSession: Boolean = false
     internal var hasInitializedCenterMixForSession: Boolean = false
     internal var rememberAudioDelayPerDeviceEnabled: Boolean = false
+    internal var rememberVideoZoomEnabled: Boolean = true
     internal var currentAudioOutputRoute: AudioOutputRoute? = null
     /** USB audio has no hardware A/V sync output, so tunneled playback is skipped while it plays. */
     internal var tunnelingBlockedByUsbAudio: Boolean = false
@@ -674,6 +682,7 @@ class PlayerRuntimeController(
     internal val nightModeAudioProcessor = NightModeAudioProcessor()
     internal var sleepTimerJob: Job? = null
     internal var sleepTimerOriginalVolume: Float? = null
+    internal val sevenBandEqualizerAudioProcessor = SevenBandEqualizerAudioProcessor()
     internal var loudnessEnhancer: LoudnessEnhancer? = null
     internal var trackSelector: DefaultTrackSelector? = null
     internal var currentMediaSession: MediaSession? = null
@@ -849,6 +858,8 @@ class PlayerRuntimeController(
         }
 
     init {
+        com.nuvio.tv.core.audio.SevenBandEqualizerSettings.init(context)
+        observePlaybackEqualizer()
         // NOTE: Saved watch progress is loaded inside preparePlaybackBeforeStart()
         // via loadSavedProgressSuspend() — NOT here.  Loading it in the init block
         // was a fire-and-forget coroutine that raced against initializePlayer(),
@@ -872,6 +883,27 @@ class PlayerRuntimeController(
         observePlayerStatsHud()
         loadNightModePreference()
         observeStreamDelayTrackSelection()
+    }
+
+    private fun observePlaybackEqualizer() {
+        scope.launch {
+            com.nuvio.tv.core.audio.SevenBandEqualizerSettings
+                .profile(com.nuvio.tv.core.audio.EqualizerOwner.PLAYBACK)
+                .collect { profile ->
+                    val wasEnabled = sevenBandEqualizerAudioProcessor.isEqualizerEnabled()
+                    sevenBandEqualizerAudioProcessor.setGainsDb(
+                        if (profile.isEnabled) profile.gainsDb else List(7) { 0 }
+                    )
+                    mpvView?.applySevenBandEqualizer(profile)
+                    vlcView?.setSevenBandEqualizerProfile(profile)
+                    if (wasEnabled != sevenBandEqualizerAudioProcessor.isEqualizerEnabled()) {
+                        playbackSpeedAwareAudioSink?.notifyAudioProcessingRequirementChanged()
+                        _exoPlayer?.let { player ->
+                            player.trackSelectionParameters = player.trackSelectionParameters.buildUpon().build()
+                        }
+                    }
+                }
+        }
     }
 
     // The stream delay hint can be scoped to a language: re-apply it whenever the selected tracks change.
@@ -908,6 +940,7 @@ class PlayerRuntimeController(
                         showFileSizeBadges = settings.showFileSizeBadges,
                         showAddonLogo = settings.showAddonLogo,
                         streamBadgePlacement = settings.badgePlacement,
+                        showPlayerBadges = settings.showInPlayer,
                         playerBadgeFilters = if (settings.showInPlayer) {
                             StreamBadgeMatcher.compile(settings.rules.forPlayer(settings.playerBadgeSource))
                         } else {

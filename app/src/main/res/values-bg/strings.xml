@@ -3333,4 +3333,6 @@
     <string name="notflix_billboard_play_description">Пусни %1$s</string>
     <string name="notflix_billboard_info_description">Повече информация: %1$s</string>
     <string name="notflix_billboard_select">Изберете заглавие %1$d от %2$d</string>
+    <string name="settings_home_screen_rows">Редове на началния екран</string>
+    <string name="settings_home_screen_rows_subtitle">Изберете реда на редовете на началния екран</string>
 </resources>

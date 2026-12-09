@@ -3428,4 +3428,6 @@
     <string name="notflix_billboard_play_description">%1$s afspelen</string>
     <string name="notflix_billboard_info_description">Meer informatie: %1$s</string>
     <string name="notflix_billboard_select">Titel %1$d van %2$d selecteren</string>
+    <string name="settings_home_screen_rows">Rijen op startscherm</string>
+    <string name="settings_home_screen_rows_subtitle">Kies de volgorde van de rijen op je startscherm</string>
 </resources>

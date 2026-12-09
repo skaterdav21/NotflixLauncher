@@ -5,6 +5,7 @@ import com.nuvio.tv.core.tracking.TrackingMediaKind
 import com.nuvio.tv.core.tracking.TrackingMediaReference
 import java.math.BigDecimal
 import java.math.RoundingMode
+import java.util.concurrent.atomic.AtomicReference
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
@@ -59,7 +60,7 @@ internal fun MdbListSyncSnapshot.mutationTarget(
     val ids = reference.ids.toMdbListIds() ?: return null
     val isMovie = reference.kind == TrackingMediaKind.MOVIE || reference.catalog?.contentType in setOf("movie", "film")
     val type = if (isMovie) MdbListItemType.MOVIE else if (reference.episode != null) MdbListItemType.EPISODE else MdbListItemType.SHOW
-    val index = mediaIndex ?: MdbListMediaIndex(this)
+    val index = mediaIndex ?: cachedMediaIndex()
     val resolvedFromIndex = index.resolve(type, ids)
     val resolvedMedia = playback.asSequence()
         .filter { (it.type == MdbListItemType.MOVIE) == isMovie && it.media.ids.matches(ids) }
@@ -87,6 +88,21 @@ internal fun MdbListSyncSnapshot.mutationTarget(
         known?.episodeTvdbId ?: episode?.tvdbId,
         scrobbleCoordinatesResolved = episode?.usesTvdbSeasonMapping != true || known != null
     )
+}
+
+/**
+ * The last snapshot's media index, keyed by snapshot identity. Rating lookups
+ * ([MdbListSyncSnapshot.userRating]) call [mutationTarget] without a projection once per title,
+ * and used to rebuild the whole index from watched + playback history every time. Snapshots are
+ * immutable and every commit publishes a new object, so an identity match is always current. The
+ * index is only read ([MdbListMediaIndex.resolve]) after construction, so sharing it across
+ * threads after this safe publication is fine.
+ */
+private val lastMediaIndex = AtomicReference<Pair<MdbListSyncSnapshot, MdbListMediaIndex>?>(null)
+
+private fun MdbListSyncSnapshot.cachedMediaIndex(): MdbListMediaIndex {
+    lastMediaIndex.get()?.let { (snapshot, index) -> if (snapshot === this) return index }
+    return MdbListMediaIndex(this).also { lastMediaIndex.set(this to it) }
 }
 
 internal fun TrackingExternalIds.toMdbListIds(): MdbListIds? = MdbListIds(

@@ -1026,6 +1026,15 @@ private fun PlayerRuntimeController.isShortPlaceholderStream(): Boolean {
  * watched or trigger auto-play next.
  */
 internal fun PlayerRuntimeController.handleNaturalPlaybackEnded() {
+    if (repeatOneRequested && !_playbackTimeline.value.isLive) {
+        // Engines with their own loop (ExoPlayer, mpv) never reach this. VLC and any
+        // fallback engine restart the video here instead of finishing it.
+        Log.i(PlayerRuntimeController.TAG, "REPEAT: restarting the current video")
+        _uiState.update { it.copy(playbackEnded = false, postPlayMode = null) }
+        seekPlaybackTo(0L, androidx.media3.exoplayer.SeekParameters.EXACT, exact = true)
+        setPlaybackPaused(false)
+        return
+    }
     val position = currentPlaybackPositionMs() ?: 0L
     val duration = getEffectiveDuration(position)
     val hasFatalError = !_uiState.value.error.isNullOrBlank()
@@ -1480,7 +1489,7 @@ fun PlayerRuntimeController.scheduleHideControls() {
         delay(3000)
         if (_uiState.value.isPlaying && !_uiState.value.showAudioOverlay && !_uiState.value.showQualityOverlay && !_uiState.value.showYouTubePanel &&
             !_uiState.value.showSubtitleOverlay && !_uiState.value.showSubtitleStylePanel &&
-            !_uiState.value.showSpeedDialog && !_uiState.value.showSleepTimerDialog && !_uiState.value.showMoreDialog &&
+            !_uiState.value.showSpeedDialog && !_uiState.value.showSleepTimerDialog && !_uiState.value.showZoomDialog && !_uiState.value.showMoreDialog &&
             !_uiState.value.showSubtitleDelayOverlay &&
             !_uiState.value.showSubtitleTimingDialog &&
             !_uiState.value.showEpisodesPanel && !_uiState.value.showSourcesPanel &&
@@ -1502,7 +1511,7 @@ internal fun PlayerRuntimeController.showSubtitleDelayOverlay() {
             showSubtitleOverlay = false,
             showSubtitleStylePanel = false,
             showSubtitleTimingDialog = false,
-            showSpeedDialog = false
+            showSpeedDialog = false, showZoomDialog = false
         )
     }
     scheduleHideSubtitleDelayOverlay()
@@ -1596,7 +1605,7 @@ internal fun PlayerRuntimeController.schedulePauseOverlay() {
         delay(pauseOverlayDelayMs)
         val s = _uiState.value
         val anyPanelOpen = s.showSubtitleOverlay || s.showSubtitleStylePanel ||
-            s.showSpeedDialog || s.showSleepTimerDialog || s.showMoreDialog || s.showEpisodesPanel ||
+            s.showSpeedDialog || s.showSleepTimerDialog || s.showZoomDialog || s.showMoreDialog || s.showEpisodesPanel ||
             s.showSourcesPanel || s.showChaptersPanel || s.showAudioOverlay || s.showQualityOverlay || s.showYouTubePanel || s.showStreamInfoOverlay ||
             s.showSubtitleTimingDialog || s.showSubtitleDelayOverlay || s.showPartyPanel
         if (!s.isPlaying && s.pauseOverlayEnabled && s.error == null && !anyPanelOpen) {
@@ -1912,7 +1921,7 @@ fun PlayerRuntimeController.onEvent(
                     showSubtitleStylePanel = false,
                     showSubtitleTimingDialog = false,
                     showSubtitleDelayOverlay = false,
-                    showControls = true
+                    showControls = false
                 )
             }
         }
@@ -1932,7 +1941,7 @@ fun PlayerRuntimeController.onEvent(
             _uiState.update {
                 it.copy(
                     playbackSpeed = event.speed,
-                    showSpeedDialog = false,
+                    showSpeedDialog = false, showZoomDialog = false,
                     showSubtitleTimingDialog = false,
                     showSubtitleDelayOverlay = false
                 )
@@ -1965,17 +1974,19 @@ fun PlayerRuntimeController.onEvent(
                 scheduleHideControls()
             }
         }
-        PlayerEvent.OnShowYouTubePanel,
         PlayerEvent.OnShowYouTubeRecommendations,
-        PlayerEvent.OnShowYouTubeComments -> {
+        PlayerEvent.OnShowYouTubeComments,
+        PlayerEvent.OnShowYouTubePlaylists -> {
             val recommendations = YouTubePageScrollUi.ENABLED &&
                 event is PlayerEvent.OnShowYouTubeRecommendations
             val comments = event is PlayerEvent.OnShowYouTubeComments
+            val playlists = event is PlayerEvent.OnShowYouTubePlaylists
             _uiState.update {
                 it.copy(
                     showYouTubePanel = true,
                     youTubePanelStartWithRecommendations = recommendations,
                     youTubePanelStartWithComments = comments,
+                    youTubePanelStartWithPlaylists = playlists,
                     youTubeScrollFraction = if (recommendations) 1f else 0f,
                     showQualityOverlay = false,
                     showAudioOverlay = false,
@@ -2120,6 +2131,47 @@ fun PlayerRuntimeController.onEvent(
                 )
             }
         }
+        PlayerEvent.OnShowZoomDialog -> {
+            val state = _uiState.value
+            val messageRes = when {
+                state.tunnelingEnabled -> R.string.player_zoom_unavailable_tunneling
+                isUsingVlcEngine() -> R.string.player_zoom_unavailable_engine
+                else -> null
+            }
+            if (messageRes != null) {
+                _uiState.update {
+                    it.copy(
+                        showAspectRatioIndicator = true,
+                        aspectRatioIndicatorText = context.getString(messageRes)
+                    )
+                }
+                hideAspectRatioIndicatorJob?.cancel()
+                hideAspectRatioIndicatorJob = scope.launch {
+                    delay(1500)
+                    _uiState.update { it.copy(showAspectRatioIndicator = false) }
+                }
+                return
+            }
+            _uiState.update {
+                it.copy(
+                    showZoomDialog = true,
+                    showSpeedDialog = false,
+                    showAudioOverlay = false,
+                    showSubtitleOverlay = false,
+                    showSubtitleStylePanel = false,
+                    showMoreDialog = false,
+                    showSubtitleTimingDialog = false,
+                    showSubtitleDelayOverlay = false,
+                    showControls = true
+                )
+            }
+        }
+        is PlayerEvent.OnAdjustVideoZoom -> {
+            changeVideoZoom(VideoZoomPolicy.adjust(_uiState.value.videoZoom, event.axis, event.steps))
+        }
+        PlayerEvent.OnResetVideoZoom -> {
+            changeVideoZoom(VideoZoom.IDENTITY)
+        }
         PlayerEvent.OnShowMoreDialog -> {
             _uiState.update {
                 it.copy(
@@ -2129,7 +2181,7 @@ fun PlayerRuntimeController.onEvent(
                     showSubtitleStylePanel = false,
                     showSubtitleTimingDialog = false,
                     showSubtitleDelayOverlay = false,
-                    showSpeedDialog = false,
+                    showSpeedDialog = false, showZoomDialog = false,
                     showControls = true
                 )
             }
@@ -2189,6 +2241,35 @@ fun PlayerRuntimeController.onEvent(
         is PlayerEvent.OnSourceAddonFilterSelected -> {
             filterSourceStreamsByAddon(event.addonName)
         }
+        is PlayerEvent.OnSourceStreamMarkedNotWorking -> {
+            com.nuvio.tv.data.local.BadStreamLinks.mark(event.stream)
+            _uiState.update { s ->
+                s.copy(
+                    sourceAllStreams = s.sourceAllStreams.filterNot { com.nuvio.tv.data.local.BadStreamLinks.isBad(it) },
+                    sourceFilteredStreams = s.sourceFilteredStreams.filterNot { com.nuvio.tv.data.local.BadStreamLinks.isBad(it) }
+                )
+            }
+        }
+        PlayerEvent.OnCurrentLinkMarkedNotWorking -> {
+            // The key of the link the list or panel started; a link played some other way falls back to its address.
+            // Every identity of the link that started, plus the address it plays from now.
+            val playingUrlKey = currentStreamUrl.takeIf { it.isNotBlank() }?.let {
+                com.nuvio.tv.data.local.BadStreamLinks.keyForUrl(currentAddonName, it)
+            }
+            val keys = (com.nuvio.tv.core.player.PlaybackLinkCheck.lastArmedKeys() + listOfNotNull(playingUrlKey)).distinct()
+            if (keys.isNotEmpty()) {
+                android.util.Log.i("BadStreamLinks", "marked by hand keys=${keys.size}")
+                com.nuvio.tv.data.local.BadStreamLinks.markKeys(keys)
+                _uiState.update { s ->
+                    s.copy(
+                        sourceAllStreams = s.sourceAllStreams.filterNot { com.nuvio.tv.data.local.BadStreamLinks.isBad(it) },
+                        sourceFilteredStreams = s.sourceFilteredStreams.filterNot { com.nuvio.tv.data.local.BadStreamLinks.isBad(it) }
+                    )
+                }
+            }
+        }
+        PlayerEvent.OnDeadLinkPlayNextBest -> playNextBestMatchAfterDeadLink()
+        PlayerEvent.OnDeadLinkKeepWatching -> dismissDeadLinkCard()
         is PlayerEvent.OnSourceStreamSelected -> {
             switchToSourceStream(event.stream)
         }
@@ -2201,7 +2282,7 @@ fun PlayerRuntimeController.onEvent(
                     showSubtitleOverlay = false,
                     showSubtitleStylePanel = false,
                     showSubtitleTimingDialog = false,
-                    showSpeedDialog = false,
+                    showSpeedDialog = false, showZoomDialog = false,
                     showSleepTimerDialog = false,
                     showSubtitleDelayOverlay = false,
                     showMoreDialog = false
@@ -2303,54 +2384,76 @@ fun PlayerRuntimeController.onEvent(
         PlayerEvent.OnStillWatchingContinue -> onStillWatchingContinue()
         PlayerEvent.OnDismissStillWatchingPrompt -> onDismissStillWatchingPrompt()
         is PlayerEvent.OnSetSubtitleSize -> {
-            scope.launch { playerSettingsDataStore.setSubtitleSize(event.size) }
+            val ass = _uiState.value.isAssSubtitleStyleActive
+            scope.launch { playerSettingsDataStore.setSubtitleSize(event.size, ass = ass) }
         }
         is PlayerEvent.OnSetSubtitleHdrBrightness -> {
             scope.launch { playerSettingsDataStore.setSubtitleHdrBrightness(event.brightness) }
         }
         is PlayerEvent.OnSetSubtitleTextColor -> {
             val editingHdr = _uiState.value.isEditingHdrSubtitleStyle
+            val ass = _uiState.value.isAssSubtitleStyleActive
             scope.launch {
                 if (editingHdr) {
                     playerSettingsDataStore.setSubtitleHdrTextColor(event.color)
                 } else {
-                    playerSettingsDataStore.setSubtitleTextColor(event.color)
+                    playerSettingsDataStore.setSubtitleTextColor(event.color, ass = ass)
                 }
             }
         }
         is PlayerEvent.OnSetSubtitleBold -> {
-            scope.launch { playerSettingsDataStore.setSubtitleBold(event.bold) }
+            val ass = _uiState.value.isAssSubtitleStyleActive
+            scope.launch { playerSettingsDataStore.setSubtitleBold(event.bold, ass = ass) }
         }
         is PlayerEvent.OnSetSubtitleOutlineEnabled -> {
-            scope.launch { playerSettingsDataStore.setSubtitleOutlineEnabled(event.enabled) }
+            val ass = _uiState.value.isAssSubtitleStyleActive
+            scope.launch { playerSettingsDataStore.setSubtitleOutlineEnabled(event.enabled, ass = ass) }
         }
         is PlayerEvent.OnSetSubtitleOutlineColor -> {
-            scope.launch { playerSettingsDataStore.setSubtitleOutlineColor(event.color) }
+            val ass = _uiState.value.isAssSubtitleStyleActive
+            scope.launch { playerSettingsDataStore.setSubtitleOutlineColor(event.color, ass = ass) }
         }
         is PlayerEvent.OnSetSubtitleVerticalOffset -> {
-            scope.launch { playerSettingsDataStore.setSubtitleVerticalOffset(event.offset) }
+            val ass = _uiState.value.isAssSubtitleStyleActive
+            scope.launch { playerSettingsDataStore.setSubtitleVerticalOffset(event.offset, ass = ass) }
         }
         is PlayerEvent.OnSetSubtitleFont -> {
-            scope.launch { playerSettingsDataStore.setSubtitleFontId(event.fontId) }
+            val ass = _uiState.value.isAssSubtitleStyleActive
+            scope.launch { playerSettingsDataStore.setSubtitleFontId(event.fontId, ass = ass) }
         }
         is PlayerEvent.OnSetSubtitleBackgroundColor -> {
-            scope.launch { playerSettingsDataStore.setSubtitleBackgroundColor(event.color) }
+            val ass = _uiState.value.isAssSubtitleStyleActive
+            scope.launch { playerSettingsDataStore.setSubtitleBackgroundColor(event.color, ass = ass) }
         }
         is PlayerEvent.OnSetSubtitleBackgroundRadius -> {
-            scope.launch { playerSettingsDataStore.setSubtitleBackgroundRadius(event.radius) }
+            val ass = _uiState.value.isAssSubtitleStyleActive
+            scope.launch { playerSettingsDataStore.setSubtitleBackgroundRadius(event.radius, ass = ass) }
         }
         is PlayerEvent.OnSetSubtitleShadowEnabled -> {
-            scope.launch { playerSettingsDataStore.setSubtitleShadowEnabled(event.enabled) }
+            val ass = _uiState.value.isAssSubtitleStyleActive
+            scope.launch { playerSettingsDataStore.setSubtitleShadowEnabled(event.enabled, ass = ass) }
         }
         is PlayerEvent.OnSetSubtitleShadowOpacity -> {
-            scope.launch { playerSettingsDataStore.setSubtitleShadowOpacity(event.opacity) }
+            val ass = _uiState.value.isAssSubtitleStyleActive
+            scope.launch { playerSettingsDataStore.setSubtitleShadowOpacity(event.opacity, ass = ass) }
         }
         is PlayerEvent.OnSetSubtitleShadowSize -> {
-            scope.launch { playerSettingsDataStore.setSubtitleShadowSize(event.size) }
+            val ass = _uiState.value.isAssSubtitleStyleActive
+            scope.launch { playerSettingsDataStore.setSubtitleShadowSize(event.size, ass = ass) }
+        }
+        is PlayerEvent.OnSetSubtitleCustomizeAss -> {
+            scope.launch { playerSettingsDataStore.setSubtitleCustomizeAss(event.enabled) }
         }
         PlayerEvent.OnResetSubtitleDefaults -> {
             val editingHdr = _uiState.value.isEditingHdrSubtitleStyle
-            scope.launch { playerSettingsDataStore.resetSubtitleAppearance(resetHdrText = editingHdr) }
+            val ass = _uiState.value.isAssSubtitleStyleActive
+            scope.launch {
+                if (ass) {
+                    playerSettingsDataStore.resetAssSubtitleAppearance()
+                } else {
+                    playerSettingsDataStore.resetSubtitleAppearance(resetHdrText = editingHdr)
+                }
+            }
         }
         PlayerEvent.OnToggleAspectRatio -> {
             val state = _uiState.value

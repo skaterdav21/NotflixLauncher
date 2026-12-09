@@ -61,6 +61,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
 import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 import kotlinx.coroutines.Dispatchers
@@ -73,13 +74,18 @@ internal fun MusicIntegrationsScreen(
     onClose: () -> Unit,
     onOpenWebDav: () -> Unit,
     onOpenNavidrome: () -> Unit,
+    onOpenEmby: () -> Unit,
     onOpenSources: () -> Unit
 ) {
     val context = LocalContext.current
     val lastFm by MusicScrobbler.config.collectAsState()
     val webDav by MusicWebDav.config.collectAsState()
     val navidrome by MusicNavidrome.config.collectAsState()
+    val emby by MusicEmby.config.collectAsState()
+    var showEmbySetup by remember { mutableStateOf(false) }
     val addons by MusicAddonRegistry.configs.collectAsState()
+    val geminiViewModel: MusicGeminiViewModel = hiltViewModel()
+    val gemini by geminiViewModel.state.collectAsState()
     val spotifyWeb by MusicSpotifyWebSession.state.collectAsState()
     val webSync by MusicSpotifyWebSync.state.collectAsState()
     var spotifyWebMessage by remember { mutableStateOf<String?>(null) }
@@ -111,6 +117,7 @@ internal fun MusicIntegrationsScreen(
     LaunchedEffect(Unit) {
         MusicWebDav.init(context)
         MusicNavidrome.init(context)
+        MusicEmby.init(context)
         MusicScrobbler.init(context)
         MusicAddonRegistry.init(context)
         MusicSpotifyWebSession.init(context)
@@ -176,6 +183,35 @@ internal fun MusicIntegrationsScreen(
                         primary = !navidrome.configured,
                         onClick = onOpenNavidrome
                     )
+                }
+
+                // Emby / Jellyfin music. The app already browses these servers for video; this
+                // adds their music libraries, which were previously ignored entirely.
+                IntegrationCard(
+                    icon = Icons.Default.Album,
+                    tint = MusicPalette.accentTeal,
+                    title = "Emby / Jellyfin",
+                    subtitle = if (emby.configured) {
+                        "Connected to ${emby.server}" + if (emby.isJellyfin) " (Jellyfin)" else " (Emby)"
+                    } else {
+                        "Your music on an Emby or Jellyfin server. The video side of these servers " +
+                            "is under Sources; this adds their music."
+                    }
+                ) {
+                    IntegrationPill(
+                        icon = Icons.Default.Album,
+                        label = if (emby.configured) "Open" else "Connect",
+                        primary = !emby.configured,
+                        onClick = { if (emby.configured) onOpenEmby() else showEmbySetup = true }
+                    )
+                    if (emby.configured) {
+                        IntegrationPill(
+                            icon = Icons.Default.Album,
+                            label = "Setup",
+                            primary = false,
+                            onClick = { showEmbySetup = true }
+                        )
+                    }
                 }
 
                 IntegrationCard(
@@ -316,6 +352,20 @@ internal fun MusicIntegrationsScreen(
                         onClick = onOpenSources
                     )
                 }
+
+                MusicGeminiCard(
+                    state = gemini,
+                    onSaveKey = geminiViewModel::saveKey,
+                    onRemoveKey = geminiViewModel::removeKey,
+                    onSetEnabled = geminiViewModel::setEnabled,
+                    onModelChange = geminiViewModel::setModel,
+                    onGenerate = geminiViewModel::generate,
+                    onClear = geminiViewModel::clearSuggestions,
+                    onShareTopArtists = geminiViewModel::setShareTopArtists,
+                    onShareLiked = geminiViewModel::setShareLiked,
+                    onShareRecents = geminiViewModel::setShareRecents,
+                    onSharePlaylists = geminiViewModel::setSharePlaylists,
+                )
 
                 IntegrationCard(
                     icon = Icons.Default.MusicNote,
@@ -506,6 +556,9 @@ internal fun MusicIntegrationsScreen(
         }
         phoneTarget?.let {
             MusicPhoneLinkPanel(target = it, onClose = { phoneTarget = null })
+        }
+        if (showEmbySetup) {
+            EmbyMusicSetupDialog(initial = emby, onDismiss = { showEmbySetup = false })
         }
     }
 }

@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.compose.foundation.BorderStroke
@@ -199,7 +200,7 @@ internal fun ColorSelectionDialog(
                 Card(
                     onClick = { alphaPercent = (alphaPercent - 10).coerceAtLeast(0) },
                     // The glyph is not a name, so the Card itself is the named button node.
-                    modifier = Modifier.clearAndSetSemantics {
+                    modifier = Modifier.mobileTap(onClick = { alphaPercent = (alphaPercent - 10).coerceAtLeast(0) }).clearAndSetSemantics {
                         contentDescription = decreaseLabel
                         role = Role.Button
                     },
@@ -245,7 +246,7 @@ internal fun ColorSelectionDialog(
                 Card(
                     onClick = { alphaPercent = (alphaPercent + 10).coerceAtMost(100) },
                     // The glyph is not a name, so the Card itself is the named button node.
-                    modifier = Modifier.clearAndSetSemantics {
+                    modifier = Modifier.mobileTap(onClick = { alphaPercent = (alphaPercent + 10).coerceAtMost(100) }).clearAndSetSemantics {
                         contentDescription = increaseLabel
                         role = Role.Button
                     },
@@ -356,7 +357,7 @@ internal fun ColorOption(
 
     Card(
         onClick = onClick,
-        modifier = Modifier
+        modifier = Modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
             .size(NuvioTheme.spacing.xxxl)
             .then(modifier)
             .onFocusChanged { isFocused = it.isFocused }

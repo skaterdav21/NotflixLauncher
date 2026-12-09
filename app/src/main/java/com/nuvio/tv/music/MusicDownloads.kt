@@ -5,7 +5,9 @@ import android.net.Uri
 import android.os.Environment
 import android.os.Handler
 import android.os.Looper
+import android.provider.DocumentsContract
 import androidx.media3.common.C
+import androidx.media3.datasource.DataSpec
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
 import androidx.media3.common.TrackSelectionParameters
@@ -446,6 +448,60 @@ object MusicDownloads {
         }
     }
 
+    /**
+     * Copies a finished download into the folder the viewer picked. The app's own copy stays in
+     * the offline cache. Only single-file audio (progressive streams) is copied; adaptive
+     * playlists are skipped because they are many segments, not one file.
+     */
+    private fun copyToFolder(download: Download) {
+        val folder = MusicSettings.downloadFolderUri.value ?: return
+        val app = appContext ?: return
+        val request = download.request
+        val mime = request.mimeType ?: return
+        if (!mime.startsWith("audio/")) return
+        val song = songFromDownloadData(request.data) ?: return
+        scope.launch {
+            runCatching {
+                val resolver = app.contentResolver
+                val treeUri = android.net.Uri.parse(folder)
+                val parent = DocumentsContract.buildDocumentUriUsingTree(
+                    treeUri,
+                    DocumentsContract.getTreeDocumentId(treeUri)
+                )
+                val ext = when {
+                    mime.contains("mp4") -> "m4a"
+                    mime.contains("webm") -> "webm"
+                    mime.contains("mpeg") -> "mp3"
+                    else -> "audio"
+                }
+                val base = "${song.artist} - ${song.title}"
+                    .replace(Regex("[\\\\/:*?\"<>|]"), "_")
+                    .take(120)
+                    .ifBlank { song.videoId }
+                val target = DocumentsContract.createDocument(resolver, parent, mime, "$base.$ext")
+                    ?: error("The folder didn't accept a new file.")
+                val source = cacheDataSourceFactory(downloadUpstreamFactory()).createDataSource()
+                try {
+                    source.open(DataSpec(request.uri))
+                    resolver.openOutputStream(target)?.use { out ->
+                        val buffer = ByteArray(64 * 1024)
+                        while (true) {
+                            val read = source.read(buffer, 0, buffer.size)
+                            if (read == C.RESULT_END_OF_INPUT) break
+                            if (read > 0) out.write(buffer, 0, read)
+                        }
+                    } ?: error("Couldn't open the new file for writing.")
+                } finally {
+                    source.close()
+                }
+            }.onFailure { error ->
+                _state.update {
+                    it.copy(error = "Couldn't save a copy to your folder: ${error.message ?: "unknown error"}")
+                }
+            }
+        }
+    }
+
     private fun Download.status(): MusicDownloadStatus = when (state) {
         Download.STATE_COMPLETED -> MusicDownloadStatus.COMPLETE
         Download.STATE_FAILED -> MusicDownloadStatus.FAILED
@@ -460,6 +516,9 @@ object MusicDownloads {
             download: Download,
             finalException: Exception?
         ) {
+            if (download.state == Download.STATE_COMPLETED && finalException == null) {
+                copyToFolder(download)
+            }
             refresh()
         }
 

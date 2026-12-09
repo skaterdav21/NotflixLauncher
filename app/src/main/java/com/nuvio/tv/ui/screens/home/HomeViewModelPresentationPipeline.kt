@@ -79,7 +79,8 @@ private data class LayoutUiPrefs(
     val focusedBackdropTrailerPlaybackTarget: FocusedPosterTrailerPlaybackTarget,
     val posterCardWidthDp: Int,
     val posterCardHeightDp: Int,
-    val posterCardCornerRadiusDp: Int
+    val posterCardCornerRadiusDp: Int,
+    val upcomingRowEnabled: Boolean = true
 )
 
 private data class ModernLayoutPrefs(
@@ -194,8 +195,9 @@ internal fun HomeViewModel.observeLayoutPreferencesPipeline() {
         combine(
             baseLayoutUiPrefsFlow,
             modernLayoutPrefsFlow,
-            layoutPreferenceDataStore.heroDescriptionAutoScrollEnabled
-        ) { basePrefs, modernPrefs, heroDescriptionAutoScrollEnabled ->
+            layoutPreferenceDataStore.heroDescriptionAutoScrollEnabled,
+            layoutPreferenceDataStore.upcomingRowEnabled
+        ) { basePrefs, modernPrefs, heroDescriptionAutoScrollEnabled, upcomingRowEnabled ->
             basePrefs.copy(
                 modernLandscapePostersEnabled = modernPrefs.landscapePosters,
                 modernHeroFullScreenBackdropEnabled = modernPrefs.fullScreenBackdrop,
@@ -203,6 +205,7 @@ internal fun HomeViewModel.observeLayoutPreferencesPipeline() {
                 alwaysShowLandscapeClearlogo = modernPrefs.alwaysShowLandscapeClearlogo,
                 detailImdbRatingsVisibility = modernPrefs.detailImdbRatingsVisibility,
                 heroDescriptionAutoScrollEnabled = heroDescriptionAutoScrollEnabled,
+                upcomingRowEnabled = upcomingRowEnabled,
             )
         }
             .distinctUntilChanged()
@@ -221,6 +224,15 @@ internal fun HomeViewModel.observeLayoutPreferencesPipeline() {
                     prefs.posterLabelsEnabled
                 }
                 val previousState = _uiState.value
+                upcomingRowShown = prefs.upcomingRowEnabled
+                // Turning the Upcoming row on or off moves its items to the right list straight away (issue 65).
+                val resplit = if (previousState.upcomingRowEnabled != prefs.upcomingRowEnabled) {
+                    val mode = layoutPreferenceDataStore.continueWatchingSortMode.first()
+                    val all = previousState.continueWatchingItems + previousState.upcomingItems
+                    splitUpcomingItems(sortContinueWatchingItems(all, mode), mode, prefs.upcomingRowEnabled)
+                } else {
+                    null
+                }
                 val heroKeysChanged = currentHeroCatalogKeys != prefs.heroCatalogKeys
                 val shouldRefreshCatalogPresentation =
                     heroKeysChanged ||
@@ -228,7 +240,8 @@ internal fun HomeViewModel.observeLayoutPreferencesPipeline() {
                         previousState.homeLayout != prefs.layout ||
                         previousState.hideUnreleasedContent != prefs.hideUnreleasedContent ||
                         previousState.posterCardWidthDp != prefs.posterCardWidthDp ||
-                        previousState.homeImdbRatingsVisibility != prefs.homeImdbRatingsVisibility
+                        previousState.homeImdbRatingsVisibility != prefs.homeImdbRatingsVisibility ||
+                        previousState.upcomingRowEnabled != prefs.upcomingRowEnabled
                 currentHeroCatalogKeys = prefs.heroCatalogKeys
                 // Reset focus state when layout changes so the outgoing
                 // layout's onDispose doesn't poison the incoming layout
@@ -265,7 +278,10 @@ internal fun HomeViewModel.observeLayoutPreferencesPipeline() {
                         focusedPosterBackdropTrailerPlaybackTarget = prefs.focusedBackdropTrailerPlaybackTarget,
                         posterCardWidthDp = prefs.posterCardWidthDp,
                         posterCardHeightDp = prefs.posterCardHeightDp,
-                        posterCardCornerRadiusDp = prefs.posterCardCornerRadiusDp
+                        posterCardCornerRadiusDp = prefs.posterCardCornerRadiusDp,
+                        upcomingRowEnabled = prefs.upcomingRowEnabled,
+                        continueWatchingItems = resplit?.first ?: it.continueWatchingItems,
+                        upcomingItems = resplit?.second ?: it.upcomingItems,
                     )
                 }
                 if (shouldRefreshCatalogPresentation) {
@@ -349,8 +365,8 @@ internal fun HomeViewModel.observeModernHomePresentationPipeline() {
                     continueWatchingItems = overlay.continueWatchingItems,
                     onDemandItems = overlay.onDemandItems,
                     youtubeItems = overlay.youtubeItems,
-                    upcomingItems = overlay.upcomingItems,
-                    useLandscapePosters = state.modernLandscapePostersEnabled,
+                    upcomingItems = if (state.upcomingRowEnabled) overlay.upcomingItems else emptyList(),
+                    useLandscapePosters = state.modernLandscapePostersEnabled && !com.nuvio.tv.mobile.MobileMode.scaffoldShown, // Fork: posters are always vertical on a phone
                     showCatalogTypeSuffix = state.catalogTypeSuffixEnabled,
                     showFullReleaseDate = state.showFullReleaseDate,
                     showImdbRatings = state.homeImdbRatingsVisibility.showRatings,
@@ -715,7 +731,7 @@ internal fun HomeViewModel.onItemFocusPipeline(item: MetaPreview) {
                     id?.let { tmdbMetadataService.cachedEnrichment(it, item.type, requestSettings.language) }
                 }
             } else if (tmdbEnabledForCurrentLayout && item.id !in prefetchedTmdbIds) {
-                val tmdbId = runCatching { tmdbService.ensureTmdbId(item.id, item.apiType) }.getOrNull()
+                val tmdbId = runCatching { tmdbService.ensureTmdbId(item.id, item.apiType, fallbackImdbId = item.imdbId) }.getOrNull()
                 if (tmdbId != null) async {
                     runCatching {
                         tmdbMetadataService.fetchEnrichment(
@@ -845,7 +861,7 @@ internal fun HomeViewModel.preloadAdjacentItemPipeline(item: MetaPreview) {
         try {
             // Launch TMDB and external meta addon fetch in parallel (same as focused pipeline).
             val tmdbDeferred = if (tmdbEnabledForCurrentLayout) {
-                val tmdbId = runCatching { tmdbService.ensureTmdbId(item.id, item.apiType) }.getOrNull()
+                val tmdbId = runCatching { tmdbService.ensureTmdbId(item.id, item.apiType, fallbackImdbId = item.imdbId) }.getOrNull()
                 if (tmdbId != null) async {
                     runCatching {
                         tmdbMetadataService.fetchEnrichment(

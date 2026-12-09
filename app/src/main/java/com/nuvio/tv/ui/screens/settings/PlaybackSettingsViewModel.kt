@@ -164,6 +164,10 @@ class PlaybackSettingsViewModel @Inject constructor(
         playerSettingsDataStore.setNightMode(mode)
     }
 
+    suspend fun setRememberVideoZoom(enabled: Boolean) {
+        playerSettingsDataStore.setRememberVideoZoom(enabled)
+    }
+
     suspend fun setRememberAudioDelayPerDevice(enabled: Boolean) {
         playerSettingsDataStore.setRememberAudioDelayPerDevice(enabled)
     }
@@ -194,6 +198,10 @@ class PlaybackSettingsViewModel @Inject constructor(
 
     suspend fun setHiddenPlayerControls(controls: Set<PlayerControlButton>) {
         playerSettingsDataStore.setHiddenPlayerControls(controls)
+    }
+
+    suspend fun setPlayerControlOrder(order: List<PlayerControlButton>) {
+        playerSettingsDataStore.setPlayerControlOrder(order)
     }
 
     suspend fun setPauseOverlayEnabled(enabled: Boolean) {
@@ -239,6 +247,18 @@ class PlaybackSettingsViewModel @Inject constructor(
 
     suspend fun setMpvHardwareDecodeMode(mode: MpvHardwareDecodeMode) {
         playerSettingsDataStore.setMpvHardwareDecodeMode(mode)
+    }
+
+    suspend fun setPlayBestEnabled(enabled: Boolean) {
+        playerSettingsDataStore.setPlayBestEnabled(enabled)
+    }
+
+    suspend fun setMpvAnimeLineSharpenEnabled(enabled: Boolean) {
+        playerSettingsDataStore.setMpvAnimeLineSharpenEnabled(enabled)
+    }
+
+    suspend fun setMpvAnimeUpscalerEnabled(enabled: Boolean) {
+        playerSettingsDataStore.setMpvAnimeUpscalerEnabled(enabled)
     }
 
     suspend fun setMpvHi10pGnextSoftwareFallbackEnabled(enabled: Boolean) {
@@ -552,6 +572,22 @@ class PlaybackSettingsViewModel @Inject constructor(
 
     suspend fun setStreamAutoPlayMode(mode: StreamAutoPlayMode) {
         playerSettingsDataStore.setStreamAutoPlayMode(mode)
+    }
+
+    suspend fun setStreamListSort(sort: com.nuvio.tv.data.local.StreamListSort) {
+        playerSettingsDataStore.setStreamListSort(sort)
+    }
+
+    suspend fun setStreamQualityRules(rules: com.nuvio.tv.domain.model.DebridStreamPreferences) {
+        playerSettingsDataStore.setStreamQualityRules(rules)
+    }
+
+    suspend fun setStreamLowQualityGroups(value: com.nuvio.tv.core.player.LowQualityGroups) {
+        playerSettingsDataStore.setStreamLowQualityGroups(value)
+    }
+
+    suspend fun resetStreamQualityRules() {
+        playerSettingsDataStore.resetStreamQualityRules()
     }
 
     suspend fun setStreamAutoPlaySource(source: StreamAutoPlaySource) {

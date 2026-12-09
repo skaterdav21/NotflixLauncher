@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -34,6 +35,7 @@ import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Tv
@@ -50,6 +52,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Border
 import androidx.tv.material3.ClickableSurfaceDefaults
@@ -81,7 +84,10 @@ private fun launchPassthroughInput(context: Context, inputId: String): Boolean =
 fun HomeTopBarHeader(
     onNotificationsClick: () -> Unit,
     onSettingsClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    /** Nuvio One's Downloads button: shown first in the bar when set; [downloadsFocusRequester] is its focus target. */
+    onDownloadsClick: (() -> Unit)? = null,
+    downloadsFocusRequester: FocusRequester? = null
 ) {
     val context = LocalContext.current
     val notifications by LauncherNotificationListenerService.notifications.collectAsStateWithLifecycle()
@@ -138,10 +144,46 @@ fun HomeTopBarHeader(
 
     Row(
         modifier = modifier
-            .padding(end = 48.dp, top = 28.dp),
+            .padding(end = com.nuvio.tv.mobile.mobileHomeRowPadding(48.dp), top = 28.dp), // Fork: phone edge
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp)
     ) {
+        // Launcher: what Spotify (or any other app) is playing, like the stock home's Now playing card.
+        HomeTopBarPlayingSlot() // Now Playing, and your teams' score (HomeSportsCard)
+        HomeVpnChip()
+        // Downloads Button
+        if (onDownloadsClick != null) {
+            Surface(
+                onClick = onDownloadsClick,
+                modifier = Modifier
+                    .size(36.dp)
+                    .then(if (downloadsFocusRequester != null) Modifier.focusRequester(downloadsFocusRequester) else Modifier),
+                shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(10.dp)),
+                colors = ClickableSurfaceDefaults.colors(
+                    containerColor = Color.Black.copy(alpha = 0.35f),
+                    focusedContainerColor = NuvioTheme.colors.FocusBackground,
+                    pressedContainerColor = NuvioTheme.colors.FocusBackground
+                ),
+                scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
+                border = ClickableSurfaceDefaults.border(
+                    border = Border(BorderStroke(1.dp, Color.White.copy(alpha = 0.12f))),
+                    focusedBorder = Border(BorderStroke(2.dp, NuvioTheme.colors.FocusRing))
+                )
+            ) {
+                Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Download,
+                        contentDescription = stringResource(R.string.vod_downloads_title),
+                        tint = Color.White,
+                        modifier = Modifier.size(18.dp)
+                    )
+                }
+            }
+        }
+
         // TV Inputs Button
         if (hasTvInputs) {
             Surface(
@@ -265,7 +307,39 @@ fun HomeTopBarHeader(
             }
         }
 
-        HomeTopBarClock()
+        // The time keeps its place as the row's last item; the weather hangs off its right into the bar's end padding
+        // (up to WEATHER_OVERHANG), so it doesn't push the row left. Only a reading wider than that moves the row,
+        // and only by the extra. Both sit a little tighter to Settings (drawn shifted, so nothing else moves), which
+        // also keeps the weather further from the screen's edge.
+        ClockWithWeather(Modifier.offset(x = -CLOCK_PULL))
+    }
+}
+
+private val WEATHER_GAP = 8.dp
+private val CLOCK_PULL = 6.dp
+/** How far the weather may reach into the bar's 48 dp end padding, keeping 8 dp from the screen's edge. */
+private val WEATHER_OVERHANG = 40.dp
+
+@Composable
+private fun ClockWithWeather(modifier: Modifier = Modifier) {
+    androidx.compose.ui.layout.Layout(
+        modifier = modifier,
+        content = {
+            HomeTopBarClock()
+            HomeTopBarWeather()
+        }
+    ) { measurables, constraints ->
+        val loose = constraints.copy(minWidth = 0, minHeight = 0)
+        val clock = measurables[0].measure(loose)
+        val weather = measurables.getOrNull(1)?.measure(loose)
+        val gap = WEATHER_GAP.roundToPx()
+        val reach = if (weather == null || weather.width == 0) 0 else gap + weather.width
+        val extra = (reach - WEATHER_OVERHANG.roundToPx()).coerceAtLeast(0)
+        val height = maxOf(clock.height, weather?.height ?: 0)
+        layout(clock.width + extra, height) {
+            clock.place(0, (height - clock.height) / 2)
+            weather?.place(clock.width + gap, (height - weather.height) / 2)
+        }
     }
 }
 
@@ -281,12 +355,64 @@ private fun HomeTopBarClock() {
         }
     }
     Text(
-        text = time,
-        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Medium),
-        color = Color.White.copy(alpha = 0.9f),
+        text = withSmallAmPm(time),
+        style = topBarTextStyle().copy(
+            fontFamily = ClockFamily,
+            fontWeight = FontWeight.Light,
+            fontSize = 20.sp,
+            lineHeight = 20.sp,
+            letterSpacing = (-0.02).em
+        ),
+        color = Color.White,
         maxLines = 1
     )
 }
+
+/** Inter's variable font at a light weight for the clock (the app's InterFamily stops at Normal). */
+private val ClockFamily = androidx.compose.ui.text.font.FontFamily(
+    androidx.compose.ui.text.font.Font(R.font.inter_variable, FontWeight.Light)
+)
+
+/**
+ * The AM/PM marker at half size, and raised so it sits centred on the digits rather than on their baseline. Works
+ * wherever the locale puts it (before or after the time) and does nothing on a 24-hour clock.
+ */
+private fun withSmallAmPm(time: String): androidx.compose.ui.text.AnnotatedString {
+    val markers = java.text.DateFormatSymbols.getInstance(Locale.getDefault()).amPmStrings
+    val marker = markers.firstOrNull { it.isNotBlank() && time.contains(it) }
+        ?: return androidx.compose.ui.text.AnnotatedString(time)
+    val start = time.indexOf(marker)
+    return androidx.compose.ui.text.buildAnnotatedString {
+        append(time)
+        addStyle(
+            androidx.compose.ui.text.SpanStyle(
+                fontSize = 0.5.em,
+                letterSpacing = 0.02.em,
+                // Android scales this by the clock's full-size ascent (Inter ~0.97 em), not the half-size marker's:
+                // 0.19 raises it ~0.18 em, which centres its capitals (0.36 em at half size) on the digits (0.73 em).
+                baselineShift = androidx.compose.ui.text.style.BaselineShift(0.19f)
+            ),
+            start,
+            start + marker.length
+        )
+    }
+}
+
+/**
+ * The clock and weather's text: Inter at a light weight (already in the app, like beacon's Manrope), with a soft dark
+ * shadow so it reads on bright artwork without a box behind it.
+ */
+@Composable
+internal fun topBarTextStyle() = MaterialTheme.typography.titleMedium.copy(
+    fontFamily = com.nuvio.tv.ui.theme.InterFamily,
+    fontWeight = FontWeight.Normal,
+    // Dark and tight enough to read on white artwork.
+    shadow = androidx.compose.ui.graphics.Shadow(
+        color = Color.Black.copy(alpha = 0.9f),
+        offset = androidx.compose.ui.geometry.Offset(0f, 2f),
+        blurRadius = 6f
+    )
+)
 
 private fun formatClock(context: Context): String {
     val pattern = DateFormat.getBestDateTimePattern(

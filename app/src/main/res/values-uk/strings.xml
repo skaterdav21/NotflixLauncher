@@ -2674,4 +2674,6 @@
     <string name="notflix_billboard_info_description">Докладніше: %1$s</string>
     <string name="notflix_billboard_select">Виберіть назву %1$d з %2$d</string>
     <string name="playback_unavailable_message">Жодне доповнення джерел не може відтворити цей контент. Встановіть його в Налаштування › Доповнення (посібники на r/NotflixTV).</string>
+    <string name="settings_home_screen_rows">Ряди головного екрана</string>
+    <string name="settings_home_screen_rows_subtitle">Виберіть порядок рядів на головному екрані</string>
 </resources>

@@ -30,7 +30,7 @@ class InstalledAppsViewModel @Inject constructor(
         .map { list -> list.filterNot { it.hiddenOnPage } }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
-    suspend fun image(app: InstalledApp): Bitmap? = repository.image(app)
+    suspend fun image(app: InstalledApp, shape: AppTileShape = AppTileShapeStore.shape.value): Bitmap? = repository.image(app, shape)
     fun launch(app: InstalledApp) = repository.launch(app)
     /** Moves [app] within the Home row: hidden apps are stepped over. */
     fun move(app: InstalledApp, delta: Int) = repository.move(apps.value, app, delta, skipHidden = true)
@@ -40,6 +40,7 @@ class InstalledAppsViewModel @Inject constructor(
     fun moveAmongAll(app: InstalledApp, delta: Int) = repository.move(apps.value, app, delta)
     fun setHidden(app: InstalledApp, hidden: Boolean) = repository.setHidden(app, hidden)
     fun setHiddenOnPage(app: InstalledApp, hidden: Boolean) = repository.setHiddenOnPage(app, hidden)
+    fun setPinned(app: InstalledApp, pinned: Boolean) = repository.setPinned(app, pinned)
     fun openAppInfo(app: InstalledApp) = repository.openAppInfo(app)
     fun rename(app: InstalledApp, name: String?) = repository.rename(app, name)
 

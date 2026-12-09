@@ -5,11 +5,12 @@ import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.livetv.data.LiveTvPreferences
 import com.nuvio.tv.livetv.data.LiveTvRepository
 import com.nuvio.tv.livetv.model.EpgProgram
+import com.nuvio.tv.livetv.model.BackupOrder
 import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.livetv.player.LiveTvPlaybackController
-import com.nuvio.tv.livetv.record.LiveTvNotice
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -17,6 +18,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -30,16 +32,62 @@ class SportsViewModel @Inject constructor(
     liveRepo: LiveTvRepository,
     private val recordings: com.nuvio.tv.livetv.record.LiveTvRecordingScheduler,
     private val watchSelection: SportsWatchSelection,
+    private val profiles: com.nuvio.tv.core.profile.ProfileManager,
+    probeHost: SportsProbeHost,
 ) : ViewModel() {
+    private val channelProbeHost = probeHost.bind(viewModelScope)
+    internal val channelChecks get() = channelProbeHost.results
+    internal val probeBlockedByPlayback get() = channelProbeHost.blockedByPlayback
+    internal val recheckingChannels get() = channelProbeHost.rechecking
+    internal fun openChannelChecks(eventId: String, channels: List<LiveChannel>, automatic: Boolean) = channelProbeHost.open(eventId, channels, automatic)
+    internal fun closeChannelChecks(eventId: String) = channelProbeHost.close(eventId)
+    internal fun recheckChannels(eventId: String) = channelProbeHost.recheck(eventId)
+    internal fun prioritizeChannelChecks(keys: List<String>) = channelProbeHost.prioritize(keys)
+    internal suspend fun stopChannelChecksForPlayback() = channelProbeHost.stopAndJoin()
+    internal val previewReturn = SportsPreviewReturn()
+    internal val hasPlaybackSelection: Boolean get() = playback.playingChannel != null
+    private var playbackRequest = 0L
+    private var playbackJob: kotlinx.coroutines.Job? = null
+
+    /** Save only a live preview's selection before Multiview releases its shared player. */
+    internal fun prepareMultiview(): String? {
+        cancelPendingPlayback()
+        channelProbeHost.stop()
+        val channelKey = playback.state.value.takeIf { it.catchupTitle == null }?.channelKey
+        previewReturn.prepare(profiles.activeProfileId.value, channelKey, SportsLaunch.pickedGame(channelKey))
+        return channelKey
+    }
+
     val settings = repo.settings
+    internal val liveSettings = livePrefs.settings
+    internal val playlists = livePrefs.playlists
+    /** Changes to your channel order (Backups & Game Channels), from a game page's Sort button. */
+    internal fun updateLiveSettings(change: (com.nuvio.tv.livetv.model.LiveTvSettings) -> com.nuvio.tv.livetv.model.LiveTvSettings) {
+        viewModelScope.launch { livePrefs.updateSettings(change) }
+    }
+
+    /** A playlist's channel groups, for picking preferred groups. */
+    internal suspend fun groupNames(playlistId: String): List<String> =
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+            BackupOrder.groupNames(repo.channelsForPicker(), playlistId)
+        }
     val follows = repo.follows
     val events = repo.events
-    /** The page's days plus followed teams' whole seasons (My Teams, game pages). */
-    val known = repo.known
+    private val _now = MutableStateFlow(System.currentTimeMillis())
+    val now: StateFlow<Long> = _now
+    /** The page's days, followed seasons and explicitly chosen source context (My Teams, game pages). */
+    val known: StateFlow<List<SportsEvent>> = kotlinx.coroutines.flow.combine(
+        repo.known, repo.listingContext, _now.map { it / 60_000L }.distinctUntilChanged()
+    ) { known, context, _ -> SportsEventListings.withContext(known, context, System.currentTimeMillis()) }
+        .flowOn(Dispatchers.Default)
+        .stateIn(viewModelScope, SharingStarted.Eagerly, repo.known.value)
+    val listingSourceLeagues = repo.listingSourceLeagues
+    fun eventById(eventId: String): SportsEvent? = repo.eventById(eventId)
     val matches = repo.matches
     val loading = repo.loading
     val matching = repo.matching
     val problem = repo.problem
+    val updatedAt = repo.updatedAt
 
     val use24h: StateFlow<Boolean> = livePrefs.settings.map { it.use24HourClock }
         .stateIn(viewModelScope, SharingStarted.Eagerly, false)
@@ -52,9 +100,6 @@ class SportsViewModel @Inject constructor(
     /** Live TV has channels at all (otherwise the page explains channels need a playlist). */
     val hasChannels: StateFlow<Boolean> = liveRepo.channels.map { it.isNotEmpty() }
         .stateIn(viewModelScope, SharingStarted.Eagerly, true)
-
-    private val _now = MutableStateFlow(System.currentTimeMillis())
-    val now: StateFlow<Long> = _now
 
     // ---- the page's lists (games of the day, sections, My Teams' rows), built in the background
 
@@ -87,30 +132,68 @@ class SportsViewModel @Inject constructor(
         repo.start()
         viewModelScope.launch {
             while (true) {
-                delay(15_000)
-                _now.value = System.currentTimeMillis()
+                val now = System.currentTimeMillis()
+                _now.value = now
+                // Keep the existing refresh cadence aligned with the header clock's minute changes.
+                delay(15_000L - now % 15_000L)
             }
         }
     }
 
     /** Tunes Live TV to the channel (the screen then opens it full screen). */
     fun watch(m: ChannelMatch) {
-        playback.play(m.channel)
+        previewReturn.cancel()
+        playAfterChecks(m, rememberWatched = false)
     }
 
-    /** An official or YouTube highlight: resolved, then opened in the main player. */
-    private var highlightJob: kotlinx.coroutines.Job? = null
+    private fun cancelPendingPlayback() {
+        playbackRequest++
+        playbackJob?.cancel()
+        videoJob?.cancel()
+    }
 
-    fun playHighlight(video: SportsVideo, ev: SportsEvent, onReady: (SportsHighlightPlayback) -> Unit) {
-        highlightJob?.cancel()
-        highlightJob = viewModelScope.launch {
-            LiveTvNotice.show("Opening the video\u2026")
-            val playback = runCatching { repo.highlightPlayback(video, ev) }.getOrNull()
-            if (playback == null) {
-                LiveTvNotice.show("That video can't be played right now. Try another one.")
+    private fun playAfterChecks(m: ChannelMatch, rememberWatched: Boolean, replay: Boolean = false, onStarted: () -> Unit = {}) {
+        cancelPendingPlayback()
+        val request = playbackRequest
+        val stillAllowed = channelProbeHost.playbackGuard(m.channel, replay)
+        playbackJob = viewModelScope.launch(start = CoroutineStart.UNDISPATCHED) {
+            channelProbeHost.stopAndJoin()
+            if (request != playbackRequest || !stillAllowed()) return@launch
+            playback.play(m.channel)
+            onStarted()
+            if (rememberWatched) runCatching { livePrefs.recordWatched(m.channel.key) }
+        }
+    }
+
+    private var videoJob: kotlinx.coroutines.Job? = null
+
+    /**
+     * A replay or highlights video picked on a finished game: played full screen ([onReady] opens
+     * Live TV). NHL's and YouTube's videos are worked out first (a moment).
+     */
+    fun playReplay(m: ChannelMatch, onReady: () -> Unit) {
+        cancelPendingPlayback()
+        channelProbeHost.stop()
+        previewReturn.cancel()
+        videoJob?.cancel()
+        if (!SportsVideos.needsResolving(m.channel)) {
+            playAfterChecks(m, rememberWatched = false, replay = true, onStarted = onReady)
+            return
+        }
+        val request = playbackRequest
+        val stillAllowed = channelProbeHost.playbackGuard(m.channel, replay = true)
+        videoJob = viewModelScope.launch {
+            channelProbeHost.stopAndJoin()
+            if (request != playbackRequest || !stillAllowed()) return@launch
+            com.nuvio.tv.livetv.record.LiveTvNotice.show("Opening the video…")
+            val ch = runCatching { repo.playableVideo(m.channel) }.getOrNull()
+            if (ch == null) {
+                com.nuvio.tv.livetv.record.LiveTvNotice.show("That video can't be played right now. Try another one.")
                 return@launch
             }
-            onReady(playback)
+            if (request != playbackRequest || !stillAllowed()) return@launch
+            playback.play(ch)
+            onReady()
         }
     }
 
@@ -122,6 +205,15 @@ class SportsViewModel @Inject constructor(
         .distinctUntilChanged()
         .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
+    /**
+     * Anything in the window at all (a channel, a replay, a highlight, playing or paused): the
+     * Sports page shows the window; with nothing, the highlighted game and its table instead.
+     */
+    val windowInUse: StateFlow<Boolean> = playback.state
+        .map { it.channelKey != null }
+        .distinctUntilChanged()
+        .stateIn(viewModelScope, SharingStarted.Eagerly, false)
+
     /** Something is playing (or starting) in the window, not paused: the TV stays awake. */
     val playingNow: StateFlow<Boolean> = playback.state
         .map { it.channelKey != null && (it.isPlaying || it.isBuffering) && !it.userPaused }
@@ -129,15 +221,27 @@ class SportsViewModel @Inject constructor(
         .stateIn(viewModelScope, SharingStarted.Eagerly, false)
 
     val player: androidx.media3.common.Player? get() = playback.player
+    /** Use the shared controller so preview pause keeps its live rewind and state tracking. */
+    internal fun togglePreviewPause() = playback.togglePause()
     fun attachPlayer(): androidx.media3.common.Player = playback.attach()
     fun detachPlayer() { playback.detach() }
+    /** Fork: a phone's Sports page doesn't pick up what Live TV was playing. */
+    fun stopPlayback() { playback.stop() }
     fun onSurfaceAttached() = playback.onSurfaceAttached()
+    /** The page has no spot for the video window (see LiveTvPlaybackController.setPictureHidden). */
+    fun setPictureHidden(hidden: Boolean) = playback.setPictureHidden(hidden)
 
     /** Plays the channel in the Sports page's window (no full screen), remembered as last watched. */
     fun playHere(m: ChannelMatch) {
-        if (playback.playingChannel?.key == m.channel.key && playingKey.value != null) return
-        playback.play(m.channel)
-        viewModelScope.launch { runCatching { livePrefs.recordWatched(m.channel.key) } }
+        previewReturn.cancel()
+        val resumeChecks = channelProbeHost.previewCheckResumption()
+        if (playback.playingChannel?.key == m.channel.key && playingKey.value != null) {
+            cancelPendingPlayback()
+            channelProbeHost.stop()
+            resumeChecks()
+            return
+        }
+        playAfterChecks(m, rememberWatched = true, onStarted = resumeChecks)
     }
 
     /**
@@ -146,6 +250,9 @@ class SportsViewModel @Inject constructor(
      */
     fun watchFromStart(ev: SportsEvent, m: ChannelMatch): Boolean {
         if (!m.catchup) return false
+        cancelPendingPlayback()
+        channelProbeHost.stop()
+        previewReturn.cancel()
         val league = SportsCatalog.league(ev.leagueId)
         val program = m.program?.takeIf { it.startMs <= ev.startMs + 30 * 60_000L }
             ?: EpgProgram(
@@ -178,6 +285,8 @@ class SportsViewModel @Inject constructor(
      * Returns the message to show.
      */
     fun record(ev: SportsEvent, m: ChannelMatch, minutes: Int): String {
+        cancelPendingPlayback()
+        channelProbeHost.stop()
         val pre = recordPadding.value.first * 60_000L
         val extraEarly = (SportsRecordings.EARLY_MS - pre).coerceAtLeast(0L)
         val league = SportsCatalog.league(ev.leagueId)

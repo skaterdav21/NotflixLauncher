@@ -81,19 +81,20 @@ object DeviceCommands {
             ?.substringBefore(':')?.trim()?.takeIf { ' ' !in it }
 
     /**
-     * Only the Google TV launcher itself. Google TV's setup service ([GOOGLE_TV_SETUP_FALLBACK]) is left
-     * alone: turning it off took a TV's Wi-Fi connection down. [enableStock] turns both back on.
+     * The stock launchers only ([STOCK_LAUNCHERS]: Google TV's, Android TV Home on the Shield and older TVs, and
+     * Leanback); a TV without one just reports it unknown. Google TV's setup service ([GOOGLE_TV_SETUP_FALLBACK]) is
+     * left alone: turning it off took a TV's Wi-Fi connection down. [enableStock] turns both back on.
      */
-    val disableStock = listOf("pm disable-user --user 0 $GOOGLE_TV_LAUNCHER")
+    val disableStock = STOCK_LAUNCHERS.map { "pm disable-user --user 0 $it" }
 
     /**
-     * Removes the Google TV launcher for this user only (the system copy stays on the TV). A disable can be
-     * undone by the TV at the next restart on a Chromecast; an uninstall stays. [enableStock] brings it back.
+     * Removes the stock launchers for this user only (the system copy stays on the TV). A disable can be undone by
+     * the TV at the next restart on a Chromecast; an uninstall stays. [enableStock] brings them back.
      */
-    val uninstallStock = listOf("pm uninstall --user 0 $GOOGLE_TV_LAUNCHER")
+    val uninstallStock = STOCK_LAUNCHERS.map { "pm uninstall --user 0 $it" }
 
     /** Turns the stock launchers (and Google TV's setup service) back on. Harmless if they already are. */
-    val enableStock = listOf("cmd package install-existing --user 0 $GOOGLE_TV_LAUNCHER") +
+    val enableStock = STOCK_LAUNCHERS.map { "cmd package install-existing --user 0 $it" } +
         STOCK_LAUNCHERS.map { "pm enable $it" } + "pm enable $GOOGLE_TV_SETUP_FALLBACK"
 
     /**
@@ -105,6 +106,16 @@ object DeviceCommands {
         if (existing.isEmpty() || existing == "null") return service
         val parts = existing.split(':').filter { it.isNotBlank() }
         return if (service in parts) existing else (parts + service).joinToString(":")
+    }
+
+    /**
+     * `enabled_accessibility_services` without [service] (and its short form), other services kept; null when nothing
+     * would be left, which is written as an empty value.
+     */
+    fun withoutAccessibilityService(current: String?, service: String, shortForm: String): String? {
+        val parts = current?.trim().orEmpty().takeUnless { it == "null" }.orEmpty()
+            .split(':').filter { it.isNotBlank() && it != service && it != shortForm }
+        return parts.joinToString(":").ifEmpty { null }
     }
 
     /**

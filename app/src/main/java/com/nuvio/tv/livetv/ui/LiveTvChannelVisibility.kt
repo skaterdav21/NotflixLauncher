@@ -22,19 +22,16 @@ internal fun liveTvChannelVisibility(
     user: LiveUserState,
     settings: LiveTvSettings,
 ): LiveTvChannelVisibility {
+    // A hidden playlist group can still supply custom groups, but never the all-channels picker.
+    // A playlist this profile doesn't show supplies nothing at all, custom groups included.
     val kept = user.keptChannelKeys
     val tagMatcher = user.groupTagFilters.takeIf { it.isNotEmpty() }
         ?.let { com.nuvio.tv.livetv.model.LiveTvGroupTags.Matcher(it) }
-    // A hidden playlist group can still supply custom groups, but never the all-channels picker.
-    // A playlist hidden for this profile is removed at the source, before groups are built.
     val notHidden = channels.filter {
-        it.sourceId !in user.hiddenPlaylists &&
-            it.key !in user.hiddenChannels &&
+        it.key !in user.hiddenChannels && !user.hidesPlaylistOf(it) &&
             (tagMatcher == null || it.key in kept || !tagMatcher.matches(it.group))
     }
-    // Older setups (and the Drive backup) keep plain group names, while a TV with more than
-    // one playlist uses "playlistId::group" ids. Match both, or restored hidden groups look
-    // listed in Settings but stay visible in the guide.
+    // Older setups (and the Drive backup) keep plain group names; match those too.
     val shown = notHidden.filter {
         it.groupId !in user.hiddenGroups &&
             it.group !in user.hiddenGroups &&
@@ -55,7 +52,7 @@ internal fun liveTvChannelVisibility(
 internal fun sortLiveTvChannels(channels: List<LiveChannel>, sort: ChannelSort): List<LiveChannel> = when (sort) {
     ChannelSort.PLAYLIST -> channels
     ChannelSort.NUMBER -> channels.sortedBy { it.number }
-    ChannelSort.NAME -> channels.sortedBy { it.name.lowercase() }
+    ChannelSort.NAME -> ChannelNameSort.sort(channels)
 }
 
 /** Exactly the guide's allVisibleChannels policy without building groups, programs or timers. */
@@ -75,7 +72,6 @@ internal fun allowedLiveTvChannelsFlow(
     user.distinctUntilChanged { previous, next ->
         previous.hiddenChannels == next.hiddenChannels && previous.hiddenGroups == next.hiddenGroups &&
             previous.hiddenPlaylists == next.hiddenPlaylists &&
-            previous.groupTagFilters == next.groupTagFilters &&
             previous.lockedGroups == next.lockedGroups && previous.customGroups == next.customGroups
     },
     settings.distinctUntilChanged { previous, next ->

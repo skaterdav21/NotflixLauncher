@@ -221,7 +221,8 @@ internal fun PlayerRuntimeController.updateAvailableTracks(tracks: Tracks) {
                             name = name,
                             language = format.language,
                             trackId = format.id,
-                            codec = CustomDefaultTrackNameProvider.formatNameFromMime(format.sampleMimeType),
+                            codec = CustomDefaultTrackNameProvider.formatNameFromMime(format.sampleMimeType)
+                                ?: CustomDefaultTrackNameProvider.formatNameFromMime(format.codecs),
                             isForced = forced,
                             isSelected = isSelected
                         )
@@ -394,7 +395,8 @@ internal fun PlayerRuntimeController.updateAvailableTracks(tracks: Tracks) {
     ) {
         youtubeQualityApplied = true
         applyYouTubeCodecPreference()
-        com.nuvio.tv.youtube.YouTubeSettings.playbackSpeed(context).takeIf { it > 0f && it != 1f }?.let { speed ->
+        // Live streams always start at 1x; the saved speed only applies to recorded videos.
+        com.nuvio.tv.youtube.YouTubeSettings.playbackSpeed(context).takeIf { it > 0f && it != 1f && !_uiState.value.isLive }?.let { speed ->
             onEvent(PlayerEvent.OnSetPlaybackSpeed(speed))
         }
         val preferred = com.nuvio.tv.youtube.YouTubeSettings.effectivePreferredHeight(context)

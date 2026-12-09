@@ -29,6 +29,8 @@ object RecordingStorage {
         val isSmb: Boolean = false
     ) {
         val isDevice: Boolean get() = id.isEmpty()
+        /** Where Pause and Rewind Anytime keeps its buffer on this place. */
+        val timeshiftDir: File get() = File(dir.parentFile ?: dir, "timeshift")
     }
 
     /** Local folder that mirrors an SMB recording (metadata and playlists stay here). */

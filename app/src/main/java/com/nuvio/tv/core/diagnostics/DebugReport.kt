@@ -9,7 +9,6 @@ import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.core.player.LastPlaybackDiagnostics
 import com.nuvio.tv.domain.model.Addon
 import com.nuvio.tv.domain.model.AuthState
-import com.nuvio.tv.livetv.crash.CrashCatcher
 import com.nuvio.tv.livetv.model.LiveTvLoadReport
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -114,14 +113,6 @@ object DebugReportBuilder {
 
             section("LIVE TV")
             appendLine(LiveTvLoadReport.shortText(limit = 8_000))
-
-            runCatching { CrashCatcher.lastReport(context) }
-                .getOrNull()
-                ?.takeIf { it.isNotBlank() }
-                ?.let { crash ->
-                    section("SAVED CRASH OR FREEZE REPORT")
-                    appendLine(crash.take(20_000))
-                }
 
             section("RECENT LOG")
             appendLine(readRecentLogs())

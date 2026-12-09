@@ -121,7 +121,7 @@ internal fun PlayerRuntimeController.showEpisodesPanel() {
             showSubtitleOverlay = false,
             showSubtitleStylePanel = false,
             showSubtitleTimingDialog = false,
-            showSpeedDialog = false,
+            showSpeedDialog = false, showZoomDialog = false,
             showMoreDialog = false
         )
     }
@@ -147,7 +147,7 @@ internal fun PlayerRuntimeController.showSourcesPanel() {
             showSubtitleOverlay = false,
             showSubtitleStylePanel = false,
             showSubtitleTimingDialog = false,
-            showSpeedDialog = false,
+            showSpeedDialog = false, showZoomDialog = false,
             showMoreDialog = false,
             showEpisodesPanel = false,
             showEpisodeStreams = false
@@ -912,12 +912,21 @@ private fun PlayerRuntimeController.openExternalStreamInBrowser(
 
 @androidx.annotation.OptIn(UnstableApi::class)
 internal fun PlayerRuntimeController.switchToSourceStream(
-    stream: Stream
+    stream: Stream,
+    // The key the stream list uses for this link, before any debrid resolve. Keeps Mark link and
+    // Play best on the same key; the resolved address changes, so it can't be used.
+    listedKey: String? = null
 ) {
     sourceStreamsScope?.cancel()
     sourceStreamsScope = null
     sourceStreamsJob = null
     streamRepository.setLocalPluginSearchPaused(true)
+    // Arm the placeholder check for whichever link actually plays (covers the sources panel, fallback and refresh).
+    val key = listedKey ?: com.nuvio.tv.data.local.BadStreamLinks.keyOf(stream)
+    val keys = (listOf(key) + com.nuvio.tv.data.local.BadStreamLinks.identityKeys(stream)).distinct()
+    com.nuvio.tv.core.player.PlaybackLinkCheck.armKeys(keys, null)
+    // A new link replaces the one the dead-link card was about.
+    dismissDeadLinkCard()
     if (openExternalStreamInBrowser(stream = stream, fromEpisodePanel = false)) {
         return
     }
@@ -929,7 +938,7 @@ internal fun PlayerRuntimeController.switchToSourceStream(
             val prepared = prepareServerStream(stream)
             debridResolveJob = null
             if (prepared != null) {
-                switchToSourceStream(prepared)
+                switchToSourceStream(prepared, listedKey = key)
             } else {
                 _uiState.update { it.copy(isLoadingSourceStreams = false) }
             }
@@ -944,7 +953,7 @@ internal fun PlayerRuntimeController.switchToSourceStream(
             val resolved = resolveYouTubeStream(stream)
             debridResolveJob = null
             if (resolved != null) {
-                switchToSourceStream(resolved)
+                switchToSourceStream(resolved, listedKey = key)
             } else {
                 _uiState.update {
                     it.copy(
@@ -964,7 +973,7 @@ internal fun PlayerRuntimeController.switchToSourceStream(
             val resolved = resolveDirectDebridStreamIfNeeded(stream, currentSeason, currentEpisode)
             debridResolveJob = null
             if (resolved != null && !resolved.getStreamUrl().isNullOrBlank()) {
-                switchToSourceStream(resolved)
+                switchToSourceStream(resolved, listedKey = key)
             } else if (resolved != null) {
                 switchToTorrentSourceStream(resolved)
             } else {
@@ -988,7 +997,7 @@ internal fun PlayerRuntimeController.switchToSourceStream(
                 val resolved = resolveDirectDebridStreamIfNeeded(stream, currentSeason, currentEpisode)
                 if (resolved != null && !resolved.getStreamUrl().isNullOrBlank()) {
                     debridResolveJob = null
-                    switchToSourceStream(resolved)
+                    switchToSourceStream(resolved, listedKey = key)
                 } else {
                     debridResolveJob = null
                     _uiState.update {
@@ -1263,9 +1272,21 @@ internal fun PlayerRuntimeController.loadEpisodesIfNeeded() {
     val id = contentId
     if (type.isNullOrBlank() || id.isNullOrBlank()) return
     if (type !in listOf("series", "tv")) return
-    // On Demand ids exist only in the provider; no metadata addon can resolve them, so asking
-    // just surfaced a confusing addon error. The panel shows "No episodes available" instead.
-    if (com.nuvio.tv.livetv.ondemand.VodHomeIds.isOnDemandContentId(id)) return
+    // These IDs belong to the On Demand provider, not a metadata addon. Keep the empty episode
+    // state so the panel shows its normal "No episodes available" fallback instead of a raw error.
+    if (com.nuvio.tv.livetv.ondemand.VodHomeIds.isOnDemandContentId(id)) {
+        _uiState.update {
+            it.copy(
+                isLoadingEpisodes = false,
+                episodesError = null,
+                episodesAll = emptyList(),
+                episodesAvailableSeasons = emptyList(),
+                episodesSelectedSeason = null,
+                episodes = emptyList()
+            )
+        }
+        return
+    }
     if (_uiState.value.episodesAll.isNotEmpty() || _uiState.value.isLoadingEpisodes) return
 
     scope.launch {
@@ -1651,7 +1672,9 @@ private suspend fun PlayerRuntimeController.selectEpisodeAutoPlayStream(
         source = settings.streamAutoPlaySource,
         installedAddonNames = installedAddonNames,
         selectedAddons = settings.streamAutoPlaySelectedAddons,
-        selectedPlugins = settings.streamAutoPlaySelectedPlugins
+        selectedPlugins = settings.streamAutoPlaySelectedPlugins,
+        qualityRules = settings.streamQualityRules,
+        lowQualityGroups = settings.streamLowQualityGroups
     )
 }
 
@@ -1743,6 +1766,9 @@ private fun PlayerRuntimeController.replacePreparedFlatStreams(
 }
 
 private fun List<Stream>.filterByAddon(addonName: String?): List<Stream> =
+    filterByAddonRaw(addonName).filterNot { com.nuvio.tv.data.local.BadStreamLinks.isBad(it) }
+
+private fun List<Stream>.filterByAddonRaw(addonName: String?): List<Stream> =
     if (addonName == null) {
         this
     } else {
@@ -2142,7 +2168,7 @@ internal fun PlayerRuntimeController.showEpisodeStreamPicker(video: Video, force
             showSubtitleOverlay = false,
             showSubtitleStylePanel = false,
             showSubtitleTimingDialog = false,
-            showSpeedDialog = false,
+            showSpeedDialog = false, showZoomDialog = false,
             showMoreDialog = false,
             episodesSelectedSeason = video.season ?: it.episodesSelectedSeason
         )
@@ -2396,6 +2422,8 @@ internal fun PlayerRuntimeController.playNextEpisode(userInitiated: Boolean = fa
                         },
                         preferBingeGroupInSelection = !strictPriority && playerSettings.streamAutoPlayPreferBingeGroupForNextEpisode,
                         bingeGroupOnly = bingeGroupOnlyManualMode,
+                    qualityRules = playerSettings.streamQualityRules,
+                    lowQualityGroups = playerSettings.streamLowQualityGroups,
                         priorityList = rules,
                         carryPriorityAudioLanguage = true
                     )
@@ -2442,7 +2470,9 @@ internal fun PlayerRuntimeController.playNextEpisode(userInitiated: Boolean = fa
                     preferredBingeGroup = currentStreamBingeGroup,
                     preferBingeGroupInSelection = true,
                     bingeGroupOnly = true,
-                    priorityList = playerSettings.streamAutoPlayPriorityList
+                    priorityList = playerSettings.streamAutoPlayPriorityList,
+                    qualityRules = playerSettings.streamQualityRules,
+                    lowQualityGroups = playerSettings.streamLowQualityGroups
                 )
             }
 

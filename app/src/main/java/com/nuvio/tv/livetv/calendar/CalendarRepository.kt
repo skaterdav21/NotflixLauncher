@@ -64,6 +64,7 @@ class CalendarRepository @Inject constructor(
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val sources = CalendarSources(context)
+    private val animeIds = AnimeIdMap(java.io.File(context.filesDir, "calendar"))
     private val mutex = Mutex()
 
     val follows: StateFlow<List<CalendarFollow>> = prefs.calendarFollows
@@ -162,7 +163,7 @@ class CalendarRepository @Inject constructor(
             hiddenShows.drop(1).debounce(300).collect { build(fetch = false) }
         }
         scope.launch {
-            settings.map { listOf(it.calendarHideSpoilers, it.calendarCountry, it.calendarUpcomingRow, it.calendarNewEpisodeCards,
+            settings.map { listOf(it.calendarHideSpoilers, it.calendarCountry, it.calendarUpcomingRow, it.calendarUpcomingNewRow, it.calendarNewEpisodeCards,
                 SideMenuPages.CALENDAR in SideMenuPages.hidden(it.sideMenuHidden)) }
                 .distinctUntilChanged().drop(1).collect { build(fetch = false); refresh(force = false) }
         }
@@ -185,7 +186,10 @@ class CalendarRepository @Inject constructor(
         }
         // New guide listings: look for your episodes in them again.
         scope.launch {
-            kotlinx.coroutines.flow.combine(liveRepo.programs, liveRepo.channels, liveRepo.guideGeneration) { _, c, g -> c.size to g }
+            // Real guide changes only: the shows kept in memory (now/next, the hours on screen)
+            // change all the time without anything new in the guide.
+            kotlinx.coroutines.flow.combine(liveRepo.guideContentChanges, liveRepo.channels, liveRepo.guideGeneration) { content, c, g -> Triple(content, c.size, g) }
+                .distinctUntilChanged()
                 .drop(1).debounce(15_000).collect { matchGuide() }
         }
     }
@@ -312,6 +316,50 @@ class CalendarRepository @Inject constructor(
         return out.values.filter { it.id !in hidden && (it.imdb == null || it.imdb !in hidden) }
     }
 
+    /**
+     * Gives anime shows the IMDb and TMDB ids they lack, from Fribb's list, so TVmaze can find their episodes.
+     * Only a show with an anime-addon id (kitsu:, mal:, anilist:, anidb:) and no IMDb or TMDB id is matched.
+     * Each keeps its own id, so the Calendar still opens it through the same addon. Nothing here may break the
+     * Calendar: a failure falls back to the shows as they were.
+     */
+    private suspend fun withAnimeIds(shows: List<Candidate>, fetch: Boolean): List<Candidate> = try {
+        fillAnimeIds(shows, fetch)
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (error: Exception) {
+        android.util.Log.w("AnimeCalendar", "anime ids skipped: ${error.message}")
+        shows
+    }
+
+    private suspend fun fillAnimeIds(shows: List<Candidate>, fetch: Boolean): List<Candidate> {
+        val wanted = shows.filter { it.imdb == null && it.tmdb == null && isAnimeContentId(it.id) }
+        if (wanted.isEmpty()) return shows
+        // The list is fetched only when an anime show needs it, so a profile with no anime downloads nothing.
+        if (fetch) {
+            try {
+                animeIds.refreshIfDue()
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                android.util.Log.w("AnimeCalendar", "Fribb list not refreshed: ${error.message}")
+            }
+        }
+        // One pass over the index for every anime show together.
+        val rows = animeIds.lookup(wanted.flatMap { animeLookupKeys(null, null, it.id) })
+        val matched = HashMap<String, AnimeMapRow>()
+        for (c in wanted) {
+            val row = animeLookupKeys(null, null, c.id).firstNotNullOfOrNull { rows[it] }
+                ?.takeIf { it.tmdbTv != null || it.imdb != null } ?: continue
+            matched[c.id] = row
+        }
+        android.util.Log.i("AnimeCalendar", "anime ids: ${matched.size} of ${wanted.size} anime shows matched")
+        if (matched.isEmpty()) return shows
+        return shows.map { c ->
+            val row = matched[c.id] ?: return@map c
+            c.copy(imdb = c.imdb ?: row.imdb, tmdb = c.tmdb ?: row.tmdbTv)
+        }
+    }
+
     private suspend fun seenEpisodes(): Map<String, Seen> {
         val prog: List<WatchProgress> = withTimeoutOrNull(15_000) { progress.allProgress.first() }.orEmpty()
         val watched: List<WatchedItem> = withTimeoutOrNull(15_000) { progress.watchedItems.first() }.orEmpty()
@@ -368,11 +416,14 @@ class CalendarRepository @Inject constructor(
         buildCheckpoint(force)
         // Bells first, then what you're watching, then your Library (newest first). A Library of
         // hundreds of titles doesn't mean hundreds of look-ups every time.
-        val shows = all.filter { it.type == "series" }
-            .sortedWith(compareByDescending<Candidate> { CalendarReason.BELL in it.reasons }
-                .thenByDescending { CalendarReason.WATCHING in it.reasons }
-                .thenByDescending { it.lastWatched })
-            .take(MAX_SHOWS)
+        val shows = withAnimeIds(
+            all.filter { it.type == "series" }
+                .sortedWith(compareByDescending<Candidate> { CalendarReason.BELL in it.reasons }
+                    .thenByDescending { CalendarReason.WATCHING in it.reasons }
+                    .thenByDescending { it.lastWatched })
+                .take(MAX_SHOWS),
+            fetch,
+        )
         val thisYear = LocalDate.now().year
         val movies = all.filter { it.type == "movie" && (CalendarReason.BELL in it.reasons || it.year == null || it.year >= thisYear - 1) }
             .take(MAX_MOVIES)
@@ -773,7 +824,9 @@ class CalendarRepository @Inject constructor(
         _airing.value = AiringToday(day, _airing.value.entries.takeIf { _airing.value.day == day }.orEmpty(), loading = true)
         scope.launch {
             val s = settings.value
-            val list = runCatching { sources.airingOn(day, s.calendarCountry.ifBlank { "US" }) }.getOrNull()
+            val list = runCatching {
+                sources.airingOn(day, s.calendarCountry.ifBlank { "US" }, s.calendarJapanAnime)
+            }.getOrNull()
             if (list == null) {
                 _airing.value = AiringToday(day, emptyList(), false, "Couldn't get today's shows. Check your connection.")
                 return@launch
@@ -1541,6 +1594,7 @@ class CalendarRepository @Inject constructor(
         val released = if (!s.calendarNewEpisodeCards) emptyList() else entries
             .filter { it.followed && !it.watched && whenOf(it) <= now && !it.day.isBefore(today.minusDays(7)) }
             .groupBy { it.contentId }.map { (_, l) -> l.maxBy { whenOf(it) } }
+        CalendarHomeFeed.setNewUpcomingRow(s.calendarUpcomingNewRow)
         val upcoming = if (!s.calendarUpcomingRow) emptyList() else entries
             .filter { whenOf(it) > now && !it.day.isAfter(today.plusDays(7)) }
             .groupBy { it.contentId }.map { (_, l) -> l.minBy { whenOf(it) } }

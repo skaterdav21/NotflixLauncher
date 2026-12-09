@@ -3163,4 +3163,6 @@
     <string name="notflix_billboard_play_description">播放 %1$s</string>
     <string name="notflix_billboard_info_description">更多資訊：%1$s</string>
     <string name="notflix_billboard_select">選擇標題 %1$d / %2$d</string>
+    <string name="settings_home_screen_rows">主畫面列</string>
+    <string name="settings_home_screen_rows_subtitle">選擇主畫面上各列的順序</string>
 </resources>

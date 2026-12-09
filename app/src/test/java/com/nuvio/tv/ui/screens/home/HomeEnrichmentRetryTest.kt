@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.home
 
+import com.nuvio.tv.livetv.home.mockHomeLiveRows
+
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.core.profile.disabledAgeGate
@@ -545,8 +547,11 @@ class HomeEnrichmentRetryTest {
             serverCatalog = mockk(relaxed = true),
             onDemandRepository = mockk(relaxed = true),
             liveTvPreferences = mockk(relaxed = true),
+            homeLiveRows = mockHomeLiveRows(),
             trailerPlayerPool = mockk(relaxed = true),
-            backgroundTrailerController = mockk(relaxed = true)
+            backgroundTrailerController = mockk(relaxed = true),
+            streamRepository = mockk(relaxed = true),
+            directDebridResolver = mockk(relaxed = true)
         )
         // The pipeline defers everything while the startup grace period is active, and TMDB is
         // switched off so the external addon is the only enrichment source under test.

@@ -66,7 +66,7 @@ internal fun LayoutSettingsContent(
         essentialMode = essentialMode,
         focusedPosterHasOptions = uiState.focusedPosterHasOptions(),
         notflixAppearance = notflixAppearance
-    )
+    ).let { l -> if (com.nuvio.tv.mobile.rememberIsMobileView()) l.filter { it != LayoutSection.SIDEBAR } else l } // Fork: a phone has no sidebar
     var expandedSections by rememberSaveable(essentialMode) {
         mutableStateOf(if (essentialMode) listOf(LayoutSection.HOME_LAYOUT.name) else emptyList())
     }
@@ -197,6 +197,7 @@ private fun LayoutSectionContent(
     when (section) {
         LayoutSection.HOME_LAYOUT -> LayoutHomeLayoutSection(uiState, onEvent)
         LayoutSection.HOME_CONTENT -> LayoutHomeContentSection(uiState, onEvent)
+        LayoutSection.HOME_ROWS -> LayoutHomeRowsSection()
         LayoutSection.SIDEBAR -> LayoutSidebarSection(uiState, onEvent)
         LayoutSection.CONTINUE_WATCHING -> LayoutContinueWatchingSection(uiState, onEvent)
         LayoutSection.FOCUSED_POSTER -> LayoutFocusedPosterSection(uiState, onEvent)

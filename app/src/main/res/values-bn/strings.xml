@@ -3289,4 +3289,6 @@
     <string name="notflix_billboard_play_description">%1$s চালান</string>
     <string name="notflix_billboard_info_description">আরও তথ্য: %1$s</string>
     <string name="notflix_billboard_select">শিরোনাম %1$d / %2$d বাছুন</string>
+    <string name="settings_home_screen_rows">হোম স্ক্রিনের সারি</string>
+    <string name="settings_home_screen_rows_subtitle">আপনার হোম স্ক্রিনে সারিগুলোর ক্রম বেছে নিন</string>
 </resources>

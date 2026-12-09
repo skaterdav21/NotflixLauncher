@@ -52,6 +52,8 @@ class TrackingSettingsViewModel @Inject constructor(
     traktAuthDataStore: TraktAuthDataStore,
     simklAuthRepository: SimklAuthRepository,
     mdbListAuth: MdbListAuthStore,
+    weTrakrAuth: com.nuvio.tv.data.wetrakr.WeTrakrAuthStore,
+    aniListAuth: com.nuvio.tv.data.anilist.AniListAuthStore,
     profiles: ProfileManager
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(TrackingSettingsUiState())
@@ -59,11 +61,20 @@ class TrackingSettingsViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
-            val connected = combine(traktAuthDataStore.state, simklAuthRepository.state, mdbListAuth.state, profiles.activeProfileId) { trakt, simkl, mdblist, profileId ->
+            val baseConnected = combine(traktAuthDataStore.state, simklAuthRepository.state, mdbListAuth.state, profiles.activeProfileId) { trakt, simkl, mdblist, profileId ->
                 if (mdblist.scope.profileId != profileId) null else buildSet<TrackingProviderId> {
                     if (trakt.isAuthenticated) add(TrackingProviderId.TRAKT)
                     if (simkl.isAuthenticated) add(TrackingProviderId.SIMKL)
                     if (mdblist.isAuthenticated) add(TrackingProviderId.MDBLIST)
+                }
+            }
+            val connected = combine(baseConnected, weTrakrAuth.state, aniListAuth.state, profiles.activeProfileId) { base, wetrakr, anilist, profileId ->
+                base?.let { providers ->
+                    buildSet<TrackingProviderId> {
+                        addAll(providers)
+                        if (wetrakr.isAuthenticated && wetrakr.scope.profileId == profileId) add(TrackingProviderId.WETRAKR)
+                        if (anilist.isAuthenticated && anilist.scope.profileId == profileId) add(TrackingProviderId.ANILIST)
+                    }
                 }
             }
             combine(

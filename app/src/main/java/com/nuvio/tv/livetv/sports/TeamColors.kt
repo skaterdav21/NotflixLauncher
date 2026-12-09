@@ -30,7 +30,7 @@ internal object TeamColors {
     fun isReal(t: TeamInfo): Boolean = (t.color != null || t.altColor != null) && !isStandIn(t)
 
     private class Pick(val color: Long?, val alt: Long?)
-    private class FileTeam(val tsdbLeague: String, val pick: Pick)
+    private class FileTeam(val leagueKey: String, val pick: Pick)
 
     /** Real colours seen in the feeds: by team (family|id) and by name (sport|name). */
     private val byId = ConcurrentHashMap<String, Pick>()
@@ -47,6 +47,11 @@ internal object TeamColors {
     val version: StateFlow<Int> = _version.asStateFlow()
 
     private fun sportOf(leagueId: String): String = SportsCatalog.league(leagueId)?.sport?.name ?: "?"
+    /** The sport of a league named in colors.json: its key may be the bare id or the "tsdb/" form. */
+    private fun fileSportOf(leagueKey: String): String {
+        val s = sportOf(leagueKey)
+        return if (s != "?") s else sportOf("tsdb/$leagueKey")
+    }
     private fun idKey(t: TeamInfo) = SportsCatalog.teamFamily(t.leagueId) + "|" + t.id
     private fun nameKey(sport: String, name: String) = sport + "|" + SportsCatalog.norm(name)
 
@@ -85,7 +90,7 @@ internal object TeamColors {
                     add(o.optString("short"))
                     o.optJSONArray("alt")?.let { a -> for (k in 0 until a.length()) add(a.optString(k)) }
                 }.filter { it.length >= 3 }.map { SportsCatalog.norm(it) }.distinct()
-                all.forEach { n -> names.getOrPut(n) { ArrayList(1) } += FileTeam("tsdb/$lid", p) }
+                all.forEach { n -> names.getOrPut(n) { ArrayList(1) } += FileTeam(lid, p) }
             }
         }
         if (ids.isEmpty()) return false
@@ -108,7 +113,7 @@ internal object TeamColors {
                 val names = listOf(t.fullName, t.name).filter { it.isNotBlank() }.distinct()
                 names.firstNotNullOfOrNull { byName[nameKey(sport, it)] }
                     ?: names.firstNotNullOfOrNull { n ->
-                        fileByName[SportsCatalog.norm(n)]?.firstOrNull { sportOf(it.tsdbLeague) == sport }?.pick
+                        fileByName[SportsCatalog.norm(n)]?.firstOrNull { fileSportOf(it.leagueKey) == sport }?.pick
                     }
             }
         if (memo.size > 4000) memo.clear()

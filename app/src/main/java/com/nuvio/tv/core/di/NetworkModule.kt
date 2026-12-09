@@ -465,6 +465,22 @@ object NetworkModule {
     fun provideAniSkipApi(@Named("aniSkip") retrofit: Retrofit): AniSkipApi =
         retrofit.create(AniSkipApi::class.java)
 
+    /** Kitsu's anime catalogue, used by Curio's Anime chip. */
+    @Provides
+    @Singleton
+    @Named("kitsu")
+    fun provideKitsuRetrofit(okHttpClient: OkHttpClient, moshi: Moshi): Retrofit =
+        Retrofit.Builder()
+            .baseUrl(com.nuvio.tv.data.remote.api.KITSU_BASE_URL)
+            .client(okHttpClient)
+            .addConverterFactory(MoshiConverterFactory.create(moshi))
+            .build()
+
+    @Provides
+    @Singleton
+    fun provideKitsuApi(@Named("kitsu") retrofit: Retrofit): com.nuvio.tv.data.remote.api.KitsuApi =
+        retrofit.create(com.nuvio.tv.data.remote.api.KitsuApi::class.java)
+
     @Provides
     @Singleton
     @Named("animeSkipGql")

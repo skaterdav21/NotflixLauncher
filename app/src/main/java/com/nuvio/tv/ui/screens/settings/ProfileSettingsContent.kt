@@ -55,6 +55,7 @@ internal fun ProfileSettingsContent(
     insightsViewModel: ProfileInsightsViewModel = hiltViewModel()
 ) {
     val insights by insightsViewModel.insights.collectAsState()
+    val phoneView = com.nuvio.tv.mobile.rememberIsMobileView() // Fork
     val profiles by viewModel.profiles.collectAsState()
     val activeProfile by viewModel.activeProfile.collectAsState()
     val ageLimit by viewModel.activeAgeLimit.collectAsState()
@@ -131,6 +132,7 @@ internal fun ProfileSettingsContent(
                     onClick = { showHiddenDialog = true }
                 )
             }
+            if (!phoneView) ProfileIdleSettingsSection() // Fork: not on a phone
             // Launcher: what this profile has been watching.
             if (insights.loaded) {
                 SettingsDetailHeader(

@@ -43,7 +43,7 @@ internal fun HomeViewModel.createShuffleHomeState(): StateFlow<HomeUiState> {
     ) { state, profile, watched, refresh, seeds ->
         val cards = seeds.mapNotNull { seed -> cachedCwMeta(seed.contentType, seed.contentId)?.let(seed::toShuffleCard) }
         applyHomeShuffle(state, profile, watched, episodeShuffle, refresh.visit, continueWatchingSortMode,
-            finished = cards, ageLimit = state.ageLimit, ageRatings = state.ageRatings,
+            finished = cards, upcomingRowShown = upcomingRowShown, ageLimit = state.ageLimit, ageRatings = state.ageRatings,
             hiddenKeys = state.hiddenTitleKeys) { id, type ->
             cachedCwMeta(type, id)?.videos?.map { video ->
                 Video(video.id, video.title.orEmpty(), video.released, video.thumbnail,
@@ -89,6 +89,7 @@ internal fun applyHomeShuffle(
     visit: Long,
     sortMode: ContinueWatchingSortMode,
     finished: List<ContinueWatchingItem.NextUp> = emptyList(),
+    upcomingRowShown: Boolean = true,
     ageLimit: AgeLevel? = null,
     ageRatings: Map<String, AgeLevel?> = emptyMap(),
     hiddenKeys: Set<String> = emptySet(),
@@ -139,6 +140,6 @@ internal fun applyHomeShuffle(
         }
     }
     val unique = projected.distinctBy { it.shuffleFocusKey ?: continueWatchingItemKey(it) }
-    val (current, upcoming) = splitUpcomingItems(unique, sortMode)
+    val (current, upcoming) = splitUpcomingItems(unique, sortMode, upcomingRowShown)
     return state.copy(continueWatchingItems = current, upcomingItems = upcoming)
 }

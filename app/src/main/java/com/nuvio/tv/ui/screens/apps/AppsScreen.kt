@@ -52,6 +52,7 @@ fun AppsScreen(viewModel: InstalledAppsViewModel = hiltViewModel()) {
     val gridState = rememberLazyGridState()
     // The same tile as the Home rows.
     val tileWidth = com.nuvio.tv.ui.components.rememberHomeTile()?.width ?: 176.dp
+    val gridCellWidth = com.nuvio.tv.core.apps.AppTileShapeStore.widthFor(tileWidth, com.nuvio.tv.core.apps.rememberAppTileShape(menu = true))
     val context = LocalContext.current
     LaunchedEffect(apps.isNotEmpty()) {
         if (apps.isNotEmpty()) runCatching { first.requestFocus() }
@@ -119,7 +120,7 @@ fun AppsScreen(viewModel: InstalledAppsViewModel = hiltViewModel()) {
         } else {
             LazyVerticalGrid(
                 // Fixed-size cells: Adaptive stretches its columns to fill the row, so the tiles never came out the Home size.
-                columns = GridCells.FixedSize(tileWidth),
+                columns = GridCells.FixedSize(gridCellWidth),
                 contentPadding = PaddingValues(top = 18.dp, bottom = 40.dp),
                 horizontalArrangement = Arrangement.spacedBy(16.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp),
@@ -149,7 +150,8 @@ fun AppsScreen(viewModel: InstalledAppsViewModel = hiltViewModel()) {
                         modifier = Modifier.focusRequester(requesterFor(app.packageName))
                             // Hidden from the Home row: still here so it can be shown again.
                             .alpha(if (app.hidden) 0.45f else 1f),
-                        width = tileWidth
+                        width = tileWidth,
+                        menu = true
                     )
                 }
             }
@@ -170,6 +172,7 @@ fun AppsScreen(viewModel: InstalledAppsViewModel = hiltViewModel()) {
             iconChooser = viewModel.iconChooser(app),
             onSetHidden = { viewModel.setHidden(app, it) },
             onSetHiddenOnPage = { viewModel.setHiddenOnPage(app, it); if (it) refocus++ },
+            onSetPinned = { viewModel.setPinned(app, it) },
             onDismiss = { actionsFor = null }
         )
     }

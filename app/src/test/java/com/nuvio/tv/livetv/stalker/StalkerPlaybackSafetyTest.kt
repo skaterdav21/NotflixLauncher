@@ -33,6 +33,21 @@ class StalkerPlaybackSafetyTest {
         }
     }
 
+    @Test fun `portal and media routing must agree including loopback exemptions`() {
+        fun consistent(routing: String, portal: String, media: String) =
+            StalkerGateway.consistentRoutes(routing, portal, media) { uri, mode ->
+                if (uri.host == "192.168.1.10") com.nuvio.vpn.core.StreamRoutePolicy.Route.DIRECT
+                else com.nuvio.vpn.core.StreamRoutePolicy.decide(uri, mode, true)
+            }
+        assertTrue(consistent("HTTP_HTTPS:profile:1", "https://portal.invalid/c/", "http://cdn.invalid/live.ts"))
+        assertTrue(consistent("OFF:null:1", "http://localhost/c/", "https://cdn.invalid/live.ts"))
+        assertFalse(consistent("HTTP_ONLY:profile:1", "https://portal.invalid/c/", "http://cdn.invalid/live.ts"))
+        assertFalse(consistent("HTTP_HTTPS:profile:1", "http://localhost/c/", "http://cdn.invalid/live.ts"))
+        assertFalse(consistent("APP_WIDE:profile:1", "https://portal.invalid/c/", "rtsp://cdn.invalid/live"))
+        assertFalse(consistent("APP_WIDE:profile:1", "https://192.168.1.10/c/", "https://cdn.invalid/live"))
+        assertTrue(consistent("HTTP_HTTPS:profile:1", "http://192.168.1.10/c/", "https://192.168.1.10/live"))
+    }
+
     @Test fun `media credentials apply only to the authenticated portal origin`() {
         var checked = 0
         val authorization = StalkerMediaAuthorization("https://portal.invalid/custom/portal.php",

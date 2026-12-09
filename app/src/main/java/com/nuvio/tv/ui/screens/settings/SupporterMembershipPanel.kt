@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.mobileTap
 import android.graphics.Bitmap
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -409,7 +410,7 @@ private fun MembershipPrimaryButton(
 ) {
     Button(
         onClick = onClick,
-        modifier = Modifier
+        modifier = Modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
             .focusRequester(focusRequester)
             .focusProperties { canFocus = isVisible }
             .fillMaxWidth(),
@@ -482,7 +483,7 @@ private fun MembershipPanelBack(
         Spacer(modifier = Modifier.height(18.dp))
         Button(
             onClick = onHideQr,
-            modifier = Modifier
+            modifier = Modifier.mobileTap(onClick = { onHideQr() }) // Fork: a finger tap in the mobile view
                 .focusRequester(backFocusRequester)
                 .focusProperties { canFocus = isVisible }
                 .fillMaxWidth(),

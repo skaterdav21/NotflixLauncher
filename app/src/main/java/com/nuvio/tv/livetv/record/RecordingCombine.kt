@@ -5,9 +5,6 @@ import com.nuvio.tv.R
 import com.nuvio.tv.livetv.player.HlsPieces
 import java.io.File
 import java.io.FileOutputStream
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.isActive
@@ -23,13 +20,14 @@ internal data class CombineResult(val destination: String, val bytes: Long)
  */
 internal object RecordingCombine {
 
-    private const val EXPORTS = "Exports"
-    private val invalidName = Regex("""[\\/:*?"<>|\p{Cntrl}]""")
+    private const val EXPORTS = RecordingMedia.EXPORTS
 
     suspend fun combine(
         context: Context,
         rec: LiveTvRecording,
         toShare: Boolean,
+        /** Put the joined file inside the recording's own folder, so it stays its media. */
+        inPlace: Boolean = false,
         onProgress: (doneBytes: Long, totalBytes: Long) -> Unit
     ): Result<CombineResult> {
         if (rec.isRecording) {
@@ -82,6 +80,12 @@ internal object RecordingCombine {
                 remotePath = uniqueRemote(config!!, "$EXPORTS/$name")
                 output = SmbClient.openOutputStream(config, remotePath)
                     ?: error(context.getString(R.string.iptv_rec_combine_failed, "couldn't create the file"))
+            } else if (inPlace) {
+                // The recording keeps a single file as its own media: written beside its pieces,
+                // so the pieces can be dropped afterwards and the folder is still the recording.
+                val dir = File(rec.dir).apply { mkdirs() }
+                localFile = uniqueLocal(dir, name)
+                output = FileOutputStream(localFile)
             } else {
                 val root = File(rec.dir).parentFile
                     ?: return Result.failure(IllegalStateException(context.getString(R.string.iptv_rec_combine_failed, "no recording folder")))
@@ -144,15 +148,7 @@ internal object RecordingCombine {
         }
     }
 
-    private fun exportName(rec: LiveTvRecording): String {
-        val title = rec.title.trim()
-            .replace(invalidName, "_")
-            .trim('_', ' ', '.')
-            .take(80)
-            .ifBlank { "Recording" }
-        val stamp = SimpleDateFormat("yyyy-MM-dd HH-mm", Locale.US).format(Date(rec.startedAtMs))
-        return "$title $stamp.ts"
-    }
+    private fun exportName(rec: LiveTvRecording): String = RecordingMedia.fileName(rec)
 
     private fun uniqueLocal(dir: File, name: String): File {
         var file = File(dir, name)

@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.account
 
+import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.activity.compose.BackHandler
@@ -73,7 +74,7 @@ fun AuthSignInScreen(
                     focusedContentColor = NuvioTheme.colors.OnSecondaryVariant
                 ),
                 shape = ButtonDefaults.shape(RoundedCornerShape(50)),
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.mobileTap(onClick = { onNavigateToQrSignIn() }).fillMaxWidth()
             ) {
                 Text(
                     text = stringResource(R.string.auth_signin_qr_btn),

@@ -217,6 +217,12 @@ class RecordingsViewModel @Inject constructor(
         recorder.delete(rec.id)
         runCatching { artPrefs.edit().remove(rec.id).apply() }
     }
+    /** Saves a new label (off the main thread). Returns why it couldn't be saved, or null when it was. */
+    suspend fun rename(rec: LiveTvRecording, title: String): String? =
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            runCatching { recorder.rename(rec, title) }.exceptionOrNull()?.let { it.message ?: "The name could not be saved" }
+        }
+
     fun freeBytes(): Long = recorder.freeBytes()
     fun isWatched(rec: LiveTvRecording): Boolean = RecordingResume.isWatched(recorder.appContext, rec.id)
     fun markWatched(recs: List<LiveTvRecording>) = recs.forEach { RecordingResume.markWatched(recorder.appContext, it.id) }
@@ -271,6 +277,7 @@ fun RecordingsScreen(
     var menuFor by remember { mutableStateOf<LiveTvRecording?>(null) }
     var confirmDelete by remember { mutableStateOf<LiveTvRecording?>(null) }
     var infoFor by remember { mutableStateOf<LiveTvRecording?>(null) }
+    var renameFor by remember { mutableStateOf<LiveTvRecording?>(null) }
     // New Recording: picking the channel, then the time.
     var pickingChannel by remember { mutableStateOf(false) }
     var manualFor by remember { mutableStateOf<com.nuvio.tv.livetv.model.LiveChannel?>(null) }
@@ -303,11 +310,9 @@ fun RecordingsScreen(
     val moving by viewModel.move.collectAsStateWithLifecycle()
     val combining by viewModel.combineProgress.collectAsStateWithLifecycle()
     val playNow: (LiveTvRecording) -> Unit = { rec ->
-        // Nothing saved yet (it's still connecting): say so instead of an error.
-        if (rec.durationSec <= 0) LiveTvNotice.show(
-            "\"${rec.title}\" hasn't recorded anything yet" + (rec.problem?.let { ": $it" } ?: ". Give it a few seconds.")
-        )
-        else onPlay(viewModel.playUrl(rec), rec.title, posters[rec.id], rec.id, false)
+        // Nothing playable yet: the player's own answer explains why (and what to do), rather
+        // than a second message that contradicts it.
+        onPlay(viewModel.playUrl(rec), rec.title, posters[rec.id], rec.id, false)
     }
     // Which item gets the highlight first: the top of the first section that has anything.
     val firstNowId = now.firstOrNull()?.id
@@ -326,7 +331,7 @@ fun RecordingsScreen(
             .guideBackdrop(look.guideBackdrop)
     ) {
         // The guide's background: the theme's glow behind the top of the screen.
-        com.nuvio.tv.livetv.ui.ThemeGlow(Modifier.fillMaxWidth().height(260.dp))
+        com.nuvio.tv.livetv.ui.ThemeGlow(look.guideBackdrop, Modifier.fillMaxWidth().height(260.dp))
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -630,9 +635,11 @@ fun RecordingsScreen(
             if (!rec.isRecording && rec.status != RecordingStatus.FAILED) {
                 if (viewModel.isWatched(rec)) add(stringResource(R.string.iptv_rec_mark_unwatched) to { menuFor = null; viewModel.markUnwatched(listOf(rec)); resumeTick++ })
                 else add(stringResource(R.string.iptv_rec_mark_watched) to { menuFor = null; viewModel.markWatched(listOf(rec)); resumeTick++ })
-                add(stringResource(R.string.iptv_rec_combine) to { menuFor = null; combineFor = rec })
+                // A recording that finished is already joined into its one file.
+                if (rec.joinedFile == null) add(stringResource(R.string.iptv_rec_combine) to { menuFor = null; combineFor = rec })
                 if (RecordingStorage.choices(recContext).size > 1) add(stringResource(R.string.iptv_rec_move_to) to { menuFor = null; movePick = listOf(rec) })
             }
+            if (!rec.isRecording) add(stringResource(R.string.iptv_rec_rename) to { menuFor = null; renameFor = rec })
             add(stringResource(R.string.iptv_rec_information) to { menuFor = null; infoFor = rec })
             add(stringResource(R.string.action_delete) to { menuFor = null; confirmDelete = rec })
         }
@@ -693,6 +700,7 @@ fun RecordingsScreen(
             channel = ch,
             use24h = use24h,
             onSchedule = { title, start, stop, days -> manualFor = null; viewModel.scheduleManual(ch, title, start, stop, days) },
+            onKeyword = { keyword -> viewModel.scheduler.addKeyword(ch, keyword) },
             onDismiss = { manualFor = null }
         )
     }
@@ -701,6 +709,14 @@ fun RecordingsScreen(
         val rec = recordings.firstOrNull { it.id == picked.id } ?: picked
         val context = androidx.compose.ui.platform.LocalContext.current
         RecordingInfoDialog(rec, savedOnLabel(context, rec.dir), playlistOf(rec.channelKey.substringBefore('|')), onDismiss = { infoFor = null })
+    }
+    renameFor?.let { picked ->
+        val rec = recordings.firstOrNull { it.id == picked.id } ?: picked
+        RecordingRenameDialog(
+            recording = rec,
+            onDismiss = { renameFor = null },
+            onSave = { title -> viewModel.rename(rec, title) }
+        )
     }
     confirmDelete?.let { rec ->
         RecordingActionDialog(
@@ -1181,4 +1197,119 @@ private fun repeatTime(minuteOfDay: Int, use24h: Boolean): String {
         set(java.util.Calendar.HOUR_OF_DAY, minuteOfDay / 60); set(java.util.Calendar.MINUTE, minuteOfDay % 60)
     }
     return java.text.SimpleDateFormat(if (use24h) "HH:mm" else "h:mm a", java.util.Locale.getDefault()).format(c.time)
+}
+
+/**
+ * A show's portrait poster, like the guide's. With no poster found, the channel's logo on the
+ * tile color with the title under it.
+ */
+@Composable
+internal fun PosterThumb(
+    poster: String?,
+    channelLogo: String?,
+    title: String,
+    modifier: Modifier,
+    content: @Composable androidx.compose.foundation.layout.BoxScope.() -> Unit = {}
+) {
+    Box(
+        modifier = modifier
+            .clip(RoundedCornerShape(liveCorner()))
+            .background(com.nuvio.tv.livetv.ui.guideSurfaceVariant())
+    ) {
+        if (poster != null) {
+            AsyncImage(
+                model = poster,
+                contentDescription = title,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize()
+            )
+            // A little darker at the bottom, so the progress bar and labels stand out.
+            Box(
+                Modifier.fillMaxSize().background(
+                    androidx.compose.ui.graphics.Brush.verticalGradient(
+                        0f to Color.Transparent,
+                        0.7f to Color.Transparent,
+                        1f to Color.Black.copy(alpha = 0.6f)
+                    )
+                )
+            )
+        } else {
+            Column(
+                modifier = Modifier.fillMaxSize().padding(10.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
+            ) {
+                if (channelLogo != null) {
+                    AsyncImage(
+                        model = channelLogo,
+                        contentDescription = null,
+                        contentScale = ContentScale.Fit,
+                        modifier = Modifier.fillMaxWidth(0.7f).height(48.dp)
+                    )
+                    Spacer(Modifier.height(10.dp))
+                }
+                LiveText(
+                    title,
+                    size = 14.sp,
+                    weight = FontWeight.SemiBold,
+                    color = NuvioTheme.colors.TextSecondary,
+                    maxLines = 3,
+                    align = androidx.compose.ui.text.style.TextAlign.Center
+                )
+            }
+        }
+        content()
+    }
+}
+
+/** Recorded, Scheduled or Series: the one you're on filled in, the highlight its own ring. Highlighting it opens it. */
+@Composable
+internal fun RecordingsTab(label: String, count: Int, selected: Boolean, modifier: Modifier, onSelect: () -> Unit) {
+    var focused by remember { mutableStateOf(false) }
+    val colors = NuvioTheme.colors
+    val accent = colors.Secondary
+    val shape = RoundedCornerShape(50)
+    Row(
+        modifier = modifier
+            .height(42.dp)
+            .clip(shape)
+            .background(
+                when {
+                    focused -> colors.FocusBackground
+                    selected -> accent.copy(alpha = 0.16f)
+                    else -> Color.Transparent
+                }
+            )
+            .border(
+                2.dp,
+                when {
+                    focused -> colors.FocusRing
+                    selected -> accent.copy(alpha = 0.6f)
+                    else -> Color.Transparent
+                },
+                shape
+            )
+            .onFocusChanged {
+                focused = it.isFocused
+                if (it.isFocused && !selected) onSelect()
+            }
+            .combinedClickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                onClick = onSelect
+            )
+            .padding(horizontal = 20.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        LiveText(
+            label,
+            size = 17.sp,
+            weight = FontWeight.SemiBold,
+            color = if (selected || focused) colors.TextPrimary else colors.TextSecondary
+        )
+        if (count > 0) {
+            Spacer(Modifier.width(8.dp))
+            LiveText("$count", size = 14.sp, color = colors.TextTertiary)
+        }
+    }
 }

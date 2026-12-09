@@ -7,7 +7,10 @@ import android.util.Log
 import com.nuvio.tv.MainActivity
 import io.github.muntashirakon.adb.AbsAdbConnectionManager
 import io.github.muntashirakon.adb.AdbPairingRequiredException
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.bouncycastle.asn1.ASN1EncodableVector
 import org.bouncycastle.asn1.ASN1Encoding
@@ -37,30 +40,37 @@ import java.util.Date
 import java.util.concurrent.TimeUnit
 
 /**
- * Pairs with this TV's own Wireless debugging daemon over 127.0.0.1 and applies the grants the
- * README otherwise asks the user to run from a computer.
+ * Connects to this TV's own debugging service over 127.0.0.1 and applies the grants the README otherwise asks the
+ * user to run from a computer. Two ways in: network debugging (port 5555; Shield, Fire TV, older TVs: the TV asks
+ * "Allow debugging?" the first time) or Wireless debugging (Android 11+, paired once with a 6-digit code).
  */
 internal class LoopbackAdbSetup(private val context: Context) : LocalAdbSetup {
 
-    override suspend fun setUp(pairingPort: Int?, pairingCode: String?, connectPort: Int?): Result<Unit> =
+    override suspend fun setUp(
+        pairingPort: Int?,
+        pairingCode: String?,
+        connectPort: Int?,
+        onStep: (SetupStep) -> Unit
+    ): Result<Unit> =
         withContext(Dispatchers.IO) {
             runCatching {
-                val manager = KeyStoreAdbConnectionManager(context)
-                manager.use {
+                KeyStoreAdbConnectionManager(context).use {
                     it.setApi(Build.VERSION.SDK_INT)
                     it.setTimeout(15, TimeUnit.SECONDS)
-                    if (pairingPort != null && !pairingCode.isNullOrBlank()) {
-                        check(it.pair(pairingPort, pairingCode.trim())) { "Pairing was rejected. Check the code and port." }
+                    if (!pairingCode.isNullOrBlank()) {
+                        onStep(SetupStep.CONNECT)
+                        // The pairing popup announces its port on the network: no need to ask for it.
+                        val port = pairingPort ?: findPairingPort()
+                            ?: throw IllegalStateException("Open \"Pair device with pairing code\" on the TV, then enter the code it shows.")
+                        check(it.pair(port, pairingCode.trim())) { "Pairing was rejected. Check the code and try again." }
                     }
-                    val connected = try {
-                        if (connectPort != null) it.connect(connectPort) else it.autoConnect(context, 15_000)
-                    } catch (e: AdbPairingRequiredException) {
-                        throw IllegalStateException("This TV isn't paired with Nuvio yet. Enter the pairing port and code.", e)
-                    }
-                    check(connected) { "Could not connect to Wireless debugging after pairing." }
-                    applyGrants(it)
+                    check(connect(it, connectPort, onStep)) { "Could not connect to the TV's debugging." }
+                    applyGrants(it, onStep)
                 }
-                LauncherSelfSetup.finish(context)
+                LauncherSelfSetup.markSetUpFromPhone(context)
+                // The speed-up compile takes every core for a minute or so: it waits for the TV's next standby,
+                // as it does after an update, instead of holding up the end of setup.
+                LauncherIdleCompile.request(context)
             }.onFailure { Log.w(TAG, "Loopback ADB setup failed", it) }
         }
 
@@ -71,15 +81,73 @@ internal class LoopbackAdbSetup(private val context: Context) : LocalAdbSetup {
                     manager.setApi(Build.VERSION.SDK_INT)
                     manager.setTimeout(15, TimeUnit.SECONDS)
                     val connected = try {
-                        if (connectPort != null) manager.connect(connectPort) else manager.autoConnect(context, 15_000)
-                    } catch (e: AdbPairingRequiredException) {
-                        throw IllegalStateException("This TV isn't paired yet. Pair it first (the top box on this page).", e)
+                        connect(manager, connectPort, onStep = {})
+                    } catch (e: PairingCodeNeededException) {
+                        throw IllegalStateException("This TV isn't set up yet. Run the setup first.", e)
                     }
-                    check(connected) { "Could not reach Wireless debugging. Is it still switched on?" }
+                    check(connected) { "Could not reach the TV's debugging. Is it still switched on?" }
                     perform(manager, action)
                 }
             }.onFailure { Log.w(TAG, "Loopback ADB action $action failed", it) }
         }
+
+    /**
+     * Network debugging first: when its port answers, that is the way in (the first time, the TV asks "Allow
+     * debugging?" and the connection waits for the remote). Otherwise Wireless debugging, found on the network.
+     */
+    private fun connect(manager: AbsAdbConnectionManager, connectPort: Int?, onStep: (SetupStep) -> Unit): Boolean = try {
+        when {
+            connectPort != null -> manager.connect(connectPort)
+            DebuggingStatus.networkDebuggingOpen() -> {
+                onStep(SetupStep.ALLOW_ON_TV)
+                manager.setTimeout(ALLOW_TIMEOUT_S, TimeUnit.SECONDS)
+                manager.connect(DebuggingStatus.NETWORK_DEBUGGING_PORT).also { manager.setTimeout(15, TimeUnit.SECONDS) }
+            }
+            else -> {
+                onStep(SetupStep.CONNECT)
+                manager.autoConnect(context, 15_000)
+            }
+        }
+    } catch (e: AdbPairingRequiredException) {
+        throw PairingCodeNeededException()
+    }
+
+    private fun findPairingPort(): Int? {
+        val watcher = AdbServiceWatcher(context)
+        watcher.start()
+        return try {
+            kotlinx.coroutines.runBlocking { watcher.awaitPairingPort(8_000) }
+        } finally {
+            watcher.stop()
+        }
+    }
+
+    /**
+     * Makes this the Home app first. Where Android then sends Home here by itself, the Home button override is
+     * left off (it would only cost frame time, see [HomeOverridePolicy]); where the TV still opens its own
+     * launcher (Google TV), the override is turned on. Either way the app gets the permission to turn the override
+     * on by itself later, if it is ever needed.
+     */
+    private fun applyGrants(manager: AbsAdbConnectionManager, onStep: (SetupStep) -> Unit) {
+        onStep(SetupStep.HOME)
+        makeHome(manager)
+        val nativeHome = (0 until 8).any { attempt ->
+            if (attempt > 0) Thread.sleep(500)
+            LauncherSetup.isDefaultHome(context)
+        }
+        if (nativeHome && HomeOverridePolicy.buttonsNeedService() != true) {
+            grantSecureSettings(manager)
+            LauncherSetup.observeNativeHome(context, true)
+            disableOverride(manager)
+            LauncherSelfSetup.finish(context)
+        } else {
+            enableOverride(manager)
+        }
+        onStep(SetupStep.NOTIFICATIONS)
+        allowNotifications(manager)
+        // Not a step anyone needs to watch: keeps recordings, guide updates and sync on time while the TV is idle.
+        keepRunning(manager)
+    }
 
     private fun perform(manager: AbsAdbConnectionManager, action: DeviceAction): String = when (action) {
         DeviceAction.MAKE_HOME -> {
@@ -152,13 +220,6 @@ internal class LoopbackAdbSetup(private val context: Context) : LocalAdbSetup {
         }
     }
 
-    private fun applyGrants(manager: AbsAdbConnectionManager) {
-        enableOverride(manager)
-        makeHome(manager)
-        allowNotifications(manager)
-        keepRunning(manager)
-    }
-
     /** Lets recordings, updates and sync run on time with the TV idle: see [DeviceCommands.keepRunning]. Best effort. */
     private fun keepRunning(manager: AbsAdbConnectionManager) {
         DeviceCommands.keepRunning(context.packageName).forEach { runCatching { shell(manager, it) } }
@@ -175,15 +236,31 @@ internal class LoopbackAdbSetup(private val context: Context) : LocalAdbSetup {
         runCatching { shell(manager, DeviceCommands.setHome(home)) }
     }
 
+    /** Lets the app enable its own accessibility service later, and keep it enabled. */
+    private fun grantSecureSettings(manager: AbsAdbConnectionManager) {
+        // Judge success by the resulting permission, not by command output (this prints nothing).
+        runCatching { shell(manager, "pm grant ${context.packageName} android.permission.WRITE_SECURE_SETTINGS") }
+        check(AccessibilityWatchdog.canWriteSecureSettings(context)) {
+            "Android did not grant the permission. Debugging may be restricted on this TV."
+        }
+    }
+
+    /** Takes this app's accessibility service off the enabled list, other services kept. */
+    private fun disableOverride(manager: AbsAdbConnectionManager) {
+        val target = ComponentName(context, LauncherAccessibilityService::class.java)
+        val current = runCatching { shell(manager, "settings get secure enabled_accessibility_services") }.getOrNull()
+        if (!LauncherAccessibilityService.containsEnabledComponent(current?.trim(), target)) return
+        val rest = DeviceCommands.withoutAccessibilityService(current, target.flattenToString(), target.flattenToShortString())
+        runCatching {
+            if (rest == null) shell(manager, "settings delete secure enabled_accessibility_services")
+            else shell(manager, "settings put secure enabled_accessibility_services $rest")
+        }
+    }
+
     /** Lets the app enable its own accessibility service, keeps it enabled, and turns it on now. */
     private fun enableOverride(manager: AbsAdbConnectionManager) {
         val pkg = context.packageName
-        // Required: lets the app enable its own accessibility service and keep it enabled.
-        // Judge success by the resulting permission, not by command output (this prints nothing).
-        runCatching { shell(manager, "pm grant $pkg android.permission.WRITE_SECURE_SETTINGS") }
-        check(AccessibilityWatchdog.canWriteSecureSettings(context)) {
-            "Android did not grant the permission. Wireless debugging may be restricted on this TV."
-        }
+        grantSecureSettings(manager)
         // Best effort: unknown on older firmware, and not every TV restricts accessibility.
         runCatching { shell(manager, "appops set $pkg ACCESS_RESTRICTED_SETTINGS allow") }
         val service = ComponentName(context, LauncherAccessibilityService::class.java).flattenToString()
@@ -215,6 +292,10 @@ internal class LoopbackAdbSetup(private val context: Context) : LocalAdbSetup {
 
     private companion object {
         const val TAG = "LoopbackAdbSetup"
+        /** How long network debugging's "Allow debugging?" prompt is given to be answered on the remote. */
+        const val ALLOW_TIMEOUT_S = 90L
+        /** Outlives the setup dialog, so the compile finishes after it closes. */
+        val background = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     }
 }
 

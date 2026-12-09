@@ -55,6 +55,9 @@ class AddonChannelRepository @Inject constructor(
         val addons = addonRepository.getInstalledAddons()
             .first()
             .associateBy { it.baseUrl.trimEnd('/') }
+        // The add-on list can be empty on a fresh start, before it has loaded. Return without caching,
+        // so the next load reads the add-ons instead of keeping "no longer installed" for ten minutes.
+        if (addons.isEmpty()) return Loaded(emptyList(), emptyMap(), emptyMap())
         val out = ArrayList<LiveChannel>()
         val errors = HashMap<String, String>()
         val counts = HashMap<String, Int>()
@@ -72,7 +75,7 @@ class AddonChannelRepository @Inject constructor(
                 continue
             }
             val catalog = addon.catalogs.firstOrNull {
-                it.id == source.catalogId && it.rawType.equals("tv", ignoreCase = true)
+                it.id == source.catalogId && isLiveCatalogType(it.rawType)
             }
             if (catalog == null) {
                 errors[source.id] = "This Live TV catalog is no longer in the addon."
@@ -116,7 +119,9 @@ class AddonChannelRepository @Inject constructor(
                                 addonLogo = addon.logo,
                                 catalogId = catalog.id,
                                 channelId = channelId,
-                                channelType = "tv"
+                                // The type the addon lists the catalog under: its streams are
+                                // asked for under the same one (/stream/sport/<id>.json).
+                                channelType = liveCatalogType(catalog.rawType)
                             )
                         )
                         made++
@@ -136,6 +141,25 @@ class AddonChannelRepository @Inject constructor(
         cacheKey = key
         cacheAt = now
         return cached
+    }
+
+    /**
+     * Sources whose add-on is no longer installed. The installed list is only trusted when it
+     * has at least one add-on: the repository's flow starts empty before its first load, and
+     * deleting every selection during that moment would be much worse than leaving a stale row
+     * until the next refresh.
+     */
+    suspend fun staleSources(sources: List<AddonChannelSource>): Set<String> {
+        if (sources.isEmpty()) return emptySet()
+        val installed = addonRepository.getInstalledAddons().first()
+        if (installed.isEmpty()) return emptySet()
+        val bases = installed.mapTo(HashSet()) { it.baseUrl.trimEnd('/') }
+        return sources
+            .filter { source ->
+                val base = source.addonBaseUrl.trimEnd('/')
+                base.isNotBlank() && base !in bases
+            }
+            .mapTo(HashSet()) { it.id }
     }
 
     /**
@@ -199,7 +223,7 @@ class AddonChannelRepository @Inject constructor(
                 addonName = addon.displayName,
                 catalogId = catalog.id,
                 catalogName = catalog.name,
-                type = "tv",
+                type = liveCatalogType(catalog.rawType),
                 skip = skip,
                 skipStep = PAGE_SIZE,
                 extraArgs = emptyMap(),
@@ -235,6 +259,17 @@ class AddonChannelRepository @Inject constructor(
         const val MAX_PAGES = 5
     }
 }
+
+/**
+ * Catalog types whose entries are things to watch live: "tv" channels, and the sports and
+ * events catalogs some addons (Sports Streams, MediaFusion) list instead of "tv".
+ */
+internal fun isLiveCatalogType(rawType: String?): Boolean =
+    rawType?.trim()?.lowercase() in setOf("tv", "sport", "sports", "events")
+
+/** The type to ask the addon with: the catalog's own, or "tv" when it does not say. */
+internal fun liveCatalogType(rawType: String?): String =
+    rawType?.trim()?.lowercase()?.takeIf { it.isNotEmpty() } ?: "tv"
 
 /** The source id its channels carry, so a saved list can tell them from a turned-off playlist's. */
 internal fun addonSourceId(baseUrl: String): String =

@@ -35,6 +35,12 @@ private const val CUSTOM_ICON_DIR = "custom_app_icons"
 /** Longest side of a picked icon image, in pixels. */
 private const val CUSTOM_ICON_MAX_PX = 512
 
+/**
+ * Launcher: an app shown in the side menu: its name (the user's own, if they renamed it) and its logo ([MenuIcons]).
+ * [glyph]: the logo is one colour, tinted like the menu's own icons; otherwise it is shown grey.
+ */
+data class MenuApp(val packageName: String, val label: String, val icon: Bitmap?, val glyph: Boolean)
+
 /** One app that can be opened from the launcher. */
 data class InstalledApp(
     val packageName: String,
@@ -51,7 +57,9 @@ data class InstalledApp(
     /** The user hid this app from the Home row. It still shows (dimmed) on the Apps page so it can be shown again. */
     val hidden: Boolean = false,
     /** The user hid this app from the Apps page (this profile). The gear panel's Apps still lists it. */
-    val hiddenOnPage: Boolean = false
+    val hiddenOnPage: Boolean = false,
+    /** Launcher: pinned to the side menu, like a taskbar shortcut (this profile). */
+    val pinned: Boolean = false
 )
 
 /**
@@ -69,6 +77,8 @@ class InstalledAppsRepository @Inject constructor(
 
     // Banners are 320x180, icons much smaller; 48 entries covers a home row + the Apps grid.
     private val images = LruCache<String, Bitmap>(48)
+    // Side-menu logos (pinned apps and the app playing), by package.
+    private val menuIcons = LruCache<String, MenuIcon>(16)
 
     // Everything here (the order, hidden apps, names, icon pack and icon picks) belongs to the Nuvio profile in use: the
     // first profile keeps the original file, each other profile has its own ("launcher_apps_p<id>") and starts with the
@@ -88,6 +98,8 @@ class InstalledAppsRepository @Inject constructor(
     private val savedHidden = MutableStateFlow(AppHidden.decode(prefs.getString(KEY_HIDDEN, null)))
     // Apps the user hid from the Apps page (package names).
     private val savedHiddenPage = MutableStateFlow(AppHidden.decode(prefs.getString(KEY_HIDDEN_PAGE, null)))
+    // Apps pinned to the side menu (package names), in the order they were pinned.
+    private val savedPinned = MutableStateFlow(AppOrder.decode(prefs.getString(KEY_PINNED, null)))
 
     init {
         // Switching profile loads that profile's arrangement.
@@ -104,6 +116,7 @@ class InstalledAppsRepository @Inject constructor(
                 savedIcons.value = AppLabels.decode(next.getString(KEY_ICONS, null))
                 savedHidden.value = AppHidden.decode(next.getString(KEY_HIDDEN, null))
                 savedHiddenPage.value = AppHidden.decode(next.getString(KEY_HIDDEN_PAGE, null))
+                savedPinned.value = AppOrder.decode(next.getString(KEY_PINNED, null))
             }
         }
     }
@@ -111,7 +124,7 @@ class InstalledAppsRepository @Inject constructor(
     val selectedIconPack: StateFlow<String?> = savedPack.asStateFlow()
 
     /** Emits the current list at once, then again whenever the set of apps or their order changes. */
-    val apps: Flow<List<InstalledApp>> = combine(installed(), savedOrder, savedLabels, savedPack, savedIcons, savedHidden, savedHiddenPage) { values ->
+    val apps: Flow<List<InstalledApp>> = combine(installed(), savedOrder, savedLabels, savedPack, savedIcons, savedHidden, savedHiddenPage, savedPinned) { values ->
         @Suppress("UNCHECKED_CAST")
         val list = values[0] as List<InstalledApp>
         @Suppress("UNCHECKED_CAST")
@@ -125,10 +138,12 @@ class InstalledAppsRepository @Inject constructor(
         val hidden = values[5] as Set<String>
         @Suppress("UNCHECKED_CAST")
         val hiddenPage = values[6] as Set<String>
+        @Suppress("UNCHECKED_CAST")
+        val pinned = (values[7] as List<String>).toSet()
         AppOrder.apply(
             list.map { app ->
                 val named = labels[app.packageName]?.let { app.copy(label = it) } ?: app
-                named.copy(iconKey = IconChoice.key(pack, icons[app.packageName]), hidden = app.packageName in hidden, hiddenOnPage = app.packageName in hiddenPage)
+                named.copy(iconKey = IconChoice.key(pack, icons[app.packageName]), hidden = app.packageName in hidden, hiddenOnPage = app.packageName in hiddenPage, pinned = app.packageName in pinned)
             },
             order
         )
@@ -149,6 +164,25 @@ class InstalledAppsRepository @Inject constructor(
         val updated = AppHidden.set(savedHiddenPage.value, app.packageName, hidden)
         prefs.edit().putString(KEY_HIDDEN_PAGE, AppHidden.encode(updated)).apply()
         savedHiddenPage.value = updated
+    }
+
+    /** Launcher: the apps pinned to the side menu (package names, in the order pinned), for the profile in use. Where they sit in the menu is part of the page order (SideMenuPages.orderWithApps). */
+    val pinned: StateFlow<List<String>> = savedPinned.asStateFlow()
+
+    /** The names the user gave apps (package to name), so the side menu follows a rename. */
+    val labels: StateFlow<Map<String, String>> = savedLabels.asStateFlow()
+
+    /** Pins [app] to the side menu (at the end) or takes it off. */
+    fun setPinned(app: InstalledApp, pinned: Boolean) = setPinned(app.packageName, pinned)
+
+    fun setPinned(packageName: String, pinned: Boolean) {
+        val now = savedPinned.value
+        savePinned(if (pinned) (now - packageName) + packageName else now - packageName)
+    }
+
+    private fun savePinned(list: List<String>) {
+        prefs.edit().putString(KEY_PINNED, AppOrder.encode(list)).apply()
+        savedPinned.value = list
     }
 
     /** Uses the icon pack [packageName] for every app; null goes back to each app's own icon. Per-app picks are kept. */
@@ -250,7 +284,7 @@ class InstalledAppsRepository @Inject constructor(
         context.registerReceiver(receiver, filter)
         trySend(Unit)
         awaitClose { runCatching { context.unregisterReceiver(receiver) } }
-    }.conflate().map { query() }.flowOn(Dispatchers.IO)
+    }.refreshSafely(fallback = emptyList()) { query() }.flowOn(Dispatchers.IO)
 
     private companion object {
         const val KEY_ORDER = "order"
@@ -259,6 +293,7 @@ class InstalledAppsRepository @Inject constructor(
         const val KEY_ICONS = "icons"
         const val KEY_HIDDEN = "hidden"
         const val KEY_HIDDEN_PAGE = "hidden_page"
+        const val KEY_PINNED = "pinned_menu"
     }
 
     private fun query(): List<InstalledApp> {
@@ -282,9 +317,9 @@ class InstalledAppsRepository @Inject constructor(
             .sortedBy { it.label.lowercase() }
     }
 
-    /** The app's banner (TV apps) or icon, from the icon pack if one applies, loaded off the main thread and remembered. */
-    suspend fun image(app: InstalledApp): Bitmap? {
-        val cacheKey = app.packageName + "|" + app.iconKey
+    /** The app's banner (TV apps) or icon for [tileShape], from the icon pack if one applies, loaded off the main thread and remembered. */
+    suspend fun image(app: InstalledApp, tileShape: AppTileShape = AppTileShapeStore.shape.value): Bitmap? {
+        val cacheKey = app.packageName + "|" + app.iconKey + "|" + tileShape.key
         images.get(cacheKey)?.let { return it }
         return withContext(Dispatchers.IO) {
             val choice = savedIcons.value[app.packageName]
@@ -293,8 +328,9 @@ class InstalledAppsRepository @Inject constructor(
             IconChoice.fileName(choice)?.let { name ->
                 val custom = runCatching { BitmapFactory.decodeFile(File(customIconDir(), name).path) }.getOrNull()
                 if (custom != null) {
-                    images.put(cacheKey, custom)
-                    return@withContext custom
+                    val art = if (tileShape.usesIcon) AppTileArt.prepare(custom, tileShape.round) else custom
+                    images.put(cacheKey, art)
+                    return@withContext art
                 }
             }
             val fromPack = runCatching {
@@ -308,28 +344,49 @@ class InstalledAppsRepository @Inject constructor(
                 }?.asAndroidBitmap()
             }.getOrNull()
             if (fromPack != null) {
-                images.put(cacheKey, fromPack)
-                return@withContext fromPack
+                val art = if (tileShape.usesIcon) AppTileArt.prepare(fromPack, tileShape.round) else fromPack
+                images.put(cacheKey, art)
+                return@withContext art
             }
             runCatching {
                 val info = pm.getApplicationInfo(app.packageName, 0)
-                val drawable = (if (app.isTvApp) info.loadBanner(pm) else null) ?: info.loadIcon(pm)
-                // Banners are wider than tall; keep their shape, size icons to the card.
-                val w = if (app.isTvApp) 320 else 144
-                val h = if (app.isTvApp) 180 else 144
-                drawable.toBitmap(w, h)
+                // Launcher: only the banner shape shows a TV app's banner; the square shapes use its icon.
+                val banner = app.isTvApp && !tileShape.usesIcon
+                val drawable = (if (banner) info.loadBanner(pm) else null) ?: info.loadIcon(pm)
+                if (tileShape.usesIcon) {
+                    // Filled to the whole shape, like Projectivy (see AppTileArt).
+                    AppTileArt.fullBleed(drawable) ?: AppTileArt.prepare(drawable.toBitmap(192, 192), tileShape.round)
+                } else {
+                    // Banners are wider than tall; keep their shape, size icons to the card.
+                    drawable.toBitmap(if (banner) 320 else 144, if (banner) 180 else 144)
+                }
             }.getOrNull()?.also { images.put(cacheKey, it) }
         }
     }
 
     /** Opens the app. False when it has nothing to open (for example it was just removed). */
-    fun launch(app: InstalledApp): Boolean {
-        val intent = pm.getLeanbackLaunchIntentForPackage(app.packageName)
-            ?: pm.getLaunchIntentForPackage(app.packageName)
+    fun launch(app: InstalledApp): Boolean = launch(app.packageName)
+
+    /** Opens the app [packageName] (also a side-menu shortcut). False when it has nothing to open. */
+    fun launch(packageName: String): Boolean {
+        val intent = pm.getLeanbackLaunchIntentForPackage(packageName)
+            ?: pm.getLaunchIntentForPackage(packageName)
             ?: return false
         return runCatching {
             context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         }.isSuccess
+    }
+
+    /**
+     * [packageName] as the side menu shows it: name and square icon (never its banner), loaded off the main thread.
+     * Null when the app isn't installed (a pinned app that was removed).
+     */
+    suspend fun menuApp(packageName: String): MenuApp? = withContext(Dispatchers.IO) {
+        val info = runCatching { pm.getApplicationInfo(packageName, 0) }.getOrNull() ?: return@withContext null
+        val label = savedLabels.value[packageName] ?: pm.getApplicationLabel(info).toString()
+        val icon = menuIcons.get(packageName)
+            ?: runCatching { MenuIcons.load(context, pm, packageName) }.getOrNull()?.also { menuIcons.put(packageName, it) }
+        MenuApp(packageName, label, icon?.bitmap, icon?.glyph == true)
     }
 
     /** The system's page for the app: Force stop, Uninstall, Clear data. */

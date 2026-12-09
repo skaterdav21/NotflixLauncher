@@ -545,6 +545,7 @@ fun SearchScreen(
         searchRowFocusedItemIndex.keys.retainAll(visibleRowKeys)
     }
 
+    val mobileView = com.nuvio.tv.mobile.rememberIsMobileView() // Fork: Discover sits under the search field on the phone
     val isDiscoverMode = remember(uiState.discoverLocation, trimmedQuery, trimmedSubmittedQuery) {
         shouldShowDiscoverInSearch(
             discoverLocation = uiState.discoverLocation,
@@ -860,7 +861,7 @@ fun SearchScreen(
                         onOpenDiscover()
                     },
                     discoverFocusRequester = discoverButtonFocusRequester,
-                    showDiscoverButton = uiState.discoverLocation == DiscoverLocation.IN_SEARCH,
+                    showDiscoverButton = uiState.discoverLocation == DiscoverLocation.IN_SEARCH && !mobileView, // Fork: no separate Discover page on the phone
                     keyboardController = keyboardController,
                     clearHistoryFocusRequester = if (showRecentSearches) recentClearHistoryFocusRequester else null,
                     isScreenActive = isScreenActive
@@ -884,6 +885,12 @@ fun SearchScreen(
                             emptyHistoryFocusRequester = searchFocusRequester,
                             modifier = Modifier.padding(horizontal = 52.dp)
                         )
+                    }
+                } else if (mobileView) { // Fork: Discover inline on the phone (mobile/MobileDiscoverInline.kt)
+                    item(key = "mobile_discover") {
+                        androidx.compose.foundation.layout.Box(Modifier.fillParentMaxHeight()) {
+                            com.nuvio.tv.mobile.MobileDiscoverInline(viewModel = viewModel, onNavigateToDetail = onNavigateToDetail)
+                        }
                     }
                 } else {
                     item(key = "search_start") {

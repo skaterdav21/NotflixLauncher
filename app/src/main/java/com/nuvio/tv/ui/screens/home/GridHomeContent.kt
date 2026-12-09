@@ -33,6 +33,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
@@ -127,12 +128,11 @@ fun GridHomeContent(
 ) {
     // Live TV fork: where the Live TV row goes (null = hidden).
     val liveTvRowAbove = com.nuvio.tv.livetv.home.rememberLiveTvHomeRowPosition()
-    // The tile every row shares: Continue Watching's 16:9 card in this layout.
-    val gridTileGap = NuvioTheme.spacing.md
+    val newUpcomingRow by com.nuvio.tv.livetv.calendar.CalendarHomeFeed.newUpcomingRowFlow.collectAsState()
+    // Grid's Continue Watching is a fixed size, so the other rows keep lining up with it.
     androidx.compose.runtime.SideEffect {
         com.nuvio.tv.ui.components.HomeTiles.publish(
-            com.nuvio.tv.ui.components.HomeTile(220.dp, 124.dp, gridTileGap),
-            // This layout's Continue Watching is a fixed size, so the other rows keep lining up with it.
+            com.nuvio.tv.ui.components.HomeTile(220.dp, 124.dp, NuvioTheme.spacing.md),
             scalable = false
         )
     }
@@ -357,6 +357,12 @@ fun GridHomeContent(
             }
         }
     }
+    // "Go to Apps Row" button action: bring the Apps row to the top; the row itself takes the focus.
+    val appsJumpNonce by AppsRowJump.nonce.collectAsState()
+    LaunchedEffect(appsJumpNonce, gridItems) {
+        if (gridItems.none { it is GridItem.InstalledAppsRow }) return@LaunchedEffect
+        if (AppsRowJump.takeScroll()) gridState.scrollToKeyedItem("installed_apps_row")
+    }
     // Home: land on the first item, so Down goes to the second row and focus shows at once.
     LaunchedEffect(scrollToTopTrigger) {
         if (scrollToTopTrigger > 0) focusTopOfGrid()
@@ -385,6 +391,7 @@ fun GridHomeContent(
                 is GridItem.SeeAll -> "see_all_${item.addonBaseUrl.hashCode()}_${item.catalogId}_${item.addonId}_${item.type}"
                 is GridItem.CollectionHeader -> "col_header_${item.collectionId}"
                 is GridItem.CollectionFolder -> "col_folder_${item.collectionId}_${item.folder.id}"
+                is GridItem.LiveRow -> item.key
                 is GridItem.InstalledAppsRow -> "installed_apps_row"
             }
             item to key
@@ -395,7 +402,7 @@ fun GridHomeContent(
     // are "pre-section" items (e.g. Hero). Continue Watching goes between them and the rest.
     val firstSectionIndex = remember(gridItemsWithKeys) {
         gridItemsWithKeys.indexOfFirst { (item, _) ->
-            item is GridItem.SectionDivider || item is GridItem.CollectionHeader
+            item is GridItem.SectionDivider || item is GridItem.CollectionHeader || item is GridItem.LiveRow
         }
     }
     val preItems = remember(gridItemsWithKeys, firstSectionIndex) {
@@ -446,13 +453,13 @@ fun GridHomeContent(
             var i = 0
             while (i < postItems.size) {
                 val (item, _) = postItems[i]
-                if (item is GridItem.SectionDivider || item is GridItem.CollectionHeader) {
+                if (item is GridItem.SectionDivider || item is GridItem.CollectionHeader || item is GridItem.LiveRow) {
                     // Collect all items in this section
                     result.add(postItems[i])
                     i++
                     val sectionContent = mutableListOf<Pair<GridItem, String>>()
                     var seeAllItem: Pair<GridItem, String>? = null
-                    while (i < postItems.size && postItems[i].first !is GridItem.SectionDivider && postItems[i].first !is GridItem.CollectionHeader) {
+                    while (i < postItems.size && postItems[i].first !is GridItem.SectionDivider && postItems[i].first !is GridItem.CollectionHeader && postItems[i].first !is GridItem.LiveRow) {
                         if (postItems[i].first is GridItem.SeeAll) {
                             seeAllItem = postItems[i]
                         } else if (postItems[i].first is GridItem.Content) {
@@ -526,7 +533,7 @@ fun GridHomeContent(
                     key = { it.second },
                     span = { pair ->
                         val spanCount = when (pair.first) {
-                            is GridItem.Hero, is GridItem.SectionDivider, is GridItem.CollectionHeader, is GridItem.InstalledAppsRow -> maxLineSpan
+                            is GridItem.Hero, is GridItem.SectionDivider, is GridItem.CollectionHeader, is GridItem.LiveRow, is GridItem.InstalledAppsRow -> maxLineSpan
                             else -> 1
                         }
                         GridItemSpan(spanCount)
@@ -539,11 +546,13 @@ fun GridHomeContent(
                             is GridItem.SeeAll -> "see_all"
                             is GridItem.CollectionHeader -> "collection_header"
                             is GridItem.CollectionFolder -> "collection_folder"
+                            is GridItem.LiveRow -> "live_row"
                             is GridItem.InstalledAppsRow -> "installed_apps"
                         }
                     }
                 ) { (gridItem, itemKey) ->
                     when (gridItem) {
+                        is GridItem.LiveRow -> GridLiveHomeRow(gridItem.key, posterCardStyle, globalLandscape)
                         is GridItem.Hero -> {
                             HeroCarousel(
                                 items = gridItem.items.asStable(),
@@ -660,13 +669,16 @@ fun GridHomeContent(
                     span = { GridItemSpan(maxLineSpan) },
                     contentType = "youtube_continue_watching"
                 ) {
+                    val youtubeRowContext = androidx.compose.ui.platform.LocalContext.current
                     GridContinueWatchingSection(
                         modifier = Modifier.fillMaxWidth(),
                         fullWidth = gridWidth,
                         items = uiState.youtubeContinueWatchingItems,
                         title = stringResource(R.string.youtube_continue_watching),
                         showLiveTvHint = false,
-                        showOptionsMenu = false,
+                        // Hold OK: start from the beginning, or take the video off this row.
+                        showOptionsMenu = true,
+                        showDetailsOption = false,
                         focusedItemIndex = if (
                             shouldRequestInitialFocus && !hasHero && continueWatchingItems.isEmpty()
                         ) 0 else -1,
@@ -675,7 +687,12 @@ fun GridHomeContent(
                         showManualPlayOption = false,
                         onPlayManually = {},
                         onDetailsClick = {},
-                        onRemoveItem = {},
+                        onRemoveItem = { item ->
+                            com.nuvio.tv.youtube.YouTubeProgress.hideFromContinueWatching(
+                                youtubeRowContext,
+                                (item as? ContinueWatchingItem.InProgress)?.progress?.contentId
+                            )
+                        },
                         blurUnwatchedEpisodes = uiState.blurUnwatchedEpisodes,
                         useEpisodeThumbnails = uiState.useEpisodeThumbnailsInCw,
                         cardStyle = uiState.continueWatchingCardStyle,
@@ -723,7 +740,7 @@ fun GridHomeContent(
                     )
                 }
             }
-            if (uiState.continueWatchingEnabled && uiState.upcomingItems.isNotEmpty()) {
+            if (uiState.upcomingRowEnabled && uiState.continueWatchingEnabled && uiState.upcomingItems.isNotEmpty()) {
                 item(
                     key = "upcoming_section",
                     span = { GridItemSpan(maxLineSpan) },
@@ -794,7 +811,7 @@ fun GridHomeContent(
                         cornerRadius = posterCardStyle.cornerRadius,
                         posterCardWidth = posterCardStyle.width,
                         posterCardHeight = posterCardStyle.height,
-                        isUpcomingSection = true
+                        isUpcomingSection = newUpcomingRow
                     )
                 }
             }
@@ -806,7 +823,7 @@ fun GridHomeContent(
                     key = { it.second },
                     span = { pair ->
                         val spanCount = when (pair.first) {
-                            is GridItem.Hero, is GridItem.SectionDivider, is GridItem.CollectionHeader, is GridItem.InstalledAppsRow -> maxLineSpan
+                            is GridItem.Hero, is GridItem.SectionDivider, is GridItem.CollectionHeader, is GridItem.LiveRow, is GridItem.InstalledAppsRow -> maxLineSpan
                             else -> 1
                         }
                         GridItemSpan(spanCount)
@@ -819,11 +836,13 @@ fun GridHomeContent(
                             is GridItem.SeeAll -> "see_all"
                             is GridItem.CollectionHeader -> "collection_header"
                             is GridItem.CollectionFolder -> "collection_folder"
+                            is GridItem.LiveRow -> "live_row"
                             is GridItem.InstalledAppsRow -> "installed_apps"
                         }
                     }
                 ) { (gridItem, itemKey) ->
                 when (gridItem) {
+                        is GridItem.LiveRow -> GridLiveHomeRow(gridItem.key, posterCardStyle, globalLandscape)
                         is GridItem.Hero -> {
                             HeroCarousel(
                                 items = gridItem.items.asStable(),
@@ -994,6 +1013,29 @@ fun GridHomeContent(
             fixedTitle = stickyTitle
         )
     }
+}
+
+@Composable
+private fun GridLiveHomeRow(
+    key: String,
+    posterCardStyle: PosterCardStyle,
+    landscape: Boolean
+) {
+    val tile = com.nuvio.tv.ui.components.rememberHomeTile()
+    com.nuvio.tv.livetv.home.HomeLiveRowSection(
+        rowKey = key,
+        style = com.nuvio.tv.livetv.home.HomeLiveRowStyle(
+            landscape = landscape,
+            portraitWidth = tile?.width ?: posterCardStyle.width,
+            portraitHeight = tile?.height ?: posterCardStyle.height,
+            landscapeWidth = tile?.width ?: posterCardStyle.width,
+            landscapeHeight = tile?.height ?: posterCardStyle.height,
+            startPadding = 0.dp,
+            cornerRadius = posterCardStyle.cornerRadius,
+            cardSpacing = tile?.gap ?: NuvioTheme.spacing.lg,
+            titleStyle = MaterialTheme.typography.headlineMedium
+        )
+    )
 }
 
 @Composable

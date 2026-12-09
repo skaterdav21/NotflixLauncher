@@ -30,6 +30,7 @@ import kotlinx.coroutines.flow.collectLatest
 fun AmbientModeHost(
     controller: AmbientIdleController,
     allowed: Boolean,
+    musicActive: Boolean = false,
     onShown: () -> Unit,
     viewModel: AmbientModeViewModel = hiltViewModel()
 ) {
@@ -37,7 +38,10 @@ fun AmbientModeHost(
     val isShowing by controller.isShowing.collectAsStateWithLifecycle()
     val slides by viewModel.slides.collectAsStateWithLifecycle()
     val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
-    val active = settings.enabled && allowed && lifecycleState.isAtLeast(Lifecycle.State.RESUMED)
+    // Music playing in the background blocks the screensaver unless the viewer has allowed it.
+    val active = settings.enabled && allowed &&
+        !(musicActive && !settings.showDuringMusic) &&
+        lifecycleState.isAtLeast(Lifecycle.State.RESUMED)
     val timeoutMs = settings.timeoutMinutes * 60_000L
 
     LaunchedEffect(active, timeoutMs) {

@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.mobileTap
 import android.content.Intent
 import android.net.Uri
 import android.view.KeyEvent
@@ -504,7 +505,24 @@ internal fun TrackingDeviceAuthContent(
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth()
             )
-            if (qrBitmap != null) {
+            val phoneLink = com.nuvio.tv.mobile.rememberIsPhoneDevice() // Fork: on a phone, a link to tap instead of a QR code to scan
+            val linkContext = androidx.compose.ui.platform.LocalContext.current
+            if (phoneLink) {
+                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    SettingsDialogActionButton(
+                        text = "Open ${displayUrl?.takeIf { it.isNotBlank() } ?: providerName}",
+                        onClick = {
+                            runCatching {
+                                linkContext.startActivity(
+                                    android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(qrUrl))
+                                        .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+                                )
+                            }
+                        },
+                        primary = true
+                    )
+                }
+            } else if (qrBitmap != null) {
                 Box(
                     modifier = Modifier.fillMaxWidth(),
                     contentAlignment = Alignment.Center
@@ -864,7 +882,7 @@ private fun TrackingBrandPrimaryButton(
     Button(
         onClick = onClick,
         enabled = enabled,
-        modifier = Modifier
+        modifier = Modifier.mobileTap(onClick = { if (enabled) onClick() }) // Fork: a finger tap in the mobile view
             .fillMaxWidth()
             .height(48.dp),
         colors = ButtonDefaults.colors(
@@ -917,7 +935,7 @@ private fun TrackingBrandFooterButton(
     Button(
         onClick = onClick,
         enabled = enabled,
-        modifier = modifier,
+        modifier = modifier.mobileTap(onClick = { if (enabled) onClick() }),
         colors = ButtonDefaults.colors(
             containerColor = Color.Transparent,
             focusedContainerColor = Color.White.copy(alpha = 0.18f),

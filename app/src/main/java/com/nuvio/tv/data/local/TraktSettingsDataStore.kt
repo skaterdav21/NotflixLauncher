@@ -27,6 +27,8 @@ enum class WatchProgressSource {
     TRAKT,
     SIMKL,
     MDBLIST,
+    WETRAKR,
+    ANILIST,
     NUVIO_SYNC;
 
     companion object {

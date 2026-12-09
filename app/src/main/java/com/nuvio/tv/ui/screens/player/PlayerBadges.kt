@@ -6,23 +6,38 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
+import androidx.tv.material3.MaterialTheme
+import androidx.tv.material3.Text
 import com.nuvio.tv.core.streams.StreamBadgeMatcher
 import com.nuvio.tv.domain.model.StreamBadge
+import com.nuvio.tv.ui.components.GlassFill
+import com.nuvio.tv.ui.components.GlassRimColor
 import com.nuvio.tv.ui.components.StreamImportedBadgeChip
+import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.languageCodeToName
 import kotlinx.coroutines.delay
 
 @Composable
 internal fun rememberPlayerBadges(viewModel: PlayerViewModel, uiState: PlayerUiState): List<StreamBadge> {
+    val show = uiState.showPlayerBadges
     val filters = uiState.playerBadgeFilters
     var mediaInfo by remember { mutableStateOf(PlayerMediaInfo()) }
     var streamFilename by remember { mutableStateOf<String?>(null) }
     val selectedAudio = uiState.audioTracks.firstOrNull { it.isSelected }
     LaunchedEffect(
+        show,
         filters,
         uiState.showControls,
         uiState.isBuffering,
@@ -30,12 +45,12 @@ internal fun rememberPlayerBadges(viewModel: PlayerViewModel, uiState: PlayerUiS
         uiState.internalPlayerEngine,
         selectedAudio?.index
     ) {
-        if (filters.isNotEmpty() && uiState.showControls && !uiState.isBuffering) {
+        if (show && uiState.showControls && !uiState.isBuffering) {
             mediaInfo = viewModel.playerMediaInfo()
             streamFilename = viewModel.playerStreamFilename()
         }
     }
-    if (filters.isEmpty()) return emptyList()
+    if (!show) return emptyList()
     val language = selectedAudio?.language
     val text = playbackMatchText(mediaInfo, listOfNotNull(language, language?.let(::languageCodeToName)))
     // Keep candidates separate so regex lookaheads in one don't bleed into another.
@@ -47,10 +62,18 @@ internal fun rememberPlayerBadges(viewModel: PlayerViewModel, uiState: PlayerUiS
     // Refine decoder text with details the decoder can't report (Atmos in MKV, DTS-HD MA vs HRA,
     // HDR10+) before group exclusion runs, so those badges aren't lost.
     val playbackCandidate = refinePlaybackText(text, metaCandidates).takeIf { it.isNotBlank() }
-    return remember(playbackCandidate, metaCandidates, filters) {
-        StreamBadgeMatcher.matchedPlayerBadges(playbackCandidate, metaCandidates, filters)
-            .filter { it.imageURL.isNotBlank() }
+    val imported = remember(playbackCandidate, metaCandidates, filters) {
+        if (filters.isEmpty()) {
+            emptyList()
+        } else {
+            StreamBadgeMatcher.matchedPlayerBadges(playbackCandidate, metaCandidates, filters)
+                .filter { it.imageURL.isNotBlank() }
+        }
     }
+    // The user's own pack is king: whenever it matches anything for this video, its badges are
+    // shown alone. The built-in set only shows when the pack matches nothing.
+    if (imported.isNotEmpty()) return imported
+    return builtInPlayerBadges(mediaInfo)
 }
 
 /**
@@ -61,7 +84,8 @@ internal fun rememberPlayerBadges(viewModel: PlayerViewModel, uiState: PlayerUiS
 internal fun rememberPlaybackInfoText(
     viewModel: PlayerViewModel,
     uiState: PlayerUiState,
-    enabled: Boolean = true
+    enabled: Boolean = true,
+    includeFormat: Boolean = true
 ): String? {
     var mediaInfo by remember { mutableStateOf(PlayerMediaInfo()) }
     LaunchedEffect(enabled, uiState.showControls, uiState.currentStreamUrl, uiState.internalPlayerEngine) {
@@ -72,10 +96,10 @@ internal fun rememberPlaybackInfoText(
         }
     }
     if (!enabled) return null
-    val resolution = mediaInfo.videoWidth?.takeIf { it > 0 }?.let { width ->
+    val resolution = if (includeFormat) mediaInfo.videoWidth?.takeIf { it > 0 }?.let { width ->
         mediaInfo.videoHeight?.takeIf { it > 0 }?.let { height -> "${width}x$height" }
-    }
-    val codec = mediaInfo.videoCodec?.takeIf { it.isNotBlank() }
+    } else null
+    val codec = if (includeFormat) mediaInfo.videoCodec?.takeIf { it.isNotBlank() } else null
     val speed = uiState.playbackSpeed.takeIf { it > 0f }?.let(::playbackSpeedLabel)
     return listOfNotNull(resolution, codec, speed)
         .joinToString("  •  ")
@@ -90,10 +114,43 @@ internal fun PlayerBadges(
     badges: List<StreamBadge>,
     modifier: Modifier = Modifier
 ) {    Layout(
-        content = { badges.forEach { StreamImportedBadgeChip(badge = it) } },
+        content = {
+            badges.forEach { badge ->
+                if (badge.imageURL.isBlank()) {
+                    // Built-in text badges (resolution, HDR, codec, audio) match the genre chips:
+                    // a translucent pill with a thin light rim and a semibold label.
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(8.dp))
+                            .background(Color.White.copy(alpha = 0.12f), RoundedCornerShape(8.dp))
+                            .border(1.dp, Color.White.copy(alpha = 0.25f), RoundedCornerShape(8.dp))
+                            .padding(horizontal = 14.dp, vertical = 6.dp)
+                    ) {
+                        Text(
+                            text = badge.name,
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.SemiBold,
+                            color = Color.White,
+                            maxLines = 1
+                        )
+                    }
+                } else {
+                    // Pack badges keep their own image and the shared glass backing.
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(8.dp))
+                            .background(GlassFill, RoundedCornerShape(8.dp))
+                            .border(NuvioTheme.spacing.hairline, GlassRimColor, RoundedCornerShape(8.dp))
+                            .padding(horizontal = 4.dp, vertical = 2.dp)
+                    ) {
+                        StreamImportedBadgeChip(badge = badge)
+                    }
+                }
+            }
+        },
         modifier = modifier
     ) { measurables, constraints ->
-        val gap = 4.dp.roundToPx()
+        val gap = 8.dp.roundToPx()
         val placeables = measurables.map { it.measure(Constraints(maxWidth = constraints.maxWidth)) }
         var width = 0
         var visibleCount = 0

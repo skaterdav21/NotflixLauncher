@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.mobileTap
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -167,7 +168,7 @@ private fun SubtitleFontOption(
 ) {
     Card(
         onClick = onClick,
-        modifier = modifier
+        modifier = modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
             .fillMaxWidth()
             .semantics {
                 role = Role.RadioButton
@@ -224,7 +225,7 @@ private fun SubtitleFontActionCard(
 ) {
     Card(
         onClick = onClick,
-        modifier = modifier.semantics {
+        modifier = modifier.mobileTap(onClick = { onClick() }).semantics {
             role = Role.Button
             contentDescription = label
         },

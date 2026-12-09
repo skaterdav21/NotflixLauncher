@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.detail
 
+import com.nuvio.tv.mobile.mobileTap
 import android.view.KeyEvent as AndroidKeyEvent
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.BorderStroke
@@ -228,7 +229,7 @@ fun SeasonTabs(
     }
 
     val defaultBringIntoViewSpec = LocalBringIntoViewSpec.current
-    val rowStartPaddingPx = with(LocalDensity.current) { NuvioTheme.spacing.xxxl.toPx() }
+    val rowStartPaddingPx = with(LocalDensity.current) { com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 16.dp).toPx() }
     val seasonBringIntoViewSpec = remember(defaultBringIntoViewSpec, rowStartPaddingPx, isRtl) {
         @Suppress("DEPRECATION", "OVERRIDE_DEPRECATION")
         object : BringIntoViewSpec {
@@ -274,7 +275,7 @@ fun SeasonTabs(
                 }
                 .focusGroup(),
             state = lazyListState,
-            contentPadding = PaddingValues(horizontal = NuvioTheme.spacing.xxxl, vertical = NuvioTheme.spacing.xl),
+            contentPadding = PaddingValues(horizontal = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 16.dp), vertical = NuvioTheme.spacing.xl),
             horizontalArrangement = Arrangement.spacedBy(if (posterStyle != null) NuvioTheme.spacing.lg else NuvioTheme.spacing.md)
         ) {
             items(sortedSeasons, key = { it }) { season ->
@@ -360,6 +361,7 @@ private fun SeasonTab(
                 }
             },
             modifier = Modifier
+                .mobileTap(onClick = { onClick(season) }, onLongPress = { onLongPress(season) }) // Fork: a finger tap in the mobile view
                 .focusRequester(focusRequester)
                 .focusProperties {
                     canFocus = isFocusEnabled

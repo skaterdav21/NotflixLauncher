@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.compose.foundation.layout.Arrangement
@@ -233,7 +234,7 @@ fun DebugSettingsContent(
 private fun DebugProgressIndicatorCard() {
     Card(
         onClick = { },
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.mobileTap(onClick = { }).fillMaxWidth(),
         colors = CardDefaults.colors(
             containerColor = NuvioTheme.colors.BackgroundCard,
             focusedContainerColor = NuvioTheme.colors.FocusBackground
@@ -303,7 +304,7 @@ private fun DebugToggleCard(
 ) {
     Card(
         onClick = { onToggle(!checked) },
-        modifier = Modifier.notflixSettingsRowFocus("debug.toggle.$title", true) { onToggle(!checked) }
+        modifier = Modifier.notflixSettingsRowFocus("debug.toggle.$title", true) { onToggle(!checked) }.mobileTap(onClick = { onToggle(!checked) }) // Fork: a finger tap in the mobile view
             .fillMaxWidth()
             .semantics {
                 role = Role.Switch
@@ -369,7 +370,7 @@ private fun DebugActionCard(
 
     Card(
         onClick = onClick,
-        modifier = Modifier.notflixSettingsRowFocus("debug.action.$title", true, onClick)
+        modifier = Modifier.notflixSettingsRowFocus("debug.action.$title", true, onClick).mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
             .fillMaxWidth()
             .onFocusChanged { isFocused = it.isFocused },
         colors = CardDefaults.colors(
@@ -414,7 +415,7 @@ private fun DebugDialogButton(
 
     Card(
         onClick = onClick,
-        modifier = Modifier.notflixSettingsRowFocus("debug.button.$text", true, onClick)
+        modifier = Modifier.notflixSettingsRowFocus("debug.button.$text", true, onClick).mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
             .fillMaxWidth()
             .onFocusChanged { isFocused = it.isFocused },
         colors = CardDefaults.colors(

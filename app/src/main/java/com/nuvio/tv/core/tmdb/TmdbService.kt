@@ -317,6 +317,10 @@ class TmdbService @Inject constructor(
      * @return The TMDB ID as a string, or null if conversion failed
      */
     suspend fun ensureTmdbId(videoId: String, mediaType: String, fallbackImdbId: String? = null): String? {
+        // Launcher: TVDB-keyed catalogs resolve through TMDB's find-by-TVDB-ID lookup (see TvdbToTmdb).
+        TvdbToTmdb.tvdbIdOf(videoId)?.let { tvdb ->
+            TvdbToTmdb.resolve(tmdbApi, tvdb, normalizeMediaType(mediaType))?.let { return it.toString() }
+        }
         // Check if it's already a TMDB ID (numeric or prefixed)
         val cleanId = videoId
             .removePrefix("tmdb:")

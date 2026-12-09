@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.mobileTap
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -60,8 +61,11 @@ fun IconPackPickerDialog(
 ) {
     val initialFocusRequester = remember { FocusRequester() }
 
-    LaunchedEffect(Unit) {
-        initialFocusRequester.requestFocusAfterFrames()
+    // The highlight starts on the chosen pack, or on System default when none is chosen (or it was uninstalled).
+    // Asked again once the list has loaded: while loading there is no row to take it.
+    val focusPackage = selectedPackage?.takeIf { pkg -> installedPacks.any { it.packageName == pkg } }
+    LaunchedEffect(isLoading) {
+        if (!isLoading) initialFocusRequester.requestFocusAfterFrames()
     }
 
     NuvioDialog(
@@ -92,13 +96,14 @@ fun IconPackPickerDialog(
                     // 1. System Default Option
                     item(key = "__system_default__") {
                         val isSelected = selectedPackage == null
+                        val takesFocus = focusPackage == null
                         IconPackOptionRow(
                             name = stringResource(R.string.appearance_icon_pack_system_default),
                             packageName = stringResource(R.string.appearance_icon_pack_system_default_subtitle),
                             icon = null,
                             isSelected = isSelected,
                             onClick = { onSelect(null) },
-                            modifier = if (isSelected) Modifier.focusRequester(initialFocusRequester) else Modifier
+                            modifier = if (takesFocus) Modifier.focusRequester(initialFocusRequester) else Modifier
                         )
                     }
 
@@ -111,7 +116,7 @@ fun IconPackPickerDialog(
                             icon = pack.icon,
                             isSelected = isSelected,
                             onClick = { onSelect(pack.packageName) },
-                            modifier = if (isSelected) Modifier.focusRequester(initialFocusRequester) else Modifier
+                            modifier = if (pack.packageName == focusPackage) Modifier.focusRequester(initialFocusRequester) else Modifier
                         )
                     }
 
@@ -142,7 +147,7 @@ private fun IconPackOptionRow(
 ) {
     Card(
         onClick = onClick,
-        modifier = modifier
+        modifier = modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
             .fillMaxWidth()
             .semantics {
                 role = Role.RadioButton

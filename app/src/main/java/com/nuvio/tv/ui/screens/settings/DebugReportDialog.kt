@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.mobileTap
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -176,7 +177,7 @@ private fun DialogButton(
 ) {
     Button(
         onClick = onClick,
-        modifier = modifier,
+        modifier = modifier.mobileTap(onClick = { onClick() }),
         enabled = enabled,
         colors = ButtonDefaults.colors(
             containerColor = NuvioTheme.colors.BackgroundCard,

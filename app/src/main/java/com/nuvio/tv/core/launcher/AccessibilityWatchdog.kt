@@ -71,6 +71,15 @@ internal object AccessibilityWatchdog {
     fun ensureEnabled(context: Context): Boolean {
         if (!isOptedIn(context) || !canWriteSecureSettings(context)) return false
         val app = context.applicationContext
+        // Launcher: with this app as the Home app the override does nothing but cost frame time; leave it off
+        // unless a mapped remote button needs it. Look again once the mappings are read instead of guessing.
+        if (LauncherSetup.isDefaultHome(app)) {
+            when (HomeOverridePolicy.buttonsNeedService()) {
+                null -> { scheduleRetry(app, 2_000L); return false }
+                false -> return false
+                true -> Unit
+            }
+        }
         return runCatching {
             val resolver = app.contentResolver
             val target = ComponentName(app, LauncherAccessibilityService::class.java)
@@ -120,6 +129,7 @@ internal object AccessibilityWatchdog {
     /** Reacts immediately if the system or the user switches the service off while the app lives. */
     fun start(context: Context) {
         val app = context.applicationContext
+        HomeOverridePolicy.start(app)
         if (observer != null) return
         synchronized(this) {
             if (observer != null) return

@@ -101,6 +101,8 @@ data class YtPlayerState(
     /** A one-line result or problem to show in the panel. */
     val message: String? = null,
     val playlists: List<YtPlaylistRow>? = null,
+    /** Whether this video's channel is hidden from the OneTube page (drives the eye icon). */
+    val channelHidden: Boolean = false,
     val comments: List<YtComment> = emptyList(),
     val commentsLoading: Boolean = false,
     val canLoadMoreComments: Boolean = false,
@@ -173,7 +175,10 @@ class YouTubePlayerViewModel @Inject constructor(
                 }
             }
             result.fold(
-                onSuccess = { (meta, signed) -> _state.update { it.copy(info = toInfo(id, meta), loading = false, signedIn = signed) } },
+                onSuccess = { (meta, signed) ->
+                    val hidden = meta.channelId?.let { cid -> YouTubeSettings.hiddenChannels(context).any { it.first == cid } } == true
+                    _state.update { it.copy(info = toInfo(id, meta), loading = false, signedIn = signed, channelHidden = hidden) }
+                },
                 onFailure = {
                     Log.e(TAG, "couldn't load details for $id", it)
                     _state.update { s -> s.copy(loading = false, message = text(R.string.onetube_details_failed)) }
@@ -267,16 +272,24 @@ class YouTubePlayerViewModel @Inject constructor(
             { it.copy(subscribed = !subscribed) })
     }
 
-    /** Keeps this video's channel off the YouTube page, until you bring it back in Settings. */
-    fun hideChannel() {
+    /**
+     * Toggles whether this video's channel is hidden from the YouTube page. Hidden shows a crossed-out
+     * eye; pressing again shows the channel again.
+     */
+    fun toggleHideChannel() {
         val info = _state.value.info ?: return
         val id = info.channelId
         if (id == null) {
             _state.update { it.copy(message = text(R.string.onetube_no_channel_hide)) }
             return
         }
-        YouTubeSettings.hideChannel(context, id, info.author.ifBlank { text(R.string.onetube_this_channel) })
-        _state.update { it.copy(message = text(R.string.onetube_hidden, info.author)) }
+        if (_state.value.channelHidden) {
+            YouTubeSettings.unhideChannel(context, id)
+            _state.update { it.copy(channelHidden = false, message = text(R.string.onetube_shown_again, info.author)) }
+        } else {
+            YouTubeSettings.hideChannel(context, id, info.author.ifBlank { text(R.string.onetube_this_channel) })
+            _state.update { it.copy(channelHidden = true, message = text(R.string.onetube_hidden, info.author)) }
+        }
     }
 
     // ---- playlists ----
@@ -475,10 +488,12 @@ class YouTubePlayerViewModel @Inject constructor(
         if (isLive) return null
         return YtItem(
             kind = YtKind.VIDEO,
-            videoId = id,
-            title = title.orEmpty(),
-            author = author,
-            thumbnail = cardImageUrl,
+                videoId = id,
+                title = title.orEmpty(),
+                author = author,
+                meta = secondTitle?.toString()?.takeIf { it.isNotBlank() && it != author },
+                postTime = productionDate?.takeIf { it.isNotBlank() && it != title },
+                thumbnail = cardImageUrl,
             badge = badgeText,
             isLive = isLive,
             isShorts = isShorts,

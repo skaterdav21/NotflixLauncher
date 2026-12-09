@@ -160,6 +160,14 @@ fun FolderDetailScreen(
     val trailerPreviewAudioUrls by viewModel.trailerPreviewAudioUrls.collectAsStateWithLifecycle()
     val scrollToTopTrigger by viewModel.scrollToTopTrigger.collectAsStateWithLifecycle()
 
+    // Fork: the phone's ">" on a folder's row opens that row's items as a grid
+    var seeAllKey by remember { androidx.compose.runtime.mutableStateOf<Triple<String, String, String>?>(null) }
+    val seeAllRow = seeAllKey?.let { (cid, aid, t) ->
+        (uiState.followLayoutHomeState?.catalogRows.orEmpty() + uiState.tabs.mapNotNull { it.catalogRow })
+            .firstOrNull { it.catalogId == cid && it.addonId == aid && it.apiType == t }
+    }
+    androidx.compose.runtime.CompositionLocalProvider(com.nuvio.tv.mobile.LocalMobileSeeAll provides { cid, aid, t -> seeAllKey = Triple(cid, aid, t) }) {
+    Box(Modifier.fillMaxSize()) {
     if (uiState.viewMode == FolderViewMode.FOLLOW_LAYOUT) {
         FollowLayoutContent(
             uiState = uiState,
@@ -251,6 +259,17 @@ fun FolderDetailScreen(
             onNavigateToDetail(id, type, addonBaseUrl)
         }
     )
+    if (seeAllRow != null) {
+        com.nuvio.tv.mobile.MobileFolderSeeAll(
+            row = seeAllRow,
+            onBack = { seeAllKey = null },
+            onLoadMore = { viewModel.loadMoreForCatalog(seeAllRow.catalogId, seeAllRow.addonId, seeAllRow.apiType) },
+            onOpen = { onNavigateToDetail(it.id, it.apiType, seeAllRow.addonBaseUrl) },
+            onLongPress = { viewModel.posterOptions.show(it, seeAllRow.addonBaseUrl) },
+        )
+    }
+    }
+    }
 }
 
 @Composable
@@ -1047,7 +1066,7 @@ private fun FollowLayoutContent(
                 )
             }
         }
-        HomeLayout.MODERN -> ModernHomeContent(
+        HomeLayout.MODERN -> Column(Modifier.fillMaxSize()) { val backDispatcher = androidx.activity.compose.LocalOnBackPressedDispatcherOwner.current; com.nuvio.tv.mobile.MobileFolderHeader(uiState.folder?.title.orEmpty(), uiState.folder?.titleLogoUrl ?: uiState.folder?.coverImageUrl ?: uiState.folder?.heroBackdropUrl) { backDispatcher?.onBackPressedDispatcher?.onBackPressed() }; Box(Modifier.weight(1f)) { androidx.compose.runtime.CompositionLocalProvider(com.nuvio.tv.mobile.LocalMobileNoHero provides com.nuvio.tv.mobile.MobileMode.scaffoldShown) { ModernHomeContent( // Fork: phone banner and title, no hero
             uiState = homeState,
             modernPresentation = homeState.modernHomePresentation,
             focusState = focusState,
@@ -1070,6 +1089,6 @@ private fun FollowLayoutContent(
             onFocusedRowKeyChanged = onFocusedRowKeyChanged,
             scrollToTopTrigger = scrollToTopTrigger,
             blockLeftOnFirstExpandedItem = true
-        )
+        ) } } }
     }
 }

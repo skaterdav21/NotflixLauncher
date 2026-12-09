@@ -313,15 +313,16 @@ object SideMenuPages {
     const val APPS = "apps"
     /** Settings is always at the bottom of the menu (not in the order); this only lets it be taken off the menu. */
     const val SETTINGS = "settings"
+    const val CURIO = "curio"
 
     val DEFAULT_ORDER = listOf(
-        HOME, DISCOVER, SEARCH, LIBRARY, APPS, CALENDAR, LIVE_TV, SPORTS, ON_DEMAND, RECORDINGS, YOUTUBE, MUSIC
+        HOME, DISCOVER, SEARCH, LIBRARY, APPS, CURIO, CALENDAR, LIVE_TV, SPORTS, ON_DEMAND, RECORDINGS, YOUTUBE, MUSIC
     )
 
     val NAMES = mapOf(
         HOME to "Home", SEARCH to "Search", LIBRARY to "Library", CALENDAR to "Calendar", LIVE_TV to "Live TV",
         SPORTS to "Sports", ON_DEMAND to "On Demand", DISCOVER to "Discover", RECORDINGS to "Recordings",
-        YOUTUBE to "OneTube", MUSIC to "Music", APPS to "Apps"
+        YOUTUBE to "OneTube", MUSIC to "Music", APPS to "Apps", CURIO to "Curio"
     )
 
     /** The order as saved, with any page it doesn't mention in its usual place. */

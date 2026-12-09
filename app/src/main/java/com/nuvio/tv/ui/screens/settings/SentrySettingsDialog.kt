@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.mobileTap
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -84,7 +85,7 @@ internal fun SentrySettingsDialog(
         ) {
             Button(
                 onClick = onDismiss,
-                modifier = Modifier
+                modifier = Modifier.mobileTap(onClick = { onDismiss() }) // Fork: a finger tap in the mobile view
                     .weight(1f)
                     .focusRequester(cancelFocusRequester),
                 colors = ButtonDefaults.colors(

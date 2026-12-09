@@ -22,6 +22,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -38,6 +39,7 @@ import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.core.player.AnimeShaderSupport
 import com.nuvio.tv.core.player.DisplayCapabilities
 import com.nuvio.tv.data.local.Dv7HandlingMode
 import com.nuvio.tv.data.local.FrameRateMatchingMode
@@ -45,6 +47,8 @@ import com.nuvio.tv.data.local.MpvHardwareDecodeMode
 import com.nuvio.tv.data.local.PlayerPreference
 import com.nuvio.tv.data.local.PlayerSettings
 import com.nuvio.tv.ui.theme.NuvioTheme
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 @Composable
 internal fun PlaybackVideoSection(
@@ -60,6 +64,15 @@ internal fun PlaybackVideoSection(
         displayCapabilities.supportsResolutionSwitching
     val showAfrWarning = settings.frameRateMatchingMode != FrameRateMatchingMode.OFF ||
         (settings.resolutionMatchingEnabled && !resolutionSwitchingSupported)
+
+    SettingsSectionLabel(text = stringResource(R.string.player_zoom_title))
+    SettingsToggleRow(
+        title = stringResource(R.string.player_zoom_remember),
+        subtitle = stringResource(R.string.player_zoom_remember_sub),
+        checked = settings.rememberVideoZoom,
+        onToggle = { onUpdate { setRememberVideoZoom(!settings.rememberVideoZoom) } },
+        enabled = enabled
+    )
 
     SettingsSectionLabel(text = stringResource(R.string.playback_auto_frame_rate))
     SettingsActionRow(
@@ -99,6 +112,12 @@ internal fun PlaybackVideoSection(
         onDisableResolutionOnly = { onUpdate { setResolutionMatchingEnabled(false) } },
         focusAfterDisable = frameRateFocusRequester
     )
+
+    val animeLevel by produceState<AnimeShaderSupport.Level?>(initialValue = null) {
+        value = withContext(Dispatchers.IO) { AnimeShaderSupport.probe().level }
+    }
+    val animeBlocked = animeLevel == AnimeShaderSupport.Level.UNSUPPORTED
+    val animeEnabled = enabled && animeLevel != null && !animeBlocked
 
     if (settings.usesExoPlayerEngine) {
         val dv81Conversion = settings.dv7HandlingMode == Dv7HandlingMode.DV81_LIBDOVI
@@ -142,6 +161,31 @@ internal fun PlaybackVideoSection(
             checked = transparentLetterbox,
             onToggle = { onUpdate { setTransparentLetterbox(!transparentLetterbox) } },
             enabled = enabled
+        )
+        when (animeLevel) {
+            AnimeShaderSupport.Level.UNSUPPORTED -> SettingsNote(
+                text = stringResource(R.string.audio_exo_anime_not_supported),
+                tone = SettingsNoteTone.Danger
+            )
+            AnimeShaderSupport.Level.MAY_BE_SLOW -> SettingsNote(
+                text = stringResource(R.string.audio_exo_anime_may_be_slow),
+                tone = SettingsNoteTone.Warning
+            )
+            else -> Unit
+        }
+        SettingsToggleRow(
+            title = stringResource(R.string.audio_exo_anime_upscaler_title),
+            subtitle = stringResource(R.string.audio_exo_anime_upscaler_subtitle),
+            checked = settings.mpvAnimeUpscalerEnabled && !animeBlocked,
+            onToggle = { onUpdate { setMpvAnimeUpscalerEnabled(!settings.mpvAnimeUpscalerEnabled) } },
+            enabled = animeEnabled
+        )
+        SettingsToggleRow(
+            title = stringResource(R.string.audio_exo_anime_line_sharpen_title),
+            subtitle = stringResource(R.string.audio_exo_anime_line_sharpen_subtitle),
+            checked = settings.mpvAnimeLineSharpenEnabled && !animeBlocked,
+            onToggle = { onUpdate { setMpvAnimeLineSharpenEnabled(!settings.mpvAnimeLineSharpenEnabled) } },
+            enabled = animeEnabled
         )
     }
 

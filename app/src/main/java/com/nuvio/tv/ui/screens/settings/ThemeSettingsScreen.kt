@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.appearance.LocalAppearanceViewModel
 import com.nuvio.tv.ui.appearance.AppearancePolicy
@@ -75,7 +76,7 @@ import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
-import com.nuvio.tv.LocaleCache
+import com.nuvio.tv.core.profile.ProfileLocale
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.AppIconOption
 import com.nuvio.tv.domain.model.AppTheme
@@ -140,7 +141,6 @@ fun ThemeSettingsContent(
     var showFontDialog by remember { mutableStateOf(false) }
     var showLanguageDialog by remember { mutableStateOf(false) }
     var showAppIconDialog by remember { mutableStateOf(false) }
-    var showIconPackDialog by remember { mutableStateOf(false) }
     var showCustomThemeDialog by remember(uiState.customThemeGradientEnabled) { mutableStateOf(false) }
     var restoreCustomThemeFocus by remember { mutableStateOf(false) }
     var appIconConfirmation by remember { mutableStateOf<AppIconOption?>(null) }
@@ -372,7 +372,7 @@ fun ThemeSettingsContent(
                 }
             }
 
-            if (notflixSettingsGroupVisible("ThemeSettingsScreen.appearance_settings_style")) SettingsGroupCard(
+            if (!com.nuvio.tv.mobile.rememberIsMobileView() && notflixSettingsGroupVisible("ThemeSettingsScreen.appearance_settings_style")) SettingsGroupCard(
                 modifier = Modifier.fillMaxWidth(),
                 title = stringResource(R.string.appearance_settings_style),
                 subtitle = stringResource(R.string.appearance_settings_style_subtitle)
@@ -418,6 +418,8 @@ fun ThemeSettingsContent(
                 }
             }
 
+            SectionScalingSettingsCard()
+
             if (notflixSettingsGroupVisible("ThemeSettingsScreen.appearance_app_icon_and_banner")) SettingsGroupCard(
                 modifier = Modifier.fillMaxWidth(),
                 title = stringResource(R.string.appearance_launcher_artwork),
@@ -432,27 +434,6 @@ fun ThemeSettingsContent(
                     onClick = {
                         viewModel.onEvent(ThemeSettingsEvent.DismissAppIconFailure)
                         showAppIconDialog = true
-                    }
-                )
-            }
-
-            SettingsGroupCard(
-                modifier = Modifier.fillMaxWidth(),
-                title = stringResource(R.string.appearance_icon_pack_title),
-                subtitle = stringResource(R.string.appearance_icon_pack_subtitle)
-            ) {
-                val currentPackName = remember(uiState.selectedIconPackPackage, uiState.installedIconPacks) {
-                    uiState.selectedIconPackPackage?.let { selected ->
-                        uiState.installedIconPacks.firstOrNull { it.packageName == selected }?.name ?: selected
-                    }
-                }
-                SettingsActionRow(
-                    title = stringResource(R.string.appearance_icon_pack_row_title),
-                    subtitle = stringResource(R.string.appearance_icon_pack_row_subtitle),
-                    value = currentPackName ?: stringResource(R.string.appearance_icon_pack_system_default),
-                    onClick = {
-                        viewModel.onEvent(ThemeSettingsEvent.RefreshIconPacks)
-                        showIconPackDialog = true
                     }
                 )
             }
@@ -522,9 +503,8 @@ fun ThemeSettingsContent(
             onOptionSelected = { tag ->
                 val previousTag = selectedTag
                 val newTag = tag ?: ""
-                context.getSharedPreferences("app_locale", android.content.Context.MODE_PRIVATE)
-                    .edit().putString("locale_tag", newTag).apply()
-                LocaleCache.localeTag = newTag
+                // Saved for the active profile only.
+                ProfileLocale.setTag(context, newTag)
                 selectedTag = tag
                 showLanguageDialog = false
                 if (previousTag != tag) {
@@ -551,19 +531,6 @@ fun ThemeSettingsContent(
                 showAppIconDialog = false
             },
             onToggleIptv = { viewModel.setIptvBranding(it) }
-        )
-    }
-
-    if (showIconPackDialog) {
-        IconPackPickerDialog(
-            installedPacks = uiState.installedIconPacks,
-            selectedPackage = uiState.selectedIconPackPackage,
-            isLoading = uiState.isLoadingIconPacks,
-            onSelect = { pkg ->
-                viewModel.onEvent(ThemeSettingsEvent.SelectIconPack(pkg))
-                showIconPackDialog = false
-            },
-            onDismiss = { showIconPackDialog = false }
         )
     }
 
@@ -603,7 +570,7 @@ private fun ThemeSwatchChip(
 
     Card(
         onClick = onClick,
-        modifier = modifier
+        modifier = modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
             .width(96.dp)
             .onFocusChanged { state ->
                 val nowFocused = state.isFocused
@@ -677,7 +644,7 @@ private fun SettingsStyleOptionCard(
 
     Card(
         onClick = onClick,
-        modifier = modifier
+        modifier = modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
             .onFocusChanged { state ->
                 val nowFocused = state.isFocused
                 if (isFocused != nowFocused) {

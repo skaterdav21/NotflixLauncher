@@ -81,7 +81,7 @@ internal class YouTubeTranslatedCaptions(
         val url = YouTubeMpdServer.segmentUrl(videoId, language, number) ?: return null
         val body = runCatching {
             http.newCall(Request.Builder().url(url).build()).execute().use { response ->
-                if (response.isSuccessful) response.body.string() else null
+                if (response.isSuccessful) response.body!!.string() else null
             }
         }.getOrNull() ?: return null
         return parse(body)

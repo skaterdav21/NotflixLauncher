@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Live TV fork: on-screen crash reports. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
@@ -30,30 +29,30 @@
             </intent-filter>
         </receiver>
 
-        <provider
-            android:name="com.nuvio.tv.livetv.crash.CrashCatcherInitProvider"
-            android:authorities="${applicationId}.livetv-crash-catcher"
+        <!-- Live TV fork: lets app buttons (Netflix, YouTube, music…) be used in Nuvio when the user turns it on. -->
+        <service
+            android:name="com.nuvio.tv.remote.helper.AppButtonHelperService"
             android:exported="false"
-            android:initOrder="1000" />
+            android:label="@string/app_buttons_service_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/app_button_helper" />
+        </service>
 
-        <activity
-            android:name="com.nuvio.tv.livetv.crash.CrashReportActivity"
-            android:exported="false"
-            android:excludeFromRecents="true"
-            android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen" />
-
-        <!-- Live TV fork: Nuvio One Live TV icons (one per icon color). The original Nuvio
-             icons stay available: Settings > Appearance > App icon > "Live TV badge on the icon". -->
-        <activity
-            android:name="com.nuvio.tv.launcher.AppIconDefault"
-            android:enabled="false"
-            tools:replace="android:enabled" />
-
+        <!-- Live TV fork: Nuvio One Live TV icons (one per icon color). Fork: the Nuvio TV Launcher icon (the
+             AppIconDefault alias in the main manifest) is the one enabled by default; these are the optional
+             "Live TV badge on the icon" versions (Settings > Appearance > App icon). This used to disable the
+             main alias with an <activity> element of the same name, which the manifest merger cannot match to an
+             <activity-alias>: the app then had two components with one name and launchers could not open it. -->
         <activity
             android:name="com.nuvio.tv.livetv.branding.IptvIconDefault"
             android:banner="@mipmap/iptv_banner"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density|uiMode|keyboard|keyboardHidden|navigation|layoutDirection|fontScale|locale"
-            android:enabled="true"
+            android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/iptv_ic_launcher"
             android:label="@string/app_name"

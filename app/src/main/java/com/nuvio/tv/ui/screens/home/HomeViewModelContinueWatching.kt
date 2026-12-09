@@ -658,7 +658,8 @@ internal fun HomeViewModel.loadContinueWatchingPipeline() {
                     )
                     val (mainItems, upcomingOnly) = splitUpcomingItems(
                         filterContinueWatchingForAge(initialItems),
-                        continueWatchingSortMode
+                        continueWatchingSortMode,
+                        upcomingRowShown
                     )
 
                     _uiState.update { state ->
@@ -758,7 +759,8 @@ internal fun HomeViewModel.loadContinueWatchingPipeline() {
                                 )
                                 val (partialMain, partialUpcoming) = splitUpcomingItems(
                                     filterContinueWatchingForAge(partialItems),
-                                    continueWatchingSortMode
+                                    continueWatchingSortMode,
+                                    upcomingRowShown
                                 )
                                 _uiState.update { state ->
                                     if (state.continueWatchingItems == partialMain && state.upcomingItems == partialUpcoming) {
@@ -1196,7 +1198,8 @@ internal fun HomeViewModel.loadContinueWatchingPipeline() {
                 )
                 val (normalMain, normalUpcoming) = splitUpcomingItems(
                     filterContinueWatchingForAge(normalItems),
-                    continueWatchingSortMode
+                    continueWatchingSortMode,
+                    upcomingRowShown
                 )
 
                 _uiState.update { state ->
@@ -1939,7 +1942,8 @@ private suspend fun HomeViewModel.enrichVisibleContinueWatchingItems(
     )
     val (enrichedMain, enrichedUpcoming) = splitUpcomingItems(
         allowedMergedItems,
-        continueWatchingSortMode
+        continueWatchingSortMode,
+        upcomingRowShown
     )
     _uiState.update { state ->
         if (state.continueWatchingItems == enrichedMain && state.upcomingItems == enrichedUpcoming) {
@@ -2089,9 +2093,11 @@ internal suspend fun HomeViewModel.filterContinueWatchingForAge(
  */
 internal fun splitUpcomingItems(
     items: List<ContinueWatchingItem>,
-    mode: ContinueWatchingSortMode
+    mode: ContinueWatchingSortMode,
+    upcomingRowShown: Boolean = true,
 ): Pair<List<ContinueWatchingItem>, List<ContinueWatchingItem>> {
-    if (mode != ContinueWatchingSortMode.SPLIT_UPCOMING) {
+    // With the Upcoming row off, nothing is split out: unaired episodes stay in Continue Watching.
+    if (mode != ContinueWatchingSortMode.SPLIT_UPCOMING || !upcomingRowShown) {
         // Live TV fork: the Calendar's cards (new episodes of shows whose bell is rung, and the
         // Upcoming row) go in here, where every update of Continue Watching passes.
         return com.nuvio.tv.livetv.calendar.CalendarHomeFeed.apply(items, emptyList())
@@ -2238,7 +2244,19 @@ private suspend fun HomeViewModel.enrichInProgressItem(
         return@coroutineScope item
     }
     val remainingEpisodes = if (isSeriesTypeCW(item.progress.contentType)) {
-        meta.remainingEpisodeCount(watchedEpisodes)
+        // The badge job's list is the same one the early publish above used, and it already
+        // excludes episodes that have not aired. Metadata can include those, so the smaller of
+        // the two is the honest count. Taking one and then the other is what made the badge
+        // alternate between two numbers.
+        val fromMeta = meta.remainingEpisodeCount(watchedEpisodes)
+        val fromCache = cachedAiredEpisodes(item.progress.contentId)?.let { episodes ->
+            remainingEpisodeCountFrom(episodes, watchedEpisodes)
+        }
+        when {
+            fromMeta == null -> fromCache
+            fromCache == null -> fromMeta
+            else -> minOf(fromMeta, fromCache)
+        }
     } else {
         null
     }
@@ -2345,7 +2363,17 @@ private suspend fun HomeViewModel.enrichNextUpItem(
 
     val meta = resolveMetaForProgress(progressSeed, metaCache, debug) ?: return@coroutineScope item
     val remainingEpisodes = if (isSeriesTypeCW(progressSeed.contentType)) {
-        meta.remainingEpisodeCount(watchedEpisodes)
+        // Reconciled with the early publish above for the same reason as the in-progress branch:
+        // two different sources publishing two different counts made the badge alternate.
+        val fromMeta = meta.remainingEpisodeCount(watchedEpisodes)
+        val fromCache = cachedAiredEpisodes(progressSeed.contentId)?.let { episodes ->
+            remainingEpisodeCountFrom(episodes, watchedEpisodes)
+        }
+        when {
+            fromMeta == null -> fromCache
+            fromCache == null -> fromMeta
+            else -> minOf(fromMeta, fromCache)
+        }
     } else {
         null
     }
@@ -3144,7 +3172,11 @@ private suspend fun HomeViewModel.applyContinueWatchingEnrichmentOverlay(
                         airDateLabel = effectiveOverlay.airDateLabel ?: item.info.airDateLabel,
                         releaseTimestamp = effectiveOverlay.releaseTimestamp ?: item.info.releaseTimestamp,
                         contentLanguage = effectiveOverlay.contentLanguage ?: item.info.contentLanguage,
-                        mdbListRatings = effectiveOverlay.mdbListRatings ?: item.info.mdbListRatings
+                        mdbListRatings = effectiveOverlay.mdbListRatings ?: item.info.mdbListRatings,
+                        // Carried like every other field. Leaving it out wiped the "N EP left"
+                        // badge at the start of each enrichment cycle, then the cycle's own
+                        // enrichment put it back — which is what made the badge flash.
+                        remainingEpisodes = effectiveOverlay.remainingEpisodes ?: item.info.remainingEpisodes
                     ))
                 }
                 is ContinueWatchingItem.InProgress -> {
@@ -3164,7 +3196,9 @@ private suspend fun HomeViewModel.applyContinueWatchingEnrichmentOverlay(
                         genres = overlay.genres.ifEmpty { item.genres },
                         releaseInfo = overlay.releaseInfo ?: item.releaseInfo,
                         contentLanguage = overlay.contentLanguage ?: item.contentLanguage,
-                        mdbListRatings = overlay.mdbListRatings ?: item.mdbListRatings
+                        mdbListRatings = overlay.mdbListRatings ?: item.mdbListRatings,
+                        // See the next-up branch above: dropping this flashed the badge.
+                        remainingEpisodes = overlay.remainingEpisodes ?: item.remainingEpisodes
                     )
                 }
             }
@@ -3554,6 +3588,11 @@ internal fun HomeViewModel.removeContinueWatchingPipeline(
     episode: Int? = null,
     isNextUp: Boolean = false
 ) {
+    // A YouTube video comes off its own row only; its history and saved place are left alone.
+    if (com.nuvio.tv.youtube.YouTubeProgress.isYouTubeId(contentId)) {
+        com.nuvio.tv.youtube.YouTubeProgress.hideFromContinueWatching(appContext, contentId)
+        return
+    }
     if (isNextUp) {
         val dismissKey = nextUpDismissKey(contentId, season, episode)
         _uiState.update { state ->
@@ -3661,7 +3700,9 @@ internal fun NextUpInfo.withSeriesFieldsFrom(source: NextUpInfo): NextUpInfo = c
     genres = source.genres.ifEmpty { genres },
     releaseInfo = source.releaseInfo ?: releaseInfo,
     contentLanguage = source.contentLanguage ?: contentLanguage,
-    mdbListRatings = source.mdbListRatings ?: mdbListRatings
+    mdbListRatings = source.mdbListRatings ?: mdbListRatings,
+    // Without this the "N EP left" badge vanished whenever the card changed episode.
+    remainingEpisodes = source.remainingEpisodes ?: remainingEpisodes
 )
 
 /** [withSeriesFieldsFrom] for a card that was in progress, e.g. an episode marked watched mid-way. */
@@ -3673,5 +3714,7 @@ internal fun NextUpInfo.withSeriesFieldsFrom(source: ContinueWatchingItem.InProg
     genres = source.genres.ifEmpty { genres },
     releaseInfo = source.releaseInfo ?: releaseInfo,
     contentLanguage = source.contentLanguage ?: contentLanguage,
-    mdbListRatings = source.mdbListRatings ?: mdbListRatings
+    mdbListRatings = source.mdbListRatings ?: mdbListRatings,
+    // Same reason as the overload above: the badge must survive the move to Next Up.
+    remainingEpisodes = source.remainingEpisodes ?: remainingEpisodes
 )

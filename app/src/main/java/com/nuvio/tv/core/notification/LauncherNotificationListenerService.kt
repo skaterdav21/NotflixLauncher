@@ -145,6 +145,8 @@ class LauncherNotificationListenerService : NotificationListenerService() {
         loadDismissedSignatures()
         Log.d(TAG, "Notification listener connected")
         refreshActiveNotifications()
+        // Launcher: notification access is also what lets a Home app see other apps' media (the Now playing card).
+        com.nuvio.tv.core.media.NowPlaying.start(this, android.content.ComponentName(this, LauncherNotificationListenerService::class.java))
         // The user was sent to Settings to turn this on: bring the setup back in front of them.
         if (com.nuvio.tv.core.launcher.LauncherSetup.consumeAwaitingSettings(this)) {
             com.nuvio.tv.core.launcher.LauncherSetup.bringToFront(this)
@@ -156,6 +158,7 @@ class LauncherNotificationListenerService : NotificationListenerService() {
         if (instance == this) {
             instance = null
         }
+        com.nuvio.tv.core.media.NowPlaying.stop()
         Log.d(TAG, "Notification listener disconnected")
     }
 
@@ -164,6 +167,7 @@ class LauncherNotificationListenerService : NotificationListenerService() {
         sbn ?: return
         refreshActiveNotifications()
     }
+
 
     override fun onNotificationRemoved(sbn: StatusBarNotification?) {
         super.onNotificationRemoved(sbn)

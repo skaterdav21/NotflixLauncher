@@ -42,6 +42,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.key
@@ -114,8 +115,6 @@ import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.ContinueWatchingCardStyle
 import com.nuvio.tv.domain.model.PLACEHOLDER_IMAGE_URL
 import com.nuvio.tv.domain.model.isPlaceholder
-import com.nuvio.tv.ui.components.appMoveKeys
-import com.nuvio.tv.ui.components.clampedStep
 import com.nuvio.tv.ui.components.ContinueWatchingCard
 import com.nuvio.tv.ui.components.UPCOMING_SCHEDULE_CARD_WIDTH
 import com.nuvio.tv.ui.components.continueWatchingArtworkHeight
@@ -336,9 +335,18 @@ private fun ModernCatalogRowItem(
         }
     }
 
+    // Claim the highlight once, when this card BECOMES the row's target. It used to re-run for as
+    // long as isTargetItem stayed true, and isTargetItem is true the whole time the row is active —
+    // so any moment the card was not focused (moving up into the Live TV row above it, for one)
+    // pulled the highlight straight back down here. Re-arming on `isCardFocused` as well would keep
+    // that behaviour, so only the false→true change of isTargetItem triggers it.
+    var claimedForTarget by remember { mutableStateOf(false) }
     LaunchedEffect(isTargetItem) {
-        if (isTargetItem && !isCardFocused) {
-            runCatching { requester.requestFocus() }
+        if (isTargetItem && !claimedForTarget) {
+            claimedForTarget = true
+            if (!isCardFocused) runCatching { requester.requestFocus() }
+        } else if (!isTargetItem) {
+            claimedForTarget = false
         }
     }
 
@@ -501,6 +509,8 @@ internal fun ModernRowSection(
     @Suppress("NAME_SHADOWING") val loadMoreRequestedTotals = loadMoreRequestedTotals.value
     @Suppress("NAME_SHADOWING") val itemFocusRequesters = itemFocusRequesters.value
     val rowKey = row.key
+    val newUpcomingRow by com.nuvio.tv.livetv.calendar.CalendarHomeFeed.newUpcomingRowFlow.collectAsState()
+    val upcomingRowWidthScale = com.nuvio.tv.ui.components.rememberUpcomingHomeRowScale()
 
     // Per-row derived state: only invalidates when THIS row's focused index
     // changes, not when any other row's index changes in the shared map.
@@ -511,31 +521,7 @@ internal fun ModernRowSection(
     // Blocks vertical focus exit during placeholder→data transition.
     val blockingFocusExit = remember { mutableStateOf(false) }
 
-    // Launcher: the Apps row. Long-press on an app opens its menu (open, rename, move, app info).
-    val appsViewModel: com.nuvio.tv.core.apps.InstalledAppsViewModel? =
-        if (row.key == com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY) androidx.hilt.navigation.compose.hiltViewModel() else null
-    var contextMenuApp by remember { mutableStateOf<com.nuvio.tv.core.apps.InstalledApp?>(null) }
-    val appMove = com.nuvio.tv.ui.components.rememberAppMoveState()
-    val appMoveContext = androidx.compose.ui.platform.LocalContext.current
-    contextMenuApp?.let { app ->
-        val shown = row.items.list.mapNotNull { (it.payload as? ModernPayload.InstalledApp)?.app }
-        val index = shown.indexOfFirst { it.packageName == app.packageName }
-        if (appsViewModel == null || index < 0) contextMenuApp = null else com.nuvio.tv.ui.components.InstalledAppActionsDialog(
-            app = app,
-            canMove = shown.size > 1,
-            onOpen = { appsViewModel.launch(app) },
-            onMove = {
-                appMove.pickUp(app.packageName)
-                android.widget.Toast.makeText(appMoveContext, R.string.app_move_hint, android.widget.Toast.LENGTH_SHORT).show()
-            },
-            onAppInfo = { appsViewModel.openAppInfo(app) },
-            onRename = { appsViewModel.rename(app, it) },
-            iconChooser = appsViewModel.iconChooser(app),
-            onSetHidden = { appsViewModel.setHidden(app, it) },
-            onSetHiddenOnPage = { appsViewModel.setHiddenOnPage(app, it) },
-            onDismiss = { contextMenuApp = null }
-        )
-    }
+    val appsRow = rememberModernAppsRow(row)
 
     // Item keys carry item identity, which the placeholder the ring sits on loses when real data
     // arrives: its key changes and Compose tears the focused node down. Lend that one card a
@@ -576,8 +562,9 @@ internal fun ModernRowSection(
         }
         val rowTitle = row.title
         val textColor = NuvioTheme.colors.TextPrimary
-        val textModifier = remember(rowTitleBottom) {
-            Modifier.padding(start = 52.dp, bottom = rowTitleBottom)
+        val titleStart = com.nuvio.tv.mobile.mobileHomeRowPadding(52.dp) // Fork: narrower on a phone
+        val textModifier = remember(rowTitleBottom, titleStart) {
+            Modifier.padding(start = titleStart, bottom = rowTitleBottom)
         }
         Row(modifier = textModifier, verticalAlignment = Alignment.CenterVertically) {
             Text(
@@ -585,6 +572,7 @@ internal fun ModernRowSection(
                 style = rowTitleStyle.copy(textDirection = rowTitle.contentTextDirection()),
                 color = textColor
             )
+            com.nuvio.tv.mobile.MobileRowArrow(row.catalogId, row.addonId, row.apiType) // Fork: ">" opens the list as a grid on a phone
             // Live TV fork: "Live TV ▲" hint when this is the top row.
             com.nuvio.tv.livetv.home.LiveTvHomeHint()
         }
@@ -602,6 +590,7 @@ internal fun ModernRowSection(
         }
 
         val firstItemKey = row.items.list.firstOrNull()?.key
+        LauncherKeepRowAtStart(rowListState, firstItemKey, isActiveRow) // Fork: a row that was at its start stays there when items are added in front
 
         // When placeholder items are replaced by real data and this row
         // is the active row, re-request focus on the first real item.
@@ -686,7 +675,7 @@ internal fun ModernRowSection(
         }
 
         val density = LocalDensity.current
-        val rowStartPadding = 52.dp
+        val rowStartPadding = com.nuvio.tv.mobile.mobileHomeRowPadding(52.dp)
         val context = LocalContext.current
         val imageLoader = context.imageLoader
 
@@ -703,18 +692,21 @@ internal fun ModernRowSection(
             continueWatchingCardWidth,
             continueWatchingCardHeight,
             useEpisodeThumbnails,
-            blurUnwatchedEpisodes
+            blurUnwatchedEpisodes,
+            newUpcomingRow
         ) {
             if (!isActiveRow() || isVerticalRowsScrollingState.value) return@LaunchedEffect
             delay(150) // Wait before spamming image requests to survive rapid vertical D-pad scrolls!
-            val isUpcomingRow = row.key == MODERN_UPCOMING_ROW_KEY
+            val isUpcomingRow = row.key == MODERN_UPCOMING_ROW_KEY && newUpcomingRow
             val cwWidthPx = with(density) {
                 continueWatchingArtworkWidth(
                     continueWatchingCardStyle, continueWatchingCardWidth, continueWatchingCardHeight, isUpcomingRow
                 ).roundToPx()
             }
             val cwHeightPx = with(density) {
-                continueWatchingArtworkHeight(continueWatchingCardHeight, isUpcomingRow).roundToPx()
+                com.nuvio.tv.ui.components.continueWatchingArtworkHeight(
+                    continueWatchingCardHeight, isUpcomingRow
+                ).roundToPx()
             }
             fun imageUrlAndKey(item: ModernCarouselItem): Pair<String, MemoryCache.Key>? {
                 return when (val payload = item.payload) {
@@ -942,7 +934,7 @@ internal fun ModernRowSection(
                 }
         }
 
-        CompositionLocalProvider(LocalBringIntoViewSpec provides horizontalBringIntoViewSpec) {
+        CompositionLocalProvider(LocalBringIntoViewSpec provides rememberRowEndEase(horizontalBringIntoViewSpec, rowListState)) { // Fork: ease into a row's end
             val usesPlaceholderShimmer = row.showsPlaceholderShimmer()
             val placeholderShimmerOffsetState = if (usesPlaceholderShimmer) {
                 sharedPlaceholderShimmerOffsetState
@@ -950,59 +942,13 @@ internal fun ModernRowSection(
                 null
             }
 
-            // Launcher: while an app is carried along the Apps row, keep it on screen and give it the focus after each step.
-            // Without this the focus ring stayed on whichever tile sat in the same place on screen (a neighbour), not on the
-            // app being moved, and the moved app could be partly off the edge.
-            val carriedAppIndex = row.items.list.indexOfFirst {
-                (it.payload as? ModernPayload.InstalledApp)?.app?.packageName == appMove.carrying
-            }
-            // Moving an app: the carried tile keeps the focus (see isTarget below), the reordered list lands a few frames
-            // after the key press, and the row keeps its scroll position by index when it does. Left alone the row
-            // re-anchors on the moved tile, which made every other tile jump a slot (and the focus used to go to the
-            // neighbour first, scrolling the row one tile, before the reorder arrived: the smooth-then-snap on each step).
-            val moveHolder = remember { object { var seenIndex = -1; var before: Pair<Int, Int>? = null } }
-            androidx.compose.runtime.SideEffect {
-                if (appMove.carrying == null) {
-                    moveHolder.seenIndex = -1
-                    moveHolder.before = null
-                } else if (carriedAppIndex != moveHolder.seenIndex) {
-                    val before = moveHolder.before
-                    if (moveHolder.seenIndex >= 0 && before != null) rowListState.requestScrollToItem(before.first, before.second)
-                    moveHolder.seenIndex = carriedAppIndex
-                }
-            }
-            LaunchedEffect(appMove.carrying, carriedAppIndex) {
-                if (appMove.carrying == null || carriedAppIndex < 0) return@LaunchedEffect
-                // The row's focus index follows the app (it is where the carried tile is now).
-                onRowItemFocused(row.key, carriedAppIndex, false)
-                // Keep it on screen with one smooth scroll by however much of it sticks out.
-                val info = rowListState.layoutInfo
-                val item = info.visibleItemsInfo.firstOrNull { it.index == carriedAppIndex }
-                val end = info.viewportEndOffset - info.afterContentPadding
-                when {
-                    item == null -> rowListState.scrollToItem(carriedAppIndex)
-                    item.offset + item.size > end -> rowListState.animateScrollBy((item.offset + item.size - end).toFloat())
-                    item.offset < info.viewportStartOffset -> rowListState.animateScrollBy((item.offset - info.viewportStartOffset).toFloat())
-                }
-            }
+            ModernAppsRowEffects(appsRow, rowListState, onRowItemFocused)
 
             LazyRow(
                 state = rowListState,
                 modifier = Modifier
                     .recompositionHighlighter()
-                    // Launcher: an app picked up with "Move" is carried along the Apps row by the D-pad.
-                    .appMoveKeys(appMove) { delta ->
-                        val vm = appsViewModel ?: return@appMoveKeys
-                        val shownApps = row.items.list.mapNotNull { (it.payload as? ModernPayload.InstalledApp)?.app }
-                        val carried = shownApps.firstOrNull { it.packageName == appMove.carrying } ?: return@appMoveKeys
-                        val from = shownApps.indexOf(carried)
-                        val step = clampedStep(from, delta, shownApps.lastIndex)
-                        if (step != 0) {
-                            // Remember where the row is scrolled to, to restore it when the reordered list lands.
-                            moveHolder.before = rowListState.firstVisibleItemIndex to rowListState.firstVisibleItemScrollOffset
-                            vm.move(carried, step)
-                        }
-                    }
+                    .then(appsRow.moveKeysModifier(rowListState))
                     .focusRequester(rowFocusRequester)
                     .focusRestorer {
                         val savedIdx = rowFocusedIndex.value
@@ -1036,9 +982,10 @@ internal fun ModernRowSection(
                 ) { index, item ->
                     val requester = itemFocusRequesters.getOrPut(index) { FocusRequester() }
                     val isContinueWatchingRow = row.key == MODERN_CONTINUE_WATCHING_ROW_KEY || row.key == MODERN_UPCOMING_ROW_KEY || row.key == MODERN_ON_DEMAND_ROW_KEY || row.key == MODERN_YOUTUBE_ROW_KEY
-                    // On Demand and YouTube cards have no Nuvio details page behind them, so no options menu.
+                    // On Demand cards have no Nuvio details page behind them, so no options menu. A
+                    // YouTube card gets one too (Start from beginning, Remove), without the details button.
                     val onShowOptionsForRow = remember(row.key, onContinueWatchingOptions) {
-                        if (row.key == MODERN_ON_DEMAND_ROW_KEY || row.key == MODERN_YOUTUBE_ROW_KEY) {
+                        if (row.key == MODERN_ON_DEMAND_ROW_KEY) {
                             { _: ContinueWatchingItem -> }
                         } else {
                             onContinueWatchingOptions
@@ -1066,62 +1013,25 @@ internal fun ModernRowSection(
                     }
 
                     when (val payload = item.payload) {
-                        is ModernPayload.InstalledApp -> {
-                            // Launcher: one app in the Apps row.
-                            // While an app is carried only that app takes the focus: the row's own focus index changes
-                            // before the reordered list arrives, and the neighbour used to be given the focus then.
-                            val carryingNow = appMove.carrying
-                            val wantsFocus = if (carryingNow != null) carryingNow == payload.app.packageName else isTargetItem
-                            LaunchedEffect(wantsFocus) {
-                                if (wantsFocus) runCatching { requester.requestFocus() }
-                            }
-                            val appsVm = appsViewModel
-                            if (appsVm != null) {
-                                com.nuvio.tv.ui.components.InstalledAppCard(
-                                    app = payload.app,
-                                    loadImage = appsVm::image,
-                                    onClick = {
-                                        onFocused()
-                                        appsVm.launch(payload.app)
-                                    },
-                                    onLongClick = { contextMenuApp = payload.app },
-                                    modifier = Modifier
-                                        .focusRequester(requester)
-                                        .onFocusChanged { if (it.isFocused) onFocused() },
-                                    width = com.nuvio.tv.ui.components.rememberHomeTile()?.width ?: 160.dp,
-                                    showLabel = false,
-                                    // The same corner as the poster cards in this row (the setting), so the tiles match.
-                                    cornerRadius = posterCardCornerRadius,
-                                    moving = appMove.carrying == payload.app.packageName,
-                                    quietFocus = appMove.carrying != null && appMove.carrying != payload.app.packageName,
-                                    // Tiles slide to their new place when the order changes (no fade in or out).
-                                    rootModifier = Modifier.animateItem(fadeInSpec = null, fadeOutSpec = null)
-                                )
-                            }
-                        }
+                        is ModernPayload.InstalledApp -> ModernAppsRowTile(appsRow, payload, isTargetItem, requester, onFocused, posterCardCornerRadius)
                         is ModernPayload.ContinueWatching -> {
-                            val isUpcoming = row.key == MODERN_UPCOMING_ROW_KEY
+                            val isUpcoming = row.key == MODERN_UPCOMING_ROW_KEY && newUpcomingRow
                             ModernContinueWatchingRowItem(
                                 payload = payload,
                                 requester = requester,
                                 isTargetItem = isTargetItem,
-                                cardWidth = if (isUpcoming) UPCOMING_SCHEDULE_CARD_WIDTH else continueWatchingCardWidth,
+                                cardWidth = (if (isUpcoming) {
+                                    com.nuvio.tv.ui.components.UPCOMING_SCHEDULE_CARD_WIDTH
+                                } else {
+                                    continueWatchingCardWidth
+                                }) * if (isUpcoming) upcomingRowWidthScale else 1f,
                                 imageHeight = continueWatchingCardHeight,
                                 blurUnwatchedEpisodes = blurUnwatchedEpisodes,
                                 useEpisodeThumbnails = useEpisodeThumbnails,
                                 continueWatchingCardStyle = continueWatchingCardStyle,
                                 continueWatchingCornerRadius = continueWatchingCornerRadius,
                                 onFocused = onFocused,
-                                // An upcoming episode isn't out yet, so selecting it shows its details instead of playing.
-                                onContinueWatchingClick = if (isUpcoming) {
-                                    { item ->
-                                        val (id, type) = when (item) {
-                                            is ContinueWatchingItem.InProgress -> item.progress.contentId to item.progress.contentType
-                                            is ContinueWatchingItem.NextUp -> item.info.contentId to item.info.contentType
-                                        }
-                                        onNavigateToDetail(id, type, "")
-                                    }
-                                } else onContinueWatchingClick,
+                                onContinueWatchingClick = onContinueWatchingClick,
                                 onShowOptions = onShowOptionsForRow,
                                 isUpcomingCard = isUpcoming
                             )
@@ -1333,10 +1243,11 @@ private fun ModernCarouselCard(
         else -> baseImageUrl
     }
     // GIF overlay: shown on top of the base image only when focused and loaded
+    val gifFocus = rememberSettledFocus(isFocused) // Fork: GIF only on the card focus stops on
     val focusGifUrl = when {
         payload == null -> null
         !payload.focusGifEnabled -> null
-        isFocused -> payload.focusGifUrl
+        gifFocus -> payload.focusGifUrl
         else -> null
     }
     val imageContentScale = when (item.payload) {
@@ -1437,7 +1348,7 @@ private fun ModernCarouselCard(
             shape = cardShape
         )
     }
-    val effectiveFocusedBorder = if (isFastScrolling) transparentFocusBorder else focusedBorder
+    val effectiveFocusedBorder = if (isFastScrolling || com.nuvio.tv.mobile.rememberIsMobileView()) transparentFocusBorder else focusedBorder // Fork: nothing is highlighted on a phone
     val cardFocusGlow = when (payload) {
         is ModernPayload.CollectionFolder -> rememberArtworkBackedFocusGlow(
             imageUrl = imageUrl,
@@ -1446,7 +1357,7 @@ private fun ModernCarouselCard(
         )
         else -> Glow.None
     }
-    val effectiveFocusGlow = if (isFastScrolling) Glow.None else cardFocusGlow
+    val effectiveFocusGlow = if (isFastScrolling || com.nuvio.tv.mobile.rememberIsMobileView()) Glow.None else cardFocusGlow // Fork: no glow on a phone
     val titleStyle = remember(titleMedium) {
         titleMedium.copy(fontWeight = FontWeight.Medium)
     }

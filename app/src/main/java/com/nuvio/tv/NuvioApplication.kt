@@ -95,6 +95,11 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
         // Before super.onCreate(): Hilt creates injected services there, and the budget is read once.
         com.nuvio.tv.core.launcher.StartupTiming.mark(this, "Application.onCreate start")
         MemoryBudget.init(this)
+        com.nuvio.tv.data.local.BadStreamLinks.init(this)
+        com.nuvio.tv.core.player.StreamThroughputStore.init(this)
+        com.nuvio.tv.core.player.PlaybackDeviceSupport.init(this)
+        // The decoder and screen checks query the system once; do that now, off the main thread, so the first sort isn't slow.
+        Thread { com.nuvio.tv.core.player.PlaybackDeviceSupport.warm() }.start()
         super.onCreate()
         com.nuvio.tv.core.launcher.StartupTiming.mark(this, "dependency graph ready (super.onCreate)")
         PluginRuntimeHooks.onApplicationCreate(this)
@@ -126,6 +131,7 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
             // Launcher: keeps this app's own accessibility service switched on once the phone setup has
             // granted the permission. Reads system settings, so it runs off the main thread.
             runCatching { com.nuvio.tv.core.launcher.AccessibilityWatchdog.start(this) }
+            runCatching { com.nuvio.tv.core.launcher.LauncherIdleCompile.arm(this) } // Launcher: speed-up compile at standby
         }
         com.nuvio.tv.ui.screens.home.NotflixCountryPreference.initialize(this)
         com.nuvio.tv.ui.appearance.NotflixAccent.initialize(this)
@@ -224,6 +230,7 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
                     .maxSizeBytes(200L * 1024 * 1024)
                     .build()
             }
+            .let { com.nuvio.tv.core.launcher.LauncherImageLimits.capToScreen(it, this) } // Launcher: no decode larger than the screen
             .crossfade(false)
             .precision(coil3.size.Precision.INEXACT)
             .allowHardware(false)

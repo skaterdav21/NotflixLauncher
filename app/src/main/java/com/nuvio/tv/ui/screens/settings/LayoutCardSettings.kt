@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.compose.foundation.BorderStroke
@@ -185,6 +186,12 @@ internal fun LayoutContinueWatchingSection(
             checked = uiState.showUnairedNextUp,
             onToggle = { onEvent(LayoutSettingsEvent.SetShowUnairedNextUp(!uiState.showUnairedNextUp)) }
         )
+        SettingsToggleRow(
+            title = stringResource(R.string.layout_upcoming_row_enabled),
+            subtitle = stringResource(R.string.layout_upcoming_row_enabled_sub),
+            checked = uiState.upcomingRowEnabled,
+            onToggle = { onEvent(LayoutSettingsEvent.SetUpcomingRowEnabled(!uiState.upcomingRowEnabled)) }
+        )
         SettingsActionRow(
             settingId = "LayoutCardSettings.layout_cw_click_action",
             title = stringResource(R.string.layout_cw_click_action),
@@ -342,6 +349,10 @@ internal fun LayoutPosterCardSection(
         PresetOption(stringResource(R.string.layout_preset_comfort), 134),
         PresetOption(stringResource(R.string.layout_preset_large), 140)
     )
+    val rowWidthOptions = listOf(
+        PresetOption(stringResource(R.string.layout_preset_tiny), 88),
+        PresetOption(stringResource(R.string.layout_preset_extra_compact), 96)
+    ) + widthOptions
     val radiusOptions = listOf(
         PresetOption(stringResource(R.string.layout_preset_sharp), 0),
         PresetOption(stringResource(R.string.layout_preset_subtle), 4),
@@ -350,14 +361,26 @@ internal fun LayoutPosterCardSection(
         PresetOption(stringResource(R.string.layout_preset_pill), 16)
     )
 
-    // The same six sizes as the poster Width below, and a tile is the size of a landscape poster at that preset, so
-    // with Landscape Poster Mode on, a tile and a poster at the same preset match. Until one is chosen the tiles
-    // follow the poster Width.
+    // The same six sizes as the poster Width below. A tile is the size of a landscape poster at
+    // that preset, so with Landscape Poster Mode on a tile and a poster at the same preset match.
+    // Until one is chosen the tiles follow the poster Width.
     ChoiceSettingRow(
         title = stringResource(R.string.layout_tile_size),
         selectedValue = uiState.homeTileWidthDp ?: uiState.posterCardWidthDp,
         options = widthOptions,
         onSelected = { width -> onEvent(LayoutSettingsEvent.SetHomeTileWidth(width)) }
+    )
+    ChoiceSettingRow(
+        title = stringResource(R.string.layout_live_tv_row_width),
+        selectedValue = uiState.liveTvRowWidthDp,
+        options = rowWidthOptions,
+        onSelected = { width -> onEvent(LayoutSettingsEvent.SetLiveTvRowWidth(width)) }
+    )
+    ChoiceSettingRow(
+        title = stringResource(R.string.layout_upcoming_row_width),
+        selectedValue = uiState.upcomingRowWidthDp,
+        options = rowWidthOptions,
+        onSelected = { width -> onEvent(LayoutSettingsEvent.SetUpcomingRowWidth(width)) }
     )
     ChoiceSettingRow(
         title = stringResource(R.string.layout_card_width),
@@ -499,7 +522,7 @@ private fun CwStyleCard(
 
     Card(
         onClick = onClick,
-        modifier = modifier
+        modifier = modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
             .onFocusChanged { state ->
                 val nowFocused = state.isFocused
                 if (isFocused != nowFocused) {
@@ -875,7 +898,7 @@ private fun CardDepthResetButton(
     val shape = RoundedCornerShape(SettingsSecondaryCardRadius)
     Button(
         onClick = onClick,
-        modifier = modifier,
+        modifier = modifier.mobileTap(onClick = { onClick() }),
         shape = ButtonDefaults.shape(shape = shape),
         colors = ButtonDefaults.colors(
             containerColor = NuvioTheme.colors.Background,

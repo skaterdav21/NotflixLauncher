@@ -718,6 +718,7 @@ private fun ManageFromPhoneCard(
     onClick: () -> Unit,
     focusRequester: FocusRequester
 ) {
+    if (com.nuvio.tv.mobile.rememberIsMobileView()) return // Fork: the phone cannot scan its own QR code
     var isFocused by remember { mutableStateOf(false) }
 
     Surface(

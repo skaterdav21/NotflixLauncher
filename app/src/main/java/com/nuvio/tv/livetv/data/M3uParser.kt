@@ -16,7 +16,8 @@ data class M3uEntry(
     val catchup: CatchupInfo?,
     val drm: com.nuvio.tv.livetv.model.DrmInfo? = null,
     /** "tvg-shift" (hours in the playlist), in minutes. */
-    val tvgShiftMinutes: Int = 0
+    val tvgShiftMinutes: Int = 0,
+    val guideLanguage: String? = null
 )
 
 data class M3uPlaylist(
@@ -26,7 +27,7 @@ data class M3uPlaylist(
 
 /**
  * Streaming M3U / M3U8 (extended) parser. Handles the attributes IPTV providers
- * actually use: tvg-id, tvg-name, tvg-logo, group-title, tvg-chno, catchup*,
+ * actually use: tvg-id, tvg-name, tvg-logo, group-title, tvg-chno, tvg-language, catchup*,
  * #EXTGRP, #EXTVLCOPT user agent / referrer and Kodi style "url|User-Agent=..".
  */
 object M3uParser {
@@ -39,8 +40,14 @@ object M3uParser {
      * away instead of being fully read and then thrown away.
      */
     fun parse(reader: BufferedReader, skip: ((String) -> Boolean)? = null): M3uPlaylist {
-        val epgUrls = mutableListOf<String>()
         val entries = ArrayList<M3uEntry>(4096)
+        val epgUrls = read(reader, skip) { entries += it }
+        return M3uPlaylist(epgUrls, entries)
+    }
+
+    /** Delivers each entry immediately; callers that build channels need not retain a second list. */
+    fun read(reader: BufferedReader, skip: ((String) -> Boolean)? = null, onEntry: (M3uEntry) -> Unit): List<String> {
+        val epgUrls = mutableListOf<String>()
 
         var pendingInfo: String? = null
         var pendingGroup: String? = null
@@ -108,11 +115,10 @@ object M3uParser {
                             val v = pendingProps[key]
                             if (!v.isNullOrBlank()) v.split('&').forEach { part ->
                                 val k = part.substringBefore('=').trim()
-                                if (k.isNotEmpty()) pendingHeaders[normalizeHeader(k)] =
-                                    runCatching { java.net.URLDecoder.decode(part.substringAfter('=', ""), "UTF-8") }.getOrDefault(part.substringAfter('=', ""))
+                                if (k.isNotEmpty()) pendingHeaders[normalizeHeader(k)] = decodeHeaderValue(part.substringAfter('=', ""))
                             }
                         }
-                        entries.add(buildEntry(
+                        onEntry(buildEntry(
                             info, pendingGroup, line,
                             if (pendingHeaders.isEmpty()) emptyMap() else pendingHeaders.toMap(),
                             headerCatchup,
@@ -126,7 +132,7 @@ object M3uParser {
                 }
             }
         }
-        return M3uPlaylist(epgUrls.distinct(), entries)
+        return epgUrls.distinct()
     }
 
     /**
@@ -149,13 +155,13 @@ object M3uParser {
         val headers = LinkedHashMap<String, String>()
         parts.getOrNull(1)?.takeIf { it.contains('=') }?.split('&')?.forEach { h ->
             val k = h.substringBefore('=').trim()
-            if (k.isNotEmpty()) headers[normalizeHeader(k)] = java.net.URLDecoder.decode(h.substringAfter('=', ""), "UTF-8")
+            if (k.isNotEmpty()) headers[normalizeHeader(k)] = decodeHeaderValue(h.substringAfter('=', ""))
         }
         // Newer Kodi style: license request headers on their own line.
         props["license_headers"]?.takeIf { it.isNotBlank() }?.split('&')?.forEach { h ->
             val k = h.substringBefore('=').trim()
             if (k.isNotEmpty()) headers[normalizeHeader(k)] =
-                runCatching { java.net.URLDecoder.decode(h.substringAfter('=', ""), "UTF-8") }.getOrDefault(h.substringAfter('=', ""))
+                decodeHeaderValue(h.substringAfter('=', ""))
         }
         if (license.isBlank() && scheme != "clearkey") return null
         return com.nuvio.tv.livetv.model.DrmInfo(
@@ -189,7 +195,7 @@ object M3uParser {
                 url = urlLine.substring(0, pipe)
                 urlLine.substring(pipe + 1).split('&').forEach { part ->
                     val k = part.substringBefore('=').trim()
-                    val v = java.net.URLDecoder.decode(part.substringAfter('=', ""), "UTF-8")
+                    val v = decodeHeaderValue(part.substringAfter('=', ""))
                     if (k.isNotEmpty()) headers[normalizeHeader(k)] = v
                 }
             }
@@ -223,7 +229,9 @@ object M3uParser {
             drm = drm,
             // Hours ("+2", "-1.5"); set on the #EXTM3U line, it's every channel's unless a channel has its own.
             tvgShiftMinutes = attrs["tvg-shift"]?.trim()?.removePrefix("+")?.replace(',', '.')?.toDoubleOrNull()
-                ?.takeIf { it.isFinite() && kotlin.math.abs(it) <= 24 }?.let { Math.round(it * 60).toInt() } ?: 0
+                ?.takeIf { it.isFinite() && kotlin.math.abs(it) <= 24 }?.let { Math.round(it * 60).toInt() } ?: 0,
+            guideLanguage = sequenceOf("audio-language", "tvg-language", "language")
+                .mapNotNull(attrs::get).firstOrNull { it.isNotBlank() }?.trim()?.take(256)
         )
     }
 
@@ -234,6 +242,10 @@ object M3uParser {
         "cookie" -> "Cookie"
         else -> key
     }
+
+    /** A malformed percent escape in an optional header must not invalidate the whole playlist. */
+    private fun decodeHeaderValue(value: String): String =
+        runCatching { java.net.URLDecoder.decode(value, "UTF-8") }.getOrDefault(value)
 
     /**
      * name="value" and name=value pairs on a line, read in one pass (this used to be two

@@ -35,6 +35,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.nuvio.tv.core.player.LocalBackgroundTrailerController
+import androidx.compose.ui.draw.drawBehind
 import com.nuvio.tv.ui.screens.cast.CastDetailScreen
 import java.util.WeakHashMap
 import com.nuvio.tv.ui.screens.detail.MetaDetailsScreen
@@ -130,10 +132,20 @@ internal fun DetailChildHost(
             }
         }
         if (overlayVisible) {
+            // Opaque, to hide what is under the page, except while a trailer is on screen. The
+            // trailer is drawn by one layer at the very bottom of the app, so an opaque box here
+            // covered it: a title opened from "More like this" or an actor's page played its
+            // trailer's sound over a black picture.
+            val trailerController = LocalBackgroundTrailerController.current
+            val pageColor = NuvioTheme.colors.Background
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(NuvioTheme.colors.Background)
+                    .drawBehind {
+                        val active = trailerController?.activeRequest
+                        val trailerShowing = active != null && trailerController.isRendering(active.videoUrl)
+                        if (!trailerShowing) drawRect(pageColor)
+                    }
             )
         }
         CompositionLocalProvider(LocalDetailChildOverlayVisible provides false) {
@@ -231,7 +243,8 @@ internal fun DetailChildHost(
                     )
                 ) { nestedEntry ->
                     val nestedArgs = nestedEntry.arguments
-                    Box(modifier = Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) {
+                    // No background of its own: the page paints one, unless its trailer is showing.
+                    Box(modifier = Modifier.fillMaxSize()) {
                     MetaDetailsScreen(
                         viewModel = hiltViewModel(nestedEntry),
                         heroBackdropUrl = nestedArgs?.getString("heroBackdropUrl")?.takeIf { it.isNotBlank() },

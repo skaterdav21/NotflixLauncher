@@ -39,7 +39,11 @@ private fun update(context: android.content.Context, viewModel: PlayerViewModel)
     if (timeline.isLive) { SeekThumbs.close(owner); return }
     if (c.isTorrentStream) { SeekThumbs.unsupported(owner, SeekThumbs.MSG_TORRENT); return }
     if (url.isBlank() || timeline.duration <= 0L) return
-    if (!url.startsWith("http://", true) && !url.startsWith("https://", true)) {
+    // A download kept on the share is served to the player from this device's own loopback server.
+    // Thumbnails would mean reading the whole file across the network again, so they are skipped.
+    if (url.startsWith("http://127.0.0.1:")) { SeekThumbs.close(owner); return }
+    val isDeviceFile = url.startsWith("file://", true)
+    if (!isDeviceFile && !url.startsWith("http://", true) && !url.startsWith("https://", true)) {
         SeekThumbs.unsupported(owner, "No thumbnails for this kind of link")
         return
     }

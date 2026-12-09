@@ -45,7 +45,23 @@ data class LiveTvRecording(
      * (for example `recordings/abc` or `abc`). Null means the recording's [id]; older
      * recordings predate this field.
      */
-    val smbDir: String? = null
+    val smbDir: String? = null,
+    /**
+     * The one file the recording's pieces were joined into when it finished, as a name inside
+     * [dir]. The pieces and playlists it replaced are gone, so this is the recording's media:
+     * what the player opens and what has to be kept.
+     */
+    val joinedFile: String? = null,
+    /** Waiting for its commercial check (finished recordings only). */
+    val commercialScanPending: Boolean = false,
+    /** The breaks found, as the EDL text ([RecordingCommercials]); null when not checked. */
+    val detectedCommercials: String? = null,
+    /** How many breaks the check found; -1 until a check finishes. */
+    val commercialBreakCount: Int = -1,
+    /** The last check failed (shown as "Couldn't check"). */
+    val commercialScanFailed: Boolean = false,
+    /** Recorded on another TV that shares this recordings folder (its own to keep or drop). */
+    val fromOtherTv: Boolean = false
 ) {
     val isRecording: Boolean get() = status == RecordingStatus.RECORDING
 
@@ -63,6 +79,11 @@ data class LiveTvRecording(
         put("expectedSec", expectedSec)
         put("smb", smb)
         put("smbDir", smbDir ?: "")
+        put("joinedFile", joinedFile ?: "")
+        if (commercialScanPending) put("commercialScanPending", true)
+        detectedCommercials?.let { put("detectedCommercials", it) }
+        if (commercialBreakCount >= 0) put("commercialBreakCount", commercialBreakCount)
+        if (commercialScanFailed) put("commercialScanFailed", true)
     }
 
     companion object {
@@ -89,7 +110,13 @@ data class LiveTvRecording(
                 fromCatchup = o.optBoolean("fromCatchup", false),
                 expectedSec = o.optDouble("expectedSec", 0.0).takeIf { !it.isNaN() } ?: 0.0,
                 smb = o.optBoolean("smb", false),
-                smbDir = o.optString("smbDir").ifBlank { null }
+                smbDir = o.optString("smbDir").ifBlank { null },
+                joinedFile = o.optString("joinedFile").ifBlank { null },
+                commercialScanPending = o.optBoolean("commercialScanPending", false),
+                detectedCommercials = if (o.isNull("detectedCommercials")) null else
+                    o.optString("detectedCommercials").takeIf { it.length <= RecordingCommercials.MAX_EDL_BYTES },
+                commercialBreakCount = o.optInt("commercialBreakCount", -1).coerceAtLeast(-1),
+                commercialScanFailed = o.optBoolean("commercialScanFailed", false)
             )
         }.getOrNull()
     }

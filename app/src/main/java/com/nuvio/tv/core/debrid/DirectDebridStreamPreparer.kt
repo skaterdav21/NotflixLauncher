@@ -98,7 +98,9 @@ class DirectDebridStreamPreparer @Inject constructor(
             installedAddonNames = installedAddonNames,
             selectedAddons = playerSettings.streamAutoPlaySelectedAddons,
             selectedPlugins = playerSettings.streamAutoPlaySelectedPlugins,
-            priorityList = playerSettings.streamAutoPlayPriorityList
+            priorityList = playerSettings.streamAutoPlayPriorityList,
+            qualityRules = playerSettings.streamQualityRules,
+            lowQualityGroups = playerSettings.streamLowQualityGroups
         )
         if (autoPlaySelection?.let { it.isDirectDebrid() || it.isCachedLocalDebridTorrent() } == true) {
             candidates.firstOrNull { it.preparationKey() == autoPlaySelection.preparationKey() }

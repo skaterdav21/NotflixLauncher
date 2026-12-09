@@ -61,7 +61,7 @@ class MetaPreviewEnricher @Inject constructor(
         mdbSettings: MDBListSettings?
     ): MetaPreview = coroutineScope {
         val tmdbDeferred = async {
-            val tmdbId = tmdbService.ensureTmdbId(item.id, item.apiType) ?: return@async null
+            val tmdbId = tmdbService.ensureTmdbId(item.id, item.apiType, fallbackImdbId = item.imdbId) ?: return@async null
             tmdbId.toIntOrNull()?.let { numericId ->
                 runCatching { tmdbService.tmdbToImdb(numericId, item.apiType) }
             }

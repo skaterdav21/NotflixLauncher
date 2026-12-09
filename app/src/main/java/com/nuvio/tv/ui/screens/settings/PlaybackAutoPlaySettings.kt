@@ -4,6 +4,7 @@ package com.nuvio.tv.ui.screens.settings
 
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import androidx.compose.ui.platform.LocalWindowInfo
+import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import android.view.KeyEvent
@@ -111,6 +112,7 @@ internal fun PlaybackStreamSelectionSection(
             StreamAutoPlayMode.FIRST_STREAM -> stringResource(R.string.autoplay_mode_first)
             StreamAutoPlayMode.REGEX_MATCH -> stringResource(R.string.autoplay_mode_regex)
             StreamAutoPlayMode.PRIORITY_LIST -> stringResource(R.string.autoplay_mode_priority)
+            StreamAutoPlayMode.QUALITY_RANK -> stringResource(R.string.autoplay_mode_quality)
         },
         onClick = { onOpenDialog(PlaybackDialog.STREAM_AUTO_PLAY_MODE) }
     )
@@ -131,6 +133,9 @@ internal fun PlaybackStreamSelectionSection(
             onClick = { onOpenDialog(PlaybackDialog.STREAM_AUTO_PLAY_PRIORITY) }
         )
     }
+
+    // Live TV fork: Best quality (Quality rules for every source) and the source list order.
+    QualityRulesRows(settings = settings, onUpdate = onUpdate)
 
     if (settings.streamAutoPlayMode == StreamAutoPlayMode.REGEX_MATCH) {
         SettingsActionRow(
@@ -554,6 +559,7 @@ private fun StreamAutoPlayModeDialog(
     val options = listOf(
         SettingsPickerOption(StreamAutoPlayMode.MANUAL, stringResource(R.string.autoplay_mode_manual), stringResource(R.string.autoplay_mode_manual_desc)),
         SettingsPickerOption(StreamAutoPlayMode.FIRST_STREAM, stringResource(R.string.autoplay_mode_first), stringResource(R.string.autoplay_mode_first_desc)),
+        SettingsPickerOption(StreamAutoPlayMode.QUALITY_RANK, stringResource(R.string.autoplay_mode_quality), stringResource(R.string.autoplay_mode_quality_desc)),
         SettingsPickerOption(StreamAutoPlayMode.REGEX_MATCH, stringResource(R.string.autoplay_mode_regex), stringResource(R.string.autoplay_mode_regex_desc)),
         SettingsPickerOption(StreamAutoPlayMode.PRIORITY_LIST, stringResource(R.string.autoplay_mode_priority), stringResource(R.string.autoplay_mode_priority_desc))
     )
@@ -565,7 +571,7 @@ private fun StreamAutoPlayModeDialog(
         onOptionSelected = onModeSelected,
         onDismiss = onDismiss,
         width = 460.dp,
-        maxHeight = 320.dp
+        maxHeight = 380.dp
     )
 }
 
@@ -685,7 +691,7 @@ internal fun StreamAutoPlayProviderSelectionDialog(
         ) {
             Card(
                 onClick = { selected = emptySet() },
-                modifier = Modifier
+                modifier = Modifier.mobileTap(onClick = { selected = emptySet() }) // Fork: a finger tap in the mobile view
                     .fillMaxWidth()
                     .then(if (focusedItem == null) Modifier.focusRequester(focusRequester) else Modifier)
                     .semantics {
@@ -1382,7 +1388,7 @@ private fun StreamRegexDialog(
 
                 Card(
                     onClick = { inputFocusRequester.requestFocus() },
-                    modifier = Modifier
+                    modifier = Modifier.mobileTap(onClick = { inputFocusRequester.requestFocus() }) // Fork: a finger tap in the mobile view
                         .fillMaxWidth()
                         .onFocusChanged { isInputFocused = it.isFocused || it.hasFocus },
                     colors = CardDefaults.colors(

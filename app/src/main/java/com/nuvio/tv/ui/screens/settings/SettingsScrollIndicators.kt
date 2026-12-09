@@ -74,6 +74,7 @@ internal fun BoxScope.SettingsHorizontalScrollIndicators(
     state: ScrollableState,
     modifier: Modifier = Modifier
 ) {
+    if (com.nuvio.tv.mobile.rememberIsMobileView()) return // Fork: a finger swipes the rail, no arrows
     AnimatedVisibility(
         visible = state.canScrollBackward,
         modifier = modifier

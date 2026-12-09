@@ -15,6 +15,7 @@ import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.core.tmdb.TmdbService
 import com.nuvio.tv.core.tmdb.TmdbMetadataService
 import com.nuvio.tv.data.local.TmdbSettingsDataStore
+import com.nuvio.tv.livetv.data.LiveTvPreferences
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -56,7 +57,8 @@ class ProfileSettingsViewModel @Inject constructor(
     private val metaRepository: MetaRepository,
     private val tmdbService: TmdbService,
     private val tmdbMetadataService: TmdbMetadataService,
-    tmdbSettings: TmdbSettingsDataStore
+    tmdbSettings: TmdbSettingsDataStore,
+    private val liveTvPreferences: LiveTvPreferences
 ) : ViewModel() {
 
     val profiles: StateFlow<List<UserProfile>> = profileManager.profiles
@@ -168,6 +170,7 @@ class ProfileSettingsViewModel @Inject constructor(
 
     fun deleteProfile(id: Int) {
         viewModelScope.launch {
+            liveTvPreferences.removeProfileData(id)
             profileManager.deleteProfile(id)
             profileSyncService.deleteProfileData(id)
             profileSyncService.pushToRemote()

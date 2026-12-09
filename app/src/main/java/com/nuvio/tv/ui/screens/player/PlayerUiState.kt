@@ -1,6 +1,7 @@
 package com.nuvio.tv.ui.screens.player
 
 import androidx.media3.common.C
+import androidx.media3.common.MimeTypes
 import androidx.media3.common.TrackGroup
 import androidx.media3.ui.AspectRatioFrameLayout
 import com.nuvio.tv.core.streams.CompiledStreamBadgeFilter
@@ -22,6 +23,7 @@ import com.nuvio.tv.domain.model.Subtitle
 import com.nuvio.tv.domain.model.Video
 import com.nuvio.tv.domain.model.WatchProgress
 import com.nuvio.tv.ui.components.SourceChipItem
+import java.util.Locale
 
 enum class PlayerExitReason {
     StillWatchingPrompt
@@ -65,6 +67,8 @@ sealed interface PostPlayMode {
 
 data class PlayerUiState(
     val isPlaying: Boolean = false,
+    /** Live TV fork: the current movie or episode is looping instead of ending. */
+    val repeatOne: Boolean = false,
     val isBuffering: Boolean = true,
     val playbackEnded: Boolean = false,
     val pendingExitReason: PlayerExitReason? = null,
@@ -92,6 +96,8 @@ data class PlayerUiState(
     val showPlaybackInfo: Boolean = false,
     /** Control-row buttons turned off in Playback settings. */
     val hiddenPlayerControls: Set<PlayerControlButton> = PlayerControlButton.defaultHidden,
+    /** Order of the movable control-row buttons, set in Playback > Player Interface. */
+    val playerControlOrder: List<PlayerControlButton> = PlayerControlButton.defaultOrder,
     /** Experimental seek-bar thumbnails, off unless the viewer turns them on. */
     val seekPreviewEnabled: Boolean = false,
     val playbackIssueReportsEnabled: Boolean = false,
@@ -137,6 +143,8 @@ data class PlayerUiState(
     val youTubePanelStartWithRecommendations: Boolean = false,
     /** The panel was opened by the player's Comments button. */
     val youTubePanelStartWithComments: Boolean = false,
+    /** The panel was opened by the player's Save to playlist button. */
+    val youTubePanelStartWithPlaylists: Boolean = false,
     /** 0 = video full screen, 1 = recommendations fill the screen and the video is scrolled away. */
     val youTubeScrollFraction: Float = 0f,
     /** The chosen video height; 0 is automatic. */
@@ -153,9 +161,13 @@ data class PlayerUiState(
     val subtitleAutoSyncLoading: Boolean = false,
     val subtitleAutoSyncLoadedTrackKey: String? = null,
     val showSpeedDialog: Boolean = false,
+    val showZoomDialog: Boolean = false,
+    /** Manual zoom (width, height, position) on top of the aspect mode; saved per show. */
+    val videoZoom: VideoZoom = VideoZoom.IDENTITY,
     val showMoreDialog: Boolean = false,
     // Subtitle style settings
     val subtitleStyle: SubtitleStyleSettings = SubtitleStyleSettings(),
+    val assSubtitleStyle: SubtitleStyleSettings = SubtitleStyleSettings(size = SubtitleStyleSettings.ASS_SIZE_DEFAULT),
     // Current video is HDR10/HDR10+/HLG/Dolby Vision; selects the HDR subtitle style when enabled
     val isHdrVideo: Boolean = false,
     // Addon subtitles
@@ -197,6 +209,8 @@ data class PlayerUiState(
     val partyBehind: Boolean = false,
     val partyBehindMs: Long? = null,
     // Stream sources side panel (for switching streams during playback)
+    /** The link that is playing stopped like a placeholder: the card offers the next best source. */
+    val deadLinkCardVisible: Boolean = false,
     val showSourcesPanel: Boolean = false,
     val isLoadingSourceStreams: Boolean = false,
     val sourceStreamsError: String? = null,
@@ -209,6 +223,8 @@ data class PlayerUiState(
     val showAddonLogo: Boolean = true,
     val streamBadgePlacement: StreamBadgePlacement = StreamBadgePlacement.BOTTOM,
     val playerBadgeFilters: List<CompiledStreamBadgeFilter> = emptyList(),
+    /** "Show in player" is on: built-in badges show, and the user's pack replaces them when it matches. */
+    val showPlayerBadges: Boolean = false,
     val error: String? = null,
     val showSwitchToMpvErrorAction: Boolean = false,
     val playbackIssueReportStatus: PlaybackIssueReportStatus = PlaybackIssueReportStatus.Idle,
@@ -296,8 +312,21 @@ data class PlayerUiState(
     val isEditingHdrSubtitleStyle: Boolean
         get() = isHdrVideo && subtitleStyle.hdrStyleEnabled
 
+    val effectiveAssSubtitleStyle: SubtitleStyleSettings
+        get() = assSubtitleStyle.forVideo(isHdrVideo)
+
+    val isAssSubtitleSelected: Boolean
+        get() {
+            selectedAddonSubtitle?.let { return PlayerSubtitleUtils.mimeTypeFromUrl(it.url) == MimeTypes.TEXT_SSA }
+            val codec = subtitleTracks.getOrNull(selectedSubtitleTrackIndex)?.codec?.lowercase(Locale.US) ?: return false
+            return codec.contains("ass") || codec.contains("ssa")
+        }
+
+    val isAssSubtitleStyleActive: Boolean
+        get() = isAssSubtitleSelected && (internalPlayerEngine == InternalPlayerEngine.MVP_PLAYER || useLibass)
+
     val editableSubtitleStyle: SubtitleStyleSettings
-        get() = subtitleStyle.editableForVideo(isHdrVideo)
+        get() = (if (isAssSubtitleStyleActive) assSubtitleStyle else subtitleStyle).editableForVideo(isHdrVideo)
 
     /** Brightness factor for the player controls and menus drawn over the video (1 = undimmed). */
     val playerControlsBrightness: Float
@@ -398,9 +427,9 @@ sealed class PlayerEvent {
     data object OnToggleControls : PlayerEvent()
     data object OnShowAudioOverlay : PlayerEvent()
     data object OnShowQualityOverlay : PlayerEvent()
-    data object OnShowYouTubePanel : PlayerEvent()
     data object OnShowYouTubeRecommendations : PlayerEvent()
     data object OnShowYouTubeComments : PlayerEvent()
+    data object OnShowYouTubePlaylists : PlayerEvent()
     data class OnSetYouTubeScrollFraction(val fraction: Float) : PlayerEvent()
     data class OnSelectVideoQuality(val height: Int) : PlayerEvent()
     data object OnShowSubtitleOverlay : PlayerEvent()
@@ -433,6 +462,13 @@ sealed class PlayerEvent {
     data object OnReloadSourceStreams : PlayerEvent()
     data class OnSourceAddonFilterSelected(val addonName: String?) : PlayerEvent()
     data class OnSourceStreamSelected(val stream: Stream) : PlayerEvent()
+    data class OnSourceStreamMarkedNotWorking(val stream: Stream) : PlayerEvent()
+    /** Mark the link that is playing now as not working (the player's Mark link button). */
+    object OnCurrentLinkMarkedNotWorking : PlayerEvent()
+    /** Dead-link card: play the next best source instead of the link that stopped. */
+    data object OnDeadLinkPlayNextBest : PlayerEvent()
+    /** Dead-link card: keep the current link playing (it stays marked). */
+    data object OnDeadLinkKeepWatching : PlayerEvent()
     data object OnDismissTransientOverlay : PlayerEvent()
     data object OnRetry : PlayerEvent()
     data object OnReportPlaybackIssue : PlayerEvent()
@@ -461,6 +497,7 @@ sealed class PlayerEvent {
     data class OnSetSubtitleShadowEnabled(val enabled: Boolean) : PlayerEvent()
     data class OnSetSubtitleShadowOpacity(val opacity: Int) : PlayerEvent()
     data class OnSetSubtitleShadowSize(val size: Int) : PlayerEvent()
+    data class OnSetSubtitleCustomizeAss(val enabled: Boolean) : PlayerEvent()
     data object OnResetSubtitleDefaults : PlayerEvent()
     data object OnToggleAspectRatio : PlayerEvent()
     data object OnToggleNotflixSharpen : PlayerEvent()
@@ -468,6 +505,9 @@ sealed class PlayerEvent {
     data object OnShowSleepTimerDialog : PlayerEvent()
     data object OnDismissSleepTimerDialog : PlayerEvent()
     data class OnSetSleepTimer(val minutes: Int?, val endOfEpisode: Boolean = false) : PlayerEvent()
+    data object OnShowZoomDialog : PlayerEvent()
+    data class OnAdjustVideoZoom(val axis: VideoZoomAxis, val steps: Int) : PlayerEvent()
+    data object OnResetVideoZoom : PlayerEvent()
     data object OnSwitchInternalPlayerEngine : PlayerEvent()
     data object OnSwitchToMpvPlayer : PlayerEvent()
     data object OnShowStreamInfo : PlayerEvent()

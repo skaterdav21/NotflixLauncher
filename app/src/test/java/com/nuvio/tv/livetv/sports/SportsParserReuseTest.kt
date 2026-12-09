@@ -229,7 +229,7 @@ class SportsParserReuseTest {
             .put(JSONObject().put("market", "home").put("names", JSONArray().put("Home TV").put("National TV")))
             .put(JSONObject().put("market", "other").put("names", JSONArray().put("Stream.com")))
         val competition = JSONObject().put("competitors", JSONArray().put(competitor(false)).put(competitor(true)))
-            .put("status", JSONObject().put("type", JSONObject().put("name", name).put("state", state).put("shortDetail", "8:34 - 3rd").put("description", "Stopped event"))
+            .put("status", JSONObject().put("type", JSONObject().put("name", name).put("state", state).put("shortDetail", "8:34 - 3rd").put("description", if (name == "STATUS_IN_PROGRESS" && state == "in") "In Progress" else "Stopped event"))
                 .put("period", 3).put("clock", 514).put("displayClock", "8:34"))
             .put("broadcasts", broadcasts).put("geoBroadcasts", JSONArray().put(JSONObject()
                 .put("market", JSONObject().put("type", "national")).put("media", JSONObject().put("shortName", "Geo Sports"))))

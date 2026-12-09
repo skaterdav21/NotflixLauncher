@@ -51,6 +51,8 @@ fun MetaPreviewDto.toDomainOrNull(
         trailers = mapTrailers(trailers, trailerStreams),
         trailerYtIds = collectTrailerYtIds(trailers, trailerStreams),
         sourceAddonBaseUrl = sourceAddonBaseUrl,
-        ratingSource = ratingSource
+        ratingSource = ratingSource,
+        // The date as sent, which Curio ages titles by; releaseInfo is often a range.
+        rawReleaseDate = released?.takeIf { it.isNotBlank() }
     )
 }

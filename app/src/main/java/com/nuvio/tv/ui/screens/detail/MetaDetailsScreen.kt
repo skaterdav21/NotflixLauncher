@@ -1,6 +1,8 @@
 package com.nuvio.tv.ui.screens.detail
 import androidx.compose.ui.platform.testTag
 
+import com.nuvio.tv.mobile.mobileScrollX
+import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.components.LocalPlaybackAvailability
 import com.nuvio.tv.ui.navigation.LocalDetailChildClosedEpoch
 import com.nuvio.tv.ui.navigation.LocalDetailChildOverlayVisible
@@ -483,6 +485,7 @@ fun MetaDetailsScreen(
     LaunchedEffect(trailerLanguage) { viewModel.notifyLocaleChanged(trailerLanguage) }
     val wikipediaExtract = rememberWikipediaDetailExtract(uiState.meta)
     val posterCardCornerRadiusDp by viewModel.posterCardCornerRadiusDp.collectAsStateWithLifecycle()
+    val curioRating by viewModel.curioRating.collectAsStateWithLifecycle()
     val effectiveAutoplayEnabled by viewModel.effectiveAutoplayEnabled.collectAsStateWithLifecycle(
         initialValue = false
     )
@@ -1056,6 +1059,9 @@ fun MetaDetailsScreen(
                     onToggleLibrary = { viewModel.onEvent(MetaDetailsEvent.OnToggleLibrary) },
                     onLibraryLongPress = { viewModel.onEvent(MetaDetailsEvent.OnLibraryLongPress) },
                     onToggleMovieWatched = { viewModel.onEvent(MetaDetailsEvent.OnToggleMovieWatched) },
+                    showRate = viewModel.canRateInCurio() && com.nuvio.tv.launcher.rememberCurioOn(), // Launcher: not with Curio off
+                    onRate = { reaction -> viewModel.rateTitle(reaction) },
+                    curioRating = curioRating,
                     onToggleEpisodeWatched = { video ->
                         viewModel.onEvent(MetaDetailsEvent.OnToggleEpisodeWatched(video))
                     },
@@ -1258,9 +1264,21 @@ fun MetaDetailsScreen(
                     .fillMaxSize()
                     .focusRequester(trailerControllerFocusRequester)
                     .focusable()
+                    .mobileTap(onClick = { restorePlayFocusAfterTrailerBackToken += 1; isTrailerPaused = false; viewModel.onEvent(MetaDetailsEvent.OnTrailerBackPress) }) // Fork: tap closes the trailer in the mobile view
                     .semantics { contentDescription = trailerControlsDescription }
             )
         }
+
+        // Fork: the hero trailer has no controls surface; in the mobile view a tap anywhere closes it.
+        if (uiState.isTrailerPlaying && !uiState.showTrailerControls && com.nuvio.tv.mobile.rememberIsMobileView()) {
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .mobileTap(onClick = { restorePlayFocusAfterTrailerBackToken += 1; isTrailerPaused = false; viewModel.onEvent(MetaDetailsEvent.OnTrailerBackPress) })
+            )
+        }
+
+        com.nuvio.tv.mobile.MobileBackArrow(onBackPress, Modifier.align(Alignment.TopStart)) // Fork: back arrow on the phone
 
         TrailerSeekOverlayHost(
             visible = uiState.isTrailerPlaying && uiState.showTrailerControls && trailerSeekOverlayVisible,
@@ -1361,6 +1379,9 @@ internal fun MetaDetailsContent(
     onToggleLibrary: () -> Unit,
     onLibraryLongPress: () -> Unit,
     onToggleMovieWatched: () -> Unit,
+    showRate: Boolean = false,
+    onRate: (com.nuvio.tv.core.curio.CurioReaction) -> Unit = {},
+    curioRating: com.nuvio.tv.core.curio.CurioReaction? = null,
     onToggleEpisodeWatched: (Video) -> Unit,
     onMarkSeasonWatched: (Int) -> Unit,
     onMarkSeasonUnwatched: (Int) -> Unit,
@@ -2451,6 +2472,9 @@ internal fun MetaDetailsContent(
             isMovieWatched = isMovieWatched,
             isMovieWatchedPending = isMovieWatchedPending,
             onToggleMovieWatched = onToggleMovieWatched,
+            showRate = showRate,
+            onRate = onRate,
+            curioRating = curioRating,
             ratingState = titleRatingState,
             onRateClick = { showRatingDialog = true },
             mdbListRatings = visibleMdbListRatings,
@@ -2659,11 +2683,11 @@ internal fun MetaDetailsContent(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .drawBehind {
-                val ownTrailerRendering = (isTrailerPlaying || isBackgroundTrailerPlaying) &&
-                    contentBackgroundTrailerController?.isRendering(trailerUrl) == true
-                if (!ownTrailerRendering) drawRect(backgroundColor)
-            }
+            // No background is drawn here: this always sits inside MetaDetailsScreen's root Box,
+            // which already fills the screen with the same colour. Painting it a second time
+            // cost a full-screen layer on every details frame for no visible difference. The
+            // root's own draw already tests the same "a trailer is rendering" condition, and
+            // contentBackgroundTrailerController is read from the same CompositionLocal parent.
             .onPreviewKeyEvent { randomEpisodePlaybackPending }
     ) {
         // Sticky background — backdrop or trailer
@@ -3554,7 +3578,9 @@ private fun BackdropLayer(
             AsyncImage(
                 model = heroBackdropRequest,
                 contentDescription = null,
-                modifier = Modifier.fillMaxSize().graphicsLayer { alpha = backdropAlphaState.value },
+                modifier = Modifier
+                    .fillMaxSize()
+                    .graphicsLayer { alpha = backdropAlphaState.value },
                 contentScale = ContentScale.Crop,
                 alignment = if (notflix) androidx.compose.ui.BiasAlignment(0f, -.6f) else Alignment.TopEnd
             )
@@ -3562,7 +3588,9 @@ private fun BackdropLayer(
         AsyncImage(
             model = backdropRequest,
             contentDescription = null,
-            modifier = Modifier.fillMaxSize().graphicsLayer { alpha = backdropAlphaState.value },
+            modifier = Modifier
+                .fillMaxSize()
+                .graphicsLayer { alpha = backdropAlphaState.value },
             onSuccess = { showHeroBackdropUnderlay = false },
             contentScale = ContentScale.Crop,
             alignment = if (notflix) androidx.compose.ui.BiasAlignment(0f, -.6f) else Alignment.TopEnd
@@ -3656,7 +3684,7 @@ private fun PeopleSectionTabs(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(top = 20.dp, start = NuvioTheme.spacing.xxxl, end = NuvioTheme.spacing.xxxl),
+            .padding(top = 20.dp, start = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 16.dp), end = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 16.dp)),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
     ) {
         @Composable
@@ -3686,6 +3714,7 @@ private fun PeopleSectionTabs(
         }
 
         Row(
+            modifier = Modifier.mobileScrollX(), // Fork: scrolls sideways in the mobile view
             verticalAlignment = Alignment.CenterVertically,
         ) {
             renderTabs(tabs)
@@ -3716,6 +3745,7 @@ private fun PeopleSectionTabButton(
     Card(
         onClick = onFocused,
         modifier = Modifier
+            .mobileTap(onFocused) // Fork: a finger tap on a tab
             .focusRequester(focusRequester)
             .focusProperties {
                 this.canFocus = canFocus

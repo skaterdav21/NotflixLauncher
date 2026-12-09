@@ -1002,4 +1002,6 @@
     <string name="notflix_billboard_info_description">अधिक जानकारी: %1$s</string>
     <string name="notflix_billboard_select">शीर्षक %1$d / %2$d चुनें</string>
     <string name="playback_unavailable_message">कोई भी सोर्स ऐड-ऑन इस शीर्षक को नहीं चला सकता। सेटिंग्स › ऐड-ऑन में एक इंस्टॉल करें (गाइड: r/NotflixTV)।</string>
+    <string name="settings_home_screen_rows">होम स्क्रीन की पंक्तियाँ</string>
+    <string name="settings_home_screen_rows_subtitle">अपनी होम स्क्रीन पर पंक्तियों का क्रम चुनें</string>
 </resources>

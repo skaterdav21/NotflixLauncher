@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.detail
 
+import com.nuvio.tv.mobile.mobileTap
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.animateContentSize
@@ -82,6 +83,7 @@ internal fun RatingActionButton(
     Surface(
         onClick = onClick,
         modifier = Modifier
+            .mobileTap(onClick = onClick) // Fork: a finger tap in the mobile view
             .onFocusChanged { state ->
                 focused = state.isFocused
                 if (state.isFocused) onFocused()

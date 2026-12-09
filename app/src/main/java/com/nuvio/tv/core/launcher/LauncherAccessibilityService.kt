@@ -58,6 +58,8 @@ class LauncherAccessibilityService : AccessibilityService() {
             operational.value = true
             LauncherSetup.noteOverrideWasOn(this)
             openAfterBoot()
+            // With this launcher as the Home app (and no mapped button needing it) this service only costs frame time.
+            HomeOverridePolicy.switchOffIfUnneeded(this)
             // The user was sent to Settings to turn this on: bring the setup back in front of them.
             if (LauncherSetup.consumeAwaitingSettings(this)) LauncherSetup.bringToFront(this)
         } catch (e: Exception) {
@@ -84,6 +86,8 @@ class LauncherAccessibilityService : AccessibilityService() {
      * lands on the launcher's home page and a quick second press reaches the profile switcher.
      */
     override fun onKeyEvent(event: KeyEvent): Boolean {
+        // Held volume buttons lose their repeats when keys pass through this service: change the volume here.
+        if (LauncherVolumeKeys.handle(this, event)) return true
         if (mappedKeyHandled(event)) return true
         if (AppsKeyStore.matches(this, event.keyCode)) return onAppsKey(event)
         if (event.keyCode != KeyEvent.KEYCODE_HOME) return super.onKeyEvent(event)

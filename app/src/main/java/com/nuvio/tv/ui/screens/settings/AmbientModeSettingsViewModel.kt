@@ -43,6 +43,10 @@ class AmbientModeSettingsViewModel @Inject constructor(
         viewModelScope.launch { dataStore.setTimeoutMinutes(minutes) }
     }
 
+    fun setShowDuringMusic(enabled: Boolean) {
+        viewModelScope.launch { dataStore.setShowDuringMusic(enabled) }
+    }
+
     fun setCatalogKeys(keys: List<String>) {
         viewModelScope.launch { dataStore.setCatalogKeys(keys) }
     }

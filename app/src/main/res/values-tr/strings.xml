@@ -3557,4 +3557,6 @@
     <string name="notflix_billboard_play_description">%1$s oynat</string>
     <string name="notflix_billboard_info_description">Daha fazla bilgi: %1$s</string>
     <string name="notflix_billboard_select">%1$d / %2$d başlığı seç</string>
+    <string name="settings_home_screen_rows">Ana Ekran Satırları</string>
+    <string name="settings_home_screen_rows_subtitle">Ana ekranınızdaki satırların sırasını seçin</string>
 </resources>

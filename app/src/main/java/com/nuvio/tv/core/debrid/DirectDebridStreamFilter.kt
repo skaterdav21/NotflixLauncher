@@ -25,7 +25,23 @@ object DirectDebridStreamFilter {
     private val tokenRegexCache = ConcurrentHashMap<String, Regex>()
     private val dolbyVisionRegex = Regex("(^|[^a-z0-9])(dv|dovi|dolby[ ._-]?vision)([^a-z0-9]|$)")
     private val hdrRegex = Regex("(^|[^a-z0-9])(hdr|hdr10|hdr10plus|hdr10\\+|hlg)([^a-z0-9]|$)")
-    private val releaseGroupRegex = Regex("-([a-z0-9][a-z0-9._]{1,24})($|\\.)", RegexOption.IGNORE_CASE)
+    private val containerExtensionRegex = Regex("\\.(mkv|mp4|m4v|avi|ts|m2ts|webm|mov)$", RegexOption.IGNORE_CASE)
+    private val leadingGroupTokenRegex = Regex("^[A-Za-z0-9][A-Za-z0-9._]{0,23}")
+    private val bracketGroupRegex = Regex("^\\[([A-Za-z0-9][A-Za-z0-9._-]{1,23})\\]")
+    private val channelTokenRegex = Regex("^\\d\\.\\d$")
+    private val nonGroupTokens = setOf(
+        "dl", "rip", "hd", "uhd", "sd", "web", "bluray", "remux", "hdr", "hdr10", "sdr",
+        "dv", "dovi", "ma", "es", "x", "atmos", "truehd", "dts", "aac", "ac3", "eac3",
+        "flac", "opus", "avc", "hevc", "av1", "x264", "x265", "h264", "h265", "vc1",
+        "10bit", "8bit", "hi10p", "imax", "proper", "repack", "extended", "remastered",
+        "unrated", "multi", "dual", "sub", "subs", "dubbed", "hc", "cam", "ts", "tc", "scr",
+        "2160p", "1440p", "1080p", "720p", "576p", "480p", "360p", "4k", "2k"
+    )
+    // Group names that contain '-' or '.', which the last-hyphen rule would cut.
+    private val compoundGroupRegex = Regex(
+        "(?<![A-Za-z0-9])(VISIONPLUSHDR\\-X|BR\\-GuyZo|Pahe\\.in|Pahe\\.ph|D\\-Z0N3|YTS\\.LT|YTS\\.MX|YTS\\.AG|C\\.A\\.A)(?![A-Za-z0-9])",
+        RegexOption.IGNORE_CASE
+    )
     private val nonAlphanumericRegex = Regex("[^a-z0-9]")
     private val nonAlphanumericOrPlusRegex = Regex("[^a-z0-9+]")
     private val nonAlphanumericRunRegex = Regex("[^a-z0-9]+")
@@ -192,27 +208,120 @@ object DirectDebridStreamFilter {
         return result
     }
 
-    private fun StreamFacts.matchesFilters(preferences: DebridStreamPreferences): Boolean {
-        if (preferences.requiredResolutions.isNotEmpty() && resolution !in preferences.requiredResolutions) return false
+    private fun StreamFacts.matchesFilters(preferences: DebridStreamPreferences): Boolean =
+        passesExclusions(preferences) && passesRequirements(preferences)
+
+    /** "Never" rules and the size range. */
+    private fun StreamFacts.passesExclusions(preferences: DebridStreamPreferences): Boolean {
         if (resolution in preferences.excludedResolutions) return false
-        if (preferences.requiredQualities.isNotEmpty() && quality !in preferences.requiredQualities) return false
         if (quality in preferences.excludedQualities) return false
-        if (preferences.requiredVisualTags.isNotEmpty() && visualTags.none { it in preferences.requiredVisualTags }) return false
         if (visualTags.any { it in preferences.excludedVisualTags }) return false
-        if (preferences.requiredAudioTags.isNotEmpty() && audioTags.none { it in preferences.requiredAudioTags }) return false
         if (audioTags.any { it in preferences.excludedAudioTags }) return false
-        if (preferences.requiredAudioChannels.isNotEmpty() && audioChannels.none { it in preferences.requiredAudioChannels }) return false
         if (audioChannels.any { it in preferences.excludedAudioChannels }) return false
-        if (preferences.requiredEncodes.isNotEmpty() && encode !in preferences.requiredEncodes) return false
         if (encode in preferences.excludedEncodes) return false
-        if (preferences.requiredLanguages.isNotEmpty() && languages.none { it in preferences.requiredLanguages }) return false
         if (languages.isNotEmpty() && languages.all { it in preferences.excludedLanguages }) return false
-        if (preferences.requiredReleaseGroups.isNotEmpty() && preferences.requiredReleaseGroups.none { releaseGroup.equals(it, ignoreCase = true) }) return false
         if (preferences.excludedReleaseGroups.any { releaseGroup.equals(it, ignoreCase = true) }) return false
         if (preferences.sizeMinGb > 0 && size != null && size < preferences.sizeMinGb.gigabytes()) return false
         if (preferences.sizeMaxGb > 0 && size != null && size > preferences.sizeMaxGb.gigabytes()) return false
         return true
     }
+
+    /** "Only" rules. */
+    private fun StreamFacts.passesRequirements(preferences: DebridStreamPreferences): Boolean {
+        if (preferences.requiredResolutions.isNotEmpty() && resolution !in preferences.requiredResolutions) return false
+        if (preferences.requiredQualities.isNotEmpty() && quality !in preferences.requiredQualities) return false
+        if (preferences.requiredVisualTags.isNotEmpty() && visualTags.none { it in preferences.requiredVisualTags }) return false
+        if (preferences.requiredAudioTags.isNotEmpty() && audioTags.none { it in preferences.requiredAudioTags }) return false
+        if (preferences.requiredAudioChannels.isNotEmpty() && audioChannels.none { it in preferences.requiredAudioChannels }) return false
+        if (preferences.requiredEncodes.isNotEmpty() && encode !in preferences.requiredEncodes) return false
+        if (preferences.requiredLanguages.isNotEmpty() && languages.none { it in preferences.requiredLanguages }) return false
+        if (preferences.requiredReleaseGroups.isNotEmpty() && preferences.requiredReleaseGroups.none { releaseGroup.equals(it, ignoreCase = true) }) return false
+        return true
+    }
+
+    // Must stay above the largest list one load can produce: a sequential pass over a bigger list evicts every entry
+    // before it is read again. Each load starts from an empty cache (clearFactsCache), so this bounds memory per load.
+    private const val FACTS_CACHE_LIMIT = 2048
+
+    /**
+     * Facts per stream and preference set. Facts are a pure function of both, and the stream list is
+     * re-filtered on every new batch, so without this each stream's regexes ran again on every batch.
+     */
+    private const val FACTS_PREFS_LIMIT = 4
+
+    /**
+     * One cache per distinct preference set. Lookups go through an identity map first (no deep
+     * hashCode/equals on the data classes); only an instance never seen before pays one content
+     * lookup in [byContent], so a re-created but equal Stream still hits.
+     */
+    private class PrefsFacts(val preferences: DebridStreamPreferences) {
+        /** Last equal-but-not-identical instance seen, so repeated calls with it stay on the identity path. */
+        var lastAlias: DebridStreamPreferences = preferences
+        val byIdentity = java.util.IdentityHashMap<Stream, StreamFacts>()
+        val byContent = object : LinkedHashMap<Stream, StreamFacts>(256, 0.75f, true) {
+            override fun removeEldestEntry(eldest: MutableMap.MutableEntry<Stream, StreamFacts>?): Boolean =
+                size > FACTS_CACHE_LIMIT
+        }
+    }
+
+    private val factsLock = Any()
+    private val factsByPrefs = LinkedHashMap<DebridStreamPreferences, PrefsFacts>()
+    private var lastFactsEntry: PrefsFacts? = null
+
+    /** Drops every cached stream fact. Called when a new stream load starts, so old streams are not kept in memory. */
+    fun clearFactsCache() {
+        synchronized(factsLock) {
+            factsByPrefs.clear()
+            lastFactsEntry = null
+        }
+    }
+
+    // Caller holds factsLock.
+    private fun factsEntryFor(preferences: DebridStreamPreferences): PrefsFacts {
+        lastFactsEntry?.let { if (it.preferences === preferences || it.lastAlias === preferences) return it }
+        val entry = factsByPrefs.getOrPut(preferences) { PrefsFacts(preferences) }
+        entry.lastAlias = preferences
+        if (factsByPrefs.size > FACTS_PREFS_LIMIT) {
+            val eldest = factsByPrefs.entries.first { it.value !== entry }
+            factsByPrefs.remove(eldest.key)
+        }
+        lastFactsEntry = entry
+        return entry
+    }
+
+    /** Facts for one stream, shared with the best-quality order (StreamQualityRank). */
+    fun factsFor(stream: Stream, preferences: DebridStreamPreferences): StreamFacts {
+        val entry = synchronized(factsLock) {
+            val e = factsEntryFor(preferences)
+            e.byIdentity[stream]?.let { return it }
+            e.byContent[stream]?.let { hit ->
+                e.byIdentity[stream] = hit
+                return hit
+            }
+            e
+        }
+        val computed = streamFacts(stream, preferences)
+        synchronized(factsLock) {
+            entry.byContent[stream] = computed
+            if (entry.byIdentity.size >= FACTS_CACHE_LIMIT) entry.byIdentity.clear()
+            entry.byIdentity[stream] = computed
+        }
+        return computed
+    }
+
+    /**
+     * Works out and caches the facts for these links ahead of time, so a later [factsFor] on the main thread is a
+     * cache hit. Thread-safe (see [factsFor]); safe to call from a background dispatcher.
+     */
+    fun prewarmFacts(streams: List<Stream>, preferences: DebridStreamPreferences) {
+        for (stream in streams) factsFor(stream, preferences)
+    }
+
+    fun passesExclusionFilters(facts: StreamFacts, preferences: DebridStreamPreferences): Boolean =
+        facts.passesExclusions(preferences)
+
+    fun passesRequirementFilters(facts: StreamFacts, preferences: DebridStreamPreferences): Boolean =
+        facts.passesRequirements(preferences)
 
     private fun compareFacts(
         left: StreamFacts,
@@ -241,7 +350,10 @@ object DirectDebridStreamFilter {
             DebridStreamSortKey.ENCODE -> left.encodeRank.compareTo(right.encodeRank) * -direction
             DebridStreamSortKey.SIZE -> (left.size ?: 0L).compareTo(right.size ?: 0L) * direction
             DebridStreamSortKey.LANGUAGE -> left.languageRank.compareTo(right.languageRank) * -direction
-            DebridStreamSortKey.RELEASE_GROUP -> left.releaseGroup.compareTo(right.releaseGroup, ignoreCase = true)
+            DebridStreamSortKey.RELEASE_GROUP -> {
+                val byRank = left.groupRank.compareTo(right.groupRank) * -direction
+                if (byRank != 0) byRank else left.releaseGroup.compareTo(right.releaseGroup, ignoreCase = true)
+            }
         }
     }
 
@@ -258,7 +370,7 @@ object DirectDebridStreamFilter {
             val languageText = languageSearchText(stream)
             languageRegexes.filter { (_, regex) -> regex.containsMatchIn(languageText) }.map { it.first }
         }
-        val releaseGroup = parsed?.group?.takeIf { it.isNotBlank() } ?: releaseGroupFromText(searchText)
+        val releaseGroup = parsed?.group?.takeIf { it.isNotBlank() }?.trim() ?: releaseGroupOf(stream)
         return StreamFacts(
             resolution = resolution,
             quality = quality,
@@ -275,7 +387,8 @@ object DirectDebridStreamFilter {
             audioRank = rankAny(audioTags, preferences.preferredAudioTags),
             channelRank = rankAny(audioChannels, preferences.preferredAudioChannels),
             encodeRank = rank(encode, preferences.preferredEncodes),
-            languageRank = if (languages.isEmpty()) Int.MAX_VALUE else languages.minOf { rank(it, preferences.preferredLanguages) }
+            languageRank = if (languages.isEmpty()) Int.MAX_VALUE else languages.minOf { rank(it, preferences.preferredLanguages) },
+            groupRank = releaseGroupRank(releaseGroup, preferences.preferredReleaseGroups)
         )
     }
 
@@ -379,12 +492,57 @@ object DirectDebridStreamFilter {
         }
     }
 
-    private fun releaseGroupFromText(text: String): String {
-        return releaseGroupRegex
-            .find(text)
-            ?.groupValues
-            ?.getOrNull(1)
-            .orEmpty()
+    // Release group: the word after the last hyphen of a file or release name, with codec, source and
+    // resolution words ruled out ("WEB-DL" has no group "DL"). Idea from Nuvio Arc (GPL-3).
+    private fun releaseGroupOf(stream: Stream): String {
+        val resolve = stream.clientResolve
+        val raw = resolve?.stream?.raw
+        val candidates = listOfNotNull(
+            stream.behaviorHints?.filename,
+            resolve?.filename,
+            raw?.filename,
+            resolve?.torrentName,
+            raw?.torrentName,
+            stream.debridCacheStatus?.cachedName,
+            stream.name,
+            stream.title,
+            stream.description
+        )
+        for (candidate in candidates) {
+            val group = releaseGroupFromText(candidate)
+            if (group.isNotEmpty()) return group
+        }
+        return ""
+    }
+
+    internal fun releaseGroupFromText(text: String): String {
+        val trimmed = text.trim()
+        if (trimmed.isEmpty()) return ""
+        compoundGroupRegex.find(trimmed)?.let { return it.value }
+        bracketGroupRegex.find(trimmed)?.let { match ->
+            val candidate = match.groupValues[1]
+            if (candidate.lowercase() !in nonGroupTokens) return candidate
+        }
+        for (line in trimmed.lineSequence()) {
+            val stripped = containerExtensionRegex.replace(line.trim(), "")
+            val hyphen = stripped.lastIndexOf('-')
+            if (hyphen <= 0 || hyphen >= stripped.length - 1) continue
+            val tail = stripped.substring(hyphen + 1).trim()
+            val token = leadingGroupTokenRegex.find(tail)?.value ?: continue
+            val lower = token.lowercase()
+            if (lower in nonGroupTokens) continue
+            if (token.all { it.isDigit() }) continue
+            if (channelTokenRegex.matches(token)) continue
+            if (token.length == 1 && tail != token) continue
+            return token
+        }
+        return ""
+    }
+
+    private fun releaseGroupRank(group: String, preferred: List<String>): Int {
+        if (group.isEmpty()) return Int.MAX_VALUE
+        val index = preferred.indexOfFirst { it.equals(group, ignoreCase = true) }
+        return if (index >= 0) index else Int.MAX_VALUE
     }
 
     private fun <T> rank(value: T, preferred: List<T>): Int {
@@ -497,6 +655,7 @@ object DirectDebridStreamFilter {
         val audioRank: Int,
         val channelRank: Int,
         val encodeRank: Int,
-        val languageRank: Int
+        val languageRank: Int,
+        val groupRank: Int = Int.MAX_VALUE
     )
 }

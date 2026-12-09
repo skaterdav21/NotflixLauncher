@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.player
 
+import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioPrimitives
 import com.nuvio.tv.ui.theme.NuvioTheme
 
@@ -158,6 +159,7 @@ fun SkipIntroButton(
         Card(
             onClick = onSkip,
             modifier = Modifier
+                .mobileTap(onClick = onSkip) // Fork: a finger tap in the mobile view
                 .focusRequester(activeFocusRequester)
                 .focusProperties {
                     this.canFocus = canFocus

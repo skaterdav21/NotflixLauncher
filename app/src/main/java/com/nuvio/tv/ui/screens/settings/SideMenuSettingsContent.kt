@@ -74,7 +74,8 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
     fun update(t: (LiveTvSettings) -> LiveTvSettings) = scope.launch { prefs.updateSettings(t) }
     var dialog by remember { mutableStateOf<String?>(null) }
 
-    val order = SideMenuPages.order(s.sideMenuOrder)
+    val pinnedPages = com.nuvio.tv.launcher.rememberPinnedPages() // Launcher: pinned apps sit among the pages.
+    val order = com.nuvio.tv.launcher.LauncherMenuOrder.orderWithApps(s.sideMenuOrder, pinnedPages.pinned)
     val hidden = SideMenuPages.hidden(s.sideMenuHidden)
     val startRoute = com.nuvio.tv.livetv.startup.StartPage.routeFor(s, sportsSettings.showInSidebar)
     fun move(id: String, by: Int) {
@@ -92,7 +93,9 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
     }
 
     // What each page's row says and does.
-    fun rowFor(id: String): PageRow = when (id) {
+    fun rowFor(id: String): PageRow = if (com.nuvio.tv.launcher.LauncherMenuOrder.isApp(id)) {
+        PageRow(pinnedPages.name(id), "Pinned app. The pencil renames it in the menu.", true) { pinnedPages.unpin(id) }
+    } else when (id) {
         SideMenuPages.HOME -> {
             val off = id in hidden && startRoute != null
             PageRow("Home", if (startRoute == null) "Continue Watching, new-episode cards and your rows. To take Home off the menu, open the app on another page first (above)."
@@ -106,6 +109,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
         }
         SideMenuPages.SEARCH -> PageRow("Search", "Search movies, shows, channels and On Demand", id !in hidden) { setHidden(id, id !in hidden) }
         SideMenuPages.APPS -> PageRow("Apps", "Every app on this device. The Apps row on Home is placed in Reorder Home Catalogs", id !in hidden) { setHidden(id, id !in hidden) }
+        SideMenuPages.CURIO -> PageRow("Curio", "Picks for you from what you've watched, by mood and genre", id !in hidden) { setHidden(id, id !in hidden) } // Launcher: Nuvio One has no row for it
         SideMenuPages.LIBRARY -> PageRow("Library", "Your saved movies and shows", id !in hidden) { setHidden(id, id !in hidden) }
         SideMenuPages.DISCOVER -> PageRow(
             "Discover", "Browse by genre, network and more", discover != DiscoverLocation.OFF,
@@ -199,7 +203,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
                 }
             }
             item(key = "pages") {
-                SettingsGroupCard(title = "Pages", subtitle = "OK turns a page on or off. The arrows move it up or down the menu. Settings stays at the bottom when it's on the menu.") {
+                SettingsGroupCard(title = "Pages", subtitle = "OK turns a page on or off. The arrows move it up or down the menu. Settings stays at the bottom when it's on the menu. Apps you pin (hold OK on an app → Pin to side menu) show up here too.") {
                     order.forEachIndexed { index, id ->
                         val r = rowFor(id)
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -220,6 +224,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
                                     modifier = Modifier.weight(1f)
                                 )
                             }
+                            if (com.nuvio.tv.launcher.LauncherMenuOrder.isApp(id)) com.nuvio.tv.launcher.MenuNameButton(id, pinnedPages) // Launcher
                             ArrowButton(up = true, enabled = index > 0) { move(id, -1) }
                             ArrowButton(up = false, enabled = index < order.lastIndex) { move(id, 1) }
                         }
@@ -401,6 +406,12 @@ fun CalendarSettingsContent(initialFocusRequester: FocusRequester? = null) {
                         s.calendarUpcomingRow,
                         { update { it.copy(calendarUpcomingRow = !it.calendarUpcomingRow) } }
                     )
+                    SettingsToggleRow(
+                        "New Upcoming Row",
+                        "Wide schedule cards and every show with an episode in the next 7 days. Off: the previous cards and filtering.",
+                        s.calendarUpcomingNewRow,
+                        { update { it.copy(calendarUpcomingNewRow = !it.calendarUpcomingNewRow) } }
+                    )
                 }
             }
             item(key = "detail_pages") {
@@ -465,6 +476,13 @@ fun CalendarSettingsContent(initialFocusRequester: FocusRequester? = null) {
                         "Also sports and panel shows",
                         s.calendarSkipNewsTalk,
                         { update { it.copy(calendarSkipNewsTalk = !it.calendarSkipNewsTalk) } }
+                    )
+                    SettingsToggleRow(
+                        "Airing Today: Include Japanese Anime",
+                        "Anime that airs first in Japan is in neither the country list nor the " +
+                            "streaming list, so it never appears without this",
+                        s.calendarJapanAnime,
+                        { update { it.copy(calendarJapanAnime = !it.calendarJapanAnime) } }
                     )
                 }
             }

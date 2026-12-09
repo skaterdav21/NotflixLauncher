@@ -2310,4 +2310,6 @@
     <string name="notflix_billboard_info_description">Mehr Informationen: %1$s</string>
     <string name="notflix_billboard_select">Titel %1$d von %2$d auswählen</string>
     <string name="playback_unavailable_message">Kein Quellen-Add-on kann diesen Titel abspielen. Installiere eines unter Einstellungen › Add-ons (Anleitungen auf r/NotflixTV).</string>
+    <string name="settings_home_screen_rows">Startbildschirm-Reihen</string>
+    <string name="settings_home_screen_rows_subtitle">Lege die Reihenfolge der Reihen auf deinem Startbildschirm fest</string>
 </resources>

@@ -1,6 +1,6 @@
 package com.nuvio.tv.ui.components
 
-import androidx.compose.foundation.Image
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
@@ -10,7 +10,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.platform.LocalDensity
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import coil3.compose.AsyncImage
@@ -64,24 +64,17 @@ private fun RatingBadge(
     ) {
         when (provider) {
             "audience" -> {
-                Image(
-                    painter = painterResource(
-                        id = when (ratings.audienceStatus) {
-                            RottenTomatoesStatus.VERIFIED_HOT -> R.drawable.mdblist_audience_verified_hot
-                            RottenTomatoesStatus.STALE -> R.drawable.mdblist_audience_stale
-                            else -> R.drawable.mdblist_audience
-                        }
-                    ),
-                    contentDescription = null,
-                    modifier = Modifier.size(squareIconSize)
+                BadgeImage(
+                    res = when (ratings.audienceStatus) {
+                        RottenTomatoesStatus.VERIFIED_HOT -> R.drawable.mdblist_audience_verified_hot
+                        RottenTomatoesStatus.STALE -> R.drawable.mdblist_audience_stale
+                        else -> R.drawable.mdblist_audience
+                    },
+                    size = squareIconSize
                 )
             }
             "metacritic" -> {
-                Image(
-                    painter = painterResource(id = R.drawable.mdblist_metacritic),
-                    contentDescription = null,
-                    modifier = Modifier.size(squareIconSize)
-                )
+                BadgeImage(res = R.drawable.mdblist_metacritic, size = squareIconSize)
             }
             else -> {
                 val isImdb = provider == "imdb"
@@ -117,6 +110,29 @@ private fun RatingBadge(
             color = NuvioTheme.extendedColors.textSecondary
         )
     }
+}
+
+/**
+ * A PNG badge decoded by Coil off the main thread, at the badge's pixel size, and kept in Coil's
+ * memory cache so later rows and screens draw it straight from memory.
+ */
+@Composable
+private fun BadgeImage(@DrawableRes res: Int, size: Dp) {
+    val context = LocalContext.current
+    val sizePx = with(LocalDensity.current) { size.roundToPx() }.coerceAtLeast(1)
+    val model = remember(context, res, sizePx) {
+        ImageRequest.Builder(context)
+            .data(res)
+            .memoryCacheKey("mdblist_badge_${res}_$sizePx")
+            .size(sizePx, sizePx)
+            .build()
+    }
+    AsyncImage(
+        model = model,
+        contentDescription = null,
+        modifier = Modifier.size(size),
+        contentScale = ContentScale.Fit
+    )
 }
 
 private fun getRatingValue(ratings: MDBListRatings, provider: String): Double? = when (provider) {

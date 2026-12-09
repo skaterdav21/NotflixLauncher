@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.multiview
 
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -32,6 +33,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.runtime.key
@@ -135,6 +137,7 @@ fun MultiviewScreen(
         }
     }
     val loadingGames = sportsUsed && !sportsWaited && sportsRows.none { it.games.isNotEmpty() } && (sportsBusy || !sportsSawBusy)
+    val keepListOpen by viewModel.keepListOpen.collectAsStateWithLifecycle()
     val hideScores = sports?.settings?.collectAsStateWithLifecycle()?.value?.hideScores ?: false
     val request = remember { if (startOnSports) SportsWatchLaunch.take() else null }
     // Kept current every composition: the session asks it when a pane's channel won't play.
@@ -276,6 +279,8 @@ fun MultiviewScreen(
     }
 
     KeepScreenAwake(on = true)
+    // How often this screen is really redrawn (it should sit still while the panes play).
+    com.nuvio.tv.livetv.ui.FrameMeter("Multiview")
     DisposableEffect(sports) {
         val lease = sports?.acquireViewing()
         onDispose { lease?.close() }
@@ -331,10 +336,16 @@ fun MultiviewScreen(
                 sportsSeeded = true
             }
         }
-        if (!seeded && allowedChannels.isNotEmpty()) {
+        // A game's add-on stream set aside (from the player's Games list or backups) waits for Sports' list.
+        val waitsForSports = queued.any { it.startsWith(ADDON_KEY) } && sportsAllowed.isEmpty() &&
+            sports?.settings?.value?.showInSidebar == true
+        if (!seeded && allowedChannels.isNotEmpty() && !waitsForSports) {
             // Channels set aside with "Add to Multiview" start in the first panes.
             seeded = true
-            val chosen = queued.mapNotNull { key -> allowedChannels.firstOrNull { it.key == key } }
+            val chosen = queued.mapNotNull { key ->
+                allowedChannels.firstOrNull { it.key == key }
+                    ?: validChannels.firstOrNull { it.key == key }?.takeIf { sports?.mayPlay(it) == true }
+            }
             if (chosen.isNotEmpty()) {
                 val count = chosen.size.coerceIn(2, 4)
                 session.setLayout(MultiviewLayout.entries.first { it.paneCount == count })
@@ -415,12 +426,17 @@ fun MultiviewScreen(
                 if (barFocused) paneFocus[state.focusedPane].requestFocus()
                 overlaysDismissed = true
             }
-            MultiviewBack.LEAVE -> if (startOnSports && returnToSingle) single() else onBack()
+            MultiviewBack.LEAVE -> if (startOnSports && returnToSingle) single() else {
+                // Release pane connections before the returning Sports page resumes its preview.
+                profileExitRequested[0] = true
+                session.release()
+                onBack()
+            }
         }
     }
 
     Box(
-        Modifier.fillMaxSize().guideBackdrop(backdrop).multiviewBackdrop().onPreviewKeyEvent { event ->
+        Modifier.fillMaxSize().guideBackdrop(backdrop).multiviewBackdrop(backdrop).onPreviewKeyEvent { event ->
             if (okLeftover[0] >= 0 && (event.key == Key.DirectionCenter || event.key == Key.Enter || event.key == Key.NumPadEnter)) {
                 val native = event.nativeKeyEvent
                 val newPress = event.type == KeyEventType.KeyDown && native.repeatCount == 0 &&
@@ -477,8 +493,8 @@ fun MultiviewScreen(
                         pane = pane,
                         overlaysShown = overlaysShown,
                         fullScreen = isFull,
-                        // Two protected pictures cannot be stacked reliably, so the covered one is put away.
-                        hideVideo = fullPane != null && !isFull && state.panes.getOrNull(fullPane)?.isProtected == true,
+                        // Two video windows cannot be stacked reliably, so the covered one is put away.
+                        hideVideo = fullPane != null && !isFull,
                         hint = when {
                             isFull -> "Back: all panes"
                             pane.channelKey != null || pane.error != null -> "Hold OK: full screen"
@@ -628,6 +644,7 @@ fun MultiviewScreen(
                 ?: games.firstOrNull { game -> game.channels.any { it.channel.key == state.panes.getOrNull(pane)?.channelKey } }?.event?.id,
             hideScores = hideScores,
             onGame = { game -> sports?.resolve(game.event.id) != null },
+            onGameFocus = { game -> sports?.lookForStreams(game.event.id) },
             onPlayGame = { game -> playGame(game.event.id) },
             onStream = { game, channelKey -> playGame(game.event.id, channelKey) },
             onGameInfo = { game ->
@@ -646,18 +663,24 @@ fun MultiviewScreen(
             panelBackground = panelBackground,
             nowOn = viewModel::nowOn,
             onSelect = { option ->
+                // "Keep list open": a new channel fills the pane and the panel stays; OK on the
+                // channel already in the pane (or Back) closes it.
+                val stay = keepListOpen && option.key != state.panes.getOrNull(editedPane)?.channelKey
                 // Recheck against current permissions when OK is pressed, even during a search.
-                if (viewModel.activeProfileId.value != openingProfile) leaveChangedProfile()
-                else viewModel.allowedChannels.value.firstOrNull { it.key == option.key }
-                    ?.let {
-                        paneEvents.remove(editedPane)
-                        session.assignChannel(editedPane, it)
-                    }
-                editorOpen = false
+                if (viewModel.activeProfileId.value != openingProfile) { leaveChangedProfile(); editorOpen = false }
+                else {
+                    viewModel.allowedChannels.value.firstOrNull { it.key == option.key }
+                        ?.let {
+                            paneEvents.remove(editedPane)
+                            session.assignChannel(editedPane, it)
+                        }
+                    if (!stay) editorOpen = false
+                }
             },
             onClear = { paneEvents.remove(editedPane); session.clearPane(editedPane) },
             onRetry = { session.retryPane(editedPane) },
-            onClose = { editorOpen = false }
+            onClose = { editorOpen = false },
+            keepOpen = keepListOpen
         )
     }
     if (layoutOpen) {
@@ -707,3 +730,6 @@ internal object MultiviewReturn {
 
 /** Key repeats come about every 50 ms; a longer pause after a picker closed means OK was let go. */
 private const val OK_LEFTOVER_GAP_MS = 300L
+
+/** Keys of the streams from your sports add-ons (see SportsAddonSource). */
+private const val ADDON_KEY = "addon:"

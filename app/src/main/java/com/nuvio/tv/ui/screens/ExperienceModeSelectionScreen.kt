@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens
 
+import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.compose.foundation.BorderStroke
@@ -84,7 +85,7 @@ fun ExperienceModeSelectionScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .padding(horizontal = 64.dp, vertical = NuvioTheme.spacing.xxxl),
+            .padding(horizontal = com.nuvio.tv.mobile.mobileHomeRowPadding(64.dp), vertical = NuvioTheme.spacing.xxxl), // Fork: narrower in the mobile view
         contentAlignment = Alignment.Center
     ) {
         Column(
@@ -139,7 +140,7 @@ private fun ExperienceModeCard(
 ) {
     Surface(
         onClick = onClick,
-        modifier = modifier.height(210.dp),
+        modifier = modifier.height(210.dp).mobileTap(onClick), // Fork: a finger tap in the mobile view
         colors = ClickableSurfaceDefaults.colors(
             containerColor = NuvioTheme.colors.BackgroundCard,
             focusedContainerColor = NuvioTheme.colors.FocusBackground

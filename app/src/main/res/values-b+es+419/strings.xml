@@ -3365,4 +3365,6 @@
     <string name="notflix_billboard_play_description">Reproducir %1$s</string>
     <string name="notflix_billboard_info_description">Más información: %1$s</string>
     <string name="notflix_billboard_select">Seleccionar título %1$d de %2$d</string>
+    <string name="settings_home_screen_rows">Filas de la pantalla de inicio</string>
+    <string name="settings_home_screen_rows_subtitle">Elige el orden de las filas en tu pantalla de inicio</string>
 </resources>

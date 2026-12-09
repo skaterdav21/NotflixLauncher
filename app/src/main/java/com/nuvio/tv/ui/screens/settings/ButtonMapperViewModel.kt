@@ -167,7 +167,7 @@ internal fun formatButtonActionLabel(
     ButtonAction.OpenLibrary -> "Library"
     ButtonAction.OpenSettings -> "Settings"
     ButtonAction.OpenProfileSwitcher -> "Profile Switcher"
-    ButtonAction.OpenApps -> "Open Apps"
+    ButtonAction.OpenApps -> "Go to Apps Row"
     ButtonAction.OpenAppDrawer -> "Open App Drawer"
     ButtonAction.OpenLiveTv -> "Open Live TV"
     ButtonAction.OpenTvGuide -> "Open TV Guide"

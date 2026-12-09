@@ -17,6 +17,8 @@ internal enum class SettingsCategory(val group: SettingsRailGroup) {
     SIDE_MENU(SettingsRailGroup.LOOK), // Live TV fork
     CONTENT_DISCOVERY(SettingsRailGroup.WATCH),
     PLAYBACK(SettingsRailGroup.WATCH),
+    /** Saved and downloaded titles: the library itself, and what a download keeps with it. */
+    LIBRARY(SettingsRailGroup.WATCH),
     LIVE_TV(SettingsRailGroup.WATCH), // Live TV fork
     ON_DEMAND(SettingsRailGroup.WATCH), // Live TV fork
     SPORTS(SettingsRailGroup.WATCH), // Live TV fork

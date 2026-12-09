@@ -170,6 +170,7 @@
     <string name="onetube_no_channel_hide">"This video has no channel to hide."</string>
     <string name="onetube_this_channel">"This channel"</string>
     <string name="onetube_hidden">"Hidden: %1$s. Bring it back in Settings, then OneTube."</string>
+    <string name="onetube_shown_again">"Showing %1$s again."</string>
     <string name="onetube_comments_newest_off">"Newest first isn't available for this video."</string>
     <string name="onetube_comments_off">"Comments are off for this video."</string>
     <string name="onetube_comment_like_failed">"This comment can't be liked from here."</string>
@@ -180,4 +181,5 @@
     <string name="onetube_skip_prompt">"Skip %1$s?"</string>
     <string name="onetube_press_ok">"Press OK"</string>
     <string name="onetube_live_badge">"LIVE"</string>
+    <string name="onetube_remove_from_this_playlist">Remove from this playlist</string>
 </resources>

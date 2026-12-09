@@ -3407,4 +3407,6 @@
     <string name="notflix_billboard_play_description">Αναπαραγωγή %1$s</string>
     <string name="notflix_billboard_info_description">Περισσότερες πληροφορίες: %1$s</string>
     <string name="notflix_billboard_select">Επιλογή τίτλου %1$d από %2$d</string>
+    <string name="settings_home_screen_rows">Σειρές αρχικής οθόνης</string>
+    <string name="settings_home_screen_rows_subtitle">Επιλέξτε τη σειρά των σειρών στην αρχική οθόνη</string>
 </resources>

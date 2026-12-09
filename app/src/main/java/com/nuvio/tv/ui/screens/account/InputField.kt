@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.account
 
+import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.compose.foundation.BorderStroke
@@ -61,7 +62,7 @@ internal fun InputField(
 
     Surface(
         onClick = { isEditing = true },
-        modifier = modifier,
+        modifier = modifier.mobileTap(onClick = { isEditing = true }),
         colors = ClickableSurfaceDefaults.colors(
             containerColor = NuvioTheme.colors.BackgroundCard,
             focusedContainerColor = NuvioTheme.colors.BackgroundCard
@@ -87,6 +88,7 @@ internal fun InputField(
                 .padding(horizontal = NuvioTheme.spacing.lg, vertical = 14.dp)
                 .focusRequester(textFieldFocusRequester)
                 .onFocusChanged {
+                    if (it.isFocused) isEditing = true // Fork: a finger tap focuses the field directly in the mobile view
                     if (!it.isFocused && isEditing) {
                         isEditing = false
                         keyboardController?.hide()

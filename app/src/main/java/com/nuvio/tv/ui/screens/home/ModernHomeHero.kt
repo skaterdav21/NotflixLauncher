@@ -129,7 +129,9 @@ internal fun ModernHeroMediaLayer(
     onFirstFrameRendered: () -> Unit,
     modifier: Modifier,
     requestWidthPx: Int,
-    requestHeightPx: Int
+    requestHeightPx: Int,
+    /** How far the trailer is zoomed to fill the hero. Home crops in; a page with a smaller box can show more of the frame. */
+    trailerOverscanZoom: Float = MODERN_TRAILER_OVERSCAN_ZOOM,
 ) {
     val shouldPlay by remember { derivedStateOf { shouldPlayHeroTrailer() } }
     val trailerRendered by remember { derivedStateOf { heroTrailerFirstFrameRendered() } }
@@ -234,10 +236,11 @@ internal fun ModernHeroMediaLayer(
                     onFirstFrameRendered = onFirstFrameRendered,
                     muted = mutedVal,
                     cropToFill = true,
-                    overscanZoom = MODERN_TRAILER_OVERSCAN_ZOOM,
+                    overscanZoom = trailerOverscanZoom,
                     modifier = Modifier
                         .fillMaxSize()
                         .graphicsLayer {
+                            compositingStrategy = CompositingStrategy.ModulateAlpha
                             alpha = transitionProgressState.value
                         }
                 )
@@ -444,8 +447,9 @@ private fun HeroTitleContent(
     }
 
     Column(
-        modifier = if (highlighterEnabled) Modifier.recompositionHighlighter() else Modifier,
-        verticalArrangement = Arrangement.spacedBy(titleSpacing)
+        modifier = (if (highlighterEnabled) Modifier.recompositionHighlighter() else Modifier).then(if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier.fillMaxWidth() else Modifier), // Fork
+        verticalArrangement = Arrangement.spacedBy(titleSpacing),
+        horizontalAlignment = if (com.nuvio.tv.mobile.rememberIsMobileView()) Alignment.CenterHorizontally else Alignment.Start // Fork: centred hero on a phone
     ) {
         var logoLoadFailed by remember(preview.logo) { mutableStateOf(false) }
         val showLogo = !preview.logo.isNullOrBlank() && !logoLoadFailed
@@ -455,11 +459,11 @@ private fun HeroTitleContent(
                 contentDescription = preview.title,
                 onError = { logoLoadFailed = true },
                 modifier = Modifier
-                    .height(100.dp)
-                    .widthIn(min = 100.dp, max = 220.dp)
+                    .height(com.nuvio.tv.mobile.mobileDp(100.dp, 130.dp)) // Fork: bigger logo on a phone
+                    .widthIn(min = 100.dp, max = com.nuvio.tv.mobile.mobileDp(220.dp, 300.dp))
                     .fillMaxWidth(),
                 contentScale = ContentScale.Fit,
-                alignment = Alignment.CenterStart
+                alignment = if (com.nuvio.tv.mobile.rememberIsMobileView()) Alignment.Center else Alignment.CenterStart
             )
         } else if (preview.title.isNotBlank()) {
             Text(
@@ -515,10 +519,11 @@ private fun HeroTitleContent(
         val hasImdbRatingForLayout = !preview.imdbText.isNullOrBlank()
         val hasMdbListRatings = mdbListShowOnHero && preview.mdbListRatings != null && !preview.mdbListRatings.isEmpty()
         // When MDBList ratings are shown, don't reserve space for standalone IMDb badge.
-        val reserveImdbInPrimary = !hasMdbListRatings && !preview.isSeries && !hasSecondaryBadge && hasImdbRatingForLayout
+        val phoneImdbLine = com.nuvio.tv.mobile.rememberIsMobileView() // Fork: on a phone the rating sits on its own line, like Nuvio
+        val reserveImdbInPrimary = !phoneImdbLine && !hasMdbListRatings && !preview.isSeries && !hasSecondaryBadge && hasImdbRatingForLayout
         val reserveImdbInPrimaryWithHighlight = reserveImdbInPrimary && secondaryHighlightText == null
         val reserveImdbInSecondary = !hasMdbListRatings && hasImdbRatingForLayout &&
-            (preview.isSeries || hasSecondaryBadge || secondaryHighlightText != null)
+            (phoneImdbLine || preview.isSeries || hasSecondaryBadge || secondaryHighlightText != null)
         val showImdbInPrimaryWithHighlight = showImdbRatings && reserveImdbInPrimaryWithHighlight
         val showImdbInSecondary = showImdbRatings && reserveImdbInSecondary
 
@@ -527,7 +532,7 @@ private fun HeroTitleContent(
                 .fillMaxWidth()
                 .graphicsLayer { alpha = metaAlpha },
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(metaSpacing)
+            horizontalArrangement = if (com.nuvio.tv.mobile.rememberIsMobileView()) Arrangement.spacedBy(metaSpacing, Alignment.CenterHorizontally) else Arrangement.spacedBy(metaSpacing)
         ) {
             val leadingMetaText = remember(preview.contentTypeText, preview.genres, context) {
                 buildList {
@@ -607,7 +612,7 @@ private fun HeroTitleContent(
                     .fillMaxWidth()
                     .graphicsLayer { alpha = metaAlpha },
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(metaSpacing)
+                horizontalArrangement = if (com.nuvio.tv.mobile.rememberIsMobileView()) Arrangement.spacedBy(metaSpacing, Alignment.CenterHorizontally) else Arrangement.spacedBy(metaSpacing)
             ) {
                 val semiBoldLabelMedium = remember(labelMedium) { labelMedium.copy(fontWeight = FontWeight.SemiBold) }
         secondaryHighlightText?.let { text ->
@@ -699,7 +704,7 @@ private fun HeroTitleContent(
             }
         }
 
-        preview.description?.takeIf { it.isNotBlank() }?.let { description ->
+        preview.description?.takeIf { it.isNotBlank() && !com.nuvio.tv.mobile.MobileMode.scaffoldShown }?.let { description -> // Fork: no description on the phone hero
             AutoScrollingText(
                 text = description,
                 style = scaledDescriptionStyle.copy(textDirection = description.contentTextDirection()),

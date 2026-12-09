@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.account
 
+import com.nuvio.tv.mobile.mobileTap
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -45,7 +46,7 @@ internal fun AccountSignOutConfirmationDialog(
         ) {
             Button(
                 onClick = onDismiss,
-                modifier = Modifier
+                modifier = Modifier.mobileTap(onClick = { onDismiss() }) // Fork: a finger tap in the mobile view
                     .weight(1f)
                     .focusRequester(cancelFocusRequester),
                 colors = ButtonDefaults.colors(
@@ -57,7 +58,7 @@ internal fun AccountSignOutConfirmationDialog(
             }
             Button(
                 onClick = onConfirm,
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.mobileTap(onClick = { onConfirm() }).weight(1f),
                 colors = ButtonDefaults.colors(
                     containerColor = NuvioPrimitives.red600.copy(alpha = 0.25f),
                     contentColor = Color(0xFFF44336)

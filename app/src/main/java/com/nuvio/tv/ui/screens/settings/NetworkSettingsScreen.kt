@@ -329,40 +329,12 @@ fun AdvancedSettingsContent(
 
                 // ── Download: parallel streams from Cloudflare for 10 s ──────
                 testState = NetworkTestState.TestingDownload
-                val (totalBytes, elapsed) = withContext(Dispatchers.IO) {
-                    val deadline = System.currentTimeMillis() + 10_000L
-                    val startTime = System.currentTimeMillis()
-
-                    // 12 parallel streams from Cloudflare's public speed-test endpoint (it refuses > 25 MB).
-                    val streams = List(12) { "https://speed.cloudflare.com/__down?bytes=25000000" }
-                    coroutineScope {
-                        val jobs = streams.map { url ->
-                            async {
-                                var bytes = 0L
-                                val buf = ByteArray(65536)
-                                try {
-                                    val conn = URL(url).openConnection() as HttpURLConnection
-                                    conn.connectTimeout = 5_000
-                                    conn.readTimeout = 15_000
-                                    conn.connect()
-                                    conn.inputStream.use { stream ->
-                                        var read: Int = 0
-                                        while (System.currentTimeMillis() < deadline &&
-                                            stream.read(buf).also { read = it } != -1
-                                        ) {
-                                            bytes += read
-                                        }
-                                    }
-                                    conn.disconnect()
-                                } catch (_: Exception) {}
-                                bytes
-                            }
-                        }
-                        val total = jobs.awaitAll().sum()
-                        Pair(total, System.currentTimeMillis() - startTime)
-                    }
+                // Shared with the Play best speed test (core/network/LineSpeedTest)
+                val measured = com.nuvio.tv.core.network.LineSpeedTest.measureDownloadMbps(context)
+                downloadMbps = measured
+                if (measured > 0.0) {
+                    com.nuvio.tv.core.player.StreamThroughputStore.saveBaseline(measured)
                 }
-                downloadMbps = if (elapsed > 0) (totalBytes * 8.0) / (elapsed * 1000.0) else 0.0
                 testState = NetworkTestState.Done
 
             } catch (e: Exception) {

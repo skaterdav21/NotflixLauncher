@@ -838,4 +838,6 @@
     <string name="notflix_billboard_info_description">Mai multe informații: %1$s</string>
     <string name="notflix_billboard_select">Selectează titlul %1$d din %2$d</string>
     <string name="playback_unavailable_message">Nicio extensie de surse nu poate reda acest titlu. Instalează una în Setări › Extensii (ghiduri pe r/NotflixTV).</string>
+    <string name="settings_home_screen_rows">Rândurile ecranului de pornire</string>
+    <string name="settings_home_screen_rows_subtitle">Alege ordinea rândurilor de pe ecranul de pornire</string>
 </resources>

@@ -9,6 +9,7 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import android.widget.Toast
 import androidx.compose.runtime.Composable
+import com.nuvio.tv.ui.screens.home.reportAppsRowFocus
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -32,6 +33,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
  * The Apps row on Home (Classic and Grid layouts; the Modern layout draws its own tiles): the installed apps,
  * like a TV launcher's app row. Where it sits, and whether it shows, is set in Reorder Home Catalogs.
  */
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 fun InstalledAppsHomeRow(
     startPadding: Dp,
@@ -71,6 +73,20 @@ fun InstalledAppsHomeRow(
             kotlinx.coroutines.delay(40)
         }
     }
+    // "Go to Apps Row" button action: the first app takes the focus once the row is on screen.
+    val jumpNonce by com.nuvio.tv.ui.screens.home.AppsRowJump.nonce.collectAsStateWithLifecycle()
+    val firstPackage = apps.firstOrNull()?.packageName
+    androidx.compose.runtime.LaunchedEffect(jumpNonce, firstPackage) {
+        val pkg = firstPackage ?: return@LaunchedEffect
+        if (!com.nuvio.tv.ui.screens.home.AppsRowJump.takeFocus()) return@LaunchedEffect
+        listState.scrollToItem(0)
+        repeat(30) {
+            androidx.compose.runtime.withFrameNanos { }
+            if (runCatching { requesters.getOrPut(pkg) { androidx.compose.ui.focus.FocusRequester() }.requestFocus() }.isSuccess) {
+                return@LaunchedEffect
+            }
+        }
+    }
     if (apps.isEmpty()) return
 
     Column(Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 12.dp)) {
@@ -80,27 +96,34 @@ fun InstalledAppsHomeRow(
             color = NuvioTheme.colors.TextPrimary,
             modifier = Modifier.padding(start = startPadding, bottom = 10.dp)
         )
-        LazyRow(
-            state = listState,
-            contentPadding = PaddingValues(horizontal = startPadding, vertical = 6.dp),
-            horizontalArrangement = Arrangement.spacedBy(14.dp),
-            modifier = Modifier.appMoveKeys(move) { delta ->
-                val carried = apps.firstOrNull { it.packageName == move.carrying } ?: return@appMoveKeys
-                val step = clampedStep(apps.indexOf(carried), delta, apps.lastIndex)
-                if (step != 0) viewModel.move(carried, step)
-            }
+        // The row eases into its end instead of stopping hard (rememberRowEndEase).
+        androidx.compose.runtime.CompositionLocalProvider(
+            androidx.compose.foundation.gestures.LocalBringIntoViewSpec provides
+                com.nuvio.tv.ui.screens.home.rememberRowEndEase(androidx.compose.foundation.gestures.LocalBringIntoViewSpec.current, listState)
         ) {
-            items(apps, key = { it.packageName }) { app ->
-                InstalledAppCard(
-                    app = app,
-                    loadImage = viewModel::image,
-                    onClick = { viewModel.launch(app) },
-                    onLongClick = { actionsFor = app },
-                    modifier = Modifier.focusRequester(requesters.getOrPut(app.packageName) { androidx.compose.ui.focus.FocusRequester() }),
-                    width = tile?.width ?: 160.dp,
-                    showLabel = false,
-                    moving = move.carrying == app.packageName
-                )
+            LazyRow(
+                state = listState,
+                contentPadding = PaddingValues(horizontal = startPadding, vertical = 6.dp),
+                horizontalArrangement = Arrangement.spacedBy(14.dp),
+                modifier = Modifier.appMoveKeys(move) { delta ->
+                    val carried = apps.firstOrNull { it.packageName == move.carrying } ?: return@appMoveKeys
+                    val step = clampedStep(apps.indexOf(carried), delta, apps.lastIndex)
+                    if (step != 0) viewModel.move(carried, step)
+                }
+            ) {
+                items(apps, key = { it.packageName }) { app ->
+                    InstalledAppCard(
+                        app = app,
+                        loadImage = viewModel::image,
+                        onClick = { viewModel.launch(app) },
+                        onLongClick = { actionsFor = app },
+                        modifier = Modifier.focusRequester(requesters.getOrPut(app.packageName) { androidx.compose.ui.focus.FocusRequester() })
+                            .reportAppsRowFocus(app) { viewModel.image(it) },
+                        width = (tile?.width ?: 160.dp) * com.nuvio.tv.core.apps.rememberAppsRowSize().scale,
+                        showLabel = false,
+                        moving = move.carrying == app.packageName
+                    )
+                }
             }
         }
     }
@@ -119,6 +142,7 @@ fun InstalledAppsHomeRow(
             iconChooser = viewModel.iconChooser(app),
             onSetHidden = { viewModel.setHidden(app, it) },
             onSetHiddenOnPage = { viewModel.setHiddenOnPage(app, it) },
+            onSetPinned = { viewModel.setPinned(app, it) },
             onDismiss = { actionsFor = null }
         )
     }

@@ -1,5 +1,7 @@
 package com.nuvio.tv
 
+import com.nuvio.tv.mobile.mobileTap
+
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -222,6 +224,10 @@ internal fun ModernSidebarBlurPanel(
                         label = item.label,
                         iconRes = item.iconRes,
                         icon = item.icon,
+                        appIcon = item.appIcon,
+                        appIconGlyph = item.appIconGlyph,
+                        isApp = item.appPackage != null,
+                        nowPlaying = item.nowPlaying,
                         selected = selectedDrawerRoute == item.route,
                         focusEnabled = keepSidebarFocusDuringCollapse,
                         labelAlpha = sidebarLabelAlpha,
@@ -232,11 +238,15 @@ internal fun ModernSidebarBlurPanel(
                             }
                         },
                         onClick = { onDrawerItemClick(item.route) },
+                        // Launcher: hold OK on an app for its menu (unpin, rename, icon).
+                        onLongClick = item.appPackage?.let { pkg -> { com.nuvio.tv.launcher.LauncherSidebarAppMenuRequest.show(pkg) } },
                         // Live TV fork: recording dot.
                         badge = item.badge,
                         modifier = Modifier
                             .fillMaxWidth(0.92f)
                             .focusRequester(drawerItemFocusRequesters.getValue(item.route))
+                            .then(com.nuvio.tv.ui.components.sidebarAppFade(item.appLeaving)) // Launcher: a playing app fades
+                            .mobileTap(onClick = { onDrawerItemClick(item.route) }) // Fork: a finger tap on a phone held sideways
                     )
                 }
             }
@@ -282,6 +292,10 @@ private fun SidebarNavigationItem(
     label: String,
     iconRes: Int?,
     icon: ImageVector?,
+    appIcon: androidx.compose.ui.graphics.ImageBitmap? = null,
+    appIconGlyph: Boolean = false,
+    isApp: Boolean = false,
+    nowPlaying: Boolean = false,
     selected: Boolean,
     focusEnabled: Boolean,
     labelAlpha: Float,
@@ -290,6 +304,7 @@ private fun SidebarNavigationItem(
     modifier: Modifier = Modifier,
     badge: Boolean = false,
     trailingIcon: ImageVector? = null,
+    onLongClick: (() -> Unit)? = null,
     onClick: () -> Unit
 ) {
     var isFocused by remember { mutableStateOf(false) }
@@ -342,6 +357,7 @@ private fun SidebarNavigationItem(
 
     Card(
         onClick = onClick,
+        onLongClick = onLongClick,
         modifier = modifier
             .graphicsLayer {
                 scaleX = itemScale
@@ -401,6 +417,13 @@ private fun SidebarNavigationItem(
                 Modifier.size(NuvioComponents.tokens.sidebar.iconSize)
             }
             when {
+                // Launcher: an app shortcut (pinned, or playing music).
+                isApp -> com.nuvio.tv.ui.components.SidebarAppIcon(
+                    bitmap = appIcon,
+                    glyph = appIconGlyph,
+                    tint = iconTint,
+                    modifier = Modifier.size(NuvioComponents.tokens.sidebar.iconSize)
+                )
                 icon != null -> Icon(
                     imageVector = icon,
                     contentDescription = null,
@@ -423,6 +446,8 @@ private fun SidebarNavigationItem(
                         .background(Color(0xFFE53935), CircleShape)
                 )
             }
+            // Launcher: this app is playing (the dot fades in and out).
+            com.nuvio.tv.ui.components.SidebarPlayingDot(visible = !badge && nowPlaying, color = accentColor, modifier = Modifier.align(Alignment.TopEnd))
         }
         Spacer(modifier = Modifier.width(SidebarContentGap))
 
@@ -432,6 +457,7 @@ private fun SidebarNavigationItem(
             text = label,
             color = contentColor,
             key = label + if (trailingIcon != null) "|arrow" else "",
+            sharesSize = !isApp, // Launcher: app names don't shrink the menu
             modifier = Modifier
                 .weight(1f)
                 .graphicsLayer { alpha = labelAlpha }

@@ -42,6 +42,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.nuvio.tv.mobile.mobileTap
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
@@ -174,6 +175,7 @@ fun NuvioTextField(
     var isEditing by remember { mutableStateOf(false) }
     val textFieldFocusRequester = remember { FocusRequester() }
     val surfaceFocusRequester = focusRequester ?: remember { FocusRequester() }
+    val fingerTyping = com.nuvio.tv.mobile.rememberIsMobileView() // Fork
     val keyboardController = LocalSoftwareKeyboardController.current
     val focusManager = LocalFocusManager.current
 
@@ -192,7 +194,7 @@ fun NuvioTextField(
 
     Surface(
         onClick = { isEditing = true },
-        modifier = modifier.focusRequester(surfaceFocusRequester),
+        modifier = modifier.focusRequester(surfaceFocusRequester).mobileTap(onClick = { isEditing = true }), // Fork: a finger tap starts typing
         colors = ClickableSurfaceDefaults.colors(
             containerColor = NuvioTheme.colors.BackgroundElevated,
             focusedContainerColor = NuvioTheme.colors.BackgroundElevated
@@ -216,7 +218,7 @@ fun NuvioTextField(
                 onValueChange = onValueChange,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .focusProperties { canFocus = isEditing }
+                    .focusProperties { canFocus = isEditing || fingerTyping } // Fork: a finger tap can focus the field directly
                     .focusRequester(textFieldFocusRequester)
                     .onFocusChanged {
                         if (!it.isFocused && isEditing) {

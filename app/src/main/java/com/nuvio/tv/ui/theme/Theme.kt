@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.theme
 
+import androidx.compose.foundation.layout.fillMaxSize
+import com.nuvio.tv.mobile.mobileSemanticTap
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
@@ -110,7 +112,7 @@ fun NuvioTheme(
         MaterialTheme(
             colorScheme = materialColorScheme,
             typography = typography,
-            content = content
+            content = { androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.fillMaxSize().mobileSemanticTap()) { content() } } // Fork: finger taps reach TV buttons
         )
     }
 }

@@ -25,10 +25,12 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Cloud
 import androidx.compose.material.icons.filled.DeleteSweep
+import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.FilterNone
 import androidx.compose.material.icons.filled.Forward30
 import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.filled.Leaderboard
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.Folder
@@ -38,10 +40,10 @@ import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material.icons.outlined.PushPin
 import androidx.compose.material.icons.filled.Replay30
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.SkipNext
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.NotificationsNone
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -63,8 +65,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Icon
-import androidx.compose.ui.res.stringResource
-import com.nuvio.tv.R
 import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.ui.theme.NuvioTheme
 
@@ -76,7 +76,7 @@ internal enum class PanelMode { LIVE, CATCHUP, SHIFT }
  * the timeline, back 30, play/pause, forward 30 and the gear; the rest are kept for the keys
  * that still name them, and live in the gear panel.
  */
-internal enum class PanelControl { TIMELINE, BACK, PLAY, FORWARD, LIVE, CC, AUDIO, SIZE, SLEEP, PIN, SOURCES, BELL, BACKUPS, SPORTS, MORE }
+internal enum class PanelControl { TIMELINE, BACK, PLAY, FORWARD, LIVE, CC, AUDIO, SIZE, SLEEP, GAME, PIN, SOURCES, BELL, BACKUPS, SPORTS, MORE }
 
 /** Timeline: everything in wall-clock milliseconds. */
 internal data class PanelTimeline(
@@ -90,7 +90,9 @@ internal data class PanelTimeline(
     val leftLabel: String,
     val rightLabel: String,
     val status: String,
-    val statusLive: Boolean = false
+    val statusLive: Boolean = false,
+    /** Commercial breaks found in a recording (start to end, same clock as the rest), marked on the bar. */
+    val breaks: List<Pair<Long, Long>> = emptyList()
 )
 
 /** The parts of the bar you can switch off (⚙ → Play bar layout). Saved by these names. */
@@ -107,17 +109,17 @@ internal object BarPart {
     const val BELL = "bell"
 
     /** In the order the toggles show, with what each is called there. */
-    val ALL: List<Triple<String, Int, Int?>> = listOf(
-        Triple(POSTER, R.string.iptv_gear_part_poster, null),
-        Triple(CHANNEL, R.string.iptv_gear_part_channel, null),
-        Triple(GROUP, R.string.iptv_gear_part_group, R.string.iptv_gear_part_group_hint),
-        Triple(TAGS, R.string.iptv_gear_part_tags, R.string.iptv_gear_part_tags_hint),
-        Triple(DESCRIPTION, R.string.iptv_gear_part_description, null),
-        Triple(PROGRESS, R.string.iptv_gear_part_progress, R.string.iptv_gear_part_progress_hint),
-        Triple(CLOCK, R.string.iptv_gear_part_clock, null),
-        Triple(NEXT, R.string.iptv_gear_part_next, null),
-        Triple(RECENT, R.string.iptv_gear_part_recent, R.string.iptv_gear_part_recent_hint),
-        Triple(BELL, R.string.iptv_gear_part_bell, R.string.iptv_gear_part_bell_hint)
+    val ALL: List<Triple<String, String, String?>> = listOf(
+        Triple(POSTER, "Poster", null),
+        Triple(CHANNEL, "Channel name & logo", null),
+        Triple(GROUP, "Group name", "On the bar and in the backups lists"),
+        Triple(TAGS, "Tags", "Live, quality, sound, catch-up"),
+        Triple(DESCRIPTION, "Description", null),
+        Triple(PROGRESS, "Progress bar", "Always shown while paused"),
+        Triple(CLOCK, "Clock", null),
+        Triple(NEXT, "Up next", null),
+        Triple(RECENT, "Quick channels tab", "The tab under the bar (▼ opens it)"),
+        Triple(BELL, "Bell", "Follow the show, or put the movie on your Calendar")
     )
 
     fun parse(raw: String): Set<String> = raw.split(',').map { it.trim() }.filter { it.isNotEmpty() }.toSet()
@@ -141,13 +143,15 @@ internal object BarPart {
 }
 
 /** Which controls the bar offers: back 30 / forward 30 only where you can skip, and the gear. */
-internal fun panelControls(mode: PanelMode, paused: Boolean, canSkip: Boolean, bell: Boolean = false, pin: Boolean = false, backups: Boolean = false, sports: Boolean = false, sources: Boolean = false): List<PanelControl> = buildList {
+internal fun panelControls(mode: PanelMode, paused: Boolean, canSkip: Boolean, bell: Boolean = false, pin: Boolean = false, backups: Boolean = false, sports: Boolean = false, game: Boolean = false, sources: Boolean = false): List<PanelControl> = buildList {
     val transport = mode != PanelMode.LIVE || paused
     // The timeline itself can be grabbed (Up from the buttons) and moved with ◀ / ▶.
     if (transport && canSkip) add(PanelControl.TIMELINE)
     if (transport && canSkip) add(PanelControl.BACK)
     add(PanelControl.PLAY)
     if (transport && canSkip) add(PanelControl.FORWARD)
+    // Sports: the game panel over the video (live table, events, stats), only while a live game is on.
+    if (game) add(PanelControl.GAME)
     // A list channel's other sources, before the bell.
     if (sources) add(PanelControl.SOURCES)
     // Sports: pin the live game's score to the corner.
@@ -170,9 +174,7 @@ internal fun glassColor(level: String): Color {
 /** The info bar above the guide: "Standard" is exactly as dark as the guide's own tiles. */
 @Composable
 internal fun guideInfoGlass(level: String): Color {
-    val c = NuvioTheme.colors.Background
-    val base = if (c.luminance() < 0.003f) Color(0xFF0E0E12) else c
-    return base.copy(alpha = when (level) { "solid" -> 0.97f; "darker" -> 0.86f; else -> 0.66f })
+    return GuideColors.infoGlass(NuvioTheme.colors, level)
 }
 
 internal val GLASS_SHAPE = RoundedCornerShape(22.dp)
@@ -210,6 +212,7 @@ internal fun LiveTvPlayerPanel(
     paused: Boolean,
     controls: List<PanelControl>,
     focused: PanelControl?,
+    onControl: ((PanelControl) -> Unit)? = null, // Fork: a finger on a bar button (phone)
     captionsOn: Boolean,
     audioLabel: String,
     sizeLabel: String,
@@ -226,6 +229,10 @@ internal fun LiveTvPlayerPanel(
     recent: List<PanelRecent>? = null,
     /** The highlighted tile in the Channel Row: 0 TV Guide, 1… the channels, then Clear. */
     recentFocus: Int? = null,
+    /** The row's Games list is showing (watching a game): its games, in place of channels. */
+    games: List<PanelGame>? = null,
+    hideScores: Boolean = false,
+    use24h: Boolean = false,
     /** A Clear tile at the end of the row (Recently watched only). */
     recentClear: Boolean = true,
     /** The Channel Row's lists that are switched on (empty: no row). */
@@ -303,26 +310,28 @@ internal fun LiveTvPlayerPanel(
                         contentAlignment = Alignment.Center
                     ) {
                         if (!poster.isNullOrBlank()) LivePosterImage(poster, Modifier.fillMaxSize()) {
-                            ChannelLogo(channel.logo, maxOf(30.dp, posterHeight * 0.4f))
+                            ChannelLogo(channel.logo, backup = channel.logoBackup, size = maxOf(30.dp, posterHeight * 0.4f))
                         }
-                        else ChannelLogo(channel.logo, maxOf(30.dp, posterHeight * 0.4f))
+                        else ChannelLogo(channel.logo, backup = channel.logoBackup, size = maxOf(30.dp, posterHeight * 0.4f))
                     }
                     Spacer(Modifier.width(14.dp))
                 } else if (showChannel && !channel.logo.isNullOrBlank()) {
                     Box(
                         Modifier.size(48.dp).clip(RoundedCornerShape(10.dp)).background(Color.White.copy(alpha = 0.10f)),
                         contentAlignment = Alignment.Center
-                    ) { ChannelLogo(channel.logo, 34.dp) }
+                    ) { ChannelLogo(channel.logo, backup = channel.logoBackup, size = 34.dp) }
                     Spacer(Modifier.width(14.dp))
                 }
 
                 // ---- middle: channel line, title, description, the controls and progress
+                // The guide's LIVE / NEW marks come off the title (NEW shows as a tag instead).
+                val marks = remember(title) { titleMarks(title) }
                 Column(Modifier.weight(1f).onSizeChanged { middleHeight = with(density) { it.height.toDp() } }) {
                     if (showChannel || showTags || groupName != null) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             if (showChannel) {
                                 if (showPoster && !poster.isNullOrBlank() && !channel.logo.isNullOrBlank()) {
-                                    ChannelLogo(channel.logo, 22.dp)
+                                    ChannelLogo(channel.logo, backup = channel.logoBackup, size = 22.dp)
                                     Spacer(Modifier.width(8.dp))
                                 }
                                 if (showNumber) {
@@ -344,19 +353,21 @@ internal fun LiveTvPlayerPanel(
                             if (showTags) {
                                 when (mode) {
                                     PanelMode.LIVE -> LiveTag("● LIVE", LIVE_RED, Color.White)
-                                    PanelMode.CATCHUP -> LiveTag(stringResource(R.string.iptv_ge_tag_catchup), accent, colors.OnSecondary)
-                                    PanelMode.SHIFT -> LiveTag(timeline?.status?.uppercase() ?: stringResource(R.string.iptv_panel_paused_live), Color.White.copy(alpha = 0.22f), Color.White)
+                                    PanelMode.CATCHUP -> LiveTag("CATCH-UP", accent, colors.OnSecondary)
+                                    PanelMode.SHIFT -> LiveTag(timeline?.status?.uppercase() ?: "PAUSED LIVE", Color.White.copy(alpha = 0.22f), Color.White)
                                 }
                                 // The score first, so a long line of chips can't push it off the bar.
                                 if (mode == PanelMode.LIVE) com.nuvio.tv.livetv.sports.SportsScoreTag(channel.key)
+                                // A first showing: the guide's NEW mark as a tag, not left in the title.
+                                if (marks.isNew && mode == PanelMode.LIVE) { Spacer(Modifier.width(6.dp)); GlassChip("NEW") }
                                 resolution?.let { Spacer(Modifier.width(6.dp)); GlassChip(it.uppercase()) }
                                 audioBadge?.let { Spacer(Modifier.width(6.dp)); GlassChip(it) }
-                                if (catchupAvailable && mode == PanelMode.LIVE) { Spacer(Modifier.width(6.dp)); GlassChip(stringResource(R.string.iptv_ge_tag_catchup)) }
+                                if (catchupAvailable && mode == PanelMode.LIVE) { Spacer(Modifier.width(6.dp)); GlassChip("CATCH-UP") }
                             }
                         }
                         Spacer(Modifier.height(4.dp))
                     }
-                    LiveText(title, size = 20.sp, weight = FontWeight.ExtraBold, maxLines = 1, marquee = true, color = colors.TextPrimary)
+                    LiveText(marks.title, size = 20.sp, weight = FontWeight.ExtraBold, maxLines = 1, marquee = true, color = colors.TextPrimary)
                     val line = listOfNotNull(meta.takeIf { it.isNotBlank() }, desc).joinToString("  ·  ")
                     if (on(BarPart.DESCRIPTION) && (line.isNotEmpty() || browsing)) {
                         Spacer(Modifier.height(2.dp))
@@ -376,7 +387,8 @@ internal fun LiveTvPlayerPanel(
                                             else -> if (paused) Icons.Default.PlayArrow else Icons.Default.Pause
                                         },
                                         focused = focused == c && !inRow,
-                                        big = c == PanelControl.PLAY
+                                        big = c == PanelControl.PLAY,
+                                        onTap = onControl?.let { f -> { f(c) } }
                                     )
                                     Spacer(Modifier.width(8.dp))
                                 }
@@ -394,27 +406,31 @@ internal fun LiveTvPlayerPanel(
                             }
                             if (full) {
                                 Spacer(Modifier.width(10.dp))
+                                if (PanelControl.GAME in controls) {
+                                    PillButton(Icons.Default.Leaderboard, "Game", focused = focused == PanelControl.GAME && !inRow)
+                                    Spacer(Modifier.width(8.dp))
+                                }
                                 if (PanelControl.SOURCES in controls) {
-                                    RoundButton(Icons.Default.Cloud, focused = focused == PanelControl.SOURCES && !inRow, big = false)
+                                    RoundButton(Icons.Default.Cloud, focused = focused == PanelControl.SOURCES && !inRow, big = false, onTap = onControl?.let { f -> { f(PanelControl.SOURCES) } })
                                     Spacer(Modifier.width(8.dp))
                                 }
                                 if (PanelControl.PIN in controls) {
                                     RoundButton(
                                         if (pinOn) Icons.Default.PushPin else Icons.Outlined.PushPin,
-                                        focused = focused == PanelControl.PIN && !inRow, big = false
+                                        focused = focused == PanelControl.PIN && !inRow, big = false, onTap = onControl?.let { f -> { f(PanelControl.PIN) } }
                                     )
                                     Spacer(Modifier.width(8.dp))
                                 }
                                 if (PanelControl.BELL in controls) {
                                     RoundButton(
                                         if (bellOn) Icons.Default.NotificationsActive else Icons.Default.NotificationsNone,
-                                        focused = focused == PanelControl.BELL && !inRow, big = false
+                                        focused = focused == PanelControl.BELL && !inRow, big = false, onTap = onControl?.let { f -> { f(PanelControl.BELL) } }
                                     )
                                     Spacer(Modifier.width(8.dp))
                                 }
                                 if (PanelControl.BACKUPS in controls) {
                                     Box(Modifier.onGloballyPositioned { onBackupsBounds(it.boundsInWindow()) }) {
-                                        RoundButton(Icons.Default.FilterNone, focused = focused == PanelControl.BACKUPS && !inRow, big = false)
+                                        RoundButton(Icons.Default.FilterNone, focused = focused == PanelControl.BACKUPS && !inRow, big = false, onTap = onControl?.let { f -> { f(PanelControl.BACKUPS) } })
                                     }
                                     Spacer(Modifier.width(8.dp))
                                 }
@@ -423,7 +439,7 @@ internal fun LiveTvPlayerPanel(
                                         onClick = onMultiview)
                                     Spacer(Modifier.width(8.dp))
                                 }
-                                RoundButton(Icons.Default.Settings, focused = focused == PanelControl.MORE && !inRow, big = false)
+                                RoundButton(Icons.Default.Settings, focused = focused == PanelControl.MORE && !inRow, big = false, onTap = onControl?.let { f -> { f(PanelControl.MORE) } })
                             }
                         }
                     }
@@ -439,7 +455,7 @@ internal fun LiveTvPlayerPanel(
                         if (showNext) {
                             if (showClock) Spacer(Modifier.height(4.dp))
                             LiveText(
-                                stringResource(R.string.iptv_panel_up_next) + (nextTime?.let { " · " + it.substringBefore(" –") } ?: ""),
+                                "UP NEXT" + (nextTime?.let { " · " + it.substringBefore(" –") } ?: ""),
                                 size = 10.sp, weight = FontWeight.Bold, color = colors.TextTertiary
                             )
                             LiveText(nextTitle!!, size = 13.sp, weight = FontWeight.Bold, color = colors.TextPrimary, maxLines = 2)
@@ -453,11 +469,13 @@ internal fun LiveTvPlayerPanel(
                 Spacer(Modifier.height(8.dp))
                 RowHeader(rowLists, selectedTab, rowPillsFocused)
                 Spacer(Modifier.height(6.dp))
-                RecentRow(recent.orEmpty(), recentFocus, recentClear, playingKey, showNumber)
+                if (games != null && selectedTab.kind == PanelRowTab.Kind.GAMES) GamesRow(games, recentFocus, hideScores, use24h)
+                else RecentRow(recent.orEmpty(), recentFocus, recentClear, playingKey, showNumber)
             }
         }
         if (withRow && !rowOpen && selectedTab != null) {
-            RowTab(selectedTab, recent.orEmpty().size, rowLists.size, rowLists.indexOf(selectedTab), background)
+            val isGames = selectedTab.kind == PanelRowTab.Kind.GAMES
+            RowTab(selectedTab, if (isGames) games.orEmpty().size else recent.orEmpty().size, rowLists.size, rowLists.indexOf(selectedTab), background)
         }
       }
     }
@@ -475,7 +493,11 @@ private fun GlassChip(text: String) {
 
 /** A named entry beside the normal playback controls, with the same bar highlight. */
 @Composable
-private fun MultiviewButton(focused: Boolean, onClick: () -> Unit) {
+private fun MultiviewButton(focused: Boolean, onClick: () -> Unit) = PillButton(Icons.Default.GridView, "Multiview", focused, onClick)
+
+/** A small pill with an icon and a word (Game, Multiview): white when highlighted. */
+@Composable
+private fun PillButton(icon: ImageVector, label: String, focused: Boolean, onClick: () -> Unit = {}) {
     val shape = RoundedCornerShape(15.dp)
     val foreground = if (focused) Color(0xFF111111) else NuvioTheme.colors.TextPrimary
     Row(
@@ -487,14 +509,14 @@ private fun MultiviewButton(focused: Boolean, onClick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        Icon(Icons.Default.GridView, contentDescription = null, tint = foreground, modifier = Modifier.size(15.dp))
-        LiveText(stringResource(R.string.iptv_gg_multiview), size = 11.sp, weight = FontWeight.Bold, color = foreground)
+        Icon(icon, contentDescription = null, tint = foreground, modifier = Modifier.size(15.dp))
+        LiveText(label, size = 11.sp, weight = FontWeight.Bold, color = foreground)
     }
 }
 
 /** A round icon button on the bar: white when highlighted. */
 @Composable
-private fun RoundButton(icon: ImageVector, focused: Boolean, big: Boolean, contentDescription: String? = null) {
+private fun RoundButton(icon: ImageVector, focused: Boolean, big: Boolean, contentDescription: String? = null, onTap: (() -> Unit)? = null) {
     val colors = NuvioTheme.colors
     val size: Dp = if (big) 32.dp else 27.dp
     Box(
@@ -503,7 +525,8 @@ private fun RoundButton(icon: ImageVector, focused: Boolean, big: Boolean, conte
             .size(size)
             .clip(CircleShape)
             .background(if (focused) Color.White else Color.White.copy(alpha = if (big) 0.18f else 0.10f))
-            .border(if (focused) 3.dp else 0.dp, if (focused) Color.White.copy(alpha = 0.25f) else Color.Transparent, CircleShape),
+            .border(if (focused) 3.dp else 0.dp, if (focused) Color.White.copy(alpha = 0.25f) else Color.Transparent, CircleShape)
+            .then(if (onTap != null) Modifier.clickable(onClick = onTap) else Modifier), // Fork: touch
         contentAlignment = Alignment.Center
     ) {
         Icon(icon, contentDescription = contentDescription, tint = if (focused) Color(0xFF111111) else colors.TextPrimary, modifier = Modifier.size(if (big) 18.dp else 15.dp))
@@ -543,6 +566,14 @@ private fun GlassTimeline(t: PanelTimeline, grabbed: Boolean, hint: Boolean = fa
                 Box(Modifier.align(Alignment.CenterStart).width(w * frac(r)).height(5.dp).clip(RoundedCornerShape(3.dp)).background(Color.White.copy(alpha = 0.36f)))
             }
             Box(Modifier.align(Alignment.CenterStart).width(w * frac(t.positionMs)).height(5.dp).clip(RoundedCornerShape(3.dp)).background(Color.White))
+            // Commercial breaks, over the played part too, so you can see what's coming and what you skipped.
+            t.breaks.forEach { (from, to) ->
+                val x = w * frac(from)
+                Box(
+                    Modifier.align(Alignment.CenterStart).offset(x = x).width((w * frac(to) - x).coerceAtLeast(2.dp))
+                        .height(5.dp).background(colors.Secondary.copy(alpha = 0.9f))
+                )
+            }
             t.liveMs?.let { l ->
                 Box(Modifier.align(Alignment.CenterStart).offset(x = (w * frac(l)) - 1.dp).width(2.dp).fillMaxHeight().background(LIVE_RED))
             }
@@ -580,14 +611,18 @@ internal data class PanelRecent(
 
 /** One of the Channel Row's lists, as its button shows it. */
 internal data class PanelRowTab(val id: String, val title: String, val kind: Kind) {
-    enum class Kind { RECENT, FAVORITES, GROUP }
+    enum class Kind { RECENT, FAVORITES, GROUP, GAMES }
 }
+
+/** A game in the Channel Row's Games list (only while the channel is showing a game). */
+internal data class PanelGame(val event: com.nuvio.tv.livetv.sports.SportsEvent, val watching: Boolean)
 
 @Composable
 private fun rowIcon(kind: PanelRowTab.Kind): ImageVector = when (kind) {
     PanelRowTab.Kind.RECENT -> Icons.Default.History
     PanelRowTab.Kind.FAVORITES -> Icons.Default.Star
     PanelRowTab.Kind.GROUP -> Icons.Outlined.Folder
+    PanelRowTab.Kind.GAMES -> Icons.Default.EmojiEvents
 }
 
 /**
@@ -613,7 +648,8 @@ private fun RowTab(tab: PanelRowTab, count: Int, lists: Int, index: Int, backgro
         Spacer(Modifier.width(5.dp))
         LiveText(tab.title, size = 11.sp, weight = FontWeight.SemiBold, color = colors.TextPrimary, modifier = Modifier.widthIn(max = 260.dp))
         LiveText(
-            "  ·  " + if (count == 1) "1 channel" else "$count channels",
+            "  ·  " + if (tab.kind == PanelRowTab.Kind.GAMES) (if (count == 1) "1 game" else "$count games")
+            else if (count == 1) "1 channel" else "$count channels",
             size = 11.sp, color = colors.TextTertiary
         )
         if (lists > 1) {
@@ -689,11 +725,14 @@ private fun RowHeader(lists: List<PanelRowTab>, selected: PanelRowTab, pillsFocu
             }
         }
         Spacer(Modifier.width(10.dp))
-        val keys = if (pillsFocused) listOf("◀ ▶" to stringResource(R.string.iptv_panel_switch_list), "▼" to stringResource(R.string.iptv_panel_channels), "BACK" to stringResource(R.string.iptv_panel_close))
+        val games = selected.kind == PanelRowTab.Kind.GAMES
+        val keys = if (pillsFocused) listOf("◀ ▶" to "switch list", "▼" to if (games) "games" else "channels", "BACK" to "close row")
         else listOfNotNull(
-            if (lists.size > 1) "▲" to stringResource(R.string.iptv_panel_pick_list) else null,
-            if (lists.size > 1) "▼" to stringResource(R.string.iptv_panel_next_list) else null,
-            "◀ ▶" to stringResource(R.string.iptv_panel_channels), "OK" to stringResource(R.string.iptv_panel_watch), "BACK" to stringResource(R.string.iptv_panel_close)
+            if (lists.size > 1) "▲" to "pick a list" else null,
+            if (lists.size > 1) "▼" to "next list" else null,
+            "◀ ▶" to if (games) "games" else "channels",
+            "OK" to if (games) "game info or pick a channel" else "watch",
+            "BACK" to "close row"
         )
         keys.forEach { (k, what) ->
             LiveText(
@@ -736,12 +775,12 @@ private fun RecentRow(recent: List<PanelRecent>, focus: Int?, showClear: Boolean
             RecentTile(focused = f, width = 64.dp) {
                 Icon(Icons.Default.GridView, contentDescription = null, tint = fg, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.height(3.dp))
-                LiveText(stringResource(R.string.iptv_panel_tv_guide), size = 10.sp, weight = FontWeight.SemiBold, color = fg)
+                LiveText("TV Guide", size = 10.sp, weight = FontWeight.SemiBold, color = fg)
             }
         }
         if (recent.isEmpty()) item(key = "empty") {
             Box(Modifier.height(TILE_H).padding(horizontal = 8.dp), contentAlignment = Alignment.Center) {
-                LiveText(stringResource(R.string.iptv_panel_no_channels_yet), size = 11.sp, color = colors.TextTertiary)
+                LiveText("No channels here yet", size = 11.sp, color = colors.TextTertiary)
             }
         }
         recent.forEachIndexed { i, r ->
@@ -756,15 +795,15 @@ private fun RecentRow(recent: List<PanelRecent>, focus: Int?, showClear: Boolean
                         {
                             if (showNumber) LiveText("${r.channel.number}", size = 9.sp, weight = FontWeight.Bold, color = fgDim)
                             Spacer(Modifier.weight(1f))
-                            if (watching) LiveText(stringResource(R.string.iptv_ge_playing), size = 8.sp, weight = FontWeight.Bold, color = if (f) fg else LIVE_RED)
+                            if (watching) LiveText("WATCHING", size = 8.sp, weight = FontWeight.Bold, color = if (f) fg else LIVE_RED)
                         }
                     } else null
                 ) {
-                    if (!r.channel.logo.isNullOrBlank()) ChannelLogo(r.channel.logo, 20.dp)
+                    if (!r.channel.logo.isNullOrBlank()) ChannelLogo(r.channel.logo, backup = r.channel.logoBackup, size = 20.dp)
                     // No logo: the name (cut short; highlighted, it scrolls).
                     else LiveText(r.channel.name, size = 12.sp, weight = FontWeight.Bold, color = fg, marquee = f)
                     Spacer(Modifier.height(3.dp))
-                    LiveText(r.title ?: r.channel.name, size = 10.sp, color = fgDim, marquee = f)
+                    LiveText(r.title?.let { titleMarks(it).title } ?: r.channel.name, size = 10.sp, color = fgDim, marquee = f)
                 }
             }
         }
@@ -774,13 +813,92 @@ private fun RecentRow(recent: List<PanelRecent>, focus: Int?, showClear: Boolean
             RecentTile(focused = f, width = 64.dp) {
                 Icon(Icons.Default.DeleteSweep, contentDescription = null, tint = fg, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.height(3.dp))
-                LiveText(stringResource(R.string.iptv_panel_clear), size = 10.sp, weight = FontWeight.SemiBold, color = fg)
+                LiveText("Clear", size = 10.sp, weight = FontWeight.SemiBold, color = fg)
             }
         }
     }
 }
 
 private val TILE_H = 60.dp
+
+/**
+ * The Games list: TV Guide, then the games (the one you're watching first, marked), each with
+ * both teams, the score (unless scores are hidden) and the clock or start time.
+ */
+@Composable
+private fun GamesRow(games: List<PanelGame>, focus: Int?, hideScores: Boolean, use24h: Boolean) {
+    val colors = NuvioTheme.colors
+    val state = androidx.compose.foundation.lazy.rememberLazyListState()
+    LaunchedEffect(focus, games.size) {
+        val f = focus ?: return@LaunchedEffect
+        val info = state.layoutInfo
+        val fully = info.visibleItemsInfo.filter { it.offset >= info.viewportStartOffset && it.offset + it.size <= info.viewportEndOffset }
+        val first = fully.firstOrNull()?.index ?: 0
+        val last = fully.lastOrNull()?.index ?: 0
+        when {
+            fully.isEmpty() -> state.scrollToItem(f)
+            f < first -> state.animateScrollToItem(f)
+            f > last -> state.animateScrollToItem((f - (fully.size - 1).coerceAtLeast(0)).coerceAtLeast(0))
+        }
+    }
+    androidx.compose.foundation.lazy.LazyRow(
+        state = state,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 4.dp, vertical = 4.dp),
+        userScrollEnabled = false
+    ) {
+        item(key = "guide") {
+            val f = focus == 0
+            val fg = focusedTextColor(f)
+            RecentTile(focused = f, width = 64.dp) {
+                Icon(Icons.Default.GridView, contentDescription = null, tint = fg, modifier = Modifier.size(16.dp))
+                Spacer(Modifier.height(3.dp))
+                LiveText("TV Guide", size = 10.sp, weight = FontWeight.SemiBold, color = fg)
+            }
+        }
+        games.forEachIndexed { i, g ->
+            item(key = "game:" + g.event.id) {
+                val f = focus == i + 1
+                val fg = focusedTextColor(f)
+                val fgDim = focusedSecondaryTextColor(f)
+                val ev = g.event
+                val league = com.nuvio.tv.livetv.sports.SportsCatalog.league(ev.leagueId)
+                val sides = ev.ordered(league?.sport ?: com.nuvio.tv.livetv.sports.Sport.OTHER)
+                val live = ev.state == com.nuvio.tv.livetv.sports.GameState.LIVE
+                val showScore = ev.hasScore && !hideScores && ev.state != com.nuvio.tv.livetv.sports.GameState.PRE
+                RecentTile(
+                    focused = f, width = 150.dp,
+                    corner = {
+                        LiveText(
+                            (if (live) "● " else "") + com.nuvio.tv.livetv.sports.cornerStatus(ev, use24h, hideScores),
+                            size = 8.sp, weight = FontWeight.Bold, color = if (f) fg else if (live) LIVE_RED else fgDim
+                        )
+                        Spacer(Modifier.weight(1f))
+                        if (g.watching) LiveText("WATCHING", size = 8.sp, weight = FontWeight.Bold, color = if (f) fg else colors.Secondary)
+                    }
+                ) {
+                    Spacer(Modifier.height(8.dp))
+                    if (sides.size == 2) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            com.nuvio.tv.livetv.sports.TeamLogo(sides[0].team, 16.dp)
+                            Spacer(Modifier.width(4.dp))
+                            LiveText(sides[0].team.abbr.ifBlank { sides[0].team.name }, size = 11.sp, weight = FontWeight.Bold, color = fg)
+                            LiveText(
+                                if (showScore) "  ${sides[0].score.orEmpty()}–${sides[1].score.orEmpty()}  " else "  v  ",
+                                size = 11.sp, weight = if (showScore) FontWeight.Black else FontWeight.Normal, color = if (showScore) fg else fgDim
+                            )
+                            LiveText(sides[1].team.abbr.ifBlank { sides[1].team.name }, size = 11.sp, weight = FontWeight.Bold, color = fg)
+                            Spacer(Modifier.width(4.dp))
+                            com.nuvio.tv.livetv.sports.TeamLogo(sides[1].team, 16.dp)
+                        }
+                    } else {
+                        LiveText(ev.title, size = 11.sp, weight = FontWeight.Bold, color = fg, marquee = f)
+                    }
+                }
+            }
+        }
+    }
+}
 
 @Composable
 private fun RecentTile(
@@ -826,6 +944,40 @@ private fun RecentTile(
                 Modifier.align(Alignment.BottomStart).fillMaxWidth(p.coerceIn(0f, 1f)).height(3.dp)
                     .background(colors.Secondary)
             )
+        }
+    }
+}
+
+/**
+ * The Skip commercials pop-up over a recording (like YouTube's Skip ad): bottom right for the whole
+ * break, white when highlighted (as the bar's buttons are) so OK skips straight away.
+ */
+@Composable
+internal fun SkipCommercialsPopup(visible: Boolean, highlighted: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    androidx.compose.animation.AnimatedVisibility(
+        visible = visible,
+        modifier = modifier,
+        enter = androidx.compose.animation.fadeIn() + androidx.compose.animation.slideInHorizontally { it / 3 },
+        exit = androidx.compose.animation.fadeOut()
+    ) {
+        val shape = RoundedCornerShape(12.dp)
+        val foreground = if (highlighted) Color(0xFF111111) else Color.White
+        Row(
+            modifier = Modifier
+                .graphicsLayer { val s = if (highlighted) 1.04f else 1f; scaleX = s; scaleY = s }
+                .clip(shape)
+                .background(if (highlighted) Color.White else Color.Black.copy(alpha = 0.62f))
+                .border(if (highlighted) 2.dp else 1.dp, Color.White.copy(alpha = if (highlighted) 0.9f else 0.35f), shape)
+                .clickable(onClick = onClick)
+                .padding(horizontal = 20.dp, vertical = 11.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            LiveText(
+                androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_skip_commercials),
+                size = 16.sp, weight = FontWeight.Bold, color = foreground
+            )
+            Icon(Icons.Default.SkipNext, contentDescription = null, tint = foreground, modifier = Modifier.size(22.dp))
         }
     }
 }

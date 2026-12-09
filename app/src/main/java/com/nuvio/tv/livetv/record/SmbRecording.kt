@@ -126,26 +126,30 @@ internal object SmbSettings {
 /** One cached SMB context per destination, so a recording doesn't reconnect for every file. */
 internal object SmbClient {    private val contexts = ConcurrentHashMap<String, CIFSContext>()
 
+    /** How every connection here talks to a server: SMB2/3, plain NTLM, no SMB1 probe. */
+    private fun smbProperties(): Properties = Properties().apply {
+        setProperty("jcifs.smb.client.enableSMB2", "true")
+        setProperty("jcifs.smb.client.disableSMB1", "true")
+        // Skip the SMB1 negotiate probe and the NetBIOS domain lookup: SMB2/3 servers
+        // (NAS boxes, routers) answer the plain SMB2 negotiate, and the probe only
+        // adds a timeout on servers that don't speak SMB1.
+        setProperty("jcifs.smb.client.useSMB2Negotiation", "true")
+        setProperty("jcifs.smb.client.dfs.disabled", "true")
+        // Most NAS shares leave signing optional; servers that require it still get it.
+        // Windows 11 ships with RequireSecuritySignature on, and a client that will not
+        // sign is rejected during session setup, so signing is preferred rather than
+        // refused. Raw NTLM is what these servers expect (SPNEGO signing can fail).
+        setProperty("jcifs.smb.client.signingPreferred", "true")
+        setProperty("jcifs.smb.client.signingEnforced", "false")
+        setProperty("jcifs.smb.client.ipcSigningEnforced", "false")
+        setProperty("jcifs.smb.useRawNTLM", "true")
+        setProperty("jcifs.smb.client.responseTimeout", "30000")
+        setProperty("jcifs.smb.client.soTimeout", "35000")
+    }
+
     private fun context(config: SmbConfig): CIFSContext =
         contexts.getOrPut(config.key()) {
-            val props = Properties().apply {
-                setProperty("jcifs.smb.client.enableSMB2", "true")
-                setProperty("jcifs.smb.client.disableSMB1", "true")
-                // Skip the SMB1 negotiate probe and the NetBIOS domain lookup: SMB2/3 servers
-                // (NAS boxes, routers) answer the plain SMB2 negotiate, and the probe only
-                // adds a timeout on servers that don't speak SMB1.
-                setProperty("jcifs.smb.client.useSMB2Negotiation", "true")
-                setProperty("jcifs.smb.client.dfs.disabled", "true")
-                // Most NAS shares leave signing optional; servers that require it still get it.
-                // Raw NTLM is what these servers expect (SPNEGO signing can fail on some of them).
-                setProperty("jcifs.smb.client.signingPreferred", "false")
-                setProperty("jcifs.smb.client.signingEnforced", "false")
-                setProperty("jcifs.smb.client.ipcSigningEnforced", "false")
-                setProperty("jcifs.smb.useRawNTLM", "true")
-                setProperty("jcifs.smb.client.responseTimeout", "30000")
-                setProperty("jcifs.smb.client.soTimeout", "35000")
-            }
-            BaseContext(PropertyConfiguration(props)).withCredentials(
+            BaseContext(PropertyConfiguration(smbProperties())).withCredentials(
                 NtlmPasswordAuthenticator(
                     config.domain.ifBlank { null },
                     config.username.ifBlank { null },
@@ -163,9 +167,18 @@ internal object SmbClient {    private val contexts = ConcurrentHashMap<String, 
     fun recordingDir(config: SmbConfig, id: String): SmbFile =
         SmbFile(config.baseUrl + SmbConfig.encode(id) + "/", context(config))
 
+    /**
+     * Checks the share can be written to, which is what recording needs. The probe file goes in
+     * the recording folder (creating it if needed), so the answer matches what recording does:
+     *
+     *  - the share root often cannot be listed or its free space read on NAS boxes, and failing
+     *    there said "couldn't connect" for a share that records fine;
+     *  - a read-only share passes a connection but fails the write, so the write is the test.
+     *
+     * Free space is reported when the server offers it, and never fails the test.
+     */
     fun test(config: SmbConfig): Result<String> = runCatching {
         val dir = file(config, "")
-        dir.mkdirs()
         val probe = file(config, ".nuvio-write-test-${System.nanoTime()}.tmp")
         try {
             probe.openOutputStream().use { it.write("Nuvio SMB test".toByteArray()) }
@@ -221,6 +234,14 @@ internal object SmbClient {    private val contexts = ConcurrentHashMap<String, 
         size(file(config, relative))
     }.getOrDefault(0L)
 
+    /** Removes one file from the share (a piece the join has replaced). */
+    fun delete(config: SmbConfig, relative: String): Boolean = runCatching {
+        val target = file(config, relative)
+        if (!target.exists() || target.isDirectory) return@runCatching false
+        target.delete()
+        true
+    }.getOrDefault(false)
+
     fun deleteRecursively(config: SmbConfig, relative: String) {
         val root = runCatching { file(config, relative) }.getOrNull() ?: return
         if (!runCatching { root.exists() }.getOrDefault(false)) return
@@ -251,6 +272,14 @@ internal object SmbClient {    private val contexts = ConcurrentHashMap<String, 
             String(bytes, Charsets.UTF_8).removePrefix("\uFEFF")
         }
     }.getOrNull()
+
+    /** Replaces a small text file on the share (used to close off a recording's metadata). */
+    fun writeText(config: SmbConfig, relative: String, text: String): Boolean = runCatching {
+        val target = file(config, relative)
+        target.parent?.takeIf { it.isNotBlank() }?.let { runCatching { SmbFile(it, context(config)).mkdirs() } }
+        target.openOutputStream().use { it.write(text.toByteArray()) }
+        true
+    }.getOrDefault(false)
 
     /**
      * Copies a file from the share to [output], reporting progress. [cancelled] is checked
@@ -292,6 +321,24 @@ internal object SmbClient {    private val contexts = ConcurrentHashMap<String, 
         runCatching {
             file(config, relative).listFiles()?.filter { it.isDirectory }.orEmpty()
         }.getOrDefault(emptyList())
+
+    /**
+     * The shared folders [host] offers, so the setup dialog can offer them instead of making
+     * someone remember the exact name. Logged in as [username] (guest when blank), because a
+     * server only lists shares to someone it knows. Hidden ones (C$, IPC$) are left out.
+     */
+    fun listShares(host: String, username: String, password: String, domain: String = ""): List<String> = runCatching {
+        val clean = host.trim().removePrefix("smb://").trimEnd('/')
+        val auth = NtlmPasswordAuthenticator(domain.ifBlank { null }, username.ifBlank { null }, password)
+        val context = BaseContext(PropertyConfiguration(smbProperties())).withCredentials(auth)
+        // Listing a server's shares is what \\host does in Explorer: no share name in the URL.
+        SmbFile("smb://$clean/", context).listFiles()
+            ?.map { it.name.trimEnd('/') }
+            ?.filter { it.isNotBlank() && !it.endsWith("$") }
+            ?.distinctBy { it.lowercase() }
+            ?.sortedBy { it.lowercase() }
+            .orEmpty()
+    }.getOrDefault(emptyList())
 
     fun openInputStream(config: SmbConfig, relative: String): java.io.InputStream? =
         runCatching { file(config, relative).openInputStream() }.getOrNull()
@@ -353,7 +400,9 @@ internal class SmbMirror(
     private fun sync(final: Boolean): Boolean = synchronized(syncLock) {
         if (!localDir.isDirectory) return@synchronized false
         val files = localDir.walkTopDown().filter { it.isFile }
-            .filter { !it.name.endsWith(".tmp", true) && !it.name.endsWith(".part", true) }
+            // The joined file is written under ".part" until it is finished, so it is uploaded
+            // once, whole, at the end rather than a growing file over and over.
+            .filter { !it.name.endsWith(".tmp", true) }
             .sortedBy { if (it.name == "info.json") 1 else 0 }
             .toList()
         if (files.isEmpty()) return@synchronized true
@@ -378,12 +427,50 @@ internal class SmbMirror(
                 }
             }
         }
+        // Pieces that have been joined into one file are gone here, so they go from the share
+        // too: otherwise the share keeps the segments the join replaced. Metadata is never
+        // removed — the recording still needs its details, playlists and index. A ".part" left
+        // behind by a joined file that has since been renamed goes the same way, or the share
+        // ends up with both the finished file and a half-written twin.
+        if (ok) {
+            val here = files.map { it.relativeTo(localDir).invariantSeparatorsPath }.toSet()
+            for (gone in uploaded.keys.filter { it !in here && (isPiece(it) || isStaleInProgress(it)) }) {
+                runCatching { SmbClient.delete(config, remoteDir + gone) }
+                uploaded.remove(gone)
+            }
+        }
         if (ok && final) {
             // Metadata and playlists stay local: the server needs them and they are tiny.
             files.filter { !it.name.equals("info.json", true) && !it.name.endsWith(".m3u8", true) }
                 .forEach { runCatching { it.delete() } }
         }
         return@synchronized ok
+    }
+
+    /** A recorded piece (what the join replaces), as opposed to details, a playlist or the index. */
+    internal fun isPiece(relative: String): Boolean = isPieceRule(relative)
+
+    /** A joined file still being written: it loses this suffix when it is finished. */
+    internal fun isStaleInProgress(relative: String): Boolean = isStaleInProgressRule(relative)
+
+    internal companion object {
+        /**
+         * Whether [relative] is a recorded piece. Only pieces follow the join off the share;
+         * details, playlists and the index have to stay or the recording can't be read.
+         */
+        fun isPieceRule(relative: String): Boolean {
+            val name = relative.substringAfterLast('/').lowercase()
+            if (name.startsWith(".") || name.contains("info.json") || name.endsWith(".m3u8") || name.endsWith(".idx")) return false
+            return name.endsWith(".ts") || name.endsWith(".m4s") || name.endsWith(".mp4")
+        }
+
+        /**
+         * Whether [relative] is a joined file's in-progress name. It is uploaded while recording
+         * so the file survives the app closing, and loses ".part" when the recording ends: the
+         * old name has to be removed from the share or both copies stay.
+         */
+        fun isStaleInProgressRule(relative: String): Boolean =
+            relative.substringAfterLast('/').lowercase().endsWith(".part")
     }
 }
 

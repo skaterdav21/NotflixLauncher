@@ -158,7 +158,10 @@ private val localOnlyPlayerProfileSettingsKeys = setOf(
     "subtitle_outline_width",
     "subtitle_hdr_style_enabled",
     "subtitle_hdr_text_color",
-    "subtitle_hdr_brightness"
+    "subtitle_hdr_brightness",
+    // The stream Filters (codec, resolution, HDR, debrid-first) are per device: a 1080p-only filter on a
+    // 4K TV must not follow the profile to the TV that plays 4K.
+    "stream_list_filters"
 )
 
 // 4K trailers depend on the device's RAM, so a choice made on one device must not reach another.

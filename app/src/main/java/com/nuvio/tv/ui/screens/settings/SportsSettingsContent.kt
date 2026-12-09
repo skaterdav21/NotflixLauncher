@@ -137,6 +137,7 @@ fun SportsSettingsContent(
                             leadingIcon = Icons.Default.Timer,
                             onClick = { dialog = "scoreDelay" }
                         )
+                        com.nuvio.tv.core.launcher.WatchedGameAlertsSetting() // Launcher: no alerts for the game being watched
                     }
                     SettingsToggleRow(
                         "Score on the Info Bar",

@@ -1,9 +1,13 @@
 package com.nuvio.tv.livetv.data
 
 import android.util.Xml
+import com.nuvio.tv.domain.model.normalizeLanguageCode
+import com.nuvio.tv.livetv.guide.GuideEventTitles
 import com.nuvio.tv.livetv.model.EpgProgram
+import com.nuvio.tv.livetv.model.SUB_TITLE_MARK
 import org.xmlpull.v1.XmlPullParser
 import java.io.InputStream
+import java.util.Locale
 
 data class XmltvChannel(
     val id: String,
@@ -30,6 +34,11 @@ data class XmltvResult(
  * been read) only channels that match the playlist are kept in memory.
  */
 object XmltvParser {
+
+    /** Storing the shows failed (see `flush`): never mistaken for a broken file. */
+    private class StoreFailed(cause: Exception) : RuntimeException(cause)
+
+    private data class ProgrammeTitle(val text: String, val language: String?)
 
     fun parse(
         input: InputStream,
@@ -69,7 +78,11 @@ object XmltvParser {
         var buf = ArrayList<EpgProgram>()
         fun flush() {
             val id = bufId ?: return
-            if (buf.isNotEmpty()) onPrograms?.invoke(id, orderedPrograms(buf))
+            // A failure while storing (storage full, database error) is not a broken guide file:
+            // it goes up to the caller, so the update stops and the listings from before stay.
+            if (buf.isNotEmpty()) onPrograms?.let { store ->
+                try { store(id, orderedPrograms(buf)) } catch (e: Exception) { throw StoreFailed(e) }
+            }
             buf = ArrayList()
             bufId = null
         }
@@ -117,6 +130,8 @@ object XmltvParser {
             }
             event = parser.next()
         }
+        } catch (e: StoreFailed) {
+            throw e.cause ?: e
         } catch (e: Exception) {
             // A guide broken partway (bad characters, cut off): keep everything read up to there
             // instead of throwing the whole guide away.
@@ -125,7 +140,7 @@ object XmltvParser {
             if (!wantedResolved) wanted = null
         }
         // The last channel's shows (also when the guide broke partway: what was read is kept).
-        runCatching { flush() }
+        try { flush() } catch (e: StoreFailed) { throw e.cause ?: e } catch (_: Exception) { }
         val sorted = programs.mapValues { (_, list) -> orderedPrograms(list) }
         return XmltvResult(channels, sorted, error, seenIds)
     }
@@ -175,6 +190,8 @@ object XmltvParser {
             return null
         }
         var title: String? = null
+        var primaryLanguage: String? = null
+        var alternatives: MutableList<ProgrammeTitle>? = null
         var desc: String? = null
         var category: String? = null
         var episode: String? = null
@@ -192,7 +209,22 @@ object XmltvParser {
             if (event == XmlPullParser.START_TAG && parser.name == "programme") break
             if (event == XmlPullParser.START_TAG) {
                 when (parser.name) {
-                    "title" -> { val t = readText(parser); if (title == null) title = t }
+                    "title" -> {
+                        val language = titleLanguage(parser.getAttributeValue(null, "lang"))
+                        val text = readText(parser).trim()
+                        val primary = title
+                        if (primary == null) {
+                            title = text
+                            primaryLanguage = language
+                        } else if (text.isNotEmpty()) {
+                            // Most programmes have just one title and need no list or script check.
+                            val candidates = alternatives ?: ArrayList<ProgrammeTitle>().also {
+                                if (primary.isNotEmpty()) it.add(ProgrammeTitle(primary, primaryLanguage))
+                                alternatives = it
+                            }
+                            candidates.add(ProgrammeTitle(text, language))
+                        }
+                    }
                     "sub-title" -> { val t = readText(parser); if (subTitle == null) subTitle = t }
                     "desc" -> { val t = readText(parser); if (desc == null) desc = t }
                     "category" -> { val t = readText(parser); if (category == null) category = t }
@@ -216,20 +248,32 @@ object XmltvParser {
         // air date here instead ("20260929"), which would make every poster look "wrong year".
         val year = date?.trim()?.takeIf { it.length == 4 }?.toIntOrNull()?.takeIf { it in 1900..2100 }
             ?: yearIn(title) ?: yearIn(desc)
-        // The sub-title is kept on its own (the header shows it beside the title, TiviMate
-        // style: "College Football : Texas at LSU"). It only doubles as the description when
-        // the guide has no description at all.
-        val cleanSubTitle = subTitle?.trim()?.takeIf { it.isNotBlank() }
-        val fullDesc = desc?.takeIf { it.isNotBlank() } ?: cleanSubTitle
+        // The sub-title (often a game's match-up: "College Football" / "Texas at LSU") leads the
+        // description behind an invisible mark, so the guide can show it beside the title
+        // without storing anything new (see EpgProgram.subTitle).
+        val sub = subTitle?.trim()?.takeIf { it.isNotBlank() }?.let { if (it.length > 120) it.take(120).trimEnd() else it }
+        val fullDesc = when {
+            sub == null -> desc?.takeIf { it.isNotBlank() }
+            desc.isNullOrBlank() -> "$SUB_TITLE_MARK$sub"
+            else -> "$SUB_TITLE_MARK$sub\n$desc"
+        }
+        var englishTitle = title?.takeIf { it.isNotEmpty() && primaryLanguage == "en" }
+        var onlyNonEnglishTitles = !title.isNullOrEmpty() && primaryLanguage != null && primaryLanguage != "en"
+        alternatives?.let { candidates ->
+            val preferred = candidates.firstOrNull { it.language == "en" && !GuideEventTitles.isClearlyNonEnglish(it.text) }
+                ?: candidates.firstOrNull { it.language == null && !GuideEventTitles.isClearlyNonEnglish(it.text) }
+            // An unlabeled title is eligible in its own right, just like a single unlabeled title.
+            // Leave the default alone when it is already the best such choice.
+            englishTitle = preferred?.text?.takeIf { preferred.language == "en" || it != title }
+            onlyNonEnglishTitles = preferred == null
+        }
         return EpgProgram(
             startMs = start,
             stopMs = stop,
             // Repeated words (titles, categories, icon links) are stored once instead of once per
             // show, and very long descriptions are cut: a big guide held several hundred thousand
             // listings in memory, which is what made huge playlists freeze.
-            title = title?.trim().orEmpty().ifBlank { "No information" }
-                .let { if (newTag && !NEW_IN_TITLE.containsMatchIn(it)) "$it (New)" else it }
-                .let { if (it.length <= 80) it.intern() else it },
+            title = displayTitle(title.orEmpty().ifBlank { "No information" }, newTag),
             description = fullDesc?.let { if (it.length > 800) it.take(800).trimEnd() + "…" else it },
             category = category?.trim()?.intern(),
             episode = episode?.intern(),
@@ -238,12 +282,39 @@ object XmltvParser {
             people = people?.take(12) ?: emptyList(),
             providerProgramId = providerProgramId,
             providerSourceIdentity = providerSourceIdentity,
-            subTitle = cleanSubTitle?.let { if (it.length > 120) it.take(120).trimEnd() else it }
+            englishTitle = englishTitle?.let { displayTitle(it, newTag) },
+            onlyNonEnglishTitles = onlyNonEnglishTitles
         )
     }
 
+    private val isoLanguages = buildSet {
+        Locale.getISOLanguages().forEach { code ->
+            add(code)
+            runCatching { Locale(code).isO3Language }.getOrNull()?.let(::add)
+        }
+    }
+    private val languageTag = Regex("[A-Za-z]{2,3}(?:[-_][A-Za-z0-9]{1,8})*")
+
+    private fun titleLanguage(raw: String?): String? {
+        val tag = raw?.trim()?.takeIf { it.isNotEmpty() } ?: return null
+        val language = if (languageTag.matches(tag)) tag.takeWhile { it != '-' && it != '_' } else tag
+        return normalizeLanguageCode(language)?.takeIf { it in isoLanguages }
+    }
+
+    private fun displayTitle(title: String, newTag: Boolean): String {
+        val marked = if (newTag && !saysNew(title)) "$title (New)" else title
+        return if (marked.length <= 80) marked.intern() else marked
+    }
+
     /** A title that already says it's new (see titleMarks). */
-    private val NEW_IN_TITLE = Regex("""^\s*new\s*[:\-–|]|[(\[]\s*new\s*[)\]]|ᴺᴱᵂ""", RegexOption.IGNORE_CASE)
+    private val NEW_IN_TITLE = Regex("""^\s*new\s*[:\-–|]|[(\[]\s*new\s*[)\]]""", RegexOption.IGNORE_CASE)
+
+    /**
+     * The title already has a NEW mark: "NEW:", "(New)", or small raised letters in any mix of
+     * cases ("ᴺᴱᵂ", "ᴺᵉʷ"). Adding " (New)" on top of those showed the mark twice.
+     */
+    private fun saysNew(title: String): Boolean =
+        NEW_IN_TITLE.containsMatchIn(title) || "new" in com.nuvio.tv.livetv.ui.LiveTvSearchBridge.smallWords(title)
 
     private val yearInParens = Regex("""\((19\d{2}|20\d{2})\)""")
 

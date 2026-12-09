@@ -70,6 +70,7 @@ fun EssentialPlaybackSettingsContent(
                             StreamAutoPlayMode.MANUAL -> stringResource(R.string.stream_auto_play_manual_short)
                             StreamAutoPlayMode.REGEX_MATCH -> stringResource(R.string.stream_auto_play_smart_match)
                             StreamAutoPlayMode.PRIORITY_LIST -> stringResource(R.string.autoplay_mode_priority)
+                            StreamAutoPlayMode.QUALITY_RANK -> stringResource(R.string.autoplay_mode_quality)
                             null -> ""
                         },
                         onClick = {

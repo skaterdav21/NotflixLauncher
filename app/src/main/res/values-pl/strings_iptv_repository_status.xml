@@ -47,4 +47,5 @@
         <item quantity="other">"„%1$s” wygasa za %2$d dnia"</item>
     </plurals>
     <string name="iptv_repository_status_reading_addon_channels">"Czytanie kanałów z dodatków…"</string>
+    <string name="iptv_repository_status_storage_full_short">"Za mało miejsca na tym urządzeniu. Poprzedni przewodnik zostaje zachowany."</string>
 </resources>

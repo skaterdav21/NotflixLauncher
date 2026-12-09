@@ -28,6 +28,13 @@ data class MusicAccountPlaylist(
     val count: Int? = null
 )
 
+/** An artist the signed-in account follows on YouTube Music; [browseId] is the artist's channel id. */
+data class MusicAccountArtist(
+    val browseId: String,
+    val name: String,
+    val thumbnailUrl: String?
+)
+
 /**
  * The signed-in half of the Music section.
  *
@@ -54,7 +61,8 @@ object MusicAccountRepository {
 
     data class Library(
         val liked: List<Song>,
-        val playlists: List<MusicAccountPlaylist>
+        val playlists: List<MusicAccountPlaylist>,
+        val artists: List<MusicAccountArtist> = emptyList()
     )
 
     @Volatile
@@ -123,7 +131,38 @@ object MusicAccountRepository {
             if (recoverSession()) runCatching { loadPlaylists() }.getOrDefault(emptyList())
             else emptyList()
         }
-        return Library(liked = liked, playlists = playlists)
+        // Followed artists are a separate feed; a failure there leaves the rest of the library alone.
+        val artists = runCatching { loadArtists() }.getOrDefault(emptyList())
+        return Library(liked = liked, playlists = playlists, artists = artists)
+    }
+
+    /**
+     * The artists the account follows on YouTube Music, read from its subscribed channels.
+     * Followed artists are channel subscriptions, so the list can also hold other channels the
+     * account follows; those are kept (they open the same way).
+     */
+    private fun loadArtists(): List<MusicAccountArtist> {
+        var group = service().contentService.subscribedChannelsObserve
+            .timeout(20, TimeUnit.SECONDS)
+            .blockingFirst()
+        val items = mutableListOf<MediaItem>()
+        var pages = 0
+        while (group != null) {
+            items += group.mediaItems.orEmpty()
+            if (group.nextPageKey.isNullOrBlank() || pages++ >= MAX_PAGES) break
+            group = runCatching { service().contentService.continueGroup(group) }.getOrNull()
+        }
+        return items
+            .mapNotNull { item ->
+                val id = item.channelId?.takeIf { it.startsWith("UC") } ?: return@mapNotNull null
+                val name = item.title?.takeIf { it.isNotBlank() } ?: return@mapNotNull null
+                MusicAccountArtist(
+                    browseId = id,
+                    name = name,
+                    thumbnailUrl = item.cardImageUrl ?: item.backgroundImageUrl
+                )
+            }
+            .distinctBy { it.browseId }
     }
 
     fun playlistSongs(playlistId: String): Result<List<Song>> {

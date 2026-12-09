@@ -71,6 +71,10 @@ class HomeViewModel @Inject constructor(
     internal val watchProgressRepository: WatchProgressRepository,
     internal val libraryRepository: LibraryRepository,
     internal val metaRepository: MetaRepository,
+    /** Sources for a poster's Download, listed in its own dialog rather than another screen. */
+    internal val streamRepository: com.nuvio.tv.domain.repository.StreamRepository,
+    /** Resolves a picked source into a downloadable URL, for the save dialog on Home. */
+    internal val directDebridResolver: com.nuvio.tv.core.debrid.DirectDebridResolver,
     internal val episodeShuffleStore: com.nuvio.tv.data.local.EpisodeShuffleStore,
     internal val episodeShuffle: com.nuvio.tv.domain.model.EpisodeShuffle,
     internal val collectionsDataStore: CollectionsDataStore,
@@ -96,6 +100,7 @@ class HomeViewModel @Inject constructor(
     // Live TV fork: On Demand's own Continue Watching row on Home.
     internal val onDemandRepository: com.nuvio.tv.livetv.ondemand.OnDemandRepository,
     internal val liveTvPreferences: com.nuvio.tv.livetv.data.LiveTvPreferences,
+    internal val homeLiveRows: com.nuvio.tv.livetv.home.HomeLiveRows,
     internal val installedAppsRepository: com.nuvio.tv.core.apps.InstalledAppsRepository? = null,
     internal val trailerPlayerPool: com.nuvio.tv.core.player.TrailerPlayerPool,
     internal val backgroundTrailerController: com.nuvio.tv.core.player.BackgroundTrailerController,
@@ -104,6 +109,8 @@ class HomeViewModel @Inject constructor(
      * ViewModel by hand keep working; Hilt always injects it in the app.
      */
     internal val tmdbCollectionSourceResolver: com.nuvio.tv.core.tmdb.TmdbCollectionSourceResolver? = null,
+    // Curio ranks the catalogs Home has already loaded; Home publishes them here.
+    internal val curioCatalogFeed: com.nuvio.tv.core.curio.CurioCatalogFeed = com.nuvio.tv.core.curio.CurioCatalogFeed(),
     internal val metaPreviewEnricher: MetaPreviewEnricher = MetaPreviewEnricher(
         tmdbService,
         tmdbMetadataService,
@@ -142,6 +149,8 @@ class HomeViewModel @Inject constructor(
     internal val _uiState = MutableStateFlow(
         HomeUiState(ageTmdbKeyAvailable = tmdbAvailability.isEnabled(), ageLimit = ageGate.currentLimit())
     )
+    /** Whether Home draws the Upcoming row. Off, unaired next-up episodes stay in Continue Watching (issue 65). */
+    @Volatile internal var upcomingRowShown: Boolean = true
     internal val notflixCatalogLedger = NotflixCatalogLedger()
     val notflixMemory = NotflixHomeMemory()
     internal var notflixCollectionVisit = 0L
@@ -283,6 +292,11 @@ class HomeViewModel @Inject constructor(
     internal val catalogOrder = mutableListOf<String>()
     internal var addonsCache: List<Addon> = emptyList()
     internal var collectionsCache: List<Collection> = emptyList()
+    /** Live TV, Sports, and On Demand Home rows, keyed for insertion into catalog order. */
+    internal var liveRowsCache: List<Pair<String, String>> = emptyList()
+    internal var vodRowsCache: Map<String, CatalogRow> = emptyMap()
+    internal var vodRowKeys: Set<String> = emptySet()
+    internal var emptyLiveRowKeys: Set<String> = emptySet()
     @Volatile internal var installedAppsCache: List<com.nuvio.tv.core.apps.InstalledApp> = emptyList()
     internal var homeCatalogOrderKeys: List<String> = emptyList()
     internal var disabledHomeCatalogKeys: Set<String> = emptySet()
@@ -397,6 +411,12 @@ class HomeViewModel @Inject constructor(
     internal var seriesWatchedObserverJob: Job? = null
     internal var libraryTabsObserverJob: Job? = null
     internal var activePosterListPickerInput: LibraryEntryInput? = null
+    /** The episode picker a series poster's Download opens; null when it is closed. */
+    internal val episodePickerState = kotlinx.coroutines.flow.MutableStateFlow<EpisodePickerState?>(null)
+    /** The source picker a poster's Download opens last; null when it is closed. */
+    internal val sourcePickerState = kotlinx.coroutines.flow.MutableStateFlow<SourcePickerState?>(null)
+    /** A source resolved and waiting for a destination, from the same poster. */
+    internal val pendingDownloadFlow = kotlinx.coroutines.flow.MutableStateFlow<PendingDownload?>(null)
     internal var pendingPosterListPickerChanges: ListMembershipChanges? = null
     @Volatile
     internal var externalMetaPrefetchEnabled: Boolean = false
@@ -1042,7 +1062,8 @@ class HomeViewModel @Inject constructor(
             if (items.isNotEmpty() && profileManager.activeProfileId.value == expectedProfileId) {
                 val (mainItems, upcomingOnly) = splitUpcomingItems(
                     filterContinueWatchingForAge(items),
-                    sortMode
+                    sortMode,
+                    upcomingRowShown
                 )
                 if (profileManager.activeProfileId.value != expectedProfileId) return@launch
                 _uiState.update { it.copy(continueWatchingItems = mainItems, upcomingItems = upcomingOnly) }
@@ -1072,7 +1093,10 @@ class HomeViewModel @Inject constructor(
         }
     }
 
-    private fun observeCollections() = observeCollectionsPipeline()
+    private fun observeCollections() {
+        observeCollectionsPipeline()
+        observeLiveRowsPipeline()
+    }
 
     private fun observeInstalledAddons() = observeInstalledAddonsPipeline()
 

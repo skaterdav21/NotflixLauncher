@@ -3340,4 +3340,6 @@
     <string name="notflix_billboard_play_description">Leisti %1$s</string>
     <string name="notflix_billboard_info_description">Daugiau informacijos: %1$s</string>
     <string name="notflix_billboard_select">Pasirinkti pavadinimą %1$d iš %2$d</string>
+    <string name="settings_home_screen_rows">Pradžios ekrano eilutės</string>
+    <string name="settings_home_screen_rows_subtitle">Pasirinkite eilučių tvarką pradžios ekrane</string>
 </resources>
