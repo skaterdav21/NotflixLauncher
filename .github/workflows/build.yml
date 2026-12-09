@@ -23,6 +23,8 @@ jobs:
     timeout-minutes: 90
     env:
       VERSION_NAME: 1.0.${{ github.run_number }}
+      # Launcher dev refuses release builds missing any Nuvio One key; this fork builds with the keys it has.
+      ALLOW_MISSING_RELEASE_KEYS: "true"
     steps:
       - name: Checkout
         uses: actions/checkout@v5
