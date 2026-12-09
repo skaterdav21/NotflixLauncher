@@ -1000,8 +1000,8 @@ fun NotflixHomeContent(
         val saved = memory.focus
         if (saved != null && saved.rowKey != "hero" && saved.index > 0) {
             val index = rows.indexOfFirst { it.key == saved.rowKey }
-            if (index >= 0) request(index, 0) else navigation.focusTop()
-        } else navigation.focusTop()
+            if (index >= 0) request(index, 0) else navigation.leaveContent()
+        } else navigation.leaveContent()
     }
     // All scrolling comes from explicit row navigation/one expansion edge adjustment.
     val noAutomaticScroll = remember { object : BringIntoViewSpec {
@@ -1086,6 +1086,9 @@ fun NotflixHomeContent(
                                         when {
                                             onPlay != null && action == BillboardAction.PLAY && step > 0 -> heroRequester.requestFocus()
                                             onPlay != null && action == BillboardAction.INFO && step < 0 -> heroPlayRequester.requestFocus()
+                                            // Notflix Launcher: Left from the first button opens the side menu.
+                                            !navigation.hasTopBar && step < 0 &&
+                                                (onPlay == null || action == BillboardAction.PLAY) -> navigation.leaveContent()
                                             else -> selectEditorial((selectedEditorial + step).coerceIn(heroes.indices), true)
                                         }
                                     }
@@ -1173,7 +1176,9 @@ fun NotflixHomeContent(
                                     // completes. Advance from its pending target, not the old node.
                                     val pending = moves.expected?.let { expected -> row.tiles.indexOfFirst { "${row.key}|${it.key}" == expected } }
                                         ?.takeIf { it >= 0 } ?: index
-                                    request(rowIndex, (pending + step).coerceIn(0, row.tiles.lastIndex.coerceAtLeast(0)))
+                                    // Notflix Launcher: Left past the first card opens the side menu.
+                                    if (!navigation.hasTopBar && step < 0 && pending == 0) navigation.leaveContent()
+                                    else request(rowIndex, (pending + step).coerceIn(0, row.tiles.lastIndex.coerceAtLeast(0)))
                                 }
                                 Key.DirectionUp -> {
                                     val previous = (rowIndex - 1 downTo 0).firstOrNull { rows[it].tiles.isNotEmpty() || rows[it].phase != NotflixRowPhase.READY }

@@ -1804,7 +1804,10 @@ open class MainActivity : ComponentActivity() {
                                     layoutPreferenceDataStore.floatingPillShowsProfile
                                 }.collectAsState(initial = false)
                                 val contentFocusRequester = remember { FocusRequester() }
-                                val shell = if (notflixActive) {
+                                // Notflix Launcher: the launcher's side menu is the navigation for every look,
+                                // Notflix included (Notflix's own top bar stays in the code, unused).
+                                val notflixTopBar = false
+                                val shell = if (notflixActive && notflixTopBar) {
                                     rememberNotflixNavigationShell(
                                         navigation = notflixNavigation,
                                         currentRoute = currentRoute,
@@ -1882,6 +1885,10 @@ open class MainActivity : ComponentActivity() {
                                             if (!expanded) liveTvGroupOpen = false
                                         }
                                     )
+                                }
+                                SideEffect {
+                                    notflixNavigation.hasTopBar = notflixActive && notflixTopBar
+                                    notflixNavigation.openMenu = shell.openSidebar
                                 }
                                 val introAutoNext by externalPlaybackTracker.autoNextOverlay.collectAsState()
                                 val introTrailer by trailerPlayerPool.isTrailerPlaying.collectAsState()

@@ -37,7 +37,31 @@ class NotflixNavigationState {
     var homeQuickPick by mutableStateOf<(() -> Unit)?>(null)
     var homeQuickPickLabel by mutableStateOf<String?>(null)
 
+    /**
+     * Notflix Launcher: false while the launcher's side menu is the navigation instead of Notflix's top bar.
+     * Then "go to the top bar" means: stay in the page (Home puts focus back on its billboard), and
+     * [leaveContent] (Back on Home, Left at a row's start) opens the side menu with [openMenu].
+     */
+    var hasTopBar = true
+    var openMenu: (() -> Unit)? = null
+    private var lastRedirect = 0L
+
+    /** Back on Home, or Left past the first card: the top bar, or the launcher's side menu. */
+    fun leaveContent() {
+        if (hasTopBar) { focusTop(); return }
+        topFocused = true
+        homeBrowsing = false
+        openMenu?.invoke()
+    }
+
     fun focusTop() {
+        if (!hasTopBar) {
+            topFocused = false
+            // Home's own fallback can land here again; one redirect per moment, never a loop.
+            val now = android.os.SystemClock.uptimeMillis()
+            if (now - lastRedirect > 600) { lastRedirect = now; homeDown?.invoke() }
+            return
+        }
         topFocused = true
         homeBrowsing = false
         homeEntry?.invoke()
