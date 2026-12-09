@@ -14,14 +14,14 @@ internal object LauncherSetupPage {
     /** Something not right, or stopping: useful on any TV. */
     private val tools = listOf(
         Tool(DeviceAction.CHECK_HOME, "Check the Home button", "Shows which launcher opens when you press Home."),
-        Tool(DeviceAction.RESTORE_ORIGINAL, "Go back to the TV's own launcher", "Home opens the launcher your TV came with again. Do this before uninstalling Nuvio.")
+        Tool(DeviceAction.RESTORE_ORIGINAL, "Go back to the TV's own launcher", "Home opens the launcher your TV came with again. Do this before uninstalling Notflix.")
     )
 
     /** Only on Google TV and the Shield, which keep taking Home back. These switch the TV's own launcher off and on. */
     private val stockTools = listOf(
         Tool(
             DeviceAction.DISABLE_STOCK, "Turn off the TV's own launcher",
-            "Home then has only Nuvio to open, with no override needed on the Shield. If Home ever shows a black screen, turn it back on here.",
+            "Home then has only Notflix to open, with no override needed on the Shield. If Home ever shows a black screen, turn it back on here.",
             confirm = "Turn off the TV's own launcher? If Home ever shows a black screen, turn it back on from this page."
         ),
         Tool(
@@ -64,48 +64,48 @@ internal object LauncherSetupPage {
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>%%TITLE%% setup</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:-apple-system,Roboto,Inter,sans-serif;color:#f2eefa;background:radial-gradient(130% 70% at 0% 0%,#2b1350 0%,#150c25 45%,#09080d 100%) fixed}
+body{margin:0;min-height:100vh;font-family:-apple-system,Roboto,Inter,sans-serif;color:#f5f5f1;background:radial-gradient(130% 70% at 0% 0%,#3d0a0f 0%,#160809 45%,#080707 100%) fixed}
 .wrap{max-width:440px;margin:0 auto;padding:28px 22px 60px}
 .brand{display:flex;align-items:center;gap:12px;margin-bottom:34px}
-.brand .w{font-weight:800;letter-spacing:.06em;font-size:19px;line-height:1}.brand .w small{display:block;font-size:10px;letter-spacing:.35em;color:#3fd1e8;margin-top:4px;font-weight:700}
-.small{font-size:13px;color:#a99fc0;margin:0 0 6px;letter-spacing:.02em}
+.brand .w{font-weight:800;letter-spacing:.06em;font-size:19px;line-height:1}.brand .w small{display:block;font-size:10px;letter-spacing:.35em;color:#e50914;margin-top:4px;font-weight:700}
+.small{font-size:13px;color:#a8a8a8;margin:0 0 6px;letter-spacing:.02em}
 h1{font-size:30px;line-height:1.15;margin:0 0 12px;font-weight:700}
-p{color:#c4bcd6;font-size:16px;line-height:1.5;margin:0 0 18px}
+p{color:#c8c8c8;font-size:16px;line-height:1.5;margin:0 0 18px}
 #doneMsg{white-space:pre-line}
 .warn{color:#f3c579;font-size:13px}
 button{font:inherit;border:0;cursor:pointer}
-.primary{width:100%;padding:16px;border-radius:16px;font-size:17px;font-weight:700;color:#fff;background:linear-gradient(100deg,#7a3ff0,#3a7cf7);margin:10px 0}
-.wait{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px 16px;color:#c4bcd6;font-size:15px;margin:16px 0}
-.spin{width:18px;height:18px;border:2px solid rgba(255,255,255,.2);border-top-color:#9b7bff;border-radius:50%;animation:s 1s linear infinite;flex:none}@keyframes s{to{transform:rotate(360deg)}}
+.primary{width:100%;padding:16px;border-radius:16px;font-size:17px;font-weight:700;color:#fff;background:linear-gradient(100deg,#e50914,#b20710);margin:10px 0}
+.wait{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px 16px;color:#c8c8c8;font-size:15px;margin:16px 0}
+.spin{width:18px;height:18px;border:2px solid rgba(255,255,255,.2);border-top-color:#e50914;border-radius:50%;animation:s 1s linear infinite;flex:none}@keyframes s{to{transform:rotate(360deg)}}
 .steps{display:flex;flex-direction:column;gap:12px;margin:18px 0}
 .step{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);opacity:.55}
 .step .ic{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.25);flex:none;display:flex;align-items:center;justify-content:center;margin-top:1px}
-.step b{display:block;font-size:16px;font-weight:600}.step span{display:block;font-size:13.5px;color:#a99fc0;margin-top:3px;line-height:1.4}
-.step.now{opacity:1;border-color:rgba(155,123,255,.5);background:rgba(155,123,255,.10)}.step.now .ic{border-color:transparent;border-top-color:#9b7bff;border-right-color:#9b7bff;animation:s 1s linear infinite}
-.step.ok{opacity:1}.step.ok .ic{border:0;background:linear-gradient(135deg,#7a3ff0,#3fd1e8)}
+.step b{display:block;font-size:16px;font-weight:600}.step span{display:block;font-size:13.5px;color:#a8a8a8;margin-top:3px;line-height:1.4}
+.step.now{opacity:1;border-color:rgba(229,9,20,.5);background:rgba(229,9,20,.10)}.step.now .ic{border-color:transparent;border-top-color:#e50914;border-right-color:#e50914;animation:s 1s linear infinite}
+.step.ok{opacity:1}.step.ok .ic{border:0;background:linear-gradient(135deg,#e50914,#e50914)}
 .step.ok .ic:after{content:'';width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
 .ask{background:rgba(243,197,121,.10);border:1px solid rgba(243,197,121,.35);border-radius:14px;padding:14px 16px;color:#f3d79c;font-size:15px;line-height:1.45;margin:4px 0 6px}
 #code{font-size:30px;letter-spacing:12px;text-align:center;width:100%;padding:14px;border-radius:16px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:#fff;font-family:inherit}
 .err{color:#ff9a90;font-size:14px;min-height:1.3em;margin:8px 0}
-.big{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#7a3ff0,#3fd1e8);display:flex;align-items:center;justify-content:center;margin:6px 0 20px}
+.big{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#e50914,#e50914);display:flex;align-items:center;justify-content:center;margin:6px 0 20px}
 .big:after{content:'';width:22px;height:11px;border-left:4px solid #fff;border-bottom:4px solid #fff;transform:rotate(-45deg) translate(2px,-3px)}
-details{margin-top:34px;border-top:1px solid rgba(255,255,255,.08);padding-top:16px}summary{font-size:15px;color:#b7a2ff;cursor:pointer;font-weight:600}
-h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#a99fc0;margin:22px 0 8px;font-weight:700}
-.tool{display:block;width:100%;text-align:left;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:#f2eefa;margin:8px 0}
-.tool b{display:block;font-size:15px}.tool span{display:block;font-size:13px;color:#a99fc0;margin-top:4px;line-height:1.4;font-weight:400}
-#toolmsg,.out{white-space:pre-wrap;font-size:14px;color:#e6defa;background:rgba(155,123,255,.10);border:1px solid rgba(155,123,255,.3);border-radius:12px;padding:12px;margin:12px 0;display:none}
+details{margin-top:34px;border-top:1px solid rgba(255,255,255,.08);padding-top:16px}summary{font-size:15px;color:#ff4d57;cursor:pointer;font-weight:600}
+h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#a8a8a8;margin:22px 0 8px;font-weight:700}
+.tool{display:block;width:100%;text-align:left;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:#f5f5f1;margin:8px 0}
+.tool b{display:block;font-size:15px}.tool span{display:block;font-size:13px;color:#a8a8a8;margin-top:4px;line-height:1.4;font-weight:400}
+#toolmsg,.out{white-space:pre-wrap;font-size:14px;color:#eeeeee;background:rgba(229,9,20,.10);border:1px solid rgba(229,9,20,.3);border-radius:12px;padding:12px;margin:12px 0;display:none}
 .cmd{background:rgba(0,0,0,.3);border-radius:12px;padding:12px;margin:8px 0}.cmd b{font-size:13px}
-pre{background:rgba(0,0,0,.4);border-radius:8px;padding:8px;margin:6px 0;font-size:12px;white-space:pre-wrap;word-break:break-all;color:#d7d0e8}
+pre{background:rgba(0,0,0,.4);border-radius:8px;padding:8px;margin:6px 0;font-size:12px;white-space:pre-wrap;word-break:break-all;color:#d6d6d6}
 .copy{font-size:13px;padding:6px 14px;border-radius:8px;background:#fff;color:#111}
 .hide{display:none}
 </style></head><body><div class="wrap">
 <div class="brand">
-<svg width="44" height="34" viewBox="0 0 44 34" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fd1e8"/><stop offset="1" stop-color="#a03ff0"/></linearGradient></defs><rect x="2" y="2" width="40" height="26" rx="3" fill="none" stroke="url(#g)" stroke-width="2.5"/><path d="M18 9l10 6-10 6z" fill="url(#g)"/><rect x="16" y="31" width="12" height="2" rx="1" fill="#7a3ff0"/></svg>
-<div class="w">NUVIO TV<small>LAUNCHER</small></div>
+<svg width="20" height="34" viewBox="0 0 112 200" aria-hidden="true"><path fill="#e50914" d="M0,0h34v200h-34ZM78,0h34v200h-34ZM0.0,179.6L78.0,0.0L112.0,0.0L112.0,20.4L34.0,200.0L0.0,200.0Z"/></svg>
+<div class="w">NOTFLIX<small>LAUNCHER</small></div>
 </div>
 
 <div id="welcome">
-<h1>Make Nuvio your Home screen</h1>
+<h1>Make Notflix your Home screen</h1>
 <p>About two minutes. Your phone tells you what to switch on at the TV; everything else happens by itself.</p>
 <button class="primary" id="start">Start</button>
 </div>
@@ -135,9 +135,9 @@ pre{background:rgba(0,0,0,.4);border-radius:8px;padding:8px;margin:6px 0;font-si
 <div class="ask hide" id="allow">Your TV is asking <b>Allow debugging?</b> Tick <b>Always allow</b>, then choose <b>Allow</b> with your remote.</div>
 <div class="steps">
 <div class="step" data-s="connect"><div class="ic"></div><div><b>Connecting to your TV</b><span>Through the debugging switch you just turned on.</span></div></div>
-<div class="step" data-s="home"><div class="ic"></div><div><b>Taking over the Home button</b><span>So pressing Home on your remote opens Nuvio.</span></div></div>
-<div class="step" data-s="notifications"><div class="ic"></div><div><b>Allowing notifications</b><span>So the bell on Nuvio's Home shows your TV's notifications.</span></div></div>
-<div class="step" data-s="checks"><div class="ic"></div><div><b>Checking your TV</b><span>What it can play and your internet speed, so Nuvio picks streams that play smoothly. About 10 seconds.</span></div></div>
+<div class="step" data-s="home"><div class="ic"></div><div><b>Taking over the Home button</b><span>So pressing Home on your remote opens Notflix.</span></div></div>
+<div class="step" data-s="notifications"><div class="ic"></div><div><b>Allowing notifications</b><span>So the bell on Notflix's Home shows your TV's notifications.</span></div></div>
+<div class="step" data-s="checks"><div class="ic"></div><div><b>Checking your TV</b><span>What it can play and your internet speed, so Notflix picks streams that play smoothly. About 10 seconds.</span></div></div>
 </div>
 </div>
 
@@ -154,7 +154,7 @@ pre{background:rgba(0,0,0,.4);border-radius:8px;padding:8px;margin:6px 0;font-si
 <div class="big"></div>
 <h1>You're all set</h1>
 <p id="doneMsg"></p>
-<p class="small">You can switch debugging off again on the TV if you like. Leaving it on lets Nuvio stay fast after updates.</p>
+<p class="small">You can switch debugging off again on the TV if you like. Leaving it on lets Notflix stay fast after updates.</p>
 </div>
 
 <div id="fail" class="hide">
@@ -166,7 +166,7 @@ pre{background:rgba(0,0,0,.4);border-radius:8px;padding:8px;margin:6px 0;font-si
 <details id="more"><summary>More options</summary>
 <div id="toolmsg"></div>
 <h4>Something not right?</h4>
-<button class="tool" id="rerun"><b>Run setup again</b><span>Repeats every step. Safe to do any time, for example after an update or if Home stops opening Nuvio.</span></button>
+<button class="tool" id="rerun"><b>Run setup again</b><span>Repeats every step. Safe to do any time, for example after an update or if Home stops opening Notflix.</span></button>
 %%TOOLS%%
 <div id="gtv" class="hide">
 <h4>If the TV keeps taking Home back</h4>
@@ -205,10 +205,10 @@ function afterDone(d){
    el('signBtn').classList.toggle('hide',!u);if(u)el('signBtn').href=u;return}}
  show('done');el('doneMsg').textContent=doneMsg}
 // The TV stopped answering while a tool ran: say so instead of "Working…" for good.
-function lost(){if(!toolRun)return false;toolRun=false;el(toolOut).textContent='Lost the connection to the TV. Make sure Nuvio is open on the TV, then try again.';return true}
+function lost(){if(!toolRun)return false;toolRun=false;el(toolOut).textContent='Lost the connection to the TV. Make sure Notflix is open on the TV, then try again.';return true}
 function poll(){fetch('/api/status').then(function(r){return r.json()}).then(render).catch(function(){
  if(lost()||setupDone||!started)return;
- if(document.querySelector('.step.now')){show('done');el('doneMsg').textContent='The TV has finished. Press Home on your remote to open Nuvio.';setupDone=true}})
+ if(document.querySelector('.step.now')){show('done');el('doneMsg').textContent='The TV has finished. Press Home on your remote to open Notflix.';setupDone=true}})
  .then(function(){setTimeout(poll,1000)})}
 el('signSkip').onclick=function(){signinDone=true;post('/api/skip-signin');show('done');el('doneMsg').textContent=doneMsg};
 el('start').onclick=function(){started=true;el('welcome').classList.add('hide')};

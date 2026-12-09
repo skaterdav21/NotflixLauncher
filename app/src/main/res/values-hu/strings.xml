@@ -96,7 +96,7 @@
     <string name="web_import_invalid_json">Érvénytelen JSON</string>
     <string name="home_no_addons">Nincsenek telepített kiegészítők. A kezdéshez adj hozzá egyet.</string>
     <string name="home_no_catalog_addons">Nincsenek katalóguskiegészítők. Telepíts egyet a tartalom megtekintéséhez.</string>
-    <string name="auth_notice_nuvio_logged_out">A Nuvio kijelentkeztetett. Kérjük, jelentkezz be újra.</string>
+    <string name="auth_notice_nuvio_logged_out">A Notflix kijelentkeztetett. Kérjük, jelentkezz be újra.</string>
     <string name="auth_notice_trakt_logged_out">Kijelentkeztél a Traktból. Csatlakozz újra.</string>
     <string name="error_generic">Hiba történt</string>
     <string name="action_retry">Újra</string>
@@ -486,8 +486,8 @@
     <string name="tracking_status_connecting">Csatlakozás</string>
     <string name="tracking_finish_connection">Kapcsolat jóváhagyásának befejezése</string>
     <string name="tracking_connecting_provider">%1$s csatlakoztatása folyamatban…</string>
-    <string name="tracking_watch_progress_dialog_subtitle">Válaszd ki, melyik szolgáltatás alapján tudja a Nuvio, hol hagytad abba a lejátszást, és mi kerüljön a Nézés folytatása sorba. A lejátszási adatokat minden csatlakoztatott szolgáltatás megkapja (scrobbling).</string>
-    <string name="tracking_library_source_dialog_subtitle">Válaszd ki, melyik szolgáltatásból olvassa a Nuvio a Könyvtáradat. A lejátszási adatokat minden csatlakoztatott szolgáltatás megkapja (scrobbling).</string>
+    <string name="tracking_watch_progress_dialog_subtitle">Válaszd ki, melyik szolgáltatás alapján tudja a Notflix, hol hagytad abba a lejátszást, és mi kerüljön a Nézés folytatása sorba. A lejátszási adatokat minden csatlakoztatott szolgáltatás megkapja (scrobbling).</string>
+    <string name="tracking_library_source_dialog_subtitle">Válaszd ki, melyik szolgáltatásból olvassa a Notflix a Könyvtáradat. A lejátszási adatokat minden csatlakoztatott szolgáltatás megkapja (scrobbling).</string>
     <string name="tracking_trakt_progress_required">Akkor érhető el, ha a Trakt a megtekintési előrehaladás forrása</string>
     <string name="trakt_name">Trakt</string>
     <string name="simkl_name">Simkl</string>
@@ -497,7 +497,7 @@
     <string name="settings_advanced_subtitle">Teljesítmény, navigáció, gyorsítótár és diagnosztika</string>
     <string name="experience_mode_essential">Alapvető</string>
     <string name="experience_mode_advanced">Haladó</string>
-    <string name="experience_mode_choose_title">Válaszd ki a Nuvio élményt</string>
+    <string name="experience_mode_choose_title">Válaszd ki a Notflix élményt</string>
     <string name="experience_mode_choose_subtitle">Kezdd egyszerűen, vagy oldj fel minden testreszabást. Bármikor válthatsz.</string>
     <string name="experience_mode_essential_card_subtitle">Fókuszált beállítás, kiegészítők, lejátszási alapok, Trakt és fiókbeállítások.</string>
     <string name="experience_mode_advanced_card_subtitle">Teljes beállítások, elrendezés vezérlők, katalógus sorrend, gyűjtemények, bővítmények és diagnosztika.</string>
@@ -607,8 +607,8 @@
     <string name="buffer_safe_status">Biztonságos: az eszközödhöz ajánlott határon belül.</string>
     <string name="buffer_unsafe_warning">Figyelem: a puffer túllépi az eszközhöz (%2$s) ajánlott biztonságos határt (%1$d MB). Az alkalmazás összeomolhat.</string>
     <string name="buffer_auto_limit_active">Automatikusan skálázott biztonságos határ: %d MB</string>
-    <string name="advanced_nuvio_focus_scroll">Nuvio fókusz görgetés</string>
-    <string name="advanced_nuvio_focus_scroll_subtitle">A Nuvio saját, globális fókusz görgetési animációjának és pozicionálásának használata.</string>
+    <string name="advanced_nuvio_focus_scroll">Notflix fókusz görgetés</string>
+    <string name="advanced_nuvio_focus_scroll_subtitle">A Notflix saját, globális fókusz görgetési animációjának és pozicionálásának használata.</string>
     <string name="advanced_rgb565">Képek dekódolása RGB565 formátumban</string>
     <string name="advanced_rgb565_subtitle">Az arra alkalmas, átlátszatlan képeket 16 bites színmélységgel tölti be, így kevesebb memóriát használ. A beállítás módosítása újraindítja az alkalmazást.</string>
     <string name="advanced_memory_only_vertical_scroll">Csak memóriás függőleges görgetés</string>
@@ -760,7 +760,7 @@
     <string name="playback_auto_switch_internal_player_on_error">Automatikus motorváltás indítási hiba esetén</string>
     <string name="playback_auto_switch_internal_player_on_error_sub">Ha a stream indítása sikertelen, váltson automatikusan az ExoPlayer és libmpv között.</string>
     <string name="playback_release_decoder_on_background">Dekóder felszabadítása a háttérben</string>
-    <string name="playback_release_decoder_on_background_sub">Felszabadítja a videódekódert, amikor a Nuvio a háttérbe kerül. Kapcsold be, ha az alkalmazásba visszatérve dekóderhiba miatt nem működik a lejátszás. Visszatéréskor a lejátszó újratöltődik, a képernyőkímélő után is.</string>
+    <string name="playback_release_decoder_on_background_sub">Felszabadítja a videódekódert, amikor a Notflix a háttérbe kerül. Kapcsold be, ha az alkalmazásba visszatérve dekóderhiba miatt nem működik a lejátszás. Visszatéréskor a lejátszó újratöltődik, a képernyőkímélő után is.</string>
     <string name="playback_external_forward_subtitles">Feliratok továbbítása a külső lejátszónak</string>
     <string name="playback_external_forward_subtitles_sub">A feliratok letöltése a preferált nyelven a kiegészítőkből, és átadásuk a külső lejátszónak.</string>
     <string name="playback_external_send_skip_segments">Intró- és outró-időbélyegek küldése</string>
@@ -1168,7 +1168,7 @@
     <string name="layout_reset_default">Visszaállítás alapértelmezettre</string>
     <string name="layout_custom">Egyéni</string>
     <string name="layout_custom_poster_title">Egyéni poszterforrás</string>
-    <string name="layout_custom_poster_description">Adj meg egy külső szolgáltatásból származó poszter-URL-mintát. Ha egy helyőrzőnek nincs értéke egy adott címhez, a Nuvio az eredeti posztert használja.</string>
+    <string name="layout_custom_poster_description">Adj meg egy külső szolgáltatásból származó poszter-URL-mintát. Ha egy helyőrzőnek nincs értéke egy adott címhez, a Notflix az eredeti posztert használja.</string>
     <string name="layout_custom_poster_clear">Törlés</string>
     <string name="layout_custom_poster_active">✓ Egyéni poszterforrás használatban</string>
     <string name="layout_custom_poster_qr">Beállítás telefonon</string>
@@ -1310,7 +1310,7 @@
     <string name="debrid_prepare_instant_playback">Linkek előkészítése</string>
     <string name="debrid_prepare_instant_playback_description">Lejátszható linkek feloldása a lejátszás indítása előtt.</string>
     <string name="debrid_prepare_stream_count">Előkészítendő linkek száma</string>
-    <string name="debrid_prepare_stream_count_warning">Lehetőleg alacsony értéket használj. A csatlakoztatott szolgáltatások korlátozhatják (rate-limit), hogy egy adott időszakon belül hány link oldható fel. Egy film vagy epizód adatlapjának megnyitása is beleszámíthat ezekbe a korlátokba – még akkor is, ha nem nyomsz a Lejátszás gombra –, mert a Nuvio előre előkészíti a linkeket.</string>
+    <string name="debrid_prepare_stream_count_warning">Lehetőleg alacsony értéket használj. A csatlakoztatott szolgáltatások korlátozhatják (rate-limit), hogy egy adott időszakon belül hány link oldható fel. Egy film vagy epizód adatlapjának megnyitása is beleszámíthat ezekbe a korlátokba – még akkor is, ha nem nyomsz a Lejátszás gombra –, mert a Notflix előre előkészíti a linkeket.</string>
     <string name="debrid_prepare_count_one">1 link</string>
     <string name="debrid_prepare_count_many">%1$d link</string>
     <string name="debrid_stream_max_results_title">Maximális találatszám</string>
@@ -1491,7 +1491,7 @@
     <string name="trakt_watch_progress_source_trakt">Trakt</string>
     <string name="trakt_watch_progress_source_nuvio">Notflix Sync</string>
     <string name="trakt_library_source_title">Könyvtár forrása</string>
-    <string name="trakt_library_source_subtitle">Válaszd ki, melyik forrásból olvassa a Nuvio a Könyvtáradat</string>
+    <string name="trakt_library_source_subtitle">Válaszd ki, melyik forrásból olvassa a Notflix a Könyvtáradat</string>
     <string name="trakt_library_source_dialog_title">Könyvtár forrása</string>
     <string name="trakt_library_source_dialog_subtitle">Válaszd ki, hol szeretnéd menteni és kezelni a könyvtárelemeidet</string>
     <string name="trakt_library_source_trakt">Trakt</string>
@@ -3418,7 +3418,7 @@
     <string name="tmdb_season_posters_title">Évadposzterek</string>
     <string name="tmdb_season_posters_subtitle">TMDB-évadposzterek az adatlap évadfüleihez</string>
     <string name="addon_tracking_consent_title">Aktivitáskövető kiegészítő</string>
-    <string name="addon_tracking_consent_body">A(z) %1$s egy aktivitáskövető kiegészítő. A Nuvio elküldi neki a tevékenységedet: mit indítasz el, szüneteltetsz és állítasz le (a lejátszási pozícióval együtt), mit adsz hozzá a könyvtáradhoz vagy távolítasz el onnan, és mit jelölsz megtekintettként vagy nem megtekintettként. Ezek az adatok elhagyják a Nuviót, és a kiegészítő fejlesztője, valamint az általa használt szolgáltatás kezeli őket.</string>
+    <string name="addon_tracking_consent_body">A(z) %1$s egy aktivitáskövető kiegészítő. A Notflix elküldi neki a tevékenységedet: mit indítasz el, szüneteltetsz és állítasz le (a lejátszási pozícióval együtt), mit adsz hozzá a könyvtáradhoz vagy távolítasz el onnan, és mit jelölsz megtekintettként vagy nem megtekintettként. Ezek az adatok elhagyják a Nuviót, és a kiegészítő fejlesztője, valamint az általa használt szolgáltatás kezeli őket.</string>
     <string name="addon_tracking_consent_checkbox">Hozzájárulok, hogy a megtekintési aktivitásomat és a könyvtáramat megosszam ezzel a kiegészítővel</string>
     <string name="addon_tracking_consent_checked">Bejelölve</string>
     <string name="addon_tracking_consent_unchecked">Nincs bejelölve</string>

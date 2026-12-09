@@ -10,7 +10,7 @@
     <string name="iptv_settings_playback">"Playback"</string>
     <string name="iptv_settings_on_demand">"On Demand"</string>
     <string name="iptv_settings_movies_and_shows_from_your_provider">"Movies and shows from your provider"</string>
-    <string name="iptv_settings_how_live_tv_shows_up_in_the_rest">"How Live TV shows up in the rest of Nuvio"</string>
+    <string name="iptv_settings_how_live_tv_shows_up_in_the_rest">"How Live TV shows up in the rest of Notflix"</string>
     <string name="iptv_settings_integration">"Integration"</string>
     <string name="iptv_settings_always">"Always"</string>
     <string name="iptv_settings_with_player_controls">"With player controls"</string>
@@ -363,15 +363,15 @@
     <string name="iptv_settings_clear_posters_and_show_info_2">"Clear posters and show info?"</string>
     <string name="iptv_settings_live_tv_forgets_every_poster_and_show_description">"Live TV forgets every poster and show description it found. They\'re looked up again from your addons as you browse."</string>
     <string name="iptv_settings_posters_and_show_info_cleared">"Posters and show info cleared"</string>
-    <string name="iptv_settings_home_screen_nuvio">"Home Screen &amp; Nuvio"</string>
-    <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"The Live TV row inside Nuvio\'s home page, and the menu"</string>
+    <string name="iptv_settings_home_screen_nuvio">"Home Screen &amp; Notflix"</string>
+    <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"The Live TV row inside Notflix\'s home page, and the menu"</string>
     <string name="iptv_settings_rows_on_your_tv_s_home_screen">"Rows on Your TV\'s Home Screen"</string>
     <string name="iptv_settings_card_shape">"Card Shape"</string>
     <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Match your launcher\'s row: Wide for Google TV and most launchers, Tall for poster rows, Square for square rows. Each card shows the channel, what\'s on and until when."</string>
     <string name="iptv_settings_tall">"Tall"</string>
     <string name="iptv_settings_square">"Square"</string>
     <string name="iptv_settings_wide">"Wide"</string>
-    <string name="iptv_settings_row_inside_nuvio_s_home_page">"Row Inside Nuvio\'s Home Page"</string>
+    <string name="iptv_settings_row_inside_nuvio_s_home_page">"Row Inside Notflix\'s Home Page"</string>
     <string name="iptv_settings_live_tv_row_on_the_home_screen">"Live TV Row on the Home Screen"</string>
     <string name="iptv_settings_for_this_profile_tucked_above_your_top_row">"For this profile. Tucked above your top row: press Up to show it."</string>
     <string name="iptv_settings_channels_in_the_row">"Channels in the Row"</string>
@@ -639,7 +639,7 @@
     <string name="iptv_settings_advanced_provider_settings">"Advanced provider settings"</string>
     <string name="iptv_settings_only_enter_values_supplied_by_your_provider">"Only enter values supplied by your provider"</string>
     <string name="iptv_settings_adds_the_provider_s_live_channels_to_the">"Adds the provider\'s live channels to the TV guide"</string>
-    <string name="iptv_settings_adds_the_provider_s_movies_and_series_to">"Adds the provider\'s movies and series to On Demand and to Nuvio\'s stream list"</string>
+    <string name="iptv_settings_adds_the_provider_s_movies_and_series_to">"Adds the provider\'s movies and series to On Demand and to Notflix\'s stream list"</string>
     <string name="iptv_settings_this_tv_s_live_tv_setup_playlists_guides">"This TV\'s Live TV setup (playlists, guides, favorites and settings) is replaced with the copy in your Google Drive."</string>
     <string name="iptv_settings_1_s_checking_when_it_was_saved">"%1$s\n\nChecking when it was saved…"</string>
     <string name="iptv_settings_less_than_an_hour_ago">"less than an hour ago"</string>
@@ -766,8 +766,8 @@
     <string name="iptv_sync_host_combine">"Combine Both"</string>
     <string name="iptv_sync_host_use_saved">"Use the Saved Setup"</string>
     <string name="iptv_settings_live_tv_badge_help">"Show the Live TV badge on the icon"</string>
-    <string name="iptv_settings_badge_on">"On: the Nuvio TV Launcher icon and banner in your chosen color"</string>
-    <string name="iptv_settings_badge_off">"Off: Nuvio TV Launcher icons, in your chosen color"</string>
+    <string name="iptv_settings_badge_on">"On: the Notflix Launcher icon and banner in your chosen color"</string>
+    <string name="iptv_settings_badge_off">"Off: Notflix Launcher icons, in your chosen color"</string>
     <string name="iptv_settings_playlists_on_this_profile">"Playlists on this profile"</string>
     <string name="iptv_settings_playlists_on_this_profile_sub">"Choose which shared playlists this profile shows. Sources stay shared."</string>
     <string name="iptv_settings_playlists_on_this_profile_hint">"Switch a playlist off to hide its channels and groups on this profile. Other profiles keep their own choices."</string>

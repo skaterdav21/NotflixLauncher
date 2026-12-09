@@ -120,7 +120,7 @@
     <string name="music_p2_nothing_to_explore">Nie ma czego odkrywać</string>
     <string name="music_p2_nothing_to_play">Nic do odtworzenia</string>
     <string name="music_p2_now_playing">TERAZ ODTWARZANE</string>
-    <string name="music_p2_nuvio_needs_permission_to_read">Nuvio potrzebuje pozwolenia na odczyt plików muzycznych na tym urządzeniu i na dyskach USB.</string>
+    <string name="music_p2_nuvio_needs_permission_to_read">Notflix potrzebuje pozwolenia na odczyt plików muzycznych na tym urządzeniu i na dyskach USB.</string>
     <string name="music_p2_offline">OFFLINE</string>
     <string name="music_p2_on_your_computer_open">Na swoim komputerze otwórz:</string>
     <string name="music_p2_open">Otwórz</string>
@@ -180,7 +180,7 @@
     <string name="music_p2_up_next">Następny</string>
     <string name="music_p2_upload">Prześlij</string>
     <string name="music_p2_upload_local_music">Prześlij lokalną muzykę</string>
-    <string name="music_p2_uploads_local_tracks_to_a">Przesyła lokalne utwory do folderu „Nuvio Music” w Twoim własnym Drive.</string>
+    <string name="music_p2_uploads_local_tracks_to_a">Przesyła lokalne utwory do folderu „Notflix Music” w Twoim własnym Drive.</string>
     <string name="music_p2_video">Wideo</string>
     <string name="music_p2_video_upload">Przesyłanie wideo</string>
     <string name="music_p2_waiting">Oczekiwanie…</string>
@@ -231,7 +231,7 @@
     <string name="music_sources_is_off">"%1$s jest wyłączony."</string>
     <string name="music_sources_prefer_off_subtitle">"YouTube odtwarza najpierw; addony są używane tylko w wynikach wyszukiwania."</string>
     <string name="music_sources_added_count">"Dodano: %1$d"</string>
-    <string name="music_sources_prefer_help">"Gdy utwór z YouTube się rozpoczyna, Nuvio szuka tego samego tytułu, wykonawcy i długości w Twoich addonach. Bez pewnego dopasowania YouTube odtwarza normalnie."</string>
+    <string name="music_sources_prefer_help">"Gdy utwór z YouTube się rozpoczyna, Notflix szuka tego samego tytułu, wykonawcy i długości w Twoich addonach. Bez pewnego dopasowania YouTube odtwarza normalnie."</string>
     <string name="music_sources_lossless_only">"To źródło jest używane tylko z wyjściem bezstratnym."</string>
     <string name="music_sources_paste_url_first">"Najpierw wklej adres URL addonu."</string>
     <string name="music_sources_substitution_off">"Zastępowanie addonem jest wyłączone."</string>
@@ -503,7 +503,7 @@
     <string name="music_drive_connect_first">"Najpierw podłącz Dysk Google."</string>
     <string name="music_drive_no_local">"Brak lokalnej muzyki do przesłania."</string>
     <string name="music_drive_expired">"Dostęp do Dysku Google wygasł. Połącz ponownie."</string>
-    <string name="music_drive_folder_failed">"Nie można utworzyć folderu Nuvio Music na Dysku."</string>
+    <string name="music_drive_folder_failed">"Nie można utworzyć folderu Notflix Music na Dysku."</string>
     <string name="music_drive_upload_failed">"Przesłane utwory: %1$d; %2$d nie powiodło się."</string>
     <string name="music_drive_already_there">"Wszystko jest już na Dysku (%1$d już tam jest)."</string>
     <string name="music_drive_uploaded">"Przesłano %1$d utworów na Dysk Google."</string>
@@ -517,11 +517,11 @@
     <string name="music_party_notification_title">"Impreza jest na żywo"</string>
     <string name="music_party_notification_text">"Goście mogą dodawać utwory ze strony imprezy."</string>
     <string name="music_playback_channel_name">"Odtwarzanie muzyki"</string>
-    <string name="music_playback_channel_description">"Sterowanie odtwarzaniem muzyki w Nuvio"</string>
+    <string name="music_playback_channel_description">"Sterowanie odtwarzaniem muzyki w Notflix"</string>
     <string name="music_spotify_dpad_hint">"„D-pad przesuwa kursor · Klika OK · Wstecz ukrywa to”"</string>
     <string name="music_spotify_waiting">"„Oczekiwanie na zalogowanie się do Spotify”."</string>
     <string name="music_spotify_check_failed">"„Sprawdzanie Spotify nie powiodło się: %1$s”"</string>
-    <string name="music_share_page_title">"Nuvio Music"</string>
+    <string name="music_share_page_title">"Notflix Music"</string>
     <string name="music_share_download_all">"„Pobierz wszystko (.zip)”"</string>
     <string name="music_share_footer">"„Tylko urządzenia w tej sieci mogą otwierać tę stronę. Zatrzymaj udostępnianie z poziomu telewizora, aby ją zamknąć.”"</string>
     <string name="music_search_songs">"„Piosenki”"</string>

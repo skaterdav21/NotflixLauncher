@@ -2197,7 +2197,7 @@
     <string name="layout_cw_episode_count_sub">"Zeigen Sie auf den Karten „Weiter ansehen“ an, wie viele Episoden noch übrig sind."</string>
     <string name="action_select_all">"Alles auswählen"</string>
     <string name="addon_tracking_consent_title">"Tracking-Addon"</string>
-    <string name="addon_tracking_consent_body">"%1$s ist ein Tracking-Addon. Nuvio sendet ihm Ihre Aktivität: was Sie mit der Wiedergabeposition abspielen, pausieren und stoppen, was Sie zu Ihrer Bibliothek hinzufügen oder daraus entfernen und was Sie als angesehen oder nicht angesehen markieren. Diese Daten verlassen Nuvio und werden vom Entwickler des Add-ons und dem Dienst, mit dem es eine Verbindung herstellt, verarbeitet."</string>
+    <string name="addon_tracking_consent_body">"%1$s ist ein Tracking-Addon. Notflix sendet ihm Ihre Aktivität: was Sie mit der Wiedergabeposition abspielen, pausieren und stoppen, was Sie zu Ihrer Bibliothek hinzufügen oder daraus entfernen und was Sie als angesehen oder nicht angesehen markieren. Diese Daten verlassen Notflix und werden vom Entwickler des Add-ons und dem Dienst, mit dem es eine Verbindung herstellt, verarbeitet."</string>
     <string name="addon_tracking_consent_checkbox">"Ich bin damit einverstanden, meine Watch-Aktivitäten und meine Bibliothek mit diesem Add-on zu teilen"</string>
     <string name="addon_tracking_consent_checked">"Geprüft"</string>
     <string name="addon_tracking_consent_unchecked">"Nicht geprüft"</string>
@@ -2210,7 +2210,7 @@
     <string name="update_later">"Später"</string>
     <string name="update_download_now">"Jetzt herunterladen"</string>
     <string name="update_new_version_message">"Eine neue Version ist fertig. Laden Sie es jetzt herunter oder wählen Sie „Später“."</string>
-    <string name="update_installed_title">"Nuvio TV Launcher aktualisiert"</string>
+    <string name="update_installed_title">"Notflix Launcher aktualisiert"</string>
     <string name="update_installed_message">"Dieses Gerät ist jetzt auf der neuesten Version."</string>
     <string name="profile_insights_title">"Ihre Anzeige"</string>
     <string name="profile_insights_subtitle">"Ein Blick darauf, was dieses Profil gesehen hat."</string>
@@ -2227,7 +2227,7 @@
     <string name="player_error_decoder_message">"Der Videodecoder dieses Fernsehers konnte diesen Stream nicht wiedergeben (%1$s). Versuchen Sie es mit einer anderen Quelle oder verwenden Sie den MPV-Player, falls verfügbar."</string>
     <string name="on_demand_continue_watching">"Weiter ansehen · On Demand"</string>
     <string name="iptv_settings_continue_watching_on_home">"Schauen Sie weiter auf der Startseite"</string>
-    <string name="iptv_settings_show_on_demand_titles_you_started">"Zeigen Sie die On-Demand-Titel, die Sie gestartet haben, nacheinander auf dem Startbildschirm von Nuvio an."</string>
+    <string name="iptv_settings_show_on_demand_titles_you_started">"Zeigen Sie die On-Demand-Titel, die Sie gestartet haben, nacheinander auf dem Startbildschirm von Notflix an."</string>
     <string name="on_demand_continue_unavailable">"Dieser Titel befindet sich nicht mehr im On-Demand-Katalog Ihres Anbieters."</string>
     <string name="about_update_optimize_install_title">"Optimieren Sie Updates während der Installation"</string>
     <string name="about_update_optimize_install_subtitle">"Schnellerer erster Start nach einem Update, aber die App wird während der Installation etwa eine Minute lang geschlossen. Deaktivieren Sie diese Option, um stattdessen den Installationsbildschirm von Android zu verwenden"</string>

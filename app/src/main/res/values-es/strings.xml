@@ -3285,7 +3285,7 @@ Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar e
     <string name="stream_resume_from_percent">Reanudar desde %1$d%%</string>
     <string name="on_demand_continue_watching">Continuar viendo · On Demand</string>
     <string name="iptv_settings_continue_watching_on_home">Continuar viendo en Inicio</string>
-    <string name="iptv_settings_show_on_demand_titles_you_started">Muestra en una fila de la pantalla de Inicio de Nuvio los títulos On Demand que empezaste.</string>
+    <string name="iptv_settings_show_on_demand_titles_you_started">Muestra en una fila de la pantalla de Inicio de Notflix los títulos On Demand que empezaste.</string>
     <string name="on_demand_continue_unavailable">Este título ya no está en el catálogo On Demand de tu proveedor.</string>
     <string name="music_downloads_channel_name">"Descargas de música"</string>
     <string name="music_party_channel_name">"fiesta de musica"</string>
@@ -3333,7 +3333,7 @@ Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar e
     <string name="layout_cw_episode_count_sub">"Muestra cuántos episodios quedan en las tarjetas Continuar viendo."</string>
     <string name="action_select_all">"Seleccionar todo"</string>
     <string name="addon_tracking_consent_title">"Complemento de seguimiento"</string>
-    <string name="addon_tracking_consent_body">"%1$s es un complemento de seguimiento. Nuvio le enviará su actividad: lo que reproduce, pausa y detiene con la posición de reproducción, lo que agrega o elimina de su biblioteca y lo que marca como visto o no visto. Estos datos salen de Nuvio y son manejados por el desarrollador del complemento y el servicio al que se conecta."</string>
+    <string name="addon_tracking_consent_body">"%1$s es un complemento de seguimiento. Notflix le enviará su actividad: lo que reproduce, pausa y detiene con la posición de reproducción, lo que agrega o elimina de su biblioteca y lo que marca como visto o no visto. Estos datos salen de Notflix y son manejados por el desarrollador del complemento y el servicio al que se conecta."</string>
     <string name="addon_tracking_consent_checkbox">"Acepto compartir mi actividad de visualización y mi biblioteca con este complemento"</string>
     <string name="addon_tracking_consent_checked">"Comprobado"</string>
     <string name="addon_tracking_consent_unchecked">"No comprobado"</string>
@@ -3346,7 +3346,7 @@ Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar e
     <string name="update_later">"Más tarde"</string>
     <string name="update_download_now">"Descargar ahora"</string>
     <string name="update_new_version_message">"Una nueva versión está lista. Descárgalo ahora o elige Más tarde."</string>
-    <string name="update_installed_title">"Nuvio TV Launcher actualizado"</string>
+    <string name="update_installed_title">"Notflix Launcher actualizado"</string>
     <string name="update_installed_message">"Este dispositivo ahora tiene la última versión."</string>
     <string name="profile_insights_title">"Su visionado"</string>
     <string name="profile_insights_subtitle">"Un vistazo a lo que ha visto este perfil."</string>

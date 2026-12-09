@@ -1,7 +1,6 @@
 package com.nuvio.tv.ui.components
 
 import com.nuvio.tv.ui.theme.NuvioTheme
-import com.nuvio.tv.ui.theme.accentBrush
 
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.LinearEasing
@@ -31,7 +30,8 @@ fun LoadingIndicator(
     modifier: Modifier = Modifier,
     color: Color = Color.Unspecified
 ) {
-    val brush = if (color == Color.Unspecified) NuvioTheme.palette.accentBrush() else SolidColor(color)
+    // Notflix Launcher: the Notflix accent unless a screen asks for another colour.
+    val brush = SolidColor(if (color == Color.Unspecified) com.nuvio.tv.ui.appearance.NotflixVisualSpec.Accent else color)
     val frame = rememberInfiniteTransition(label = "loading_indicator").animateFloat(
         initialValue = 0f,
         targetValue = 60f,

@@ -4,7 +4,7 @@
     <string name="iptv_ge_this_show">"Ten program"</string>
     <string name="iptv_ge_program_info">"Informacje o programie"</string>
     <string name="iptv_ge_play_from_archive">"Odtwórz z archiwum: %1$s"</string>
-    <string name="iptv_ge_find_in_nuvio">"Wyszukaj i odtwórz %1$s w Nuvio"</string>
+    <string name="iptv_ge_find_in_nuvio">"Wyszukaj i odtwórz %1$s w Notflix"</string>
     <string name="iptv_ge_record_header">"Nagraj"</string>
     <string name="iptv_ge_schedule_recording">"Zaplanuj nagranie…"</string>
     <string name="iptv_ge_favorites_groups">"Ulubione i grupy"</string>

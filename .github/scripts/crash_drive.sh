@@ -5,6 +5,7 @@ set +e
 APK=${1:-Notflix-universal.apk}
 
 dump() { # $1 = name
+  adb exec-out screencap -p > "shot-$1.png" 2>/dev/null
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
   adb pull /sdcard/ui.xml "ui-$1.xml" >/dev/null 2>&1
   echo "== screen $1:" >> steps.txt

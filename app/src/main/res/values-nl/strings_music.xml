@@ -120,7 +120,7 @@
     <string name="music_p2_nothing_to_explore">Niets te ontdekken</string>
     <string name="music_p2_nothing_to_play">Niets om af te spelen</string>
     <string name="music_p2_now_playing">NU AAN HET SPELEN</string>
-    <string name="music_p2_nuvio_needs_permission_to_read">Nuvio heeft toestemming nodig om muziekbestanden op dit apparaat en op USB-schijven te lezen.</string>
+    <string name="music_p2_nuvio_needs_permission_to_read">Notflix heeft toestemming nodig om muziekbestanden op dit apparaat en op USB-schijven te lezen.</string>
     <string name="music_p2_offline">OFFLINE</string>
     <string name="music_p2_on_your_computer_open">Open op uw computer:</string>
     <string name="music_p2_open">Openen</string>
@@ -180,7 +180,7 @@
     <string name="music_p2_up_next">Volgende</string>
     <string name="music_p2_upload">Uploaden</string>
     <string name="music_p2_upload_local_music">Lokale muziek uploaden</string>
-    <string name="music_p2_uploads_local_tracks_to_a">Uploadt lokale nummers naar een map “Nuvio Music” in uw eigen Drive.</string>
+    <string name="music_p2_uploads_local_tracks_to_a">Uploadt lokale nummers naar een map “Notflix Music” in uw eigen Drive.</string>
     <string name="music_p2_video">Video</string>
     <string name="music_p2_video_upload">Video-upload</string>
     <string name="music_p2_waiting">Wachten…</string>
@@ -231,7 +231,7 @@
     <string name="music_sources_is_off">"%1$s staat uit."</string>
     <string name="music_sources_prefer_off_subtitle">"YouTube speelt eerst; addons worden alleen in zoekresultaten gebruikt."</string>
     <string name="music_sources_added_count">"%1$d toegevoegd"</string>
-    <string name="music_sources_prefer_help">"Wanneer een YouTube-nummer start, zoekt Nuvio in je addons naar dezelfde titel, artiest en lengte. Zonder duidelijke overeenkomst speelt YouTube normaal."</string>
+    <string name="music_sources_prefer_help">"Wanneer een YouTube-nummer start, zoekt Notflix in je addons naar dezelfde titel, artiest en lengte. Zonder duidelijke overeenkomst speelt YouTube normaal."</string>
     <string name="music_sources_lossless_only">"Deze bron wordt alleen gebruikt bij een verliesvrije uitvoer."</string>
     <string name="music_sources_paste_url_first">"Plak eerst de addon-URL."</string>
     <string name="music_sources_substitution_off">"Addon-vervanging staat uit."</string>
@@ -501,7 +501,7 @@
     <string name="music_drive_connect_first">"Verbind eerst Google Drive."</string>
     <string name="music_drive_no_local">"Geen lokale muziek om te uploaden."</string>
     <string name="music_drive_expired">"Toegang tot Google Drive is verlopen. Maak opnieuw verbinding."</string>
-    <string name="music_drive_folder_failed">"Kan de Nuvio Music-map in Drive niet maken."</string>
+    <string name="music_drive_folder_failed">"Kan de Notflix Music-map in Drive niet maken."</string>
     <string name="music_drive_upload_failed">"%1$d nummers geüpload; %2$d mislukt."</string>
     <string name="music_drive_already_there">"Alles staat al in Drive (%1$d staat er al)."</string>
     <string name="music_drive_uploaded">"%1$d nummers geüpload naar Google Drive."</string>
@@ -515,11 +515,11 @@
     <string name="music_party_notification_title">"Het feest is live"</string>
     <string name="music_party_notification_text">"Gasten kunnen nummers toevoegen vanaf de feestpagina."</string>
     <string name="music_playback_channel_name">"Muziek afspelen"</string>
-    <string name="music_playback_channel_description">"Bediening voor het afspelen van muziek in Nuvio"</string>
+    <string name="music_playback_channel_description">"Bediening voor het afspelen van muziek in Notflix"</string>
     <string name="music_spotify_dpad_hint">"D-pad verplaatst de cursor · OK klikt · Terug verbergt het"</string>
     <string name="music_spotify_waiting">"Wachten op aanmelding bij Spotify."</string>
     <string name="music_spotify_check_failed">"Spotify-controle mislukt: %1$s"</string>
-    <string name="music_share_page_title">"Nuvio Music"</string>
+    <string name="music_share_page_title">"Notflix Music"</string>
     <string name="music_share_download_all">"Alles downloaden (.zip)"</string>
     <string name="music_share_footer">"Alleen apparaten op dit netwerk kunnen deze pagina openen. Stop met delen vanaf de tv om deze te sluiten."</string>
     <string name="music_search_songs">"Liedjes"</string>

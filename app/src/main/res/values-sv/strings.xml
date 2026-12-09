@@ -1061,7 +1061,7 @@
     <string name="settings_advanced_subtitle">Kör nätverkshastighetstester</string>
     <string name="experience_mode_essential">Essentiell</string>
     <string name="experience_mode_advanced">Avancerad</string>
-    <string name="experience_mode_choose_title">Välj din Nuvio upplevelse</string>
+    <string name="experience_mode_choose_title">Välj din Notflix upplevelse</string>
     <string name="experience_mode_choose_subtitle">Börja enkelt eller lås upp alla anpassningsmöjligheter. Du kan ändra när som helst.</string>
     <string name="experience_mode_essential_card_subtitle">Grundläggande inställningar, tillägg, uppspelningsinställningar, Trakt och kontoinställningar.</string>
     <string name="experience_mode_advanced_card_subtitle">Alla inställningar, layoutanpassning, katalogordning, samlingar, plug-ins och diagnostik.</string>
@@ -1529,7 +1529,7 @@
     <string name="party_start_title">Titta tillsammans</string>
     <string name="party_start_description">Bjud in dina vänner. Alla spelar upp från sina egna källor och håller sig synkroniserade</string>
     <string name="party_start_action">Starta watch party</string>
-    <string name="party_sign_in_required">Logga in på ditt Nuvio konto för att använda funktionen watch parties.</string>
+    <string name="party_sign_in_required">Logga in på ditt Notflix konto för att använda funktionen watch parties.</string>
     <string name="party_unavailable">Watch parties är inte tillgänglig just nu.</string>
     <string name="party_experimental">Watch parties är en experimentell funktion och kanske inte fungerar som förväntat.</string>
     <string name="party_code_label">Grupp kod</string>

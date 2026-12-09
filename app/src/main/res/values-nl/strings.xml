@@ -760,7 +760,7 @@
     <string name="playback_auto_switch_internal_player_on_error">Engine automatisch wisselen bij opstartfout</string>
     <string name="playback_auto_switch_internal_player_on_error_sub">Als het starten van een stream mislukt, wissel dan automatisch tussen ExoPlayer en libmpv.</string>
     <string name="playback_release_decoder_on_background">Decoder vrijgeven op de achtergrond</string>
-    <string name="playback_release_decoder_on_background_sub">Geef de videodecoder vrij wanneer Nuvio naar de achtergrond gaat. Schakel dit in als het afspelen na terugkeer naar de app mislukt met een decoderfout. De speler laadt opnieuw bij terugkeer, ook na de screensaver</string>
+    <string name="playback_release_decoder_on_background_sub">Geef de videodecoder vrij wanneer Notflix naar de achtergrond gaat. Schakel dit in als het afspelen na terugkeer naar de app mislukt met een decoderfout. De speler laadt opnieuw bij terugkeer, ook na de screensaver</string>
     <string name="playback_external_forward_subtitles">Ondertiteling doorsturen naar externe speler</string>
     <string name="playback_external_forward_subtitles_sub">Haal ondertiteling in je voorkeurstaal op bij add-ons en geef die door aan de externe speler.</string>
     <string name="playback_external_send_skip_segments">Tijdstempels van intro en outro versturen</string>
@@ -3317,7 +3317,7 @@
     <string name="layout_cw_episode_count_sub">"Laat zien hoeveel afleveringen er nog over zijn op 'Doorgaan met kijken'-kaarten."</string>
     <string name="action_select_all">"Selecteer alles"</string>
     <string name="addon_tracking_consent_title">"Tracking-add-on"</string>
-    <string name="addon_tracking_consent_body">"%1$s is een tracking-add-on. Nuvio stuurt uw activiteit naar uw bibliotheek: wat u afspeelt, pauzeert en stopt met de afspeelpositie, wat u toevoegt aan of verwijdert uit uw bibliotheek en wat u markeert als bekeken of niet bekeken. Deze gegevens verlaten Nuvio en worden afgehandeld door de ontwikkelaar van de add-on en de service waarmee deze verbinding maakt."</string>
+    <string name="addon_tracking_consent_body">"%1$s is een tracking-add-on. Notflix stuurt uw activiteit naar uw bibliotheek: wat u afspeelt, pauzeert en stopt met de afspeelpositie, wat u toevoegt aan of verwijdert uit uw bibliotheek en wat u markeert als bekeken of niet bekeken. Deze gegevens verlaten Notflix en worden afgehandeld door de ontwikkelaar van de add-on en de service waarmee deze verbinding maakt."</string>
     <string name="addon_tracking_consent_checkbox">"Ik ga ermee akkoord mijn kijkactiviteit en bibliotheek met deze add-on te delen"</string>
     <string name="addon_tracking_consent_checked">"Gecontroleerd"</string>
     <string name="addon_tracking_consent_unchecked">"Niet gecontroleerd"</string>
@@ -3330,7 +3330,7 @@
     <string name="update_later">"Later"</string>
     <string name="update_download_now">"Nu downloaden"</string>
     <string name="update_new_version_message">"Een nieuwe versie is klaar. Download het nu of kies Later."</string>
-    <string name="update_installed_title">"Nuvio TV Launcher bijgewerkt"</string>
+    <string name="update_installed_title">"Notflix Launcher bijgewerkt"</string>
     <string name="update_installed_message">"Dit apparaat staat nu op de nieuwste versie."</string>
     <string name="profile_insights_title">"Jouw kijkervaring"</string>
     <string name="profile_insights_subtitle">"Een blik op wat dit profiel heeft bekeken."</string>
@@ -3347,7 +3347,7 @@
     <string name="player_error_decoder_message">"De videodecoder van deze tv kan deze stream (%1$s) niet afspelen. Probeer een andere bron of gebruik MPV Player, indien beschikbaar."</string>
     <string name="on_demand_continue_watching">"Doorgaan met kijken · Op aanvraag"</string>
     <string name="iptv_settings_continue_watching_on_home">"Ga verder met kijken op Home"</string>
-    <string name="iptv_settings_show_on_demand_titles_you_started">"Toon de On Demand-titels waarmee u bent begonnen op een rij op het startscherm van Nuvio."</string>
+    <string name="iptv_settings_show_on_demand_titles_you_started">"Toon de On Demand-titels waarmee u bent begonnen op een rij op het startscherm van Notflix."</string>
     <string name="on_demand_continue_unavailable">"Deze titel staat niet meer in de On Demand-catalogus van uw provider."</string>
     <string name="about_update_optimize_install_title">"Optimaliseer updates tijdens de installatie"</string>
     <string name="about_update_optimize_install_subtitle">"Snellere eerste lancering na een update, maar de app sluit ongeveer een minuut tijdens de installatie. Schakel dit uit om in plaats daarvan het Android-installatiescherm te gebruiken"</string>

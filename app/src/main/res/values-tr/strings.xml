@@ -780,7 +780,7 @@
     <string name="autoplay_fallback_startup_timeout_value">%1$ds</string>
     <string name="autoplay_fallback_next_source_blocked_by_engine_switch">Bunu kullanmak için başlangıç hatasında motoru otomatik değiştir seçeneğini kapatın.</string>
     <string name="player_error_source_startup_timeout">Kaynak %1$d saniye içinde başlamadı.</string>
-    <string name="playback_release_decoder_on_background_sub">Nuvio arka plana geçtiğinde video dekoderini serbest bırakır. Uygulamaya geri döndükten sonra oynatma dekoder hatası veriyorsa açın. Oynatıcı geri dönüldüğünde ve ekran koruyucudan sonra yeniden yüklenir</string>
+    <string name="playback_release_decoder_on_background_sub">Notflix arka plana geçtiğinde video dekoderini serbest bırakır. Uygulamaya geri döndükten sonra oynatma dekoder hatası veriyorsa açın. Oynatıcı geri dönüldüğünde ve ekran koruyucudan sonra yeniden yüklenir</string>
     <string name="playback_external_forward_subtitles">Altyazıları harici oynatıcıya aktar</string>
     <string name="playback_external_forward_subtitles_sub">Altyazıları tercih ettiğiniz dilde eklentilerden çekip harici oynatıcıya gönderir.</string>
     <string name="playback_external_send_skip_segments">Açılış ve kapanış zaman damgalarını gönder</string>
@@ -1765,7 +1765,7 @@
     <string name="addon_install_success">%1$s kuruldu</string>
     <string name="addon_error_invalid_url">Geçerli bir eklenti URL\'si girin</string>
     <string name="addon_tracking_consent_title">İzleme verisi toplayan eklenti</string>
-    <string name="addon_tracking_consent_body">%1$s bir izleme verisi toplayan eklentidir. Nuvio, oynattıklarınızı, duraklattıklarınızı ve konumuyla birlikte durdurduklarınızı, kitaplığınıza eklediğiniz veya kaldırdığınız içerikleri ve izlediniz veya izlemediniz olarak işaretlediklerinizi bu eklentiye gönderir. Bu veriler Nuvio\'dan çıkar ve eklenti geliştiricisi ile bağlandığı hizmet tarafından işlenir.</string>
+    <string name="addon_tracking_consent_body">%1$s bir izleme verisi toplayan eklentidir. Notflix, oynattıklarınızı, duraklattıklarınızı ve konumuyla birlikte durdurduklarınızı, kitaplığınıza eklediğiniz veya kaldırdığınız içerikleri ve izlediniz veya izlemediniz olarak işaretlediklerinizi bu eklentiye gönderir. Bu veriler Notflix\'dan çıkar ve eklenti geliştiricisi ile bağlandığı hizmet tarafından işlenir.</string>
     <string name="addon_tracking_consent_checkbox">İzleme etkinliğimi ve kitaplığımı bu eklentiyle paylaşmayı kabul ediyorum</string>
     <string name="addon_tracking_consent_checked">İşaretli</string>
     <string name="addon_tracking_consent_unchecked">İşaretsiz</string>
@@ -3463,7 +3463,7 @@
     <string name="update_later">"Daha sonra"</string>
     <string name="update_download_now">"Şimdi indir"</string>
     <string name="update_new_version_message">"Yeni bir sürüm hazır. Şimdi indirin veya Daha Sonra'yı seçin."</string>
-    <string name="update_installed_title">"Nuvio TV Launcher güncellendi"</string>
+    <string name="update_installed_title">"Notflix Launcher güncellendi"</string>
     <string name="update_installed_message">"Bu cihaz artık en son sürümde."</string>
     <string name="profile_insights_title">"Görüntülemeniz"</string>
     <string name="profile_insights_subtitle">"Bu profilin neler izlediğine bir bakış."</string>
@@ -3480,7 +3480,7 @@
     <string name="player_error_decoder_message">"Bu TV'nin video kod çözücüsü bu akışı oynatamadı (%1$s). Başka bir kaynağı deneyin veya varsa MPV Player'ı kullanın."</string>
     <string name="on_demand_continue_watching">"İzlemeye Devam Et · Talep Üzerine"</string>
     <string name="iptv_settings_continue_watching_on_home">"Ana Sayfada izlemeye devam edin"</string>
-    <string name="iptv_settings_show_on_demand_titles_you_started">"Başlattığınız İsteğe Bağlı başlıkları Nuvio'nun Ana ekranında art arda gösterin."</string>
+    <string name="iptv_settings_show_on_demand_titles_you_started">"Başlattığınız İsteğe Bağlı başlıkları Notflix'nun Ana ekranında art arda gösterin."</string>
     <string name="on_demand_continue_unavailable">"Bu başlık artık sağlayıcınızın İsteğe Bağlı kataloğunda yer almıyor."</string>
     <string name="autoplay_priority_audio_languages_title">Ses dilleri</string>
     <string name="autoplay_priority_audio_languages_desc">Bir veya daha fazla dil seçin. Hiçbiri seçilmezse tüm diller kabul edilir.</string>

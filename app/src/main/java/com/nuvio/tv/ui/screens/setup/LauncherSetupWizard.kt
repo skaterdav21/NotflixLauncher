@@ -33,7 +33,6 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -50,7 +49,6 @@ import com.nuvio.tv.core.launcher.LauncherAccessibilityService
 import com.nuvio.tv.core.launcher.LauncherSetup
 import com.nuvio.tv.core.launcher.LocalAdbSetupFactory
 import com.nuvio.tv.core.notification.LauncherNotificationListenerService
-import com.nuvio.tv.ui.components.BrandWordmark
 import com.nuvio.tv.ui.components.brandGradientBackground
 import com.nuvio.tv.ui.components.rememberLauncherSetupState
 import com.nuvio.tv.ui.screens.settings.LocalAdbSetupDialog
@@ -112,6 +110,8 @@ fun LauncherSetupWizard(onFinished: () -> Unit) {
         )
     }
     BackHandler(enabled = started) { started = false }
+    // Notflix Launcher: first run already looks like Notflix (red buttons, Notflix wordmark).
+    com.nuvio.tv.ui.appearance.NotflixPresentationTheme(active = true) {
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -141,6 +141,7 @@ fun LauncherSetupWizard(onFinished: () -> Unit) {
             SetupFlowScreen(onDone = onFinished)
         }
     }
+    }
 }
 
 /** Logo and headline on the left, the current screen's content in a panel on the right (like the sign-in screen). */
@@ -157,11 +158,7 @@ internal fun TwoPaneLayout(
                 .padding(horizontal = 56.dp),
             verticalArrangement = Arrangement.Center
         ) {
-            BrandWordmark(
-                contentDescription = stringResource(R.string.cd_nuvio),
-                modifier = Modifier.height(60.dp),
-                contentScale = ContentScale.Fit
-            )
+            com.nuvio.tv.ui.appearance.NotflixWordmark(height = 52.dp)
             Spacer(Modifier.height(32.dp))
             left()
         }

@@ -815,7 +815,7 @@
     <string name="autoplay_fallback_next_source_blocked_by_engine_switch">Turn off auto-switch engine on startup error to use this.</string>
     <string name="player_error_source_startup_timeout">The source did not start within %1$d seconds.</string>
     <string name="playback_release_decoder_on_background">Release decoder in background</string>
-    <string name="playback_release_decoder_on_background_sub">Free the video decoder when Nuvio goes to the background. Turn on if playback fails with a decoder error after returning to the app. The player reloads on return, also after the screensaver</string>
+    <string name="playback_release_decoder_on_background_sub">Free the video decoder when Notflix goes to the background. Turn on if playback fails with a decoder error after returning to the app. The player reloads on return, also after the screensaver</string>
     <string name="playback_external_forward_subtitles">Forward subtitles to external player</string>
     <string name="playback_external_forward_subtitles_sub">Fetch subtitles in your preferred language from addons and pass them to the external player.</string>
     <string name="playback_external_send_skip_segments">Send intro and outro timestamps</string>
@@ -1809,7 +1809,7 @@
     <string name="addon_install_btn">Install</string>
     <string name="addon_install_success">Installed %1$s</string>
     <string name="addon_tracking_consent_title">Tracking addon</string>
-    <string name="addon_tracking_consent_body">%1$s is a tracking addon. Nuvio will send it your activity: what you play, pause and stop with the playback position, what you add to or remove from your library, and what you mark as watched or unwatched. This data leaves Nuvio and is handled by the addon\'s developer and the service it connects to.</string>
+    <string name="addon_tracking_consent_body">%1$s is a tracking addon. Notflix will send it your activity: what you play, pause and stop with the playback position, what you add to or remove from your library, and what you mark as watched or unwatched. This data leaves Notflix and is handled by the addon\'s developer and the service it connects to.</string>
     <string name="addon_tracking_consent_checkbox">I agree to share my watch activity and library with this addon</string>
     <string name="addon_tracking_consent_checked">Checked</string>
     <string name="addon_tracking_consent_unchecked">Not checked</string>
@@ -2457,7 +2457,7 @@
     <string name="update_later">Later</string>
     <string name="update_download_now">Download now</string>
     <string name="update_new_version_message">A new version is ready. Download it now, or choose Later.</string>
-    <string name="update_installed_title">Nuvio TV Launcher updated</string>
+    <string name="update_installed_title">Notflix Launcher updated</string>
     <string name="update_installed_message">This device is now on the latest version.</string>
     <string name="update_downloading">Downloading update</string>
     <string name="update_download">Download</string>
@@ -3459,13 +3459,13 @@
     <string name="stream_resume_from_percent">Resume from %1$d%%</string>
     <string name="on_demand_continue_watching">Continue Watching · On Demand</string>
     <string name="iptv_settings_continue_watching_on_home">Continue watching on Home</string>
-    <string name="iptv_settings_show_on_demand_titles_you_started">Show the On Demand titles you started in a row on Nuvio\'s Home screen.</string>
+    <string name="iptv_settings_show_on_demand_titles_you_started">Show the On Demand titles you started in a row on Notflix\'s Home screen.</string>
     <string name="on_demand_continue_unavailable">This title is no longer in your provider\'s On Demand catalog.</string>
     <string name="youtube_continue_watching">Continue Watching - OneTube</string>
     <string name="youtube_continue_watching_video">YouTube video</string>
     <string name="youtube_continue_unavailable">Couldn\'t open this YouTube video right now.</string>
     <string name="youtube_settings_continue_watching_on_home">Continue watching on Home</string>
-    <string name="youtube_settings_continue_watching_on_home_desc">Show videos you started on the YouTube page in their own row on Nuvio\'s Home screen.</string>
+    <string name="youtube_settings_continue_watching_on_home_desc">Show videos you started on the YouTube page in their own row on Notflix\'s Home screen.</string>
     <string name="autoplay_mode_priority">Priority list</string>
     <string name="autoplay_mode_priority_desc">Follow your ordered list of add-on and quality rules; the first playable match wins.</string>
     <string name="autoplay_priority_list_title">Priority list</string>

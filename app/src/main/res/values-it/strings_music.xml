@@ -120,7 +120,7 @@
     <string name="music_p2_nothing_to_explore">Niente da esplorare</string>
     <string name="music_p2_nothing_to_play">Niente da riprodurre</string>
     <string name="music_p2_now_playing">IN RIPRODUZIONE</string>
-    <string name="music_p2_nuvio_needs_permission_to_read">Nuvio necessita dell\'autorizzazione per leggere file musicali su questo dispositivo e sulle unità USB.</string>
+    <string name="music_p2_nuvio_needs_permission_to_read">Notflix necessita dell\'autorizzazione per leggere file musicali su questo dispositivo e sulle unità USB.</string>
     <string name="music_p2_offline">OFFLINE</string>
     <string name="music_p2_on_your_computer_open">Sul tuo computer, apri:</string>
     <string name="music_p2_open">Apri</string>
@@ -180,7 +180,7 @@
     <string name="music_p2_up_next">Il prossimo</string>
     <string name="music_p2_upload">Carica</string>
     <string name="music_p2_upload_local_music">Carica musica locale</string>
-    <string name="music_p2_uploads_local_tracks_to_a">Carica le tracce locali in una cartella "Nuvio Music" nella tua Drive.</string>
+    <string name="music_p2_uploads_local_tracks_to_a">Carica le tracce locali in una cartella "Notflix Music" nella tua Drive.</string>
     <string name="music_p2_video">Video</string>
     <string name="music_p2_video_upload">Caricamento video</string>
     <string name="music_p2_waiting">In attesa…</string>
@@ -231,7 +231,7 @@
     <string name="music_sources_is_off">"%1$s è disattivato."</string>
     <string name="music_sources_prefer_off_subtitle">"YouTube viene riprodotto per primo; gli addon sono usati solo nei risultati di ricerca."</string>
     <string name="music_sources_added_count">"%1$d aggiunti"</string>
-    <string name="music_sources_prefer_help">"Quando parte un brano di YouTube, Nuvio cerca lo stesso titolo, artista e durata nei tuoi addon. Se non c’è una corrispondenza sicura, YouTube viene riprodotto normalmente."</string>
+    <string name="music_sources_prefer_help">"Quando parte un brano di YouTube, Notflix cerca lo stesso titolo, artista e durata nei tuoi addon. Se non c’è una corrispondenza sicura, YouTube viene riprodotto normalmente."</string>
     <string name="music_sources_lossless_only">"Questa fonte è usata solo con un’uscita senza perdita."</string>
     <string name="music_sources_paste_url_first">"Incolla prima l’URL dell’addon."</string>
     <string name="music_sources_substitution_off">"La sostituzione con addon è disattivata."</string>
@@ -501,7 +501,7 @@
     <string name="music_drive_connect_first">"Collega prima Google Drive."</string>
     <string name="music_drive_no_local">"Nessuna musica locale da caricare."</string>
     <string name="music_drive_expired">"L'accesso a Google Drive è scaduto. Connettiti di nuovo."</string>
-    <string name="music_drive_folder_failed">"Impossibile creare la cartella Nuvio Music in Drive."</string>
+    <string name="music_drive_folder_failed">"Impossibile creare la cartella Notflix Music in Drive."</string>
     <string name="music_drive_upload_failed">"Tracce %1$d caricate; %2$d non riuscito."</string>
     <string name="music_drive_already_there">"È già tutto su Drive (%1$d già lì)."</string>
     <string name="music_drive_uploaded">"Tracce %1$d caricate su Google Drive."</string>
@@ -515,11 +515,11 @@
     <string name="music_party_notification_title">"La festa è in diretta"</string>
     <string name="music_party_notification_text">"Gli ospiti possono aggiungere brani dalla pagina della festa."</string>
     <string name="music_playback_channel_name">"Riproduzione musicale"</string>
-    <string name="music_playback_channel_description">"Controlli per la riproduzione della musica in Nuvio"</string>
+    <string name="music_playback_channel_description">"Controlli per la riproduzione della musica in Notflix"</string>
     <string name="music_spotify_dpad_hint">"La croce direzionale sposta il cursore · OK fa clic · Indietro lo nasconde"</string>
     <string name="music_spotify_waiting">"In attesa dell'accesso a Spotify."</string>
     <string name="music_spotify_check_failed">"Controllo Spotify fallito: %1$s"</string>
-    <string name="music_share_page_title">"Nuvio Music"</string>
+    <string name="music_share_page_title">"Notflix Music"</string>
     <string name="music_share_download_all">"Scarica tutto (.zip)"</string>
     <string name="music_share_footer">"Solo i dispositivi su questa rete possono aprire questa pagina. Interrompi la condivisione dalla TV per chiuderla."</string>
     <string name="music_search_songs">"Canzoni"</string>

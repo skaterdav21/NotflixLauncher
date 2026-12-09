@@ -676,11 +676,7 @@ internal fun MusicSectionHeader(
 @Composable
 internal fun MusicLoading(modifier: Modifier = Modifier) {
     Box(modifier, contentAlignment = Alignment.Center) {
-        androidx.compose.material3.CircularProgressIndicator(
-            color = MusicPalette.accent,
-            strokeWidth = 3.dp,
-            modifier = Modifier.size(38.dp)
-        )
+        com.nuvio.tv.ui.components.LoadingIndicator(modifier = Modifier.size(48.dp)) // Notflix Launcher: the Notflix spinner
     }
 }
 

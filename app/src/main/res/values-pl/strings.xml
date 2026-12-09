@@ -1288,7 +1288,7 @@
     <string name="addon_error_invalid_scheme">URL dodatku musi zaczynać się od http lub https</string>
     <string name="addon_install_success">Zainstalowano %1$s</string>
     <string name="addon_tracking_consent_title">Dodatek śledzący</string>
-    <string name="addon_tracking_consent_body">%1$s to dodatek śledzący. Nuvio będzie wysyłać do niego Twoją aktywność: co odtwarzasz, wstrzymujesz i zatrzymujesz wraz z pozycją odtwarzania, co dodajesz do biblioteki lub z niej usuwasz oraz co oznaczasz jako obejrzane lub nieobejrzane. Te dane opuszczają Nuvio i trafiają do twórcy dodatku oraz serwisu, z którym się łączy.</string>
+    <string name="addon_tracking_consent_body">%1$s to dodatek śledzący. Notflix będzie wysyłać do niego Twoją aktywność: co odtwarzasz, wstrzymujesz i zatrzymujesz wraz z pozycją odtwarzania, co dodajesz do biblioteki lub z niej usuwasz oraz co oznaczasz jako obejrzane lub nieobejrzane. Te dane opuszczają Notflix i trafiają do twórcy dodatku oraz serwisu, z którym się łączy.</string>
     <string name="addon_tracking_consent_checkbox">Zgadzam się na udostępnianie temu dodatkowi mojej aktywności oglądania i biblioteki</string>
     <string name="addon_tracking_consent_checked">Zaznaczone</string>
     <string name="addon_tracking_consent_unchecked">Niezaznaczone</string>
@@ -1546,7 +1546,7 @@
     <string name="autoplay_fallback_next_source_blocked_by_engine_switch">Wyłącz automatyczne przełączanie silnika przy błędzie, aby tego użyć.</string>
     <string name="player_error_source_startup_timeout">Źródło nie uruchomiło się w ciągu %1$d sekund.</string>
     <string name="playback_release_decoder_on_background">Zwalniaj dekoder w tle</string>
-    <string name="playback_release_decoder_on_background_sub">Zwalnia dekoder wideo, gdy Nuvio przechodzi w tło. Włącz, jeśli po powrocie do aplikacji odtwarzanie kończy się błędem dekodera. Po powrocie, także po wygaszaczu ekranu, odtwarzacz ładuje się od nowa</string>
+    <string name="playback_release_decoder_on_background_sub">Zwalnia dekoder wideo, gdy Notflix przechodzi w tło. Włącz, jeśli po powrocie do aplikacji odtwarzanie kończy się błędem dekodera. Po powrocie, także po wygaszaczu ekranu, odtwarzacz ładuje się od nowa</string>
     <string name="playback_external_forward_subtitles">Przekazuj napisy do zewnętrznego odtwarzacza</string>
     <string name="playback_external_forward_subtitles_sub">Pobierz napisy w preferowanym języku z dodatków i przekaż je do zewnętrznego odtwarzacza.</string>
     <string name="playback_engine_exoplayer_desc">Najlepsza kompatybilność z funkcjami Notflix.</string>
@@ -3475,7 +3475,7 @@
     <string name="update_later">"Później"</string>
     <string name="update_download_now">"Pobierz teraz"</string>
     <string name="update_new_version_message">"Nowa wersja jest gotowa. Pobierz go teraz lub wybierz opcję Później."</string>
-    <string name="update_installed_title">"Zaktualizowano Nuvio TV Launcher"</string>
+    <string name="update_installed_title">"Zaktualizowano Notflix Launcher"</string>
     <string name="update_installed_message">"To urządzenie ma teraz najnowszą wersję."</string>
     <string name="profile_insights_title">"Twoje oglądanie"</string>
     <string name="profile_insights_subtitle">"Zobacz, co oglądał ten profil."</string>
@@ -3492,7 +3492,7 @@
     <string name="player_error_decoder_message">"Dekoder wideo tego telewizora nie mógł odtworzyć tego strumienia (%1$s). Wypróbuj inne źródło lub użyj odtwarzacza MPV, jeśli jest dostępny."</string>
     <string name="on_demand_continue_watching">"Kontynuuj oglądanie · Na żądanie"</string>
     <string name="iptv_settings_continue_watching_on_home">"Kontynuuj oglądanie na stronie głównej"</string>
-    <string name="iptv_settings_show_on_demand_titles_you_started">"Pokaż tytuły On Demand, które uruchomiłeś z rzędu na ekranie głównym Nuvio."</string>
+    <string name="iptv_settings_show_on_demand_titles_you_started">"Pokaż tytuły On Demand, które uruchomiłeś z rzędu na ekranie głównym Notflix."</string>
     <string name="on_demand_continue_unavailable">"Tego tytułu nie ma już w katalogu On Demand Twojego dostawcy."</string>
     <string name="autoplay_priority_audio_languages_title">Języki dźwięku</string>
     <string name="autoplay_priority_audio_languages_desc">Wybierz jeden lub więcej języków. Bez wyboru akceptowany jest dowolny język.</string>

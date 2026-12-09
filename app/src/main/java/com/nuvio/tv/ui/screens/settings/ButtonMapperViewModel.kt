@@ -191,7 +191,7 @@ internal fun formatButtonActionLabel(
 
 internal fun formatCapabilityBadge(status: ButtonCapabilityStatus): String = when (status) {
     ButtonCapabilityStatus.AVAILABLE_GLOBALLY -> "Available Globally"
-    ButtonCapabilityStatus.AVAILABLE_IN_NUVIO -> "Available in Nuvio"
+    ButtonCapabilityStatus.AVAILABLE_IN_NUVIO -> "Available in Notflix"
     ButtonCapabilityStatus.UNKNOWN -> "Unverified on This Remote"
     ButtonCapabilityStatus.UNAVAILABLE -> "Unavailable"
     ButtonCapabilityStatus.SYSTEM_RESERVED -> "System Reserved"

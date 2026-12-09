@@ -179,20 +179,20 @@
     
 <string name="settings_remote_buttons">Remote &amp; Buttons</string>
     
-<string name="settings_remote_buttons_subtitle">Customize remote buttons, Home actions, and app shortcuts in Nuvio and globally.</string>
+<string name="settings_remote_buttons_subtitle">Customize remote buttons, Home actions, and app shortcuts in Notflix and globally.</string>
     
     
     
     
-<string name="setup_done_body">Press Home any time to open Nuvio.</string>
+<string name="setup_done_body">Press Home any time to open Notflix.</string>
     
 <string name="setup_done_title">You\'re all set</string>
     
 <string name="setup_flow_step_of">Step %1$d of %2$d</string>
     
-<string name="setup_flow_title">Make Nuvio your Home screen</string>
+<string name="setup_flow_title">Make Notflix your Home screen</string>
     
-<string name="setup_flow_welcome_body">A few quick steps make the Home button open Nuvio and show your TV\'s notifications. Each one takes a moment, and you can do any of it later in Settings → Launcher.</string>
+<string name="setup_flow_welcome_body">A few quick steps make the Home button open Notflix and show your TV\'s notifications. Each one takes a moment, and you can do any of it later in Settings → Launcher.</string>
 <string name="setup_phone_first_heading">Set up with your phone</string>
 <string name="setup_phone_first_body">Scan the code. Your phone walks you through it, the TV does the rest, and you can sign in to Nuvio right there too.</string>
 <string name="setup_phone_first_tv_instead">Set up on this TV instead</string>
@@ -206,13 +206,13 @@
     
 <string name="setup_flow_welcome_heading">Let\'s set it up</string>
     
-<string name="setup_home_body">Android will ask you to choose a Home app. Pick Nuvio TV Launcher, then Set as default.</string>
+<string name="setup_home_body">Android will ask you to choose a Home app. Pick Notflix Launcher, then Set as default.</string>
     
-<string name="setup_home_title">Make Nuvio your Home app</string>
+<string name="setup_home_title">Make Notflix your Home app</string>
     
-<string name="setup_notifications_body">Lets Nuvio show your TV\'s notifications under the bell on the Home screen.</string>
+<string name="setup_notifications_body">Lets Notflix show your TV\'s notifications under the bell on the Home screen.</string>
     
-<string name="setup_notifications_hint">In the list that opens, switch on Nuvio TV Launcher, then press Back.</string>
+<string name="setup_notifications_hint">In the list that opens, switch on Notflix Launcher, then press Back.</string>
     
 <string name="setup_notifications_phone_hint">Some TVs do not let the remote use the Android notification page. Setting up from your phone works on every TV.</string>
     
@@ -222,13 +222,13 @@
     
 <string name="setup_override_blocked">Android blocks this switch for apps that were not installed from the Play Store, and Android TV has no menu to allow it. Setting up from your phone allows it for you.</string>
     
-<string name="setup_override_body">Google TV opens its own home screen first. The Home button override lets Nuvio take over from it.</string>
+<string name="setup_override_body">Google TV opens its own home screen first. The Home button override lets Notflix take over from it.</string>
     
-<string name="setup_override_note">Android will warn that Nuvio can see what you type. Nuvio only uses this to open itself when you press Home.</string>
+<string name="setup_override_note">Android will warn that Notflix can see what you type. Notflix only uses this to open itself when you press Home.</string>
     
 <string name="setup_override_phone_hint">Works even if Android blocks the switch on this TV.</string>
     
-<string name="setup_override_title">Make the Home button open Nuvio</string>
+<string name="setup_override_title">Make the Home button open Notflix</string>
     
 <string name="setup_partial_body">You can finish the skipped steps later in Settings → Launcher. Home may still open the TV\'s own launcher until then.</string>
     
@@ -273,7 +273,7 @@
     <string name="appearance_app_tile_shape_circle">Circle</string>
     <string name="appearance_app_tile_shape_square">Square</string>
     <string name="appearance_icon_pack_row_title">Icon pack</string>
-    <string name="launcher_accessibility_service_description">Allows Nuvio to detect the Home button and act as your default launcher.</string>
+    <string name="launcher_accessibility_service_description">Allows Notflix to detect the Home button and act as your default launcher.</string>
     <string name="licenses_attributions_nuvio_one_title">Nuvio One</string>
     <string name="iptv_gear_manual_zoom">Manual zoom</string>
     <string name="quick_settings_all_settings">All settings</string>
@@ -290,8 +290,8 @@
     <string name="licenses_attributions_nuvio_one_body">This app is a fork of Nuvio One by zoga2o3 (GPL-3.0): OneTube, Music, the Live TV guide, Sports hub and the sync and sports data services all come from it. Not affiliated with or endorsed by Nuvio One.</string>
     <string name="apps_row_wallpaper_title">Apps row background</string>
     <string name="picture_browser_subtitle">Pictures on this device and any USB drive. Pick one with the remote</string>
-    <string name="picture_browser_asking">Allow Nuvio to read your pictures to choose one…</string>
-    <string name="picture_browser_denied">Nuvio needs permission to read pictures on this device.</string>
+    <string name="picture_browser_asking">Allow Notflix to read your pictures to choose one…</string>
+    <string name="picture_browser_denied">Notflix needs permission to read pictures on this device.</string>
     <string name="picture_browser_allow">Allow access</string>
     <string name="picture_browser_loading">Looking for pictures…</string>
     <string name="picture_browser_empty">No pictures found. Copy a picture to the Pictures or Download folder, or plug in a USB drive that has one, then try again.</string>
@@ -313,7 +313,7 @@
     <string name="launcher_settings_subtitle">The Home button, app tiles and Now Playing.</string>
 <string name="launcher_settings_section_home">Home button</string>
 <string name="launcher_settings_home_button">Home button</string>
-<string name="launcher_settings_home_works">Opens Nuvio</string>
+<string name="launcher_settings_home_works">Opens Notflix</string>
 <string name="launcher_settings_home_not_set">Not set up</string>
 <string name="launcher_settings_section_apps">App tiles</string>
 <string name="launcher_settings_apps_row_shown">Show on Home</string>
@@ -328,9 +328,9 @@
 <string name="launcher_settings_wallpaper">Custom picture</string>
 <string name="launcher_settings_change">Change</string>
 <string name="launcher_settings_none">None</string>
-<string name="launcher_settings_home_desc_works">Home on your remote opens Nuvio. Select to run the phone setup again.</string>
-<string name="launcher_settings_home_desc_setup">Makes Home on your remote open Nuvio. Select to set it up with your phone, about two minutes.</string>
-<string name="launcher_settings_home_desc_plain">Makes Home on your remote open Nuvio.</string>
+<string name="launcher_settings_home_desc_works">Home on your remote opens Notflix. Select to run the phone setup again.</string>
+<string name="launcher_settings_home_desc_setup">Makes Home on your remote open Notflix. Select to set it up with your phone, about two minutes.</string>
+<string name="launcher_settings_home_desc_plain">Makes Home on your remote open Notflix.</string>
 <string name="launcher_settings_apps_row_shown_desc">The row of your apps on Home, for this profile.</string>
 <string name="launcher_settings_tile_style_desc">How apps look on Home\'s Apps row.</string>
 <string name="launcher_settings_menu_tile_style">Apps menu style</string>
@@ -351,7 +351,7 @@
 <string name="launcher_settings_now_playing_card_desc">What\'s playing, with play/pause and next, in Home\'s top bar beside Notifications.</string>
 <string name="launcher_settings_playing_dots_desc">A small dot in the side menu on whatever is playing: an app, Music or OneTube.</string>
 <string name="launcher_settings_playing_in_menu_desc">If an app is playing audio in the background, it appears in the side menu and disappears when it isn\'t active.</string>
-<string name="launcher_settings_troubleshooting_desc">For when Home stops opening Nuvio.</string>
+<string name="launcher_settings_troubleshooting_desc">For when Home stops opening Notflix.</string>
 <string name="launcher_settings_home_choice_desc">The app Android calls when Home is pressed.</string>
 <string name="launcher_settings_open_home_settings_desc">Android\'s own page for choosing the Home app.</string>
 <string name="launcher_settings_override_desc">Catches Home on TVs that ignore the Home app choice (Shield, Google TV).</string>
@@ -374,7 +374,7 @@
 <string name="launcher_settings_show">Show</string>
 <string name="launcher_settings_hide">Hide</string>
 <string name="launcher_settings_home_choice">Android\'s Home app</string>
-<string name="launcher_settings_nuvio">Nuvio</string>
+<string name="launcher_settings_nuvio">Notflix</string>
 <string name="launcher_settings_other">Other</string>
 <string name="launcher_settings_override">Home button override</string>
 <string name="launcher_settings_keep_override">Keep override on</string>

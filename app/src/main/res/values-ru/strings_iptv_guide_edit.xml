@@ -4,7 +4,7 @@
     <string name="iptv_ge_this_show">"Эта передача"</string>
     <string name="iptv_ge_program_info">"О передаче"</string>
     <string name="iptv_ge_play_from_archive">"Смотреть из архива: %1$s"</string>
-    <string name="iptv_ge_find_in_nuvio">"Найти и включить %1$s в Nuvio"</string>
+    <string name="iptv_ge_find_in_nuvio">"Найти и включить %1$s в Notflix"</string>
     <string name="iptv_ge_record_header">"Записать"</string>
     <string name="iptv_ge_schedule_recording">"Запланировать запись…"</string>
     <string name="iptv_ge_favorites_groups">"Избранное и группы"</string>

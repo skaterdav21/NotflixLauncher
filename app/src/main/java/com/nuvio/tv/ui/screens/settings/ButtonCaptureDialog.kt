@@ -217,7 +217,7 @@ internal fun ButtonCaptureDialog(
                                 .padding(NuvioTheme.spacing.md)
                         ) {
                             Text(
-                                text = "If you pressed a branded shortcut button, your TV or remote firmware may reserve that key at the system level and not expose it to Android apps. Enabling Nuvio's Accessibility Service allows global key filtering for buttons that Android exposes.",
+                                text = "If you pressed a branded shortcut button, your TV or remote firmware may reserve that key at the system level and not expose it to Android apps. Enabling Notflix's Accessibility Service allows global key filtering for buttons that Android exposes.",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = NuvioTheme.colors.TextSecondary
                             )
@@ -348,7 +348,7 @@ private fun CapturedButtonConfigurationDialog(
                         fontWeight = FontWeight.SemiBold
                     )
                     Text(
-                        text = "Available in Nuvio: ${if (info.availableInNuvio) "Yes" else "Unverified"} • " +
+                        text = "Available in Notflix: ${if (info.availableInNuvio) "Yes" else "Unverified"} • " +
                             "Available Globally: ${if (info.availableGlobally) "Yes" else "Requires Accessibility / Firmware Support"}",
                         style = MaterialTheme.typography.bodySmall,
                         color = NuvioTheme.colors.TextSecondary
@@ -590,12 +590,12 @@ internal fun ButtonActionPickerDialog(
 
             // Nuvio Navigation
             item(key = "cat_nuvio_nav") {
-                CategorySectionLabel("Nuvio Navigation")
+                CategorySectionLabel("Notflix Navigation")
             }
             item(key = "act_top_home") {
                 DialogOptionCard(
                     title = "Go to Top of Home",
-                    subtitle = "Navigate to the Nuvio Home screen and scroll to the very top",
+                    subtitle = "Navigate to the Notflix Home screen and scroll to the very top",
                     selected = currentAction == ButtonAction.GoToTopOfHome,
                     onClick = { onSelectAction(ButtonAction.GoToTopOfHome) }
                 )
@@ -603,7 +603,7 @@ internal fun ButtonActionPickerDialog(
             item(key = "act_open_home") {
                 DialogOptionCard(
                     title = "Open Home",
-                    subtitle = "Open the Nuvio Home screen",
+                    subtitle = "Open the Notflix Home screen",
                     selected = currentAction == ButtonAction.OpenHome,
                     onClick = { onSelectAction(ButtonAction.OpenHome) }
                 )
@@ -611,7 +611,7 @@ internal fun ButtonActionPickerDialog(
             item(key = "act_search") {
                 DialogOptionCard(
                     title = "Search",
-                    subtitle = "Open Nuvio Search",
+                    subtitle = "Open Notflix Search",
                     selected = currentAction == ButtonAction.OpenSearch,
                     onClick = { onSelectAction(ButtonAction.OpenSearch) }
                 )
@@ -619,7 +619,7 @@ internal fun ButtonActionPickerDialog(
             item(key = "act_library") {
                 DialogOptionCard(
                     title = "Library",
-                    subtitle = "Open Nuvio Library",
+                    subtitle = "Open Notflix Library",
                     selected = currentAction == ButtonAction.OpenLibrary,
                     onClick = { onSelectAction(ButtonAction.OpenLibrary) }
                 )
@@ -627,7 +627,7 @@ internal fun ButtonActionPickerDialog(
             item(key = "act_settings") {
                 DialogOptionCard(
                     title = "Settings",
-                    subtitle = "Open Nuvio Settings",
+                    subtitle = "Open Notflix Settings",
                     selected = currentAction == ButtonAction.OpenSettings,
                     onClick = { onSelectAction(ButtonAction.OpenSettings) }
                 )
@@ -640,7 +640,7 @@ internal fun ButtonActionPickerDialog(
             item(key = "act_profile_switcher") {
                 DialogOptionCard(
                     title = "Open Profile Switcher",
-                    subtitle = "Switch between Nuvio user profiles",
+                    subtitle = "Switch between Notflix user profiles",
                     selected = currentAction == ButtonAction.OpenProfileSwitcher,
                     onClick = { onSelectAction(ButtonAction.OpenProfileSwitcher) }
                 )
@@ -674,7 +674,7 @@ internal fun ButtonActionPickerDialog(
             item(key = "act_live_tv") {
                 DialogOptionCard(
                     title = "Open Live TV",
-                    subtitle = "Open Nuvio Live TV channels",
+                    subtitle = "Open Notflix Live TV channels",
                     selected = currentAction == ButtonAction.OpenLiveTv,
                     onClick = { onSelectAction(ButtonAction.OpenLiveTv) }
                 )
@@ -682,7 +682,7 @@ internal fun ButtonActionPickerDialog(
             item(key = "act_tv_guide") {
                 DialogOptionCard(
                     title = "Open TV Guide",
-                    subtitle = "Open the Nuvio Live TV EPG Guide",
+                    subtitle = "Open the Notflix Live TV EPG Guide",
                     selected = currentAction == ButtonAction.OpenTvGuide,
                     onClick = { onSelectAction(ButtonAction.OpenTvGuide) }
                 )

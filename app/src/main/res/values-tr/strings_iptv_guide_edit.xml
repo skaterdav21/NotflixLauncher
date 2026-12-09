@@ -4,7 +4,7 @@
     <string name="iptv_ge_this_show">"Bu program"</string>
     <string name="iptv_ge_program_info">"Program bilgisi"</string>
     <string name="iptv_ge_play_from_archive">"Arşivden oynat: %1$s"</string>
-    <string name="iptv_ge_find_in_nuvio">"Nuvio'da %1$s ara ve oynat"</string>
+    <string name="iptv_ge_find_in_nuvio">"Notflix'da %1$s ara ve oynat"</string>
     <string name="iptv_ge_record_header">"Kaydet"</string>
     <string name="iptv_ge_schedule_recording">"Kayıt planla…"</string>
     <string name="iptv_ge_favorites_groups">"Favoriler ve gruplar"</string>

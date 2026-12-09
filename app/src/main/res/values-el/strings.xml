@@ -677,7 +677,7 @@
     <string name="playback_auto_switch_internal_player_on_error">Αυτόματη εναλλαγή μηχανής σε σφάλμα εκκίνησης</string>
     <string name="playback_auto_switch_internal_player_on_error_sub">Αν αποτύχει η εκκίνηση ροής, γίνεται αυτόματη εναλλαγή μεταξύ ExoPlayer και libmpv.</string>
     <string name="playback_release_decoder_on_background">Απελευθέρωση αποκωδικοποιητή στο παρασκήνιο</string>
-    <string name="playback_release_decoder_on_background_sub">Ελευθερώνει τον αποκωδικοποιητή βίντεο όταν το Nuvio πηγαίνει στο παρασκήνιο. Ενεργοποιήστε το αν η αναπαραγωγή αποτυγχάνει με σφάλμα αποκωδικοποιητή μετά την επιστροφή στην εφαρμογή. Το πρόγραμμα αναπαραγωγής φορτώνει ξανά κατά την επιστροφή, ακόμη και μετά την προφύλαξη οθόνης</string>
+    <string name="playback_release_decoder_on_background_sub">Ελευθερώνει τον αποκωδικοποιητή βίντεο όταν το Notflix πηγαίνει στο παρασκήνιο. Ενεργοποιήστε το αν η αναπαραγωγή αποτυγχάνει με σφάλμα αποκωδικοποιητή μετά την επιστροφή στην εφαρμογή. Το πρόγραμμα αναπαραγωγής φορτώνει ξανά κατά την επιστροφή, ακόμη και μετά την προφύλαξη οθόνης</string>
     <string name="playback_section_subtitles">Υπότιτλοι</string>
     <string name="playback_section_subtitles_desc">Γλώσσα, στυλ και τρόπος απόδοσης.</string>
     <string name="playback_afr_off">Απενεργοποιημένο</string>

@@ -3209,7 +3209,7 @@
     <string name="autoplay_fallback_next_source_blocked_by_engine_switch">Ak to chcete použiť, vypnite automatické prepínanie enginu pri chybe spustenia.</string>
     <string name="player_error_source_startup_timeout">Zdroj sa nespustil do %1$d sekúnd.</string>
     <string name="playback_release_decoder_on_background">Uvoľniť dekodér na pozadí</string>
-    <string name="playback_release_decoder_on_background_sub">Uvoľniť video dekodér, keď sa Nuvio presunie na pozadie. Zapnite, ak prehrávanie zlyhá s chybou dekodéra po návrate do aplikácie. Prehrávač sa po návrate znova načítava, a to aj po šetriči obrazovky.</string>
+    <string name="playback_release_decoder_on_background_sub">Uvoľniť video dekodér, keď sa Notflix presunie na pozadie. Zapnite, ak prehrávanie zlyhá s chybou dekodéra po návrate do aplikácie. Prehrávač sa po návrate znova načítava, a to aj po šetriči obrazovky.</string>
     <string name="playback_chapter_title_title">Zobrazovať názov kapitoly</string>
     <string name="playback_chapter_title_sub">Zobrazovať názov aktuálnej kapitoly nad časovou osou.</string>
     <string name="sub_appearance">Vzhľad titulkov</string>
@@ -3255,7 +3255,7 @@
     <string name="about_update_optimize_install_subtitle">Rýchlejšie prvé spustenie po aktualizácii, ale aplikácia sa počas inštalácie na približne minútu zatvorí. Vypnite, ak chcete radšej použiť inštalačnú obrazovku systému Android</string>
     <string name="sub_outline_width">Šírka obrysu</string>
     <string name="addon_tracking_consent_title">Doplnok na sledovanie</string>
-    <string name="addon_tracking_consent_body">%1$s je doplnok na sledovanie. Nuvio mu bude odosielať vašu aktivitu: čo prehrávate, pozastavíte a zastavíte s pozíciou prehrávania, čo pridáte do knižnice alebo z nej odstránite, a čo označíte ako pozreté alebo nepozreté. Tieto údaje opúšťajú Nuvio a spracúva ich vývojár doplnku a služba, ku ktorej sa pripája.</string>
+    <string name="addon_tracking_consent_body">%1$s je doplnok na sledovanie. Notflix mu bude odosielať vašu aktivitu: čo prehrávate, pozastavíte a zastavíte s pozíciou prehrávania, čo pridáte do knižnice alebo z nej odstránite, a čo označíte ako pozreté alebo nepozreté. Tieto údaje opúšťajú Notflix a spracúva ich vývojár doplnku a služba, ku ktorej sa pripája.</string>
     <string name="addon_tracking_consent_checkbox">Súhlasím so zdieľaním aktivity sledovania a knižnice s týmto doplnkom</string>
     <string name="addon_tracking_consent_checked">Začiarknuté</string>
     <string name="addon_tracking_consent_unchecked">Nezačiarknuté</string>

@@ -134,9 +134,9 @@ internal fun ButtonMapperSettingsContent(
                     }
                 ),
                 subtitle = if (launcherSetup.isAccessibilityEnabled) {
-                    "Configured global button mappings work both inside Nuvio and while other apps are open when Android exposes the key."
+                    "Configured global button mappings work both inside Notflix and while other apps are open when Android exposes the key."
                 } else {
-                    "While Accessibility Service is off, button mappings work inside Nuvio. Select to open Android Accessibility Settings for global support."
+                    "While Accessibility Service is off, button mappings work inside Notflix. Select to open Android Accessibility Settings for global support."
                 },
                 value = if (launcherSetup.isAccessibilityEnabled) "Active" else "Configure",
                 onClick = launcherSetup.openAccessibilitySettings
@@ -415,9 +415,9 @@ private fun EditButtonMappingDialog(
     }
 
     val scopeLabel = when (mapping.scope) {
-        ButtonMappingScope.FOREGROUND_AND_GLOBAL -> "In Nuvio & Globally"
-        ButtonMappingScope.FOREGROUND_ONLY -> "Only While Nuvio is Open"
-        ButtonMappingScope.GLOBAL_ONLY -> "Only Outside Nuvio (Global)"
+        ButtonMappingScope.FOREGROUND_AND_GLOBAL -> "In Notflix & Globally"
+        ButtonMappingScope.FOREGROUND_ONLY -> "Only While Notflix is Open"
+        ButtonMappingScope.GLOBAL_ONLY -> "Only Outside Notflix (Global)"
     }
 
     NuvioDialog(

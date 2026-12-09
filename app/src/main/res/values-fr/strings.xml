@@ -773,7 +773,7 @@
     <string name="autoplay_fallback_next_source_blocked_by_engine_switch">Désactivez le changement automatique de moteur en cas d’erreur de démarrage pour l’utiliser.</string>
     <string name="player_error_source_startup_timeout">La source n’a pas démarré dans un délai de %1$d secondes.</string>
     <string name="playback_release_decoder_on_background">Libérer le décodeur en arrière-plan</string>
-    <string name="playback_release_decoder_on_background_sub">Libérer le décodeur vidéo lorsque Nuvio passe en arrière-plan. À activer si la lecture échoue avec une erreur de décodeur après le retour dans l’application. Le lecteur se recharge au retour, y compris après l’économiseur d’écran</string>
+    <string name="playback_release_decoder_on_background_sub">Libérer le décodeur vidéo lorsque Notflix passe en arrière-plan. À activer si la lecture échoue avec une erreur de décodeur après le retour dans l’application. Le lecteur se recharge au retour, y compris après l’économiseur d’écran</string>
     <string name="playback_external_forward_subtitles">Transmettre les sous-titres au lecteur externe</string>
     <string name="playback_external_forward_subtitles_sub">Récupère les sous-titres dans votre langue préférée depuis les addons et les transmet au lecteur externe.</string>
     <string name="playback_external_send_skip_segments">Envoyer les repères d’intro et d’outro</string>
@@ -1752,7 +1752,7 @@
     <string name="addon_install_btn">Installer</string>
     <string name="addon_install_success">%1$s installé</string>
     <string name="addon_tracking_consent_title">Addon de suivi</string>
-    <string name="addon_tracking_consent_body">%1$s est un addon de suivi. Nuvio lui enverra votre activité&#160;: ce que vous lancez, mettez en pause et arrêtez avec la position de lecture, ce que vous ajoutez à votre bibliothèque ou en retirez, et ce que vous marquez comme vu ou non vu. Ces données quittent Nuvio et sont traitées par le développeur de l’addon et par le service auquel il se connecte.</string>
+    <string name="addon_tracking_consent_body">%1$s est un addon de suivi. Notflix lui enverra votre activité&#160;: ce que vous lancez, mettez en pause et arrêtez avec la position de lecture, ce que vous ajoutez à votre bibliothèque ou en retirez, et ce que vous marquez comme vu ou non vu. Ces données quittent Notflix et sont traitées par le développeur de l’addon et par le service auquel il se connecte.</string>
     <string name="addon_tracking_consent_checkbox">J’accepte de partager mon activité de visionnage et ma bibliothèque avec cet addon</string>
     <string name="addon_tracking_consent_checked">Coché</string>
     <string name="addon_tracking_consent_unchecked">Non coché</string>
@@ -2989,7 +2989,7 @@
     <string name="simkl_visit">Visiter Simkl</string>
     <string name="simkl_sync_info_action">Comment fonctionne la synchronisation</string>
     <string name="simkl_sync_info_title">Comment fonctionne la synchronisation Simkl</string>
-    <string name="simkl_sync_info_description">Nuvio vérifie automatiquement Simkl au maximum une fois toutes les %1$d minutes. Les modifications effectuées depuis une autre application ou depuis le site de Simkl peuvent mettre autant de temps à apparaître.</string>
+    <string name="simkl_sync_info_description">Notflix vérifie automatiquement Simkl au maximum une fois toutes les %1$d minutes. Les modifications effectuées depuis une autre application ou depuis le site de Simkl peuvent mettre autant de temps à apparaître.</string>
     <string name="simkl_sync_info_activity">Chaque actualisation commence par vérifier si Simkl signale des modifications, puis ne télécharge que les mises à jour. Cela respecte les règles de l’API de Simkl, limite la consommation de données inutile et contribue à la stabilité du service.</string>
     <string name="simkl_sync_info_manual">Les modifications effectuées dans Notflix sont envoyées immédiatement à Simkl. Utilisez «&#160;Synchroniser maintenant&#160;» chaque fois que vous souhaitez que Notflix recherche plus tôt les modifications distantes.</string>
     <string name="simkl_sync_info_library_statuses">Les séries placées dans les listes «&#160;En pause&#160;» ou «&#160;Abandonnés&#160;» de Simkl sont masquées de Continuer à regarder. Elles restent masquées tant qu’elles figurent dans l’une de ces listes.</string>
@@ -3402,7 +3402,7 @@
     <string name="update_later">"Plus tard"</string>
     <string name="update_download_now">"Téléchargez maintenant"</string>
     <string name="update_new_version_message">"Une nouvelle version est prête. Téléchargez-le maintenant ou choisissez Plus tard."</string>
-    <string name="update_installed_title">"Nuvio TV Launcher mis à jour"</string>
+    <string name="update_installed_title">"Notflix Launcher mis à jour"</string>
     <string name="update_installed_message">"Cet appareil est désormais sur la dernière version."</string>
     <string name="profile_insights_title">"Votre visionnage"</string>
     <string name="profile_insights_subtitle">"Un aperçu de ce que ce profil a regardé."</string>
@@ -3419,7 +3419,7 @@
     <string name="player_error_decoder_message">"Le décodeur vidéo de ce téléviseur n'a pas pu lire ce flux (%1$s). Essayez une autre source ou utilisez MPV Player si disponible."</string>
     <string name="on_demand_continue_watching">"Continuer à regarder · Sur demande"</string>
     <string name="iptv_settings_continue_watching_on_home">"Continuez à regarder sur Accueil"</string>
-    <string name="iptv_settings_show_on_demand_titles_you_started">"Affichez les titres à la demande que vous avez lancés d'affilée sur l'écran d'accueil de Nuvio."</string>
+    <string name="iptv_settings_show_on_demand_titles_you_started">"Affichez les titres à la demande que vous avez lancés d'affilée sur l'écran d'accueil de Notflix."</string>
     <string name="on_demand_continue_unavailable">"Ce titre n'est plus dans le catalogue On Demand de votre fournisseur."</string>
     <string name="autoplay_priority_audio_languages_title">Langues audio</string>
     <string name="autoplay_priority_audio_languages_desc">Choisissez une ou plusieurs langues. Sans sélection, toutes les langues sont acceptées.</string>

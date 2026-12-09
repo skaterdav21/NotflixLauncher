@@ -120,7 +120,7 @@
     <string name="music_p2_nothing_to_explore">لا شيء لاستكشافه</string>
     <string name="music_p2_nothing_to_play">لا يوجد شيء للتشغيل</string>
     <string name="music_p2_now_playing">قيد التشغيل الآن</string>
-    <string name="music_p2_nuvio_needs_permission_to_read">يحتاج Nuvio إلى إذن لقراءة ملفات الموسيقى الموجودة على هذا الجهاز وعلى محركات الأقراص USB.</string>
+    <string name="music_p2_nuvio_needs_permission_to_read">يحتاج Notflix إلى إذن لقراءة ملفات الموسيقى الموجودة على هذا الجهاز وعلى محركات الأقراص USB.</string>
     <string name="music_p2_offline">دون اتصال</string>
     <string name="music_p2_on_your_computer_open">على جهاز الكمبيوتر الخاص بك، افتح:</string>
     <string name="music_p2_open">فتح</string>
@@ -180,7 +180,7 @@
     <string name="music_p2_up_next">التالي</string>
     <string name="music_p2_upload">رفع</string>
     <string name="music_p2_upload_local_music">رفع الموسيقى المحلية</string>
-    <string name="music_p2_uploads_local_tracks_to_a">يقوم بتحميل المسارات المحلية إلى مجلد "Nuvio Music" في Drive الخاص بك.</string>
+    <string name="music_p2_uploads_local_tracks_to_a">يقوم بتحميل المسارات المحلية إلى مجلد "Notflix Music" في Drive الخاص بك.</string>
     <string name="music_p2_video">فيديو</string>
     <string name="music_p2_video_upload">تحميل الفيديو</string>
     <string name="music_p2_waiting">جارٍ الانتظار…</string>
@@ -231,7 +231,7 @@
     <string name="music_sources_is_off">"%1$s متوقف."</string>
     <string name="music_sources_prefer_off_subtitle">"يُشغَّل YouTube أولاً؛ تُستخدم الإضافات في نتائج البحث فقط."</string>
     <string name="music_sources_added_count">"تمت إضافة %1$d"</string>
-    <string name="music_sources_prefer_help">"عند بدء مقطع YouTube، يبحث Nuvio عن العنوان والفنان والمدة نفسها في إضافاتك. وإذا لم توجد مطابقة مؤكدة، يُشغَّل YouTube كالمعتاد."</string>
+    <string name="music_sources_prefer_help">"عند بدء مقطع YouTube، يبحث Notflix عن العنوان والفنان والمدة نفسها في إضافاتك. وإذا لم توجد مطابقة مؤكدة، يُشغَّل YouTube كالمعتاد."</string>
     <string name="music_sources_lossless_only">"يُستخدم هذا المصدر فقط مع إخراج بلا فقدان."</string>
     <string name="music_sources_paste_url_first">"الصق عنوان URL للإضافة أولاً."</string>
     <string name="music_sources_substitution_off">"استبدال الإضافة متوقف."</string>
@@ -501,7 +501,7 @@
     <string name="music_drive_connect_first">"قم بتوصيل Google Drive أولاً."</string>
     <string name="music_drive_no_local">"لا توجد موسيقى محلية للتحميل."</string>
     <string name="music_drive_expired">"انتهت صلاحية الوصول إلى Google Drive. الاتصال مرة أخرى."</string>
-    <string name="music_drive_folder_failed">"تعذر إنشاء مجلد Nuvio Music في Drive."</string>
+    <string name="music_drive_folder_failed">"تعذر إنشاء مجلد Notflix Music في Drive."</string>
     <string name="music_drive_upload_failed">"المسارات التي تم تحميلها %1$d؛ %2$d فشل."</string>
     <string name="music_drive_already_there">"كل شيء موجود بالفعل في Drive (%1$d موجود بالفعل)."</string>
     <string name="music_drive_uploaded">"تم تحميل مسارات %1$d إلى Google Drive."</string>
@@ -515,11 +515,11 @@
     <string name="music_party_notification_title">"الحفلة حية"</string>
     <string name="music_party_notification_text">"يمكن للضيوف إضافة الأغاني من صفحة الحفلة."</string>
     <string name="music_playback_channel_name">"تشغيل الموسيقى"</string>
-    <string name="music_playback_channel_description">"ضوابط تشغيل الموسيقى في Nuvio"</string>
+    <string name="music_playback_channel_description">"ضوابط تشغيل الموسيقى في Notflix"</string>
     <string name="music_spotify_dpad_hint">"D-pad يحرك المؤشر · نقرات موافق · يخفيه الخلف"</string>
     <string name="music_spotify_waiting">"في انتظار تسجيل الدخول إلى Spotify."</string>
     <string name="music_spotify_check_failed">"فشل التحقق من Spotify: %1$s"</string>
-    <string name="music_share_page_title">"Nuvio Music"</string>
+    <string name="music_share_page_title">"Notflix Music"</string>
     <string name="music_share_download_all">"تنزيل الكل (.zip)"</string>
     <string name="music_share_footer">"فقط الأجهزة الموجودة على هذه الشبكة يمكنها فتح هذه الصفحة. أوقف المشاركة من التلفزيون لإغلاقها."</string>
     <string name="music_search_songs">"أغاني"</string>

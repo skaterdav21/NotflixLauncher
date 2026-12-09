@@ -1346,7 +1346,7 @@ private fun TypeOption(
 @Composable
 private fun Loading(modifier: Modifier) {
     Box(modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-        CircularProgressIndicator(color = NuvioTheme.colors.TextSecondary)
+        com.nuvio.tv.ui.components.LoadingIndicator() // Notflix Launcher: the Notflix spinner
     }
 }
 

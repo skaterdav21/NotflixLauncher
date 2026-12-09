@@ -120,7 +120,7 @@
     <string name="music_p2_nothing_to_explore">Keşfedilecek bir şey yok</string>
     <string name="music_p2_nothing_to_play">Oynatılacak bir şey yok</string>
     <string name="music_p2_now_playing">ŞİMDİ ÇALIYOR</string>
-    <string name="music_p2_nuvio_needs_permission_to_read">Nuvio\'nin bu cihazdaki ve USB sürücülerdeki müzik dosyalarını okumak için izne ihtiyacı var.</string>
+    <string name="music_p2_nuvio_needs_permission_to_read">Notflix\'nin bu cihazdaki ve USB sürücülerdeki müzik dosyalarını okumak için izne ihtiyacı var.</string>
     <string name="music_p2_offline">ÇEVRİMDIŞI</string>
     <string name="music_p2_on_your_computer_open">Bilgisayarınızda şunu açın:</string>
     <string name="music_p2_open">Aç</string>
@@ -180,7 +180,7 @@
     <string name="music_p2_up_next">Sıradaki</string>
     <string name="music_p2_upload">Yükle</string>
     <string name="music_p2_upload_local_music">Yerel müzik yükle</string>
-    <string name="music_p2_uploads_local_tracks_to_a">Yerel parçaları kendi Drive klasörünüzdeki “Nuvio Music” klasörüne yükler.</string>
+    <string name="music_p2_uploads_local_tracks_to_a">Yerel parçaları kendi Drive klasörünüzdeki “Notflix Music” klasörüne yükler.</string>
     <string name="music_p2_video">Video</string>
     <string name="music_p2_video_upload">Video yükleme</string>
     <string name="music_p2_waiting">Bekleniyor…</string>
@@ -231,7 +231,7 @@
     <string name="music_sources_is_off">"%1$s kapalı."</string>
     <string name="music_sources_prefer_off_subtitle">"Önce YouTube oynar; eklentiler yalnızca arama sonuçlarında kullanılır."</string>
     <string name="music_sources_added_count">"%1$d eklendi"</string>
-    <string name="music_sources_prefer_help">"Bir YouTube parçası başladığında Nuvio, eklentilerinizde aynı başlığı, sanatçıyı ve uzunluğu arar. Güvenilir bir eşleşme yoksa YouTube normal şekilde oynar."</string>
+    <string name="music_sources_prefer_help">"Bir YouTube parçası başladığında Notflix, eklentilerinizde aynı başlığı, sanatçıyı ve uzunluğu arar. Güvenilir bir eşleşme yoksa YouTube normal şekilde oynar."</string>
     <string name="music_sources_lossless_only">"Bu kaynak yalnızca kayıpsız çıkışta kullanılır."</string>
     <string name="music_sources_paste_url_first">"Önce eklenti URL’sini yapıştırın."</string>
     <string name="music_sources_substitution_off">"Eklentiyle değiştirme kapalı."</string>
@@ -501,7 +501,7 @@
     <string name="music_drive_connect_first">"Önce Google Drive'ı bağlayın."</string>
     <string name="music_drive_no_local">"Yüklenecek yerel müzik yok."</string>
     <string name="music_drive_expired">"Google Drive erişiminin süresi doldu. Tekrar bağlanın."</string>
-    <string name="music_drive_folder_failed">"Drive'da Nuvio Music klasörü oluşturulamadı."</string>
+    <string name="music_drive_folder_failed">"Drive'da Notflix Music klasörü oluşturulamadı."</string>
     <string name="music_drive_upload_failed">"%1$d parça yüklendi; %2$d başarısız oldu."</string>
     <string name="music_drive_already_there">"Her şey zaten Drive'da (%1$d zaten orada)."</string>
     <string name="music_drive_uploaded">"%1$d parça Google Drive'a yüklendi."</string>
@@ -515,11 +515,11 @@
     <string name="music_party_notification_title">"Parti canlı"</string>
     <string name="music_party_notification_text">"Konuklar parti sayfasından şarkı ekleyebilirler."</string>
     <string name="music_playback_channel_name">"Müzik çalma"</string>
-    <string name="music_playback_channel_description">"Nuvio'da müzik çalmaya yönelik kontroller"</string>
+    <string name="music_playback_channel_description">"Notflix'da müzik çalmaya yönelik kontroller"</string>
     <string name="music_spotify_dpad_hint">"D-pad imleci hareket ettirir · Tamam'a tıklar · Geri onu gizler"</string>
     <string name="music_spotify_waiting">"Spotify'da oturum açılması bekleniyor."</string>
     <string name="music_spotify_check_failed">"Spotify kontrolü başarısız oldu: %1$s"</string>
-    <string name="music_share_page_title">"Nuvio Music"</string>
+    <string name="music_share_page_title">"Notflix Music"</string>
     <string name="music_share_download_all">"Tümünü indir (.zip)"</string>
     <string name="music_share_footer">"Bu sayfayı yalnızca bu ağdaki cihazlar açabilir. Kapatmak için TV'den paylaşımı durdurun."</string>
     <string name="music_search_songs">"Şarkılar"</string>

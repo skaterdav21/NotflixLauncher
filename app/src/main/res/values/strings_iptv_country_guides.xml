@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_fill_in_guide_title">"Fill-in guide"</string>
-    <string name="iptv_fill_in_guide_summary">"Fill in channels your own guide doesn\'t cover, from the Nuvio country guides"</string>
+    <string name="iptv_fill_in_guide_summary">"Fill in channels your own guide doesn\'t cover, from the Notflix country guides"</string>
     <string name="iptv_fill_in_guide_subtitle">"Pick the countries to fill in from. A channel gets a listing here only when none of your guides has it, and only from its own country. Choices stay on this TV."</string>
     <string name="iptv_fill_in_guide_off">"Off"</string>
     <string name="iptv_fill_in_guide_count">"%1$d countries"</string>

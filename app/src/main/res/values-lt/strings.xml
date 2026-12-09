@@ -197,11 +197,11 @@
     <string name="action_none">Nėra</string>
     <string name="action_close">Uždaryti</string>
     <!-- SupportersContributorsScreen -->
-    <string name="supporters_contributors_title">Paremkite „Nuvio“</string>
+    <string name="supporters_contributors_title">Paremkite „Notflix“</string>
     <string name="supporters_contributors_subtitle">Žmonės, palaikantys „Notflix“, ir pagalbininkai, kuriantys ją televizijai ir mobiliesiems įrenginiams.</string>
     <string name="supporters_contributors_supporters_copy">Rėmėjai ir aukotojai padeda projektui judėti į priekį, finansuoja infrastruktūrą ir suteikia vietos ambicingoms funkcijoms.</string>
-    <string name="supporters_contributors_donate_copy">„Nuvio“ išliks nemokama ir atviro kodo sistema. Jei norite paremti projektą, galite padėti padengti kūrimo ir infrastruktūros išlaidas.</string>
-    <string name="supporters_contributors_donate_button">Paremti „Nuvio“</string>
+    <string name="supporters_contributors_donate_copy">„Notflix“ išliks nemokama ir atviro kodo sistema. Jei norite paremti projektą, galite padėti padengti kūrimo ir infrastruktūros išlaidas.</string>
+    <string name="supporters_contributors_donate_button">Paremti „Notflix“</string>
     <string name="supporters_contributors_qr_title">Nuskaitykite, kad paremtumėte</string>
     <string name="supporters_contributors_qr_subtitle">Atidarykite nuorodą telefone ir paremkite „Notflix“.</string>
     <string name="supporters_contributors_qr_hint">Nukreipkite kamerą į QR kodą arba naudokite žemiau esantį mygtuką.</string>
@@ -1001,7 +1001,7 @@
     <string name="web_import_expected_array">Tikėtasi JSON kolekcijų masyvo</string>
     <string name="web_import_empty_array">Tuščias masyvas: kolekcijų nerasta</string>
     <string name="web_import_invalid_json">Netinkamas JSON</string>
-    <string name="auth_notice_nuvio_logged_out">Atsijungėte nuo „Nuvio“. Prisijunkite dar kartą.</string>
+    <string name="auth_notice_nuvio_logged_out">Atsijungėte nuo „Notflix“. Prisijunkite dar kartą.</string>
     <string name="auth_notice_trakt_logged_out">Atsijungėte nuo „Trakt“. Prisijunkite dar kartą.</string>
     <string name="cw_next_up_short">Kitas</string>
     <string name="cw_new_episode">Nauja serija</string>
@@ -1138,7 +1138,7 @@
     <string name="appearance_settings_style">Nustatymų stilius</string>
     <string name="appearance_settings_style_subtitle">Pasirinkite nustatymų ekranų išvaizdą</string>
     <string name="appearance_launcher_artwork">Paleidyklės iliustracija</string>
-    <string name="appearance_launcher_artwork_subtitle">Pasirinkite, kaip „Nuvio“ atrodys televizoriaus pradžios ekrane</string>
+    <string name="appearance_launcher_artwork_subtitle">Pasirinkite, kaip „Notflix“ atrodys televizoriaus pradžios ekrane</string>
     <string name="ambient_mode_title">Aplinkos režimas</string>
     <string name="ambient_mode_subtitle">Nenaudojant televizoriaus rodyti katalogų iliustracijas</string>
     <string name="ambient_mode_enabled_subtitle">Kurį laiką nenaudojant pulto užpildyti ekraną fono vaizdais</string>
@@ -1154,7 +1154,7 @@
     <string name="appearance_app_icon_picker_title">Pasirinkite programos piktogramą ir reklamjuostę</string>
     <string name="appearance_app_icon_picker_subtitle">Kiekvienas stilius turi derančią kvadratinę piktogramą ir televizoriaus reklamjuostę</string>
     <string name="appearance_app_icon_confirmation_title">Keisti programos piktogramą?</string>
-    <string name="appearance_app_icon_confirmation_message">Pritaikius stilių „%1$s“, „Nuvio“ bus uždaryta. Kad televizoriaus reklamjuostė atsinaujintų, gali reikėti iš naujo paleisti įrenginį. Pasirinkite OK, kad tęstumėte.</string>
+    <string name="appearance_app_icon_confirmation_message">Pritaikius stilių „%1$s“, „Notflix“ bus uždaryta. Kad televizoriaus reklamjuostė atsinaujintų, gali reikėti iš naujo paleisti įrenginį. Pasirinkite OK, kad tęstumėte.</string>
     <string name="appearance_app_icon_change_failed">Nepavyko pakeisti piktogramos ir reklamjuostės. Bandykite dar kartą.</string>
     <string name="appearance_app_icon_original">Originali</string>
     <string name="appearance_app_icon_arctic_blue">Arkties mėlyna</string>
@@ -1183,7 +1183,7 @@
     <string name="update_channel_dialog_subtitle">Pasirinkite gaunamų atnaujinimų tipą</string>
     <string name="update_channel_stable_description">Skirtas kasdieniam naudojimui.</string>
     <string name="update_channel_beta_description">Ankstyvi atnaujinimai, kuriuose gali būti klaidų, neveikti funkcijos arba pasitaikyti netikėto veikimo.</string>
-    <string name="support_nuvio_name">Paremti „Nuvio“</string>
+    <string name="support_nuvio_name">Paremti „Notflix“</string>
     <string name="about_licenses_attributions">Licencijos ir šaltiniai</string>
     <string name="about_licenses_attributions_subtitle">Duomenų šaltiniai, padėkos ir „Android“ licencijos</string>
     <string name="licenses_attributions_title">Licencijos ir šaltiniai</string>
@@ -1227,7 +1227,7 @@
     <string name="tracking_accounts_title">Paskyros</string>
     <string name="tracking_accounts_subtitle">Prijungti ir tvarkyti stebėjimo paslaugas</string>
     <string name="tracking_sources_title">Šaltiniai</string>
-    <string name="tracking_sources_subtitle">Pasirinkite, iš kur „Nuvio“ gauna biblioteką ir žiūrėjimo progresą. Atkūrimas registruojamas visose prijungtose paslaugose.</string>
+    <string name="tracking_sources_subtitle">Pasirinkite, iš kur „Notflix“ gauna biblioteką ir žiūrėjimo progresą. Atkūrimas registruojamas visose prijungtose paslaugose.</string>
     <string name="tracking_trakt_features_title">„Trakt“ funkcijos</string>
     <string name="tracking_trakt_features_subtitle">„Trakt“ istorija, apžvalgos ir rekomendacijos</string>
     <string name="tracking_simkl_features_title">„Simkl“ funkcijos</string>
@@ -1244,8 +1244,8 @@
     <string name="tracking_status_connecting">Jungiamasi</string>
     <string name="tracking_finish_connection">Užbaikite ryšio patvirtinimą</string>
     <string name="tracking_connecting_provider">Pradedamas ryšys su %1$s…</string>
-    <string name="tracking_watch_progress_dialog_subtitle">Pasirinkite paslaugą, iš kurios „Nuvio“ gauna duomenis atkūrimui tęsti ir „Tęsti žiūrėjimą“. Peržiūros registruojamos visose prijungtose paslaugose.</string>
-    <string name="tracking_library_source_dialog_subtitle">Pasirinkite paslaugą, iš kurios „Nuvio“ gauna biblioteką. Atkūrimas registruojamas visose prijungtose paslaugose.</string>
+    <string name="tracking_watch_progress_dialog_subtitle">Pasirinkite paslaugą, iš kurios „Notflix“ gauna duomenis atkūrimui tęsti ir „Tęsti žiūrėjimą“. Peržiūros registruojamos visose prijungtose paslaugose.</string>
+    <string name="tracking_library_source_dialog_subtitle">Pasirinkite paslaugą, iš kurios „Notflix“ gauna biblioteką. Atkūrimas registruojamas visose prijungtose paslaugose.</string>
     <string name="tracking_trakt_progress_required">Prieinama, kai žiūrėjimo progreso šaltinis yra „Trakt“</string>
     <string name="trakt_name">Trakt</string>
     <string name="simkl_name">Simkl</string>
@@ -1255,7 +1255,7 @@
     <string name="settings_advanced_subtitle">Našumas, naršymas, podėlis ir diagnostika</string>
     <string name="experience_mode_essential">Pagrindinis</string>
     <string name="experience_mode_advanced">Išplėstinis</string>
-    <string name="experience_mode_choose_title">Pasirinkite „Nuvio“ naudojimo režimą</string>
+    <string name="experience_mode_choose_title">Pasirinkite „Notflix“ naudojimo režimą</string>
     <string name="experience_mode_choose_subtitle">Pradėkite nuo paprastų nustatymų arba įjunkite visas tinkinimo galimybes. Režimą galėsite pakeisti bet kada.</string>
     <string name="experience_mode_essential_card_subtitle">Pagrindiniai nustatymai, priedai, atkūrimas, „Trakt“ ir paskyra.</string>
     <string name="experience_mode_advanced_card_subtitle">Visi nustatymai, išdėstymas, katalogų tvarka, kolekcijos, įskiepiai ir diagnostika.</string>
@@ -1373,8 +1373,8 @@
     <string name="buffer_safe_status">Saugu: neviršija įrenginiui rekomenduojamos ribos.</string>
     <string name="buffer_unsafe_warning">Įspėjimas: viršija jūsų %2$s įrenginiui rekomenduojamą saugią ribą (%1$d MB). Programa gali užstrigti.</string>
     <string name="buffer_auto_limit_active">Automatiškai parinkta saugi riba: %d MB</string>
-    <string name="advanced_nuvio_focus_scroll">„Nuvio“ fokusavimo slinkimas</string>
-    <string name="advanced_nuvio_focus_scroll_subtitle">Naudoti pasirinktinę „Nuvio“ bendro fokusavimo slinkimo animaciją ir padėtį.</string>
+    <string name="advanced_nuvio_focus_scroll">„Notflix“ fokusavimo slinkimas</string>
+    <string name="advanced_nuvio_focus_scroll_subtitle">Naudoti pasirinktinę „Notflix“ bendro fokusavimo slinkimo animaciją ir padėtį.</string>
     <string name="advanced_rgb565">RGB565 vaizdų dekodavimas</string>
     <string name="advanced_rgb565_subtitle">Tinkamiems nepermatomiems vaizdams naudoti mažiau atminties užimančias 16 bitų spalvas. Pakeitus programa paleidžiama iš naujo.</string>
     <string name="advanced_memory_only_vertical_scroll">Vertikalus slinkimas tik iš atminties</string>
@@ -1398,8 +1398,8 @@
     <string name="supporters_contributors_donation_progress_complete">Padengta. Papildoma parama skiriama kūrimui.</string>
     <string name="supporters_contributors_donation_progress_remaining">Pasiekus 100%, papildoma parama skiriama kūrimui.</string>
     <string name="supporters_contributors_loading_donation_progress">Įkeliama finansavimo eiga...</string>
-    <string name="supporter_membership_title">„Nuvio“ rėmėjo narystė</string>
-    <string name="supporter_membership_description">Parama „Nuvio“ padeda padengti infrastruktūros ir tolesnio kūrimo išlaidas, o pagrindinės funkcijos visiems lieka nemokamos.</string>
+    <string name="supporter_membership_title">„Notflix“ rėmėjo narystė</string>
+    <string name="supporter_membership_description">Parama „Notflix“ padeda padengti infrastruktūros ir tolesnio kūrimo išlaidas, o pagrindinės funkcijos visiems lieka nemokamos.</string>
     <string name="supporter_membership_view">Peržiūrėti narystę</string>
     <string name="supporter_membership_manage">Tvarkyti narystę</string>
     <string name="supporter_membership_refresh">Atnaujinti</string>
@@ -1412,7 +1412,7 @@
     <string name="supporter_membership_tier_supporter">Rėmėjas</string>
     <string name="supporter_membership_tier_supporter_plus">Rėmėjas Plus</string>
     <string name="supporter_membership_connected_title">„Patreon“ prijungta</string>
-    <string name="supporter_membership_connected_description">Šioje „Patreon“ paskyroje aktyvaus „Nuvio“ narystės lygio nerasta. Peržiūrėkite galimus pasirinkimus arba atnaujinkite pakeitę „Patreon“ narystę.</string>
+    <string name="supporter_membership_connected_description">Šioje „Patreon“ paskyroje aktyvaus „Notflix“ narystės lygio nerasta. Peržiūrėkite galimus pasirinkimus arba atnaujinkite pakeitę „Patreon“ narystę.</string>
     <string name="supporter_membership_scan_support">Nuskaitykite norėdami peržiūrėti narystę</string>
     <string name="supporter_membership_scan_support_description">Atidarykite rėmėjo narystės puslapį telefone.</string>
     <string name="supporter_membership_scan_manage">Nuskaitykite norėdami tvarkyti narystę</string>
@@ -1421,12 +1421,12 @@
     <string name="sponsors_tab">Paramos teikėjai</string>
     <string name="supporters_level_supporter">Rėmėjas</string>
     <string name="supporters_level_supporter_plus">Rėmėjas+</string>
-    <string name="supporters_since">Remia „Nuvio“ nuo %1$s</string>
-    <string name="supporters_since_unknown">Remia „Nuvio“</string>
+    <string name="supporters_since">Remia „Notflix“ nuo %1$s</string>
+    <string name="supporters_since_unknown">Remia „Notflix“</string>
     <string name="sponsors_loading">Įkeliami paramos teikėjai…</string>
     <string name="sponsors_empty">Paramos teikėjų dar nerasta.</string>
     <string name="sponsors_error_title">Nepavyko įkelti paramos teikėjų</string>
-    <string name="sponsors_detail_copy">Paramos teikėjai padeda „Nuvio“ projektui remdami įvairias jo kūrimo sritis.</string>
+    <string name="sponsors_detail_copy">Paramos teikėjai padeda „Notflix“ projektui remdami įvairias jo kūrimo sritis.</string>
     <string name="sponsors_channel_unavailable">Paramos teikėjo kanalas nepasiekiamas.</string>
     <string name="sponsors_open_channel">Atidaryti paramos teikėjo kanalą</string>
     <string name="playback_section_player_title">Grotuvas</string>
@@ -1470,7 +1470,7 @@
     <string name="playback_auto_switch_internal_player_on_error">Automatiškai perjungti variklį įvykus paleidimo klaidai</string>
     <string name="playback_auto_switch_internal_player_on_error_sub">Jei nepavyksta paleisti srauto, automatiškai perjungti tarp ExoPlayer ir libmpv.</string>
     <string name="playback_release_decoder_on_background">Atlaisvinti dekoderį programai veikiant fone</string>
-    <string name="playback_release_decoder_on_background_sub">Atlaisvinti vaizdo dekoderį, kai „Nuvio“ veikia fone. Įjunkite, jei grįžus į programą atkūrimas nepavyksta dėl dekoderio klaidos. Grįžus grotuvas įkeliamas iš naujo, taip pat ir po ekrano užsklandos.</string>
+    <string name="playback_release_decoder_on_background_sub">Atlaisvinti vaizdo dekoderį, kai „Notflix“ veikia fone. Įjunkite, jei grįžus į programą atkūrimas nepavyksta dėl dekoderio klaidos. Grįžus grotuvas įkeliamas iš naujo, taip pat ir po ekrano užsklandos.</string>
     <string name="playback_external_forward_subtitles">Persiųsti subtitrus išoriniam grotuvui</string>
     <string name="playback_external_forward_subtitles_sub">Gauti pageidaujamos kalbos subtitrus iš priedų ir perduoti juos išoriniam grotuvui.</string>
     <string name="playback_external_send_skip_segments">Siųsti įžangos ir pabaigos laiko žymas</string>
@@ -1483,8 +1483,8 @@
     <string name="playback_afr_capability_disable_button">Išjungti AFR</string>
     <string name="playback_afr_capability_disable_resolution_button">Išjungti skiriamosios gebos derinimą</string>
     <string name="playback_afr_capability_disable_both_button">Išjungti abu</string>
-    <string name="playback_engine_exoplayer_desc">Geriausias suderinamumas su dabartinėmis „Nuvio“ funkcijomis.</string>
-    <string name="playback_engine_mvplayer_desc">Naudoja libmpv su „Nuvio“ ekraniniais valdikliais. Eksperimentinis.</string>
+    <string name="playback_engine_exoplayer_desc">Geriausias suderinamumas su dabartinėmis „Notflix“ funkcijomis.</string>
+    <string name="playback_engine_mvplayer_desc">Naudoja libmpv su „Notflix“ ekraniniais valdikliais. Eksperimentinis.</string>
     <string name="video_section">Vaizdas</string>
     <string name="playback_true_black_letterbox">Visiškai juodos juostos</string>
     <string name="playback_true_black_letterbox_sub">Palikti juostas aplink vaizdą neužpildytas, kad HDR juoda spalva išliktų tikrai juoda. Jei juostose matoma šviesi linija, šią funkciją išjunkite.</string>
@@ -1780,7 +1780,7 @@
     <string name="debrid_disconnect">Atjungti</string>
     <string name="debrid_device_auth_connected">%1$s prijungta šiame įrenginyje.</string>
     <string name="debrid_device_auth_starting">Pradedamas saugus prisijungimas...</string>
-    <string name="debrid_device_auth_instructions">Nuskaitykite QR kodą ir įveskite šį kodą, kad patvirtintumėte „Nuvio“.</string>
+    <string name="debrid_device_auth_instructions">Nuskaitykite QR kodą ir įveskite šį kodą, kad patvirtintumėte „Notflix“.</string>
     <string name="debrid_device_auth_code_copied">Kodas nukopijuotas.</string>
     <string name="debrid_device_auth_waiting">Laukiama patvirtinimo...</string>
     <string name="debrid_device_auth_failed">Nepavyko pradėti prisijungimo.</string>
@@ -1917,13 +1917,13 @@
     <string name="qr_login_success">Prisijungta</string>
     <string name="qr_login_exchange_failed">Nepavyko užbaigti prisijungimo QR kodu</string>
     <string name="trakt_library_source_title">Bibliotekos šaltinis</string>
-    <string name="trakt_library_source_subtitle">Pasirinkite bibliotekos šaltinį, iš kurio Nuvio skaitys duomenis</string>
+    <string name="trakt_library_source_subtitle">Pasirinkite bibliotekos šaltinį, iš kurio Notflix skaitys duomenis</string>
     <string name="trakt_library_source_dialog_title">Bibliotekos šaltinis</string>
     <string name="trakt_library_source_dialog_subtitle">Pasirinkite, kur išsaugoti ir tvarkyti bibliotekos elementus</string>
     <string name="trakt_library_source_trakt">Trakt</string>
-    <string name="trakt_library_source_nuvio">Nuvio biblioteka</string>
+    <string name="trakt_library_source_nuvio">Notflix biblioteka</string>
     <string name="trakt_library_source_trakt_selected">Pasirinkta Trakt biblioteka</string>
-    <string name="trakt_library_source_nuvio_selected">Pasirinkta Nuvio biblioteka</string>
+    <string name="trakt_library_source_nuvio_selected">Pasirinkta Notflix biblioteka</string>
     <string name="trakt_setting_on">Įjungta</string>
     <string name="trakt_setting_off">Išjungta</string>
     <string name="trakt_comments_title">Komentarai</string>
@@ -1960,11 +1960,11 @@
     <string name="debug_generate_library_button">Generuoti</string>
     <string name="debug_generating_library">Generuojama\u2026</string>
     <string name="profile_edit_header">Redaguoti profilį</string>
-    <string name="profile_custom_avatar_web_panel_note">Savo avataro URL galite nustatyti Nuvio žiniatinklio skydelyje.</string>
+    <string name="profile_custom_avatar_web_panel_note">Savo avataro URL galite nustatyti Notflix žiniatinklio skydelyje.</string>
     <string name="profile_editor_tab_avatar">Avataras</string>
     <string name="profile_editor_tab_background">Fonas</string>
     <string name="profile_choose_background">Pasirinkite profilio foną</string>
-    <string name="profile_background_member_note">Savo fono URL galite nustatyti Nuvio žiniatinklio skydelyje.</string>
+    <string name="profile_background_member_note">Savo fono URL galite nustatyti Notflix žiniatinklio skydelyje.</string>
     <string name="profile_background_normal">Įprastas</string>
     <string name="profile_background_custom">Pasirinktinis</string>
     <string name="profile_avatar_category_supporter">Rėmėjas</string>
@@ -2021,7 +2021,7 @@
     <string name="profile_pin_overlay_set_support">Šio PIN kodo reikės atidarant profilį.</string>
     <string name="profile_pin_overlay_confirm_support">Dar kartą įveskite tuos pačius 4 skaitmenis.</string>
     <string name="profile_pin_overlay_mismatch">PIN kodai nesutapo. Dar kartą įveskite naują PIN kodą.</string>
-    <string name="profile_pin_overlay_forgot_hint">Pamiršote PIN kodą? Atkurkite jį savo Nuvio paskyroje Nuvio svetainėje.</string>
+    <string name="profile_pin_overlay_forgot_hint">Pamiršote PIN kodą? Atkurkite jį savo Notflix paskyroje Notflix svetainėje.</string>
     <string name="profile_pin_overlay_back_hint">Paspauskite „Atgal“, kad atšauktumėte</string>
     <string name="essential_addon_setup_title">Nustatykite priedus</string>
     <string name="essential_addon_setup_subtitle">Įdiekite vieną priedą, kad galėtumėte žiūrėti. Daugiau priedų vėliau galėsite pridėti skiltyje „Priedai“.</string>
@@ -2056,7 +2056,7 @@
     <string name="youtube_resolving_stream">Įkeliamas YouTube vaizdo įrašas</string>
     <string name="youtube_resolution_failed">Nepavyko įkelti šio YouTube vaizdo įrašo.</string>
     <string name="p2p_consent_title">P2P srautai</string>
-    <string name="p2p_consent_body">Šis srautas naudoja lygiaverčių įrenginių (P2P) technologiją. Įjungdami P2P, patvirtinate ir sutinkate, kad:\n\n\u2022 Jūsų IP adresą matys kiti tinklo dalyviai\n\u2022 Už turinį, kurį pasiekiate, atsakote tik jūs\n\u2022 Patvirtinate, kad turite teisę žiūrėti šį turinį pagal jums taikomus įstatymus\n\u2022 Nuvio nesaugo, neplatina ir nekontroliuoja P2P turinio\n\u2022 Nuvio neatsako už teisines pasekmes, kylančias naudojant P2P srautus\n\nŠią funkciją naudojate savo rizika. P2P bet kada galite išjungti nustatymuose.</string>
+    <string name="p2p_consent_body">Šis srautas naudoja lygiaverčių įrenginių (P2P) technologiją. Įjungdami P2P, patvirtinate ir sutinkate, kad:\n\n\u2022 Jūsų IP adresą matys kiti tinklo dalyviai\n\u2022 Už turinį, kurį pasiekiate, atsakote tik jūs\n\u2022 Patvirtinate, kad turite teisę žiūrėti šį turinį pagal jums taikomus įstatymus\n\u2022 Notflix nesaugo, neplatina ir nekontroliuoja P2P turinio\n\u2022 Notflix neatsako už teisines pasekmes, kylančias naudojant P2P srautus\n\nŠią funkciją naudojate savo rizika. P2P bet kada galite išjungti nustatymuose.</string>
     <string name="p2p_consent_enable">Įjungti P2P</string>
     <string name="p2p_consent_cancel">Atšaukti</string>
     <string name="settings_p2p_title">P2P srautai</string>
@@ -2517,7 +2517,7 @@
     <string name="cd_expand">Išskleisti %1$s</string>
     <string name="cd_collapse">Suskleisti %1$s</string>
     <string name="cd_qr_login">Prisijungimo QR kodas</string>
-    <string name="cd_nuvio">Nuvio</string>
+    <string name="cd_nuvio">Notflix</string>
     <string name="debug_signin_success">Sėkmingai prisijungta</string>
     <string name="debug_generate_description">Derinimo metu sukurtas %1$s elementas Nr. %2$d</string>
     <string name="debug_generate_result_failed">Nepavyko: %1$s</string>
@@ -2655,7 +2655,7 @@
     <string name="collections_editor_tmdb_list_helper">Pavyzdys: https://www.themoviedb.org/list/8504994 arba 8504994.</string>
     <string name="collections_editor_tmdb_person_id">Asmens ID</string>
     <string name="collections_editor_tmdb_person_helper">Pavyzdys: https://www.themoviedb.org/person/31-tom-hanks arba 31.</string>
-    <string name="collections_editor_tmdb_title_helper">Rodomas kaip eilutės arba skirtuko pavadinimas. Jei neįvesite, „Nuvio“ sukurs jį pagal šaltinį.</string>
+    <string name="collections_editor_tmdb_title_helper">Rodomas kaip eilutės arba skirtuko pavadinimas. Jei neįvesite, „Notflix“ sukurs jį pagal šaltinį.</string>
     <string name="collections_editor_tmdb_quick_genres">Spartieji žanrai</string>
     <string name="collections_editor_tmdb_quick_languages">Sparčiosios kalbos</string>
     <string name="collections_editor_tmdb_quick_countries">Sparčiosios šalys</string>
@@ -2922,9 +2922,9 @@
     <string name="simkl_visit">Atidaryti SIMKL</string>
     <string name="simkl_sync_info_action">Kaip veikia sinchronizavimas</string>
     <string name="simkl_sync_info_title">Kaip veikia SIMKL sinchronizavimas</string>
-    <string name="simkl_sync_info_description">Nuvio automatiškai tikrina SIMKL ne dažniau kaip kas %1$d min. Kitoje programėlėje ar SIMKL svetainėje atlikti pakeitimai gali pasirodyti tik praėjus šiam laikui.</string>
+    <string name="simkl_sync_info_description">Notflix automatiškai tikrina SIMKL ne dažniau kaip kas %1$d min. Kitoje programėlėje ar SIMKL svetainėje atlikti pakeitimai gali pasirodyti tik praėjus šiam laikui.</string>
     <string name="simkl_sync_info_activity">Kiekvieną kartą atnaujinant pirmiausia patikrinama, ar SIMKL praneša apie pakeitimus, ir atsisiunčiami tik jie. Taip laikomasi SIMKL API taisyklių, mažiau naudojama duomenų ir padedama palaikyti paslaugos stabilumą.</string>
-    <string name="simkl_sync_info_manual">Nuvio atlikti pakeitimai iškart siunčiami į SIMKL. Pasirinkite „Sinchronizuoti dabar“, jei norite anksčiau patikrinti nuotolinius pakeitimus.</string>
+    <string name="simkl_sync_info_manual">Notflix atlikti pakeitimai iškart siunčiami į SIMKL. Pasirinkite „Sinchronizuoti dabar“, jei norite anksčiau patikrinti nuotolinius pakeitimus.</string>
     <string name="simkl_sync_info_library_statuses">Serialai, įtraukti į SIMKL sąrašus „On Hold“ arba „Dropped“, paslepiami iš skilties „Tęsti žiūrėjimą“. Jie lieka paslėpti, kol yra bent viename iš šių sąrašų.</string>
     <string name="simkl_sync_info_docs">Skaityti SIMKL sinchronizavimo vadovą</string>
     <string name="error_open_browser_failed">Nepavyko atidaryti naršyklės</string>

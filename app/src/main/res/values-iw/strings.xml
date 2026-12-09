@@ -775,7 +775,7 @@
     <string name="autoplay_fallback_next_source_blocked_by_engine_switch">יש לכבות את המעבר האוטומטי בין מנועים בעת שגיאת הפעלה כדי להשתמש באפשרות זו.</string>
     <string name="player_error_source_startup_timeout">המקור לא התחיל תוך %1$d שניות.</string>
     <string name="playback_release_decoder_on_background">שחרור המפענח ברקע</string>
-    <string name="playback_release_decoder_on_background_sub">שחרור מפענח הווידאו כש-Nuvio עוברת לרקע. כדאי להפעיל אם ההפעלה נכשלת בשגיאת מפענח לאחר חזרה לאפליקציה. הנגן נטען מחדש בחזרה, גם לאחר שומר המסך</string>
+    <string name="playback_release_decoder_on_background_sub">שחרור מפענח הווידאו כש-Notflix עוברת לרקע. כדאי להפעיל אם ההפעלה נכשלת בשגיאת מפענח לאחר חזרה לאפליקציה. הנגן נטען מחדש בחזרה, גם לאחר שומר המסך</string>
     <string name="playback_external_forward_subtitles">העברת כתוביות לנגן חיצוני</string>
     <string name="playback_external_forward_subtitles_sub">משיכת כתוביות בשפה המועדפת מתוספים, והעברתן לנגן החיצוני.</string>
     <string name="playback_external_send_skip_segments">שליחת חותמות זמן של פתיח וסיום</string>
@@ -3436,7 +3436,7 @@
     <string name="tmdb_season_posters_title">פוסטרים של עונות</string>
     <string name="tmdb_season_posters_subtitle">פוסטרים של עונות מ-TMDB ללשוניות העונות בדף הפרטים</string>
     <string name="addon_tracking_consent_title">תוסף מעקב</string>
-    <string name="addon_tracking_consent_body">%1$s הוא תוסף מעקב. Nuvio תשלח אליו את הפעילות שלך: מה שמופעל, מושהה ומופסק יחד עם מיקום ההפעלה, מה שנוסף לספרייה שלך או מוסר ממנה, ומה שסומן כנצפה או כלא נצפה. הנתונים האלה יוצאים מ-Nuvio ומטופלים על ידי מפתח התוסף ועל ידי השירות שאליו הוא מתחבר.</string>
+    <string name="addon_tracking_consent_body">%1$s הוא תוסף מעקב. Notflix תשלח אליו את הפעילות שלך: מה שמופעל, מושהה ומופסק יחד עם מיקום ההפעלה, מה שנוסף לספרייה שלך או מוסר ממנה, ומה שסומן כנצפה או כלא נצפה. הנתונים האלה יוצאים מ-Notflix ומטופלים על ידי מפתח התוסף ועל ידי השירות שאליו הוא מתחבר.</string>
     <string name="addon_tracking_consent_checkbox">הסכמה לשיתוף פעילות הצפייה והספרייה שלי עם התוסף הזה</string>
     <string name="addon_tracking_consent_checked">מסומן</string>
     <string name="addon_tracking_consent_unchecked">לא מסומן</string>

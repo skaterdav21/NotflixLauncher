@@ -24,12 +24,13 @@ fun Modifier.brandGradientBackground(): Modifier = drawWithCache {
     val end = Offset(center.x + directionX * halfLength, center.y + directionY * halfLength)
     val brush = Brush.linearGradient(
         colorStops = arrayOf(
-            0f to Color(0xFF21113B),
-            0.14f to Color(0xFF21113B),
-            0.26f to Color(0xFF1A0E2F),
-            0.36f to Color(0xFF130A23),
-            0.48f to Color(0xFF0A060F),
-            0.60f to Color(0xFF050408),
+            // Notflix Launcher: a dark Notflix-red glow instead of the launcher's purple.
+            0f to Color(0xFF3D0A0F),
+            0.14f to Color(0xFF32080C),
+            0.26f to Color(0xFF24060A),
+            0.36f to Color(0xFF170407),
+            0.48f to Color(0xFF0C0304),
+            0.60f to Color(0xFF050202),
             0.70f to Color.Black,
             1f to Color.Black
         ),

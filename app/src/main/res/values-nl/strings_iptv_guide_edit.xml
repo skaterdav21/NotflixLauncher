@@ -4,7 +4,7 @@
     <string name="iptv_ge_this_show">"Deze uitzending"</string>
     <string name="iptv_ge_program_info">"Programmainfo"</string>
     <string name="iptv_ge_play_from_archive">"Uit archief afspelen: %1$s"</string>
-    <string name="iptv_ge_find_in_nuvio">"Zoek en stream %1$s in Nuvio"</string>
+    <string name="iptv_ge_find_in_nuvio">"Zoek en stream %1$s in Notflix"</string>
     <string name="iptv_ge_record_header">"Opnemen"</string>
     <string name="iptv_ge_schedule_recording">"Een opname plannen…"</string>
     <string name="iptv_ge_favorites_groups">"Favorieten en groepen"</string>
