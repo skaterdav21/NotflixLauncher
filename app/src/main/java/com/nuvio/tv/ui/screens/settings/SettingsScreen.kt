@@ -246,7 +246,7 @@ fun SettingsScreen(
     if (LocalNotflixPresentation.current.active) {
         val settingsProfileId by profileViewModel.settingsProfileId.collectAsStateWithLifecycle()
         // Notflix Launcher: a shortcut into Settings (the Live TV or OneTube gear) opens its launcher page.
-        val launchedPage = rememberSaveable { SettingsLaunch.pendingCategory?.notflixLauncherPage()?.name }
+        val launchedPage = remember { SettingsLaunch.pendingCategory?.notflixLauncherPage()?.name }
         LaunchedEffect(Unit) { SettingsLaunch.pendingCategory = null }
         NotflixSettingsProfileScope(settingsProfileId) {
         NotflixSettingsContent(

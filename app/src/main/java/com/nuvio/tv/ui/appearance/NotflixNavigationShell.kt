@@ -192,9 +192,9 @@ fun rememberNotflixNavigationShell(
 private fun TopDestination(
     route: String, title: String, active: Boolean, navigation: NotflixNavigationState,
     contentFocusRequester: FocusRequester, isHome: Boolean, onClick: () -> Unit,
-    icon: (@Composable (focused: Boolean) -> Unit)? = null,
     /** Notflix Launcher: a page tab opens its page when the highlight rests on it, no OK needed. */
-    switchOnFocus: Boolean = false
+    switchOnFocus: Boolean = false,
+    icon: (@Composable (focused: Boolean) -> Unit)? = null
 ) {
     val requester = remember { FocusRequester() }
     val confirmSound = rememberNotflixConfirmSound()
