@@ -182,6 +182,11 @@ internal fun notflixPosterFocusAfterRemoval(previousIndex: Int, remainingKeys: L
 /** Scrolls by the minimum needed to show the focused item; nothing when it is already visible. */
 @OptIn(ExperimentalFoundationApi::class)
 internal val NotflixMinimalBringIntoView: BringIntoViewSpec = object : BringIntoViewSpec {
+    // Notflix Launcher: an eased glide instead of the default springy jump between grid rows.
+    @Suppress("DEPRECATION", "OVERRIDE_DEPRECATION")
+    override val scrollAnimationSpec: androidx.compose.animation.core.AnimationSpec<Float> =
+        androidx.compose.animation.core.tween(durationMillis = 240, easing = androidx.compose.animation.core.FastOutSlowInEasing)
+
     override fun calculateScrollDistance(offset: Float, size: Float, containerSize: Float): Float {
         val trailing = offset + size
         return when {

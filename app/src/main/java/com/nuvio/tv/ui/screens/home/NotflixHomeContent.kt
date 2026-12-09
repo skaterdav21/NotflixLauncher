@@ -634,6 +634,7 @@ fun NotflixHomeContent(
         return true
     }
 
+    val lastRequestAt = remember { longArrayOf(0L) }
     fun move(requestLoop: Boolean = false, block: suspend () -> Unit) {
         previewSession?.cancel()
         val serial = ++moves.serial
@@ -680,6 +681,10 @@ fun NotflixHomeContent(
 
     fun request(rowIndex: Int, itemIndex: Int) {
         val row = latestRows.getOrNull(rowIndex) ?: return
+        // Notflix Launcher: glide on single presses; while a key is held, jump so focus keeps up.
+        val now = android.os.SystemClock.uptimeMillis()
+        val glide = !reducedHome && now - lastRequestAt[0] > NOTFLIX_HOLD_GAP_MS
+        lastRequestAt[0] = now
         val targetIndex = itemIndex.coerceIn(0, row.tiles.lastIndex.coerceAtLeast(0))
         val tile = row.tiles.getOrNull(targetIndex)
         moves.pending = NotflixFocusRecord(row.key, tile?.key ?: "status", tile?.canonical.orEmpty(), targetIndex, rowIndex)
@@ -733,9 +738,16 @@ fun NotflixHomeContent(
                         if (!sameRowVisible) {
                             // Presentation alignment only: keep the editorial tail for the first
                             // carousel, and previous-row context below the persistent TV header.
-                            if (result.row == 0) column.scrollToItem(0, if (hero == null) 0 else
-                                with(density) { (Spec.HERO_HEIGHT - 164).dp.roundToPx() })
-                            else column.scrollToItem(result.row + 1, -with(density) { (Spec.NAV_HEIGHT + 80).dp.roundToPx() })
+                            val columnItem = if (result.row == 0) 0 else result.row + 1
+                            val columnOffset = if (result.row == 0) { if (hero == null) 0 else
+                                with(density) { (Spec.HERO_HEIGHT - 164).dp.roundToPx() } }
+                            else -with(density) { (Spec.NAV_HEIGHT + 80).dp.roundToPx() }
+                            val onScreen = column.layoutInfo.visibleItemsInfo.firstOrNull { it.index == columnItem }
+                            // Notflix Launcher: a row already on screen glides into place while focus moves now.
+                            if (glide && onScreen != null && rowStates[destination.key] != null) {
+                                val distance = (onScreen.offset + columnOffset).toFloat()
+                                scope.launch { column.animateScrollBy(distance, NotflixGlide) }
+                            } else column.scrollToItem(columnItem, columnOffset)
                             if (rowStates[destination.key] == null) {
                                 withFrameNanos { }
                                 if (rowStates[destination.key] == null) withFrameNanos { }
@@ -743,20 +755,38 @@ fun NotflixHomeContent(
                         }
                         val rowState = rowStates[destination.key]
                         var rowScrolled = false
-                        if (destination.tiles.isNotEmpty() && rowState?.layoutInfo?.visibleItemsInfo?.none { it.index == index } != false) {
-                            rowState?.scrollToItem(index)
+                        val margin = with(density) { 8.dp.toPx() }
+                        val visibleTiles = rowState?.layoutInfo?.visibleItemsInfo.orEmpty()
+                        val nextToVisible = visibleTiles.isNotEmpty() &&
+                            (index == visibleTiles.last().index + 1 || index == visibleTiles.first().index - 1)
+                        if (destination.tiles.isNotEmpty() && rowState != null && visibleTiles.none { it.index == index }) {
+                            if (glide && nextToVisible) {
+                                // Notflix Launcher: one card past the edge slides in instead of the row jumping.
+                                val gap = with(density) { 7.dp.toPx() }
+                                val start = rowState.layoutInfo.viewportStartOffset + margin
+                                val end = rowState.layoutInfo.viewportEndOffset - margin
+                                val distance = if (index > visibleTiles.last().index) {
+                                    val edge = visibleTiles.last()
+                                    edge.offset + 2 * edge.size + gap - end
+                                } else {
+                                    val edge = visibleTiles.first()
+                                    edge.offset - edge.size - gap - start
+                                }
+                                scope.launch { rowState.animateScrollBy(distance, NotflixGlide) }
+                            } else rowState.scrollToItem(index)
                             rowScrolled = true
                         }
                         rowState?.layoutInfo?.visibleItemsInfo?.firstOrNull { it.index == index }?.let { info ->
-                            val margin = with(density) { 8.dp.toPx() }
                             val start = rowState.layoutInfo.viewportStartOffset + margin
                             val end = rowState.layoutInfo.viewportEndOffset - margin
-                            if (info.offset < start) {
-                                rowState.scrollBy(info.offset - start)
-                                rowScrolled = true
-                            } else if (info.offset + info.size > end) {
-                                rowState.scrollBy(info.offset + info.size - end)
-                                rowScrolled = true
+                            val distance = when {
+                                info.offset < start -> info.offset - start
+                                info.offset + info.size > end -> info.offset + info.size - end
+                                else -> 0f
+                            }
+                            if (distance != 0f) {
+                                if (glide) scope.launch { rowState.animateScrollBy(distance.toFloat(), NotflixGlide) }
+                                else { rowState.scrollBy(distance.toFloat()); rowScrolled = true }
                             }
                         }
                         if (rowScrolled || requesters[identity] == null) {
@@ -1393,6 +1423,13 @@ private fun rowCatalogBase(state: HomeUiState, key: String) = state.notflixCatal
 private val NotflixSnappyEasing = CubicBezierEasing(0.16f, 1f, 0.3f, 1f)
 
 private val directions = setOf(Key.DirectionUp, Key.DirectionDown, Key.DirectionLeft, Key.DirectionRight)
+
+/** Notflix Launcher: how Home rows glide to the focused card (Netflix-like ease, quick enough for a remote). */
+private val NotflixGlide: androidx.compose.animation.core.AnimationSpec<Float> =
+    androidx.compose.animation.core.tween(durationMillis = 240, easing = androidx.compose.animation.core.FastOutSlowInEasing)
+
+/** Presses closer together than this are a held key: rows jump instead of gliding so focus never lags. */
+private const val NOTFLIX_HOLD_GAP_MS = 140L
 
 internal fun KeyEvent.toCardKey(): NotflixCardKey = when (nativeKeyEvent.keyCode) {
     android.view.KeyEvent.KEYCODE_DPAD_UP -> NotflixCardKey.UP
