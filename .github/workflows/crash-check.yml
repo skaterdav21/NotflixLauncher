@@ -22,9 +22,21 @@ jobs:
         include:
           - target: android-tv
             api: 34
+            arch: x86
+          - target: google-tv
+            api: 34
+            arch: x86_64
+          - target: android-tv
+            api: 31
+            arch: x86_64
           - target: google_apis
             api: 34
+            arch: x86_64
     steps:
+      - uses: actions/checkout@v4
+        with:
+          path: repo
+
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -44,7 +56,7 @@ jobs:
         with:
           api-level: ${{ matrix.api }}
           target: ${{ matrix.target }}
-          arch: x86_64
+          arch: ${{ matrix.arch }}
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
           script: |
@@ -53,9 +65,10 @@ jobs:
       - name: Save crash to ci-logs
         if: always()
         run: |
-          out="crash-${{ matrix.target }}.txt"
+          out="crash-${{ matrix.target }}-${{ matrix.api }}-${{ matrix.arch }}.txt"
           {
-            echo "Crash check ${{ matrix.target }} API ${{ matrix.api }} run ${{ github.run_id }}"
+            echo "Crash check ${{ matrix.target }} API ${{ matrix.api }} ${{ matrix.arch }} run ${{ github.run_id }}"
+            grep -m3 "abilist\|INSTALL_FAILED" logcat.txt || true
             echo "== Crashes"
             grep -n -A60 "FATAL EXCEPTION\|AndroidRuntime: Process\|Fatal signal" logcat.txt | head -400 || true
             echo "== App log tail"
@@ -63,6 +76,7 @@ jobs:
             echo "== Screens"
             for f in ui1.xml ui2.xml; do echo "-- $f"; [ -f $f ] && grep -o 'text="[^"]*"' $f | grep -v 'text=""' | head -40; done
           } > /tmp/$out
+          cd repo
           git config user.name ci; git config user.email ci@users.noreply.github.com
           git fetch origin ci-logs && git checkout ci-logs || git checkout --orphan ci-logs
           git rm -rq --cached . 2>/dev/null || true
@@ -74,7 +88,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: crash-${{ matrix.target }}
+          name: crash-${{ matrix.target }}-${{ matrix.api }}-${{ matrix.arch }}
           path: |
             logcat.txt
             shot*.png
