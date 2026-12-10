@@ -54,7 +54,13 @@ adb shell am start -n "$PKG/com.nuvio.tv.MainActivity" >> steps.txt 2>&1 \
   || adb shell monkey -p "$PKG" -c android.intent.category.LEANBACK_LAUNCHER 1
 sleep 30
 dump 1-start
-tap_text 'Continue without account' ui-1-start.xml
+# The launcher setup wizard (TV layout) comes first: skip each step until sign-in shows.
+for i in 1 2 3 4 5 6; do
+  tap_text 'Continue without account' ui-1-start.xml && break
+  tap_text '^Skip this step$|^Skip$|^Not now$|^Finish$|^Done$|^Get started$|^Cancel$' ui-1-start.xml || adb shell input keyevent KEYCODE_DPAD_CENTER
+  sleep 5
+  dump 1-start
+done
 sleep 12
 dump 2-after-signin
 # Profile picker: try the usual labels, else press OK on whatever has focus.
