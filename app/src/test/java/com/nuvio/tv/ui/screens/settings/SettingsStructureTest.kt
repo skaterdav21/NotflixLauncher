@@ -97,6 +97,7 @@ class SettingsStructureTest {
         assertEquals(
             listOf(
                 LayoutSection.HOME_CONTENT,
+                LayoutSection.HOME_ROWS, // launcher: Live TV and on-demand rows on Home
                 LayoutSection.SIDEBAR,
                 LayoutSection.CONTINUE_WATCHING,
                 LayoutSection.POSTER_CARD,

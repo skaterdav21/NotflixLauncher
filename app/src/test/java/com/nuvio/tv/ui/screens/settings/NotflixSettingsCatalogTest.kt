@@ -39,7 +39,7 @@ class NotflixSettingsCatalogTest {
     }
 
     @Test fun sevenSectionsAndBasicPagesFitTheAgreedLimits() {
-        assertEquals(listOf("PROFILE", "PLAYBACK", "SUBTITLES", "HOME", "ACCOUNTS", "ADDONS", "SYSTEM"),
+        assertEquals(listOf("PROFILE", "PLAYBACK", "SUBTITLES", "HOME", "LAUNCHER", "ACCOUNTS", "ADDONS", "SYSTEM"), // Notflix Launcher adds its own section
             visibleNotflixSettingsSections(true, true).map { it.name })
         val extras = mapOf(NotflixSettingsPage.PLAYBACK to 1) // existing M71 editor row
         NotflixSettingsSection.entries.forEach { section ->
