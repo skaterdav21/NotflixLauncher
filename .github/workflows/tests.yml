@@ -37,7 +37,16 @@ jobs:
           chmod +x gradlew
           : > local.properties
           set -o pipefail
-          ./gradlew :app:testFullDebugUnitTest --continue \
+          # Log each test as it starts and fails, and stop a hung run after 40 minutes, so the log names the culprit.
+          cat > "$RUNNER_TEMP/testlog.gradle" <<'EOF'
+          allprojects {
+              tasks.withType(Test).configureEach {
+                  timeout = java.time.Duration.ofMinutes(40)
+                  testLogging { events "started", "failed", "skipped"; exceptionFormat "short" }
+              }
+          }
+          EOF
+          ./gradlew :app:testFullDebugUnitTest --continue --init-script "$RUNNER_TEMP/testlog.gradle" \
             -Dorg.gradle.jvmargs="-Xmx6g -XX:MaxMetaspaceSize=1g" 2>&1 | tee "$RUNNER_TEMP/test.log"
 
       - name: Save results to ci-logs
@@ -67,7 +76,11 @@ jobs:
           out.close()
           EOF
           { echo; echo "----- compile / gradle errors -----"
-            grep -E "^e: |What went wrong|> Task .* FAILED" "$RUNNER_TEMP/test.log" | head -150 || true; } >> "$RUNNER_TEMP/tests.txt"
+            grep -E "^e: |What went wrong|> Task .* FAILED|timeout|Timeout" "$RUNNER_TEMP/test.log" | head -150 || true
+            echo; echo "----- failed tests from the log -----"
+            grep -E " FAILED$" -A3 "$RUNNER_TEMP/test.log" | head -200 || true
+            echo; echo "----- last tests started (a hang shows here) -----"
+            grep -E " STARTED$" "$RUNNER_TEMP/test.log" | tail -15 || true; } >> "$RUNNER_TEMP/tests.txt"
           git config user.name ci; git config user.email ci@users.noreply.github.com
           for i in 1 2 3 4 5; do
             if git fetch -q origin ci-logs; then git checkout -qf -B ci-logs FETCH_HEAD
