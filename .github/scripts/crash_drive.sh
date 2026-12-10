@@ -96,6 +96,26 @@ if [ "$MODE" = tv ]; then
   gfx detail
   key KEYCODE_BACK 3
   dump 12-back-home
+  # Search and Settings through the side menu.
+  for i in $(seq 1 12); do key KEYCODE_DPAD_LEFT 0.3; done
+  for i in $(seq 1 12); do key KEYCODE_DPAD_UP 0.3; done
+  key KEYCODE_DPAD_DOWN 1; key KEYCODE_DPAD_CENTER 5
+  dump 14-search
+  key KEYCODE_DPAD_DOWN 1; key KEYCODE_DPAD_DOWN 1
+  dump 15-search-down
+  key KEYCODE_BACK 2; key KEYCODE_BACK 2
+  for i in $(seq 1 12); do key KEYCODE_DPAD_LEFT 0.3; done
+  for i in $(seq 1 14); do key KEYCODE_DPAD_DOWN 0.3; done
+  key KEYCODE_DPAD_CENTER 5
+  dump 16-settings
+  key KEYCODE_DPAD_RIGHT 1; key KEYCODE_DPAD_DOWN 1; key KEYCODE_DPAD_CENTER 4
+  dump 17-settings-page
+  for i in 1 2 3 4 5 6; do key KEYCODE_DPAD_DOWN 0.5; done
+  dump 18-settings-scrolled
+  key KEYCODE_BACK 2
+  dump 19-settings-back
+  key KEYCODE_BACK 2; key KEYCODE_BACK 2
+  dump 20-home-again
   # Warm start back from Home, then a cold start after a force stop: launch times in ms.
   echo "== launch times" >> steps.txt
   adb shell input keyevent KEYCODE_HOME; sleep 3
