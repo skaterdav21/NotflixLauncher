@@ -43,7 +43,7 @@ adb shell getprop ro.product.cpu.abilist >> steps.txt
 PKG=$(adb shell pm list packages | grep -o 'com.nuvio.tv.notflixlauncher[a-z.]*' | head -1)
 echo "package $PKG" >> steps.txt
 adb logcat -c
-adb shell am start -n "$PKG/com.nuvio.tv.MainActivity" >> steps.txt 2>&1 \
+adb shell am start -W -n "$PKG/com.nuvio.tv.MainActivity" >> steps.txt 2>&1 \
   || adb shell monkey -p "$PKG" -c android.intent.category.LEANBACK_LAUNCHER 1
 sleep 30
 dump 1-start
@@ -96,6 +96,14 @@ if [ "$MODE" = tv ]; then
   gfx detail
   key KEYCODE_BACK 3
   dump 12-back-home
+  # Warm start back from Home, then a cold start after a force stop: launch times in ms.
+  echo "== launch times" >> steps.txt
+  adb shell input keyevent KEYCODE_HOME; sleep 3
+  adb shell am start -W -n "$PKG/com.nuvio.tv.MainActivity" | grep -E "LaunchState|TotalTime|WaitTime" | sed 's/^/warm: /' >> steps.txt
+  sleep 5; adb shell am force-stop "$PKG"; sleep 3
+  adb shell am start -W -n "$PKG/com.nuvio.tv.MainActivity" | grep -E "LaunchState|TotalTime|WaitTime" | sed 's/^/cold: /' >> steps.txt
+  sleep 15
+  dump 13-cold-start
 else
   adb shell input keyevent KEYCODE_DPAD_CENTER
   sleep 10
