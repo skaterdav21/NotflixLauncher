@@ -75,6 +75,11 @@ if [ "$MODE" = tv ]; then
   for i in 1 2 3 4 5 6; do key KEYCODE_DPAD_RIGHT 0.8; done
   dump 5-browse
   gfx browse-single-presses
+  # Rest on the card: it opens (16:9 by default) and the trailer preview starts.
+  sleep 2.5
+  dump 5b-card-open
+  sleep 4
+  dump 5c-card-trailer
   for i in $(seq 1 14); do key KEYCODE_DPAD_RIGHT 0.08; done
   sleep 2
   dump 6-held-right
