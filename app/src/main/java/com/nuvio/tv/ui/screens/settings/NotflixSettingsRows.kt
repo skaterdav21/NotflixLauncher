@@ -79,7 +79,8 @@ internal fun Modifier.notflixSettingsRowFocus(
                     subtitle = helpSubtitle,
                     curatedDescription = curatedText
                 )
-                if (entry != null) helpState.focused = entry
+                // A row with no help text clears the panel, so it never describes the row focused before it.
+                helpState.focused = entry
             }
         }
     }.onPreviewKeyEvent { event ->
