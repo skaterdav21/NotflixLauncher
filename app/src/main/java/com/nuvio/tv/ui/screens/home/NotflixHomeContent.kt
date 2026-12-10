@@ -1711,6 +1711,7 @@ private fun NotflixRow(
                                     rank = rank,
                                     scale = scale,
                                     modifier = Modifier
+                                        .graphicsLayer { alpha = dimAlpha.value } // fades with its card
                                         .align(Alignment.BottomStart)
                                         .offset(
                                             x = ((if (rank >= 10) -8f else 0f) * scale).dp,
