@@ -116,6 +116,21 @@ if [ "$MODE" = tv ]; then
   dump 19-settings-back
   key KEYCODE_BACK 2; key KEYCODE_BACK 2
   dump 20-home-again
+  # Apps, Live TV and Sports pages through the side menu (Home, Search, Library, Apps, Curio, Live TV, Sports...).
+  open_menu_item() { # $1 = steps down from Home, $2 = name
+    for i in $(seq 1 12); do key KEYCODE_BACK 0.4; done
+    for i in $(seq 1 12); do key KEYCODE_DPAD_LEFT 0.3; done
+    for i in $(seq 1 12); do key KEYCODE_DPAD_UP 0.3; done
+    for i in $(seq 1 "$1"); do key KEYCODE_DPAD_DOWN 0.6; done
+    key KEYCODE_DPAD_CENTER 6
+    dump "$2"
+    key KEYCODE_DPAD_DOWN 1; key KEYCODE_DPAD_RIGHT 1
+    dump "$2-moved"
+  }
+  open_menu_item 3 21-apps
+  open_menu_item 5 22-livetv
+  open_menu_item 6 23-sports
+  open_menu_item 4 24-curio
   # Warm start back from Home, then a cold start after a force stop: launch times in ms.
   echo "== launch times" >> steps.txt
   adb shell input keyevent KEYCODE_HOME; sleep 3
