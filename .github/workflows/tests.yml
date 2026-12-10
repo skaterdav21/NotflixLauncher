@@ -1,0 +1,80 @@
+name: Unit tests
+
+# Runs the JVM unit tests (no device needed) and saves a summary of failures to the ci-logs
+# branch as tests.txt, so regressions from upstream merges show up before a release.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      ALLOW_MISSING_RELEASE_KEYS: "true"
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost /usr/local/lib/node_modules /usr/share/swift || true
+
+      - name: Install Android NDK and CMake
+        run: |
+          SDKMANAGER="${ANDROID_HOME:-$ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" "ndk;29.0.14206865" "cmake;3.22.1" > /dev/null
+
+      - name: Run unit tests
+        run: |
+          chmod +x gradlew
+          : > local.properties
+          set -o pipefail
+          ./gradlew :app:testFullDebugUnitTest --continue \
+            -Dorg.gradle.jvmargs="-Xmx6g -XX:MaxMetaspaceSize=1g" 2>&1 | tee "$RUNNER_TEMP/test.log"
+
+      - name: Save results to ci-logs
+        if: always()
+        run: |
+          python3 - "$RUNNER_TEMP/tests.txt" <<'EOF'
+          import glob, sys, xml.etree.ElementTree as ET
+          out = open(sys.argv[1], "w")
+          total = failed = 0
+          failures = []
+          for f in glob.glob("app/build/test-results/**/*.xml", recursive=True):
+              try:
+                  root = ET.parse(f).getroot()
+              except Exception:
+                  continue
+              for case in root.iter("testcase"):
+                  total += 1
+                  bad = case.find("failure") if case.find("failure") is not None else case.find("error")
+                  if bad is not None:
+                      failed += 1
+                      msg = (bad.get("message") or bad.text or "").strip().splitlines()
+                      body = (bad.text or "").strip().splitlines()
+                      where = next((l.strip() for l in body if "com.nuvio" in l and ".kt:" in l), "")
+                      failures.append(f"{case.get('classname')}.{case.get('name')}\n    {msg[0][:300] if msg else ''}\n    {where}")
+          out.write(f"run ${{ github.run_id }} commit ${{ github.sha }}\ntests {total}, failed {failed}\n\n")
+          out.write("\n".join(failures[:400]))
+          out.close()
+          EOF
+          { echo; echo "----- compile / gradle errors -----"
+            grep -E "^e: |What went wrong|> Task .* FAILED" "$RUNNER_TEMP/test.log" | head -150 || true; } >> "$RUNNER_TEMP/tests.txt"
+          git config user.name ci; git config user.email ci@users.noreply.github.com
+          for i in 1 2 3 4 5; do
+            if git fetch -q origin ci-logs; then git checkout -qf -B ci-logs FETCH_HEAD
+            else git checkout -q --orphan ci-logs; git rm -rq --cached . >/dev/null 2>&1; fi
+            cp "$RUNNER_TEMP/tests.txt" tests.txt
+            git add -f tests.txt
+            git commit -qm "unit tests ${{ github.run_id }}" || true
+            git push -q origin HEAD:ci-logs && break
+            sleep 5
+          done

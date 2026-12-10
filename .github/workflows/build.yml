@@ -9,6 +9,7 @@ on:
       - "**.md"
       - "docs/**"
       - ".github/workflows/crash-check.yml"
+      - ".github/workflows/tests.yml"
   workflow_dispatch:
 
 permissions:
