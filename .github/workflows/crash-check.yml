@@ -75,7 +75,7 @@ jobs:
             if git fetch -q origin ci-logs; then git checkout -qf -B ci-logs FETCH_HEAD
             else git checkout -q --orphan ci-logs; git rm -rq --cached . >/dev/null 2>&1; fi
             cp /tmp/$out $out
-            dir="shots-${{ matrix.mode }}"; mkdir -p $dir; cp ../shot-*.png $dir/ 2>/dev/null || true
+            dir="shots-${{ matrix.mode }}"; mkdir -p $dir; cp ../shot-*.png ../ui-*.xml $dir/ 2>/dev/null || true
             git add $out $dir
             git commit -qm "crash check $out" || true
             git push -q origin HEAD:ci-logs && break
