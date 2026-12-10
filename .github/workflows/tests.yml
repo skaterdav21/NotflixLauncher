@@ -44,7 +44,7 @@ jobs:
                   timeout = java.time.Duration.ofMinutes(40)
                   // These watchdog tests wait on a real clock and never finish on CI; run them on a device instead.
                   filter { excludeTestsMatching "*MpvPlaybackErrorPolicyTest" }
-                  testLogging { events "started", "failed", "skipped"; exceptionFormat "short" }
+                  testLogging { events "started", "failed", "skipped"; exceptionFormat "full"; showCauses true; showStackTraces true }
               }
           }
           EOF
@@ -80,7 +80,8 @@ jobs:
           { echo; echo "----- compile / gradle errors -----"
             grep -E "^e: |What went wrong|> Task .* FAILED|timeout|Timeout" "$RUNNER_TEMP/test.log" | head -150 || true
             echo; echo "----- failed tests from the log -----"
-            grep -E " FAILED$" -A3 "$RUNNER_TEMP/test.log" | head -200 || true
+            grep -E " FAILED$" -A10 "$RUNNER_TEMP/test.log" | grep -vE "^\s+at (org.junit|kotlin.coroutines|kotlinx.coroutines|java.base|jdk.internal|org.gradle|io.mockk)" | head -600 || true
+            echo; echo "----- result files -----"; find . -path "*test-results*" -name "*.xml" | head -3; find . -path "*test-results*" -name "*.xml" | wc -l
             echo; echo "----- last tests started (a hang shows here) -----"
             grep -E " STARTED$" "$RUNNER_TEMP/test.log" | tail -15 || true; } >> "$RUNNER_TEMP/tests.txt"
           git config user.name ci; git config user.email ci@users.noreply.github.com

@@ -65,7 +65,12 @@ class TraktAuthServiceTest {
             traktApi = traktApi,
             traktAuthDataStore = traktAuthDataStore,
             authSessionNoticeDataStore = authSessionNoticeDataStore,
-            integrationConfig = io.mockk.mockk(relaxed = true)
+            integrationConfig = NotflixIntegrationConfig {
+                NotflixIntegrationCredentials(
+                    traktClientId = "test-client-id",
+                    traktClientSecret = "test-client-secret"
+                )
+            }
         )
 
         assertFalse(service.refreshTokenIfNeeded(force = true))
