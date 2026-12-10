@@ -11,6 +11,8 @@ on:
       - ".github/workflows/crash-check.yml"
       - ".github/workflows/tests.yml"
       - ".github/scripts/**"
+      - "app/src/test/**"
+      - ".github/workflows/sync-upstream.yml"
   workflow_dispatch:
 
 permissions:
