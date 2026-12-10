@@ -127,7 +127,7 @@ class SettingsStructureTest {
         )
         assertEquals(
             listOf(
-                LayoutSection.HOME_LAYOUT, LayoutSection.HOME_CONTENT, LayoutSection.SIDEBAR,
+                LayoutSection.HOME_LAYOUT, LayoutSection.HOME_CONTENT, LayoutSection.HOME_ROWS, LayoutSection.SIDEBAR,
                 LayoutSection.CONTINUE_WATCHING, LayoutSection.POSTER_CARD, LayoutSection.CARD_DEPTH,
                 LayoutSection.CUSTOM_POSTERS, LayoutSection.DETAIL_PAGE, LayoutSection.STREAMS
             ),

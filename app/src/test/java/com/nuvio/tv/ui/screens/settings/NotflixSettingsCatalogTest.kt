@@ -56,6 +56,7 @@ class NotflixSettingsCatalogTest {
             val limit = when (root) {
                 NotflixSettingsPage.HOME -> 10
                 NotflixSettingsPage.SUBTITLES -> 9
+                NotflixSettingsPage.LAUNCHER -> 13 // one link per classic launcher settings page, kept flat on purpose
                 else -> 8
             }
             assertTrue(root.name, basic + (extras[root] ?: 0) + links.count { !it.name.endsWith("_ADVANCED") } <= limit)
