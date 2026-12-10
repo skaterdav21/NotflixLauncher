@@ -176,13 +176,14 @@ fun SportsPicker(viewModel: SportsViewModel, onClose: () -> Unit) {
                 SportsAction("‹  Sports", onClick = onClose)
                 Spacer(Modifier.width(14.dp))
                 Column(Modifier.weight(1f)) {
-                    LiveText("Follow Teams & Leagues", size = 26.sp, weight = FontWeight.Black)
+                    LiveText("Follow Teams & Leagues", size = 24.sp, weight = FontWeight.Black)
                     LiveText(
                         "Teams: their games, reminders and scoring alerts. Leagues: their schedule on My Sports.",
-                        color = colors.TextSecondary, size = 13.sp
+                        color = colors.TextSecondary, size = 13.sp, maxLines = 2
                     )
                 }
-                Box(Modifier.width(280.dp)) {
+                // Narrower search so the title is not cut off beside the side menu on a 1080p TV.
+                Box(Modifier.width(220.dp)) {
                     LiveTextField(value = query, onValueChange = { query = it }, hint = "Search teams and leagues", focusRequester = searchReq)
                 }
                 Spacer(Modifier.width(12.dp))
