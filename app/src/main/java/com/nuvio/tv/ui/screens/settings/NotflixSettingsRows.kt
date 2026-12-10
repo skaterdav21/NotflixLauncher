@@ -79,8 +79,8 @@ internal fun Modifier.notflixSettingsRowFocus(
                     subtitle = helpSubtitle,
                     curatedDescription = curatedText
                 )
-                // A row with no help text clears the panel, so it never describes the row focused before it.
-                helpState.focused = entry
+                // A row with no help text keeps the section's description but never the previous row's.
+                helpState.focused = entry ?: helpState.focused?.takeIf { it.id.startsWith("section.") }
             }
         }
     }.onPreviewKeyEvent { event ->
