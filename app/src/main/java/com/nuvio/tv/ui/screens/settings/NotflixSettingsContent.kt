@@ -86,6 +86,12 @@ internal fun NotflixSettingsContent(
                 ThemeSettingsContent(collectionManagerReturnToken = collectionManagerReturnToken,
                     onNavigateToCollections = onNavigateToCollections)
             }
+            NotflixSettingsPage.BROWSING -> Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                NotflixBrowseSettingsRows()
+                // Card size, how soon cards open and Home motion moved here from the Home page.
+                NotflixProjection(page) { ThemeSettingsContent(embedded = true) }
+            }
             NotflixSettingsPage.TRAILERS -> NotflixProjection(page) {
                 Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     ThemeSettingsContent(embedded = true)

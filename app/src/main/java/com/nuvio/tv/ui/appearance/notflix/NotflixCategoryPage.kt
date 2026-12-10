@@ -305,7 +305,8 @@ internal fun NotflixCategoryPage(
                     expandedKey.value = null
                     previewReadyKey.value = null
                     cardCursor.value = null
-                    if (expandable && key != null && !scrolling) {
+                    if (expandable && key != null && !scrolling &&
+                        com.nuvio.tv.ui.appearance.NotflixBrowseStyle.expandOnHover.value) { // Notflix Launcher switch
                         delay(cardOpenDelayMs)
                         expandedKey.value = key
                     }

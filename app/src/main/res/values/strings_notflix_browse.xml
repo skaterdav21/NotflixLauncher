@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notflix Launcher: Settings > Home > Browsing. English only for now (translatable="false" keeps
+     every language on this text until translations are added). -->
+<resources>
+    <string name="notflix_settings_browsing" translatable="false">Browsing</string>
+    <string name="notflix_browse_glide_title" translatable="false">Scrolling</string>
+    <string name="notflix_browse_glide_help" translatable="false">Pinned keeps the focused title at the left edge while the row glides beneath it. Edge moves a row only when focus reaches its edge.</string>
+    <string name="notflix_browse_glide_netflix" translatable="false">Pinned</string>
+    <string name="notflix_browse_glide_classic" translatable="false">Edge</string>
+    <string name="notflix_browse_speed_title" translatable="false">Glide speed</string>
+    <string name="notflix_browse_speed_help" translatable="false">How long rows take to glide to the next title.</string>
+    <string name="notflix_browse_speed_relaxed" translatable="false">Relaxed</string>
+    <string name="notflix_browse_speed_normal" translatable="false">Normal</string>
+    <string name="notflix_browse_speed_quick" translatable="false">Quick</string>
+    <string name="notflix_browse_expand_title" translatable="false">Open cards on focus</string>
+    <string name="notflix_browse_expand_help" translatable="false">Resting on a title opens its card with details, actions and a trailer preview. Off keeps every card closed.</string>
+    <string name="notflix_browse_shape_title" translatable="false">Open card shape</string>
+    <string name="notflix_browse_shape_help" translatable="false">Widescreen opens the card only as far as a 16:9 picture needs, so trailers fill it without cropping. Tall uses the larger classic card.</string>
+    <string name="notflix_browse_shape_widescreen" translatable="false">Widescreen 16:9</string>
+    <string name="notflix_browse_shape_tall" translatable="false">Tall</string>
+    <string name="notflix_browse_trailer_title" translatable="false">Trailer start</string>
+    <string name="notflix_browse_trailer_help" translatable="false">Quick plays the trailer moments after the card opens. Standard waits a little longer. Turn trailers off in Home › Trailers.</string>
+    <string name="notflix_browse_trailer_quick" translatable="false">Quick</string>
+    <string name="notflix_browse_trailer_normal" translatable="false">Standard</string>
+    <string name="notflix_browse_dim_title" translatable="false">Spotlight the open card</string>
+    <string name="notflix_browse_dim_help" translatable="false">Cards next to an open card fade back so it stands out.</string>
+    <string name="notflix_browse_immersive_title" translatable="false">Background art</string>
+    <string name="notflix_browse_immersive_help" translatable="false">While you browse the rows, the focused title\'s art fills the background behind them.</string>
+</resources>

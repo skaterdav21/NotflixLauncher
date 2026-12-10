@@ -175,7 +175,12 @@ internal fun rememberNotflixPreviewSession(
     val appearance = LocalAppearanceViewModel.current?.let { it.state.collectAsStateWithLifecycle().value } ?: AppearanceState()
     val presentation = LocalNotflixPresentation.current
     // M56: a slow opening also delays the clip; the preview never starts under a growing card.
-    val previewDwell = com.nuvio.tv.ui.appearance.NotflixVisualSpec.previewDwellMs(presentation.cardOpening)
+    // Notflix Launcher: Settings > Home > Browsing > Trailer start picks how soon after the card opens.
+    val trailerStart by com.nuvio.tv.ui.appearance.NotflixBrowseStyle.trailerStart.collectAsState()
+    val previewDwell = remember(trailerStart, presentation.cardOpening) {
+        com.nuvio.tv.ui.appearance.NotflixBrowseStyle.previewDwellMs(
+            com.nuvio.tv.ui.appearance.NotflixVisualSpec.cardOpenDelayMs(presentation.cardOpening))
+    }
     val pool = LocalTrailerPlayerPool.current
     val poolPlaying = pool?.let { it.isTrailerPlaying.collectAsState().value } ?: false
     val application = LocalContext.current.applicationContext

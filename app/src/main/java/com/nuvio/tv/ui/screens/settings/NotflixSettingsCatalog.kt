@@ -35,6 +35,8 @@ internal enum class NotflixSettingsPage(val section: NotflixSettingsSection, @pa
     SUBTITLES(NotflixSettingsSection.SUBTITLES, R.string.subtitle_dialog_title),
     SUBTITLES_ADVANCED(NotflixSettingsSection.SUBTITLES, R.string.notflix_settings_advanced_options),
     HOME(NotflixSettingsSection.HOME, R.string.notflix_settings_home),
+    /** Notflix Launcher: how Home browses (glide, card opening and size, 16:9 cards, trailers, background). */
+    BROWSING(NotflixSettingsSection.HOME, R.string.notflix_settings_browsing),
     INTRO(NotflixSettingsSection.HOME, R.string.notflix_intro_enabled),
     CONTINUE_WATCHING(NotflixSettingsSection.HOME, R.string.layout_section_continue_watching),
     TRAILERS(NotflixSettingsSection.HOME, R.string.notflix_settings_trailers),
@@ -125,7 +127,7 @@ internal fun notflixSettingsChildren(page: NotflixSettingsPage, primary: Boolean
             NotflixSettingsPage.PLAYER, NotflixSettingsPage.UP_NEXT, NotflixSettingsPage.STREAMS)
         NotflixSettingsPage.PLAYER -> listOf(NotflixSettingsPage.INTERFACE)
         NotflixSettingsPage.SUBTITLES -> listOf(NotflixSettingsPage.SUBTITLES_ADVANCED)
-        NotflixSettingsPage.HOME -> listOf(NotflixSettingsPage.COLLECTION_MANAGER, NotflixSettingsPage.HOME_COLLECTION,
+        NotflixSettingsPage.HOME -> listOf(NotflixSettingsPage.BROWSING, NotflixSettingsPage.COLLECTION_MANAGER, NotflixSettingsPage.HOME_COLLECTION,
             NotflixSettingsPage.CONTINUE_WATCHING, NotflixSettingsPage.TRAILERS,
             NotflixSettingsPage.INTRO, NotflixSettingsPage.HOME_ADVANCED)
         NotflixSettingsPage.HOME_ADVANCED -> listOf(NotflixSettingsPage.THEME, NotflixSettingsPage.HOME_CONTENT,
@@ -196,8 +198,7 @@ internal object NotflixSettingsCatalog {
         "PlaybackSubtitleSettings.sub_size", "PlaybackSubtitleSettings.sub_vertical_offset",
         "PlaybackSubtitleSettings.sub_text_color", "PlaybackSubtitleSettings.sub_outline",
         "PlaybackSubtitleSettings.sub_custom_font")
-    val homeBasic = setOf("AppearanceSelectionContent.notflix_home_motion_title", "AppearanceSelectionContent.notflix_card_open_title",
-        "AppearanceSelectionContent.notflix_card_size_title", "AppearanceSelectionContent.notflix_ui_sounds",
+    val homeBasic = setOf("AppearanceSelectionContent.notflix_ui_sounds",
         "AppearanceSelectionContent.notflix_wikipedia_enabled")
 
     val locations: List<NotflixSettingLocation> = notflixSettingsInventory()

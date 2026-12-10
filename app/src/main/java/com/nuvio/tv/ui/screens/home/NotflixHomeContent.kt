@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.home
 
+import com.nuvio.tv.ui.appearance.NotflixBrowseStyle
+
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.shape.CircleShape
@@ -684,6 +686,7 @@ fun NotflixHomeContent(
         // Notflix Launcher: glide on single presses; while a key is held, jump so focus keeps up.
         val now = android.os.SystemClock.uptimeMillis()
         val glide = !reducedHome && now - lastRequestAt[0] > NOTFLIX_HOLD_GAP_MS
+        val netflixGlide = NotflixBrowseStyle.glide.value == NotflixBrowseStyle.Glide.NETFLIX
         lastRequestAt[0] = now
         val targetIndex = itemIndex.coerceIn(0, row.tiles.lastIndex.coerceAtLeast(0))
         val tile = row.tiles.getOrNull(targetIndex)
@@ -744,9 +747,9 @@ fun NotflixHomeContent(
                             else -with(density) { (Spec.NAV_HEIGHT + 80).dp.roundToPx() }
                             val onScreen = column.layoutInfo.visibleItemsInfo.firstOrNull { it.index == columnItem }
                             // Notflix Launcher: a row already on screen glides into place while focus moves now.
-                            if (glide && onScreen != null && rowStates[destination.key] != null) {
+                            if ((glide || netflixGlide) && !reducedHome && onScreen != null && rowStates[destination.key] != null) {
                                 val distance = (onScreen.offset + columnOffset).toFloat()
-                                scope.launch { column.animateScrollBy(distance, NotflixGlide) }
+                                scope.launch { column.animateScrollBy(distance, if (glide) NotflixBrowseStyle.glideSpec() else NotflixBrowseStyle.heldGlideSpec()) }
                             } else column.scrollToItem(columnItem, columnOffset)
                             if (rowStates[destination.key] == null) {
                                 withFrameNanos { }
@@ -759,7 +762,24 @@ fun NotflixHomeContent(
                         val visibleTiles = rowState?.layoutInfo?.visibleItemsInfo.orEmpty()
                         val nextToVisible = visibleTiles.isNotEmpty() &&
                             (index == visibleTiles.last().index + 1 || index == visibleTiles.first().index - 1)
-                        if (destination.tiles.isNotEmpty() && rowState != null && visibleTiles.none { it.index == index }) {
+                        if (netflixGlide && destination.tiles.isNotEmpty() && rowState != null) {
+                            // Netflix: focus stays at the row's left edge and the row glides beneath it.
+                            val gap = with(density) { 7.dp.toPx() }
+                            val info = visibleTiles.firstOrNull { it.index == index }
+                            val distance: Float? = when {
+                                info != null -> info.offset.toFloat()
+                                nextToVisible && index > visibleTiles.last().index ->
+                                    (visibleTiles.last().offset + visibleTiles.last().size + gap)
+                                nextToVisible -> (visibleTiles.first().offset - visibleTiles.first().size - gap)
+                                else -> null
+                            }
+                            if (distance == null) { rowState.scrollToItem(index); rowScrolled = true }
+                            else if (distance != 0f) {
+                                if (reducedHome) { rowState.scrollBy(distance); rowScrolled = true }
+                                else scope.launch { rowState.animateScrollBy(distance,
+                                    if (glide) NotflixBrowseStyle.glideSpec() else NotflixBrowseStyle.heldGlideSpec()) }
+                            }
+                        } else if (destination.tiles.isNotEmpty() && rowState != null && visibleTiles.none { it.index == index }) {
                             if (glide && nextToVisible) {
                                 // Notflix Launcher: one card past the edge slides in instead of the row jumping.
                                 val gap = with(density) { 7.dp.toPx() }
@@ -772,11 +792,11 @@ fun NotflixHomeContent(
                                     val edge = visibleTiles.first()
                                     edge.offset - edge.size - gap - start
                                 }
-                                scope.launch { rowState.animateScrollBy(distance, NotflixGlide) }
+                                scope.launch { rowState.animateScrollBy(distance, NotflixBrowseStyle.glideSpec()) }
                             } else rowState.scrollToItem(index)
                             rowScrolled = true
                         }
-                        rowState?.layoutInfo?.visibleItemsInfo?.firstOrNull { it.index == index }?.let { info ->
+                        if (!netflixGlide) rowState?.layoutInfo?.visibleItemsInfo?.firstOrNull { it.index == index }?.let { info ->
                             val start = rowState.layoutInfo.viewportStartOffset + margin
                             val end = rowState.layoutInfo.viewportEndOffset - margin
                             val distance = when {
@@ -785,7 +805,7 @@ fun NotflixHomeContent(
                                 else -> 0f
                             }
                             if (distance != 0f) {
-                                if (glide) scope.launch { rowState.animateScrollBy(distance.toFloat(), NotflixGlide) }
+                                if (glide) scope.launch { rowState.animateScrollBy(distance.toFloat(), NotflixBrowseStyle.glideSpec()) }
                                 else { rowState.scrollBy(distance.toFloat()); rowScrolled = true }
                             }
                         }
@@ -964,7 +984,8 @@ fun NotflixHomeContent(
                 val row = latestRows.find { it.key == saved.rowKey } ?: return@collectLatest
                 val tile = row.tiles.find { it.key == saved.itemKey } ?: return@collectLatest
                 tile.meta?.let(latestOnFocusedMeta)
-                if (!row.wide && tile.meta != null && expanded != "${row.key}|${tile.key}") {
+                if (!row.wide && tile.meta != null && expanded != "${row.key}|${tile.key}" &&
+                    NotflixBrowseStyle.expandOnHover.value) {
                     delay(cardOpenDelayMs)
                     if (!navigation.topFocused) {
                         expanded = "${row.key}|${tile.key}"
@@ -1047,6 +1068,22 @@ fun NotflixHomeContent(
                 } else false
             }
     ) {
+    // Notflix Launcher: the focused title's art behind the rows while browsing (Settings > Home > Browsing).
+    val immersive by NotflixBrowseStyle.immersiveBackground.collectAsState()
+    val immersiveUrl by produceState<String?>(null, immersive, reducedHome) {
+        if (!immersive || reducedHome) { value = null; return@produceState }
+        snapshotFlow {
+            val record = focused
+            if (!navigation.homeBrowsing || navigation.topFocused || record == null) null
+            else latestRows.firstOrNull { it.key == record.rowKey }?.tiles?.firstOrNull { it.key == record.itemKey }
+                ?.let { it.backdrop ?: it.meta?.background ?: it.meta?.landscapePoster }?.takeIf { it.isNotBlank() }
+        }.distinctUntilChanged().collectLatest { next ->
+            // Held keys skip the titles passed on the way; only a resting focus loads art.
+            if (next != null) delay(380)
+            value = next
+        }
+    }
+    if (immersive && !reducedHome) NotflixImmersiveBackground(immersiveUrl, previewSession?.binding ?: state.notflixCatalog.context)
     CompositionLocalProvider(LocalBringIntoViewSpec provides noAutomaticScroll) {
         LazyColumn(
             state = column, contentPadding = PaddingValues(bottom = 24.dp),
@@ -1424,10 +1461,6 @@ private val NotflixSnappyEasing = CubicBezierEasing(0.16f, 1f, 0.3f, 1f)
 
 private val directions = setOf(Key.DirectionUp, Key.DirectionDown, Key.DirectionLeft, Key.DirectionRight)
 
-/** Notflix Launcher: how Home rows glide to the focused card (Netflix-like ease, quick enough for a remote). */
-private val NotflixGlide: androidx.compose.animation.core.AnimationSpec<Float> =
-    androidx.compose.animation.core.tween(durationMillis = 240, easing = androidx.compose.animation.core.FastOutSlowInEasing)
-
 /** Presses closer together than this are a held key: rows jump instead of gliding so focus never lags. */
 private const val NOTFLIX_HOLD_GAP_MS = 140L
 
@@ -1512,7 +1545,7 @@ private fun NotflixRow(
             withFrameNanos { }
             val info = horizontal.layoutInfo.visibleItemsInfo.firstOrNull { it.index == target }
             if (info != null) {
-                val overflow = info.offset + with(density) { (Spec.expandedWidth(cardSize) + 8).dp.toPx() } - horizontal.layoutInfo.viewportEndOffset
+                val overflow = info.offset + with(density) { (NotflixBrowseStyle.expandedWidth(cardSize) + 8).dp.toPx() } - horizontal.layoutInfo.viewportEndOffset
                 if (overflow > 0) {
                     if (reducedMotion) horizontal.scrollBy(overflow) else horizontal.animateScrollBy(overflow)
                 }
@@ -1623,7 +1656,13 @@ private fun NotflixRow(
                         onCursor(current.copy(armed = false))
                     }
                 }
-                val cardModifier = Modifier.focusRequester(requester).onFocusChanged {
+                // Notflix Launcher: the cards beside an open card step back so it stands out (Settings > Home > Browsing).
+                val dimAround by NotflixBrowseStyle.dimAroundExpanded.collectAsState()
+                val stepBack = dimAround && !reducedMotion && expanded != null && expanded != identity &&
+                    expanded.startsWith("${row.key}|")
+                val dimAlpha = animateFloatAsState(if (stepBack) 0.45f else 1f,
+                    tween(220, easing = NotflixBrowseStyle.NetflixEase), label = "notflix-dim-around")
+                val cardModifier = Modifier.graphicsLayer { alpha = dimAlpha.value }.focusRequester(requester).onFocusChanged {
                     if (it.isFocused) onFocused(index, tile)
                     onActualFocus(identity, it.isFocused)
                 }
@@ -1740,7 +1779,11 @@ internal fun NotflixCard(tile: NotflixTile, identity: String, wide: Boolean, exp
     // M32: browsing branches already return identical sizes (NotflixVisualSpec), so this card no
     // longer reads homeBrowsing; the texture is the same and row items stop invalidating on it.
     val collapsedWidth = Spec.posterWidth(cardSize)
-    val targetWidth = (if (wide) Spec.wideWidth(cardSize) else if (expanded) Spec.expandedWidth(cardSize) else collapsedWidth).dp
+    // Notflix Launcher: Widescreen opens the card only as far as a 16:9 art box needs (Settings > Home > Browsing).
+    val expandShape by NotflixBrowseStyle.expandShape.collectAsState()
+    val widescreen = expandShape == NotflixBrowseStyle.ExpandShape.WIDESCREEN && besidePanelHeight == null
+    val openWidth = if (widescreen) NotflixBrowseStyle.widescreenExpandedWidth(cardSize) else Spec.expandedWidth(cardSize)
+    val targetWidth = (if (wide) Spec.wideWidth(cardSize) else if (expanded) openWidth else collapsedWidth).dp
     // M64: the expanded card keeps its current height room so the panel never clips at Small.
     val targetHeight = when {
         wide -> Spec.wideHeight(cardSize).dp
@@ -1835,7 +1878,9 @@ internal fun NotflixCard(tile: NotflixTile, identity: String, wide: Boolean, exp
             }
         } else if (expanded && !wide) Column(Modifier.fillMaxSize()) {
             CardArtwork(tile, tile.backdrop ?: tile.poster, true,
-                Modifier.fillMaxWidth().weight(1f - Spec.PANEL_WEIGHT).testTag("notflix-card-art-$identity"),
+                (if (widescreen) Modifier.wrapContentWidth(Alignment.Start, unbounded = true)
+                    .requiredWidth(openWidth.dp).aspectRatio(16f / 9f)
+                else Modifier.fillMaxWidth().weight(1f - Spec.PANEL_WEIGHT)).testTag("notflix-card-art-$identity"),
                 contentAlpha = { contentAlpha.value }, trailerFocused = trailerFocused,
                 sharpImage = if (tile.backdrop.isNullOrBlank() && focusedLook && Spec.SHARPER_FOCUSED_POSTER)
                     sharperPosterUrl(tile.poster) else null) {
@@ -1843,9 +1888,9 @@ internal fun NotflixCard(tile: NotflixTile, identity: String, wide: Boolean, exp
             }
             // Claude (M69 review): anchored at the start, like the beside panel. Centred, the clip hid
             // its leading edge (Play) for most of the opening now that the panel no longer fades in.
-            val panel = Modifier.weight(Spec.PANEL_WEIGHT)
+            val panel = Modifier.weight(if (widescreen) 1f else Spec.PANEL_WEIGHT)
                 .wrapContentWidth(Alignment.Start, unbounded = true)
-                .requiredWidth(Spec.expandedWidth(cardSize).dp)
+                .requiredWidth(openWidth.dp)
                 .fillMaxHeight().padding(Spec.PANEL_PADDING.dp)
                 .testTag("notflix-card-panel-$identity")
             // M29: the larger portrait panel had empty space (promoter); two synopsis lines fill it.

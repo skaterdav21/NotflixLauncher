@@ -134,6 +134,7 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
             runCatching { com.nuvio.tv.core.launcher.LauncherIdleCompile.arm(this) } // Launcher: speed-up compile at standby
         }
         com.nuvio.tv.ui.screens.home.NotflixCountryPreference.initialize(this)
+        com.nuvio.tv.ui.appearance.NotflixBrowseStyle.initialize(this) // Notflix Launcher: Netflix-style browsing switches
         com.nuvio.tv.ui.appearance.NotflixAccent.initialize(this)
         com.nuvio.tv.ui.screens.search.NotflixSearchModePreference.initialize(this)
         com.nuvio.tv.data.local.NotflixTitleFeedbackStore.initialize(this)
