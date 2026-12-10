@@ -907,7 +907,7 @@ class TmdbMetadataServiceTest {
             )
         )
 
-        val service = TmdbMetadataService(api)
+        val service = TmdbMetadataService(api, integrationConfig)
         val detail = service.fetchPersonDetail(personId = 600, language = "en")
 
         assertNotNull(detail)

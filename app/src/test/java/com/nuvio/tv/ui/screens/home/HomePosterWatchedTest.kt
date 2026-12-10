@@ -143,7 +143,12 @@ class HomePosterWatchedTest {
             trailerPlayerPool = mockk(relaxed = true),
             backgroundTrailerController = mockk(relaxed = true),
             streamRepository = mockk(relaxed = true),
-            directDebridResolver = mockk(relaxed = true)
+            directDebridResolver = mockk(relaxed = true),
+            ageGate = com.nuvio.tv.core.profile.disabledAgeGate(),
+            tmdbAvailability = mockk(relaxed = true),
+            hiddenTitlesRepository = mockk<com.nuvio.tv.domain.repository.HiddenTitlesRepository> {
+                every { observe(any()) } returns flowOf(emptySet())
+            }
         )
         viewModel.startupGracePeriodActive = false
         viewModel.currentTmdbSettings = TmdbSettings(enabled = false)

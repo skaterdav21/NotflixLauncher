@@ -158,7 +158,14 @@ class NotflixCatalogLedgerTest {
             profileManager = manager, tvRecommendationManager = mockk(relaxed = true),
             ageGate = disabledAgeGate(), tmdbAvailability = mockk(relaxed = true),
             hiddenTitlesRepository = hiddenTitlesRepository,
-            serverCatalog = mockk(relaxed = true)
+            serverCatalog = mockk(relaxed = true),
+            onDemandRepository = mockk(relaxed = true),
+            liveTvPreferences = mockk(relaxed = true),
+            homeLiveRows = com.nuvio.tv.livetv.home.mockHomeLiveRows(),
+            trailerPlayerPool = mockk(relaxed = true),
+            backgroundTrailerController = mockk(relaxed = true),
+            streamRepository = mockk(relaxed = true),
+            directDebridResolver = mockk(relaxed = true)
         )
     }
 }

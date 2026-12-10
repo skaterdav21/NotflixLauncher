@@ -64,7 +64,8 @@ class TraktAuthServiceTest {
             context = mockk<Context>(relaxed = true),
             traktApi = traktApi,
             traktAuthDataStore = traktAuthDataStore,
-            authSessionNoticeDataStore = authSessionNoticeDataStore
+            authSessionNoticeDataStore = authSessionNoticeDataStore,
+            integrationConfig = io.mockk.mockk(relaxed = true)
         )
 
         assertFalse(service.refreshTokenIfNeeded(force = true))

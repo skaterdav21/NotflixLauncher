@@ -45,7 +45,9 @@ class CatalogCustomizationStoreTest {
         factory=ProfileDataStoreFactory(context);layout=LayoutPreferenceDataStore(factory,manager);collections=CollectionsDataStore(context,factory,manager)
         val repo=mockk<AddonRepository>();every{repo.getInstalledAddons()} returns installed
         val servers=mockk<ServerCatalog>();every{servers.addons} returns MutableStateFlow(emptyList())
-        vm=CatalogOrderViewModel(repo,collections,layout,sync,servers);owner.put("catalogs",vm)
+        val liveRows=mockk<com.nuvio.tv.livetv.home.HomeLiveRows>()
+        every{liveRows.rows} returns MutableStateFlow(emptyList());every{liveRows.names} returns MutableStateFlow(emptyMap())
+        vm=CatalogOrderViewModel(repo,collections,layout,sync,servers,liveRows);owner.put("catalogs",vm)
     }
     private suspend fun awaitItems(count:Int=4,predicate:(CatalogOrderUiState)->Boolean={true}):CatalogOrderUiState =
         withTimeout(10_000){vm.uiState.first{!it.isLoading && it.items.size==count && predicate(it)}}
@@ -134,3 +136,9 @@ class CatalogCustomizationStoreTest {
         assertTrue(hidden.items.any{it.addonName=="a"});assertTrue(hidden.items.any{it.addonName=="b"})
     }
 }
+
+// The launcher replaced one-step moveUp/moveDown with a move mode (enter, drag, confirm).
+// These helpers drive that mode one step so the original persistence checks still apply.
+private fun CatalogOrderViewModel.moveStep(key:String,direction:Int){enterMoveMode(key);moveDuringDrag(key,direction);confirmMove()}
+private fun CatalogOrderViewModel.moveUp(key:String)=moveStep(key,-1)
+private fun CatalogOrderViewModel.moveDown(key:String)=moveStep(key,1)
