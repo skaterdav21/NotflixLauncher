@@ -44,9 +44,8 @@ PKG=$(adb shell pm list packages | grep -o 'com.nuvio.tv.notflixlauncher[a-z.]*'
 echo "package $PKG" >> steps.txt
 if [ "$MODE" = tv ]; then
   adb shell settings put system accelerometer_rotation 0
-  adb shell wm size 1080x1920
+  adb shell wm size 1920x1080   # wider than tall, so the app picks the TV layout
   adb shell wm density 320
-  adb shell settings put system user_rotation 1
   sleep 3
   echo "tv mode: $(adb shell wm size | tr '\n' ' ') $(adb shell wm density | tr '\n' ' ')" >> steps.txt
 fi

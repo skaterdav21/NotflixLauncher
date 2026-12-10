@@ -36,7 +36,7 @@ internal fun NotflixStreamStage(
 ) {
     val backLabel = stringResource(R.string.action_back)
     Box(Modifier.fillMaxSize().testTag("notflix_stream_stage")) {
-        NotflixWordmark(height = 15.dp, modifier = Modifier.padding(start = 34.dp, top = 16.dp))
+        NotflixWordmark(height = 15.dp, modifier = Modifier.padding(start = if (com.nuvio.tv.mobile.rememberIsMobileView()) 64.dp else 34.dp, top = 16.dp))
         Row(Modifier.fillMaxSize().padding(start = if (isEpisode) 80.dp else 64.dp,
             end = 34.dp, top = 52.dp, bottom = 16.dp), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
             left(Modifier.weight(1f).fillMaxHeight())

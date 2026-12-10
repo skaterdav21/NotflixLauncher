@@ -62,7 +62,7 @@ internal fun NotflixDetailStage(
         }
     }
     Box(Modifier.fillMaxWidth().height(LocalConfiguration.current.screenHeightDp.dp).testTag("notflix_detail_stage")) {
-        com.nuvio.tv.ui.appearance.NotflixWordmark(18.dp, Modifier.padding(start = 34.dp, top = 16.dp))
+        com.nuvio.tv.ui.appearance.NotflixWordmark(18.dp, Modifier.padding(start = if (com.nuvio.tv.mobile.rememberIsMobileView()) 64.dp else 34.dp, top = 16.dp))
         Row(Modifier.fillMaxSize().padding(start = if (series) 80.dp else 64.dp, end = 34.dp, top = 52.dp, bottom = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(24.dp)) {
             Box(Modifier.weight(1f).fillMaxHeight().testTag("notflix_detail_copy")) { hero() }
