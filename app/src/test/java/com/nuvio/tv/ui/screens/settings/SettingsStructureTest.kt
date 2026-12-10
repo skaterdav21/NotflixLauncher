@@ -115,7 +115,7 @@ class SettingsStructureTest {
     fun `nuvio appearance keeps the documented layout sections`() {
         assertEquals(
             listOf(
-                LayoutSection.HOME_LAYOUT, LayoutSection.HOME_CONTENT, LayoutSection.SIDEBAR,
+                LayoutSection.HOME_LAYOUT, LayoutSection.HOME_CONTENT, LayoutSection.HOME_ROWS, LayoutSection.SIDEBAR,
                 LayoutSection.CONTINUE_WATCHING, LayoutSection.FOCUSED_POSTER, LayoutSection.POSTER_CARD,
                 LayoutSection.CARD_DEPTH, LayoutSection.CUSTOM_POSTERS, LayoutSection.DETAIL_PAGE, LayoutSection.STREAMS
             ),
