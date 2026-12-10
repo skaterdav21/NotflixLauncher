@@ -616,7 +616,10 @@ internal fun PlayButton(
             containerColor = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.08f),
             focusedContainerColor = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.32f),
             contentColor = androidx.compose.ui.graphics.Color.White,
-            focusedContentColor = androidx.compose.ui.graphics.Color.White
+            focusedContentColor = androidx.compose.ui.graphics.Color.White,
+            // "Playback unavailable" has to stay readable: the default disabled colours are dark on dark.
+            disabledContainerColor = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.05f),
+            disabledContentColor = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.6f)
         ),
         shape = ButtonDefaults.shape(
             shape = RoundedCornerShape(if (notflix) 4.dp else 8.dp)
