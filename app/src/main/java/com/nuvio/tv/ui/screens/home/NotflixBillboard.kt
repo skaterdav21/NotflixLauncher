@@ -150,7 +150,12 @@ internal fun NotflixBillboard(
         Box(Modifier.fillMaxHeight().fillMaxWidth(.75f).background(BillboardHorizontalScrim))
         // The top darkening comes from the Notflix bar gradient that already sits over this band.
         Box(Modifier.align(Alignment.BottomStart).fillMaxWidth().fillMaxHeight(.42f).background(BillboardVerticalScrim))
-        Column(Modifier.align(Alignment.BottomStart).width(420.dp).padding(start = Spec.GUTTER.dp, bottom = 32.dp)
+        // Phone (portrait): the 420dp copy column and the bottom-right markers would run off a narrow screen
+        // and over the buttons, so the copy fills the width and the markers sit centred beneath it.
+        val mobile = com.nuvio.tv.mobile.rememberIsMobileView()
+        Column(Modifier.align(Alignment.BottomStart)
+            .then(if (mobile) Modifier.fillMaxWidth().padding(end = Spec.GUTTER.dp) else Modifier.width(420.dp))
+            .padding(start = Spec.GUTTER.dp, bottom = if (mobile) 40.dp else 32.dp)
             .testTag("notflix-editorial-copy"), verticalArrangement = Arrangement.spacedBy(7.dp)) {
             Box(Modifier.fillMaxWidth().graphicsLayer { alpha = if (reduced) 1f else copyAlpha.value }
                 .testTag("notflix-billboard-visible-copy")) {
@@ -165,7 +170,9 @@ internal fun NotflixBillboard(
                     symbol = "ⓘ", primary = onPlay == null, enabled = actionsReady, activationToken = binding to identity, onFocus = { onFocus(BillboardAction.INFO) }, onKey = { onKey(BillboardAction.INFO, it) }, onClick = onInfo)
             }
         }
-        if (count > 1) Row(Modifier.align(Alignment.BottomEnd).padding(end = Spec.GUTTER.dp, bottom = 36.dp),
+        if (count > 1) Row(
+            if (mobile) Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp)
+            else Modifier.align(Alignment.BottomEnd).padding(end = Spec.GUTTER.dp, bottom = 36.dp),
             horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
             val confirmSound = rememberNotflixConfirmSound()
             repeat(count) { position ->
@@ -207,7 +214,7 @@ private fun BillboardCopy(item: MetaPreview) {
                 color = Spec.Text, fontSize = 11.sp, lineHeight = 14.sp, letterSpacing = 1.sp, fontFamily = Spec.BodyFont)
         }
         if (!item.logo.isNullOrBlank() && !logoFailed) AsyncImage(item.logo, item.name,
-            Modifier.widthIn(max = 280.dp).height(74.dp), contentScale = ContentScale.Fit, alignment = Alignment.CenterStart,
+            Modifier.fillMaxWidth().widthIn(max = 280.dp).height(74.dp), contentScale = ContentScale.Fit, alignment = Alignment.CenterStart,
             onError = { logoFailed = true })
         else Text(item.name, color = Spec.Text, fontFamily = Spec.BodyFont, fontSize = 36.sp, lineHeight = 40.sp,
             fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis)
