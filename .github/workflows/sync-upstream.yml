@@ -52,11 +52,21 @@ jobs:
           # Upstream workflows are not used here; drop any a merge brought back.
           for wf in .github/workflows/*.yml; do
             case "$(basename "$wf")" in
-              build.yml|sync-upstream.yml) ;;
+              build.yml|sync-upstream.yml|crash-check.yml|tests.yml) ;;
               *) git rm -q "$wf" ;;
             esac
           done
           if ! git diff --cached --quiet; then git commit -qm "Sync: keep only Notflix Launcher workflows"; fi
+
+          # A merge can bring back Nuvio names and art: reapply the Notflix branding when anything came in.
+          if [ "$(git rev-parse HEAD)" != "$start" ]; then
+            pip install -q cairosvg >/dev/null 2>&1 || true
+            for script in scripts/notflix_brand_assets.py scripts/notflix_brand_strings.py scripts/notflix_brand_web.py; do
+              [ -f "$script" ] && python3 "$script" || echo "$script did not run"
+            done
+            git add -A app scripts 2>/dev/null
+            if ! git diff --cached --quiet; then git commit -qm "Sync: reapply Notflix branding"; fi
+          fi
 
           {
             echo "changed=$([ "$(git rev-parse HEAD)" != "$start" ] && echo true || echo false)"
@@ -67,7 +77,13 @@ jobs:
 
       - name: Push
         if: steps.merge.outputs.changed == 'true'
-        run: git push origin HEAD:main
+        # Merge in anything pushed while this ran, instead of failing on a race.
+        run: |
+          for i in 1 2 3; do
+            git push origin HEAD:main && exit 0
+            git pull --no-rebase --no-edit -q origin main || { git merge --abort; exit 1; }
+          done
+          exit 1
 
       - name: Start a build
         if: steps.merge.outputs.changed == 'true'
