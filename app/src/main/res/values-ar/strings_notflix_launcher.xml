@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notflix Launcher: the Launcher section of Notflix's settings. -->
+<resources>
+    <string name="notflix_settings_launcher">المشغّل</string>
+    <string name="notflix_settings_launcher_menu">القائمة والميزات</string>
+    <string name="notflix_settings_launcher_sports">الرياضة</string>
+    <string name="notflix_settings_launcher_onetube">OneTube</string>
+    <string name="notflix_settings_launcher_calendar">التقويم</string>
+    <string name="notflix_settings_help_section_launcher">إعدادات المشغّل نفسه: زر الصفحة الرئيسية وأزرار جهاز التحكم والقائمة والبث المباشر والرياضة وOneTube والتقويم والتنزيلات وVPN.</string>
+</resources>

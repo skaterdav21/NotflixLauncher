@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notflix Launcher: the Launcher section of Notflix's settings. -->
+<resources>
+    <string name="notflix_settings_launcher">启动器</string>
+    <string name="notflix_settings_launcher_menu">菜单与功能</string>
+    <string name="notflix_settings_launcher_sports">体育</string>
+    <string name="notflix_settings_launcher_onetube">OneTube</string>
+    <string name="notflix_settings_launcher_calendar">日历</string>
+    <string name="notflix_settings_help_section_launcher">启动器自身的设置：主页键、遥控器按键、菜单、直播电视、体育、OneTube、日历、下载和 VPN。</string>
+</resources>

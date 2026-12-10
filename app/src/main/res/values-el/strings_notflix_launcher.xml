@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notflix Launcher: the Launcher section of Notflix's settings. -->
+<resources>
+    <string name="notflix_settings_launcher">Εκκινητής</string>
+    <string name="notflix_settings_launcher_menu">Μενού και λειτουργίες</string>
+    <string name="notflix_settings_launcher_sports">Αθλητικά</string>
+    <string name="notflix_settings_launcher_onetube">OneTube</string>
+    <string name="notflix_settings_launcher_calendar">Ημερολόγιο</string>
+    <string name="notflix_settings_help_section_launcher">Οι ρυθμίσεις του ίδιου του εκκινητή: το κουμπί Αρχική, τα κουμπιά του τηλεχειριστηρίου, το μενού, η ζωντανή TV, τα Αθλητικά, το OneTube, το Ημερολόγιο, οι λήψεις και το VPN.</string>
+</resources>

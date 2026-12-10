@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notflix Launcher: the Launcher section of Notflix's settings. -->
+<resources>
+    <string name="notflix_settings_launcher">משגר</string>
+    <string name="notflix_settings_launcher_menu">תפריט ותכונות</string>
+    <string name="notflix_settings_launcher_sports">ספורט</string>
+    <string name="notflix_settings_launcher_onetube">OneTube</string>
+    <string name="notflix_settings_launcher_calendar">לוח שנה</string>
+    <string name="notflix_settings_help_section_launcher">ההגדרות של המשגר עצמו: לחצן הבית, לחצני השלט, התפריט, טלוויזיה חיה, ספורט, OneTube, לוח שנה, הורדות ו-VPN.</string>
+</resources>

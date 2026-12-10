@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notflix Launcher: the Launcher section of Notflix's settings. -->
+<resources>
+    <string name="notflix_settings_launcher">Zaganjalnik</string>
+    <string name="notflix_settings_launcher_menu">Meni in funkcije</string>
+    <string name="notflix_settings_launcher_sports">Šport</string>
+    <string name="notflix_settings_launcher_onetube">OneTube</string>
+    <string name="notflix_settings_launcher_calendar">Koledar</string>
+    <string name="notflix_settings_help_section_launcher">Nastavitve samega zaganjalnika: gumb Domov, gumbi daljinca, meni, TV v živo, Šport, OneTube, Koledar, prenosi in VPN.</string>
+</resources>

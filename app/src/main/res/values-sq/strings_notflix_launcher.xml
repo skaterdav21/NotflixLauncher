@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notflix Launcher: the Launcher section of Notflix's settings. -->
+<resources>
+    <string name="notflix_settings_launcher">Nisësi</string>
+    <string name="notflix_settings_launcher_menu">Menyja dhe veçoritë</string>
+    <string name="notflix_settings_launcher_sports">Sport</string>
+    <string name="notflix_settings_launcher_onetube">OneTube</string>
+    <string name="notflix_settings_launcher_calendar">Kalendari</string>
+    <string name="notflix_settings_help_section_launcher">Cilësimet e vetë nisësit: butoni Kreu, butonat e telekomandës, menyja, TV live, Sport, OneTube, Kalendari, shkarkimet dhe VPN.</string>
+</resources>

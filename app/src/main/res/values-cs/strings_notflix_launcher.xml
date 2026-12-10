@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notflix Launcher: the Launcher section of Notflix's settings. -->
+<resources>
+    <string name="notflix_settings_launcher">Spouštěč</string>
+    <string name="notflix_settings_launcher_menu">Nabídka a funkce</string>
+    <string name="notflix_settings_launcher_sports">Sport</string>
+    <string name="notflix_settings_launcher_onetube">OneTube</string>
+    <string name="notflix_settings_launcher_calendar">Kalendář</string>
+    <string name="notflix_settings_help_section_launcher">Vlastní nastavení spouštěče: tlačítko Domů, tlačítka ovladače, nabídka, živé vysílání, Sport, OneTube, Kalendář, stahování a VPN.</string>
+</resources>

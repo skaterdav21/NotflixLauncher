@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notflix Launcher: the Launcher section of Notflix's settings. -->
+<resources>
+    <string name="notflix_settings_launcher">Lansator</string>
+    <string name="notflix_settings_launcher_menu">Meniu și funcții</string>
+    <string name="notflix_settings_launcher_sports">Sport</string>
+    <string name="notflix_settings_launcher_onetube">OneTube</string>
+    <string name="notflix_settings_launcher_calendar">Calendar</string>
+    <string name="notflix_settings_help_section_launcher">Setările lansatorului: butonul Acasă, butoanele telecomenzii, meniul, TV live, Sport, OneTube, Calendar, descărcări și VPN.</string>
+</resources>

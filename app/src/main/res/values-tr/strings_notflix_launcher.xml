@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notflix Launcher: the Launcher section of Notflix's settings. -->
+<resources>
+    <string name="notflix_settings_launcher">Başlatıcı</string>
+    <string name="notflix_settings_launcher_menu">Menü ve özellikler</string>
+    <string name="notflix_settings_launcher_sports">Spor</string>
+    <string name="notflix_settings_launcher_onetube">OneTube</string>
+    <string name="notflix_settings_launcher_calendar">Takvim</string>
+    <string name="notflix_settings_help_section_launcher">Başlatıcının kendi ayarları: Ana ekran düğmesi, kumanda düğmeleri, menü, Canlı TV, Spor, OneTube, Takvim, indirmeler ve VPN.</string>
+</resources>

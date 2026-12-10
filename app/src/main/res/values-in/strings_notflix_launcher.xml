@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notflix Launcher: the Launcher section of Notflix's settings. -->
+<resources>
+    <string name="notflix_settings_launcher">Peluncur</string>
+    <string name="notflix_settings_launcher_menu">Menu &amp; Fitur</string>
+    <string name="notflix_settings_launcher_sports">Olahraga</string>
+    <string name="notflix_settings_launcher_onetube">OneTube</string>
+    <string name="notflix_settings_launcher_calendar">Kalender</string>
+    <string name="notflix_settings_help_section_launcher">Pengaturan peluncur itu sendiri: tombol Beranda, tombol remote, menu, TV Langsung, Olahraga, OneTube, Kalender, unduhan, dan VPN.</string>
+</resources>

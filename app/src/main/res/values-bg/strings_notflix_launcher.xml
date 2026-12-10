@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notflix Launcher: the Launcher section of Notflix's settings. -->
+<resources>
+    <string name="notflix_settings_launcher">Стартер</string>
+    <string name="notflix_settings_launcher_menu">Меню и функции</string>
+    <string name="notflix_settings_launcher_sports">Спорт</string>
+    <string name="notflix_settings_launcher_onetube">OneTube</string>
+    <string name="notflix_settings_launcher_calendar">Календар</string>
+    <string name="notflix_settings_help_section_launcher">Собствените настройки на стартера: бутонът Начало, бутоните на дистанционното, менюто, ТВ на живо, Спорт, OneTube, Календар, изтегляния и VPN.</string>
+</resources>

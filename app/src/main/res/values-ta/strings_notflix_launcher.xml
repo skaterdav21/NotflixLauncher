@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notflix Launcher: the Launcher section of Notflix's settings. -->
+<resources>
+    <string name="notflix_settings_launcher">லாஞ்சர்</string>
+    <string name="notflix_settings_launcher_menu">மெனு &amp; அம்சங்கள்</string>
+    <string name="notflix_settings_launcher_sports">விளையாட்டு</string>
+    <string name="notflix_settings_launcher_onetube">OneTube</string>
+    <string name="notflix_settings_launcher_calendar">நாட்காட்டி</string>
+    <string name="notflix_settings_help_section_launcher">லாஞ்சரின் சொந்த அமைப்புகள்: முகப்பு பொத்தான், ரிமோட் பொத்தான்கள், மெனு, நேரலை டிவி, விளையாட்டு, OneTube, நாட்காட்டி, பதிவிறக்கங்கள் மற்றும் VPN.</string>
+</resources>

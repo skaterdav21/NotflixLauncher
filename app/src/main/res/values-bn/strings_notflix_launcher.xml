@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notflix Launcher: the Launcher section of Notflix's settings. -->
+<resources>
+    <string name="notflix_settings_launcher">লঞ্চার</string>
+    <string name="notflix_settings_launcher_menu">মেনু ও ফিচার</string>
+    <string name="notflix_settings_launcher_sports">খেলা</string>
+    <string name="notflix_settings_launcher_onetube">OneTube</string>
+    <string name="notflix_settings_launcher_calendar">ক্যালেন্ডার</string>
+    <string name="notflix_settings_help_section_launcher">লঞ্চারের নিজস্ব সেটিংস: হোম বোতাম, রিমোটের বোতাম, মেনু, লাইভ টিভি, খেলা, OneTube, ক্যালেন্ডার, ডাউনলোড এবং VPN।</string>
+</resources>

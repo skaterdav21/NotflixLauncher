@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notflix Launcher: the Launcher section of Notflix's settings. -->
+<resources>
+    <string name="notflix_settings_launcher">Indító</string>
+    <string name="notflix_settings_launcher_menu">Menü és funkciók</string>
+    <string name="notflix_settings_launcher_sports">Sport</string>
+    <string name="notflix_settings_launcher_onetube">OneTube</string>
+    <string name="notflix_settings_launcher_calendar">Naptár</string>
+    <string name="notflix_settings_help_section_launcher">Az indító saját beállításai: a Kezdőlap gomb, a távirányító gombjai, a menü, az élő TV, a Sport, a OneTube, a Naptár, a letöltések és a VPN.</string>
+</resources>

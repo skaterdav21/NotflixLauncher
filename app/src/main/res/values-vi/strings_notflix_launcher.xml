@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notflix Launcher: the Launcher section of Notflix's settings. -->
+<resources>
+    <string name="notflix_settings_launcher">Trình khởi chạy</string>
+    <string name="notflix_settings_launcher_menu">Menu và tính năng</string>
+    <string name="notflix_settings_launcher_sports">Thể thao</string>
+    <string name="notflix_settings_launcher_onetube">OneTube</string>
+    <string name="notflix_settings_launcher_calendar">Lịch</string>
+    <string name="notflix_settings_help_section_launcher">Cài đặt riêng của trình khởi chạy: nút Trang chủ, các nút điều khiển, menu, Truyền hình trực tiếp, Thể thao, OneTube, Lịch, tải xuống và VPN.</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notflix Launcher: the Launcher section of Notflix's settings. -->
+<resources>
+    <string name="notflix_settings_launcher">ランチャー</string>
+    <string name="notflix_settings_launcher_menu">メニューと機能</string>
+    <string name="notflix_settings_launcher_sports">スポーツ</string>
+    <string name="notflix_settings_launcher_onetube">OneTube</string>
+    <string name="notflix_settings_launcher_calendar">カレンダー</string>
+    <string name="notflix_settings_help_section_launcher">ランチャー自体の設定：ホームボタン、リモコンのボタン、メニュー、ライブTV、スポーツ、OneTube、カレンダー、ダウンロード、VPN。</string>
+</resources>

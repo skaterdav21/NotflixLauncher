@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notflix Launcher: the Launcher section of Notflix's settings. -->
+<resources>
+    <string name="notflix_settings_launcher">Launcher</string>
+    <string name="notflix_settings_launcher_menu">Menu e funzioni</string>
+    <string name="notflix_settings_launcher_sports">Sport</string>
+    <string name="notflix_settings_launcher_onetube">OneTube</string>
+    <string name="notflix_settings_launcher_calendar">Calendario</string>
+    <string name="notflix_settings_help_section_launcher">Le impostazioni del launcher: il tasto Home, i tasti del telecomando, il menu, la TV in diretta, Sport, OneTube, Calendario, i download e la VPN.</string>
+</resources>
