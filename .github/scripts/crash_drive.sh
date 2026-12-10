@@ -42,25 +42,12 @@ adb install -r -g "$APK" >> steps.txt 2>&1 || adb install -r "$APK" >> steps.txt
 adb shell getprop ro.product.cpu.abilist >> steps.txt
 PKG=$(adb shell pm list packages | grep -o 'com.nuvio.tv.notflixlauncher[a-z.]*' | head -1)
 echo "package $PKG" >> steps.txt
-if [ "$MODE" = tv ]; then
-  adb shell settings put system accelerometer_rotation 0
-  adb shell wm size 1920x1080   # wider than tall, so the app picks the TV layout
-  adb shell wm density 320
-  sleep 3
-  echo "tv mode: $(adb shell wm size | tr '\n' ' ') $(adb shell wm density | tr '\n' ' ')" >> steps.txt
-fi
 adb logcat -c
 adb shell am start -n "$PKG/com.nuvio.tv.MainActivity" >> steps.txt 2>&1 \
   || adb shell monkey -p "$PKG" -c android.intent.category.LEANBACK_LAUNCHER 1
 sleep 30
 dump 1-start
-# The launcher setup wizard (TV layout) comes first: skip each step until sign-in shows.
-for i in 1 2 3 4 5 6; do
-  tap_text 'Continue without account' ui-1-start.xml && break
-  tap_text '^Skip this step$|^Skip$|^Not now$|^Finish$|^Done$|^Get started$|^Cancel$' ui-1-start.xml || adb shell input keyevent KEYCODE_DPAD_CENTER
-  sleep 5
-  dump 1-start
-done
+tap_text 'Continue without account' ui-1-start.xml
 sleep 12
 dump 2-after-signin
 # Profile picker: try the usual labels, else press OK on whatever has focus.
@@ -68,7 +55,20 @@ tap_text 'Profile|Who.s watching|Main|Default|Guest|Kids' ui-2-after-signin.xml 
 sleep 25
 dump 3-after-profile
 if [ "$MODE" = tv ]; then
+  # Signed in on the portrait screen (taps map wrongly on an overridden size); now switch to a TV-shaped screen.
+  adb shell settings put system accelerometer_rotation 0
+  adb shell wm size 1920x1080   # wider than tall, so the app picks the TV layout
+  adb shell wm density 320
+  sleep 3
+  echo "tv mode: $(adb shell wm size | tr '\n' ' ') $(adb shell wm density | tr '\n' ' ')" >> steps.txt
   sleep 10
+  dump 3b-tv
+  # The launcher setup wizard may show in the TV layout: focus starts on the main button, Skip sits below it.
+  for i in 1 2 3 4; do
+    grep -qE 'text="(Skip this step|Skip)"' ui-3b-tv.xml || break
+    key KEYCODE_DPAD_DOWN 1; key KEYCODE_DPAD_CENTER 4
+    dump 3b-tv
+  done
   adb shell dumpsys gfxinfo "$PKG" reset >/dev/null
   dump 4-home
   for i in 1 2 3; do key KEYCODE_DPAD_DOWN 1.2; done
