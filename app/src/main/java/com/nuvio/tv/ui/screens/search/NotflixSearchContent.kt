@@ -30,7 +30,7 @@ import androidx.compose.foundation.lazy.itemsIndexed as rowItemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Phone
+import androidx.compose.material.icons.filled.PhoneAndroid
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
@@ -383,7 +383,7 @@ fun NotflixSearchContent(
                         contentAlignment = Alignment.Center
                     ) {
                         androidx.tv.material3.Icon(
-                            imageVector = Icons.Default.Phone,
+                            imageVector = Icons.Default.PhoneAndroid, // a phone, not a call: this opens the phone keyboard and remote
                             contentDescription = stringResource(R.string.companion_button_cd),
                             tint = if (phoneFocused) Spec.Background else Spec.Text,
                             modifier = Modifier.size(20.dp)
@@ -662,7 +662,7 @@ private fun NotflixSystemKeyboardSearch(
             }
             if (onOpenCompanion != null) {
                 NotflixRoundIconButton(
-                    icon = Icons.Default.Phone,
+                    icon = Icons.Default.PhoneAndroid,
                     contentDescription = stringResource(R.string.companion_button_cd),
                     tag = "notflix-search-companion",
                     onClick = onOpenCompanion
