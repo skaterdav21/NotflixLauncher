@@ -10,6 +10,7 @@ on:
       - "docs/**"
       - ".github/workflows/crash-check.yml"
       - ".github/workflows/tests.yml"
+      - ".github/scripts/**"
   workflow_dispatch:
 
 permissions:

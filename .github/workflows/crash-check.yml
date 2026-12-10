@@ -20,18 +20,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - target: android-tv
-            api: 34
-            arch: x86
-          - target: google-tv
-            api: 34
-            arch: x86_64
-          - target: android-tv
-            api: 31
-            arch: x86_64
           - target: google_apis
             api: 34
             arch: x86_64
+            mode: phone
+          - target: google_apis
+            api: 34
+            arch: x86_64
+            mode: tv
     steps:
       - uses: actions/checkout@v4
         with:
@@ -59,12 +55,12 @@ jobs:
           arch: ${{ matrix.arch }}
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
-          script: bash repo/.github/scripts/crash_drive.sh Notflix-universal.apk
+          script: bash repo/.github/scripts/crash_drive.sh Notflix-universal.apk ${{ matrix.mode }}
 
       - name: Save crash to ci-logs
         if: always()
         run: |
-          out="crash-${{ matrix.target }}-${{ matrix.api }}-${{ matrix.arch }}.txt"
+          out="crash-${{ matrix.mode }}-${{ matrix.target }}-${{ matrix.api }}.txt"
           {
             echo "Crash check ${{ matrix.target }} API ${{ matrix.api }} ${{ matrix.arch }} run ${{ github.run_id }}"
             cat steps.txt
@@ -79,7 +75,7 @@ jobs:
             if git fetch -q origin ci-logs; then git checkout -qf -B ci-logs FETCH_HEAD
             else git checkout -q --orphan ci-logs; git rm -rq --cached . >/dev/null 2>&1; fi
             cp /tmp/$out $out
-            dir="shots-${{ matrix.target }}-${{ matrix.api }}"; mkdir -p $dir; cp ../shot-*.png $dir/ 2>/dev/null || true
+            dir="shots-${{ matrix.mode }}"; mkdir -p $dir; cp ../shot-*.png $dir/ 2>/dev/null || true
             git add $out $dir
             git commit -qm "crash check $out" || true
             git push -q origin HEAD:ci-logs && break
@@ -89,7 +85,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: crash-${{ matrix.target }}-${{ matrix.api }}-${{ matrix.arch }}
+          name: crash-${{ matrix.mode }}-${{ matrix.target }}-${{ matrix.api }}
           path: |
             logcat.txt
             steps.txt

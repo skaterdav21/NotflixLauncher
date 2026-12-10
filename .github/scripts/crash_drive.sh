@@ -3,6 +3,14 @@
 # Leaves logcat.txt, ui*.xml and steps.txt in the current folder.
 set +e
 APK=${1:-Notflix-universal.apk}
+MODE=${2:-phone}   # phone, or tv: a landscape 1920x1080 screen at TV density, driven with the D-pad
+
+key() { adb shell input keyevent "$1"; sleep "${2:-0.9}"; }
+gfx() { # $1 = label: frame-time stats since the last reset
+  echo "== frames $1:" >> steps.txt
+  adb shell dumpsys gfxinfo "$PKG" | grep -E "Total frames rendered|Janky frames|50th percentile|90th percentile|95th percentile|99th percentile|Slow UI thread|Slow bitmap|Slow issue draw|Frame deadline missed" >> steps.txt
+  adb shell dumpsys gfxinfo "$PKG" reset >/dev/null
+}
 
 dump() { # $1 = name
   adb exec-out screencap -p > "shot-$1.png" 2>/dev/null
@@ -34,6 +42,14 @@ adb install -r -g "$APK" >> steps.txt 2>&1 || adb install -r "$APK" >> steps.txt
 adb shell getprop ro.product.cpu.abilist >> steps.txt
 PKG=$(adb shell pm list packages | grep -o 'com.nuvio.tv.notflixlauncher[a-z.]*' | head -1)
 echo "package $PKG" >> steps.txt
+if [ "$MODE" = tv ]; then
+  adb shell settings put system accelerometer_rotation 0
+  adb shell wm size 1080x1920
+  adb shell wm density 320
+  adb shell settings put system user_rotation 1
+  sleep 3
+  echo "tv mode: $(adb shell wm size | tr '\n' ' ') $(adb shell wm density | tr '\n' ' ')" >> steps.txt
+fi
 adb logcat -c
 adb shell am start -n "$PKG/com.nuvio.tv.MainActivity" >> steps.txt 2>&1 \
   || adb shell monkey -p "$PKG" -c android.intent.category.LEANBACK_LAUNCHER 1
@@ -46,8 +62,39 @@ dump 2-after-signin
 tap_text 'Profile|Who.s watching|Main|Default|Guest|Kids' ui-2-after-signin.xml || adb shell input keyevent KEYCODE_DPAD_CENTER
 sleep 25
 dump 3-after-profile
-adb shell input keyevent KEYCODE_DPAD_CENTER
-sleep 10
-dump 4-after-ok
+if [ "$MODE" = tv ]; then
+  sleep 10
+  adb shell dumpsys gfxinfo "$PKG" reset >/dev/null
+  dump 4-home
+  for i in 1 2 3; do key KEYCODE_DPAD_DOWN 1.2; done
+  for i in 1 2 3 4 5 6; do key KEYCODE_DPAD_RIGHT 0.8; done
+  dump 5-browse
+  gfx browse-single-presses
+  for i in $(seq 1 14); do key KEYCODE_DPAD_RIGHT 0.08; done
+  sleep 2
+  dump 6-held-right
+  gfx held-key
+  for i in $(seq 1 20); do key KEYCODE_DPAD_LEFT 0.25; done
+  sleep 2
+  dump 7-menu
+  key KEYCODE_DPAD_DOWN 1; key KEYCODE_DPAD_DOWN 1
+  key KEYCODE_DPAD_CENTER 6
+  dump 8-menu-page
+  gfx menu-page
+  key KEYCODE_BACK 3
+  dump 9-after-back
+  key KEYCODE_BACK 3
+  dump 10-after-back2
+  key KEYCODE_DPAD_RIGHT 2; key KEYCODE_DPAD_DOWN 1.5
+  key KEYCODE_DPAD_CENTER 8
+  dump 11-detail
+  gfx detail
+  key KEYCODE_BACK 3
+  dump 12-back-home
+else
+  adb shell input keyevent KEYCODE_DPAD_CENTER
+  sleep 10
+  dump 4-after-ok
+fi
 echo "== app process: $(adb shell pidof "$PKG")" >> steps.txt
 adb logcat -d -v threadtime > logcat.txt
