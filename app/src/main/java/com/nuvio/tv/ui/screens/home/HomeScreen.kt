@@ -650,7 +650,8 @@ fun HomeScreen(
         if (!notflix) LauncherHomeOverlays(scrollToTopTrigger, showHomeLoader, onNavigateToSettings, onOpenMusic, onOpenLibrary)
         else if (!com.nuvio.tv.mobile.rememberIsMobileView()) {
             val notflixNavigation = com.nuvio.tv.ui.appearance.LocalNotflixPresentation.current.navigation
-            LauncherHomeOverlays(scrollToTopTrigger, showHomeLoader, onNavigateToSettings, onOpenMusic, onOpenLibrary,
+            // The classic loader flag can stay up under Notflix, which shows its own loading state.
+            LauncherHomeOverlays(scrollToTopTrigger, false, onNavigateToSettings, onOpenMusic, onOpenLibrary,
                 headerFocusRequester = notflixHeaderFocus,
                 onHeaderDown = { notflixNavigation?.homeDown?.invoke() })
         }
