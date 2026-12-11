@@ -91,6 +91,19 @@ if [ "$MODE" = tv ]; then
   sleep 2
   dump 6-held-right
   gfx held-key
+  # Back steps out: start of the row, then the top of Home (billboard), then Up into the top-right bar.
+  key KEYCODE_BACK 2
+  dump 6b-back-row-start
+  key KEYCODE_BACK 3
+  dump 6c-back-top
+  key KEYCODE_DPAD_UP 2
+  dump 6d-up-header
+  key KEYCODE_DPAD_DOWN 2
+  key KEYCODE_DPAD_DOWN 2; key KEYCODE_DPAD_RIGHT 1
+  # The remote's Play key on a card plays the title (no add-ons here, so expect the source screen or a notice).
+  key KEYCODE_MEDIA_PLAY_PAUSE 6
+  dump 6e-play-key
+  key KEYCODE_BACK 3
   for i in $(seq 1 20); do key KEYCODE_DPAD_LEFT 0.25; done
   sleep 2
   dump 7-menu
