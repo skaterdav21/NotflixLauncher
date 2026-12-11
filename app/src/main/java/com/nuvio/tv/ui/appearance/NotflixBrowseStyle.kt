@@ -39,6 +39,9 @@ object NotflixBrowseStyle {
     val trailerStart: StateFlow<TrailerStart> = _trailerStart.asStateFlow()
     private val _immersive = MutableStateFlow(true)
     val immersiveBackground: StateFlow<Boolean> = _immersive.asStateFlow()
+    private val _downIntoButtons = MutableStateFlow(false)
+    /** Down on an open card steps into its buttons (true) or moves to the next row (false, Netflix). */
+    val downIntoButtons: StateFlow<Boolean> = _downIntoButtons.asStateFlow()
     private val _dimOthers = MutableStateFlow(true)
     /** Cards around an expanded card dim a little so the open one stands out. */
     val dimAroundExpanded: StateFlow<Boolean> = _dimOthers.asStateFlow()
@@ -53,6 +56,7 @@ object NotflixBrowseStyle {
         _trailerStart.value = enumOr(sp.getString("trailer_start", null), TrailerStart.QUICK)
         _immersive.value = sp.getBoolean("immersive_background", true)
         _dimOthers.value = sp.getBoolean("dim_around_expanded", true)
+        _downIntoButtons.value = sp.getBoolean("down_into_buttons", false)
     }
 
     fun setGlide(value: Glide) { _glide.value = value; prefs?.edit()?.putString("glide", value.name)?.apply() }
@@ -61,16 +65,25 @@ object NotflixBrowseStyle {
     fun setExpandOnHover(value: Boolean) { _expandOnHover.value = value; prefs?.edit()?.putBoolean("expand_on_hover", value)?.apply() }
     fun setTrailerStart(value: TrailerStart) { _trailerStart.value = value; prefs?.edit()?.putString("trailer_start", value.name)?.apply() }
     fun setImmersiveBackground(value: Boolean) { _immersive.value = value; prefs?.edit()?.putBoolean("immersive_background", value)?.apply() }
+    fun setDownIntoButtons(value: Boolean) { _downIntoButtons.value = value; prefs?.edit()?.putBoolean("down_into_buttons", value)?.apply() }
     fun setDimAroundExpanded(value: Boolean) { _dimOthers.value = value; prefs?.edit()?.putBoolean("dim_around_expanded", value)?.apply() }
 
     /** Back to the Netflix-style defaults (Settings > Home > Browsing > Reset). */
     fun resetToDefaults() {
         setGlide(Glide.NETFLIX); setSpeed(Speed.NORMAL); setExpandShape(ExpandShape.WIDESCREEN)
         setExpandOnHover(true); setTrailerStart(TrailerStart.QUICK); setImmersiveBackground(true); setDimAroundExpanded(true)
+        setDownIntoButtons(false)
     }
 
     private inline fun <reified E : Enum<E>> enumOr(name: String?, fallback: E): E =
         enumValues<E>().firstOrNull { it.name == name } ?: fallback
+
+    /**
+     * True when this key should step into an open card's buttons. With the Netflix default, Down from the
+     * card itself moves rows; once the buttons are entered (Down setting on), they behave as before.
+     */
+    internal fun entersButtons(key: com.nuvio.tv.ui.screens.home.NotflixCardKey, inButtons: Boolean): Boolean =
+        inButtons || key != com.nuvio.tv.ui.screens.home.NotflixCardKey.DOWN || _downIntoButtons.value
 
     /** Netflix's TV ease: a quick start that settles softly, never an overshoot. */
     val NetflixEase = CubicBezierEasing(0.25f, 0.1f, 0.0f, 1.0f)

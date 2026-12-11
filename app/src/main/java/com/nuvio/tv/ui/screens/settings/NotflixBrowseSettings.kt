@@ -20,6 +20,7 @@ internal fun NotflixBrowseSettingsRows() {
     val shape by NotflixBrowseStyle.expandShape.collectAsState()
     val trailerStart by NotflixBrowseStyle.trailerStart.collectAsState()
     val dim by NotflixBrowseStyle.dimAroundExpanded.collectAsState()
+    val downIntoButtons by NotflixBrowseStyle.downIntoButtons.collectAsState()
     val immersive by NotflixBrowseStyle.immersiveBackground.collectAsState()
 
     val glideNetflix = stringResource(R.string.notflix_browse_glide_netflix)
@@ -66,6 +67,11 @@ internal fun NotflixBrowseSettingsRows() {
         selectedValue = trailerStart, onOptionSelected = NotflixBrowseStyle::setTrailerStart, enabled = expandOnHover)
 
     SettingsToggleRow(
+        title = stringResource(R.string.notflix_browse_buttons_title),
+        subtitle = stringResource(R.string.notflix_browse_buttons_help),
+        checked = downIntoButtons, onToggle = { NotflixBrowseStyle.setDownIntoButtons(!downIntoButtons) }, enabled = expandOnHover)
+
+    SettingsToggleRow(
         title = stringResource(R.string.notflix_browse_dim_title),
         subtitle = stringResource(R.string.notflix_browse_dim_help),
         checked = dim, onToggle = { NotflixBrowseStyle.setDimAroundExpanded(!dim) }, enabled = expandOnHover)
@@ -76,7 +82,7 @@ internal fun NotflixBrowseSettingsRows() {
         checked = immersive, onToggle = { NotflixBrowseStyle.setImmersiveBackground(!immersive) })
 
     val isDefault = glide == Glide.NETFLIX && speed == Speed.NORMAL && shape == ExpandShape.WIDESCREEN &&
-        expandOnHover && trailerStart == TrailerStart.QUICK && dim && immersive
+        expandOnHover && trailerStart == TrailerStart.QUICK && dim && immersive && !downIntoButtons
     SettingsActionRow(
         title = stringResource(R.string.notflix_browse_reset_title),
         subtitle = stringResource(if (isDefault) R.string.notflix_browse_reset_done else R.string.notflix_browse_reset_help),

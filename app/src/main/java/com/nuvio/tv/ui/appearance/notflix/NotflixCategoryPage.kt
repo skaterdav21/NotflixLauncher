@@ -362,7 +362,8 @@ internal fun NotflixCategoryPage(
                 val identity = notflixCategoryCardIdentity(tabKey, spec.key)
                 val key = event.toCardKey()
                 var handled = false
-                if (expandedKey.value == spec.key && expandedActions.value.isNotEmpty() && key != NotflixCardKey.OTHER) {
+                if (expandedKey.value == spec.key && expandedActions.value.isNotEmpty() && key != NotflixCardKey.OTHER &&
+                    com.nuvio.tv.ui.appearance.NotflixBrowseStyle.entersButtons(key, cardCursor.value?.identity == identity)) {
                     val actions = expandedActions.value
                     val current = cardCursor.value
                     val (next, result) = notflixCardKey(

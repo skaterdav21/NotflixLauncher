@@ -29,4 +29,6 @@
     <string name="notflix_browse_reset_title" translatable="false">Reset browsing</string>
     <string name="notflix_browse_reset_help" translatable="false">Put every switch on this page back to the recommended settings.</string>
     <string name="notflix_browse_reset_done" translatable="false">Everything here is on the recommended settings.</string>
+    <string name="notflix_browse_buttons_title" translatable="false">Down opens card buttons</string>
+    <string name="notflix_browse_buttons_help" translatable="false">Off: Down always moves to the next row, and long-pressing OK shows a title's options. On: Down on an open card steps into its buttons first.</string>
 </resources>

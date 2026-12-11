@@ -1700,7 +1700,8 @@ private fun NotflixRow(
                 }
                     .onPreviewKeyEvent { event ->
                         val key = event.toCardKey()
-                        if (actions.isNotEmpty() && key != NotflixCardKey.OTHER) {
+                        val inButtons = cursor()?.identity == identity
+                        if (actions.isNotEmpty() && key != NotflixCardKey.OTHER && NotflixBrowseStyle.entersButtons(key, inButtons)) {
                             // Read at event time: down and up of one press can arrive before any recomposition.
                             val current = cursor()
                             val (next, result) = notflixCardKey(current, identity, actions.size, key,
