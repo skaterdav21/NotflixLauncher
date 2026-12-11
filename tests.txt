@@ -1,5 +1,5 @@
-run 48767301877 commit 10e9626d69feaeb74d47c7c89563a9d0e37bead5
-tests 5533, failed 33
+run 48778758325 commit f7a242fb5e569d3305bae37ec9d70888aa3eed07
+tests 5533, failed 32
 
 com.nuvio.tv.core.curio.CurioMoodShelfTest.a shelf fills to fifteen even when no title matches its mood
     java.util.NoSuchElementException: List is empty.
@@ -79,9 +79,6 @@ com.nuvio.tv.livetv.record.RecordingNameTest.the file is named after the show, a
 com.nuvio.tv.ui.screens.home.NotflixCatalogLedgerTest.realOfficialPipelineProvidesFullRowsForEveryLayoutWithoutChangingLayout
     kotlinx.coroutines.test.UncaughtExceptionsBeforeTest: There were uncaught exceptions before the test started. Please avoid this, as such exceptions are also reported in a platform-dependent manner so that they are not lost.
     at app//com.nuvio.tv.ui.screens.home.NotflixCatalogLedgerTest.realOfficialPipelineProvidesFullRowsForEveryLayoutWithoutChangingLayout(NotflixCatalogLedgerTest.kt:99)
-com.nuvio.tv.data.local.NotflixAppearanceStoreTest.card opening commit rechecks authorization and keeps the previous wait on failure
-    java.lang.AssertionError: expected:<1200> but was:<800>
-    at com.nuvio.tv.data.local.NotflixAppearanceStoreTest$card opening commit rechecks authorization and keeps the previous wait on failure$1$1.invokeSuspend(NotflixAppearanceStoreTest.kt:242)
 com.nuvio.tv.core.curio.CurioSeedsTest.watching to the credits does not alter what the app recorded
     java.lang.AssertionError: the app itself still calls this unfinished
     at com.nuvio.tv.core.curio.CurioSeedsTest.watching to the credits does not alter what the app recorded(CurioSeedsTest.kt:185)
@@ -242,14 +239,6 @@ LauncherSetupCommandsTest > findsTheOriginalLauncherToGoBackTo STARTED
 
 LauncherSetupCommandsTest > parsesTheHomeRoleHolder STARTED
 
---
-NotflixAppearanceStoreTest > card opening commit rechecks authorization and keeps the previous wait on failure FAILED
-    java.lang.AssertionError: expected:<1200> but was:<800>
-        at com.nuvio.tv.data.local.NotflixAppearanceStoreTest$card opening commit rechecks authorization and keeps the previous wait on failure$1$1.invokeSuspend(NotflixAppearanceStoreTest.kt:242)
-        at _COROUTINE._BOUNDARY._(CoroutineDebugging.kt:42)
-        at com.nuvio.tv.data.local.NotflixAppearanceStoreTest$card opening commit rechecks authorization and keeps the previous wait on failure$1.invokeSuspend(NotflixAppearanceStoreTest.kt:223)
-
-        Caused by:
 --
 MdbListLibraryServiceTest > hidden lists are left out of tabs items and membership and are not synced FAILED
     java.lang.AssertionError: expected:<[mdblist:watchlist]> but was:<[]>
