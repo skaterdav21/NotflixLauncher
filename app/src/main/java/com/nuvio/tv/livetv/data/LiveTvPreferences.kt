@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.data
 
+import kotlinx.coroutines.flow.retryWhen
 import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.MutablePreferences
@@ -57,19 +58,19 @@ class LiveTvPreferences @Inject constructor(
         publish()
     }
 
-    private val store: DataStore<Preferences> = PreferenceDataStoreFactory.create(
+    private val store: DataStore<Preferences> = RetryingReads(PreferenceDataStoreFactory.create(
         scope = CoroutineScope(Dispatchers.IO + SupervisorJob()),
         produceFile = { context.preferencesDataStoreFile("live_tv") }
-    )
+    ))
 
     /**
      * Small, frequently written, this-TV-only data (quality badges, On Demand import times),
      * kept apart so saving it doesn't rewrite and re-read the main settings every time.
      */
-    private val deviceStore: DataStore<Preferences> = PreferenceDataStoreFactory.create(
+    private val deviceStore: DataStore<Preferences> = RetryingReads(PreferenceDataStoreFactory.create(
         scope = CoroutineScope(Dispatchers.IO + SupervisorJob()),
         produceFile = { context.preferencesDataStoreFile("live_tv_device") }
-    )
+    ))
 
     /** Writes that must survive the screen that started them (see [saveGroupOrder]). */
     private val writeScope = CoroutineScope(Dispatchers.IO + SupervisorJob())
@@ -2528,4 +2529,16 @@ data class HiddenEverywhere(private val views: List<HiddenView>) {
                     v.matchesTag(groupTitle)
                 )
         }
+}
+
+/**
+ * Notflix Launcher: a read that hits the file mid-replace (seen once right at startup) threw out of an
+ * uncaught collector and crashed the app. A failed read is retried a few times instead.
+ */
+private class RetryingReads(private val delegate: DataStore<Preferences>) : DataStore<Preferences> {
+    override val data: kotlinx.coroutines.flow.Flow<Preferences> = delegate.data.retryWhen { cause, attempt ->
+        if (cause is java.io.IOException && attempt < 5) { kotlinx.coroutines.delay(150L * (attempt + 1)); true } else false
+    }
+    override suspend fun updateData(transform: suspend (t: Preferences) -> Preferences): Preferences =
+        delegate.updateData(transform)
 }

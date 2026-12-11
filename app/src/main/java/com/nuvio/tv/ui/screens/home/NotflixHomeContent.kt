@@ -1726,6 +1726,12 @@ private fun NotflixRow(
                             }
                             return@onPreviewKeyEvent true
                         }
+                        // The remote's Info button opens the title's details.
+                        if (event.type == KeyEventType.KeyDown && event.nativeKeyEvent.repeatCount == 0 &&
+                            event.key == Key.Info && tile.meta != null) {
+                            onAction(tile, NotflixCardAction.INFO)
+                            return@onPreviewKeyEvent true
+                        }
                         if (event.type == KeyEventType.KeyDown && event.key in directions) { onKey(index, event.key); true }
                         else false
                     }.testTag("notflix-card-$identity")

@@ -359,6 +359,10 @@ internal fun NotflixCategoryPage(
                     val meta = cards[spec.key]
                     if (meta != null && onCardPlay != null) { onCardPlay.invoke(meta); return@cardKey true }
                 }
+                if (event.type == KeyEventType.KeyDown && event.nativeKeyEvent.repeatCount == 0 &&
+                    event.key == androidx.compose.ui.input.key.Key.Info) {
+                    onPosterClick(tabIndex, spec); return@cardKey true // the remote's Info button opens details
+                }
                 val identity = notflixCategoryCardIdentity(tabKey, spec.key)
                 val key = event.toCardKey()
                 var handled = false
