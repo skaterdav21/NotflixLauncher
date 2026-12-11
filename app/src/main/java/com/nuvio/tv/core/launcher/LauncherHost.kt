@@ -110,7 +110,6 @@ class LauncherHost(
     }
 
     fun onNewIntent(intent: Intent?) {
-        android.util.Log.d("NotflixFocus", "onNewIntent $intent extras=${intent?.extras?.keySet()}")
         captureHomeRequestIntent(intent)
         captureAppsRequest(intent)
     }
@@ -263,7 +262,6 @@ class LauncherHost(
     }
 
     private fun applyHomeKeyPress(press: HomeKeyPress, openProfileSelection: Boolean = false) {
-        android.util.Log.d("NotflixFocus", "applyHomeKeyPress $press profile=$openProfileSelection", Throwable())
         if (press == HomeKeyPress.IGNORED) return
         ambient().dismiss()
         pendingHomeRequestNonce.value += 1

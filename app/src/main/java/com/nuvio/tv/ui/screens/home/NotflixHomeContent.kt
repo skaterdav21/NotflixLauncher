@@ -838,8 +838,6 @@ fun NotflixHomeContent(
         }
     }
     fun focusHeroOrFirst() {
-        // Diagnostics: who sent focus back to the billboard (read by the CI drive).
-        android.util.Log.d("NotflixFocus", "focusHeroOrFirst", Throwable())
         navigation.topFocused = false
         moves.expected = hero?.let { "hero|${notflixMetaKey(it)}" }
         move {
@@ -1055,13 +1053,6 @@ fun NotflixHomeContent(
         }.collectLatest { (candidate, blocked) -> session.card(candidate, blocked) }
     }
     DisposableEffect(previewSession) { onDispose { previewSession?.card(null, true) } }
-    DisposableEffect(Unit) {
-        android.util.Log.d("NotflixFocus", "home mounted")
-        onDispose { android.util.Log.d("NotflixFocus", "home disposed") }
-    }
-    LaunchedEffect(column) {
-        snapshotFlow { column.firstVisibleItemIndex }.collect { android.util.Log.d("NotflixFocus", "column first item $it") }
-    }
     // Notflix Launcher: the remote's Home button while already on Home (or a single tap from elsewhere)
     // returns to the billboard, the launcher's "Home goes to the top" behaviour.
     val seenTopTrigger = remember { intArrayOf(scrollToTopTrigger) }
@@ -1140,7 +1131,6 @@ fun NotflixHomeContent(
                             if (manual) manualEditorialEpoch++
                         }
                         fun recordHero(action: BillboardAction) {
-                            android.util.Log.d("NotflixFocus", "hero focused $action", Throwable())
                             if (!acceptFocus("hero|${notflixMetaKey(hero)}")) return
                             navigation.topFocused = false
                             navigation.homeAtTop = true

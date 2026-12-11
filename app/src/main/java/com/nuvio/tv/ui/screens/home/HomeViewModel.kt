@@ -227,7 +227,6 @@ class HomeViewModel @Inject constructor(
     }
 
     fun requestScrollToTop() {
-        android.util.Log.d("NotflixFocus", "requestScrollToTop", Throwable())
         clearFocusState()
         _gridFocusState.value = HomeScreenFocusState()
         _scrollToTopTrigger.value++
