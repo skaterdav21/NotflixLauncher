@@ -1592,7 +1592,7 @@ private fun NotflixRow(
             NotflixRowPhase.READY -> row.title
         }
         Text(title, color = Spec.Text, fontFamily = Spec.BodyFont, fontSize = 14.sp, lineHeight = 19.sp, fontWeight = FontWeight.SemiBold,
-            maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.graphicsLayer { alpha = titleAlpha }
+            maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.graphicsLayer { alpha = titleAlpha; compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha }
                 .padding(start = Spec.GUTTER.dp, end = Spec.GUTTER.dp, bottom = 2.dp))
         if (row.tiles.isEmpty()) {
             val requester = remember { FocusRequester() }
@@ -1694,7 +1694,7 @@ private fun NotflixRow(
                     expanded.startsWith("${row.key}|")
                 val dimAlpha = animateFloatAsState(if (stepBack) 0.45f else 1f,
                     tween(220, easing = NotflixBrowseStyle.NetflixEase), label = "notflix-dim-around")
-                val cardModifier = Modifier.graphicsLayer { alpha = dimAlpha.value }.focusRequester(requester).onFocusChanged {
+                val cardModifier = Modifier.graphicsLayer { alpha = dimAlpha.value; compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha }.focusRequester(requester).onFocusChanged {
                     if (it.isFocused) onFocused(index, tile)
                     onActualFocus(identity, it.isFocused)
                 }
@@ -1752,7 +1752,7 @@ private fun NotflixRow(
                                     rank = rank,
                                     scale = scale,
                                     modifier = Modifier
-                                        .graphicsLayer { alpha = dimAlpha.value } // fades with its card
+                                        .graphicsLayer { alpha = dimAlpha.value; compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha } // fades with its card
                                         .align(Alignment.BottomStart)
                                         .offset(
                                             x = ((if (rank >= 10) -8f else 0f) * scale).dp,
