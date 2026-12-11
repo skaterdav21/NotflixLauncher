@@ -11,7 +11,7 @@ enum class NotflixCardOpening(val delayMs: Int) {
     companion object {
         val DEFAULT = NORMAL
 
-        /** Unknown or corrupt stored values keep the approved 1.2 s default untouched. */
+        /** Unknown or corrupt stored values fall back to the default (a stored 1200 from older builds reads as NORMAL). */
         fun decode(value: Any?): NotflixCardOpening =
             entries.firstOrNull { it.delayMs == (value as? Number)?.toInt() } ?: DEFAULT
     }

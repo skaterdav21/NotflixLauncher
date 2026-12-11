@@ -239,7 +239,7 @@ class NotflixAppearanceStoreTest {
             release.complete(Unit)
             blocker.await()
             assertTrue(save.await().isFailure)
-            assertEquals(1200, disk.data.first()[intPreferencesKey(NotflixAppearanceStore.CARD_OPENING_MS)])
+            assertEquals(800, disk.data.first()[intPreferencesKey(NotflixAppearanceStore.CARD_OPENING_MS)])
             assertEquals(NotflixCardOpening.NORMAL, store.observe(context).first().cardOpening)
         }
     }
