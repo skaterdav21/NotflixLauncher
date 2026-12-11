@@ -776,7 +776,13 @@ fun NotflixHomeContent(
                                 nextToVisible -> (visibleTiles.first().offset - visibleTiles.first().size - gap)
                                 else -> null
                             }
+                            // An open card in this row shrinks while the row glides, which moves everything after it.
+                            // Scrolling to the item re-aims every frame, so the new card still lands on the left edge.
+                            val openCardInRow = expanded?.startsWith("${destination.key}|") == true
                             if (distance == null) { rowState.scrollToItem(index); rowScrolled = true }
+                            else if (openCardInRow && !reducedHome && distance != 0f) {
+                                scope.launch { rowState.animateScrollToItem(index) }
+                            }
                             else if (distance != 0f) {
                                 if (reducedHome) { rowState.scrollBy(distance); rowScrolled = true }
                                 else scope.launch { rowState.animateScrollBy(distance,
@@ -832,6 +838,8 @@ fun NotflixHomeContent(
         }
     }
     fun focusHeroOrFirst() {
+        // Diagnostics: who sent focus back to the billboard (read by the CI drive).
+        android.util.Log.d("NotflixFocus", "focusHeroOrFirst", Throwable())
         navigation.topFocused = false
         moves.expected = hero?.let { "hero|${notflixMetaKey(it)}" }
         move {
