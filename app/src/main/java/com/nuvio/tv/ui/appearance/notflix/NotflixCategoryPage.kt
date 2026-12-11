@@ -36,6 +36,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.produceState
 import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -272,6 +274,19 @@ internal fun NotflixCategoryPage(
             val currentCards = rememberUpdatedState(cards)
             val currentSpecs = rememberUpdatedState(specsByKey)
             val confirmSound = rememberNotflixConfirmSound()
+
+            // Notflix Launcher: the focused title's art behind the grid, as on Home (Settings > Home > Browsing).
+            val immersive by com.nuvio.tv.ui.appearance.NotflixBrowseStyle.immersiveBackground.collectAsState()
+            val reducedMotion = LocalNotflixPresentation.current.reduceHomeMotion
+            val immersiveUrl by produceState<String?>(null, immersive, reducedMotion) {
+                if (!immersive || reducedMotion) { value = null; return@produceState }
+                snapshotFlow {
+                    focusedKey.value?.let { currentCards.value[it] }
+                        ?.let { it.background ?: it.landscapePoster }?.takeIf { it.isNotBlank() }
+                }.distinctUntilChanged().collectLatest { next -> if (next != null) delay(380); value = next }
+            }
+            if (immersive && !reducedMotion)
+                com.nuvio.tv.ui.screens.home.NotflixImmersiveBackground(immersiveUrl, tabKey)
 
             fun activateCardAction(action: NotflixCardActionUi?, spec: NotflixPosterSpec, position: Int = -1) {
                 if (action == null) return
