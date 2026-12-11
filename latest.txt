@@ -1,0 +1,159 @@
+run 48722820848 commit 78b7d8fda68aeac266045a5d94f98724c4a12eb2
+
+/home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/res/values/strings_notflix_browse.xml:31:4: Failed to flatten XML for resource 'notflix_browse_buttons_help' with error: Invalid unicode escape sequence in string
+> Task :app:mergeFullReleaseResources FAILED
+FAILURE: Build failed with an exception.
+* What went wrong:
+Execution failed for task ':app:mergeFullReleaseResources'.
+
+----- tail -----
+> Task :mediaservicecore:mediaserviceinterfaces:compileReleaseShaders NO-SOURCE
+> Task :mediaservicecore:mediaserviceinterfaces:generateReleaseAssets UP-TO-DATE
+> Task :mediaservicecore:mediaserviceinterfaces:mergeReleaseAssets
+> Task :mediaservicecore:sharedutils:mergeReleaseShaders
+> Task :mediaservicecore:sharedutils:compileReleaseShaders NO-SOURCE
+> Task :mediaservicecore:sharedutils:generateReleaseAssets UP-TO-DATE
+> Task :mediaservicecore:sharedutils:mergeReleaseAssets
+> Task :mediaservicecore:youtubeapi:mergeReleaseShaders
+> Task :mediaservicecore:youtubeapi:compileReleaseShaders NO-SOURCE
+> Task :mediaservicecore:youtubeapi:generateReleaseAssets UP-TO-DATE
+> Task :mediaservicecore:youtubeapi:mergeReleaseAssets
+> Task :app:extractFullReleaseVersionControlInfo
+> Task :vpn-android:extractProguardFiles
+> Task :vpn-android:generateReleaseLintModel
+> Task :vpn-android:prepareLintJarForPublish
+> Task :mediaservicecore:commons-io-2.8.0:extractProguardFiles
+> Task :mediaservicecore:commons-io-2.8.0:generateReleaseLintModel
+> Task :mediaservicecore:commons-io-2.8.0:prepareLintJarForPublish
+> Task :mediaservicecore:j2v8:extractProguardFiles
+> Task :mediaservicecore:j2v8:generateReleaseLintModel
+> Task :mediaservicecore:mediaserviceinterfaces:extractProguardFiles
+> Task :mediaservicecore:j2v8:prepareLintJarForPublish
+> Task :mediaservicecore:sharedutils:extractProguardFiles
+> Task :mediaservicecore:sharedutils:generateReleaseLintModel
+> Task :mediaservicecore:sharedutils:prepareLintJarForPublish
+> Task :mediaservicecore:mediaserviceinterfaces:generateReleaseLintModel
+> Task :mediaservicecore:mediaserviceinterfaces:prepareLintJarForPublish
+> Task :mediaservicecore:youtubeapi:extractProguardFiles
+> Task :mediaservicecore:youtubeapi:prepareLintJarForPublish
+> Task :vpn-android:checkReleaseAarMetadata
+> Task :vpn-android:extractDeepLinksForAarRelease
+> Task :vpn-android:stripReleaseDebugSymbols
+> Task :vpn-android:extractReleaseAnnotations
+> Task :vpn-android:mergeReleaseConsumerProguardFiles
+> Task :mediaservicecore:youtubeapi:checkReleaseAarMetadata
+> Task :mediaservicecore:youtubeapi:stripReleaseDebugSymbols NO-SOURCE
+> Task :mediaservicecore:youtubeapi:copyReleaseJniLibsProjectAndLocalJars
+> Task :mediaservicecore:youtubeapi:extractDeepLinksForAarRelease
+> Task :mediaservicecore:mediaserviceinterfaces:checkReleaseAarMetadata
+> Task :vpn-android:mergeReleaseJavaResource
+> Task :mediaservicecore:mediaserviceinterfaces:stripReleaseDebugSymbols NO-SOURCE
+> Task :vpn-android:syncReleaseLibJars
+> Task :mediaservicecore:mediaserviceinterfaces:copyReleaseJniLibsProjectAndLocalJars
+> Task :vpn-android:copyReleaseJniLibsProjectAndLocalJars
+> Task :mediaservicecore:mediaserviceinterfaces:extractDeepLinksForAarRelease
+> Task :vpn-android:bundleReleaseLocalLintAar
+> Task :mediaservicecore:mediaserviceinterfaces:extractReleaseAnnotations
+> Task :mediaservicecore:mediaserviceinterfaces:mergeReleaseConsumerProguardFiles
+> Task :mediaservicecore:mediaserviceinterfaces:mergeReleaseJavaResource
+> Task :mediaservicecore:mediaserviceinterfaces:syncReleaseLibJars
+> Task :mediaservicecore:mediaserviceinterfaces:bundleReleaseLocalLintAar
+> Task :mediaservicecore:sharedutils:checkReleaseAarMetadata
+> Task :mediaservicecore:sharedutils:stripReleaseDebugSymbols NO-SOURCE
+> Task :mediaservicecore:sharedutils:copyReleaseJniLibsProjectAndLocalJars
+> Task :mediaservicecore:sharedutils:extractDeepLinksForAarRelease
+> Task :mediaservicecore:sharedutils:mergeReleaseConsumerProguardFiles
+> Task :mediaservicecore:commons-io-2.8.0:checkReleaseAarMetadata
+> Task :mediaservicecore:commons-io-2.8.0:stripReleaseDebugSymbols NO-SOURCE
+> Task :mediaservicecore:commons-io-2.8.0:copyReleaseJniLibsProjectAndLocalJars
+> Task :mediaservicecore:commons-io-2.8.0:extractDeepLinksForAarRelease
+> Task :mediaservicecore:commons-io-2.8.0:extractReleaseAnnotations
+> Task :mediaservicecore:commons-io-2.8.0:mergeReleaseConsumerProguardFiles
+> Task :mediaservicecore:sharedutils:mergeReleaseJavaResource
+> Task :mediaservicecore:commons-io-2.8.0:mergeReleaseJavaResource
+> Task :mediaservicecore:j2v8:checkReleaseAarMetadata
+> Task :mediaservicecore:commons-io-2.8.0:syncReleaseLibJars
+> Task :mediaservicecore:commons-io-2.8.0:bundleReleaseLocalLintAar
+> Task :mediaservicecore:j2v8:extractDeepLinksForAarRelease
+> Task :mediaservicecore:j2v8:extractReleaseAnnotations
+> Task :mediaservicecore:j2v8:mergeReleaseConsumerProguardFiles
+> Task :mediaservicecore:j2v8:mergeReleaseJavaResource
+> Task :mediaservicecore:j2v8:syncReleaseLibJars
+> Task :mediaservicecore:j2v8:stripReleaseDebugSymbols
+> Task :mediaservicecore:j2v8:copyReleaseJniLibsProjectAndLocalJars
+> Task :mediaservicecore:j2v8:bundleReleaseLocalLintAar
+> Task :vpn-android:writeReleaseLintModelMetadata
+> Task :mediaservicecore:sharedutils:extractReleaseAnnotations
+> Task :mediaservicecore:sharedutils:syncReleaseLibJars
+> Task :mediaservicecore:sharedutils:bundleReleaseLocalLintAar
+> Task :mediaservicecore:commons-io-2.8.0:writeReleaseLintModelMetadata
+> Task :mediaservicecore:j2v8:lintVitalAnalyzeRelease
+> Task :mediaservicecore:j2v8:writeReleaseLintModelMetadata
+> Task :mediaservicecore:sharedutils:writeReleaseLintModelMetadata
+> Task :mediaservicecore:commons-io-2.8.0:lintVitalAnalyzeRelease
+> Task :mediaservicecore:mediaserviceinterfaces:writeReleaseLintModelMetadata
+> Task :mediaservicecore:mediaserviceinterfaces:lintVitalAnalyzeRelease
+> Task :mediaservicecore:youtubeapi:writeReleaseLintModelMetadata
+> Task :vpn-android:generateReleaseLintVitalModel
+> Task :mediaservicecore:commons-io-2.8.0:generateReleaseLintVitalModel
+> Task :mediaservicecore:j2v8:generateReleaseLintVitalModel
+> Task :mediaservicecore:mediaserviceinterfaces:generateReleaseLintVitalModel
+> Task :mediaservicecore:sharedutils:generateReleaseLintVitalModel
+> Task :app:collectFullReleaseDependencies
+> Task :vpn-android:lintVitalAnalyzeRelease
+> Task :app:sdkFullReleaseDependencyData
+> Task :app:validateSigningFullRelease
+> Task :app:writeFullReleaseAppMetadata
+> Task :app:writeFullReleaseSigningConfigVersions
+> Task :mediaservicecore:sharedutils:lintVitalAnalyzeRelease
+> Task :mediaservicecore:youtubeapi:compileReleaseKotlin
+w: file:///home/runner/work/NotflixLauncher/NotflixLauncher/mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/googleapi/drive3/DriveServiceInt.kt:21:32 'fun create(contentType: MediaType?, file: File): RequestBody' is deprecated. Moved to extension function. Put the 'file' argument first to fix Java.
+w: file:///home/runner/work/NotflixLauncher/NotflixLauncher/mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/googleapi/drive3/DriveServiceInt.kt:26:32 'fun create(contentType: MediaType?, content: String): RequestBody' is deprecated. Moved to extension function. Put the 'content' argument first to fix Java.
+w: file:///home/runner/work/NotflixLauncher/NotflixLauncher/mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/googlecommon/common/helpers/RetrofitOkHttpHelper.kt:133:30 Unnecessary safe call on a non-null receiver of type 'HttpUrl.Builder'.
+w: file:///home/runner/work/NotflixLauncher/NotflixLauncher/mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/app/playerdata/TclPlayerDataExtractor.kt:111:60 Unnecessary safe call on a non-null receiver of type 'List<String?>'.
+w: file:///home/runner/work/NotflixLauncher/NotflixLauncher/mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/innertube/InnertubeService.kt:32:63 Unnecessary safe call on a non-null receiver of type 'PlayerResult.Captions'.
+w: file:///home/runner/work/NotflixLauncher/NotflixLauncher/mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/innertube/ytcfg/YtCfgService.kt:41:22 'constructor(): JsonParser' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/NotflixLauncher/NotflixLauncher/mediaservicecore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/innertube/ytcfg/YtCfgService.kt:42:23 'fun parse(p0: String!): JsonElement!' is deprecated. Deprecated in Java.
+
+> Task :mediaservicecore:youtubeapi:compileReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :mediaservicecore:youtubeapi:mergeReleaseGeneratedProguardFiles
+> Task :mediaservicecore:youtubeapi:exportReleaseConsumerProguardFiles
+> Task :mediaservicecore:youtubeapi:bundleLibCompileToJarRelease
+> Task :mediaservicecore:youtubeapi:processReleaseJavaRes
+> Task :mediaservicecore:youtubeapi:bundleLibRuntimeToJarRelease
+> Task :mediaservicecore:youtubeapi:generateReleaseLintModel
+> Task :mediaservicecore:youtubeapi:createFullJarRelease
+> Task :mediaservicecore:youtubeapi:extractReleaseAnnotations
+> Task :mediaservicecore:youtubeapi:mergeReleaseConsumerProguardFiles
+> Task :mediaservicecore:youtubeapi:mergeReleaseJavaResource
+> Task :mediaservicecore:youtubeapi:syncReleaseLibJars
+> Task :mediaservicecore:youtubeapi:bundleReleaseLocalLintAar
+> Task :mediaservicecore:youtubeapi:generateReleaseLintVitalModel
+> Task :mediaservicecore:youtubeapi:lintVitalAnalyzeRelease
+
+[Incubating] Problems report is available at: file:///home/runner/work/NotflixLauncher/NotflixLauncher/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:mergeFullReleaseResources'.
+> A failure occurred while executing com.android.build.gradle.internal.res.ResourceCompilerRunnable
+   > Resource compilation failed (Failed to compile values resource file /home/runner/work/NotflixLauncher/NotflixLauncher/app/build/intermediates/incremental/fullRelease/mergeFullReleaseResources/merged.dir/values/values.xml. Cause: java.lang.IllegalStateException: Can not extract resource from com.android.aaptcompiler.ParsedResource@7b9a4119.). Check logs for more details.
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.13/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 6m 22s
+276 actionable tasks: 276 executed
