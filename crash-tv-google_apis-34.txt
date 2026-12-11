@@ -1,4 +1,4 @@
-Crash check google_apis API 34 x86_64 run 48760327341
+Crash check google_apis API 34 x86_64 run 48767298315
 Performing Streamed Install
 Success
 x86_64,arm64-v8a
@@ -7,8 +7,8 @@ Starting: Intent { cmp=com.nuvio.tv.notflixlauncher/com.nuvio.tv.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.nuvio.tv.notflixlauncher/com.nuvio.tv.MainActivity
-TotalTime: 3568
-WaitTime: 3578
+TotalTime: 1552
+WaitTime: 1555
 Complete
 == screen 1-start:
 text="Sign in to sync your library and your progress across all your screens."
@@ -118,8 +118,8 @@ content-desc="The Mosquito Bowl"
 content-desc="The Dog Stars"
 content-desc="Notifications"
 content-desc="Settings"
-text="10:09 AM"
-text="34°"
+text="10:53 AM"
+text="40°"
 content-desc="Home"
 content-desc="Search"
 content-desc="Library"
@@ -159,8 +159,8 @@ content-desc="The Mosquito Bowl"
 content-desc="The Dog Stars"
 content-desc="Notifications"
 content-desc="Settings"
-text="10:10 AM"
-text="34°"
+text="10:53 AM"
+text="40°"
 content-desc="Home"
 content-desc="Search"
 content-desc="Library"
@@ -190,7 +190,7 @@ content-desc="Hold for options"
 text="IMDb"
 text="6.8"
 text="2022– · 67 min"
-text="Ends at 11:17 AM"
+text="Ends at 12:00 PM"
 text="Action · Adventure · Drama"
 text="Epic drama set thousands of years before the events of J.R.R. Tolkien's 'The Hobbit' and 'The Lord of the Rings' follows an ensemble cast of characters, both familiar and new, as they confront the long-feared re-emergence of evil ..."
 content-desc="Nocturne"
@@ -212,17 +212,17 @@ content-desc="Library"
 content-desc="Apps"
 == frames browse-single-presses:
 Total frames rendered: 75
-Janky frames: 74 (98.67%)
-Janky frames (legacy): 75 (100.00%)
-50th percentile: 97ms
-90th percentile: 200ms
-95th percentile: 350ms
-99th percentile: 450ms
-Number Slow UI thread: 23
-Number Slow bitmap uploads: 8
-Number Slow issue draw commands: 74
-Number Frame deadline missed: 74
-Number Frame deadline missed (legacy): 74
+Janky frames: 73 (97.33%)
+Janky frames (legacy): 73 (97.33%)
+50th percentile: 65ms
+90th percentile: 150ms
+95th percentile: 200ms
+99th percentile: 250ms
+Number Slow UI thread: 19
+Number Slow bitmap uploads: 4
+Number Slow issue draw commands: 73
+Number Frame deadline missed: 73
+Number Frame deadline missed (legacy): 71
 == screen 5b-card-open:
 text="1"
 content-desc="You Can See Everything"
@@ -244,7 +244,7 @@ content-desc="Hold for options"
 text="IMDb"
 text="6.8"
 text="2022– · 67 min"
-text="Ends at 11:17 AM"
+text="Ends at 12:00 PM"
 text="Action · Adventure · Drama"
 text="Epic drama set thousands of years before the events of J.R.R. Tolkien's 'The Hobbit' and 'The Lord of the Rings' follows an ensemble cast of characters, both familiar and new, as they confront the long-feared re-emergence of evil ..."
 content-desc="Nocturne"
@@ -285,7 +285,7 @@ content-desc="Hold for options"
 text="IMDb"
 text="6.8"
 text="2022– · 67 min"
-text="Ends at 11:17 AM"
+text="Ends at 12:00 PM"
 text="Action · Adventure · Drama"
 text="Epic drama set thousands of years before the events of J.R.R. Tolkien's 'The Hobbit' and 'The Lord of the Rings' follows an ensemble cast of characters, both familiar and new, as they confront the long-feared re-emergence of evil ..."
 content-desc="Nocturne"
@@ -348,18 +348,18 @@ content-desc="Library"
 content-desc="Apps"
 content-desc="Curio"
 == frames held-key:
-Total frames rendered: 32
-Janky frames: 32 (100.00%)
-Janky frames (legacy): 32 (100.00%)
-50th percentile: 85ms
-90th percentile: 150ms
-95th percentile: 150ms
-99th percentile: 150ms
+Total frames rendered: 33
+Janky frames: 33 (100.00%)
+Janky frames (legacy): 33 (100.00%)
+50th percentile: 65ms
+90th percentile: 77ms
+95th percentile: 89ms
+99th percentile: 105ms
 Number Slow UI thread: 2
-Number Slow bitmap uploads: 2
-Number Slow issue draw commands: 32
-Number Frame deadline missed: 32
-Number Frame deadline missed (legacy): 32
+Number Slow bitmap uploads: 0
+Number Slow issue draw commands: 33
+Number Frame deadline missed: 33
+Number Frame deadline missed (legacy): 33
 == screen 6b-back-row-start:
 text="1"
 content-desc="You Can See Everything"
@@ -378,7 +378,7 @@ content-desc="Hide this title"
 text="⋯"
 content-desc="Hold for options"
 text="2026– · 53 min"
-text="Ends at 11:03 AM"
+text="Ends at 11:46 AM"
 text="Drama · Romance"
 text="Elizabeth Bennet and wealthy landowner Fitzwilliam Darcy navigate pride and prejudice as obstacles in their complex relationship before finding love and marriage."
 content-desc="The Hunting Wives"
@@ -432,8 +432,8 @@ content-desc="The Mosquito Bowl"
 content-desc="The Dog Stars"
 content-desc="Notifications"
 content-desc="Settings"
-text="10:10 AM"
-text="34°"
+text="10:54 AM"
+text="40°"
 content-desc="Home"
 content-desc="Search"
 content-desc="Library"
@@ -472,8 +472,8 @@ text="8.4"
 content-desc="The Mosquito Bowl"
 content-desc="The Dog Stars"
 content-desc="Settings"
-text="10:10 AM"
-text="34°"
+text="10:54 AM"
+text="40°"
 content-desc="Notifications"
 content-desc="Home"
 content-desc="Search"
@@ -528,8 +528,8 @@ content-desc="The Mosquito Bowl"
 content-desc="The Dog Stars"
 content-desc="Notifications"
 content-desc="Settings"
-text="10:11 AM"
-text="34°"
+text="10:54 AM"
+text="40°"
 content-desc="Notflix Launcher"
 content-desc="Home"
 text="Home"
@@ -560,18 +560,18 @@ content-desc="OneTube"
 content-desc="Music"
 content-desc="Settings"
 == frames menu-page:
-Total frames rendered: 66
-Janky frames: 61 (92.42%)
-Janky frames (legacy): 65 (98.48%)
-50th percentile: 65ms
-90th percentile: 150ms
-95th percentile: 200ms
-99th percentile: 250ms
-Number Slow UI thread: 21
-Number Slow bitmap uploads: 1
-Number Slow issue draw commands: 61
-Number Frame deadline missed: 61
-Number Frame deadline missed (legacy): 61
+Total frames rendered: 68
+Janky frames: 57 (83.82%)
+Janky frames (legacy): 68 (100.00%)
+50th percentile: 48ms
+90th percentile: 109ms
+95th percentile: 121ms
+99th percentile: 150ms
+Number Slow UI thread: 17
+Number Slow bitmap uploads: 0
+Number Slow issue draw commands: 57
+Number Frame deadline missed: 57
+Number Frame deadline missed (legacy): 57
 == screen 9-after-back:
 text="Your list is empty"
 text="Add titles with the + button on any card or detail page"
@@ -625,8 +625,8 @@ content-desc="The Mosquito Bowl"
 content-desc="The Dog Stars"
 content-desc="Notifications"
 content-desc="Settings"
-text="10:11 AM"
-text="34°"
+text="10:54 AM"
+text="40°"
 content-desc="Home"
 content-desc="Search"
 content-desc="Library"
@@ -661,18 +661,18 @@ text="Rate"
 content-desc="Like"
 text="Playback unavailable"
 == frames detail:
-Total frames rendered: 28
-Janky frames: 19 (67.86%)
-Janky frames (legacy): 27 (96.43%)
-50th percentile: 48ms
+Total frames rendered: 29
+Janky frames: 20 (68.97%)
+Janky frames (legacy): 21 (72.41%)
+50th percentile: 36ms
 90th percentile: 101ms
-95th percentile: 117ms
-99th percentile: 150ms
-Number Slow UI thread: 11
+95th percentile: 109ms
+99th percentile: 109ms
+Number Slow UI thread: 6
 Number Slow bitmap uploads: 1
 Number Slow issue draw commands: 19
-Number Frame deadline missed: 19
-Number Frame deadline missed (legacy): 19
+Number Frame deadline missed: 20
+Number Frame deadline missed (legacy): 18
 == screen 12-back-home:
 text="2026 · 102 min"
 text="Drama"
@@ -700,7 +700,7 @@ content-desc="Hold for options"
 text="IMDb"
 text="8.7"
 text="2026 · 175 min"
-text="Ends at 1:07 PM"
+text="Ends at 1:50 PM"
 text="Documentary · Biography"
 text="Thirty-four days before she's sent to prison, notorious Theranos founder Elizabeth Holmes invites a skeptical film crew to document her every move. What begins as an intimate portrait becomes a mind-bending three-year journey."
 content-desc="Clayface"
@@ -712,8 +712,8 @@ text="8.4"
 content-desc="The Mosquito Bowl"
 content-desc="Notifications"
 content-desc="Settings"
-text="10:12 AM"
-text="34°"
+text="10:55 AM"
+text="40°"
 == screen 14-search:
 content-desc="NOTFLIX"
 content-desc="You Can See Everything"
@@ -907,8 +907,8 @@ text="8.4"
 content-desc="The Mosquito Bowl"
 content-desc="The Dog Stars"
 content-desc="Settings"
-text="10:13 AM"
-text="34°"
+text="10:56 AM"
+text="40°"
 content-desc="Notifications"
 content-desc="Home"
 content-desc="Search"
@@ -1125,10 +1125,10 @@ content-desc="S1E6, —"
 == launch times
 warm: LaunchState: UNKNOWN (0)
 warm: TotalTime: 0
-warm: WaitTime: 3
+warm: WaitTime: 4
 cold: LaunchState: COLD
-cold: TotalTime: 856
-cold: WaitTime: 859
+cold: TotalTime: 572
+cold: WaitTime: 576
 == screen 13-cold-start:
 content-desc="NOTFLIX"
 text="FILM"
@@ -1148,6 +1148,8 @@ content-desc="Select title 5 of 6"
 content-desc="Select title 6 of 6"
 text="Popular - Movie"
 content-desc="You Can See Everything"
+text="IMDb"
+text="8.7"
 content-desc="Clayface"
 text="IMDb"
 text="7.4"
@@ -1155,10 +1157,11 @@ content-desc="The Odyssey"
 text="IMDb"
 text="8.4"
 content-desc="The Mosquito Bowl"
+content-desc="The Dog Stars"
 content-desc="Notifications"
 content-desc="Settings"
-text="10:15 AM"
-text="34°"
+text="10:58 AM"
+text="40°"
 content-desc="Home"
 content-desc="Search"
 content-desc="Library"
@@ -1167,8 +1170,12 @@ content-desc="Curio"
 content-desc="Live TV"
 content-desc="Sports"
 content-desc="OneTube"
-content-desc="Music"
-content-desc="Settings"
-== app process: 9714
+== app process: 9859
 == App crashes
 == App errors
+12-11 10:51:21.124   522   609 E AppHibernationService: Package com.nuvio.tv.notflixlauncher is not installed for user 0
+12-11 10:51:21.124   522   609 E AppHibernationService: Package com.nuvio.tv.notflixlauncher is not installed for any user
+12-11 10:51:21.124   522   609 E AppHibernationService: Package com.nuvio.tv.notflixlauncher is not installed for user 0
+12-11 10:51:21.124   522   609 E AppHibernationService: Package com.nuvio.tv.notflixlauncher is not installed for any user
+12-11 10:51:21.638   522   609 E AppHibernationService: Package com.nuvio.tv.notflixlauncher is not installed for user 0
+12-11 10:51:21.638   522   609 E AppHibernationService: Package com.nuvio.tv.notflixlauncher is not installed for any user
