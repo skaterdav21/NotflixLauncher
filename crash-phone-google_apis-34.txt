@@ -1,4 +1,4 @@
-Crash check google_apis API 34 x86_64 run 48767298315
+Crash check google_apis API 34 x86_64 run 48778754757
 Performing Streamed Install
 Success
 x86_64,arm64-v8a
@@ -7,8 +7,8 @@ Starting: Intent { cmp=com.nuvio.tv.notflixlauncher/com.nuvio.tv.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.nuvio.tv.notflixlauncher/com.nuvio.tv.MainActivity
-TotalTime: 2719
-WaitTime: 2727
+TotalTime: 3005
+WaitTime: 3012
 Complete
 == screen 1-start:
 text="Sign in to sync your library and your progress across all your screens."
@@ -115,12 +115,6 @@ content-desc="Library"
 content-desc="Live TV"
 content-desc="More"
 text="P"
-== app process: 4356
+== app process: 4400
 == App crashes
 == App errors
-12-11 10:51:38.835   517   546 E AppHibernationService: Package com.nuvio.tv.notflixlauncher is not installed for user 0
-12-11 10:51:38.835   517   546 E AppHibernationService: Package com.nuvio.tv.notflixlauncher is not installed for any user
-12-11 10:51:38.835   517   546 E AppHibernationService: Package com.nuvio.tv.notflixlauncher is not installed for user 0
-12-11 10:51:38.836   517   546 E AppHibernationService: Package com.nuvio.tv.notflixlauncher is not installed for any user
-12-11 10:51:40.006   517   546 E AppHibernationService: Package com.nuvio.tv.notflixlauncher is not installed for user 0
-12-11 10:51:40.007   517   546 E AppHibernationService: Package com.nuvio.tv.notflixlauncher is not installed for any user
