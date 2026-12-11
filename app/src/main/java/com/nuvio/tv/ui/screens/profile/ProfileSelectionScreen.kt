@@ -2623,12 +2623,12 @@ internal fun ProfilePinOverlay(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .pointerInput(Unit) {
+            .then(if (notflixSkin) Modifier else Modifier.pointerInput(Unit) {
                 detectTapGestures {
                     runCatching { focusRequester.requestFocus() }
                     keyboardController?.show()
                 }
-            }
+            })
             .onPreviewKeyEvent { event ->
                 val native = event.nativeKeyEvent
                 if (native.action != AndroidKeyEvent.ACTION_DOWN) {
@@ -2644,6 +2644,9 @@ internal fun ProfilePinOverlay(
                     AndroidKeyEvent.KEYCODE_DPAD_CENTER,
                     AndroidKeyEvent.KEYCODE_ENTER,
                     AndroidKeyEvent.KEYCODE_NUMPAD_ENTER -> {
+                        // Notflix Launcher: the Notflix skin has its own number pad, so OK must reach the
+                        // focused pad key. Opening the keyboard here sent digits to a field that isn't there.
+                        if (notflixSkin) return@onPreviewKeyEvent false
                         runCatching { focusRequester.requestFocus() }
                         keyboardController?.show()
                         true
