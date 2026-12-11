@@ -26,4 +26,7 @@
     <string name="notflix_browse_dim_help" translatable="false">Cards next to an open card fade back so it stands out.</string>
     <string name="notflix_browse_immersive_title" translatable="false">Background art</string>
     <string name="notflix_browse_immersive_help" translatable="false">While you browse the rows, the focused title\'s art fills the background behind them.</string>
+    <string name="notflix_browse_reset_title" translatable="false">Reset browsing</string>
+    <string name="notflix_browse_reset_help" translatable="false">Put every switch on this page back to the recommended settings.</string>
+    <string name="notflix_browse_reset_done" translatable="false">Everything here is on the recommended settings.</string>
 </resources>

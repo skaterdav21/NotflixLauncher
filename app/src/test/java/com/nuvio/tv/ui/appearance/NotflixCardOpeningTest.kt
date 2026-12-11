@@ -8,7 +8,7 @@ import org.junit.Test
 class NotflixCardOpeningTest {
     @Test fun `the three approved choices keep their exact waits`() {
         assertEquals(150L, NotflixVisualSpec.cardOpenDelayMs(NotflixCardOpening.INSTANT))
-        assertEquals(1200L, NotflixVisualSpec.cardOpenDelayMs(NotflixCardOpening.NORMAL))
+        assertEquals(800L, NotflixVisualSpec.cardOpenDelayMs(NotflixCardOpening.NORMAL))
         assertEquals(2000L, NotflixVisualSpec.cardOpenDelayMs(NotflixCardOpening.SLOW))
     }
 

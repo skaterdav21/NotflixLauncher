@@ -63,6 +63,12 @@ object NotflixBrowseStyle {
     fun setImmersiveBackground(value: Boolean) { _immersive.value = value; prefs?.edit()?.putBoolean("immersive_background", value)?.apply() }
     fun setDimAroundExpanded(value: Boolean) { _dimOthers.value = value; prefs?.edit()?.putBoolean("dim_around_expanded", value)?.apply() }
 
+    /** Back to the Netflix-style defaults (Settings > Home > Browsing > Reset). */
+    fun resetToDefaults() {
+        setGlide(Glide.NETFLIX); setSpeed(Speed.NORMAL); setExpandShape(ExpandShape.WIDESCREEN)
+        setExpandOnHover(true); setTrailerStart(TrailerStart.QUICK); setImmersiveBackground(true); setDimAroundExpanded(true)
+    }
+
     private inline fun <reified E : Enum<E>> enumOr(name: String?, fallback: E): E =
         enumValues<E>().firstOrNull { it.name == name } ?: fallback
 

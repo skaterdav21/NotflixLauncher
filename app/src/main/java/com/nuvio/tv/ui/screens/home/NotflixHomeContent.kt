@@ -832,7 +832,8 @@ fun NotflixHomeContent(
         navigation.topFocused = false
         moves.expected = hero?.let { "hero|${notflixMetaKey(it)}" }
         move {
-            column.scrollToItem(0)
+            if (!reducedHome && column.firstVisibleItemIndex in 1..6) column.animateScrollToItem(0)
+            else column.scrollToItem(0)
             navigation.homeAtTop = true
             navigation.homeBrowsing = false
             repeat(2) { withFrameNanos { } }
@@ -1049,9 +1050,13 @@ fun NotflixHomeContent(
         if (cardCursor != null) { cardCursor = null; return@BackHandler }
         previewSession?.cancel()
         val saved = memory.focus
+        // Notflix Launcher: Back walks out one step at a time, like Netflix: to the start of the row,
+        // then up to the top of Home, then into the side menu.
         if (saved != null && saved.rowKey != "hero" && saved.index > 0) {
             val index = rows.indexOfFirst { it.key == saved.rowKey }
             if (index >= 0) request(index, 0) else navigation.leaveContent()
+        } else if (saved != null && saved.rowKey != "hero" && hero != null) {
+            focusHeroOrFirst()
         } else navigation.leaveContent()
     }
     // All scrolling comes from explicit row navigation/one expansion edge adjustment.
@@ -1552,7 +1557,11 @@ private fun NotflixRow(
             }
         }
     }
-    Column(Modifier.fillMaxWidth().testTag("notflix-row-${row.key}")) {
+    // Notflix Launcher: the row you are in reads at full strength, the others step back slightly.
+    var rowHasFocus by remember { mutableStateOf(false) }
+    val titleAlpha by animateFloatAsState(if (rowHasFocus || reducedMotion) 1f else 0.62f,
+        tween(260, easing = NotflixBrowseStyle.NetflixEase), label = "notflix-row-title")
+    Column(Modifier.fillMaxWidth().onFocusChanged { rowHasFocus = it.hasFocus }.testTag("notflix-row-${row.key}")) {
         val title = if (row.folderTarget != null && row.phase == NotflixRowPhase.ERROR && row.tiles.none { it.meta != null })
             stringResource(R.string.notflix_collection_unavailable, row.title)
             else if (row.empty) stringResource(R.string.notflix_collection_empty, row.title) else if (row.tiles.isEmpty() && row.folderTarget == null) row.title else when (row.phase) {
@@ -1561,7 +1570,8 @@ private fun NotflixRow(
             NotflixRowPhase.READY -> row.title
         }
         Text(title, color = Spec.Text, fontFamily = Spec.BodyFont, fontSize = 14.sp, lineHeight = 19.sp, fontWeight = FontWeight.SemiBold,
-            maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(start = Spec.GUTTER.dp, end = Spec.GUTTER.dp, bottom = 2.dp))
+            maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.graphicsLayer { alpha = titleAlpha }
+                .padding(start = Spec.GUTTER.dp, end = Spec.GUTTER.dp, bottom = 2.dp))
         if (row.tiles.isEmpty()) {
             val requester = remember { FocusRequester() }
             DisposableEffect(row.key) {
@@ -1685,6 +1695,15 @@ private fun NotflixRow(
                                 }
                                 return@onPreviewKeyEvent true
                             }
+                        }
+                        // Notflix Launcher: the remote's Play key plays the focused title straight away, like Netflix.
+                        if (event.type == KeyEventType.KeyDown && event.nativeKeyEvent.repeatCount == 0 &&
+                            (event.key == Key.MediaPlayPause || event.key == Key.MediaPlay)) {
+                            when {
+                                tile.meta != null -> onAction(tile, NotflixCardAction.PLAY)
+                                else -> onClick(tile) // Continue Watching resumes; folders and See all open
+                            }
+                            return@onPreviewKeyEvent true
                         }
                         if (event.type == KeyEventType.KeyDown && event.key in directions) { onKey(index, event.key); true }
                         else false
