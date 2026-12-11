@@ -352,7 +352,13 @@ internal fun NotflixCategoryPage(
             }
             NotflixCategoryCursorBack(cardCursor)
 
-            val onCardKey: ((NotflixPosterSpec, KeyEvent) -> Boolean)? = if (!expandable) null else { spec, event ->
+            val onCardKey: ((NotflixPosterSpec, KeyEvent) -> Boolean)? = if (!expandable) null else cardKey@{ spec, event ->
+                // Notflix Launcher: the remote's Play key plays the focused title, as on Home.
+                if (event.type == KeyEventType.KeyDown && event.nativeKeyEvent.repeatCount == 0 &&
+                    (event.key == androidx.compose.ui.input.key.Key.MediaPlayPause || event.key == androidx.compose.ui.input.key.Key.MediaPlay)) {
+                    val meta = cards[spec.key]
+                    if (meta != null && onCardPlay != null) { onCardPlay.invoke(meta); return@cardKey true }
+                }
                 val identity = notflixCategoryCardIdentity(tabKey, spec.key)
                 val key = event.toCardKey()
                 var handled = false
