@@ -184,8 +184,9 @@ internal fun notflixPosterFocusAfterRemoval(previousIndex: Int, remainingKeys: L
 internal val NotflixMinimalBringIntoView: BringIntoViewSpec = object : BringIntoViewSpec {
     // Notflix Launcher: an eased glide instead of the default springy jump between grid rows.
     @Suppress("DEPRECATION", "OVERRIDE_DEPRECATION")
-    override val scrollAnimationSpec: androidx.compose.animation.core.AnimationSpec<Float> =
-        androidx.compose.animation.core.tween(durationMillis = 240, easing = androidx.compose.animation.core.FastOutSlowInEasing)
+    // Follows Settings > Home > Browsing > Glide speed, with the same ease as Home rows.
+    override val scrollAnimationSpec: androidx.compose.animation.core.AnimationSpec<Float>
+        get() = com.nuvio.tv.ui.appearance.NotflixBrowseStyle.glideSpec()
 
     override fun calculateScrollDistance(offset: Float, size: Float, containerSize: Float): Float {
         val trailing = offset + size
