@@ -87,7 +87,9 @@ fun HomeTopBarHeader(
     modifier: Modifier = Modifier,
     /** Nuvio One's Downloads button: shown first in the bar when set; [downloadsFocusRequester] is its focus target. */
     onDownloadsClick: (() -> Unit)? = null,
-    downloadsFocusRequester: FocusRequester? = null
+    downloadsFocusRequester: FocusRequester? = null,
+    /** Notflix Launcher: Up from the Notflix billboard lands on Notifications through this. */
+    entryFocusRequester: FocusRequester? = null
 ) {
     val context = LocalContext.current
     val notifications by LauncherNotificationListenerService.notifications.collectAsStateWithLifecycle()
@@ -227,6 +229,7 @@ fun HomeTopBarHeader(
         Surface(
             onClick = onNotificationsClick,
             modifier = Modifier
+                .then(if (entryFocusRequester != null) Modifier.focusRequester(entryFocusRequester) else Modifier)
                 .height(36.dp)
                 .wrapContentWidth(),
             shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(10.dp)),

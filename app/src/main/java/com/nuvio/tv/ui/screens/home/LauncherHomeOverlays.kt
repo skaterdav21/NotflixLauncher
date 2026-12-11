@@ -1,5 +1,10 @@
 package com.nuvio.tv.ui.screens.home
 
+import androidx.compose.ui.input.key.type
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -25,6 +30,9 @@ fun BoxScope.LauncherHomeOverlays(
     onNavigateToSettings: () -> Unit,
     onOpenMusic: () -> Unit = {},
     onOpenLibrary: () -> Unit = {},
+    /** Notflix Launcher: lets the Notflix billboard hand focus Up to the bar, and the bar hand it back Down. */
+    headerFocusRequester: FocusRequester? = null,
+    onHeaderDown: (() -> Unit)? = null,
 ) {
     var showSettingsDrawer by rememberSaveable { mutableStateOf(false) }
     var showNotificationsDrawer by rememberSaveable { mutableStateOf(false) }
@@ -52,7 +60,11 @@ fun BoxScope.LauncherHomeOverlays(
         HomeTopBarHeader(
             onNotificationsClick = { showNotificationsDrawer = true },
             onSettingsClick = { settingsDrawerInApps = false; showSettingsDrawer = true },
-            modifier = Modifier.align(Alignment.TopEnd)
+            modifier = Modifier.align(Alignment.TopEnd).then(
+                if (onHeaderDown == null) Modifier else Modifier.onPreviewKeyEvent { event ->
+                    if (event.type == KeyEventType.KeyDown && event.key == Key.DirectionDown) { onHeaderDown(); true } else false
+                }),
+            entryFocusRequester = headerFocusRequester
         )
     }
     if (!showHomeLoader) HomeMusicPill(onOpenMusic)

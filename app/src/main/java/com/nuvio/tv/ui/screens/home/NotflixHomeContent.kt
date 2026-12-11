@@ -325,6 +325,9 @@ fun NotflixHomeContent(
     state: HomeUiState,
     memory: NotflixHomeMemory,
     enriched: Map<String, MetaPreview> = emptyMap(),
+    scrollToTopTrigger: Int = 0,
+    /** Notflix Launcher: Up from the billboard moves into the launcher's top-right bar; false when it isn't there. */
+    onUpFromTop: (() -> Boolean)? = null,
     loadLocalizedPoster: (suspend (MetaPreview, String) -> String?)? = null,
     localizePick: (suspend (MetaPreview) -> MetaPreview)? = null,
     navigation: NotflixNavigationState = requireNotNull(LocalNotflixPresentation.current.navigation),
@@ -1044,6 +1047,17 @@ fun NotflixHomeContent(
         }.collectLatest { (candidate, blocked) -> session.card(candidate, blocked) }
     }
     DisposableEffect(previewSession) { onDispose { previewSession?.card(null, true) } }
+    // Notflix Launcher: the remote's Home button while already on Home (or a single tap from elsewhere)
+    // returns to the billboard, the launcher's "Home goes to the top" behaviour.
+    val seenTopTrigger = remember { intArrayOf(scrollToTopTrigger) }
+    LaunchedEffect(scrollToTopTrigger) {
+        if (scrollToTopTrigger == seenTopTrigger[0]) return@LaunchedEffect
+        seenTopTrigger[0] = scrollToTopTrigger
+        cardCursor = null
+        previewSession?.cancel()
+        memory.focus = null
+        focusHeroOrFirst()
+    }
     BackHandler(!navigation.topFocused) {
         // M32: one handler reads the action cursor at event time; the second handler's enabled flag
         // was a composition read. Back inside the panel still returns to the card itself.
@@ -1150,7 +1164,7 @@ fun NotflixHomeContent(
                             onSelect = { selectEditorial(it, true) }, onInteraction = { editorialInteracting = it }, onFocus = ::recordHero,
                             onKey = { action, key ->
                                 when (key) {
-                                    Key.DirectionUp -> navigation.focusTop()
+                                    Key.DirectionUp -> if (onUpFromTop?.invoke() != true) navigation.focusTop()
                                     Key.DirectionDown -> rows.indexOfFirst { it.tiles.isNotEmpty() || it.phase != NotflixRowPhase.READY }
                                         .takeIf { it >= 0 }?.let { request(it, 0) }
                                     Key.DirectionLeft, Key.DirectionRight -> {

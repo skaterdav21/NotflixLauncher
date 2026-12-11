@@ -399,9 +399,12 @@ fun HomeScreen(
     ) {
         // Launcher: the focused Apps-row app's artwork as the background (behind the rows).
         AppsRowBackdrop()
+        val notflixHeaderFocus = remember { androidx.compose.ui.focus.FocusRequester() }
         when {
             notflix -> NotflixHomeContent(
                 state = notflixHomeEntryState(uiState), memory = viewModel.notflixMemory, enriched = notflixEnriched,
+                scrollToTopTrigger = scrollToTopTrigger, // Notflix Launcher: Home button on Home goes to the top
+                onUpFromTop = { runCatching { notflixHeaderFocus.requestFocus() }.isSuccess },
                 loadLocalizedPoster = viewModel::loadNotflixPoster,
                 localizePick = viewModel::localizeNotflixPick,
                 onDetail = onNavigateToDetailStable,
@@ -642,7 +645,15 @@ fun HomeScreen(
         }
 
         // Launcher: top-right buttons (Downloads now lives in Library, as in Nuvio One). Notflix has its own top bar.
+        // Notflix Launcher: the Notflix home keeps them too (clock, weather, notifications, quick settings, inputs,
+        // music); Up from the billboard reaches the bar and Down returns to Home.
         if (!notflix) LauncherHomeOverlays(scrollToTopTrigger, showHomeLoader, onNavigateToSettings, onOpenMusic, onOpenLibrary)
+        else if (!com.nuvio.tv.mobile.rememberIsMobileView()) {
+            val notflixNavigation = com.nuvio.tv.ui.appearance.LocalNotflixPresentation.current.navigation
+            LauncherHomeOverlays(scrollToTopTrigger, showHomeLoader, onNavigateToSettings, onOpenMusic, onOpenLibrary,
+                headerFocusRequester = notflixHeaderFocus,
+                onHeaderDown = { notflixNavigation?.homeDown?.invoke() })
+        }
         uiState.hiddenTitleUndo?.takeIf { !notflix || it.profileId == viewModel.profileManager.activeProfileId.value }?.let { undo ->
             HiddenTitleUndoNotice(
                 undo = undo,
