@@ -64,8 +64,13 @@ fun LauncherNavigationEffects(
 ) {
     val homeRequestNonce by host.pendingHomeRequestNonce.collectAsStateWithLifecycle()
     var pendingHomeScrollReset by remember { mutableStateOf(false) }
+    // Notflix Launcher: this effect also re-runs when layoutChosen changes, which replayed the last Home press
+    // at random moments (Home jumped back to the top mid-browse). Each press is handled once.
+    var handledHomeNonce by remember { mutableStateOf(homeRequestNonce) }
     LaunchedEffect(homeRequestNonce, layoutChosen) {
         if (homeRequestNonce == 0 || layoutChosen != true) return@LaunchedEffect
+        if (homeRequestNonce == handledHomeNonce) return@LaunchedEffect
+        handledHomeNonce = homeRequestNonce
         if (navController.currentDestination?.route == Screen.Home.route) {
             requestHomeScrollToTop(navController)
             return@LaunchedEffect
