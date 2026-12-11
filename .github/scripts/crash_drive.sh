@@ -55,6 +55,13 @@ tap_text 'Profile|Who.s watching|Main|Default|Guest|Kids' ui-2-after-signin.xml 
 sleep 25
 dump 3-after-profile
 if [ "$MODE" = tv ]; then
+  # Compile with the app's baseline profile, as a box does after its first idle maintenance,
+  # so frame and launch numbers reflect what people get rather than a cold JIT.
+  adb shell am broadcast -a androidx.profileinstaller.action.INSTALL_PROFILE -n "$PKG/androidx.profileinstaller.ProfileInstallReceiver" >/dev/null 2>&1
+  sleep 2
+  echo "profile compile: $(adb shell cmd package compile -f -m speed-profile "$PKG" | tr '\n' ' ')" >> steps.txt
+  adb shell am force-stop "$PKG"; sleep 2
+  adb shell am start -n "$PKG/com.nuvio.tv.MainActivity" >/dev/null 2>&1; sleep 12
   # Signed in on the portrait screen (taps map wrongly on an overridden size); now switch to a TV-shaped screen.
   adb shell settings put system accelerometer_rotation 0
   adb shell wm size 1920x1080   # wider than tall, so the app picks the TV layout
