@@ -141,6 +141,20 @@ if [ "$MODE" = tv ]; then
   dump 18-settings-scrolled
   key KEYCODE_BACK 2
   dump 19-settings-back
+  # Settings > Home screen: its page and the Browsing page.
+  for i in 1 2 3 4 5 6; do key KEYCODE_DPAD_LEFT 0.4; done
+  for i in 1 2 3 4 5 6 7 8; do key KEYCODE_DPAD_UP 0.3; done
+  key KEYCODE_DPAD_DOWN 0.6; key KEYCODE_DPAD_DOWN 0.6; key KEYCODE_DPAD_DOWN 0.6
+  key KEYCODE_DPAD_RIGHT 1.5
+  dump 19b-home-settings
+  grep -o 'text="Browsing"' ui-19b-home-settings.xml >/dev/null && {
+    for i in 1 2 3 4 5 6 7 8; do grep -q 'focused="true"[^>]*text="Browsing"\|text="Browsing"[^>]*focused="true"' ui-19b-home-settings.xml && break; key KEYCODE_DPAD_DOWN 0.5; dump 19b-home-settings; done
+    key KEYCODE_DPAD_CENTER 2
+    dump 19c-browsing
+    for i in 1 2 3 4 5 6 7; do key KEYCODE_DPAD_DOWN 0.4; done
+    dump 19d-browsing-scrolled
+    key KEYCODE_BACK 2
+  }
   key KEYCODE_BACK 2; key KEYCODE_BACK 2
   dump 20-home-again
   # Apps, Live TV and Sports pages through the side menu (Home, Search, Library, Apps, Curio, Live TV, Sports...).
