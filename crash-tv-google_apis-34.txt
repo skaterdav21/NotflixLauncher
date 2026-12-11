@@ -1,4 +1,4 @@
-Crash check google_apis API 34 x86_64 run 48727816800
+Crash check google_apis API 34 x86_64 run 48734938203
 Performing Streamed Install
 Success
 x86_64,arm64-v8a
@@ -7,8 +7,8 @@ Starting: Intent { cmp=com.nuvio.tv.notflixlauncher/com.nuvio.tv.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.nuvio.tv.notflixlauncher/com.nuvio.tv.MainActivity
-TotalTime: 2614
-WaitTime: 2622
+TotalTime: 4287
+WaitTime: 4292
 Complete
 == screen 1-start:
 text="Sign in to sync your library and your progress across all your screens."
@@ -118,8 +118,8 @@ content-desc="The Mosquito Bowl"
 content-desc="The Dog Stars"
 content-desc="Notifications"
 content-desc="Settings"
-text="6:26 AM"
-text="43°"
+text="7:20 AM"
+text="42°"
 content-desc="Home"
 content-desc="Search"
 content-desc="Library"
@@ -159,8 +159,8 @@ content-desc="The Mosquito Bowl"
 content-desc="The Dog Stars"
 content-desc="Notifications"
 content-desc="Settings"
-text="6:26 AM"
-text="43°"
+text="7:20 AM"
+text="42°"
 content-desc="Home"
 content-desc="Search"
 content-desc="Library"
@@ -190,7 +190,7 @@ content-desc="Hold for options"
 text="IMDb"
 text="6.8"
 text="2022– · 67 min"
-text="Ends at 7:34 AM"
+text="Ends at 8:27 AM"
 text="Action · Adventure · Drama"
 text="Epic drama set thousands of years before the events of J.R.R. Tolkien's 'The Hobbit' and 'The Lord of the Rings' follows an ensemble cast of characters, both familiar and new, as they confront the long-feared re-emergence of evil ..."
 content-desc="Nocturne"
@@ -206,23 +206,23 @@ content-desc="The Hunting Wives"
 text="IMDb"
 text="6.8"
 content-desc="The Body"
-content-desc="Notifications"
-content-desc="Settings"
-text="6:27 AM"
-text="43°"
+content-desc="Home"
+content-desc="Search"
+content-desc="Library"
+content-desc="Apps"
 == frames browse-single-presses:
-Total frames rendered: 83
-Janky frames: 82 (98.80%)
-Janky frames (legacy): 83 (100.00%)
-50th percentile: 85ms
+Total frames rendered: 77
+Janky frames: 75 (97.40%)
+Janky frames (legacy): 77 (100.00%)
+50th percentile: 101ms
 90th percentile: 200ms
-95th percentile: 200ms
-99th percentile: 350ms
-Number Slow UI thread: 26
-Number Slow bitmap uploads: 5
-Number Slow issue draw commands: 82
-Number Frame deadline missed: 82
-Number Frame deadline missed (legacy): 82
+95th percentile: 300ms
+99th percentile: 450ms
+Number Slow UI thread: 27
+Number Slow bitmap uploads: 2
+Number Slow issue draw commands: 75
+Number Frame deadline missed: 75
+Number Frame deadline missed (legacy): 75
 == screen 5b-card-open:
 content-desc="NOTFLIX"
 text="FILM"
@@ -254,8 +254,8 @@ content-desc="The Mosquito Bowl"
 content-desc="The Dog Stars"
 content-desc="Notifications"
 content-desc="Settings"
-text="6:27 AM"
-text="43°"
+text="7:21 AM"
+text="42°"
 content-desc="Home"
 content-desc="Search"
 content-desc="Library"
@@ -295,8 +295,8 @@ content-desc="The Mosquito Bowl"
 content-desc="The Dog Stars"
 content-desc="Notifications"
 content-desc="Settings"
-text="6:27 AM"
-text="43°"
+text="7:21 AM"
+text="42°"
 content-desc="Home"
 content-desc="Search"
 content-desc="Library"
@@ -306,66 +306,126 @@ content-desc="Live TV"
 content-desc="Sports"
 content-desc="OneTube"
 == focus diagnostics
-12-11 06:25:29.262  4344  4344 D NotflixFocus: focusHeroOrFirst
-12-11 06:25:29.262  4344  4344 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt.NotflixHomeContent$focusHeroOrFirst(SourceFile:3)
-12-11 06:25:29.262  4344  4344 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt.access$NotflixHomeContent$focusHeroOrFirst(SourceFile:57)
-12-11 06:25:29.262  4344  4344 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt$NotflixHomeContent$33$1.invokeSuspend(SourceFile:129)
-12-11 06:25:29.393  4344  4344 D NotflixFocus: focusHeroOrFirst
-12-11 06:25:29.393  4344  4344 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt.NotflixHomeContent$focusHeroOrFirst(SourceFile:3)
-12-11 06:25:29.393  4344  4344 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt.NotflixHomeContent$restore(SourceFile:31)
-12-11 06:25:29.393  4344  4344 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt.q(SourceFile:59)
-12-11 06:25:29.393  4344  4344 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.j1.invoke(SourceFile:1)
-12-11 06:25:29.393  4344  4344 D NotflixFocus: 	at com.nuvio.tv.ui.appearance.NotflixNavigationState.focusTop(SourceFile:29)
-12-11 06:25:29.393  4344  4344 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt$NotflixHomeContent$focusHeroOrFirst$2.invokeSuspend(SourceFile:442)
-12-11 06:25:29.722  4344  4344 D NotflixFocus: focusHeroOrFirst
-12-11 06:25:29.722  4344  4344 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt.NotflixHomeContent$focusHeroOrFirst(SourceFile:3)
-12-11 06:25:29.722  4344  4344 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt.NotflixHomeContent$restore(SourceFile:31)
-12-11 06:25:29.722  4344  4344 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt.NotflixHomeContent$restore$default(SourceFile:59)
-12-11 06:25:29.722  4344  4344 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt$NotflixHomeContent$23$1$2.invokeSuspend(SourceFile:293)
-12-11 06:25:29.722  4344  4344 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt$NotflixHomeContent$23$1$2.invoke(SourceFile:13)
-12-11 06:25:42.023  4344  4344 D NotflixFocus: focusHeroOrFirst
-12-11 06:25:42.023  4344  4344 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt.NotflixHomeContent$focusHeroOrFirst(SourceFile:3)
-12-11 06:25:42.023  4344  4344 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt.access$NotflixHomeContent$focusHeroOrFirst(SourceFile:57)
-12-11 06:25:42.023  4344  4344 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt$NotflixHomeContent$33$1.invokeSuspend(SourceFile:129)
-12-11 06:26:09.423  4344  4344 D NotflixFocus: focusHeroOrFirst
-12-11 06:26:09.423  4344  4344 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt.NotflixHomeContent$focusHeroOrFirst(SourceFile:3)
-12-11 06:26:09.423  4344  4344 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt.access$NotflixHomeContent$focusHeroOrFirst(SourceFile:57)
-12-11 06:26:09.423  4344  4344 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt$NotflixHomeContent$33$1.invokeSuspend(SourceFile:129)
-12-11 06:26:28.884  6547  6547 D NotflixFocus: focusHeroOrFirst
-12-11 06:26:28.884  6547  6547 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt.NotflixHomeContent$focusHeroOrFirst(SourceFile:3)
-12-11 06:26:28.884  6547  6547 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt.access$NotflixHomeContent$focusHeroOrFirst(SourceFile:57)
-12-11 06:26:28.884  6547  6547 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt$NotflixHomeContent$33$1.invokeSuspend(SourceFile:129)
-12-11 06:26:28.885  6547  6547 D NotflixFocus: focusHeroOrFirst
-12-11 06:26:28.885  6547  6547 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt.NotflixHomeContent$focusHeroOrFirst(SourceFile:3)
-12-11 06:26:28.885  6547  6547 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt.NotflixHomeContent$restore(SourceFile:31)
-12-11 06:26:28.885  6547  6547 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt.NotflixHomeContent$restore$default(SourceFile:59)
-12-11 06:26:28.885  6547  6547 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt$NotflixHomeContent$23$1$2.invokeSuspend(SourceFile:202)
-12-11 06:26:28.885  6547  6547 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt$NotflixHomeContent$23$1$2.invoke(SourceFile:13)
-12-11 06:26:40.283  6547  6547 D NotflixFocus: focusHeroOrFirst
-12-11 06:26:40.283  6547  6547 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt.NotflixHomeContent$focusHeroOrFirst(SourceFile:3)
-12-11 06:26:40.283  6547  6547 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt.NotflixHomeContent$restore(SourceFile:12)
-12-11 06:26:40.283  6547  6547 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt.NotflixHomeContent$restore$default(SourceFile:59)
-12-11 06:26:40.283  6547  6547 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt$NotflixHomeContent$23$1$2.invokeSuspend(SourceFile:293)
-12-11 06:26:40.283  6547  6547 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt$NotflixHomeContent$23$1$2.invoke(SourceFile:13)
-12-11 06:26:55.322  6547  6547 D NotflixFocus: focusHeroOrFirst
-12-11 06:26:55.322  6547  6547 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt.NotflixHomeContent$focusHeroOrFirst(SourceFile:3)
-12-11 06:26:55.322  6547  6547 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt.access$NotflixHomeContent$focusHeroOrFirst(SourceFile:57)
-12-11 06:26:55.322  6547  6547 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt$NotflixHomeContent$33$1.invokeSuspend(SourceFile:129)
-12-11 06:26:59.289  6547  6547 D NotflixFocus: focusHeroOrFirst
-12-11 06:26:59.289  6547  6547 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt.NotflixHomeContent$focusHeroOrFirst(SourceFile:3)
-12-11 06:26:59.289  6547  6547 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt.access$NotflixHomeContent$focusHeroOrFirst(SourceFile:57)
-12-11 06:26:59.289  6547  6547 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt$NotflixHomeContent$33$1.invokeSuspend(SourceFile:129)
-12-11 06:27:11.455  6547  6547 D NotflixFocus: focusHeroOrFirst
-12-11 06:27:11.455  6547  6547 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt.NotflixHomeContent$focusHeroOrFirst(SourceFile:3)
-12-11 06:27:11.455  6547  6547 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt.access$NotflixHomeContent$focusHeroOrFirst(SourceFile:57)
-12-11 06:27:11.455  6547  6547 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt$NotflixHomeContent$33$1.invokeSuspend(SourceFile:129)
-12-11 06:27:17.022  6547  6547 D NotflixFocus: focusHeroOrFirst
-12-11 06:27:17.022  6547  6547 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt.NotflixHomeContent$focusHeroOrFirst(SourceFile:3)
-12-11 06:27:17.022  6547  6547 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt.access$NotflixHomeContent$focusHeroOrFirst(SourceFile:57)
-12-11 06:27:17.022  6547  6547 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt$NotflixHomeContent$33$1.invokeSuspend(SourceFile:129)
-12-11 06:27:24.055  6547  6547 D NotflixFocus: focusHeroOrFirst
-12-11 06:27:24.055  6547  6547 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt.NotflixHomeContent$focusHeroOrFirst(SourceFile:3)
-12-11 06:27:24.055  6547  6547 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt.access$NotflixHomeContent$focusHeroOrFirst(SourceFile:57)
+12-11 07:20:14.738  6139  6139 D NotflixFocus: 	at b2.f.k0(SourceFile:13)
+12-11 07:20:14.738  6139  6139 D NotflixFocus: 	at b2.x0.E0(SourceFile:118)
+12-11 07:20:14.738  6139  6139 D NotflixFocus: 	at b2.z0.e(SourceFile:686)
+12-11 07:20:14.738  6139  6139 D NotflixFocus: 	at b2.x0.D0(SourceFile:30)
+12-11 07:20:14.738  6139  6139 D NotflixFocus: 	at b2.x0.K0(SourceFile:14)
+12-11 07:20:14.738  6139  6139 D NotflixFocus: 	at b2.g0.a(SourceFile:130)
+12-11 07:20:14.738  6139  6139 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt$NotflixHomeContent$focusHeroOrFirst$2.invokeSuspend(SourceFile:155)
+12-11 07:20:14.738  6139  6139 D NotflixFocus: 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(SourceFile:12)
+12-11 07:20:14.738  6139  6139 D NotflixFocus: 	at x2.p2.e(SourceFile:15)
+12-11 07:20:14.738  6139  6139 D NotflixFocus: 	at x2.o2.run(SourceFile:3)
+12-11 07:20:14.738  6139  6139 D NotflixFocus: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-11 07:20:14.738  6139  6139 D NotflixFocus: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-11 07:20:24.643  6139  6139 D NotflixFocus: home disposed
+12-11 07:20:24.776  6139  6139 D NotflixFocus: home mounted
+12-11 07:20:25.568  6139  6139 D NotflixFocus: column first item 0
+12-11 07:20:25.597  6139  6139 D NotflixFocus: focusHeroOrFirst
+12-11 07:20:25.597  6139  6139 D NotflixFocus: java.lang.Throwable
+12-11 07:20:25.597  6139  6139 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt.NotflixHomeContent$focusHeroOrFirst(SourceFile:3)
+12-11 07:20:25.597  6139  6139 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt.NotflixHomeContent$restore(SourceFile:12)
+12-11 07:20:25.597  6139  6139 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt.NotflixHomeContent$restore$default(SourceFile:59)
+12-11 07:20:25.597  6139  6139 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt$NotflixHomeContent$23$1$2.invokeSuspend(SourceFile:293)
+12-11 07:20:25.597  6139  6139 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt$NotflixHomeContent$23$1$2.invoke(SourceFile:13)
+12-11 07:20:25.597  6139  6139 D NotflixFocus: 	at g1.w5.invokeSuspend(SourceFile:99)
+12-11 07:20:25.597  6139  6139 D NotflixFocus: 	at g1.w5.invoke(SourceFile:13)
+12-11 07:20:25.597  6139  6139 D NotflixFocus: 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(SourceFile:12)
+12-11 07:20:25.597  6139  6139 D NotflixFocus: 	at x2.p2.e(SourceFile:15)
+12-11 07:20:25.597  6139  6139 D NotflixFocus: 	at x2.o2.run(SourceFile:3)
+12-11 07:20:25.597  6139  6139 D NotflixFocus: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-11 07:20:25.597  6139  6139 D NotflixFocus: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-11 07:20:26.422  6139  6139 D NotflixFocus: hero focused PLAY
+12-11 07:20:26.422  6139  6139 D NotflixFocus: java.lang.Throwable
+12-11 07:20:26.422  6139  6139 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt.NotflixHomeContent$lambda$150$3$1$0$0$0$recordHero(SourceFile:17)
+12-11 07:20:26.422  6139  6139 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt.access$NotflixHomeContent$lambda$150$3$1$0$0$0$recordHero(SourceFile:1)
+12-11 07:20:26.422  6139  6139 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt$NotflixHomeContent$38$1$2$1$1$1$6$1.invoke(SourceFile:25)
+12-11 07:20:26.422  6139  6139 D NotflixFocus: 	at ci.zw.invoke(SourceFile:12)
+12-11 07:20:26.422  6139  6139 D NotflixFocus: 	at qh.g8.invoke(SourceFile:37)
+12-11 07:20:26.422  6139  6139 D NotflixFocus: 	at b2.f.k0(SourceFile:13)
+12-11 07:20:26.422  6139  6139 D NotflixFocus: 	at b2.x0.E0(SourceFile:118)
+12-11 07:20:26.422  6139  6139 D NotflixFocus: 	at b2.z0.e(SourceFile:686)
+12-11 07:20:26.422  6139  6139 D NotflixFocus: 	at b2.x0.D0(SourceFile:30)
+12-11 07:20:26.422  6139  6139 D NotflixFocus: 	at b2.x0.K0(SourceFile:14)
+12-11 07:20:26.422  6139  6139 D NotflixFocus: 	at b2.g0.a(SourceFile:130)
+12-11 07:20:26.422  6139  6139 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt$NotflixHomeContent$focusHeroOrFirst$2.invokeSuspend(SourceFile:155)
+12-11 07:20:26.422  6139  6139 D NotflixFocus: 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(SourceFile:12)
+12-11 07:20:26.422  6139  6139 D NotflixFocus: 	at x2.p2.e(SourceFile:15)
+12-11 07:20:26.422  6139  6139 D NotflixFocus: 	at x2.o2.run(SourceFile:3)
+12-11 07:20:26.422  6139  6139 D NotflixFocus: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-11 07:20:26.422  6139  6139 D NotflixFocus: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-11 07:20:40.483  6139  6139 D NotflixFocus: focusHeroOrFirst
+12-11 07:20:40.483  6139  6139 D NotflixFocus: java.lang.Throwable
+12-11 07:20:40.483  6139  6139 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt.NotflixHomeContent$focusHeroOrFirst(SourceFile:3)
+12-11 07:20:40.483  6139  6139 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt.access$NotflixHomeContent$focusHeroOrFirst(SourceFile:57)
+12-11 07:20:40.483  6139  6139 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt$NotflixHomeContent$35$1.invokeSuspend(SourceFile:129)
+12-11 07:20:40.483  6139  6139 D NotflixFocus: 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(SourceFile:12)
+12-11 07:20:40.483  6139  6139 D NotflixFocus: 	at x2.p2.e(SourceFile:15)
+12-11 07:20:40.483  6139  6139 D NotflixFocus: 	at x2.o2.run(SourceFile:3)
+12-11 07:20:40.483  6139  6139 D NotflixFocus: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-11 07:20:40.483  6139  6139 D NotflixFocus: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-11 07:20:43.867  6139  6139 D NotflixFocus: focusHeroOrFirst
+12-11 07:20:43.867  6139  6139 D NotflixFocus: java.lang.Throwable
+12-11 07:20:43.867  6139  6139 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt.NotflixHomeContent$focusHeroOrFirst(SourceFile:3)
+12-11 07:20:43.867  6139  6139 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt.access$NotflixHomeContent$focusHeroOrFirst(SourceFile:57)
+12-11 07:20:43.867  6139  6139 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt$NotflixHomeContent$35$1.invokeSuspend(SourceFile:129)
+12-11 07:20:43.867  6139  6139 D NotflixFocus: 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(SourceFile:12)
+12-11 07:20:43.867  6139  6139 D NotflixFocus: 	at x2.p2.e(SourceFile:15)
+12-11 07:20:43.867  6139  6139 D NotflixFocus: 	at x2.o2.run(SourceFile:3)
+12-11 07:20:43.867  6139  6139 D NotflixFocus: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-11 07:20:43.867  6139  6139 D NotflixFocus: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-11 07:20:45.772  6139  6139 D NotflixFocus: column first item 1
+12-11 07:20:47.025  6139  6139 D NotflixFocus: column first item 2
+12-11 07:20:56.550  6139  6139 D NotflixFocus: focusHeroOrFirst
+12-11 07:20:56.550  6139  6139 D NotflixFocus: java.lang.Throwable
+12-11 07:20:56.550  6139  6139 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt.NotflixHomeContent$focusHeroOrFirst(SourceFile:3)
+12-11 07:20:56.550  6139  6139 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt.access$NotflixHomeContent$focusHeroOrFirst(SourceFile:57)
+12-11 07:20:56.550  6139  6139 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt$NotflixHomeContent$35$1.invokeSuspend(SourceFile:129)
+12-11 07:20:56.550  6139  6139 D NotflixFocus: 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(SourceFile:12)
+12-11 07:20:56.550  6139  6139 D NotflixFocus: 	at x2.p2.e(SourceFile:15)
+12-11 07:20:56.550  6139  6139 D NotflixFocus: 	at x2.o2.run(SourceFile:3)
+12-11 07:20:56.550  6139  6139 D NotflixFocus: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-11 07:20:56.550  6139  6139 D NotflixFocus: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-11 07:20:56.581  6139  6139 D NotflixFocus: column first item 0
+12-11 07:20:56.811  6139  6139 D NotflixFocus: hero focused PLAY
+12-11 07:20:56.811  6139  6139 D NotflixFocus: java.lang.Throwable
+12-11 07:20:56.811  6139  6139 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt.NotflixHomeContent$lambda$150$3$1$0$0$0$recordHero(SourceFile:17)
+12-11 07:20:56.811  6139  6139 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt.access$NotflixHomeContent$lambda$150$3$1$0$0$0$recordHero(SourceFile:1)
+12-11 07:20:56.811  6139  6139 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt$NotflixHomeContent$38$1$2$1$1$1$6$1.invoke(SourceFile:25)
+12-11 07:20:56.811  6139  6139 D NotflixFocus: 	at ci.zw.invoke(SourceFile:12)
+12-11 07:20:56.811  6139  6139 D NotflixFocus: 	at qh.g8.invoke(SourceFile:37)
+12-11 07:20:56.811  6139  6139 D NotflixFocus: 	at b2.f.k0(SourceFile:13)
+12-11 07:20:56.811  6139  6139 D NotflixFocus: 	at b2.x0.E0(SourceFile:118)
+12-11 07:20:56.811  6139  6139 D NotflixFocus: 	at b2.z0.e(SourceFile:686)
+12-11 07:20:56.811  6139  6139 D NotflixFocus: 	at b2.x0.D0(SourceFile:30)
+12-11 07:20:56.811  6139  6139 D NotflixFocus: 	at b2.x0.K0(SourceFile:14)
+12-11 07:20:56.811  6139  6139 D NotflixFocus: 	at b2.g0.a(SourceFile:130)
+12-11 07:20:56.811  6139  6139 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt$NotflixHomeContent$focusHeroOrFirst$2.invokeSuspend(SourceFile:155)
+12-11 07:20:56.811  6139  6139 D NotflixFocus: 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(SourceFile:12)
+12-11 07:20:56.811  6139  6139 D NotflixFocus: 	at x2.p2.e(SourceFile:15)
+12-11 07:20:56.811  6139  6139 D NotflixFocus: 	at x2.o2.run(SourceFile:3)
+12-11 07:20:56.811  6139  6139 D NotflixFocus: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-11 07:20:56.811  6139  6139 D NotflixFocus: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-11 07:21:02.417  6139  6139 D NotflixFocus: focusHeroOrFirst
+12-11 07:21:02.417  6139  6139 D NotflixFocus: java.lang.Throwable
+12-11 07:21:02.417  6139  6139 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt.NotflixHomeContent$focusHeroOrFirst(SourceFile:3)
+12-11 07:21:02.417  6139  6139 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt.access$NotflixHomeContent$focusHeroOrFirst(SourceFile:57)
+12-11 07:21:02.417  6139  6139 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt$NotflixHomeContent$35$1.invokeSuspend(SourceFile:129)
+12-11 07:21:02.417  6139  6139 D NotflixFocus: 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(SourceFile:12)
+12-11 07:21:02.417  6139  6139 D NotflixFocus: 	at x2.p2.e(SourceFile:15)
+12-11 07:21:02.417  6139  6139 D NotflixFocus: 	at x2.o2.run(SourceFile:3)
+12-11 07:21:02.417  6139  6139 D NotflixFocus: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-11 07:21:02.417  6139  6139 D NotflixFocus: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-11 07:21:09.700  6139  6139 D NotflixFocus: focusHeroOrFirst
+12-11 07:21:09.700  6139  6139 D NotflixFocus: java.lang.Throwable
+12-11 07:21:09.700  6139  6139 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt.NotflixHomeContent$focusHeroOrFirst(SourceFile:3)
+12-11 07:21:09.700  6139  6139 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt.access$NotflixHomeContent$focusHeroOrFirst(SourceFile:57)
+12-11 07:21:09.700  6139  6139 D NotflixFocus: 	at com.nuvio.tv.ui.screens.home.NotflixHomeContentKt$NotflixHomeContent$35$1.invokeSuspend(SourceFile:129)
+12-11 07:21:09.700  6139  6139 D NotflixFocus: 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(SourceFile:12)
+12-11 07:21:09.700  6139  6139 D NotflixFocus: 	at x2.p2.e(SourceFile:15)
+12-11 07:21:09.700  6139  6139 D NotflixFocus: 	at x2.o2.run(SourceFile:3)
+12-11 07:21:09.700  6139  6139 D NotflixFocus: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-11 07:21:09.700  6139  6139 D NotflixFocus: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
 == screen 6-held-right:
 content-desc="NOTFLIX"
 text="SERIES"
@@ -397,8 +457,8 @@ content-desc="The Mosquito Bowl"
 content-desc="The Dog Stars"
 content-desc="Notifications"
 content-desc="Settings"
-text="6:27 AM"
-text="43°"
+text="7:21 AM"
+text="42°"
 content-desc="Home"
 content-desc="Search"
 content-desc="Library"
@@ -408,18 +468,18 @@ content-desc="Live TV"
 content-desc="Sports"
 content-desc="OneTube"
 == frames held-key:
-Total frames rendered: 24
-Janky frames: 23 (95.83%)
-Janky frames (legacy): 24 (100.00%)
+Total frames rendered: 26
+Janky frames: 25 (96.15%)
+Janky frames (legacy): 26 (100.00%)
 50th percentile: 93ms
 90th percentile: 150ms
-95th percentile: 150ms
+95th percentile: 200ms
 99th percentile: 200ms
 Number Slow UI thread: 11
-Number Slow bitmap uploads: 7
-Number Slow issue draw commands: 23
-Number Frame deadline missed: 23
-Number Frame deadline missed (legacy): 23
+Number Slow bitmap uploads: 9
+Number Slow issue draw commands: 25
+Number Frame deadline missed: 25
+Number Frame deadline missed (legacy): 26
 == screen 6b-back-row-start:
 content-desc="Cupertino"
 text="2026– · 43 min"
@@ -444,8 +504,8 @@ content-desc="The Mosquito Bowl"
 content-desc="The Dog Stars"
 content-desc="Notifications"
 content-desc="Settings"
-text="6:27 AM"
-text="43°"
+text="7:21 AM"
+text="42°"
 content-desc="Notflix Launcher"
 content-desc="Home"
 text="Home"
@@ -485,8 +545,8 @@ content-desc="The Mosquito Bowl"
 content-desc="The Dog Stars"
 content-desc="Notifications"
 content-desc="Settings"
-text="6:27 AM"
-text="43°"
+text="7:21 AM"
+text="42°"
 content-desc="Notflix Launcher"
 content-desc="Home"
 text="Home"
@@ -532,8 +592,8 @@ text="8.4"
 content-desc="The Mosquito Bowl"
 content-desc="The Dog Stars"
 content-desc="Settings"
-text="6:27 AM"
-text="43°"
+text="7:21 AM"
+text="42°"
 content-desc="Notifications"
 content-desc="Home"
 content-desc="Search"
@@ -588,8 +648,8 @@ content-desc="The Mosquito Bowl"
 content-desc="The Dog Stars"
 content-desc="Notifications"
 content-desc="Settings"
-text="6:28 AM"
-text="43°"
+text="7:22 AM"
+text="42°"
 content-desc="Notflix Launcher"
 content-desc="Home"
 text="Home"
@@ -629,18 +689,18 @@ text="Rate"
 content-desc="Like"
 text="Playback unavailable"
 == frames menu-page:
-Total frames rendered: 96
-Janky frames: 86 (89.58%)
-Janky frames (legacy): 96 (100.00%)
-50th percentile: 65ms
-90th percentile: 133ms
+Total frames rendered: 106
+Janky frames: 96 (90.57%)
+Janky frames (legacy): 105 (99.06%)
+50th percentile: 69ms
+90th percentile: 150ms
 95th percentile: 150ms
 99th percentile: 200ms
-Number Slow UI thread: 27
-Number Slow bitmap uploads: 4
-Number Slow issue draw commands: 86
-Number Frame deadline missed: 86
-Number Frame deadline missed (legacy): 87
+Number Slow UI thread: 38
+Number Slow bitmap uploads: 5
+Number Slow issue draw commands: 96
+Number Frame deadline missed: 96
+Number Frame deadline missed (legacy): 97
 == screen 9-after-back:
 content-desc="Cupertino"
 text="2026– · 43 min"
@@ -665,8 +725,8 @@ content-desc="The Mosquito Bowl"
 content-desc="The Dog Stars"
 content-desc="Notifications"
 content-desc="Settings"
-text="6:28 AM"
-text="43°"
+text="7:22 AM"
+text="42°"
 content-desc="Notflix Launcher"
 content-desc="Home"
 text="Home"
@@ -706,8 +766,8 @@ content-desc="The Mosquito Bowl"
 content-desc="The Dog Stars"
 content-desc="Notifications"
 content-desc="Settings"
-text="6:28 AM"
-text="43°"
+text="7:22 AM"
+text="42°"
 content-desc="Notflix Launcher"
 content-desc="Home"
 text="Home"
@@ -725,40 +785,58 @@ content-desc="Sports"
 text="Sports"
 == screen 11-detail:
 content-desc="NOTFLIX"
+text="SERIES"
+content-desc="Cupertino"
+text="2026– · 43 min"
+text="Drama"
+text="A scrappy lawyer takes on a powerful tech giant in a high-stakes legal battle, navigating the cutthroat world of Silicon Valley while fighting for justice and the little guy's rights."
+text="▶ Play"
+content-desc="Play Cupertino"
+text="ⓘ More information"
+content-desc="More information: Cupertino"
+content-desc="Select title 1 of 6"
+content-desc="Select title 2 of 6"
+content-desc="Select title 3 of 6"
+content-desc="Select title 4 of 6"
+content-desc="Select title 5 of 6"
+content-desc="Select title 6 of 6"
+text="Popular - Movie"
 content-desc="You Can See Everything"
-text="2h 55m"
-text="October 16, 2026"
-text="Documentary • Biography"
-text="United States"
-text="IMDb 8.7/10"
-content-desc="IMDb 8.7/10"
-text="Cast"
-text="Billy Evans"
-text="Nathan Fielder"
-text="Elizabeth Holmes"
-text="Director: Nathan Fielder, Lance Oppenheim"
-content-desc="Read more"
-text="Thirty-four days before she's sent to prison, notorious Theranos founder Elizabeth Holmes invites a skeptical film crew to document her every move. What begins as an intimate portrait becomes a mind-bending three-year journey."
-text="Read more"
-content-desc="Add to library"
-content-desc="Ring the bell: new episodes on Home and in your Calendar"
-content-desc="Mark as watched"
-text="Rate"
-content-desc="Like"
-text="Playback unavailable"
+text="IMDb"
+text="8.7"
+content-desc="Clayface"
+text="IMDb"
+text="7.4"
+content-desc="The Odyssey"
+text="IMDb"
+text="8.4"
+content-desc="The Mosquito Bowl"
+content-desc="The Dog Stars"
+content-desc="Notifications"
+content-desc="Settings"
+text="7:22 AM"
+text="42°"
+content-desc="Home"
+content-desc="Search"
+content-desc="Library"
+content-desc="Apps"
+content-desc="Curio"
+content-desc="Live TV"
+content-desc="Sports"
+content-desc="OneTube"
 == frames detail:
-Total frames rendered: 36
-Janky frames: 32 (88.89%)
-Janky frames (legacy): 36 (100.00%)
-50th percentile: 48ms
-90th percentile: 105ms
-95th percentile: 150ms
-99th percentile: 150ms
-Number Slow UI thread: 7
-Number Slow bitmap uploads: 1
-Number Slow issue draw commands: 32
-Number Frame deadline missed: 32
-Number Frame deadline missed (legacy): 33
+Total frames rendered: 18
+Janky frames: 17 (94.44%)
+Janky frames (legacy): 18 (100.00%)
+50th percentile: 53ms
+90th percentile: 85ms
+95th percentile: 85ms
+99th percentile: 85ms
+Number Slow UI thread: 8
+Number Slow bitmap uploads: 0
+Number Slow issue draw commands: 17
+Number Frame deadline missed: 17
+Number Frame deadline missed (legacy): 17
 == screen 12-back-home:
 content-desc="Cupertino"
 text="2026– · 43 min"
@@ -783,8 +861,8 @@ content-desc="The Mosquito Bowl"
 content-desc="The Dog Stars"
 content-desc="Notifications"
 content-desc="Settings"
-text="6:28 AM"
-text="43°"
+text="7:22 AM"
+text="42°"
 content-desc="Notflix Launcher"
 content-desc="Home"
 text="Home"
@@ -831,8 +909,8 @@ content-desc="The Mosquito Bowl"
 content-desc="The Dog Stars"
 content-desc="Notifications"
 content-desc="Settings"
-text="6:29 AM"
-text="43°"
+text="7:23 AM"
+text="42°"
 content-desc="Home"
 content-desc="Search"
 content-desc="Library"
@@ -860,7 +938,7 @@ content-desc="Hold for options"
 text="IMDb"
 text="8.7"
 text="2026 · 175 min"
-text="Ends at 9:24 AM"
+text="Ends at 10:18 AM"
 text="Documentary · Biography"
 text="Thirty-four days before she's sent to prison, notorious Theranos founder Elizabeth Holmes invites a skeptical film crew to document her every move. What begins as an intimate portrait becomes a mind-bending three-year journey."
 text="2"
@@ -1035,8 +1113,8 @@ text="8.4"
 content-desc="The Mosquito Bowl"
 content-desc="The Dog Stars"
 content-desc="Settings"
-text="6:30 AM"
-text="43°"
+text="7:23 AM"
+text="42°"
 content-desc="Notifications"
 content-desc="Home"
 content-desc="Search"
@@ -1253,10 +1331,10 @@ content-desc="S1E6, —"
 == launch times
 warm: LaunchState: UNKNOWN (0)
 warm: TotalTime: 0
-warm: WaitTime: 4
+warm: WaitTime: 2
 cold: LaunchState: COLD
-cold: TotalTime: 691
-cold: WaitTime: 695
+cold: TotalTime: 876
+cold: WaitTime: 884
 == screen 13-cold-start:
 content-desc="NOTFLIX"
 text="FILM"
@@ -1288,8 +1366,8 @@ content-desc="The Mosquito Bowl"
 content-desc="The Dog Stars"
 content-desc="Notifications"
 content-desc="Settings"
-text="6:32 AM"
-text="44°"
+text="7:26 AM"
+text="42°"
 content-desc="Home"
 content-desc="Search"
 content-desc="Library"
@@ -1298,6 +1376,6 @@ content-desc="Curio"
 content-desc="Live TV"
 content-desc="Sports"
 content-desc="OneTube"
-== app process: 9686
+== app process: 9536
 == App crashes
 == App errors
