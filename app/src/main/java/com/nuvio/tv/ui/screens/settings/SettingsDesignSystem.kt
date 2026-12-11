@@ -1283,7 +1283,9 @@ private fun NotflixSettingsRowText(
                 fontFamily = Spec.BodyFont,
                 fontSize = NotflixSettingsStyle.RowTitleSize,
                 lineHeight = NotflixSettingsStyle.RowTitleLineHeight,
-                maxLines = 1,
+                // Notflix Launcher: two lines, so titles beside a value ("Return to profile picker after")
+                // read in full instead of ending in "...".
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f, fill = false)
             )
