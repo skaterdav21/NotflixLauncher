@@ -88,7 +88,7 @@ if [ "$MODE" = tv ]; then
   sleep 4
   dump 5c-card-trailer
   echo "== focus diagnostics" >> steps.txt
-  adb logcat -d -s NotflixFocus:D | grep -E "focusHeroOrFirst|at com.nuvio" | head -60 >> steps.txt
+  adb logcat -d -s NotflixFocus:D | grep -vE "at (android|androidx\.compose\.(runtime|ui\.node|ui\.platform)|kotlinx|java)" | tail -120 >> steps.txt
   for i in $(seq 1 14); do key KEYCODE_DPAD_RIGHT 0.08; done
   sleep 2
   dump 6-held-right

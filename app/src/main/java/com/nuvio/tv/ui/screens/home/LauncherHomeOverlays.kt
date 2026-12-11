@@ -33,6 +33,8 @@ fun BoxScope.LauncherHomeOverlays(
     /** Notflix Launcher: lets the Notflix billboard hand focus Up to the bar, and the bar hand it back Down. */
     headerFocusRequester: FocusRequester? = null,
     onHeaderDown: (() -> Unit)? = null,
+    /** Notflix Launcher: the bar fades away while browsing the rows, like Netflix keeps the rows clear. */
+    headerVisible: Boolean = true,
 ) {
     var showSettingsDrawer by rememberSaveable { mutableStateOf(false) }
     var showNotificationsDrawer by rememberSaveable { mutableStateOf(false) }
@@ -56,11 +58,15 @@ fun BoxScope.LauncherHomeOverlays(
         }
     }
 
-    if (!showHomeLoader && !com.nuvio.tv.mobile.rememberIsMobileView()) { // Fork: no top bar in the mobile view
+    if (!showHomeLoader && !com.nuvio.tv.mobile.rememberIsMobileView()) androidx.compose.animation.AnimatedVisibility( // Fork: no top bar in the mobile view
+        visible = headerVisible, modifier = Modifier.align(Alignment.TopEnd),
+        enter = androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(220)),
+        exit = androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(160))
+    ) {
         HomeTopBarHeader(
             onNotificationsClick = { showNotificationsDrawer = true },
             onSettingsClick = { settingsDrawerInApps = false; showSettingsDrawer = true },
-            modifier = Modifier.align(Alignment.TopEnd).then(
+            modifier = Modifier.then(
                 if (onHeaderDown == null) Modifier else Modifier.onPreviewKeyEvent { event ->
                     if (event.type == KeyEventType.KeyDown && event.key == Key.DirectionDown) { onHeaderDown(); true } else false
                 }),

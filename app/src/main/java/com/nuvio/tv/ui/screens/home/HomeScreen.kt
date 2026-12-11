@@ -653,6 +653,7 @@ fun HomeScreen(
             // The classic loader flag can stay up under Notflix, which shows its own loading state.
             LauncherHomeOverlays(scrollToTopTrigger, false, onNavigateToSettings, onOpenMusic, onOpenLibrary,
                 headerFocusRequester = notflixHeaderFocus,
+                headerVisible = notflixNavigation?.homeBrowsing != true,
                 onHeaderDown = { notflixNavigation?.homeDown?.invoke() })
         }
         uiState.hiddenTitleUndo?.takeIf { !notflix || it.profileId == viewModel.profileManager.activeProfileId.value }?.let { undo ->
