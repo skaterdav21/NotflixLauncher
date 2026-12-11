@@ -265,6 +265,9 @@ private fun BillboardButton(label: String, description: String, tag: String, req
                 true
             } else if (event.type == KeyEventType.KeyDown && event.key in setOf(Key.DirectionUp, Key.DirectionDown, Key.DirectionLeft, Key.DirectionRight)) {
                 onKey(event.key); true
+            } else if (event.type == KeyEventType.KeyDown && event.nativeKeyEvent.repeatCount == 0 &&
+                event.key in setOf(Key.MediaPlayPause, Key.MediaPlay)) {
+                onKey(event.key); true // Notflix Launcher: the remote's Play button plays the billboard title
             } else false
         }.border(2.dp, if (focused) Spec.Text else Color.Transparent, RoundedCornerShape(4.dp)).padding(3.dp)
             .background(if (primary) Spec.Text else Spec.Surface, RoundedCornerShape(3.dp))

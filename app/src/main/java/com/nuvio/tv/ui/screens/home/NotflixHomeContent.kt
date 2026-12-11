@@ -1170,6 +1170,7 @@ fun NotflixHomeContent(
                             onSelect = { selectEditorial(it, true) }, onInteraction = { editorialInteracting = it }, onFocus = ::recordHero,
                             onKey = { action, key ->
                                 when (key) {
+                                    Key.MediaPlayPause, Key.MediaPlay -> if (onPlay != null) activateHero(BillboardAction.PLAY)
                                     Key.DirectionUp -> if (onUpFromTop?.invoke() != true) navigation.focusTop()
                                     Key.DirectionDown -> rows.indexOfFirst { it.tiles.isNotEmpty() || it.phase != NotflixRowPhase.READY }
                                         .takeIf { it >= 0 }?.let { request(it, 0) }
