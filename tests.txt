@@ -1,0 +1,455 @@
+run 48767301877 commit 10e9626d69feaeb74d47c7c89563a9d0e37bead5
+tests 5533, failed 33
+
+com.nuvio.tv.core.curio.CurioMoodShelfTest.a shelf fills to fifteen even when no title matches its mood
+    java.util.NoSuchElementException: List is empty.
+    at com.nuvio.tv.core.curio.CurioMoodShelfTest.a shelf fills to fifteen even when no title matches its mood(CurioMoodShelfTest.kt:153)
+com.nuvio.tv.core.curio.CurioMoodShelfTest.family stays family even when it has to fill from weaker matches
+    java.lang.AssertionError: expected:<[cartoon]> but was:<[]>
+    at com.nuvio.tv.core.curio.CurioMoodShelfTest.family stays family even when it has to fill from weaker matches(CurioMoodShelfTest.kt:175)
+com.nuvio.tv.core.curio.CurioMoodShelfTest.family keeps animated and comedic films and turns away grown-up ones
+    java.lang.AssertionError: expected:<[arthur]> but was:<[]>
+    at com.nuvio.tv.core.curio.CurioMoodShelfTest.family keeps animated and comedic films and turns away grown-up ones(CurioMoodShelfTest.kt:214)
+com.nuvio.tv.livetv.data.LiveTvPlaylistStreamingTest.disabled or unmarked stray filtering preserves explicit numbering and duplicate suffixes
+    java.lang.IndexOutOfBoundsException: Empty list doesn't contain element at index 0.
+    at com.nuvio.tv.livetv.data.LiveTvPlaylistStreamingTest$disabled or unmarked stray filtering preserves explicit numbering and duplicate suffixes$1.invokeSuspend(LiveTvPlaylistStreamingTest.kt:120)
+com.nuvio.tv.livetv.data.LiveTvPlaylistStreamingTest.streaming preserves whole-playlist stray decisions keys numbers headers and embedded guide
+    java.lang.AssertionError: expected:<53> but was:<0>
+    at com.nuvio.tv.livetv.data.LiveTvPlaylistStreamingTest$streaming preserves whole-playlist stray decisions keys numbers headers and embedded guide$1.invokeSuspend(LiveTvPlaylistStreamingTest.kt:92)
+com.nuvio.tv.livetv.data.LiveTvPlaylistStreamingTest.a malformed header value is kept as written and never costs the playlist its channels
+    java.lang.AssertionError: expected:<[First, Invalid headers, Good]> but was:<[]>
+    at com.nuvio.tv.livetv.data.LiveTvPlaylistStreamingTest$a malformed header value is kept as written and never costs the playlist its channels$1.invokeSuspend(LiveTvPlaylistStreamingTest.kt:143)
+com.nuvio.tv.ui.screens.addon.CatalogCustomizationStoreTest.movementLimitsAndUnknownKeysDoNotWriteOrderOrPush
+    kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 10000 ms
+    at com.nuvio.tv.ui.screens.addon.CatalogCustomizationStoreTest$awaitItems$3.invokeSuspend(CatalogCustomizationStoreTest.kt:53)
+com.nuvio.tv.ui.screens.addon.CatalogCustomizationStoreTest.officialMoveToggleAndReopenPersistOnlyInTemporaryOwnProfile
+    kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 10000 ms
+    at com.nuvio.tv.ui.screens.addon.CatalogCustomizationStoreTest$awaitItems$3.invokeSuspend(CatalogCustomizationStoreTest.kt:53)
+com.nuvio.tv.ui.screens.addon.CatalogCustomizationStoreTest.allDisabledAndDuplicateCatalogIdsRemainDistinctOfficialEntries
+    kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 10000 ms
+    at com.nuvio.tv.ui.screens.addon.CatalogCustomizationStoreTest$awaitItems$3.invokeSuspend(CatalogCustomizationStoreTest.kt:53)
+com.nuvio.tv.ui.screens.addon.CatalogCustomizationStoreTest.inheritedOrderVisibilityAndTitlesReadPrimaryWithoutMutatingIt
+    kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 10000 ms
+    at com.nuvio.tv.ui.screens.addon.CatalogCustomizationStoreTest$awaitItems$3.invokeSuspend(CatalogCustomizationStoreTest.kt:53)
+com.nuvio.tv.ui.screens.addon.CatalogCustomizationStoreTest.customTitleStoreAndOfficialOrderViewModelUseSameNamesWithoutAnEditor
+    kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 10000 ms
+    at com.nuvio.tv.ui.screens.addon.CatalogCustomizationStoreTest$awaitItems$3.invokeSuspend(CatalogCustomizationStoreTest.kt:53)
+com.nuvio.tv.ui.screens.addon.CatalogCustomizationStoreTest.ownProfileSwitchKeepsNamesOrderAndFollowFlagsSeparate
+    kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 10000 ms
+    at com.nuvio.tv.ui.screens.addon.CatalogCustomizationStoreTest$awaitItems$3.invokeSuspend(CatalogCustomizationStoreTest.kt:53)
+com.nuvio.tv.ui.screens.addon.CatalogCustomizationStoreTest.collectionMovesBetweenAddonBlocksInFollowModeAndPersistsFolders
+    kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 10000 ms
+    at com.nuvio.tv.ui.screens.addon.CatalogCustomizationStoreTest$awaitItems$3.invokeSuspend(CatalogCustomizationStoreTest.kt:53)
+com.nuvio.tv.ui.screens.addon.CatalogCustomizationStoreTest.followAddonOrderDisablesIndividualMovesAndPreservesManifestOrder
+    kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 10000 ms
+    at com.nuvio.tv.ui.screens.addon.CatalogCustomizationStoreTest$awaitItems$3.invokeSuspend(CatalogCustomizationStoreTest.kt:53)
+com.nuvio.tv.core.launcher.LauncherManifestTest.Home filter includes default and main with an exported activity
+    java.util.NoSuchElementException: Collection contains no element matching the predicate.
+    at com.nuvio.tv.core.launcher.LauncherManifestTest.Home filter includes default and main with an exported activity(LauncherManifestTest.kt:152)
+com.nuvio.tv.core.launcher.LauncherManifestTest.accessibility binds through Android permission and requests no window content
+    java.util.NoSuchElementException: Collection contains no element matching the predicate.
+    at com.nuvio.tv.core.launcher.LauncherManifestTest.accessibility binds through Android permission and requests no window content(LauncherManifestTest.kt:167)
+com.nuvio.tv.core.launcher.LauncherManifestTest.Home activity reuses its existing task
+    java.lang.AssertionError
+    at com.nuvio.tv.core.launcher.LauncherManifestTest.Home activity reuses its existing task(LauncherManifestTest.kt:26)
+com.nuvio.tv.data.mdblist.MdbListLibraryServiceTest.hidden lists are left out of tabs items and membership and are not synced
+    java.lang.AssertionError: expected:<[mdblist:watchlist]> but was:<[]>
+    at com.nuvio.tv.data.mdblist.MdbListLibraryServiceTest$hidden lists are left out of tabs items and membership and are not synced$1.invokeSuspend(MdbListLibraryServiceTest.kt:74)
+com.nuvio.tv.data.mdblist.MdbListLibraryServiceTest.hidden external lists are not synced and stay hidden when MDBList cannot serve them
+    java.lang.AssertionError: expected:<[mdblist:watchlist, mdblist:list:7]> but was:<[]>
+    at com.nuvio.tv.data.mdblist.MdbListLibraryServiceTest$hidden external lists are not synced and stay hidden when MDBList cannot serve them$1.invokeSuspend(MdbListLibraryServiceTest.kt:254)
+com.nuvio.tv.livetv.data.LiveTvImportProgressPreferencesTest.restoring an older backup without update banners uses the enabled default
+    java.lang.NullPointerException: Cannot invoke "java.util.Locale.stripExtensions()" because "locale" is null
+    at com.nuvio.tv.livetv.data.LiveTvPreferences.buildSettings(LiveTvPreferences.kt:684)
+com.nuvio.tv.livetv.data.LiveTvImportProgressPreferencesTest.disabled update banners survive backup serialization and restore
+    java.lang.NullPointerException: Cannot invoke "Object.hashCode()" because "key" is null
+    at com.nuvio.tv.livetv.data.LiveTvPreferences.buildSettings(LiveTvPreferences.kt:684)
+com.nuvio.tv.livetv.data.LiveTvImportProgressPreferencesTest.update banners default on and retain their saved choice across other settings updates
+    java.lang.NullPointerException: Cannot invoke "Object.hashCode()" because "key" is null
+    at com.nuvio.tv.livetv.data.LiveTvPreferences.buildSettings(LiveTvPreferences.kt:684)
+com.nuvio.tv.core.curio.CurioEngineTest.the family mood drops adult titles
+    java.lang.AssertionError: expected:<[tt2]> but was:<[]>
+    at com.nuvio.tv.core.curio.CurioEngineTest.the family mood drops adult titles(CurioEngineTest.kt:207)
+com.nuvio.tv.core.curio.CurioFilterTest.no filter keeps every title
+    java.lang.AssertionError: expected:<[doc, anime, cartoon, drama]> but was:<[doc, cartoon, drama]>
+    at com.nuvio.tv.core.curio.CurioFilterTest.no filter keeps every title(CurioFilterTest.kt:45)
+com.nuvio.tv.livetv.record.RecordingNameTest.the file is named after the show, and the folder after the recording
+    org.junit.ComparisonFailure: expected:<...adise - 2026-11-30 1[3].20.ts> but was:<...adise - 2026-11-30 1[8].20.ts>
+    at com.nuvio.tv.livetv.record.RecordingNameTest.the file is named after the show, and the folder after the recording(RecordingNameTest.kt:42)
+com.nuvio.tv.ui.screens.home.NotflixCatalogLedgerTest.realOfficialPipelineProvidesFullRowsForEveryLayoutWithoutChangingLayout
+    kotlinx.coroutines.test.UncaughtExceptionsBeforeTest: There were uncaught exceptions before the test started. Please avoid this, as such exceptions are also reported in a platform-dependent manner so that they are not lost.
+    at app//com.nuvio.tv.ui.screens.home.NotflixCatalogLedgerTest.realOfficialPipelineProvidesFullRowsForEveryLayoutWithoutChangingLayout(NotflixCatalogLedgerTest.kt:99)
+com.nuvio.tv.data.local.NotflixAppearanceStoreTest.card opening commit rechecks authorization and keeps the previous wait on failure
+    java.lang.AssertionError: expected:<1200> but was:<800>
+    at com.nuvio.tv.data.local.NotflixAppearanceStoreTest$card opening commit rechecks authorization and keeps the previous wait on failure$1$1.invokeSuspend(NotflixAppearanceStoreTest.kt:242)
+com.nuvio.tv.core.curio.CurioSeedsTest.watching to the credits does not alter what the app recorded
+    java.lang.AssertionError: the app itself still calls this unfinished
+    at com.nuvio.tv.core.curio.CurioSeedsTest.watching to the credits does not alter what the app recorded(CurioSeedsTest.kt:185)
+com.nuvio.tv.ui.screens.addon.CatalogOrderViewModelTest.follow addons mode keeps pinned collections at top and blocks crossing above them
+    java.lang.AssertionError: expected:<1> but was:<2>
+    at com.nuvio.tv.ui.screens.addon.CatalogOrderViewModelTest$follow addons mode keeps pinned collections at top and blocks crossing above them$1.invokeSuspend(CatalogOrderViewModelTest.kt:358)
+com.nuvio.tv.ui.screens.addon.CatalogOrderViewModelTest.unpinned catalog cannot drag above pinned collection
+    java.lang.AssertionError: expected:<1> but was:<2>
+    at com.nuvio.tv.ui.screens.addon.CatalogOrderViewModelTest$unpinned catalog cannot drag above pinned collection$1.invokeSuspend(CatalogOrderViewModelTest.kt:309)
+com.nuvio.tv.ui.screens.addon.CatalogOrderViewModelTest.confirmMove reverts UI to baseline when disk write throws
+    java.lang.AssertionError: expected:<1> but was:<2>
+    at com.nuvio.tv.ui.screens.addon.CatalogOrderViewModelTest$confirmMove reverts UI to baseline when disk write throws$1.invokeSuspend(CatalogOrderViewModelTest.kt:218)
+com.nuvio.tv.ui.screens.addon.CatalogOrderViewModelTest.single unpinned item below pinned collection cannot enter move mode
+    java.lang.AssertionError
+    at com.nuvio.tv.ui.screens.addon.CatalogOrderViewModelTest$single unpinned item below pinned collection cannot enter move mode$1.invokeSuspend(CatalogOrderViewModelTest.kt:331)
+com.nuvio.tv.ui.screens.addon.CatalogOrderViewModelTest.follow addons mode moves collection across addon block grouped by addonId not displayName
+    java.lang.AssertionError: expected:<2> but was:<3>
+    at com.nuvio.tv.ui.screens.addon.CatalogOrderViewModelTest$follow addons mode moves collection across addon block grouped by addonId not displayName$1.invokeSuspend(CatalogOrderViewModelTest.kt:247)
+----- compile / gradle errors -----
+AuthRefreshResponsePolicyTest > retries rate limits and request timeouts for refresh endpoint STARTED
+PlayerSettingsTimeoutMigrationTest > current sentinel passes through unchanged STARTED
+PlayerSettingsTimeoutMigrationTest > Int MAX_VALUE minus one snaps to 30 STARTED
+PlayerSettingsTimeoutMigrationTest > large unknown value snaps to 30 not unlimited STARTED
+PlayerSettingsTimeoutMigrationTest > null stored value returns default of 3 seconds STARTED
+PlayerSettingsTimeoutMigrationTest > negative value snaps up to 0 STARTED
+PlayerSettingsTimeoutMigrationTest > every entry in STREAM_AUTOPLAY_TIMEOUT_VALUES passes through unchanged STARTED
+PlayerSettingsTimeoutMigrationTest > known value 5 passes through unchanged STARTED
+PlayerSettingsTimeoutMigrationTest > unknown value 12 snaps down to 10 (closer than 15) STARTED
+PlayerSettingsTimeoutMigrationTest > legacy sentinel 11 translates to unlimited STARTED
+PlayerSettingsTimeoutMigrationTest > known value 30 passes through unchanged STARTED
+PlayerSettingsTimeoutMigrationTest > unknown value 13 snaps up to 15 STARTED
+PlayerSettingsTimeoutMigrationTest > unknown value 99 snaps down to 30 STARTED
+PlayerSettingsTimeoutPredicateTest > value list contains expected ten-to-thirty entries STARTED
+PlayerSettingsTimeoutPredicateTest > value list last entry equals unlimited sentinel STARTED
+PlayerSettingsTimeoutPredicateTest > isBoundedTimeout returns true for 1 second STARTED
+PlayerSettingsTimeoutPredicateTest > unlimited sentinel does not collide with a real value STARTED
+PlayerSettingsTimeoutPredicateTest > isBoundedTimeout returns false for zero (instant) STARTED
+PlayerSettingsTimeoutPredicateTest > value list is sorted ascending STARTED
+PlayerSettingsTimeoutPredicateTest > isBoundedTimeout returns true for 10 seconds (old max) STARTED
+PlayerSettingsTimeoutPredicateTest > isBoundedTimeout returns true for new values 15 20 25 30 STARTED
+PlayerSettingsTimeoutPredicateTest > isBoundedTimeout returns false for the unlimited sentinel STARTED
+PlayerSettingsTimeoutPredicateTest > value list contains zero (instant) STARTED
+PlayerSettingsTimeoutPredicateTest > isBoundedTimeout returns false for negative values (defensive) STARTED
+WikipediaFullRepositoryTest > offlineAndSocketTimeoutUseShortErrorCacheWithoutRetryLoops STARTED
+CalendarGuideWorkTest > a timeout inside one pass does not stop an otherwise active owner STARTED
+DnsFallbackResolverTest > all blocked endpoints share one deadline instead of multiplying call timeouts STARTED
+DnsFallbackResolverTest > IPv4 then IPv6 trickling bodies cannot each get a fresh timeout STARTED
+RecordingPlaybackBackgroundTest > missing recording timeout waits for foreground before reopening live stream STARTED
+SportsProbeDeadlineTest > caller cancellation propagates instead of becoming a timeout result STARTED
+StalkerMimeProbeTest > a nonresponding probe stops within its combined timeout and leaves playback uncertain STARTED
+    kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 10000 ms
+        kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 10000 ms
+            at kotlinx.coroutines.TimeoutKt.TimeoutCancellationException(Timeout.kt:189)
+            at kotlinx.coroutines.TimeoutCoroutine.run(Timeout.kt:157)
+    kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 10000 ms
+        kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 10000 ms
+            at kotlinx.coroutines.TimeoutKt.TimeoutCancellationException(Timeout.kt:189)
+            at kotlinx.coroutines.TimeoutCoroutine.run(Timeout.kt:157)
+    kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 10000 ms
+        kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 10000 ms
+            at kotlinx.coroutines.TimeoutKt.TimeoutCancellationException(Timeout.kt:189)
+            at kotlinx.coroutines.TimeoutCoroutine.run(Timeout.kt:157)
+    kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 10000 ms
+        kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 10000 ms
+            at kotlinx.coroutines.TimeoutKt.TimeoutCancellationException(Timeout.kt:189)
+            at kotlinx.coroutines.TimeoutCoroutine.run(Timeout.kt:157)
+    kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 10000 ms
+        kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 10000 ms
+            at kotlinx.coroutines.TimeoutKt.TimeoutCancellationException(Timeout.kt:189)
+            at kotlinx.coroutines.TimeoutCoroutine.run(Timeout.kt:157)
+    kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 10000 ms
+        kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 10000 ms
+            at kotlinx.coroutines.TimeoutKt.TimeoutCancellationException(Timeout.kt:189)
+            at kotlinx.coroutines.TimeoutCoroutine.run(Timeout.kt:157)
+    kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 10000 ms
+        kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 10000 ms
+            at kotlinx.coroutines.TimeoutKt.TimeoutCancellationException(Timeout.kt:189)
+            at kotlinx.coroutines.TimeoutCoroutine.run(Timeout.kt:157)
+    kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 10000 ms
+        kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 10000 ms
+            at kotlinx.coroutines.TimeoutKt.TimeoutCancellationException(Timeout.kt:189)
+            at kotlinx.coroutines.TimeoutCoroutine.run(Timeout.kt:157)
+SkipIntroVisibilityRulesTest > button auto-hides after timeout while controls are hidden STARTED
+SkipIntroVisibilityRulesTest > auto-hide remaining duration is full timeout at progress zero STARTED
+SubtitleLiftRulesTest > lift drops right away with no line, when paused or previewing, or after the timeout STARTED
+> Task :app:testFullDebugUnitTest FAILED
+* What went wrong:
+
+----- failed tests from the log -----
+CurioEngineTest > the family mood drops adult titles FAILED
+    java.lang.AssertionError: expected:<[tt2]> but was:<[]>
+        at com.nuvio.tv.core.curio.CurioEngineTest.the family mood drops adult titles(CurioEngineTest.kt:207)
+
+CurioEngineTest > an unrated title is never a hidden gem STARTED
+
+CurioEngineTest > the same inputs always give the same shelf STARTED
+--
+CurioFilterTest > no filter keeps every title FAILED
+    java.lang.AssertionError: expected:<[doc, anime, cartoon, drama]> but was:<[doc, cartoon, drama]>
+        at com.nuvio.tv.core.curio.CurioFilterTest.no filter keeps every title(CurioFilterTest.kt:45)
+
+CurioFilterTest > a catalogue that lists the wanted genre is asked for it, and one that does not is skipped STARTED
+
+CurioGenreStripTest > choosing a genre restricts the shelf rather than reordering it STARTED
+--
+CurioMoodShelfTest > a shelf fills to fifteen even when no title matches its mood FAILED
+    java.util.NoSuchElementException: List is empty.
+        at kotlin.collections.CollectionsKt___CollectionsKt.single(_Collections.kt:619)
+        at com.nuvio.tv.core.curio.CurioMoodShelfTest.a shelf fills to fifteen even when no title matches its mood(CurioMoodShelfTest.kt:153)
+
+CurioMoodShelfTest > a taste with no matching genre still fills a shelf STARTED
+
+CurioMoodShelfTest > family stays family even when it has to fill from weaker matches STARTED
+
+CurioMoodShelfTest > family stays family even when it has to fill from weaker matches FAILED
+    java.lang.AssertionError: expected:<[cartoon]> but was:<[]>
+        at com.nuvio.tv.core.curio.CurioMoodShelfTest.family stays family even when it has to fill from weaker matches(CurioMoodShelfTest.kt:175)
+
+CurioMoodShelfTest > family keeps animated and comedic films and turns away grown-up ones STARTED
+
+CurioMoodShelfTest > family keeps animated and comedic films and turns away grown-up ones FAILED
+    java.lang.AssertionError: expected:<[arthur]> but was:<[]>
+        at com.nuvio.tv.core.curio.CurioMoodShelfTest.family keeps animated and comedic films and turns away grown-up ones(CurioMoodShelfTest.kt:214)
+
+CurioMoodShelfTest > more watched episodes weigh a show more, with a ceiling STARTED
+
+CurioMoodShelfTest > titles are shared across moods only once the pool runs short STARTED
+--
+CurioSeedsTest > watching to the credits does not alter what the app recorded FAILED
+    java.lang.AssertionError: the app itself still calls this unfinished
+        at com.nuvio.tv.core.curio.CurioSeedsTest.watching to the credits does not alter what the app recorded(CurioSeedsTest.kt:185)
+
+CurioSeedsTest > the newest show comes first STARTED
+
+CurioSeedsTest > a film and a show sharing an id stay separate STARTED
+
+CurioWatchStatsTest > films and series are split in the balance by the time played STARTED
+--
+LauncherManifestTest > Home filter includes default and main with an exported activity FAILED
+    java.util.NoSuchElementException: Collection contains no element matching the predicate.
+        at com.nuvio.tv.core.launcher.LauncherManifestTest.Home filter includes default and main with an exported activity(LauncherManifestTest.kt:152)
+
+LauncherManifestTest > accessibility binds through Android permission and requests no window content STARTED
+
+LauncherManifestTest > accessibility binds through Android permission and requests no window content FAILED
+    java.util.NoSuchElementException: Collection contains no element matching the predicate.
+        at com.nuvio.tv.core.launcher.LauncherManifestTest.accessibility binds through Android permission and requests no window content(LauncherManifestTest.kt:167)
+
+LauncherManifestTest > existing icon component names are preserved for installed shortcuts STARTED
+
+LauncherManifestTest > Home activity reuses its existing task STARTED
+
+LauncherManifestTest > Home activity reuses its existing task FAILED
+    java.lang.AssertionError
+        at com.nuvio.tv.core.launcher.LauncherManifestTest.Home activity reuses its existing task(LauncherManifestTest.kt:26)
+
+LauncherSetupCommandsTest > findsTheOriginalLauncherToGoBackTo STARTED
+
+LauncherSetupCommandsTest > parsesTheHomeRoleHolder STARTED
+
+--
+NotflixAppearanceStoreTest > card opening commit rechecks authorization and keeps the previous wait on failure FAILED
+    java.lang.AssertionError: expected:<1200> but was:<800>
+        at com.nuvio.tv.data.local.NotflixAppearanceStoreTest$card opening commit rechecks authorization and keeps the previous wait on failure$1$1.invokeSuspend(NotflixAppearanceStoreTest.kt:242)
+        at _COROUTINE._BOUNDARY._(CoroutineDebugging.kt:42)
+        at com.nuvio.tv.data.local.NotflixAppearanceStoreTest$card opening commit rechecks authorization and keeps the previous wait on failure$1.invokeSuspend(NotflixAppearanceStoreTest.kt:223)
+
+        Caused by:
+--
+MdbListLibraryServiceTest > hidden lists are left out of tabs items and membership and are not synced FAILED
+    java.lang.AssertionError: expected:<[mdblist:watchlist]> but was:<[]>
+        at com.nuvio.tv.data.mdblist.MdbListLibraryServiceTest$hidden lists are left out of tabs items and membership and are not synced$1.invokeSuspend(MdbListLibraryServiceTest.kt:74)
+--
+MdbListLibraryServiceTest > hidden external lists are not synced and stay hidden when MDBList cannot serve them FAILED
+    java.lang.AssertionError: expected:<[mdblist:watchlist, mdblist:list:7]> but was:<[]>
+        at com.nuvio.tv.data.mdblist.MdbListLibraryServiceTest$hidden external lists are not synced and stay hidden when MDBList cannot serve them$1.invokeSuspend(MdbListLibraryServiceTest.kt:254)
+--
+LiveTvImportProgressPreferencesTest > restoring an older backup without update banners uses the enabled default FAILED
+    java.lang.NullPointerException: Cannot invoke "java.util.Locale.stripExtensions()" because "locale" is null
+        at android.text.format.DateFormat.is24HourLocale(DateFormat.java:221)
+        at android.text.format.DateFormat.is24HourFormat(DateFormat.java:203)
+        at android.text.format.DateFormat.is24HourFormat(DateFormat.java:183)
+--
+LiveTvImportProgressPreferencesTest > disabled update banners survive backup serialization and restore FAILED
+    java.lang.NullPointerException: Cannot invoke "Object.hashCode()" because "key" is null
+        at android.text.format.DateFormat.is24HourLocale(DateFormat.java:221)
+        at android.text.format.DateFormat.is24HourFormat(DateFormat.java:203)
+        at android.text.format.DateFormat.is24HourFormat(DateFormat.java:183)
+        at com.nuvio.tv.livetv.data.LiveTvPreferences.buildSettings(LiveTvPreferences.kt:684)
+        at com.nuvio.tv.livetv.data.LiveTvPreferences.settingsFor(LiveTvPreferences.kt:649)
+--
+LiveTvImportProgressPreferencesTest > update banners default on and retain their saved choice across other settings updates FAILED
+    java.lang.NullPointerException: Cannot invoke "Object.hashCode()" because "key" is null
+        at android.text.format.DateFormat.is24HourLocale(DateFormat.java:221)
+        at android.text.format.DateFormat.is24HourFormat(DateFormat.java:203)
+        at android.text.format.DateFormat.is24HourFormat(DateFormat.java:183)
+        at com.nuvio.tv.livetv.data.LiveTvPreferences.buildSettings(LiveTvPreferences.kt:684)
+        at com.nuvio.tv.livetv.data.LiveTvPreferences.settingsFor(LiveTvPreferences.kt:649)
+--
+LiveTvPlaylistStreamingTest > disabled or unmarked stray filtering preserves explicit numbering and duplicate suffixes FAILED
+    java.lang.IndexOutOfBoundsException: Empty list doesn't contain element at index 0.
+        at kotlin.collections.EmptyList.get(Collections.kt:37)
+        at kotlin.collections.EmptyList.get(Collections.kt:25)
+        at com.nuvio.tv.livetv.data.LiveTvPlaylistStreamingTest$disabled or unmarked stray filtering preserves explicit numbering and duplicate suffixes$1.invokeSuspend(LiveTvPlaylistStreamingTest.kt:120)
+--
+LiveTvPlaylistStreamingTest > streaming preserves whole-playlist stray decisions keys numbers headers and embedded guide FAILED
+    java.lang.AssertionError: expected:<53> but was:<0>
+        at com.nuvio.tv.livetv.data.LiveTvPlaylistStreamingTest$streaming preserves whole-playlist stray decisions keys numbers headers and embedded guide$1.invokeSuspend(LiveTvPlaylistStreamingTest.kt:92)
+--
+LiveTvPlaylistStreamingTest > a malformed header value is kept as written and never costs the playlist its channels FAILED
+    java.lang.AssertionError: expected:<[First, Invalid headers, Good]> but was:<[]>
+        at com.nuvio.tv.livetv.data.LiveTvPlaylistStreamingTest$a malformed header value is kept as written and never costs the playlist its channels$1.invokeSuspend(LiveTvPlaylistStreamingTest.kt:143)
+--
+RecordingNameTest > the file is named after the show, and the folder after the recording FAILED
+    org.junit.ComparisonFailure: expected:<...adise - 2026-11-30 1[3].20.ts> but was:<...adise - 2026-11-30 1[8].20.ts>
+        at com.nuvio.tv.livetv.record.RecordingNameTest.the file is named after the show, and the folder after the recording(RecordingNameTest.kt:42)
+
+RecordingNameTest > an empty title still gives a usable name STARTED
+
+RecordingNameTest > characters a share cannot hold are replaced STARTED
+
+RecordingScheduleGuideTest > a queued recording from the old version recovers its description when the alarm fires STARTED
+--
+CatalogCustomizationStoreTest > movementLimitsAndUnknownKeysDoNotWriteOrderOrPush FAILED
+    kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 10000 ms
+        at _COROUTINE._BOUNDARY._(CoroutineDebugging.kt:42)
+        at com.nuvio.tv.ui.screens.addon.CatalogCustomizationStoreTest$awaitItems$3.invokeSuspend(CatalogCustomizationStoreTest.kt:53)
+        at com.nuvio.tv.ui.screens.addon.CatalogCustomizationStoreTest$movementLimitsAndUnknownKeysDoNotWriteOrderOrPush$1.invokeSuspend(CatalogCustomizationStoreTest.kt:83)
+
+        Caused by:
+        kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 10000 ms
+--
+CatalogCustomizationStoreTest > officialMoveToggleAndReopenPersistOnlyInTemporaryOwnProfile FAILED
+    kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 10000 ms
+        at _COROUTINE._BOUNDARY._(CoroutineDebugging.kt:42)
+        at com.nuvio.tv.ui.screens.addon.CatalogCustomizationStoreTest$awaitItems$3.invokeSuspend(CatalogCustomizationStoreTest.kt:53)
+        at com.nuvio.tv.ui.screens.addon.CatalogCustomizationStoreTest$officialMoveToggleAndReopenPersistOnlyInTemporaryOwnProfile$1.invokeSuspend(CatalogCustomizationStoreTest.kt:67)
+
+        Caused by:
+        kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 10000 ms
+--
+CatalogCustomizationStoreTest > allDisabledAndDuplicateCatalogIdsRemainDistinctOfficialEntries FAILED
+    kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 10000 ms
+        at _COROUTINE._BOUNDARY._(CoroutineDebugging.kt:42)
+        at com.nuvio.tv.ui.screens.addon.CatalogCustomizationStoreTest$awaitItems$3.invokeSuspend(CatalogCustomizationStoreTest.kt:53)
+        at com.nuvio.tv.ui.screens.addon.CatalogCustomizationStoreTest$allDisabledAndDuplicateCatalogIdsRemainDistinctOfficialEntries$1.invokeSuspend(CatalogCustomizationStoreTest.kt:133)
+
+        Caused by:
+        kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 10000 ms
+--
+CatalogCustomizationStoreTest > inheritedOrderVisibilityAndTitlesReadPrimaryWithoutMutatingIt FAILED
+    kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 10000 ms
+        at _COROUTINE._BOUNDARY._(CoroutineDebugging.kt:42)
+        at com.nuvio.tv.ui.screens.addon.CatalogCustomizationStoreTest$awaitItems$3.invokeSuspend(CatalogCustomizationStoreTest.kt:53)
+        at com.nuvio.tv.ui.screens.addon.CatalogCustomizationStoreTest$inheritedOrderVisibilityAndTitlesReadPrimaryWithoutMutatingIt$1.invokeSuspend(CatalogCustomizationStoreTest.kt:116)
+
+        Caused by:
+        kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 10000 ms
+--
+CatalogCustomizationStoreTest > customTitleStoreAndOfficialOrderViewModelUseSameNamesWithoutAnEditor FAILED
+    kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 10000 ms
+        at _COROUTINE._BOUNDARY._(CoroutineDebugging.kt:42)
+        at com.nuvio.tv.ui.screens.addon.CatalogCustomizationStoreTest$awaitItems$3.invokeSuspend(CatalogCustomizationStoreTest.kt:53)
+        at com.nuvio.tv.ui.screens.addon.CatalogCustomizationStoreTest$customTitleStoreAndOfficialOrderViewModelUseSameNamesWithoutAnEditor$1.invokeSuspend(CatalogCustomizationStoreTest.kt:108)
+
+        Caused by:
+        kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 10000 ms
+--
+CatalogCustomizationStoreTest > ownProfileSwitchKeepsNamesOrderAndFollowFlagsSeparate FAILED
+    kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 10000 ms
+        at _COROUTINE._BOUNDARY._(CoroutineDebugging.kt:42)
+        at com.nuvio.tv.ui.screens.addon.CatalogCustomizationStoreTest$awaitItems$3.invokeSuspend(CatalogCustomizationStoreTest.kt:53)
+        at com.nuvio.tv.ui.screens.addon.CatalogCustomizationStoreTest$ownProfileSwitchKeepsNamesOrderAndFollowFlagsSeparate$1.invokeSuspend(CatalogCustomizationStoreTest.kt:128)
+
+        Caused by:
+        kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 10000 ms
+--
+CatalogCustomizationStoreTest > collectionMovesBetweenAddonBlocksInFollowModeAndPersistsFolders FAILED
+    kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 10000 ms
+        at _COROUTINE._BOUNDARY._(CoroutineDebugging.kt:42)
+        at com.nuvio.tv.ui.screens.addon.CatalogCustomizationStoreTest$awaitItems$3.invokeSuspend(CatalogCustomizationStoreTest.kt:53)
+        at com.nuvio.tv.ui.screens.addon.CatalogCustomizationStoreTest$collectionMovesBetweenAddonBlocksInFollowModeAndPersistsFolders$1.invokeSuspend(CatalogCustomizationStoreTest.kt:97)
+
+        Caused by:
+        kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 10000 ms
+--
+CatalogCustomizationStoreTest > followAddonOrderDisablesIndividualMovesAndPreservesManifestOrder FAILED
+    kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 10000 ms
+        at _COROUTINE._BOUNDARY._(CoroutineDebugging.kt:42)
+        at com.nuvio.tv.ui.screens.addon.CatalogCustomizationStoreTest$awaitItems$3.invokeSuspend(CatalogCustomizationStoreTest.kt:53)
+        at com.nuvio.tv.ui.screens.addon.CatalogCustomizationStoreTest$followAddonOrderDisablesIndividualMovesAndPreservesManifestOrder$1.invokeSuspend(CatalogCustomizationStoreTest.kt:88)
+
+        Caused by:
+        kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 10000 ms
+--
+CatalogOrderViewModelTest > follow addons mode keeps pinned collections at top and blocks crossing above them FAILED
+    java.lang.AssertionError: expected:<1> but was:<2>
+        at com.nuvio.tv.ui.screens.addon.CatalogOrderViewModelTest$follow addons mode keeps pinned collections at top and blocks crossing above them$1.invokeSuspend(CatalogOrderViewModelTest.kt:358)
+        at com.nuvio.tv.ui.screens.addon.CatalogOrderViewModelTest$follow addons mode keeps pinned collections at top and blocks crossing above them$1.invoke(CatalogOrderViewModelTest.kt)
+        at com.nuvio.tv.ui.screens.addon.CatalogOrderViewModelTest$follow addons mode keeps pinned collections at top and blocks crossing above them$1.invoke(CatalogOrderViewModelTest.kt)
+--
+CatalogOrderViewModelTest > unpinned catalog cannot drag above pinned collection FAILED
+    java.lang.AssertionError: expected:<1> but was:<2>
+        at com.nuvio.tv.ui.screens.addon.CatalogOrderViewModelTest$unpinned catalog cannot drag above pinned collection$1.invokeSuspend(CatalogOrderViewModelTest.kt:309)
+        at com.nuvio.tv.ui.screens.addon.CatalogOrderViewModelTest$unpinned catalog cannot drag above pinned collection$1.invoke(CatalogOrderViewModelTest.kt)
+        at com.nuvio.tv.ui.screens.addon.CatalogOrderViewModelTest$unpinned catalog cannot drag above pinned collection$1.invoke(CatalogOrderViewModelTest.kt)
+--
+CatalogOrderViewModelTest > confirmMove reverts UI to baseline when disk write throws FAILED
+    java.lang.AssertionError: expected:<1> but was:<2>
+        at com.nuvio.tv.ui.screens.addon.CatalogOrderViewModelTest$confirmMove reverts UI to baseline when disk write throws$1.invokeSuspend(CatalogOrderViewModelTest.kt:218)
+        at com.nuvio.tv.ui.screens.addon.CatalogOrderViewModelTest$confirmMove reverts UI to baseline when disk write throws$1.invoke(CatalogOrderViewModelTest.kt)
+        at com.nuvio.tv.ui.screens.addon.CatalogOrderViewModelTest$confirmMove reverts UI to baseline when disk write throws$1.invoke(CatalogOrderViewModelTest.kt)
+--
+CatalogOrderViewModelTest > single unpinned item below pinned collection cannot enter move mode FAILED
+    java.lang.AssertionError
+        at com.nuvio.tv.ui.screens.addon.CatalogOrderViewModelTest$single unpinned item below pinned collection cannot enter move mode$1.invokeSuspend(CatalogOrderViewModelTest.kt:331)
+        at com.nuvio.tv.ui.screens.addon.CatalogOrderViewModelTest$single unpinned item below pinned collection cannot enter move mode$1.invoke(CatalogOrderViewModelTest.kt)
+        at com.nuvio.tv.ui.screens.addon.CatalogOrderViewModelTest$single unpinned item below pinned collection cannot enter move mode$1.invoke(CatalogOrderViewModelTest.kt)
+--
+CatalogOrderViewModelTest > follow addons mode moves collection across addon block grouped by addonId not displayName FAILED
+    java.lang.AssertionError: expected:<2> but was:<3>
+        at com.nuvio.tv.ui.screens.addon.CatalogOrderViewModelTest$follow addons mode moves collection across addon block grouped by addonId not displayName$1.invokeSuspend(CatalogOrderViewModelTest.kt:247)
+        at com.nuvio.tv.ui.screens.addon.CatalogOrderViewModelTest$follow addons mode moves collection across addon block grouped by addonId not displayName$1.invoke(CatalogOrderViewModelTest.kt)
+        at com.nuvio.tv.ui.screens.addon.CatalogOrderViewModelTest$follow addons mode moves collection across addon block grouped by addonId not displayName$1.invoke(CatalogOrderViewModelTest.kt)
+--
+NotflixCatalogLedgerTest > realOfficialPipelineProvidesFullRowsForEveryLayoutWithoutChangingLayout FAILED
+    kotlinx.coroutines.test.UncaughtExceptionsBeforeTest: There were uncaught exceptions before the test started. Please avoid this, as such exceptions are also reported in a platform-dependent manner so that they are not lost.
+        at app//kotlinx.coroutines.test.TestScopeImpl.enter(TestScope.kt:238)
+        at app//kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:308)
+        at app//kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(Unknown Source)
+        at app//kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0(TestBuilders.kt:167)
+        at app//kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0(Unknown Source)
+        at app//kotlinx.coroutines.test.TestBuildersKt__TestBuildersKt.runTest-8Mi8wO0$default(TestBuilders.kt:159)
+        at app//kotlinx.coroutines.test.TestBuildersKt.runTest-8Mi8wO0$default(Unknown Source)
+        at app//com.nuvio.tv.ui.screens.home.NotflixCatalogLedgerTest.realOfficialPipelineProvidesFullRowsForEveryLayoutWithoutChangingLayout(NotflixCatalogLedgerTest.kt:99)
+
+--
+> Task :app:testFullDebugUnitTest FAILED
+
+[Incubating] Problems report is available at: file:///home/runner/work/NotflixLauncher/NotflixLauncher/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:testFullDebugUnitTest'.
+> There were failing tests. See the report at: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/build/reports/tests/testFullDebugUnitTest/index.html
+
+* Try:
+
+----- result files -----
+./app/build/test-results/testFullDebugUnitTest/TEST-com.nuvio.tv.core.player.SubtitleCharsetDetectorTest.xml
+./app/build/test-results/testFullDebugUnitTest/TEST-com.nuvio.tv.ui.screens.player.audiosync.SpeechSegmenterTest.xml
+./app/build/test-results/testFullDebugUnitTest/TEST-com.nuvio.tv.core.tracking.TrackingMediaTest.xml
+840
+
+----- last tests started (a hang shows here) -----
+YouTubeContinueWatchingSelectionTest > filling keeps unfinished videos and tops the row up with finished ones STARTED
+YouTubeContinueWatchingSelectionTest > the row can reach ten cards STARTED
+YouTubeContinueWatchingSelectionTest > a video is never listed twice STARTED
+YouTubeContinueWatchingSelectionTest > the limit is still respected STARTED
+YouTubeContinueWatchingSelectionTest > without filling, finished videos are dropped STARTED
+YouTubeDeviceProfileTest > very low memory starts at 720p STARTED
+YouTubeDeviceProfileTest > capable device keeps full quality STARTED
+YouTubeDeviceProfileTest > hardware vp9 limited to 720p uses compatibility STARTED
+YouTubeDeviceProfileTest > no hardware vp9 uses compatibility STARTED
+YouTubeDeviceProfileTest > missing hardware h264 starts at 720p STARTED
+YouTubeDeviceProfileTest > low memory uses compatibility STARTED
+YouTubeFeedKeyTest > a video's key is its id, not its position STARTED
+YouTubeFeedKeyTest > a video with no id falls back to its title STARTED
+YouTubeFeedKeyTest > a channel prefers its id, then its reload key, then its title STARTED
+YouTubeFeedKeyTest > playlists are keyed by title, as the feed de-duplicates them STARTED
