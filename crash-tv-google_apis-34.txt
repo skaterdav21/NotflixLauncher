@@ -1,4 +1,4 @@
-Crash check google_apis API 34 x86_64 run 48780651913
+Crash check google_apis API 34 x86_64 run 49066766635
 Performing Streamed Install
 Success
 x86_64,arm64-v8a
@@ -7,8 +7,8 @@ Starting: Intent { cmp=com.nuvio.tv.notflixlauncher/com.nuvio.tv.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.nuvio.tv.notflixlauncher/com.nuvio.tv.MainActivity
-TotalTime: 2226
-WaitTime: 2233
+TotalTime: 2565
+WaitTime: 2624
 Complete
 == screen 1-start:
 text="Sign in to sync your library and your progress across all your screens."
@@ -44,7 +44,7 @@ content-desc="Select title 6 of 6"
 text="Popular - Movie"
 content-desc="You Can See Everything"
 text="IMDb"
-text="8.7"
+text="7.9"
 content-desc="Clayface"
 text="IMDb"
 text="7.4"
@@ -75,7 +75,7 @@ content-desc="Select title 6 of 6"
 text="Popular - Movie"
 content-desc="You Can See Everything"
 text="IMDb"
-text="8.7"
+text="7.9"
 content-desc="Clayface"
 text="IMDb"
 text="7.4"
@@ -107,7 +107,7 @@ content-desc="Select title 6 of 6"
 text="Popular - Movie"
 content-desc="You Can See Everything"
 text="IMDb"
-text="8.7"
+text="7.9"
 content-desc="Clayface"
 text="IMDb"
 text="7.4"
@@ -118,7 +118,7 @@ content-desc="The Mosquito Bowl"
 content-desc="The Dog Stars"
 content-desc="Notifications"
 content-desc="Settings"
-text="12:19 PM"
+text="4:32 AM"
 text="31°"
 content-desc="Home"
 content-desc="Search"
@@ -148,7 +148,7 @@ content-desc="Select title 6 of 6"
 text="Popular - Movie"
 content-desc="You Can See Everything"
 text="IMDb"
-text="8.7"
+text="7.9"
 content-desc="Clayface"
 text="IMDb"
 text="7.4"
@@ -159,7 +159,7 @@ content-desc="The Mosquito Bowl"
 content-desc="The Dog Stars"
 content-desc="Notifications"
 content-desc="Settings"
-text="12:19 PM"
+text="4:32 AM"
 text="31°"
 content-desc="Home"
 content-desc="Search"
@@ -190,7 +190,7 @@ content-desc="Hold for options"
 text="IMDb"
 text="6.8"
 text="2022– · 67 min"
-text="Ends at 1:27 PM"
+text="Ends at 5:39 AM"
 text="Action · Adventure · Drama"
 text="Epic drama set thousands of years before the events of J.R.R. Tolkien's 'The Hobbit' and 'The Lord of the Rings' follows an ensemble cast of characters, both familiar and new, as they confront the long-feared re-emergence of evil ..."
 content-desc="Nocturne"
@@ -211,18 +211,18 @@ content-desc="Search"
 content-desc="Library"
 content-desc="Apps"
 == frames browse-single-presses:
-Total frames rendered: 78
-Janky frames: 77 (98.72%)
-Janky frames (legacy): 78 (100.00%)
-50th percentile: 89ms
-90th percentile: 200ms
-95th percentile: 300ms
-99th percentile: 350ms
-Number Slow UI thread: 26
-Number Slow bitmap uploads: 7
-Number Slow issue draw commands: 77
-Number Frame deadline missed: 77
-Number Frame deadline missed (legacy): 78
+Total frames rendered: 76
+Janky frames: 74 (97.37%)
+Janky frames (legacy): 76 (100.00%)
+50th percentile: 73ms
+90th percentile: 150ms
+95th percentile: 200ms
+99th percentile: 250ms
+Number Slow UI thread: 15
+Number Slow bitmap uploads: 3
+Number Slow issue draw commands: 74
+Number Frame deadline missed: 74
+Number Frame deadline missed (legacy): 74
 == screen 5b-card-open:
 text="1"
 content-desc="You Can See Everything"
@@ -244,7 +244,7 @@ content-desc="Hold for options"
 text="IMDb"
 text="6.8"
 text="2022– · 67 min"
-text="Ends at 1:27 PM"
+text="Ends at 5:40 AM"
 text="Action · Adventure · Drama"
 text="Epic drama set thousands of years before the events of J.R.R. Tolkien's 'The Hobbit' and 'The Lord of the Rings' follows an ensemble cast of characters, both familiar and new, as they confront the long-feared re-emergence of evil ..."
 content-desc="Nocturne"
@@ -285,7 +285,7 @@ content-desc="Hold for options"
 text="IMDb"
 text="6.8"
 text="2022– · 67 min"
-text="Ends at 1:27 PM"
+text="Ends at 5:40 AM"
 text="Action · Adventure · Drama"
 text="Epic drama set thousands of years before the events of J.R.R. Tolkien's 'The Hobbit' and 'The Lord of the Rings' follows an ensemble cast of characters, both familiar and new, as they confront the long-feared re-emergence of evil ..."
 content-desc="Nocturne"
@@ -324,9 +324,11 @@ content-desc="Mark as watched"
 content-desc="Hide this title"
 text="⋯"
 content-desc="Hold for options"
-text="2026–"
+text="IMDb"
+text="7.9"
+text="2026–2026"
 text="Drama"
-text="Across three generations and three countries, six couples discover how love, and the wounds it leaves behind, pass from one generation to the next."
+text="Story follows a group of interconnected people whose lives are shaped by love, friendship, family ties, and past wounds. As their stories come together, they face emotional struggles, difficult choices, and unexpected challenges—without revealing what lies ahead."
 content-desc="The Mentalist"
 text="IMDb"
 text="8.2"
@@ -345,21 +347,19 @@ content-desc="The Body"
 content-desc="Home"
 content-desc="Search"
 content-desc="Library"
-content-desc="Apps"
-content-desc="Curio"
 == frames held-key:
-Total frames rendered: 36
-Janky frames: 36 (100.00%)
-Janky frames (legacy): 36 (100.00%)
-50th percentile: 73ms
-90th percentile: 93ms
-95th percentile: 109ms
-99th percentile: 109ms
-Number Slow UI thread: 1
-Number Slow bitmap uploads: 0
-Number Slow issue draw commands: 36
-Number Frame deadline missed: 36
-Number Frame deadline missed (legacy): 36
+Total frames rendered: 35
+Janky frames: 34 (97.14%)
+Janky frames (legacy): 35 (100.00%)
+50th percentile: 65ms
+90th percentile: 85ms
+95th percentile: 117ms
+99th percentile: 133ms
+Number Slow UI thread: 2
+Number Slow bitmap uploads: 1
+Number Slow issue draw commands: 34
+Number Frame deadline missed: 34
+Number Frame deadline missed (legacy): 34
 == screen 6b-back-row-start:
 text="1"
 content-desc="You Can See Everything"
@@ -378,7 +378,7 @@ content-desc="Hide this title"
 text="⋯"
 content-desc="Hold for options"
 text="2026– · 53 min"
-text="Ends at 1:13 PM"
+text="Ends at 5:26 AM"
 text="Drama · Romance"
 text="Elizabeth Bennet and wealthy landowner Fitzwilliam Darcy navigate pride and prejudice as obstacles in their complex relationship before finding love and marriage."
 content-desc="The Hunting Wives"
@@ -421,7 +421,7 @@ content-desc="Select title 6 of 6"
 text="Popular - Movie"
 content-desc="You Can See Everything"
 text="IMDb"
-text="8.7"
+text="7.9"
 content-desc="Clayface"
 text="IMDb"
 text="7.4"
@@ -432,7 +432,7 @@ content-desc="The Mosquito Bowl"
 content-desc="The Dog Stars"
 content-desc="Notifications"
 content-desc="Settings"
-text="12:20 PM"
+text="4:33 AM"
 text="31°"
 content-desc="Home"
 content-desc="Search"
@@ -462,7 +462,7 @@ content-desc="Select title 6 of 6"
 text="Popular - Movie"
 content-desc="You Can See Everything"
 text="IMDb"
-text="8.7"
+text="7.9"
 content-desc="Clayface"
 text="IMDb"
 text="7.4"
@@ -472,7 +472,7 @@ text="8.4"
 content-desc="The Mosquito Bowl"
 content-desc="The Dog Stars"
 content-desc="Settings"
-text="12:20 PM"
+text="4:33 AM"
 text="31°"
 content-desc="Notifications"
 content-desc="Home"
@@ -528,7 +528,7 @@ content-desc="The Mosquito Bowl"
 content-desc="The Dog Stars"
 content-desc="Notifications"
 content-desc="Settings"
-text="12:21 PM"
+text="4:33 AM"
 text="31°"
 content-desc="Notflix Launcher"
 content-desc="Home"
@@ -560,18 +560,18 @@ content-desc="OneTube"
 content-desc="Music"
 content-desc="Settings"
 == frames menu-page:
-Total frames rendered: 70
-Janky frames: 61 (87.14%)
-Janky frames (legacy): 69 (98.57%)
-50th percentile: 53ms
-90th percentile: 117ms
+Total frames rendered: 66
+Janky frames: 58 (87.88%)
+Janky frames (legacy): 65 (98.48%)
+50th percentile: 48ms
+90th percentile: 105ms
 95th percentile: 150ms
-99th percentile: 250ms
-Number Slow UI thread: 21
+99th percentile: 200ms
+Number Slow UI thread: 15
 Number Slow bitmap uploads: 1
-Number Slow issue draw commands: 61
-Number Frame deadline missed: 61
-Number Frame deadline missed (legacy): 61
+Number Slow issue draw commands: 58
+Number Frame deadline missed: 58
+Number Frame deadline missed (legacy): 57
 == screen 9-after-back:
 text="Your list is empty"
 text="Add titles with the + button on any card or detail page"
@@ -614,7 +614,7 @@ content-desc="Select title 6 of 6"
 text="Popular - Movie"
 content-desc="You Can See Everything"
 text="IMDb"
-text="8.7"
+text="7.9"
 content-desc="Clayface"
 text="IMDb"
 text="7.4"
@@ -625,7 +625,7 @@ content-desc="The Mosquito Bowl"
 content-desc="The Dog Stars"
 content-desc="Notifications"
 content-desc="Settings"
-text="12:21 PM"
+text="4:34 AM"
 text="31°"
 content-desc="Home"
 content-desc="Search"
@@ -661,18 +661,18 @@ text="Rate"
 content-desc="Like"
 text="Playback unavailable"
 == frames detail:
-Total frames rendered: 29
-Janky frames: 23 (79.31%)
-Janky frames (legacy): 25 (86.21%)
-50th percentile: 46ms
-90th percentile: 150ms
-95th percentile: 150ms
-99th percentile: 150ms
-Number Slow UI thread: 12
-Number Slow bitmap uploads: 1
-Number Slow issue draw commands: 23
-Number Frame deadline missed: 23
-Number Frame deadline missed (legacy): 21
+Total frames rendered: 28
+Janky frames: 20 (71.43%)
+Janky frames (legacy): 21 (75.00%)
+50th percentile: 40ms
+90th percentile: 105ms
+95th percentile: 113ms
+99th percentile: 117ms
+Number Slow UI thread: 8
+Number Slow bitmap uploads: 0
+Number Slow issue draw commands: 19
+Number Frame deadline missed: 20
+Number Frame deadline missed (legacy): 19
 == screen 12-back-home:
 text="2026 · 102 min"
 text="Drama"
@@ -698,9 +698,9 @@ content-desc="Hide this title"
 text="⋯"
 content-desc="Hold for options"
 text="IMDb"
-text="8.7"
+text="7.9"
 text="2026 · 175 min"
-text="Ends at 3:16 PM"
+text="Ends at 7:29 AM"
 text="Documentary · Biography"
 text="Thirty-four days before she's sent to prison, notorious Theranos founder Elizabeth Holmes invites a skeptical film crew to document her every move. What begins as an intimate portrait becomes a mind-bending three-year journey."
 content-desc="Clayface"
@@ -712,7 +712,7 @@ text="8.4"
 content-desc="The Mosquito Bowl"
 content-desc="Notifications"
 content-desc="Settings"
-text="12:21 PM"
+text="4:34 AM"
 text="31°"
 == screen 14-search:
 content-desc="NOTFLIX"
@@ -928,7 +928,7 @@ content-desc="The Mosquito Bowl"
 content-desc="The Dog Stars"
 content-desc="Notifications"
 content-desc="Settings"
-text="12:23 PM"
+text="4:35 AM"
 text="31°"
 content-desc="Notflix Launcher"
 content-desc="Home"
@@ -1057,34 +1057,49 @@ content-desc="S1E5, —"
 content-desc="S1E6, —"
 == screen 23-sports:
 content-desc="NOTFLIX"
-content-desc="The Gallerist"
-text="1h 29m"
-text="2026"
-text="Thriller"
-text="United States"
-text="A gallerist, driven by desperation, hatches a scheme to sell a dead guy at Art Basel Miami."
+content-desc="La classe américaine"
+text="1h 12m"
+text="December 31, 1993"
+text="Comedy"
+text="France"
+text="IMDb 7.8/10"
+content-desc="IMDb 7.8/10"
+text="Cast"
+text="John Wayne"
+text="Burt Lancaster"
+text="Lana Turner"
+text="Director: Michel Hazanavicius, Dominique Mézerette"
+content-desc="Read more"
+text="Read more"
 content-desc="Add to library"
-content-desc="Ring the bell: new episodes on Home and in your Calendar"
 content-desc="Mark as watched"
 text="Rate"
 content-desc="Like"
 content-desc="Not for me"
 text="Playback unavailable"
 == screen 23-sports-moved:
-content-desc="NOTFLIX"
-content-desc="The Gallerist"
-text="1h 29m"
-text="2026"
-text="Thriller"
-text="United States"
-text="A gallerist, driven by desperation, hatches a scheme to sell a dead guy at Art Basel Miami."
+text="IMDb 7.8/10"
+content-desc="IMDb 7.8/10"
+text="Cast"
+text="John Wayne"
+text="Burt Lancaster"
+text="Lana Turner"
+text="Director: Michel Hazanavicius, Dominique Mézerette"
+content-desc="Read more"
+text="Read more"
 text="Playback unavailable"
-content-desc="Ring the bell: new episodes on Home and in your Calendar"
+content-desc="Add to library"
 content-desc="Mark as watched"
 text="Rate"
 content-desc="Like"
 content-desc="Not for me"
-content-desc="Add to library"
+text="Creator and Cast"
+content-desc="John Wayne"
+text="John Wayne"
+text="Burt Lancaster"
+content-desc="Burt Lancaster"
+content-desc="Lana Turner"
+text="Lana Turner"
 == screen 24-curio:
 content-desc="NOTFLIX"
 content-desc="Pride and Prejudice"
@@ -1151,11 +1166,10 @@ content-desc="S1E5, —"
 content-desc="S1E6, —"
 == launch times
 warm: LaunchState: UNKNOWN (0)
-warm: TotalTime: 0
-warm: WaitTime: 2
+warm: WaitTime: 41
 cold: LaunchState: COLD
-cold: TotalTime: 708
-cold: WaitTime: 713
+cold: TotalTime: 734
+cold: WaitTime: 739
 == screen 13-cold-start:
 content-desc="NOTFLIX"
 text="FILM"
@@ -1176,7 +1190,7 @@ content-desc="Select title 6 of 6"
 text="Popular - Movie"
 content-desc="You Can See Everything"
 text="IMDb"
-text="8.7"
+text="7.9"
 content-desc="Clayface"
 text="IMDb"
 text="7.4"
@@ -1187,7 +1201,7 @@ content-desc="The Mosquito Bowl"
 content-desc="The Dog Stars"
 content-desc="Notifications"
 content-desc="Settings"
-text="12:25 PM"
+text="4:38 AM"
 text="31°"
 content-desc="Home"
 content-desc="Search"
@@ -1197,12 +1211,6 @@ content-desc="Curio"
 content-desc="Live TV"
 content-desc="Sports"
 content-desc="OneTube"
-== app process: 9877
+== app process: 9904
 == App crashes
 == App errors
-12-11 12:17:43.793   520   549 E AppHibernationService: Package com.nuvio.tv.notflixlauncher is not installed for user 0
-12-11 12:17:43.794   520   549 E AppHibernationService: Package com.nuvio.tv.notflixlauncher is not installed for any user
-12-11 12:17:43.795   520   549 E AppHibernationService: Package com.nuvio.tv.notflixlauncher is not installed for user 0
-12-11 12:17:43.795   520   549 E AppHibernationService: Package com.nuvio.tv.notflixlauncher is not installed for any user
-12-11 12:17:44.720   520   549 E AppHibernationService: Package com.nuvio.tv.notflixlauncher is not installed for user 0
-12-11 12:17:44.720   520   549 E AppHibernationService: Package com.nuvio.tv.notflixlauncher is not installed for any user
