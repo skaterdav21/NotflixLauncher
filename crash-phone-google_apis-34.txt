@@ -1,4 +1,4 @@
-Crash check google_apis API 34 x86_64 run 48780651913
+Crash check google_apis API 34 x86_64 run 49066766635
 Performing Streamed Install
 Success
 x86_64,arm64-v8a
@@ -7,8 +7,8 @@ Starting: Intent { cmp=com.nuvio.tv.notflixlauncher/com.nuvio.tv.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.nuvio.tv.notflixlauncher/com.nuvio.tv.MainActivity
-TotalTime: 4379
-WaitTime: 4395
+TotalTime: 2888
+WaitTime: 2904
 Complete
 == screen 1-start:
 text="Sign in to sync your library and your progress across all your screens."
@@ -44,7 +44,7 @@ content-desc="Select title 6 of 6"
 text="Popular - Movie"
 content-desc="You Can See Everything"
 text="IMDb"
-text="8.7"
+text="7.9"
 content-desc="Clayface"
 text="IMDb"
 text="7.4"
@@ -75,7 +75,7 @@ content-desc="Select title 6 of 6"
 text="Popular - Movie"
 content-desc="You Can See Everything"
 text="IMDb"
-text="8.7"
+text="7.9"
 content-desc="Clayface"
 text="IMDb"
 text="7.4"
@@ -105,7 +105,7 @@ content-desc="Select title 6 of 6"
 text="Popular - Movie"
 content-desc="You Can See Everything"
 text="IMDb"
-text="8.7"
+text="7.9"
 content-desc="Clayface"
 text="IMDb"
 text="7.4"
@@ -115,6 +115,6 @@ content-desc="Library"
 content-desc="Live TV"
 content-desc="More"
 text="P"
-== app process: 4335
+== app process: 4254
 == App crashes
 == App errors
