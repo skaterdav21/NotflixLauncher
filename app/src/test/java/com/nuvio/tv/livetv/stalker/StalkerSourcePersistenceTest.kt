@@ -1,12 +1,12 @@
 package com.nuvio.tv.livetv.stalker
 
-import android.app.Application
 import android.content.Context
 import com.nuvio.stalker.StalkerConfig
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.domain.model.UserProfile
 import com.nuvio.tv.livetv.data.LiveTvPreferences
 import com.nuvio.tv.livetv.model.PlaylistSource
+import com.nuvio.vpn.android.VpnBackup
 import io.mockk.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.runTest
@@ -16,15 +16,10 @@ import org.junit.After
 import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Test
-import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
-import org.robolectric.annotation.Config
 import java.io.File
 import java.nio.file.Files
 
 /** All identity values in this fixture are deliberately synthetic. */
-@RunWith(RobolectricTestRunner::class)
-@Config(application = Application::class, manifest = Config.NONE, sdk = [34])
 class StalkerSourcePersistenceTest {
     private lateinit var directory: File
     private lateinit var preferences: LiveTvPreferences
@@ -37,16 +32,19 @@ class StalkerSourcePersistenceTest {
         val context = mockk<Context>(relaxed = true) {
             every { applicationContext } returns this
             every { filesDir } returns directory
-            every { noBackupFilesDir } returns File(directory, "no_backup").apply { mkdirs() }
         }
-        val profiles = mockk<ProfileManager> {
+        val profileManager = mockk<ProfileManager> {
             every { activeProfileId } returns MutableStateFlow(1)
-            every { profiles } returns MutableStateFlow(emptyList<com.nuvio.tv.domain.model.UserProfile>())
+            every { profiles } returns MutableStateFlow(listOf(UserProfile(1, "Primary", "#1E88E5")))
         }
-        preferences = LiveTvPreferences(context, profiles)
+        preferences = LiveTvPreferences(context, profileManager, mockk(relaxed = true), mockk(relaxed = true),
+            mockk(relaxed = true), mockk(relaxed = true) { every { changes } returns kotlinx.coroutines.flow.flowOf(Unit) }, sharingNative = io.mockk.mockk(relaxed = true))
+        mockkStatic(VpnBackup::class)
+        every { VpnBackup.prepareExport(any<Context>(), null) } returns "{\"version\":1,\"profiles\":[]}"
+        every { VpnBackup.restoreSetup(any<Context>(), any<String>()) } just Runs
     }
 
-    @After fun tearDown() { directory.deleteRecursively() }
+    @After fun tearDown() { unmockkStatic(VpnBackup::class); directory.deleteRecursively() }
 
     @Test fun `provider identity and import choices survive backup and restore`() = runTest {
         val original = PlaylistSource("portal", "Portal", "", sourceType = "stalker", stalkerConfig = config,

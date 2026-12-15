@@ -349,6 +349,9 @@ class YouTubeContentService implements ContentService {
             checkSigned();
 
             MediaGroup firstRow = getBrowseService2().getLikedMusic();
+            // The TV page carries no title and the web one's is in the account's language: name it here, so Nuvio's
+            // Music can tell it's Liked Music (it matches "liked").
+            if (firstRow instanceof BaseMediaGroup) ((BaseMediaGroup) firstRow).setTitle("Liked music");
             emitGroupsPartial(emitter, Collections.singletonList(firstRow));
 
             emitGroups(emitter, getBrowseService2().getMusic());

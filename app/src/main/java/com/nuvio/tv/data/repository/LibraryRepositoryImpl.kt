@@ -6,6 +6,7 @@ import com.nuvio.tv.core.auth.AuthManager
 import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.core.sync.LibrarySyncService
+import com.nuvio.tv.core.tracking.LibraryMembershipLookup
 import com.nuvio.tv.core.tracking.TrackingListManager
 import com.nuvio.tv.core.tracking.TrackingLibraryProviderRegistry
 import com.nuvio.tv.core.tracking.TrackingMembershipApplyResult
@@ -44,8 +45,6 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.onEach
-import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -153,6 +152,16 @@ class LibraryRepositoryImpl @Inject constructor(
         }
     ) { tabs -> tabs.flatMap { it } }
         .distinctUntilChanged()
+
+    override val membershipLookup: Flow<LibraryMembershipLookup> = sourceMode
+        .flatMapLatest { mode ->
+            val provider = mode.providerId?.let(trackingProviders::provider)
+            provider?.observeMembershipLookup()
+                ?: libraryPreferences.libraryItems.map { items ->
+                    val keys = items.mapTo(HashSet()) { item -> item.type.lowercase() to item.id }
+                    LibraryMembershipLookup { itemId, itemType -> (itemType.lowercase() to itemId) in keys }
+                }
+        }
 
     override fun isInLibrary(itemId: String, itemType: String): Flow<Boolean> {
         return sourceMode.flatMapLatest { mode ->

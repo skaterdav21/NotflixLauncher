@@ -42,7 +42,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 /**
- * Launcher: a pinned app's name in the side menu only (Menu & Features → Pages → the pencil), so a long name such as
+ * A pinned app's name in the side menu only (Menu & Features → Pages → the pencil), so a long name such as
  * "Send files to TV" can be shortened there without renaming the app everywhere. Kept on this device.
  */
 object LauncherMenuNames {
@@ -52,6 +52,9 @@ object LauncherMenuNames {
     private val _names = MutableStateFlow<Map<String, String>>(emptyMap())
 
     private fun prefs(context: Context) = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+
+    /** Settings Sync wrote this from another TV: read it again. */
+    fun reload(context: Context) { loaded = false; names(context) }
 
     /** Package name to its menu name. */
     fun names(context: Context): StateFlow<Map<String, String>> {

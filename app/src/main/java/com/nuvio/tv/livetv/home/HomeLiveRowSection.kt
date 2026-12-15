@@ -1,4 +1,4 @@
-﻿@file:OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
+@file:OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
 
 package com.nuvio.tv.livetv.home
 
@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
 import kotlinx.coroutines.launch
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -63,7 +62,6 @@ import com.nuvio.tv.livetv.sports.SportsCatalog
 import com.nuvio.tv.livetv.sports.SportsWatchGame
 import com.nuvio.tv.livetv.sports.SportsWatchViewModel
 import com.nuvio.tv.livetv.sports.StateBadge
-import com.nuvio.tv.livetv.sports.StripGameCard
 import com.nuvio.tv.livetv.sports.TeamBand
 import com.nuvio.tv.livetv.sports.cornerStatus
 import com.nuvio.tv.livetv.sports.progressOf
@@ -136,8 +134,8 @@ fun HomeLiveRowSection(
     val height = if (landscape) style.landscapeHeight else style.portraitHeight
     when (row.kind) {
         HomeLiveRow.KIND_SPORTS -> SportsRow(row, title, style, landscape, width, height, modifier, viewModel)
-        // On Demand rows are drawn by Home itself, as poster rows.
-        HomeLiveRow.KIND_VOD -> Unit
+        // On Demand, Downloaded and Recordings rows are drawn by Home itself, as poster rows.
+        HomeLiveRow.KIND_VOD, HomeLiveRow.KIND_DOWNLOADS, HomeLiveRow.KIND_RECORDINGS -> Unit
         else -> ChannelsRow(row, title, style, landscape, width, height, modifier, viewModel)
     }
 }
@@ -226,7 +224,8 @@ private fun ChannelsRow(
                 // of the row lets the highlight move along).
                 Box(Modifier.onFocusChanged {
                     if (it.hasFocus) {
-                         scope.launch { runCatching { listState.animateScrollToItem(index) } }
+                        viewModel.focusChannel(row.key, e)
+                        scope.launch { runCatching { listState.animateScrollToItem(index) } }
                     }
                 }) {
                 ChannelCard(
@@ -300,8 +299,8 @@ private fun ChannelCard(
         else CardSpec.Show(entry.channel.logo, entry.channel.name, text.title, text.detail, line, emptyList())
     }
     val shape = if (landscape) CardShape.WIDE else CardShape.TALL
-    val picture by androidx.compose.runtime.produceState<android.net.Uri?>(null, spec.signature(), shape) {
-        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { LauncherImages.cardUri(context, spec, shape) }
+    val picture by androidx.compose.runtime.produceState<java.io.File?>(null, spec.signature(), shape) {
+        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { LauncherImages.cardFile(context, spec, shape) }
     }
     Box(
         modifier = Modifier
@@ -362,7 +361,7 @@ private fun ChannelCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(if (landscape) 0.42f else 0.5f)
-                    // Keep the progress line clear of the "Next…" programme text.
+                    // Clear of the progress line along the bottom (it cut off "Next…").
                     .padding(start = 10.dp, end = 10.dp, top = 6.dp, bottom = 10.dp),
                 verticalArrangement = Arrangement.spacedBy(2.dp)
             ) {
@@ -484,6 +483,7 @@ private fun SportsRow(
                 // Highlighted: Home's hero shows this game (not the last movie's picture).
                 Box(Modifier.onFocusChanged {
                     if (it.hasFocus) {
+                        viewModel.focusGame(row.key, game, sportsSettings.hideScores)
                         scope.launch { runCatching { listState.animateScrollToItem(index) } }
                     }
                 }) {
@@ -546,17 +546,17 @@ private fun DrawnGameCard(
                 logo = side.team.logo
             )
             val score = if (!hideScores && ev.hasScore) "${sides[0].score} – ${sides[1].score}" else null
-            CardSpec.Game(channel?.name, team(sides[0]), team(sides[1]), status, tags)
+            CardSpec.Game(channel?.name, team(sides[0]), team(sides[1]), status, tags, score)
         } else {
             CardSpec.Show(channel?.logo, channel?.name ?: ev.title, ev.title, listOfNotNull(league?.name), status, tags)
         }
     }
     val shape = if (landscape) CardShape.WIDE else CardShape.TALL
     // The last picture stays up while a new score is drawn (no blank flash on every goal).
-    var picture by remember(ev.id, shape) { mutableStateOf<android.net.Uri?>(null) }
-    var previous by remember(ev.id, shape) { mutableStateOf<android.net.Uri?>(null) }
+    var picture by remember(ev.id, shape) { mutableStateOf<java.io.File?>(null) }
+    var previous by remember(ev.id, shape) { mutableStateOf<java.io.File?>(null) }
     androidx.compose.runtime.LaunchedEffect(spec.signature(), shape) {
-        val drawn = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { LauncherImages.cardUri(context, spec, shape) }
+        val drawn = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { LauncherImages.cardFile(context, spec, shape) }
         if (drawn != null && drawn != picture) { previous = picture; picture = drawn }
     }
     var focused by remember { mutableStateOf(false) }
@@ -613,7 +613,6 @@ internal fun homeRowGames(all: List<SportsWatchGame>, row: HomeLiveRow): List<Sp
         .filter { it.channels.isNotEmpty() }
         .filter { g ->
             when {
-                HomeSportsSource.isLeagues(source) -> g.event.leagueId in HomeSportsSource.leagueIds(source)
                 source.startsWith("league:") -> g.event.leagueId == source.removePrefix("league:")
                 source.startsWith("sport:") -> SportsCatalog.league(g.event.leagueId)?.sport?.name == source.removePrefix("sport:")
                 else -> true
@@ -642,7 +641,6 @@ internal fun homeRowFallbackEvents(
         .filter { it.leagueId !in settings.hiddenLeagues }
         .filter { ev ->
             when {
-                HomeSportsSource.isLeagues(source) -> ev.leagueId in HomeSportsSource.leagueIds(source)
                 source.startsWith("league:") -> ev.leagueId == source.removePrefix("league:")
                 source.startsWith("sport:") -> SportsCatalog.league(ev.leagueId)?.sport?.name == source.removePrefix("sport:")
                 else -> true

@@ -4,6 +4,9 @@ package com.nuvio.tv.ui.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -18,17 +21,16 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import android.view.KeyEvent as AndroidKeyEvent
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.input.key.KeyEventType
-import androidx.compose.ui.input.key.key
-import androidx.compose.ui.input.key.onPreviewKeyEvent
-import androidx.compose.ui.input.key.type
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Border
@@ -40,14 +42,17 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /*
- * Launcher: the panel look for the launcher's own popups (the app menu, Change icon, the phone setup). One rounded row
+ * The panel look for the launcher's own popups (the app menu, Change icon, the phone setup). One rounded row
  * per option: an icon, a short label and, at the right, its value in small capitals; optionally one short line under
  * the label. Settings → Launcher uses Nuvio's own settings rows instead, to match the other settings pages.
  */
 
 private val RowShape = RoundedCornerShape(14.dp)
-private val RowFill = Color.White.copy(alpha = 0.05f)
-private val RowEdge = Color.White.copy(alpha = 0.07f)
+// The glass's colour, solid. Rows are painted solid on it (only the window is see-through), in the tints they had.
+private val GlassBase = Color(0xFF16191E)
+private val RowFill = Color.White.copy(alpha = 0.05f).compositeOver(GlassBase)
+private val RowEdge = Color.White.copy(alpha = 0.07f).compositeOver(GlassBase)
+private val IconFill = Color.White.copy(alpha = 0.08f).compositeOver(RowFill)
 private val ValueColor = Color(0xFFAEB7C3)
 private val OverlineColor = Color(0xFF8D97A4)
 
@@ -62,6 +67,45 @@ fun LauncherPanelHeader(title: String, overline: String? = null, leading: (@Comp
                 Text(overline.uppercase(), color = OverlineColor, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 1.2.sp)
             }
         }
+    }
+}
+
+/** The gear panel's dark glass: near-black grey, slightly see-through. Long-hold menus use it too. */
+val LauncherGlass = GlassBase.copy(alpha = 0.90f)
+
+/**
+ * A long-hold menu: the item's name, then one [LauncherRow] per action, scrolling (focus carries it) when there are
+ * more than fit. Every long-hold menu uses it (apps, posters, Continue Watching, episodes, Live TV), so they all look
+ * alike. NuvioDialog underneath ignores the select key still down from the long-press. [onHome]: Home was pressed.
+ */
+@Composable
+fun LauncherMenuDialog(
+    title: String,
+    onDismiss: () -> Unit,
+    /** A small line under the name (what Play would do: "Resume S1E3"). */
+    subtitle: String? = null,
+    onHome: (() -> Unit)? = null,
+    content: @Composable ColumnScope.() -> Unit
+) {
+    NuvioDialog(
+        onDismiss = onDismiss, title = "", width = Dp.Unspecified, // as wide as its longest row
+        containerBrush = androidx.compose.ui.graphics.SolidColor(LauncherGlass),
+        containerBorderColor = Color.White.copy(alpha = 0.12f)
+    ) {
+        LauncherPanelHeader(title = title, overline = subtitle)
+        Column(
+            modifier = Modifier
+                .weight(1f, fill = false)
+                .verticalScroll(rememberScrollState())
+                .onPreviewKeyEvent { event ->
+                    val native = event.nativeKeyEvent
+                    if (onHome == null || native.keyCode != AndroidKeyEvent.KEYCODE_HOME) return@onPreviewKeyEvent false
+                    if (native.action == AndroidKeyEvent.ACTION_UP) onHome()
+                    true
+                },
+            verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
+            content = content
+        )
     }
 }
 
@@ -102,9 +146,9 @@ fun LauncherRow(
         colors = ClickableSurfaceDefaults.colors(
             containerColor = RowFill,
             contentColor = NuvioTheme.colors.TextPrimary,
-            focusedContainerColor = NuvioTheme.colors.FocusRing.copy(alpha = 0.14f),
+            focusedContainerColor = NuvioTheme.colors.FocusRing.copy(alpha = 0.14f).compositeOver(GlassBase),
             focusedContentColor = Color.White,
-            disabledContainerColor = RowFill.copy(alpha = 0.025f)
+            disabledContainerColor = GlassBase
         ),
         border = ClickableSurfaceDefaults.border(
             border = Border(BorderStroke(1.dp, RowEdge), shape = RowShape),
@@ -119,7 +163,7 @@ fun LauncherRow(
         ) {
             if (icon != null) {
                 Box(
-                    Modifier.size(32.dp).background(Color.White.copy(alpha = 0.08f), RoundedCornerShape(10.dp)),
+                    Modifier.size(32.dp).background(IconFill, RoundedCornerShape(10.dp)),
                     contentAlignment = Alignment.Center
                 ) { Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp)) }
             } else {

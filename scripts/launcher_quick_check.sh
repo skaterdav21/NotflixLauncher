@@ -1,13 +1,12 @@
 #!/usr/bin/env bash
-# Quick check, minutes instead of a full build: code map, touchpoint guard, and the Kotlin compile.
+# Quick check, minutes instead of a full build: code map and the Kotlin compile.
 # Used by the "Launcher: quick check" workflow and the ship workflows; runs locally too.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-base=$(cut -d' ' -f1 NUVIO_ONE_BASE)
-git cat-file -e "$base^{commit}" 2>/dev/null || git fetch --depth=1 https://github.com/zoga2o3-ops/Nuvio-One.git "$base"
+base=$(cut -d' ' -f1 UPSTREAM_BASE)
+git cat-file -e "$base^{commit}" 2>/dev/null || git fetch --depth=1 https://github.com/homelessbrian/NuvioPlusIPTV.git "$base"
 python3 scripts/gen_map.py --check
-python3 scripts/check_touchpoints.py
 
 # The build reads these; empty is fine for a compile.
 touch local.properties local.dev.properties

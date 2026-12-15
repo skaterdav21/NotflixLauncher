@@ -50,9 +50,24 @@ fun AppsScreen(viewModel: InstalledAppsViewModel = hiltViewModel()) {
     var actionsFor by remember { mutableStateOf<com.nuvio.tv.core.apps.InstalledApp?>(null) }
     val move = rememberAppMoveState()
     val gridState = rememberLazyGridState()
-    // The same tile as the Home rows.
-    val tileWidth = com.nuvio.tv.ui.components.rememberHomeTile()?.width ?: 176.dp
-    val gridCellWidth = com.nuvio.tv.core.apps.AppTileShapeStore.widthFor(tileWidth, com.nuvio.tv.core.apps.rememberAppTileShape(menu = true))
+    // The Home Apps row's size (Settings → Launcher), which follows the poster cards: as wide as a poster and, in portrait
+    // posters, as tall as one, so the tiles here match Library's and Home's rather than being small banners.
+    val landscape = com.nuvio.tv.ui.components.LocalLandscapePosterMode.current
+    val tileWidth = com.nuvio.tv.core.apps.rememberAppsRowSize().widthDp.dp * (if (landscape) 1.5f else 1f)
+    val tileAspect = if (landscape) null else 2f / 3f
+    val menuShape = com.nuvio.tv.core.apps.rememberAppTileShape(menu = true)
+    // Pills show every name in full: one height, and as wide as the longest name needs (fewer to a row).
+    val pills = menuShape == com.nuvio.tv.core.apps.AppTileShape.PILL
+    val nameStyle = MaterialTheme.typography.titleSmall
+    val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val pillWidth = remember(apps, nameStyle, density) {
+        val longest = apps.maxOfOrNull { measurer.measure(it.label, nameStyle, maxLines = 1).size.width } ?: 0
+        // The pill's padding (6 each side), its logo (the pill's height less that padding), the gap and the name's end padding.
+        val chrome = 6.dp + (PILL_HEIGHT - 12.dp) + 12.dp + 10.dp + 6.dp + 4.dp
+        (with(density) { longest.toDp() } + chrome).coerceIn(180.dp, 440.dp)
+    }
+    val gridCellWidth = if (pills) pillWidth else com.nuvio.tv.core.apps.AppTileShapeStore.widthFor(tileWidth, menuShape)
     val context = LocalContext.current
     LaunchedEffect(apps.isNotEmpty()) {
         if (apps.isNotEmpty()) runCatching { first.requestFocus() }
@@ -150,8 +165,10 @@ fun AppsScreen(viewModel: InstalledAppsViewModel = hiltViewModel()) {
                         modifier = Modifier.focusRequester(requesterFor(app.packageName))
                             // Hidden from the Home row: still here so it can be shown again.
                             .alpha(if (app.hidden) 0.45f else 1f),
-                        width = tileWidth,
-                        menu = true
+                        width = if (pills) pillWidth else tileWidth,
+                        menu = true,
+                        bannerAspect = tileAspect,
+                        pillHeight = if (pills) PILL_HEIGHT else null
                     )
                 }
             }
@@ -170,10 +187,14 @@ fun AppsScreen(viewModel: InstalledAppsViewModel = hiltViewModel()) {
             onAppInfo = { viewModel.openAppInfo(app) },
             onRename = { viewModel.rename(app, it) },
             iconChooser = viewModel.iconChooser(app),
-            onSetHidden = { viewModel.setHidden(app, it) },
+            // On the Apps page, Hide means from this page; Show on Home only for an app hidden from Home.
+            onSetHidden = if (app.hidden) { { viewModel.setHidden(app, it) } } else null,
             onSetHiddenOnPage = { viewModel.setHiddenOnPage(app, it); if (it) refocus++ },
             onSetPinned = { viewModel.setPinned(app, it) },
             onDismiss = { actionsFor = null }
         )
     }
 }
+
+/** The Apps page's pills: one height, with a small logo, whatever their width. */
+private val PILL_HEIGHT = 52.dp

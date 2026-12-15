@@ -62,18 +62,30 @@ internal fun YouTubeThumbnailPreview(item: YtItem, viewModel: YouTubeViewModel) 
     val video = playable ?: return
     if (!resumed) return
     var ready by remember(video.url) { mutableStateOf(false) }
+    // Music already playing (Nuvio Music or another app) keeps playing while you browse: the preview stays silent
+    // and leaves the audio alone. Opening a video is what stops it.
+    val sound = remember {
+        YouTubeSettings.previewSound(context) && !com.nuvio.tv.music.MusicPlayer.isPlayingNow &&
+            !(PreviewSound.live == 0 && (context.getSystemService(android.media.AudioManager::class.java)?.isMusicActive == true))
+    }
     val player = remember(video.url) {
         val http = DefaultHttpDataSource.Factory().setDefaultRequestProperties(video.headers)
         ExoPlayer.Builder(context)
             .setMediaSourceFactory(DefaultMediaSourceFactory(DefaultDataSource.Factory(context, http)))
             .build().apply {
-                setAudioAttributes(AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MOVIE).build(), true)
+                // A muted preview doesn't take the sound from whatever else is playing.
+                setAudioAttributes(AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MOVIE).build(), sound)
+                if (!sound) volume = 0f
                 trackSelectionParameters = trackSelectionParameters.buildUpon().setTrackTypeDisabled(C.TRACK_TYPE_TEXT, true).build()
                 repeatMode = Player.REPEAT_MODE_ONE
                 setMediaItem(MediaItem.fromUri(video.url))
                 prepare()
                 playWhenReady = true
             }
+    }
+    if (sound) DisposableEffect(player) {
+        PreviewSound.live++
+        onDispose { PreviewSound.live-- }
     }
     // A preview that is left in view should not keep streaming (or playing sound) forever.
     LaunchedEffect(player) {
@@ -126,4 +138,9 @@ internal fun YouTubeThumbnailPreview(item: YtItem, viewModel: YouTubeViewModel) 
         update = { it.player = player },
         onRelease = { it.player = null }
     )
+}
+
+/** Previews playing with sound now: while one is, the audio playing is a preview's, not music to leave alone. */
+private object PreviewSound {
+    @Volatile var live = 0
 }

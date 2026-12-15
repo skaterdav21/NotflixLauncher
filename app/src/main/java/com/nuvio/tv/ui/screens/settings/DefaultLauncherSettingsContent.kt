@@ -20,6 +20,7 @@ import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.SportsScore
+import androidx.compose.material.icons.filled.SwitchAccount
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Title
@@ -49,6 +50,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.apps.AppNameMode
@@ -70,7 +72,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.launch
 
 /**
- * Launcher: Settings → Launcher. Everything the launcher adds, in one place and in Nuvio's own settings look, each row with a
+ * Settings → Launcher. Everything the launcher adds, in one place and in Nuvio's own settings look, each row with a
  * line saying what it does: whether the Home button opens Nuvio (selecting it runs the phone setup that makes it),
  * the app tiles' look, Now Playing, and, folded away,
  * the Home-button troubleshooting tools. Settings → Appearance and Menu & Features no longer carry launcher cards.
@@ -155,6 +157,7 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
             },
             modifier = if (initialFocusRequester != null) Modifier.focusRequester(initialFocusRequester) else Modifier
         )
+        ProfileIdleSettingsRow(icon = Icons.Default.SwitchAccount)
 
         SettingsSectionLabel(stringResource(R.string.launcher_settings_section_apps))
         // Per profile, unlike hiding the row in Content & Discovery (shared by profiles that use the main add-ons).
@@ -241,6 +244,8 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
                 showIconPackDialog = true
             }
         )
+
+        LauncherClockWeatherSettings()
 
         SettingsSectionLabel(stringResource(R.string.launcher_settings_section_now_playing))
         PageToggle(
@@ -434,16 +439,19 @@ private fun AppsBackdropMode.label(): String = stringResource(
 @Composable
 private fun AppsRowSize.label(): String = stringResource(
     when (this) {
-        AppsRowSize.SMALL -> R.string.launcher_settings_size_small
-        AppsRowSize.MEDIUM -> R.string.launcher_settings_size_medium
-        AppsRowSize.LARGE -> R.string.launcher_settings_size_large
+        AppsRowSize.COMPACT -> R.string.layout_preset_compact
+        AppsRowSize.DENSE -> R.string.layout_preset_dense
+        AppsRowSize.STANDARD -> R.string.layout_preset_standard
+        AppsRowSize.BALANCED -> R.string.layout_preset_balanced
+        AppsRowSize.COMFORT -> R.string.layout_preset_comfort
+        AppsRowSize.LARGE -> R.string.layout_preset_large
     }
 )
 
 // Rows in Nuvio's own settings style, keeping this page's simple call sites.
 
 @Composable
-private fun PageRow(
+internal fun PageRow(
     label: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -473,7 +481,7 @@ private fun PageToggle(
 
 /** A setting with a few choices: OK or Right steps forward, Left steps back. */
 @Composable
-private fun <T> PageChoice(
+internal fun <T> PageChoice(
     label: String,
     options: List<T>,
     selected: T,

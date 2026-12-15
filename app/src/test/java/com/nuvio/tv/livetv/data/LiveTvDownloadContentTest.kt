@@ -1,7 +1,5 @@
 package com.nuvio.tv.livetv.data
 
-import android.app.Application
-
 import android.content.pm.ProviderInfo
 import com.nuvio.vpn.android.VpnInitializationProvider
 import com.nuvio.vpn.android.VpnPlaybackProtection
@@ -23,7 +21,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = Application::class, manifest = Config.NONE, sdk = [28])
+@Config(manifest = Config.NONE, sdk = [28])
 class LiveTvDownloadContentTest {
     @Before fun initializeVpnProfile() {
         val context = RuntimeEnvironment.getApplication()

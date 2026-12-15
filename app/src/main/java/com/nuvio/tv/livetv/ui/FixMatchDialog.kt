@@ -32,7 +32,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -110,7 +109,7 @@ internal fun FixMatchDialog(
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             listOf<Pair<String, Boolean?>>("All" to null, "Shows" to true, "Movies" to false).forEach { (label, value) ->
                 LiveFocusRow(selected = series == value, onClick = { series = value }, verticalPadding = 8.dp) { f ->
-                    LiveText((if (series == value) "✓ " else "") + label, color = focusedTextColor(f), size = 15.sp)
+                    LiveText((if (series == value) "✓ " else "") + label, color = if (series == value && !f) NuvioTheme.colors.OnSecondary else focusedTextColor(f), size = 15.sp)
                 }
             }
             Spacer(Modifier.width(8.dp))

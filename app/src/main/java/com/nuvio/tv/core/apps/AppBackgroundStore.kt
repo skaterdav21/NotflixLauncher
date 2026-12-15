@@ -8,7 +8,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import java.io.File
 
 /**
- * Launcher: a background picture of its own for one app ("Change background" in the app's long-press menu). While that app
+ * A background picture of its own for one app ("Change background" in the app's long-press menu). While that app
  * has the highlight on the Home Apps row, this picture fills Home instead of the Apps row wallpaper or the app's artwork.
  * Fork file; AppsRowBackdrop reads it and AppBackgroundDialog edits it.
  */

@@ -22,14 +22,21 @@ internal fun commercialSidecarBreaks(context: Context, dir: File, durationMs: Lo
         if (!file.path.endsWith(".ts", ignoreCase = true)) return@runCatching null
         val path = RecordingCommercials.sidecarName(file.path)
         if (path.split('/', '\\').any { it.isBlank() || it == ".." || it == "." }) return@runCatching null
-        // Local and USB recordings only. A share-mirrored recording keeps its media on the share,
-        // so there is no sidecar on this device to read.
-        val sidecar = File(dir, path)
-        if (sidecar.canonicalFile.parentFile != dir.canonicalFile || sidecar.length() !in 1..limit) return@runCatching null
-        java.io.DataInputStream(sidecar.inputStream().buffered()).use { input ->
-            val bytes = ByteArray(sidecar.length().coerceAtMost(limit).toInt())
-            input.readFully(bytes)
-            if (input.read() == -1) bytes.toString(Charsets.UTF_8) else null
+        if (file.onNetwork) {
+            val share = NetworkFolderStore.folder(context) ?: return@runCatching null
+            if (NetworkMarker.folder(dir) != share.config.label) return@runCatching null
+            val size = share.size(path)?.takeIf { it in 1..limit } ?: return@runCatching null
+            val buffer = ByteArrayOutputStream(size.toInt())
+            share.read(path, 0L, size, buffer)
+            if (buffer.size().toLong() == size) buffer.toString("UTF-8") else null
+        } else {
+            val sidecar = File(dir, path)
+            if (sidecar.canonicalFile.parentFile != dir.canonicalFile || sidecar.length() !in 1..limit) return@runCatching null
+            java.io.DataInputStream(sidecar.inputStream().buffered()).use { input ->
+                val bytes = ByteArray(sidecar.length().coerceAtMost(limit).toInt())
+                input.readFully(bytes)
+                if (input.read() == -1) bytes.toString(Charsets.UTF_8) else null
+            }
         }
     }.getOrNull()
     return edl?.let { RecordingCommercials.edl(it, durationMs) }?.takeIf { it.isNotEmpty() }

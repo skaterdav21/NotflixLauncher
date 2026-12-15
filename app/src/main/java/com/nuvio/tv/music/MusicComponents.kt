@@ -12,7 +12,6 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -49,6 +48,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.focusRestorer
+import androidx.compose.foundation.focusGroup
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.graphics.Brush
@@ -408,7 +410,9 @@ internal fun MusicShelfRow(
             }
         }
         Spacer(Modifier.height(10.dp))
+        val first = remember { FocusRequester() }
         LazyRow(
+            modifier = Modifier.musicRowEntry(first),
             contentPadding = PaddingValues(horizontal = 27.dp),
             horizontalArrangement = Arrangement.spacedBy(14.dp)
         ) {
@@ -418,7 +422,7 @@ internal fun MusicShelfRow(
                     "${item.videoId ?: item.browseId ?: item.title}#$index"
                 }
             ) { index, item ->
-                MusicCard(item = item, onClick = { onItemClick(item, index) })
+                MusicCard(item = item, modifier = Modifier.musicFirstTile(first, index), onClick = { onItemClick(item, index) })
             }
         }
     }
@@ -968,3 +972,15 @@ internal fun MusicTextField(
         }
     }
 }
+
+/**
+ * Down (or Up) into a row lands on the tile last highlighted there, else its first one, not on whichever tile
+ * happens to sit under the highlight (Down from the hero's buttons landed on the 4th tile). [first] goes on the
+ * row's first tile (musicFirstTile).
+ */
+@OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
+internal fun Modifier.musicRowEntry(first: FocusRequester): Modifier =
+    this.focusRestorer(first).then(Modifier.focusGroup())
+
+internal fun Modifier.musicFirstTile(first: FocusRequester, index: Int): Modifier =
+    if (index == 0) this.focusRequester(first) else this

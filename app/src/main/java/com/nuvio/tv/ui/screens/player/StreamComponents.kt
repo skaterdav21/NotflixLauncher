@@ -6,6 +6,7 @@
 package com.nuvio.tv.ui.screens.player
 
 import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.ui.util.isRtlLayout
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -23,7 +24,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -31,7 +31,6 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.LayoutDirection
@@ -45,10 +44,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.focus.focusProperties
-import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.input.key.onKeyEvent
-import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.Key
 import androidx.tv.material3.Border
@@ -88,10 +85,8 @@ internal fun StreamItem(
     badgePlacement: StreamBadgePlacement = StreamBadgePlacement.BOTTOM,
     onClick: () -> Unit,
     onFocusChanged: ((Boolean) -> Unit)? = null,
-    onUpKey: (() -> Unit)? = null,
-    onLongPress: (() -> Unit)? = null
+    onUpKey: (() -> Unit)? = null
 ) {
-    val longPressFired = remember { java.util.concurrent.atomic.AtomicBoolean(false) }
     val context = LocalContext.current
     val density = LocalDensity.current
     val unknownStreamLabel = stringResource(R.string.stream_unknown)
@@ -116,30 +111,12 @@ internal fun StreamItem(
 
     Card(
         onClick = onClick,
-        modifier = Modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
+        modifier = Modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
             .fillMaxWidth()
             .then(if (focusRequester != null && requestInitialFocus) Modifier.focusRequester(focusRequester) else Modifier)
             .onFocusChanged {
                 onFocusChanged?.invoke(it.isFocused)
             }
-            // Hold OK/Enter on a source to mark it as not working. The short press still plays it.
-            .then(if (onLongPress != null) Modifier.onPreviewKeyEvent { event ->
-                val native = event.nativeKeyEvent
-                val isSelect = native.keyCode == android.view.KeyEvent.KEYCODE_DPAD_CENTER ||
-                    native.keyCode == android.view.KeyEvent.KEYCODE_ENTER
-                if (!isSelect) return@onPreviewKeyEvent false
-                when (native.action) {
-                    android.view.KeyEvent.ACTION_DOWN -> {
-                        if (native.repeatCount > 0 && !longPressFired.get()) {
-                            longPressFired.set(true)
-                            onLongPress()
-                        }
-                        longPressFired.get()
-                    }
-                    android.view.KeyEvent.ACTION_UP -> longPressFired.getAndSet(false)
-                    else -> false
-                }
-            } else Modifier)
             .then(if (onUpKey != null) Modifier.onKeyEvent { event ->
                 if (event.nativeKeyEvent.action == android.view.KeyEvent.ACTION_DOWN &&
                     event.key == Key.DirectionUp) {
@@ -303,7 +280,7 @@ internal fun AddonFilterChips(
     chipListState: LazyListState = rememberLazyListState(),
     debugTag: String = "AddonFilterChips"
 ) {
-    val isRtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
+    val isRtl = isRtlLayout()
     val chipMap = sourceChips.associateBy { it.name }
     val orderedNames = externalOrderedNames ?: remember(addons, sourceChips) {
         buildList {
@@ -473,7 +450,6 @@ internal fun AddonFilterChips(
                 )
             }
         }
-
 
         item {
             val isAllSelected = selectedAddon == null && !refreshHasFocus

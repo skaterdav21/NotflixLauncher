@@ -1,7 +1,5 @@
 package com.nuvio.tv.livetv.stalker
 
-import android.app.Application
-
 import com.nuvio.stalker.StalkerGuideRow
 import com.nuvio.stalker.StalkerHttpResponse
 import com.nuvio.tv.core.profile.ProfileManager
@@ -46,7 +44,7 @@ import org.robolectric.annotation.Config
 
 /** Real sockets: cancelling after headers must interrupt JSON/guide parsing, not await readTimeout. */
 @RunWith(RobolectricTestRunner::class)
-@Config(application = Application::class, manifest = Config.NONE, sdk = [34])
+@Config(manifest = Config.NONE, sdk = [34])
 class StalkerBodyCancellationTest {
     private lateinit var gateway: StalkerGateway
     private lateinit var server: MockWebServer

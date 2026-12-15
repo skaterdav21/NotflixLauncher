@@ -6,7 +6,6 @@
     <string name="iptv_settings_setup">"Nastavení"</string>
     <string name="iptv_settings_how_the_guide_looks_and_behaves_while_you">"Jak průvodce vypadá a chová se při procházení"</string>
     <string name="iptv_settings_guide">"Průvodce"</string>
-    <string name="iptv_settings_picture_sound_pausing_and_recording">"Obraz, zvuk, pozastavení a nahrávání"</string>
     <string name="iptv_settings_playback">"Přehrávání"</string>
     <string name="iptv_settings_on_demand">"On Demand"</string>
     <string name="iptv_settings_movies_and_shows_from_your_provider">"Filmy a pořady od vašeho poskytovatele"</string>
@@ -383,8 +382,6 @@
     <string name="iptv_settings_row_order">"Pořadí řady"</string>
     <string name="iptv_settings_your_order_channel_number_or_the_shows_ending">"Vaše pořadí, číslo kanálu nebo nejdříve končící pořady první"</string>
     <string name="iptv_settings_ending_soonest">"Nejdříve končící"</string>
-    <string name="iptv_settings_how_many_channels_the_row_shows">"Kolik kanálů řada ukazuje"</string>
-    <string name="iptv_settings_all">"Vše"</string>
     <string name="iptv_settings_hide_channels_with_no_listings">"Skrýt kanály bez programu"</string>
     <string name="iptv_settings_leaves_out_channels_showing_only_programming_or_no">"Vynechá kanály, které ukazují jen „Programming“ nebo žádné informace"</string>
     <string name="iptv_settings_ok_opens_the_guide">"OK otevře průvodce"</string>
@@ -448,7 +445,6 @@
     <string name="iptv_settings_stop_recording">"Zastavit nahrávání"</string>
     <string name="iptv_settings_delete_old_recordings">"Mazat staré nahrávky?"</string>
     <string name="iptv_settings_when_space_runs_low_the_oldest_recordings_on">"Když dojde místo, nejstarší nahrávky na daném disku se smažou, aby se uvolnilo místo pro nové."</string>
-    <string name="iptv_settings_1_s_can_t_be_used">"%1$s · Nelze použít"</string>
     <string name="iptv_settings_1_s_can_t_be_used_2">"%1$s nelze použít"</string>
     <string name="iptv_settings_drive_not_listed">"Disk není v seznamu?"</string>
     <string name="iptv_settings_help">"Nápověda"</string>
@@ -712,7 +708,6 @@
     <string name="iptv_settings_hide_stray_entries_desc">"Vynechá podivné zbytky, které někteří poskytovatelé přidávají do playlistů, např. díl pořadu ve vlastní jednopoložkové skupině. Skutečné kanály se nikdy neskrývají"</string>
     <string name="iptv_settings_hide_non_english_titles">"Skrýt neanglické tituly"</string>
     <string name="iptv_settings_hide_non_english_titles_sub">"Vynechá filmy a seriály natočené v jiném jazyce (ověřeno přes TMDB a jazykové skupiny a štítky poskytovatele). Skryté tituly se nikdy nenačítají ani nevyhledávají."</string>
-    <string name="iptv_settings_number_of_channels">"Počet kanálů"</string>
     <string name="iptv_settings_lock_playlist_logins">"Zamknout přihlášení playlistů"</string>
     <string name="iptv_settings_lock_playlist_logins_description">"Úprava playlistů, průvodců a síťové složky a vytváření záloh vyžaduje PIN. Hesla se zobrazují jako tečky."</string>
     <string name="iptv_settings_enter_pin_for_logins">"Zadejte PIN pro zobrazení přihlášení playlistů"</string>
@@ -736,7 +731,6 @@
     <string name="iptv_group_duplicate_channels_hint">Jeden řádek na stanici. Další streamy zvýrazněné stanice se zkontrolují a zůstanou v záložních.</string>
     <string name="iptv_dvr_status_title">Reklamy</string>
     <string name="iptv_dvr_status_waiting">Čeká na kontrolu reklam</string>
-    <string name="iptv_dvr_status_checking">Kontrola reklam…</string>
     <string name="iptv_dvr_status_checking_percent">Kontrola reklam… %1$d%%</string>
     <string name="iptv_dvr_status_logo">Rozpoznávání loga kanálu… %1$d:%2$02d</string>
     <string name="iptv_dvr_status_logo_paused">Rozpoznávání loga je pozastaveno</string>
@@ -745,4 +739,22 @@
     <string name="iptv_dvr_status_found">Reklamní přestávky: %1$d</string>
     <string name="iptv_dvr_status_none">Nenalezeny žádné reklamní přestávky</string>
     <string name="iptv_dvr_status_failed">Reklamy se nepodařilo zkontrolovat</string>
+    <string name="iptv_settings_open_live_tv_on">"Otevřít živé TV na"</string>
+    <string name="iptv_settings_open_live_tv_on_summary">"Skupina, kterou začíná seznam kanálů při otevření živého TV"</string>
+    <string name="iptv_settings_open_group_last">"Poslední skupina"</string>
+    <string name="iptv_settings_open_group_last_desc">"Skupina, ve které jste naposledy sledovali kanál"</string>
+    <string name="iptv_settings_open_group_favorites_desc">"Vaše oblíbené kanály (výchozí skupina, pokud žádné nemáte)"</string>
+    <string name="iptv_settings_open_group_default">"Výchozí skupina"</string>
+    <string name="iptv_settings_open_group_default_desc">"Všechny kanály, nebo vaše první skupina s hvězdičkou, pokud jsou Všechny kanály skryté"</string>
+    <string name="iptv_settings_adaptive_live_buffer">Adaptivní buffer Live TV</string>
+    <string name="iptv_settings_adaptive_live_buffer_description">Směřuje k 20 sekundám videa v bufferu. Pod tímto cílem se přehrávání postupně zpomaluje, až na 0,90× při 10 sekundách a méně. Hlasy si zachovávají výšku. Povolte záložní kanály pro přepnutí zdrojů, pokud buffer zůstane nízký.</string>
+    <string name="iptv_settings_clean_vod_group_names">Vyčistit názvy skupin On Demand</string>
+    <string name="iptv_settings_clean_vod_group_names_description">Použijte stejná slova čištění pro skupiny filmů a seriálů. Vaše vlastní názvy zůstanou, jak jste je nastavili.</string>
+    <plurals name="iptv_grouped_stream_count">
+        <item quantity="one">%d stream</item>
+        <item quantity="few">%d streamy</item>
+        <item quantity="many">%d streamu</item>
+        <item quantity="other">%d streamů</item>
+    </plurals>
+    <string name="iptv_choose_stream">Vybrat stream</string>
 </resources>

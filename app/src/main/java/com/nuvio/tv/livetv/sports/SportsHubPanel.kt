@@ -4,7 +4,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -34,6 +33,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
+import com.nuvio.tv.R
 
 /*
  * The Sports page's right side when nothing is playing in the video window: the highlighted game
@@ -44,7 +44,7 @@ import kotlinx.coroutines.delay
  * the picked league has nothing on the day ("Showing the next match day").
  */
 
-/** A league's button on All Events' league row: its mark and name, filled white when picked. */
+/** A league's button on All Events' league row: its mark and name, filled with the theme colour when picked. */
 @Composable
 internal fun LeagueChip(league: League?, label: String, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
     var focused by remember { mutableStateOf(false) }
@@ -55,7 +55,7 @@ internal fun LeagueChip(league: League?, label: String, selected: Boolean, modif
             .clip(shape)
             .background(
                 when {
-                    selected -> Color.White
+                    selected -> NuvioTheme.colors.Secondary
                     focused -> SportsLook.CardRaised
                     else -> SportsLook.Card
                 }
@@ -70,7 +70,7 @@ internal fun LeagueChip(league: League?, label: String, selected: Boolean, modif
             LeagueMark(league, 22.dp)
             Spacer(Modifier.width(7.dp))
         }
-        LiveText(label, color = if (selected) SportsLook.Ink else Color.White, size = 12.sp, weight = FontWeight.ExtraBold)
+        LiveText(label, color = if (selected) NuvioTheme.colors.OnSecondary else Color.White, size = 12.sp, weight = FontWeight.ExtraBold)
     }
 }
 
@@ -112,8 +112,8 @@ internal fun HubIdlePanel(
     Column(modifier) {
         if (ev == null) {
             Column(Modifier.fillMaxWidth().sportsFrame(false, accent = NuvioTheme.colors.Secondary).padding(16.dp)) {
-                LiveText("Pick a game to see it here", color = Color.White, size = 14.sp, weight = FontWeight.Bold)
-                LiveText("OK on a game to watch it here while you browse. Hold OK for its game stats.", color = SportsLook.Dim, size = 11.sp)
+                LiveText(sportsText(R.string.sportsui_pick_game), color = Color.White, size = 14.sp, weight = FontWeight.Bold)
+                LiveText(sportsText(R.string.sportsui_hold_ok_watch_here), color = SportsLook.Dim, size = 11.sp)
             }
             return@Column
         }
@@ -127,11 +127,11 @@ internal fun HubIdlePanel(
         Spacer(Modifier.height(6.dp))
         LiveText(
             when {
-                !hasChannels -> "Add a playlist in Live TV settings to watch games here"
-                ms.isEmpty() && ev.state == GameState.POST -> "Finished  ·  OK: results, highlights and replays"
-                ms.isEmpty() -> "Not found on your channels yet  ·  OK: game page"
-                ms.size == 1 -> "On ${ms[0].channel.name}  ·  OK to watch it here  ·  Hold OK: game stats"
-                else -> "On ${ms.size} of your channels  ·  OK to watch it here  ·  Hold OK: game stats"
+                !hasChannels -> sportsText(R.string.sportsui_no_playlist_yet)
+                ms.isEmpty() && ev.state == GameState.POST -> sportsText(R.string.sportsui_finished_ok_results)
+                ms.isEmpty() -> sportsText(R.string.sportsui_not_found_ok_page)
+                ms.size == 1 -> sportsText(R.string.sportsui_on_channel_hold, ms[0].channel.name)
+                else -> sportsText(R.string.sportsui_on_n_channels_hold, ms.size)
             },
             color = SportsLook.Dim, size = 11.sp, weight = FontWeight.Bold, maxLines = 1,
             modifier = Modifier.padding(start = 4.dp)
@@ -171,7 +171,7 @@ internal fun GameTablePanel(
         when {
             settings.hideScores -> if (channelsWhenHidden) ChannelsList(ev, ms, viewModel, now, use24h)
             canHave && table != null -> MiniTable(table, ev.sides.map { it.team.id }.toSet(), league, Modifier.fillMaxWidth().weight(1f), rowH)
-            canHave && !failed -> LiveText("Getting the ${league?.name ?: ""} table…", color = SportsLook.Dim, size = 11.sp, modifier = Modifier.padding(start = 4.dp))
+            canHave && !failed -> LiveText(sportsText(R.string.sportsui_getting_league_table, league?.name ?: ""), color = SportsLook.Dim, size = 11.sp, modifier = Modifier.padding(start = 4.dp))
             else -> ChannelsList(ev, ms, viewModel, now, use24h)
         }
     }
@@ -185,7 +185,7 @@ internal fun GameTablePanel(
 private fun ChannelsList(ev: SportsEvent, ms: List<ChannelMatch>, viewModel: SportsViewModel, now: Long, use24h: Boolean) {
     if (ms.isEmpty()) {
         LiveText(
-            if (ev.state == GameState.POST) "Finished  ·  OK: results, highlights and replays" else "Not found on your channels yet",
+            if (ev.state == GameState.POST) sportsText(R.string.sportsui_finished_ok_results) else sportsText(R.string.sportsui_not_found_yet),
             color = SportsLook.Dim, size = 11.sp, modifier = Modifier.padding(start = 4.dp)
         )
         return
@@ -198,7 +198,7 @@ private fun ChannelsList(ev: SportsEvent, ms: List<ChannelMatch>, viewModel: Spo
         if (ev.state == GameState.POST || keys.isEmpty()) return@LaunchedEffect
         guideNow = runCatching { viewModel.repo.nowAndNext(keys).mapValues { it.value.first } }.getOrDefault(guideNow)
     }
-    LiveText("ON YOUR CHANNELS", color = SportsLook.Dim, size = 10.sp, weight = FontWeight.Black, modifier = Modifier.padding(start = 4.dp, bottom = 4.dp))
+    LiveText(sportsText(R.string.sportsui_on_your_channels), color = SportsLook.Dim, size = 10.sp, weight = FontWeight.Black, modifier = Modifier.padding(start = 4.dp, bottom = 4.dp))
     shown.forEach { m ->
         val line = if (ev.state == GameState.POST || m.channel.sourceId == SportsAddonSource.SOURCE_ID) null
         else guideLine(ev, m, guideNow[m.channel.key], clock, use24h)
@@ -244,14 +244,14 @@ private fun MiniTable(table: Standings, marked: Set<String>, league: League?, mo
         Column {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = 4.dp, bottom = 2.dp)) {
                 LiveText(
-                    (league?.name ?: "League") + if (table.kind == StandingsKind.RACING) " standings" else " table",
+                    if (table.kind == StandingsKind.RACING) sportsText(R.string.sportsui_league_standings, league?.name ?: sportsText(R.string.sportsui_league)) else sportsText(R.string.sportsui_league_table, league?.name ?: sportsText(R.string.sportsui_league)),
                     color = Color.White, size = 13.sp, weight = FontWeight.Black
                 )
             }
             Row(Modifier.fillMaxWidth().padding(end = 8.dp, bottom = 2.dp), verticalAlignment = Alignment.CenterVertically) {
                 Spacer(Modifier.width(POS_W))
                 LiveText(
-                    if (table.kind == StandingsKind.RACING) "DRIVER" else "TEAM",
+                    if (table.kind == StandingsKind.RACING) sportsText(R.string.sportsui_driver_caps) else sportsText(R.string.sportsui_col_team),
                     color = SportsLook.Dim, size = 9.sp, weight = FontWeight.Black,
                     modifier = Modifier.weight(1f).padding(start = 28.dp)
                 )

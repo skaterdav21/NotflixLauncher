@@ -6,7 +6,6 @@ import com.music.bitchord.data.model.BrowseType
 import com.music.bitchord.data.model.SearchFilter
 import com.music.bitchord.data.model.SearchResult
 import com.music.bitchord.data.model.Song
-import com.music.bitchord.data.model.durationMillis
 import com.nuvio.tv.music.MusicFilters.isUsable
 import com.nuvio.tv.music.MusicFilters.isYouTubeTrack
 import java.io.File

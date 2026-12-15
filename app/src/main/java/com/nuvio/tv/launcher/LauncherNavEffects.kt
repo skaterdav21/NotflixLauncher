@@ -19,7 +19,7 @@ import com.nuvio.tv.youtube.YouTubeProgress
 import dagger.hilt.android.EntryPointAccessors
 
 /**
- * Launcher: the navigation the Now playing card and OneTube's background audio need, in one place so the nav host only
+ * The navigation the Now playing card and OneTube's background audio need, in one place so the nav host only
  * calls this. Runs for as long as the nav host is on screen.
  */
 @Composable

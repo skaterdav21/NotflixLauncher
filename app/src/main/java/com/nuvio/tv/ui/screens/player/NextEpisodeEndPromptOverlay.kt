@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.player
 
+import com.nuvio.tv.ui.util.isRtlLayout
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.compose.foundation.background
@@ -114,7 +115,7 @@ fun NextEpisodeEndPromptOverlay(
                 horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+                val isRtl = isRtlLayout()
                 // Notflix: same events and focus graph, M26 rectangular buttons.
                 if (notflix) {
                     NotflixPostPlayButton(stringResource(R.string.player_next_episode_prompt_yes), primary = true, fill = 0f, enabled = true,

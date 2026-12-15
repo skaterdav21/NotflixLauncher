@@ -15,7 +15,6 @@ android {
 }
 
 dependencies {
-    implementation(project(":mediaservicecore:commons-io-2.8.0"))
 
     implementation("androidx.appcompat:appcompat:1.7.0")
     implementation("androidx.preference:preference:1.2.1")

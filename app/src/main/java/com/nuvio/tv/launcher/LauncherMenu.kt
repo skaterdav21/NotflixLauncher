@@ -34,7 +34,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 /*
- * Launcher: pinned apps and the app playing in the background, in the side menu. Kept in launcher files so Nuvio One's
+ * Pinned apps and the app playing in the background, in the side menu. Kept in launcher files so Nuvio One's
  * files only hold short hooks into it.
  */
 
@@ -72,6 +72,9 @@ object LauncherNowPlayingSettings {
             loaded = true
         }
     }
+
+    /** Settings Sync wrote this from another TV: read it again. */
+    fun reload(context: Context) { loaded = false; load(context) }
 
     /** Another app playing in the background shows in the side menu. */
     fun playingAppInMenu(context: Context): StateFlow<Boolean> { load(context); return _inMenu.asStateFlow() }
@@ -182,10 +185,12 @@ fun rememberLauncherMenu(): LauncherMenu {
         else -> null
     }
     val packages = remember(pinned, playingApp) { (pinned + listOfNotNull(playingApp)).distinct() }
-    // Loaded again when an app is renamed (in Apps, or just for the menu).
+    // Loaded again when an app is renamed (in Apps, or just for the menu), or its icon changed in Apps.
     val labels by repo.labels.collectAsState()
+    val iconPicks by repo.iconPicks.collectAsState()
+    val iconPack by repo.selectedIconPack.collectAsState()
     val menuNames by remember { LauncherMenuNames.names(context) }.collectAsState()
-    val apps by produceState(initialValue = emptyList<Pair<MenuApp, ImageBitmap?>>(), packages, labels) {
+    val apps by produceState(initialValue = emptyList<Pair<MenuApp, ImageBitmap?>>(), packages, labels, iconPicks, iconPack) {
         value = packages.mapNotNull { pkg -> repo.menuApp(pkg)?.let { it to it.icon?.asImageBitmap() } }
     }
     return remember(pinned, apps, menuNames, playingApp, playingLeaving, dotApp, playingPage) {

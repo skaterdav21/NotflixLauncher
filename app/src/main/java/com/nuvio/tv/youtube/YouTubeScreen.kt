@@ -41,7 +41,6 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items as gridItems
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -55,7 +54,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.BugReport
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Refresh
@@ -117,12 +115,10 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.nuvio.tv.R
-import com.nuvio.tv.domain.model.SectionScales
-import com.nuvio.tv.ui.scale.LocalSectionScales
 import com.nuvio.tv.ui.components.NuvioDialog
-import com.nuvio.tv.ui.screens.settings.DebugReportDialog
 import java.util.Date
 import kotlin.math.abs
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import coil3.compose.AsyncImage
@@ -190,7 +186,6 @@ fun YouTubeScreen(
     var headerHidden by remember { mutableStateOf(false) }
     var headerHideSuppressedUntil by remember { mutableLongStateOf(0L) }
     var focusHeaderAfterBack by remember { mutableStateOf(false) }
-    var showDebugReport by remember { mutableStateOf(false) }
     val selectedTabFocus = remember { FocusRequester() }
     val searchIconFocus = remember { FocusRequester() }
     // Down from any tab should land on the first video card, not whichever card happens
@@ -250,7 +245,7 @@ fun YouTubeScreen(
             viewModel.selectTab(state.tab)
         }
     }
-    com.nuvio.tv.launcher.OneTubeAutoSignIn( // Fork: signed out, the sign-in card shows straight away
+    com.nuvio.tv.launcher.OneTubeAutoSignIn( // Signed out, the sign-in card shows straight away
         needed = account.checked && !account.signedIn && !state.signedIn && !state.loading && state.subTitle == null &&
             account.code == null && (state.tab.needsSignIn || (state.tab == YtTab.HOME && state.isEmpty)),
         code = account.code, failed = account.error != null
@@ -348,13 +343,13 @@ fun YouTubeScreen(
             Column {
                 Box(Modifier.fillMaxWidth().height(64.dp)) {
                     // Clock on the far left, when it's on in Settings.
-                    if (YouTubeSettings.showClock(appContext) && !com.nuvio.tv.mobile.rememberIsMobileView()) { // Fork: no clock on a phone
+                    if (YouTubeSettings.showClock(appContext) && !com.nuvio.tv.mobile.rememberIsMobileView()) { // No clock on a phone
                         HeaderClock(Modifier.align(Alignment.CenterStart))
                     }
                     // The OneTube tile and page name sit dead centre, whatever is either side.
                     Row(
                         Modifier
-                            .align(if (com.nuvio.tv.mobile.rememberIsMobileView()) Alignment.CenterStart else Alignment.Center) // Fork: the mark at the start on a phone
+                            .align(if (com.nuvio.tv.mobile.rememberIsMobileView()) Alignment.CenterStart else Alignment.Center) // The mark at the start on a phone
                             .widthIn(max = if (searchExpanded) 220.dp else 320.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -364,7 +359,7 @@ fun YouTubeScreen(
                             contentDescription = null,
                             modifier = Modifier.size(36.dp)
                         )
-                        if (!com.nuvio.tv.mobile.rememberIsMobileView() || state.subTitle != null) Text( // Fork: just the mark on a phone
+                        if (!com.nuvio.tv.mobile.rememberIsMobileView() || state.subTitle != null) Text( // Just the mark on a phone
                             state.subTitle ?: "OneTube",
                             color = Color.White,
                             fontSize = 26.sp,
@@ -381,7 +376,8 @@ fun YouTubeScreen(
                     ) {
                         if (!searchExpanded) {
                             // Reloads this page now, with the newest uploads from the subscriptions.
-                            IconChip(Icons.Default.Refresh, stringResource(R.string.onetube_refresh)) {
+                            // Down goes to the tab you're on, like the other header buttons (it fell to the nearest tab, News).
+                            IconChip(Icons.Default.Refresh, stringResource(R.string.onetube_refresh), downFocusRequester = headerDownFocus) {
                                 viewModel.refreshNow()
                             }
                             IconChip(
@@ -561,14 +557,6 @@ fun YouTubeScreen(
                             collapseSearch()
                             onOpenSettings()
                         }
-                        if (!com.nuvio.tv.mobile.rememberIsMobileView()) IconChip( // Fork: no bug button on a phone
-                            Icons.Default.BugReport,
-                            stringResource(R.string.onetube_send_debug_report),
-                            downFocusRequester = headerDownFocus
-                        ) {
-                            collapseSearch()
-                            showDebugReport = true
-                        }
                         // While the search box is open it takes the room the account chip would
                         // use, so the centred title never collides with the controls.
                         if (!searchExpanded) {
@@ -622,7 +610,7 @@ fun YouTubeScreen(
                         }
                         // With every tab switched on the strip can be wider than the TV; the
                         // chevrons say there are more tabs that way instead of leaving them hidden.
-                        if (tabScrollState.value > 0 && !com.nuvio.tv.mobile.rememberIsMobileView()) { // Fork: no arrows on a phone
+                        if (tabScrollState.value > 0 && !com.nuvio.tv.mobile.rememberIsMobileView()) { // No arrows on a phone
                             RowScrollCue(Alignment.CenterStart, Icons.AutoMirrored.Filled.KeyboardArrowLeft)
                         }
                         if (tabScrollState.value < tabScrollState.maxValue && !com.nuvio.tv.mobile.rememberIsMobileView()) {
@@ -763,10 +751,6 @@ fun YouTubeScreen(
             onRemoveFromPlaylist = { viewModel.menuRemoveFromThisPlaylist() }
         )
     }
-
-    if (showDebugReport) {
-        DebugReportDialog(onDismiss = { showDebugReport = false })
-    }
 }
 
 /**
@@ -815,10 +799,7 @@ private fun Content(
     // Grids follow the "Posters per row" setting; rows are 16:9 and get their own width so
     // about four cards fit on a 1080p TV, with the next one peeking in at the edge.
     val columnCount = YouTubeSettings.posterColumns(context)
-    // Width in the page's own density, so a row fills the space between the two insets.
-    val youtubeUiFactor = LocalSectionScales.current[SectionScales.YOUTUBE]?.uiFactor
-        ?: SectionScales.defaultFor(SectionScales.YOUTUBE).uiFactor
-    val screenWidthDp = context.resources.configuration.screenWidthDp / youtubeUiFactor
+    val screenWidthDp = context.resources.configuration.screenWidthDp.toFloat()
     // The same "Posters per row" choice drives horizontal feed rows and grids. It used to
     // affect only grids, so changing it from 5 to 3 or 4 left the Home rows looking identical.
     val rowCardWidth = run {
@@ -856,7 +837,7 @@ private fun Content(
 
         showAccounts -> AccountsPanel(account, onSelectAccount, onAddAccount, onSignOut)
 
-        state.loading || com.nuvio.tv.launcher.OneTubeAutoSignInState.covering -> // Fork: spinner until the sign-in card
+        state.loading || com.nuvio.tv.launcher.OneTubeAutoSignInState.covering -> // Spinner until the sign-in card
             Box(Modifier.fillMaxSize(), Alignment.Center) { CircularProgressIndicator(color = YtRed) }
 
         !account.checked && !state.signedIn && state.subTitle == null && (state.tab.needsSignIn || state.tab == YtTab.HOME) ->
@@ -922,6 +903,26 @@ private fun Content(
               }.collect { (index, offset) -> onScrollPosition(index, offset) }
           }
           val feedRowKeys = remember(state.rows) { rowKeys(state.rows) }
+          // The next two rows' on-screen thumbnails, so moving down quickly finds them on the TV already.
+          val prefetchContext = LocalContext.current
+          val prefetchDensity = LocalDensity.current
+          val latestRows = rememberUpdatedState(state.rows)
+          LaunchedEffect(rowsState, rowCardWidth) {
+              val loader = coil3.SingletonImageLoader.get(prefetchContext)
+              val widthPx = with(prefetchDensity) { rowCardWidth.roundToPx() }.coerceAtLeast(1)
+              val perRow = (prefetchContext.resources.displayMetrics.widthPixels / widthPx + 1).coerceIn(1, 10)
+              snapshotFlow { rowsState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: -1 }
+                  .distinctUntilChanged()
+                  .collect { last ->
+                      if (last < 0) return@collect
+                      for (r in last + 1..last + 2) {
+                          latestRows.value.getOrNull(r)?.items?.take(perRow)?.forEach { v ->
+                              val url = v.thumbnail?.takeIf { it.isNotBlank() } ?: return@forEach
+                              loader.enqueue(coil3.request.ImageRequest.Builder(prefetchContext).data(url).size(widthPx, widthPx * 9 / 16).build())
+                          }
+                      }
+                  }
+          }
           LazyColumn(
               Modifier.fillMaxSize(),
               state = rowsState,
@@ -1188,7 +1189,7 @@ private fun SignInPanel(account: YouTubeAccountState, onCancel: () -> Unit) {
             runCatching { QrCodeGenerator.generate(link, 480, margin = 1).asImageBitmap() }.getOrNull()
         }
     }
-    if (com.nuvio.tv.mobile.rememberIsMobileView()) { // Fork: code boxes and a tappable link on a phone, no QR
+    if (com.nuvio.tv.mobile.rememberIsMobileView()) { // Code boxes and a tappable link on a phone, no QR
         Box(Modifier.fillMaxSize(), Alignment.Center) {
             com.nuvio.tv.mobile.MobileSignIn(stringResource(R.string.onetube_sign_in_title), stringResource(R.string.onetube_phone_code_hint, account.url), account.url, account.activateLink, account.code.orEmpty(), stringResource(R.string.onetube_waiting_approval), stringResource(R.string.action_cancel), onCancel)
         }
@@ -1711,7 +1712,7 @@ private fun looksLikeYouTubeTime(value: String): Boolean =
 /** Small edge chevrons, so a row with more cards off-screen says so without a stringResource(R.string.onetube_see_all) button. */
 @Composable
 private fun BoxScope.RowScrollCues(state: LazyListState) {
-    if (com.nuvio.tv.mobile.rememberIsMobileView()) return // Fork: swipe instead of arrows on a phone
+    if (com.nuvio.tv.mobile.rememberIsMobileView()) return // Swipe instead of arrows on a phone
     if (state.canScrollBackward) RowScrollCue(Alignment.CenterStart, Icons.AutoMirrored.Filled.KeyboardArrowLeft)
     if (state.canScrollForward) RowScrollCue(Alignment.CenterEnd, Icons.AutoMirrored.Filled.KeyboardArrowRight)
 }

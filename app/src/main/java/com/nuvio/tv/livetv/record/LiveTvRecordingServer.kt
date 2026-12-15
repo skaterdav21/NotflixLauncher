@@ -1,7 +1,6 @@
 package com.nuvio.tv.livetv.record
 
 import android.util.Log
-import jcifs.smb.SmbRandomAccessFile
 import java.io.BufferedReader
 import java.io.File
 import java.io.InputStreamReader
@@ -10,52 +9,38 @@ import java.net.InetAddress
 import java.net.ServerSocket
 import java.net.Socket
 import java.net.URLDecoder
-import java.net.URLEncoder
 import kotlin.concurrent.thread
 
 /**
  * Hands recordings to Nuvio's player as ordinary web links (http://127.0.0.1:…/rec…/index.m3u8),
  * so they play with its full controls (seek bar, pause, audio and subtitle choice). Only this
- * device can reach it, and it only serves files inside the recording's folder.
- *
- * A recording mirrored to SMB keeps its playlists here and its media pieces on the share, so a
- * missing local file is read from the share instead. Watching while it records still reads the
- * local staging copy, which the mirror removes only after everything is uploaded.
+ * device can reach it, it only serves files inside the recordings folder, and every link carries a
+ * random key made when the app starts, so other apps on the device can't read recordings from it.
  */
 object LiveTvRecordingServer {
     private const val TAG = "LiveTvRecordingServer"
 
     @Volatile private var server: ServerSocket? = null
+    /** Random per-run key at the start of every link; requests without it are refused. */
+    private val key: String = java.security.SecureRandom().let { r ->
+        ByteArray(16).also { r.nextBytes(it) }.joinToString("") { "%02x".format(it) }
+    }
+    /** Recording id -> its folder (recordings can be on different drives). */
+    private val dirs = java.util.concurrent.ConcurrentHashMap<String, File>()
+    /** Recording id -> when it was last played from here (so it isn't cleared away while watched). */
+    private val lastServed = java.util.concurrent.ConcurrentHashMap<String, Long>()
 
-    private data class Source(
-        val dir: File,
-        val smb: SmbConfig?,
-        val remoteDir: String
-    )
+    /** Played in the last [withinMs] (or being played now). */
+    fun playedRecently(id: String, withinMs: Long): Boolean =
+        (lastServed[id] ?: 0L) > System.currentTimeMillis() - withinMs
 
-    /** Recording id -> where its files are. */
-    private val sources = java.util.concurrent.ConcurrentHashMap<String, Source>()
-
-    /**
-     * A file name made safe for the request line. A recording's name carries spaces and dashes
-     * ("24 7 The King of Queens — … 21.55.ts"), and the request line is split on spaces, so an
-     * unencoded name would arrive as its first word only: the server then looked for a file
-     * called "24" and the player waited on "Loading" for ever.
-     */
-    private fun encodePath(name: String): String = URLEncoder.encode(name, "UTF-8").replace("+", "%20")
-
-    /** The link for a recording's media (starts the server if needed). */
-    fun urlFor(
-        id: String,
-        dir: File,
-        smb: SmbConfig? = null,
-        remoteDir: String = id,
-        /** The file to open, for a recording joined into one: its `.ts`. Default: the playlist. */
-        fileName: String = RecordingMedia.PLAYLIST
-    ): String {
-        sources[id] = Source(dir, smb, remoteDir.trim('/'))
+    /** The link for a recording's playlist (starts the server if needed). */
+    fun urlFor(id: String, dir: File): String {
+        dirs[id] = dir
+        // Reserve the recording before a player starts fetching its playlist.
+        lastServed[id] = System.currentTimeMillis()
         val port = ensure()
-        return "http://127.0.0.1:$port/$id/${encodePath(fileName)}"
+        return "http://127.0.0.1:$port/$key/$id/index.m3u8"
     }
 
     @Synchronized
@@ -90,34 +75,46 @@ object LiveTvRecordingServer {
         }
         val parts = requestLine.split(' ')
         val method = parts.getOrNull(0) ?: "GET"
-        val path = URLDecoder.decode(parts.getOrNull(1)?.substringBefore('?') ?: "/", "UTF-8").trimStart('/')
-        val id = path.substringBefore('/')
-        val base = sources[id] ?: return@use
-        val relative = path.substringAfter('/', "")
-        val out = sock.getOutputStream()
-        if (relative.contains("..")) return@use
-        val local = File(base.dir, relative)
-        val remote = base.smb?.let { "${base.remoteDir}/$relative" }
-        fun remoteExists() = remote != null && SmbClient.exists(base.smb, remote)
-        // A recording joined while it recorded: the playlist still names the pieces, so a piece
-        // that isn't a file of its own any more is read out of the joined one.
-        val joined = if (!local.isFile) {
-            runCatching { RecordingPieces.find(base.dir, relative) }.getOrNull()
-        } else null
-        fun available() = joined != null || local.isFile || remoteExists()
-        // A recording that has only just started: its playlist appears with the first piece, a
-        // few seconds in. The mirror can also be a couple of seconds behind. Wait rather than
-        // answering "not found" straight away.
-        if (!available()) {
-            var waited = 0
-            while (!available() && waited < 15_000) { Thread.sleep(250); waited += 250 }
+        val keyed = URLDecoder.decode(parts.getOrNull(1)?.substringBefore('?') ?: "/", "UTF-8").trimStart('/')
+        if (!keyed.startsWith("$key/")) {
+            sock.getOutputStream().write("HTTP/1.1 403 Forbidden\r\nContent-Length: 0\r\nConnection: close\r\n\r\n".toByteArray())
+            return@use
         }
-        if (!available()) {
+        val path = keyed.removePrefix("$key/")
+        val base = dirs[path.substringBefore('/')] ?: return@use
+        lastServed[path.substringBefore('/')] = System.currentTimeMillis()
+        val file = File(base, path.substringAfter('/', ""))
+        val out = sock.getOutputStream()
+        // Another TV's recording that's still being made: its newest playlist from the network folder.
+        if (file.extension.equals("m3u8", true) && file.parentFile == base) RecordingFiles.current?.refreshMirror(base)
+        // A recording that has only just started: its playlist appears with the first piece, a
+        // few seconds in. Wait for it rather than answering "not found" straight away.
+        if (file.extension.equals("m3u8", true) && !file.isFile) {
+            var waited = 0
+            while (!file.isFile && waited < 15_000) { Thread.sleep(250); waited += 250 }
+        }
+        if (path.contains("..") || !file.canonicalPath.startsWith(base.canonicalPath)) {
             out.write("HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\nConnection: close\r\n\r\n".toByteArray())
             return@use
         }
-        val extension = relative.substringAfterLast('.', "").lowercase()
-        val type = when (extension) {
+        // A piece that's been joined into the show's file, or copied to the network folder.
+        if (!file.isFile && !file.extension.equals("m3u8", true) && file.parentFile == base) {
+            val source = try { RecordingPieces.find(base, file.name) } catch (e: Exception) {
+                Log.w(TAG, "piece ${file.name}: ${e.message}")
+                out.write("HTTP/1.1 503 Service Unavailable\r\nContent-Length: 0\r\nConnection: close\r\n\r\n".toByteArray())
+                return@use
+            }
+            if (source != null) {
+                servePiece(source, file.extension, method, rangeStart, rangeEnd, out)
+                return@use
+            }
+        }
+        // Only files inside the recordings folder.
+        if (!file.isFile) {
+            out.write("HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\nConnection: close\r\n\r\n".toByteArray())
+            return@use
+        }
+        val type = when (file.extension.lowercase()) {
             "m3u8" -> "application/vnd.apple.mpegurl"
             "ts" -> "video/mp2t"
             "m4s", "mp4" -> "video/mp4"
@@ -127,11 +124,7 @@ object LiveTvRecordingServer {
         // and starts near the newest part. Watching it should start at the beginning (the
         // player's own resume position still applies), so say so in the playlist.
         if (type.contains("mpegurl")) {
-            val text = when {
-                local.isFile -> runCatching { local.readText() }.getOrDefault("")
-                remote != null -> SmbClient.readText(base.smb, remote).orEmpty()
-                else -> ""
-            }
+            val text = runCatching { file.readText() }.getOrDefault("")
             if (!text.contains("#EXT-X-ENDLIST") && !text.contains("#EXT-X-START") && !text.contains("#EXT-X-STREAM-INF")) {
                 val body = text.replaceFirst("#EXTM3U", "#EXTM3U\n#EXT-X-START:TIME-OFFSET=0,PRECISE=YES").toByteArray()
                 out.write(("HTTP/1.1 200 OK\r\nContent-Type: $type\r\nContent-Length: ${body.size}\r\n" +
@@ -141,71 +134,98 @@ object LiveTvRecordingServer {
                 return@use
             }
         }
-        // What the player is reading, and how big it is.
-        //  - The joined recording's own .ts: the whole file, asked for directly. Its ranges are
-        //    relative to the file, which is what lets the player seek anywhere in it.
-        //  - A piece named by a playlist: a slice, read out of the joined file at its offset.
-        // Reporting a slice's size as the resource size made every seek clamp to the first piece.
-        // The size this response covers: the whole joined file when the player asked for it
-        // directly, otherwise the piece's own slice.
-        val whole = joined != null && relative.endsWith(".ts", ignoreCase = true)
-        val length = when {
-            whole -> joined!!.file.length()
-            joined != null -> joined.length
-            local.isFile -> local.length()
-            else -> base.smb?.let { SmbClient.length(it, remote!!) } ?: 0L
-        }
-        if (length <= 0L) {
-            out.write("HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\nConnection: close\r\n\r\n".toByteArray())
-            return@use
-        }
+        val length = file.length()
         val start = if (rangeStart >= 0) rangeStart.coerceAtMost(length) else 0L
-        val end = if (rangeEnd >= 0) (rangeEnd + 1).coerceAtMost(length) - 1 else length - 1
+        val end = if (rangeEnd >= 0) rangeEnd.coerceAtMost(length - 1) else length - 1
         val count = (end - start + 1).coerceAtLeast(0)
         val head = StringBuilder()
         head.append(if (rangeStart >= 0) "HTTP/1.1 206 Partial Content\r\n" else "HTTP/1.1 200 OK\r\n")
         head.append("Content-Type: ").append(type).append("\r\n")
         head.append("Content-Length: ").append(count).append("\r\n")
         head.append("Accept-Ranges: bytes\r\n")
-        if (rangeStart >= 0) {
-            head.append("Content-Range: bytes ").append(start).append('-').append(end)
-                .append('/').append(length).append("\r\n")
-        }
+        if (rangeStart >= 0) head.append("Content-Range: bytes ").append(start).append('-').append(end).append('/').append(length).append("\r\n")
         // The playlist changes while recording: never cached.
         if (type.contains("mpegurl")) head.append("Cache-Control: no-cache\r\n")
         head.append("Connection: close\r\n\r\n")
         out.write(head.toString().toByteArray())
         if (method.equals("HEAD", ignoreCase = true)) return@use
-        if (joined != null) {
-            // Whole file: the range is already relative to it. A piece: shift by where the piece
-            // sits in it. copy() does the seeking (seeking here too would seek twice).
-            val from = if (whole) start else joined.offset + start
-            RandomAccessFile(joined.file, "r").use { raf -> copy(raf::seek, raf::read, from, count, out) }
-        } else if (local.isFile) {
-            RandomAccessFile(local, "r").use { raf -> copy(raf::seek, raf::read, start, count, out) }
-        } else if (base.smb != null && remote != null) {
-            val raf: SmbRandomAccessFile? = SmbClient.randomAccess(base.smb, remote)
-            if (raf == null) return@use
-            raf.use { copy(it::seek, it::read, start, count, out) }
+        // Joined or copied across (and removed here) just now: from there instead.
+        val raf = try { RandomAccessFile(file, "r") } catch (e: java.io.FileNotFoundException) {
+            when (val source = RecordingPieces.find(base, file.name) ?: throw e) {
+                is RecordingPieces.Source.Local -> RandomAccessFile(source.file, "r").use { r ->
+                    r.seek(source.offset + start)
+                    copy(r, count, out)
+                }
+                is RecordingPieces.Source.Remote -> source.folder.read(source.path, source.offset + start, count, out)
+            }
+            out.flush()
+            return@use
+        }
+        raf.use { _ ->
+            raf.seek(start)
+            val buf = ByteArray(64 * 1024)
+            var left = count
+            while (left > 0) {
+                val n = raf.read(buf, 0, minOf(buf.size.toLong(), left).toInt())
+                if (n < 0) break
+                out.write(buf, 0, n)
+                left -= n
+            }
         }
         out.flush()
     }
 
-    private fun copy(
-        seek: (Long) -> Unit,
-        read: (ByteArray, Int, Int) -> Int,
-        start: Long,
-        count: Long,
-        out: java.io.OutputStream
-    ) {
-        seek(start)
+    private fun contentType(extension: String): String = when (extension.lowercase()) {
+        "m3u8" -> "application/vnd.apple.mpegurl"
+        "ts" -> "video/mp2t"
+        "m4s", "mp4" -> "video/mp4"
+        else -> "application/octet-stream"
+    }
+
+    private fun copy(raf: RandomAccessFile, count: Long, out: java.io.OutputStream) {
         val buf = ByteArray(64 * 1024)
         var left = count
         while (left > 0) {
-            val n = read(buf, 0, minOf(buf.size.toLong(), left).toInt())
+            val n = raf.read(buf, 0, minOf(buf.size.toLong(), left).toInt())
             if (n < 0) break
             out.write(buf, 0, n)
             left -= n
         }
+    }
+
+    /** Serves a piece that's part of a bigger file, here or on the network folder (with byte ranges, like a file of its own). */
+    private fun servePiece(
+        source: RecordingPieces.Source, extension: String, method: String,
+        rangeStart: Long, rangeEnd: Long, out: java.io.OutputStream
+    ) {
+        val length = source.length
+        val start = if (rangeStart >= 0) rangeStart.coerceAtMost(length) else 0L
+        val end = if (rangeEnd >= 0) rangeEnd.coerceAtMost(length - 1) else length - 1
+        val count = (end - start + 1).coerceAtLeast(0)
+        val head = StringBuilder()
+        head.append(if (rangeStart >= 0) "HTTP/1.1 206 Partial Content\r\n" else "HTTP/1.1 200 OK\r\n")
+        head.append("Content-Type: ").append(contentType(extension)).append("\r\n")
+        head.append("Content-Length: ").append(count).append("\r\n")
+        head.append("Accept-Ranges: bytes\r\n")
+        if (rangeStart >= 0) head.append("Content-Range: bytes ").append(start).append('-').append(end).append('/').append(length).append("\r\n")
+        head.append("Connection: close\r\n\r\n")
+        // Opened before the answer starts, so a file that's gone gives an error the player retries.
+        when (source) {
+            is RecordingPieces.Source.Local -> {
+                val raf = try { RandomAccessFile(source.file, "r") } catch (e: java.io.IOException) {
+                    out.write("HTTP/1.1 503 Service Unavailable\r\nContent-Length: 0\r\nConnection: close\r\n\r\n".toByteArray())
+                    return
+                }
+                raf.use { r ->
+                    out.write(head.toString().toByteArray())
+                    if (!method.equals("HEAD", ignoreCase = true) && count > 0) { r.seek(source.offset + start); copy(r, count, out) }
+                }
+            }
+            is RecordingPieces.Source.Remote -> {
+                out.write(head.toString().toByteArray())
+                if (!method.equals("HEAD", ignoreCase = true) && count > 0) source.folder.read(source.path, source.offset + start, count, out)
+            }
+        }
+        out.flush()
     }
 }

@@ -67,7 +67,10 @@ internal fun LayoutDetailPageSection(
         SettingsToggleRow(
             settingId = "LayoutDetailSettings.audio_autoplay_trailers",
             title = stringResource(R.string.audio_autoplay_trailers),
-            subtitle = stringResource(R.string.audio_autoplay_trailers_sub),
+            subtitle = stringResource(
+                if (AppFeaturePolicy.youTubeTrailerPlaybackEnabled) R.string.audio_autoplay_trailers_sub
+                else R.string.audio_autoplay_trailers_sub_direct_only
+            ),
             checked = uiState.detailPageTrailerAutoplayEnabled,
             onToggle = {
                 onEvent(LayoutSettingsEvent.SetDetailPageTrailerAutoplayEnabled(!uiState.detailPageTrailerAutoplayEnabled))
@@ -107,19 +110,21 @@ internal fun LayoutDetailPageSection(
                 }
             )
         }
-        SettingsToggleRow(
-            settingId = "LayoutDetailSettings.layout_trailer_4k",
-            title = stringResource(R.string.layout_trailer_4k),
-            subtitle = stringResource(R.string.layout_trailer_4k_sub),
-            checked = uiState.trailer4kEnabled,
-            onToggle = { onEvent(LayoutSettingsEvent.SetTrailer4kEnabled(!uiState.trailer4kEnabled)) }
-        )
-        SettingsToggleRow(
-            title = stringResource(R.string.layout_trailer_subtitles),
-            subtitle = stringResource(R.string.layout_trailer_subtitles_sub),
-            checked = uiState.trailerSubtitlesEnabled,
-            onToggle = { onEvent(LayoutSettingsEvent.SetTrailerSubtitlesEnabled(!uiState.trailerSubtitlesEnabled)) }
-        )
+        if (AppFeaturePolicy.youTubeTrailerPlaybackEnabled) {
+            SettingsToggleRow(
+                settingId = "LayoutDetailSettings.layout_trailer_4k",
+                title = stringResource(R.string.layout_trailer_4k),
+                subtitle = stringResource(R.string.layout_trailer_4k_sub),
+                checked = uiState.trailer4kEnabled,
+                onToggle = { onEvent(LayoutSettingsEvent.SetTrailer4kEnabled(!uiState.trailer4kEnabled)) }
+            )
+            SettingsToggleRow(
+                title = stringResource(R.string.layout_trailer_subtitles),
+                subtitle = stringResource(R.string.layout_trailer_subtitles_sub),
+                checked = uiState.trailerSubtitlesEnabled,
+                onToggle = { onEvent(LayoutSettingsEvent.SetTrailerSubtitlesEnabled(!uiState.trailerSubtitlesEnabled)) }
+            )
+        }
     }
     SettingsToggleRow(
         settingId = "LayoutDetailSettings.layout_trailer_button",
@@ -212,7 +217,7 @@ internal fun LayoutStreamsSection(
         title = stringResource(R.string.settings_stream_badges_in_player_title),
         subtitle = stringResource(R.string.settings_stream_badges_in_player_description),
         checked = streamBadgeUiState.showInPlayer,
-        enabled = true,
+        enabled = streamBadgeUiState.rules.hasImport,
         onToggle = { onShowInPlayerChange(!streamBadgeUiState.showInPlayer) }
     )
     if (streamBadgeUiState.showInPlayer && streamBadgeUiState.rules.hasImport) {

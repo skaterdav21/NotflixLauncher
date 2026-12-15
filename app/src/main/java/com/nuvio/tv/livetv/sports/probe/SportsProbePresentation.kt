@@ -7,6 +7,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.nuvio.tv.livetv.sports.SportsLook
 import com.nuvio.tv.livetv.ui.LiveText
+import com.nuvio.tv.R
+import com.nuvio.tv.livetv.sports.sportsText
 
 /** Stream health remains separate from the guide's statement about the programme. */
 @Composable
@@ -18,24 +20,24 @@ internal fun SportsProbeStatusLine(result: SportsProbeResult?, now: Long, modifi
         else -> SportsLook.Dim
     }
     val status = when (result?.status) {
-        SportsProbeStatus.QUEUED -> "Waiting"
-        SportsProbeStatus.CHECKING -> "Checking…"
-        SportsProbeStatus.WORKING -> if (result?.playbackVerified == true) "Playing" else "Working"
-        SportsProbeStatus.UNAVAILABLE -> "Unavailable"
-        SportsProbeStatus.UNVERIFIED -> "Unverified"
-        SportsProbeStatus.PROTECTED -> "Protected"
-        SportsProbeStatus.DEFERRED -> "On hold"
-        null -> "Not checked"
+        SportsProbeStatus.QUEUED -> sportsText(R.string.sportsui_probe_waiting)
+        SportsProbeStatus.CHECKING -> sportsText(R.string.sportsui_probe_checking)
+        SportsProbeStatus.WORKING -> if (result?.playbackVerified == true) sportsText(R.string.sportsui_probe_playing) else sportsText(R.string.sportsui_probe_working)
+        SportsProbeStatus.UNAVAILABLE -> sportsText(R.string.sportsui_probe_unavailable)
+        SportsProbeStatus.UNVERIFIED -> sportsText(R.string.sportsui_probe_unverified)
+        SportsProbeStatus.PROTECTED -> sportsText(R.string.sportsui_probe_protected)
+        SportsProbeStatus.DEFERRED -> sportsText(R.string.sportsui_probe_on_hold).takeUnless { result.waitingForAccount }
+        null -> sportsText(R.string.sportsui_probe_not_checked)
     }
-    val unknownSize = "Size unknown".takeIf { result?.status == SportsProbeStatus.WORKING && result.height <= 0 }
+    val unknownSize = sportsText(R.string.sportsui_probe_size_unknown).takeIf { result?.status == SportsProbeStatus.WORKING && result.height <= 0 }
     val check = result?.takeUnless { it.playbackVerified }
     val detail = check?.detail?.takeIf(String::isNotBlank)
     val age = check?.checkedAtMs?.takeIf { it > 0 }?.let {
         val seconds = (now - it).coerceAtLeast(0) / 1_000
         when {
             seconds < 60 -> null
-            seconds < 3_600 -> "${seconds / 60}m ago"
-            else -> "${seconds / 3_600}h ago"
+            seconds < 3_600 -> sportsText(R.string.sportsui_ago_min, seconds / 60)
+            else -> sportsText(R.string.sportsui_ago_h, seconds / 3_600)
         }
     }
     LiveText(
@@ -57,25 +59,25 @@ internal fun checkSummary(results: List<SportsProbeResult?>, now: Long): Pair<St
     // Only a channel that was checked and found broken counts against the list. One the check
     // couldn't finish (timed out, protected, waiting) is "not checked", not "not working".
     val broken = done.count { it.status == SportsProbeStatus.UNAVAILABLE }
-    if (busy && working + broken == 0) return "Checking channels…" to SportsLook.Dim
+    if (busy && working + broken == 0) return sportsText(R.string.sportsui_probe_checking_channels) to SportsLook.Dim
     val total = results.size
     val notChecked = total - working - broken -
         done.count { it.status == SportsProbeStatus.QUEUED || it.status == SportsProbeStatus.CHECKING }
     val count = when {
-        working == total -> if (total == 1) "Working" else "All $total working"
+        working == total -> if (total == 1) sportsText(R.string.sportsui_probe_working) else sportsText(R.string.sportsui_probe_all_working, total)
         working + broken == 0 -> null
-        broken == 0 -> "$working working"
-        else -> "$working of ${working + broken} working"
+        broken == 0 -> sportsText(R.string.sportsui_probe_n_working, working)
+        else -> sportsText(R.string.sportsui_probe_x_of_y_working, working, working + broken)
     }
-    val unchecked = if (!busy && notChecked > 0) "$notChecked not checked" else null
+    val unchecked = if (!busy && notChecked > 0) sportsText(R.string.sportsui_probe_n_not_checked, notChecked) else null
     val newest = done.maxOf { it.checkedAtMs }
     val seconds = if (newest > 0) (now - newest).coerceAtLeast(0) / 1_000 else -1
     val age = when {
-        busy -> "checking…"
+        busy -> sportsText(R.string.sportsui_probe_checking_lc)
         seconds < 0 -> null
-        seconds < 60 -> "checked just now"
-        seconds < 3_600 -> "checked ${seconds / 60}m ago"
-        else -> "checked ${seconds / 3_600}h ago"
+        seconds < 60 -> sportsText(R.string.sportsui_checked_just_now)
+        seconds < 3_600 -> sportsText(R.string.sportsui_checked_min_ago, seconds / 60)
+        else -> sportsText(R.string.sportsui_checked_h_ago, seconds / 3_600)
     }
     val color = if (broken == 0) Color(0xFF5FD38D) else Color(0xFFF0C36A)
     val parts = listOfNotNull(count, unchecked, age)

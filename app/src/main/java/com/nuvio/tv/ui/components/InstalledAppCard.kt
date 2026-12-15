@@ -6,6 +6,7 @@ import android.graphics.Bitmap
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -28,6 +29,8 @@ import androidx.tv.material3.Icon
 import com.nuvio.tv.R
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
@@ -89,14 +92,20 @@ fun InstalledAppCard(
     focusedBorderWidth: Dp = PosterCardDefaults.Style.focusedBorderWidth,
     focusedScale: Float = PosterCardDefaults.Style.focusedScale,
     /** The Apps page and gear panel: their own tile shape (Settings → Launcher), not the Home row's. */
-    menu: Boolean = false
+    menu: Boolean = false,
+    /** Width over height for a banner tile, when the row should be as tall as the poster cards (null: 16:9). */
+    bannerAspect: Float? = null,
+    /** A pill this tall, however wide (the Apps page sizes pills to the longest name); null: the pill's own shape. */
+    pillHeight: Dp? = null
 ) {
     val tileShape = com.nuvio.tv.core.apps.rememberAppTileShape(menu)
     val nameMode = com.nuvio.tv.core.apps.rememberAppNameMode()
-    val image by produceState<Bitmap?>(initialValue = null, app.packageName, app.iconKey, tileShape) { value = loadImage(app, tileShape) }
+    val image by produceState(com.nuvio.tv.core.apps.AppTileImages.peek(app, tileShape), app.packageName, app.iconKey, tileShape) {
+        value = loadImage(app, tileShape)
+    }
     var focused by remember { mutableStateOf(false) }
     val isPill = tileShape == com.nuvio.tv.core.apps.AppTileShape.PILL
-    // Launcher: the tile shape setting. Banners keep the original tile; pills are a capsule as wide as a banner; the
+    // The tile shape setting. Banners keep the original tile; pills are a capsule as wide as a banner; the
     // other shapes are as tall as the banner.
     val cardShape: androidx.compose.ui.graphics.Shape = when (tileShape) {
         com.nuvio.tv.core.apps.AppTileShape.BANNER -> RoundedCornerShape(cornerRadius)
@@ -114,19 +123,21 @@ fun InstalledAppCard(
         modifier = rootModifier.width(com.nuvio.tv.core.apps.AppTileShapeStore.widthFor(width, tileShape)),
         horizontalAlignment = if (tileShape.usesIcon) Alignment.CenterHorizontally else Alignment.Start
     ) {
+        // A pill's rounded end would cut its hidden badges off: they sit over its corner instead, outside the tile.
+        Box(Modifier.fillMaxWidth()) {
         Card(
             onClick = onClick,
             onLongClick = onLongClick,
             modifier = modifier
                 .onFocusChanged { focused = it.isFocused }
                 .fillMaxSize()
-                .aspectRatio(
+                .then(if (isPill && pillHeight != null) Modifier.height(pillHeight) else Modifier.aspectRatio(
                     when {
                         isPill -> 2.9f
                         tileShape.usesIcon -> 1f
-                        else -> 16f / 9f
+                        else -> bannerAspect ?: (16f / 9f)
                     }
-                ),
+                )),
             shape = CardDefaults.shape(cardShape),
             // The square shapes have no card colour behind the icon: it fills the shape itself. A pill is a glass capsule.
             colors = CardDefaults.colors(
@@ -165,7 +176,7 @@ fun InstalledAppCard(
                             text = app.label,
                             style = MaterialTheme.typography.titleSmall,
                             color = NuvioTheme.colors.TextPrimary,
-                            maxLines = 1,
+                            maxLines = 2, // A long name wraps onto a second line (the settings panel's small pills) before it is cut
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.weight(1f).padding(end = 10.dp)
                         )
@@ -181,18 +192,12 @@ fun InstalledAppCard(
                         )
                     }
                 }
-                if (showHiddenBadges && (app.hidden || app.hiddenOnPage)) {
-                    Row(
-                        modifier = Modifier.align(Alignment.BottomEnd).padding(6.dp),
-                        horizontalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        if (app.hidden) HiddenBadge(Icons.Default.Home, stringResource(R.string.app_badge_hidden_home))
-                        if (app.hiddenOnPage) HiddenBadge(Icons.Default.Apps, stringResource(R.string.app_badge_hidden_page))
-                    }
-                }
+                if (!isPill) HiddenBadges(app, showHiddenBadges, Modifier.align(Alignment.BottomEnd).padding(6.dp))
             }
         }
-        // Launcher: on Home, a name shown only for the highlighted icon tile may be wider than the tile (only one shows
+        if (isPill) HiddenBadges(app, showHiddenBadges, Modifier.align(Alignment.BottomEnd).offset(x = 4.dp, y = 4.dp))
+        }
+        // On Home, a name shown only for the highlighted icon tile may be wider than the tile (only one shows
         // at a time), so it isn't cut down to a few letters; names always shown stay within their tile, on two lines.
         val nameOverflows = !showLabel && tileShape.usesIcon && nameMode != com.nuvio.tv.core.apps.AppNameMode.ALWAYS
         if (nameUnder) Text(
@@ -207,6 +212,16 @@ fun InstalledAppCard(
                 .padding(top = 8.dp, start = 2.dp, end = 2.dp)
                 .alpha(if (nameShown) 1f else 0f)
         )
+    }
+}
+
+/** Where the app is hidden (Home row, Apps page), when the screen shows it. */
+@Composable
+private fun HiddenBadges(app: com.nuvio.tv.core.apps.InstalledApp, show: Boolean, modifier: Modifier) {
+    if (!show || !(app.hidden || app.hiddenOnPage)) return
+    Row(modifier = modifier, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        if (app.hidden) HiddenBadge(Icons.Default.Home, stringResource(R.string.app_badge_hidden_home))
+        if (app.hiddenOnPage) HiddenBadge(Icons.Default.Apps, stringResource(R.string.app_badge_hidden_page))
     }
 }
 

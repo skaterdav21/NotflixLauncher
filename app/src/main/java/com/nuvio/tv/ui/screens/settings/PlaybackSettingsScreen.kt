@@ -47,15 +47,15 @@ fun PlaybackSettingsScreen(
 }
 
 @Composable
-internal fun PlaybackSettingsContent(
+fun PlaybackSettingsContent(
     viewModel: PlaybackSettingsViewModel = hiltViewModel(),
     initialFocusRequester: FocusRequester? = null,
-    initialSection: PlaybackSection? = null,
     notflixPage: NotflixSettingsPage? = null,
     openNotflixPage: (NotflixSettingsPage) -> Unit = {}
 ) {
     val playerSettings by viewModel.playerSettings.collectAsStateWithLifecycle(initialValue = PlayerSettings())
     val transparentLetterbox by viewModel.transparentLetterbox.collectAsStateWithLifecycle(initialValue = false)
+    val zeroDoviLevel5 by viewModel.zeroDoviLevel5.collectAsStateWithLifecycle(initialValue = false)
     val releaseDecoderOnBackground by viewModel.releaseDecoderOnBackground.collectAsStateWithLifecycle(initialValue = false)
     val torrentSettings by viewModel.torrentSettingsFlow.collectAsStateWithLifecycle(initialValue = TorrentSettingsData())
     val torrentCacheState by viewModel.torrentCacheState.collectAsStateWithLifecycle()
@@ -128,6 +128,7 @@ internal fun PlaybackSettingsContent(
                 playerSettings = playerSettings,
                 p2p = p2p,
                 transparentLetterbox = transparentLetterbox,
+                zeroDoviLevel5 = zeroDoviLevel5,
                 releaseDecoderOnBackground = releaseDecoderOnBackground,
                 onUpdate = onUpdate,
                 onOpenDialog = { openDialog = it },
@@ -141,8 +142,7 @@ internal fun PlaybackSettingsContent(
                             .onFailure { torrentCacheClearFailed = true }
                     }
                 },
-                initialFocusRequester = initialFocusRequester,
-                initialSection = initialSection
+                initialFocusRequester = initialFocusRequester
             )
         }
 

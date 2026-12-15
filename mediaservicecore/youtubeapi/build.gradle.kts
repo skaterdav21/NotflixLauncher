@@ -6,7 +6,6 @@ plugins {
 android {
     namespace = "com.liskovsoft.youtubeapi"
     compileSdk = 36
-    buildFeatures { buildConfig = true }
     defaultConfig { minSdk = 24 }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_1_8
@@ -15,7 +14,6 @@ android {
 }
 
 dependencies {
-    implementation(project(":mediaservicecore:commons-io-2.8.0"))
     implementation(project(":mediaservicecore:sharedutils"))
     api(project(":mediaservicecore:mediaserviceinterfaces"))
     implementation(project(":mediaservicecore:j2v8"))

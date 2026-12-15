@@ -119,10 +119,13 @@ object MusicSettings {
         }.getOrDefault(MusicAudioQuality.HIGH)
         _wifiOnlyDownloads.value = store.getBoolean(KEY_WIFI_ONLY_DOWNLOADS, true)
         _preferAddonSources.value = store.getBoolean(KEY_PREFER_ADDON_SOURCES, true)
-        _keepPlayingWhileBrowsing.value = store.getBoolean(KEY_KEEP_PLAYING_WHILE_BROWSING, true) // Launcher: background audio by default, like Spotify
+        _keepPlayingWhileBrowsing.value = store.getBoolean(KEY_KEEP_PLAYING_WHILE_BROWSING, true) // Background audio by default, like Spotify
         _hideExplicit.value = store.getBoolean(KEY_HIDE_EXPLICIT, false)
         _downloadFolderUri.value = store.getString(KEY_DOWNLOAD_FOLDER, null)
     }
+
+    /** Settings Sync wrote this from another TV: read it again. */
+    fun reload(context: Context) { prefs = null; init(context) }
 
     fun setDownloadFolderUri(value: String?) {
         _downloadFolderUri.value = value

@@ -30,7 +30,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
 
 /**
- * Launcher: a [ScrollingDescription] that is as tall as the text needs, up to [maxLines] lines, instead of a fixed
+ * A [ScrollingDescription] that is as tall as the text needs, up to [maxLines] lines, instead of a fixed
  * number of lines. Longer text still scrolls inside the cap. Used by the channel list / EPG overlay's details card
  * and its "Channel info" dialog. Fork file.
  */
@@ -59,7 +59,7 @@ internal fun ExpandingDescription(
 }
 
 /**
- * Launcher: "Channel info" in the overlay's hold-OK menu, like the guide's "Program info": the channel, the show's time
+ * "Channel info" in the overlay's hold-OK menu, like the guide's "Program info": the channel, the show's time
  * and its whole description. Own file; LiveTvOverlayMode makes the calls.
  */
 @Composable
@@ -87,7 +87,7 @@ internal fun OverlayChannelInfoDialog(
         ?: stringResource(R.string.iptv_guide_no_description)
     LiveDialog(onDismiss = onDismiss, width = 640.dp) {
         Column(Modifier.fillMaxWidth()) {
-            LiveText(programDisplayTitle(details), size = 24.sp, weight = FontWeight.Bold, maxLines = 2)
+            LiveText(titleMarks(details.title).title, size = 24.sp, weight = FontWeight.Bold, maxLines = 2)
             Spacer(Modifier.height(6.dp))
             LiveText(meta, color = NuvioTheme.colors.TextSecondary, size = 14.sp, maxLines = 2)
             about?.let { aboutLine(it).takeIf { line -> line.isNotBlank() } }?.let {

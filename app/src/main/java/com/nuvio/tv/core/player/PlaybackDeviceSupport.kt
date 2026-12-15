@@ -8,7 +8,8 @@ import android.view.Display
 
 /**
  * What this box and screen can really play, for the best-quality order: an AV1 link on a box with no
- * AV1 hardware decoder, or a Dolby Vision-only link on a screen without Dolby Vision, goes to the bottom.
+ * AV1 hardware decoder, or a Dolby Vision-only link on a screen without Dolby Vision, goes to the bottom;
+ * the rest feeds DeviceMatchScore (HEVC, 4K decoding, HDR screen) and the setup's device check.
  * Read once, the first time it's asked.
  */
 object PlaybackDeviceSupport {

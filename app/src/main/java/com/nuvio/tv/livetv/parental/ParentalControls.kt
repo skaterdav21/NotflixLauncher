@@ -16,30 +16,8 @@ object ParentalControls {
     )
 
     private val _unlocked = MutableStateFlow<Set<String>>(emptySet())
-    /** Group ids unlocked with the PIN in the active profile since the app started. */
+    /** Group ids unlocked with the PIN since the app started. */
     val unlocked: StateFlow<Set<String>> = _unlocked.asStateFlow()
-
-    private val unlockedByProfile = mutableMapOf<Int, Set<String>>()
-    @Volatile private var profileId: Int = 1
-
-    /** Keeps one profile's session unlocks from opening groups in another profile. */
-    fun setProfile(id: Int) = synchronized(this) {
-        if (profileId == id) return
-        profileId = id
-        _unlocked.value = unlockedByProfile[id].orEmpty()
-    }
-
-    fun removeProfile(id: Int) = synchronized(this) {
-        unlockedByProfile.remove(id)
-        if (profileId == id) _unlocked.value = emptySet()
-    }
-
-    /** Forgets session unlocks, for example after this profile's PIN changes. */
-    fun clearUnlocked(id: Int = profileId) = synchronized(this) {
-        unlockedByProfile.remove(id)
-        if (profileId == id) _unlocked.value = emptySet()
-    }
-
 
     // Ordinary labels that only contain the word "adult": "Adult Animation(s)" (Archer, BoJack),
     // "Animation (Adult)", "Cartoons for Adults", "Adult Swim", "Young Adult" and the like aren't adult content.
@@ -76,11 +54,7 @@ object ParentalControls {
     /** True (and the group stays open) if [pin] is right. */
     fun unlock(id: String, pin: String, s: LiveTvSettings): Boolean {
         if (pin.trim() != s.parentalPin) return false
-        synchronized(this) {
-            val next = unlockedByProfile[profileId].orEmpty() + id
-            unlockedByProfile[profileId] = next
-            _unlocked.value = next
-        }
+        _unlocked.value = _unlocked.value + id
         return true
     }
 

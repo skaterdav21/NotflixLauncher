@@ -52,7 +52,6 @@ class KeywordRecordingSchedulerTest {
             every { filesDir } returns files.root
             every { getSystemService(Context.ALARM_SERVICE) } returns null
         }
-        every { prefs.currentProfile } returns 0
         coEvery { prefs.currentSettings() } returns LiveTvSettings()
         every { recorder.recordings } returns MutableStateFlow(emptyList())
         every { recorder.stopServiceIfIdle() } returns Unit

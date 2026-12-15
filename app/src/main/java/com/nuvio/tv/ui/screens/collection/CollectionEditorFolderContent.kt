@@ -20,13 +20,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Reorder
 import androidx.compose.runtime.Composable
@@ -42,29 +38,21 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.Border
 import androidx.tv.material3.Button
 import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.Card
 import androidx.tv.material3.CardDefaults
-import androidx.tv.material3.ClickableSurfaceDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
@@ -77,23 +65,16 @@ import coil3.compose.AsyncImage
 import com.nuvio.tv.domain.model.AddonCatalogCollectionSource
 import com.nuvio.tv.domain.model.catalogTypesMatch
 import com.nuvio.tv.domain.model.collectionCatalogKey
-import com.nuvio.tv.domain.model.CollectionFolder
 import com.nuvio.tv.domain.model.CollectionSource
-import com.nuvio.tv.domain.model.FolderViewMode
 import com.nuvio.tv.domain.model.PosterShape
-import com.nuvio.tv.domain.model.TmdbCollectionFilters
-import com.nuvio.tv.domain.model.TmdbCollectionMediaType
-import com.nuvio.tv.domain.model.TmdbCollectionSort
 import com.nuvio.tv.domain.model.TmdbCollectionSource
 import com.nuvio.tv.domain.model.TraktCollectionSource
-import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.components.TvReorderList
 import com.nuvio.tv.ui.components.tvReorderDisabledFocusBorder
 import com.nuvio.tv.ui.screens.settings.SettingsVerticalScrollIndicators
 import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDirection
-import androidx.compose.ui.text.TextStyle
 
 @OptIn(ExperimentalTvMaterial3Api::class, androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
@@ -289,6 +270,24 @@ fun FolderEditorContent(
     val sourceItems = remember(sourceKeys, folder.sources) {
         sourceKeys.zip(folder.sources).mapIndexed { index, (key, source) ->
             FolderSourceItem(key = key, index = index, source = source)
+        }
+    }
+
+    val singleSourceFocusRequester = sourceItems.singleOrNull()?.let { item ->
+        val addonSource = item.source as? AddonCatalogCollectionSource
+        val catalog = addonSource?.let { addon ->
+            uiState.availableCatalogs.find {
+                it.addonId == addon.addonId && catalogTypesMatch(it.type, addon.type) && it.catalogId == addon.catalogId
+            }
+        }
+        val hasGenreOptions = addonSource != null && catalog?.genreOptions?.isNotEmpty() == true
+        when {
+            item.source is TmdbCollectionSource || item.source is TraktCollectionSource ->
+                sourceEditFocusRequesters.getOrPut(item.key) { FocusRequester() }
+            hasGenreOptions ->
+                sourceGenreFocusRequesters.getOrPut(item.key) { FocusRequester() }
+            else ->
+                sourceRemoveFocusRequesters.getOrPut(item.key) { FocusRequester() }
         }
     }
 
@@ -706,7 +705,13 @@ fun FolderEditorContent(
                     onClick = { viewModel.updateFolderHideTitle(!folder.hideTitle) },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .blockHorizontalFocus()
+                        .focusProperties {
+                            left = FocusRequester.Cancel
+                            right = FocusRequester.Cancel
+                            if (singleSourceFocusRequester != null) {
+                                down = singleSourceFocusRequester
+                            }
+                        }
                         .semantics {
                             role = Role.Switch
                             toggleableState = if (folder.hideTitle) ToggleableState.On else ToggleableState.Off
@@ -786,7 +791,13 @@ fun FolderEditorContent(
                         pendingFocusTarget = FolderFocusTarget.AddCatalog
                         viewModel.showCatalogPicker()
                     },
-                    modifier = Modifier.focusRequester(addCatalogFocusRequester),
+                    modifier = Modifier
+                        .focusRequester(addCatalogFocusRequester)
+                        .focusProperties {
+                            if (singleSourceFocusRequester != null) {
+                                up = singleSourceFocusRequester
+                            }
+                        },
                     enabled = uiState.movingSourceKey == null
                 ) {
                     Icon(Icons.Default.Add, null)
@@ -798,7 +809,13 @@ fun FolderEditorContent(
                         pendingFocusTarget = FolderFocusTarget.AddTmdb
                         viewModel.showTmdbSourcePicker()
                     },
-                    modifier = Modifier.focusRequester(addTmdbFocusRequester),
+                    modifier = Modifier
+                        .focusRequester(addTmdbFocusRequester)
+                        .focusProperties {
+                            if (singleSourceFocusRequester != null) {
+                                up = singleSourceFocusRequester
+                            }
+                        },
                     enabled = uiState.movingSourceKey == null
                 ) {
                     Icon(Icons.Default.Add, null)
@@ -810,7 +827,13 @@ fun FolderEditorContent(
                         pendingFocusTarget = FolderFocusTarget.AddTrakt
                         viewModel.showTraktSourcePicker()
                     },
-                    modifier = Modifier.focusRequester(addTraktFocusRequester),
+                    modifier = Modifier
+                        .focusRequester(addTraktFocusRequester)
+                        .focusProperties {
+                            if (singleSourceFocusRequester != null) {
+                                up = singleSourceFocusRequester
+                            }
+                        },
                     enabled = uiState.movingSourceKey == null
                 ) {
                     Icon(Icons.Default.Add, null)

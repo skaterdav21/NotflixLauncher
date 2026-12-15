@@ -29,7 +29,7 @@ fun normalizedArtistName(raw: String): String =
         .trim()
 
 /** The marks a locale puts on its letters, which do not change who wrote them. */
-private val COMBINING_MARKS = Regex("\\p{InCombiningDiacriticalMarks}+")
+private val COMBINING_MARKS = Regex("\\p{Mn}+") // Android rejects Unicode block names here
 
 private val REPEATED_SPACE = Regex("\\s+")
 

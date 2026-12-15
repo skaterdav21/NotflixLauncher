@@ -28,6 +28,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -35,12 +36,14 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
+import com.nuvio.tv.R
 import com.nuvio.tv.livetv.record.LiveTvNotice
-import com.nuvio.tv.livetv.sports.ChannelLink
 import com.nuvio.tv.livetv.sports.ChannelRegions
 import com.nuvio.tv.livetv.sports.League
 import com.nuvio.tv.livetv.sports.SportsCatalog
 import com.nuvio.tv.livetv.sports.SportsScoreDelay
+import com.nuvio.tv.livetv.sports.SportsAutoplay
+import com.nuvio.tv.livetv.sports.SportsAutoplayMode
 import com.nuvio.tv.livetv.sports.SportsSettings
 import com.nuvio.tv.livetv.sports.SportsViewModel
 import com.nuvio.tv.livetv.ui.LiveDialog
@@ -55,6 +58,51 @@ private val REMIND_TIMES = listOf(0, 5, 10, 15, 30, 60)
 
 private fun remindLabel(m: Int): String = if (m <= 0) "When it starts" else "$m minutes before"
 
+private enum class ChannelCheckMode(val title: String, val shortLabel: String, val description: String) {
+    OFF("Off", "Off", "Skip automatic checks."),
+    IDLE("Auto when idle", "Idle only", "Check when no stream is open."),
+    WHILE_WATCHING(
+        "Auto with preview",
+        "With preview",
+        "Check while live video plays if that IPTV login has a spare connection."
+    )
+}
+
+/** One channel-check policy and picker for Sports and grouped Live TV stations. */
+@Composable
+internal fun ChannelChecksSetting(repo: com.nuvio.tv.livetv.sports.SportsRepository) {
+    val s by repo.settings.collectAsStateWithLifecycle()
+    var open by remember { mutableStateOf(false) }
+    val channelCheckMode = when {
+        !s.autoCheckChannels -> ChannelCheckMode.OFF
+        s.checkChannelsDuringPlayback -> ChannelCheckMode.WHILE_WATCHING
+        else -> ChannelCheckMode.IDLE
+    }
+    SettingsActionRow(
+        title = "Channel Checks",
+        subtitle = "Checks channel availability, resolution and FPS.",
+        value = channelCheckMode.shortLabel,
+        leadingIcon = Icons.Default.Tune,
+        onClick = { open = true }
+    )
+    if (open) SettingsSingleChoiceDialog(
+        title = "Channel Checks",
+        options = ChannelCheckMode.entries.map { SettingsPickerOption(it, it.title, description = it.description) },
+        selectedValue = channelCheckMode,
+        onOptionSelected = { mode ->
+            repo.updateSettings {
+                it.copy(
+                    autoCheckChannels = mode != ChannelCheckMode.OFF,
+                    checkChannelsDuringPlayback = mode == ChannelCheckMode.WHILE_WATCHING
+                )
+            }
+            open = false
+        },
+        onDismiss = { open = false },
+        subtitle = "Checks run on game pages and on grouped stations in the TV guide."
+    )
+}
+
 /** Sports, in Nuvio's settings (next to Live TV). */
 @Composable
 fun SportsSettingsContent(
@@ -67,9 +115,10 @@ fun SportsSettingsContent(
     var dialog by remember { mutableStateOf<String?>(null) }
     fun update(t: (SportsSettings) -> SportsSettings) = viewModel.repo.updateSettings(t)
     val region = SportsCatalog.regionOf(s)
-    val shownCount = SportsCatalog.all.count { SportsCatalog.shown(it, s) }
+    val shownCount = SportsCatalog.leagues.count { SportsCatalog.shown(it, s) }
     val links = s.networkChannels.size + s.teamChannels.size + s.leagueChannels.size + s.eventChannels.size
     val fixes = links + s.blocked.size
+
 
     Column(
         modifier = Modifier.fillMaxSize(),
@@ -80,6 +129,7 @@ fun SportsSettingsContent(
             subtitle = "Scores and schedules, and which of your channels show each game"
         )
         LazyColumn(
+            state = rememberSettingsSearchListState(),
             modifier = Modifier.fillMaxWidth().weight(1f),
             contentPadding = PaddingValues(bottom = 18.dp),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
@@ -137,7 +187,6 @@ fun SportsSettingsContent(
                             leadingIcon = Icons.Default.Timer,
                             onClick = { dialog = "scoreDelay" }
                         )
-                        com.nuvio.tv.core.launcher.WatchedGameAlertsSetting() // Launcher: no alerts for the game being watched
                     }
                     SettingsToggleRow(
                         "Score on the Info Bar",
@@ -145,11 +194,25 @@ fun SportsSettingsContent(
                         s.scoreOnInfoBar,
                         { update { it.copy(scoreOnInfoBar = !it.scoreOnInfoBar) } }
                     )
+                    if (s.scoreOnInfoBar) {
+                        SettingsToggleRow(
+                            "Game Card on the Info Panel",
+                            "Shows the game's card in the top right corner when you press OK while watching. Off: only the small score on the info bar",
+                            s.cornerCard,
+                            { update { it.copy(cornerCard = !it.cornerCard) } }
+                        )
+                    }
                     SettingsToggleRow(
                         "Pinned Scoreboards",
                         "Pin up to 3 live games (from the info bar or a game's page) and their scores stay in the top-left corner while you watch. Off: the pin button is hidden",
                         s.pinnedScores,
                         { update { it.copy(pinnedScores = !it.pinnedScores) } }
+                    )
+                    SettingsToggleRow(
+                        "Score Pop-ups While Watching",
+                        "When the game you're watching full screen scores, a card shows the new score and where the team now sits in the live table. OK on it opens the game panel",
+                        s.goalPopups,
+                        { update { it.copy(goalPopups = !it.goalPopups) } }
                     )
                     SettingsToggleRow(
                         "Video Window in Sports",
@@ -165,32 +228,29 @@ fun SportsSettingsContent(
                     )
                     SettingsToggleRow(
                         "Best Channel First",
-                        "Puts 4K and FHD channels at the top of each game's list, then the rest",
+                        "Sorts by resolution, then FPS. With checks on, working feeds come first.",
                         s.bestChannelFirst,
                         { update { it.copy(bestChannelFirst = !it.bestChannelFirst) } }
                     )
+                    SettingsActionRow(
+                        title = stringResource(R.string.iptv_sports_autoplay),
+                        subtitle = stringResource(R.string.iptv_sports_autoplay_hint),
+                        value = stringResource(s.gameAutoplay.titleResource()),
+                        onClick = { dialog = "gameAutoplay" },
+                    )
+                    if (s.gameAutoplay == SportsAutoplayMode.CHECK) {
+                        SettingsActionRow(
+                            title = stringResource(R.string.iptv_sports_autoplay_limit),
+                            subtitle = stringResource(R.string.iptv_sports_autoplay_limit_hint),
+                            value = s.gameAutoplayChecks.toString(),
+                            onClick = { dialog = "gameAutoplayChecks" },
+                        )
+                    }
+                    ChannelChecksSetting(viewModel.repo)
                 }
             }
             item(key = "reminders") {
                 SettingsGroupCard(title = "Reminders") {
-                    if ((f.teams.isNotEmpty() || f.leagues.isNotEmpty()) && !s.scoringAlerts) {
-                        SettingsActionRow(
-                            title = "Goal Alerts Are Off",
-                            subtitle = "You follow teams or leagues but won't get a card when they score.",
-                            value = "Turn On",
-                            leadingIcon = Icons.Default.Notifications,
-                            onClick = { update { it.copy(scoringAlerts = true) } }
-                        )
-                    }
-                    if (s.scoringAlerts && s.hideScores) {
-                        SettingsActionRow(
-                            title = "Goal Cards Are Hidden",
-                            subtitle = "Hide Scores is on, so scoring alerts can't appear.",
-                            value = "Show",
-                            leadingIcon = Icons.Default.Notifications,
-                            onClick = { update { it.copy(hideScores = false) } }
-                        )
-                    }
                     SettingsToggleRow(
                         "Remind Me About My Teams",
                         "A message before your teams play, with a button to watch. Games you set a reminder on are always reminded",
@@ -220,6 +280,13 @@ fun SportsSettingsContent(
             }
             item(key = "channels") {
                 SettingsGroupCard(title = "Channels") {
+                    // The same Channel Order as Live TV settings (Backups, Quick Channels and game pages).
+                    SettingsActionRow(
+                        title = stringResource(R.string.iptv_backup_order_title),
+                        subtitle = stringResource(R.string.iptv_backup_order_row_subtitle),
+                        leadingIcon = Icons.Default.Tune,
+                        onClick = { dialog = "channelOrder" }
+                    )
                     SettingsActionRow(
                         title = "Find Channels Again",
                         subtitle = "Looks through your channels and guide for today's games now",
@@ -259,12 +326,27 @@ fun SportsSettingsContent(
                     )
                 }
             }
+            item(key = "replays") {
+                SettingsGroupCard(title = "Replays & Highlights") {
+                    SettingsToggleRow(
+                        "Show Highlights",
+                        "A finished game's page lists highlights, recaps and big plays. Off: only replays of the whole game (and condensed games, if they're on)",
+                        s.showHighlights,
+                        { update { it.copy(showHighlights = !it.showHighlights) } }
+                    )
+                    SettingsToggleRow(
+                        "Show Condensed Games",
+                        "A finished game's page lists condensed games: the whole game cut down to the action",
+                        s.showCondensed,
+                        { update { it.copy(showCondensed = !it.showCondensed) } }
+                    )
+                }
+            }
             item(key = "about") {
                 Text(
-                    text = "Scores, schedules, team logos and colors come from ESPN's free public feed and FotMob's league data through our sports data service. " +
-                        "Some event dates come from sporting-events.org" +
-                        (if (SportsCatalog.SHARED_DATA_ENABLED) ", and wrestling/boxing schedules from WWE, AEW, TNA and boxing sources" else "") +
-                        ". Darts, snooker, rugby and other sports they don't cover are found in your own TV guide.",
+                    text = "Scores, schedules, team logos and colors come from ESPN's free public feed. " +
+                        "Some event dates come from sporting-events.org, and the wrestling schedule and logos from TheSportsDB. " +
+                        "Darts, snooker, rugby and other sports they don't cover are found in your own TV guide.",
                     style = MaterialTheme.typography.bodySmall,
                     color = NuvioTheme.colors.TextTertiary,
                     modifier = Modifier.padding(start = NuvioTheme.spacing.lg, end = NuvioTheme.spacing.lg)
@@ -275,8 +357,43 @@ fun SportsSettingsContent(
 
     val close: () -> Unit = { dialog = null }
     when (dialog) {
+        "gameAutoplay" -> SettingsSingleChoiceDialog(
+            title = stringResource(R.string.iptv_sports_autoplay),
+            options = SportsAutoplayMode.entries.map { mode ->
+                val description = when (mode) {
+                    SportsAutoplayMode.OFF -> R.string.iptv_sports_autoplay_off_hint
+                    SportsAutoplayMode.IMMEDIATE -> R.string.iptv_sports_autoplay_immediate_hint
+                    SportsAutoplayMode.CHECK -> R.string.iptv_sports_autoplay_check_hint
+                }
+                SettingsPickerOption(mode, stringResource(mode.titleResource()), description = stringResource(description))
+            },
+            selectedValue = s.gameAutoplay,
+            onOptionSelected = { mode -> update { it.copy(gameAutoplayChoice = mode) }; dialog = null },
+            onDismiss = { dialog = null },
+        )
+        "gameAutoplayChecks" -> SettingsSingleChoiceDialog(
+            title = stringResource(R.string.iptv_sports_autoplay_limit),
+            options = SportsAutoplay.checkChoices.map { SettingsPickerOption(it, it.toString()) },
+            selectedValue = s.gameAutoplayChecks,
+            onOptionSelected = { count -> update { it.copy(gameAutoplayChecks = count) }; dialog = null },
+            onDismiss = { dialog = null },
+        )
+        "channelOrder" -> {
+            val live by viewModel.liveSettings.collectAsStateWithLifecycle(initialValue = null)
+            val playlists by viewModel.playlists.collectAsStateWithLifecycle(initialValue = null)
+            val current = live
+            if (current != null && playlists != null) BackupOrderDialog(
+                settings = current,
+                playlists = playlists.orEmpty(),
+                addonNames = { viewModel.repo.liveStreamAddonNames() },
+                groupNames = viewModel::groupNames,
+                onUpdate = viewModel::updateLiveSettings,
+                onDismiss = close
+            )
+        }
+
         "region" -> SettingsSingleChoiceDialog(
-            title = "Your region",
+            title = "Your Region",
             options = listOf(SettingsPickerOption("", "Same as this TV (${SportsCatalog.regionName(SportsCatalog.deviceRegion())})")) +
                 SportsCatalog.regions.map { SettingsPickerOption(it.first, it.second) },
             selectedValue = s.region,
@@ -284,7 +401,7 @@ fun SportsSettingsContent(
             onDismiss = close
         )
         "channelRegion" -> SettingsSingleChoiceDialog(
-            title = "Channels from",
+            title = "Channels From",
             options = ChannelRegions.all.map { SettingsPickerOption(it.first, it.second) },
             selectedValue = s.channelRegion,
             onOptionSelected = { v -> update { it.copy(channelRegion = v) }; close() },
@@ -298,7 +415,7 @@ fun SportsSettingsContent(
             onDismiss = close
         )
         "remind" -> SettingsSingleChoiceDialog(
-            title = "Remind me",
+            title = "Remind Me",
             options = REMIND_TIMES.map { SettingsPickerOption(it, remindLabel(it)) },
             selectedValue = s.remindMinutes,
             onOptionSelected = { v -> update { it.copy(remindMinutes = v) }; close() },
@@ -460,4 +577,10 @@ private fun LinksDialog(s: SportsSettings, viewModel: SportsViewModel, onForgetA
         }
         runCatching { target.requestFocus() }
     }
+}
+
+private fun SportsAutoplayMode.titleResource(): Int = when (this) {
+    SportsAutoplayMode.OFF -> R.string.iptv_sports_autoplay_off
+    SportsAutoplayMode.IMMEDIATE -> R.string.iptv_sports_autoplay_immediate
+    SportsAutoplayMode.CHECK -> R.string.iptv_sports_autoplay_check
 }

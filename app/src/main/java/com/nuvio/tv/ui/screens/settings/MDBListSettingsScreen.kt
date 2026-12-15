@@ -306,7 +306,7 @@ private fun MDBListApiKeyDialog(
     ) {
         Card(
             onClick = { inputFocusRequester.requestFocus() },
-            modifier = Modifier.mobileTap(onClick = { inputFocusRequester.requestFocus() }) // Fork: a finger tap in the mobile view
+            modifier = Modifier.mobileTap(onClick = { inputFocusRequester.requestFocus() }) // A finger tap in the mobile view
                 .fillMaxWidth()
                 .onFocusChanged { isInputFocused = it.isFocused || it.hasFocus },
             colors = CardDefaults.colors(

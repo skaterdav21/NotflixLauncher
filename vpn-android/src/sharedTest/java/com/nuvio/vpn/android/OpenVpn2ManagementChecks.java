@@ -14,25 +14,39 @@ public final class OpenVpn2ManagementChecks {
         Sink sink = new Sink();
         OpenVpn2Management session = new OpenVpn2Management(sink);
         check(!session.statistics().authenticated);
+        check("STARTING".equals(session.statistics().openVpnState));
         session.line(">HOLD:Waiting for hold release:0");
+        check("HOLD".equals(session.statistics().openVpnState));
         check(sink.commands.get(0).equals("state on\nbytecount 1\nhold release\n"));
+        for (String milestone : new String[]{"RESOLVE", "WAIT", "AUTH", "GET_CONFIG", "ASSIGN_IP", "ADD_ROUTES"}) {
+            session.line(">STATE:0," + milestone + ",private detail,private endpoint");
+            check(milestone.equals(session.statistics().openVpnState) && !session.statistics().authenticated);
+        }
+        session.line(">STATE:0,private-state private-token,private detail,private endpoint");
+        check("OTHER".equals(session.statistics().openVpnState));
         tunnel(session);
         check(sink.protectedCount == 1 && sink.opened == 1);
         session.line(">STATE:1,CONNECTED,SUCCESS,untrusted-details");
         session.line(">BYTECOUNT:12345,54321");
         TunnelTraffic first = session.statistics();
+        check("CONNECTED".equals(first.openVpnState));
         check(first.authenticated && first.session > 0 && first.received == 12345 && first.sent == 54321);
         session.line(">PASSWORD:Auth-Token:private-token-must-not-be-logged");
+        check("CONNECTED".equals(session.statistics().openVpnState));
         check(session.statistics().authenticated && session.statistics().session == first.session);
         session.line(">LOG:1,I,untrusted-private-details");
         check(session.statistics().authenticated);
         session.line(">STATE:2,RECONNECTING,tls-error,untrusted-details");
+        check("RECONNECTING".equals(session.statistics().openVpnState));
         check(!session.statistics().authenticated && session.statistics().session == 0);
         tunnel(session);
         session.line(">STATE:4,CONNECTED,SUCCESS,untrusted-details");
         check(session.statistics().session > first.session);
+        long reconnected = session.statistics().session;
+        // A login asked again inside a connected session (key refresh) keeps the tunnel connected.
         session.line(">PASSWORD:Need 'Auth' username/password");
-        check(sink.credentials == 1 && !session.statistics().authenticated);
+        check("CONNECTED".equals(session.statistics().openVpnState));
+        check(sink.credentials == 1 && session.statistics().authenticated && session.statistics().session == reconnected);
         session.line(">STATE:5,CONNECTED,SUCCESS,untrusted-details");
         session.end();
         check(session.ended() && !session.statistics().authenticated);
@@ -55,6 +69,7 @@ public final class OpenVpn2ManagementChecks {
         }
         OpenVpn2Management rejected = new OpenVpn2Management(new Sink());
         rejects(rejected, ">PASSWORD:Verification Failed: 'Auth' ['private-details']");
+        check("AUTH_FAILED".equals(rejected.statistics().openVpnState));
         check(rejected.authRejected() && !rejected.statistics().authenticated);
         Sink failedProtect = new Sink(); failedProtect.rejectProtect = true;
         OpenVpn2Management unprotected = new OpenVpn2Management(failedProtect);
@@ -114,6 +129,7 @@ public final class OpenVpn2ManagementChecks {
         try { OpenVpn2Config.prepare("<auth-user-pass>\none\ntwo\nthree\n</auth-user-pass>".toCharArray()); throw new AssertionError(); }
         catch (IOException expected) { checks++; }
         Arrays.fill(original, '\0'); Arrays.fill(preflight, '\0');
+        stateQuery();
         legacyKeysize();
         System.out.println("OpenVPN2 management: " + checks + " checks passed.");
     }
@@ -179,11 +195,47 @@ public final class OpenVpn2ManagementChecks {
         }
     }
 
+    private static void stateQuery() throws Exception {
+        long[] now = {0};
+        Sink sink = new Sink();
+        OpenVpn2Management session = new OpenVpn2Management(sink, () -> now[0]);
+        // Not asked before a tunnel exists, and a reply nobody asked for is still refused.
+        check(!session.wantsStateQuery());
+        rejects(new OpenVpn2Management(new Sink()), "1700000000,CONNECTED,SUCCESS,private-value");
+        tunnel(session);
+        session.line(">STATE:1,CONNECTED,SUCCESS,untrusted-details");
+        long first = session.statistics().session;
+        now[0] = 60_000;
+        check(!session.wantsStateQuery()); // connected: nothing to ask
+        // Something in the session cleared "connected" while OpenVPN carried on.
+        session.line(">NEED-OK:Need 'PROTECTFD' confirmation MSG:0");
+        check(!session.statistics().authenticated);
+        check(session.wantsStateQuery() && !session.wantsStateQuery()); // then at most every 30 s
+        session.line("1700000000,CONNECTED,SUCCESS,private-value,,,");
+        session.line("END");
+        TunnelTraffic recovered = session.statistics();
+        check(recovered.authenticated && recovered.session > first && "CONNECTED".equals(recovered.openVpnState));
+        // A reply that is not CONNECTED changes nothing.
+        session.line(">NEED-OK:Need 'PROTECTFD' confirmation MSG:0");
+        now[0] = 120_000;
+        check(session.wantsStateQuery());
+        session.line("1700000000,ASSIGN_IP,,private-value");
+        session.line("END");
+        check(!session.statistics().authenticated);
+        rejects(session, "1700000000,CONNECTED,SUCCESS,private-value"); // no query outstanding
+        // Reconnecting closes the tunnel: no queries until a new one opens.
+        OpenVpn2Management reconnecting = new OpenVpn2Management(new Sink(), () -> now[0]);
+        tunnel(reconnecting);
+        reconnecting.line(">STATE:1,RECONNECTING,ping-restart,untrusted-details");
+        now[0] = 500_000;
+        check(!reconnecting.wantsStateQuery());
+    }
+
     private static void tunnel(OpenVpn2Management session) throws Exception {
         session.line(">NEED-OK:Need 'PROTECTFD' confirmation MSG:0");
         session.line(">NEED-OK:Need 'IFCONFIG' confirmation MSG:192.0.2.2 255.255.255.0 1500 subnet");
         session.line(">NEED-OK:Need 'DNSSERVER' confirmation MSG:192.0.2.1");
-        session.line(">NEED-OK:Need 'ROUTE' confirmation MSG:untrusted-route-ignored");
+        session.line(">NEED-OK:Need 'ROUTE' confirmation MSG:192.168.1.128 255.255.255.192 192.0.2.1");
         session.line(">NEED-OK:Need 'PERSIST_TUN_ACTION' confirmation MSG:");
         session.line(">NEED-OK:Need 'OPENTUN' confirmation MSG:tun");
     }
@@ -196,8 +248,9 @@ public final class OpenVpn2ManagementChecks {
             if (rejectProtect) throw new IOException("Protection refused.");
             protectedCount++;
         }
-        @Override public void openTun(String[] addresses, String[] dns, int mtu) {
+        @Override public void openTun(String[] addresses, String[] dns, String[] routes, int mtu) {
             check(addresses.length == 1 && addresses[0].endsWith("/24") && dns.length == 1 && mtu == 1500);
+            check(Arrays.equals(routes, new String[]{"192.168.1.128/26"}));
             opened++;
         }
         @Override public void credentials() { credentials++; }

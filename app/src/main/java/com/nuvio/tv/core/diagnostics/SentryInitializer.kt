@@ -27,7 +27,10 @@ object SentryInitializer {
     fun start(application: Application, settings: SentrySettingsDataStore) {
         if (started) return
         started = true
-        // Avoid blocking Application.onCreate() on DataStore disk I/O.
+        val initialEnabled = runBlocking(Dispatchers.IO) {
+            settings.enabled.first()
+        }
+        applyEnabled(application, initialEnabled)
         scope.launch {
             settings.enabled.distinctUntilChanged().collect { enabled ->
                 applyEnabled(application, enabled)

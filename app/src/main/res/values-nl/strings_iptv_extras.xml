@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="player_error_decoder_message">"Deze tv kon deze video niet afspelen. Probeer een andere bron of schakel over naar MPV."</string>
     <string name="iptv_settings_show_on_profiles">"Tonen op profielen"</string>
     <string name="iptv_settings_show_on_profiles_value">"Tonen op profielen: %1$s"</string>
     <string name="iptv_settings_show_on_profiles_all">"Alle"</string>

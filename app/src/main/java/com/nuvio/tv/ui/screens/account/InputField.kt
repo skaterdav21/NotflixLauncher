@@ -30,7 +30,6 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.style.TextDirection
-import androidx.compose.ui.text.TextStyle
 import androidx.tv.material3.Border
 import androidx.tv.material3.ClickableSurfaceDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
@@ -88,7 +87,7 @@ internal fun InputField(
                 .padding(horizontal = NuvioTheme.spacing.lg, vertical = 14.dp)
                 .focusRequester(textFieldFocusRequester)
                 .onFocusChanged {
-                    if (it.isFocused) isEditing = true // Fork: a finger tap focuses the field directly in the mobile view
+                    if (it.isFocused) isEditing = true // A finger tap focuses the field directly in the mobile view
                     if (!it.isFocused && isEditing) {
                         isEditing = false
                         keyboardController?.hide()

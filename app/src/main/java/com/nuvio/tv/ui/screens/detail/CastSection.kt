@@ -51,7 +51,6 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.shape.CircleShape
@@ -72,6 +71,7 @@ import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.domain.model.MetaCastMember
+import com.nuvio.tv.core.util.firstGraphemeOrNull
 
 @OptIn(ExperimentalTvMaterial3Api::class, ExperimentalComposeUiApi::class, ExperimentalFoundationApi::class)
 @Composable
@@ -532,7 +532,7 @@ private fun CastMemberItem(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = member.name.firstOrNull()?.uppercase() ?: "?",
+                            text = member.name.firstGraphemeOrNull()?.uppercase() ?: "?",
                             style = initialsStyle,
                             color = NuvioTheme.colors.TextPrimary
                         )

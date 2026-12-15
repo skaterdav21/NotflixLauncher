@@ -35,7 +35,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.focusable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BookmarkBorder
-import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material3.DropdownMenu
@@ -83,8 +82,6 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.tv.material3.Button
 import androidx.tv.material3.ButtonDefaults
-import androidx.tv.material3.IconButton
-import androidx.tv.material3.IconButtonDefaults
 import androidx.tv.material3.Border
 import androidx.tv.material3.Card
 import androidx.tv.material3.CardDefaults
@@ -119,15 +116,12 @@ import com.nuvio.tv.ui.util.localizedContentType
 import com.nuvio.tv.ui.util.localizedGenreLabel
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDirection
-import androidx.compose.ui.text.TextStyle
 import com.nuvio.tv.R
 
 private const val KEY_REPEAT_THROTTLE_MS = 80L
 
 internal enum class LibraryViewMode {
     Saved,
-    /** Titles saved to this device for offline watching. */
-    Downloads,
     Cloud,
     Servers
 }
@@ -144,40 +138,15 @@ fun LibraryScreen(
     viewModel: LibraryViewModel = hiltViewModel(),
     serversViewModel: LibraryServersViewModel = hiltViewModel(),
     showBuiltInHeader: Boolean = true,
+    onOpenDownloads: () -> Unit,
     onNavigateToDetail: (String, String, String?) -> Unit,
     onNavigateToCatalogSeeAll: (String, String, String) -> Unit = { _, _, _ -> },
     onCloudPlaybackResolved: (CloudLibraryPlaybackInfo) -> Unit = {},
-    onNavigateToHome: () -> Unit = {},
-    onOpenDownloads: () -> Unit = {},
-    /** A downloaded title was pressed: play it from the file on this device. */
-    onPlayDownload: (com.nuvio.tv.core.downloads.VodDownloads.Item) -> Unit = {},
-    /** A downloaded title was held: remove it. */
-    onDeleteDownload: (com.nuvio.tv.core.downloads.VodDownloads.Item) -> Unit = {}
+    onNavigateToHome: () -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val watchedMovieIds by viewModel.watchedMovieIds.collectAsState()
     val watchedSeriesIds by viewModel.watchedSeriesIds.collectAsState()
-    // Finished downloads, newest first: the Downloads view's whole content.
-    val downloads by com.nuvio.tv.core.downloads.VodDownloads.state.collectAsState()
-    // Load the saved list when the Library opens. Without this the Downloads view stayed empty
-    // until the old downloads screen had been visited, because that was the only place that did it.
-    val libraryContext = androidx.compose.ui.platform.LocalContext.current
-    androidx.compose.runtime.LaunchedEffect(Unit) {
-        com.nuvio.tv.core.downloads.VodDownloads.init(libraryContext)
-    }
-    val finishedDownloads = downloads.completed.sortedByDescending { it.startedAtMs }
-    // The grid's cards: one per film, one per show with its episodes together. A card that is
-    // still saving comes first so progress stays at the top where it can be seen.
-    val downloadCards = remember(downloads.items) {
-        downloads.cards.sortedWith(
-            compareByDescending<com.nuvio.tv.core.downloads.VodDownloads.State.Card> { it.anyDownloading }
-                .thenByDescending { it.items.maxOfOrNull { item -> item.startedAtMs } ?: 0L }
-        )
-    }
-    // What a press on a downloads card asked for, when it needs a question answered first.
-    var cancelTarget by remember { mutableStateOf<com.nuvio.tv.core.downloads.VodDownloads.State.Card?>(null) }
-    var deleteTarget by remember { mutableStateOf<com.nuvio.tv.core.downloads.VodDownloads.State.Card?>(null) }
-    var episodeListCard by remember { mutableStateOf<com.nuvio.tv.core.downloads.VodDownloads.State.Card?>(null) }
     val activityContext = LocalContext.current
     val scope = rememberCoroutineScope()
     var showDeleteConfirm by remember(uiState.showManageDialog) { mutableStateOf(false) }
@@ -217,12 +186,12 @@ fun LibraryScreen(
             keys.firstOrNull() // First in logical order = leftmost in LTR
         }
     }
-    val libraryInset = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 16.dp) // Fork: narrower side margin on a phone
+    val libraryInset = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 16.dp) // Narrower side margin on a phone
     val posterCardStyle = PosterCardDefaults.Style.copy(
         width = uiState.posterCardWidthDp.dp,
         height = (uiState.posterCardWidthDp * 3 / 2).dp,
         cornerRadius = uiState.posterCardCornerRadiusDp.dp,
-        focusedBorderWidth = com.nuvio.tv.mobile.mobileDp(PosterCardDefaults.Style.focusedBorderWidth, 0.dp) // Fork: no highlight on a phone
+        focusedBorderWidth = com.nuvio.tv.mobile.mobileDp(PosterCardDefaults.Style.focusedBorderWidth, 0.dp) // No highlight on a phone
     )
 
     val routeCloudPlayback: (CloudLibraryPlaybackInfo) -> Unit = { info ->
@@ -364,11 +333,11 @@ fun LibraryScreen(
 
     LazyVerticalGrid(
         columns = GridCells.Adaptive(
-            minSize = if (rememberIsMobileView()) 100.dp else if (globalLandscape) posterCardStyle.height else posterCardStyle.width // Fork: 2-3 posters across in the mobile view
+            minSize = if (rememberIsMobileView()) 100.dp else if (globalLandscape) posterCardStyle.height else posterCardStyle.width // 2-3 posters across in the mobile view
         ),
         state = gridState,
         modifier = Modifier
-            .then(if (rememberIsMobileView()) Modifier.statusBarsPadding() else Modifier) // Fork: clear of the status bar in the mobile view
+            .then(if (rememberIsMobileView()) Modifier.statusBarsPadding() else Modifier) // Clear of the status bar in the mobile view
             .fillMaxSize()
             .background(NuvioTheme.colors.Background)
             .focusRestorer {
@@ -407,44 +376,21 @@ fun LibraryScreen(
                     fontWeight = FontWeight.SemiBold,
                     letterSpacing = 0.5.sp
                 )
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
-                    verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
-                ) {
-                    // The Nuvio account label is left off the header; the other sources still show.
-                    val sourceLabel = when {
+                Text(
+                    text = when {
                         viewMode == LibraryViewMode.Cloud -> stringResource(R.string.library_source_cloud).uppercase()
                         viewMode == LibraryViewMode.Servers -> stringResource(R.string.library_source_servers).uppercase()
                         uiState.sourceMode == LibrarySourceMode.TRAKT -> "TRAKT"
                         uiState.sourceMode == LibrarySourceMode.SIMKL -> "SIMKL"
                         uiState.sourceMode == LibrarySourceMode.MDBLIST -> "MDBLIST"
-                        uiState.sourceMode == LibrarySourceMode.WETRAKR -> "WETRAKR"
-                        uiState.sourceMode == LibrarySourceMode.ANILIST -> "ANILIST"
-                        uiState.isNuvioAccount -> null
+                        uiState.isNuvioAccount -> "NUVIO"
                         else -> stringResource(R.string.library_source_local)
-                    }
-                    sourceLabel?.let { label ->
-                        Text(
-                            text = label,
-                            style = MaterialTheme.typography.labelLarge,
-                            color = if (showBuiltInHeader) NuvioTheme.colors.TextTertiary else Color.Transparent,
-                            fontWeight = FontWeight.Medium,
-                            letterSpacing = 2.sp
-                        )
-                    }
-                    IconButton(
-                        onClick = onOpenDownloads,
-                        colors = IconButtonDefaults.colors(
-                            containerColor = NuvioTheme.colors.BackgroundCard,
-                            contentColor = NuvioTheme.colors.TextPrimary
-                        )
-                    ) {
-                        Icon(
-                            Icons.Default.Download,
-                            contentDescription = stringResource(R.string.vod_downloads_title)
-                        )
-                    }
-                }
+                    },
+                    style = MaterialTheme.typography.labelLarge,
+                    color = if (showBuiltInHeader) NuvioTheme.colors.TextTertiary else Color.Transparent,
+                    fontWeight = FontWeight.Medium,
+                    letterSpacing = 2.sp
+                )
             }
         }
 
@@ -458,8 +404,10 @@ fun LibraryScreen(
                     expandedPicker = null
                 },
                 // Refresh belongs to the cloud view only, pinned right in line with the tabs.
-                trailing = if (viewMode == LibraryViewMode.Cloud) {
-                    {
+                // Downloads beside it (a way in when On Demand is off the menu).
+                trailing = {
+                    Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
+                    if (viewMode == LibraryViewMode.Cloud) {
                         Button(
                             onClick = viewModel::refreshCloudLibrary,
                             enabled = !uiState.cloudLibrary.isRefreshing,
@@ -477,8 +425,16 @@ fun LibraryScreen(
                             )
                         }
                     }
-                } else {
-                    null
+                    Button(
+                        onClick = onOpenDownloads,
+                        colors = ButtonDefaults.colors(
+                            containerColor = NuvioTheme.colors.BackgroundCard,
+                            contentColor = NuvioTheme.colors.TextPrimary
+                        )
+                    ) {
+                        Text(stringResource(R.string.iptv_od_downloads))
+                    }
+                    }
                 }
             )
         }
@@ -553,8 +509,7 @@ fun LibraryScreen(
                     val subtitle = when {
                         uiState.sourceMode == LibrarySourceMode.TRAKT && !uiState.isTrackingAuthenticated -> stringResource(R.string.library_empty_trakt_not_auth_subtitle)
                         uiState.sourceMode == LibrarySourceMode.SIMKL && !uiState.isTrackingAuthenticated -> stringResource(R.string.library_empty_simkl_not_auth_subtitle)
-                        uiState.sourceMode == LibrarySourceMode.TRAKT || uiState.sourceMode == LibrarySourceMode.MDBLIST ||
-                            uiState.sourceMode == LibrarySourceMode.WETRAKR || uiState.sourceMode == LibrarySourceMode.ANILIST -> stringResource(R.string.library_empty_trakt_hint)
+                        uiState.sourceMode == LibrarySourceMode.TRAKT || uiState.sourceMode == LibrarySourceMode.MDBLIST -> stringResource(R.string.library_empty_trakt_hint)
                         uiState.sourceMode == LibrarySourceMode.SIMKL -> stringResource(R.string.library_empty_simkl_hint)
                         else -> stringResource(R.string.library_empty_local_hint)
                     }
@@ -578,6 +533,7 @@ fun LibraryScreen(
                     item = previewForLongPress,
                     posterCardStyle = posterCardStyle,
                     isWatched = if (isSeries) item.id in watchedSeriesIds else item.id in watchedMovieIds,
+                    isInLibrary = false,
                     focusRequester = posterFocusRequesters[focusKey],
                     showLabel = true,
                     onFocused = {
@@ -593,39 +549,6 @@ fun LibraryScreen(
                     onLongPress = {
                         lastFocusedPosterKey = focusKey
                         viewModel.posterOptions.show(previewForLongPress, item.addonBaseUrl)
-                    }
-                )
-            }
-        } else if (viewMode == LibraryViewMode.Downloads) {
-            // Saving and saved, as posters. A title still downloading shows its progress on the
-            // card, so there is nothing to go and check in another screen.
-            item(span = { GridItemSpan(maxLineSpan) }) {
-                LibraryDownloadsHeader(
-                    count = finishedDownloads.size,
-                    activeCount = downloads.active.size
-                )
-            }
-            // The header itself says "Titles you download appear here" when there is nothing, so
-            // this block is only for the gap above the first poster being drawn.
-            items(downloadCards, key = { it.key }) { card ->
-                LibraryDownloadCard(
-                    card = card,
-                    onClick = {
-                        when {
-                            // A show always opens its episodes, even while one is still saving:
-                            // otherwise a card with something downloading had no way to reach the
-                            // episodes already saved on it. Each row decides what it can do.
-                            card.isSeries -> episodeListCard = card
-                            card.anyDownloading -> cancelTarget = card
-                            else -> card.items.firstOrNull()?.let(onPlayDownload)
-                        }
-                    },
-                    onLongClick = {
-                        when {
-                            card.anyDownloading -> cancelTarget = card
-                            card.isSeries -> deleteTarget = card
-                            else -> card.items.firstOrNull()?.let(onDeleteDownload)
-                        }
                     }
                 )
             }
@@ -765,43 +688,6 @@ fun LibraryScreen(
         )
     }
 
-    // A downloads card that needs a question answered before it acts.
-    cancelTarget?.let { target ->
-        DownloadCancelDialog(
-            card = target,
-            onDismiss = { cancelTarget = null },
-            onConfirm = {
-                target.downloading.forEach { com.nuvio.tv.core.downloads.VodDownloads.cancel(it.id) }
-                cancelTarget = null
-            }
-        )
-    }
-    deleteTarget?.let { target ->
-        DownloadDeleteShowDialog(
-            card = target,
-            onDismiss = { deleteTarget = null },
-            onConfirm = {
-                target.items.forEach { onDeleteDownload(it) }
-                deleteTarget = null
-            }
-        )
-    }
-    episodeListCard?.let { target ->
-        DownloadEpisodesDialog(
-            card = target,
-            onDismiss = { episodeListCard = null },
-            onPlay = { item ->
-                episodeListCard = null
-                onPlayDownload(item)
-            },
-            onDelete = { item -> onDeleteDownload(item) },
-            onCancel = { item ->
-                episodeListCard = null
-                com.nuvio.tv.core.downloads.VodDownloads.cancel(item.id)
-            }
-        )
-    }
-
     val listEditor = uiState.listEditorState
     if (listEditor != null && uiState.showManageDialog && uiState.listManagement != null) {
         ListEditorDialog(
@@ -902,7 +788,7 @@ private fun LibraryViewModeRow(
                 Button(
                     onClick = { onSelected(mode) },
                     modifier = Modifier
-                        .mobileTap(onClick = { onSelected(mode) }) // Fork: a finger tap in the mobile view
+                        .mobileTap(onClick = { onSelected(mode) }) // A finger tap in the mobile view
                         .then(if (selected) Modifier.focusRequester(primaryFocusRequester) else Modifier)
                         .semantics {
                             role = Role.Tab
@@ -916,7 +802,6 @@ private fun LibraryViewModeRow(
                     Text(
                         text = when (mode) {
                             LibraryViewMode.Saved -> stringResource(R.string.library_source_saved)
-                            LibraryViewMode.Downloads -> stringResource(R.string.vod_downloads_title)
                             LibraryViewMode.Cloud -> stringResource(R.string.library_source_cloud)
                             LibraryViewMode.Servers -> stringResource(R.string.library_source_servers)
                         }
@@ -1520,7 +1405,7 @@ private fun LibraryDropdownPicker(
         Card(
             onClick = { onExpandedChange(!expanded) },
             modifier = Modifier
-                .mobileTap(onClick = { onExpandedChange(!expanded) }) // Fork: a finger tap in the mobile view
+                .mobileTap(onClick = { onExpandedChange(!expanded) }) // A finger tap in the mobile view
                 .fillMaxWidth()
                 .then(
                     if (upFocusRequester != null) {

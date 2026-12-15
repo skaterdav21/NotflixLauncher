@@ -70,12 +70,6 @@ internal fun OnDemandSeeAll(
     isWatched: (MetaPreview) -> Boolean = { false },
     /** Holding OK on a card: Home's options (details, library, watched). */
     onLongPress: (MetaPreview) -> Unit = {},
-    /** Restored position when this grid comes back after opening a title. */
-    initialFirstVisibleIndex: Int = 0,
-    initialFirstVisibleOffset: Int = 0,
-    /** The card that had focus, so Back lands on the title that was opened. */
-    initialFocusId: String? = null,
-    onSavePosition: (index: Int, offset: Int) -> Unit = { _, _ -> },
     /** The name shown while the titles are still being read (a Tidy View folder). */
     title: String? = null,
     /** Read, and nothing in it: says so instead of loading. */
@@ -85,22 +79,10 @@ internal fun OnDemandSeeAll(
 ) {
     BackHandler { onBack() }
 
-    val gridState = rememberLazyGridState(
-        initialFirstVisibleItemIndex = initialFirstVisibleIndex,
-        initialFirstVisibleItemScrollOffset = initialFirstVisibleOffset
-    )
+    val gridState = rememberLazyGridState()
     val firstFocus = remember { FocusRequester() }
-    val restoredFocus = remember { FocusRequester() }
     var focusedOnce by remember { mutableStateOf(false) }
     val items = row?.items.orEmpty()
-    val savePosition by androidx.compose.runtime.rememberUpdatedState(onSavePosition)
-
-    // Keep the page's saved position up to date while the grid scrolls.
-    LaunchedEffect(gridState) {
-        snapshotFlow { gridState.firstVisibleItemIndex to gridState.firstVisibleItemScrollOffset }
-            .distinctUntilChanged()
-            .collect { (index, offset) -> savePosition(index, offset) }
-    }
 
     // More titles when you get near the end.
     LaunchedEffect(gridState, items.size, row?.hasMore) {
@@ -130,19 +112,11 @@ internal fun OnDemandSeeAll(
         resortPending = false
     }
 
-    // Start on the card you were on, or the first poster on a fresh grid.
-    LaunchedEffect(items.isNotEmpty(), initialFocusId) {
+    // Start on the first poster.
+    LaunchedEffect(items.isNotEmpty()) {
         if (items.isEmpty() || focusedOnce) return@LaunchedEffect
-        repeat(8) {
-            withFrameNanos { }
-            if (focusedOnce) return@LaunchedEffect
-            if (!initialFocusId.isNullOrBlank()) {
-                runCatching { restoredFocus.requestFocus() }
-                    .onSuccess { focusedOnce = true; return@LaunchedEffect }
-            }
-            runCatching { firstFocus.requestFocus() }
-                .onSuccess { focusedOnce = true; return@LaunchedEffect }
-        }
+        repeat(2) { withFrameNanos { } }
+        runCatching { firstFocus.requestFocus(); focusedOnce = true }
     }
 
     Column(
@@ -198,11 +172,7 @@ internal fun OnDemandSeeAll(
                     item = item,
                     posterCardStyle = posterCardStyle,
                     showLabel = showLabels,
-                    focusRequester = when {
-                        item.id == initialFocusId -> restoredFocus
-                        index == 0 -> firstFocus
-                        else -> null
-                    },
+                    focusRequester = if (index == 0) firstFocus else null,
                     isWatched = isWatched(item),
                     onLongPress = { onLongPress(item) },
                     onFocused = { onFocus(item) },
@@ -231,8 +201,8 @@ private fun SortButton(label: String, onClick: () -> Unit) {
         modifier = Modifier
             .height(40.dp)
             .clip(shape)
-            .background(if (focused) colors.FocusRing else androidx.compose.ui.graphics.Color.White.copy(alpha = 0.08f))
-            .border(1.dp, androidx.compose.ui.graphics.Color.White.copy(alpha = if (focused) 0f else 0.18f), shape)
+            .background(if (focused) colors.FocusBackground else androidx.compose.ui.graphics.Color.White.copy(alpha = 0.08f))
+            .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, androidx.compose.ui.graphics.Color.White.copy(alpha = 0.18f)), shape)
             .onFocusChanged { focused = it.isFocused }
             .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
             .padding(horizontal = 16.dp),
@@ -240,13 +210,13 @@ private fun SortButton(label: String, onClick: () -> Unit) {
     ) {
         androidx.tv.material3.Icon(
             Icons.AutoMirrored.Filled.Sort, contentDescription = null,
-            tint = if (focused) colors.Background else colors.TextPrimary,
+            tint = colors.TextPrimary,
             modifier = Modifier.size(20.dp)
         )
         Spacer(Modifier.width(8.dp))
         com.nuvio.tv.livetv.ui.LiveText(
             stringResource(R.string.iptv_od_sort_button, label), size = 14.sp, weight = androidx.compose.ui.text.font.FontWeight.SemiBold,
-            color = if (focused) colors.Background else colors.TextPrimary
+            color = colors.TextPrimary
         )
     }
 }

@@ -410,7 +410,7 @@ private fun MembershipPrimaryButton(
 ) {
     Button(
         onClick = onClick,
-        modifier = Modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
+        modifier = Modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
             .focusRequester(focusRequester)
             .focusProperties { canFocus = isVisible }
             .fillMaxWidth(),
@@ -483,7 +483,7 @@ private fun MembershipPanelBack(
         Spacer(modifier = Modifier.height(18.dp))
         Button(
             onClick = onHideQr,
-            modifier = Modifier.mobileTap(onClick = { onHideQr() }) // Fork: a finger tap in the mobile view
+            modifier = Modifier.mobileTap(onClick = { onHideQr() }) // A finger tap in the mobile view
                 .focusRequester(backFocusRequester)
                 .focusProperties { canFocus = isVisible }
                 .fillMaxWidth(),

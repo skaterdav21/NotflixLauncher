@@ -33,17 +33,14 @@ private fun update(context: android.content.Context, viewModel: PlayerViewModel)
     val owner = SeekThumbs.Owner.MAIN
     if (!SeekThumbSettings.values.value.enabled) { SeekThumbs.close(owner); return }
     val c = viewModel.controller
+    c._exoPlayer?.videoFormat.let { f -> SeekThumbs.playingFormat(owner, f?.sampleMimeType, f?.width ?: 0, f?.height ?: 0) }
     val timeline = viewModel.playbackTimeline.value
     val state = viewModel.uiState.value
     val url = viewModel.getCurrentStreamUrl()
     if (timeline.isLive) { SeekThumbs.close(owner); return }
     if (c.isTorrentStream) { SeekThumbs.unsupported(owner, SeekThumbs.MSG_TORRENT); return }
     if (url.isBlank() || timeline.duration <= 0L) return
-    // A download kept on the share is served to the player from this device's own loopback server.
-    // Thumbnails would mean reading the whole file across the network again, so they are skipped.
-    if (url.startsWith("http://127.0.0.1:")) { SeekThumbs.close(owner); return }
-    val isDeviceFile = url.startsWith("file://", true)
-    if (!isDeviceFile && !url.startsWith("http://", true) && !url.startsWith("https://", true)) {
+    if (!url.startsWith("http://", true) && !url.startsWith("https://", true)) {
         SeekThumbs.unsupported(owner, "No thumbnails for this kind of link")
         return
     }

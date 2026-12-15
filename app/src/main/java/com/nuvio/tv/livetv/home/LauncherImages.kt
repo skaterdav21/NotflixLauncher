@@ -40,7 +40,15 @@ object LauncherImages {
      * open. Each different card gets its own name, so launchers that keep old pictures still
      * show the new one.
      */
-    internal fun cardUri(context: Context, spec: CardSpec, shape: CardShape): Uri? = runCatching {
+    internal fun cardUri(context: Context, spec: CardSpec, shape: CardShape): Uri? =
+        cardFile(context, spec, shape)?.let { Uri.parse("content://${context.packageName}.launcherimg/${it.name}") }
+
+    /**
+     * The card for [spec] in [shape] as a file, drawn if it isn't there yet. Home's own Live TV rows show it from
+     * here: the launcher build has no picture provider (it publishes no rows to other launchers), so the address
+     * from [cardUri] left their cards blank.
+     */
+    internal fun cardFile(context: Context, spec: CardSpec, shape: CardShape): File? = runCatching {
         val file = File(dir(context), sha(LauncherCards.VERSION + "|" + shape.name + "|" + spec.signature()) + ".png")
         if (!file.exists() || file.length() == 0L) {
             val bmp = LauncherCards.draw(spec, shape) { url -> logo(context, url) }
@@ -54,7 +62,7 @@ object LauncherImages {
         } else {
             file.setLastModified(System.currentTimeMillis())
         }
-        Uri.parse("content://${context.packageName}.launcherimg/${file.name}")
+        file
     }.getOrNull()
 
     /** Cards not shown for a day, and logos not used for two weeks, go. */

@@ -11,14 +11,12 @@ import com.nuvio.tv.domain.model.PLACEHOLDER_IMAGE_URL
 import com.nuvio.tv.domain.model.stableItemKey
 import com.nuvio.tv.ui.util.StableList
 import com.nuvio.tv.ui.util.asStable
-import kotlinx.coroutines.withContext
 
 @Immutable
 internal data class ModernHomePresentationInput(
     val homeRows: List<HomeRow>,
     val catalogRows: List<CatalogRow>,
     val continueWatchingItems: List<ContinueWatchingItem>,
-    val onDemandItems: List<ContinueWatchingItem> = emptyList(),
     val youtubeItems: List<ContinueWatchingItem> = emptyList(),
     val upcomingItems: List<ContinueWatchingItem>,
     val useLandscapePosters: Boolean,
@@ -92,47 +90,7 @@ internal fun buildModernHomePresentation(
             cache.continueWatchingRow = null
         }
 
-        // Live TV fork: the On Demand titles you started, in their own row.
-        val strOnDemandContinueWatching = localizedContext.getString(R.string.on_demand_continue_watching)
-        if (input.onDemandItems.isNotEmpty()) {
-            val reuseOnDemandRow =
-                cache.onDemandRow != null &&
-                    cache.onDemandItems == input.onDemandItems &&
-                    cache.onDemandTitle == strOnDemandContinueWatching &&
-                    cache.onDemandUseLandscapePosters == input.useLandscapePosters &&
-                    cache.onDemandShowImdbRatings == input.showImdbRatings
-            val onDemandRow = if (reuseOnDemandRow) {
-                checkNotNull(cache.onDemandRow)
-            } else {
-                HeroCarouselRow(
-                    key = MODERN_ON_DEMAND_ROW_KEY,
-                    title = strOnDemandContinueWatching,
-                    globalRowIndex = -1,
-                    items = input.onDemandItems.map { item ->
-                        buildContinueWatchingItem(
-                            item = item,
-                            useLandscapePosters = input.useLandscapePosters,
-                            showImdbRatings = input.showImdbRatings,
-                            detailImdbRatingsVisibility = input.detailImdbRatingsVisibility,
-                            airsDateTemplate = strAirsDate,
-                            upcomingLabel = strUpcoming,
-                            context = localizedContext
-                        )
-                    }.asStable()
-                )
-            }
-            cache.onDemandItems = input.onDemandItems
-            cache.onDemandTitle = strOnDemandContinueWatching
-            cache.onDemandUseLandscapePosters = input.useLandscapePosters
-            cache.onDemandShowImdbRatings = input.showImdbRatings
-            cache.onDemandRow = onDemandRow
-            add(onDemandRow)
-        } else {
-            cache.onDemandItems = emptyList()
-            cache.onDemandRow = null
-        }
-
-        // YouTube fork: videos started on the YouTube page, in their own row.
+        // Videos started on the YouTube page, in their own row.
         val strYouTubeContinueWatching = localizedContext.getString(R.string.youtube_continue_watching)
         if (input.youtubeItems.isNotEmpty()) {
             val reuseYouTubeRow =
@@ -343,8 +301,8 @@ internal fun buildModernHomePresentation(
                                     occurrence = occurrence
                                 )
                             }.asStable()
-                    )
-                }
+                        )
+                    }
 
                     cache.collectionRows[rowKey] = ModernCollectionRowBuildCacheEntry(
                         source = collection,
@@ -352,15 +310,6 @@ internal fun buildModernHomePresentation(
                     )
                     add(mappedRow)
                 }
-
-                is HomeRow.LiveRow -> add(
-                    HeroCarouselRow(
-                        key = homeRow.key,
-                        title = homeRow.title,
-                        globalRowIndex = index,
-                        items = emptyList<ModernCarouselItem>().asStable()
-                    )
-                )
 
                 is HomeRow.InstalledApps -> {
                     add(HeroCarouselRow(
@@ -433,6 +382,16 @@ internal fun buildModernHomePresentation(
                     )
                     add(placeholderRow)
                 }
+
+                // Drawn by the Live TV row itself (no poster items here).
+                is HomeRow.LiveRow -> add(
+                    HeroCarouselRow(
+                        key = homeRow.key,
+                        title = homeRow.title,
+                        globalRowIndex = index,
+                        items = emptyList<ModernCarouselItem>().asStable()
+                    )
+                )
             }
         }
 
@@ -460,12 +419,12 @@ private fun resolveVisibleHomeRows(input: ModernHomePresentationInput): List<Hom
                 is HomeRow.CollectionRow -> {
                     homeRow.collection.takeIf(Collection::hasVisibleFolders)?.let(HomeRow::CollectionRow)
                 }
-                is HomeRow.LiveRow -> homeRow
                 is HomeRow.InstalledApps -> homeRow.takeIf { it.apps.isNotEmpty() }
                 is HomeRow.PlaceholderCatalog -> {
                     // Keep placeholder rows as-is — they'll be rendered as shimmer skeletons
                     homeRow
                 }
+                is HomeRow.LiveRow -> homeRow
             }
         }
     }

@@ -34,7 +34,7 @@ import kotlinx.coroutines.launch
 /** Where what's playing comes from: another app, or Nuvio's own Music, or a OneTube video carried on as audio. */
 enum class NowPlayingSource { EXTERNAL, MUSIC, ONETUBE }
 
-/** Launcher: what is playing in the background (Spotify, Plexamp, YouTube Music… or Nuvio's own Music and OneTube). */
+/** What is playing in the background (Spotify, Plexamp, YouTube Music… or Nuvio's own Music and OneTube). */
 @Immutable
 data class NowPlayingInfo(
     val packageName: String,
@@ -54,7 +54,7 @@ data class NowPlayingInfo(
 )
 
 /**
- * Launcher: the stock Android TV home shows a "Now playing" card for media playing in another app. A Home app can
+ * The stock Android TV home shows a "Now playing" card for media playing in another app. A Home app can
  * read the same thing from Android's media sessions, which needs notification access: the launcher's notification
  * listener already has it (first-run setup), so [start] is called when that listener connects.
  *

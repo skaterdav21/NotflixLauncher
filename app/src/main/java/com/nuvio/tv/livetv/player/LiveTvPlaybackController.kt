@@ -14,6 +14,7 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.DefaultLoadControl
 import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ExoPlayer
+import com.nuvio.tv.livetv.model.ChannelPlacement
 import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.stalker.StalkerStreamRef
 import com.nuvio.tv.livetv.stalker.StalkerGateway
@@ -33,24 +34,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 import javax.inject.Singleton
-
-/** How far a channel's audio can be nudged either way, and by how much each press moves it. */
-object LiveTvAudioSync {
-    const val MIN_MS = -5_000
-    const val MAX_MS = 5_000
-    const val STEP_MS = 50
-
-    fun clamp(ms: Int): Int = ms.coerceIn(MIN_MS, MAX_MS)
-
-    /** Holding the direction button accelerates after a moment, up to ten steps a press. */
-    fun stepForRepeat(repeatCount: Int): Int =
-        STEP_MS * (1 + (repeatCount / 3).coerceIn(0, 9))
-
-    fun format(ms: Int): String = when {
-        ms > 0 -> "+$ms ms"
-        else -> "$ms ms"
-    }
-}
 
 data class LivePlaybackState(
     val channelKey: String? = null,
@@ -252,7 +235,7 @@ class LiveTvPlaybackController @Inject constructor(
         rewindAlways && timeshiftEnabled && catchupTitle == null && channel.drm == null &&
             stalkerMimeType != StalkerMimeProbe.DASH &&
             (fastTs || com.nuvio.tv.livetv.ui.LiveTvFullscreen.active.value) &&
-            channel.key != bufferFailedKey && (fastTs || timeshift.hasRoomFor(timeshiftMinutes))
+            channel.key != bufferFailedKey && (fastTs || timeshift.minutesThatFit(timeshiftMinutes) >= 1)
 
     /**
      * Rewind anytime: the channel is recorded from the moment it starts, and you watch from the
@@ -261,7 +244,10 @@ class LiveTvPlaybackController @Inject constructor(
      */
     private fun startAlwaysBuffer(channel: LiveChannel, url: String, fastTs: Boolean, handoff: Boolean): Boolean {
         val p = _player ?: return false
-        val session = timeshift.start(url, channel.headers, timeshiftMinutes, refreshStream = bufferResolver(channel),
+        // Short on space: a shorter buffer rather than none.
+        val minutes = if (fastTs) timeshiftMinutes else timeshift.minutesThatFit(timeshiftMinutes).coerceAtLeast(1)
+        if (minutes < timeshiftMinutes) com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Rewind buffer: room for $minutes of $timeshiftMinutes min; using $minutes")
+        val session = timeshift.start(url, channel.headers, minutes, refreshStream = bufferResolver(channel),
             policy = stalkerMediaPolicy, mimeType = stalkerMimeType, fastTs = fastTs, fastTsHandoff = handoff) ?: return false
         alwaysBuffer = true
         bufferStartedAt = System.currentTimeMillis()
@@ -633,10 +619,8 @@ class LiveTvPlaybackController @Inject constructor(
      * Plays a recording from Recordings like a replay that's all on this box: the catch-up seek
      * bar (Up to seek, 30 s skips), starting [startAtMs] in. Nothing is asked of the provider.
      */
-    fun playSavedRecording(channel: LiveChannel, playlist: java.io.File, title: String, recordingId: String, startAtMs: Long, url: String? = null) {
-        // An SMB recording's pieces are on the share: its HTTP link reads them from there.
-        val uri = url?.let(android.net.Uri::parse) ?: android.net.Uri.fromFile(playlist)
-        play(channel, overrideUrl = uri.toString(), catchupTitle = title, sourceLater = true)
+    fun playSavedRecording(channel: LiveChannel, playlist: java.io.File, title: String, recordingId: String, startAtMs: Long) {
+        play(channel, overrideUrl = android.net.Uri.fromFile(playlist).toString(), catchupTitle = title, sourceLater = true)
         val p = _player ?: return
         recordingReloads = 0
         recordingWatchFrom = -1L
@@ -646,7 +630,7 @@ class LiveTvPlaybackController @Inject constructor(
         archiveStartPending = false
         leadSeekMs = 0L
         fallbackUrls.clear()
-        p.setMediaSource(localRecordingSource(uri, 0L))
+        p.setMediaSource(localRecordingSource(android.net.Uri.fromFile(playlist), 0L))
         p.prepare()
         p.playWhenReady = true
         com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Recording \"$title\": playing in the Live TV player" + if (startAtMs > 0) " from ${startAtMs / 1000} s" else "")
@@ -743,14 +727,13 @@ class LiveTvPlaybackController @Inject constructor(
     }
 
     /** Plays [playlist] (a recording that's still being made), a few seconds behind live. */
-    fun playFromRecording(playlist: java.io.File, fromStart: Boolean = false, url: String? = null) {
+    fun playFromRecording(playlist: java.io.File, fromStart: Boolean = false) {
         val p = _player ?: return
-        val uri = url?.let(android.net.Uri::parse) ?: android.net.Uri.fromFile(playlist)
         _recordingPlayback.value = playlist
         shiftJob?.cancel()
         if (appInBackground) {
             _recordingStarting.value = false
-            resumeAfterBackground = { playFromRecording(playlist, fromStart, url) }
+            resumeAfterBackground = { playFromRecording(playlist, fromStart) }
             return
         }
         _recordingStarting.value = true
@@ -771,10 +754,10 @@ class LiveTvPlaybackController @Inject constructor(
                 return@launch
             }
             if (appInBackground) {
-                resumeAfterBackground = { playFromRecording(playlist, fromStart, url) }
+                resumeAfterBackground = { playFromRecording(playlist, fromStart) }
                 return@launch
             }
-            p.setMediaSource(localRecordingSource(uri, 15_000))
+            p.setMediaSource(localRecordingSource(android.net.Uri.fromFile(playlist), 15_000))
             p.prepare()
             p.playWhenReady = true
             if (fromStart) {
@@ -813,10 +796,15 @@ class LiveTvPlaybackController @Inject constructor(
         if (_recordingPlayback.value != null) { com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Pause buffer: paused a saved recording"); p.pause(); return }
         val ch = currentChannel
         if (_shiftStartedAt.value != null) { com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Pause buffer: paused again inside the buffer"); p.pause(); return }
-        if (ch == null || _state.value.catchupTitle != null || stalkerMimeType == StalkerMimeProbe.DASH || !timeshiftEnabled || !timeshift.hasRoomFor(timeshiftMinutes)) {
-            com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Pause buffer: plain pause, no recording (channel=${ch != null}, catchup=${_state.value.catchupTitle != null}, setting on=$timeshiftEnabled, room=${timeshift.hasRoomFor(timeshiftMinutes)})")
+        // Short on space: a shorter buffer rather than none (0: not even a minute fits).
+        val fitMinutes = if (timeshiftEnabled) timeshift.minutesThatFit(timeshiftMinutes) else 0
+        if (ch == null || _state.value.catchupTitle != null || stalkerMimeType == StalkerMimeProbe.DASH || !timeshiftEnabled || fitMinutes < 1) {
+            com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Pause buffer: plain pause, no recording (channel=${ch != null}, catchup=${_state.value.catchupTitle != null}, setting on=$timeshiftEnabled, room for ${fitMinutes} min)")
+            if (ch != null && _state.value.catchupTitle == null && timeshiftEnabled && fitMinutes < 1) noRoomNotice()
+            plainPausedLive = _state.value.catchupTitle == null
             p.pause(); return
         }
+        if (fitMinutes < timeshiftMinutes) com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Pause buffer: room for $fitMinutes of $timeshiftMinutes min; using $fitMinutes")
         com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Pause buffer: pausing; recording started")
         val url = currentUrl ?: ch.url
         p.pause()
@@ -832,16 +820,45 @@ class LiveTvPlaybackController @Inject constructor(
             HlsPieces.Watching(bitrate = f.bitrate.coerceAtLeast(0), height = f.height.coerceAtLeast(0))
         }?.takeIf { it.bitrate > 0 || it.height > 0 }
         p.stop() // hand the provider connection over to the recording
-        val session = timeshift.start(url, ch.headers, timeshiftMinutes, leadMs = behindLive, audioLanguage = audioLanguage, watching = watching, refreshStream = bufferResolver(ch), policy = stalkerMediaPolicy, mimeType = stalkerMimeType)
+        val session = timeshift.start(url, ch.headers, fitMinutes, leadMs = behindLive, audioLanguage = audioLanguage, watching = watching, refreshStream = bufferResolver(ch), policy = stalkerMediaPolicy, mimeType = stalkerMimeType)
         if (session == null) {
             // Couldn't record: back to the live stream, paused.
             com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Pause buffer: couldn't start recording (no room, or provider refused); paused live instead")
             p.setMediaSource(buildMediaSource(url, ch.headers, isLive = true)); p.prepare(); p.playWhenReady = false
+            plainPausedLive = true
             return
         }
         shiftPrepared = false
         _shiftStartedAt.value = session.startedAtMs
         reconnectJob?.cancel()
+    }
+
+    /** Live paused without the pause buffer (no room, setting off, couldn't record). */
+    @Volatile private var plainPausedLive = false
+    @Volatile private var noRoomNoticeAt = 0L
+
+    /** Says (at most every 10 minutes) why pausing couldn't save the channel. */
+    private fun noRoomNotice() {
+        val now = System.currentTimeMillis()
+        if (now - noRoomNoticeAt < 10 * 60_000L) return
+        noRoomNoticeAt = now
+        com.nuvio.tv.livetv.record.LiveTvNotice.show(context.getString(com.nuvio.tv.R.string.iptv_pause_buffer_no_room))
+    }
+
+    /**
+     * Play after a plain pause on a live channel. Many channels only keep the last minute or so:
+     * if the paused spot is gone, go straight back to live and say so, rather than loading a
+     * spot that no longer exists until it gives up.
+     */
+    private fun resumePlain(p: ExoPlayer) {
+        val wasPlain = plainPausedLive
+        plainPausedLive = false
+        if (wasPlain && _state.value.catchupTitle == null && runCatching { p.isCurrentMediaItemLive && p.currentPosition < 0 }.getOrDefault(false)) {
+            com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Pause: the channel no longer has the paused spot (it keeps ${p.duration.takeIf { it > 0 }?.div(1000) ?: -1}s); back to live")
+            com.nuvio.tv.livetv.record.LiveTvNotice.show(context.getString(com.nuvio.tv.R.string.iptv_pause_spot_gone))
+            p.seekToDefaultPosition()
+        }
+        p.play()
     }
 
     /** Play from the recording (first time: once there's something recorded to play). */
@@ -1362,6 +1379,7 @@ class LiveTvPlaybackController @Inject constructor(
         resumeAfterBackground = null
         if (previousChannelKey != channel.key) recentStalls.clear()
         shiftStartPending = false
+        plainPausedLive = false
         savedRecordingId = null
         savedRecordingPlaylist = null
         _ownTimeline.value = false
@@ -1409,7 +1427,7 @@ class LiveTvPlaybackController @Inject constructor(
         // and reconnects included); without one, the stream's own default as before.
         if (audioPrefPending) {
             audioPrefPending = false
-            val lang = channelAudio[channel.key]?.split('|')?.getOrNull(0)?.ifBlank { null }
+            val lang = channelAudio[ChannelPlacement.baseKeyOf(channel.key)]?.split('|')?.getOrNull(0)?.ifBlank { null }
             p.trackSelectionParameters = p.trackSelectionParameters.buildUpon()
                 .clearOverridesOfType(C.TRACK_TYPE_AUDIO)
                 .setPreferredAudioLanguage(lang)
@@ -1417,7 +1435,7 @@ class LiveTvPlaybackController @Inject constructor(
         }
         if (!captionsHandled) {
             // A choice you made on this channel (on or off) wins over the setting.
-            val textOff = channelCaptions[channel.key]?.let { it.startsWith("off") } ?: !captionsByDefault
+            val textOff = channelCaptions[ChannelPlacement.baseKeyOf(channel.key)]?.let { it.startsWith("off") } ?: !captionsByDefault
             p.trackSelectionParameters = p.trackSelectionParameters.buildUpon()
                 .clearOverridesOfType(C.TRACK_TYPE_TEXT)
                 .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, textOff)
@@ -1957,7 +1975,7 @@ class LiveTvPlaybackController @Inject constructor(
             _ownTimeline.value -> p.playWhenReady = !p.playWhenReady
             p.isPlaying && _state.value.catchupTitle == null -> pauseLive()
             p.isPlaying -> p.pause()
-            else -> p.play()
+            else -> resumePlain(p)
         }
     }
 
@@ -1970,7 +1988,7 @@ class LiveTvPlaybackController @Inject constructor(
                 _ownTimeline.value || _state.value.catchupTitle != null) p.pause()
             else pauseLive()
         } else {
-            if (_shiftStartedAt.value != null) resumeShift() else p.play()
+            if (_shiftStartedAt.value != null) resumeShift() else resumePlain(p)
         }
     }
 
@@ -1997,7 +2015,8 @@ class LiveTvPlaybackController @Inject constructor(
     var onCaptionsChosen: ((channelKey: String, captions: String) -> Unit)? = null
 
     private fun saveCaptionChoice(option: LiveTrackOption?) {
-        val key = currentChannel?.key ?: return
+        // A stream choice, shared by every spot the channel appears in: kept on the original.
+        val key = currentChannel?.key?.let { ChannelPlacement.baseKeyOf(it) } ?: return
         val saved = when {
             option == null -> "off"
             option.kind != null -> "on|cc"
@@ -2175,7 +2194,8 @@ class LiveTvPlaybackController @Inject constructor(
     fun pickAudio(option: LiveTrackOption) {
         audioHandled = true
         selectTrack(C.TRACK_TYPE_AUDIO, option)
-        val key = currentChannel?.key ?: return
+        // A stream choice, shared by every spot the channel appears in: kept on the original.
+        val key = currentChannel?.key?.let { ChannelPlacement.baseKeyOf(it) } ?: return
         // Its place in the list too: streams often have several tracks with the same name and no
         // language ("AAC 2ch" twice), and the name alone picked the first of them every time.
         val position = tracksOf(C.TRACK_TYPE_AUDIO).indexOfFirst { it.groupIndex == option.groupIndex && it.trackIndex == option.trackIndex }
@@ -2202,7 +2222,7 @@ class LiveTvPlaybackController @Inject constructor(
         // Checked every time the tracks change, not just once per channel: a reconnect or a
         // catch-up brings new tracks, and the player went back to the stream's default audio.
         audioHandled = true
-        val parts = channelAudio[key]?.split('|') ?: return
+        val parts = channelAudio[ChannelPlacement.baseKeyOf(key)]?.split('|') ?: return
         val lang = parts.getOrNull(0).orEmpty()
         val label = parts.getOrNull(1).orEmpty()
         val chans = parts.getOrNull(2)?.toIntOrNull() ?: 0
@@ -2294,6 +2314,36 @@ class LiveTvPlaybackController @Inject constructor(
     private fun buildPlayer(): ExoPlayer {
         val passthrough = audioPassthrough
         val renderers = object : DefaultRenderersFactory(context) {
+            override fun buildVideoRenderers(
+                context: android.content.Context,
+                extensionRendererMode: Int,
+                mediaCodecSelector: androidx.media3.exoplayer.mediacodec.MediaCodecSelector,
+                enableDecoderFallback: Boolean,
+                eventHandler: android.os.Handler,
+                eventListener: androidx.media3.exoplayer.video.VideoRendererEventListener,
+                allowedVideoJoiningTimeMs: Long,
+                out: ArrayList<androidx.media3.exoplayer.Renderer>
+            ) {
+                val first = out.size
+                super.buildVideoRenderers(context, extensionRendererMode, mediaCodecSelector,
+                    enableDecoderFallback, eventHandler, eventListener, allowedVideoJoiningTimeMs, out)
+                // Preserve extension ordering and replace only the standard video renderer.
+                val index = (first until out.size).firstOrNull {
+                    out[it].javaClass == androidx.media3.exoplayer.video.MediaCodecVideoRenderer::class.java
+                } ?: return
+                // Keep this builder in sync with the Live TV factory defaults.
+                out[index] = LiveCadenceVideoRenderer(
+                    androidx.media3.exoplayer.video.MediaCodecVideoRenderer.Builder(context)
+                        .setCodecAdapterFactory(codecAdapterFactory)
+                        .setMediaCodecSelector(mediaCodecSelector)
+                        .setAllowedJoiningTimeMs(allowedVideoJoiningTimeMs)
+                        .setEnableDecoderFallback(enableDecoderFallback)
+                        .setEventHandler(eventHandler)
+                        .setEventListener(eventListener)
+                        .setMaxDroppedFramesToNotify(MAX_DROPPED_VIDEO_FRAME_COUNT_TO_NOTIFY)
+                )
+            }
+
             override fun buildAudioSink(
                 context: android.content.Context,
                 enableFloatOutput: Boolean,
@@ -2347,7 +2397,7 @@ class LiveTvPlaybackController @Inject constructor(
         val targetBufferBytes = bufferPolicy.targetBytes
         val loadControl = DefaultLoadControl.Builder()
             .setBufferDurationsMs(minMs, maxMs, startMs, rebufferMs)
-            .setPrioritizeTimeOverSizeThresholds(bufferPolicy.prioritizeTimeOverSize)
+            .setPrioritizeTimeOverSizeThresholds(bufferPolicy.prioritizeTime)
             // The download-ahead lives in the app's memory. The player's own cap (about 130 MB
             // for video) is more than half of what a cheap stick gives an app, which made the
             // whole app stutter as memory ran short. Capped to about 30% of the memory the app can
@@ -2459,16 +2509,60 @@ class LiveTvPlaybackController @Inject constructor(
                 if (slowStarter() && p.playbackState == Player.STATE_BUFFERING && p.bufferedPosition > bufferedBefore) return@launch
             }
             Log.w(TAG, "No picture after moving the video; restarting the stream")
-            if (fastLive != null) { bufferFailed(); return@launch }
-            val archive = _state.value.catchupTitle != null
-            val pos = p.currentPosition
-            // A replay or highlight carries on where it was, as catch-up does.
-            val ownAt = ownReplayResumeAt(p)
-            p.stop()
-            archiveStartPending = false
-            p.prepare()
-            if (archive && pos > 0) p.seekTo(pos) else if (ownAt != C_TIME_UNSET && ownAt > 0) p.seekTo(ownAt)
-            p.playWhenReady = true
+            restartOnNewScreen(p)
+        }
+    }
+
+    /** Starts the stream again on the screen it's now on (what channel up/down did by hand). */
+    private fun restartOnNewScreen(p: ExoPlayer) {
+        motionJob?.cancel()
+        if (fastLive != null) { bufferFailed(); return }
+        val archive = _state.value.catchupTitle != null
+        val pos = p.currentPosition
+        // A replay or highlight carries on where it was, as catch-up does.
+        val ownAt = ownReplayResumeAt(p)
+        p.stop()
+        archiveStartPending = false
+        p.prepare()
+        if (archive && pos > 0) p.seekTo(pos) else if (ownAt != C_TIME_UNSET && ownAt > 0) p.seekTo(ownAt)
+        p.playWhenReady = true
+    }
+
+    private var motionJob: Job? = null
+
+    /**
+     * The first picture after a move isn't enough: on some TV chips one frame reaches the new
+     * screen and then the picture stops while the sound goes on (Sports window to full screen).
+     * For a few seconds, check the picture keeps changing; if it stays still for several checks
+     * in a row while the sound plays, restart the stream on this screen. Once per move.
+     */
+    private fun checkPictureKeepsMoving(p: ExoPlayer) {
+        motionJob?.cancel()
+        val key = currentChannel?.key ?: return
+        motionJob = scope.launch {
+            delay(MOTION_SETTLE_MS)
+            var lastFrames = -1
+            var lastPicture: IntArray? = null
+            var still = 0
+            repeat(MOTION_CHECKS) {
+                if (currentChannel?.key != key || _player !== p || !p.isPlaying ||
+                    p.playbackState != Player.STATE_READY || _state.value.error != null) return@launch
+                // Frames the decoder put on screen, and a tiny copy of what the screen shows.
+                val frames = p.videoDecoderCounters?.let { c -> c.ensureUpdated(); c.renderedOutputBufferCount } ?: -1
+                val picture = LivePictureCheck.sample(p)
+                val noNewFrames = frames >= 0 && lastFrames >= 0 && frames == lastFrames
+                val samePicture = picture != null && lastPicture != null && picture.contentEquals(lastPicture)
+                still = if (noNewFrames || samePicture) still + 1 else 0
+                if (still >= MOTION_STILL_CHECKS) {
+                    Log.w(TAG, "Picture stopped after moving the video; restarting the stream")
+                    com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Picture froze after moving ${currentChannel?.name}; restarted")
+                    restartOnNewScreen(p)
+                    return@launch
+                }
+                lastFrames = frames
+                lastPicture = picture
+                delay(MOTION_INTERVAL_MS)
+            }
         }
     }
 
@@ -2491,7 +2585,7 @@ class LiveTvPlaybackController @Inject constructor(
             // What you chose on this channel last time (or earlier in this watch) comes first.
             // Checked on every track change, not once: a reconnect or the full-screen switch
             // to the rewind buffer brings new tracks and the choice would otherwise be lost.
-            val saved = currentChannel?.key?.let { channelCaptions[it] }
+            val saved = currentChannel?.key?.let { channelCaptions[ChannelPlacement.baseKeyOf(it)] }
             if (saved != null) { captionsHandled = true; applySavedCaptions(saved); return }
             if (!captionsByDefault) return
             captionsHandled = true
@@ -2502,6 +2596,8 @@ class LiveTvPlaybackController @Inject constructor(
         }
 
         override fun onRenderedFirstFrame() {
+            // Just moved to a new screen: make sure the picture keeps going, not just this frame.
+            if (awaitingFrame) _player?.let { checkPictureKeepsMoving(it) }
             awaitingFrame = false
             if (_state.value.channelKey != null) _state.value = _state.value.copy(hasRenderedVideoFrame = true)
             // Playing fine for a while: no longer counts as "the app closed while this was starting".
@@ -3244,6 +3340,12 @@ class LiveTvPlaybackController @Inject constructor(
         private const val FRAME_TIMEOUT_MS = 2_500L
         /** Still loading this long after the video moved to a new screen = stuck. */
         private const val LOADING_AFTER_MOVE_MS = 7_000L
+        /** After the first picture on a new screen: wait this long, then check it keeps moving. */
+        private const val MOTION_SETTLE_MS = 1_500L
+        private const val MOTION_INTERVAL_MS = 1_000L
+        private const val MOTION_CHECKS = 7
+        /** Still for this many checks in a row (about three seconds) = frozen. */
+        private const val MOTION_STILL_CHECKS = 3
         /** Extra wait for a first picture on Dispatcharr 4K/HDR channels after the video moved. */
         private const val BIG_PICTURE_EXTRA_MS = 3_000L
         /** Extra time to start for a Dispatcharr channel that's still coming in (on top of [STALL_MS]). */

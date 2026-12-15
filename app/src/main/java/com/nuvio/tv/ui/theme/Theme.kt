@@ -112,7 +112,7 @@ fun NuvioTheme(
         MaterialTheme(
             colorScheme = materialColorScheme,
             typography = typography,
-            content = { androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.fillMaxSize().mobileSemanticTap()) { content() } } // Fork: finger taps reach TV buttons
+            content = { androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.fillMaxSize().mobileSemanticTap()) { content() } } // Finger taps reach TV buttons
         )
     }
 }

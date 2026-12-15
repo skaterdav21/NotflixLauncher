@@ -80,7 +80,7 @@ internal fun PhoneSignInWaiting(onTvInstead: () -> Unit, onSkip: () -> Unit) {
                         Text(stringResource(R.string.setup_phone_signin_waiting), color = Color.White, fontSize = 15.sp)
                     }
                     Spacer(Modifier.height(22.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(28.dp)) { // wide enough for a focused button to grow without covering its neighbour
                         OutlinedButton(onClick = onTvInstead, modifier = Modifier.weight(1f).focusRequester(first)) {
                             Text(stringResource(R.string.setup_phone_signin_tv_instead))
                         }

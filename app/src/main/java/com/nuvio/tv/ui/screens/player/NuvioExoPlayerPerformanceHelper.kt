@@ -5,13 +5,13 @@ import androidx.media3.common.C
 import androidx.media3.common.NuvioEngineConfig
 import androidx.media3.common.Player
 import androidx.media3.exoplayer.DefaultLoadControl
-import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.ScrubbingModeParameters
 import androidx.media3.exoplayer.upstream.DefaultAllocator
 import androidx.media3.exoplayer.upstream.DefaultBandwidthMeter
-import com.nuvio.tv.data.local.PlayerSettings
+import com.nuvio.tv.core.player.AdaptiveVodBufferLimit
 import com.nuvio.tv.core.player.BitrateAwareLoadControl
+import com.nuvio.tv.data.local.PlayerSettings
 import com.nuvio.tv.ui.screens.settings.MemoryBudget
 
 /**
@@ -84,10 +84,6 @@ object NuvioExoPlayerPerformanceHelper {
 
     @Volatile
     var targetBufferSizeMb: Int = 250
-
-    // The allocator recycles internally, so only its own counters show what is actually held.
-    @Volatile
-    var liveAllocator: DefaultAllocator? = null
 
     @Volatile
     var calculatedMemoryUsageMb: Int = 0
@@ -271,10 +267,9 @@ object NuvioExoPlayerPerformanceHelper {
      * Builds a [DefaultLoadControl] tuned for Nuvio performance when enabled,
      * or a standard ExoPlayer [DefaultLoadControl] when disabled.
      */
-    fun buildLoadControl(
-        context: Context? = null,
+    internal fun buildLoadControl(
         chunkOverheadMb: Int = 0,
-        bufferForPlaybackMsOverride: Int? = null,
+        adaptiveBufferLimit: AdaptiveVodBufferLimit? = null
     ): DefaultLoadControl {
         return if (enabled) {
             val effectiveTargetBufferMb = (targetBufferSizeMb - chunkOverheadMb)
@@ -292,25 +287,38 @@ object NuvioExoPlayerPerformanceHelper {
                 )
             }
             val allocator = DefaultAllocator(true, DEFAULT_NUVIO_ALLOCATOR_SEGMENT_SIZE, 0, enabled)
-            liveAllocator = allocator
             val resolvedBackBufferMs = backBufferMs.coerceAtLeast(0)
             android.util.Log.i(
                 "ExoPerformance",
                 "buildLoadControl: targetBufferSizeMb=$targetBufferSizeMb, chunkOverheadMb=$chunkOverheadMb, effectiveTargetBufferMb=$effectiveTargetBufferMb, targetBytes=$targetBufferBytes, backBufferMs=$resolvedBackBufferMs"
             )
-            // Use the same runtime-adjustable control as the custom buffer engine so pressure
-            // handling also covers performance-mode allocations. Settings and byte limits stay the same.
-            BitrateAwareLoadControl(
-                minBufferMs = minBufferMs,
-                maxBufferMs = maxBufferMs,
-                bufferForPlaybackMs = bufferForPlaybackMsOverride ?: bufferForPlaybackMs,
-                bufferForPlaybackAfterRebufferMs = bufferForPlaybackAfterRebufferMs,
-                prioritizeTimeOverSizeThresholds = false,
-                backBufferDurationMs = resolvedBackBufferMs,
-                retainBackBufferFromKeyframe = true,
-                budgetBytes = targetBufferBytes.toLong(),
-                allocator = allocator,
-            )
+            if (adaptiveBufferLimit != null) {
+                return BitrateAwareLoadControl(
+                    minBufferMs = minBufferMs,
+                    maxBufferMs = maxBufferMs,
+                    bufferForPlaybackMs = bufferForPlaybackMs,
+                    bufferForPlaybackAfterRebufferMs = bufferForPlaybackAfterRebufferMs,
+                    backBufferDurationMs = resolvedBackBufferMs,
+                    retainBackBufferFromKeyframe = true,
+                    budgetBytes = targetBufferBytes.toLong(),
+                    allocator = allocator,
+                    adaptiveBufferLimit = adaptiveBufferLimit
+                )
+            }
+            DefaultLoadControl.Builder()
+                .setAllocator(allocator)
+                .setTargetBufferBytes(targetBufferBytes)
+                .setBufferDurationsMs(
+                    minBufferMs,
+                    maxBufferMs,
+                    bufferForPlaybackMs,
+                    bufferForPlaybackAfterRebufferMs
+                )
+                // The byte target has to gate everything the allocator holds, or the back buffer
+                // is charged on top of it and the configured size is not a limit at all.
+                .setPrioritizeTimeOverSizeThresholds(false)
+                .setBackBuffer(resolvedBackBufferMs, true)
+                .build()
         } else {
             DefaultLoadControl.Builder()
                 .setTargetBufferBytes(100 * 1024 * 1024)

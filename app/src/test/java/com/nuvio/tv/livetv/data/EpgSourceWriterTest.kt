@@ -1,7 +1,5 @@
 package com.nuvio.tv.livetv.data
 
-import android.app.Application
-
 import android.database.sqlite.SQLiteException
 import com.nuvio.tv.livetv.model.EpgAssignment
 import com.nuvio.tv.livetv.model.EpgProgram
@@ -25,7 +23,7 @@ import org.robolectric.annotation.SQLiteMode
 
 /** Real SQLite staging/publication and failure recovery, including multi-row statement tails. */
 @RunWith(RobolectricTestRunner::class)
-@Config(application = Application::class, manifest = Config.NONE, sdk = [34])
+@Config(manifest = Config.NONE, sdk = [34])
 @SQLiteMode(SQLiteMode.Mode.NATIVE)
 class EpgSourceWriterTest {
     private lateinit var database: EpgDatabase

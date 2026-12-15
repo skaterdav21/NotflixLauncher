@@ -2,8 +2,6 @@
 <resources>
     <string name="iptv_storage_network_folder">"Síťová složka (%1$s)"</string>
     <string name="iptv_settings_network_folder">"Síťová složka"</string>
-    <string name="iptv_settings_network_folder_set_up">"Síťová složka (NAS nebo počítač)…"</string>
-    <string name="iptv_settings_network_folder_change">"Změnit síťovou složku…"</string>
     <string name="iptv_settings_network_folder_row_subtitle">"Každá nahrávka se nejprve uloží sem; každá hotová část se zkopíruje do síťové složky, zkontroluje a pak se z tohoto zařízení odstraní."</string>
     <string name="iptv_settings_network_space">"Místo k využití v tomto zařízení"</string>
     <string name="iptv_settings_network_space_subtitle">"Nejnovější část každé nahrávky zde čeká na zkopírování. Když síťová složka chvíli není dostupná, nahrávka se po zaplnění tohoto místa čistě zastaví a ponechá si, co má."</string>
@@ -50,4 +48,12 @@
     <string name="iptv_network_find_create">"Vytvořit"</string>
     <string name="iptv_network_find_bad_folder_name">"Zadejte název složky bez \\ / : * ? \" &lt; > a |"</string>
     <string name="iptv_network_find_loading_folders">"Načítání složek…"</string>
+    <string name="iptv_network_home_address">Domácí adresa</string>
+    <string name="iptv_network_away_address">Adresa mimo domov (volitelné)</string>
+    <string name="iptv_network_away_hint">IP nebo název hostitele Tailscale</string>
+    <string name="iptv_network_away_bad_address">Zadejte jen IP adresu nebo název hostitele mimo domov.</string>
+    <string name="iptv_network_location">Umístění síťové složky</string>
+    <string name="iptv_network_location_description">Přepínat adresy pro stejnou sdílenou složku.</string>
+    <string name="iptv_network_location_home">Domů</string>
+    <string name="iptv_network_location_away">Mimo domov</string>
 </resources>

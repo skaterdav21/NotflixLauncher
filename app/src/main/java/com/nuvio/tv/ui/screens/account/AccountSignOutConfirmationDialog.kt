@@ -46,7 +46,7 @@ internal fun AccountSignOutConfirmationDialog(
         ) {
             Button(
                 onClick = onDismiss,
-                modifier = Modifier.mobileTap(onClick = { onDismiss() }) // Fork: a finger tap in the mobile view
+                modifier = Modifier.mobileTap(onClick = { onDismiss() }) // A finger tap in the mobile view
                     .weight(1f)
                     .focusRequester(cancelFocusRequester),
                 colors = ButtonDefaults.colors(

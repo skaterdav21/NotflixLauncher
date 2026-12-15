@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -66,9 +65,10 @@ internal fun LayoutSettingsContent(
         essentialMode = essentialMode,
         focusedPosterHasOptions = uiState.focusedPosterHasOptions(),
         notflixAppearance = notflixAppearance
-    ).let { l -> if (com.nuvio.tv.mobile.rememberIsMobileView()) l.filter { it != LayoutSection.SIDEBAR } else l } // Fork: a phone has no sidebar
-    var expandedSections by rememberSaveable(essentialMode) {
-        mutableStateOf(if (essentialMode) listOf(LayoutSection.HOME_LAYOUT.name) else emptyList())
+    ).let { l -> if (com.nuvio.tv.mobile.rememberIsMobileView()) l.filter { it != LayoutSection.SIDEBAR } else l } // A phone has no sidebar
+    val jump = LocalSettingsSearchJump.current
+    var expandedSections by rememberSaveable(essentialMode, jump?.destination?.section) {
+        mutableStateOf(listOfNotNull(jump?.destination?.section ?: LayoutSection.HOME_LAYOUT.name.takeIf { essentialMode }))
     }
     val customPosterQrFocusRequester = remember { FocusRequester() }
     val streamBadgeQrFocusRequester = remember { FocusRequester() }
@@ -100,7 +100,7 @@ internal fun LayoutSettingsContent(
                 .weight(1f)
         ) {
             SettingsGroupCard(modifier = Modifier.fillMaxSize()) {
-                val listState = rememberLazyListState()
+                val listState = rememberSettingsSearchListState()
                 Box(modifier = Modifier.fillMaxSize()) {
                     LazyColumn(
                         state = listState,
@@ -197,7 +197,6 @@ private fun LayoutSectionContent(
     when (section) {
         LayoutSection.HOME_LAYOUT -> LayoutHomeLayoutSection(uiState, onEvent)
         LayoutSection.HOME_CONTENT -> LayoutHomeContentSection(uiState, onEvent)
-        LayoutSection.HOME_ROWS -> LayoutHomeRowsSection()
         LayoutSection.SIDEBAR -> LayoutSidebarSection(uiState, onEvent)
         LayoutSection.CONTINUE_WATCHING -> LayoutContinueWatchingSection(uiState, onEvent)
         LayoutSection.FOCUSED_POSTER -> LayoutFocusedPosterSection(uiState, onEvent)

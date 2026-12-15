@@ -147,31 +147,30 @@ internal fun LayoutContinueWatchingSection(
         }
 
         val episodeThumbnailsApply = uiState.continueWatchingCardStyle != ContinueWatchingCardStyle.POSTER
-        if (episodeThumbnailsApply) {
-            SettingsToggleRow(
-                settingId = "LayoutCardSettings.layout_use_episode_thumbnails_cw",
-                title = stringResource(R.string.layout_use_episode_thumbnails_cw),
-                subtitle = stringResource(R.string.layout_use_episode_thumbnails_cw_sub),
-                checked = uiState.useEpisodeThumbnailsInCw,
-                onToggle = { onEvent(LayoutSettingsEvent.SetUseEpisodeThumbnailsInCw(!uiState.useEpisodeThumbnailsInCw)) }
-            )
-        }
-        if (episodeThumbnailsApply && uiState.useEpisodeThumbnailsInCw) {
+        SettingsToggleRow(
+            settingId = "LayoutCardSettings.layout_use_episode_thumbnails_cw",
+            title = stringResource(
+                if (episodeThumbnailsApply) R.string.layout_use_episode_thumbnails_cw else R.string.layout_use_episode_thumbnails_calendar
+            ),
+            subtitle = stringResource(
+                if (episodeThumbnailsApply) R.string.layout_use_episode_thumbnails_cw_sub else R.string.layout_use_episode_thumbnails_calendar_sub
+            ),
+            checked = uiState.useEpisodeThumbnailsInCw,
+            onToggle = { onEvent(LayoutSettingsEvent.SetUseEpisodeThumbnailsInCw(!uiState.useEpisodeThumbnailsInCw)) }
+        )
+        if (uiState.useEpisodeThumbnailsInCw) {
             SettingsToggleRow(
                 settingId = "LayoutCardSettings.layout_blur_cw_next_up",
-                title = stringResource(R.string.layout_blur_cw_next_up),
-                subtitle = stringResource(R.string.layout_blur_cw_next_up_sub),
+                title = stringResource(
+                    if (episodeThumbnailsApply) R.string.layout_blur_cw_next_up else R.string.layout_blur_calendar
+                ),
+                subtitle = stringResource(
+                    if (episodeThumbnailsApply) R.string.layout_blur_cw_next_up_sub else R.string.layout_blur_calendar_sub
+                ),
                 checked = uiState.blurContinueWatchingNextUp,
                 onToggle = { onEvent(LayoutSettingsEvent.SetBlurContinueWatchingNextUp(!uiState.blurContinueWatchingNextUp)) }
             )
         }
-        SettingsToggleRow(
-            settingId = "LayoutCardSettings.layout_cw_episode_count",
-            title = stringResource(R.string.layout_cw_episode_count),
-            subtitle = stringResource(R.string.layout_cw_episode_count_sub),
-            checked = uiState.showContinueWatchingEpisodeCount,
-            onToggle = { onEvent(LayoutSettingsEvent.SetShowContinueWatchingEpisodeCount(!uiState.showContinueWatchingEpisodeCount)) }
-        )
         SettingsToggleRow(
             settingId = "LayoutCardSettings.layout_next_up_furthest_episode",
             title = stringResource(R.string.layout_next_up_furthest_episode),
@@ -187,10 +186,10 @@ internal fun LayoutContinueWatchingSection(
             onToggle = { onEvent(LayoutSettingsEvent.SetShowUnairedNextUp(!uiState.showUnairedNextUp)) }
         )
         SettingsToggleRow(
-            title = stringResource(R.string.layout_upcoming_row_enabled),
-            subtitle = stringResource(R.string.layout_upcoming_row_enabled_sub),
-            checked = uiState.upcomingRowEnabled,
-            onToggle = { onEvent(LayoutSettingsEvent.SetUpcomingRowEnabled(!uiState.upcomingRowEnabled)) }
+            title = stringResource(R.string.layout_show_premieres_in_cw),
+            subtitle = stringResource(R.string.layout_show_premieres_in_cw_sub),
+            checked = uiState.showPremieresInCw,
+            onToggle = { onEvent(LayoutSettingsEvent.SetShowPremieresInCw(!uiState.showPremieresInCw)) }
         )
         SettingsActionRow(
             settingId = "LayoutCardSettings.layout_cw_click_action",
@@ -297,7 +296,12 @@ internal fun LayoutFocusedPosterSection(
                 if (isModern) R.string.layout_autoplay_trailer else R.string.layout_autoplay_trailer_expanded
             ),
             subtitle = stringResource(
-                if (isModern) R.string.layout_autoplay_trailer_sub else R.string.layout_autoplay_trailer_expanded_sub
+                when {
+                    AppFeaturePolicy.youTubeTrailerPlaybackEnabled ->
+                        if (isModern) R.string.layout_autoplay_trailer_sub else R.string.layout_autoplay_trailer_expanded_sub
+                    isModern -> R.string.layout_autoplay_trailer_sub_direct_only
+                    else -> R.string.layout_autoplay_trailer_expanded_sub_direct_only
+                }
             ),
             checked = uiState.focusedPosterBackdropTrailerEnabled,
             onToggle = {
@@ -349,10 +353,6 @@ internal fun LayoutPosterCardSection(
         PresetOption(stringResource(R.string.layout_preset_comfort), 134),
         PresetOption(stringResource(R.string.layout_preset_large), 140)
     )
-    val rowWidthOptions = listOf(
-        PresetOption(stringResource(R.string.layout_preset_tiny), 88),
-        PresetOption(stringResource(R.string.layout_preset_extra_compact), 96)
-    ) + widthOptions
     val radiusOptions = listOf(
         PresetOption(stringResource(R.string.layout_preset_sharp), 0),
         PresetOption(stringResource(R.string.layout_preset_subtle), 4),
@@ -361,28 +361,7 @@ internal fun LayoutPosterCardSection(
         PresetOption(stringResource(R.string.layout_preset_pill), 16)
     )
 
-    // The same six sizes as the poster Width below. A tile is the size of a landscape poster at
-    // that preset, so with Landscape Poster Mode on a tile and a poster at the same preset match.
-    // Until one is chosen the tiles follow the poster Width.
-    ChoiceSettingRow(
-        title = stringResource(R.string.layout_tile_size),
-        selectedValue = uiState.homeTileWidthDp ?: uiState.posterCardWidthDp,
-        options = widthOptions,
-        onSelected = { width -> onEvent(LayoutSettingsEvent.SetHomeTileWidth(width)) }
-    )
-    ChoiceSettingRow(
-        title = stringResource(R.string.layout_live_tv_row_width),
-        selectedValue = uiState.liveTvRowWidthDp,
-        options = rowWidthOptions,
-        onSelected = { width -> onEvent(LayoutSettingsEvent.SetLiveTvRowWidth(width)) }
-    )
-    ChoiceSettingRow(
-        title = stringResource(R.string.layout_upcoming_row_width),
-        selectedValue = uiState.upcomingRowWidthDp,
-        options = rowWidthOptions,
-        onSelected = { width -> onEvent(LayoutSettingsEvent.SetUpcomingRowWidth(width)) }
-    )
-    ChoiceSettingRow(
+    OptionRow(
         title = stringResource(R.string.layout_card_width),
         selectedValue = uiState.posterCardWidthDp,
         options = widthOptions,
@@ -409,6 +388,12 @@ internal fun LayoutPosterCardSection(
         subtitle = stringResource(R.string.layout_always_show_landscape_clearlogo_sub),
         checked = uiState.alwaysShowLandscapeClearlogo,
         onToggle = { onEvent(LayoutSettingsEvent.SetAlwaysShowLandscapeClearlogo(!uiState.alwaysShowLandscapeClearlogo)) }
+    )
+    SettingsToggleRow(
+        title = stringResource(R.string.layout_show_library_badge),
+        subtitle = stringResource(R.string.layout_show_library_badge_sub),
+        checked = uiState.showLibraryBadge,
+        onToggle = { onEvent(LayoutSettingsEvent.SetShowLibraryBadge(!uiState.showLibraryBadge)) }
     )
     SettingsResetButton(
         text = stringResource(R.string.layout_reset_default),
@@ -522,7 +507,7 @@ private fun CwStyleCard(
 
     Card(
         onClick = onClick,
-        modifier = modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
+        modifier = modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
             .onFocusChanged { state ->
                 val nowFocused = state.isFocused
                 if (isFocused != nowFocused) {
@@ -985,7 +970,7 @@ private fun ChoiceSettingRow(
 }
 
 @Composable
-private fun OptionRow(
+internal fun OptionRow(
     title: String,
     selectedValue: Int,
     options: List<PresetOption>,
@@ -1038,7 +1023,7 @@ private fun ValueChip(
     )
 }
 
-private data class PresetOption(
+internal data class PresetOption(
     val label: String,
     val value: Int
 )

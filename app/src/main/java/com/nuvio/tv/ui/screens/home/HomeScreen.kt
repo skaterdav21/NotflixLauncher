@@ -14,7 +14,6 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
@@ -24,26 +23,21 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.nuvio.tv.livetv.record.RecordingStorage
-import com.nuvio.tv.ui.screens.player.VodDownloadDialog
-import androidx.tv.material3.Button
-import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
-import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.domain.model.HomeLayout
@@ -51,13 +45,16 @@ import com.nuvio.tv.domain.model.LibraryListTab
 import com.nuvio.tv.domain.model.LibrarySourceMode
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.isSeriesLikeType
+import com.nuvio.tv.data.mediaserver.ServerCatalog
+import com.nuvio.tv.livetv.home.HomeVodPosterActions
+import com.nuvio.tv.livetv.ondemand.PlaylistDownloadPick
+import com.nuvio.tv.livetv.ondemand.VodHomeIds
+import com.nuvio.tv.livetv.ondemand.rememberPlaylistDownloadAction
 import com.nuvio.tv.ui.components.ErrorState
 import com.nuvio.tv.ui.components.LoadingIndicator
-import com.nuvio.tv.ui.components.LocalShowContinueWatchingEpisodeCount
 import com.nuvio.tv.ui.components.LocalStartupLoadingState
 import com.nuvio.tv.ui.components.LocalStartupSplashEnabled
 import com.nuvio.tv.ui.components.shouldShowHomeStartupLoader
-import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.components.PosterCardDefaults
 import com.nuvio.tv.ui.components.PosterCardStyle
 import androidx.compose.ui.res.stringResource
@@ -68,23 +65,15 @@ import com.nuvio.tv.core.tracking.supportsMembershipFor
 import com.nuvio.tv.data.local.StartupAuthNotice
 import com.nuvio.tv.ui.components.posteroptions.TrackingRemovalConfirmationDialog
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.ui.platform.LocalContext
-import dagger.hilt.android.EntryPointAccessors
-import com.nuvio.tv.core.curio.CurioStoreEntryPoint
-import com.nuvio.tv.core.curio.curioRatingKey
-import com.nuvio.tv.ui.screens.curio.MenuRateButton
-import com.nuvio.tv.core.curio.CurioReactions
-import com.nuvio.tv.core.curio.curioRatingOf
-import androidx.compose.runtime.collectAsState
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlin.math.roundToInt
 
 private data class HomePosterOptionsTarget(
     val item: MetaPreview,
-    val addonBaseUrl: String
+    val addonBaseUrl: String,
+    val playlist: HomeVodPosterActions? = null,
 )
+
+internal val LocalHomeContinueWatchingDownload = compositionLocalOf<(ContinueWatchingItem) -> (() -> Unit)?> { { null } }
 
 private const val HOME_STABLE_GATE_TIMEOUT_MS = 5_000L
 
@@ -111,11 +100,14 @@ fun HomeScreen(
     onContinueWatchingPlayManually: (ContinueWatchingItem) -> Unit = onContinueWatchingClick,
     onNavigateToCatalogSeeAll: (String, String, String) -> Unit = { _, _, _ -> },
     onNavigateToFolderDetail: (String, String) -> Unit = { _, _ -> },
+    onDownloadCatalogMovie: ((MetaPreview) -> Unit)? = null,
+    onDownloadContinueWatching: ((ContinueWatchingItem) -> Unit)? = null,
+    onDownloadCatalogSeries: ((MetaPreview, String) -> Unit)? = null,
     onNavigateToSettings: () -> Unit = {},
     /** M66: KIDS notice shortcut to Settings → Integraciones → Notflix. */
     onNavigateToNotflixIntegrations: () -> Unit = {},
     onOpenMusic: () -> Unit = {},
-    onOpenLibrary: () -> Unit = {}, // Launcher: the gear panel's Library button
+    onOpenLibrary: () -> Unit = {}, // The gear panel's Library button
     /** Empty Home without add-ons: shortcut to the add-on manager (install by link or QR). */
     onNavigateToAddons: () -> Unit = {}
 ) {
@@ -126,7 +118,6 @@ fun HomeScreen(
         viewModel.setNotflixPresentation(notflix)
     }
 
-    val homeVodActions = com.nuvio.tv.livetv.home.LocalHomeVodActions.current
 
     // Home was the only major screen without a lifecycle observer, so nothing ever told it to
     // look at its catalogs again.
@@ -137,6 +128,7 @@ fun HomeScreen(
                 viewModel.beginShuffleHomeVisit()
                 viewModel.refreshHomeCatalogsIfStale()
                 viewModel.refreshContinueWatchingIfReleased()
+                viewModel.refreshLibraryPremieresIfStale()
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
@@ -223,16 +215,6 @@ fun HomeScreen(
             onHide = { item -> viewModel.hideTitle(item) }
         )
     }
-    // Curio ratings from the Home poster menu, reached through the same entry point the other menus use.
-    val hostScope = rememberCoroutineScope()
-    val context = LocalContext.current
-    val curioStore = remember(context) {
-        runCatching {
-            EntryPointAccessors.fromApplication(context.applicationContext, CurioStoreEntryPoint::class.java).curioStore()
-        }.getOrNull()
-    }
-    val curioReactions = remember(curioStore) { curioStore?.reactions ?: MutableStateFlow(CurioReactions()) }
-    val reactionsNow by curioReactions.collectAsState()
 
     LaunchedEffect(uiState.homeLayout) {
         if (uiState.homeLayout != HomeLayout.MODERN) {
@@ -253,11 +235,13 @@ fun HomeScreen(
     val isCatalogItemWatched: (MetaPreview) -> Boolean = remember {
         { item: MetaPreview -> latestMovieWatchedStatus.value[homeItemStatusKey(item.id, item.apiType)] == true }
     }
-    val onCatalogItemLongPress: (MetaPreview, String) -> Unit = remember(homeVodActions) {
+    // On Demand rows' cards open and show options like on the On Demand page.
+    val vodActions = com.nuvio.tv.livetv.home.LocalHomeVodActions.current
+    val onCatalogItemLongPress: (MetaPreview, String) -> Unit = remember(vodActions) {
         { item, addonBaseUrl ->
-            val handled = homeVodActions.longPress(item) { matched, base ->
-                posterOptionsTarget = HomePosterOptionsTarget(matched, base)
-                viewModel.refreshPosterLibraryStatus(matched)
+            val handled = vodActions.longPress(item) { meta, base, playlist ->
+                posterOptionsTarget = HomePosterOptionsTarget(meta, base, playlist)
+                viewModel.refreshPosterLibraryStatus(meta)
             }
             if (!handled) {
                 posterOptionsTarget = HomePosterOptionsTarget(item, addonBaseUrl)
@@ -266,23 +250,53 @@ fun HomeScreen(
         }
     }
 
-    val onNavigateToDetailStable = remember(onNavigateToDetail, viewModel, homeVodActions) {
-        { itemId: String, itemType: String, addonBaseUrl: String ->
-            viewModel.beginTrailerHandoff(itemId)
-            if (!homeVodActions.open(itemId)) onNavigateToDetail(itemId, itemType, addonBaseUrl)
+    // The confirmation, version and folder dialogs outlive a poster or Continue Watching menu.
+    val playlistDownload = rememberPlaylistDownloadAction(scopeKey = "home")
+    val latestPlaylistDownload by rememberUpdatedState(playlistDownload)
+    val latestDownloadContinueWatching by rememberUpdatedState(onDownloadContinueWatching)
+    val continueWatchingDownload: (ContinueWatchingItem) -> (() -> Unit)? = remember {
+        download@{ item ->
+            val id = item.contentId()
+            val type = item.contentType()
+            val season = item.season()
+            val episode = item.episode()
+            if (id.isBlank() || item.shufflePlayback || (item is ContinueWatchingItem.NextUp && !item.info.hasAired)) {
+                return@download null
+            }
+            if (!type.trim().equals("movie", ignoreCase = true) &&
+                !(isSeriesLikeType(type) && season != null && episode != null)
+            ) return@download null
+            val uid = VodHomeIds.uidOf(id)
+            if (uid != null) {
+                { latestPlaylistDownload(PlaylistDownloadPick(uid, season, episode, chooseVersion = true)) }
+            } else {
+                val videoId = when (item) {
+                    is ContinueWatchingItem.InProgress -> item.progress.videoId
+                    is ContinueWatchingItem.NextUp -> item.info.videoId
+                }
+                if (isSeriesLikeType(type) && videoId.isBlank()) return@download null
+                latestDownloadContinueWatching?.let { download -> { download(item) } }
+            }
+        }
+    }
+
+    val onNavigateToDetailStable = remember(onNavigateToDetail, vodActions, viewModel) {
+        { id: String, type: String, addonBaseUrl: String ->
+            if (!vodActions.open(id)) {
+                viewModel.beginTrailerHandoff(id)
+                onNavigateToDetail(id, type, addonBaseUrl)
+            }
         }
     }
     val latestContinueWatchingClickAction = androidx.compose.runtime.rememberUpdatedState(uiState.continueWatchingClickAction)
     val onContinueWatchingClickStable = remember(onContinueWatchingClick, onNavigateToDetail) {
         { item: ContinueWatchingItem ->
-            // Live TV fork: On Demand cards always resume from the provider; they have no
-            // Nuvio details page behind their `nuviovod:` id.
-            val onDemand = item is ContinueWatchingItem.InProgress &&
-                com.nuvio.tv.livetv.ondemand.VodHomeIds.isOnDemandContentId(item.progress.contentId)
-            // YouTube fork: these have no Nuvio details page; they always resume in the player.
+            // These have no Nuvio details page; they always resume in the player.
             val youtube = item is ContinueWatchingItem.InProgress &&
                 com.nuvio.tv.youtube.YouTubeProgress.isYouTubeId(item.progress.contentId)
-            if (!onDemand && !youtube && latestContinueWatchingClickAction.value.opensDetails(item)) {
+            // An upcoming episode hasn't aired, so there is nothing to play: it opens its details like any other title.
+            val notAiredYet = item is ContinueWatchingItem.NextUp && !item.info.hasAired
+            if (!youtube && (notAiredYet || latestContinueWatchingClickAction.value.opensDetails(item))) {
                 when (item) {
                     is ContinueWatchingItem.InProgress -> onNavigateToDetail(item.progress.contentId, item.progress.contentType, "")
                     is ContinueWatchingItem.NextUp -> onNavigateToDetail(item.info.contentId, item.info.contentType, "")
@@ -294,9 +308,9 @@ fun HomeScreen(
     }
     val onContinueWatchingStartFromBeginningStable = remember(onContinueWatchingStartFromBeginning) { onContinueWatchingStartFromBeginning }
     val onContinueWatchingPlayManuallyStable = remember(onContinueWatchingPlayManually) { onContinueWatchingPlayManually }
-    val onNavigateToCatalogSeeAllStable = remember(onNavigateToCatalogSeeAll, homeVodActions) {
+    val onNavigateToCatalogSeeAllStable = remember(onNavigateToCatalogSeeAll, vodActions) {
         { catalogId: String, addonId: String, type: String ->
-            if (!homeVodActions.seeAll(addonId)) onNavigateToCatalogSeeAll(catalogId, addonId, type)
+            if (!vodActions.seeAll(addonId)) onNavigateToCatalogSeeAll(catalogId, addonId, type)
         }
     }
     val onNavigateToFolderDetailStable = remember(onNavigateToFolderDetail) { onNavigateToFolderDetail }
@@ -397,7 +411,7 @@ fun HomeScreen(
     Box(
         modifier = Modifier.fillMaxSize()
     ) {
-        // Launcher: the focused Apps-row app's artwork as the background (behind the rows).
+        // The focused Apps-row app's artwork as the background (behind the rows).
         AppsRowBackdrop()
         val notflixHeaderFocus = remember { androidx.compose.ui.focus.FocusRequester() }
         when {
@@ -561,50 +575,52 @@ fun HomeScreen(
                                 )
                         }
                     ) {
-                        androidx.compose.runtime.CompositionLocalProvider(com.nuvio.tv.mobile.LocalMobileSeeAll provides onNavigateToCatalogSeeAllStable) { // Fork: the phone's ">" on a row
-                        when (uiState.homeLayout) {
-                            HomeLayout.CLASSIC -> ClassicHomeRoute(
-                                viewModel = viewModel,
-                                uiState = uiState,
-                                posterCardStyle = posterCardStyle,
-                                onNavigateToDetail = onNavigateToDetailStable,
-                                onContinueWatchingClick = onContinueWatchingClickStable,
-                                onContinueWatchingStartFromBeginning = onContinueWatchingStartFromBeginningStable,
-                                onContinueWatchingPlayManually = onContinueWatchingPlayManuallyStable,
-                                showContinueWatchingManualPlayOption = effectiveAutoplayEnabled,
-                                onNavigateToCatalogSeeAll = onNavigateToCatalogSeeAllStable,
-                                onNavigateToFolderDetail = onNavigateToFolderDetailStable,
-                                isCatalogItemWatched = isCatalogItemWatched,
-                                onCatalogItemLongPress = onCatalogItemLongPress
-                            )
+                        androidx.compose.runtime.CompositionLocalProvider(com.nuvio.tv.mobile.LocalMobileSeeAll provides onNavigateToCatalogSeeAllStable) { // The phone's ">" on a row
+                        CompositionLocalProvider(LocalHomeContinueWatchingDownload provides continueWatchingDownload) {
+                            when (uiState.homeLayout) {
+                                HomeLayout.CLASSIC -> ClassicHomeRoute(
+                                    viewModel = viewModel,
+                                    uiState = uiState,
+                                    posterCardStyle = posterCardStyle,
+                                    onNavigateToDetail = onNavigateToDetailStable,
+                                    onContinueWatchingClick = onContinueWatchingClickStable,
+                                    onContinueWatchingStartFromBeginning = onContinueWatchingStartFromBeginningStable,
+                                    onContinueWatchingPlayManually = onContinueWatchingPlayManuallyStable,
+                                    showContinueWatchingManualPlayOption = effectiveAutoplayEnabled,
+                                    onNavigateToCatalogSeeAll = onNavigateToCatalogSeeAllStable,
+                                    onNavigateToFolderDetail = onNavigateToFolderDetailStable,
+                                    isCatalogItemWatched = isCatalogItemWatched,
+                                    onCatalogItemLongPress = onCatalogItemLongPress
+                                )
 
-                            HomeLayout.GRID -> GridHomeRoute(
-                                viewModel = viewModel,
-                                uiState = uiState,
-                                posterCardStyle = posterCardStyle,
-                                onNavigateToDetail = onNavigateToDetailStable,
-                                onContinueWatchingClick = onContinueWatchingClickStable,
-                                onContinueWatchingStartFromBeginning = onContinueWatchingStartFromBeginningStable,
-                                onContinueWatchingPlayManually = onContinueWatchingPlayManuallyStable,
-                                showContinueWatchingManualPlayOption = effectiveAutoplayEnabled,
-                                onNavigateToCatalogSeeAll = onNavigateToCatalogSeeAllStable,
-                                onNavigateToFolderDetail = onNavigateToFolderDetailStable,
-                                isCatalogItemWatched = isCatalogItemWatched,
-                                onCatalogItemLongPress = onCatalogItemLongPress
-                            )
+                                HomeLayout.GRID -> GridHomeRoute(
+                                    viewModel = viewModel,
+                                    uiState = uiState,
+                                    posterCardStyle = posterCardStyle,
+                                    onNavigateToDetail = onNavigateToDetailStable,
+                                    onContinueWatchingClick = onContinueWatchingClickStable,
+                                    onContinueWatchingStartFromBeginning = onContinueWatchingStartFromBeginningStable,
+                                    onContinueWatchingPlayManually = onContinueWatchingPlayManuallyStable,
+                                    showContinueWatchingManualPlayOption = effectiveAutoplayEnabled,
+                                    onNavigateToCatalogSeeAll = onNavigateToCatalogSeeAllStable,
+                                    onNavigateToFolderDetail = onNavigateToFolderDetailStable,
+                                    isCatalogItemWatched = isCatalogItemWatched,
+                                    onCatalogItemLongPress = onCatalogItemLongPress
+                                )
 
-                            HomeLayout.MODERN -> ModernHomeRoute(
-                                viewModel = viewModel,
-                                uiState = uiState,
-                                onNavigateToDetail = onNavigateToDetailStable,
-                                onContinueWatchingClick = onContinueWatchingClickStable,
-                                onContinueWatchingStartFromBeginning = onContinueWatchingStartFromBeginningStable,
-                                onContinueWatchingPlayManually = onContinueWatchingPlayManuallyStable,
-                                showContinueWatchingManualPlayOption = effectiveAutoplayEnabled,
-                                onNavigateToFolderDetail = onNavigateToFolderDetailStable,
-                                isCatalogItemWatched = isCatalogItemWatched,
-                                onCatalogItemLongPress = onCatalogItemLongPress
-                            )
+                                HomeLayout.MODERN -> ModernHomeRoute(
+                                    viewModel = viewModel,
+                                    uiState = uiState,
+                                    onNavigateToDetail = onNavigateToDetailStable,
+                                    onContinueWatchingClick = onContinueWatchingClickStable,
+                                    onContinueWatchingStartFromBeginning = onContinueWatchingStartFromBeginningStable,
+                                    onContinueWatchingPlayManually = onContinueWatchingPlayManuallyStable,
+                                    showContinueWatchingManualPlayOption = effectiveAutoplayEnabled,
+                                    onNavigateToFolderDetail = onNavigateToFolderDetailStable,
+                                    isCatalogItemWatched = isCatalogItemWatched,
+                                    onCatalogItemLongPress = onCatalogItemLongPress
+                                )
+                            }
                         }
                         }
                     }
@@ -644,7 +660,7 @@ fun HomeScreen(
             }
         }
 
-        // Launcher: top-right buttons (Downloads now lives in Library, as in Nuvio One). Notflix has its own top bar.
+        // Top-right buttons (Downloads now lives in Library, as in Nuvio One). Notflix has its own top bar.
         // Notflix Launcher: the Notflix home keeps them too (clock, weather, notifications, quick settings, inputs,
         // music); Up from the billboard reaches the bar and Down returns to Home.
         if (!notflix) LauncherHomeOverlays(scrollToTopTrigger, showHomeLoader, onNavigateToSettings, onOpenMusic, onOpenLibrary)
@@ -673,7 +689,20 @@ fun HomeScreen(
         val item = selectedPoster.item
         val statusKey = homeItemStatusKey(item.id, item.apiType)
         val isSeries = isSeriesLikeType(item.apiType)
-        val rateKey = curioRatingKey(item.apiType, item.id)
+        val isMovie = item.apiType.trim().equals("movie", ignoreCase = true)
+        val playlist = selectedPoster.playlist
+        val download: (() -> Unit)? = when {
+            playlist != null -> when {
+                !playlist.canDownload -> null
+                isSeries -> playlist.openDownloadEpisodes
+                isMovie -> { { playlistDownload(PlaylistDownloadPick(playlist.uid, chooseVersion = true)) } }
+                else -> null
+            }
+            item.id.isBlank() || VodHomeIds.uidOf(item.id) != null || ServerCatalog.isCollection(item.id, item.apiType) -> null
+            isSeries -> onDownloadCatalogSeries?.let { action -> { action(item, selectedPoster.addonBaseUrl) } }
+            isMovie -> onDownloadCatalogMovie?.let { action -> { action(item) } }
+            else -> null
+        }
         HomePosterOptionsDialog(
             title = item.name,
             isInLibrary = uiState.posterLibraryMembership[statusKey] == true,
@@ -683,32 +712,12 @@ fun HomeScreen(
             isWatchedPending = statusKey in uiState.movieWatchedPending,
             onDismiss = { posterOptionsTarget = null },
             onDetails = {
-                onNavigateToDetail(item.id, item.apiType, selectedPoster.addonBaseUrl)
                 posterOptionsTarget = null
+                if (playlist != null) playlist.openDetails()
+                else onNavigateToDetail(item.id, item.apiType, selectedPoster.addonBaseUrl)
             },
-            onDownload = {
-                // A show has no single episode to save, so its episodes are listed first; a film
-                // has one stream set, so its sources are listed straight away. Either way the
-                // sources open in a dialog on the poster, not on another screen.
-                if (isSeriesLikeType(item.apiType)) {
-                    viewModel.openEpisodePicker(
-                        id = item.id,
-                        type = item.apiType,
-                        title = item.name,
-                        poster = item.poster
-                    )
-                } else {
-                    viewModel.openSourcePicker(
-                        videoId = item.id,
-                        type = item.apiType,
-                        title = item.name,
-                        poster = item.poster,
-                        backdrop = item.background,
-                        contentId = item.id
-                    )
-                }
-                posterOptionsTarget = null
-            },
+            downloadLabel = if (isSeries) R.string.home_action_download_episodes else R.string.home_action_download_movie,
+            onDownload = download?.let { action -> { posterOptionsTarget = null; action() } },
             onToggleLibrary = {
                 if (uiState.librarySourceMode != LibrarySourceMode.LOCAL) {
                     viewModel.openPosterListPicker(item, selectedPoster.addonBaseUrl)
@@ -725,89 +734,8 @@ fun HomeScreen(
                 }
                 posterOptionsTarget = null
             },
-            showRate = rateKey != null && curioStore != null && com.nuvio.tv.launcher.rememberCurioOn(), // Launcher: not with Curio off
-            // Rating keeps the menu open, so Rate shows the rating that was chosen, as on the Curio page.
-            currentRating = rateKey?.let { curioRatingOf(reactionsNow, it) },
-            onRate = { reaction ->
-                val store = curioStore
-                if (store != null && rateKey != null) {
-                    hostScope.launch { runCatching { store.react(rateKey, reaction) } }
-                }
-            }
-        )
-    }
-
-    // Which episode of a show to save. Only a show reaches here: a film's Download goes straight
-    // to its sources.
-    val picker = viewModel.episodePicker.collectAsStateWithLifecycle().value
-    if (picker != null) {
-        val backdrop = posterOptionsTarget?.item?.background
-        EpisodePickerDialog(
-            state = picker,
-            onDismiss = { viewModel.closeEpisodePicker() },
-            onSelectSeason = { viewModel.selectPickerSeason(it) },
-            onPickEpisode = { episode ->
-                viewModel.closeEpisodePicker()
-                // The chosen episode's sources, in the same dialog rather than another screen.
-                viewModel.openSourcePicker(
-                    videoId = episode.id,
-                    type = picker.showType,
-                    title = picker.title,
-                    season = episode.season,
-                    episode = episode.episode,
-                    poster = picker.poster,
-                    backdrop = backdrop,
-                    episodeName = episode.title,
-                    contentId = picker.showId
-                )
-            }
-        )
-    }
-
-    // The sources for a title, in its own dialog. A pick goes to the stream screen only to
-    // resolve that one source — where the debrid and header handling already lives — and lands
-    // straight on the save dialog.
-    val sources = viewModel.sourcePicker.collectAsStateWithLifecycle().value
-    if (sources != null) {
-        SourcePickerDialog(
-            state = sources,
-            onDismiss = { viewModel.closeSourcePicker() },
-            onSelectAddon = { viewModel.selectSourceAddon(it) },
-            onPick = { stream ->
-                val picked = sources
-                // Resolved here and saved from here: the source screen is never opened, so the
-                // list is not shown twice and there is nothing to navigate back from.
-                viewModel.resolveAndSaveSource(
-                    stream = stream,
-                    videoId = picked.videoId,
-                    type = picked.contentType.orEmpty(),
-                    title = picked.title,
-                    poster = picked.poster,
-                    season = picked.season,
-                    episode = picked.episode,
-                    episodeTitle = picked.episodeName,
-                    contentId = picked.contentId
-                )
-                viewModel.closeSourcePicker()
-            }
-        )
-    }
-
-    // Where to put the file, asked on the poster too. This is the same dialog the source screen
-    // used to show, just reached without leaving Home.
-    val pending = viewModel.pendingDownload.collectAsStateWithLifecycle().value
-    if (pending != null) {
-        val storageContext = androidx.compose.ui.platform.LocalContext.current
-        val destinations = remember(storageContext) { RecordingStorage.choices(storageContext) }
-        val smbConfigured = remember(storageContext) { RecordingStorage.isSmbConfigured(storageContext) }
-        VodDownloadDialog(
-            destinations = destinations,
-            supported = true,
-            smbConfigured = smbConfigured,
-            onDownload = { destinationId ->
-                viewModel.startPendingDownload(destinationId, null)
-            },
-            onDismiss = { viewModel.clearPendingDownload() }
+            onRemoveFromHome = playlist?.let { p -> { posterOptionsTarget = null; p.removeFromHome() } },
+            removeLabel = if (playlist?.removeIsContinue == true) R.string.livetv_home_remove_continue else R.string.livetv_home_remove_home
         )
     }
 
@@ -861,9 +789,6 @@ private fun ClassicHomeRoute(
 ) {
     val focusState by viewModel.focusState.collectAsStateWithLifecycle()
     val scrollToTopTrigger by viewModel.scrollToTopTrigger.collectAsStateWithLifecycle()
-    CompositionLocalProvider(
-        LocalShowContinueWatchingEpisodeCount provides uiState.showContinueWatchingEpisodeCount
-    ) {
     ClassicHomeContent(
         uiState = uiState,
         posterCardStyle = posterCardStyle,
@@ -890,7 +815,6 @@ private fun ClassicHomeRoute(
             viewModel.requestTrailerPreview(item)
         },
         onItemFocus = { item ->
-            com.nuvio.tv.livetv.ondemand.VodHomeIds.focused(item.id)
             viewModel.onItemFocus(item)
         },
         onSaveFocusState = { vi, vo, rk, ikm, m, ma, ri, ii ->
@@ -905,7 +829,6 @@ private fun ClassicHomeRoute(
             { catalogKey: String -> viewModel.requestLazyCatalogLoad(catalogKey) }
         }
     )
-    }
 }
 
 @Composable
@@ -925,9 +848,6 @@ private fun GridHomeRoute(
 ) {
     val gridFocusState by viewModel.gridFocusState.collectAsStateWithLifecycle()
     val scrollToTopTrigger by viewModel.scrollToTopTrigger.collectAsStateWithLifecycle()
-    CompositionLocalProvider(
-        LocalShowContinueWatchingEpisodeCount provides uiState.showContinueWatchingEpisodeCount
-    ) {
     GridHomeContent(
         onFocusedRowKeyChanged = remember(viewModel) {
             { key: String? -> viewModel.setLiveFocusedRowKey(key) }
@@ -964,7 +884,6 @@ private fun GridHomeRoute(
             }
         }
     )
-    }
 }
 
 @Composable
@@ -995,9 +914,7 @@ private fun ModernHomeRoute(
     }
     val loadMoreCatalog = remember(viewModel) {
         { catalogId: String, addonId: String, type: String ->
-            if (addonId != com.nuvio.tv.livetv.ondemand.VodHomeIds.ADDON_ID ||
-                !com.nuvio.tv.livetv.ondemand.VodHomeIds.loadMore(catalogId)
-            ) viewModel.onEvent(HomeEvent.OnLoadMoreCatalog(catalogId, addonId, type))
+            viewModel.onEvent(HomeEvent.OnLoadMoreCatalog(catalogId, addonId, type))
         }
     }
     val removeContinueWatching = remember(viewModel) {
@@ -1017,9 +934,6 @@ private fun ModernHomeRoute(
             viewModel.preloadAdjacentItem(item)
         }
     }
-    CompositionLocalProvider(
-        LocalShowContinueWatchingEpisodeCount provides uiState.showContinueWatchingEpisodeCount
-    ) {
     ModernHomeContent(
         uiState = uiState,
         modernPresentation = modernPresentation,
@@ -1045,10 +959,7 @@ private fun ModernHomeRoute(
         onCatalogItemLongPress = onCatalogItemLongPress,
         onNavigateToFolderDetail = onNavigateToFolderDetail,
         onItemFocus = remember(viewModel) {
-            { item ->
-                com.nuvio.tv.livetv.ondemand.VodHomeIds.focused(item.id)
-                viewModel.onItemFocus(item)
-            }
+            { item -> viewModel.onItemFocus(item) }
         },
         onPreloadAdjacentItem = preloadAdjacentItem,
         onSaveFocusState = saveModernFocusState,
@@ -1059,108 +970,5 @@ private fun ModernHomeRoute(
             { catalogKey: String -> viewModel.requestLazyCatalogLoad(catalogKey) }
         }
     )
-    }
-}
-
-@OptIn(ExperimentalTvMaterial3Api::class)
-@Composable
-private fun HomePosterOptionsDialog(
-    title: String,
-    isInLibrary: Boolean,
-    isLibraryPending: Boolean,
-    showManageLists: Boolean,
-    isWatched: Boolean,
-    isWatchedPending: Boolean,
-    onDismiss: () -> Unit,
-    onDetails: () -> Unit,
-    onDownload: (() -> Unit)? = null,
-    onToggleLibrary: () -> Unit,
-    onToggleWatched: () -> Unit,
-    showRate: Boolean = false,
-    onRate: (com.nuvio.tv.core.curio.CurioReaction) -> Unit = {},
-    currentRating: com.nuvio.tv.core.curio.CurioReaction? = null
-) {
-    val primaryFocusRequester = remember { FocusRequester() }
-
-    LaunchedEffect(Unit) {
-        primaryFocusRequester.requestFocus()
-    }
-
-    NuvioDialog(
-        onDismiss = onDismiss,
-        title = title,
-        subtitle = stringResource(R.string.home_poster_dialog_subtitle)
-    ) {
-        Button(
-            onClick = onDetails,
-            modifier = Modifier
-                .fillMaxWidth()
-                .focusRequester(primaryFocusRequester),
-            colors = ButtonDefaults.colors(
-                containerColor = NuvioTheme.colors.BackgroundCard,
-                contentColor = NuvioTheme.colors.TextPrimary
-            )
-        ) {
-            Text(stringResource(R.string.cw_action_go_to_details))
-        }
-
-        // Saving a title without playing it: the source list opens to pick what to save.
-        if (onDownload != null) {
-            Button(
-                onClick = onDownload,
-                modifier = Modifier.fillMaxWidth(),
-                colors = ButtonDefaults.colors(
-                    containerColor = NuvioTheme.colors.BackgroundCard,
-                    contentColor = NuvioTheme.colors.TextPrimary
-                )
-            ) {
-                Text(stringResource(R.string.vod_download_title))
-            }
-        }
-
-        Button(
-            onClick = onToggleLibrary,
-            enabled = !isLibraryPending,
-            modifier = Modifier.fillMaxWidth(),
-            colors = ButtonDefaults.colors(
-                containerColor = NuvioTheme.colors.BackgroundCard,
-                contentColor = NuvioTheme.colors.TextPrimary
-            )
-        ) {
-            Text(
-                if (showManageLists) {
-                    stringResource(R.string.library_manage_lists)
-                } else {
-                    if (isInLibrary) {
-                        stringResource(R.string.hero_remove_from_library)
-                    } else {
-                        stringResource(R.string.hero_add_to_library)
-                    }
-                }
-            )
-        }
-
-        Button(
-            onClick = onToggleWatched,
-            enabled = !isWatchedPending,
-            modifier = Modifier.fillMaxWidth(),
-            colors = ButtonDefaults.colors(
-                containerColor = NuvioTheme.colors.BackgroundCard,
-                contentColor = NuvioTheme.colors.TextPrimary
-            )
-        ) {
-            Text(
-                if (isWatched) {
-                    stringResource(R.string.hero_mark_unwatched)
-                } else {
-                    stringResource(R.string.hero_mark_watched)
-                }
-            )
-        }
-
-        if (showRate) {
-            MenuRateButton(currentRating = currentRating, onRate = onRate)
-        }
-    }
 }
 

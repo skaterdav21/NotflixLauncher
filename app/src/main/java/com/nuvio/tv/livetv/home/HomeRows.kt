@@ -40,7 +40,7 @@ data class HomeLiveRow(
     val kind: String,
     /**
      * Channels: the group (Favorites, Recently watched, a playlist group or one of your own).
-     * Sports: "" for every sport, "sport:<SPORT>", "league:<league id>" or "leagues:<id>,<id>…".
+     * Sports: "" for every sport, "sport:<SPORT>" or "league:<league id>".
      * On Demand: "recent:movie", "recent:series" or "group:<category uid>".
      */
     val source: String,
@@ -378,9 +378,6 @@ class HomeLiveRows @Inject constructor(
                 .firstOrNull { it.name == source.removePrefix("sport:") }
                 ?.let { ctx.getString(R.string.home_rows_sports_one_title, it.label) }
                 ?: ctx.getString(R.string.home_rows_sports_title)
-            HomeSportsSource.isLeagues(source) -> HomeSportsSource.leagueIds(source)
-                .mapNotNull { com.nuvio.tv.livetv.sports.SportsCatalog.league(it)?.name }
-                .let { names -> if (names.isEmpty()) ctx.getString(R.string.home_rows_sports_title) else names.joinToString(" · ") }
             source.startsWith("league:") -> com.nuvio.tv.livetv.sports.SportsCatalog.league(source.removePrefix("league:"))
                 ?.let { ctx.getString(R.string.home_rows_sports_one_title, it.name) }
                 ?: ctx.getString(R.string.home_rows_sports_title)

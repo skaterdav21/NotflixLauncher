@@ -21,10 +21,12 @@ import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withTimeoutOrNull
 
-/** A computer or NAS on the home network that offers file sharing. */
+/** A computer or NAS found on the home network that has file sharing. */
 data class FoundComputer(
-    /** Its address, which is what the share's settings are saved with. */
-    val host: String
+    /** Its IP address (what's saved in the folder's address). */
+    val host: String,
+    /** Its name, when it says one (like BRIAN-PC or DS920); null shows the address only. */
+    val name: String? = null,
 )
 
 /** What a search has found so far. */
@@ -32,26 +34,21 @@ data class NetworkSearchState(
     val found: List<FoundComputer> = emptyList(),
     /** Still looking. */
     val searching: Boolean = true,
-    /** A VPN carries this app's connections, so only devices that announce themselves are found. */
+    /** A VPN carries this app's connections, so only devices that announce themselves can be found. */
     val vpnInTheWay: Boolean = false,
     /** The TV isn't on a home network (no Wi-Fi or Ethernet address). */
-    val noNetwork: Boolean = false
+    val noNetwork: Boolean = false,
 )
 
 /**
- * "Find on network": looks for computers and NAS boxes that offer file sharing on the TV's home
- * network, two ways at once, because each finds devices the other misses:
- *
- *  - devices that announce file sharing themselves (most NAS boxes, Macs, Linux), over mDNS;
- *  - every address on the home network, checked for file sharing (Windows PCs, quiet NAS boxes).
- *
- * Devices are shown by address. Asking each one its name over NetBIOS takes most of a second
- * per device and adds little, so it isn't done.
- *
- * Takes about ten seconds; results arrive as they're found.
+ * "Find on network": looks for computers and NAS boxes with file sharing on the TV's home
+ * network, three ways at once (each finds devices the others miss):
+ *  - devices that announce file sharing themselves (most NAS boxes, Macs, Linux),
+ *  - every address on the home network, checked for file sharing (Windows PCs, quiet NAS boxes),
+ *  - then each one found is asked its name (NetBIOS), so it's shown as "BRIAN-PC", not an address.
+ * Takes about ten seconds; results come in as they're found.
  */
 object NetworkFolderFinder {
-
     private const val SERVICE_TYPE = "_smb._tcp."
     private const val ANNOUNCE_LISTEN_MS = 9_000L
     private const val PARALLEL_CHECKS = 48
@@ -65,18 +62,28 @@ object NetworkFolderFinder {
         var state = NetworkSearchState(vpnInTheWay = vpn, noNetwork = home == null)
 
         suspend fun publish(searching: Boolean = true) {
-            val list = found.values.sortedBy { SmbDiscovery.ipv4ToLong(it.host) ?: Long.MAX_VALUE }
+            val list = found.values.sortedWith(
+                compareBy<FoundComputer> { it.name == null }
+                    .thenBy { it.name?.lowercase() }
+                    .thenBy { SmbDiscovery.ipv4ToLong(it.host) ?: Long.MAX_VALUE }
+            )
             val next = synchronized(lock) { state.copy(found = list, searching = searching).also { state = it } }
             send(next)
         }
 
-        fun add(host: String) { found[host] = FoundComputer(host) }
+        fun add(host: String, name: String?) {
+            found.compute(host) { _, old ->
+                FoundComputer(host, old?.name ?: name?.takeIf { it.isNotBlank() })
+            }
+        }
 
         publish()
         coroutineScope {
             // 1. Devices that announce file sharing.
-            launch { listenForAnnounced(app) { host -> add(host); publish() } }
-            // 2. Every address on the home network.
+            launch {
+                listenForAnnounced(app) { host, name -> add(host, name); publish() }
+            }
+            // 2. Every address on the home network, then 3. each one's name.
             if (home != null) launch {
                 val (ip, prefix, network) = home
                 val gate = Semaphore(PARALLEL_CHECKS)
@@ -86,8 +93,15 @@ object NetworkFolderFinder {
                             SmbDiscovery.hasFileSharing(address, bind = { s -> network?.bindSocket(s) })
                         }
                         if (!open) return@launch
-                        add(address)
+                        add(address, null)
                         publish()
+                        if (found[address]?.name == null) {
+                            val name = SmbDiscovery.netbiosName(address, bind = { s -> network?.bindSocket(s) })
+                            if (name != null) {
+                                found.computeIfPresent(address) { _, old -> if (old.name == null) old.copy(name = name) else old }
+                                publish()
+                            }
+                        }
                     }
                 }
             }
@@ -96,8 +110,8 @@ object NetworkFolderFinder {
     }.flowOn(Dispatchers.IO)
 
     /**
-     * The TV's own address on its home network (Ethernet first, then Wi-Fi, never a VPN), its
-     * prefix length, and that network, so the checks can be tied to it.
+     * The TV's own address on its home network (Ethernet first, then Wi-Fi; never a VPN), its
+     * prefix length, and that network (to tie checks to it, past a VPN where Android allows).
      */
     private fun homeNetwork(context: Context): Triple<String, Int, Network?>? {
         val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager ?: return null
@@ -122,7 +136,7 @@ object NetworkFolderFinder {
         return Triple(best.second.address.hostAddress ?: return null, best.second.prefixLength, best.third)
     }
 
-    /** True when this app's own connections go through a VPN, where address checks may not get through. */
+    /** True when this app's own connections go through a VPN (then the address checks may not get through). */
     private fun vpnCarriesApp(context: Context): Boolean = runCatching {
         val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
         cm.getNetworkCapabilities(cm.activeNetwork)?.hasTransport(NetworkCapabilities.TRANSPORT_VPN) == true
@@ -130,9 +144,9 @@ object NetworkFolderFinder {
 
     /**
      * Listens for devices announcing file sharing for a few seconds, calling [onFound] with each
-     * one's address. Android resolves these one at a time, so they're queued.
+     * one's IPv4 address and name. Android looks these up one at a time, so they're queued.
      */
-    private suspend fun listenForAnnounced(context: Context, onFound: suspend (String) -> Unit) {
+    private suspend fun listenForAnnounced(context: Context, onFound: suspend (String, String) -> Unit) {
         val nsd = context.getSystemService(Context.NSD_SERVICE) as? NsdManager ?: return
         val queue = Channel<NsdServiceInfo>(Channel.UNLIMITED)
         val listener = object : NsdManager.DiscoveryListener {
@@ -150,7 +164,8 @@ object NetworkFolderFinder {
                     val resolved = withTimeoutOrNull(3_000) { resolve(nsd, info) } ?: continue
                     @Suppress("DEPRECATION")
                     val address = resolved.host as? Inet4Address ?: continue
-                    address.hostAddress?.let { onFound(it) }
+                    val host = address.hostAddress ?: continue
+                    onFound(host, resolved.serviceName ?: info.serviceName ?: host)
                 }
             }
         } finally {

@@ -74,7 +74,7 @@ object LineSpeedTest {
             ?: throw Exception(context.getString(R.string.network_fast_error_token_missing))
 
         // 3. Fetch CDN URLs from the speed-test API
-        val apiJson = (URL("https://api.fast.com/netflix/speedtest/v2?https=true&token=$token&urlCount=5") // Launcher: 5 × 4 = 20 downloads at once, not 60, on TV boxes
+        val apiJson = (URL("https://api.fast.com/netflix/speedtest/v2?https=true&token=$token&urlCount=5") // 5 × 4 = 20 downloads at once, not 60, on TV boxes
             .openConnection() as HttpURLConnection).run {
             connectTimeout = 5_000
             readTimeout = 10_000

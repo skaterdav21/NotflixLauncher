@@ -12,11 +12,8 @@ import com.liskovsoft.mediaserviceinterfaces.data.MediaGroup
 import com.liskovsoft.mediaserviceinterfaces.data.MediaItem
 import com.liskovsoft.mediaserviceinterfaces.data.MediaItemFormatInfo
 import com.liskovsoft.mediaserviceinterfaces.data.SearchOptions
-import com.liskovsoft.sharedutils.prefs.GlobalPreferences
-import com.liskovsoft.youtubeapi.service.YouTubeServiceManager
 import com.liskovsoft.youtubeapi.service.internal.MediaServiceData
 import com.nuvio.tv.data.local.PlayerSettingsDataStore
-import com.nuvio.tv.ui.screens.player.seekpreview.YouTubeStoryboardCache
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CompletableDeferred
@@ -244,6 +241,31 @@ class YouTubeViewModel @Inject constructor(
     // Declared before init: init calls selectTab, which reads this map.
     private val tabCache = mutableMapOf<YtTab, Pair<YtUiState, Long>>()
 
+    // Declared before init, which registers it: new links when YouTube refuses the playing ones.
+    private val streamRefreshSource = object : OneTubeStreamRefresh.Source {
+        // The engine keeps the last video's links too; drop both, or the next lookup gets them back.
+        override fun forget(videoId: String) {
+            resolved.remove(videoId)
+            runCatching { service.invalidatePlaybackCache() }
+        }
+
+        override suspend fun refresh(videoId: String): YtPlayable? {
+            val old = resolved.remove(videoId)
+            inflight.remove(videoId)?.cancel()
+            runCatching { service.invalidatePlaybackCache() }
+            return withContext(Dispatchers.IO) {
+                runCatching { resolveBlocking(videoId, old?.title.orEmpty(), old?.poster) }
+                    .onFailure { Log.w(TAG, "refresh $videoId failed", it) }
+                    .getOrNull()
+            }?.also { resolved[videoId] = it }
+        }
+    }
+
+    override fun onCleared() {
+        OneTubeStreamRefresh.unregister(streamRefreshSource)
+        super.onCleared()
+    }
+
     init {
         // Clear an old experiment flag: VLC's adaptive HLS path crashes on YouTube manifests.
         runCatching {
@@ -252,9 +274,7 @@ class YouTubeViewModel @Inject constructor(
         }
         selectTab(YouTubeSettings.lastTab(context))
         YouTubeMpdServer.attach(context.cacheDir)
-        // A killed process can leave sprite sheets behind; they are only useful while a
-        // player is open, so sweep them before a new one starts.
-        YouTubeStoryboardCache.cleanup(context)
+        OneTubeStreamRefresh.register(streamRefreshSource)
         // Keep the caption keep-list in step with Playback > Subtitles. Reading the whole
         // settings flow is cheap here and avoids a DataStore read for every video lookup.
         viewModelScope.launch {
@@ -667,11 +687,21 @@ class YouTubeViewModel @Inject constructor(
                 Log.e(TAG, "couldn't load $label", e)
                 _state.update {
                     if (e is NoSuchElementException) it.copy(loading = false)
-                    else it.copy(loading = false, error = e.message ?: text(R.string.onetube_load_failed))
+                    else it.copy(loading = false, error = friendlyLoadError(e))
                 }
             }
             _state.update { it.copy(loading = false) }
             fetchDeArrow()
+        }
+    }
+
+    /** The message for a feed that failed. The engine's "fromNullable" wording means it got nothing back, not a fault the viewer can act on. */
+    private fun friendlyLoadError(e: Throwable): String {
+        val message = e.message
+        return if (message != null && message.contains("fromNullable")) {
+            text(R.string.onetube_error_unavailable)
+        } else {
+            message ?: text(R.string.onetube_load_failed)
         }
     }
 
@@ -736,7 +766,7 @@ class YouTubeViewModel @Inject constructor(
                     _state.update {
                         // "Nothing came back" is an empty page, not a broken connection.
                         if (e is NoSuchElementException) it.copy(loading = false)
-                        else it.copy(loading = false, error = e.message ?: text(R.string.onetube_load_failed))
+                        else it.copy(loading = false, error = friendlyLoadError(e))
                     }
                 }
             )
@@ -1137,6 +1167,8 @@ class YouTubeViewModel @Inject constructor(
             else -> YtKind.VIDEO
         }
         if (kind == YtKind.VIDEO && i.videoId == null) return null
+        // Auto-generated mixes ("RD…" ids) can't be loaded by the engine, so they aren't shown at all.
+        if (kind == YtKind.PLAYLIST && i.playlistId?.startsWith("RD") == true) return null
         val base = YtItem(
             kind = kind,
             videoId = i.videoId,
@@ -1218,17 +1250,6 @@ class YouTubeViewModel @Inject constructor(
             Log.i(TAG, "lookup with client=${info.clientInfo?.clientName} at ${since()}ms")
         }
         if (info.isUnplayable) error(friendlyReason(info.playabilityReason))
-        // The seek preview uses YouTube's sprite sheets, so it has no need for a second decoder.
-        // Some playback clients omit storyboards from their response; fetch those in the background
-        // through the older video-info path rather than delaying playback.
-        if (info.isLive) {
-            YouTubeStoryboards.clear(videoId)
-        } else {
-            val directStoryboard = runCatching { info.createStoryboard() }.getOrNull()
-            Log.i(TAG, "storyboard video=$videoId direct=${directStoryboard != null}")
-            YouTubeStoryboards.put(videoId, directStoryboard)
-            if (directStoryboard == null) YouTubeStoryboards.ensure(videoId)
-        }
         Log.i(TAG, "formats video=$videoId dash=${info.containsDashFormats()} " +
             "sabr=${info.containsSabrFormats()} hls=${info.containsHlsUrl()} " +
             "adaptive=${info.adaptiveFormats?.size} urlFormats=${info.urlFormats?.size ?: 0} " +
@@ -1249,6 +1270,7 @@ class YouTubeViewModel @Inject constructor(
                 ?: info.urlFormats?.firstOrNull()?.url
         } ?: error(text(R.string.onetube_no_stream))
         Log.i(TAG, "ready $videoId after ${since()}ms")
+        OneTubeStreamRefresh.noteClient(videoId, info.clientInfo?.clientName)
         // Stream URLs are tied to the client that asked for them, so the player has to present
         // the same user-agent.
         val headers = info.clientInfo?.userAgent?.takeIf { it.isNotBlank() }
@@ -1524,6 +1546,7 @@ class YouTubeViewModel @Inject constructor(
             return
         }
         val id = item.videoId ?: return
+        val pressedAt = android.os.SystemClock.elapsedRealtime()
         Log.i(TAG, "activate video=$id title=${item.title}")
         // A second press while this video is already being looked up is the same request, not a new one.
         // Checking the marker rather than the cache also covers the gap before the lookup is launched.
@@ -1538,13 +1561,17 @@ class YouTubeViewModel @Inject constructor(
         _resolving.value = id
         viewModelScope.launch {
             try {
+                val cachedBefore = resolved[id]?.isFresh == true
                 val result = lookup(item).await()
+                Log.i(TAG, "timing lookup video=$id ms=${android.os.SystemClock.elapsedRealtime() - pressedAt} " +
+                    "cached=$cachedBefore ok=${result.isSuccess}")
                 // Another card was picked while this one was still looking up, so this one is stale.
                 if (_resolving.value != id) return@launch
                 result.fold(
                     onSuccess = {
                         lastPlayedVideoId = item.videoId
                         rememberPlayed(item)
+                        Log.i(TAG, "timing ready video=$id totalMs=${android.os.SystemClock.elapsedRealtime() - pressedAt}")
                         onReady(it)
                     },
                     onFailure = { _error.value = it.message ?: text(R.string.onetube_play_failed) }
@@ -1580,6 +1607,8 @@ class YouTubeViewModel @Inject constructor(
         if (info.isUnplayable) return false
         // Live HLS works from these clients; their URLs for finished videos usually give a 403.
         if (!info.isLive && info.clientInfo?.clientName in BROKEN_CLIENTS) return false
+        // YouTube refused this client's links earlier in the session (see OneTubeStreamRefresh).
+        if (!info.isLive && OneTubeStreamRefresh.isRefused(info.clientInfo?.clientName)) return false
         if (info.isLive) {
             // A live answer that only has adaptive DASH can be a dynamic manifest the player
             // can't use. Try the next client: another one usually has HLS or YouTube's own

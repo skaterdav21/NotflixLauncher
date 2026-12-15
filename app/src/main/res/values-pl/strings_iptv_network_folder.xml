@@ -2,8 +2,6 @@
 <resources>
     <string name="iptv_storage_network_folder">"Folder sieciowy (%1$s)"</string>
     <string name="iptv_settings_network_folder">"Folder sieciowy"</string>
-    <string name="iptv_settings_network_folder_set_up">"Folder sieciowy (NAS lub komputer)…"</string>
-    <string name="iptv_settings_network_folder_change">"Zmień folder sieciowy…"</string>
     <string name="iptv_settings_network_folder_row_subtitle">"Każde nagranie trafia najpierw tutaj; każda gotowa część jest kopiowana do folderu sieciowego, sprawdzana i usuwana z tego urządzenia."</string>
     <string name="iptv_settings_network_space">"Miejsce na tym urządzeniu"</string>
     <string name="iptv_settings_network_space_subtitle">"Najnowsza część każdego nagrania czeka tu na skopiowanie. Jeśli folder sieciowy jest przez chwilę niedostępny, nagranie zatrzymuje się czysto, gdy to miejsce się zapełni, zachowując to, co ma."</string>
@@ -50,4 +48,12 @@
     <string name="iptv_network_find_create">"Utwórz"</string>
     <string name="iptv_network_find_bad_folder_name">"Wpisz nazwę folderu bez \\ / : * ? \" &lt; > ani |"</string>
     <string name="iptv_network_find_loading_folders">"Wczytywanie folderów…"</string>
+    <string name="iptv_network_home_address">Adres domowy</string>
+    <string name="iptv_network_away_address">Adres poza domem (opcjonalnie)</string>
+    <string name="iptv_network_away_hint">IP lub nazwa hosta Tailscale</string>
+    <string name="iptv_network_away_bad_address">Wpisz tylko adres IP lub nazwę hosta poza domem.</string>
+    <string name="iptv_network_location">Lokalizacja Folderu sieciowego</string>
+    <string name="iptv_network_location_description">Przełączaj adresy tego samego folderu udostępnionego.</string>
+    <string name="iptv_network_location_home">Strona główna</string>
+    <string name="iptv_network_location_away">Poza domem</string>
 </resources>

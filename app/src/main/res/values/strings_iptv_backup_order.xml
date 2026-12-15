@@ -8,7 +8,7 @@
     <string name="iptv_backup_order_title">"Channel Order"</string>
     <string name="iptv_backup_order_row_subtitle">"How Backups, Quick Channels and Sports game pages sort a channel\'s feeds, and which one Sports picks"</string>
     <string name="iptv_backup_order_gear_hint">"Headings and their order"</string>
-    <string name="iptv_backup_order_group_by">"Group by"</string>
+    <string name="iptv_backup_order_group_by">"Group By"</string>
     <string name="iptv_backup_order_group_by_hint">"OK changes it. Inside each heading, channels follow the other order below"</string>
     <string name="iptv_backup_order_by_source">"Playlist / add-on"</string>
     <string name="iptv_backup_order_by_quality">"Quality"</string>
@@ -22,6 +22,6 @@
     <string name="iptv_backup_order_qualities">"Quality order"</string>
     <string name="iptv_backup_order_qualities_hint">"put FHD above 4K if 4K struggles on this TV"</string>
     <string name="iptv_backup_order_quality_unknown">"Quality not in the name"</string>
-    <string name="iptv_backup_order_reset">"Back to default order"</string>
+    <string name="iptv_backup_order_reset">"Back to Default Order"</string>
     <string name="iptv_backup_order_no_sources">"No playlists or add-ons yet"</string>
 </resources>

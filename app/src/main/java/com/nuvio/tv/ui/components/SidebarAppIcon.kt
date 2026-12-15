@@ -22,7 +22,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 /**
- * Launcher: an app's logo in the side menu (a pinned app, or the app playing). A one-colour [glyph] is tinted exactly
+ * An app's logo in the side menu (a pinned app, or the app playing). A one-colour [glyph] is tinted exactly
  * like the menu's own icons. Any other logo is shown grey, shaded with the same [tint], focused or not, so it matches
  * the pages around it.
  */
@@ -50,12 +50,12 @@ fun SidebarAppIcon(
     Image(bitmap = bitmap, contentDescription = null, colorFilter = filter, modifier = modifier)
 }
 
-/** Launcher: how long the side menu's playing dot and playing app take to fade in or out. */
+/** How long the side menu's playing dot and playing app take to fade in or out. */
 object SidebarFade {
     const val MILLIS = 450
 }
 
-/** Launcher: the small dot on whatever is playing right now; fades in and out with [visible]. */
+/** The small dot on whatever is playing right now; fades in and out with [visible]. */
 @Composable
 fun SidebarPlayingDot(visible: Boolean, color: Color, modifier: Modifier = Modifier, size: Dp = 9.dp) {
     val alpha by animateFloatAsState(if (visible) 1f else 0f, tween(SidebarFade.MILLIS), label = "playingDot")
@@ -64,7 +64,7 @@ fun SidebarPlayingDot(visible: Boolean, color: Color, modifier: Modifier = Modif
 }
 
 /**
- * Launcher: an app that is in the side menu only because it plays fades in when it arrives and out when it goes
+ * An app that is in the side menu only because it plays fades in when it arrives and out when it goes
  * ([leaving]); null for every other entry, which shows as usual.
  */
 @Composable

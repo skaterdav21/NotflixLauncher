@@ -15,7 +15,6 @@
     <!-- Add a row -->
     <string name="home_rows_add_title">Add a row</string>
     <string name="home_rows_add_subtitle">It goes at the top of Home. Move it from this list like any other row.</string>
-    <string name="home_rows_add_hint">Pick what the row shows.</string>
     <string name="home_rows_section_live">Live TV</string>
     <string name="home_rows_section_sports">Sports</string>
     <string name="home_rows_pick_favorites">Favorites</string>
@@ -28,7 +27,6 @@
     <string name="home_rows_pick_my_group_title">Pick one of your groups</string>
     <string name="home_rows_pick_sports_all">Live now: all sports</string>
     <string name="home_rows_pick_sports_all_hint">On now, then starting soon</string>
-    <string name="home_rows_pick_sports_all_detail">Games on right now that have a channel, then games about to start. When nothing is on, the next games coming up. The same cards as the Sports page.</string>
     <string name="home_rows_pick_sports_one">Live now: one league or sport</string>
     <string name="home_rows_pick_sports_one_title">Pick a sport or league</string>
     <string name="home_rows_sports_heading">Sports</string>
@@ -91,7 +89,6 @@
     <string name="home_rows_shape_landscape">Landscape</string>
     <string name="home_rows_option_remove">Remove this row</string>
     <string name="home_rows_vod_continue_title">Continue Watching On Demand</string>
-    <string name="home_rows_vod_continue_hint">The movies and episodes from your provider that you started and haven\'t finished, last watched first. OK picks up where you left off</string>
     <string name="home_rows_add_pick_subtitle">Pick one. It becomes its own row on Home.</string>
     <string name="home_rows_add_position">%1$d of %2$d</string>
     <string name="home_rows_add_keys_main">OK to pick · Back to close</string>
@@ -115,7 +112,6 @@
     <string name="home_rows_until">"Until %1$s"</string>
     <string name="home_rows_playlist_names">"Playlist name in row titles"</string>
     <string name="home_rows_playlist_names_hint">"Live TV and On Demand rows from a playlist\'s group show which playlist it is (UK: Entertainment - HBStrong)."</string>
-    <string name="home_rows_limit_all">"All"</string>
     <!-- Home's hero for a highlighted Live TV or Sports card -->
     <string name="home_hero_live">LIVE</string>
     <string name="home_hero_min_left">%1$d min left</string>

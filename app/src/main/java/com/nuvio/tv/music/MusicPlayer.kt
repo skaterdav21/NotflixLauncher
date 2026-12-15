@@ -5,6 +5,7 @@ import android.content.Intent
 import android.media.AudioManager
 import android.net.Uri
 import android.os.SystemClock
+import android.util.Log
 import android.view.KeyEvent
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
@@ -114,6 +115,8 @@ object MusicPlayer {
     private var resumePositionMs: Long = 0L
     /** Prepare the next track without starting audio (used while its music video is open). */
     private var startPaused = false
+    /** The next [playCurrent] reloads the same track mid-way: no fade-in, not counted as played again. */
+    private var reloadingCurrent = false
 
     /** Headers for the track currently being resolved, read when each data source is opened. */
     @Volatile
@@ -269,7 +272,7 @@ object MusicPlayer {
     }
 
     /**
-     * Launcher: plays [song] alone, from [positionMs]. Used for a OneTube video carried on as audio
+     * Plays [song] alone, from [positionMs]. Used for a OneTube video carried on as audio
      * (OneTubeBackground); like any new track, it becomes the queue.
      */
     fun playFrom(song: Song, positionMs: Long) {
@@ -288,6 +291,8 @@ object MusicPlayer {
         when {
             p.isPlaying -> p.pause()
             p.playbackState == Player.STATE_ENDED || p.mediaItemCount == 0 -> playCurrent()
+            // Stopped by an error: play() alone does nothing then. Look the track up again.
+            p.playbackState == Player.STATE_IDLE -> reloadCurrent(play = true)
             else -> p.play()
         }
     }
@@ -314,7 +319,7 @@ object MusicPlayer {
      */
     fun onLeaveMusicScreen() {
         if (MusicSettings.keepPlayingWhileBrowsing.value) return
-        // Launcher: a OneTube video carried on as audio has its own setting (OneTube → background).
+        // A OneTube video carried on as audio has its own setting (OneTube → background).
         if (com.nuvio.tv.youtube.OneTubeBackground.owns(_state.value.song)) return
         if (_state.value.isPlaying || _state.value.isBuffering) pause()
     }
@@ -327,7 +332,7 @@ object MusicPlayer {
     fun next(auto: Boolean = false) {
         val current = _state.value
         if (current.queue.isEmpty()) return
-        // Launcher: a OneTube video carried on as audio ends like the video would: no repeat, no music radio after it.
+        // A OneTube video carried on as audio ends like the video would: no repeat, no music radio after it.
         if (auto && com.nuvio.tv.youtube.OneTubeBackground.owns(current.song)) {
             player?.pause()
             _state.update { it.copy(isPlaying = false, positionMs = it.durationMs) }
@@ -701,6 +706,8 @@ object MusicPlayer {
         val p = player ?: return
         val paused = startPaused
         startPaused = false
+        val reloading = reloadingCurrent
+        reloadingCurrent = false
         resetListenTracking()
         videoJob?.cancel()
         resolvedVideoSong = null
@@ -721,7 +728,7 @@ object MusicPlayer {
                     isBuffering = true,
                     isPlaying = false,
                     playbackSource = sourceLabel(song),
-                    positionMs = 0L,
+                    positionMs = if (resumeVideoId == song.videoId) resumePositionMs else 0L,
                     durationMs = song.durationMillis(),
                     error = null,
                     videoAvailable = false,
@@ -740,8 +747,8 @@ object MusicPlayer {
                 p.prepare()
                 if (paused) p.playWhenReady = false else {
                     p.play()
-                    startFadeIn()
-                    if (!com.nuvio.tv.youtube.OneTubeBackground.owns(song)) MusicLibrary.recordPlayed(song)
+                    if (reloading) p.volume = 1f else startFadeIn()
+                    if (!reloading && !com.nuvio.tv.youtube.OneTubeBackground.owns(song)) MusicLibrary.recordPlayed(song)
                 }
                 _state.update {
                     it.copy(isBuffering = false, playbackSource = sourceLabel(song))
@@ -759,8 +766,8 @@ object MusicPlayer {
                 p.prepare()
                 if (paused) p.playWhenReady = false else {
                     p.play()
-                    startFadeIn()
-                    if (!com.nuvio.tv.youtube.OneTubeBackground.owns(song)) MusicLibrary.recordPlayed(song)
+                    if (reloading) p.volume = 1f else startFadeIn()
+                    if (!reloading && !com.nuvio.tv.youtube.OneTubeBackground.owns(song)) MusicLibrary.recordPlayed(song)
                 }
                 _state.update {
                     it.copy(isBuffering = false, playbackSource = "Download")
@@ -778,8 +785,8 @@ object MusicPlayer {
                     p.prepare()
                     if (paused) p.playWhenReady = false else {
                         p.play()
-                        startFadeIn()
-                        if (!com.nuvio.tv.youtube.OneTubeBackground.owns(song)) MusicLibrary.recordPlayed(song)
+                        if (reloading) p.volume = 1f else startFadeIn()
+                        if (!reloading && !com.nuvio.tv.youtube.OneTubeBackground.owns(song)) MusicLibrary.recordPlayed(song)
                     }
                     _state.update {
                         it.copy(isBuffering = false, playbackSource = sourceLabel(song, stream))
@@ -866,7 +873,7 @@ object MusicPlayer {
         fadeJob?.cancel()
         fadeOutStarted = false
         val p = player ?: return
-        // Launcher: a OneTube video carried on as audio picks up mid-sentence: no fade.
+        // A OneTube video carried on as audio picks up mid-sentence: no fade.
         val seconds = if (com.nuvio.tv.youtube.OneTubeBackground.owns(_state.value.song)) 0 else MusicSettings.fadeSeconds.value
         if (seconds <= 0) {
             p.volume = 1f
@@ -969,6 +976,11 @@ object MusicPlayer {
         }
 
         override fun onPlayerError(error: PlaybackException) {
+            if (MusicStreamRecovery.shouldRetry(_state.value.song, error)) {
+                Log.i("MusicPlayer", "links refused for ${_state.value.song?.videoId}; looking it up again")
+                reloadCurrent(play = player?.playWhenReady != false)
+                return
+            }
             _state.update {
                 it.copy(
                     isPlaying = false,
@@ -978,6 +990,28 @@ object MusicPlayer {
                 )
             }
         }
+    }
+
+    /**
+     * Looks the current track up again with fresh links and carries on from where it stopped:
+     * after YouTube refused its links, or when Play is pressed on a track an error stopped.
+     */
+    private fun reloadCurrent(play: Boolean) {
+        val p = player ?: return
+        val song = _state.value.queue.getOrNull(_state.value.index) ?: return
+        val at = p.currentPosition.takeIf { it > 0L } ?: _state.value.positionMs
+        MusicStreamResolver.forget(song.videoId)
+        resumeVideoId = song.videoId
+        resumePositionMs = at.coerceAtLeast(0L)
+        startPaused = !play
+        reloadingCurrent = true
+        playCurrent()
+    }
+
+    /** A track is loaded but an error stopped it (play() alone does nothing then). */
+    private fun stoppedByError(): Boolean {
+        val p = player ?: return false
+        return p.playbackState == Player.STATE_IDLE && p.mediaItemCount > 0
     }
 
     /** Saves the current queue and playhead without waiting for the next tick. */
@@ -1017,7 +1051,7 @@ object MusicPlayer {
         resumePositionMs = resumeAt
     }
 
-    // Launcher: called before prepare(), so loading starts at the resume point and nothing from the start plays first.
+    // Called before prepare(), so loading starts at the resume point and nothing from the start plays first.
     private fun applyResumePosition(p: ExoPlayer, song: Song) {
         val id = resumeVideoId ?: return
         if (id != song.videoId) return
@@ -1027,7 +1061,7 @@ object MusicPlayer {
         if (position > 0L) runCatching { p.seekTo(position) }
     }
 
-    /** Launcher: where the track is right now, to the millisecond (the state's position ticks less often). */
+    /** Where the track is right now, to the millisecond (the state's position ticks less often). */
     fun currentPositionMs(): Long = player?.currentPosition ?: _state.value.positionMs
 
     /**
@@ -1050,6 +1084,14 @@ object MusicPlayer {
                 previous()
                 SessionResult.RESULT_SUCCESS
             }
+            // Play from the system's media controls after an error: look the track up again
+            // instead of replaying the refused links (not RESULT_SUCCESS, so the default is skipped).
+            Player.COMMAND_PLAY_PAUSE -> if (stoppedByError()) {
+                toggle()
+                SessionResult.RESULT_INFO_SKIPPED
+            } else {
+                super.onPlayerCommandRequest(session, controller, command)
+            }
             else -> super.onPlayerCommandRequest(session, controller, command)
         }
 
@@ -1067,6 +1109,15 @@ object MusicPlayer {
                 KeyEvent.KEYCODE_MEDIA_PREVIOUS -> {
                     if (event.action == KeyEvent.ACTION_DOWN) previous()
                     true
+                }
+                // The remote's play/pause key after an error: same as Play on screen.
+                KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE,
+                KeyEvent.KEYCODE_MEDIA_PLAY,
+                KeyEvent.KEYCODE_HEADSETHOOK -> if (stoppedByError()) {
+                    if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) toggle()
+                    true
+                } else {
+                    super.onMediaButtonEvent(session, controller, intent)
                 }
                 else -> super.onMediaButtonEvent(session, controller, intent)
             }

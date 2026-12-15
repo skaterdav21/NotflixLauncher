@@ -1,7 +1,5 @@
 package com.nuvio.tv.livetv.player
 
-import android.app.Application
-
 import android.net.Uri
 import android.os.Looper
 import androidx.media3.common.Player
@@ -38,7 +36,7 @@ import java.util.concurrent.TimeUnit
 
 @UnstableApi
 @RunWith(RobolectricTestRunner::class)
-@Config(application = Application::class, manifest = Config.NONE, sdk = [34])
+@Config(manifest = Config.NONE, sdk = [34])
 class FastRewindControllerTest {
     @get:Rule val temporary = TemporaryFolder()
     private lateinit var controller: LiveTvPlaybackController

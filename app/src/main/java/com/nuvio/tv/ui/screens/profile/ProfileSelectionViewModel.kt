@@ -259,7 +259,7 @@ class ProfileSelectionViewModel @Inject constructor(
                 // Creating the second profile swaps the app to "Who's watching?" and clears this
                 // ViewModel mid-way; the age limit and the push must still land (promoter 09-11).
                 withContext(NonCancellable) {
-                val created = profileManager.createProfile(
+                val created = profileSyncService.createProfile(
                     name = name,
                     avatarColorHex = avatarColorHex,
                     usesPrimaryAddons = usesPrimaryLibrary,
@@ -273,7 +273,6 @@ class ProfileSelectionViewModel @Inject constructor(
                 }
                 if (profile != null) {
                     if (ageLimit != null) ageLimitStore.set(profile.id, ageLimit)
-                    profileSyncService.pushToRemote()
                     copyFromProfileId?.let { sourceProfileId ->
                         copyLiveTvChoices(sourceProfileId, profile.id, keepMatched)
                     }
@@ -406,7 +405,6 @@ class ProfileSelectionViewModel @Inject constructor(
     fun deleteProfile(id: Int) {
         viewModelScope.launch {
             runCatching { liveTvPreferences.stopMatching(id, keepCopy = false) }
-            liveTvPreferences.removeProfileData(id)
             profileManager.deleteProfile(id)
             profileSyncService.deleteProfileData(id)
             profileSyncService.pushToRemote()

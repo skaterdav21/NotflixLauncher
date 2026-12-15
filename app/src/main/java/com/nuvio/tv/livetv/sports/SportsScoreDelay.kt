@@ -3,6 +3,7 @@ package com.nuvio.tv.livetv.sports
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import com.nuvio.tv.R
 
 /**
  * Score Delay (Sports settings): IPTV streams run behind the live feed, so a goal could show in the
@@ -88,10 +89,9 @@ internal class SportsScoreDelay {
         val CHOICES = listOf(0, 15, 30, 60, 120, 180, 300)
 
         fun label(seconds: Int): String = when {
-            seconds <= 0 -> "Off"
-            seconds < 60 -> "$seconds seconds"
-            seconds == 60 -> "1 minute"
-            else -> "${seconds / 60} minutes"
+            seconds <= 0 -> sportsText(R.string.sportsui_delay_off)
+            seconds < 60 -> sportsText(R.string.sportsui_delay_seconds, seconds)
+            else -> sportsText(R.string.sportsui_delay_minutes, seconds / 60)
         }
 
         /**

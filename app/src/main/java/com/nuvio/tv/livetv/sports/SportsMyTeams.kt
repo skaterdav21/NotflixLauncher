@@ -40,12 +40,10 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.key
@@ -64,6 +62,7 @@ import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
 import java.util.Locale
+import com.nuvio.tv.R
 
 /*
  * My Teams as rows, like a TV app's home: the next big game (with the video window beside it),
@@ -79,9 +78,9 @@ internal fun dayWord(ms: Long, now: Long): String {
     }.timeInMillis
     val diff = Math.round((day(ms) - day(now)) / 86_400_000.0).toInt()
     return when (diff) {
-        0 -> "Today"
-        1 -> "Tomorrow"
-        -1 -> "Yesterday"
+        0 -> sportsText(R.string.sportsui_today)
+        1 -> sportsText(R.string.sportsui_tomorrow)
+        -1 -> sportsText(R.string.sportsui_yesterday)
         else -> SimpleDateFormat("EEE d MMM", Locale.getDefault()).format(Date(ms))
     }
 }
@@ -89,8 +88,8 @@ internal fun dayWord(ms: Long, now: Long): String {
 /** When a game is, for a card's footer: the clock when it's on, "Today 8:00 PM", "FT · Sat 17 Oct". */
 internal fun whenLabel(ev: SportsEvent, now: Long, use24h: Boolean, hideScores: Boolean): String = when (ev.state) {
     GameState.LIVE -> cornerStatus(ev, use24h, hideScores)
-    GameState.POST -> (ev.status?.takeIf { it.length <= 6 } ?: "Final") + " · " + dayWord(ev.startMs, now)
-    GameState.OFF -> (ev.status ?: "Postponed") + " · " + dayWord(ev.startMs, now)
+    GameState.POST -> (ev.status?.takeIf { it.length <= 6 } ?: sportsText(R.string.sportsui_final)) + " · " + dayWord(ev.startMs, now)
+    GameState.OFF -> (ev.status ?: sportsText(R.string.sportsui_postponed)) + " · " + dayWord(ev.startMs, now)
     GameState.PRE -> dayWord(ev.startMs, now) + if (ev.hasTime) " " + formatClock(ev.startMs, use24h) else ""
 }
 
@@ -146,8 +145,6 @@ internal fun MyTeamsRows(
     jumpToHero: Int = 0,
     onOpen: (SportsEvent) -> Unit,
     onQuickWatch: (SportsEvent) -> Unit,
-    /** OK on a game card: play its first channel (or open the page when it has none). */
-    onPlay: (SportsEvent) -> Unit,
     onPick: () -> Unit
 ) {
     val playingId = playingKey?.let { key ->
@@ -282,7 +279,7 @@ internal fun MyTeamsRows(
                     reminded = follows.reminders.any { it.eventId == shownEv.id },
                     modifier = Modifier.weight(1.25f).fillMaxHeight().focusRequester(heroReq)
                         .onFocusChanged { heroFocused = it.isFocused; if (it.isFocused) { previewId = null; onFocusKey("hero") } }
-                        // Fork: swipe the hero card to change game on a phone
+                        // Swipe the hero card to change game on a phone
                         .then(if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) Modifier.pointerInput(heroes.size, heroAt) {
                             var dx = 0f
                             detectHorizontalDragGestures(
@@ -292,8 +289,8 @@ internal fun MyTeamsRows(
                         } else Modifier),
                     // Round and round: past the last game back to the first (and left from the first to the last).
                     onStep = { d -> heroIndex = Math.floorMod(heroAt + d, heroes.size) },
-                    onClick = { onPlay(hero) },
-                    onLongClick = { onOpen(hero) }
+                    onClick = { onOpen(hero) },
+                    onLongClick = { onQuickWatch(hero) }
                 )
                 viewModel?.let { vm ->
                     Spacer(Modifier.width(16.dp))
@@ -309,22 +306,22 @@ internal fun MyTeamsRows(
                 ) {
                     LiveText(
                         when {
-                            follows.isEmpty -> "Follow teams and leagues to see their games here."
-                            sport != null -> "Nothing coming up in ${sport.label} yet."
-                            else -> "Nothing coming up yet."
+                            follows.isEmpty -> sportsText(R.string.sportsui_follow_to_see)
+                            sport != null -> sportsText(R.string.sportsui_nothing_in_sport, sport.label)
+                            else -> sportsText(R.string.sportsui_nothing_coming_up)
                         },
                         size = 18.sp, weight = FontWeight.Bold
                     )
                     Spacer(Modifier.height(10.dp))
-                    SportsAction("✎  Follow Teams & Leagues", modifier = Modifier.focusRequester(heroReq), onClick = onPick)
+                    SportsAction("✎  " + sportsText(R.string.sportsui_follow_teams_leagues), modifier = Modifier.focusRequester(heroReq), onClick = onPick)
                 }
-                if (videoOn && !com.nuvio.tv.mobile.MobileMode.scaffoldShown) { // Fork: a phone stacks the player instead
+                if (videoOn && !com.nuvio.tv.mobile.MobileMode.scaffoldShown) { // A phone stacks the player instead
                     Spacer(Modifier.width(16.dp))
                     videoSlot(Modifier.fillMaxHeight().aspectRatio(16f / 9f))
                 }
             }
         }
-        // Fork: on a phone the player sits under the hero card, full width
+        // On a phone the player sits under the hero card, full width
         if (videoOn && com.nuvio.tv.mobile.MobileMode.scaffoldShown) {
             Spacer(Modifier.height(8.dp))
             videoSlot(Modifier.fillMaxWidth().aspectRatio(16f / 9f))
@@ -334,14 +331,14 @@ internal fun MyTeamsRows(
             LazyColumn(
                 state = columnState,
                 modifier = Modifier.weight(1f).keepFocusWhileHeld(horizontal = false),
-                contentPadding = PaddingValues(bottom = com.nuvio.tv.mobile.mobileDp(160.dp, 24.dp)) // Fork: no blank scroll on a phone
+                contentPadding = PaddingValues(bottom = com.nuvio.tv.mobile.mobileDp(160.dp, 24.dp)) // No blank scroll on a phone
             ) {
                 items(page.rows, key = { it.key }) { row ->
                     Column {
                         RowHeader(row, follows, row.team?.let { places[it.key] })
                         if (row.events.isEmpty()) {
                             LiveText(
-                                "No games found for ${row.title} yet. They show here as soon as the schedule has them.",
+                                sportsText(R.string.sportsui_no_games_found, row.title),
                                 color = SportsLook.Dim, size = 12.sp, modifier = Modifier.padding(start = 4.dp, bottom = 8.dp)
                             )
                         } else {
@@ -390,8 +387,8 @@ internal fun MyTeamsRows(
                                                     GameFocus.changed(focusOwner, ev, it.isFocused)
                                                 }
                                                 .steadyRowKeys(state, i, row.events.size) { j -> requesterFor(keyAt(j)) },
-                                            onClick = { onPlay(ev) },
-                                            onLongClick = { onOpen(ev) }
+                                            onClick = { onOpen(ev) },
+                                            onLongClick = { onQuickWatch(ev) }
                                         )
                                     }
                                 }
@@ -424,9 +421,8 @@ private fun RowHeader(row: SportsRow, follows: SportsFollows, place: String? = n
         val ahead = row.events.count { it.state != GameState.POST }
         LiveText(
             when (row.kind) {
-                SportsRow.Kind.UPCOMING -> "Everything you follow, soonest first"
-                SportsRow.Kind.LEAGUE -> if (ahead == 1) "1 game ahead" else "$ahead games ahead"
-                else -> if (ahead == 1) "1 game ahead" else "$ahead games ahead"
+                SportsRow.Kind.UPCOMING -> sportsText(R.string.sportsui_everything_soonest)
+                else -> sportsText(R.string.sportsui_games_ahead, ahead)
             },
             color = SportsLook.Dim, size = 11.sp, weight = FontWeight.Bold
         )
@@ -547,10 +543,10 @@ private fun CornerBadge(ev: SportsEvent, now: Long, playing: Boolean) {
     when {
         playing -> PlayingBadge()
         rec -> RecBadge()
-        ev.state == GameState.LIVE -> SportsBadge("● LIVE", SportsLook.Live, Color.White)
+        ev.state == GameState.LIVE -> SportsBadge("● " + sportsText(R.string.sportsui_live), SportsLook.Live, Color.White)
         ev.state == GameState.PRE -> when (dayWord(ev.startMs, now)) {
-            "Today" -> OutlineBadge("TODAY", colors.Secondary)
-            "Tomorrow" -> OutlineBadge("TOMORROW", colors.Secondary)
+            sportsText(R.string.sportsui_today) -> OutlineBadge(sportsText(R.string.sportsui_today_caps), colors.Secondary)
+            sportsText(R.string.sportsui_tomorrow) -> OutlineBadge(sportsText(R.string.sportsui_tomorrow_caps), colors.Secondary)
             else -> Unit
         }
         else -> Unit
@@ -598,10 +594,10 @@ private fun HeroCard(
     val mine = sides.firstOrNull { follows.followsTeam(ev.leagueId, it.team.id) }
     val look = if (sides.size != 2) eventLook(ev, league) else null
     val label = when {
-        ev.state == GameState.LIVE -> "● LIVE NOW"
-        ev.state == GameState.POST -> "FINAL · ${dayWord(ev.startMs, now).uppercase()}"
-        mine != null -> "NEXT FOR ${mine.team.name.uppercase()} · ${dayWord(ev.startMs, now).uppercase()}"
-        else -> "COMING UP · ${dayWord(ev.startMs, now).uppercase()}"
+        ev.state == GameState.LIVE -> "● " + sportsText(R.string.sportsui_live_now)
+        ev.state == GameState.POST -> sportsText(R.string.sportsui_final_day, dayWord(ev.startMs, now).uppercase())
+        mine != null -> sportsText(R.string.sportsui_next_for, mine.team.name.uppercase(), dayWord(ev.startMs, now).uppercase())
+        else -> sportsText(R.string.sportsui_coming_up_day, dayWord(ev.startMs, now).uppercase())
     }
     val (round, place) = remember(ev.subtitle) { splitSubtitle(ev) }
     Box(
@@ -712,7 +708,7 @@ internal fun LeagueChip(league: League, selected: Boolean, modifier: Modifier = 
             .clip(shape)
             .background(
                 when {
-                    selected -> Color.White
+                    selected -> NuvioTheme.colors.Secondary
                     focused -> SportsLook.CardRaised
                     else -> SportsLook.Card
                 }
@@ -727,7 +723,7 @@ internal fun LeagueChip(league: League, selected: Boolean, modifier: Modifier = 
             LeagueMark(league, 18.dp)
         }
         Spacer(Modifier.width(6.dp))
-        LiveText(league.short.takeIf { it.length <= 8 } ?: league.name, color = if (selected) SportsLook.Ink else Color.White, size = 12.sp, weight = FontWeight.ExtraBold, maxLines = 1)
+        LiveText(league.short.takeIf { it.length <= 8 } ?: league.name, color = if (selected) NuvioTheme.colors.OnSecondary else Color.White, size = 12.sp, weight = FontWeight.ExtraBold, maxLines = 1)
     }
 }
 

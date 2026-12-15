@@ -24,6 +24,8 @@ class BackgroundTrailerRequest(
     val isPlaying: Boolean = true,
     val isPaused: Boolean = false,
     val muted: Boolean = false,
+    /** The details page's trailer, which takes the audio from background music (see TrailerPlayer). */
+    val takesSound: Boolean = false,
     val cropToFill: Boolean = true,
     val autoCropLetterbox: Boolean = true,
     val seekRequestToken: Int = 0,
@@ -36,6 +38,26 @@ class BackgroundTrailerRequest(
     val onProgressChanged: (positionMs: Long, durationMs: Long) -> Unit = { _, _ -> },
     val onRemoteKey: (keyCode: Int, action: Int, repeatCount: Int) -> Boolean = { _, _, _ -> false }
 ) {
+    fun paused(): BackgroundTrailerRequest = BackgroundTrailerRequest(
+        videoUrl = videoUrl,
+        audioUrl = audioUrl,
+        isPlaying = isPlaying,
+        isPaused = true,
+        muted = muted,
+        takesSound = takesSound,
+        cropToFill = cropToFill,
+        autoCropLetterbox = autoCropLetterbox,
+        seekRequestToken = seekRequestToken,
+        seekDeltaMs = seekDeltaMs,
+        bounds = bounds,
+        overscanZoom = overscanZoom,
+        alpha = alpha,
+        onEnded = onEnded,
+        onFirstFrameRendered = onFirstFrameRendered,
+        onProgressChanged = onProgressChanged,
+        onRemoteKey = onRemoteKey
+    )
+
     fun hasSamePlayback(other: BackgroundTrailerRequest): Boolean =
         videoUrl == other.videoUrl &&
             audioUrl == other.audioUrl &&
@@ -147,6 +169,8 @@ class BackgroundTrailerController @Inject constructor() {
     }
 
     fun pendingTransfer(itemId: String): BackgroundTrailerTransfer? = transfer?.takeIf { it.itemId == itemId }
+
+    fun isPinned(owner: String): Boolean = pinnedOwner == owner
 
     fun cancelTransfer(itemId: String) {
         if (transfer?.itemId == itemId) cancelPinnedTransfer()

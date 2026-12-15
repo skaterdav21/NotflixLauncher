@@ -152,7 +152,7 @@ internal fun PhoneSetupWelcome(
             }
             Spacer(Modifier.height(22.dp))
             // Side by side, leaving the height to the QR code.
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(28.dp)) { // wide enough for a focused button to grow without covering its neighbour
                 OutlinedButton(onClick = onTvInstead, modifier = Modifier.weight(1f).focusRequester(first)) {
                     Text(stringResource(R.string.setup_phone_first_tv_instead))
                 }

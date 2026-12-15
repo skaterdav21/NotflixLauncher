@@ -20,7 +20,7 @@ import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 import javax.inject.Singleton
 
-private val Context.profileDataStore: DataStore<Preferences> by preferencesDataStore(
+internal val Context.profileDataStore: DataStore<Preferences> by preferencesDataStore(
     name = "profile_settings",
     corruptionHandler = ReplaceFileCorruptionHandler { ex ->
         android.util.Log.e("ProfileDataStore", "DataStore corrupted: ${ex.message} — resetting to empty")
@@ -71,9 +71,7 @@ class ProfileDataStore internal constructor(
     }
 
     val confirmExitEnabled: Flow<Boolean> = dataStore.data.map { prefs ->
-        // Live TV fork: a TV remote's Back button is easy to hit by accident; ask once
-        // before closing the app. The setting still lets anyone turn the prompt off.
-        prefs[confirmExitEnabledKey] ?: true
+        prefs[confirmExitEnabledKey] ?: false
     }
 
     val startupSplashEnabled: Flow<Boolean> = dataStore.data.map { prefs ->

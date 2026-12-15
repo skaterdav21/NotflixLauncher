@@ -27,7 +27,7 @@ import com.nuvio.tv.music.NowPlayingChip
 import kotlinx.coroutines.delay
 
 /**
- * Launcher: the Music "now playing" pill on Home, under the Notifications, Settings and time bar.
+ * The Music "now playing" pill on Home, under the Notifications, Settings and time bar.
  * Shown only while a song is loaded. OK opens the Now Playing page; holding OK stops and clears the music,
  * the same as the pill on the Music page. Fork file; `LauncherHomeOverlays` makes the one call.
  *
@@ -49,7 +49,7 @@ fun BoxScope.HomeMusicPill(onOpenMusic: () -> Unit) {
     }
     val shown = if (playback.song != null) playback else if (releasing) lastShown else null
     if (shown?.song == null) return
-    // Launcher: the Now playing card in the top bar shows Music already; a OneTube video carried on as audio is never Music's.
+    // The Now playing card in the top bar shows Music already; a OneTube video carried on as audio is never Music's.
     val nowPlayingCard by remember { com.nuvio.tv.launcher.LauncherNowPlayingSettings.cardOnHome(context) }.collectAsStateWithLifecycle()
     if (nowPlayingCard || com.nuvio.tv.youtube.OneTubeBackground.owns(shown?.song)) return
     Box(

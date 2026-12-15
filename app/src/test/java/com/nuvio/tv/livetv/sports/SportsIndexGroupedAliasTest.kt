@@ -1,7 +1,5 @@
 package com.nuvio.tv.livetv.sports
 
-import android.app.Application
-
 import com.nuvio.tv.livetv.data.EpgDatabase
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -14,7 +12,7 @@ import org.robolectric.annotation.SQLiteMode
 
 /** Compare the actual index with a direct full-guide boolean oracle, including traversal order. */
 @RunWith(RobolectricTestRunner::class)
-@Config(application = Application::class, manifest = Config.NONE, sdk = [34])
+@Config(manifest = Config.NONE, sdk = [34])
 @SQLiteMode(SQLiteMode.Mode.NATIVE)
 class SportsIndexGroupedAliasTest {
     private data class Row(val ch: String, val start: Long, val stop: Long, val title: String,

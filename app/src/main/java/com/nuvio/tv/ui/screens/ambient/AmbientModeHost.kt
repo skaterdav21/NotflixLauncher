@@ -14,6 +14,8 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalView
@@ -43,6 +45,7 @@ fun AmbientModeHost(
         !(musicActive && !settings.showDuringMusic) &&
         lifecycleState.isAtLeast(Lifecycle.State.RESUMED)
     val timeoutMs = settings.timeoutMinutes * 60_000L
+    androidx.compose.runtime.SideEffect { controller.enabled = settings.enabled }
 
     LaunchedEffect(active, timeoutMs) {
         if (!active) {
@@ -80,14 +83,22 @@ fun AmbientModeHost(
         enter = fadeIn(tween(900)),
         exit = fadeOut(tween(400))
     ) {
-        val modifier = Modifier
-            .fillMaxSize()
-            .pointerInput(Unit) { detectTapGestures { controller.dismiss() } }
-        // M51: con apariencia Notflix el salvapantallas es el escaparate de cine; con Nuvio, el actual.
-        if (LocalNotflixPresentation.current.active) {
-            NotflixAmbientSlideshow(slides = slides, modifier = modifier)
-        } else {
-            AmbientSlideshow(slides = slides, modifier = modifier)
+        androidx.compose.foundation.layout.Box(Modifier.fillMaxSize()) {
+            val modifier = Modifier
+                .fillMaxSize()
+                .pointerInput(Unit) { detectTapGestures { controller.dismiss() } }
+            // M51: with the Notflix look the screensaver is the cinema showcase; with Nuvio, the usual one.
+            if (LocalNotflixPresentation.current.active) {
+                NotflixAmbientSlideshow(slides = slides, modifier = modifier)
+            } else {
+                AmbientSlideshow(slides = slides, modifier = modifier)
+            }
+            // A large clock with the date and weather under it, top right where Home's clock is.
+            com.nuvio.tv.ui.screens.home.ScreensaverClock(
+                Modifier
+                    .align(androidx.compose.ui.Alignment.TopEnd)
+                    .padding(top = 28.dp, end = 48.dp) // Home bar spacing
+            )
         }
     }
 }

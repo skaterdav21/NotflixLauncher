@@ -11,7 +11,6 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -33,7 +32,6 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
@@ -77,6 +75,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.sp
+import coil3.Image
 import coil3.compose.AsyncImage
 import com.nuvio.tv.domain.model.CollectionFolder
 import com.nuvio.tv.domain.model.CardDepthSurface
@@ -88,7 +87,6 @@ import com.nuvio.tv.ui.components.LocalCardDepthStyle
 import com.nuvio.tv.ui.components.LocalLandscapePosterMode
 import com.nuvio.tv.ui.components.GridContinueWatchingSection
 import com.nuvio.tv.core.poster.withCustomPosterUrls
-import com.nuvio.tv.domain.model.ContinueWatchingCardStyle
 import com.nuvio.tv.ui.components.HeroCarousel
 import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.components.LocalStartupSplashEnabled
@@ -97,6 +95,8 @@ import com.nuvio.tv.ui.components.PosterCardStyle
 import com.nuvio.tv.ui.components.collectionFolderCardImageUrl
 import com.nuvio.tv.ui.components.nuvioCardDepth
 import com.nuvio.tv.ui.components.rememberArtworkBackedCardGlow
+import com.nuvio.tv.ui.components.rememberCollectionFolderCover
+import androidx.compose.runtime.collectAsState
 
 @OptIn(ExperimentalTvMaterial3Api::class, ExperimentalFoundationApi::class, ExperimentalComposeUiApi::class)
 @Composable
@@ -110,6 +110,8 @@ fun GridHomeContent(
     showContinueWatchingManualPlayOption: Boolean = false,
     onNavigateToCatalogSeeAll: (String, String, String) -> Unit,
     onNavigateToFolderDetail: (String, String) -> Unit = { _, _ -> },
+    /** Holding OK on a collection folder (null = nothing happens, as on Home). */
+    onFolderLongPress: ((String, String) -> Unit)? = null,
     onRemoveContinueWatching: (String, Int?, Int?, Boolean) -> Unit,
     onMarkContinueWatchingWatched: (ContinueWatchingItem) -> Unit = {},
     isCatalogItemWatched: (MetaPreview) -> Boolean = { false },
@@ -121,21 +123,13 @@ fun GridHomeContent(
     onFocusedRowKeyChanged: (String?) -> Unit = {},
     scrollToTopTrigger: Int = 0,
     /**
-     * Live TV fork: a fixed title for the header at the top (On Demand shows "On Demand - the
+     * A fixed title for the header at the top (On Demand shows "On Demand - the
      * playlist" there) instead of the name of the group scrolled to.
      */
     stickyTitle: String? = null
 ) {
-    // Live TV fork: where the Live TV row goes (null = hidden).
+    // Where the Live TV row goes (null = hidden).
     val liveTvRowAbove = com.nuvio.tv.livetv.home.rememberLiveTvHomeRowPosition()
-    val newUpcomingRow by com.nuvio.tv.livetv.calendar.CalendarHomeFeed.newUpcomingRowFlow.collectAsState()
-    // Grid's Continue Watching is a fixed size, so the other rows keep lining up with it.
-    androidx.compose.runtime.SideEffect {
-        com.nuvio.tv.ui.components.HomeTiles.publish(
-            com.nuvio.tv.ui.components.HomeTile(220.dp, 124.dp, NuvioTheme.spacing.md),
-            scalable = false
-        )
-    }
     val gridState = rememberLazyGridState(
         initialFirstVisibleItemIndex = gridFocusState.verticalScrollIndex,
         initialFirstVisibleItemScrollOffset = gridFocusState.verticalScrollOffset
@@ -224,8 +218,7 @@ fun GridHomeContent(
     }
     val continueWatchingOffset =
         (if (continueWatchingItems.isNotEmpty()) 1 else 0) +
-            (if (uiState.youtubeContinueWatchingItems.isNotEmpty()) 1 else 0) +
-            (if (uiState.onDemandContinueWatchingItems.isNotEmpty()) 1 else 0)
+            (if (uiState.youtubeContinueWatchingItems.isNotEmpty()) 1 else 0)
 
     LaunchedEffect(gridItems, gridFocusState.hasSavedFocus, gridFocusState.focusedItemKey) {
         // Restore once per screen entry, not again when background catalog loads finish.
@@ -276,8 +269,7 @@ fun GridHomeContent(
         gridFocusState.focusedItemKey == "hero"
     val firstGridItemFocusRequester = remember { FocusRequester() }
     val hasContinueWatching = continueWatchingItems.isNotEmpty() ||
-        uiState.youtubeContinueWatchingItems.isNotEmpty() ||
-        uiState.onDemandContinueWatchingItems.isNotEmpty()
+        uiState.youtubeContinueWatchingItems.isNotEmpty()
     val hasStandaloneFocusableGridItem = remember(gridItems) {
         gridItems.any { it is GridItem.Content || it is GridItem.SeeAll }
     }
@@ -482,6 +474,8 @@ fun GridHomeContent(
                         }
                         result.addAll(trimmed)
                         result.add(seeAllItem)
+                    } else if (item is GridItem.CollectionHeader) {
+                        result.addAll(sectionContent)
                     } else {
                         result.addAll(sectionContent.take(maxItems))
                     }
@@ -546,13 +540,12 @@ fun GridHomeContent(
                             is GridItem.SeeAll -> "see_all"
                             is GridItem.CollectionHeader -> "collection_header"
                             is GridItem.CollectionFolder -> "collection_folder"
-                            is GridItem.LiveRow -> "live_row"
+                            is GridItem.LiveRow -> "live_home_row"
                             is GridItem.InstalledAppsRow -> "installed_apps"
                         }
                     }
                 ) { (gridItem, itemKey) ->
                     when (gridItem) {
-                        is GridItem.LiveRow -> GridLiveHomeRow(gridItem.key, posterCardStyle, globalLandscape)
                         is GridItem.Hero -> {
                             HeroCarousel(
                                 items = gridItem.items.asStable(),
@@ -589,7 +582,7 @@ fun GridHomeContent(
             }
 
             // Emit Continue Watching as a dedicated item
-            // Live TV fork: the Live TV row, above Continue watching (when set so).
+            // The Live TV row, above Continue watching (when set so).
             if (liveTvRowAbove == true) item(key = "live_tv_home_above", span = { GridItemSpan(maxLineSpan) }, contentType = "live_tv_home") {
                 com.nuvio.tv.livetv.home.LiveTvHomeRow(above = true, startPadding = 0.dp, titleStyle = MaterialTheme.typography.headlineMedium)
             }
@@ -662,7 +655,7 @@ fun GridHomeContent(
                 }
             }
 
-            // YouTube fork: videos started on the YouTube page, in their own row.
+            // Videos started on the YouTube page, in their own row.
             if (uiState.continueWatchingEnabled && uiState.youtubeContinueWatchingItems.isNotEmpty()) {
                 item(
                     key = "youtube_continue_watching",
@@ -677,7 +670,6 @@ fun GridHomeContent(
                         title = stringResource(R.string.youtube_continue_watching),
                         showLiveTvHint = false,
                         // Hold OK: start from the beginning, or take the video off this row.
-                        showOptionsMenu = true,
                         showDetailsOption = false,
                         focusedItemIndex = if (
                             shouldRequestInitialFocus && !hasHero && continueWatchingItems.isEmpty()
@@ -704,43 +696,11 @@ fun GridHomeContent(
             }
 
             // Emit Upcoming section if SPLIT_UPCOMING mode has upcoming items
-            // Live TV fork: the Live TV row, below Continue watching (the default).
+            // The Live TV row, below Continue watching (the default).
             if (liveTvRowAbove == false) item(key = "live_tv_home_below", span = { GridItemSpan(maxLineSpan) }, contentType = "live_tv_home") {
                 com.nuvio.tv.livetv.home.LiveTvHomeRow(above = false, startPadding = 0.dp, titleStyle = MaterialTheme.typography.headlineMedium)
             }
-            // Live TV fork: the On Demand titles you started, in their own row.
-            if (uiState.onDemandContinueWatchingItems.isNotEmpty()) {
-                item(
-                    key = "on_demand_continue_watching",
-                    span = { GridItemSpan(maxLineSpan) },
-                    contentType = "on_demand_continue_watching"
-                ) {
-                    GridContinueWatchingSection(
-                        modifier = Modifier.fillMaxWidth(),
-                        fullWidth = gridWidth,
-                        items = uiState.onDemandContinueWatchingItems,
-                        title = stringResource(R.string.on_demand_continue_watching),
-                        showLiveTvHint = false,
-                        showOptionsMenu = false,
-                        focusedItemIndex = if (
-                            shouldRequestInitialFocus && !hasHero && continueWatchingItems.isEmpty()
-                        ) 0 else -1,
-                        onItemClick = onContinueWatchingClick,
-                        onStartFromBeginning = onContinueWatchingStartFromBeginning,
-                        showManualPlayOption = showContinueWatchingManualPlayOption,
-                        onPlayManually = onContinueWatchingPlayManually,
-                        onDetailsClick = {},
-                        onRemoveItem = {},
-                        blurUnwatchedEpisodes = uiState.blurUnwatchedEpisodes,
-                        useEpisodeThumbnails = uiState.useEpisodeThumbnailsInCw,
-                        cardStyle = uiState.continueWatchingCardStyle,
-                        cornerRadius = posterCardStyle.cornerRadius,
-                        posterCardWidth = posterCardStyle.width,
-                        posterCardHeight = posterCardStyle.height
-                    )
-                }
-            }
-            if (uiState.upcomingRowEnabled && uiState.continueWatchingEnabled && uiState.upcomingItems.isNotEmpty()) {
+            if (uiState.continueWatchingEnabled && uiState.upcomingItems.isNotEmpty()) {
                 item(
                     key = "upcoming_section",
                     span = { GridItemSpan(maxLineSpan) },
@@ -810,8 +770,7 @@ fun GridHomeContent(
                         cardStyle = uiState.continueWatchingCardStyle,
                         cornerRadius = posterCardStyle.cornerRadius,
                         posterCardWidth = posterCardStyle.width,
-                        posterCardHeight = posterCardStyle.height,
-                        isUpcomingSection = newUpcomingRow
+                        posterCardHeight = posterCardStyle.height
                     )
                 }
             }
@@ -836,13 +795,12 @@ fun GridHomeContent(
                             is GridItem.SeeAll -> "see_all"
                             is GridItem.CollectionHeader -> "collection_header"
                             is GridItem.CollectionFolder -> "collection_folder"
-                            is GridItem.LiveRow -> "live_row"
+                            is GridItem.LiveRow -> "live_home_row"
                             is GridItem.InstalledAppsRow -> "installed_apps"
                         }
                     }
                 ) { (gridItem, itemKey) ->
                 when (gridItem) {
-                        is GridItem.LiveRow -> GridLiveHomeRow(gridItem.key, posterCardStyle, globalLandscape)
                         is GridItem.Hero -> {
                             HeroCarousel(
                                 items = gridItem.items.asStable(),
@@ -980,9 +938,30 @@ fun GridHomeContent(
                     }
 
                     is GridItem.InstalledAppsRow -> {
-                        // Launcher: the installed apps, placed like any other row.
-                        com.nuvio.tv.ui.components.InstalledAppsHomeRow(startPadding = 0.dp, titleStyle = MaterialTheme.typography.headlineMedium)
+                        // The installed apps, placed like any other row.
+                        com.nuvio.tv.ui.components.InstalledAppsHomeRow(
+                            startPadding = 0.dp,
+                            titleStyle = MaterialTheme.typography.headlineMedium,
+                            // The grid draws a portrait poster at the setting's width, a landscape one at the portrait height.
+                            widthScale = if (globalLandscape) posterCardStyle.height / posterCardStyle.width else 1f,
+                            tileAspect = if (globalLandscape) null else posterCardStyle.width / posterCardStyle.height
+                        )
                     }
+                    // A Live TV or Sports row across the grid, sized like its posters.
+                    is GridItem.LiveRow -> {
+                        com.nuvio.tv.livetv.home.HomeLiveRowSection(
+                            rowKey = gridItem.key,
+                            style = com.nuvio.tv.livetv.home.HomeLiveRowStyle.fromPoster(
+                                posterWidth = posterCardStyle.width,
+                                posterHeight = posterCardStyle.height,
+                                startPadding = 0.dp,
+                                cornerRadius = posterCardStyle.cornerRadius,
+                                titleStyle = MaterialTheme.typography.headlineMedium,
+                                cardSpacing = NuvioTheme.spacing.md
+                            ).copy(landscape = globalLandscape)
+                        )
+                    }
+
                     is GridItem.CollectionFolder -> {
                         GridCollectionFolderCard(
                             folder = gridItem.folder,
@@ -995,6 +974,9 @@ fun GridHomeContent(
                                 {
                                     onNavigateToFolderDetail(gridItem.collectionId, gridItem.folder.id)
                                 }
+                            },
+                            onLongClick = onFolderLongPress?.let { longPress ->
+                                remember(gridItem.collectionId, gridItem.folder.id, longPress) { { longPress(gridItem.collectionId, gridItem.folder.id) } }
                             }
                         )
                     }
@@ -1013,29 +995,6 @@ fun GridHomeContent(
             fixedTitle = stickyTitle
         )
     }
-}
-
-@Composable
-private fun GridLiveHomeRow(
-    key: String,
-    posterCardStyle: PosterCardStyle,
-    landscape: Boolean
-) {
-    val tile = com.nuvio.tv.ui.components.rememberHomeTile()
-    com.nuvio.tv.livetv.home.HomeLiveRowSection(
-        rowKey = key,
-        style = com.nuvio.tv.livetv.home.HomeLiveRowStyle(
-            landscape = landscape,
-            portraitWidth = tile?.width ?: posterCardStyle.width,
-            portraitHeight = tile?.height ?: posterCardStyle.height,
-            landscapeWidth = tile?.width ?: posterCardStyle.width,
-            landscapeHeight = tile?.height ?: posterCardStyle.height,
-            startPadding = 0.dp,
-            cornerRadius = posterCardStyle.cornerRadius,
-            cardSpacing = tile?.gap ?: NuvioTheme.spacing.lg,
-            titleStyle = MaterialTheme.typography.headlineMedium
-        )
-    )
 }
 
 @Composable
@@ -1213,13 +1172,18 @@ private fun GridCollectionFolderCard(
     onClick: () -> Unit,
     focusRequester: FocusRequester? = null,
     onFocused: () -> Unit = {},
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onLongClick: (() -> Unit)? = null
 ) {
     val cardShape = RoundedCornerShape(posterCardStyle.cornerRadius)
     val cardDepthStyle = LocalCardDepthStyle.current
     var isFocused by remember { mutableStateOf(false) }
+    val activeImageUrl = collectionFolderCardImageUrl(folder, isFocused)
+    val coverRequest = rememberCollectionFolderCover(activeImageUrl)
+    val loadedCover = remember(activeImageUrl) { mutableStateOf<Image?>(null) }
     val cardGlow = rememberArtworkBackedCardGlow(
-        imageUrl = folder.coverImageUrl,
+        cover = loadedCover.value,
+        isFocused = isFocused,
         fallbackSeed = "$collectionTitle:${folder.title}:${folder.coverEmoji.orEmpty()}",
         enabled = focusGlowEnabled
     )
@@ -1230,6 +1194,7 @@ private fun GridCollectionFolderCard(
     }
     Card(
         onClick = onClick,
+        onLongClick = onLongClick,
         modifier = modifier
             .fillMaxWidth()
             .aspectRatio(folderAspectRatio)
@@ -1262,14 +1227,16 @@ private fun GridCollectionFolderCard(
                     style = cardDepthStyle
                 )
         ) {
-            val activeImageUrl = collectionFolderCardImageUrl(folder, isFocused)
-            if (!activeImageUrl.isNullOrBlank()) {
+            if (coverRequest != null) {
                 AsyncImage(
-                    model = activeImageUrl,
+                    model = coverRequest,
                     contentDescription = folder.title,
                     modifier = Modifier.fillMaxSize().clip(cardShape),
-                    contentScale = ContentScale.FillBounds
+                    contentScale = ContentScale.FillBounds,
+                    onSuccess = { loadedCover.value = it.result.image }
                 )
+            } else if (folder.textCardTint != null) {
+                com.nuvio.tv.ui.components.TextFolderCardFace(title = folder.title, tint = folder.textCardTint, locked = folder.textCardLocked)
             } else if (!folder.coverEmoji.isNullOrBlank()) {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Text(text = folder.coverEmoji, fontSize = 36.sp)

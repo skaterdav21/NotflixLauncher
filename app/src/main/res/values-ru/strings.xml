@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Notflix Launcher</string>
+    <string name="app_name">Nuvio</string>
     <string name="type_movie">Фильм</string>
     <string name="type_series">Сериал</string>
     <string name="type_unknown">Неизвестно</string>
@@ -111,7 +111,6 @@
     <string name="cw_percent_watched">%1$d%% просмотрено</string>
     <string name="cw_hours_min_left">Осталось %1$d ч %2$d мин</string>
     <string name="cw_min_left">Осталось %1$d мин</string>
-    <string name="cw_almost_done">Почти закончено</string>
     <string name="cw_airs_date">Выходит %1$s</string>
     <string name="cw_airs_today">Выходит сегодня</string>
     <string name="cw_airs_tomorrow">Выходит завтра</string>
@@ -134,8 +133,7 @@
     <string name="cw_action_go_to_details">Перейти к деталям</string>
     <string name="cw_action_start_from_beginning">Начать сначала</string>
     <string name="cw_action_remove">Удалить</string>
-    <string name="cw_dialog_subtitle">Выберите действие для этого элемента.</string>
-    <string name="home_poster_dialog_subtitle">Действия с тайтлом</string>
+
     <!-- CatalogRowSection -->
     <string name="catalog_from_addon">от %1$s</string>
     <string name="action_see_all">Показать все</string>
@@ -144,7 +142,6 @@
     <string name="hero_director">Режиссер: %1$s</string>
     <string name="hero_writer">Сценарист: %1$s</string>
     <string name="hero_play">Смотреть</string>
-    <string name="hero_play_episode">Смотреть С%1$d, Э%2$d</string>
     <string name="hero_add_to_library">Добавить в библиотеку</string>
     <string name="hero_remove_from_library">Удалить из библиотеки</string>
     <string name="hero_mark_watched">Отметить как просмотренное</string>
@@ -153,7 +150,7 @@
     <string name="hero_press_back_trailer">Нажмите \"Назад\" для выхода из трейлера</string>
     <string name="hero_synopsis_read_more">Читать далее</string>
     <string name="hero_synopsis_dismiss_hint">Нажмите «Назад», чтобы закрыть</string>
-    <string name="cd_rating">Рейтинг</string>
+
     <!-- EpisodesSection -->
     <string name="episodes_season">Сезон %1$d</string>
     <string name="episodes_specials">Спецвыпуски</string>
@@ -167,7 +164,7 @@
     <string name="episodes_mark_previous_watched">Отметить предыдущие в этом сезоне как просмотренные</string>
     <string name="episodes_play">Смотреть</string>
     <string name="play_manually">Воспроизвести вручную</string>
-    <string name="episodes_season_actions">Действия с сезоном</string>
+
     <!-- MetaDetailsViewModel -->
     <string name="detail_added_to_library">Добавлено в библиотеку</string>
     <string name="detail_removed_from_library">Удалено из библиотеки</string>
@@ -203,7 +200,6 @@
     <string name="detail_comments_empty">Пока нет отзывов из Trakt.</string>
     <string name="detail_comments_error">Не удалось загрузить отзывы Trakt в данный момент.</string>
     <string name="detail_comments_spoiler_hidden">Отзыв со спойлером. Нажмите OK, чтобы показать.</string>
-    <string name="detail_comments_reveal_spoiler">Показать спойлер</string>
     <string name="detail_comments_reveal_spoiler_hint">Нажмите OK, чтобы показать спойлер.</string>
     <string name="detail_comments_back_hint">Нажмите Назад, чтобы закрыть</string>
     <string name="detail_comments_badge_review">Отзыв</string>
@@ -272,8 +268,7 @@
     <string name="update_channel_beta_description">Ранние обновления, которые могут содержать ошибки, нарушать работу функций или вести себя непредсказуемо.</string>
     <string name="about_privacy_policy">Политика конфиденциальности</string>
     <string name="about_privacy_policy_subtitle">Посмотреть политику конфиденциальности</string>
-    <string name="support_nuvio_name">Поддержать Notflix</string>
-    <string name="about_supporters_contributors">Спонсоры и участники</string>
+    <string name="support_nuvio_name">Поддержать Nuvio</string>
     <string name="about_supporters_contributors_subtitle">Признание и титры проекта</string>
     <!-- SettingsScreen categories -->
     <string name="settings_account">Аккаунт</string>
@@ -283,13 +278,9 @@
     <string name="settings_content_discovery_subtitle">Аддоны, плагины, каталоги и источники поиска контента</string>
     <string name="settings_content_discovery_addons_subtitle">Управление аддонами, порядком каталогов и коллекциями</string>
     <string name="settings_content_discovery_plugins_subtitle">Управление репозиториями и провайдерами потоков</string>
-    <string name="settings_plugins">Плагины</string>
-    <string name="settings_plugins_subtitle">Репозитории и провайдеры</string>
     <string name="settings_integration">Интеграции</string>
     <string name="settings_playback">Воспроизведение</string>
-    <string name="settings_trakt_subtitle">Настройка подключения к Trakt</string>
     <string name="settings_tracking_title">Отслеживание</string>
-    <string name="settings_vpn">VPN</string>
     <string name="settings_tracking_description">Подключите сервисы отслеживания и выберите, какой из них будет использоваться для Библиотеки и раздела «Продолжить просмотр».</string>
     <string name="tracking_accounts_title">Аккаунты</string>
     <string name="tracking_accounts_subtitle">Подключение и управление сервисами отслеживания</string>
@@ -315,8 +306,6 @@
     <string name="tracking_trakt_progress_required">Доступно, когда Trakt используется как источник прогресса просмотра</string>
     <string name="trakt_name">Trakt</string>
     <string name="simkl_name">Simkl</string>
-    <string name="settings_network">Скорость сети</string>
-    <string name="settings_network_subtitle">Диагностика задержки и скорости загрузки</string>
     <string name="settings_advanced">Дополнительно</string>
     <string name="settings_advanced_subtitle">Запуск диагностики скорости сети</string>
     <string name="network_speed_test_run">Запустить тест скорости</string>
@@ -333,7 +322,6 @@
     <string name="network_connection_ethernet">Ethernet</string>
     <string name="network_connection_offline">Не в сети</string>
     <string name="settings_debug">Отладка</string>
-    <string name="settings_plugins_section_subtitle">Управление репозиториями, провайдерами и состоянием плагинов</string>
     <string name="settings_account_section_subtitle">Аккаунт и статус синхронизации</string>
     <string name="account_stat_addons">аддоны</string>
     <string name="account_stat_plugins">плагины</string>
@@ -356,18 +344,6 @@
     <string name="action_back">Назад</string>
     <string name="action_close">Закрыть</string>
     <!-- SupportersContributorsScreen -->
-    <string name="supporters_contributors_title">Спонсоры и участники</string>
-    <string name="supporters_contributors_subtitle">Люди, поддерживающие Notflix, и контрибьюторы, создающие его для ТВ и мобильных устройств.</string>
-    <string name="supporters_contributors_supporters_copy">Спонсоры и донатеры помогают проекту двигаться вперед, финансировать инфраструктуру и реализовывать амбициозные функции.</string>
-    <string name="supporters_contributors_donate_copy">Notflix всегда будет бесплатным и открытым. Если вы хотите поддержать проект, вы можете помочь покрыть затраты на время и инфраструктуру.</string>
-    <string name="supporters_contributors_donation_progress_title">Сервер и поддержка в этом месяце</string>
-    <string name="supporters_contributors_donation_progress_complete">Покрыто. Дополнительная поддержка теперь идёт на развитие.</string>
-    <string name="supporters_contributors_donation_progress_remaining">После 100% дополнительная поддержка идёт на развитие.</string>
-    <string name="supporters_contributors_loading_donation_progress">Загрузка прогресса финансирования…</string>
-    <string name="supporters_contributors_donate_button">Пожертвовать Notflix</string>
-    <string name="supporters_contributors_qr_title">Отсканируйте для пожертвования</string>
-    <string name="supporters_contributors_qr_subtitle">Откройте ссылку на телефоне, чтобы поддержать Notflix.</string>
-    <string name="supporters_contributors_qr_hint">Наведите камеру на QR-код или используйте кнопку ниже.</string>
     <string name="supporters_contributors_back_button">Назад к деталям</string>
     <string name="supporter_membership_title">Членство спонсора Notflix</string>
     <string name="supporter_membership_description">Поддержка Notflix помогает покрывать расходы на инфраструктуру и дальнейшую разработку, оставляя основной функционал бесплатным для всех.</string>
@@ -394,7 +370,6 @@
     <string name="supporters_loading">Загрузка спонсоров…</string>
     <string name="supporters_empty">Пока нет спонсоров.</string>
     <string name="supporters_error_title">Не удалось загрузить спонсоров</string>
-    <string name="supporters_no_message">Сообщение не оставлено.</string>
     <string name="supporters_level_supporter">Спонсор</string>
     <string name="supporters_level_supporter_plus">Спонсор+</string>
     <string name="supporters_since">Поддерживает Notflix с %1$s</string>
@@ -403,7 +378,6 @@
     <string name="contributors_loading">Загрузка участников GitHub…</string>
     <string name="contributors_empty">Пока нет участников.</string>
     <string name="contributors_error_title">Не удалось загрузить участников</string>
-    <string name="contributors_total_contributions">Всего вкладов: %1$d</string>
     <string name="contributors_open_github">Открыть профиль GitHub</string>
     <string name="contributors_show_kofi_qr">Показать Ko-fi QR</string>
     <string name="contributors_hide_kofi_qr">Скрыть Ko-fi QR</string>
@@ -441,7 +415,6 @@
     <string name="playback_engine_exoplayer_desc">Лучшая совместимость с текущими функциями Notflix.</string>
     <string name="playback_engine_mvplayer_desc">Использует libmpv с интерфейсом управления Notflix. Экспериментально.</string>
     <!-- PlaybackAudioSettings -->
-    <string name="audio_trailer_section">Трейлер</string>
     <string name="audio_autoplay_trailers">Автовоспроизведение трейлеров</string>
     <string name="audio_autoplay_trailers_sub">Автоматически воспроизводить трейлеры на странице описания после периода бездействия</string>
     <string name="audio_trailer_delay">Задержка трейлера</string>
@@ -480,7 +453,6 @@
     <string name="audio_decoder_prefer_app_desc">Использовать декодеры FFmpeg, если доступны. Лучшая поддержка форматов, но выше нагрузка на процессор.</string>
     <string name="audio_decoder_controls">Управляет использованием аппаратных или программных (FFmpeg) декодеров для аудио и видео</string>
     <!-- PlaybackSubtitleSettings -->
-    <string name="sub_section">Субтитры</string>
     <string name="sub_not_set">Не задано</string>
     <string name="sub_forced_lang">Принудительные (Forced)</string>
     <string name="sub_preferred_lang">Предпочитаемый язык</string>
@@ -491,7 +463,6 @@
     <string name="sub_show_only_preferred_languages_desc">Скрыть все остальные языки субтитров из списка выбора</string>
     <string name="sub_strip_sdh">Удалять субтитры SDH</string>
     <string name="sub_strip_sdh_desc">Скрывать описания звуков и обозначения говорящих в текстовых субтитрах</string>
-    <string name="sub_organization">Сортировка субтитров</string>
     <string name="sub_size">Размер</string>
     <string name="sub_vertical_offset">Вертикальное смещение</string>
     <string name="sub_bold">Жирный</string>
@@ -504,13 +475,7 @@
     <string name="sub_advanced_section">Расширенный рендеринг субтитров</string>
     <string name="sub_libass">Использовать libass для субтитров ASS/SSA</string>
     <string name="sub_libass_sub">Экспериментально: расширенный рендеринг ASS/SSA (стили, позиционирование, анимации)</string>
-    <string name="sub_libass_mode">Режим рендеринга Libass</string>
-    <string name="sub_org_none">Нет (по умолчанию)</string>
-    <string name="sub_org_by_lang">По языку</string>
-    <string name="sub_org_by_addon">По аддону</string>
-    <string name="sub_org_none_desc">Показывать субтитры в порядке выдачи аддоном по умолчанию.</string>
-    <string name="sub_org_by_lang_desc">Группировать субтитры по языку.</string>
-    <string name="sub_org_by_addon_desc">Группировать субтитры по источнику (аддону).</string>
+
     <!-- PlaybackAutoPlaySettings -->
     <string name="autoplay_reuse_last_link">Использовать последнюю ссылку</string>
     <string name="autoplay_reuse_last_link_sub">Автовоспроизведение последнего рабочего потока для этого же фильма/эпизода, пока кэш действителен</string>
@@ -535,7 +500,6 @@
     <string name="autoplay_threshold_pct_title">Пороговый процент</string>
     <string name="autoplay_threshold_pct_sub">Резервный вариант, когда нет таймкода окончания (outro).</string>
     <string name="autoplay_threshold_min_title">Пороговые минуты</string>
-    <string name="autoplay_threshold_min_sub">Резервный вариант, когда нет таймкода окончания (outro).</string>
     <string name="autoplay_scope_all">Все источники</string>
     <string name="autoplay_scope_addons">Только установленные аддоны</string>
     <string name="autoplay_scope_plugins">Только включенные плагины</string>
@@ -575,8 +539,6 @@
     <string name="layout_section_home_desc">Выберите структуру и источник для главного блока.</string>
     <string name="layout_landscape_posters">Альбомные постеры</string>
     <string name="layout_landscape_posters_sub">Переключение между портретными и альбомными карточками для Современного вида.</string>
-    <string name="layout_preview_row">Показывать строку предпросмотра</string>
-    <string name="layout_preview_row_sub">Показывать частичный предпросмотр следующей строки в Современном макете.</string>
     <string name="layout_hero_catalogs">Каталоги главного блока (Hero)</string>
     <string name="layout_hero_catalogs_sub">Выберите один или несколько каталогов для контента главного блока.</string>
     <string name="layout_section_content">Контент главного экрана</string>
@@ -701,25 +663,7 @@
     <string name="mdblist_enable_title">Включить рейтинги MDBList</string>
     <string name="mdblist_enable_subtitle">Получать рейтинги от внешних провайдеров на странице метаданных</string>
     <string name="mdblist_api_key_title">API Ключ</string>
-    <string name="mdblist_api_key_subtitle">Требуется для получения рейтингов из MDBList</string>
-    <string name="mdblist_trakt_title">Trakt</string>
-    <string name="mdblist_trakt_subtitle">Показывать оценку Trakt</string>
-    <string name="mdblist_imdb_title">IMDb</string>
-    <string name="mdblist_imdb_subtitle">Показывать оценку IMDb (и скрывать дефолтную строку IMDb, если есть)</string>
-    <string name="mdblist_tmdb_title">TMDB</string>
-    <string name="mdblist_tmdb_subtitle">Показывать оценку TMDB</string>
-    <string name="mdblist_letterboxd_title">Letterboxd</string>
-    <string name="mdblist_letterboxd_subtitle">Показывать оценку Letterboxd</string>
-    <string name="mdblist_tomatoes_title">Rotten Tomatoes</string>
-    <string name="mdblist_tomatoes_subtitle">Показывать оценку критиков</string>
-    <string name="mdblist_audience_title">Оценка зрителей (Audience)</string>
-    <string name="mdblist_audience_subtitle">Показывать оценку зрителей</string>
-    <string name="mdblist_metacritic_title">Metacritic</string>
-    <string name="mdblist_metacritic_subtitle">Показывать оценку Metacritic</string>
-    <string name="mdblist_mal_title">MyAnimeList</string>
-    <string name="mdblist_mal_subtitle">Показывать рейтинг MyAnimeList</string>
     <string name="mdblist_dialog_title">API Ключ MDBList</string>
-    <string name="mdblist_dialog_subtitle">Введите ваш API ключ для получения внешних рейтингов</string>
     <string name="mdblist_dialog_placeholder">Введите API ключ MDBList</string>
     <string name="mdblist_not_set">Не задан</string>
     <string name="mdblist_invalid_api_key">Неверный API ключ MDBList</string>
@@ -768,7 +712,6 @@
     <!-- TraktScreen -->
     <string name="trakt_description">Синхронизируйте свой список просмотра, прогресс, историю просмотров (скробблинг) и личные списки с Trakt.</string>
     <string name="trakt_connected_as">Подключен как %1$s</string>
-    <string name="trakt_account_login">Вход в аккаунт</string>
     <string name="trakt_awaiting_instruction">Перейдите на trakt.tv/activate и введите этот код:</string>
     <string name="trakt_waiting_approval">Ожидание подтверждения…</string>
     <string name="qr_login_approved">Вход подтвержден. Завершение…</string>
@@ -776,30 +719,16 @@
     <string name="qr_login_expired">QR-код устарел. Сгенерируйте новый код.</string>
     <string name="trakt_code_expires">Код истекает через %1$s</string>
     <string name="trakt_token_refreshes">Токен доступа Trakt обновится через %1$s</string>
-    <string name="trakt_login_instruction">Нажмите \"Войти\", чтобы начать аутентификацию устройства в Trakt. Здесь появится QR-код.</string>
     <string name="trakt_missing_credentials">Отсутствуют TRAKT_CLIENT_ID / TRAKT_CLIENT_SECRET в local.properties.</string>
     <string name="trakt_watch_progress_title">Прогресс просмотра</string>
     <string name="trakt_watch_progress_subtitle">Выберите источник прогресса для продолжения просмотра</string>
     <string name="trakt_watch_progress_dialog_title">Прогресс просмотра</string>
-    <string name="trakt_watch_progress_dialog_subtitle">Выберите, должен ли раздел \"Продолжить просмотр\" использовать Trakt или Notflix Sync (скробблинг в Trakt останется активным).</string>
-    <string name="trakt_watch_progress_source_trakt">Trakt</string>
-    <string name="trakt_watch_progress_source_nuvio">Notflix Sync</string>
-    <string name="trakt_setting_on">Вкл</string>
+    <string name="trakt_watch_progress_source_nuvio">Nuvio Sync</string>
     <string name="trakt_setting_off">Выкл</string>
-    <string name="trakt_watch_progress_trakt_selected">Источник прогресса просмотра установлен на Trakt</string>
-    <string name="trakt_watch_progress_nuvio_selected">Источник прогресса просмотра установлен на Notflix Sync</string>
     <string name="trakt_continue_watching_window">Окно \"Продолжить просмотр\"</string>
     <string name="trakt_continue_watching_subtitle">История Trakt, учитываемая для раздела \"Продолжить просмотр\"</string>
-    <string name="trakt_unaired_next_up">Невышедшие эпизоды \"На очереди\"</string>
-    <string name="trakt_unaired_next_up_subtitle">Показывать предстоящие эпизоды до их выхода</string>
-    <string name="trakt_unaired_shown">Отображаются</string>
-    <string name="trakt_unaired_hidden">Скрыты</string>
-    <string name="trakt_unaired_now_shown">Невышедшие эпизоды \"На очереди\" теперь отображаются</string>
-    <string name="trakt_unaired_now_hidden">Невышедшие эпизоды \"На очереди\" теперь скрыты</string>
     <string name="trakt_comments_title">Комментарии</string>
     <string name="trakt_comments_subtitle">Показывать отзывы Trakt на страницах метаданных</string>
-    <string name="trakt_comments_dialog_title">Комментарии</string>
-    <string name="trakt_comments_dialog_subtitle">Выберите, должны ли страницы метаданных показывать отзывы Trakt при подключенном аккаунте.</string>
     <string name="trakt_comments_now_shown">Отзывы Trakt на страницах метаданных теперь отображаются</string>
     <string name="trakt_comments_now_hidden">Отзывы Trakt на страницах метаданных теперь скрыты</string>
     <string name="trakt_cached_label">В кэше</string>
@@ -809,16 +738,9 @@
     <string name="trakt_stat_watched_hours">Часов просмотрено</string>
     <string name="trakt_disconnect">Отключить</string>
     <string name="trakt_disconnect_title">Отключить Trakt?</string>
-    <string name="trakt_disconnect_subtitle">Это отключит ваш аккаунт Trakt от Notflix.</string>
-    <string name="trakt_login">Войти</string>
-    <string name="trakt_retry">Повторить</string>
-    <string name="trakt_back">Назад</string>
+    <string name="trakt_disconnect_subtitle">Это отключит ваш аккаунт Trakt от Nuvio.</string>
     <string name="trakt_cw_window_title">Окно \"Продолжить просмотр\"</string>
     <string name="trakt_cw_window_subtitle">Выберите, за какой период активность Trakt должна отображаться в \"Продолжить просмотр\".</string>
-    <string name="trakt_unaired_dialog_title">Невышедшие эпизоды \"На очереди\"</string>
-    <string name="trakt_unaired_dialog_subtitle">Выберите, должен ли раздел \"Продолжить просмотр\" включать предстоящие эпизоды до их релиза.</string>
-    <string name="trakt_show_unaired">Показывать невышедшие эпизоды</string>
-    <string name="trakt_hide_unaired">Скрыть невышедшие эпизоды</string>
     <string name="trakt_all_history">Вся история</string>
     <string name="trakt_days_format">%1$d дней</string>
     <!-- DebugSettingsScreen -->
@@ -866,25 +788,14 @@
     <string name="profile_manage_title">Управление профилями</string>
     <string name="profile_manage_subtitle">Выберите профиль для редактирования, переключения или создайте новый</string>
     <string name="profile_manage_hint">Выберите профиль для управления</string>
-    <string name="profile_primary_label">Основной</string>
-    <string name="profile_shares_primary">Использует %1$s основного</string>
     <string name="profile_edit_label">Редактировать</string>
     <string name="profile_edit_header">Редактировать профиль</string>
-    <string name="profile_add">Добавить профиль</string>
     <string name="profile_create_title">Создать профиль</string>
-    <string name="profile_edit_title">Редактировать профиль %1$s</string>
     <string name="profile_name_placeholder">Имя профиля</string>
-    <string name="profile_avatar_color">Цвет аватара</string>
-    <string name="profile_use_primary_addons">Использовать аддоны основного профиля</string>
-    <string name="profile_use_primary_plugins">Использовать плагины основного профиля</string>
     <string name="profile_creating">Создание\u2026</string>
     <string name="profile_create_btn">Создать</string>
-    <string name="profile_confirm">Подтвердить</string>
     <string name="profile_delete">Удалить</string>
-    <string name="profile_addons">аддоны</string>
-    <string name="profile_plugins">плагины</string>
     <string name="profile_choose_avatar">Выбрать аватар</string>
-    <string name="profile_avatar_none_selected">Аватар не выбран</string>
     <string name="profile_avatar_focus_hint">Сфокусируйтесь на аватаре, чтобы увидеть его имя</string>
     <string name="profile_avatar_category_all">Все</string>
     <string name="profile_avatar_category_supporter">Спонсор</string>
@@ -918,30 +829,18 @@
     <string name="profile_copy_settings_created_success">Профиль создан с настройками из %1$s.</string>
     <string name="profile_copy_settings_created_error">Профиль создан, но настройки скопировать не удалось. Повторить попытку можно в параметрах профиля.</string>
     <string name="profile_create_error">Не удалось создать профиль. Попробуйте ещё раз.</string>
-    <string name="profile_pin_title">Блокировка профиля PIN-кодом</string>
-    <string name="profile_pin_enabled_subtitle">Этот профиль требует 4-значный PIN-код перед переключением.</string>
-    <string name="profile_pin_disabled_subtitle">Установите 4-значный PIN-код, чтобы заблокировать этот профиль.</string>
     <string name="profile_pin_set">Установить PIN</string>
     <string name="profile_pin_change">Изменить PIN</string>
     <string name="profile_pin_remove">Удалить PIN</string>
-    <string name="profile_pin_set_title">Установка PIN-кода профиля</string>
-    <string name="profile_pin_set_subtitle">Введите 4-значный PIN-код и подтвердите его.</string>
     <string name="profile_pin_enter">Введите 4-значный PIN</string>
-    <string name="profile_pin_confirm">Подтвердите 4-значный PIN</string>
-    <string name="profile_pin_mismatch">PIN-коды не совпадают.</string>
-    <string name="profile_pin_save">Сохранить PIN</string>
     <string name="profile_pin_unlock_title">Разблокировать %1$s</string>
-    <string name="profile_pin_unlock_subtitle">Введите 4-значный PIN-код для продолжения.</string>
     <string name="profile_pin_verifying">Проверка…</string>
-    <string name="profile_pin_unlock_action">Разблокировать</string>
     <string name="profile_pin_overlay_unlock_heading">Введите ваш PIN для доступа к %1$s.</string>
     <string name="profile_pin_overlay_set_heading">Создайте 4-значный PIN для %1$s.</string>
     <string name="profile_pin_overlay_confirm_heading">Подтвердите ваш новый PIN.</string>
     <string name="profile_pin_overlay_unlock_support">Используйте пульт или клавиатуру для ввода 4 цифр.</string>
-    <string name="profile_pin_overlay_change_verify_kicker">Требуется проверка безопасности.</string>
     <string name="profile_pin_overlay_change_verify_heading">Введите текущий PIN для изменения PIN-кода %1$s.</string>
     <string name="profile_pin_overlay_change_verify_support">Введите текущий 4-значный PIN-код перед установкой нового.</string>
-    <string name="profile_pin_overlay_remove_verify_kicker">Требуется проверка безопасности.</string>
     <string name="profile_pin_overlay_remove_verify_heading">Введите текущий PIN для удаления блокировки %1$s.</string>
     <string name="profile_pin_overlay_remove_verify_support">Введите текущий 4-значный PIN-код, чтобы снять эту блокировку.</string>
     <string name="profile_pin_overlay_set_support">Этот PIN-код будет запрашиваться перед открытием этого профиля.</string>
@@ -961,7 +860,6 @@
     <string name="addon_error_invalid_scheme">URL аддона должен начинаться с http или https</string>
     <string name="addon_installed_section">Установленные</string>
     <string name="addon_empty">Нет установленных аддонов. Добавьте один для начала.</string>
-    <string name="addon_remove">Удалить</string>
     <string name="addon_delete_confirm_title">Удалить аддон?</string>
     <string name="addon_delete_confirm_message">Вы уверены, что хотите его удалить?</string>
     <string name="addon_delete_no">Нет</string>
@@ -994,9 +892,6 @@
     <string name="stream_no_streams">Потоки не найдены</string>
     <string name="stream_no_streams_hint">Попробуйте установить больше аддонов для поиска потоков</string>
     <string name="stream_finding_source">Поиск источника потока</string>
-    <string name="stream_type_torrent">Торрент</string>
-    <string name="stream_type_youtube">YouTube</string>
-    <string name="stream_type_external">Внешний</string>
     <string name="stream_player_picker_title">Какой плеер использовать?</string>
     <string name="stream_player_internal">Встроенный</string>
     <string name="stream_player_external">Внешний</string>
@@ -1005,15 +900,12 @@
     <string name="player_loading_preparing">Подготовка потока…</string>
     <string name="player_loading_detecting_format">Определение формата потока…</string>
     <string name="external_player_loading_skip_segments">Загрузка сегментов интро/титров…</string>
-    <string name="player_loading_subtitles">Получение субтитров…</string>
     <string name="player_loading_subtitles_from">Получение субтитров из %1$d аддонов…</string>
     <string name="player_loading_subtitles_progress">Получение субтитров… (%1$d / %2$d)</string>
     <string name="player_loading_subtitles_addon">Субтитры: %1$s (%2$d / %3$d)</string>
     <string name="player_loading_building">Настройка плеера…</string>
     <string name="player_loading_starting">Запуск потока…</string>
     <string name="player_loading_buffering">Буферизация…</string>
-    <string name="player_loading_fallback_pcm_audio">Не удалось инициализировать аудиодорожку - переключение на PCM аудио…</string>
-    <string name="player_loading_fallback_hevc_decoder">Не удалось инициализировать декодер - переключение на HEVC декодер…</string>
     <string name="player_engine_switching_title">Переключение движка плеера</string>
     <string name="player_engine_switching_message">Ошибка запуска. Переключение на %1$s…</string>
     <string name="player_engine_switching_manual_message">Переключение на %1$s...</string>
@@ -1074,14 +966,12 @@
     <string name="stream_info_subtitle_source_embedded">Вшитые</string>
     <!-- StreamSourcesSidePanel -->
     <string name="sources_title">Источники</string>
-    <string name="sources_reload">Обновить</string>
     <string name="sources_close">Закрыть</string>
     <string name="sources_playing">Воспроизводится</string>
     <string name="sources_no_streams">Потоки не найдены</string>
     <!-- EpisodesSidePanel -->
     <string name="episodes_panel_close">Закрыть</string>
     <string name="episodes_panel_back">Назад</string>
-    <string name="episodes_panel_reload">Обновить</string>
     <string name="episodes_panel_no_streams">Потоки не найдены</string>
     <string name="episodes_panel_no_episodes">Нет доступных эпизодов</string>
     <string name="episodes_panel_title">Эпизоды</string>
@@ -1097,8 +987,6 @@
     <string name="player_aspect_mode_cinema_zoom">Кино-увеличение</string>
     <!-- AudioDialog -->
     <string name="audio_dialog_title">Аудио</string>
-    <string name="audio_dialog_tab_tracks">Аудио</string>
-    <string name="audio_dialog_tab_mix">Микс</string>
     <string name="audio_mix_label">Усиление (PCM)</string>
     <string name="audio_mix_value_db">%1$d дБ</string>
     <string name="audio_mix_persist_on">Сохранять между сессиями: ВКЛ</string>
@@ -1108,31 +996,17 @@
     <string name="audio_mix_unavailable">Усиление недоступно на этом устройстве</string>
     <!-- SubtitleDialog / SubtitleStyleSidePanel -->
     <string name="subtitle_dialog_title">Субтитры</string>
-    <string name="subtitle_no_builtin">Встроенные субтитры недоступны</string>
     <string name="subtitle_loading_addon">Загрузка субтитров из аддонов\u2026</string>
-    <string name="subtitle_no_addon">Субтитры аддонов недоступны</string>
     <string name="subtitle_text_color">Цвет текста</string>
     <string name="subtitle_outline_color">Цвет обводки</string>
     <string name="subtitle_reset_defaults">Сбросить настройки</string>
-    <string name="subtitle_tab_builtin">Встроенные</string>
-    <string name="subtitle_tab_addons">Аддоны</string>
     <string name="subtitle_tab_languages">Языки</string>
-    <string name="subtitle_tab_style">Стиль</string>
     <string name="subtitle_tab_delay">Задержка</string>
     <string name="subtitle_delay_reset">Сброс</string>
     <string name="subtitle_none">Нет</string>
     <string name="subtitle_built_in">Встроенные</string>
-    <string name="subtitle_all">Все</string>
-    <string name="subtitle_section_core">Основные</string>
-    <string name="subtitle_section_advanced">Дополнительные</string>
-    <string name="subtitle_font_size">Размер шрифта</string>
     <string name="subtitle_bold">Жирный</string>
-    <string name="subtitle_outline">Обводка</string>
-    <string name="subtitle_bottom_offset">Смещение снизу</string>
-    <string name="subtitle_on">Вкл</string>
-    <string name="subtitle_off">Выкл</string>
     <string name="subtitle_style_title">Стиль субтитров</string>
-    <string name="subtitle_style_customize">Настроить</string>
     <string name="subtitle_style_color">Цвет</string>
     <string name="subtitle_style_reset">Сбросить</string>
     <string name="subtitle_style_font_size">Размер шрифта</string>
@@ -1143,8 +1017,7 @@
     <string name="subtitle_style_defaults">По умолчанию</string>
     <string name="subtitle_style_on">Вкл</string>
     <string name="subtitle_style_off">Выкл</string>
-    <string name="panel_failed_load_streams">Не удалось загрузить потоки</string>
-    <string name="panel_failed_load_episodes">Не удалось загрузить эпизоды</string>
+
     <!-- PauseOverlay -->
     <string name="pause_you_are_watching">Вы смотрите</string>
     <string name="pause_cast_label">В ролях</string>
@@ -1164,7 +1037,6 @@
     <string name="display_mode_refresh">Обновление</string>
     <string name="display_mode_resolution">Разрешение</string>
     <!-- SearchScreen -->
-    <string name="search_keyboard_hint">Нажмите \"Готово\" на клавиатуре для поиска</string>
     <string name="search_placeholder">Поиск фильмов и сериалов</string>
     <string name="search_start_title">Начните поиск</string>
     <string name="search_start_subtitle">Введите минимум 2 символа</string>
@@ -1177,7 +1049,6 @@
     <string name="search_voice_failed">Ошибка распознавания голоса. Попробуйте еще раз.</string>
     <string name="search_voice_unavailable">Голосовой поиск недоступен на этом устройстве.</string>
     <!-- LibraryScreen -->
-    <string name="library_syncing">Синхронизация библиотеки Trakt\u2026</string>
     <string name="library_title">Библиотека</string>
     <string name="library_filter_list">Список</string>
     <string name="library_filter_type">Тип</string>
@@ -1232,14 +1103,12 @@
     <string name="genre_sporting_event">Спортивное событие</string>
     <string name="genre_superhero">Супергерои</string>
     <string name="genre_suspense">Саспенс</string>
-    <string name="library_sort_trakt_order">Порядок Trakt</string>
     <string name="library_sort_provider_order">Порядок провайдера</string>
     <string name="library_sort_added_desc">Добавлено ↓</string>
     <string name="library_sort_added_asc">Добавлено ↑</string>
     <string name="library_sort_title_asc">Название А-Я</string>
     <string name="library_sort_title_desc">Название Я-А</string>
     <string name="library_manage_lists">Управление списками</string>
-    <string name="library_manage_trakt_lists">Управление списками Trakt</string>
     <string name="library_no_lists">Пока нет личных списков.</string>
     <string name="library_list_create">Создать</string>
     <string name="library_list_edit">Редактировать</string>
@@ -1252,10 +1121,7 @@
     <string name="library_list_privacy">Приватность</string>
     <string name="library_delete_title">Удалить этот список?</string>
     <string name="library_delete_subtitle">Это удалит список и все его элементы из Trakt.</string>
-    <string name="library_delete_confirm">Удалить</string>
     <string name="library_source_local">ЛОКАЛЬНО</string>
-    <string name="library_source_nuvio">NOTFLIX</string>
-    <string name="library_source_trakt">TRAKT</string>
     <string name="library_syncing_library">Синхронизация библиотеки\u2026</string>
     <string name="library_type_all">Все</string>
     <!-- AccountSettingsContent -->
@@ -1323,13 +1189,10 @@
     <string name="custom_server_session_clear_failed">Не удалось безопасно очистить текущую сессию. Сервер не был изменён.</string>
     <string name="custom_server_restart_failed">Сервер сохранён, но приложение не удалось перезапустить автоматически. Перезапустите его вручную.</string>
     <!-- AuthQrSignInScreen -->
-    <string name="auth_qr_title">Вход по QR</string>
     <string name="auth_qr_tagline">Смотрите вашу библиотеку где угодно</string>
     <string name="auth_qr_finishing">Завершение входа\u2026</string>
-    <string name="auth_qr_code_label">Код: %1$s</string>
     <string name="auth_qr_expires">Истекает через %1$s</string>
     <string name="auth_qr_scan_instruction">Отсканируйте QR, подтвердите в браузере, затем вернитесь сюда.</string>
-    <string name="auth_qr_code_display">Код: %1$s</string>
     <string name="auth_qr_manual_instruction">Или перейдите на %1$s и введите</string>
     <string name="auth_qr_refresh">Обновить QR</string>
     <string name="auth_qr_continue_without_account">Продолжить без аккаунта</string>
@@ -1364,7 +1227,6 @@
     <string name="plugin_repositories_section">Репозитории (%1$d)</string>
     <string name="plugin_providers_section">Провайдеры (%1$d)</string>
     <string name="plugin_title">Плагины</string>
-    <string name="plugin_subtitle">Управление локальными скрейперами и провайдерами</string>
     <string name="plugin_add_repository">Добавить репозиторий</string>
     <string name="plugin_add_btn">Добавить</string>
     <string name="plugin_manage_from_phone_title">Управлять с телефона</string>
@@ -1415,7 +1277,6 @@
     <!-- UpdatePromptDialog -->
     <string name="update_title">Обновление приложения</string>
     <string name="update_available">Доступно обновление</string>
-    <string name="update_downloading">Скачивание обновления</string>
     <string name="update_download">Скачать</string>
     <string name="update_downloading_ellipsis">Скачивание…</string>
     <string name="update_downloading_progress">Загрузка %1$d%%</string>
@@ -1457,33 +1318,26 @@
     <!-- PluginScreen -->
     <string name="plugin_and_more">... и еще %1$d</string>
     <string name="plugin_providers_count">%1$d провайдеров</string>
-    <string name="plugin_enabled">Включено</string>
-    <string name="plugin_disabled">Отключено</string>
     <string name="plugin_no_repos">Репозитории еще не добавлены.\nДобавьте репозиторий для начала работы.</string>
     <!-- ProfileSettingsContent -->
-    <string name="profile_edit_title_id">Редактировать профиль %1$d</string>
+
     <!-- PlaybackAudioSettings -->
     <string name="audio_passthrough_info">Проброс звука (TrueHD, DTS, AC-3 и т.д.) работает автоматически. При подключении к совместимому AV-ресиверу или саундбару через HDMI звук без потерь отправляется «как есть» без декодирования.</string>
-    <string name="audio_dv_title">DV7 - Переход на HEVC</string>
+
     <!-- SidebarNavigation / MainActivity -->
     <string name="nav_home">Главная</string>
     <string name="nav_discover">Навигатор</string>
     <string name="nav_search">Поиск</string>
     <string name="nav_library">Библиотека</string>
-    <string name="nav_addons">Аддоны</string>
     <string name="nav_settings">Настройки</string>
     <string name="settings_rounded_ui">Скругленный интерфейс</string>
-    <string name="cd_expand_sidebar">Развернуть боковую панель</string>
-    <string name="update_checking">Проверка обновлений…</string>
+
     <string name="update_waiting_for_stable">Вы получите следующий стабильный релиз, как только он станет доступен</string>
     <string name="update_download_complete">Скачивание завершено. Готово к установке.</string>
-    <string name="update_up_to_date">Система обновлена. Последние изменения:</string>
     <string name="update_close">Закрыть</string>
     <string name="update_open_settings">Открыть настройки</string>
     <string name="update_install">Установить</string>
-    <string name="update_ignore">Игнорировать</string>
-    <string name="watchlist_added">Добавлено в список просмотра</string>
-    <string name="watchlist_removed">Удалено из списка просмотра</string>
+
     <!-- Profile PIN errors -->
     <string name="profile_pin_save_error">Не удалось сохранить PIN. Попробуйте снова.</string>
     <string name="profile_pin_locked">Профиль заблокирован. Попробуйте через %1$d с.</string>
@@ -1531,7 +1385,6 @@
     <!-- Search errors -->
     <string name="search_error_no_catalogs">В установленных аддонах нет каталогов для поиска</string>
     <!-- Home errors -->
-    <string name="home_error_no_addons">Нет установленных аддонов</string>
     <string name="home_error_no_catalog_addons">Нет установленных аддонов каталогов</string>
     <!-- Player errors -->
     <string name="player_error_no_stream_url">URL потока не предоставлен</string>
@@ -1558,7 +1411,6 @@
     <string name="cd_stream_info">Информация о потоке</string>
     <string name="cd_more_actions">Больше действий</string>
     <string name="cd_close_more_actions">Закрыть больше действий</string>
-    <string name="cd_back">Назад</string>
     <string name="cd_next_episode_thumbnail">Превью следующего эпизода</string>
     <string name="cd_current">Текущий</string>
     <string name="cd_loading_backdrop">Загрузка фона</string>
@@ -1581,7 +1433,6 @@
     <string name="cd_open_discover">Открыть Навигатор</string>
     <string name="cd_clear_search">Очистить поиск</string>
     <string name="cd_voice_search">Голосовой поиск</string>
-    <string name="cd_donation_qr">QR-код для доната</string>
     <string name="cd_contributor_qr">QR-код поддержки участника</string>
     <string name="cd_expand">Развернуть %1$s</string>
     <string name="cd_collapse">Свернуть %1$s</string>
@@ -1649,7 +1500,6 @@
     <string name="collections_editor_choose_emoji">Выберите эмодзи</string>
     <string name="collections_editor_back">Назад</string>
     <string name="collections_editor_edit_collection">Редактировать коллекцию</string>
-    <string name="collections_editor_catalog_count">%1$d каталог(ов)</string>
     <string name="collections_editor_view_mode_tabs">Вкладки</string>
     <string name="collections_editor_view_mode_rows">Строки</string>
     <string name="collections_editor_view_mode_follow">Следовать макету главной</string>
@@ -1715,7 +1565,6 @@
     <string name="detail_comments_mode_episode_change">Изменить эпизод (%1$s)</string>
     <string name="detail_comments_episode_picker_title">Выберите эпизод</string>
     <string name="detail_comments_episode_picker_subtitle">Выберите эпизод для просмотра отзывов Trakt</string>
-    <string name="detail_trailer_loading">Загрузка трейлера...</string>
     <string name="detail_trailer_error">Не удалось загрузить трейлер.</string>
     <string name="tmdb_entity_rail_most_voted">С наибольшим числом голосов</string>
     <string name="collections_editor_tmdb_watch_region">Регион просмотра</string>
@@ -1902,19 +1751,10 @@
     <string name="advanced_section_cache">Кэш</string>
     <string name="advanced_fast_horizontal_navigation">Быстрая горизонтальная навигация</string>
     <string name="advanced_fast_horizontal_navigation_subtitle">Увеличить скорость повторения D-pad в строках при сохранении дросселирования повторений.</string>
-    <string name="advanced_nuvio_performance_mode">Нативная память ExoPlayer</string>
-    <string name="advanced_nuvio_performance_mode_subtitle">Включает высокопроизводительный нативный аллокатор, память вне кучи и сетевые оптимизации для более плавного воспроизведения</string>
-    <string name="buffer_device_ram_info">ОЗУ устройства: %s</string>
-    <string name="buffer_safe_limit_info">Рекомендуемый безопасный лимит: %d МБ</string>
-    <string name="buffer_safe_status">Безопасно: в пределах рекомендуемого лимита для вашего устройства.</string>
-    <string name="buffer_unsafe_warning">Предупреждение: превышен рекомендуемый безопасный лимит (%1$d МБ) для вашего устройства %2$s. Может вызвать сбои приложения.</string>
-    <string name="buffer_auto_limit_active">Автоматически подобранный безопасный лимит: %d МБ</string>
-    <string name="advanced_nuvio_focus_scroll">Прокрутка фокуса Notflix</string>
-    <string name="advanced_nuvio_focus_scroll_subtitle">Использовать собственную глобальную анимацию прокрутки и позиционирования фокуса Notflix.</string>
+    <string name="advanced_nuvio_focus_scroll">Прокрутка фокуса Nuvio</string>
+    <string name="advanced_nuvio_focus_scroll_subtitle">Использовать собственную глобальную анимацию прокрутки и позиционирования фокуса Nuvio.</string>
     <string name="advanced_rgb565">Декодирование изображений RGB565</string>
     <string name="advanced_rgb565_subtitle">Использовать 16-битный цвет с меньшим расходом памяти для подходящих непрозрачных изображений. При изменении этого параметра приложение перезапустится.</string>
-    <string name="advanced_memory_only_vertical_scroll">Вертикальная прокрутка только из памяти</string>
-    <string name="advanced_memory_only_vertical_scroll_subtitle">Пропускать запросы изображений с диска и сети при вертикальной прокрутке строк главного экрана.</string>
     <string name="advanced_compose_highlighter">Подсветка Compose</string>
     <string name="advanced_compose_highlighter_subtitle">Мигающие границы вокруг перекомпозируемых элементов UI для отладки производительности.</string>
     <string name="advanced_clear_cw_cache">Очистить кэш «Продолжить просмотр»</string>
@@ -1922,8 +1762,6 @@
     <string name="advanced_clear_cw_cache_done">Кэш очищен</string>
     <string name="advanced_remember_last_profile">Запомнить последний профиль</string>
     <string name="advanced_remember_last_profile_subtitle">Запоминать последний выбранный профиль при запуске</string>
-    <string name="advanced_confirm_exit">Полный выход при закрытии</string>
-    <string name="advanced_confirm_exit_subtitle">Полностью завершать работу приложения и освобождать память при выходе. Для подтверждения потребуется дважды нажать «Назад».</string>
     <string name="confirm_exit_toast">Нажмите «Назад» ещё раз для выхода</string>
     <string name="settings_debrid_subtitle">Экспериментальные облачные источники аккаунтов</string>
     <string name="action_apply">Применить</string>
@@ -2020,8 +1858,6 @@
     <string name="layout_cw_sort_split_upcoming">Отдельный ряд «Скоро»</string>
     <string name="layout_cw_sort_split_upcoming_desc">Переносить ещё не вышедшие эпизоды в отдельный ряд «Скоро»</string>
     <string name="upcoming_section_title">Скоро</string>
-    <string name="layout_memory_only_scroll">Вертикальная прокрутка только из памяти</string>
-    <string name="layout_memory_only_scroll_sub">Не загружать новые изображения при вертикальной прокрутке.</string>
     <!-- Batch 5: debrid settings -->
     <string name="debrid_title">Подключённые сервисы</string>
     <string name="debrid_subtitle">Подключите аккаунты для доступа к ссылкам и библиотеке</string>
@@ -2037,25 +1873,11 @@
     <string name="debrid_section_instant_playback">Подготовка ссылок</string>
     <string name="debrid_section_filters">Фильтры и сортировка</string>
     <string name="debrid_section_formatting">Форматирование</string>
-    <string name="debrid_provider_title">Провайдер</string>
-    <string name="debrid_provider_subtitle">Дополнительные провайдеры будут добавлены позже</string>
-    <string name="debrid_provider_torbox">Torbox</string>
-    <string name="debrid_provider_available">Torbox</string>
-    <string name="debrid_api_key_title">Torbox</string>
-    <string name="debrid_api_key_subtitle">Подключите свой аккаунт Torbox.</string>
     <string name="debrid_provider_description">Подключите свой аккаунт %1$s.</string>
     <string name="debrid_provider_device_description">Привяжите аккаунт %1$s через браузер.</string>
     <string name="debrid_api_key_dialog_title">API-ключ %1$s</string>
     <string name="debrid_api_key_dialog_subtitle">Введите API-ключ %1$s.</string>
     <string name="debrid_api_key_dialog_placeholder">Введите API-ключ %1$s</string>
-    <string name="debrid_dialog_title">API-ключ Torbox</string>
-    <string name="debrid_dialog_subtitle">Введите ваш API-ключ Torbox.</string>
-    <string name="debrid_dialog_placeholder">Введите API-ключ Torbox</string>
-    <string name="debrid_real_debrid_api_key_title">API-токен Real-Debrid</string>
-    <string name="debrid_real_debrid_api_key_subtitle">Требуется для локального получения ссылок Real-Debrid</string>
-    <string name="debrid_real_debrid_dialog_title">API-токен Real-Debrid</string>
-    <string name="debrid_real_debrid_dialog_subtitle">Введите API-токен Real-Debrid для Direct Debrid</string>
-    <string name="debrid_real_debrid_dialog_placeholder">Введите API-токен Real-Debrid</string>
     <string name="debrid_not_set">Не задан</string>
     <string name="debrid_connected">Подключён</string>
     <string name="debrid_connect_provider">Подключить %1$s</string>
@@ -2063,15 +1885,12 @@
     <string name="debrid_disconnect">Отключить</string>
     <string name="debrid_device_auth_connected">%1$s подключён на этом устройстве.</string>
     <string name="debrid_device_auth_starting">Запуск безопасного входа...</string>
-    <string name="debrid_device_auth_instructions">Отсканируйте QR и введите этот код для подтверждения Notflix.</string>
-    <string name="debrid_device_auth_code_copied">Код скопирован.</string>
+    <string name="debrid_device_auth_instructions">Отсканируйте QR и введите этот код для подтверждения Nuvio.</string>
     <string name="debrid_device_auth_waiting">Ожидание подтверждения...</string>
     <string name="debrid_device_auth_failed">Не удалось запустить вход.</string>
     <string name="debrid_device_auth_missing_configuration">Этот метод входа не настроен в данной сборке.</string>
     <string name="debrid_device_auth_expired">Код истёк. Попробуйте ещё раз.</string>
     <string name="debrid_key_invalid">Не удалось проверить этот API-ключ.</string>
-    <string name="debrid_invalid_torbox_api_key">Не удалось проверить этот API-ключ.</string>
-    <string name="debrid_invalid_real_debrid_api_key">Не удалось проверить этот API-ключ.</string>
     <string name="debrid_prepare_instant_playback">Подготовить ссылки</string>
     <string name="debrid_prepare_instant_playback_description">Получать воспроизводимые ссылки до начала воспроизведения.</string>
     <string name="debrid_prepare_stream_count">Ссылок для подготовки</string>
@@ -2090,29 +1909,6 @@
     <string name="debrid_stream_sort_smallest">Наименьший</string>
     <string name="debrid_stream_sort_best_audio">Лучшее аудио</string>
     <string name="debrid_stream_sort_language">По языку</string>
-    <string name="debrid_stream_sort_default">Исходный порядок</string>
-    <string name="debrid_stream_sort_quality">Лучшее качество</string>
-    <string name="debrid_stream_sort_size_desc">Наибольший</string>
-    <string name="debrid_stream_sort_size_asc">Наименьший</string>
-    <string name="debrid_stream_min_quality_title">Минимальное качество</string>
-    <string name="debrid_stream_min_quality_subtitle">Скрыть источники ниже выбранного разрешения.</string>
-    <string name="debrid_stream_min_quality_any">Любое качество</string>
-    <string name="debrid_stream_min_quality_720">720p и выше</string>
-    <string name="debrid_stream_min_quality_1080">1080p и выше</string>
-    <string name="debrid_stream_min_quality_2160">Только 4K</string>
-    <string name="debrid_stream_dolby_vision_title">Dolby Vision</string>
-    <string name="debrid_stream_dolby_vision_subtitle">Показать, скрыть или требовать источники Dolby Vision.</string>
-    <string name="debrid_stream_hdr_title">HDR</string>
-    <string name="debrid_stream_hdr_subtitle">Показать, скрыть или требовать источники HDR.</string>
-    <string name="debrid_stream_feature_any">Любой</string>
-    <string name="debrid_stream_feature_exclude">Скрыть</string>
-    <string name="debrid_stream_feature_only">Только</string>
-    <string name="debrid_stream_codec_title">Кодек</string>
-    <string name="debrid_stream_codec_subtitle">Фильтровать источники по видеокодеку.</string>
-    <string name="debrid_stream_codec_any">Любой кодек</string>
-    <string name="debrid_stream_codec_h264">H.264 / AVC</string>
-    <string name="debrid_stream_codec_hevc">HEVC / H.265</string>
-    <string name="debrid_stream_codec_av1">AV1</string>
     <!-- Batch 6: debrid stream filters, formatter, qr_login, trakt library/more like this -->
     <string name="debrid_stream_per_resolution_limit_title">Лимит на разрешение</string>
     <string name="debrid_stream_per_resolution_limit_subtitle">Ограничить повторяющиеся результаты 2160p, 1080p, 720p после сортировки.</string>
@@ -2164,11 +1960,9 @@
     <string name="settings_stream_badge_position_bottom">Снизу</string>
     <string name="settings_stream_badge_urls_title">URL-адреса значков Fusion</string>
     <string name="settings_stream_badge_urls_description">Импортируйте до %1$d JSON-адресов значков потоков в стиле Fusion. Каждый URL можно обновить или удалить отдельно.</string>
-    <string name="settings_stream_badge_urls_search_description">Управление импортированными JSON-адресами значков потоков в стиле Fusion.</string>
     <string name="settings_fusion_badges_summary">%1$d/%2$d URL, активных значков Fusion: %3$d</string>
     <string name="settings_fusion_badges_empty">Нет импортированных URL-адресов значков Fusion.</string>
     <string name="settings_fusion_badge_url_label">JSON URL значка Fusion</string>
-    <string name="settings_fusion_badge_urls_imported">Импортировано %1$d/%2$d URL Fusion</string>
     <string name="settings_fusion_badge_url_active">Активен</string>
     <string name="settings_fusion_badge_url_inactive">Неактивен</string>
     <string name="settings_fusion_badge_url_status_summary">%1$s, включённых значков: %2$d, групп: %3$d</string>
@@ -2185,7 +1979,6 @@
     <string name="tmdb_trailers_title">Трейлеры</string>
     <string name="tmdb_trailers_subtitle">Кандидаты на трейлеры из видео TMDB для раздела трейлеров на странице деталей</string>
     <string name="qr_login_preparing">Подготовка QR-входа...</string>
-    <string name="qr_login_device_auth_failed">Не удалось аутентифицировать устройство</string>
     <string name="qr_login_scan_prompt">Отсканируйте QR и войдите на телефоне</string>
     <string name="qr_login_start_failed">Не удалось запустить QR-вход</string>
     <string name="qr_login_signing_in">Выполняется вход…</string>
@@ -2194,11 +1987,7 @@
     <string name="trakt_library_source_title">Источник библиотеки</string>
     <string name="trakt_library_source_subtitle">Выберите библиотеку для сохранения и просмотра коллекции</string>
     <string name="trakt_library_source_dialog_title">Источник библиотеки</string>
-    <string name="trakt_library_source_dialog_subtitle">Выберите, где сохранять и управлять элементами библиотеки</string>
-    <string name="trakt_library_source_trakt">Trakt</string>
-    <string name="trakt_library_source_nuvio">Библиотека Notflix</string>
-    <string name="trakt_library_source_trakt_selected">Выбрана библиотека Trakt</string>
-    <string name="trakt_library_source_nuvio_selected">Выбрана библиотека Notflix</string>
+    <string name="trakt_library_source_nuvio">Библиотека Nuvio</string>
     <string name="trakt_more_like_this_source_title">Источник «Похожее»</string>
     <string name="trakt_more_like_this_source_subtitle">Выберите, откуда берутся рекомендации на страницах деталей</string>
     <string name="trakt_more_like_this_source_dialog_title">Источник «Похожее»</string>
@@ -2248,8 +2037,6 @@
     <string name="settings_p2p_subtitle">Разрешить P2P (торрент) потоки</string>
     <string name="settings_p2p_hide_stats_title">Скрыть статистику торрента</string>
     <string name="settings_p2p_hide_stats_subtitle">Скрыть буфер, сиды, пиры и скорость загрузки во время загрузки и воспроизведения</string>
-    <string name="p2p_download_title">Загрузка движка P2P</string>
-    <string name="p2p_download_subtitle">Это одноразовая загрузка, необходимая для P2P-стриминга.</string>
     <string name="stream_filter_all">Все</string>
     <string name="player_sync_line">Строка синхронизации</string>
     <string name="subtitle_timing_press_sync">Нажмите Синхронизация, когда услышите реплику.</string>
@@ -2307,18 +2094,13 @@
     <string name="library_empty_trakt_not_auth_subtitle">Подключите аккаунт Trakt в Настройках для просмотра библиотеки Trakt</string>
     <string name="library_empty_simkl_not_auth_title">Simkl не подключён</string>
     <string name="library_empty_simkl_not_auth_subtitle">Подключите аккаунт Simkl в настройках, чтобы увидеть библиотеку Simkl</string>
-    <string name="cloud_library_connect_action">Подключить аккаунт</string>
     <string name="cloud_library_connect_message">Подключите аккаунт в настройках «Подключённые сервисы» для просмотра файлов из облачной библиотеки.</string>
     <string name="cloud_library_connect_title">Облачный аккаунт не подключён</string>
-    <string name="cloud_library_disabled_action">Открыть подключённые сервисы</string>
     <string name="cloud_library_disabled_message">Включите облачную библиотеку в настройках «Подключённые сервисы» для просмотра файлов.</string>
     <string name="cloud_library_disabled_title">Облачная библиотека отключена</string>
     <string name="cloud_library_empty_message">Нет воспроизводимых облачных файлов, соответствующих текущим фильтрам.</string>
     <string name="cloud_library_empty_title">Здесь пока ничего нет</string>
     <string name="cloud_library_file_picker_title">Выберите файл для воспроизведения</string>
-    <string name="cloud_library_load_failed">Не удалось загрузить облачную библиотеку %1$s</string>
-    <string name="cloud_library_no_files_message">Этот элемент не содержит воспроизводимого видеофайла.</string>
-    <string name="cloud_library_no_files_title">Нет воспроизводимых файлов</string>
     <string name="cloud_library_no_playable_files">Нет воспроизводимых файлов</string>
     <string name="cloud_library_one_playable_file">1 воспроизводимый файл</string>
     <string name="cloud_library_opening">Открытие…</string>
@@ -2347,9 +2129,6 @@
     <string name="plugin_url_or_short_code_placeholder">URL или короткий код</string>
     <string name="plugin_diagnostics_collapse">Диагностика (нажмите для сворачивания)</string>
     <string name="plugin_diagnostics_expand">Диагностика (нажмите для разворачивания)</string>
-    <string name="audio_dv_sub">Преобразовать Dolby Vision Profile 7 в стандартный HEVC для устройств без аппаратной поддержки DV</string>
-    <string name="nav_movies">Фильмы</string>
-    <string name="nav_series">Сериалы</string>
     <string name="action_select">Выбрать</string>
     <string name="update_error_check_failed">Проверка обновлений не удалась</string>
     <string name="update_error_download_failed">Загрузка не удалась</string>
@@ -2415,7 +2194,6 @@
     <string name="collections_editor_tmdb_collection_id">ID коллекции</string>
     <string name="collections_editor_tmdb_company_search">Название, ID или URL студии</string>
     <string name="collections_editor_tmdb_display_title">Отображаемое название</string>
-    <string name="collections_editor_tmdb_title_optional">Название (необязательно)</string>
     <string name="collections_editor_tmdb_search">Поиск</string>
     <string name="collections_editor_add_source">Добавить источник</string>
     <string name="collections_editor_save_source">Сохранить источник</string>
@@ -2557,7 +2335,6 @@
     <string name="collections_editor_all_genres">Все жанры</string>
     <string name="collections_editor_genre_required">Жанр обязателен</string>
     <string name="collections_editor_genre_optional">Фильтр жанра доступен</string>
-    <string name="collection_editor_remove_cd">Удалить</string>
     <string name="collection_editor_choice_both">Оба</string>
     <string name="collection_editor_resolved_trakt_list">Найденный список Trakt</string>
     <string name="collection_editor_trakt_search_placeholder">Поиск по названию, URL Trakt или ID списка</string>
@@ -2631,7 +2408,6 @@
     <string name="player_error_stream_rate_limited">\n\nСлишком много запросов к источнику. Подождите немного и попробуйте снова.</string>
     <string name="player_error_stream_unavailable">\n\nСервер потока временно недоступен. Попробуйте другой источник.</string>
     <string name="player_error_source_invalid_content">Ошибка источника: источник вернул неверный или невоспроизводимый контент. Ссылка могла устареть или сервер вернул страницу ошибки вместо видео.\n\nПопробуйте другой источник. [%1$s]</string>
-    <string name="player_error_decoder">Ошибка декодера</string>
     <string name="player_error_unsupported_format">Поток использует формат, который ваше устройство может не поддерживать. Попробуйте другой источник. [%1$s]</string>
     <string name="player_error_initialize_failed">Не удалось инициализировать плеер</string>
     <string name="player_error_mpv_surface_failed">Не удалось инициализировать поверхность libmpv</string>
@@ -2662,7 +2438,6 @@
     <string name="library_synced">Библиотека синхронизирована</string>
     <string name="library_error_refresh_failed">Не удалось обновить библиотеку</string>
     <string name="library_list_created">Список создан</string>
-    <string name="library_error_invalid_list">Неверный список</string>
     <string name="library_list_updated">Список обновлён</string>
     <string name="library_error_save_list_failed">Не удалось сохранить список</string>
     <string name="library_list_deleted">Список удалён</string>
@@ -2670,11 +2445,6 @@
     <string name="library_list_order_updated">Порядок списков обновлён</string>
     <string name="library_error_reorder_lists_failed">Не удалось изменить порядок списков</string>
     <string name="library_list_fallback_title">Список</string>
-    <string name="library_privacy_private">Приватный</string>
-    <string name="library_privacy_link">По ссылке</string>
-    <string name="library_privacy_friends">Для друзей</string>
-    <string name="library_privacy_public">Публичный</string>
-    <string name="trakt_error_auth_required">Требуется авторизация Trakt</string>
     <string name="trakt_library_error_request_failed">Запрос Trakt не выполнен</string>
     <string name="trakt_library_error_create_list_failed">Не удалось создать список</string>
     <string name="trakt_library_error_update_list_failed">Не удалось обновить список</string>
@@ -2691,18 +2461,13 @@
     <string name="trakt_library_error_auth_expired">Авторизация Trakt истекла</string>
     <string name="trakt_library_error_list_not_found">Список Trakt не найден</string>
     <string name="trakt_library_error_list_limit_reached">Достигнут лимит списков Trakt. Требуется обновление.</string>
-    <string name="trakt_error_insufficient_ids_mark_watched">Недостаточно ID Trakt для отметки просмотра</string>
     <string name="trakt_error_request_failed">Запрос Trakt не выполнен</string>
-    <string name="simkl_account_title">Аккаунт Simkl</string>
     <string name="simkl_description">Подключите Simkl для синхронизации списков, истории просмотренного, прогресса воспроизведения и скробблинга.</string>
-    <string name="simkl_connect">Подключить Simkl</string>
-    <string name="simkl_disconnect">Отключить Simkl</string>
     <string name="simkl_disconnect_title">Отключить Simkl?</string>
     <string name="simkl_disconnect_subtitle">Это удалит аккаунт Simkl и кэшированные данные Simkl из этого профиля.</string>
     <string name="simkl_connected_as">Подключено как %1$s</string>
     <string name="simkl_user_fallback">Пользователь Simkl</string>
     <string name="simkl_awaiting_instruction">Откройте страницу подтверждения Simkl и введите этот код.</string>
-    <string name="simkl_code_expires">Код истекает через %1$s</string>
     <string name="simkl_sync_now">Синхронизировать сейчас</string>
     <string name="simkl_visit">Перейти на Simkl</string>
     <string name="simkl_sync_info_action">Как работает синхронизация</string>
@@ -2720,8 +2485,6 @@
     <string name="simkl_status_disconnected">Отключено от Simkl</string>
     <string name="simkl_status_syncing">Синхронизация Simkl…</string>
     <string name="simkl_status_synced">Синхронизация Simkl завершена</string>
-    <string name="simkl_watch_progress_selected">Simkl выбран для «Продолжить просмотр»</string>
-    <string name="simkl_library_source_selected">Simkl выбран для Библиотеки</string>
     <string name="simkl_error_code_expired">Код Simkl истёк. Начните заново.</string>
     <string name="simkl_error_authorization_revoked">Авторизация Simkl была отозвана. Подключитесь снова.</string>
     <string name="simkl_error_network">Не удалось связаться с Simkl. Попробуйте ещё раз.</string>
@@ -2747,19 +2510,15 @@
     <string name="stream_embedded_group">Встроенные потоки</string>
     <string name="stream_embedded_fallback_name">Встроенный поток</string>
     <string name="stream_quality_unknown">Неизвестно</string>
-    <string name="stream_addon_unknown">Неизвестно</string>
-    <string name="tmdb_unknown_entity">Неизвестно</string>
     <string name="web_tmdb_company_fallback">Компания TMDB %1$d</string>
     <string name="web_tmdb_collection_fallback">Коллекция TMDB %1$d</string>
     <string name="web_error_invalid_request_body">Неверное тело запроса</string>
-    <string name="language_english">Английский</string>
     <string name="supporters_error_load">Не удалось загрузить спонсоров.</string>
     <string name="contributors_error_load">Не удалось загрузить участников.</string>
     <string name="sponsors_error_load">Не удалось загрузить спонсоров.</string>
     <string name="contributors_error_api_not_configured">API участников не настроен.</string>
     <string name="contributors_error_api_http">Ошибка API участников: %1$d</string>
     <string name="supporters_error_api_http">Ошибка API пожертвований: %1$d</string>
-    <string name="sponsors_error_api_http">Ошибка API спонсоров: %1$d</string>
     <string name="contributor_role_translator">Переводчик</string>
     <string name="contributor_role_maintainer">Мейнтейнер</string>
     <string name="network_error_empty_response_body">Пустое тело ответа</string>
@@ -2767,7 +2526,6 @@
     <string name="network_fast_error_script_path_missing">Отсутствует путь скрипта fast.com</string>
     <string name="network_fast_error_token_missing">Отсутствует токен fast.com</string>
     <string name="player_torrent_starting_engine">Запуск движка P2P…</string>
-    <string name="player_torrent_rebuffer_status">Перебуферизация %1$s…</string>
     <string name="player_stream_error_invalid_external_url">Неверный внешний URL потока</string>
     <string name="player_stream_error_open_external_link_failed">Не удалось открыть внешнюю ссылку</string>
     <string name="player_stream_error_invalid_url">Неверный URL потока</string>
@@ -2810,11 +2568,6 @@
     <string name="audio_mpv_hi10p_gnext_sw_title">Программный откат Hi10P G-NEXT (только MPV)</string>
     <string name="audio_mpv_hi10p_gnext_sw_subtitle">Использовать программное декодирование G-NEXT, когда параметры потока определяют H.264 Hi10P. Отключено по умолчанию; включайте, только если воспроизведение Hi10P зависает или не работает.</string>
     <string name="meta_error_detail_no_metadata_for_id">не вернул метаданные для этого ID</string>
-    <string name="meta_error_detail_addon_unreachable">не удалось связаться с сервером аддона</string>
-    <string name="meta_error_detail_addon_connection_failed">подключение к аддону не удалось</string>
-    <string name="meta_error_detail_addon_timeout">запрос к аддону превысил время ожидания</string>
-    <string name="meta_error_detail_addon_cleartext_blocked">аддон использует незащищённое HTTP-соединение, заблокированное Android</string>
-    <string name="meta_error_detail_addon_request_failed">запрос к аддону не выполнен</string>
     <string name="stream_error_detail_no_streams_for_id">не вернул потоки для этого ID</string>
     <string name="stream_error_detail_addon_unreachable">не удалось связаться с сервером аддона</string>
     <string name="stream_error_detail_addon_connection_failed">подключение к аддону не удалось</string>
@@ -3005,13 +2758,11 @@
     <string name="stream_test_card_title">Тест скорости последнего воспроизведённого потока</string>
     <string name="stream_test_server_label">Сервер: %1$s</string>
     <string name="stream_test_no_stream">Воспроизведений не зафиксировано. Воспроизведите видео, чтобы запустить диагностический тест его хоста.</string>
-    <string name="stream_test_btn_start">Начать тест</string>
     <string name="stream_test_btn_measuring_baseline">Измерение базовой скорости…</string>
     <string name="stream_test_btn_measuring_parallel1">Измерение параллельного (1 соединение)…</string>
     <string name="stream_test_btn_measuring_parallel4">Измерение параллельного (4 соединения)…</string>
     <string name="stream_test_btn_measuring_parallel8">Измерение параллельного (8 соединений)…</string>
     <string name="stream_test_btn_measuring_parallel16">Измерение параллельного (16 соединений)…</string>
-    <string name="stream_test_btn_run_again">Повторить тест</string>
     <string name="stream_test_btn_running">Выполняется…</string>
     <string name="stream_test_label_baseline">Стандартное одиночное соединение (база)</string>
     <string name="stream_test_label_parallel1">Параллельное соединение (1 соединение)</string>
@@ -3021,88 +2772,7 @@
     <string name="stream_test_error_prefix">Ошибка: %1$s</string>
     <string name="stream_test_video_bitrate">Средний битрейт видео: %1$s</string>
     <string name="stream_test_error_connection">Ошибка соединения. Возможно, ссылка на последний воспроизведённый поток устарела или недоступна. Воспроизведите видео заново и повторите попытку.</string>
-    <string name="music_downloads_channel_name">"Загрузка музыки"</string>
-    <string name="music_party_channel_name">"Музыкальная вечеринка"</string>
-    <string name="cw_episodes_left">"Остался %1$d EP"</string>
-    <string name="about_send_debug_report">"Отправить отчет об отладке"</string>
-    <string name="about_send_debug_report_subtitle">"Отправьте разработчику сведения о приложении, дополнении и воспроизведении."</string>
-    <string name="debug_report_dialog_title">"Отправить отчет об отладке?"</string>
-    <string name="debug_report_dialog_subtitle">"Помогите разработчику выявить проблемы на вашем устройстве"</string>
-    <string name="debug_report_dialog_body">"Отчет включает версию вашего приложения, модель устройства, имена включенных дополнений, последние журналы и сведения о последнем воспроизведении. Токены входа, ссылки на дополнения и личная информация удаляются перед отправкой."</string>
-    <string name="debug_report_sending_title">"Отправка отчета..."</string>
-    <string name="debug_report_sending_subtitle">"Это может занять несколько секунд"</string>
-    <string name="debug_report_sending_body">"Не закрывайте приложение до отправки отчета."</string>
-    <string name="debug_report_sent_title">"Отчет отправлен"</string>
-    <string name="debug_report_sent_subtitle">"Спасибо! Теперь разработчик может разобраться."</string>
-    <string name="debug_report_sent_body">"Идентификатор отчета: %1$s\n\nУкажите этот идентификатор, если обратитесь в службу поддержки."</string>
-    <string name="debug_report_failed_title">"Не удалось отправить отчет"</string>
-    <string name="debug_report_failed_subtitle">"Отчет не был загружен"</string>
-    <string name="debug_report_failed_body">"%1$s\n\nПроверьте подключение к Интернету и повторите попытку."</string>
-    <string name="debug_report_action_send">"Отправить отчет"</string>
-    <string name="debug_report_action_try_again">"Попробуйте еще раз"</string>
-    <string name="debug_report_action_close">"Закрывать"</string>
-    <string name="licenses_attributions_smarttube_title">"SmartTube и MediaServiceCore"</string>
-    <string name="licenses_attributions_smarttube_body">"Раздел YouTube построен на MediaServiceCore, движке YouTube от SmartTube, используемом по лицензии MIT. Это приложение не связано и не одобрено SmartTube, Google или YouTube. YouTube является товарным знаком Google LLC."</string>
-    <string name="licenses_attributions_sponsorblock_title">"СпонсорБлок"</string>
-    <string name="licenses_attributions_sponsorblock_body">"Части видео YouTube с возможностью пропуска берутся из базы данных сообщества SponsorBlock (sponsor.ajay.app), используемой в соответствии с CC BY-NC-SA 4.0. Не связан и не одобрен SponsorBlock."</string>
-    <string name="licenses_attributions_dearrow_title">"ДеЭрроу"</string>
-    <string name="licenses_attributions_dearrow_body">"Заголовки и миниатюры сообщества для видеороликов YouTube взяты из DeArrow (dearrow.ajay.app), используемого в соответствии с CC BY-NC-SA 4.0. Не связан с DeArrow и не одобрен ею."</string>
-    <string name="advanced_global_stats_overlay">"Наложение ОЗУ и буфера"</string>
-    <string name="advanced_global_stats_overlay_subtitle">"Показывать память приложения, свободную системную память и текущий буфер воспроизведения на каждом экране."</string>
-    <string name="playback_section_capabilities">"Возможности устройства"</string>
-    <string name="playback_section_capabilities_desc">"Что это устройство может декодировать, отображать и передавать, с предлагаемыми настройками."</string>
-    <string name="playback_seek_preview">"Предварительный просмотр панели поиска (экспериментальный)"</string>
-    <string name="playback_seek_preview_sub">"Показывать миниатюру над панелью поиска во время прокрутки. Устройства более низкого уровня могут зависать или заикаться, пока эта функция включена."</string>
-    <string name="playback_info">"Информация о воспроизведении"</string>
-    <string name="playback_info_sub">"Покажите разрешение, кодек и скорость над заголовком, пока элементы управления видны."</string>
-    <string name="playback_visible_buttons">"Видимые кнопки"</string>
-    <string name="playback_visible_buttons_sub">"Выберите, какие кнопки будут отображаться в элементах управления плеером. Игра всегда остается видимой."</string>
-    <string name="playback_visible_buttons_value">"%1$d из %2$d"</string>
-    <string name="playback_buttons_dialog_title">"Кнопки проигрывателя"</string>
-    <string name="playback_buttons_dialog_sub">"Выберите кнопки для отображения. Игра всегда остается видимой."</string>
-    <string name="playback_engine_vlc">"VLC (экспериментальный)"</string>
-    <string name="playback_engine_vlc_desc">"libVLC для фильмов, сериалов и дополнительных потоков. OneTube и Live TV используют собственные проигрыватели."</string>
-    <string name="sub_outline_width">"Ширина контура"</string>
-    <string name="layout_cw_episode_count">"Показать оставшиеся серии"</string>
-    <string name="layout_cw_episode_count_sub">"Покажите, сколько серий осталось на карточках «Продолжить просмотр»."</string>
-    <string name="action_select_all">"Выбрать все"</string>
-    <string name="addon_tracking_consent_title">"Аддон отслеживания"</string>
-    <string name="addon_tracking_consent_body">"%1$s — это дополнение для отслеживания. Notflix будет отправлять на него ваши действия: что вы воспроизводите, приостанавливаете и останавливаете с указанием позиции воспроизведения, что вы добавляете в свою библиотеку или удаляете из нее, а также что вы отмечаете как просмотренное или непросмотренное. Эти данные покидают Notflix и обрабатываются разработчиком дополнения и службой, к которой оно подключается."</string>
-    <string name="addon_tracking_consent_checkbox">"Я согласен поделиться своей историей просмотра и библиотекой с этим дополнением"</string>
-    <string name="addon_tracking_consent_checked">"Проверено"</string>
-    <string name="addon_tracking_consent_unchecked">"Не проверено"</string>
-    <string name="addon_tracking_consent_cancel">"Отмена"</string>
-    <string name="addon_tracking_consent_install">"Установить"</string>
-    <string name="library_empty_title">"Нет элементов для отображения"</string>
-    <string name="library_empty_local_hint">"Измените фильтры или начните сохранять избранное, чтобы увидеть их здесь."</string>
-    <string name="library_empty_trakt_hint">"Измените фильтры или используйте + в деталях, чтобы добавить элементы в список или списки наблюдения."</string>
-    <string name="library_empty_simkl_hint">"Измените фильтры или используйте + в деталях, чтобы добавить элементы в статус Simkl."</string>
-    <string name="update_later">"Позже"</string>
-    <string name="update_download_now">"Скачать сейчас"</string>
-    <string name="update_new_version_message">"Новая версия готова. Загрузите его сейчас или выберите «Позже»."</string>
-    <string name="update_installed_title">"Notflix Launcher обновился"</string>
-    <string name="update_installed_message">"На этом устройстве установлена ​​последняя версия."</string>
-    <string name="profile_insights_title">"Ваш просмотр"</string>
-    <string name="profile_insights_subtitle">"Посмотрите, что смотрел этот профиль."</string>
-    <string name="profile_insights_continue">"Продолжить просмотр"</string>
-    <string name="profile_insights_started">"Заголовки начались"</string>
-    <string name="profile_insights_movies">"Просмотренные фильмы"</string>
-    <string name="profile_insights_episodes">"Просмотренные серии"</string>
-    <string name="profile_insights_series">"Серии просмотрены"</string>
-    <string name="profile_insights_library">"В вашей библиотеке"</string>
-    <string name="profile_insights_top_series">"Самые просматриваемые: %1$s"</string>
-    <string name="profile_insights_episode_count">"%1$d серий"</string>
-    <string name="profile_insights_latest">"Последний"</string>
-    <string name="whats_new_title">"Что нового"</string>
-    <string name="player_error_decoder_message">"Видеодекодер этого телевизора не смог воспроизвести этот поток (%1$s). Попробуйте другой источник или используйте MPV Player, если он доступен."</string>
-    <string name="on_demand_continue_watching">"Продолжить просмотр · По запросу"</string>
-    <string name="iptv_settings_continue_watching_on_home">"Продолжить просмотр на главной странице"</string>
-    <string name="iptv_settings_show_on_demand_titles_you_started">"Покажите заголовки по запросу, которые вы начали, подряд на главном экране Notflix."</string>
-    <string name="on_demand_continue_unavailable">"Этого названия больше нет в каталоге On Demand вашего провайдера."</string>
-    <string name="about_update_optimize_install_title">"Оптимизация обновлений во время установки"</string>
-    <string name="about_update_optimize_install_subtitle">"Более быстрый первый запуск после обновления, но приложение закрывается примерно на минуту во время установки. Выключите, чтобы вместо этого использовать экран установщика Android."</string>
-    <string name="update_ready_closes">"Загрузка завершена. Приложение закрывается во время установки обновления, что может занять минуту. После этого откройте его снова."</string>
-    <string name="update_ready_closes_and_reopens">"Загрузка завершена. Приложение закрывается во время установки обновления и открывается снова само по себе, что может занять минуту."</string>
+
     <string name="autoplay_priority_audio_languages_title">Языки аудио</string>
     <string name="autoplay_priority_audio_languages_desc">Выберите один или несколько языков. Если ничего не выбрано, принимается любой язык.</string>
     <string name="autoplay_priority_audio_languages_any">Любой</string>
@@ -3181,6 +2851,24 @@
     <string name="playback_unavailable_message">Ни одно дополнение источников не может воспроизвести этот контент. Установите его в Настройки › Дополнения (руководства на r/NotflixTV).</string>
     <string name="settings_home_screen_rows">Ряды главного экрана</string>
     <string name="settings_home_screen_rows_subtitle">Выберите порядок рядов на главном экране</string>
+    <string name="music_downloads_channel_name">"Загрузка музыки"</string>
+    <string name="music_party_channel_name">"Музыкальная вечеринка"</string>
+    <string name="about_update_optimize_install_subtitle">"Более быстрый первый запуск после обновления, но приложение закрывается примерно на минуту во время установки. Выключите, чтобы вместо этого использовать экран установщика Android."</string>
+    <string name="about_update_optimize_install_title">"Оптимизация обновлений во время установки"</string>
+    <string name="addon_tracking_consent_body">"%1$s — это дополнение для отслеживания. Nuvio будет отправлять на него ваши действия: что вы воспроизводите, приостанавливаете и останавливаете с указанием позиции воспроизведения, что вы добавляете в свою библиотеку или удаляете из нее, а также что вы отмечаете как просмотренное или непросмотренное. Эти данные покидают Nuvio и обрабатываются разработчиком дополнения и службой, к которой оно подключается."</string>
+    <string name="addon_tracking_consent_cancel">"Отмена"</string>
+    <string name="addon_tracking_consent_checkbox">"Я согласен поделиться своей историей просмотра и библиотекой с этим дополнением"</string>
+    <string name="addon_tracking_consent_checked">"Проверено"</string>
+    <string name="addon_tracking_consent_install">"Установить"</string>
+    <string name="addon_tracking_consent_title">"Аддон отслеживания"</string>
+    <string name="addon_tracking_consent_unchecked">"Не проверено"</string>
+    <string name="library_empty_local_hint">"Измените фильтры или начните сохранять избранное, чтобы увидеть их здесь."</string>
+    <string name="library_empty_simkl_hint">"Измените фильтры или используйте + в деталях, чтобы добавить элементы в статус Simkl."</string>
+    <string name="library_empty_title">"Нет элементов для отображения"</string>
+    <string name="library_empty_trakt_hint">"Измените фильтры или используйте + в деталях, чтобы добавить элементы в список или списки наблюдения."</string>
+    <string name="sub_outline_width">"Ширина контура"</string>
+    <string name="update_ready_closes">"Загрузка завершена. Приложение закрывается во время установки обновления, что может занять минуту. После этого откройте его снова."</string>
+    <string name="update_ready_closes_and_reopens">"Загрузка завершена. Приложение закрывается во время установки обновления и открывается снова само по себе, что может занять минуту."</string>
     <string name="settings_p2p_cache_memory_only">Только память</string>
     <string name="settings_p2p_cache_memory_only_description">Данные торрента остаются в ОЗУ и никогда не записываются в хранилище. При перемотке назад они загружаются заново.</string>
     <string name="subtitle_style_customize_ass">Настроить стиль ASS/SSA</string>

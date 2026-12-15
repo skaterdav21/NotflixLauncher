@@ -1,11 +1,13 @@
 package com.nuvio.tv.core.profile
 
 import android.content.Context
+import android.util.Log
 import com.nuvio.vpn.android.VpnPlaybackProtection
 import com.nuvio.tv.R
 import com.nuvio.tv.core.offline.NotflixOfflineVideos
 import com.nuvio.tv.data.local.ProfileDataStore
 import com.nuvio.tv.data.local.ProfileDataStoreFactory
+import com.nuvio.tv.data.watchstats.WatchStatsRepository
 import com.nuvio.tv.domain.model.UserProfile
 import com.nuvio.tv.domain.model.PersistedAppearanceProfile
 import com.nuvio.tv.livetv.parental.ParentalControls
@@ -24,6 +26,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.stateIn
 import java.io.File
+import java.io.IOException
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -33,6 +36,7 @@ class ProfileManager @Inject constructor(
     private val factory: ProfileDataStoreFactory,
     private val credentialStores: Set<@JvmSuppressWildcards ProfileScopedCredentialStore>,
     @ApplicationContext private val context: Context,
+    private val watchStats: WatchStatsRepository,
     private val offlineVideos: NotflixOfflineVideos? = null,
 ) {
     companion object {
@@ -41,15 +45,12 @@ class ProfileManager @Inject constructor(
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
-    // Launcher: code that has only a Context (the apps row) reads the profile in use from ActiveProfile.
+    // Code that has only a Context (the apps row) reads the profile in use from ActiveProfile.
     val activeProfileId: StateFlow<Int> = profileDataStore.activeProfileId
         .onEach {
             ActiveProfile.id = it
             VpnPlaybackProtection.setActiveUserProfile(it)
-            // The app language belongs to the profile, so it follows the active one.
-            ProfileLocale.switchTo(context, it)
             YouTubeAccountScopes.setProfile(it)
-            ParentalControls.setProfile(it)
         }
         .stateIn(scope, SharingStarted.Eagerly, 1)
 
@@ -115,9 +116,6 @@ class ProfileManager @Inject constructor(
     val canCreateProfile: Boolean
         get() = profiles.value.size < MAX_PROFILES
 
-    /** The ids of the profiles stored on this TV (empty until the list has loaded). */
-    suspend fun knownProfileIds(): List<Int> = profileDataStore.profilesList.first().map { it.id }
-
     suspend fun setActiveProfile(id: Int) {
         val exists = profiles.value.any { it.id == id }
         if (exists) {
@@ -144,13 +142,26 @@ class ProfileManager @Inject constructor(
         usesPrimaryPlugins: Boolean = false,
         avatarId: String? = null
     ): UserProfile? {
+        val profile = newProfile(name, avatarColorHex, usesPrimaryAddons, usesPrimaryPlugins, avatarId)
+            ?: return null
+        return addProfile(profile)
+    }
+
+    /** The profile [createProfile] would add next (the first free slot), without adding it; null when full. */
+    fun newProfile(
+        name: String,
+        avatarColorHex: String,
+        usesPrimaryAddons: Boolean = false,
+        usesPrimaryPlugins: Boolean = false,
+        avatarId: String? = null
+    ): UserProfile? {
         val current = profiles.value
         if (current.size >= MAX_PROFILES) return null
 
         val usedIds = current.map { it.id }.toSet()
         val nextId = (2..MAX_PROFILES).firstOrNull { it !in usedIds } ?: return null
 
-        val profile = UserProfile(
+        return UserProfile(
             id = nextId,
             name = name.trim().ifEmpty { context.getString(R.string.profile_default_name, nextId) },
             avatarColorHex = avatarColorHex,
@@ -158,11 +169,22 @@ class ProfileManager @Inject constructor(
             usesPrimaryPlugins = usesPrimaryPlugins,
             avatarId = avatarId
         )
-        factory.markProfileCreated(nextId)
+    }
+
+    /** Adds [profile] (made by [newProfile]) on this TV; null when its slot was taken meanwhile. */
+    suspend fun addProfile(profile: UserProfile): UserProfile? {
+        val current = profiles.value
+        if (current.size >= MAX_PROFILES) return null
+        if (current.any { it.id == profile.id }) {
+            // Already here, e.g. a refresh from the account brought it in after the account accepted it.
+            profileDataStore.upsertProfile(profile)
+            return profile
+        }
+        factory.markProfileCreated(profile.id)
         factory.prepareAppearanceProfile(nextId)
         setPendingCreatedProfileIds(pendingCreatedProfileIds() + nextId)
         profileDataStore.upsertProfile(profile)
-        profiles.first { entries -> entries.any { it.id == nextId } }
+        profiles.first { entries -> entries.any { it.id == profile.id } }
         return profile
     }
 
@@ -201,11 +223,13 @@ class ProfileManager @Inject constructor(
 
     private suspend fun removeLocalProfileData(id: Int) {
         if (id == 1) return
+        try {
+            watchStats.clearProfile(id)
+        } catch (failure: IOException) {
+            Log.w("ProfileManager", "Could not clear watch stats before removing profile data", failure)
+        }
         offlineVideos?.clearProfile(id)
         credentialStores.forEach { store -> store.removeProfile(id) }
-        YouTubeAccountScopes.removeProfile(context, id)
-        ParentalControls.removeProfile(id)
-        ProfileLocale.remove(context, id)
         deleteProfileDataAsync(id)
     }
 

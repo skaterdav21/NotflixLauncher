@@ -94,6 +94,7 @@ class LauncherAccessibilityService : AccessibilityService() {
         if (LauncherVolumeKeys.handle(this, event)) return true
         if (mappedKeyHandled(event)) return true
         if (AppsKeyStore.matches(this, event.keyCode)) return onAppsKey(event)
+        if (event.keyCode == KeyEvent.KEYCODE_SETTINGS) return onSettingsKey(event)
         if (event.keyCode != KeyEvent.KEYCODE_HOME) return super.onKeyEvent(event)
         // isDefaultHome is a PackageManager binder call: only pay for it for the Home key.
         val nativeHome = LauncherSetup.isDefaultHome(this)
@@ -150,6 +151,26 @@ class LauncherAccessibilityService : AccessibilityService() {
                     }
                 )
             }.onFailure { Log.e(TAG, "Failed to open Apps", it) }
+        }
+        return true
+    }
+
+    /**
+     * The remote's Settings button. Google TV answers it with its own quick settings, a panel in its launcher's
+     * window, which the takeover then saw as the stock launcher and covered: it flashed and was gone. Taken here
+     * while Nuvio has Home, it opens Nuvio's gear panel over Home instead.
+     */
+    private fun onSettingsKey(event: KeyEvent): Boolean {
+        if (!LauncherSetup.isDefaultHome(this) && !LauncherSetup.accessibilityFallbackAllowed(this)) return super.onKeyEvent(event)
+        if (event.action == KeyEvent.ACTION_UP && !event.isCanceled) {
+            runCatching {
+                startActivity(
+                    Intent(this, MainActivity::class.java).apply {
+                        putExtra(LauncherHomeRequest.EXTRA_OPEN_QUICK_SETTINGS, true)
+                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                    }
+                )
+            }.onFailure { Log.e(TAG, "Failed to open the gear panel", it) }
         }
         return true
     }

@@ -59,7 +59,7 @@ internal fun DebugMemberTierCard(
                 val shape = RoundedCornerShape(NuvioTheme.radii.sm)
                 Card(
                     onClick = { onTierSelected(tier) },
-                    modifier = Modifier.mobileTap(onClick = { onTierSelected(tier) }) // Fork: a finger tap in the mobile view
+                    modifier = Modifier.mobileTap(onClick = { onTierSelected(tier) }) // A finger tap in the mobile view
                         .weight(1f)
                         .semantics {
                             role = Role.RadioButton

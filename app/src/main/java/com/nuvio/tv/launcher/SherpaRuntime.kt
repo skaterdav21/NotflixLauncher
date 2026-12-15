@@ -12,7 +12,7 @@ import java.util.zip.Inflater
 import java.util.zip.InflaterInputStream
 
 /**
- * Launcher: audio sync's speech engine (ONNX Runtime and sherpa-onnx's JNI library, about 10 MB for one chip type)
+ * Audio sync's speech engine (ONNX Runtime and sherpa-onnx's JNI library, about 10 MB for one chip type)
  * is downloaded with the speech model instead of shipping in every APK (about 20 MB for the two ARM types). Nothing
  * is hosted by us: the two files are read straight out of sherpa-onnx's own v1.13.8 release (the same AAR the build
  * used to bundle), each with one byte-range request at a fixed position, and checked by size and SHA-256 before

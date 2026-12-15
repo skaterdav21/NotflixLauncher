@@ -6,7 +6,6 @@
     <string name="iptv_settings_setup">"设置"</string>
     <string name="iptv_settings_how_the_guide_looks_and_behaves_while_you">"浏览时节目指南的外观和行为"</string>
     <string name="iptv_settings_guide">"节目指南"</string>
-    <string name="iptv_settings_picture_sound_pausing_and_recording">"画面、声音、暂停和录制"</string>
     <string name="iptv_settings_playback">"播放"</string>
     <string name="iptv_settings_on_demand">"On Demand"</string>
     <string name="iptv_settings_movies_and_shows_from_your_provider">"来自提供商的电影和节目"</string>
@@ -383,8 +382,6 @@
     <string name="iptv_settings_row_order">"行顺序"</string>
     <string name="iptv_settings_your_order_channel_number_or_the_shows_ending">"你的顺序、频道编号，或最快结束的节目优先"</string>
     <string name="iptv_settings_ending_soonest">"最快结束"</string>
-    <string name="iptv_settings_how_many_channels_the_row_shows">"行中显示多少个频道"</string>
-    <string name="iptv_settings_all">"全部"</string>
     <string name="iptv_settings_hide_channels_with_no_listings">"隐藏没有节目表的频道"</string>
     <string name="iptv_settings_leaves_out_channels_showing_only_programming_or_no">"排除仅显示“节目”或没有信息的频道"</string>
     <string name="iptv_settings_ok_opens_the_guide">"OK 打开节目指南"</string>
@@ -448,7 +445,6 @@
     <string name="iptv_settings_stop_recording">"停止录制"</string>
     <string name="iptv_settings_delete_old_recordings">"删除旧录制？"</string>
     <string name="iptv_settings_when_space_runs_low_the_oldest_recordings_on">"空间不足时，将删除该存储设备上最旧的录制，为新录制腾出空间。"</string>
-    <string name="iptv_settings_1_s_can_t_be_used">"%1$s · 无法使用"</string>
     <string name="iptv_settings_1_s_can_t_be_used_2">"%1$s 无法使用"</string>
     <string name="iptv_settings_drive_not_listed">"存储设备未列出？"</string>
     <string name="iptv_settings_help">"帮助"</string>
@@ -712,7 +708,6 @@
     <string name="iptv_settings_hide_stray_entries_desc">"排除部分提供商加入播放列表的奇怪残留项，例如单独放在一个分组里的一集节目。真正的频道永远不会被隐藏"</string>
     <string name="iptv_settings_hide_non_english_titles">"隐藏非英语影片"</string>
     <string name="iptv_settings_hide_non_english_titles_sub">"不显示以其他语言制作的电影和剧集（通过 TMDB 以及提供商自己的语言分组和标签判断）。隐藏的影片不会被加载或查找。"</string>
-    <string name="iptv_settings_number_of_channels">"频道数量"</string>
     <string name="iptv_settings_lock_playlist_logins">"锁定播放列表登录信息"</string>
     <string name="iptv_settings_lock_playlist_logins_description">"编辑播放列表、节目指南和网络文件夹以及创建备份时需要输入 PIN。密码以圆点显示。"</string>
     <string name="iptv_settings_enter_pin_for_logins">"输入 PIN 以查看播放列表登录信息"</string>
@@ -736,7 +731,6 @@
     <string name="iptv_group_duplicate_channels_hint">每个电视台一行。所选电视台的其他线路会被检查并保留在备用中。</string>
     <string name="iptv_dvr_status_title">广告</string>
     <string name="iptv_dvr_status_waiting">等待检测广告</string>
-    <string name="iptv_dvr_status_checking">正在检测广告…</string>
     <string name="iptv_dvr_status_checking_percent">正在检测广告… %1$d%%</string>
     <string name="iptv_dvr_status_logo">正在识别频道标志… %1$d:%2$02d</string>
     <string name="iptv_dvr_status_logo_paused">频道标志识别已暂停</string>
@@ -745,4 +739,19 @@
     <string name="iptv_dvr_status_found">广告时段：%1$d</string>
     <string name="iptv_dvr_status_none">未发现广告时段</string>
     <string name="iptv_dvr_status_failed">无法检测广告</string>
+    <string name="iptv_settings_open_live_tv_on">"打开直播电视时显示"</string>
+    <string name="iptv_settings_open_live_tv_on_summary">"打开直播电视时频道列表从哪个分组开始"</string>
+    <string name="iptv_settings_open_group_last">"上次的分组"</string>
+    <string name="iptv_settings_open_group_last_desc">"你上次观看频道所在的分组"</string>
+    <string name="iptv_settings_open_group_favorites_desc">"你收藏的频道（没有收藏时为默认分组）"</string>
+    <string name="iptv_settings_open_group_default">"默认分组"</string>
+    <string name="iptv_settings_open_group_default_desc">"全部频道；若全部频道已隐藏，则为第一个加星分组"</string>
+    <string name="iptv_settings_adaptive_live_buffer">自适应 Live TV 缓冲</string>
+    <string name="iptv_settings_adaptive_live_buffer_description">目标是缓冲 20 秒视频。低于该目标时播放会逐渐变慢，10 秒或更少时降至 0.90×。声音音调保持不变。启用备用频道，以便在缓冲持续偏低时切换播放源。</string>
+    <string name="iptv_settings_clean_vod_group_names">清理 On Demand 分组名称</string>
+    <string name="iptv_settings_clean_vod_group_names_description">对电影和剧集分组使用相同的清理词。你的自定义名称保持不变。</string>
+    <plurals name="iptv_grouped_stream_count">
+        <item quantity="other">%d 个流</item>
+    </plurals>
+    <string name="iptv_choose_stream">选择流</string>
 </resources>

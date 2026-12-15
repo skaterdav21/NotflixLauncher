@@ -22,7 +22,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -39,7 +38,6 @@ import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
-import com.nuvio.tv.core.player.AnimeShaderSupport
 import com.nuvio.tv.core.player.DisplayCapabilities
 import com.nuvio.tv.data.local.Dv7HandlingMode
 import com.nuvio.tv.data.local.FrameRateMatchingMode
@@ -47,13 +45,12 @@ import com.nuvio.tv.data.local.MpvHardwareDecodeMode
 import com.nuvio.tv.data.local.PlayerPreference
 import com.nuvio.tv.data.local.PlayerSettings
 import com.nuvio.tv.ui.theme.NuvioTheme
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 
 @Composable
 internal fun PlaybackVideoSection(
     settings: PlayerSettings,
     transparentLetterbox: Boolean,
+    zeroDoviLevel5: Boolean,
     onUpdate: PlaybackSettingsUpdate,
     onOpenDialog: (PlaybackDialog) -> Unit
 ) {
@@ -113,12 +110,6 @@ internal fun PlaybackVideoSection(
         focusAfterDisable = frameRateFocusRequester
     )
 
-    val animeLevel by produceState<AnimeShaderSupport.Level?>(initialValue = null) {
-        value = withContext(Dispatchers.IO) { AnimeShaderSupport.probe().level }
-    }
-    val animeBlocked = animeLevel == AnimeShaderSupport.Level.UNSUPPORTED
-    val animeEnabled = enabled && animeLevel != null && !animeBlocked
-
     if (settings.usesExoPlayerEngine) {
         val dv81Conversion = settings.dv7HandlingMode == Dv7HandlingMode.DV81_LIBDOVI
         SettingsSectionLabel(text = stringResource(R.string.playback_dv_hdr_label))
@@ -147,6 +138,13 @@ internal fun PlaybackVideoSection(
             enabled = enabled && dv81Conversion
         )
         SettingsToggleRow(
+            title = stringResource(R.string.audio_zero_dovi_l5_title),
+            subtitle = stringResource(R.string.audio_zero_dovi_l5_sub),
+            checked = zeroDoviLevel5,
+            onToggle = { onUpdate { setZeroDoviLevel5(!zeroDoviLevel5) } },
+            enabled = enabled
+        )
+        SettingsToggleRow(
             settingId = "PlaybackVideoSettings.audio_strip_hdr10plus_title",
             title = stringResource(R.string.audio_strip_hdr10plus_title),
             subtitle = stringResource(R.string.audio_strip_hdr10plus_sub),
@@ -161,31 +159,6 @@ internal fun PlaybackVideoSection(
             checked = transparentLetterbox,
             onToggle = { onUpdate { setTransparentLetterbox(!transparentLetterbox) } },
             enabled = enabled
-        )
-        when (animeLevel) {
-            AnimeShaderSupport.Level.UNSUPPORTED -> SettingsNote(
-                text = stringResource(R.string.audio_exo_anime_not_supported),
-                tone = SettingsNoteTone.Danger
-            )
-            AnimeShaderSupport.Level.MAY_BE_SLOW -> SettingsNote(
-                text = stringResource(R.string.audio_exo_anime_may_be_slow),
-                tone = SettingsNoteTone.Warning
-            )
-            else -> Unit
-        }
-        SettingsToggleRow(
-            title = stringResource(R.string.audio_exo_anime_upscaler_title),
-            subtitle = stringResource(R.string.audio_exo_anime_upscaler_subtitle),
-            checked = settings.mpvAnimeUpscalerEnabled && !animeBlocked,
-            onToggle = { onUpdate { setMpvAnimeUpscalerEnabled(!settings.mpvAnimeUpscalerEnabled) } },
-            enabled = animeEnabled
-        )
-        SettingsToggleRow(
-            title = stringResource(R.string.audio_exo_anime_line_sharpen_title),
-            subtitle = stringResource(R.string.audio_exo_anime_line_sharpen_subtitle),
-            checked = settings.mpvAnimeLineSharpenEnabled && !animeBlocked,
-            onToggle = { onUpdate { setMpvAnimeLineSharpenEnabled(!settings.mpvAnimeLineSharpenEnabled) } },
-            enabled = animeEnabled
         )
     }
 

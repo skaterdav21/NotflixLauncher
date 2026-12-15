@@ -6,18 +6,14 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.focusable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -25,19 +21,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.foundation.lazy.grid.itemsIndexed
-import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Visibility
-import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -47,7 +35,6 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -56,25 +43,16 @@ import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
-import androidx.compose.ui.input.key.onPreviewKeyEvent
-import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
-import com.nuvio.tv.livetv.parental.ParentalControls
 import com.nuvio.tv.livetv.ui.LiveDialog
 import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.livetv.ui.MenuItem
-import com.nuvio.tv.livetv.ui.TextInputDialog
-import com.nuvio.tv.livetv.ui.focusedSecondaryTextColor
 import com.nuvio.tv.livetv.ui.guideSurface
 import com.nuvio.tv.livetv.ui.guideSurfaceVariant
 import com.nuvio.tv.livetv.ui.liveCellColors
@@ -91,7 +69,10 @@ internal fun ProviderDetailDialog(
     /** [adult]: an adult title, played without saving its place (never in Continue watching). */
     onPlay: (url: String, title: String, poster: String?, season: Int?, episode: Int?, episodeName: String?, adult: Boolean) -> Unit,
     /** "Fix Match": pick the right title when it found the wrong one (or none). */
-    onFixMatch: (() -> Unit)? = null
+    onFixMatch: (() -> Unit)? = null,
+    /** Opened from a Home card: "Remove from Home" / "Remove from Continue Watching" ([removeLabel]). */
+    onRemoveFromHome: (() -> Unit)? = null,
+    removeLabel: String = ""
 ) {
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
@@ -124,6 +105,10 @@ internal fun ProviderDetailDialog(
                 onFixMatch?.let { fix ->
                     Spacer(Modifier.height(8.dp))
                     DialogPill(stringResource(R.string.iptv_od_fix_match), selected = false, onClick = fix)
+                }
+                onRemoveFromHome?.let { remove ->
+                    Spacer(Modifier.height(8.dp))
+                    DialogPill(removeLabel, selected = false, onClick = remove)
                 }
                 Spacer(Modifier.height(8.dp))
                 LiveText(info?.plot ?: if (info == null) stringResource(R.string.iptv_od_loading_details) else "", color = NuvioTheme.colors.TextSecondary, size = 13.sp, maxLines = 6)

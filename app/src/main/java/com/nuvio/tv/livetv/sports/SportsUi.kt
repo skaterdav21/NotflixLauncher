@@ -3,6 +3,7 @@ package com.nuvio.tv.livetv.sports
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import com.nuvio.tv.livetv.ui.formatClock
+import com.nuvio.tv.R
 
 // ------------------------------------------------------------------ colors
 
@@ -29,18 +30,18 @@ internal fun leagueColor(l: League?): Color = Color(l?.color ?: 0xFF2A2F3A)
 internal fun startLabel(ev: SportsEvent, use24h: Boolean): String = when {
     ev.hasTime -> formatClock(ev.startMs, use24h)
     // Several days (a tournament, a race weekend): when it begins, not "All day".
-    ev.endMs != null && ev.endMs - ev.startMs > 20 * 3_600_000L -> "Starts"
-    else -> "All day"
+    ev.endMs != null && ev.endMs - ev.startMs > 20 * 3_600_000L -> sportsText(R.string.sportsui_starts)
+    else -> sportsText(R.string.sportsui_all_day)
 }
 
 /** "in 1 h 51", "in 12 min", "Tonight", "Tomorrow". */
 internal fun untilLabel(startMs: Long, now: Long, dayEnd: Long): String {
     val m = ((startMs - now) / 60_000L).toInt()
     return when {
-        m <= 0 -> "Starting"
-        m < 60 -> "in $m min"
-        m < 6 * 60 -> "in ${m / 60} h ${m % 60}"
-        startMs < dayEnd -> "Later today"
+        m <= 0 -> sportsText(R.string.sportsui_starting_word)
+        m < 60 -> sportsText(R.string.sportsui_in_min, m)
+        m < 6 * 60 -> sportsText(R.string.sportsui_in_h_min, m / 60, m % 60)
+        startMs < dayEnd -> sportsText(R.string.sportsui_later_today)
         else -> ""
     }
 }
@@ -48,9 +49,9 @@ internal fun untilLabel(startMs: Long, now: Long, dayEnd: Long): String {
 /** What the corner of a card says: the game clock, "Started 1:00", "Final", or the start time. */
 internal fun cornerStatus(ev: SportsEvent, use24h: Boolean, hideScores: Boolean): String = when (ev.state) {
     GameState.LIVE -> if (!hideScores && ev.status != null && ev.source != EventSource.GUIDE && ev.hasScore) ev.status
-    else "Started " + formatClock(ev.startMs, use24h)
-    GameState.POST -> if (ev.source == EventSource.GUIDE) "Ended" else (ev.status ?: "Final")
-    GameState.OFF -> ev.status ?: "Postponed"
+    else sportsText(R.string.sportsui_started_at, formatClock(ev.startMs, use24h))
+    GameState.POST -> if (ev.source == EventSource.GUIDE) sportsText(R.string.sportsui_ended) else (ev.status ?: sportsText(R.string.sportsui_final))
+    GameState.OFF -> ev.status ?: sportsText(R.string.sportsui_postponed)
     GameState.PRE -> startLabel(ev, use24h)
 }
 

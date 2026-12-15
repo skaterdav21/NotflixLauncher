@@ -6,7 +6,6 @@
     <string name="iptv_settings_setup">"الإعداد"</string>
     <string name="iptv_settings_how_the_guide_looks_and_behaves_while_you">"شكل الدليل وسلوكه أثناء التصفح"</string>
     <string name="iptv_settings_guide">"الدليل"</string>
-    <string name="iptv_settings_picture_sound_pausing_and_recording">"الصورة والصوت والإيقاف المؤقت والتسجيل"</string>
     <string name="iptv_settings_playback">"التشغيل"</string>
     <string name="iptv_settings_on_demand">"On Demand"</string>
     <string name="iptv_settings_movies_and_shows_from_your_provider">"أفلام وبرامج من مزوّدك"</string>
@@ -383,8 +382,6 @@
     <string name="iptv_settings_row_order">"ترتيب الصف"</string>
     <string name="iptv_settings_your_order_channel_number_or_the_shows_ending">"ترتيبك، أو رقم القناة، أو البرامج التي تنتهي أولًا"</string>
     <string name="iptv_settings_ending_soonest">"الأقرب انتهاءً"</string>
-    <string name="iptv_settings_how_many_channels_the_row_shows">"كم قناة يعرض الصف"</string>
-    <string name="iptv_settings_all">"الكل"</string>
     <string name="iptv_settings_hide_channels_with_no_listings">"إخفاء القنوات بلا جداول"</string>
     <string name="iptv_settings_leaves_out_channels_showing_only_programming_or_no">"يستبعد القنوات التي تعرض \"برامج\" فقط أو بلا معلومات"</string>
     <string name="iptv_settings_ok_opens_the_guide">"OK يفتح الدليل"</string>
@@ -448,7 +445,6 @@
     <string name="iptv_settings_stop_recording">"إيقاف التسجيل"</string>
     <string name="iptv_settings_delete_old_recordings">"حذف التسجيلات القديمة؟"</string>
     <string name="iptv_settings_when_space_runs_low_the_oldest_recordings_on">"عند انخفاض المساحة، تُحذف أقدم التسجيلات على تلك الوحدة لإفساح المجال للجديدة."</string>
-    <string name="iptv_settings_1_s_can_t_be_used">"%1$s · لا يمكن استخدامها"</string>
     <string name="iptv_settings_1_s_can_t_be_used_2">"لا يمكن استخدام %1$s"</string>
     <string name="iptv_settings_drive_not_listed">"وحدة التخزين غير ظاهرة؟"</string>
     <string name="iptv_settings_help">"المساعدة"</string>
@@ -712,7 +708,6 @@
     <string name="iptv_settings_hide_stray_entries_desc">"يستبعد بقايا غريبة يضيفها بعض المزوّدين إلى قوائمهم، مثل حلقة منفردة في مجموعة خاصة بها. القنوات الحقيقية لا تُخفى أبدًا"</string>
     <string name="iptv_settings_hide_non_english_titles">"إخفاء العناوين غير الإنجليزية"</string>
     <string name="iptv_settings_hide_non_english_titles_sub">"يستبعد الأفلام والمسلسلات المصنوعة بلغة أخرى (يتم التحقق عبر TMDB وعبر مجموعات وتسميات اللغة لدى مزوّدك). العناوين المخفية لا يتم تحميلها أو البحث عنها أبدًا."</string>
-    <string name="iptv_settings_number_of_channels">"عدد القنوات"</string>
     <string name="iptv_settings_lock_playlist_logins">"قفل بيانات دخول قوائم التشغيل"</string>
     <string name="iptv_settings_lock_playlist_logins_description">"تعديل قوائم التشغيل والأدلة ومجلد الشبكة وإنشاء النسخ الاحتياطية يتطلب رمز PIN. تظهر كلمات المرور كنقاط."</string>
     <string name="iptv_settings_enter_pin_for_logins">"أدخل رمز PIN لعرض بيانات دخول قوائم التشغيل"</string>
@@ -736,7 +731,6 @@
     <string name="iptv_group_duplicate_channels_hint">صف واحد لكل محطة. تُفحص البثوث الأخرى للمحطة المحددة وتُحفظ في البدائل.</string>
     <string name="iptv_dvr_status_title">الإعلانات</string>
     <string name="iptv_dvr_status_waiting">في انتظار البحث عن الإعلانات</string>
-    <string name="iptv_dvr_status_checking">جارٍ البحث عن الإعلانات…</string>
     <string name="iptv_dvr_status_checking_percent">جارٍ البحث عن الإعلانات… %1$d%%</string>
     <string name="iptv_dvr_status_logo">جارٍ التعرّف على شعار القناة… %1$d:%2$02d</string>
     <string name="iptv_dvr_status_logo_paused">التعرّف على شعار القناة متوقف مؤقتًا</string>
@@ -745,4 +739,24 @@
     <string name="iptv_dvr_status_found">الفواصل الإعلانية: %1$d</string>
     <string name="iptv_dvr_status_none">لم يتم العثور على فواصل إعلانية</string>
     <string name="iptv_dvr_status_failed">تعذّر البحث عن الإعلانات</string>
+    <string name="iptv_settings_open_live_tv_on">"فتح البث المباشر على"</string>
+    <string name="iptv_settings_open_live_tv_on_summary">"المجموعة التي تبدأ بها قائمة القنوات عند فتح البث المباشر"</string>
+    <string name="iptv_settings_open_group_last">"آخر مجموعة"</string>
+    <string name="iptv_settings_open_group_last_desc">"المجموعة التي شاهدت فيها قناة آخر مرة"</string>
+    <string name="iptv_settings_open_group_favorites_desc">"قنواتك المفضلة (المجموعة الافتراضية إن لم يكن لديك أي منها)"</string>
+    <string name="iptv_settings_open_group_default">"المجموعة الافتراضية"</string>
+    <string name="iptv_settings_open_group_default_desc">"كل القنوات، أو أول مجموعة مميزة بنجمة إذا كانت كل القنوات مخفية"</string>
+    <string name="iptv_settings_adaptive_live_buffer">مخزن Live TV التكيّفي</string>
+    <string name="iptv_settings_adaptive_live_buffer_description">يبني نحو 20 ثانية من الفيديو المخزّن. يبطؤ التشغيل تدريجيًا دون ذلك الهدف، وصولًا إلى 0.90× عند 10 ثوانٍ أو أقل. تبقى الأصوات على نبرتها. فعّل القنوات الاحتياطية للتبديل بين البثوث إذا بقي المخزن منخفضًا.</string>
+    <string name="iptv_settings_clean_vod_group_names">تنظيف أسماء مجموعات On Demand</string>
+    <string name="iptv_settings_clean_vod_group_names_description">استخدم كلمات التنظيف نفسها لمجموعات الأفلام والمسلسلات. أسماؤك المخصصة تبقى كما ضبطتها.</string>
+    <plurals name="iptv_grouped_stream_count">
+        <item quantity="zero">%d بث</item>
+        <item quantity="one">بث واحد (%d)</item>
+        <item quantity="two">بثّان (%d)</item>
+        <item quantity="few">%d بثوث</item>
+        <item quantity="many">%d بثًّا</item>
+        <item quantity="other">%d بث</item>
+    </plurals>
+    <string name="iptv_choose_stream">اختيار البث</string>
 </resources>

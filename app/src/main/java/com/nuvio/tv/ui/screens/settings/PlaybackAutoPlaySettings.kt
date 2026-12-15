@@ -61,7 +61,6 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDirection
-import androidx.compose.ui.text.TextStyle
 import com.nuvio.tv.R
 import androidx.tv.material3.Border
 import androidx.tv.material3.Button
@@ -145,7 +144,7 @@ internal fun PlaybackStreamSelectionSection(
         )
     }
 
-    // Live TV fork: Best quality (Quality rules for every source) and the source list order.
+    // Best quality (Quality rules for every source) and the source list order.
     QualityRulesRows(settings = settings, onUpdate = onUpdate)
 
     if (settings.streamAutoPlayMode == StreamAutoPlayMode.REGEX_MATCH) {
@@ -267,6 +266,12 @@ internal fun PlaybackStreamSelectionSection(
         subtitle = stringResource(R.string.autoplay_preload_next_episode_sub),
         checked = settings.preloadNextEpisodeSources,
         onToggle = { onUpdate { setPreloadNextEpisodeSources(!settings.preloadNextEpisodeSources) } }
+    )
+    SettingsToggleRow(
+        title = stringResource(R.string.autoplay_search_before_play),
+        subtitle = stringResource(R.string.autoplay_search_before_play_sub),
+        checked = settings.searchSourcesBeforePlay,
+        onToggle = { onUpdate { setSearchSourcesBeforePlay(!settings.searchSourcesBeforePlay) } }
     )
 
     SettingsToggleRow(
@@ -702,7 +707,7 @@ internal fun StreamAutoPlayProviderSelectionDialog(
         ) {
             Card(
                 onClick = { selected = emptySet() },
-                modifier = Modifier.mobileTap(onClick = { selected = emptySet() }) // Fork: a finger tap in the mobile view
+                modifier = Modifier.mobileTap(onClick = { selected = emptySet() }) // A finger tap in the mobile view
                     .fillMaxWidth()
                     .then(if (focusedItem == null) Modifier.focusRequester(focusRequester) else Modifier)
                     .semantics {
@@ -1399,7 +1404,7 @@ private fun StreamRegexDialog(
 
                 Card(
                     onClick = { inputFocusRequester.requestFocus() },
-                    modifier = Modifier.mobileTap(onClick = { inputFocusRequester.requestFocus() }) // Fork: a finger tap in the mobile view
+                    modifier = Modifier.mobileTap(onClick = { inputFocusRequester.requestFocus() }) // A finger tap in the mobile view
                         .fillMaxWidth()
                         .onFocusChanged { isInputFocused = it.isFocused || it.hasFocus },
                     colors = CardDefaults.colors(

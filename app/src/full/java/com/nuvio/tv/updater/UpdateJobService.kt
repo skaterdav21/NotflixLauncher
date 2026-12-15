@@ -36,9 +36,9 @@ private const val CHECK_INTERVAL_MS = 12 * 60 * 60_000L
 private const val EXTRA_MANUAL_CHECK = "manual_check"
 
 /**
- * Background update work. The periodic job checks for a new release and downloads it only when
- * automatic installs are enabled. With automatic installs off, the in-app banner lets the user
- * choose Download now or Later, and nothing is downloaded in the background.
+ * Background update work. The periodic job checks for a new release and downloads it, so the banner can offer an
+ * install without waiting for the download. On Android 12+, with automatic installs enabled, a second job installs the
+ * downloaded update while the device is idle, without a confirmation screen.
  *
  * Dependencies are obtained via Hilt EntryPoint since JobService is not a supported Hilt injection target.
  */
@@ -103,9 +103,7 @@ class UpdateJobService : JobService() {
         playbackPolicy.checkpoint()
         val preferences = entryPoint.updatePreferences()
         val autoInstallEnabled = preferences.autoInstallEnabled.first()
-        // Without automatic installs the in-app banner owns the download: the user chooses
-        // Download now or Later, and nothing is fetched in the background.
-        if (!autoInstallEnabled) return
+        if (!preferences.updateBannerEnabled.first() && !autoInstallEnabled) return
 
         val downloadStore = entryPoint.updateDownloadStore()
         downloadStore.clearIfInstalled()
@@ -131,7 +129,7 @@ class UpdateJobService : JobService() {
             }
         }.getOrThrow()
         Log.d(TAG, "Downloaded ${update.tag} in the background")
-        scheduleIdleInstall(applicationContext)
+        if (autoInstallEnabled) scheduleIdleInstall(applicationContext)
     }
 
     private suspend fun installDownloaded(entryPoint: UpdateJobEntryPoint, playbackPolicy: UpdatePlaybackPolicy) {

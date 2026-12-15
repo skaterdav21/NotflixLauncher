@@ -1,0 +1,50 @@
+name: Android build setup
+description: >
+  Java 17, Gradle (its downloads and build cache kept between runs), and the NDK, CMake and Go the native parts build
+  with: the DV7 bridge, Nuvio One's DVR and Usenet parts, and vpn-android (OpenVPN, and its HTTP tunnel in Go with CGO).
+  The NDK and CMake are kept between runs too, so sdkmanager only downloads them once.
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-java@v5
+      with:
+        distribution: temurin
+        java-version: "17"
+
+    # By default only the default branch (dev) saves Gradle's cache, but builds and releases are run from other
+    # branches: let every run save, except pull requests (a run reads its own branch's cache and dev's).
+    - uses: gradle/actions/setup-gradle@v6
+      with:
+        cache-read-only: ${{ github.event_name == 'pull_request' }}
+
+    - uses: actions/setup-go@v5
+      with:
+        go-version-file: vpn-android/native/go.mod
+        cache: true
+        cache-dependency-path: vpn-android/native/go.sum
+
+    # vpn-android builds Go with its own cache folders unless these are set: point it at the ones setup-go keeps.
+    - shell: bash
+      run: |
+        echo "GOCACHE=$(go env GOCACHE)" >> "$GITHUB_ENV"
+        echo "GOMODCACHE=$(go env GOMODCACHE)" >> "$GITHUB_ENV"
+
+    - id: sdk
+      shell: bash
+      run: echo "root=${ANDROID_HOME:-$ANDROID_SDK_ROOT}" >> "$GITHUB_OUTPUT"
+
+    - id: ndk-cache
+      uses: actions/cache@v4
+      with:
+        path: |
+          ${{ steps.sdk.outputs.root }}/ndk/29.0.14206865
+          ${{ steps.sdk.outputs.root }}/cmake/3.22.1
+        key: android-ndk-29.0.14206865-cmake-3.22.1
+
+    - name: Install the NDK and CMake
+      if: steps.ndk-cache.outputs.cache-hit != 'true'
+      shell: bash
+      run: |
+        SDKMANAGER="${{ steps.sdk.outputs.root }}/cmdline-tools/latest/bin/sdkmanager"
+        yes | "$SDKMANAGER" --licenses > /dev/null || true
+        "$SDKMANAGER" "ndk;29.0.14206865" "cmake;3.22.1" > /dev/null

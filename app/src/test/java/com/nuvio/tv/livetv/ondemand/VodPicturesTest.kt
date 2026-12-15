@@ -1,7 +1,5 @@
 package com.nuvio.tv.livetv.ondemand
 
-import android.app.Application
-
 import java.io.File
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.Dispatchers
@@ -19,7 +17,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = Application::class, manifest = Config.NONE, sdk = [28])
+@Config(manifest = Config.NONE, sdk = [28])
 class VodPicturesTest {
     @Test fun `tidy removes prior process orphans while preserving and releasing an active download`() = runBlocking {
         val context = RuntimeEnvironment.getApplication()

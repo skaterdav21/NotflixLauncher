@@ -272,11 +272,12 @@ private fun recordingCards(): RecordingCards {
     val posters by viewModel.posters.collectAsStateWithLifecycle()
     val art by viewModel.art.collectAsStateWithLifecycle()
     // Episode descriptions from Nuvio's metadata when the guide gave none (as on Recordings).
+    val about by viewModel.about.collectAsStateWithLifecycle()
     val done = remember(recordings) { recordings.filter { it.status == RecordingStatus.DONE } }
-    LaunchedEffect(done) { viewModel.loadPosters(done); viewModel.loadArt(done) }
-    return remember(done, posters, art, context) {
+    LaunchedEffect(done) { viewModel.loadPosters(done); viewModel.loadArt(done); viewModel.loadAbout(done) }
+    return remember(done, posters, art, about, context) {
         val ctx = context.withAppLocale()
-        val cards = groupRecorded(done).map { entry ->
+        val cards = groupRecorded(done, posters).map { entry ->
             when (entry) {
                 is SingleRecording -> {
                     val r = entry.rec
@@ -284,8 +285,8 @@ private fun recordingCards(): RecordingCards {
                         id = SavedHomeIds.recording(r.id), name = r.title, series = !r.episode.isNullOrBlank(),
                         poster = posters[r.id] ?: r.channelLogo, wide = art[r.id]?.backdrop,
                         background = art[r.id]?.backdrop, logo = art[r.id]?.logo,
-                        description = r.description,
-                        releaseInfo = r.episode ?: r.channelName, realId = null
+                        description = com.nuvio.tv.livetv.record.recordingAbout(r, about) ?: art[r.id]?.about,
+                        releaseInfo = r.episode ?: r.channelName, realId = art[r.id]?.titleId
                     )
                 }
                 is RecordedShow -> SavedCard(
@@ -295,9 +296,9 @@ private fun recordingCards(): RecordingCards {
                     background = entry.episodes.firstNotNullOfOrNull { art[it.id]?.backdrop },
                     logo = entry.episodes.firstNotNullOfOrNull { art[it.id]?.logo },
                     // The show's own description (not one episode's).
-                    description = entry.episodes.firstNotNullOfOrNull { it.description },
+                    description = entry.episodes.firstNotNullOfOrNull { art[it.id]?.about },
                     releaseInfo = ctx.getString(R.string.iptv_od_episode_count, entry.episodes.size),
-                    realId = null
+                    realId = entry.episodes.firstNotNullOfOrNull { art[it.id]?.titleId }
                 )
             }
         }

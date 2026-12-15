@@ -1,7 +1,6 @@
 package com.nuvio.tv.livetv.ui
 
 import com.nuvio.tv.livetv.model.EpgProgram
-import com.nuvio.tv.livetv.model.subTitle
 import com.nuvio.tv.livetv.model.LiveSubtitleAppearance
 
 import android.view.LayoutInflater
@@ -20,7 +19,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -66,15 +64,11 @@ import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.drawscope.scale
-import coil3.request.allowHardware
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.theme.NuvioTheme
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-
-/** True = focused items are filled with the accent color; false = tinted fill with an accent outline. */
-internal val LocalLiveSolidHighlight = staticCompositionLocalOf { false }
 
 /** "Guide darkness" setting ("standard" = Light, "darker" = Standard, "solid" = Dark): the guide bars follow it. */
 internal val LocalGuideDarkness = staticCompositionLocalOf { "darker" }
@@ -409,11 +403,9 @@ internal data class LiveCellColors(val background: Color, val border: Color, val
 @Composable
 internal fun liveCellColors(focused: Boolean, idle: Color, idleText: Color = NuvioTheme.colors.TextPrimary): LiveCellColors {
     if (!focused) return LiveCellColors(idle, Color.Transparent, idleText)
-    return if (LocalLiveSolidHighlight.current) {
-        LiveCellColors(NuvioTheme.colors.Secondary, Color.Transparent, NuvioTheme.colors.OnSecondary)
-    } else {
-        LiveCellColors(NuvioTheme.colors.FocusBackground, NuvioTheme.colors.FocusRing, NuvioTheme.colors.TextPrimary)
-    }
+    // Focus is always the ring (with the theme's soft focus tint behind it); a solid
+    // accent fill means "selected" and is never used for focus.
+    return LiveCellColors(NuvioTheme.colors.FocusBackground, NuvioTheme.colors.FocusRing, NuvioTheme.colors.TextPrimary)
 }
 
 /** A focusable row that highlights like TiviMate menus. Supports long press. */
@@ -431,7 +423,8 @@ internal fun LiveFocusRow(
 ) {
     var focused by remember { mutableStateOf(false) }
     val interaction = remember { MutableInteractionSource() }
-    val colors = liveCellColors(focused, if (selected) guideSurfaceVariant() else Color.Transparent)
+    // Selected = solid theme-colour fill (callers draw OnSecondary text on it when not focused).
+    val colors = liveCellColors(focused, if (selected) NuvioTheme.colors.Secondary else Color.Transparent)
     Row(
         modifier = modifier
             .clip(RoundedCornerShape(8.dp))
@@ -456,13 +449,10 @@ internal fun LiveFocusRow(
 }
 
 @Composable
-internal fun focusedTextColor(focused: Boolean): Color =
-    if (focused && LocalLiveSolidHighlight.current) NuvioTheme.colors.OnSecondary else NuvioTheme.colors.TextPrimary
+internal fun focusedTextColor(focused: Boolean): Color = NuvioTheme.colors.TextPrimary
 
 @Composable
-internal fun focusedSecondaryTextColor(focused: Boolean): Color =
-    if (focused && LocalLiveSolidHighlight.current) NuvioTheme.colors.OnSecondary.copy(alpha = 0.8f)
-    else NuvioTheme.colors.TextSecondary
+internal fun focusedSecondaryTextColor(focused: Boolean): Color = NuvioTheme.colors.TextSecondary
 
 /**
  * A channel logo, fitted (not cropped) into a wide box: logos are usually see-through pictures
@@ -583,16 +573,6 @@ internal class LiveMemo<K, V>(private val max: Int) {
 private val titleMarksMemo = LiveMemo<String, TitleMarks>(4096)
 
 internal fun titleMarks(title: String): TitleMarks = titleMarksMemo.get(title) { workOutTitleMarks(it) }
-
-/**
- * The title as the guide's header shows it. Guides often put the match-up in the sub-title
- * ("College Football" + "Texas at LSU"), which TiviMate shows as "College Football : Texas at LSU".
- */
-internal fun programDisplayTitle(program: EpgProgram): String {
-    val title = titleMarks(program.title).title
-    val sub = program.subTitle?.trim().orEmpty()
-    return if (sub.isEmpty() || title.contains(sub, ignoreCase = true)) title else "$title : $sub"
-}
 
 private fun workOutTitleMarks(title: String): TitleMarks {
     var t = title
@@ -740,6 +720,10 @@ internal fun LivePlayerSurface(
         },
         update = { view ->
             if (view.player !== player) {
+                (view.videoSurfaceView as? android.view.SurfaceView)?.let { sv ->
+                    view.player?.let { com.nuvio.tv.livetv.player.LivePictureCheck.detach(it, sv) }
+                    player?.let { com.nuvio.tv.livetv.player.LivePictureCheck.attach(it, sv) }
+                }
                 view.player = player
                 if (player != null) onAttached()
             }
@@ -766,7 +750,14 @@ internal fun LivePlayerSurface(
     }
     androidx.compose.runtime.LaunchedEffect(pictureShape, aspectMode, videoZoom) { viewRef?.let { reshape(it) } }
     DisposableEffect(Unit) {
-        onDispose { viewRef?.player = null }
+        onDispose {
+            viewRef?.let { v ->
+                val sv = v.videoSurfaceView as? android.view.SurfaceView
+                val p = v.player
+                if (sv != null && p != null) com.nuvio.tv.livetv.player.LivePictureCheck.detach(p, sv)
+                v.player = null
+            }
+        }
     }
 }
 

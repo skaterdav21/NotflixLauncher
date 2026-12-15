@@ -75,7 +75,7 @@ private val POSTER_HEIGHT = 200.dp
 fun NotflixCalendarScreen(
     nuvioUpcoming: List<CalendarNuvioShow>,
     onNavigateToDetail: (contentId: String, contentType: String) -> Unit,
-    viewModel: CalendarViewModel = hiltViewModel()
+    viewModel: NotflixCalendarViewModel = hiltViewModel()
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     // Al entrar de nuevo en la pantalla se refresca; dentro de la misma visita solo se recarga

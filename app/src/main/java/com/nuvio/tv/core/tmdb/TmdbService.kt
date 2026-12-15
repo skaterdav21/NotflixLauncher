@@ -318,7 +318,18 @@ class TmdbService @Inject constructor(
      * @return The TMDB ID as a string, or null if conversion failed
      */
     suspend fun ensureTmdbId(videoId: String, mediaType: String, fallbackImdbId: String? = null): String? {
-        // Launcher: TVDB-keyed catalogs resolve through TMDB's find-by-TVDB-ID lookup (see TvdbToTmdb).
+        // An On Demand card's own id stands for its title's TMDB or matched id
+        // (Home's trailers, backdrops and logos for On Demand rows).
+        if (videoId.startsWith("nuviovod:")) {
+            val real = com.nuvio.tv.livetv.ondemand.VodHomeIds.tmdbLookupId(videoId) ?: return null
+            return ensureTmdbId(real, mediaType, fallbackImdbId)
+        }
+        // A Downloaded card on Home stands for its title's real id.
+        if (com.nuvio.tv.livetv.home.SavedHomeIds.isSaved(videoId)) {
+            val real = com.nuvio.tv.livetv.home.SavedHomeIds.lookupId(videoId) ?: return null
+            return ensureTmdbId(real, mediaType, fallbackImdbId)
+        }
+        // TVDB-keyed catalogs resolve through TMDB's find-by-TVDB-ID lookup (see TvdbToTmdb).
         TvdbToTmdb.tvdbIdOf(videoId)?.let { tvdb ->
             TvdbToTmdb.resolve(tmdbApi, tvdb, normalizeMediaType(mediaType))?.let { return it.toString() }
         }

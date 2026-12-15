@@ -4,6 +4,7 @@ import org.json.JSONObject
 import java.text.SimpleDateFormat
 import java.util.Locale
 import java.util.TimeZone
+import com.nuvio.tv.R
 
 /**
  * The match minute for live rugby. ESPN's rugby feed leaves its minute at 1' for the whole game,
@@ -66,7 +67,7 @@ internal object RugbyLive {
         val game = snap?.takeIf { now - it.atMs < TOO_OLD_MS }?.let { match(ev, it) }
         if (game != null) {
             val st = (game.status + " " + game.progress).lowercase(Locale.ROOT)
-            if (Regex("""\bht\b|half ?time|break""").containsMatchIn(st)) return ev.copy(status = "Half-time", progress = 0.5f)
+            if (Regex("""\bht\b|half ?time|break""").containsMatchIn(st)) return ev.copy(status = sportsText(R.string.sportsui_half_time_dash), progress = 0.5f)
             val base = Regex("""^(\d{1,3})""").find(game.progress.trim())?.groupValues?.get(1)?.toIntOrNull()
             if (base != null && base in 1..120) {
                 val secondHalf = base > 40 || Regex("""\b2h\b|2nd|second""").containsMatchIn(st)
@@ -79,9 +80,9 @@ internal object RugbyLive {
         }
         // No minute to be had: the half, from the time since kick-off.
         val half = when {
-            elapsedMin < 42 -> "1st half"
-            elapsedMin < 54 -> "Half-time"
-            else -> "2nd half"
+            elapsedMin < 42 -> sportsText(R.string.sportsui_first_half)
+            elapsedMin < 54 -> sportsText(R.string.sportsui_half_time_dash)
+            else -> sportsText(R.string.sportsui_second_half_short)
         }
         return ev.copy(status = half)
     }

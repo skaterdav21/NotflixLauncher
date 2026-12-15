@@ -37,11 +37,7 @@ internal fun BackupChannelMenu(
     playing: Boolean,
     onSwitch: () -> Unit,
     onRestarted: () -> Unit,
-    onDismiss: () -> Unit,
-    /** The other playlists carrying this channel, listed under "Other sources". */
-    otherSources: List<LiveChannel> = emptyList(),
-    /** Plays one of [otherSources] (the caller closes the lists). */
-    onSwitchTo: (LiveChannel) -> Unit = {}
+    onDismiss: () -> Unit
 ) {
     var step by remember { mutableStateOf("menu") }
     val first = remember { FocusRequester() }
@@ -128,14 +124,6 @@ internal fun BackupChannelMenu(
                     if (canRestart) item {
                         MenuItem(viewModel.restartLabel(channel), if (playing) Modifier.focusRequester(first) else Modifier) {
                             if (viewModel.watchFromStart(channel)) onRestarted() else onDismiss()
-                        }
-                    }
-                    if (otherSources.isNotEmpty()) {
-                        item { MenuHeader("Other sources", first = !playing && !canRestart) }
-                        otherSources.forEach { src ->
-                            item {
-                                MenuItem("Watch on ${playlistNames[src.sourceId] ?: src.sourceName}") { onSwitchTo(src) }
-                            }
                         }
                     }
                     if (bell != null) {

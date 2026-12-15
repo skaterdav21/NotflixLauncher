@@ -30,7 +30,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
@@ -147,7 +146,7 @@ private fun IconPackOptionRow(
 ) {
     Card(
         onClick = onClick,
-        modifier = modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
+        modifier = modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
             .fillMaxWidth()
             .semantics {
                 role = Role.RadioButton

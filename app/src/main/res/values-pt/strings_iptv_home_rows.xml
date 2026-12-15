@@ -9,7 +9,6 @@
     <string name="home_rows_desc_sports">"%1$s · até %2$d jogos"</string>
     <string name="home_rows_add_title">"Adicionar uma fileira"</string>
     <string name="home_rows_add_subtitle">"Ela vai para o topo do Início. Mova-a nesta lista como qualquer outra fileira."</string>
-    <string name="home_rows_add_hint">"Escolha o que a fileira mostra."</string>
     <string name="home_rows_section_live">"Live TV"</string>
     <string name="home_rows_section_sports">"Esportes"</string>
     <string name="home_rows_pick_favorites">"Favoritos"</string>
@@ -22,7 +21,6 @@
     <string name="home_rows_pick_my_group_title">"Escolha um dos seus grupos"</string>
     <string name="home_rows_pick_sports_all">"Ao vivo: todos os esportes"</string>
     <string name="home_rows_pick_sports_all_hint">"Ao vivo agora, depois os que começam em breve"</string>
-    <string name="home_rows_pick_sports_all_detail">"Jogos acontecendo agora que têm canal, depois jogos prestes a começar. Os mesmos cards da página de Esportes."</string>
     <string name="home_rows_pick_sports_one">"Ao vivo: uma liga ou esporte"</string>
     <string name="home_rows_pick_sports_one_title">"Escolha um esporte ou liga"</string>
     <string name="home_rows_sports_heading">"Esportes"</string>
@@ -62,7 +60,6 @@
     <string name="home_rows_shape_landscape">"Paisagem"</string>
     <string name="home_rows_option_remove">"Remover esta fileira"</string>
     <string name="home_rows_vod_continue_title">"Continuar assistindo On Demand"</string>
-    <string name="home_rows_vod_continue_hint">"Os filmes e episódios do seu provedor que você começou e não terminou, o último assistido primeiro. OK continua de onde parou"</string>
     <string name="home_rows_add_pick_subtitle">"Escolha uma. Torna-se uma linha própria no Início."</string>
     <string name="home_rows_add_position">"%1$d de %2$d"</string>
     <string name="home_rows_add_keys_main">"OK para escolher · Voltar para fechar"</string>
@@ -86,7 +83,6 @@
     <string name="home_rows_until">"Até às %1$s"</string>
     <string name="home_rows_playlist_names">"Nome da playlist nos títulos das filas"</string>
     <string name="home_rows_playlist_names_hint">"As filas de TV em direto e On Demand de um grupo de uma playlist mostram de que playlist são (UK: Entertainment - HBStrong)."</string>
-    <string name="home_rows_limit_all">"Todos"</string>
     <string name="home_rows_type_vod">"On Demand"</string>
     <string name="home_rows_desc_vod">"%1$s · até %2$d títulos"</string>
     <string name="home_rows_hidden_empty">"Nada para mostrar agora – oculta no Início"</string>

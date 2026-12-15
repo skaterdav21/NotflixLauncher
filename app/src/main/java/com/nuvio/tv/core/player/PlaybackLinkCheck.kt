@@ -26,7 +26,7 @@ object PlaybackLinkCheck {
         this.runtimeMinutes = runtimeMinutes
         armedKeys = keys
         lastKeys = keys
-        android.util.Log.i("BadStreamLinks", "armed keys=${keys.size} first=${keys.firstOrNull()?.take(12)}") // Launcher: no stack trace per playback
+        android.util.Log.i("BadStreamLinks", "armed keys=${keys.size} first=${keys.firstOrNull()?.take(12)}") // No stack trace per playback
     }
 
     /** The key of the link most recently started from the list or the sources panel, or null before any. */

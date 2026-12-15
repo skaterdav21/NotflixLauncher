@@ -21,7 +21,6 @@ data class RemotePluginInfo(
 /**
  * Represents a plugin repository containing scrapers
  */
-@JsonClass(generateAdapter = true)
 data class PluginRepository(
     val id: String,
     val name: String,
@@ -70,7 +69,6 @@ data class ScraperManifestInfo(
 /**
  * Installed scraper info with runtime state
  */
-@JsonClass(generateAdapter = true)
 data class ScraperInfo(
     val id: String,
     val name: String,
@@ -116,7 +114,8 @@ data class LocalScraperResult(
     val headers: Map<String, String>? = null,
     val subtitles: List<Subtitle> = emptyList(),
     val audioDelayMs: Int? = null,
-    val audioDelayLanguage: String? = null
+    val audioDelayLanguage: String? = null,
+    val clearKeys: String? = null
 )
 
 /**
@@ -352,10 +351,12 @@ fun LocalScraperResult.toStream(scraper: ScraperInfo): com.nuvio.tv.domain.model
             countryWhitelist = null,
             proxyHeaders = headers?.let { ProxyHeaders(request = it, response = null) },
             audioDelayMs = audioDelayMs,
-            audioDelayLanguage = audioDelayLanguage
+            audioDelayLanguage = audioDelayLanguage,
+            clearKeys = clearKeys
         ),
         addonName = scraper.name,
         addonLogo = scraper.logo,
-        subtitles = subtitles
+        subtitles = subtitles,
+        declaredType = type
     )
 }

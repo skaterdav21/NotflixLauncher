@@ -2,7 +2,6 @@ package com.nuvio.tv.data.local
 
 import android.util.Log
 import androidx.datastore.preferences.core.booleanPreferencesKey
-import kotlinx.coroutines.launch
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.Preferences
@@ -19,6 +18,7 @@ import com.nuvio.tv.core.sync.homeCollectionKey
 import com.nuvio.tv.core.sync.isLocalOnlyHomeKey
 import com.nuvio.tv.core.sync.withLocalServerKeys
 import com.nuvio.tv.domain.model.Addon
+import com.nuvio.tv.domain.model.CalendarViewMode
 import com.nuvio.tv.domain.model.CardDepthStyle
 import com.nuvio.tv.domain.model.CardDepthSurface
 import com.nuvio.tv.domain.model.Collection
@@ -34,8 +34,6 @@ import com.nuvio.tv.domain.model.FocusedPosterTrailerPlaybackTarget
 import com.nuvio.tv.domain.model.DetailImdbRatingsVisibility
 import com.nuvio.tv.domain.model.HomeLayout
 import com.nuvio.tv.domain.model.HomeImdbRatingsVisibility
-import com.nuvio.tv.domain.model.SectionScale
-import com.nuvio.tv.domain.model.SectionScales
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -87,6 +85,7 @@ class LayoutPreferenceDataStore @Inject constructor(
     private val modernLandscapePostersEnabledKey = booleanPreferencesKey("modern_landscape_posters_enabled")
     private val heroSectionEnabledKey = booleanPreferencesKey("hero_section_enabled")
     private val posterLabelsEnabledKey = booleanPreferencesKey("poster_labels_enabled")
+    private val modernPosterLabelsEnabledKey = booleanPreferencesKey("modern_poster_labels_enabled")
     private val catalogAddonNameEnabledKey = booleanPreferencesKey("catalog_addon_name_enabled")
     private val catalogTypeSuffixEnabledKey = booleanPreferencesKey("catalog_type_suffix_enabled")
     private val classicFocusGradientEnabledKey = booleanPreferencesKey("classic_focus_gradient_enabled")
@@ -98,19 +97,8 @@ class LayoutPreferenceDataStore @Inject constructor(
     private val focusedPosterBackdropTrailerPlaybackTargetKey =
         stringPreferencesKey("focused_poster_backdrop_trailer_playback_target")
     private val posterCardWidthDpKey = intPreferencesKey("poster_card_width_dp")
-    private val homeTileWidthDpKey = intPreferencesKey("home_tile_width_dp")
-    private val liveTvRowWidthDpKey = intPreferencesKey("live_tv_home_row_width_dp")
-    private val upcomingRowWidthDpKey = intPreferencesKey("upcoming_home_row_width_dp")
-    private val upcomingRowEnabledKey = booleanPreferencesKey("upcoming_home_row_enabled")
     private val posterCardHeightDpKey = intPreferencesKey("poster_card_height_dp")
     private val posterCardCornerRadiusDpKey = intPreferencesKey("poster_card_corner_radius_dp")
-    // Live TV fork: one text and one interface percentage for each top-level section.
-    private val sectionTextScaleKeys = SectionScales.ALL.associateWith {
-        intPreferencesKey("section_text_scale_$it")
-    }
-    private val sectionUiScaleKeys = SectionScales.ALL.associateWith {
-        intPreferencesKey("section_ui_scale_$it")
-    }
     private val cardDepthEnabledKey = booleanPreferencesKey("card_depth_enabled")
     private val cardDepthEdgeStrengthKey = intPreferencesKey("card_depth_edge_strength")
     private val cardDepthSheenStrengthKey = intPreferencesKey("card_depth_sheen_strength")
@@ -130,10 +118,13 @@ class LayoutPreferenceDataStore @Inject constructor(
     private val homeImdbRatingsVisibilityKey = stringPreferencesKey("home_imdb_ratings_visibility")
     private val detailImdbRatingsVisibilityKey = stringPreferencesKey("detail_imdb_ratings_visibility")
     private val useEpisodeThumbnailsInCwKey = booleanPreferencesKey("use_episode_thumbnails_in_cw")
-    private val showContinueWatchingEpisodeCountKey = booleanPreferencesKey("show_continue_watching_episode_count")
     private val continueWatchingEnabledKey = booleanPreferencesKey("continue_watching_enabled")
     private val continueWatchingCardStyleKey = stringPreferencesKey("continue_watching_card_style")
+    private val calendarViewModeKey = stringPreferencesKey("calendar_view_mode")
     private val showUnairedNextUpKey = booleanPreferencesKey("show_unaired_next_up")
+    private val showPremieresInCwKey = booleanPreferencesKey("show_premieres_in_cw")
+    private val showLibraryBadgeKey = booleanPreferencesKey("show_library_badge")
+    private val hideCalendarKey = booleanPreferencesKey("hide_calendar")
     private val nextUpFromFurthestEpisodeKey = booleanPreferencesKey("next_up_from_furthest_episode")
     private val blurContinueWatchingNextUpKey = booleanPreferencesKey("blur_continue_watching_next_up")
     private val continueWatchingSortModeKey = stringPreferencesKey("continue_watching_sort_mode")
@@ -148,13 +139,6 @@ class LayoutPreferenceDataStore @Inject constructor(
     private val fastHorizontalNavigationEnabledKey = booleanPreferencesKey("fast_horizontal_navigation_enabled")
     private val followAddonsOrderKey = booleanPreferencesKey("follow_addons_order")
     private val composeHighlighterEnabledKey = booleanPreferencesKey("compose_highlighter_enabled")
-
-    /** Navigation sound: off by default, so nothing changes for people who never asked for it. */
-    private val uiSoundsEnabledKey = booleanPreferencesKey("ui_sounds_enabled")
-    /** Which sound: one of [com.nuvio.tv.core.sound.UiSound]. */
-    private val uiSoundChoiceKey = stringPreferencesKey("ui_sound_choice")
-    /** 0-100, applied to the chosen sound. */
-    private val uiSoundVolumeKey = intPreferencesKey("ui_sound_volume")
 
     private val customPosterUrlPatternKey = stringPreferencesKey("custom_poster_url_pattern")
     private val customPosterEnabledScreensKey = stringPreferencesKey("custom_poster_enabled_screens")
@@ -203,6 +187,12 @@ class LayoutPreferenceDataStore @Inject constructor(
         } catch (e: IllegalArgumentException) {
             ContinueWatchingCardStyle.CARD
         }
+    }
+
+    val calendarViewMode: Flow<CalendarViewMode> = profileFlow { prefs ->
+        prefs[calendarViewModeKey]
+            ?.let { stored -> CalendarViewMode.entries.firstOrNull { it.name == stored } }
+            ?: CalendarViewMode.MONTH
     }
 
     val hasChosenLayout: Flow<Boolean> = profileFlow { prefs ->
@@ -302,6 +292,10 @@ class LayoutPreferenceDataStore @Inject constructor(
         prefs[posterLabelsEnabledKey] ?: true
     }
 
+    val modernPosterLabelsEnabled: Flow<Boolean> = profileFlow { prefs ->
+        prefs[modernPosterLabelsEnabledKey] ?: false
+    }
+
     val catalogAddonNameEnabled: Flow<Boolean> = profileFlow { prefs ->
         prefs[catalogAddonNameEnabledKey] ?: true
     }
@@ -348,67 +342,12 @@ class LayoutPreferenceDataStore @Inject constructor(
         positiveOrDefault(prefs[posterCardWidthDpKey], DEFAULT_POSTER_CARD_WIDTH_DP)
     }
 
-    /**
-     * Live TV fork: the Home tile size as a poster-width preset (104–140). A tile is the size of a
-     * landscape poster at that preset. Null follows the poster Width setting, exactly as before.
-     */
-    val homeTileWidthDp: Flow<Int?> = profileFlow { prefs ->
-        prefs[homeTileWidthDpKey]?.takeIf { it > 0 }
-    }
-
-    val liveTvRowWidthDp: Flow<Int> = profileFlow { prefs ->
-        (prefs[liveTvRowWidthDpKey] ?: 126).coerceIn(88, 140)
-    }
-
-    val upcomingRowWidthDp: Flow<Int> = profileFlow { prefs ->
-        (prefs[upcomingRowWidthDpKey] ?: 126).coerceIn(88, 140)
-    }
-
-    val upcomingRowEnabled: Flow<Boolean> = profileFlow { prefs ->
-        prefs[upcomingRowEnabledKey] ?: true
-    }
-
-    init {
-        // The Home layouts publish their tile; this scales it against the poster width they
-        // already size their tiles from, so "follow poster Width" is exactly 1.
-        scope.launch {
-            kotlinx.coroutines.flow.combine(posterCardWidthDp, homeTileWidthDp) { poster, tile ->
-                if (tile == null) 1f else tile / poster.toFloat()
-            }.collect { com.nuvio.tv.ui.components.HomeTiles.setScale(it) }
-        }
-        scope.launch {
-            liveTvRowWidthDp.collect { width ->
-                com.nuvio.tv.ui.components.HomeTiles.setLiveTvScale(width / 126f)
-            }
-        }
-        scope.launch {
-            upcomingRowWidthDp.collect { width ->
-                com.nuvio.tv.ui.components.HomeTiles.setUpcomingScale(width / 126f)
-            }
-        }
-    }
-
     val posterCardHeightDp: Flow<Int> = profileFlow { prefs ->
         positiveOrDefault(prefs[posterCardHeightDpKey], DEFAULT_POSTER_CARD_HEIGHT_DP)
     }
 
     val posterCardCornerRadiusDp: Flow<Int> = profileFlow { prefs ->
         prefs[posterCardCornerRadiusDpKey] ?: DEFAULT_POSTER_CARD_CORNER_RADIUS_DP
-    }
-
-    // Live TV fork: per-section text and interface size for the current profile.
-    val sectionScales: Flow<Map<String, SectionScale>> = profileFlow { prefs ->
-        SectionScales.ALL.associateWith { key ->
-            val default = SectionScales.defaultFor(key)
-            SectionScale(
-                textPercent = SectionScales.clamp(
-                    prefs[sectionTextScaleKeys.getValue(key)] ?: default.textPercent
-                ),
-                uiPercent = SectionScales.clamp(
-                    prefs[sectionUiScaleKeys.getValue(key)] ?: default.uiPercent
-                )
-            )
-        }
     }
 
     val cardDepthStyle: Flow<CardDepthStyle> = profileFlow { prefs ->
@@ -478,12 +417,20 @@ class LayoutPreferenceDataStore @Inject constructor(
         prefs[useEpisodeThumbnailsInCwKey] ?: true
     }
 
-    val showContinueWatchingEpisodeCount: Flow<Boolean> = profileFlow { prefs ->
-        prefs[showContinueWatchingEpisodeCountKey] ?: true
-    }
-
     val showUnairedNextUp: Flow<Boolean> = profileFlow { prefs ->
         prefs[showUnairedNextUpKey] ?: true
+    }
+
+    val showPremieresInCw: Flow<Boolean> = profileFlow { prefs ->
+        prefs[showPremieresInCwKey] ?: true
+    }
+
+    val showLibraryBadge: Flow<Boolean> = profileFlow { prefs ->
+        prefs[showLibraryBadgeKey] ?: true
+    }
+
+    val hideCalendar: Flow<Boolean> = profileFlow { prefs ->
+        prefs[hideCalendarKey] ?: false
     }
 
     val nextUpFromFurthestEpisode: StateFlow<Boolean> = profileFlow { prefs ->
@@ -541,24 +488,6 @@ class LayoutPreferenceDataStore @Inject constructor(
     val composeHighlighterEnabled: Flow<Boolean> = profileFlow { prefs ->
         prefs[composeHighlighterEnabledKey] ?: false
     }
-
-    // ---------------------------------------------------------------- navigation sound
-
-    val uiSoundsEnabled: Flow<Boolean> = profileFlow { prefs -> prefs[uiSoundsEnabledKey] ?: false }
-
-    val uiSoundChoice: Flow<String> = profileFlow { prefs ->
-        prefs[uiSoundChoiceKey] ?: com.nuvio.tv.core.sound.UiSound.DEFAULT.id
-    }
-
-    val uiSoundVolume: Flow<Int> = profileFlow { prefs ->
-        (prefs[uiSoundVolumeKey] ?: 70).coerceIn(0, 100)
-    }
-
-    suspend fun setUiSoundsEnabled(enabled: Boolean) = store().edit { it[uiSoundsEnabledKey] = enabled }
-
-    suspend fun setUiSoundChoice(id: String) = store().edit { it[uiSoundChoiceKey] = id }
-
-    suspend fun setUiSoundVolume(percent: Int) = store().edit { it[uiSoundVolumeKey] = percent.coerceIn(0, 100) }
 
     /** Custom poster URL pattern with `{placeholder}` tokens. Empty string means disabled. */
     val customPosterUrlPattern: Flow<String> = profileFlow { prefs ->
@@ -737,6 +666,12 @@ class LayoutPreferenceDataStore @Inject constructor(
         }
     }
 
+    suspend fun setModernPosterLabelsEnabled(enabled: Boolean) {
+        store().edit { prefs ->
+            prefs[modernPosterLabelsEnabledKey] = enabled
+        }
+    }
+
     suspend fun setCatalogAddonNameEnabled(enabled: Boolean) {
         store().edit { prefs ->
             prefs[catalogAddonNameEnabledKey] = enabled
@@ -823,29 +758,6 @@ class LayoutPreferenceDataStore @Inject constructor(
         }
     }
 
-    /** Live TV fork: the shared Home tile size, or null to follow the poster Width setting. */
-    suspend fun setHomeTileWidthDp(widthDp: Int?) {
-        store().edit { prefs ->
-            if (widthDp == null) {
-                prefs.remove(homeTileWidthDpKey)
-            } else {
-                prefs[homeTileWidthDpKey] = widthDp.coerceIn(104, 140)
-            }
-        }
-    }
-
-    suspend fun setLiveTvRowWidthDp(widthDp: Int) {
-        store().edit { prefs -> prefs[liveTvRowWidthDpKey] = widthDp.coerceIn(88, 140) }
-    }
-
-    suspend fun setUpcomingRowWidthDp(widthDp: Int) {
-        store().edit { prefs -> prefs[upcomingRowWidthDpKey] = widthDp.coerceIn(88, 140) }
-    }
-
-    suspend fun setUpcomingRowEnabled(enabled: Boolean) {
-        store().edit { prefs -> prefs[upcomingRowEnabledKey] = enabled }
-    }
-
     suspend fun setPosterCardHeightDp(heightDp: Int) {
         store().edit { prefs ->
             prefs[posterCardHeightDpKey] = positiveOrDefault(heightDp, DEFAULT_POSTER_CARD_HEIGHT_DP)
@@ -855,30 +767,6 @@ class LayoutPreferenceDataStore @Inject constructor(
     suspend fun setPosterCardCornerRadiusDp(cornerRadiusDp: Int) {
         store().edit { prefs ->
             prefs[posterCardCornerRadiusDpKey] = cornerRadiusDp
-        }
-    }
-
-    /** Live TV fork: one section's text size, as a percentage (see [SectionScales]). */
-    suspend fun setSectionTextScale(section: String, percent: Int) {
-        val key = sectionTextScaleKeys[section] ?: return
-        store().edit { prefs ->
-            prefs[key] = SectionScales.clamp(percent)
-        }
-    }
-
-    /** Live TV fork: one section's whole-interface size, as a percentage. */
-    suspend fun setSectionUiScale(section: String, percent: Int) {
-        val key = sectionUiScaleKeys[section] ?: return
-        store().edit { prefs ->
-            prefs[key] = SectionScales.clamp(percent)
-        }
-    }
-
-    /** Live TV fork: every section goes back to its first-run size. */
-    suspend fun resetSectionScales() {
-        store().edit { prefs ->
-            sectionTextScaleKeys.values.forEach { prefs.remove(it) }
-            sectionUiScaleKeys.values.forEach { prefs.remove(it) }
         }
     }
 
@@ -993,12 +881,6 @@ class LayoutPreferenceDataStore @Inject constructor(
         }
     }
 
-    suspend fun setShowContinueWatchingEpisodeCount(enabled: Boolean) {
-        store().edit { prefs ->
-            prefs[showContinueWatchingEpisodeCountKey] = enabled
-        }
-    }
-
     suspend fun setContinueWatchingEnabled(enabled: Boolean) {
         store().edit { prefs ->
             prefs[continueWatchingEnabledKey] = enabled
@@ -1011,9 +893,33 @@ class LayoutPreferenceDataStore @Inject constructor(
         }
     }
 
+    suspend fun setCalendarViewMode(mode: CalendarViewMode) {
+        store().edit { prefs ->
+            prefs[calendarViewModeKey] = mode.name
+        }
+    }
+
     suspend fun setShowUnairedNextUp(enabled: Boolean) {
         store().edit { prefs ->
             prefs[showUnairedNextUpKey] = enabled
+        }
+    }
+
+    suspend fun setShowPremieresInCw(enabled: Boolean) {
+        store().edit { prefs ->
+            prefs[showPremieresInCwKey] = enabled
+        }
+    }
+
+    suspend fun setShowLibraryBadge(enabled: Boolean) {
+        store().edit { prefs ->
+            prefs[showLibraryBadgeKey] = enabled
+        }
+    }
+
+    suspend fun setHideCalendar(hidden: Boolean) {
+        store().edit { prefs ->
+            prefs[hideCalendarKey] = hidden
         }
     }
 

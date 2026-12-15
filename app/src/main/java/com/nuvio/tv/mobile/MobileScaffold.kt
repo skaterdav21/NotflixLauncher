@@ -31,13 +31,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import androidx.tv.material3.Text
 import com.nuvio.tv.DrawerItem
-import com.nuvio.tv.ui.components.GlobalStatsOverlay
 import com.nuvio.tv.ui.navigation.NuvioNavHost
 import com.nuvio.tv.ui.theme.NuvioTheme
 
@@ -117,7 +115,6 @@ fun MobileScaffold(
                 hideBuiltInHeaders = hideBuiltInHeaders,
                 discoverIsRoot = com.nuvio.tv.ui.navigation.Screen.Discover.route in rootRoutes,
             )
-            GlobalStatsOverlay()
             if (currentRoute != null && currentRoute.substringBefore('?') in routesNeedingBack) {
                 Box(
                     Modifier.align(Alignment.TopStart).then(if (padTop) Modifier else Modifier.statusBarsPadding()).padding(8.dp).size(44.dp).clip(androidx.compose.foundation.shape.CircleShape)

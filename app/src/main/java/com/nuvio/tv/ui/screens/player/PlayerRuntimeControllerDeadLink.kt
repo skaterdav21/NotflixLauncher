@@ -89,7 +89,7 @@ internal fun PlayerRuntimeController.playNextBestMatchAfterDeadLink() {
                 continue
             }
             Log.i(DEAD_LINK_TAG, "dead link: try $index plays ${candidate.addonName}")
-            // Keyed by the candidate as the list has it, so Mark link and Play best keep matching the list.
+            // Keyed by the candidate as the list has it, so Mark link and Best quality keep matching the list.
             switchToSourceStream(playable, listedKey = BadStreamLinks.keyOf(candidate))
             return@launch
         }

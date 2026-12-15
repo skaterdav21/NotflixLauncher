@@ -168,7 +168,7 @@ private fun SubtitleFontOption(
 ) {
     Card(
         onClick = onClick,
-        modifier = modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
+        modifier = modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
             .fillMaxWidth()
             .semantics {
                 role = Role.RadioButton

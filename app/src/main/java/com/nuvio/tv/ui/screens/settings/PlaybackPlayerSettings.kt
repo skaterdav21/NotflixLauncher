@@ -7,29 +7,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.data.local.AutoSkipSegmentType
 import com.nuvio.tv.data.local.InternalPlayerEngine
 import com.nuvio.tv.data.local.PlayerPreference
-import com.nuvio.tv.data.local.PlayerControlButton
 import com.nuvio.tv.data.local.PlayerSettings
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.tv.material3.MaterialTheme
-import androidx.tv.material3.Text
-import com.nuvio.tv.ui.components.NuvioDialog
-import com.nuvio.tv.ui.theme.NuvioTheme
 
 @Composable
 internal fun PlaybackPlayerSection(
@@ -177,8 +155,7 @@ private fun AutoSkipToggle(
 @Composable
 internal fun PlaybackPlayerInterfaceSection(
     settings: PlayerSettings,
-    onUpdate: PlaybackSettingsUpdate,
-    onOpenDialog: (PlaybackDialog) -> Unit
+    onUpdate: PlaybackSettingsUpdate
 ) {
     val internalPlayer = settings.playerPreference != PlayerPreference.EXTERNAL
 
@@ -191,40 +168,11 @@ internal fun PlaybackPlayerInterfaceSection(
         enabled = internalPlayer
     )
     SettingsToggleRow(
-        settingId = "PlaybackPlayerSettings.playback_seek_preview",
-        title = stringResource(R.string.playback_seek_preview),
-        subtitle = stringResource(R.string.playback_seek_preview_sub),
-        checked = settings.seekPreviewEnabled,
-        onToggle = { onUpdate { setSeekPreviewEnabled(!settings.seekPreviewEnabled) } },
-        enabled = internalPlayer,
-        expandSubtitleOnFocus = true
-    )
-    SettingsToggleRow(
         settingId = "PlaybackPlayerSettings.playback_show_loading_status",
         title = stringResource(R.string.playback_show_loading_status),
         subtitle = stringResource(R.string.playback_show_loading_status_sub),
         checked = settings.showPlayerLoadingStatus,
         onToggle = { onUpdate { setShowPlayerLoadingStatus(!settings.showPlayerLoadingStatus) } }
-    )
-    SettingsToggleRow(
-        settingId = "PlaybackPlayerSettings.playback_info",
-        title = stringResource(R.string.playback_info),
-        subtitle = stringResource(R.string.playback_info_sub),
-        checked = settings.showPlaybackInfo,
-        onToggle = { onUpdate { setShowPlaybackInfo(!settings.showPlaybackInfo) } },
-        enabled = internalPlayer
-    )
-    val visibleButtonCount = PlayerControlButton.entries.count { it !in settings.hiddenPlayerControls }
-    SettingsActionRow(
-        title = stringResource(R.string.playback_visible_buttons),
-        subtitle = stringResource(R.string.playback_visible_buttons_sub),
-        value = stringResource(
-            R.string.playback_visible_buttons_value,
-            visibleButtonCount,
-            PlayerControlButton.entries.size
-        ),
-        onClick = { onOpenDialog(PlaybackDialog.PLAYER_BUTTONS) },
-        enabled = internalPlayer
     )
     SettingsToggleRow(
         settingId = "PlaybackPlayerSettings.playback_pause_overlay",
@@ -278,7 +226,6 @@ private fun playerPreferenceLabel(preference: PlayerPreference): String = when (
 private fun internalEngineLabel(engine: InternalPlayerEngine): String = when (engine) {
     InternalPlayerEngine.EXOPLAYER -> stringResource(R.string.playback_engine_exoplayer)
     InternalPlayerEngine.MVP_PLAYER -> stringResource(R.string.playback_engine_mvplayer)
-    InternalPlayerEngine.VLC_PLAYER -> stringResource(R.string.playback_engine_vlc)
     InternalPlayerEngine.AUTO -> stringResource(R.string.playback_player_auto)
 }
 
@@ -311,7 +258,6 @@ internal fun InternalPlayerEngineDialog(
     onEngineSelected: (InternalPlayerEngine) -> Unit,
     onDismiss: () -> Unit
 ) {
-    val vlcBundled = com.nuvio.tv.launcher.LauncherVlc.isBundled(androidx.compose.ui.platform.LocalContext.current) // Launcher
     val options = listOfNotNull(
         SettingsPickerOption(
             InternalPlayerEngine.EXOPLAYER,
@@ -323,11 +269,6 @@ internal fun InternalPlayerEngineDialog(
             stringResource(R.string.playback_engine_mvplayer),
             stringResource(R.string.playback_engine_mvplayer_desc)
         ),
-        if (vlcBundled) SettingsPickerOption(
-            InternalPlayerEngine.VLC_PLAYER,
-            stringResource(R.string.playback_engine_vlc),
-            stringResource(R.string.playback_engine_vlc_desc)
-        ) else null,
         SettingsPickerOption(
             InternalPlayerEngine.AUTO,
             stringResource(R.string.playback_player_auto),
@@ -342,64 +283,6 @@ internal fun InternalPlayerEngineDialog(
         onOptionSelected = onEngineSelected,
         onDismiss = onDismiss,
         width = 420.dp,
-        maxHeight = 420.dp
+        maxHeight = 320.dp
     )
 }
-
-@Composable
-internal fun PlayerButtonsDialog(
-    settings: PlayerSettings,
-    onUpdate: PlaybackSettingsUpdate,
-    onDismiss: () -> Unit
-) {
-    val options = PlayerControlButton.entries.map { control ->
-        SettingsPickerOption(control, playerControlLabel(control), playerControlDescription(control))
-    }
-    SettingsMultiChoiceDialog(
-        title = stringResource(R.string.playback_buttons_dialog_title),
-        subtitle = stringResource(R.string.playback_buttons_dialog_sub),
-        options = options,
-        selectedValues = PlayerControlButton.entries.filter { it !in settings.hiddenPlayerControls },
-        onValuesSelected = { shown ->
-            onUpdate {
-                setHiddenPlayerControls(PlayerControlButton.entries.filter { it !in shown }.toSet())
-            }
-            onDismiss()
-        },
-        onDismiss = onDismiss,
-        showSelectAll = true
-    )
-}
-
-private fun playerControlLabel(control: PlayerControlButton): String = when (control) {
-    PlayerControlButton.NEXT_EPISODE -> "Next Episode Button"
-    PlayerControlButton.REPEAT -> "Repeat Button"
-    PlayerControlButton.SUBTITLES -> "Subtitles Button"
-    PlayerControlButton.SPEED -> "Speed Button"
-    PlayerControlButton.QUALITY -> "Quality Button"
-    PlayerControlButton.AUDIO -> "Audio Button"
-    PlayerControlButton.CHAPTERS -> "Chapters Button"
-    PlayerControlButton.SOURCES -> "Sources Button"
-    PlayerControlButton.EPISODES -> "Episodes Button"
-    PlayerControlButton.PARTY -> "Watch Party Button"
-    PlayerControlButton.DOWNLOAD -> "Download Button"
-    PlayerControlButton.STREAM_INFO -> "Info Button"
-    PlayerControlButton.MORE -> "More Menu"
-}
-
-private fun playerControlDescription(control: PlayerControlButton): String = when (control) {
-    PlayerControlButton.NEXT_EPISODE -> "The next-episode shortcut in the control row. Auto-play is unaffected."
-    PlayerControlButton.REPEAT -> "The repeat shortcut for movies and episodes. It loops the current video until you turn it off."
-    PlayerControlButton.SUBTITLES -> "The subtitles shortcut. Subtitles keep working."
-    PlayerControlButton.SPEED -> "The speed shortcut. Playback speed is unchanged."
-    PlayerControlButton.QUALITY -> "The quality shortcut. The current quality is unchanged."
-    PlayerControlButton.AUDIO -> "The audio-track shortcut. The selected track is unchanged."
-    PlayerControlButton.CHAPTERS -> "The chapter-list shortcut. Chapter titles on the seek bar remain."
-    PlayerControlButton.SOURCES -> "The sources shortcut. Automatic fallback still works."
-    PlayerControlButton.EPISODES -> "The episode-list shortcut. Auto-play is unaffected."
-    PlayerControlButton.PARTY -> "The Watch Party shortcut. An active party is unchanged."
-    PlayerControlButton.DOWNLOAD -> "Save a permitted, non-DRM direct video file to device, USB, or SMB storage."
-    PlayerControlButton.STREAM_INFO -> "The stream-info shortcut in the More menu. The remote INFO key still opens it."
-    PlayerControlButton.MORE -> "Aspect ratio, stream info, engine switch and reports. Turning this off hides the whole menu."
-}
-

@@ -2,8 +2,6 @@
 <resources>
     <string name="iptv_storage_network_folder">"Folder Jaringan (%1$s)"</string>
     <string name="iptv_settings_network_folder">"Folder Jaringan"</string>
-    <string name="iptv_settings_network_folder_set_up">"Folder Jaringan (NAS atau Komputer)…"</string>
-    <string name="iptv_settings_network_folder_change">"Ganti Folder Jaringan…"</string>
     <string name="iptv_settings_network_folder_row_subtitle">"Setiap rekaman disimpan di sini dulu; setiap bagian yang selesai disalin ke folder jaringan, diperiksa, lalu dihapus dari perangkat ini."</string>
     <string name="iptv_settings_network_space">"Ruang yang Dipakai di Perangkat Ini"</string>
     <string name="iptv_settings_network_space_subtitle">"Bagian terbaru setiap rekaman menunggu di sini sampai disalin. Jika folder jaringan tidak bisa dijangkau beberapa saat, rekaman berhenti dengan rapi saat ruang ini penuh, menyimpan yang sudah ada."</string>
@@ -50,4 +48,12 @@
     <string name="iptv_network_find_create">"Buat"</string>
     <string name="iptv_network_find_bad_folder_name">"Ketik nama folder tanpa \\ / : * ? \" &lt; > atau |"</string>
     <string name="iptv_network_find_loading_folders">"Memuat folder…"</string>
+    <string name="iptv_network_home_address">Alamat rumah</string>
+    <string name="iptv_network_away_address">Alamat luar (opsional)</string>
+    <string name="iptv_network_away_hint">IP atau hostname Tailscale</string>
+    <string name="iptv_network_away_bad_address">Masukkan hanya alamat IP atau hostname luar.</string>
+    <string name="iptv_network_location">Lokasi Folder Jaringan</string>
+    <string name="iptv_network_location_description">Ganti alamat untuk folder bersama yang sama.</string>
+    <string name="iptv_network_location_home">Beranda</string>
+    <string name="iptv_network_location_away">Luar</string>
 </resources>

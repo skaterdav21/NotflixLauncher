@@ -51,22 +51,10 @@ internal fun QualityRulesRows(
         title = stringResource(R.string.stream_sort_sources),
         subtitle = stringResource(R.string.stream_sort_sources_sub),
         value = stringResource(
-            when (settings.streamListSort) {
-                StreamListSort.BEST_QUALITY_FIRST -> R.string.stream_sort_best_first
-                StreamListSort.HIGHEST_QUALITY -> R.string.stream_list_sort_quality
-                StreamListSort.SMALLEST_FILE -> R.string.stream_list_sort_smallest
-                StreamListSort.LARGEST_FILE -> R.string.stream_list_sort_largest
-                StreamListSort.SOURCE_ORDER -> R.string.stream_sort_source_order
-            }
+            if (settings.streamListSort == StreamListSort.BEST_QUALITY_FIRST) R.string.stream_sort_best_first
+            else R.string.stream_sort_source_order
         ),
         onClick = { picker = QualityPicker.ListSort }
-    )
-
-    SettingsToggleRow(
-        title = stringResource(R.string.play_best_enabled_title),
-        subtitle = stringResource(R.string.play_best_enabled_subtitle),
-        checked = settings.playBestEnabled,
-        onToggle = { onUpdate { setPlayBestEnabled(!settings.playBestEnabled) } }
     )
 
     if (expanded) {
@@ -110,28 +98,13 @@ internal fun QualityRulesRows(
             options = listOf(
                 SettingsPickerOption(
                     StreamListSort.SOURCE_ORDER,
-                    stringResource(R.string.stream_list_sort_addon),
-                    stringResource(R.string.stream_list_sort_addon_desc)
+                    stringResource(R.string.stream_sort_source_order),
+                    stringResource(R.string.stream_sort_source_order_desc)
                 ),
                 SettingsPickerOption(
                     StreamListSort.BEST_QUALITY_FIRST,
-                    stringResource(R.string.stream_list_sort_best),
-                    stringResource(R.string.stream_list_sort_best_desc)
-                ),
-                SettingsPickerOption(
-                    StreamListSort.HIGHEST_QUALITY,
-                    stringResource(R.string.stream_list_sort_quality),
-                    stringResource(R.string.stream_list_sort_quality_desc)
-                ),
-                SettingsPickerOption(
-                    StreamListSort.SMALLEST_FILE,
-                    stringResource(R.string.stream_list_sort_smallest),
-                    stringResource(R.string.stream_list_sort_smallest_desc)
-                ),
-                SettingsPickerOption(
-                    StreamListSort.LARGEST_FILE,
-                    stringResource(R.string.stream_list_sort_largest),
-                    stringResource(R.string.stream_list_sort_largest_desc)
+                    stringResource(R.string.stream_sort_best_first),
+                    stringResource(R.string.stream_sort_best_first_desc)
                 )
             ),
             selectedValue = settings.streamListSort,

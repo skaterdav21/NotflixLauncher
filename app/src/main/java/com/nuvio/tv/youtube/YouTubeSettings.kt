@@ -32,6 +32,7 @@ object YouTubeSettings {
     private const val KEY_COMPATIBILITY = "compatibility_mode"
     private const val KEY_AUTO_SUBTITLES = "auto_subtitles"
     private const val KEY_VIDEO_PREVIEWS = "video_previews"
+    private const val KEY_PREVIEW_SOUND = "video_preview_sound"
     private const val KEY_CONTENT_REGION = "content_region"
     private const val KEY_POSTER_COLUMNS = "poster_columns"
     private const val KEY_SHOW_CLOCK = "show_clock"
@@ -48,6 +49,9 @@ object YouTubeSettings {
     val homeRowChanges: kotlinx.coroutines.flow.StateFlow<Int> = _homeRowChanges
 
     /** Show the videos you started on the YouTube page in their own row on Home. */
+    /** Settings Sync wrote this from another TV: Home's OneTube row is built again (the rest is read fresh each time). */
+    fun reload() { _homeRowChanges.value = _homeRowChanges.value + 1 }
+
     fun continueWatchingOnHome(context: Context) =
         prefs(context).getBoolean(KEY_CONTINUE_WATCHING_HOME, false)
 
@@ -58,6 +62,8 @@ object YouTubeSettings {
 
     fun videoPreviews(context: Context) = prefs(context).getBoolean(KEY_VIDEO_PREVIEWS, true)
     fun setVideoPreviews(context: Context, on: Boolean) = prefs(context).edit().putBoolean(KEY_VIDEO_PREVIEWS, on).apply()
+    fun previewSound(context: Context) = prefs(context).getBoolean(KEY_PREVIEW_SOUND, true)
+    fun setPreviewSound(context: Context, on: Boolean) = prefs(context).edit().putBoolean(KEY_PREVIEW_SOUND, on).apply()
 
     fun autoSubtitles(context: Context) = prefs(context).getBoolean(KEY_AUTO_SUBTITLES, true)
     fun setAutoSubtitles(context: Context, on: Boolean) = prefs(context).edit().putBoolean(KEY_AUTO_SUBTITLES, on).apply()
@@ -69,7 +75,7 @@ object YouTubeSettings {
 
     /** How many posters fit across a row in the YouTube grids (3 to 5). */
     fun posterColumns(context: Context): Int =
-        if (context.resources.configuration.screenWidthDp < 600) 2 // Fork: a phone's width fits two posters
+        if (context.resources.configuration.screenWidthDp < 600) 2 // A phone's width fits two posters
         else prefs(context).getInt(KEY_POSTER_COLUMNS, 5).coerceIn(3, 5)
     fun setPosterColumns(context: Context, columns: Int) =
         prefs(context).edit().putInt(KEY_POSTER_COLUMNS, columns.coerceIn(3, 5)).apply()

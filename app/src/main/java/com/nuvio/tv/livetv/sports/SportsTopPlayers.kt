@@ -45,6 +45,7 @@ import coil3.compose.AsyncImage
 import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
+import com.nuvio.tv.R
 
 /*
  * A game's Top Players tab: the game's best player on a big card (photo, name, their numbers),
@@ -130,7 +131,7 @@ internal fun TopPlayersPanel(
                 // Whose side is whose.
                 Row(Modifier.fillMaxWidth().padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                     sides.getOrNull(0)?.let { TeamKey(it, colorOf(it.team.id), Modifier.weight(1f), end = false) } ?: Spacer(Modifier.weight(1f))
-                    LiveText("LEADERS", color = SportsLook.Dim, size = 9.sp, weight = FontWeight.Black)
+                    LiveText(sportsText(R.string.sportsui_leaders), color = SportsLook.Dim, size = 9.sp, weight = FontWeight.Black)
                     sides.getOrNull(1)?.let { TeamKey(it, colorOf(it.team.id), Modifier.weight(1f), end = true) } ?: Spacer(Modifier.weight(1f))
                 }
                 cats.forEach { cat ->
@@ -158,7 +159,7 @@ internal fun TopPlayersPanel(
                 }
                 if (standouts.isNotEmpty()) {
                     Spacer(Modifier.height(2.dp))
-                    LiveText("ALSO STOOD OUT", color = SportsLook.Dim, size = 9.sp, weight = FontWeight.Black, modifier = Modifier.padding(start = 6.dp))
+                    LiveText(sportsText(R.string.sportsui_also_stood_out), color = SportsLook.Dim, size = 9.sp, weight = FontWeight.Black, modifier = Modifier.padding(start = 6.dp))
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         standouts.forEach { s ->
                             Tile(Modifier.weight(1f), onClick = { pickStandout(s) }) {
@@ -209,11 +210,11 @@ internal fun TopPlayersPanel(
             )
             if (who.thisGame.isNotBlank()) {
                 Spacer(Modifier.height(10.dp))
-                LiveText("THIS GAME", color = SportsLook.Dim, size = 9.sp, weight = FontWeight.Black)
+                LiveText(sportsText(R.string.sportsui_this_game), color = SportsLook.Dim, size = 9.sp, weight = FontWeight.Black)
                 LiveText(who.thisGame, color = Color.White, size = 14.sp, weight = FontWeight.ExtraBold, maxLines = 2)
             }
             Spacer(Modifier.height(10.dp))
-            SportsAction("‹  Back", modifier = Modifier.focusRequester(back), onClick = { picked = null })
+            SportsAction("‹  " + sportsText(R.string.sportsui_back), modifier = Modifier.focusRequester(back), onClick = { picked = null })
         }
     }
 }
@@ -229,7 +230,7 @@ private fun HeroCard(
             val photoSize = (maxHeight * 0.42f).coerceIn(56.dp, 96.dp)
             Column(Modifier.fillMaxSize().padding(horizontal = 12.dp, vertical = 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 LiveText(
-                    if (ev.state == GameState.LIVE) "TOP PLAYER SO FAR" else "PLAYER OF THE GAME",
+                    if (ev.state == GameState.LIVE) sportsText(R.string.sportsui_top_player_so_far) else sportsText(R.string.sportsui_player_of_game),
                     color = Color.White.copy(alpha = 0.85f), size = 9.sp, weight = FontWeight.Black, modifier = Modifier.fillMaxWidth()
                 )
                 Spacer(Modifier.weight(1f))

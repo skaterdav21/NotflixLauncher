@@ -1,7 +1,5 @@
 package com.nuvio.tv.livetv.sports
 
-import android.app.Application
-
 import com.nuvio.tv.livetv.data.EpgDatabase
 import com.nuvio.tv.livetv.model.LiveChannel
 import org.junit.After
@@ -18,7 +16,7 @@ import org.robolectric.annotation.SQLiteMode
 
 /** Result caches precede index preparation, including a restart with no optional index. */
 @RunWith(RobolectricTestRunner::class)
-@Config(application = Application::class, manifest = Config.NONE, sdk = [34])
+@Config(manifest = Config.NONE, sdk = [34])
 @SQLiteMode(SQLiteMode.Mode.NATIVE)
 class SportsChannelIndexCacheTest {
     @get:Rule val temporary = TemporaryFolder()

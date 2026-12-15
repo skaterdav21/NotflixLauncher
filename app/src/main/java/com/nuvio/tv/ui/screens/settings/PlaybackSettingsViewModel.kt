@@ -13,7 +13,6 @@ import com.nuvio.tv.data.local.NightMode
 import com.nuvio.tv.data.local.Dv7HandlingMode
 import com.nuvio.tv.data.local.PlayerSettings
 import com.nuvio.tv.data.local.PlayerSettingsDataStore
-import com.nuvio.tv.data.local.PlayerControlButton
 import com.nuvio.tv.data.local.PlayerPreference
 import com.nuvio.tv.core.player.LastPlaybackDiagnostics
 import com.nuvio.tv.data.local.FrameRateMatchingMode
@@ -54,7 +53,8 @@ class PlaybackSettingsViewModel @Inject constructor(
     private val addonRepository: AddonRepository,
     private val pluginManager: PluginManager,
     private val torrentSettings: TorrentSettings,
-    private val torrentService: TorrentService
+    private val torrentService: TorrentService,
+    private val usenetSourceSettings: com.nuvio.tv.core.usenet.UsenetSourceSettings
 ) : ViewModel() {
 
     val playerSettings: Flow<PlayerSettings> = playerSettingsDataStore.playerSettings
@@ -62,6 +62,7 @@ class PlaybackSettingsViewModel @Inject constructor(
     suspend fun setNotflixPlayerButtons(ids: List<String>, profileId: Int) =
         playerSettingsDataStore.setNotflixPlayerButtons(ids, profileId)
     val transparentLetterbox: Flow<Boolean> = deviceLocalPlayerPreferences.transparentLetterbox
+    val zeroDoviLevel5: Flow<Boolean> = deviceLocalPlayerPreferences.zeroDoviLevel5
     val releaseDecoderOnBackground: Flow<Boolean> = deviceLocalPlayerPreferences.releaseDecoderOnBackground
     val trailerSettings: Flow<TrailerSettings> = trailerSettingsDataStore.settings
     val torrentSettingsFlow: Flow<TorrentSettingsData> = torrentSettings.settings
@@ -84,6 +85,9 @@ class PlaybackSettingsViewModel @Inject constructor(
                 }
             }
             .map { it.displayName }
+            // Auto-play counts built-in Usenet among the addons, so it can be allowed like one.
+            .plus(listOfNotNull(com.nuvio.tv.core.usenet.BuiltInUsenetService.GROUP_NAME
+                .takeIf { runCatching { usenetSourceSettings.read().enabled }.getOrDefault(false) }))
             .distinct()
             .sorted()
     }
@@ -184,24 +188,8 @@ class PlaybackSettingsViewModel @Inject constructor(
         playerSettingsDataStore.setLoadingOverlayEnabled(enabled)
     }
 
-    suspend fun setSeekPreviewEnabled(enabled: Boolean) {
-        playerSettingsDataStore.setSeekPreviewEnabled(enabled)
-    }
-
     suspend fun setShowPlayerLoadingStatus(enabled: Boolean) {
         playerSettingsDataStore.setShowPlayerLoadingStatus(enabled)
-    }
-
-    suspend fun setShowPlaybackInfo(enabled: Boolean) {
-        playerSettingsDataStore.setShowPlaybackInfo(enabled)
-    }
-
-    suspend fun setHiddenPlayerControls(controls: Set<PlayerControlButton>) {
-        playerSettingsDataStore.setHiddenPlayerControls(controls)
-    }
-
-    suspend fun setPlayerControlOrder(order: List<PlayerControlButton>) {
-        playerSettingsDataStore.setPlayerControlOrder(order)
     }
 
     suspend fun setPauseOverlayEnabled(enabled: Boolean) {
@@ -249,18 +237,6 @@ class PlaybackSettingsViewModel @Inject constructor(
         playerSettingsDataStore.setMpvHardwareDecodeMode(mode)
     }
 
-    suspend fun setPlayBestEnabled(enabled: Boolean) {
-        playerSettingsDataStore.setPlayBestEnabled(enabled)
-    }
-
-    suspend fun setMpvAnimeLineSharpenEnabled(enabled: Boolean) {
-        playerSettingsDataStore.setMpvAnimeLineSharpenEnabled(enabled)
-    }
-
-    suspend fun setMpvAnimeUpscalerEnabled(enabled: Boolean) {
-        playerSettingsDataStore.setMpvAnimeUpscalerEnabled(enabled)
-    }
-
     suspend fun setMpvHi10pGnextSoftwareFallbackEnabled(enabled: Boolean) {
         playerSettingsDataStore.setMpvHi10pGnextSoftwareFallbackEnabled(enabled)
     }
@@ -290,6 +266,10 @@ class PlaybackSettingsViewModel @Inject constructor(
 
     suspend fun setStripHdr10PlusSei(enabled: Boolean) {
         playerSettingsDataStore.setStripHdr10PlusSei(enabled)
+    }
+
+    suspend fun setZeroDoviLevel5(enabled: Boolean) {
+        deviceLocalPlayerPreferences.setZeroDoviLevel5(enabled)
     }
 
     suspend fun setExoChaptersEnabled(enabled: Boolean) {
@@ -498,6 +478,10 @@ class PlaybackSettingsViewModel @Inject constructor(
         playerSettingsDataStore.setBufferEngineEnabled(enabled)
     }
 
+    suspend fun setAdaptiveVodBufferEnabled(enabled: Boolean) {
+        playerSettingsDataStore.setAdaptiveVodBufferEnabled(enabled)
+    }
+
     suspend fun setParallelNetworkEnabled(enabled: Boolean) {
         playerSettingsDataStore.setParallelNetworkEnabled(enabled)
     }
@@ -656,6 +640,10 @@ class PlaybackSettingsViewModel @Inject constructor(
 
     suspend fun setPreloadNextEpisodeSources(enabled: Boolean) {
         playerSettingsDataStore.setPreloadNextEpisodeSources(enabled)
+    }
+
+    suspend fun setSearchSourcesBeforePlay(enabled: Boolean) {
+        playerSettingsDataStore.setSearchSourcesBeforePlay(enabled)
     }
 
     suspend fun setStillWatchingEnabled(enabled: Boolean) {

@@ -239,83 +239,8 @@ object DirectDebridStreamFilter {
         return true
     }
 
-    // Must stay above the largest list one load can produce: a sequential pass over a bigger list evicts every entry
-    // before it is read again. Each load starts from an empty cache (clearFactsCache), so this bounds memory per load.
-    private const val FACTS_CACHE_LIMIT = 2048
-
-    /**
-     * Facts per stream and preference set. Facts are a pure function of both, and the stream list is
-     * re-filtered on every new batch, so without this each stream's regexes ran again on every batch.
-     */
-    private const val FACTS_PREFS_LIMIT = 4
-
-    /**
-     * One cache per distinct preference set. Lookups go through an identity map first (no deep
-     * hashCode/equals on the data classes); only an instance never seen before pays one content
-     * lookup in [byContent], so a re-created but equal Stream still hits.
-     */
-    private class PrefsFacts(val preferences: DebridStreamPreferences) {
-        /** Last equal-but-not-identical instance seen, so repeated calls with it stay on the identity path. */
-        var lastAlias: DebridStreamPreferences = preferences
-        val byIdentity = java.util.IdentityHashMap<Stream, StreamFacts>()
-        val byContent = object : LinkedHashMap<Stream, StreamFacts>(256, 0.75f, true) {
-            override fun removeEldestEntry(eldest: MutableMap.MutableEntry<Stream, StreamFacts>?): Boolean =
-                size > FACTS_CACHE_LIMIT
-        }
-    }
-
-    private val factsLock = Any()
-    private val factsByPrefs = LinkedHashMap<DebridStreamPreferences, PrefsFacts>()
-    private var lastFactsEntry: PrefsFacts? = null
-
-    /** Drops every cached stream fact. Called when a new stream load starts, so old streams are not kept in memory. */
-    fun clearFactsCache() {
-        synchronized(factsLock) {
-            factsByPrefs.clear()
-            lastFactsEntry = null
-        }
-    }
-
-    // Caller holds factsLock.
-    private fun factsEntryFor(preferences: DebridStreamPreferences): PrefsFacts {
-        lastFactsEntry?.let { if (it.preferences === preferences || it.lastAlias === preferences) return it }
-        val entry = factsByPrefs.getOrPut(preferences) { PrefsFacts(preferences) }
-        entry.lastAlias = preferences
-        if (factsByPrefs.size > FACTS_PREFS_LIMIT) {
-            val eldest = factsByPrefs.entries.first { it.value !== entry }
-            factsByPrefs.remove(eldest.key)
-        }
-        lastFactsEntry = entry
-        return entry
-    }
-
     /** Facts for one stream, shared with the best-quality order (StreamQualityRank). */
-    fun factsFor(stream: Stream, preferences: DebridStreamPreferences): StreamFacts {
-        val entry = synchronized(factsLock) {
-            val e = factsEntryFor(preferences)
-            e.byIdentity[stream]?.let { return it }
-            e.byContent[stream]?.let { hit ->
-                e.byIdentity[stream] = hit
-                return hit
-            }
-            e
-        }
-        val computed = streamFacts(stream, preferences)
-        synchronized(factsLock) {
-            entry.byContent[stream] = computed
-            if (entry.byIdentity.size >= FACTS_CACHE_LIMIT) entry.byIdentity.clear()
-            entry.byIdentity[stream] = computed
-        }
-        return computed
-    }
-
-    /**
-     * Works out and caches the facts for these links ahead of time, so a later [factsFor] on the main thread is a
-     * cache hit. Thread-safe (see [factsFor]); safe to call from a background dispatcher.
-     */
-    fun prewarmFacts(streams: List<Stream>, preferences: DebridStreamPreferences) {
-        for (stream in streams) factsFor(stream, preferences)
-    }
+    fun factsFor(stream: Stream, preferences: DebridStreamPreferences): StreamFacts = streamFacts(stream, preferences)
 
     fun passesExclusionFilters(facts: StreamFacts, preferences: DebridStreamPreferences): Boolean =
         facts.passesExclusions(preferences)

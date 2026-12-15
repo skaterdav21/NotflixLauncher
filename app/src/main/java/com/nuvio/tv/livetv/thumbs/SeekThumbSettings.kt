@@ -87,11 +87,10 @@ object SeekThumbSettings {
         edit.apply()
     }
 
-    /** The same automatic low-RAM tier the player and launcher rows use. */
+    /** Android counts this box as low on memory (most cheap sticks and older boxes). */
     fun isLowMemoryDevice(context: Context): Boolean =
-        com.nuvio.tv.ui.screens.settings.MemoryBudget.isLowRamTier ||
-            runCatching {
-                val am = context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
-                am.isLowRamDevice || am.memoryClass <= 192
-            }.getOrDefault(false)
+        runCatching {
+            val am = context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
+            am.isLowRamDevice || am.memoryClass <= 192
+        }.getOrDefault(false)
 }

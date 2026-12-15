@@ -116,12 +116,7 @@ data class PlaylistSource(
      * Add-on channel lists: their channels get listings from your guides by channel name (they
      * have no guide ids of their own). Switched off when the matches are wrong.
      */
-    val guideNameMatch: Boolean = true,
-    /**
-     * When [enabled] last changed (epoch ms; 0 = never, or saved before this existed). Synced: for
-     * add-on lists the most recent on/off change wins across devices (see TvAddonEnabled).
-     */
-    val enabledAt: Long = 0L
+    val guideNameMatch: Boolean = true
 ) {
     /** The user agent requests for this playlist go out with ("" = the app default). */
     val effectiveUserAgent: String get() = userAgent.ifBlank { fallbackUserAgent }
@@ -130,12 +125,6 @@ data class PlaylistSource(
     val isAddon: Boolean get() = sourceType == ADDON_TYPE && !isStalker
     val isXtream: Boolean get() = !isStalker && !isAddon && xtreamServer.isNotBlank()
     val hasCatalog: Boolean get() = isXtream || isStalker
-
-    /** True when both entries can safely point at the same cached Xtream catalogue. */
-    fun sameXtreamAccount(other: PlaylistSource): Boolean =
-        isXtream && other.isXtream &&
-            cleanXtreamServer(xtreamServer).equals(cleanXtreamServer(other.xtreamServer), ignoreCase = true) &&
-            xtreamUsername == other.xtreamUsername && xtreamPassword == other.xtreamPassword
 
     /**
      * An M3U playlist that is really an Xtream login: the server, username and password, from
@@ -290,8 +279,24 @@ data class PlaylistSource(
                 val u = java.net.URI(s)
                 val host = u.host ?: return@runCatching s.trimEnd('/')
                 val port = if (u.port > 0) ":${u.port}" else ""
-                "${u.scheme.lowercase()}://$host$port"
+                "${u.scheme.lowercase()}://$host$port${serverPath(u.rawPath.orEmpty())}"
             }.getOrDefault(s.trimEnd('/'))
+        }
+
+        /** Ends of a pasted link that aren't part of the server: an Xtream file (get.php, player_api.php…) or channel link, a portal's /c. */
+        private val NOT_SERVER_PATH = Regex("""(/(live|movie|series|timeshift)/.*|/[^/]*\.php|/c)$""", RegexOption.IGNORE_CASE)
+
+        /**
+         * The folder part of a server address, kept like TiviMate does for providers whose
+         * Xtream server sits under a path (http://host/iptv), without a pasted link's ending.
+         */
+        private fun serverPath(raw: String): String {
+            var path = raw.trimEnd('/')
+            while (true) {
+                val m = NOT_SERVER_PATH.find(path) ?: break
+                path = path.substring(0, m.range.first).trimEnd('/')
+            }
+            return path
         }
 
         /** Username / password from a pasted link like ".../get.php?username=a&password=b". */
@@ -364,9 +369,7 @@ data class LiveChannel(
      */
     val logoBackup: String? = null,
     /** Audio language declared by the playlist, if present. */
-    val guideLanguage: String? = null,
-    /** Where an add-on-backed channel's stream comes from. */
-    val addon: AddonChannelRef? = null
+    val guideLanguage: String? = null
 )
 
 /**
@@ -439,6 +442,9 @@ fun guideTitleWithSub(title: String, sub: String?): String =
     if (sub.isNullOrBlank() || title.contains(sub, ignoreCase = true)) title else "$title : $sub"
 
 enum class ZapMode { GROUP, ALL }
+
+/** Which group Live TV opens on: the group you last watched in, Favorites, or the default group. */
+enum class OpenGroup { LAST, FAVORITES, DEFAULT }
 
 enum class ChannelSort { PLAYLIST, NUMBER, NAME }
 
@@ -533,6 +539,8 @@ data class LiveTvSettings(
     val zapMode: ZapMode = ZapMode.GROUP,
     val autoPlayLastChannel: Boolean = false,
     val rememberLastGroup: Boolean = true,
+    /** Which group Live TV opens on. [rememberLastGroup] is kept equal to [OpenGroup.LAST] for older builds. */
+    val openGroup: OpenGroup = OpenGroup.LAST,
     val openFullscreenOnSelect: Boolean = false,
     val infoBannerSeconds: Int = 5,
     val playlistRefreshHours: Int = 24,
@@ -571,6 +579,8 @@ data class LiveTvSettings(
     val resumeLastInPreview: Boolean = true,
     /** Show how many channels each group has in the guide's group list. */
     val showGroupCounts: Boolean = true,
+    /** Left from the guide goes straight to Nuvio's menu; holding Left opens the group list. */
+    val groupsOnHoldLeft: Boolean = false,
     /** Smaller info panel and preview at the top of the guide, so more channels fit. */
     val smallHeader: Boolean = false,
     /** Full-screen picture size, using Nuvio's own modes (Fit, Crop, Stretch, Cinema Zoom, …). */
@@ -654,11 +664,6 @@ data class LiveTvSettings(
     val sideMenuFit: Boolean = true,
     /** Calendar: your shows' next episodes in Home's Upcoming row. */
     val calendarUpcomingRow: Boolean = true,
-    /**
-     * Curio's shelves on Home, separately from its own page: someone may want the section without
-     * two more rows, or the rows without a page. On by default, like the section itself.
-     */
-    val curioHomeRows: Boolean = true,
     /** Calendar: a "new episode" card in Continue Watching for shows you rang the bell on. */
     val calendarNewEpisodeCards: Boolean = true,
     /** Calendar: hide titles and pictures of episodes you haven't reached yet. */
@@ -687,6 +692,8 @@ data class LiveTvSettings(
     val searchOrder: String = "live,ondemand,catalog",
     /** OK on a channel in search plays it behind the results first (OK again: full screen). */
     val searchPreview: Boolean = true,
+    /** How Live TV results look in search: "posters" (the original row), "cards" (wide cards in a grid) or "list". */
+    val searchResultsView: String = "cards",
     /** On Demand posters from your own addons (off = the provider's images only). */
     val onDemandAddonPosters: Boolean = true,
     /** Several playlists: list each playlist's groups under a foldable heading. */
@@ -817,42 +824,12 @@ data class LiveTvSettings(
     /** Rows on the launcher home screen: "sports", "favorites", "recent" (comma separated; empty = none). */
     val launcherRows: String = "",
     /** Passive progress banners for playlist, TV guide and On Demand imports. */
-    val showImportProgress: Boolean = true,
-    /**
-     * Calendar: also read Japan's schedule, for anime that airs there first.
-     *
-     * That anime is in neither of the other two feeds (the chosen country's TV, and streaming), so
-     * without this it never appears in Airing Today at all. Off by default: Japanese TV lists a lot
-     * of Animation, and a US/EU viewer doesn't want it filling the day.
-     */
-    val calendarJapanAnime: Boolean = false,
-    /** Live TV fork: wide schedule cards and every airing show in the Upcoming row. */
-    val calendarUpcomingNewRow: Boolean = true,
-    /**
-     * Downloads: keep a poster image with each download, so the downloads library still shows
-     * its artwork after Android clears the image cache or the add-on that served it is gone.
-     */
-    val downloadPostersEnabled: Boolean = true,
-    /**
-     * Downloads: where that poster image is put — "DEVICE" (app-private storage, invisible to
-     * the user) or "ALONGSIDE" (next to the video file, so it travels with it on a USB drive).
-     */
-    val downloadPosterLocation: String = "DEVICE",
-    /** Hold Up or Down this long in the group list to jump to the top or bottom (2–5 seconds). */
-    val groupHoldJumpMs: Int = 3_500,
-    /** Show the On Demand titles you started in a Continue Watching row on Nuvio's Home. */
-    val onDemandHomeRowEnabled: Boolean = true,
-    /** The Live TV options button under the buttons on a show or movie page. */
-    val pageLiveTvOptions: Boolean = true,
-    /** Group-title tags to hide ("AR", "Arabic", "Hindi"...). Empty = no tag filter. */
-    val groupTagFilters: Set<String> = emptySet()
+    val showImportProgress: Boolean = true
 )
 
 data class LiveUserState(
     val hiddenChannels: Set<String> = emptySet(),
     val hiddenGroups: Set<String> = emptySet(),
-    /** Group-title tags to hide ("AR", "Arabic", "Hindi"...). Empty = no tag filter. */
-    val groupTagFilters: Set<String> = emptySet(),
     val favorites: List<String> = emptyList(),
     val recent: List<String> = emptyList(),
     /** Recently watched channel key -> the group it was last opened from (your own group, Favorites…). */
@@ -877,6 +854,8 @@ data class LiveUserState(
     val lockedGroups: Set<String> = emptySet(),
     /** Groups you starred ("Add to favorite groups"): listed first, above every playlist. */
     val favoriteGroups: Set<String> = emptySet(),
+    /** Favorites / your own groups arranged by hand: they keep that order even with Name or Number sort. */
+    val ownOrderLists: Set<String> = emptySet(),
     /** Shows you asked to be reminded about. */
     val reminders: List<Reminder> = emptyList(),
     /** Channel key -> picture quality seen when it last played ("4K", "FHD", "HD", "SD"). */
@@ -898,6 +877,8 @@ data class LiveUserState(
     val vodTidy: Boolean = false,
     /** On Demand Tidy View: parts switched off ("part:trend", "part:genres"…) and hidden genres / directors (folder ids). */
     val vodTidyHidden: Set<String> = emptySet(),
+    /** On Demand titles taken off Home's On Demand rows (their uids); Continue Watching keeps its own list. */
+    val vodHiddenHome: Set<String> = emptySet(),
     /** Playlists this profile doesn't show (their ids): no channels, On Demand or Sports from them. */
     val hiddenPlaylists: Set<String> = emptySet()
 ) {
@@ -908,26 +889,6 @@ data class LiveUserState(
     /** A channel from a playlist this profile doesn't show. */
     fun hidesPlaylistOf(channel: LiveChannel): Boolean =
         hiddenPlaylists.isNotEmpty() && channel.sourceId in hiddenPlaylists
-
-    /** Channels kept visible by favorites, custom groups or copies even when their group is filtered. */
-    val keptChannelKeys: Set<String>
-        get() {
-            if (favorites.isEmpty() && customGroups.isEmpty() && channelCopies.isEmpty()) return emptySet()
-            val kept = HashSet<String>(favorites)
-            customGroups.forEach { kept += it.channelKeys }
-            channelCopies.values.forEach { kept += it }
-            return kept
-        }
-
-    private val groupTagMatcher: LiveTvGroupTags.Matcher by lazy {
-        LiveTvGroupTags.Matcher(groupTagFilters)
-    }
-
-    /** True when [channel] is hidden by the group-tag filter, unless it is in [kept]. */
-    fun hidesByGroupTag(channel: LiveChannel, kept: Collection<String> = favorites): Boolean =
-        groupTagFilters.isNotEmpty() &&
-            channel.key !in kept &&
-            groupTagMatcher.matches(channel.group)
 }
 
 /** "Remind me" on an upcoming show. */
@@ -1196,7 +1157,7 @@ object DeveloperTools {
  */
 object LiveTvLoadReport {
     /** Which Live TV kit this app was built from: changed with every kit, so a report shows the exact build. */
-    const val KIT_STAMP = "2026-12-01 16:15"
+    const val KIT_STAMP = "2026-12-10 08:45"
 
     /** The first line of every report: kit and app version, so it's clear which build wrote it. */
     val buildLine: String
@@ -1207,6 +1168,8 @@ object LiveTvLoadReport {
     fun add(text: String) {
         val t = (System.currentTimeMillis() - startedAt) / 100 / 10.0
         lines.update { (it + "+${t}s  $text").takeLast(160) }
+        // Also in the system log, so the timings can be read off the box (adb logcat -s LiveTvReport).
+        runCatching { android.util.Log.i("LiveTvReport", "+${t}s  $text") }
     }
 
     /** The device, for the top of the short report. */
@@ -1219,10 +1182,57 @@ object LiveTvLoadReport {
      * timings always stay, and routine lines go first (oldest first) when it's still too long.
      */
     fun shortText(limit: Int = 1_900): String = ReportShortener.shorten(
-        header = "kit $KIT_STAMP · ${com.nuvio.tv.BuildConfig.VERSION_NAME} (${com.nuvio.tv.BuildConfig.VERSION_CODE}) · $deviceLine",
+        header = (listOf("kit $KIT_STAMP · ${com.nuvio.tv.BuildConfig.VERSION_NAME} (${com.nuvio.tv.BuildConfig.VERSION_CODE}) · $deviceLine") +
+            settingsLines()).joinToString("\n"),
         lines = lines.value,
         limit = limit
     )
+
+    /** The whole report, as it's opened from a phone: build, the settings lines, then every line. */
+    fun fullText(): String = (listOf(buildLine) + settingsLines() + lines.value).joinToString("\n")
+
+    /**
+     * Reads the settings that decide what's shown (profile, playlists, On Demand view), set up by
+     * LiveTvPreferences. Read fresh for every copy, since the oldest report lines roll off.
+     */
+    @Volatile var settingsSource: (suspend () -> List<String>)? = null
+
+    /** [settingsSource] now (blocks briefly: call off the main thread). */
+    fun settingsLines(): List<String> {
+        val source = settingsSource ?: return emptyList()
+        return runCatching {
+            kotlinx.coroutines.runBlocking(kotlinx.coroutines.Dispatchers.IO) {
+                kotlinx.coroutines.withTimeoutOrNull(2_000) { source() }
+            }
+        }.getOrNull() ?: listOf("Settings: couldn't be read")
+    }
+
+    /** The settings lines, worded the same as the phone app's. */
+    fun describeSettings(
+        profile: String,
+        playlists: List<PlaylistSource>,
+        user: LiveUserState,
+        settings: LiveTvSettings,
+    ): List<String> {
+        fun onOff(on: Boolean) = if (on) "on" else "off"
+        val playlistLine = if (playlists.isEmpty()) "Playlists: none" else "Playlists: " + playlists.joinToString(" | ") { p ->
+            val parts = buildList {
+                add(if (p.enabled) "on" else "off")
+                if (p.id in user.hiddenPlaylists) add("HIDDEN on this profile")
+                add(if (p.importLive) "live on" else "live off")
+                add(if (p.importVod) "movies & series on" else "movies & series off")
+            }
+            "\"${p.name}\": " + parts.joinToString(", ")
+        }
+        val picked = user.vodPlaylist
+        val pickedText = when (picked) {
+            null -> "all playlists"
+            else -> playlists.firstOrNull { it.id == picked }?.name?.let { "\"$it\"" } ?: "a playlist that's gone (shows all)"
+        }
+        val onDemandLine = "On Demand view: Tidy View ${onOff(user.vodTidy)} · Hide Non-English Titles ${onOff(settings.vodHideNonEnglish)}" +
+            " · playlist picker: $pickedText · hidden groups: ${user.vodHiddenCategories.size}"
+        return listOf("Profile: $profile", playlistLine, onDemandLine)
+    }
 }
 
 /** Shortens reports for pasting (see [LiveTvLoadReport.shortText]). */
@@ -1301,28 +1311,3 @@ val LiveTvSettings.effectiveGuideSize: String
 
 /** Match Frame Rate is on (either way). */
 val LiveTvSettings.matchFrameRate: Boolean get() = frameRateMode != "OFF"
-
-/** One Live TV (`tv`) catalog of an installed addon, switched on for the guide. */
-data class AddonChannelSource(
-    /** Stable id: the addon's manifest URL plus the catalog id. */
-    val id: String,
-    val addonBaseUrl: String,
-    val addonName: String,
-    val addonLogo: String? = null,
-    val catalogId: String,
-    val catalogName: String,
-    val enabled: Boolean = true,
-    val lastUpdatedMs: Long = 0L,
-    val lastError: String? = null,
-    val channelCount: Int = 0
-)
-
-/** Where an addon-backed channel's stream comes from; resolved when the channel is opened. */
-data class AddonChannelRef(
-    val addonBaseUrl: String,
-    val addonName: String,
-    val addonLogo: String? = null,
-    val catalogId: String,
-    val channelId: String,
-    val channelType: String = "tv"
-)

@@ -27,7 +27,12 @@ class LiveTvDecoderRecoveryTest {
         every { VpnPlaybackProtection.observeSettings(any()) } returns AutoCloseable { }
         try {
             for (transient in listOf(false, true)) {
-                val context = mockk<Context>(relaxed = true) { every { cacheDir } returns temporary.root }
+                val context = mockk<Context> {
+                    every { cacheDir } returns temporary.root
+                    // The per-channel audio delay (ChannelAudioSync) keeps its settings here.
+                    every { applicationContext } returns this
+                    every { getSharedPreferences(any(), any()) } returns mockk(relaxed = true)
+                }
                 val subject = spyk(LiveTvPlaybackController(context, mockk(relaxed = true)))
                 val player = mockk<ExoPlayer>(relaxed = true) {
                     every { playWhenReady } returns true

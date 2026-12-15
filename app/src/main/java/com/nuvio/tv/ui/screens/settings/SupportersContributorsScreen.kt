@@ -45,7 +45,6 @@ import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -89,6 +88,7 @@ import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import com.nuvio.tv.core.util.firstGraphemeOrNull
 
 private val SUPPORT_URL: String
     get() = BuildConfig.SUPPORT_URL
@@ -603,9 +603,9 @@ private fun TabErrorState(
             )
             Button(
                 onClick = onRetry,
-                modifier = Modifier.mobileTap(onClick = { onRetry() }) // Fork: a finger tap in the mobile view
+                modifier = Modifier.mobileTap(onClick = { onRetry() }) // A finger tap in the mobile view
                     .focusRequester(retryFocusRequester)
-                    .focusProperties { left = leftFocusRequester },
+                    .focusProperties { start = leftFocusRequester },
                 colors = ButtonDefaults.colors(
                     containerColor = NuvioTheme.colors.Secondary,
                     focusedContainerColor = NuvioTheme.colors.SecondaryVariant,
@@ -632,11 +632,11 @@ private fun SupporterCard(
 
     Card(
         onClick = onClick,
-        modifier = Modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
+        modifier = Modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
             .fillMaxWidth()
             .focusRequester(focusRequester)
             .focusProperties {
-                left = leftFocusRequester
+                start = leftFocusRequester
                 if (upFocusRequester != null) up = upFocusRequester
             }
             .onFocusChanged { isFocused = it.isFocused },
@@ -720,11 +720,11 @@ private fun SponsorCard(
 
     Card(
         onClick = onClick,
-        modifier = Modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
+        modifier = Modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
             .fillMaxWidth()
             .focusRequester(focusRequester)
             .focusProperties {
-                left = leftFocusRequester
+                start = leftFocusRequester
                 if (upFocusRequester != null) up = upFocusRequester
             }
             .onFocusChanged { isFocused = it.isFocused },
@@ -789,11 +789,11 @@ private fun ContributorCard(
 
     Card(
         onClick = onClick,
-        modifier = Modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
+        modifier = Modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
             .fillMaxWidth()
             .focusRequester(focusRequester)
             .focusProperties {
-                left = leftFocusRequester
+                start = leftFocusRequester
                 if (upFocusRequester != null) up = upFocusRequester
             }
             .onFocusChanged { isFocused = it.isFocused },
@@ -879,7 +879,7 @@ private fun NameAvatar(
     label: String,
     modifier: Modifier = Modifier
 ) {
-    val initial = label.trim().firstOrNull()?.uppercaseChar()?.toString() ?: "?"
+    val initial = label.firstGraphemeOrNull()?.uppercase() ?: "?"
 
     Box(
         modifier = modifier
@@ -920,7 +920,7 @@ private fun PersonAvatar(
     ) {
         if (avatarUrl.isNullOrBlank() || painter.state.collectAsState().value is AsyncImagePainter.State.Error) {
             Text(
-                text = label.take(1).uppercase(),
+                text = label.firstGraphemeOrNull()?.uppercase().orEmpty(),
                 style = MaterialTheme.typography.titleMedium,
                 color = NuvioTheme.colors.TextPrimary,
                 fontWeight = FontWeight.SemiBold
@@ -948,7 +948,7 @@ private fun RowScope.SupportersTabButton(
 
     Card(
         onClick = onClick,
-        modifier = Modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
+        modifier = Modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
             .weight(1f)
             .heightIn(min = 54.dp)
             .focusRequester(focusRequester)
@@ -958,7 +958,7 @@ private fun RowScope.SupportersTabButton(
             }
             .then(
                 if (leftFocusRequester != null) {
-                    Modifier.focusProperties { left = leftFocusRequester }
+                    Modifier.focusProperties { start = leftFocusRequester }
                 } else {
                     Modifier
                 }

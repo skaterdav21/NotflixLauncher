@@ -4,12 +4,16 @@ internal enum class SettingsRailGroup {
     YOU,
     LOOK,
     WATCH,
+    EXTRAS,
     SERVICES,
     SYSTEM
 }
 
 internal enum class SettingsCategory(val group: SettingsRailGroup) {
+    SEARCH(SettingsRailGroup.YOU),
     ACCOUNT(SettingsRailGroup.YOU),
+    // Profiles & Sync: Nuvio's profiles, sync to other devices and backups on one page.
+    SHARING(SettingsRailGroup.YOU),
     PROFILES(SettingsRailGroup.YOU),
     WATCH_PARTY(SettingsRailGroup.YOU),
     APPEARANCE(SettingsRailGroup.LOOK),
@@ -17,18 +21,16 @@ internal enum class SettingsCategory(val group: SettingsRailGroup) {
     SIDE_MENU(SettingsRailGroup.LOOK), // Live TV fork
     CONTENT_DISCOVERY(SettingsRailGroup.WATCH),
     PLAYBACK(SettingsRailGroup.WATCH),
-    /** Saved and downloaded titles: the library itself, and what a download keeps with it. */
-    LIBRARY(SettingsRailGroup.WATCH),
-    LIVE_TV(SettingsRailGroup.WATCH), // Live TV fork
-    ON_DEMAND(SettingsRailGroup.WATCH), // Live TV fork
-    SPORTS(SettingsRailGroup.WATCH), // Live TV fork
-    YOUTUBE(SettingsRailGroup.WATCH), // YouTube fork
-    CALENDAR(SettingsRailGroup.WATCH), // Live TV fork
-    VPN(SettingsRailGroup.WATCH),
+    LIVE_TV(SettingsRailGroup.EXTRAS), // Live TV fork
+    ON_DEMAND(SettingsRailGroup.EXTRAS), // Live TV fork
+    SPORTS(SettingsRailGroup.EXTRAS), // Live TV fork
+    YOUTUBE(SettingsRailGroup.EXTRAS), // YouTube fork
+    CALENDAR(SettingsRailGroup.EXTRAS), // Live TV fork
+    VPN(SettingsRailGroup.EXTRAS),
     INTEGRATION(SettingsRailGroup.SERVICES),
     TRACKING(SettingsRailGroup.SERVICES),
     DEFAULT_LAUNCHER(SettingsRailGroup.SYSTEM), // Launcher
-    REMOTE_BUTTONS(SettingsRailGroup.SYSTEM), // Launcher
+    LAUNCHER_BUTTONS(SettingsRailGroup.SYSTEM), // Launcher
     ADVANCED(SettingsRailGroup.SYSTEM),
     ABOUT(SettingsRailGroup.SYSTEM),
     DEBUG(SettingsRailGroup.SYSTEM),
@@ -43,8 +45,9 @@ internal fun visibleSettingsCategories(
     isLayoutAvailable: Boolean = true
 ): List<SettingsCategory> = SettingsCategory.entries.filter { category ->
     when (category) {
-        SettingsCategory.ACCOUNT,
-        SettingsCategory.PROFILES -> isPrimaryProfile
+        SettingsCategory.ACCOUNT -> isPrimaryProfile
+        // Manage Profiles lives on Profiles & Sync now.
+        SettingsCategory.PROFILES -> false
         SettingsCategory.WATCH_PARTY -> isWatchPartyAvailable
         SettingsCategory.DEBUG -> isDebugBuild && !isEssentialMode
         // M60 PARTE 1: with the Notflix appearance Design can stay without sections; then the

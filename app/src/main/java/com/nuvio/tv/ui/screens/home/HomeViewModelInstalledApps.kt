@@ -6,7 +6,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 
 /**
- * Launcher: keeps the Apps row's content (the installed apps, in the user's order and names) up to date.
+ * Keeps the Apps row's content (the installed apps, in the user's order and names) up to date.
  * Called from `HomeViewModel`'s init; kept here so the Nuvio One pipeline file stays as upstream has it.
  */
 internal fun HomeViewModel.observeInstalledAppsRowPipeline() {

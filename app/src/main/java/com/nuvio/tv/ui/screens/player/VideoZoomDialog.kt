@@ -198,7 +198,7 @@ private fun ZoomStepButton(icon: ImageVector, onClick: () -> Unit, modifier: Mod
     var focused by remember { mutableStateOf(false) }
     IconButton(
         onClick = onClick,
-        modifier = modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
+        modifier = modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
             .size(NuvioTheme.spacing.xxl)
             .onFocusChanged { focused = it.isFocused }
             .then(

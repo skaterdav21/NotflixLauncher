@@ -1,7 +1,5 @@
 package com.nuvio.tv.livetv.multiview
 
-import android.app.Application
-
 import android.net.Uri
 import android.os.Looper
 import android.content.Context
@@ -64,7 +62,7 @@ import java.util.zip.GZIPInputStream
 
 @UnstableApi
 @RunWith(RobolectricTestRunner::class)
-@Config(application = Application::class, manifest = Config.NONE, sdk = [34])
+@Config(manifest = Config.NONE, sdk = [34])
 class ContinuousTsMediaSourceTest {
     @get:Rule val temporary = TemporaryFolder()
     @Before fun directSyntheticTransport() {
@@ -205,9 +203,11 @@ class ContinuousTsMediaSourceTest {
         mockkStatic(VpnPlaybackProtection::class)
         every { VpnPlaybackProtection.observeSettings(any()) } returns AutoCloseable { }
         val preferences = mockk<SharedPreferences>(relaxed = true)
-        val context = mockk<Context>(relaxed = true) {
+        val context = mockk<Context> {
             every { cacheDir } returns temporary.root
-            every { getSharedPreferences("livetv_start_guard", Context.MODE_PRIVATE) } returns preferences
+            every { applicationContext } returns this
+            // The start guard and the per-channel audio delay (ChannelAudioSync) keep their settings here.
+            every { getSharedPreferences(any(), Context.MODE_PRIVATE) } returns preferences
         }
         val controller = LiveTvPlaybackController(context, mockk(relaxed = true))
         try {
@@ -219,11 +219,7 @@ class ContinuousTsMediaSourceTest {
                 @Suppress("UNCHECKED_CAST") val state = field(controller, "_state") as MutableStateFlow<LivePlaybackState>
                 for (catchup in listOf(false, true)) {
                     state.value = state.value.copy(catchupTitle = if (catchup) "Earlier programme" else null)
-                    val built = build.invoke(controller, url, emptyMap<String, String>(), !catchup)
-                    // The per-channel audio delay wraps the source; the progressive source is inside it.
-                    val source = (if (built is com.nuvio.tv.ui.screens.player.AudioDelayMediaSource)
-                        androidx.media3.exoplayer.source.WrappingMediaSource::class.java.getDeclaredField("mediaSource")
-                            .apply { isAccessible = true }.get(built) else built) as ProgressiveMediaSource
+                    val source = unwrap(build.invoke(controller, url, emptyMap<String, String>(), !catchup)) as ProgressiveMediaSource
                     val transport = dataSourceFactory(source).createDataSource()
                     try {
                         val length = transport.open(DataSpec(source.mediaItem.localConfiguration!!.uri))
@@ -277,6 +273,13 @@ class ContinuousTsMediaSourceTest {
     }
 
     private fun dataSourceFactory(source: ProgressiveMediaSource) = field(source, "dataSourceFactory") as DataSource.Factory
+    /** The source under the controller's audio-delay wrapper ([com.nuvio.tv.ui.screens.player.AudioDelayMediaSource]). */
+    private fun unwrap(source: Any?): Any? =
+        if (source is androidx.media3.exoplayer.source.WrappingMediaSource) {
+            androidx.media3.exoplayer.source.WrappingMediaSource::class.java.getDeclaredField("mediaSource")
+                .apply { isAccessible = true }.get(source)
+        } else source
+
     private fun field(owner: Any, name: String): Any = owner.javaClass.getDeclaredField(name).apply { isAccessible = true }.get(owner)
 
     private fun server(throttled: Boolean = false, block: (MockWebServer, List<RecordedRequest>) -> Unit) {

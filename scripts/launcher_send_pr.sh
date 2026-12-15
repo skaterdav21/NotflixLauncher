@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Opens (or refreshes) the pull request of a prepared branch in Brock's repo into dev, with his template filled in,
-# an issue to link, and the release steps for him. Usage: launcher_send_pr.sh <branch> <target> <nuvio-tag-or-empty>
+# an issue to link, and the release steps for him. Usage: launcher_send_pr.sh <branch> <target>
 # Needs GH_TOKEN (LAUNCHER_PR_TOKEN), the branch pushed to Brock's repo and checked out, Brock's dev at brock/dev.
 set -euo pipefail
-branch=$1 target=$2 nuvio=${3:-}
+branch=$1 target=$2
 brock=Br0ck25/NuvioTVLauncher
 
-title="Launcher $target${nuvio:+ (Nuvio One $nuvio)}"
+title="Launcher $target"
 changes=$(git log --no-merges --format='- %s' brock/dev..HEAD | head -80)
 last=$(gh release list -R "$brock" -L 200 --json tagName --jq '.[].tagName' \
   | grep -E "^${target//./\\.}-beta\.[0-9]+$" | sed 's/.*beta\.//' | sort -n | tail -1 || true)
@@ -23,9 +23,6 @@ if [ -n "$existing" ]; then
 else
   pr=""
   issue=$(gh issue create -R "$brock" --title "$title" --body "Tracking issue for the pull request of \`$branch\` into \`dev\`.
-${nuvio:+
-Includes the merge of Nuvio One $nuvio.}
-
 Changes:
 $changes" | grep -oE '[0-9]+$')
 fi
@@ -39,7 +36,7 @@ The test APK is posted on this PR by **PR Full Debug Build** (installs as a sepa
 
 ## Summary
 
-The launcher's \`$target\`${nuvio:+, with Nuvio One $nuvio merged in}. Prepared and checked by the \"Launcher: ship\" workflow.
+The launcher's \`$target\`. Prepared and checked by the \"Launcher: ship\" workflow.
 
 $changes
 
@@ -86,11 +83,11 @@ No reproduction steps: a version pull request bundling changes already reviewed 
 
 ## Scope boundaries
 
-Only the changes listed above${nuvio:+ and the Nuvio One $nuvio merge}. Nuvio One code is changed only through the hooks in \`LAUNCHER_TOUCHPOINTS.md\`.
+Only the changes listed above.
 
 ## Testing
 
-Each change was tested on device during development. This branch passed the quick check (code map, touchpoints, Kotlin compile); the full debug build and its APK are on this PR.
+Each change was tested on device during development. This branch passed the quick check (code map, Kotlin compile); the full debug build and its APK are on this PR.
 
 ## Screenshots / Video
 

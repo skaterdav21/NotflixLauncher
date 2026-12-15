@@ -1,0 +1,23 @@
+# detekt's unused-code rules, for clean-up plan Step 4. Run from the repo root (detekt-cli 1.23.8 jar):
+#   java -jar detekt-cli-1.23.8-all.jar --input app/src/main/java,app/src/full/java,app/src/playstore/java,app/src/debug/java \
+#     --config scripts/detekt-unused.yml --build-upon-default-config --report txt:detekt.txt --parallel
+# then keep the lines starting with Unused. It reports other default rules too; those aren't part of this check.
+config:
+  validation: false
+style:
+  active: true
+  UnusedPrivateMember:
+    active: true
+    allowedNames: ''
+    ignoreAnnotated: ['Preview', 'PreviewParameter']
+  UnusedPrivateClass:
+    active: true
+  UnusedPrivateProperty:
+    active: true
+  UnusedParameter:
+    active: true
+    allowedNames: 'ignored|expected|_.*'
+  UnusedVariable:
+    active: true
+  UnusedImports:
+    active: true

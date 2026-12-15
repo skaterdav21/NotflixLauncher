@@ -9,7 +9,6 @@
     <string name="home_rows_desc_sports">"%1$s · 最多 %2$d 场比赛"</string>
     <string name="home_rows_add_title">"添加一行"</string>
     <string name="home_rows_add_subtitle">"它会放在主页最上方。可以像其他行一样在此列表中移动。"</string>
-    <string name="home_rows_add_hint">"选择这一行显示的内容。"</string>
     <string name="home_rows_section_live">"Live TV"</string>
     <string name="home_rows_section_sports">"体育"</string>
     <string name="home_rows_pick_favorites">"收藏"</string>
@@ -22,7 +21,6 @@
     <string name="home_rows_pick_my_group_title">"选择你的一个分组"</string>
     <string name="home_rows_pick_sports_all">"正在直播：全部体育"</string>
     <string name="home_rows_pick_sports_all_hint">"正在进行，然后是即将开始"</string>
-    <string name="home_rows_pick_sports_all_detail">"正在进行且有频道的比赛，然后是即将开始的比赛。与体育页面相同的卡片。"</string>
     <string name="home_rows_pick_sports_one">"正在直播：一个联赛或运动"</string>
     <string name="home_rows_pick_sports_one_title">"选择运动或联赛"</string>
     <string name="home_rows_sports_heading">"运动"</string>
@@ -62,7 +60,6 @@
     <string name="home_rows_shape_landscape">"横版"</string>
     <string name="home_rows_option_remove">"删除这一行"</string>
     <string name="home_rows_vod_continue_title">"继续观看 On Demand"</string>
-    <string name="home_rows_vod_continue_hint">"你开始看但还没看完的提供商电影和剧集，最近观看的在前。按 OK 从上次停下的地方继续"</string>
     <string name="home_rows_add_pick_subtitle">"选一个。它会成为主页上单独的一行。"</string>
     <string name="home_rows_add_position">"%1$d / %2$d"</string>
     <string name="home_rows_add_keys_main">"OK 选择 · 返回 关闭"</string>
@@ -86,7 +83,6 @@
     <string name="home_rows_until">"播到 %1$s"</string>
     <string name="home_rows_playlist_names">"行标题中显示播放列表名称"</string>
     <string name="home_rows_playlist_names_hint">"来自播放列表分组的直播和点播行会显示所属播放列表（UK: Entertainment - HBStrong）。"</string>
-    <string name="home_rows_limit_all">"全部"</string>
     <string name="home_rows_type_vod">"On Demand"</string>
     <string name="home_rows_desc_vod">"%1$s · 最多 %2$d 部"</string>
     <string name="home_rows_hidden_empty">"目前没有可显示的内容 – 已在首页隐藏"</string>

@@ -21,7 +21,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 
 /**
- * Launcher: a OneTube video carries on as audio when you leave it (Settings → OneTube → Keep playing in the
+ * A OneTube video carries on as audio when you leave it (Settings → OneTube → Keep playing in the
  * background). The video player only lives while its screen is open, so the sound is handed to Music's background
  * player (MusicPlayer), at the same moment. Opening the video again starts it where the audio got to, and the audio
  * stops once the video is playing.

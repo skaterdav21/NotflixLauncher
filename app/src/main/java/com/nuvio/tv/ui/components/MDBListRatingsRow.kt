@@ -1,6 +1,5 @@
 package com.nuvio.tv.ui.components
 
-import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
@@ -10,7 +9,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import coil3.compose.AsyncImage
@@ -62,77 +60,43 @@ private fun RatingBadge(
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        when (provider) {
-            "audience" -> {
-                BadgeImage(
-                    res = when (ratings.audienceStatus) {
-                        RottenTomatoesStatus.VERIFIED_HOT -> R.drawable.mdblist_audience_verified_hot
-                        RottenTomatoesStatus.STALE -> R.drawable.mdblist_audience_stale
-                        else -> R.drawable.mdblist_audience
-                    },
-                    size = squareIconSize
-                )
+        val iconRes = when (provider) {
+            "audience" -> when (ratings.audienceStatus) {
+                RottenTomatoesStatus.VERIFIED_HOT -> R.drawable.mdblist_audience_verified_hot
+                RottenTomatoesStatus.STALE -> R.drawable.mdblist_audience_stale
+                else -> R.drawable.mdblist_audience
             }
-            "metacritic" -> {
-                BadgeImage(res = R.drawable.mdblist_metacritic, size = squareIconSize)
+            "metacritic" -> R.drawable.mdblist_metacritic
+            "trakt" -> R.raw.mdblist_trakt
+            "imdb" -> R.raw.imdb_logo_2016
+            "tmdb" -> R.raw.mdblist_tmdb
+            "letterboxd" -> R.raw.mdblist_letterboxd
+            "mal" -> R.raw.mdblist_mal
+            "tomatoes" -> when (ratings.tomatoesStatus) {
+                RottenTomatoesStatus.CERTIFIED_FRESH -> R.raw.mdblist_tomatoes_certified
+                RottenTomatoesStatus.ROTTEN -> R.raw.mdblist_tomatoes_rotten
+                else -> R.raw.mdblist_tomatoes
             }
-            else -> {
-                val isImdb = provider == "imdb"
-                val rawRes = when (provider) {
-                    "trakt" -> R.raw.mdblist_trakt
-                    "imdb" -> R.raw.imdb_logo_2016
-                    "tmdb" -> R.raw.mdblist_tmdb
-                    "letterboxd" -> R.raw.mdblist_letterboxd
-                    "mal" -> R.raw.mdblist_mal
-                    "tomatoes" -> when (ratings.tomatoesStatus) {
-                        RottenTomatoesStatus.CERTIFIED_FRESH -> R.raw.mdblist_tomatoes_certified
-                        RottenTomatoesStatus.ROTTEN -> R.raw.mdblist_tomatoes_rotten
-                        else -> R.raw.mdblist_tomatoes
-                    }
-                    else -> return
-                }
-                val model = remember(context, rawRes) {
-                    ImageRequest.Builder(context)
-                        .data(rawRes)
-                        .build()
-                }
-                AsyncImage(
-                    model = model,
-                    contentDescription = null,
-                    modifier = Modifier.size(if (isImdb) iconSize else squareIconSize),
-                    contentScale = ContentScale.Fit
-                )
-            }
+            else -> return
         }
+        // Every badge goes through Coil, which decodes off the main thread and keeps the icon in memory.
+        val model = remember(context, iconRes) {
+            ImageRequest.Builder(context)
+                .data(iconRes)
+                .build()
+        }
+        AsyncImage(
+            model = model,
+            contentDescription = null,
+            modifier = Modifier.size(if (provider == "imdb") iconSize else squareIconSize),
+            contentScale = ContentScale.Fit
+        )
         Text(
             text = formatMDBListRating(provider, rating),
             style = MaterialTheme.typography.labelMedium,
             color = NuvioTheme.extendedColors.textSecondary
         )
     }
-}
-
-/**
- * A PNG badge decoded by Coil off the main thread, at the badge's pixel size, and kept in Coil's
- * memory cache so later rows and screens draw it straight from memory.
- */
-@Composable
-private fun BadgeImage(@DrawableRes res: Int, size: Dp) {
-    val context = LocalContext.current
-    val sizePx = with(LocalDensity.current) { size.roundToPx() }.coerceAtLeast(1)
-    val model = remember(context, res, sizePx) {
-        ImageRequest.Builder(context)
-            .data(res)
-            .memoryCacheKey("mdblist_badge_${res}_$sizePx")
-            .size(sizePx, sizePx)
-            .build()
-    }
-    AsyncImage(
-        model = model,
-        contentDescription = null,
-        modifier = Modifier.size(size),
-        contentScale = ContentScale.Fit
-    )
 }
 
 private fun getRatingValue(ratings: MDBListRatings, provider: String): Double? = when (provider) {

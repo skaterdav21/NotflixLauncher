@@ -117,7 +117,7 @@ internal fun canDownloadCatalogStream(stream: Stream): Boolean = catalogDownload
 internal fun catalogDownloadSource(stream: Stream): CatalogDownloadSource? {
     // IPTV sources use the playlist downloader to recheck parental protection and provider identity.
     if (stream.addonName == OnDemandStreams.GROUP_NAME || stream.behaviorHints?.bingeGroup == OnDemandStreams.BINGE_GROUP ||
-        stream.isYouTube() || stream.isExternal() || stream.serverTarget != null
+        stream.isYouTube() || stream.isUsenet() || stream.isExternal() || stream.serverTarget != null
     ) return null
     // Cached torrents play through the viewer's debrid account; downloads use the same account.
     if (stream.needsLocalDebridResolve()) {

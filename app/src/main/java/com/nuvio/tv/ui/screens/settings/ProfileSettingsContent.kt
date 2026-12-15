@@ -51,10 +51,8 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 internal fun ProfileSettingsContent(
     onManageProfiles: () -> Unit,
     initialFocusRequester: FocusRequester? = null,
-    viewModel: ProfileSettingsViewModel = hiltViewModel(),
-    insightsViewModel: ProfileInsightsViewModel = hiltViewModel()
+    viewModel: ProfileSettingsViewModel = hiltViewModel()
 ) {
-    val insights by insightsViewModel.insights.collectAsState()
     val phoneView = com.nuvio.tv.mobile.rememberIsMobileView() // Fork
     val profiles by viewModel.profiles.collectAsState()
     val activeProfile by viewModel.activeProfile.collectAsState()
@@ -131,42 +129,6 @@ internal fun ProfileSettingsContent(
                     subtitle = null,
                     onClick = { showHiddenDialog = true }
                 )
-            }
-            if (!phoneView) ProfileIdleSettingsSection() // Fork: not on a phone
-            // Launcher: what this profile has been watching.
-            if (insights.loaded) {
-                SettingsDetailHeader(
-                    title = stringResource(R.string.profile_insights_title),
-                    subtitle = stringResource(R.string.profile_insights_subtitle)
-                )
-                SettingsGroupCard(modifier = Modifier.fillMaxWidth()) {
-                    InsightRow(stringResource(R.string.profile_insights_continue), insights.continueWatching.toString())
-                    InsightRow(stringResource(R.string.profile_insights_started), insights.inProgress.toString())
-                    InsightRow(stringResource(R.string.profile_insights_movies), insights.moviesWatched.toString())
-                    InsightRow(stringResource(R.string.profile_insights_episodes), insights.episodesWatched.toString())
-                    InsightRow(stringResource(R.string.profile_insights_series), insights.seriesWatched.toString())
-                    InsightRow(stringResource(R.string.profile_insights_library), insights.libraryItems.toString())
-                }
-                if (insights.topSeries.isNotEmpty()) {
-                    SettingsGroupCard(modifier = Modifier.fillMaxWidth()) {
-                        insights.topSeries.forEachIndexed { index, (title, count) ->
-                            InsightRow(
-                                title = if (index == 0) stringResource(R.string.profile_insights_top_series, title) else title,
-                                value = stringResource(R.string.profile_insights_episode_count, count)
-                            )
-                        }
-                    }
-                }
-                if (insights.recent.isNotEmpty()) {
-                    SettingsGroupCard(modifier = Modifier.fillMaxWidth()) {
-                        insights.recent.forEachIndexed { index, title ->
-                            InsightRow(
-                                title = title,
-                                value = if (index == 0) stringResource(R.string.profile_insights_latest) else ""
-                            )
-                        }
-                    }
-                }
             }
         }
 
@@ -348,14 +310,3 @@ private fun ageLimitLabel(level: AgeLevel?): String = when (level) {
     AgeLevel.X -> stringResource(R.string.profile_age_limit_x)
 }
 
-/** A read-only line of numbers. It takes focus only so the list can be scrolled with the remote. */
-@Composable
-private fun InsightRow(title: String, value: String) {
-    SettingsActionRow(
-        title = title,
-        subtitle = null,
-        value = value.takeIf { it.isNotBlank() },
-        onClick = {},
-        trailingIcon = Icons.Filled.Remove
-    )
-}

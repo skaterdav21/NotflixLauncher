@@ -5,6 +5,8 @@ import com.nuvio.tv.livetv.sports.SportsAddonSource
 import com.nuvio.tv.livetv.sports.reportedSportsQuality
 import com.nuvio.tv.livetv.sports.sportsMatchQuality
 import kotlin.math.roundToInt
+import com.nuvio.tv.R
+import com.nuvio.tv.livetv.sports.sportsText
 
 /** What we can tell the viewer about this particular copy, including where each value came from. */
 internal data class SportsRowQuality(
@@ -42,18 +44,18 @@ internal fun sportsRowQuality(match: ChannelMatch, probe: SportsProbeResult?): S
     val measuredRate = probe?.frameRate?.takeIf { it in 1f..240f }
     if (height > 0) {
         // Sample dimensions alone cannot establish whether the stream is progressive or interlaced.
-        val size = if (probe != null && probe.width > 0) "${probe.width}×$height" else "$height lines"
+        val size = if (probe != null && probe.width > 0) "${probe.width}×$height" else sportsText(R.string.sportsui_n_lines, height)
         val matchingReport = advertised?.takeIf { it.height == height && it.frameRate > 0 }
         val label = if (measuredRate == null) size else "$size · ${formatRate(measuredRate)} fps"
         val source = if (measuredRate == null && matchingReport != null)
-            "${formatRate(matchingReport.frameRate)} fps reported" else "Measured"
+            sportsText(R.string.sportsui_fps_reported, formatRate(matchingReport.frameRate)) else sportsText(R.string.sportsui_measured)
         return SportsRowQuality(height, measuredRate ?: matchingReport?.frameRate ?: 0f, label, source,
             sizeMeasured = true, rateMeasured = measuredRate != null)
     }
     if (fallback == null) {
-        return measuredRate?.let { SportsRowQuality(0, it, "${formatRate(it)} fps", "Measured", rateMeasured = true) }
+        return measuredRate?.let { SportsRowQuality(0, it, "${formatRate(it)} fps", sportsText(R.string.sportsui_measured), rateMeasured = true) }
     }
-    val source = if (advertised == fallback || match.channel.sourceId == SportsAddonSource.SOURCE_ID) "Reported" else "Saved"
+    val source = if (advertised == fallback || match.channel.sourceId == SportsAddonSource.SOURCE_ID) sportsText(R.string.sportsui_reported) else sportsText(R.string.sportsui_saved)
     return if (measuredRate == null) SportsRowQuality(fallback.height, fallback.frameRate, fallback.label, source)
     else SportsRowQuality(fallback.height, measuredRate, "${formatRate(measuredRate)} fps", "${fallback.label} ${source.lowercase()}", rateMeasured = true)
 }

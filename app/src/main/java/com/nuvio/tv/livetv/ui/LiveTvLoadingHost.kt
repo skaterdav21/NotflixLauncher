@@ -49,7 +49,6 @@ interface LoadingEntryPoint {
     fun onDemandRepository(): OnDemandRepository
     fun liveTvPlayback(): com.nuvio.tv.livetv.player.LiveTvPlaybackController
     fun liveTvPreferences(): com.nuvio.tv.livetv.data.LiveTvPreferences
-    fun profileManager(): com.nuvio.tv.core.profile.ProfileManager
 }
 
 /**
@@ -63,7 +62,7 @@ fun LiveTvLoadingHost(navController: NavController) {
     val entry = remember {
         runCatching { EntryPointAccessors.fromApplication(context.applicationContext, LoadingEntryPoint::class.java) }.getOrNull()
     } ?: return
-    // Live TV fork: stop Live TV's sound whenever the app leaves the front, from any screen.
+    // Stop Live TV's sound whenever the app leaves the front, from any screen.
     PauseLiveTvInBackground(entry.liveTvPlayback())
     val convertingRecording by com.nuvio.tv.livetv.data.BackgroundWork.recordingConversionActive.collectAsState()
     if (convertingRecording) {
@@ -75,18 +74,12 @@ fun LiveTvLoadingHost(navController: NavController) {
     }
     val live by entry.liveTvRepository().status.collectAsState()
     val vod by entry.onDemandRepository().status.collectAsState()
-    val activeProfileId by entry.profileManager().activeProfileId.collectAsState()
     // Wait for the saved preference before showing progress, so an opted-out TV never flashes it.
     val showImportProgress by remember(entry) {
         entry.liveTvPreferences().settings.map { it.showImportProgress }.distinctUntilChanged()
     }.collectAsState(false)
     val route = navController.currentBackStackEntryAsState().value?.destination?.route.orEmpty()
     val liveFullscreen by LiveTvFullscreen.active.collectAsState()
-    // Sports' channel matching may run while the Live TV guide (or its player) is on screen.
-    val guideOpen = route == Screen.LiveTv.route || route == Screen.LiveTvPlayer.route || liveFullscreen
-    androidx.compose.runtime.LaunchedEffect(guideOpen) {
-        com.nuvio.tv.livetv.data.BackgroundWork.guideVisible.value = guideOpen
-    }
     val multiview = route == Screen.LiveTvMultiview.route || route == Screen.SportsMultiview.route
     val playing = route == Screen.LiveTvPlayer.route || route.startsWith("player/") || liveFullscreen || multiview
     val lifecycleOwner = LocalLifecycleOwner.current

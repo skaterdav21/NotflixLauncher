@@ -196,6 +196,7 @@ fun SharedTrailerOverlay(
                     trailerAudioUrl = trailerAudioUrl,
                     isPlaying = true,
                     isPaused = isPaused,
+                    takesSound = true,
                     seekRequestToken = seekToken,
                     seekDeltaMs = seekDeltaMs,
                     onProgressChanged = { position, duration ->

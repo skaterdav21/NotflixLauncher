@@ -85,7 +85,7 @@ fun ExperienceModeSelectionScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .padding(horizontal = com.nuvio.tv.mobile.mobileHomeRowPadding(64.dp), vertical = NuvioTheme.spacing.xxxl), // Fork: narrower in the mobile view
+            .padding(horizontal = com.nuvio.tv.mobile.mobileHomeRowPadding(64.dp), vertical = NuvioTheme.spacing.xxxl), // Narrower in the mobile view
         contentAlignment = Alignment.Center
     ) {
         Column(
@@ -140,7 +140,7 @@ private fun ExperienceModeCard(
 ) {
     Surface(
         onClick = onClick,
-        modifier = modifier.height(210.dp).mobileTap(onClick), // Fork: a finger tap in the mobile view
+        modifier = modifier.height(210.dp).mobileTap(onClick), // A finger tap in the mobile view
         colors = ClickableSurfaceDefaults.colors(
             containerColor = NuvioTheme.colors.BackgroundCard,
             focusedContainerColor = NuvioTheme.colors.FocusBackground

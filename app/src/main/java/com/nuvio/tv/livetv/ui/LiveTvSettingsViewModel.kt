@@ -1,86 +1,118 @@
 package com.nuvio.tv.livetv.ui
 
 import android.content.Context
-import android.net.Uri
-import android.widget.Toast
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.R
-import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.core.util.withAppLocale
 import com.nuvio.tv.livetv.data.LiveTvPreferences
 import com.nuvio.tv.livetv.data.LiveTvRepository
 import com.nuvio.tv.livetv.data.LiveTvStatus
-import com.nuvio.tv.livetv.data.addonListBase
-import com.nuvio.tv.livetv.data.liveCatalogType
-import com.nuvio.tv.domain.model.Addon
-import com.nuvio.tv.domain.model.CatalogDescriptor
 import com.nuvio.tv.livetv.model.EpgSource
-import com.nuvio.tv.livetv.model.LiveTvGroupTags
 import com.nuvio.tv.livetv.model.LiveTvSettings
 import com.nuvio.tv.livetv.model.LiveUserState
 import com.nuvio.tv.livetv.model.PlaylistSource
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
-import org.json.JSONObject
 import javax.inject.Inject
 
 @HiltViewModel
 class LiveTvSettingsViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val profileManager: ProfileManager,
     private val repository: LiveTvRepository,
     private val prefs: LiveTvPreferences,
     val driveSync: com.nuvio.tv.livetv.sync.LiveTvDriveSync,
-    private val profileDrive: com.nuvio.tv.livetv.sync.ProfileDriveSyncManager,
     val cloudSync: com.nuvio.tv.livetv.sync.LiveTvCloudSync,
     val onDemand: com.nuvio.tv.livetv.ondemand.OnDemandRepository,
     private val posterResolver: com.nuvio.tv.livetv.data.LiveTvPosterResolver,
     private val matcher247: com.nuvio.tv.livetv.data.LiveTv247Matcher,
-    private val addonRepository: com.nuvio.tv.domain.repository.AddonRepository
+    private val profileManager: com.nuvio.tv.core.profile.ProfileManager,
+    private val sportsSettingsRepo: dagger.Lazy<com.nuvio.tv.livetv.sports.SportsRepository>,
+    private val sportsAddons: com.nuvio.tv.livetv.sports.SportsAddonSource,
+    private val addons: com.nuvio.tv.domain.repository.AddonRepository
 ) : ViewModel() {
 
-    val isPrimaryProfileActive: StateFlow<Boolean> = profileManager.activeProfileId
-        .map { it == 1 }
-        .stateIn(viewModelScope, SharingStarted.Eagerly, true)
+    internal val channelChecksRepository get() = sportsSettingsRepo.get()
 
-    /** The Google Drive sync of the active profile: the main one for profile 1, the profile's own otherwise. */
-    val drive: com.nuvio.tv.livetv.sync.DriveSyncController
-        get() = profileDrive.controllerFor(profileManager.activeProfileId.value)
+    /** The channel lists your installed (switched on) add-ons offer, for Add channels from an add-on. */
+    suspend fun addonChannelLists(): List<com.nuvio.tv.livetv.data.AddonChannels.ListChoice> =
+        runCatching { addons.getInstalledAddons().first() }.getOrDefault(emptyList())
+            .filter { it.enabled }
+            .let { com.nuvio.tv.livetv.data.AddonChannels.channelLists(it) }
 
-    @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
-    val driveState: StateFlow<com.nuvio.tv.livetv.sync.DriveSyncState> = profileManager.activeProfileId
-        .flatMapLatest { profileDrive.controllerFor(it).state }
-        .stateIn(viewModelScope, SharingStarted.Eagerly, driveSync.state.value)
+    fun addAddonList(choice: com.nuvio.tv.livetv.data.AddonChannels.ListChoice) = viewModelScope.launch {
+        repository.addAddonList(choice.listName, choice.addon.baseUrl, choice.catalog.apiType, choice.catalog.id)
+    }
+
+    fun setGuideNameMatch(playlistId: String, on: Boolean) = viewModelScope.launch { repository.setGuideNameMatch(playlistId, on) }
+
+    /** Add-ons that give live game streams, for Backups & Game Channels' order. */
+    suspend fun liveStreamAddonNames(): List<String> = sportsAddons.liveStreamAddonNames()
+
+    /** A playlist's channel groups, for Channel Order's preferred groups. */
+    suspend fun groupNames(playlistId: String): List<String> =
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+            com.nuvio.tv.livetv.model.BackupOrder.groupNames(repository.channels.value, playlistId)
+        }
+
+    /** Nuvio's profiles, for "Show on Profiles" on a playlist. */
+    val profiles: StateFlow<List<com.nuvio.tv.domain.model.UserProfile>> = profileManager.profiles
+
+    /** Which playlists each profile doesn't show (profile id → playlist ids). */
+    val hiddenPlaylistsByProfile: StateFlow<Map<Int, Set<String>>> =
+        prefs.hiddenPlaylistsByProfile.stateIn(viewModelScope, SharingStarted.Eagerly, emptyMap())
+
+    // ------------------------------------------------------------ backup file (.nptv)
+
+    /** This TV's Live TV setup as a backup file: its name and contents. */
+    suspend fun backupFile(): Pair<String, ByteArray> {
+        val data = prefs.exportForBackup()
+        return com.nuvio.tv.livetv.sync.LiveTvBackupFile.fileName() to com.nuvio.tv.livetv.sync.LiveTvBackupFile.encode(data)
+    }
+
+    /** Saves a backup on this TV; [onDone] gets where it went (null if it couldn't be saved). */
+    fun saveBackupOnTv(onDone: (String?) -> Unit) = viewModelScope.launch {
+        val where = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            val (name, bytes) = backupFile()
+            com.nuvio.tv.livetv.sync.LiveTvBackupFile.saveOnTv(context, bytes, name)
+        }
+        onDone(where)
+    }
+
+    /** The backups saved on this TV, newest first. */
+    suspend fun tvBackups(): List<com.nuvio.tv.livetv.sync.LiveTvBackupFile.Saved> =
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { com.nuvio.tv.livetv.sync.LiveTvBackupFile.listOnTv(context) }
+
+    suspend fun readTvBackup(saved: com.nuvio.tv.livetv.sync.LiveTvBackupFile.Saved): com.nuvio.tv.livetv.sync.LiveTvBackupFile.Backup? =
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { com.nuvio.tv.livetv.sync.LiveTvBackupFile.read(context, saved) }
+
+    /**
+     * Replaces this TV's Live TV setup with [backup] (like restoring from Google Drive): playlists
+     * and guides that changed download again. With Setup Sync on, the other TVs follow.
+     */
+    fun restoreBackup(backup: com.nuvio.tv.livetv.sync.LiveTvBackupFile.Backup, onDone: (Boolean) -> Unit) = viewModelScope.launch {
+        val ok = runCatching {
+            if (!prefs.canRestoreBackup(backup.data)) error("empty backup")
+            val changed = prefs.importFromBackup(backup.data)
+            com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Backup file: restored a backup from ${backup.device.ifBlank { "another device" }}")
+            repository.reloadAfterSync(changed)
+        }.onFailure { com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Backup file: couldn't restore (${it.message})") }.isSuccess
+        onDone(ok)
+    }
+
+    /** Shows or hides a playlist on one profile; the playlist itself stays for everyone. */
+    fun setPlaylistShownOn(playlistId: String, profileId: Int, shown: Boolean) =
+        viewModelScope.launch { prefs.setPlaylistShownOn(playlistId, profileId, shown) }
 
     val playlists: StateFlow<List<PlaylistSource>> =
         prefs.playlists.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
     val epgSources: StateFlow<List<EpgSource>> =
         prefs.epgSources.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
-    val installedAddons: StateFlow<List<Addon>> =
-        addonRepository.getInstalledAddons().stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
-
-    init {
-        // Add-on lists saved before their catalog was kept can never load again: remove them.
-        viewModelScope.launch {
-            prefs.currentPlaylists()
-                .filter { it.isAddon && it.addonCatalog.isBlank() }
-                .forEach { repository.removePlaylist(it.id) }
-            // Add-on lists are playlists only now. The old per-catalog rows are read by nothing, so they are
-            // cleared here; otherwise they would keep syncing to the other devices.
-            if (prefs.currentAddonChannelSources().isNotEmpty()) prefs.updateAddonChannelSources { emptyList() }
-        }
-    }
     val settings: StateFlow<LiveTvSettings> =
         prefs.settings.stateIn(viewModelScope, SharingStarted.Eagerly, LiveTvSettings())
     val userState: StateFlow<LiveUserState> =
@@ -90,23 +122,22 @@ class LiveTvSettingsViewModel @Inject constructor(
     val accounts: StateFlow<Map<String, com.nuvio.tv.livetv.model.PlaylistAccount>> =
         prefs.playlistAccounts.stateIn(viewModelScope, SharingStarted.Eagerly, emptyMap())
 
-    private val _groupTags = MutableStateFlow<List<LiveTvGroupTags.Tag>>(emptyList())
-    internal val groupTags: StateFlow<List<LiveTvGroupTags.Tag>> = _groupTags.asStateFlow()
-    private val _scanningGroupTags = MutableStateFlow(false)
-    val scanningGroupTags: StateFlow<Boolean> = _scanningGroupTags.asStateFlow()
-    val groupTagChannelCount: StateFlow<Int> = repository.channels
-        .map { it.size }
-        .stateIn(viewModelScope, SharingStarted.Eagerly, repository.channels.value.size)
-
     init {
         repository.ensureLoaded()
         driveSync.start()
-        profileDrive.start()
         cloudSync.start()
     }
 
     fun update(transform: (LiveTvSettings) -> LiveTvSettings) {
         viewModelScope.launch { prefs.updateSettings(transform) }
+    }
+
+    /** Picking a channel sort: Favorites and your own groups follow it again, even if you'd arranged them by hand. */
+    fun setChannelSort(sort: com.nuvio.tv.livetv.model.ChannelSort) {
+        viewModelScope.launch {
+            prefs.updateSettings { it.copy(channelSort = sort) }
+            prefs.clearOwnOrder()
+        }
     }
 
     /** "Hide Stray Entries": the channel list is made again once the switch is saved. */
@@ -118,25 +149,6 @@ class LiveTvSettingsViewModel @Inject constructor(
     }
 
     /** Settings that change which programs are kept need the guide re-read. */
-    /** The fill-in country guides on offer (loaded when their dialog opens). */
-    private val _fallbackIndex = kotlinx.coroutines.flow.MutableStateFlow<List<com.nuvio.tv.livetv.data.CountryGuides.Country>>(emptyList())
-    internal val fallbackIndex: kotlinx.coroutines.flow.StateFlow<List<com.nuvio.tv.livetv.data.CountryGuides.Country>> = _fallbackIndex
-
-    /** The countries this TV fills in from (device-local). */
-    private val _fallbackSelected = kotlinx.coroutines.flow.MutableStateFlow(repository.fallbackCountries())
-    val fallbackSelected: kotlinx.coroutines.flow.StateFlow<Set<String>> = _fallbackSelected
-
-    fun loadFallbackIndex() {
-        viewModelScope.launch {
-            _fallbackIndex.value = runCatching { repository.fallbackIndex() }.getOrDefault(emptyList())
-        }
-    }
-
-    fun setFallbackCountries(codes: Set<String>) {
-        _fallbackSelected.value = codes.toSet()
-        repository.setFallbackCountries(codes)
-    }
-
     fun updateAndReloadEpg(transform: (LiveTvSettings) -> LiveTvSettings) {
         viewModelScope.launch {
             prefs.updateSettings(transform)
@@ -144,43 +156,8 @@ class LiveTvSettingsViewModel @Inject constructor(
         }
     }
 
-    /**
-     * Restores a Live TV backup copied from Google Drive (or another TV) as a .json file.
-     * Accepts both the Drive envelope (with `data` inside) and a bare setup object.
-     */
-    fun restoreFromFile(uri: Uri) = viewModelScope.launch {
-        val text = withContext(Dispatchers.IO) {
-            runCatching {
-                context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
-            }.getOrNull()
-        }
-        toast(applyBackupText(text))
-    }
-
-    /** Restores the backup text the phone sent through the QR page. */
-    fun restoreFromBackupText(text: String) = viewModelScope.launch {
-        toast(applyBackupText(text))
-    }
-
-    private suspend fun applyBackupText(text: String?): Int {
-        val clean = text?.trim()?.removePrefix("\uFEFF")
-        val root = runCatching { JSONObject(clean.orEmpty()) }.getOrNull()
-        val data = root?.optJSONObject("data") ?: root
-        return when {
-            clean.isNullOrEmpty() -> R.string.iptv_settings_restore_file_failed
-            root == null || data == null -> R.string.iptv_settings_restore_file_invalid
-            !prefs.syncHasSources(data) -> R.string.iptv_settings_restore_file_empty
-            else -> runCatching { drive.applyLocally(data) }
-                .fold({ R.string.iptv_settings_restore_file_done }, { R.string.iptv_settings_restore_file_failed })
-        }
-    }
-
-    private fun toast(@androidx.annotation.StringRes id: Int) {
-        Toast.makeText(context, context.withAppLocale().getString(id), Toast.LENGTH_LONG).show()
-    }
-
-    fun addPlaylist(name: String, url: String, userAgent: String, epgUrl: String = "") =
-        viewModelScope.launch { repository.addPlaylist(name, url, userAgent, epgUrl) }
+    fun addPlaylist(name: String, url: String, userAgent: String, epgUrl: String = "", importVod: Boolean = true) =
+        viewModelScope.launch { repository.addPlaylist(name, url, userAgent, epgUrl, importVod) }
 
     fun addXtream(name: String, server: String, user: String, pass: String, importVod: Boolean = true, importLive: Boolean = true, epgUrl: String = "") =
         viewModelScope.launch {
@@ -225,6 +202,15 @@ class LiveTvSettingsViewModel @Inject constructor(
     fun setPlaylistCatchupZone(id: String, zone: String) =
         viewModelScope.launch { repository.setPlaylistCatchupZone(id, zone) }
 
+    fun setPlaylistCatchupFormat(id: String, format: String) =
+        viewModelScope.launch { repository.setPlaylistCatchupFormat(id, format) }
+
+    /** "Prefer HLS for Catch-Up" switched on or off; on also lets every playlist try HLS again. */
+    fun setCatchupPreferHls(on: Boolean) = viewModelScope.launch {
+        prefs.updateSettings { it.copy(catchupPreferHls = on) }
+        if (on) repository.forgetLearnedCatchupHls()
+    }
+
     fun setPlaylistLogoSource(id: String, logoSource: String) =
         viewModelScope.launch { repository.setPlaylistLogoSource(id, logoSource) }
     fun setPlaylistEnabled(id: String, enabled: Boolean) = viewModelScope.launch {
@@ -233,50 +219,12 @@ class LiveTvSettingsViewModel @Inject constructor(
         val pl = playlists.value.firstOrNull { it.id == id }
         if (enabled && pl != null && pl.hasVod && pl.importVod) onDemand.refreshNow(id) else onDemand.refreshSoon()
     }
-
     fun movePlaylist(id: String, delta: Int) = viewModelScope.launch { repository.movePlaylist(id, delta) }
     fun setPlaylistGuideShift(id: String, minutes: Int) = viewModelScope.launch { repository.setPlaylistGuideShift(id, minutes) }
     fun setPlaylistCatchupShift(id: String, minutes: Int) = viewModelScope.launch { repository.setPlaylistCatchupShift(id, minutes) }
     fun setEpgShift(id: String, minutes: Int) = viewModelScope.launch { repository.setEpgShift(id, minutes) }
 
-    /**
-     * Turns one addon's Live TV catalog on or off in the guide. The add-on's list is a playlist
-     * (see [LiveTvRepository.addAddonList]) and its switch is that playlist's own enabled flag, so
-     * the toggle is the playlist: nothing else is stored, and the two can't disagree.
-     */
-    fun setAddonCatalogEnabled(addon: Addon, catalog: CatalogDescriptor, enabled: Boolean) {
-        viewModelScope.launch {
-            val existing = addonCatalogList(prefs.currentPlaylists(), addon, catalog)
-            if (existing != null) {
-                repository.setPlaylistEnabled(existing.id, enabled)
-            } else if (enabled) {
-                repository.addAddonList(
-                    name = "${addon.displayName} · ${catalog.name}",
-                    addonUrl = addon.baseUrl,
-                    type = liveCatalogType(catalog.rawType),
-                    catalogId = catalog.id
-                )
-            }
-        }
-    }
-
-    fun addEpg(name: String, url: String) = viewModelScope.launch { repository.addEpg(name, url) }
-
-    /**
-     * A guide uploaded from a phone. Blocks until the bytes are stored, because the caller has to
-     * answer the phone before the connection closes; the read that follows runs in the background
-     * like any other guide's.
-     */
-    fun importEpgFile(
-        name: String,
-        fileName: String?,
-        bytes: java.io.InputStream,
-        onDone: (Result<Unit>) -> Unit
-    ) {
-        // Phone guide upload is not carried over yet (see the phone backup server cut); refuse cleanly.
-        runCatching { bytes.close() }
-        onDone(Result.failure(IllegalStateException("Guide upload from a phone isn't available yet")))
-    }
+    fun addEpg(name: String, url: String, userAgent: String = "") = viewModelScope.launch { repository.addEpg(name, url, userAgent) }
     fun saveEpg(source: EpgSource) = viewModelScope.launch { repository.updateEpg(source) }
     fun removeEpg(id: String) = viewModelScope.launch { repository.removeEpg(id) }
     fun setEpgEnabled(id: String, enabled: Boolean) = viewModelScope.launch { repository.setEpgEnabled(id, enabled) }
@@ -287,31 +235,6 @@ class LiveTvSettingsViewModel @Inject constructor(
     fun unhideAllChannels() = viewModelScope.launch { prefs.clearHiddenChannels() }
     fun unhideGroup(id: String) = viewModelScope.launch { prefs.setGroupHidden(id, false) }
     fun unhideAllGroups() = viewModelScope.launch { prefs.clearHiddenGroups() }
-
-    /** Shows or hides one shared playlist for the active profile. */
-    fun setPlaylistVisible(id: String, visible: Boolean) =
-        viewModelScope.launch { prefs.setPlaylistHidden(id, !visible) }
-
-    /**
-     * Manual scan: reads the loaded channel groups and lists the tags they use.
-     * [countriesOnly] lists country names/codes from the groups instead of every word.
-     */
-    fun scanGroupTags(countriesOnly: Boolean = true) {
-        if (_scanningGroupTags.value) return
-        _scanningGroupTags.value = true
-        viewModelScope.launch {
-            val channels = repository.channels.value
-            _groupTags.value = withContext(Dispatchers.Default) {
-                LiveTvGroupTags.scan(channels, countriesOnly = countriesOnly)
-            }
-            _scanningGroupTags.value = false
-        }
-    }
-
-    fun setGroupTagFilter(tag: String, enabled: Boolean) =
-        viewModelScope.launch { prefs.setGroupTagFilter(tag, enabled) }
-
-    fun clearGroupTagFilters() = viewModelScope.launch { prefs.clearGroupTagFilters() }
     fun clearFavorites() = viewModelScope.launch { prefs.clearFavorites() }
     fun clearRecent() = viewModelScope.launch { prefs.clearRecent() }
     fun resetChannelEdits() = viewModelScope.launch { prefs.resetChannelEdits() }
@@ -344,8 +267,10 @@ class LiveTvSettingsViewModel @Inject constructor(
 
     /** Readable name for a hidden channel key, even if its playlist is currently disabled. */
     fun channelLabel(key: String): String {
-        repository.channels.value.firstOrNull { it.key == key }?.let { return "${it.number}  ${it.name}" }
-        return key.substringAfterLast('|').substringBefore('#')
+        // A copy spot's hidden entry is labelled by its original channel.
+        val base = com.nuvio.tv.livetv.model.ChannelPlacement.baseKeyOf(key)
+        repository.channels.value.firstOrNull { it.key == base }?.let { return "${it.number}  ${it.name}" }
+        return base.substringAfterLast('|').substringBefore('#')
     }
 
     /** Every group that can go in Quick Channels (see [buildRowGroupOptions]). */
@@ -358,18 +283,6 @@ class LiveTvSettingsViewModel @Inject constructor(
         userState.value.groupNames[id]?.let { return it }
         repository.channels.value.firstOrNull { it.groupId == id }?.let { return it.group }
         return id.substringAfter("::")
-    }
-}
-
-/**
- * The playlist made from one of an add-on's Live TV catalogs, if it has been added. The same
- * match [LiveTvRepository.addAddonList] uses, so the picker's ticks and the guide always agree.
- */
-internal fun addonCatalogList(lists: List<PlaylistSource>, addon: Addon, catalog: CatalogDescriptor): PlaylistSource? {
-    val base = addonListBase(addon.baseUrl)
-    val type = liveCatalogType(catalog.rawType)
-    return lists.firstOrNull {
-        it.isAddon && addonListBase(it.url) == base && liveCatalogType(it.addonType) == type && it.addonCatalog == catalog.id
     }
 }
 

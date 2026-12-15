@@ -9,7 +9,6 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -61,7 +60,7 @@ import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /**
- * Launcher: picking a tile style, each shown with three of the user's own apps drawn in it, so the choice is seen
+ * Picking a tile style, each shown with three of the user's own apps drawn in it, so the choice is seen
  * before it is made. The highlight starts on the current style.
  */
 @Composable

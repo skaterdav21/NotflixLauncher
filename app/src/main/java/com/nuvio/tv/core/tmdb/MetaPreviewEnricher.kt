@@ -160,6 +160,7 @@ class MetaPreviewEnricher @Inject constructor(
         cast = emptyList(), videos = emptyList(),
         country = country, awards = null,
         language = language, links = links,
+        imdbId = imdbId,
         ratingSource = ratingSource
     )
 }

@@ -4,35 +4,17 @@ import androidx.activity.compose.BackHandler
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -44,8 +26,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.nuvio.tv.mobile.mobileTap
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
@@ -53,49 +33,26 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.input.key.KeyEventType
-import androidx.compose.ui.input.key.key
-import androidx.compose.ui.input.key.onPreviewKeyEvent
-import androidx.compose.ui.input.key.type
-import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.LayoutDirection
-import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.Border
 import androidx.tv.material3.Button
 import androidx.tv.material3.ButtonDefaults
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.ClickableSurfaceDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
-import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Surface
-import androidx.tv.material3.SurfaceDefaults
-import androidx.tv.material3.Switch
-import androidx.tv.material3.SwitchDefaults
 import androidx.tv.material3.Text
-import coil3.compose.AsyncImage
 import com.nuvio.tv.domain.model.AddonCatalogCollectionSource
-import com.nuvio.tv.domain.model.CollectionFolder
 import com.nuvio.tv.domain.model.CollectionSource
-import com.nuvio.tv.domain.model.FolderViewMode
-import com.nuvio.tv.domain.model.PosterShape
-import com.nuvio.tv.domain.model.TmdbCollectionFilters
 import com.nuvio.tv.domain.model.TmdbCollectionMediaType
 import com.nuvio.tv.domain.model.TmdbCollectionSort
 import com.nuvio.tv.domain.model.TmdbCollectionSource
 import com.nuvio.tv.domain.model.TmdbCollectionSourceType
 import com.nuvio.tv.domain.model.TraktCollectionSource
-import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.components.tvReorderDisabledFocusBorder
 import com.nuvio.tv.R
@@ -105,7 +62,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextDirection
-import androidx.compose.ui.text.TextStyle
 
 internal suspend fun requestFocusWhenReady(
     requester: FocusRequester,
@@ -166,18 +122,16 @@ fun NuvioTextField(
     modifier: Modifier = Modifier,
     placeholder: String = "",
     focusRequester: FocusRequester? = null,
-    imeAction: ImeAction = ImeAction.Done,
-    /** URL fields get the TV keyboard's slash/colon keys instead of the plain text layout. */
-    keyboardType: KeyboardType = KeyboardType.Text,
     /** Optional URL prefix outside the editable value; an empty string keeps the same input layout. */
-    prefixText: String? = null
+    prefixText: String? = null,
+    /** Show the text as dots (passwords). */
+    secret: Boolean = false
 ) {
     var isEditing by remember { mutableStateOf(false) }
     val textFieldFocusRequester = remember { FocusRequester() }
     val surfaceFocusRequester = focusRequester ?: remember { FocusRequester() }
     val fingerTyping = com.nuvio.tv.mobile.rememberIsMobileView() // Fork
     val keyboardController = LocalSoftwareKeyboardController.current
-    val focusManager = LocalFocusManager.current
 
     LaunchedEffect(isEditing) {
         if (isEditing) {
@@ -185,16 +139,15 @@ fun NuvioTextField(
         }
     }
 
-    val finishEditing = {
+    BackHandler(enabled = isEditing) {
         isEditing = false
         keyboardController?.hide()
         runCatching { surfaceFocusRequester.requestFocus() }
     }
-    BackHandler(enabled = isEditing) { finishEditing() }
 
     Surface(
         onClick = { isEditing = true },
-        modifier = modifier.focusRequester(surfaceFocusRequester).mobileTap(onClick = { isEditing = true }), // Fork: a finger tap starts typing
+        modifier = modifier.focusRequester(surfaceFocusRequester).mobileTap(onClick = { isEditing = true }), // A finger tap starts typing
         colors = ClickableSurfaceDefaults.colors(
             containerColor = NuvioTheme.colors.BackgroundElevated,
             focusedContainerColor = NuvioTheme.colors.BackgroundElevated
@@ -218,44 +171,24 @@ fun NuvioTextField(
                 onValueChange = onValueChange,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .focusProperties { canFocus = isEditing || fingerTyping } // Fork: a finger tap can focus the field directly
+                    .focusProperties { canFocus = isEditing || fingerTyping } // A finger tap can focus the field directly
                     .focusRequester(textFieldFocusRequester)
                     .onFocusChanged {
                         if (!it.isFocused && isEditing) {
                             isEditing = false
                             keyboardController?.hide()
                         }
-                    }
-                    .onPreviewKeyEvent { event ->
-                        if (event.type != KeyEventType.KeyDown) {
-                            return@onPreviewKeyEvent false
-                        }
-                        when (event.key) {
-                            Key.Back -> {
-                                if (!isEditing) return@onPreviewKeyEvent false
-                                finishEditing()
-                                true
-                            }
-                            Key.DirectionUp, Key.DirectionDown -> {
-                                // While the field is editing, the on-screen keyboard owns the
-                                // direction keys. Only move focus once editing has ended.
-                                if (isEditing) return@onPreviewKeyEvent false
-                                focusManager.moveFocus(
-                                    if (event.key == Key.DirectionDown) FocusDirection.Down
-                                    else FocusDirection.Up
-                                )
-                                true
-                            }
-                            else -> false
-                        }
                     },
                 singleLine = true,
-                keyboardOptions = KeyboardOptions(keyboardType = keyboardType, imeAction = imeAction),
+                visualTransformation = if (secret) androidx.compose.ui.text.input.PasswordVisualTransformation()
+                    else androidx.compose.ui.text.input.VisualTransformation.None,
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                 keyboardActions = KeyboardActions(
-                    onDone = { finishEditing() },
-                    onNext = { finishEditing() },
-                    onGo = { finishEditing() },
-                    onSearch = { finishEditing() }
+                    onDone = {
+                        isEditing = false
+                        keyboardController?.hide()
+                        runCatching { surfaceFocusRequester.requestFocus() }
+                    }
                 ),
                 textStyle = MaterialTheme.typography.bodyMedium.copy(
                     color = NuvioTheme.colors.TextPrimary,

@@ -11,7 +11,8 @@ import kotlin.math.log2
 import kotlin.math.min
 
 /**
- * "Play best for this device": one score per link, ported from Nuvio Enhanced's SmartStreamRanking
+ * Best quality, for this device: one score per link (StreamQualityRank's tie-break after Quality rules),
+ * ported from Nuvio One's Play best, itself from Nuvio Enhanced's SmartStreamRanking
  * (same weights, same bitrate sweet spot, same 4K, HEVC/AV1 and HDR rules). What this box can show
  * comes from [PlaybackDeviceSupport] (decoders and screen) instead of Enhanced's device profile.
  * Higher is better; the caller breaks ties by the incoming order.

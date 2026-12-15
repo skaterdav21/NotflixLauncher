@@ -227,8 +227,9 @@ internal fun HomeViewModel.removeTruncatedRowCacheEntry(key: String) {
 
 internal fun HomeViewModel.rebuildCatalogOrder(addons: List<Addon>) {
     val defaultOrder = buildDefaultCatalogOrder(addons)
+    // Live TV and Sports rows move between addons like collections.
     val collectionKeys = collectionsCache.map { "collection_${it.id}" } + liveRowsCache.map { it.first } +
-        com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY
+        com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY // The Apps row
     val allAvailable = (defaultOrder + collectionKeys).toSet()
 
     if (followAddonsOrderEnabled) {
@@ -311,7 +312,7 @@ internal fun HomeViewModel.rebuildCatalogOrder(addons: List<Addon>) {
         }
     }
 
-    // Launcher: until the user has put the Apps row somewhere, it goes first, right under Continue Watching.
+    // Until the user has put the Apps row somewhere, it goes first, right under Continue Watching.
     synchronized(catalogStateLock) {
         val appsKey = com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY
         if (appsKey !in homeCatalogOrderKeys && catalogOrder.remove(appsKey)) catalogOrder.add(0, appsKey)
@@ -404,7 +405,7 @@ private fun normalizeCollectionBoundaries(
         var i = 0
         while (i < result.size) {
             val key = result[i]
-            if (!key.startsWith("collection_")) {
+            if (!key.isMovableHomeKey()) {
                 i++
                 continue
             }
@@ -415,7 +416,7 @@ private fun normalizeCollectionBoundaries(
                 result.removeAt(i)
                 var insertPos = i
                 while (insertPos < result.size &&
-                    !result[insertPos].startsWith("collection_") &&
+                    !result[insertPos].isMovableHomeKey() &&
                     addonKeyToOwner[result[insertPos]] == prevOwner
                 ) {
                     insertPos++
@@ -433,14 +434,18 @@ private fun normalizeCollectionBoundaries(
 
 private fun findOwnerBefore(order: List<String>, index: Int, owners: Map<String, String>): String? {
     for (j in index - 1 downTo 0) {
-        if (!order[j].startsWith("collection_")) return owners[order[j]]
+        if (!order[j].isMovableHomeKey()) return owners[order[j]]
     }
     return null
 }
 
 private fun findOwnerAfter(order: List<String>, index: Int, owners: Map<String, String>): String? {
     for (j in index + 1 until order.size) {
-        if (!order[j].startsWith("collection_")) return owners[order[j]]
+        if (!order[j].isMovableHomeKey()) return owners[order[j]]
     }
     return null
 }
+
+/** Collections, Live TV rows and Sports rows sit between addons' catalogs. */
+private fun String.isMovableHomeKey(): Boolean =
+    startsWith("collection_") || com.nuvio.tv.livetv.home.isLiveHomeRowKey(this)

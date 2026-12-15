@@ -24,7 +24,6 @@ import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import com.nuvio.tv.youtube.YouTubeContentRegion
 import com.nuvio.tv.youtube.YouTubeSettings
-import com.nuvio.tv.youtube.YtTab
 import java.util.Locale
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Login
@@ -61,11 +60,14 @@ internal fun YouTubeSettingsContent(
     var autoplay by remember { mutableStateOf(YouTubeSettings.autoplayNext(context)) }
     var autoSubtitles by remember { mutableStateOf(YouTubeSettings.autoSubtitles(context)) }
     var videoPreviews by remember { mutableStateOf(YouTubeSettings.videoPreviews(context)) }
+    var previewSound by remember { mutableStateOf(YouTubeSettings.previewSound(context)) }
     var sponsorAsk by remember { mutableStateOf(YouTubeSettings.sponsorAsk(context)) }
     var sponsorNotice by remember { mutableStateOf(YouTubeSettings.sponsorNotice(context)) }
     var deTitles by remember { mutableStateOf(YouTubeSettings.deArrowTitles(context)) }
     var tabOrder by remember { mutableStateOf(YouTubeSettings.tabOrder(context)) }
     var reordering by remember { mutableStateOf(false) }
+    var pickingTabs by remember { mutableStateOf(false) }
+    var pickingSkips by remember { mutableStateOf(false) }
     var rememberTab by remember { mutableStateOf(YouTubeSettings.rememberLastTab(context)) }
     var deThumbs by remember { mutableStateOf(YouTubeSettings.deArrowThumbnails(context)) }
     var hiddenWords by remember { mutableStateOf(YouTubeSettings.hiddenKeywords(context)) }
@@ -117,13 +119,13 @@ internal fun YouTubeSettingsContent(
                 }
                 state.signedIn -> {
                     SettingsActionRow(
-                        title = "Signed in",
+                        title = "Signed In",
                         subtitle = state.accountName ?: "Your OneTube account is connected",
                         onClick = {},
                         enabled = false
                     )
                     SettingsActionRow(
-                        title = "Sign out",
+                        title = "Sign Out",
                         subtitle = "Removes the account from this device",
                         onClick = viewModel::signOut,
                         leadingIcon = Icons.Default.Logout,
@@ -132,7 +134,7 @@ internal fun YouTubeSettingsContent(
                 }
                 else -> {
                     SettingsActionRow(
-                        title = "Sign in",
+                        title = "Sign In",
                         subtitle = state.error ?: "Get a code to enter at youtube.com/activate",
                         onClick = viewModel::startSignIn,
                         leadingIcon = Icons.Default.Login,
@@ -165,7 +167,7 @@ internal fun YouTubeSettingsContent(
 
         SettingsGroupCard(title = stringResource(R.string.onetube_settings_playback)) {
             SettingsToggleRow(
-                title = "Thumbnail previews with sound",
+                title = "Thumbnail Previews",
                 subtitle = "Play a preview when you pause on a OneTube video",
                 checked = videoPreviews,
                 onToggle = {
@@ -173,8 +175,19 @@ internal fun YouTubeSettingsContent(
                     YouTubeSettings.setVideoPreviews(context, videoPreviews)
                 }
             )
+            if (videoPreviews) {
+                SettingsToggleRow(
+                    title = "Thumbnail Previews Play with Sound",
+                    subtitle = "Off plays previews muted",
+                    checked = previewSound,
+                    onToggle = {
+                        previewSound = !previewSound
+                        YouTubeSettings.setPreviewSound(context, previewSound)
+                    }
+                )
+            }
             SettingsToggleRow(
-                title = "Automatically select subtitles",
+                title = "Automatically Select Subtitles",
                 subtitle = "Start OneTube videos with your preferred subtitles when available",
                 checked = autoSubtitles,
                 onToggle = {
@@ -183,13 +196,13 @@ internal fun YouTubeSettingsContent(
                 }
             )
             SettingsActionRow(
-                title = "Content region",
+                title = "Content Region",
                 subtitle = "The country whose videos show in News and Live. Automatic follows this device.",
                 value = contentRegionLabel(contentRegion),
                 onClick = { showContentRegion = true }
             )
             SettingsActionRow(
-                title = "Posters per row",
+                title = "Posters per Row",
                 subtitle = "How many videos fit across OneTube rows and grids",
                 value = "$posterColumns",
                 onClick = {
@@ -198,7 +211,7 @@ internal fun YouTubeSettingsContent(
                 }
             )
             SettingsToggleRow(
-                title = "Autoplay next video",
+                title = "Autoplay Next Video",
                 subtitle = "When a video ends, play a related video, or the next one in the list",
                 checked = autoplay,
                 onToggle = {
@@ -208,7 +221,7 @@ internal fun YouTubeSettingsContent(
             )
             com.nuvio.tv.youtube.OneTubeBackgroundSettingRow() // Launcher
             SettingsActionRow(
-                title = "Device compatibility",
+                title = "Device Compatibility",
                 subtitle = YouTubeSettings.compatibilityDescription(context, compatibility),
                 value = YouTubeSettings.compatibilityLabel(context, compatibility),
                 onClick = {
@@ -222,7 +235,7 @@ internal fun YouTubeSettingsContent(
                 }
             )
             SettingsActionRow(
-                title = "Video format",
+                title = "Video Format",
                 subtitle = if (YouTubeSettings.compatibilityActive(context))
                     "Auto uses H.264 on this device for smoother playback. Pick H.264 if video stutters."
                 else "Auto prefers VP9, then H.264, and leaves AV1 for last. Pick H.264 if video stutters.",
@@ -244,7 +257,7 @@ internal fun YouTubeSettingsContent(
                 }
             )
             SettingsActionRow(
-                title = "Default quality",
+                title = "Default Quality",
                 subtitle = if (quality <= 0 && YouTubeSettings.compatibilityActive(context))
                     "Auto currently starts at ${YouTubeSettings.compatibilityMaxHeight(context)}p on this device. You can still change it in the player."
                 else "The video size to start at. You can still change it in the player.",
@@ -273,7 +286,7 @@ internal fun YouTubeSettingsContent(
                 }
             )
             SettingsActionRow(
-                title = "Volume offset",
+                title = "Volume Offset",
                 subtitle = "Makes OneTube quieter or louder than the other sections. Negative is quieter.",
                 value = YouTubeSettings.volumeOffsetLabel(volumeOffset),
                 onClick = {
@@ -289,7 +302,7 @@ internal fun YouTubeSettingsContent(
             subtitle = "Community-written titles and thumbnails in place of clickbait. Takes effect the next time a page loads."
         ) {
             SettingsToggleRow(
-                title = "Better titles",
+                title = "Better Titles",
                 subtitle = "Plain titles where the community has written one",
                 checked = deTitles,
                 onToggle = {
@@ -298,7 +311,7 @@ internal fun YouTubeSettingsContent(
                 }
             )
             SettingsToggleRow(
-                title = "Better thumbnails",
+                title = "Better Thumbnails",
                 subtitle = "Thumbnails picked from the video itself",
                 checked = deThumbs,
                 onToggle = {
@@ -322,7 +335,7 @@ internal fun YouTubeSettingsContent(
                 }
             )
             SettingsToggleRow(
-                title = "Hide watched videos",
+                title = "Hide Watched Videos",
                 subtitle = "Videos you've mostly watched, on this device or on your account",
                 checked = hideWatched,
                 onToggle = {
@@ -331,7 +344,7 @@ internal fun YouTubeSettingsContent(
                 }
             )
             SettingsToggleRow(
-                title = "Hide upcoming videos",
+                title = "Hide Upcoming Videos",
                 subtitle = "Premieres and streams that haven't started, which can't be played yet",
                 checked = hideUpcoming,
                 onToggle = {
@@ -342,13 +355,13 @@ internal fun YouTubeSettingsContent(
         }
 
         SettingsGroupCard(
-            title = "Hidden words and channels",
+            title = "Hidden Words and Channels",
             subtitle = "Videos with these words in the title or channel name, and these channels, stay off the OneTube page"
         ) {
             // The keyboard only opens once you choose to type, not when you scroll past the field.
             if (!addingWord) {
                 SettingsActionRow(
-                    title = "Add a word or phrase",
+                    title = "Add a Word or Phrase",
                     subtitle = "Press OK to type one",
                     onClick = { addingWord = true }
                 )
@@ -424,7 +437,7 @@ internal fun YouTubeSettingsContent(
             subtitle = "Choose which tabs show along the top of the OneTube page"
         ) {
             SettingsToggleRow(
-                title = "Open on the last tab used",
+                title = "Open on the Last Tab Used",
                 subtitle = "Off: the page always opens on the first tab",
                 checked = rememberTab,
                 onToggle = {
@@ -433,7 +446,7 @@ internal fun YouTubeSettingsContent(
                 }
             )
             SettingsActionRow(
-                title = "Change the order",
+                title = "Change the Order",
                 subtitle = "Pick a tab, then move it up or down",
                 onClick = { reordering = true }
             )
@@ -448,23 +461,12 @@ internal fun YouTubeSettingsContent(
                     onDone = { reordering = false }
                 )
             }
-            // The switches show in your order, except while you're moving tabs around.
-            tabOrder.filter { !reordering }.forEach { tab ->
-                val shown = tab.name !in hiddenTabs
-                val onlyOneLeft = shown && YtTab.entries.count { it.name !in hiddenTabs } <= 1
-                SettingsToggleRow(
-                    title = stringResource(tab.titleRes),
-                    subtitle = when {
-                        onlyOneLeft -> "At least one tab has to stay on"
-                        tab.needsSignIn -> "Needs a signed-in account"
-                        else -> null
-                    },
-                    checked = shown,
-                    enabled = !onlyOneLeft,
-                    onToggle = {
-                        YouTubeSettings.setTabVisible(context, tab, !shown)
-                        hiddenTabs = YouTubeSettings.hiddenTabs(context)
-                    }
+            if (!reordering) {
+                SettingsActionRow(
+                    title = "Shown Tabs",
+                    subtitle = "Pick which tabs show along the top",
+                    value = "${tabOrder.count { it.name !in hiddenTabs }} of ${tabOrder.size}",
+                    onClick = { pickingTabs = true }
                 )
             }
         }
@@ -474,7 +476,7 @@ internal fun YouTubeSettingsContent(
             subtitle = "Skips parts of videos that viewers have marked, such as sponsor reads"
         ) {
             SettingsToggleRow(
-                title = "Skip marked segments",
+                title = "Skip Marked Segments",
                 subtitle = "Jumps past them and shows what was skipped",
                 checked = sponsorOn,
                 onToggle = {
@@ -484,7 +486,7 @@ internal fun YouTubeSettingsContent(
             )
             if (sponsorOn) {
                 SettingsToggleRow(
-                    title = "Ask before skipping",
+                    title = "Ask Before Skipping",
                     subtitle = "Shows a card when a marked part starts; press OK to skip it",
                     checked = sponsorAsk,
                     onToggle = {
@@ -493,7 +495,7 @@ internal fun YouTubeSettingsContent(
                     }
                 )
                 SettingsToggleRow(
-                    title = "Show a notice when skipping",
+                    title = "Show a Notice When Skipping",
                     subtitle = "A short message such as \"Skipped: Sponsor\"",
                     checked = sponsorNotice,
                     onToggle = {
@@ -503,25 +505,52 @@ internal fun YouTubeSettingsContent(
                 )
             }
             if (sponsorOn) {
-                YouTubeSettings.sponsorCategories.forEach { (key, label) ->
-                    SettingsToggleRow(
-                        title = label,
-                        subtitle = null,
-                        checked = key in categories,
-                        onToggle = {
-                            val on = key !in categories
-                            YouTubeSettings.setSponsorCategory(context, key, on)
-                            categories = YouTubeSettings.sponsorCategoriesOn(context)
-                        }
-                    )
-                }
+                SettingsActionRow(
+                    title = "What to Skip",
+                    subtitle = "Pick which kinds of marked segments are skipped",
+                    value = "${YouTubeSettings.sponsorCategories.count { it.first in categories }} of ${YouTubeSettings.sponsorCategories.size}",
+                    onClick = { pickingSkips = true }
+                )
             }
         }
     }
 
+    if (pickingTabs) {
+        SettingsMultiChoiceDialog(
+            title = "Shown Tabs",
+            subtitle = "At least one tab has to stay on",
+            options = tabOrder.map { tab ->
+                SettingsPickerOption(tab, stringResource(tab.titleRes), description = if (tab.needsSignIn) "Needs a signed-in account" else null)
+            },
+            selectedValues = tabOrder.filter { it.name !in hiddenTabs },
+            onValuesSelected = { shown ->
+                if (shown.isNotEmpty()) {
+                    tabOrder.forEach { YouTubeSettings.setTabVisible(context, it, it in shown) }
+                    hiddenTabs = YouTubeSettings.hiddenTabs(context)
+                }
+                pickingTabs = false
+            },
+            onDismiss = { pickingTabs = false }
+        )
+    }
+
+    if (pickingSkips) {
+        SettingsMultiChoiceDialog(
+            title = "What to Skip",
+            options = YouTubeSettings.sponsorCategories.map { (key, label) -> SettingsPickerOption(key, label) },
+            selectedValues = YouTubeSettings.sponsorCategories.map { it.first }.filter { it in categories },
+            onValuesSelected = { keys ->
+                YouTubeSettings.sponsorCategories.forEach { (key, _) -> YouTubeSettings.setSponsorCategory(context, key, key in keys) }
+                categories = YouTubeSettings.sponsorCategoriesOn(context)
+                pickingSkips = false
+            },
+            onDismiss = { pickingSkips = false }
+        )
+    }
+
     if (showContentRegion) {
         SettingsSingleChoiceDialog(
-            title = "Content region",
+            title = "Content Region",
             subtitle = "Which country's videos appear in News and Live",
             options = contentRegionChoices(),
             selectedValue = contentRegion,

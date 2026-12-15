@@ -3,30 +3,17 @@ package com.nuvio.tv.livetv.multiview
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.GridView
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.SportsSoccer
 import androidx.compose.runtime.Composable
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -34,6 +21,8 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.rememberCoroutineScope
+import com.nuvio.tv.data.watchstats.WatchStatsSession
+import com.nuvio.tv.livetv.player.watchStatsActivity
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.runtime.key
@@ -46,8 +35,6 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import com.nuvio.tv.R
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
@@ -63,8 +50,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -73,22 +58,15 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.livetv.model.EpgProgram
 import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.livetv.sports.ChannelMatch
-import com.nuvio.tv.livetv.sports.SportsBadge
 import com.nuvio.tv.livetv.sports.SportsLaunch
 import com.nuvio.tv.livetv.sports.SportsLook
 import com.nuvio.tv.livetv.sports.SportsWatchLaunch
 import com.nuvio.tv.livetv.sports.SportsWatchViewModel
-import com.nuvio.tv.livetv.sports.sportsFrame
-import com.nuvio.tv.livetv.ui.ChannelLogo
 import com.nuvio.tv.livetv.ui.guideBackdrop
 import com.nuvio.tv.livetv.ui.KeepScreenAwake
 import com.nuvio.tv.livetv.ui.LiveText
-import com.nuvio.tv.livetv.ui.LiveTextField
 import com.nuvio.tv.ui.theme.NuvioTheme
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.ensureActive
-import kotlinx.coroutines.withContext
 
 /**
  * One Multiview for everything. The channel picker (with Groups) and the Sports games are two
@@ -114,9 +92,15 @@ fun MultiviewScreen(
     val restore = remember { MultiviewReturn.take(startOnSports, openingProfile) }
     val profileExitRequested = remember { booleanArrayOf(false) }
     val latestOnBack by rememberUpdatedState(onBack)
+    // Channels set aside with "Add to Multiview" (or the play bar's Multiview button).
+    val queued = remember { MultiviewQueue.take() }
     // The Sports games come from the Sports watch model, created only once the Sports tab is used
-    // (so plain Live TV Multiview doesn't pay for it).
-    var sportsUsed by remember { mutableStateOf(startOnSports || restore?.sportsMode == true || restore?.events?.isNotEmpty() == true) }
+    // (so plain Live TV Multiview doesn't pay for it). A game's add-on stream set aside is only
+    // known to Sports, so it is loaded right away then (still opening on the Channels tab).
+    var sportsUsed by remember {
+        mutableStateOf(startOnSports || restore?.sportsMode == true || restore?.events?.isNotEmpty() == true ||
+            queued.any { it.startsWith(ADDON_KEY) })
+    }
     val sports: SportsWatchViewModel? = if (sportsUsed) hiltViewModel<SportsWatchViewModel>() else null
     val sportsRef = remember { arrayOfNulls<SportsWatchViewModel>(1) }
     SideEffect { sportsRef[0] = sports }
@@ -186,7 +170,6 @@ fun MultiviewScreen(
     }
     var returnGame by remember { mutableStateOf(restore?.gameId) }
     var sportsSeeded by remember { mutableStateOf(request?.channelKey == null) }
-    val queued = remember { MultiviewQueue.take() }
     var seeded by remember { mutableStateOf(queued.isEmpty()) }
     val lifecycleOwner = LocalLifecycleOwner.current
     var editorOpen by remember { mutableStateOf(true) }
@@ -362,6 +345,21 @@ fun MultiviewScreen(
     // back to all panes is instant. Never saved: it is a temporary zoom, not a layout.
     var zoomedPane by remember { mutableStateOf<Int?>(null) }
     val fullPane = zoomedPane?.takeIf { it < state.layout.paneCount }
+    val trackViewing by viewModel.watchStats.trackingEnabled.collectAsStateWithLifecycle()
+    if (trackViewing) {
+        val statsScope = rememberCoroutineScope()
+        val viewing = remember { WatchStatsSession(viewModel.watchStats, statsScope) }
+        val pane = state.panes.getOrNull(fullPane ?: state.focusedPane)
+        val channelKey = pane?.channelKey
+        val activity = remember(channelKey, validChannels, profileId) {
+            validChannels.firstOrNull { it.key == channelKey && profileId == openingProfile }
+                ?.watchStatsActivity(profileId)
+        }
+        DisposableEffect(viewing) { onDispose { viewing.close() } }
+        SideEffect {
+            viewing.update(activity, state.isForeground && pane != null && pane.isPlaying && !pane.isBuffering)
+        }
+    }
     fun paneHasVideo(id: Int) = state.panes.getOrNull(id)?.let { it.channelKey != null || it.error != null } == true
     fun applyLayout(layout: MultiviewLayout) {
         zoomedPane = null
@@ -512,7 +510,7 @@ fun MultiviewScreen(
                                 else -> "OK: try another stream · Next: ${it.first().channel.name} · ${it.size - 1} more"
                             }
                         },
-                        emptyHint = if (sportsMode) stringResource(R.string.iptv_mv_pick_game) else stringResource(R.string.iptv_mv_pick_channel),
+                        emptyHint = if (sportsMode) "OK to pick a game" else "OK to pick a channel",
                         modifier = Modifier.offset(availableWidth * rect.left, availableHeight * rect.top)
                             .width(availableWidth * (rect.right - rect.left))
                             .height(availableHeight * (rect.bottom - rect.top)).padding(if (isFull) 0.dp else 4.dp)
@@ -592,8 +590,8 @@ fun MultiviewScreen(
             horizontalArrangement = Arrangement.spacedBy(7.dp), verticalAlignment = Alignment.CenterVertically
         ) {
             Column(Modifier.padding(end = 4.dp)) {
-                LiveText(if (startOnSports) stringResource(R.string.iptv_mv_sports) else stringResource(R.string.iptv_settings_live_tv), size = 9.sp, color = NuvioTheme.colors.TextSecondary)
-                LiveText(stringResource(R.string.iptv_gg_multiview), size = 13.sp, weight = FontWeight.ExtraBold)
+                LiveText(if (startOnSports) "SPORTS" else "LIVE TV", size = 9.sp, color = NuvioTheme.colors.TextSecondary)
+                LiveText("Multiview", size = 13.sp, weight = FontWeight.ExtraBold)
             }
             MultiviewLayoutButton(multiviewLayoutTitle(state.layout), state.layout) { layoutOpen = true }
             MultiviewBarDivider()
@@ -611,7 +609,7 @@ fun MultiviewScreen(
                 size = 11.sp, color = NuvioTheme.colors.TextSecondary, modifier = Modifier.padding(end = 6.dp))
         }
         if (soundPaused) {
-            LiveText(stringResource(R.string.iptv_mv_playback_paused), size = 12.sp,
+            LiveText("Playback paused. Select a pane to retry sound.", size = 12.sp,
                 color = NuvioTheme.colors.TextSecondary,
                 modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp)
                     .background(Color.Black.copy(alpha = 0.72f)).padding(horizontal = 12.dp, vertical = 4.dp))

@@ -7,13 +7,13 @@ import android.os.Looper
 import android.view.KeyEvent
 
 /**
- * Launcher: holding a volume button changes the volume smoothly while the Home button override runs.
+ * Holding a volume button changes the volume smoothly while the Home button override runs.
  *
  * To catch Home, the accessibility service has Android route every remote button through it (Android can't filter
  * one key), and keys re-delivered that way lose their "held down" repeats: volume moved one step per press. So the
  * service takes the volume keys and changes the volume itself, repeating while the button is held, through the same
- * system call the volume keys use (it shows the volume bar and follows HDMI-CEC volume control). Can be turned off
- * in Settings → Launcher → Troubleshooting, for a setup where this misbehaves.
+ * system call the volume keys use. Off unless turned on in Settings → Launcher → Troubleshooting: that call changes
+ * the box's own volume and shows Android's volume bar, so with a soundbar or receiver on HDMI-CEC both moved.
  */
 object LauncherVolumeKeys {
     private const val PREFS = "launcher_volume_keys"
@@ -29,7 +29,7 @@ object LauncherVolumeKeys {
     private var repeat: Runnable? = null
 
     fun isEnabled(context: Context): Boolean =
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_ENABLED, true)
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_ENABLED, false)
 
     fun setEnabled(context: Context, enabled: Boolean) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY_ENABLED, enabled).apply()

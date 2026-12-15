@@ -3,7 +3,6 @@ plugins { id("com.android.library") }
 android {
     namespace = "com.liskovsoft.mediaserviceinterfaces"
     compileSdk = 36
-    buildFeatures { buildConfig = true }
     defaultConfig { minSdk = 24 }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_1_8

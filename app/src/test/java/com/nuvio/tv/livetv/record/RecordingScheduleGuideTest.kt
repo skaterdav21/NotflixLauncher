@@ -30,8 +30,6 @@ class RecordingScheduleGuideTest {
     private fun scheduler(context: Context): LiveTvRecordingScheduler {
         every { context.filesDir } returns files.root
         every { context.getSystemService(Context.ALARM_SERVICE) } returns null
-        // currentSettings() takes the active profile as a default argument, read from prefs too.
-        every { prefs.currentProfile } returns 0
         coEvery { prefs.currentSettings() } returns LiveTvSettings(epgOffsetMinutes = 30)
         every { repository.channels } returns MutableStateFlow(listOf(channel))
         return LiveTvRecordingScheduler(context, recorder, repository, prefs)

@@ -48,11 +48,8 @@ internal fun homeRowChannelSelections(
             a.user == b.user && sameRowSettings(a.settings, b.settings)
     }.map { input ->
         val s = input.settings
-        // Add-on channels (Stremio TV catalogs such as the CNCVerse bridge) belong to the Live TV
-        // guide, not Nuvio's Home row. Keep them out of Favorites, Recently watched and All here.
-        val homeChannels = input.channels.filter { it.addon == null }
-        val list = if (!s.homeRowEnabled || homeChannels.isEmpty()) emptyList()
-            else buildUi(homeChannels, input.user, s, homeRowGroup(s), "", true, exactGroup = true).channels
+        val list = if (!s.homeRowEnabled || input.channels.isEmpty()) emptyList()
+            else buildUi(input.channels, input.user, s, homeRowGroup(s), "", true, exactGroup = true).channels
         list to s
     }.flowOn(dispatcher).distinctUntilChanged()
         // Keep one result, rather than a queue of playlist-sized snapshots for a slow collector.
@@ -60,13 +57,13 @@ internal fun homeRowChannelSelections(
 
 // Keep in step with buildUi's saved-state reads (including its group preparation).
 // Retain only these collections, not older audio/quality/reminder maps from skipped saves.
-private fun rowUser(u: LiveUserState): LiveUserState = LiveUserState(
-    hiddenChannels = u.hiddenChannels, hiddenGroups = u.hiddenGroups,
-    hiddenPlaylists = u.hiddenPlaylists,
-    groupTagFilters = u.groupTagFilters,
+internal fun rowUser(u: LiveUserState): LiveUserState = LiveUserState(
+    hiddenChannels = u.hiddenChannels, hiddenGroups = u.hiddenGroups, hiddenPlaylists = u.hiddenPlaylists,
     favorites = u.favorites, recent = u.recent, lockedGroups = u.lockedGroups,
-    customGroups = u.customGroups, channelOrder = u.channelOrder,
-    channelCopies = u.channelCopies, groupOrder = u.groupOrder
+    customGroups = u.customGroups, channelOrder = u.channelOrder, ownOrderLists = u.ownOrderLists,
+    channelCopies = u.channelCopies, groupOrder = u.groupOrder,
+    // A copy spot's own rename/number/logo, applied when its row is built.
+    channelNames = u.channelNames, channelNumbers = u.channelNumbers, channelLogos = u.channelLogos
 )
 
 // buildUi / parental reads, plus every setting consumed by homeRow or its prefetcher.

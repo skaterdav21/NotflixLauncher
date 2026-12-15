@@ -4,7 +4,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.livetv.data.LiveTvPreferences
 import com.nuvio.tv.livetv.data.LiveTvRepository
-import com.nuvio.tv.livetv.model.ChannelGroup
 import com.nuvio.tv.livetv.model.EpgProgram
 import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.livetv.model.LiveTvSettings
@@ -44,7 +43,6 @@ class LiveTvHomeRowViewModel @Inject constructor(
     channelStore: com.nuvio.tv.livetv.data.LiveTvChannelStore,
     private val recorder: com.nuvio.tv.livetv.record.LiveTvRecorder,
     driveSync: com.nuvio.tv.livetv.sync.LiveTvDriveSync,
-    profileDrive: com.nuvio.tv.livetv.sync.ProfileDriveSyncManager,
     // Created with Home, so the player's settings and memory are in place before anything plays.
     @Suppress("unused") private val hooks: com.nuvio.tv.livetv.player.LiveTvPlayerHooks
 ) : ViewModel() {
@@ -64,9 +62,6 @@ class LiveTvHomeRowViewModel @Inject constructor(
         channelStore.displayChannels, userState, settings, viewModelScope
     )
 
-    /** The row's channel keys, kept so the periodic refresh loads only these channels. */
-    private val rowChannelKeys = MutableStateFlow<List<String>>(emptyList())
-
     val homeRow: StateFlow<List<LiveTvViewModel.HomeRowEntry>> = combine(
         rowChannels,
         repository.programs,
@@ -83,9 +78,7 @@ class LiveTvHomeRowViewModel @Inject constructor(
             val nxt = l.firstOrNull { it.startMs >= (cur?.stopMs ?: at) }
             LiveTvViewModel.HomeRowEntry(ch, moved(cur), moved(nxt))
         }
-        // Favorites are the viewer's own picks: a favorite whose guide has nothing listed right
-        // now must not drop out of the row. Only the other sources hide empty channels.
-        if (s.homeRowHidePlaceholders && homeRowGroup(s) != com.nuvio.tv.livetv.model.ChannelGroup.FAVORITES) {
+        if (s.homeRowHidePlaceholders) {
             entries = entries.filter { e -> e.now != null && !LiveTvRepository.isPlaceholderTitle(e.now.title) }
         }
         entries = when (s.homeRowSort) {
@@ -99,7 +92,6 @@ class LiveTvHomeRowViewModel @Inject constructor(
     init {
         // Google Drive sync (if connected): pick up a newer setup from another TV.
         driveSync.start()
-        profileDrive.start()
         repository.ensureLoaded(updateCheckDelayMs = 20_000)
         repository.refreshIfStale()
         viewModelScope.launch {
@@ -107,10 +99,9 @@ class LiveTvHomeRowViewModel @Inject constructor(
                 // Nothing to keep up to date while a movie or episode plays in Nuvio's player.
                 com.nuvio.tv.livetv.data.BackgroundWork.awaitIdle()
                 _now.value = System.currentTimeMillis()
-                // Only this row's channels: reading every channel here made Home wait behind
-                // the whole guide on a large playlist. The full guide is read when Live TV opens.
-                val keys = rowChannelKeys.value
-                if (keys.isNotEmpty()) repository.loadChannelsNow(keys)
+                // Keep the hours around now loaded from the guide database as time passes.
+                repository.loadChannelsNow(rowChannels.replayCache.lastOrNull()?.first.orEmpty().take(200).map { it.key })
+                repository.ensureRange(_now.value - 3 * 3_600_000L, _now.value + 12 * 3_600_000L)
                 delay(30_000)
             }
         }
@@ -118,10 +109,7 @@ class LiveTvHomeRowViewModel @Inject constructor(
         viewModelScope.launch {
             rowChannels.map { (list, s) -> list.take(200).map { it.key } }
                 .distinctUntilChanged()
-                .collectLatest { keys ->
-                    rowChannelKeys.value = keys
-                    if (keys.isNotEmpty()) { delay(1_500); repository.loadChannelsNow(keys) }
-                }
+                .collectLatest { keys -> if (keys.isNotEmpty()) { delay(1_500); repository.loadChannelsNow(keys) } }
         }
     }
 
@@ -135,7 +123,8 @@ class LiveTvHomeRowViewModel @Inject constructor(
                 repository.channels.value.firstOrNull { c -> c.key == it.channelKey }?.sourceId == channel.sourceId
         }?.let { rec ->
             if (playback.playingChannel?.key != channel.key) {
-                com.nuvio.tv.livetv.record.LiveTvNotice.show(
+                com.nuvio.tv.livetv.record.LiveTvNotice.showOnce(
+                    "rec-connection:${rec.id}",
                     "Recording \"${rec.title}\" is using a connection to this provider. If this channel doesn't play, your account may allow only one at a time."
                 )
             }

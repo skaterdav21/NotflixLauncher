@@ -22,7 +22,7 @@ enum class AppsBackdropMode(val key: String) {
 }
 
 /**
- * Launcher: settings for what fills the background of Home while an app on the Apps row has the highlight
+ * Settings for what fills the background of Home while an app on the Apps row has the highlight
  * ([AppsBackdropMode]). The custom picture is kept while another mode is chosen, so switching back finds it again.
  * Fork file; AppsRowBackdrop reads it and Settings → Launcher edits it.
  */
@@ -57,6 +57,9 @@ object AppsRowBackdropStore {
             loaded = true
         }
     }
+
+    /** Settings Sync wrote this from another TV: read it again. */
+    fun reload(context: Context) { loaded = false; ensureLoaded(context) }
 
     fun setMode(context: Context, mode: AppsBackdropMode) {
         ensureLoaded(context)

@@ -2,8 +2,6 @@
 <resources>
     <string name="iptv_storage_network_folder">"Netwerkmap (%1$s)"</string>
     <string name="iptv_settings_network_folder">"Netwerkmap"</string>
-    <string name="iptv_settings_network_folder_set_up">"Netwerkmap (NAS of computer)…"</string>
-    <string name="iptv_settings_network_folder_change">"Netwerkmap wijzigen…"</string>
     <string name="iptv_settings_network_folder_row_subtitle">"Elke opname wordt eerst hier opgeslagen; elk klaar deel wordt naar de netwerkmap gekopieerd, gecontroleerd en daarna van dit apparaat verwijderd."</string>
     <string name="iptv_settings_network_space">"Ruimte op dit apparaat"</string>
     <string name="iptv_settings_network_space_subtitle">"Het nieuwste deel van elke opname wacht hier tot het is gekopieerd. Is de netwerkmap een tijd onbereikbaar, dan stopt een opname netjes zodra dit vol is en houdt ze wat ze heeft."</string>
@@ -50,4 +48,12 @@
     <string name="iptv_network_find_create">"Maken"</string>
     <string name="iptv_network_find_bad_folder_name">"Typ een mapnaam zonder \\ / : * ? \" &lt; > of |"</string>
     <string name="iptv_network_find_loading_folders">"Mappen laden…"</string>
+    <string name="iptv_network_home_address">Thuisadres</string>
+    <string name="iptv_network_away_address">Adres onderweg (optioneel)</string>
+    <string name="iptv_network_away_hint">Tailscale-IP of hostnaam</string>
+    <string name="iptv_network_away_bad_address">Voer alleen het IP-adres of de hostnaam onderweg in.</string>
+    <string name="iptv_network_location">Locatie netwerkmap</string>
+    <string name="iptv_network_location_description">Wissel adressen voor dezelfde gedeelde map.</string>
+    <string name="iptv_network_location_home">Startscherm</string>
+    <string name="iptv_network_location_away">Onderweg</string>
 </resources>

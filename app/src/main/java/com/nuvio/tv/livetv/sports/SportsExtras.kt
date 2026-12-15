@@ -5,6 +5,7 @@ import org.json.JSONObject
 import java.text.SimpleDateFormat
 import java.util.Locale
 import java.util.TimeZone
+import com.nuvio.tv.R
 
 /*
  * More about a game, for the bottom of its page: the same ESPN summary the latest scoring comes
@@ -272,12 +273,12 @@ internal object SportsExtras {
 
     /** Half time, the second half, full time…: the breaks worth a line (null for anything else). */
     private fun breakName(slug: String, words: String): String? = when {
-        slug == "halftime" || slug == "end-1st-half" || words.contains("half time") || words.contains("halftime") -> "Half time"
-        slug.startsWith("start-2nd") -> "Second half"
-        slug.startsWith("start-extra") || slug == "start-1st-extra-time" -> "Extra time"
-        slug.startsWith("start-shootout") || slug.contains("shootout") && slug.startsWith("start") -> "Penalties"
+        slug == "halftime" || slug == "end-1st-half" || words.contains("half time") || words.contains("halftime") -> sportsText(R.string.sportsui_half_time)
+        slug.startsWith("start-2nd") -> sportsText(R.string.sportsui_second_half)
+        slug.startsWith("start-extra") || slug == "start-1st-extra-time" -> sportsText(R.string.sportsui_extra_time)
+        slug.startsWith("start-shootout") || slug.contains("shootout") && slug.startsWith("start") -> sportsText(R.string.sportsui_penalties)
         slug == "end-regular-time" || slug == "end-extra-time" || slug == "end-game" || slug == "end" ||
-            words.contains("full time") || words.contains("full-time") -> "Full time"
+            words.contains("full time") || words.contains("full-time") -> sportsText(R.string.sportsui_full_time)
         else -> null
     }
 
@@ -307,14 +308,14 @@ internal object SportsExtras {
                     // "Substitution, Arsenal. Harry Maguire replaces Bryan Mbeumo." — on first, off second.
                     val on = people.getOrNull(0) ?: Regex("""\.\s*(.+?) replaces""").find(k.s("text") ?: "")?.groupValues?.get(1)
                     val off = people.getOrNull(1) ?: Regex("""replaces (.+?)\.?$""").find(k.s("text") ?: "")?.groupValues?.get(1)
-                    GameMoment(clock, kind, home, on ?: "Substitution", off?.let { "Off: $it" })
+                    GameMoment(clock, kind, home, on ?: sportsText(R.string.sportsui_substitution), off?.let { sportsText(R.string.sportsui_off_player, it) })
                 }
                 MomentKind.GOAL -> {
                     val how = label.substringAfter(" - ", "").takeIf { it.isNotBlank() && label.contains(" - ") }
                     val own = words.contains("own goal") || words.contains("own-goal")
                     val assist = people.getOrNull(1)?.takeIf { !own }
-                    GameMoment(clock, kind, home, people.firstOrNull() ?: label.ifBlank { "Goal" },
-                        listOfNotNull(if (own) "Own goal" else how, assist?.let { "Assist: $it" }, k.s("detail")).joinToString(" · ").ifBlank { null })
+                    GameMoment(clock, kind, home, people.firstOrNull() ?: label.ifBlank { sportsText(R.string.sportsui_goal) },
+                        listOfNotNull(if (own) sportsText(R.string.sportsui_own_goal) else how, assist?.let { sportsText(R.string.sportsui_assist, it) }, k.s("detail")).joinToString(" · ").ifBlank { null })
                 }
                 else -> GameMoment(clock, kind, home, people.firstOrNull() ?: k.s("shortText") ?: label, k.s("detail"))
             }

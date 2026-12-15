@@ -357,7 +357,7 @@ internal fun ColorOption(
 
     Card(
         onClick = onClick,
-        modifier = Modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
+        modifier = Modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
             .size(NuvioTheme.spacing.xxxl)
             .then(modifier)
             .onFocusChanged { isFocused = it.isFocused }

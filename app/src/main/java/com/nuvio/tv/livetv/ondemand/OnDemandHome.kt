@@ -123,7 +123,7 @@ object VodHomeIds {
      *  logo, description, rating), otherwise the provider's own name and picture. With
      *  [posterPattern], your poster provider's pictures, as on your addons' rows. With [wide],
      *  a wide card showing the backdrop (a row set to wide cards). The provider's own synopsis
-     *  and backdrop fill gaps ([VodExtras]). */
+     *  fills a missing one ([VodExtras]). */
     fun toMeta(item: VodItem, matched: MetaPreview?, poster: String?, name: String, posterPattern: String = "", wide: Boolean = false): MetaPreview =
         VodExtras.decorate(item, card(item, matched, poster, name, posterPattern, wide))
 
@@ -188,19 +188,6 @@ object VodHomeIds {
         // page; without this, Modern stopped every On Demand row at its first 30 titles.
         supportsSkip = true
     )
-
-    /** Whether a watch-progress content id belongs to an On Demand title. */
-    fun isOnDemandContentId(contentId: String?): Boolean = contentId?.startsWith(PREFIX) == true
-
-    /**
-     * The provider item UID behind a watch-progress content id. Series episode keys may carry
-     * a "_s<season>e<episode>" suffix; the base UID is what the On Demand database knows.
-     */
-    fun uidOfProgress(contentId: String): String? {
-        if (!contentId.startsWith(PREFIX)) return null
-        val raw = contentId.removePrefix(PREFIX)
-        return raw.substringBefore("_s").takeIf { it.isNotBlank() }
-    }
 }
 
 

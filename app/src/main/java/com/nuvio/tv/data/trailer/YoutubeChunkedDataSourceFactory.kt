@@ -58,6 +58,10 @@ class YoutubeChunkedDataSourceFactory(
             val uri = dataSpec.uri
             val host = uri.host.orEmpty()
             isYouTubeStream = host.contains("googlevideo.com")
+            // Streams from the OneTube fallback need the user-agent of the client that asked for them.
+            TrailerStreamHeaders.headersFor(uri.toString())?.forEach { (name, value) ->
+                upstream.setRequestProperty(name, value)
+            }
 
             if (!isYouTubeStream) {
                 return upstream.open(dataSpec)

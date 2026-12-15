@@ -1,7 +1,5 @@
 package com.nuvio.tv.livetv.ondemand
 
-import android.app.Application
-
 import org.junit.After
 import org.junit.Assert.*
 import org.junit.Before
@@ -13,7 +11,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.SQLiteMode
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = Application::class, manifest = Config.NONE, sdk = [28])
+@Config(manifest = Config.NONE, sdk = [28])
 @SQLiteMode(SQLiteMode.Mode.NATIVE)
 class OnDemandImportTest {
     private lateinit var db: OnDemandDatabase

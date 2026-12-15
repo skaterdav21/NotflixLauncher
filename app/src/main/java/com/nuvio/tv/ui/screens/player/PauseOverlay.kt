@@ -4,7 +4,6 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -49,7 +48,6 @@ import androidx.compose.ui.platform.LocalContext
 import com.nuvio.tv.domain.model.MetaCastMember
 import android.text.format.DateFormat
 import java.util.Date
-import java.util.Locale
 import kotlinx.coroutines.delay
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
@@ -71,10 +69,7 @@ fun PauseOverlay(
     description: String?,
     cast: List<MetaCastMember>,
     modifier: Modifier = Modifier,
-    showClock: Boolean = true,
-    /** Time left in the video; the overlay shows when it ends at the current speed. */
-    remainingMs: Long = 0L,
-    playbackSpeed: Float = 1f
+    showClock: Boolean = true
 ) {
     var selectedCastMember by remember { mutableStateOf<MetaCastMember?>(null) }
 
@@ -84,9 +79,6 @@ fun PauseOverlay(
         modifier = modifier,
         captureKeys = false,
         dismissOnBackgroundClick = true,
-        // Less intrusive: no flat tint over the frame, just a dark gradient behind the title block.
-        overlayTint = Color.Transparent,
-        scrimFromBottom = true,
         contentPadding = androidx.compose.foundation.layout.PaddingValues(
             start = NuvioTheme.spacing.huge,
             end = NuvioTheme.spacing.huge,
@@ -94,13 +86,8 @@ fun PauseOverlay(
             bottom = 120.dp
         ),
         topEndContent = {
-            Column(horizontalAlignment = Alignment.End) {
-                if (showClock) {
-                    PauseOverlayClock()
-                }
-                if (remainingMs > 0L) {
-                    PauseEndsAt(remainingMs = remainingMs, playbackSpeed = playbackSpeed)
-                }
+            if (showClock) {
+                PauseOverlayClock()
             }
         }
     ) {
@@ -153,25 +140,6 @@ private fun PauseOverlayClock(modifier: Modifier = Modifier) {
             fontSize = 34.sp
         ),
         color = Color.White.copy(alpha = 0.95f),
-        modifier = modifier
-    )
-}
-
-/** "Ends at 9:42 PM": now plus the time left, scaled by playback speed. */
-@Composable
-private fun PauseEndsAt(remainingMs: Long, playbackSpeed: Float, modifier: Modifier = Modifier) {
-    val context = LocalContext.current
-    val formatter = remember(context) { DateFormat.getTimeFormat(context) }
-    val speed = playbackSpeed.takeIf { it > 0f } ?: 1f
-    var nowMillis by remember { mutableStateOf(System.currentTimeMillis()) }
-    LaunchedEffect(remainingMs) {
-        nowMillis = System.currentTimeMillis()
-    }
-    val endsAt = nowMillis + (remainingMs / speed).toLong()
-    Text(
-        text = stringResource(R.string.pause_ends_at, formatter.format(Date(endsAt))),
-        style = MaterialTheme.typography.bodyLarge,
-        color = Color.White.copy(alpha = 0.8f),
         modifier = modifier
     )
 }
@@ -292,7 +260,7 @@ private fun PauseMetadataView(
                 LazyRow(
                     horizontalArrangement = Arrangement.spacedBy(14.dp),
                     content = {
-                        items(cast.take(8)) { member ->
+                        items(mergePauseCast(cast).take(8)) { member ->
                             CastChip(member = member, onClick = { onCastSelected(member) })
                         }
                     }
@@ -399,4 +367,31 @@ private fun CastDetailView(
             }
         }
     }
+}
+
+/**
+ * Directors, writers and actors arrive as one list, so a person credited more than once (for example
+ * a director who also acts) would get one chip per credit. Keep one entry per person, in first-seen
+ * order, with their roles joined.
+ */
+internal fun mergePauseCast(cast: List<MetaCastMember>): List<MetaCastMember> {
+    val merged = LinkedHashMap<String, MetaCastMember>()
+    for (member in cast) {
+        val key = member.tmdbId?.let { "tmdb:$it" } ?: "name:${member.name.trim().lowercase()}"
+        val existing = merged[key]
+        if (existing == null) {
+            merged[key] = member
+            continue
+        }
+        val roles = listOfNotNull(existing.character, member.character)
+            .flatMap { it.split(" / ") }
+            .map { it.trim() }
+            .filter { it.isNotEmpty() }
+            .distinctBy { it.lowercase() }
+        merged[key] = existing.copy(
+            character = roles.joinToString(" / ").ifEmpty { null },
+            photo = existing.photo ?: member.photo
+        )
+    }
+    return merged.values.toList()
 }

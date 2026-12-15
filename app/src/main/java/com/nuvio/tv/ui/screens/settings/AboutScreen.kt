@@ -23,7 +23,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.BugReport
 import androidx.compose.material.icons.filled.OpenInNew
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -39,7 +38,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringArrayResource
@@ -56,6 +54,7 @@ import com.nuvio.tv.ui.components.MemberBrandWordmark
 import com.nuvio.tv.updater.NotflixUpdateSource
 
 private const val NuvioPrivacyPolicyUrl = "https://nuvio.tv/privacy-policy"
+import androidx.compose.material.icons.automirrored.filled.OpenInNew
 
 @Composable
 fun AboutScreen(
@@ -109,7 +108,6 @@ fun AboutSettingsContent(
     val whatsNewItems = stringArrayResource(R.array.notflix_whats_new_items).toList()
     val aboutScrollState = rememberScrollState()
     var firstRowFocused by remember { mutableStateOf(false) }
-    var showDebugReportDialog by remember { mutableStateOf(false) }
     val firstRowModifier = Modifier.onFocusChanged { firstRowFocused = it.isFocused }
     val defaultBringIntoViewSpec = LocalBringIntoViewSpec.current
     val aboutBringIntoViewSpec = remember(aboutScrollState, defaultBringIntoViewSpec) {
@@ -231,7 +229,7 @@ fun AboutSettingsContent(
                                 settingId = "AboutScreen.about_privacy_policy",
                                 title = stringResource(R.string.about_privacy_policy),
                                 subtitle = stringResource(R.string.about_privacy_policy_subtitle),
-                                trailingIcon = Icons.Default.OpenInNew,
+                                trailingIcon = Icons.AutoMirrored.Filled.OpenInNew,
                                 modifier = if (!updatesFocusable) {
                                     firstRowModifier.then(
                                         if (initialFocusRequester != null) Modifier.focusRequester(initialFocusRequester)
@@ -271,23 +269,12 @@ fun AboutSettingsContent(
                                 trailingIcon = Icons.AutoMirrored.Filled.KeyboardArrowRight,
                                 onClick = onNavigateToLicensesAttributions
                             )
-
-                            SettingsActionRow(
-                                title = stringResource(R.string.about_send_debug_report),
-                                subtitle = stringResource(R.string.about_send_debug_report_subtitle),
-                                leadingIcon = Icons.Default.BugReport,
-                                onClick = { showDebugReportDialog = true }
-                            )
                         }
                     }
                 }
                 SettingsVerticalScrollIndicators(state = aboutScrollState)
             }
         }
-    }
-
-    if (showDebugReportDialog) {
-        DebugReportDialog(onDismiss = { showDebugReportDialog = false })
     }
 
     // M54: with Notflix active and no repository yet, privacy is explained inside the app.

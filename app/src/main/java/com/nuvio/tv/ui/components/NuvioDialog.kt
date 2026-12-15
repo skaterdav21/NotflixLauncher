@@ -4,7 +4,6 @@ import com.nuvio.tv.mobile.mobileSemanticTapFork
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.contentTextDirection
 
-import android.os.SystemClock
 import android.view.KeyEvent as AndroidKeyEvent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -17,8 +16,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -34,6 +31,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
@@ -58,7 +56,6 @@ fun NuvioDialog(
     containerCornerRadius: Dp = NuvioTheme.radii.xl,
     contentPadding: Dp = NuvioTheme.spacing.xl,
     contentSpacing: Dp = NuvioTheme.spacing.lg,
-    scrollContent: Boolean = false,
     backgroundContent: @Composable BoxScope.() -> Unit = {},
     content: @Composable ColumnScope.() -> Unit
 ) {
@@ -79,7 +76,11 @@ fun NuvioDialog(
         Box(
             modifier = Modifier
                 .mobileSemanticTapFork()
-                .width(width)
+                // Unspecified: as wide as the content (a menu's longest row), within reason.
+                .then(
+                    if (width != Dp.Unspecified) Modifier.width(width)
+                    else Modifier.widthIn(min = 280.dp, max = 460.dp).width(androidx.compose.foundation.layout.IntrinsicSize.Max)
+                )
                 .heightIn(max = maxDialogHeight)
                 .clip(containerShape)
                 .then(backgroundModifier)
@@ -102,15 +103,10 @@ fun NuvioDialog(
                 }
         ) {
             backgroundContent()
-            val contentModifier = Modifier
-                .fillMaxWidth()
-                .padding(contentPadding)
             Column(
-                modifier = if (scrollContent) {
-                    contentModifier.verticalScroll(rememberScrollState())
-                } else {
-                    contentModifier
-                },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(contentPadding),
                 verticalArrangement = Arrangement.spacedBy(contentSpacing)
             ) {
                 if (title.isNotBlank()) {

@@ -2,8 +2,6 @@
 <resources>
     <string name="iptv_storage_network_folder">"Thư mục mạng (%1$s)"</string>
     <string name="iptv_settings_network_folder">"Thư mục mạng"</string>
-    <string name="iptv_settings_network_folder_set_up">"Thư mục mạng (NAS hoặc máy tính)…"</string>
-    <string name="iptv_settings_network_folder_change">"Đổi thư mục mạng…"</string>
     <string name="iptv_settings_network_folder_row_subtitle">"Mỗi bản ghi được lưu ở đây trước; từng phần xong được chép sang thư mục mạng, kiểm tra, rồi xóa khỏi thiết bị này."</string>
     <string name="iptv_settings_network_space">"Dung lượng dùng trên thiết bị này"</string>
     <string name="iptv_settings_network_space_subtitle">"Phần mới nhất của mỗi bản ghi chờ ở đây cho tới khi được chép. Nếu thư mục mạng không kết nối được một lúc, bản ghi sẽ dừng gọn khi chỗ này đầy, giữ lại những gì đã có."</string>
@@ -50,4 +48,12 @@
     <string name="iptv_network_find_create">"Tạo"</string>
     <string name="iptv_network_find_bad_folder_name">"Nhập tên thư mục không có \\ / : * ? \" &lt; > hoặc |"</string>
     <string name="iptv_network_find_loading_folders">"Đang tải thư mục…"</string>
+    <string name="iptv_network_home_address">Địa chỉ nhà</string>
+    <string name="iptv_network_away_address">Địa chỉ từ xa (tùy chọn)</string>
+    <string name="iptv_network_away_hint">IP hoặc tên máy chủ Tailscale</string>
+    <string name="iptv_network_away_bad_address">Chỉ nhập địa chỉ IP Away hoặc tên máy chủ.</string>
+    <string name="iptv_network_location">Vị trí Thư mục mạng</string>
+    <string name="iptv_network_location_description">Chuyển đổi địa chỉ cho cùng thư mục chia sẻ.</string>
+    <string name="iptv_network_location_home">Trang chủ</string>
+    <string name="iptv_network_location_away">Ngoài nhà</string>
 </resources>

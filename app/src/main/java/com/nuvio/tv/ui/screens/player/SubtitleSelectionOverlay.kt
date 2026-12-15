@@ -4,6 +4,7 @@ package com.nuvio.tv.ui.screens.player
 
 import com.nuvio.tv.mobile.mobileScrollX
 import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.ui.util.isRtlLayout
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import android.util.Log
@@ -13,31 +14,12 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.ui.draw.alpha
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.foundation.layout.height
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.material.icons.filled.ChevronRight
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.runtime.withFrameNanos
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.sp
-import com.nuvio.tv.ui.components.GlassFill
-import com.nuvio.tv.ui.components.GlassRimColor
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
@@ -65,6 +47,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.focusGroup
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
@@ -106,244 +90,6 @@ import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.screens.player.autosync.AutoSyncStatusIndicator
 import com.nuvio.tv.ui.screens.player.autosync.AutoSyncedChip
 
-/**
- * The small subtitle picker from the player's CC button: one card with Off and every language's
- * tracks in a scrolling list (a language is a small heading over its tracks), then Manual Sync and
- * Subtitle Settings. Picking a track selects it straight away.
- */
-@Composable
-internal fun SubtitleQuickMenu(
-    visible: Boolean,
-    internalTracks: List<TrackInfo>,
-    selectedInternalIndex: Int,
-    addonSubtitles: List<Subtitle>,
-    selectedAddonSubtitle: Subtitle?,
-    installedSubtitleAddonOrder: List<String>,
-    subtitleStyle: SubtitleStyleSettings,
-    onInternalTrackSelected: (Int) -> Unit,
-    onAddonSubtitleSelected: (Subtitle) -> Unit,
-    onDisableSubtitles: () -> Unit,
-    onManualSync: () -> Unit,
-    onSubtitleSettings: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    val offLabel = stringResource(R.string.subtitle_off)
-    val unknownLabel = stringResource(R.string.subtitle_language_unknown)
-    val builtInLabel = stringResource(R.string.subtitle_built_in)
-    val forcedLabel = stringResource(R.string.sub_forced_lang)
-    val selectedKey = selectedSubtitleLanguageKey(internalTracks, selectedInternalIndex, selectedAddonSubtitle)
-    val selectedOptionId = selectedSubtitleOptionId(internalTracks, selectedInternalIndex, selectedAddonSubtitle)
-    // The device's language, the preferred subtitle languages and the one playing are shown straight away;
-    // every other language sits behind a "More languages" row. Each language is one collapsible group.
-    val deviceLanguageKey = remember { normalizeOverlayLanguageKey(java.util.Locale.getDefault().language) }
-    val groups = remember(
-        visible, internalTracks, addonSubtitles, selectedKey, selectedOptionId, subtitleStyle,
-        installedSubtitleAddonOrder, deviceLanguageKey
-    ) {
-        val primaryKeys = (
-            listOf(deviceLanguageKey) + preferredOverlayLanguageOrder(
-                preferredLanguage = subtitleStyle.preferredLanguage,
-                secondaryPreferredLanguage = subtitleStyle.secondaryPreferredLanguage
-            )
-        ).toSet()
-        buildSubtitleLanguageRailItems(
-            internalTracks = internalTracks,
-            addonSubtitles = addonSubtitles,
-            preferredLanguage = subtitleStyle.preferredLanguage,
-            secondaryPreferredLanguage = subtitleStyle.secondaryPreferredLanguage,
-            showOnlyPreferredLanguages = false,
-            currentLanguageKey = selectedKey,
-            noneLabel = offLabel,
-            unknownLabel = unknownLabel
-        ).filter { it.key != SubtitleOffLanguageKey }.mapNotNull { language ->
-            val options = buildSubtitleOptionRailItems(
-                selectedLanguageKey = language.key,
-                internalTracks = internalTracks,
-                addonSubtitles = addonSubtitles,
-                installedAddonOrder = installedSubtitleAddonOrder,
-                selectedOptionId = selectedOptionId,
-                builtInLabel = builtInLabel,
-                forcedLabel = forcedLabel,
-                unknownLabel = unknownLabel
-            )
-            if (options.isEmpty()) {
-                null
-            } else {
-                SubtitleLanguageGroup(
-                    key = language.key,
-                    label = language.label,
-                    options = options,
-                    isPrimary = language.key in primaryKeys || language.key == selectedKey
-                )
-            }
-        }
-    }
-    // Groups the viewer has tapped open/closed (primary groups start open, the others start closed).
-    var toggledKeys by remember { mutableStateOf(emptySet<String>()) }
-    var showAllLanguages by rememberSaveable { mutableStateOf(false) }
-    val rows = remember(groups, toggledKeys, showAllLanguages) {
-        buildList<QuickSubtitleRow> {
-            fun addGroup(group: SubtitleLanguageGroup) {
-                val expanded = group.key in toggledKeys
-                add(QuickSubtitleRow.Heading(group.key, group.label, group.options.size, expanded))
-                if (expanded) group.options.forEach { add(QuickSubtitleRow.Track(it)) }
-            }
-            val (primary, others) = groups.partition { it.isPrimary }
-            primary.forEach { addGroup(it) }
-            if (others.isNotEmpty()) {
-                add(QuickSubtitleRow.More(others.size, showAllLanguages))
-                if (showAllLanguages) others.forEach { addGroup(it) }
-            }
-        }
-    }
-    val firstFocus = remember { FocusRequester() }
-    LaunchedEffect(visible) {
-        if (visible) {
-            withFrameNanos { }
-            runCatching { firstFocus.requestFocus() }
-        }
-    }
-
-    AnimatedVisibility(visible = visible, modifier = modifier, enter = fadeIn(), exit = fadeOut()) {
-        Box(Modifier.fillMaxSize()) {
-            Column(
-                Modifier
-                    .align(Alignment.BottomEnd)
-                    .padding(bottom = 80.dp, end = 24.dp)
-                    .width(280.dp)
-                    .clip(RoundedCornerShape(20.dp))
-                    .background(GlassFill, RoundedCornerShape(20.dp))
-                    .border(NuvioTheme.spacing.hairline, GlassRimColor, RoundedCornerShape(20.dp))
-                    .padding(vertical = 12.dp, horizontal = 8.dp)
-            ) {
-                Text(
-                    text = stringResource(R.string.subtitle_dialog_title).uppercase(),
-                    color = Color.White,
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.padding(start = 18.dp, top = 6.dp, bottom = 6.dp)
-                )
-                LazyColumn(modifier = Modifier.heightIn(max = 240.dp)) {
-                    item(key = "off") {
-                        SubtitleQuickRow(
-                            label = offLabel,
-                            selected = selectedKey == SubtitleOffLanguageKey,
-                            onClick = onDisableSubtitles,
-                            modifier = Modifier.focusRequester(firstFocus),
-                            trailingIcon = if (selectedKey == SubtitleOffLanguageKey) Icons.Filled.Check else null
-                        )
-                    }
-                    items(rows) { row ->
-                        when (row) {
-                            is QuickSubtitleRow.Heading -> SubtitleQuickRow(
-                                label = "${row.label} · ${row.count}",
-                                selected = false,
-                                onClick = {
-                                    toggledKeys = if (row.key in toggledKeys) toggledKeys - row.key else toggledKeys + row.key
-                                },
-                                trailingIcon = if (row.expanded) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown
-                            )
-                            is QuickSubtitleRow.More -> SubtitleQuickRow(
-                                label = stringResource(R.string.subtitle_quick_more_languages, row.count),
-                                selected = false,
-                                onClick = { showAllLanguages = !showAllLanguages },
-                                trailingIcon = if (row.showing) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown
-                            )
-                            is QuickSubtitleRow.Track -> {
-                                val option = row.option
-                                SubtitleQuickRow(
-                                    label = option.title,
-                                    selected = option.isSelected,
-                                    subtitle = option.sourceLabel,
-                                    onClick = {
-                                        when (option.kind) {
-                                            SubtitleOptionKind.INTERNAL -> option.internalTrackIndex?.let(onInternalTrackSelected)
-                                            SubtitleOptionKind.ADDON -> option.addonSubtitle?.let(onAddonSubtitleSelected)
-                                        }
-                                    },
-                                    trailingIcon = if (option.isSelected) Icons.Filled.Check else null
-                                )
-                            }
-                        }
-                    }
-                }
-                Box(
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 18.dp, vertical = 8.dp)
-                        .height(1.dp)
-                        .background(Color(0x33FFFFFF))
-                )
-                SubtitleQuickRow(
-                    label = stringResource(R.string.subtitle_quick_manual_sync),
-                    selected = false,
-                    onClick = onManualSync,
-                    subtitle = stringResource(R.string.subtitle_quick_manual_sync_hint),
-                    trailingIcon = Icons.Filled.ChevronRight
-                )
-                SubtitleQuickRow(
-                    label = stringResource(R.string.subtitle_quick_settings),
-                    selected = false,
-                    onClick = onSubtitleSettings,
-                    trailingIcon = Icons.Filled.Settings
-                )
-            }
-        }
-    }
-}
-
-/** A row of the subtitle picker's list: a language heading, or one track of that language. */
-private data class SubtitleLanguageGroup(
-    val key: String,
-    val label: String,
-    val options: List<SubtitleOptionRailItem>,
-    val isPrimary: Boolean
-)
-
-private sealed interface QuickSubtitleRow {
-    data class Heading(val key: String, val label: String, val count: Int, val expanded: Boolean) : QuickSubtitleRow
-    data class Track(val option: SubtitleOptionRailItem) : QuickSubtitleRow
-    data class More(val count: Int, val showing: Boolean) : QuickSubtitleRow
-}
-
-/** One row of the quick menu: a light glass pill when focused, with white text. */
-@Composable
-private fun SubtitleQuickRow(
-    label: String,
-    selected: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    subtitle: String? = null,
-    trailingIcon: ImageVector? = null
-) {
-    var focused by remember { mutableStateOf(false) }
-    Row(
-        modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(14.dp))
-            .background(if (focused) Color(0x33FFFFFF) else Color.Transparent, RoundedCornerShape(14.dp))
-            .onFocusChanged { focused = it.isFocused }
-            .clickable(onClick = onClick)
-            .padding(horizontal = 18.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Column(Modifier.weight(1f)) {
-            Text(
-                text = label,
-                color = if (focused || selected) Color.White else Color(0xD9FFFFFF),
-                fontSize = 15.sp,
-                fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-            if (subtitle != null) {
-                Text(text = subtitle, color = Color(0x99FFFFFF), fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            }
-        }
-        trailingIcon?.let { Icon(it, contentDescription = null, tint = Color.White) }
-    }
-}
-
 private const val SubtitleOffLanguageKey = "__off__"
 private const val SubtitleUnknownLanguageKey = "__unknown__"
 private const val SubtitleFocusTag = "SubtitleFocus"
@@ -380,7 +126,7 @@ internal fun SubtitleSelectionOverlay(
     var persistedStyleFocusKey by rememberSaveable { mutableStateOf<String?>(null) }
     val sessionPreferredLanguage = remember(visible) { subtitleStyle.preferredLanguage }
     val sessionSecondaryPreferredLanguage = remember(visible) { subtitleStyle.secondaryPreferredLanguage }
-    val sessionShowOnlyPreferredLanguages = remember(visible) { subtitleStyle.showOnlyPreferredLanguages }
+    val sessionShowOnlyPreferredLanguages = remember(visible) { subtitleStyle.filtersToPreferredLanguages }
     val sessionSelectedInternalIndex = remember(visible) { selectedInternalIndex }
     val sessionInternalTracks = remember(visible) { internalTracks.map(TrackInfo::copy) }
     val sessionAddonSubtitles = remember(visible, addonSubtitles) { addonSubtitles.map(Subtitle::copy) }
@@ -666,10 +412,7 @@ internal fun SubtitleSelectionOverlay(
         onDismiss = onDismiss,
         modifier = modifier,
         captureKeys = false,
-        // Side drawer: the three rails sit in a translucent panel on the right; the video shows on the left.
-        drawerEnd = true,
-        overlayTint = Color.Black.copy(alpha = 0.08f),
-        contentPadding = PaddingValues(start = 160.dp, end = 24.dp, top = 24.dp, bottom = 24.dp)
+        contentPadding = PaddingValues(start = 52.dp, end = 52.dp, top = 36.dp, bottom = 76.dp)
     ) {
         LaunchedEffect(visible, combinedTabs) {
             if (!visible || combinedTabs) return@LaunchedEffect
@@ -741,16 +484,7 @@ internal fun SubtitleSelectionOverlay(
             pendingStyleFocusKey = null
         }
 
-        Column(
-            verticalArrangement = Arrangement.Top,
-            modifier = Modifier
-                .align(Alignment.CenterEnd)
-                // Sits close to the right edge, with a buffer above and below.
-                .padding(end = 8.dp, top = 24.dp, bottom = 40.dp)
-                .fillMaxHeight()
-                .background(Color(0xE0101014), RoundedCornerShape(16.dp))
-                .padding(NuvioTheme.spacing.md)
-        ) {
+        Column(verticalArrangement = Arrangement.Bottom) {
             if (com.nuvio.tv.ui.appearance.LocalNotflixPresentation.current.active && onSwitchToAudio != null) {
                 NotflixAudioSubtitleTabs(audioSelected = false, onAudio = onSwitchToAudio, onSubtitles = {})
             }
@@ -761,7 +495,7 @@ internal fun SubtitleSelectionOverlay(
                 modifier = Modifier.padding(bottom = NuvioTheme.spacing.md)
             )
 
-            Row(modifier = Modifier.mobileScrollX(), horizontalArrangement = Arrangement.spacedBy(14.dp)) { // Fork: scrolls sideways in the mobile view
+            Row(modifier = Modifier.mobileScrollX(), horizontalArrangement = Arrangement.spacedBy(14.dp)) { // Scrolls sideways in the mobile view
                 SubtitleLanguageRail(
                     items = languageItems,
                     selectedLanguageKey = selectedLanguageKey,
@@ -819,6 +553,7 @@ internal fun SubtitleSelectionOverlay(
                     SubtitleOptionsRail(
                         selectedLanguageKey = selectedLanguageKey,
                         options = subtitleOptions,
+                        hasAvailableLanguages = languageItems.size > 1,
                         isLoadingAddons = sessionIsLoadingAddons,
                         listState = optionListState,
                         itemFocusRequesters = optionItemRequesters,
@@ -960,7 +695,7 @@ private fun SubtitleLanguageRail(
         onFocusRequestConsumed()
     }
 
-    RailColumn(width = com.nuvio.tv.mobile.mobileDp(200.dp, 120.dp), title = stringResource(R.string.subtitle_tab_languages)) { // Fork: narrower in the mobile view
+    RailColumn(width = com.nuvio.tv.mobile.mobileDp(200.dp, 120.dp), title = stringResource(R.string.subtitle_tab_languages)) { // Narrower in the mobile view
         LazyColumn(
             state = listState,
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs),
@@ -986,6 +721,7 @@ private fun SubtitleLanguageRail(
 private fun SubtitleOptionsRail(
     selectedLanguageKey: String,
     options: List<SubtitleOptionRailItem>,
+    hasAvailableLanguages: Boolean,
     isLoadingAddons: Boolean,
     listState: LazyListState,
     itemFocusRequesters: Map<String, FocusRequester>,
@@ -1040,18 +776,18 @@ private fun SubtitleOptionsRail(
         onFocusRequestConsumed()
     }
 
-    RailColumn(width = com.nuvio.tv.mobile.mobileDp(300.dp, 190.dp), title = stringResource(R.string.subtitle_dialog_title)) { // Fork: narrower in the mobile view
+    RailColumn(width = com.nuvio.tv.mobile.mobileDp(300.dp, 190.dp), title = stringResource(R.string.subtitle_dialog_title)) { // Narrower in the mobile view
         when {
-            selectedLanguageKey == SubtitleOffLanguageKey -> {
+            selectedLanguageKey == SubtitleOffLanguageKey && hasAvailableLanguages -> {
                 OverlayEmptyCard(text = stringResource(R.string.subtitle_none))
             }
 
             options.isEmpty() && isLoadingAddons -> {
-                OverlayLoadingCard(text = stringResource(R.string.subtitle_loading_addon))
+                OverlayLoadingCard()
             }
 
             options.isEmpty() -> {
-                OverlayEmptyCard(text = stringResource(R.string.subtitle_no_addon))
+                OverlayEmptyCard(text = stringResource(R.string.subtitle_no_subtitles_found))
             }
 
             else -> {
@@ -1106,7 +842,7 @@ private fun SubtitleStyleRail(
     isStyleDisabledByLibass: Boolean = false,
     supportsAssStyleCustomization: Boolean = false
 ) {
-    val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val isRtl = isRtlLayout()
     val moveLeftKey = if (isRtl) android.view.KeyEvent.KEYCODE_DPAD_RIGHT else android.view.KeyEvent.KEYCODE_DPAD_LEFT
     val dispatchStyleEvent: (PlayerEvent) -> Unit = { event ->
         if (!isStyleDisabledByLibass) {
@@ -1125,7 +861,7 @@ private fun SubtitleStyleRail(
         Modifier
     }
     RailColumn(
-        width = 260.dp,
+        width = 280.dp,
         title = stringResource(R.string.subtitle_style_title)
     ) {
         LazyColumn(
@@ -1133,14 +869,14 @@ private fun SubtitleStyleRail(
             verticalArrangement = Arrangement.spacedBy(10.dp),
             contentPadding = PaddingValues(bottom = NuvioTheme.spacing.sm),
             modifier = Modifier
-                .heightIn(max = 560.dp)
+                .heightIn(max = 720.dp)
         ) {
             item {
                 Card(
                     onClick = { onEvent(PlayerEvent.OnShowSubtitleDelayOverlay) },
                     colors = overlayCardColors(selected = false),
                     shape = CardDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
-                    modifier = Modifier.mobileTap(onClick = { onEvent(PlayerEvent.OnShowSubtitleDelayOverlay) }) // Fork: a finger tap in the mobile view
+                    modifier = Modifier.mobileTap(onClick = { onEvent(PlayerEvent.OnShowSubtitleDelayOverlay) }) // A finger tap in the mobile view
                         .fillMaxWidth()
                         .focusRequester(requireNotNull(focusRequesters[StyleFocusKey.DelaySet]))
                         .onPreviewKeyEvent { event ->
@@ -1201,16 +937,6 @@ private fun SubtitleStyleRail(
                 }
             }
             item {
-                SubtitleFontStyleCard(
-                    subtitleStyle = subtitleStyle,
-                    focusRequesters = focusRequesters,
-                    onMoveLeft = onMoveLeft,
-                    onFocused = onStyleFocused,
-                    onEvent = dispatchStyleEvent,
-                    modifier = styleCardModifier
-                )
-            }
-            item {
                 OverlaySectionCard(
                     title = stringResource(R.string.subtitle_style_font_size)
                 ) {
@@ -1226,6 +952,16 @@ private fun SubtitleStyleRail(
                         onFocusChanged = onStyleFocused
                     )
                 }
+            }
+            item {
+                SubtitleFontStyleCard(
+                    subtitleStyle = subtitleStyle,
+                    focusRequesters = focusRequesters,
+                    onMoveLeft = onMoveLeft,
+                    onFocused = onStyleFocused,
+                    onEvent = dispatchStyleEvent,
+                    modifier = styleCardModifier
+                )
             }
             item {
                 OverlaySectionCard(
@@ -1393,7 +1129,7 @@ private fun SubtitleStyleRail(
                     onClick = { dispatchStyleEvent(PlayerEvent.OnResetSubtitleDefaults) },
                     colors = overlayCardColors(selected = false),
                     shape = CardDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
-                    modifier = Modifier.mobileTap(onClick = { dispatchStyleEvent(PlayerEvent.OnResetSubtitleDefaults) }) // Fork: a finger tap in the mobile view
+                    modifier = Modifier.mobileTap(onClick = { dispatchStyleEvent(PlayerEvent.OnResetSubtitleDefaults) }) // A finger tap in the mobile view
                         .then(styleCardModifier)
                         .focusRequester(requireNotNull(focusRequesters[StyleFocusKey.Reset]))
                         .onPreviewKeyEvent { event ->
@@ -1458,12 +1194,12 @@ private fun SubtitleLanguageCard(
     onFocused: () -> Unit
 ) {
     val textColor = if (isSelected) NuvioTheme.colors.OnSecondary else Color.White
-    val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val isRtl = isRtlLayout()
     val moveToOptionsKey = if (isRtl) android.view.KeyEvent.KEYCODE_DPAD_LEFT else android.view.KeyEvent.KEYCODE_DPAD_RIGHT
 
     Card(
         onClick = onClick,
-        modifier = Modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
+        modifier = Modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
             .fillMaxWidth()
             .semantics {
                 role = Role.RadioButton
@@ -1541,14 +1277,14 @@ private fun SubtitleOptionCard(
     } else {
         NuvioTheme.colors.TextTertiary
     }
-    val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val isRtl = isRtlLayout()
     val moveLeftKey = if (isRtl) android.view.KeyEvent.KEYCODE_DPAD_RIGHT else android.view.KeyEvent.KEYCODE_DPAD_LEFT
     val moveRightKey = if (isRtl) android.view.KeyEvent.KEYCODE_DPAD_LEFT else android.view.KeyEvent.KEYCODE_DPAD_RIGHT
 
     Card(
         onClick = onClick,
         onLongClick = onLongClick,
-        modifier = Modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
+        modifier = Modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
             .fillMaxWidth()
             .semantics {
                 role = Role.RadioButton
@@ -1750,24 +1486,14 @@ private fun SubtitleFormatBadge(label: String, selected: Boolean) {
 }
 
 @Composable
-private fun OverlayLoadingCard(text: String) {
+private fun OverlayLoadingCard() {
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 6.dp, vertical = 10.dp),
         contentAlignment = Alignment.Center
     ) {
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            LoadingIndicator(modifier = Modifier.size(NuvioTheme.spacing.xl))
-            Text(
-                text = text,
-                style = MaterialTheme.typography.bodyMedium,
-                color = NuvioTheme.colors.TextTertiary
-            )
-        }
+        LoadingIndicator(modifier = Modifier.size(NuvioTheme.spacing.xl))
     }
 }
 
@@ -1870,12 +1596,12 @@ private fun StepperButton(
     onFocused: ((String) -> Unit)? = null
 ) {
     var isFocused by remember { mutableStateOf(false) }
-    val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val isRtl = isRtlLayout()
     val moveLeftKey = if (isRtl) android.view.KeyEvent.KEYCODE_DPAD_RIGHT else android.view.KeyEvent.KEYCODE_DPAD_LEFT
 
     IconButton(
         onClick = onClick,
-        modifier = Modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
+        modifier = Modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
             .size(40.dp)
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .onPreviewKeyEvent { event ->
@@ -1935,7 +1661,7 @@ internal fun ToggleChip(
     onFocused: ((String) -> Unit)? = null,
     onClick: () -> Unit
 ) {
-    val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val isRtl = isRtlLayout()
     val moveLeftKey = if (isRtl) android.view.KeyEvent.KEYCODE_DPAD_RIGHT else android.view.KeyEvent.KEYCODE_DPAD_LEFT
     val switchSemantics = Modifier.semantics {
         role = Role.Switch
@@ -2046,7 +1772,7 @@ private fun ColorChip(
     onClick: () -> Unit
 ) {
     var isFocused by remember { mutableStateOf(false) }
-    val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val isRtl = isRtlLayout()
     val moveLeftKey = if (isRtl) android.view.KeyEvent.KEYCODE_DPAD_RIGHT else android.view.KeyEvent.KEYCODE_DPAD_LEFT
 
     val swatchLabel = stringResource(R.string.cd_color_swatch, overlaySwatchColorLabel(color))
@@ -2056,7 +1782,7 @@ private fun ColorChip(
             containerColor = color,
             focusedContainerColor = color
         ),
-        modifier = Modifier.mobileTap(onClick = { if (enabled) onClick() }) // Fork: a finger tap in the mobile view
+        modifier = Modifier.mobileTap(onClick = { if (enabled) onClick() }) // A finger tap in the mobile view
             .size(NuvioTheme.spacing.xxl)
             .clearAndSetSemantics {
                 contentDescription = swatchLabel
@@ -2127,6 +1853,7 @@ private fun overlaySwatchColorLabel(color: Color): String {
 }
 
 internal object StyleFocusKey {    const val CustomizeAss = "customize_ass"
+    const val CustomizeAss = "customize_ass"
     const val FontSizeDecrease = "font_size_decrease"
     const val FontSizeIncrease = "font_size_increase"
     const val Bold = "bold"
@@ -2188,8 +1915,8 @@ private fun styleListIndexForFocusKey(
 private fun styleListIndexForFocusKey(focusKey: String): Int {
     return when {
         focusKey == StyleFocusKey.DelaySet -> 0
-        focusKey == StyleFocusKey.FontDecrease || focusKey == StyleFocusKey.FontIncrease -> 1
-        focusKey == StyleFocusKey.FontSizeDecrease || focusKey == StyleFocusKey.FontSizeIncrease -> 2
+        focusKey == StyleFocusKey.FontSizeDecrease || focusKey == StyleFocusKey.FontSizeIncrease -> 1
+        focusKey == StyleFocusKey.FontDecrease || focusKey == StyleFocusKey.FontIncrease -> 2
         focusKey == StyleFocusKey.Bold -> 3
         focusKey.startsWith("${StyleFocusKey.TextColorPrefix}:") -> 4
         focusKey == StyleFocusKey.OpacityDecrease || focusKey == StyleFocusKey.OpacityIncrease -> 5
@@ -2316,7 +2043,9 @@ private fun buildSubtitleLanguageRailItems(
     val languageEntries = if (showOnlyPreferredLanguages) {
         val preferredKeys = preferredOrder.toSet()
         counts.entries.filter { entry ->
-            entry.key in preferredKeys || entry.key == currentLanguageKey
+            entry.key in preferredKeys ||
+                entry.key == currentLanguageKey ||
+                entry.key == SubtitleUnknownLanguageKey
         }
     } else {
         counts.entries
@@ -2510,7 +2239,7 @@ private fun streamProvidedSubtitleTitle(subtitle: Subtitle): String {
 }
 
 private fun normalizeOverlayLanguageKey(language: String?): String {
-    if (language.isNullOrBlank()) return SubtitleUnknownLanguageKey
+    if (language == null || PlayerSubtitleUtils.isUnknownLanguage(language)) return SubtitleUnknownLanguageKey
     val normalized = PlayerSubtitleUtils.normalizeLanguageCode(language)
     return when (normalized) {
         "pt-br", "es-419", "sr-me" -> normalized
@@ -2532,6 +2261,7 @@ private fun normalizeOverlayLanguageKeyForTrack(track: TrackInfo): String {
         name = track.name,
         trackId = track.trackId
     )
+    if (PlayerSubtitleUtils.isUnknownLanguage(variant)) return SubtitleUnknownLanguageKey
     return when (variant) {
         "pt-br", "es-419", "sr-me" -> variant
         else -> variant

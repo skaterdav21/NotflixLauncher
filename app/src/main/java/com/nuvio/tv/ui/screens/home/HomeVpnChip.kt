@@ -90,7 +90,7 @@ private fun rememberVpnConfigured(): Boolean {
 }
 
 /**
- * Launcher: a small chip at the left of the Home top bar so it is obvious the VPN is on. Green "VPN" while a
+ * A small chip at the left of the Home top bar so it is obvious the VPN is on. Green "VPN" while a
  * tunnel is connected; blue "VPN - playback" when the VPN is on in settings but only connects while something
  * plays (nothing is connected on Home). Nothing is drawn when the VPN is off. Fork file; the top bar makes one call.
  */

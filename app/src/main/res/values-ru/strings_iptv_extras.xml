@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="player_error_decoder_message">"Этот телевизор не смог воспроизвести видео. Попробуйте другой источник или переключитесь на MPV."</string>
     <string name="iptv_settings_show_on_profiles">"Показывать в профилях"</string>
     <string name="iptv_settings_show_on_profiles_value">"Показывать в профилях: %1$s"</string>
     <string name="iptv_settings_show_on_profiles_all">"Все"</string>

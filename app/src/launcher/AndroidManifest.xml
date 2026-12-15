@@ -11,7 +11,7 @@
         <intent>
             <action android:name="android.settings.HOME_SETTINGS" />
         </intent>
-        <!-- Launcher: installed apps are listed through these, and the Home chooser needs the HOME query. -->
+        <!-- Installed apps are listed through these, and the Home chooser needs the HOME query. -->
         <intent>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.HOME" />
@@ -87,7 +87,7 @@
         <receiver android:name=".livetv.home.LauncherRowsReceiver" tools:node="remove" />
         <provider android:name=".livetv.home.LauncherImageProvider" tools:node="remove" />
 
-        <!-- Launcher: brings the app up on the Home button when Android won't deliver it as the Home app,
+        <!-- Brings the app up on the Home button when Android won't deliver it as the Home app,
              and re-enables itself after a reboot or update. Authorised by the user (or the phone setup). -->
         <receiver
             android:name=".core.launcher.LauncherBootReceiver"
@@ -119,6 +119,12 @@
                 <action android:name="android.service.notification.NotificationListenerService" />
             </intent-filter>
         </service>
+
+        <!-- Opened by Home instead of the app after a start-up crash loop (core/launcher/LauncherSafeMode.kt). -->
+        <activity
+            android:name=".core.launcher.LauncherSafeModeActivity"
+            android:exported="false"
+            android:theme="@android:style/Theme.Material.NoActionBar" />
 
         <activity android:name=".MainActivity">
             <!-- Makes the app selectable as the device's Home app (same as FLauncher / ArcLauncher). -->

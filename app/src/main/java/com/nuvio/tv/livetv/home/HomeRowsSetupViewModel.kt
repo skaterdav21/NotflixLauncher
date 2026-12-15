@@ -15,16 +15,25 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 /**
- * Settings > Layout > Home Rows: adding, changing and removing Live TV, Sports and On Demand rows,
- * and what the Add a row picker lists (groups, sports, leagues and VOD categories).
+ * Reorder Home Catalogs: adding, changing and removing Live TV and Sports rows, and what the
+ * Add a row picker lists (your groups, each playlist's groups, sports and leagues).
  */
 @HiltViewModel
 class HomeRowsSetupViewModel @Inject constructor(
     private val homeRows: HomeLiveRows,
     private val layoutPrefs: LayoutPreferenceDataStore,
     private val syncService: HomeCatalogSettingsSyncService,
-    choices: HomeRowChoices
+    choices: HomeRowChoices,
+    private val prefs: com.nuvio.tv.livetv.data.LiveTvPreferences
 ) : ViewModel() {
+
+    /** Rows from a playlist's group or category are named with the playlist (a switch in Reorder Home Catalogs). */
+    val playlistNames: StateFlow<Boolean> = prefs.settings.map { it.homeRowPlaylistNames }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, true)
+
+    fun setPlaylistNames(on: Boolean) {
+        viewModelScope.launch { prefs.updateSettings { it.copy(homeRowPlaylistNames = on) } }
+    }
 
     val rows: StateFlow<List<HomeLiveRow>> = homeRows.rows
         .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())

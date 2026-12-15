@@ -5,15 +5,14 @@ import android.content.SharedPreferences
 
 /**
  * How fast this TV actually received data from each source (addon), learned while playing.
- * Sources repeat from title to title, so the average per source is what Play best uses to avoid
- * links whose bitrate this connection can't keep up with. Kept on the device.
+ * Sources repeat from title to title, so the average per source is what Best quality uses to avoid
+ * links whose bitrate this connection can't keep up with (DeviceMatchScore). Kept on the device.
  */
 object StreamThroughputStore {
     private const val PREFS = "stream_throughput"
     private const val SMOOTHING = 0.3
     private const val KEY_BASELINE = "baseline_mbps"
     private const val KEY_BASELINE_AT = "baseline_at"
-    private const val KEY_PROMPT_DISMISSED = "speed_prompt_dismissed"
     /** A speed test is a snapshot; after this long the baseline is retested instead of trusted. */
     private const val BASELINE_TTL_MS = 30L * 24 * 60 * 60 * 1000
     @Volatile private var prefs: SharedPreferences? = null
@@ -38,17 +37,6 @@ object StreamThroughputStore {
         val at = p.getLong(KEY_BASELINE_AT, 0L)
         if (System.currentTimeMillis() - at > BASELINE_TTL_MS) return null
         return p.getFloat(KEY_BASELINE, 0f).toDouble().takeIf { it > 0.0 }
-    }
-
-    /** Ask once before the first Play best: only when there is no baseline and the user hasn't said "Not now". */
-    fun shouldAskSpeedTest(): Boolean {
-        val p = prefs ?: return false
-        return baselineMbps() == null && !p.getBoolean(KEY_PROMPT_DISMISSED, false)
-    }
-
-    /** "Not now" on the first-run card: never ask again (Settings still runs the test). */
-    fun dismissSpeedTestPrompt() {
-        prefs?.edit()?.putBoolean(KEY_PROMPT_DISMISSED, true)?.apply()
     }
 
     /** Stores a speed test result as the baseline for sources that haven't been played yet. */

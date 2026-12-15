@@ -40,23 +40,11 @@ class LivePlaybackUiPolicyTest {
     }
 
     @Test
-    fun `movie and series stay vod even if the player briefly reports live`() {
-        assertFalse(
-            LivePlaybackUiPolicy.isLivePlayback(
-                playerReportsLive = true,
-                contentType = "movie"
-            )
-        )
-        assertFalse(
-            LivePlaybackUiPolicy.isLivePlayback(
-                playerReportsLive = true,
-                contentType = "series"
-            )
-        )
+    fun `player live window flag marks live hls regardless of movie type`() {
         assertTrue(
             LivePlaybackUiPolicy.isLivePlayback(
                 playerReportsLive = true,
-                contentType = null
+                contentType = "movie"
             )
         )
     }
@@ -71,7 +59,7 @@ class LivePlaybackUiPolicyTest {
         assertTrue(
             LivePlaybackUiPolicy.isLivePlayback(
                 playerReportsLive = false,
-                contentType = "youtube",
+                contentType = "movie",
                 latchedLive = latched
             )
         )

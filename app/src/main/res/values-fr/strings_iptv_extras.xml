@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="player_error_decoder_message">"Ce téléviseur n'a pas pu lire cette vidéo. Essayez une autre source ou passez à MPV."</string>
     <string name="iptv_settings_show_on_profiles">"Afficher sur les profils"</string>
     <string name="iptv_settings_show_on_profiles_value">"Afficher sur les profils : %1$s"</string>
     <string name="iptv_settings_show_on_profiles_all">"Tous"</string>

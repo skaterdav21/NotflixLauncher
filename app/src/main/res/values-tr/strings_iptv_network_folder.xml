@@ -2,8 +2,6 @@
 <resources>
     <string name="iptv_storage_network_folder">"Ağ klasörü (%1$s)"</string>
     <string name="iptv_settings_network_folder">"Ağ klasörü"</string>
-    <string name="iptv_settings_network_folder_set_up">"Ağ klasörü (NAS veya bilgisayar)…"</string>
-    <string name="iptv_settings_network_folder_change">"Ağ klasörünü değiştir…"</string>
     <string name="iptv_settings_network_folder_row_subtitle">"Her kayıt önce buraya kaydedilir; biten her parça ağ klasörüne kopyalanır, kontrol edilir ve sonra bu cihazdan silinir."</string>
     <string name="iptv_settings_network_space">"Bu cihazda kullanılacak alan"</string>
     <string name="iptv_settings_network_space_subtitle">"Her kaydın en yeni parçası kopyalanana kadar burada bekler. Ağ klasörüne bir süre ulaşılamazsa, burası dolduğunda kayıt elindekini koruyarak düzgünce durur."</string>
@@ -50,4 +48,12 @@
     <string name="iptv_network_find_create">"Oluştur"</string>
     <string name="iptv_network_find_bad_folder_name">"\\ / : * ? \" &lt; > veya | içermeyen bir klasör adı yaz"</string>
     <string name="iptv_network_find_loading_folders">"Klasörler yükleniyor…"</string>
+    <string name="iptv_network_home_address">Ev adresi</string>
+    <string name="iptv_network_away_address">Uzak adres (isteğe bağlı)</string>
+    <string name="iptv_network_away_hint">Tailscale IP veya ana bilgisayar adı</string>
+    <string name="iptv_network_away_bad_address">Yalnızca Uzak IP adresini veya ana bilgisayar adını gir.</string>
+    <string name="iptv_network_location">Ağ Klasörü Konumu</string>
+    <string name="iptv_network_location_description">Aynı paylaşılan klasör için adresleri değiştir.</string>
+    <string name="iptv_network_location_home">Ana Sayfa</string>
+    <string name="iptv_network_location_away">Uzak</string>
 </resources>

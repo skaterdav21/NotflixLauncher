@@ -3,6 +3,7 @@ package com.nuvio.tv.livetv.sports
 import java.util.Locale
 import org.json.JSONArray
 import org.json.JSONObject
+import com.nuvio.tv.R
 
 enum class MatchIncidentKind { SCORE, SUBSTITUTION, YELLOW_CARD, RED_CARD, CARD, INJURY, TACTICAL_CHANGE }
 
@@ -151,7 +152,7 @@ internal object SportsMatchIncidents {
         val player = row.field("player")
         val description = listOfNotNull(
             player,
-            row.field("assist")?.takeIf { kind == MatchIncidentKind.SCORE }?.let { "(assist: $it)" },
+            row.field("assist")?.takeIf { kind == MatchIncidentKind.SCORE }?.let { sportsText(R.string.sportsui_assist_paren, it) },
             detail?.takeUnless { it.equals("Normal Goal", ignoreCase = true) },
         ).joinToString(" ").ifEmpty { label }
         return Candidate(

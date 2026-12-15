@@ -1,7 +1,5 @@
 package com.nuvio.tv.livetv.sports
 
-import android.app.Application
-
 import com.nuvio.tv.livetv.data.EpgDatabase
 import com.nuvio.tv.livetv.model.EpgProgram
 import com.nuvio.tv.livetv.model.LiveChannel
@@ -13,7 +11,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = Application::class, manifest = Config.NONE, sdk = [34])
+@Config(manifest = Config.NONE, sdk = [34])
 class SportsGuideTitleExclusionsTest {
     @Test fun `title phrases match consecutive complete words with Unicode and guide punctuation`() {
         val exclusions = SportsGuideTitleExclusions(listOf(" Paddock   live-show ", "BÖX", "東京 大会", "[.*]"))

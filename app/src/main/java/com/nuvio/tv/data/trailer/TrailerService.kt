@@ -1,8 +1,8 @@
 package com.nuvio.tv.data.trailer
 
 import android.util.Log
+import com.nuvio.tv.core.build.AppFeaturePolicy
 import com.nuvio.tv.core.player.TrailerVideoPolicy
-import com.nuvio.tv.core.cache.BoundedMemoryCache
 import com.nuvio.tv.core.tmdb.TmdbService
 import com.nuvio.tv.data.local.TmdbSettingsDataStore
 import com.nuvio.tv.data.local.TrailerSettingsDataStore
@@ -43,7 +43,8 @@ class TrailerService(
     private val tmdbSettingsDataStore: TmdbSettingsDataStore,
     private val tmdbService: TmdbService,
     private val clock: Clock = Clock.systemUTC(),
-    private val maxTrailerVideoHeight: suspend () -> Int = { Int.MAX_VALUE }
+    private val maxTrailerVideoHeight: suspend () -> Int = { Int.MAX_VALUE },
+    private val oneTubeFallback: OneTubeTrailerFallback? = null,
 ) {
     @Inject
     constructor(
@@ -52,7 +53,8 @@ class TrailerService(
         inAppYouTubeExtractor: InAppYouTubeExtractor,
         tmdbSettingsDataStore: TmdbSettingsDataStore,
         tmdbService: TmdbService,
-        trailerSettingsDataStore: TrailerSettingsDataStore
+        trailerSettingsDataStore: TrailerSettingsDataStore,
+        oneTubeFallback: OneTubeTrailerFallback,
     ) : this(
         trailerApi = trailerApi,
         tmdbApi = tmdbApi,
@@ -60,15 +62,16 @@ class TrailerService(
         tmdbSettingsDataStore = tmdbSettingsDataStore,
         tmdbService = tmdbService,
         clock = Clock.systemUTC(),
-        maxTrailerVideoHeight = trailerHeightCap(trailerSettingsDataStore)
+        maxTrailerVideoHeight = trailerHeightCap(trailerSettingsDataStore),
+        oneTubeFallback = oneTubeFallback,
     )
 
     // Cache: "title|year|tmdbId|type|maxHeight" -> trailer playback source (NEGATIVE_CACHE sentinel for misses).
     // The height is part of the key so toggling 4K trailers takes effect without a restart.
-    private val cache = BoundedMemoryCache<String, TrailerPlaybackSource>(256)
+    private val cache = ConcurrentHashMap<String, TrailerPlaybackSource>()
     private val NEGATIVE_CACHE = TrailerPlaybackSource(videoUrl = "")
     // Time-bound cache: youtubeVideoId -> resolved playback source (success-only)
-    private val youtubeSourceCache = BoundedMemoryCache<String, CachedTrailerPlaybackSource>(256)
+    private val youtubeSourceCache = ConcurrentHashMap<String, CachedTrailerPlaybackSource>()
     // Extractions running right now, by the same key as youtubeSourceCache
     private val inFlightYoutubeSources = ConcurrentHashMap<String, CompletableDeferred<TrailerPlaybackSource?>>()
 
@@ -90,6 +93,7 @@ class TrailerService(
         ignoreUseTrailersGate: Boolean = false,
         appLanguage: String? = null
     ): TrailerPlaybackSource? = withContext(Dispatchers.IO) {
+        if (!AppFeaturePolicy.youTubeTrailerPlaybackEnabled) return@withContext null
         // Read the TMDB settings once and reuse for both the "Disable Trailers"
         // gate and the trailer language lookup below. The gate respects the
         // user's "Disable Trailers in TMDB Enrichment" toggle: the TMDB path
@@ -277,6 +281,7 @@ class TrailerService(
         title: String? = null,
         year: String? = null
     ): TrailerPlaybackSource? = withContext(Dispatchers.IO) {
+        if (!AppFeaturePolicy.youTubeTrailerPlaybackEnabled) return@withContext null
         try {
             val maxHeight = maxTrailerVideoHeight()
             val youtubeKey = extractYouTubeVideoId(youtubeUrl)
@@ -359,18 +364,12 @@ class TrailerService(
             return localSource
         }
 
-        // Fallback to remote trailer resolver if in-app extraction fails.
-        Log.w(TAG, "In-app extraction failed, falling back to backend resolver for ${summarizeUrl(youtubeUrl)}")
-        val response = trailerApi.getTrailer(youtubeUrl = youtubeUrl, title = title, year = year)
-        if (!response.isSuccessful) {
-            Log.w(TAG, "Backend trailer fallback failed (${response.code()}) for ${summarizeUrl(youtubeUrl)}")
-            return null
-        }
-
-        val fallbackUrl = response.body()?.url ?: return null
-        if (!isValidUrl(fallbackUrl)) return null
-
-        val fallbackSource = TrailerPlaybackSource(videoUrl = fallbackUrl)
+        // In-app extraction failed. The backend resolver comes next, and OneTube's lookup is the last
+        // resort after it.
+        Log.w(TAG, "In-app extraction failed, trying backend resolver for ${summarizeUrl(youtubeUrl)}")
+        val fallbackSource = resolveBackendSource(youtubeUrl, title, year)
+            ?: resolveOneTubeSource(youtubeUrl)
+            ?: return null
         if (sourceCacheKey != null) {
             youtubeSourceCache[sourceCacheKey] = CachedTrailerPlaybackSource(
                 playbackSource = fallbackSource,
@@ -378,8 +377,47 @@ class TrailerService(
                 expiresAt = extractUrlExpireInstant(fallbackSource)
             )
         }
-        Log.d(TAG, "Using backend fallback source for ${summarizeUrl(youtubeUrl)}")
         return fallbackSource
+    }
+
+    /** The backend resolver's trailer, or null when it's unreachable or has none. */
+    private suspend fun resolveBackendSource(
+        youtubeUrl: String,
+        title: String?,
+        year: String?
+    ): TrailerPlaybackSource? {
+        val response = try {
+            trailerApi.getTrailer(youtubeUrl = youtubeUrl, title = title, year = year)
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.w(TAG, "Backend trailer resolver unreachable (${e.javaClass.simpleName}) for ${summarizeUrl(youtubeUrl)}")
+            return null
+        }
+        if (!response.isSuccessful) {
+            Log.w(TAG, "Backend trailer fallback failed (${response.code()}) for ${summarizeUrl(youtubeUrl)}")
+            return null
+        }
+        val fallbackUrl = response.body()?.url ?: return null
+        if (!isValidUrl(fallbackUrl)) return null
+        Log.d(TAG, "Using backend fallback source for ${summarizeUrl(youtubeUrl)}")
+        return TrailerPlaybackSource(videoUrl = fallbackUrl)
+    }
+
+    /** OneTube's YouTube lookup, the last resort after the backend. */
+    private suspend fun resolveOneTubeSource(youtubeUrl: String): TrailerPlaybackSource? {
+        val fallback = oneTubeFallback ?: return null
+        val videoId = extractYouTubeVideoId(youtubeUrl) ?: return null
+        val source = try {
+            fallback.resolve(videoId)
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.w(TAG, "OneTube fallback failed (${e.javaClass.simpleName}) for ${summarizeUrl(youtubeUrl)}")
+            null
+        }
+        if (source != null) Log.d(TAG, "Using OneTube fallback source for ${summarizeUrl(youtubeUrl)}")
+        return source
     }
 
     /**

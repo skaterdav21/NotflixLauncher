@@ -48,7 +48,7 @@ import com.nuvio.tv.livetv.sports.SportsEvent
 import kotlinx.coroutines.delay
 
 /**
- * Launcher: the top bar's first spot holds Now Playing and the followed teams' score (HomeSportsCard) like a small
+ * The top bar's first spot holds Now Playing and the followed teams' score (HomeSportsCard) like a small
  * vertical carousel. With only one of them it simply shows. With both, the one that started last shows (a game going
  * live, or music starting), the other behind a small arrow. Up on Now Playing pushes it up out of the spot and rolls the score in from below (with a down arrow), Down rolls them back. A live score
  * change brings the score in for a few seconds, unless the remote is on this spot. Several live games cross-fade; a

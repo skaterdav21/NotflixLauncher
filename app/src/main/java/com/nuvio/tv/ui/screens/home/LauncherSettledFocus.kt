@@ -9,7 +9,7 @@ import androidx.compose.runtime.setValue
 import kotlinx.coroutines.delay
 
 /**
- * Launcher: true once a card has kept focus for [delayMs]. Collection cards start their animated GIF on focus, and
+ * True once a card has kept focus for [delayMs]. Collection cards start their animated GIF on focus, and
  * moving along a row started (then cancelled) a download and decode on every card passed. With this, only the card
  * the user stops on plays its GIF.
  */

@@ -35,8 +35,6 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.nuvio.tv.core.player.LocalBackgroundTrailerController
-import androidx.compose.ui.draw.drawBehind
 import com.nuvio.tv.ui.screens.cast.CastDetailScreen
 import java.util.WeakHashMap
 import com.nuvio.tv.ui.screens.detail.MetaDetailsScreen
@@ -131,21 +129,11 @@ internal fun DetailChildHost(
                 content(childNav)
             }
         }
-        if (overlayVisible) {
-            // Opaque, to hide what is under the page, except while a trailer is on screen. The
-            // trailer is drawn by one layer at the very bottom of the app, so an opaque box here
-            // covered it: a title opened from "More like this" or an actor's page played its
-            // trailer's sound over a black picture.
-            val trailerController = LocalBackgroundTrailerController.current
-            val pageColor = NuvioTheme.colors.Background
+        if (overlayVisible && !showingChild) {
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .drawBehind {
-                        val active = trailerController?.activeRequest
-                        val trailerShowing = active != null && trailerController.isRendering(active.videoUrl)
-                        if (!trailerShowing) drawRect(pageColor)
-                    }
+                    .background(NuvioTheme.colors.Background)
             )
         }
         CompositionLocalProvider(LocalDetailChildOverlayVisible provides false) {
@@ -220,6 +208,10 @@ internal fun DetailChildHost(
                             nullable = true
                             defaultValue = null
                         },
+                        navArgument("returnFocusAllowSeasonAdvance") {
+                            type = NavType.BoolType
+                            defaultValue = true
+                        },
                         navArgument("returnToHomeOnBack") {
                             type = NavType.StringType
                             nullable = true
@@ -239,17 +231,20 @@ internal fun DetailChildHost(
                             type = NavType.StringType
                             nullable = true
                             defaultValue = "false"
+                        },
+                        navArgument("chooseDownloadEpisode") {
+                            type = NavType.StringType
+                            defaultValue = "false"
                         }
                     )
                 ) { nestedEntry ->
                     val nestedArgs = nestedEntry.arguments
-                    // No background of its own: the page paints one, unless its trailer is showing.
-                    Box(modifier = Modifier.fillMaxSize()) {
                     MetaDetailsScreen(
                         viewModel = hiltViewModel(nestedEntry),
                         heroBackdropUrl = nestedArgs?.getString("heroBackdropUrl")?.takeIf { it.isNotBlank() },
                         playOnLoad = nestedArgs?.getString("playOnLoad")?.toBooleanStrictOrNull() == true,
                         playOnLoadManually = nestedArgs?.getString("manualSelection")?.toBooleanStrictOrNull() == true,
+                        onDownload = { meta, video -> parentNavController.navigate(catalogDownloadRoute(meta, video)) },
                         onBackPress = { childNav.popBackStack() },
                         onNavigateToCastDetail = { personId, personName, preferCrew ->
                             childNav.navigate(Screen.CastDetail.createRoute(personId, personName, preferCrew))
@@ -284,7 +279,6 @@ internal fun DetailChildHost(
                             )
                         }
                     )
-                    }
                 }
             }
         }
@@ -324,6 +318,7 @@ private fun NavBackStackEntry.toSavedChildRoute(): String? {
                 addonBaseUrl = args.getString("addonBaseUrl")?.takeIf { it.isNotBlank() },
                 returnFocusSeason = args.getString("returnFocusSeason")?.toIntOrNull(),
                 returnFocusEpisode = args.getString("returnFocusEpisode")?.toIntOrNull(),
+                returnFocusAllowSeasonAdvance = args.getBoolean("returnFocusAllowSeasonAdvance", true),
                 returnToHomeOnBack = args.getString("returnToHomeOnBack")?.toBooleanStrictOrNull() == true,
                 heroBackdropUrl = args.getString("heroBackdropUrl")?.takeIf { it.isNotBlank() },
                 playOnLoad = args.getString("playOnLoad")?.toBooleanStrictOrNull() == true,

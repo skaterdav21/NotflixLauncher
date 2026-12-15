@@ -55,8 +55,6 @@ fun GridContinueWatchingSection(
     onMarkWatched: (ContinueWatchingItem) -> Unit = {},
     modifier: Modifier = Modifier,
     title: String? = null,
-    showLiveTvHint: Boolean = true,
-    showOptionsMenu: Boolean = true,
     fullWidth: Dp = Dp.Unspecified,
     focusedItemIndex: Int = -1,
     lastFocusedIndex: MutableIntState = remember { mutableIntStateOf(-1) },
@@ -72,12 +70,11 @@ fun GridContinueWatchingSection(
     cornerRadius: Dp = NuvioTheme.radii.md,
     posterCardWidth: Dp? = null,
     posterCardHeight: Dp? = null,
-    isUpcomingSection: Boolean = false,
+    showLiveTvHint: Boolean = true,
     /** False for a row whose cards have no details page (YouTube videos). */
     showDetailsOption: Boolean = true
 ) {
     if (items.isEmpty()) return
-    val upcomingWidthScale = rememberUpcomingHomeRowScale()
 
     var optionsItem by remember { mutableStateOf<ContinueWatchingItem?>(null) }
     var lastRequestedFocusIndex by remember { mutableIntStateOf(-1) }
@@ -114,7 +111,7 @@ fun GridContinueWatchingSection(
                         style = MaterialTheme.typography.headlineMedium,
                         color = NuvioTheme.colors.TextPrimary
                     )
-                    // Live TV fork: "Live TV ▲" hint when this is the top row.
+                    // "Live TV ▲" hint when this is the top row.
                     if (showLiveTvHint) com.nuvio.tv.livetv.home.LiveTvHomeHint()
                 }
             }
@@ -155,9 +152,7 @@ fun GridContinueWatchingSection(
                 val requester = focusRequesters.getOrPut(index) { FocusRequester() }
                 val focusModifier = Modifier.focusRequester(requester)
                 val stableOnClick = remember(progress) { { onItemClick(progress) } }
-                val stableOnLongPress = remember(progress, showOptionsMenu) {
-                    { if (showOptionsMenu) optionsItem = progress }
-                }
+                val stableOnLongPress = remember(progress) { { optionsItem = progress } }
                 var isCardFocused by remember { mutableStateOf(false) }
 
                 ContinueWatchingCard(
@@ -169,7 +164,6 @@ fun GridContinueWatchingSection(
                     cardStyle = cardStyle,
                     cornerRadius = cornerRadius,
                     isFocused = isCardFocused,
-                    isUpcomingCard = isUpcomingSection,
                     modifier = focusModifier
                         .onFocusChanged { focusState ->
                             isCardFocused = focusState.isFocused
@@ -180,17 +174,15 @@ fun GridContinueWatchingSection(
                                 onItemFocused(index)
                             }
                         },
-                    cardWidth = when {
-                        isUpcomingSection -> UPCOMING_SCHEDULE_CARD_WIDTH * upcomingWidthScale
-                        cardStyle == ContinueWatchingCardStyle.POSTER -> posterCardWidth ?: posterCardHeight?.let { it * (2f / 3f) } ?: 120.dp
-                        cardStyle == ContinueWatchingCardStyle.WIDE -> 320.dp
-                        else -> 220.dp
+                    cardWidth = when (cardStyle) {
+                        ContinueWatchingCardStyle.POSTER -> posterCardWidth ?: posterCardHeight?.let { it * (2f / 3f) } ?: 120.dp
+                        ContinueWatchingCardStyle.WIDE -> 320.dp
+                        ContinueWatchingCardStyle.CARD -> 220.dp
                     },
-                    imageHeight = when {
-                        isUpcomingSection -> 124.dp
-                        cardStyle == ContinueWatchingCardStyle.POSTER -> posterCardHeight ?: posterCardWidth?.let { it * 1.5f } ?: 180.dp
-                        cardStyle == ContinueWatchingCardStyle.WIDE -> 128.dp
-                        else -> 124.dp
+                    imageHeight = when (cardStyle) {
+                        ContinueWatchingCardStyle.POSTER -> posterCardHeight ?: posterCardWidth?.let { it * 1.5f } ?: 180.dp
+                        ContinueWatchingCardStyle.WIDE -> 128.dp
+                        ContinueWatchingCardStyle.CARD -> 124.dp
                     }
                 )
             }

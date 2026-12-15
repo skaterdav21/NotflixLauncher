@@ -253,7 +253,7 @@ internal fun CustomThemeEditor(
             )
             Button(
                 onClick = onDismiss,
-                modifier = Modifier.mobileTap(onClick = { onDismiss() }) // Fork: a finger tap in the mobile view
+                modifier = Modifier.mobileTap(onClick = { onDismiss() }) // A finger tap in the mobile view
                     .height(36.dp)
                     .focusRequester(cancelFocusRequester)
                     .focusProperties { up = hexFocusRequester }

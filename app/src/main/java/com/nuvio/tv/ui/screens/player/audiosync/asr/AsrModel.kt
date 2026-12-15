@@ -85,6 +85,7 @@ internal object AsrModel {
     }
 
     fun isReady(context: Context): Boolean =
+
         AsrModelFiles.isComplete(ortDirectory(context), AsrModelFiles.optimized) ||
             AsrModelFiles.isComplete(onnxDirectory(context), AsrModelFiles.legacy)
 
@@ -120,6 +121,7 @@ internal object AsrModel {
         var error: String? = null
         try {
             publish(context)
+
             val ortHost = ORT_DOWNLOAD
             val ortFailure = if (ortHost != null) {
                 downloadAll(context, ortDirectory(context), AsrModelFiles.optimized) { ortHost + it }

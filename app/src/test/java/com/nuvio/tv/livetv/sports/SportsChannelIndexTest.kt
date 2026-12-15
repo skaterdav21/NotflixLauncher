@@ -1,7 +1,5 @@
 package com.nuvio.tv.livetv.sports
 
-import android.app.Application
-
 import com.nuvio.tv.livetv.data.EpgDatabase
 import com.nuvio.tv.livetv.model.EpgProgram
 import com.nuvio.tv.livetv.model.LiveChannel
@@ -17,7 +15,7 @@ import org.robolectric.annotation.SQLiteMode
 
 /** Real SQLite index/reference parity; all channels, programmes and events are synthetic. */
 @RunWith(RobolectricTestRunner::class)
-@Config(application = Application::class, manifest = Config.NONE, sdk = [34])
+@Config(manifest = Config.NONE, sdk = [34])
 @SQLiteMode(SQLiteMode.Mode.NATIVE)
 class SportsChannelIndexTest {
     private val hour = 3_600_000L

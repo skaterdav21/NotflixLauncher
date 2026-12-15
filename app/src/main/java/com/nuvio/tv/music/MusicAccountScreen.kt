@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -149,7 +148,7 @@ private fun SignInCodePanel(
         runCatching { firstActionFocus.requestFocus() }
     }
 
-    if (com.nuvio.tv.mobile.rememberIsMobileView()) { // Fork: code boxes and a tappable link on a phone, no QR
+    if (com.nuvio.tv.mobile.rememberIsMobileView()) { // Code boxes and a tappable link on a phone, no QR
         com.nuvio.tv.mobile.MobileSignIn(
             stringResource(R.string.music_p2_sign_in_to_youtube_music), stringResource(R.string.music_account_go_and_enter, account.url), account.url, account.activateLink, account.code.orEmpty(),
             stringResource(R.string.music_account_waiting_approve), stringResource(R.string.action_cancel), onCancel,

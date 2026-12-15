@@ -1,12 +1,9 @@
 package com.nuvio.tv.youtube
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.AnimatedVisibility
 import com.nuvio.tv.ui.components.GlassBackdropLayer
 import com.nuvio.tv.ui.components.rememberGlassBackdrop
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border

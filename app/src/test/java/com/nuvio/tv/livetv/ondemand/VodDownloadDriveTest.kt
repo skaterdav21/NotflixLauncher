@@ -1,7 +1,5 @@
 package com.nuvio.tv.livetv.ondemand
 
-import android.app.Application
-
 import android.content.Context
 import android.os.Environment
 import android.os.Process
@@ -27,7 +25,7 @@ import java.io.File
 import java.util.UUID
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = Application::class, manifest = Config.NONE, sdk = [34], shadows = [VodDownloadDriveTest.GrantedDriveAccess::class])
+@Config(manifest = Config.NONE, sdk = [34], shadows = [VodDownloadDriveTest.GrantedDriveAccess::class])
 class VodDownloadDriveTest {
     @Implements(Environment::class)
     class GrantedDriveAccess {

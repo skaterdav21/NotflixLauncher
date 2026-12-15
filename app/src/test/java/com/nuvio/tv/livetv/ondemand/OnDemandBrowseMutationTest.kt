@@ -1,7 +1,5 @@
 package com.nuvio.tv.livetv.ondemand
 
-import android.app.Application
-
 import io.mockk.every
 import io.mockk.spyk
 import java.util.concurrent.CountDownLatch
@@ -19,7 +17,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.SQLiteMode
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = Application::class, manifest = Config.NONE, sdk = [28])
+@Config(manifest = Config.NONE, sdk = [28])
 @SQLiteMode(SQLiteMode.Mode.NATIVE)
 class OnDemandBrowseMutationTest {
     private lateinit var db: OnDemandDatabase

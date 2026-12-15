@@ -16,6 +16,7 @@ import com.nuvio.tv.domain.model.stableKey
 import com.nuvio.tv.ui.util.localizeEpisodeTitle
 import com.nuvio.tv.ui.util.localizedContentType
 import com.nuvio.tv.ui.util.computeAirDateBadgeText
+import com.nuvio.tv.ui.util.computePremiereBadgeText
 import com.nuvio.tv.ui.util.formatHeroRuntime
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.R
@@ -32,11 +33,9 @@ internal const val MODERN_TRAILER_OVERSCAN_ZOOM = 1.35f
 internal const val MODERN_HERO_FOCUS_DEBOUNCE_MS = 450L
 internal val MODERN_ROW_HEADER_FOCUS_INSET = 40.dp
 internal const val MODERN_CONTINUE_WATCHING_ROW_KEY = "continue_watching"
-internal const val MODERN_UPCOMING_ROW_KEY = "upcoming_section"
-/** Live TV fork: the On Demand titles you started, in their own row. */
-internal const val MODERN_ON_DEMAND_ROW_KEY = "on_demand_continue_watching"
-/** YouTube fork: videos started on the YouTube page, in their own row. */
+/** Videos started on the YouTube page, in their own row. */
 internal const val MODERN_YOUTUBE_ROW_KEY = "youtube_continue_watching"
+internal const val MODERN_UPCOMING_ROW_KEY = "upcoming_section"
 internal val MODERN_LANDSCAPE_LOGO_GRADIENT = Brush.verticalGradient(
     colorStops = arrayOf(
         0.0f to Color.Transparent,
@@ -77,7 +76,7 @@ data class HeroPreview(
 @Immutable
 sealed class ModernPayload {
     data class ContinueWatching(val item: ContinueWatchingItem) : ModernPayload()
-    /** Launcher: one app in the Apps row. */
+    /** One app in the Apps row. */
     data class InstalledApp(val app: com.nuvio.tv.core.apps.InstalledApp) : ModernPayload()
     data class Catalog(
         val focusKey: String,
@@ -100,7 +99,9 @@ sealed class ModernPayload {
         val heroBackdropUrl: String?,
         val heroVideoUrl: String?,
         val titleLogoUrl: String?,
-        val coverEmoji: String? = null
+        val coverEmoji: String? = null,
+        val textCardTint: Long? = null,
+        val textCardLocked: Boolean = false
     ) : ModernPayload()
 }
 
@@ -200,21 +201,16 @@ class ModernCarouselRowBuildCache {
     var continueWatchingUseLandscapePosters: Boolean = false
     var continueWatchingShowImdbRatings: Boolean = true
     var continueWatchingRow: HeroCarouselRow? = null
-    var upcomingItems: List<ContinueWatchingItem> = emptyList()
-    var upcomingTitle: String = ""
-    var upcomingUseLandscapePosters: Boolean = false
-    var upcomingShowImdbRatings: Boolean = true
-    var upcomingRow: HeroCarouselRow? = null
-    var onDemandItems: List<ContinueWatchingItem> = emptyList()
-    var onDemandTitle: String = ""
-    var onDemandUseLandscapePosters: Boolean = false
-    var onDemandShowImdbRatings: Boolean = true
-    var onDemandRow: HeroCarouselRow? = null
     var youTubeItems: List<ContinueWatchingItem> = emptyList()
     var youTubeTitle: String = ""
     var youTubeUseLandscapePosters: Boolean = false
     var youTubeShowImdbRatings: Boolean = true
     var youTubeRow: HeroCarouselRow? = null
+    var upcomingItems: List<ContinueWatchingItem> = emptyList()
+    var upcomingTitle: String = ""
+    var upcomingUseLandscapePosters: Boolean = false
+    var upcomingShowImdbRatings: Boolean = true
+    var upcomingRow: HeroCarouselRow? = null
     internal val catalogRows = java.util.concurrent.ConcurrentHashMap<String, ModernCatalogRowBuildCacheEntry>()
     internal val collectionRows = java.util.concurrent.ConcurrentHashMap<String, ModernCollectionRowBuildCacheEntry>()
     // per-item cache: rowKey -> (itemId -> cached carousel item + source MetaPreview)
@@ -236,21 +232,6 @@ internal data class ModernCatalogCardMetrics(
 )
 
 internal fun ModernCarouselItem.catalogCardMetrics(
-    useLandscapePosters: Boolean,
-    portraitCardWidth: androidx.compose.ui.unit.Dp,
-    portraitCardHeight: androidx.compose.ui.unit.Dp,
-    landscapeCardWidth: androidx.compose.ui.unit.Dp,
-    landscapeCardHeight: androidx.compose.ui.unit.Dp
-): ModernCatalogCardMetrics {
-    val base = unscaledCatalogCardMetrics(
-        useLandscapePosters, portraitCardWidth, portraitCardHeight, landscapeCardWidth, landscapeCardHeight
-    )
-    if (payload !is ModernPayload.CollectionFolder) return base
-    val scale = com.nuvio.tv.ui.components.HomeTiles.scale.value
-    return if (scale == 1f) base else ModernCatalogCardMetrics(base.width * scale, base.height * scale)
-}
-
-private fun ModernCarouselItem.unscaledCatalogCardMetrics(
     useLandscapePosters: Boolean,
     portraitCardWidth: androidx.compose.ui.unit.Dp,
     portraitCardHeight: androidx.compose.ui.unit.Dp,
@@ -360,7 +341,10 @@ internal fun buildContinueWatchingItem(
             )
         }
         is ContinueWatchingItem.NextUp -> {
-            if (item.info.isReleaseAlert) {
+            if (item.info.isPremiere) {
+                computePremiereBadgeText(context, item.info.released, item.info.airDateLabel)
+                    ?: context.getString(R.string.cw_premiere)
+            } else if (item.info.isReleaseAlert) {
                 if (item.info.isNewSeasonRelease) {
                     context.getString(R.string.cw_new_season)
                 } else {
@@ -614,10 +598,11 @@ internal fun buildCollectionFolderItem(
         heroPreview = HeroPreview(
             title = if (folder.hideTitle) "" else title,
             logo = folder.titleLogoUrl,
-            description = null,
-            contentTypeText = null,
-            yearText = null,
+            description = folder.heroDescription,
+            contentTypeText = folder.heroTypeText,
+            yearText = folder.heroYearText,
             imdbText = null,
+            countryText = folder.heroPlaceText,
             genres = emptyList<String>().asStable(),
             poster = imageUrl,
             backdrop = heroBackdrop,
@@ -635,7 +620,9 @@ internal fun buildCollectionFolderItem(
             heroBackdropUrl = folder.heroBackdropUrl,
             heroVideoUrl = folder.heroVideoUrl,
             titleLogoUrl = folder.titleLogoUrl,
-            coverEmoji = folder.coverEmoji
+            coverEmoji = folder.coverEmoji,
+            textCardTint = folder.textCardTint,
+            textCardLocked = folder.textCardLocked
         )
     )
 }

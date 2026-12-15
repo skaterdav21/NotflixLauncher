@@ -2,8 +2,6 @@
 <resources>
     <string name="iptv_storage_network_folder">"Dossier réseau (%1$s)"</string>
     <string name="iptv_settings_network_folder">"Dossier réseau"</string>
-    <string name="iptv_settings_network_folder_set_up">"Dossier réseau (NAS ou ordinateur)…"</string>
-    <string name="iptv_settings_network_folder_change">"Changer de dossier réseau…"</string>
     <string name="iptv_settings_network_folder_row_subtitle">"Chaque enregistrement est d’abord sauvegardé ici ; chaque partie terminée est copiée dans le dossier réseau, vérifiée, puis supprimée de cet appareil."</string>
     <string name="iptv_settings_network_space">"Espace à utiliser sur cet appareil"</string>
     <string name="iptv_settings_network_space_subtitle">"La partie la plus récente de chaque enregistrement attend ici d’être copiée. Si le dossier réseau est injoignable un moment, l’enregistrement s’arrête proprement une fois cet espace plein, en gardant ce qu’il a."</string>
@@ -50,4 +48,12 @@
     <string name="iptv_network_find_create">"Créer"</string>
     <string name="iptv_network_find_bad_folder_name">"Saisissez un nom de dossier sans \\ / : * ? \" &lt; > ni |"</string>
     <string name="iptv_network_find_loading_folders">"Chargement des dossiers…"</string>
+    <string name="iptv_network_home_address">Adresse à domicile</string>
+    <string name="iptv_network_away_address">Adresse à l’extérieur (facultatif)</string>
+    <string name="iptv_network_away_hint">IP ou nom d’hôte Tailscale</string>
+    <string name="iptv_network_away_bad_address">Entrez uniquement l’adresse IP ou le nom d’hôte à l’extérieur.</string>
+    <string name="iptv_network_location">Emplacement du dossier réseau</string>
+    <string name="iptv_network_location_description">Basculer entre les adresses du même dossier partagé.</string>
+    <string name="iptv_network_location_home">Accueil</string>
+    <string name="iptv_network_location_away">À l’extérieur</string>
 </resources>

@@ -36,31 +36,6 @@ class EpgDatabase @Inject constructor(@ApplicationContext context: Context) :
      * Goes up whenever listings are written or removed: things worked out from the guide (Sports'
      * channel search) can tell they still hold without reading it again.
      */
-    /**
-     * Channels whose listings this app has already asked an Xtream provider for (kept in the
-     * meta table, so a fill that takes several visits continues after a restart).
-     */
-    fun archiveFilled(): Set<String> = runCatching {
-        readableDatabase.rawQuery("SELECT v FROM meta WHERE k = 'archive_filled'", null).use { c ->
-            if (c.moveToFirst()) c.getString(0).orEmpty().split('\n').filter { it.isNotBlank() }.toHashSet()
-            else HashSet()
-        }
-    }.getOrDefault(HashSet())
-
-    fun putArchiveFilled(channels: Collection<String>) {
-        if (channels.isEmpty()) return
-        runCatching {
-            writableDatabase.insertWithOnConflict("meta", null, ContentValues().apply {
-                put("k", "archive_filled"); put("v", channels.joinToString("\n"))
-            }, SQLiteDatabase.CONFLICT_REPLACE)
-        }
-    }
-
-    /** Wipes the record, so the next look asks for every channel again. */
-    fun clearArchiveFilled() {
-        runCatching { writableDatabase.delete("meta", "k = ?", arrayOf("archive_filled")) }
-    }
-
     private val _writeEvents = MutableStateFlow(1L)
     internal val writeEvents = _writeEvents.asStateFlow()
     @Volatile var changes: Long = 1L
@@ -106,14 +81,6 @@ class EpgDatabase @Inject constructor(@ApplicationContext context: Context) :
         db.execSQL("CREATE TABLE meta (k TEXT PRIMARY KEY, v TEXT)")
     }
 
-    private fun addColumnIfMissing(db: SQLiteDatabase, table: String, column: String, definition: String) {
-        val present = db.rawQuery("PRAGMA table_info($table)", null).use { c ->
-            val nameIdx = c.getColumnIndexOrThrow("name")
-            generateSequence { if (c.moveToNext()) c.getString(nameIdx) else null }.any { it == column }
-        }
-        if (!present) db.execSQL("ALTER TABLE $table ADD COLUMN $column $definition")
-    }
-
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
         // Add archive identifiers without discarding any cached guide or channel assignments.
         if (oldVersion < 2) {
@@ -129,13 +96,21 @@ class EpgDatabase @Inject constructor(@ApplicationContext context: Context) :
             // Keep the guide live while each retained XMLTV file is read again for its other titles.
             db.execSQL("UPDATE guide_src SET stamp = ''")
         }
-        // Version 5: a version 4 guide from the earlier build has no English-title columns. Add the ones
-        // that are missing (existing rows keep their values) and read the retained XMLTV again.
+        // Version 5, as 1.2.5 beta 9 stored it: Android won't open a newer database, so updates from it would lose the
+        // guide. Adds the English-title columns where missing (rows keep their values) and reads the saved XMLTV again.
         if (oldVersion < 5) {
             addColumnIfMissing(db, "listings", "english_title", "TEXT")
             addColumnIfMissing(db, "listings", "only_non_english", "INTEGER NOT NULL DEFAULT 0")
             db.execSQL("UPDATE guide_src SET stamp = ''")
         }
+    }
+
+    private fun addColumnIfMissing(db: SQLiteDatabase, table: String, column: String, definition: String) {
+        val present = db.rawQuery("PRAGMA table_info($table)", null).use { c ->
+            val nameIdx = c.getColumnIndexOrThrow("name")
+            generateSequence { if (c.moveToNext()) c.getString(nameIdx) else null }.any { it == column }
+        }
+        if (!present) db.execSQL("ALTER TABLE $table ADD COLUMN $column $definition")
     }
 
     /** A playlist channel's guide: a guide file ([sourceId]), a channel in it, and how far its times are moved. */
@@ -215,11 +190,14 @@ class EpgDatabase @Inject constructor(@ApplicationContext context: Context) :
      * the next piece fail ("Couldn't read row … from CursorWindow"), closing the app. If the list
      * changed while it was being read (or a read still failed), it's read again.
      */
-    private fun links(keys: Collection<String>?): List<Link> {
+    private fun links(keys: Collection<String>?): List<Link> =
+        readStableLinks(emptyList()) { readLinks(keys) }
+
+    private inline fun <T : Any> readStableLinks(fallback: T, read: () -> T): T {
         repeat(LINK_READ_TRIES) { attempt ->
             val at = changes
             val got = try {
-                readLinks(keys)
+                read()
             } catch (e: IllegalStateException) {
                 null
             } catch (e: android.database.sqlite.SQLiteException) {
@@ -229,28 +207,34 @@ class EpgDatabase @Inject constructor(@ApplicationContext context: Context) :
             if (attempt < LINK_READ_TRIES - 1) Thread.sleep(LINK_READ_RETRY_MS)
         }
         // Still changing: the last complete read (or nothing this time) rather than closing the app.
-        return runCatching { readLinks(keys) }.getOrDefault(emptyList())
+        return runCatching { read() }.getOrDefault(fallback)
+    }
+
+    private inline fun forEachLinkRow(columns: String, consume: (Cursor) -> Unit) {
+        val db = readableDatabase
+        var after = 0L
+        while (true) {
+            var read = 0
+            db.rawQuery(
+                "SELECT rowid, $columns FROM chan WHERE rowid > ? ORDER BY rowid LIMIT $LINK_PAGE",
+                arrayOf(after.toString())
+            ).use { c ->
+                while (c.moveToNext()) {
+                    after = c.getLong(0)
+                    consume(c)
+                    read++
+                }
+            }
+            if (read < LINK_PAGE) break
+        }
     }
 
     private fun readLinks(keys: Collection<String>?): List<Link> {
-        val db = readableDatabase
         val out = ArrayList<Link>()
         if (keys == null) {
-            var after = 0L
-            while (true) {
-                var read = 0
-                db.rawQuery(
-                    "SELECT rowid, ch, gid, sh FROM chan WHERE rowid > $after ORDER BY rowid LIMIT $LINK_PAGE", null
-                ).use { c ->
-                    while (c.moveToNext()) {
-                        after = c.getLong(0)
-                        out += Link(c.getString(1), c.getLong(2), c.getLong(3))
-                        read++
-                    }
-                }
-                if (read < LINK_PAGE) break
-            }
+            forEachLinkRow("ch, gid, sh") { c -> out += Link(c.getString(1), c.getLong(2), c.getLong(3)) }
         } else {
+            val db = readableDatabase
             keys.distinct().chunked(400).forEach { part ->
                 db.rawQuery("SELECT ch, gid, sh FROM chan WHERE ch IN (" + part.joinToString(",") { "?" } + ")", part.toTypedArray()).use { c ->
                     while (c.moveToNext()) out += Link(c.getString(0), c.getLong(1), c.getLong(2))
@@ -281,13 +265,27 @@ class EpgDatabase @Inject constructor(@ApplicationContext context: Context) :
     private fun allGroups(): List<Group> {
         val at = changes
         allGroupsCache?.let { (stamp, ref) -> if (stamp == at) ref.get()?.let { return it } }
-        val built = groups(links(null))
+        val built = readStableLinks(emptyList()) { readAllGroups() }
         if (changes == at) allGroupsCache = at to java.lang.ref.SoftReference(built)
         return built
     }
 
-    fun mappedChannels(): Set<String> = buildSet {
-        allGroups().forEach { group -> group.byGid.values.forEach { addAll(it) } }
+    /**
+     * Every channel's guide channel, grouped as it's read a page at a time: no list of every
+     * link is built first (on huge playlists that list and the groups made from it were both in
+     * memory at once, right after a guide update).
+     */
+    private fun readAllGroups(): List<Group> {
+        val byShift = LinkedHashMap<Long, HashMap<Long, MutableList<String>>>()
+        forEachLinkRow("ch, gid, sh") { c ->
+            byShift.getOrPut(c.getLong(3)) { HashMap() }.getOrPut(c.getLong(2)) { ArrayList(1) } += c.getString(1)
+        }
+        return byShift.map { (sh, byGid) -> Group(sh, byGid) }
+    }
+
+    /** Read just the mapped playlist keys so startup does not build the guide search groups. */
+    fun mappedChannels(): Set<String> = readStableLinks(emptySet()) {
+        buildSet { forEachLinkRow("ch") { add(it.getString(1)) } }
     }
 
     @Volatile private var allGroupsCache: Pair<Long, java.lang.ref.SoftReference<List<Group>>>? = null

@@ -9,7 +9,6 @@
     <string name="home_rows_desc_sports">"%1$s · حتى %2$d مباراة"</string>
     <string name="home_rows_add_title">"إضافة صف"</string>
     <string name="home_rows_add_subtitle">"يظهر في أعلى الصفحة الرئيسية. حرّكه من هذه القائمة مثل أي صف آخر."</string>
-    <string name="home_rows_add_hint">"اختر ما يعرضه الصف."</string>
     <string name="home_rows_section_live">"Live TV"</string>
     <string name="home_rows_section_sports">"الرياضة"</string>
     <string name="home_rows_pick_favorites">"المفضلة"</string>
@@ -22,7 +21,6 @@
     <string name="home_rows_pick_my_group_title">"اختر إحدى مجموعاتك"</string>
     <string name="home_rows_pick_sports_all">"مباشر الآن: كل الرياضات"</string>
     <string name="home_rows_pick_sports_all_hint">"الجارية الآن، ثم التي تبدأ قريبًا"</string>
-    <string name="home_rows_pick_sports_all_detail">"المباريات الجارية الآن التي لها قناة، ثم المباريات التي توشك أن تبدأ. نفس بطاقات صفحة الرياضة."</string>
     <string name="home_rows_pick_sports_one">"مباشر الآن: دوري واحد أو رياضة واحدة"</string>
     <string name="home_rows_pick_sports_one_title">"اختر رياضة أو دوريًا"</string>
     <string name="home_rows_sports_heading">"الرياضات"</string>
@@ -62,7 +60,6 @@
     <string name="home_rows_shape_landscape">"أفقي"</string>
     <string name="home_rows_option_remove">"إزالة هذا الصف"</string>
     <string name="home_rows_vod_continue_title">"متابعة مشاهدة On Demand"</string>
-    <string name="home_rows_vod_continue_hint">"الأفلام والحلقات من مزوّدك التي بدأتها ولم تكملها، الأحدث مشاهدة أولًا. زر OK يكمل من حيث توقفت"</string>
     <string name="home_rows_add_pick_subtitle">"اختر واحدًا. سيصبح صفًا مستقلًا في الرئيسية."</string>
     <string name="home_rows_add_position">"%1$d من %2$d"</string>
     <string name="home_rows_add_keys_main">"OK للاختيار · رجوع للإغلاق"</string>
@@ -86,7 +83,6 @@
     <string name="home_rows_until">"حتى %1$s"</string>
     <string name="home_rows_playlist_names">"اسم قائمة التشغيل في عناوين الصفوف"</string>
     <string name="home_rows_playlist_names_hint">"تُظهر صفوف البث المباشر وحسب الطلب المأخوذة من مجموعة قائمة تشغيل اسم تلك القائمة (UK: Entertainment - HBStrong)."</string>
-    <string name="home_rows_limit_all">"الكل"</string>
     <string name="home_rows_type_vod">"On Demand"</string>
     <string name="home_rows_desc_vod">"%1$s · حتى %2$d عنوان"</string>
     <string name="home_rows_hidden_empty">"لا شيء لعرضه الآن – مخفي في الرئيسية"</string>

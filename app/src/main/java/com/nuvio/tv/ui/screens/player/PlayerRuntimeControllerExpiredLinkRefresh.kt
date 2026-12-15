@@ -4,7 +4,6 @@ import android.util.Log
 import com.nuvio.tv.core.debrid.DirectDebridPlayableResult
 import com.nuvio.tv.domain.model.Stream
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 private const val CACHED_LINK_REFRESH_POLL_COUNT = 30
@@ -92,8 +91,7 @@ internal fun PlayerRuntimeController.tryRefreshExpiredLinkAfterError(errorMessag
         }
         val wasAutoSelected = failedUrl == autoSelectedSourceUrl
         // Saves the fresh link for reuse and resumes from the saved position.
-        // Same link, fresh address: keep the key of the link that was playing.
-        switchToSourceStream(refreshed, listedKey = com.nuvio.tv.core.player.PlaybackLinkCheck.lastArmedKey())
+        switchToSourceStream(refreshed, recoveringPlayback = true, listedKey = com.nuvio.tv.core.player.PlaybackLinkCheck.lastArmedKey())
         if (wasAutoSelected) autoSelectedSourceUrl = currentStreamUrl
     }
     return true

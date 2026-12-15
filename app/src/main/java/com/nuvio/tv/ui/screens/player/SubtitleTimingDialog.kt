@@ -38,6 +38,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
@@ -167,7 +168,7 @@ private fun SyncPromptPanel(
 
         Card(
             onClick = onCaptureNow,
-            modifier = Modifier.mobileTap(onClick = { onCaptureNow() }) // Fork: a finger tap in the mobile view
+            modifier = Modifier.mobileTap(onClick = { onCaptureNow() }) // A finger tap in the mobile view
                 .focusRequester(focusRequester),
             colors = CardDefaults.colors(
                 containerColor = Color.White.copy(alpha = 0.14f),
@@ -343,7 +344,7 @@ private fun CueRow(
 
     Card(
         onClick = onClick,
-        modifier = Modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
+        modifier = Modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
             .fillMaxWidth()
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .onFocusChanged { isFocused = it.isFocused },
@@ -385,7 +386,9 @@ private fun CueRow(
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                 Text(
                     text = sanitizeCuePreviewText(cue.text),
-                    style = MaterialTheme.typography.bodyLarge,
+                    style = MaterialTheme.typography.bodyLarge.copy(
+                        textDirection = TextDirection.ContentOrLtr
+                    ),
                     color = if (isFocused) focusedTextColor else Color.White,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis

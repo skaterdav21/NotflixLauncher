@@ -1,7 +1,5 @@
 package com.nuvio.tv.livetv.player
 
-import android.app.Application
-
 import androidx.media3.common.C
 import androidx.media3.common.Format
 import androidx.media3.common.MediaItem
@@ -25,7 +23,7 @@ import org.robolectric.annotation.Config
 
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 @RunWith(RobolectricTestRunner::class)
-@Config(application = Application::class, manifest = Config.NONE, sdk = [34])
+@Config(manifest = Config.NONE, sdk = [34])
 class AdaptiveLiveBufferMediaTest {
     @Test fun `off delegates actual original loader and enabled none buffer refills without delaying start`() {
         val original = control(prepared = false)

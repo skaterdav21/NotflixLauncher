@@ -58,8 +58,8 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
+import com.nuvio.tv.ui.util.RtlKeyUtils
 import com.nuvio.tv.ui.util.contentTextDirection
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -83,7 +83,6 @@ import com.nuvio.tv.ui.components.PosterCardStyle
 import com.nuvio.tv.ui.components.nuvioCardDepth
 import com.nuvio.tv.domain.model.CardDepthSurface
 import com.nuvio.tv.ui.util.dpadVerticalFastScroll
-import com.nuvio.tv.ui.util.formatAddonTypeLabel
 import com.nuvio.tv.ui.util.localizedContentType
 import com.nuvio.tv.ui.util.localizedGenreLabel
 
@@ -134,7 +133,7 @@ internal fun DiscoverSection(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 16.dp)), // Fork: narrower margins on the phone
+            .padding(horizontal = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 16.dp)), // Narrower margins on the phone
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
     ) {
         Text(
@@ -335,7 +334,7 @@ private fun DiscoverDropdownPicker(
         Card(
             onClick = { onExpandedChange(!expanded) },
             modifier = Modifier
-                .mobileTap(onClick = { onExpandedChange(!expanded) }) // Fork: a finger tap in the mobile view
+                .mobileTap(onClick = { onExpandedChange(!expanded) }) // A finger tap in the mobile view
                 .fillMaxWidth()
                 .onSizeChanged { anchorSize = it }
                 .onFocusChanged { state ->
@@ -602,7 +601,7 @@ internal fun DiscoverGrid(
 
     LazyVerticalGrid(
         state = gridState,
-        columns = if (com.nuvio.tv.mobile.rememberIsMobileView()) GridCells.Fixed(3) else GridCells.Adaptive( // Fork: 3 posters across on the phone
+        columns = if (com.nuvio.tv.mobile.rememberIsMobileView()) GridCells.Fixed(3) else GridCells.Adaptive( // 3 posters across on the phone
             minSize = if (globalLandscape) posterCardStyle.height else adaptiveStyle.width
         ),
         modifier = Modifier.fillMaxSize()
@@ -752,6 +751,9 @@ private fun DiscoverActionCard(
     }
     val cardDepthStyle = LocalCardDepthStyle.current
     val globalLandscape = com.nuvio.tv.ui.components.LocalLandscapePosterMode.current
+    val endKey = RtlKeyUtils.endDpadKey(
+        androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
+    )
 
     Column(
         modifier = modifier.then(if (globalLandscape) Modifier.fillMaxWidth() else Modifier.width(posterCardStyle.width))
@@ -767,7 +769,7 @@ private fun DiscoverActionCard(
                 .onPreviewKeyEvent { event ->
                     actionType != DiscoverGridAction.None &&
                         event.nativeKeyEvent.action == AndroidKeyEvent.ACTION_DOWN &&
-                        event.nativeKeyEvent.keyCode == AndroidKeyEvent.KEYCODE_DPAD_RIGHT
+                        event.nativeKeyEvent.keyCode == endKey
                 }
                 .onFocusChanged { state -> if (state.isFocused) onFocused() }
                 .then(

@@ -1,6 +1,7 @@
 package com.nuvio.tv.data.mdblist
 
 import android.util.Log
+import com.nuvio.tv.core.tracking.LibraryMembershipLookup
 import com.nuvio.tv.core.tracking.TrackingListManager
 import com.nuvio.tv.core.tracking.TrackingLibrarySorter
 import com.nuvio.tv.core.tracking.TrackingRefreshGate
@@ -8,7 +9,6 @@ import com.nuvio.tv.core.tracking.TrackingRefreshIntent
 import com.nuvio.tv.domain.model.LibraryEntryInput
 import com.nuvio.tv.domain.model.ListMembershipChanges
 import com.nuvio.tv.domain.model.ListMembershipSnapshot
-import java.util.concurrent.atomic.AtomicReference
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -30,7 +30,7 @@ class MdbListLibraryService(
     activeProfileId: StateFlow<Int>,
     private val coroutineScope: CoroutineScope,
     private val now: () -> Long = System::currentTimeMillis,
-    private val computeDispatcher: CoroutineDispatcher = Dispatchers.Default
+    projectionDispatcher: CoroutineDispatcher = Dispatchers.Default
 ) {
     private val writer = MdbListLibraryWriter(api, sync, now)
     val listManager: TrackingListManager = writer
@@ -43,29 +43,39 @@ class MdbListLibraryService(
         }
     }.distinctUntilChanged()
     private val snapshots = allSnapshots.onEach { refreshAsync() }
+    private val projectionLock = Any()
+    @Volatile
+    private var cachedProjection: CachedProjection? = null
 
-    // One projection per library snapshot, reused by every collector (items, each membership
-    // observer) instead of being rebuilt per collector. Keyed by identity: a new snapshot object
-    // always gets a new projection, so a collector never sees an older projection than its input.
-    private val projectionCache = AtomicReference<Pair<MdbListLibrarySnapshot?, MdbListLibraryProjection>?>(null)
-    private val projection = snapshots.map { projectionFor(it) }
+    // Every membership observer (each detail screen observes two) and the library items share one
+    // projection per snapshot, built off the main thread: it walks every item of every visible list.
+    private val projection = snapshots.map(::projectionOf).flowOn(projectionDispatcher)
 
     /** Every list that can be hidden, with whether it is shown in the library, for MDBList settings. */
-    val listOptions = allSnapshots.map { it?.listOptions().orEmpty() }.distinctUntilChanged().flowOn(computeDispatcher)
+    val listOptions = allSnapshots.map { it?.listOptions().orEmpty() }.distinctUntilChanged()
 
-    val items = projection.map { it.entries }.distinctUntilChanged().flowOn(computeDispatcher).onStart { refreshAsync() }
-    val tabs = snapshots.map { it?.visibleTabs().orEmpty() }.distinctUntilChanged().flowOn(computeDispatcher).onStart { refreshAsync() }
+    val items = projection.map { it.entries }.onStart { refreshAsync() }.distinctUntilChanged()
+    val tabs = snapshots.map { it?.visibleTabs().orEmpty() }.onStart { refreshAsync() }.distinctUntilChanged()
     val isRefreshing = combine(loadState, auth.state, activeProfileId) { state, authorization, profileId ->
         state.refreshing && state.scope == authorization.scope && authorization.isAuthenticated && state.scope.profileId == profileId
     }.distinctUntilChanged()
 
-    fun observeMembership(id: String, type: String) =
-        projection.map { it.membership(id, type) }.distinctUntilChanged().flowOn(computeDispatcher)
+    fun observeMembership(id: String, type: String) = projection.map { it.membership(id, type) }.distinctUntilChanged()
 
-    private fun projectionFor(library: MdbListLibrarySnapshot?): MdbListLibraryProjection {
-        projectionCache.get()?.let { (source, cached) -> if (source === library) return cached }
-        return MdbListLibraryProjection(library?.visible() ?: MdbListLibrarySnapshot())
-            .also { projectionCache.set(library to it) }
+    fun observeMembershipLookup() = projection.map { projection ->
+        LibraryMembershipLookup { id, type -> projection.isSaved(id, type) }
+    }.onStart { refreshAsync() }
+
+    private fun projectionOf(library: MdbListLibrarySnapshot?): MdbListLibraryProjection {
+        if (library == null) {
+            cachedProjection = null
+            return MdbListLibraryProjection(MdbListLibrarySnapshot())
+        }
+        cachedProjection?.takeIf { it.library === library }?.let { return it.projection }
+        return synchronized(projectionLock) {
+            cachedProjection?.takeIf { it.library === library }?.projection
+                ?: MdbListLibraryProjection(library.visible()).also { cachedProjection = CachedProjection(library, it) }
+        }
     }
 
     suspend fun getMembershipSnapshot(input: LibraryEntryInput): ListMembershipSnapshot {
@@ -160,6 +170,11 @@ class MdbListLibraryService(
     private companion object {
         const val TAG = "MdbListLibrary"
     }
+
+    private class CachedProjection(
+        val library: MdbListLibrarySnapshot,
+        val projection: MdbListLibraryProjection
+    )
 
     private data class LibraryLoadState(
         val scope: MdbListAuthScope? = null,

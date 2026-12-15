@@ -39,16 +39,9 @@ data class HomeUiState(
     val disabledHomeCatalogKeys: Set<String> = emptySet(),
     val catalogRows: List<CatalogRow> = emptyList(),
     val continueWatchingItems: List<ContinueWatchingItem> = emptyList(),
-    /**
-     * Live TV fork: On Demand titles you started, for their own Continue Watching row.
-     * Nuvio's normal pipeline can't resolve `nuviovod:` ids through addons, so these are
-     * mapped back to the provider's items instead.
-     */
-    val onDemandContinueWatchingItems: List<ContinueWatchingItem> = emptyList(),
-    /** YouTube fork: videos started on the YouTube page, shown only when that row is switched on. */
-    val youtubeContinueWatchingItems: List<ContinueWatchingItem> = emptyList(),
     val upcomingItems: List<ContinueWatchingItem> = emptyList(),
-    val upcomingRowEnabled: Boolean = true,
+    /** Videos started on the YouTube page, shown only when that row is switched on. */
+    val youtubeContinueWatchingItems: List<ContinueWatchingItem> = emptyList(),
     val isLoading: Boolean = true,
     val layoutPreferencesReady: Boolean = false,
     val error: String? = null,
@@ -96,7 +89,6 @@ data class HomeUiState(
     val showFullReleaseDate: Boolean = true,
     val blurUnwatchedEpisodes: Boolean = false,
     val useEpisodeThumbnailsInCw: Boolean = true,
-    val showContinueWatchingEpisodeCount: Boolean = true,
     val continueWatchingEnabled: Boolean = true,
     val continueWatchingCardStyle: ContinueWatchingCardStyle = ContinueWatchingCardStyle.CARD,
     val continueWatchingClickAction: ContinueWatchingClickAction = ContinueWatchingClickAction.STREAM,
@@ -148,8 +140,6 @@ sealed class ContinueWatchingItem {
         val originalPoster: String? = null,
         val customLandscapePoster: String? = null,
         val mdbListRatings: com.nuvio.tv.domain.model.MDBListRatings? = null,
-        /** Episodes in the series not watched yet, for the card's "N left" badge. */
-        val remainingEpisodes: Int? = null,
         /** Classification carried from meta for device-local age filtering. */
         val ageRating: String? = null
     ) : ContinueWatchingItem()
@@ -170,8 +160,7 @@ val ContinueWatchingItem.shuffleFocusKey: String?
     }
 
 fun ContinueWatchingClickAction.opensDetails(item: ContinueWatchingItem): Boolean = when (this) {
-    // An episode that has not aired cannot play; open its details instead.
-    ContinueWatchingClickAction.STREAM -> item is ContinueWatchingItem.NextUp && !item.info.hasAired
+    ContinueWatchingClickAction.STREAM -> false
     ContinueWatchingClickAction.DETAILS -> true
     ContinueWatchingClickAction.DETAILS_FOR_UPCOMING -> item is ContinueWatchingItem.NextUp && !item.info.hasAired
 }
@@ -201,13 +190,12 @@ data class NextUpInfo(
     val releaseTimestamp: Long? = null,
     val isReleaseAlert: Boolean = false,
     val isNewSeasonRelease: Boolean = false,
+    val isPremiere: Boolean = false,
     val seedSeason: Int? = null,
     val seedEpisode: Int? = null,
     val contentLanguage: String? = null,
     val mdbListRatings: com.nuvio.tv.domain.model.MDBListRatings? = null,
-    /** Episodes in the series not watched yet, for the card's "N left" badge. */
-    val remainingEpisodes: Int? = null,
-    /** Live TV fork: a card from the Calendar (a show whose bell is rung, or an upcoming episode). */
+    /** A card from the Calendar (a show whose bell is rung, or an upcoming episode). */
     val fromCalendar: Boolean = false,
     /** Classification carried from meta for device-local age filtering. */
     val ageRating: String? = null
@@ -221,11 +209,11 @@ sealed class HomeRow {
     @Immutable
     data class CollectionRow(val collection: Collection) : HomeRow()
 
-    /** Live TV, Sports, or On Demand row configured independently from addon catalogs. */
+    /** A Live TV or Sports row added from Reorder Home Catalogs ([key] = "livetv_…"). */
     @Immutable
     data class LiveRow(val key: String, val title: String) : HomeRow()
 
-    /** Launcher: the installed apps, placed like any other row. */
+    /** The installed apps, placed like any other row. */
     @Immutable
     data class InstalledApps(val apps: List<com.nuvio.tv.core.apps.InstalledApp>) : HomeRow()
 
@@ -276,7 +264,7 @@ sealed class GridItem {
         val addonBaseUrl: String,
         val type: String
     ) : GridItem()
-    /** A full-width Live TV or Sports row embedded in the poster grid. */
+    /** A Live TV or Sports row, drawn across the whole grid. */
     @Immutable
     data class LiveRow(val key: String, val title: String) : GridItem()
     @Immutable

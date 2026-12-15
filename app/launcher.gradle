@@ -101,6 +101,10 @@ if (launcherTestAbi != "x86_64") {
 if (launcherTestAbi != "x86_64") {
     rootProject.findProject(":vpn-android")?.tasks?.matching { it.name in ["compileHttpTunnelAmd64", "compileHttpTunnel386"] }
         ?.configureEach { enabled = false }
+    // Its OpenVPN library (CMake) likewise: build it for the two ARM ABIs only.
+    rootProject.findProject(":vpn-android")?.plugins?.withId("com.android.library") {
+        rootProject.project(":vpn-android").android.defaultConfig.externalNativeBuild.cmake.abiFilters("armeabi-v7a", "arm64-v8a")
+    }
 }
 // The same for the recording tool's commercial finder (Comskip), compiled for four ABIs by native/dvr.
 if (launcherTestAbi != "x86_64") {
@@ -129,3 +133,35 @@ if ((project.findProperty("includeVlc") as String)?.toBoolean() != true) {
 def isSherpaAar = { dep -> dep instanceof FileCollectionDependency && dep.files.files.any { it.name.startsWith("sherpa-onnx") } }
 configurations.named("implementation").configure { conf -> conf.dependencies.removeAll(conf.dependencies.findAll(isSherpaAar)) }
 tasks.matching { it.name == "downloadAudioSyncRuntime" }.configureEach { enabled = false }
+
+// ---- Build speed (CLEANUP_PLAN Step 8). ----
+// Debug builds aren't debuggable unless -Pdebuggable=true, so Android runs release lint (lint-vital) on them too: 2.7 of
+// a one-line change's 3.3 minutes. Local and cloud debug builds skip it, in the library modules too; CI (the PR build)
+// and release builds keep it.
+if (providers.environmentVariable("CI").orNull != "true") {
+    rootProject.allprojects { p ->
+        p.tasks.matching { it.name.startsWith("lintVital") && it.name.endsWith("Debug") }.configureEach { enabled = false }
+    }
+}
+// vpn-android keeps its CMake state in .cxx but its fetched OpenVPN sources under build/, which clean deletes. CMake
+// then took the sources as fetched and ran git in an empty folder, reaching this repository: the next build failed.
+rootProject.findProject(":vpn-android")?.tasks?.matching { it.name == "clean" }?.configureEach {
+    delete(rootProject.file("vpn-android/.cxx"))
+}
+// The developer build: -PdevAbi=arm64-v8a (or armeabi-v7a, for a box with 32-bit Android) builds one APK with that
+// ABI's native code only, and compiles nothing native for the other. Not for builds that are shipped.
+def devAbi = (project.findProperty("devAbi") as String)?.trim()
+if (devAbi) {
+    def otherAbi = [ "arm64-v8a": "armeabi-v7a", "armeabi-v7a": "arm64-v8a" ][devAbi]
+    if (otherAbi == null) throw new GradleException("-PdevAbi must be arm64-v8a or armeabi-v7a, not '$devAbi'")
+    android.splits.abi.enable = false
+    android.defaultConfig.ndk.abiFilters.add(devAbi)
+    rootProject.findProject(":vpn-android")?.plugins?.withId("com.android.library") {
+        def cmake = rootProject.project(":vpn-android").android.defaultConfig.externalNativeBuild.cmake
+        cmake.abiFilters.clear()
+        cmake.abiFilters(devAbi)
+    }
+    def goTask = otherAbi == "arm64-v8a" ? "compileHttpTunnelArm64" : "compileHttpTunnelArm"
+    rootProject.findProject(":vpn-android")?.tasks?.matching { it.name == goTask }?.configureEach { enabled = false }
+    tasks.matching { it.name == "buildRecordingComskip${otherAbi.replace("-", "_")}" }.configureEach { enabled = false }
+}

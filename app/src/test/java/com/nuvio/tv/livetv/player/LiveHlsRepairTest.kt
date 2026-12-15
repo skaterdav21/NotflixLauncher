@@ -1,7 +1,5 @@
 package com.nuvio.tv.livetv.player
 
-import android.app.Application
-
 import android.net.Uri
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.hls.playlist.HlsMultivariantPlaylist
@@ -15,7 +13,7 @@ import java.io.InputStream
 
 @UnstableApi
 @RunWith(RobolectricTestRunner::class)
-@Config(application = Application::class, manifest = Config.NONE, sdk = [34])
+@Config(manifest = Config.NONE, sdk = [34])
 class LiveHlsRepairTest {
     @Test fun `valid media playlist is unchanged`() {
         val text = "#EXTM3U\n#EXT-X-TARGETDURATION:6\n#EXTINF:6,\nsegment.ts\n"

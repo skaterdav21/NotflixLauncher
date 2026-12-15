@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_drive_folder_choose">"Escolher uma pasta em uma unidade…"</string>
-    <string name="iptv_drive_folder_forget">"Deixar de usar uma pasta…"</string>
     <string name="iptv_drive_folder_title">"Escolher uma pasta"</string>
     <string name="iptv_drive_folder_pick_drive">"Escolha a unidade e depois a pasta onde as gravações vão ficar."</string>
     <string name="iptv_drive_folder_no_drives">"Nenhuma unidade encontrada. Verifique se a unidade está conectada e aparece nas configurações de Armazenamento do aparelho."</string>
@@ -47,4 +45,13 @@
     <string name="iptv_move_into_app_folder">"Para a pasta própria do app"</string>
     <string name="iptv_move_new_ones_go_here">"Para onde vão as novas"</string>
     <string name="iptv_move_now_on">"Agora em %1$s."</string>
+    <string name="iptv_drive_folder_access_message_legacy">Para salvar em qualquer pasta de um drive, o Android precisa da permissão de Armazenamento ativada para este app. Na próxima tela, abra Permissões e ative Armazenamento para o Nuvio + IPTV, depois pressione Voltar. O app só usa isso para as pastas que você escolher.</string>
+    <string name="iptv_drive_folder_access_missing_legacy">Esta caixa não tem tela de configurações para a permissão de Armazenamento, então não dá para escolher uma pasta em um drive aqui.</string>
+    <string name="iptv_place_network_use">Usar a Pasta de Rede</string>
+    <string name="iptv_place_network_use_note">\"Novas gravações vão para %1$s\"</string>
+    <string name="iptv_place_network_change">\"Trocar pasta de rede…\"</string>
+    <string name="iptv_place_network_change_note">Escolha outro computador, NAS ou pasta compartilhada</string>
+    <string name="iptv_place_network_remove">Remover Pasta de Rede</string>
+    <string name="iptv_place_network_remove_note">Volta ao estado anterior à configuração</string>
+    <string name="iptv_place_network_remove_message">Esta TV para de usar %1$s. As gravações já salvas lá continuam lá e não são apagadas.</string>
 </resources>

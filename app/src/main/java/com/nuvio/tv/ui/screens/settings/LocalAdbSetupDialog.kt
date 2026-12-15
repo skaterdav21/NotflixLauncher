@@ -93,72 +93,59 @@ internal fun LocalAdbSetupDialog(
     NuvioDialog(
         onDismiss = { if (!running) onDismiss() },
         title = "",
-        width = 640.dp,
-        contentPadding = 28.dp,
-        contentSpacing = 20.dp
+        width = 560.dp, // A panel over the page, not the whole screen
+        usePlatformDefaultWidth = false, // Or Android caps it narrower and the text wraps
+        contentPadding = 24.dp,
+        contentSpacing = 16.dp
     ) {
         LauncherPanelHeader(title = stringResource(R.string.self_setup_dialog_title))
-        session.phoneUrl?.let { url ->
-            val qr = remember(url) { runCatching { com.nuvio.tv.core.qr.QrCodeGenerator.generate(url, 480, margin = 1) }.getOrNull() }
-            Row(horizontalArrangement = Arrangement.spacedBy(24.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(horizontalArrangement = Arrangement.spacedBy(20.dp), verticalAlignment = Alignment.CenterVertically) {
+            session.phoneUrl?.let { url ->
+                val qr = remember(url) { runCatching { com.nuvio.tv.core.qr.QrCodeGenerator.generate(url, 360, margin = 1) }.getOrNull() }
                 qr?.let {
                     Image(
                         bitmap = it.asImageBitmap(),
                         contentDescription = stringResource(R.string.self_setup_scan_phone),
                         modifier = Modifier
-                            .size(210.dp)
-                            .clip(RoundedCornerShape(16.dp))
+                            .size(150.dp)
+                            .clip(RoundedCornerShape(14.dp))
                             .background(Color.White)
-                            .padding(10.dp)
+                            .padding(8.dp)
                     )
                 }
-                Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                    SetupTip(1, stringResource(R.string.self_setup_tip_scan))
-                    SetupTip(2, stringResource(R.string.self_setup_tip_follow))
-                    SetupTip(3, stringResource(R.string.self_setup_tip_rest))
-                    // No camera to scan with: the same page opens from any browser on the Wi-Fi.
-                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(
-                            text = stringResource(R.string.self_setup_no_camera),
-                            color = Color.White.copy(alpha = 0.55f),
-                            fontSize = 13.sp,
-                            lineHeight = 17.sp // the theme's line height is set for larger text
+            }
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(stringResource(R.string.self_setup_scan_phone), color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
+                // No camera to scan with: the same page opens from any browser on the Wi-Fi.
+                session.phoneUrl?.let { url ->
+                    Text(
+                        text = stringResource(R.string.self_setup_or_browser, url.removePrefix("http://")),
+                        color = Color.White.copy(alpha = 0.6f),
+                        fontSize = 13.sp,
+                        lineHeight = 17.sp // the theme's line height is set for larger text
+                    )
+                }
+                // What the phone is doing, as one line.
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    val failed = sessionState is PhonePairingSession.State.Failed
+                    Box(
+                        Modifier.size(9.dp).background(
+                            when {
+                                failed -> Color(0xFFF44336)
+                                sessionState is PhonePairingSession.State.Done -> Color(0xFF7DDC8F)
+                                else -> NuvioTheme.colors.FocusRing
+                            },
+                            RoundedCornerShape(50)
                         )
-                        Text(
-                            text = url.removePrefix("http://"),
-                            color = Color.White,
-                            fontSize = 16.sp,
-                            fontWeight = FontWeight.SemiBold
-                        )
-                    }
+                    )
+                    Text(
+                        text = progress ?: stringResource(R.string.self_setup_waiting),
+                        color = if (failed) Color(0xFFFF8A80) else Color.White.copy(alpha = 0.85f),
+                        fontSize = 14.sp,
+                        lineHeight = 18.sp
+                    )
                 }
             }
-        }
-        // What the phone is doing, as one status line.
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(Color.White.copy(alpha = 0.05f), RoundedCornerShape(14.dp))
-                .padding(horizontal = 16.dp, vertical = 14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            val failed = sessionState is PhonePairingSession.State.Failed
-            Box(
-                Modifier.size(10.dp).background(
-                    when {
-                        failed -> Color(0xFFF44336)
-                        sessionState is PhonePairingSession.State.Done -> Color(0xFF7DDC8F)
-                        else -> NuvioTheme.colors.FocusRing
-                    },
-                    RoundedCornerShape(50)
-                )
-            )
-            Text(
-                text = progress ?: stringResource(R.string.self_setup_waiting),
-                color = if (failed) Color(0xFFFF8A80) else Color.White,
-                fontSize = 15.sp
-            )
         }
         // Already paired (or network debugging, allowed before): no phone needed to run it again.
         if (setUpBefore && !running) {
@@ -168,16 +155,5 @@ internal fun LocalAdbSetupDialog(
                 onClick = { session.submit(null) }
             )
         }
-    }
-}
-
-@Composable
-private fun SetupTip(number: Int, text: String) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        Box(
-            Modifier.size(26.dp).background(Color.White.copy(alpha = 0.10f), RoundedCornerShape(50)),
-            contentAlignment = Alignment.Center
-        ) { Text(number.toString(), color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold) }
-        Text(text, color = Color.White.copy(alpha = 0.85f), fontSize = 16.sp)
     }
 }

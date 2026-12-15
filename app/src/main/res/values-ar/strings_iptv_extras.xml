@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="player_error_decoder_message">"تعذّر على هذا التلفاز تشغيل هذا الفيديو. جرّب مصدرًا آخر أو انتقل إلى MPV."</string>
     <string name="iptv_settings_show_on_profiles">"العرض في الملفات الشخصية"</string>
     <string name="iptv_settings_show_on_profiles_value">"العرض في الملفات الشخصية: %1$s"</string>
     <string name="iptv_settings_show_on_profiles_all">"الكل"</string>

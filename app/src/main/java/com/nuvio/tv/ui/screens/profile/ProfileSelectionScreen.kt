@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.profile
 
+import com.nuvio.tv.ui.util.towardEnd
+import com.nuvio.tv.ui.util.isRtlLayout
 import androidx.tv.material3.MaterialTheme
 import com.nuvio.tv.ui.theme.NuvioPrimitives
 import com.nuvio.tv.ui.util.contentTextDirection
@@ -340,9 +342,8 @@ fun ProfileSelectionScreen(
         stringResource(R.string.profile_selection_hint)
     }
 
-    if (onBackPress != null) {
-        BackHandler(onBack = onBackPress)
-    }
+    // Nothing is behind the start-up picker (Nuvio is Home): Back there left for the TV's own launcher for a moment.
+    BackHandler { onBackPress?.invoke() }
 
     LaunchedEffect(profiles, activeProfileId) {
         val targetProfile = profiles.firstOrNull { it.id == focusedProfileId }
@@ -426,19 +427,20 @@ fun ProfileSelectionScreen(
             notflixSkin = notflixSkin
         )
 
+        val slideRtl = isRtlLayout()
         AnimatedContent(
             targetState = pinOverlayState,
             transitionSpec = {
                 val entering = fadeIn(tween(240)) + slideInHorizontally(
                     animationSpec = tween(320, easing = ProfileCardFocusEasing),
                     initialOffsetX = { fullWidth ->
-                        if (targetState == null) -fullWidth / 10 else fullWidth / 12
+                        (if (targetState == null) -fullWidth / 10 else fullWidth / 12).towardEnd(slideRtl)
                     }
                 )
                 val exiting = fadeOut(tween(NuvioMotion.tokens.durations.fast)) + slideOutHorizontally(
                     animationSpec = tween(240),
                     targetOffsetX = { fullWidth ->
-                        if (targetState == null) fullWidth / 12 else -fullWidth / 12
+                        (if (targetState == null) fullWidth / 12 else -fullWidth / 12).towardEnd(slideRtl)
                     }
                 )
                 entering togetherWith exiting
@@ -916,7 +918,7 @@ fun ProfileSelectionScreen(
                     }
                 }
 
-                // Live TV fork: matched profiles (kept the same as each other).
+                // Matched profiles (kept the same as each other).
                 val matchedWith = profileMatchGroups.firstOrNull { profile.id in it }
                     ?.let { group -> profiles.filter { it.id in group && it.id != profile.id } }
                     .orEmpty()
@@ -1059,6 +1061,15 @@ fun ProfileSelectionScreen(
                     settingsCopyError = null
                     settingsCopyTarget = null
                 },
+                onChooseSettings = if (screenMode == ProfileSelectionMode.Management && onBackPress != null && activeProfileId == 1) {
+                    {
+                        settingsCopyError = null
+                        settingsCopyTarget = null
+                        com.nuvio.tv.settings.sharing.SharingLaunch.copyTarget = targetProfile.id
+                        com.nuvio.tv.settings.sharing.SharingLaunch.pending.value = com.nuvio.tv.settings.sharing.SharingLaunch.Mode.COPY
+                        onBackPress()
+                    }
+                } else null,
                 onCopy = { sourceProfileId, copyProviderCredentials, copyLiveTv, keepMatched ->
                     settingsCopyError = null
                     val sourceName = profiles.firstOrNull { it.id == sourceProfileId }?.name.orEmpty()
@@ -1229,7 +1240,7 @@ private fun ProfileSelectionMainContent(
     onProfileLongPress: (UserProfile) -> Unit,
     onAddProfileClick: () -> Unit
 ) {
-    val phoneLook = com.nuvio.tv.mobile.rememberIsMobileView() // Fork: Nuvio's phone look: logo, one centred title, the profiles
+    val phoneLook = com.nuvio.tv.mobile.rememberIsMobileView() // Nuvio's phone look: logo, one centred title, the profiles
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -1256,7 +1267,7 @@ private fun ProfileSelectionMainContent(
             text = screenTitle,
             color = NuvioTheme.colors.TextPrimary,
             fontSize = if (phoneLook) 32.sp else 44.sp,
-            lineHeight = com.nuvio.tv.mobile.mobileTitleLineHeight(if (phoneLook) 32.sp else 44.sp), // Fork: wrapped title lines do not overlap in the mobile view
+            lineHeight = com.nuvio.tv.mobile.mobileTitleLineHeight(if (phoneLook) 32.sp else 44.sp), // Wrapped title lines do not overlap in the mobile view
             fontWeight = FontWeight.Bold,
             letterSpacing = (-0.5).sp,
             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
@@ -1368,7 +1379,7 @@ internal fun ProfileGrid(
                 ProfileSelectionSpacing.GridItemGap
             }
 
-            com.nuvio.tv.mobile.MobileWrapRow( // Fork: wraps onto more lines in the mobile view
+            com.nuvio.tv.mobile.MobileWrapRow( // Wraps onto more lines in the mobile view
                 horizontalArrangement = Arrangement.spacedBy(gridItemGap),
                 verticalAlignment = Alignment.Top
             ) {
@@ -1508,7 +1519,7 @@ private fun ProfileCard(
                 false
             }
             .then(
-                if (com.nuvio.tv.mobile.rememberIsMobileView()) { // Fork: a finger long-press manages the profile
+                if (com.nuvio.tv.mobile.rememberIsMobileView()) { // A finger long-press manages the profile
                     Modifier.mobileTapLong(enabled, onClick, onLongPress)
                 } else {
                     Modifier.clickable(
@@ -2158,7 +2169,7 @@ internal fun EditProfileOverlay(
     val avatarFocusRequester = remember { FocusRequester() }
     var leftPanelFocusRequester by remember { mutableStateOf(nameFocusRequester) }
 
-    val phoneEditor = com.nuvio.tv.mobile.rememberIsMobileView() // Fork: no auto-opened keyboard on a phone
+    val phoneEditor = com.nuvio.tv.mobile.rememberIsMobileView() // No auto-opened keyboard on a phone
     LaunchedEffect(Unit) {
         if (phoneEditor) return@LaunchedEffect
         repeat(2) { withFrameNanos { } }
@@ -2197,7 +2208,7 @@ internal fun EditProfileOverlay(
                 .background(NuvioTheme.colors.BackgroundElevated)
                 .border(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border, RoundedCornerShape(20.dp))
                 .pointerInput(Unit) { detectTapGestures { } }
-                .then(if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier.statusBarsPadding().padding(vertical = 16.dp).verticalScroll(androidx.compose.foundation.rememberScrollState()) else Modifier) // Fork: scrolls on a phone
+                .then(if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier.statusBarsPadding().padding(vertical = 16.dp).verticalScroll(androidx.compose.foundation.rememberScrollState()) else Modifier) // Scrolls on a phone
                 .padding(com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxl, 16.dp)),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
@@ -2433,7 +2444,7 @@ internal fun EditProfileOverlay(
                         }
                     }
             }
-            if (com.nuvio.tv.mobile.rememberIsMobileView()) { // Fork: stacked and scrollable on a phone
+            if (com.nuvio.tv.mobile.rememberIsMobileView()) { // Stacked and scrollable on a phone
                 Column(
                     modifier = Modifier.fillMaxWidth().padding(top = NuvioTheme.spacing.md),
                     verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg),
@@ -2481,6 +2492,30 @@ internal fun EditProfileOverlay(
 
             Spacer(modifier = Modifier.height(NuvioTheme.spacing.xl))
         }
+    }
+}
+
+@Composable
+internal fun ProfileUnlockDialog(
+    profile: UserProfile,
+    isWorking: Boolean,
+    errorMessage: String?,
+    onClearError: () -> Unit,
+    onDismiss: () -> Unit,
+    onSubmit: (String) -> Unit,
+) {
+    androidx.compose.ui.window.Dialog(
+        onDismissRequest = onDismiss,
+        properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false),
+    ) {
+        ProfilePinOverlay(
+            state = ProfilePinOverlayState.Unlock(profile),
+            isWorking = isWorking,
+            errorMessage = errorMessage,
+            onClearError = onClearError,
+            onDismiss = onDismiss,
+            onSubmit = onSubmit,
+        )
     }
 }
 
@@ -2806,7 +2841,7 @@ internal fun ProfilePinOverlay(
 
             Spacer(modifier = Modifier.height(backHintGap))
 
-            if (com.nuvio.tv.mobile.rememberIsMobileView()) { // Fork: a Cancel button instead of "press back" on a phone
+            if (com.nuvio.tv.mobile.rememberIsMobileView()) { // A Cancel button instead of "press back" on a phone
                 OverlayButton(
                     text = stringResource(R.string.profile_cancel),
                     isPrimary = false,
@@ -2845,7 +2880,7 @@ internal fun ProfilePinOverlay(
                     isInputFocused = state.isFocused
                 },
             singleLine = true,
-            textStyle = TextStyle(color = Color.Transparent),
+            textStyle = TextStyle(color = Color.Transparent, textDirection = TextDirection.Content),
             keyboardOptions = KeyboardOptions(
                 keyboardType = KeyboardType.NumberPassword,
                 imeAction = ImeAction.Done,
@@ -2867,7 +2902,7 @@ private fun ProfilePinBoxes(
     modifier: Modifier = Modifier
 ) {
     val boxSize by animateDpAsState(
-        targetValue = com.nuvio.tv.mobile.mobileDp(if (compactMode) 90.dp else ProfileSelectionSpacing.PinBoxSize, 64.dp), // Fork: four boxes fit a phone
+        targetValue = com.nuvio.tv.mobile.mobileDp(if (compactMode) 90.dp else ProfileSelectionSpacing.PinBoxSize, 64.dp), // Four boxes fit a phone
         animationSpec = tween(NuvioMotion.tokens.durations.fast),
         label = "pinBoxSize"
     )
@@ -2998,7 +3033,7 @@ internal fun ProfileNameField(
     }
     var isFocused by remember { mutableStateOf(false) }
     val focusManager = LocalFocusManager.current
-    val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val isRtl = isRtlLayout()
     val moveToAvatarsKey = if (isRtl) AndroidKeyEvent.KEYCODE_DPAD_LEFT else AndroidKeyEvent.KEYCODE_DPAD_RIGHT
     val backgroundColor by animateColorAsState(
         targetValue = if (isFocused) NuvioTheme.colors.FocusBackground else Color.White.copy(alpha = 0.05f),

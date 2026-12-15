@@ -21,11 +21,11 @@
     <string name="tv_setup_leave">Leave as is</string>
     <string name="tv_setup_your_call">Your choice</string>
     <string name="tv_setup_check_yourself">Check it yourself</string>
-    <string name="tv_setup_apply_title">Apply all suggestions</string>
+    <string name="tv_setup_apply_title">Apply All Suggestions</string>
     <string name="tv_setup_apply_none">Everything already matches this TV.</string>
     <string name="tv_setup_undo_title">Undo</string>
     <string name="tv_setup_undo_subtitle">Puts back the settings the last Apply all changed.</string>
-    <string name="tv_setup_recheck_title">Check again</string>
+    <string name="tv_setup_recheck_title">Check Again</string>
     <string name="tv_setup_recheck_subtitle">Reads the TV again, for example after changing the sound system.</string>
     <string name="tv_setup_row_change">Now: %1$s → Suggested: %2$s</string>
     <string name="tv_setup_row_keep">Now: %1$s · Suggested: %2$s</string>
@@ -38,7 +38,6 @@
     <string name="tv_setup_afr_already">Already on. This screen can switch refresh rate (%1$s Hz).</string>
     <string name="tv_setup_afr_single">This screen offers only %1$s Hz, so switching does nothing but can blank the picture.</string>
     <string name="tv_setup_live_afr_title">Frame rate matching (Live TV)</string>
-    <string name="tv_setup_live_afr_on_reason">This screen can switch refresh rate, so 50 Hz and 60 Hz channels play smoothly.</string>
     <string name="tv_setup_res_title">Resolution matching</string>
     <string name="tv_setup_res_choice">Decides whether the TV or this box upscales lower resolutions. Which looks better depends on your TV, so it\'s up to you.</string>
     <string name="tv_setup_res_inert">This screen has one resolution, so this does nothing.</string>

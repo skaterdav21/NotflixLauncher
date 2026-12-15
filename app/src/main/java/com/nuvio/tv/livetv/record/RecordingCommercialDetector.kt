@@ -148,11 +148,11 @@ internal object RecordingCommercialDetector {
             File(work, "comskip.ini").writeText("output_edl=1\nedl_skip_field=0\nedl_offset=0\noutput_default=1\nverbose=0\n")
             // Read finalized local/USB media directly. Virtual pieces and SMB use the DVR server.
             val joined = JoinIndex.read(dir)
-            val single = joined?.files?.singleOrNull()?.takeIf { it.done }?.let {
+            val single = joined?.files?.singleOrNull()?.takeIf { it.done && !it.onNetwork }?.let {
                 File(dir, it.path).takeIf { f -> f.isFile && f.extension.equals("ts", true) && f.canonicalFile.parentFile == dir.canonicalFile }
             }
             val local = (single ?: File(dir, "index.m3u8").takeIf {
-                joined?.mode != JoinIndex.Mode.JOIN && !recording.smb
+                joined?.mode != JoinIndex.Mode.JOIN && !NetworkFolderStore.isNetworkDir(dir)
             })?.takeIf { it.absolutePath.toByteArray().size < 180 }
             val input = local?.absolutePath ?: LiveTvRecordingServer.urlFor(recording.id, dir)
             val name = local?.nameWithoutExtension ?: "index"

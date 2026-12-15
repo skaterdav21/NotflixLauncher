@@ -2,32 +2,39 @@ package com.nuvio.tv.livetv.sports
 
 import com.nuvio.tv.livetv.model.EpgProgram
 import com.nuvio.tv.livetv.model.LiveChannel
+import androidx.annotation.StringRes
+import com.nuvio.tv.R
 import org.json.JSONArray
 import org.json.JSONObject
 
 /** The sports the Sports page sorts everything into (the chips and the Pick Your Teams list). */
-enum class Sport(val label: String, val icon: String) {
-    AMERICAN_FOOTBALL("American Football", "🏈"),
-    BASKETBALL("Basketball", "🏀"),
-    HOCKEY("Hockey", "🏒"),
-    BASEBALL("Baseball", "⚾"),
-    FOOTBALL("Football", "⚽"),
-    RUGBY("Rugby", "🏉"),
-    FIGHTING("Fighting", "🥊"),
-    RACING("Racing", "🏁"),
-    GOLF("Golf", "⛳"),
-    TENNIS("Tennis", "🎾"),
-    CRICKET("Cricket", "🏏"),
-    DARTS("Darts", "🎯"),
-    SNOOKER("Snooker", "🎱"),
-    WRESTLING("Wrestling", "💪"),
-    AUSSIE_RULES("Aussie Rules", "🏉"),
-    VOLLEYBALL("Volleyball", "🏐"),
-    LACROSSE("Lacrosse", "🥍"),
-    GAELIC("Gaelic Games", "☘️"),
-    NETBALL("Netball", "🤾"),
-    HANDBALL("Handball", "🤾"),
-    OTHER("More Sports", "🏅");
+enum class Sport(@StringRes private val labelRes: Int, val icon: String) {
+    AMERICAN_FOOTBALL(R.string.sportsui_sport_american_football, "🏈"),
+    BASKETBALL(R.string.sportsui_sport_basketball, "🏀"),
+    HOCKEY(R.string.sportsui_sport_hockey, "🏒"),
+    BASEBALL(R.string.sportsui_sport_baseball, "⚾"),
+    FOOTBALL(R.string.sportsui_sport_football, "⚽"),
+    RUGBY(R.string.sportsui_sport_rugby, "🏉"),
+    FIGHTING(R.string.sportsui_sport_fighting, "🥊"),
+    RACING(R.string.sportsui_sport_racing, "🏁"),
+    GOLF(R.string.sportsui_sport_golf, "⛳"),
+    TENNIS(R.string.sportsui_sport_tennis, "🎾"),
+    CRICKET(R.string.sportsui_sport_cricket, "🏏"),
+    DARTS(R.string.sportsui_sport_darts, "🎯"),
+    SNOOKER(R.string.sportsui_sport_snooker, "🎱"),
+    WRESTLING(R.string.sportsui_sport_wrestling, "💪"),
+    AUSSIE_RULES(R.string.sportsui_sport_aussie_rules, "🏉"),
+    VOLLEYBALL(R.string.sportsui_sport_volleyball, "🏐"),
+    LACROSSE(R.string.sportsui_sport_lacrosse, "🥍"),
+    GAELIC(R.string.sportsui_sport_gaelic_games, "☘️"),
+    NETBALL(R.string.sportsui_sport_netball, "🤾"),
+    HANDBALL(R.string.sportsui_sport_handball, "🤾"),
+    OTHER(R.string.sportsui_sport_more_sports, "🏅");
+
+    val label: String get() = sportsText(labelRes)
+
+    /** Scores are rare enough that each one is worth a pop-up (not basketball, where it would be every few seconds). */
+    val fewScores: Boolean get() = this == FOOTBALL || this == HOCKEY || this == AMERICAN_FOOTBALL || this == BASEBALL || this == RUGBY || this == LACROSSE
 
     /** Home team first with "v" (UK style) instead of away team first with "at" (US style). */
     val homeFirst: Boolean get() = this == FOOTBALL || this == RUGBY || this == CRICKET || this == AUSSIE_RULES || this == HANDBALL
@@ -189,11 +196,16 @@ data class SportsSettings(
     /** Score Delay: scores, clocks and results show this many seconds late, to match an IPTV stream's delay (0 = off). */
     val scoreDelaySeconds: Int = 30,
     val scoreOnInfoBar: Boolean = true,
+    /** The game card in the top right corner while the full info panel is up (OK while watching). */
+    val cornerCard: Boolean = true,
     /** The pin button on Live TV's info bar and the pinned scoreboards in the corner. */
     val pinnedScores: Boolean = true,
     /** A card when the game you're watching full screen scores (OK on it: the live table). */
     val goalPopups: Boolean = true,
     val bestChannelFirst: Boolean = true,
+    /** Only set once someone picks a mode, so it syncs only then (the phone starts on Play immediately). */
+    val gameAutoplayChoice: SportsAutoplayMode? = null,
+    val gameAutoplayChecks: Int = SportsAutoplay.DEFAULT_CHECKS,
     val remindMyTeams: Boolean = true,
     /** Minutes before the start (0 = at the start). */
     val remindMinutes: Int = 15,
@@ -231,15 +243,20 @@ data class SportsSettings(
     /** Allow an automatic channel check while another stream is open. */
     val checkChannelsDuringPlayback: Boolean = false
 ) {
+    /** What OK on a live game does on this TV: Off until a mode is picked. */
+    val gameAutoplay: SportsAutoplayMode get() = gameAutoplayChoice ?: SportsAutoplayMode.OFF
+
     fun toJson(): String = JSONObject()
         .put("showInSidebar", showInSidebar)
         .put("region", region)
         .put("hideScores", hideScores)
         .put("scoreDelaySeconds", scoreDelaySeconds)
         .put("scoreOnInfoBar", scoreOnInfoBar)
+        .put("cornerCard", cornerCard)
         .put("pinnedScores", pinnedScores)
         .put("goalPopups", goalPopups)
         .put("bestChannelFirst", bestChannelFirst)
+        .apply { gameAutoplayChoice?.let { put("gameAutoplay", it.name) } }.put("gameAutoplayChecks", gameAutoplayChecks)
         .put("autoCheckChannels", autoCheckChannels)
         .put("checkChannelsDuringPlayback", checkChannelsDuringPlayback)
         .put("remindMyTeams", remindMyTeams)
@@ -273,9 +290,12 @@ data class SportsSettings(
                     hideScores = o.optBoolean("hideScores", d.hideScores),
                     scoreDelaySeconds = o.optInt("scoreDelaySeconds", d.scoreDelaySeconds).coerceAtLeast(0),
                     scoreOnInfoBar = o.optBoolean("scoreOnInfoBar", d.scoreOnInfoBar),
+                    cornerCard = o.optBoolean("cornerCard", d.cornerCard),
                     pinnedScores = o.optBoolean("pinnedScores", d.pinnedScores),
                     goalPopups = o.optBoolean("goalPopups", d.goalPopups),
                     bestChannelFirst = o.optBoolean("bestChannelFirst", d.bestChannelFirst),
+                    gameAutoplayChoice = SportsAutoplayMode.entries.firstOrNull { it.name == o.optString("gameAutoplay") },
+                    gameAutoplayChecks = SportsAutoplay.checkCount(o.optInt("gameAutoplayChecks", d.gameAutoplayChecks)),
                     autoCheckChannels = o.optBoolean("autoCheckChannels", d.autoCheckChannels),
                     checkChannelsDuringPlayback = o.optBoolean("checkChannelsDuringPlayback", d.checkChannelsDuringPlayback),
                     remindMyTeams = o.optBoolean("remindMyTeams", d.remindMyTeams),
@@ -476,7 +496,10 @@ data class ChannelLink(
     /** null: that channel isn't in your playlists any more. */
     val channelName: String?
 ) {
-    enum class Kind(val heading: String) { NETWORK("Networks"), TEAM("Teams"), LEAGUE("Leagues and events"), GAME("Single games") }
+    enum class Kind(@StringRes private val headingRes: Int) {
+        NETWORK(R.string.sportsui_kind_networks), TEAM(R.string.sportsui_kind_teams), LEAGUE(R.string.sportsui_kind_leagues), GAME(R.string.sportsui_kind_games);
+        val heading: String get() = sportsText(headingRes)
+    }
 
     companion object {
         private val WORDS = setOf("plus", "one", "two", "news", "golf", "the", "and", "of", "sport", "sports", "main", "max", "box", "arena", "now", "play", "live")

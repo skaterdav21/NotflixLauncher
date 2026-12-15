@@ -1,7 +1,6 @@
 package com.nuvio.tv.ui.screens.player
 
 import android.util.Log
-import androidx.media3.exoplayer.ScrubbingModeParameters
 import androidx.media3.exoplayer.SeekParameters
 import com.nuvio.tv.data.local.InternalPlayerEngine
 import kotlinx.coroutines.CancellationException
@@ -14,6 +13,8 @@ private const val MPV_RESUME_SEEK_TOLERANCE_MS = 1500L
 
 internal fun PlayerRuntimeController.attachMpvView(view: NuvioMpvSurfaceView?) {
     if (mpvView === view) return
+    pauseWatchStatsPlayback()
+    watchStatsMpvMediaRequested = false
     mpvView = view
 
     if (view == null) return
@@ -27,17 +28,15 @@ internal fun PlayerRuntimeController.attachMpvView(view: NuvioMpvSurfaceView?) {
         view.applyVpnProxy(nativeVpnProxy?.address())
         view.applyHi10pGnextSoftwareFallback(shouldUseMpvHi10pGnextSoftwareFallback())
         view.applyHardwareDecodeMode(mpvHardwareDecodeModeSetting)
-        view.applyAnimeShaders(mpvAnimeUpscalerEnabledSetting, mpvAnimeLineSharpenEnabledSetting)
-        view.applySevenBandEqualizer(
-            com.nuvio.tv.core.audio.SevenBandEqualizerSettings.current(
-                com.nuvio.tv.core.audio.EqualizerOwner.PLAYBACK
-            )
-        )
         registerMpvEventRelay(view)
-        view.setMedia(currentStreamUrl, currentHeaders)
+        view.applyClearKeys(currentClearKeys)
+        val effectiveHeaders = PlayerPlaybackNetworking.resolvePlaybackHeadersForUrl(currentStreamUrl, currentHeaders)
+        currentHeaders = effectiveHeaders
+        mpvLastRequestedStartPositionMs = 0L
+        view.setMedia(currentStreamUrl, effectiveHeaders)
+        watchStatsMpvMediaRequested = true
         resetNotflixSharpenForPlayback(view)
         refreshNotflixSharpenAvailability(view)
-        view.setRepeatFile(repeatOneRequested)
         view.setPlaybackSpeed(_uiState.value.playbackSpeed)
         view.applyAudioAmplificationDb(effectiveAudioGainDb(_uiState.value.audioAmplificationDb))
         view.applyNightModeDrc(_uiState.value.nightModeEnabled)
@@ -50,8 +49,8 @@ internal fun PlayerRuntimeController.attachMpvView(view: NuvioMpvSurfaceView?) {
         view.setSubtitleDelayMs(mpvSubtitleDelayMs(_uiState.value.subtitleDelayMs))
         view.applyBluetoothAudioRoute(currentAudioOutputRoute?.isBluetooth == true)
         view.setAudioDelayMs(_uiState.value.audioDelayMs)
-        view.applyAspectMode(_uiState.value.effectiveAspectMode)
-        view.setPaused(false)
+        view.applyAspectMode(_uiState.value.aspectMode)
+        view.setPaused(isInBackground || userPausedManually)
         applyPendingMpvSeekIfNeeded(view)
         installMpvMediaSession()
         hasRenderedFirstFrame = false
@@ -88,6 +87,7 @@ internal fun PlayerRuntimeController.attachMpvView(view: NuvioMpvSurfaceView?) {
         ) {
             return@onFailure
         }
+        if (tryNextStream(detailedError)) return@onFailure
         cancelNextEpisodeAutoPlayOnFatalError()
         _uiState.update { state ->
             state.copy(
@@ -105,6 +105,8 @@ internal fun PlayerRuntimeController.initializeMpvPlayer(
     headers: Map<String, String>,
     allowEngineFailover: Boolean = true
 ) {
+    pauseWatchStatsPlayback()
+    watchStatsMpvMediaRequested = false
     mpvMediaLoadPrepared = true
     prefetchAutoSyncIndex(url, headers) // AutoSync hook
     _exoPlayer?.release()
@@ -146,10 +148,14 @@ internal fun PlayerRuntimeController.initializeMpvPlayer(
             .takeIf { it > 0L }
             ?: (_uiState.value.pendingSeekPosition?.coerceAtLeast(0L) ?: 0L)
         playbackAnalyticsDiagnostics.setStartupStartPosition(initialResumePosition)
-        view.setMedia(url, headers, initialResumePosition)
+        view.applyClearKeys(currentClearKeys)
+        val effectiveHeaders = PlayerPlaybackNetworking.resolvePlaybackHeadersForUrl(url, headers)
+        currentHeaders = effectiveHeaders
+        mpvLastRequestedStartPositionMs = initialResumePosition.coerceAtLeast(0L)
+        view.setMedia(url, effectiveHeaders, initialResumePosition)
+        watchStatsMpvMediaRequested = true
         resetNotflixSharpenForPlayback(view)
         refreshNotflixSharpenAvailability(view)
-        view.setRepeatFile(repeatOneRequested)
         playbackAnalyticsDiagnostics.recordRawEventLine(
             "PLAYER_INIT: engine=MPV host=${url.safeMpvTraceHost()} " +
                 "playbackSpeed=${_uiState.value.playbackSpeed} resumePositionMs=$initialResumePosition"
@@ -171,8 +177,8 @@ internal fun PlayerRuntimeController.initializeMpvPlayer(
         view.setSubtitleDelayMs(mpvSubtitleDelayMs(_uiState.value.subtitleDelayMs))
         view.applyBluetoothAudioRoute(currentAudioOutputRoute?.isBluetooth == true)
         view.setAudioDelayMs(_uiState.value.audioDelayMs)
-        view.applyAspectMode(_uiState.value.effectiveAspectMode)
-        view.setPaused(false)
+        view.applyAspectMode(_uiState.value.aspectMode)
+        view.setPaused(isInBackground || userPausedManually)
         applyPendingMpvSeekIfNeeded(view)
         installMpvMediaSession()
 
@@ -219,6 +225,7 @@ internal fun PlayerRuntimeController.initializeMpvPlayer(
         ) {
             return@onFailure
         }
+        if (tryNextStream(detailedError)) return@onFailure
         cancelNextEpisodeAutoPlayOnFatalError()
         _uiState.update {
             it.copy(
@@ -248,8 +255,17 @@ private fun String.safeMpvTraceHost(): String {
 }
 
 internal fun PlayerRuntimeController.pauseForLifecycle() {
+    cancelStreamFallback(showError = true)
+    if (streamFallbackSession != null && debridResolveJob?.isActive == true) {
+        debridResolveJob?.cancel()
+        debridResolveJob = null
+        _uiState.update {
+            it.copy(isLoadingSourceStreams = false, isLoadingEpisodeStreams = false, showLoadingOverlay = false)
+        }
+    }
     // Mark we're in background so onPlayerError can defer recovery to onResume.
     isInBackground = true
+    pauseWatchStatsPlayback()
 
     // Release the session while backgrounded so Bluetooth controls cannot resume playback.
     releaseMediaSession()
@@ -264,14 +280,6 @@ internal fun PlayerRuntimeController.pauseForLifecycle() {
         emitPauseScrobbleForCurrentProgress()
         // The process may be killed while backgrounded; Exo saves on its pause, MPV has to here.
         saveWatchProgress()
-        stopWatchProgressSaving()
-        stopProgressUpdates()
-        _uiState.update { it.copy(isPlaying = false) }
-        return
-    }
-    if (isUsingVlcEngine()) {
-        vlcView?.setPaused(true)
-        emitPauseScrobbleForCurrentProgress()
         stopWatchProgressSaving()
         stopProgressUpdates()
         _uiState.update { it.copy(isPlaying = false) }
@@ -293,7 +301,7 @@ internal fun PlayerRuntimeController.pauseForLifecycle() {
  * the decoder it only turns a screensaver or a quick app switch into a full player rebuild.
  */
 internal fun PlayerRuntimeController.releaseForBackground() {
-    if (!releaseDecoderOnBackground || isUsingMpvEngine() || isUsingVlcEngine() || pendingBackgroundCrashRecovery) return
+    if (!releaseDecoderOnBackground || isUsingMpvEngine() || pendingBackgroundCrashRecovery) return
     val player = _exoPlayer ?: return
     if (currentStreamUrl.isEmpty()) return
     backgroundCrashSavedPositionMs = if (_uiState.value.isLive) 0L else player.currentPosition.coerceAtLeast(0L)
@@ -355,6 +363,11 @@ internal fun PlayerRuntimeController.markMpvTracksStale() {
     mpvTrackRefreshGate.markStale()
 }
 
+/** Makes the next progress tick re-read mpv chapters. Safe to call from any thread. */
+internal fun PlayerRuntimeController.markMpvChaptersStale() {
+    mpvChapterRefreshGate.markStale()
+}
+
 /**
  * Progress-tick entry point. Reading the track list costs about a dozen synchronous mpv property
  * reads per track on the main thread, so the tick only re-reads it after mpv reports a
@@ -377,6 +390,13 @@ internal fun PlayerRuntimeController.updateMpvTracksOnTick() {
         subtitleTracks = state.subtitleTracks
     )
     tryAutoSelectPreferredSubtitleFromAvailableTracks()
+}
+
+internal fun PlayerRuntimeController.updateMpvChaptersOnTick() {
+    if (!isUsingMpvEngine()) return
+    val view = mpvView ?: return
+    if (!mpvChapterRefreshGate.isStale) return
+    refreshMpvChapters(view)
 }
 
 /** mpv only reports the video transfer once it has decoded video params, so this is re-read each tick. */
@@ -568,7 +588,7 @@ internal fun PlayerRuntimeController.applyPendingMpvSeekIfNeeded(
         }
         savedResume != null -> {
             val requiresDurationForPercentResume = savedResume.progressPercent != null &&
-                savedResume.duration <= 0L
+                (savedResume.duration <= 0L || savedResume.isPercentOnlyResume())
             if (requiresDurationForPercentResume) {
                 return
             }
@@ -609,26 +629,26 @@ internal fun PlayerRuntimeController.isUsingMpvEngine(): Boolean {
 }
 
 internal fun PlayerRuntimeController.currentPlaybackPositionMs(): Long? {
-    return when {
-        isUsingVlcEngine() -> vlcView?.currentPositionMs()
-        isUsingMpvEngine() -> mpvView?.currentPositionMs()
-        else -> _exoPlayer?.currentPosition
+    return if (isUsingMpvEngine()) {
+        mpvView?.currentPositionMs()
+    } else {
+        _exoPlayer?.currentPosition
     }
 }
 
 internal fun PlayerRuntimeController.currentPlaybackDurationMs(): Long {
-    return when {
-        isUsingVlcEngine() -> vlcView?.durationMs() ?: 0L
-        isUsingMpvEngine() -> mpvView?.durationMs() ?: 0L
-        else -> _exoPlayer?.duration ?: 0L
+    return if (isUsingMpvEngine()) {
+        mpvView?.durationMs() ?: 0L
+    } else {
+        _exoPlayer?.duration ?: 0L
     }
 }
 
 internal fun PlayerRuntimeController.isPlaybackCurrentlyPlaying(): Boolean {
-    return when {
-        isUsingVlcEngine() -> vlcView?.isPlayingNow() == true
-        isUsingMpvEngine() -> mpvView?.isPlayingNow() == true
-        else -> _exoPlayer?.isPlaying == true
+    return if (isUsingMpvEngine()) {
+        mpvView?.isPlayingNow() == true
+    } else {
+        _exoPlayer?.isPlaying == true
     }
 }
 
@@ -637,24 +657,11 @@ internal fun PlayerRuntimeController.isPlaybackCurrentlyPlaying(): Boolean {
  * but pausing on a route change then would strand playback stopped once buffering ends.
  */
 internal fun PlayerRuntimeController.hasActivePlayIntent(): Boolean {
-    return when {
-        isUsingVlcEngine() -> vlcView?.isPlayingNow() == true
-        isUsingMpvEngine() -> mpvView?.isPlayingNow() == true
-        else -> _exoPlayer?.playWhenReady == true
+    return if (isUsingMpvEngine()) {
+        mpvView?.isPlayingNow() == true
+    } else {
+        _exoPlayer?.playWhenReady == true
     }
-}
-
-/**
- * Ends scrubbing mode even if ExoPlayer never leaves STATE_READY (an in-buffer seek often
- * doesn't fire onPlaybackStateChanged). Leaving it on disables audio/metadata and can leave
- * the video renderer in a strange state after a seek.
- */
-internal fun PlayerRuntimeController.clearScrubbingMode() {
-    scrubbingModeResetJob?.cancel()
-    scrubbingModeResetJob = null
-    if (!isScrubbingModeActive) return
-    isScrubbingModeActive = false
-    _exoPlayer?.setScrubbingModeParameters(ScrubbingModeParameters.Builder().build())
 }
 
 /**
@@ -666,9 +673,7 @@ internal fun PlayerRuntimeController.seekPlaybackTo(
     seekParameters: SeekParameters = SeekParameters.CLOSEST_SYNC,
     exact: Boolean = false
 ) {
-    if (isUsingVlcEngine()) {
-        vlcView?.seekToMs(positionMs)
-    } else if (isUsingMpvEngine()) {
+    if (isUsingMpvEngine()) {
         mpvView?.let { view ->
             if (exact) view.seekToMsExact(positionMs) else view.seekToMs(positionMs)
             // Keep subtitle/audio delay sticky during FF/RW seeks.
@@ -699,11 +704,6 @@ internal fun PlayerRuntimeController.seekPlaybackTo(
                 )?.let { params ->
                     isScrubbingModeActive = true
                     player.setScrubbingModeParameters(params)
-                    scrubbingModeResetJob?.cancel()
-                    scrubbingModeResetJob = scope.launch {
-                        delay(1_500L)
-                        clearScrubbingMode()
-                    }
                 }
             }
             player.setSeekParameters(seekParameters)
@@ -713,18 +713,16 @@ internal fun PlayerRuntimeController.seekPlaybackTo(
 }
 
 internal fun PlayerRuntimeController.setPlaybackSpeedInternal(speed: Float) {
-    when {
-        isUsingVlcEngine() -> vlcView?.setPlaybackSpeed(speed)
-        isUsingMpvEngine() -> mpvView?.setPlaybackSpeed(speed)
-        else -> _exoPlayer?.setPlaybackSpeed(speed)
+    if (isUsingMpvEngine()) {
+        mpvView?.setPlaybackSpeed(speed)
+    } else {
+        _exoPlayer?.setPlaybackSpeed(speed)
     }
 }
 
 internal fun PlayerRuntimeController.setPlaybackPaused(paused: Boolean) {
-    if (isUsingVlcEngine()) {
-        vlcView?.setPaused(paused)
-        _uiState.update { it.copy(isPlaying = !paused) }
-    } else if (isUsingMpvEngine()) {
+    if (isUsingMpvEngine()) {
+        if (paused) pauseWatchStatsPlayback()
         mpvView?.setPaused(paused)
         _uiState.update { it.copy(isPlaying = !paused) }
         refreshMpvMediaSession()

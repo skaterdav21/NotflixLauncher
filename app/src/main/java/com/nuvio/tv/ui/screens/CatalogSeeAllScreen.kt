@@ -103,7 +103,7 @@ fun CatalogSeeAllScreen(
         width = uiState.posterCardWidthDp.dp,
         height = computedHeightDp.dp,
         cornerRadius = uiState.posterCardCornerRadiusDp.dp,
-        focusedBorderWidth = com.nuvio.tv.mobile.mobileDp(PosterCardDefaults.Style.focusedBorderWidth, 0.dp), // Fork: no highlight on a phone
+        focusedBorderWidth = com.nuvio.tv.mobile.mobileDp(PosterCardDefaults.Style.focusedBorderWidth, 0.dp), // No highlight on a phone
         focusedScale = PosterCardDefaults.Style.focusedScale
     )
 
@@ -326,7 +326,7 @@ fun CatalogSeeAllScreen(
             .fillMaxSize()
             .padding(vertical = NuvioTheme.spacing.xl)
     ) {
-        com.nuvio.tv.mobile.MobileBackArrow(onBackPress) // Fork: back arrow on the phone
+        com.nuvio.tv.mobile.MobileBackArrow(onBackPress) // Back arrow on the phone
         Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 16.dp)),
             verticalAlignment = Alignment.CenterVertically
@@ -363,7 +363,7 @@ fun CatalogSeeAllScreen(
                 LazyVerticalGrid(
                     state = gridState,
                     columns = GridCells.Adaptive(
-                        minSize = com.nuvio.tv.mobile.mobileDp(if (com.nuvio.tv.ui.components.LocalLandscapePosterMode.current) posterCardStyle.height else posterCardStyle.width, 100.dp) // Fork: three across on a phone
+                        minSize = com.nuvio.tv.mobile.mobileDp(if (com.nuvio.tv.ui.components.LocalLandscapePosterMode.current) posterCardStyle.height else posterCardStyle.width, 100.dp) // Three across on a phone
                     ),
                     modifier = Modifier.dpadRepeatThrottle(),
                     contentPadding = PaddingValues(

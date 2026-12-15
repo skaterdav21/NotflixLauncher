@@ -17,7 +17,6 @@ import com.nuvio.tv.core.player.StreamAutoPlayPolicy
 import com.nuvio.tv.core.tracking.TrackingScrobbleCoordinator
 import com.nuvio.tv.core.torrent.TorrentService
 import com.nuvio.tv.core.torrent.TorrentSettings
-import com.nuvio.tv.core.downloads.VodDownloads
 import com.nuvio.tv.data.local.AudioDelayRouteDataStore
 import com.nuvio.tv.data.local.PlayerSettingsDataStore
 import com.nuvio.tv.data.local.DeviceLocalPlayerPreferences
@@ -103,6 +102,8 @@ class PlayerViewModel @Inject constructor(
     private val tvRecommendationManager: com.nuvio.tv.core.recommendations.TvRecommendationManager,
     private val serverPlayback: com.nuvio.tv.data.mediaserver.ServerPlayback,
     private val serverStreams: com.nuvio.tv.data.mediaserver.ServerStreams,
+    private val usenetSourceSettings: com.nuvio.tv.core.usenet.UsenetSourceSettings,
+    watchStatsRepository: com.nuvio.tv.data.watchstats.WatchStatsRepository,
     partyRepository: com.nuvio.tv.core.party.PartyRepository,
     profileManager: com.nuvio.tv.core.profile.ProfileManager,
     savedStateHandle: SavedStateHandle
@@ -114,9 +115,12 @@ class PlayerViewModel @Inject constructor(
         trailerPlayerPool.yield()
     }
 
-    /** YouTube fork: chapters for the video playing, and repeating it. */
+    /** Chapters for the video playing, and repeating it. */
     fun setExternalChapters(chapters: List<PlayerChapter>) = controller.setExternalChapters(chapters)
-    fun setRepeatOne(enabled: Boolean) = controller.setRepeatOne(enabled)
+    fun setRepeatOne(enabled: Boolean) {
+        controller._exoPlayer?.repeatMode =
+            if (enabled) androidx.media3.common.Player.REPEAT_MODE_ONE else androidx.media3.common.Player.REPEAT_MODE_OFF
+    }
 
     internal val controller = PlayerRuntimeController(
         context = context,
@@ -157,7 +161,9 @@ class PlayerViewModel @Inject constructor(
         tvRecommendationManager = tvRecommendationManager,
         serverPlayback = serverPlayback,
         serverStreams = serverStreams,
+        usenetSourceSettings = usenetSourceSettings,
         party = partyRepository,
+        watchStatsRepository = watchStatsRepository,
         profileId = savedStateHandle.get<String>("profileId")?.toIntOrNull()
             ?: profileManager.activeProfileId.value,
         savedStateHandle = savedStateHandle,
@@ -237,49 +243,19 @@ class PlayerViewModel @Inject constructor(
 
     fun getCurrentHeaders(): Map<String, String> = controller.getCurrentHeaders()
 
-    fun currentVodDownloadSupported(): Boolean = VodDownloads.canDownload(currentVodDownloadRequest())
-
-    fun startCurrentVodDownload(destinationId: String, permissionConfirmed: Boolean): Boolean =
-        VodDownloads.start(context, currentVodDownloadRequest(), destinationId, permissionConfirmed) { url, headers, method, connectTimeout, readTimeout ->
-            PlayerPlaybackNetworking.openConnection(url, headers, method, connectTimeout, readTimeout)
-        }
-
-    private fun currentVodDownloadRequest() = VodDownloads.Request(
-        url = controller.getCurrentStreamUrl(),
-        headers = controller.getCurrentHeaders(),
-        title = controller.currentEpisodeTitle?.takeIf { it.isNotBlank() } ?: controller.title,
-        filename = controller.currentFilename,
-        isLive = controller.youtubeLive || controller.contentType.equals("live", ignoreCase = true),
-        isYoutube = isYouTubePlayback(),
-        knownDrm = exoPlayer?.currentTracks?.groups?.any { group ->
-            (0 until group.length).any { index ->
-                group.getTrackFormat(index).cryptoType != androidx.media3.common.C.CRYPTO_TYPE_NONE
-            }
-        } == true,
-        // Without these a download started while watching lands ungrouped, with no artwork and
-        // nothing tying it back to its show.
-        poster = controller.poster,
-        contentType = controller.contentType?.takeIf { it.isNotBlank() },
-        contentId = controller.contentId,
-        season = controller.currentSeason,
-        episode = controller.currentEpisode,
-        episodeTitle = controller.currentEpisodeTitle
-    )
+    internal fun getStreamTypeLabel(): String =
+        streamTypeLabel(controller.currentStreamType(), uiState.value.currentStreamAddonName)
 
     fun getCurrentFileSizeBytes(): Long? = controller.currentVideoSize
 
-    @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
-    fun getPlayerNativeMemoryBytes(): Long? {
-        val allocator = controller._loadControl?.allocator as? androidx.media3.exoplayer.upstream.DefaultAllocator ?: return null
-        return allocator.totalBytesAllocated.toLong().coerceAtLeast(0L)
-    }
+    internal fun getPlaybackMemorySnapshot(): PlaybackMemorySnapshot =
+        controller.capturePlaybackMemorySnapshot()
 
     fun stopAndRelease() {
         postPlayRecommendationController.stop()
-        // Detach the view before the player is released. On some TV boxes (Xiaomi/Amlogic
-        // Android 11) a PlayerView that still points at a released player can leave its
-        // SurfaceView on screen, so the next screen stays black or grey until the app is
-        // restarted. Hiding it drops the surface before the next screen draws.
+        // Let go of the picture before the player is shut down. On some boxes (Xiaomi and
+        // other Amlogic ones) a video view still tied to a shut-down player keeps its picture
+        // layer on screen, so the next page stays black or grey until the app is restarted.
         controller.exoPlayerView?.let { view ->
             runCatching { view.player = null }
             runCatching { view.visibility = android.view.View.GONE }
@@ -327,10 +303,6 @@ class PlayerViewModel @Inject constructor(
         controller.attachMpvView(view)
     }
 
-    fun attachVlcView(view: NuvioVlcSurfaceView?) {
-        controller.attachVlcView(view)
-    }
-
     fun pauseForLifecycle() {
         controller.pauseForLifecycle()
     }
@@ -350,6 +322,10 @@ class PlayerViewModel @Inject constructor(
     fun onEvent(event: PlayerEvent) {
         controller.onEvent(event)
     }
+
+    fun setRemotePaused(paused: Boolean) = controller.setRemotePaused(paused)
+
+    fun cancelRemoteNativeGesture() = controller.cancelRemoteNativeGesture()
 
     fun playerMediaInfo(): PlayerMediaInfo = controller.playerMediaInfo()
 
@@ -449,7 +425,7 @@ class PlayerViewModel @Inject constructor(
             val cachedSubtitles = subtitleInputs?.let { inputs ->
                 try {
                     withTimeoutOrNull(10_000L) {
-                        subtitleFileCache.cacheSubtitles(inputs)
+                        subtitleFileCache.cacheSubtitles(inputs, controller.playingSubtitleEpisode())
                     }
                 } catch (_: Exception) {
                     // Subtitle forwarding is best-effort; the external launch must still proceed.

@@ -1,7 +1,5 @@
 package com.nuvio.tv.livetv.ui
 
-import android.app.Application
-
 import java.time.ZoneId
 import java.time.ZonedDateTime
 import java.util.Locale
@@ -14,7 +12,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = Application::class, sdk = [34], manifest = Config.NONE)
+@Config(sdk = [34], manifest = Config.NONE)
 class GuideDayLabelsTest {
     private val zone = ZoneId.of("America/New_York")
     private fun instant(time: String) = ZonedDateTime.parse(time + "[" + zone.id + "]").toInstant().toEpochMilli()

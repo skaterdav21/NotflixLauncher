@@ -78,7 +78,7 @@ internal fun PlayerRuntimeController.showErrorUnlessSourceFallback(errorMessage:
 internal fun PlayerRuntimeController.tryFallbackToNextSourceAfterError(errorMessage: String): Boolean {
     if (sourceFallbackJob?.isActive == true) return true
     if (!streamAutoPlayFallbackActive || autoSwitchInternalPlayerOnErrorEnabled) return false
-    if (hasRenderedFirstFrame) return false
+    if (hasRenderedFirstFrame && !tunneledFirstFrameAssumed) return false
     val failedUrl = currentStreamUrl
     if (failedUrl.isBlank() || failedUrl != autoSelectedSourceUrl) return false
     if (sourceFallbackAttempts >= streamAutoPlayFallbackMaxSources) {
@@ -135,8 +135,7 @@ internal fun PlayerRuntimeController.tryFallbackToNextSourceAfterError(errorMess
                 PlayerRuntimeController.TAG,
                 "Source failed to start, falling back to ${playable.name ?: playable.addonName} from ${playable.addonName}"
             )
-            // Keyed by the candidate as the list has it, so Mark link on this link matches the list.
-            switchToSourceStream(playable, listedKey = com.nuvio.tv.data.local.BadStreamLinks.keyOf(next))
+            switchToSourceStream(playable, recoveringPlayback = true, listedKey = com.nuvio.tv.data.local.BadStreamLinks.keyOf(next))
             autoSelectedSourceUrl = currentStreamUrl
             sourceFallbackTriedKeys += "url:$currentStreamUrl"
             return@launch

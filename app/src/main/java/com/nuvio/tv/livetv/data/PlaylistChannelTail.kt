@@ -3,7 +3,7 @@ package com.nuvio.tv.livetv.data
 import com.nuvio.tv.livetv.model.LiveChannel
 import java.util.BitSet
 
-/** Tracks candidate stray positions while an M3U is converted directly into the shared channel list. */
+/** Tracks only positions while a cached M3U is streamed into the shared channel list. */
 internal class PlaylistChannelTail(
     private val channels: MutableList<LiveChannel>,
     private val usedKeys: MutableSet<String>,
@@ -14,20 +14,22 @@ internal class PlaylistChannelTail(
     var removed: Int = 0
         private set
 
-    /** Call immediately before appending an unmarked channel. */
     fun unmarkedEntry() { unmarked.set(channels.size - from) }
 
-    /** Parsing may fail after emitting some entries; roll those back as one playlist transaction. */
+    /** A failed parse must not leave partially read rows or reserved keys behind. */
     fun rollback() {
         for (i in from until channels.size) usedKeys.remove(channels[i].key)
         channels.subList(from, channels.size).clear()
     }
 
-    /** Removes episode-named, unmarked entries if the completed playlist meets the stray rule. */
-    fun removeStrays(nextNumber: Int, isEpisodeName: (String) -> Boolean): Int {
+    /**
+     * The final whole-playlist ratio decides whether unmarked episode names are strays.
+     * Only then repair this playlist's numbers and key suffixes, as if the strays never existed.
+     */
+    fun removeStrays(nextNumber: Int, episodeName: (String) -> Boolean): Int {
         var candidate = unmarked.nextSetBit(0)
         while (candidate >= 0) {
-            if (!isEpisodeName(channels[from + candidate].name)) unmarked.clear(candidate)
+            if (!episodeName(channels[from + candidate].name)) unmarked.clear(candidate)
             candidate = unmarked.nextSetBit(candidate + 1)
         }
         removed = unmarked.cardinality()

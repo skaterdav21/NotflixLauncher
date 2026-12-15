@@ -2,8 +2,6 @@
 <resources>
     <string name="iptv_storage_network_folder">"مجلد الشبكة (%1$s)"</string>
     <string name="iptv_settings_network_folder">"مجلد الشبكة"</string>
-    <string name="iptv_settings_network_folder_set_up">"مجلد الشبكة (NAS أو كمبيوتر)…"</string>
-    <string name="iptv_settings_network_folder_change">"تغيير مجلد الشبكة…"</string>
     <string name="iptv_settings_network_folder_row_subtitle">"يُحفظ كل تسجيل هنا أولًا؛ ويُنسخ كل جزء مكتمل إلى مجلد الشبكة ويُتحقق منه ثم يُحذف من هذا الجهاز."</string>
     <string name="iptv_settings_network_space">"المساحة المستخدمة على هذا الجهاز"</string>
     <string name="iptv_settings_network_space_subtitle">"ينتظر أحدث جزء من كل تسجيل هنا حتى يُنسخ. إذا تعذّر الوصول إلى مجلد الشبكة لفترة، يتوقف التسجيل بشكل سليم عند امتلاء هذه المساحة، محتفظًا بما سجّله."</string>
@@ -50,4 +48,12 @@
     <string name="iptv_network_find_create">"إنشاء"</string>
     <string name="iptv_network_find_bad_folder_name">"اكتب اسم مجلد دون \\ / : * ? \" &lt; > أو |"</string>
     <string name="iptv_network_find_loading_folders">"جارٍ تحميل المجلدات…"</string>
+    <string name="iptv_network_home_address">عنوان المنزل</string>
+    <string name="iptv_network_away_address">عنوان الخارج (اختياري)</string>
+    <string name="iptv_network_away_hint">IP أو اسم مضيف Tailscale</string>
+    <string name="iptv_network_away_bad_address">أدخل عنوان IP الخارجي أو اسم المضيف فقط.</string>
+    <string name="iptv_network_location">موقع مجلد الشبكة</string>
+    <string name="iptv_network_location_description">بدّل العناوين للمجلد المشترك نفسه.</string>
+    <string name="iptv_network_location_home">الرئيسية</string>
+    <string name="iptv_network_location_away">الخارج</string>
 </resources>

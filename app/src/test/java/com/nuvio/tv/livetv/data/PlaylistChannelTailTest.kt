@@ -1,54 +1,57 @@
 package com.nuvio.tv.livetv.data
 
 import com.nuvio.tv.livetv.model.LiveChannel
+import java.util.Random
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class PlaylistChannelTailTest {
-    @Test fun removesEpisodeStraysAndRepairsAutoNumbersAndKeys() {
-        val channels = mutableListOf<LiveChannel>()
-        val keys = linkedSetOf<String>()
-        val tail = PlaylistChannelTail(channels, keys, firstNumber = 1)
-        append(tail, channels, keys, "One")
-        append(tail, channels, keys, "Show S01E02")
-        append(tail, channels, keys, "Two")
+    private data class Row(val id: Int, val name: String, val tvgId: String?, val explicit: Int?, val unmarked: Boolean)
 
-        val nextNumber = tail.removeStrays(4) { "S01E02" in it }
+    @Test fun `compacted rows match filtering before numbering with duplicate keys and explicit numbers`() {
+        val random = Random(0x5441494cL)
+        repeat(1_000) {
+            val prefix = List(random.nextInt(8)) { n -> Row(-n - 1, "News ${n % 3}", "${n % 2}", null, false) }
+            val rows = List(random.nextInt(80)) { n ->
+                Row(n, if (random.nextInt(4) == 0) "Episode ${n % 4}" else "News ${n % 3}",
+                    if (random.nextBoolean()) null else "${n % 2}",
+                    if (random.nextInt(4) == 0) random.nextInt(600) else null, random.nextBoolean())
+            }
+            val expected = ArrayList<LiveChannel>()
+            val expectedKeys = HashSet<String>()
+            var expectedNumber = 1
+            for (row in prefix) expectedNumber = append(expected, expectedKeys, row, expectedNumber)
+            val firstNumber = expectedNumber
+            for (row in rows) {
+                if (row.unmarked && row.name.startsWith("Episode")) continue
+                expectedNumber = append(expected, expectedKeys, row, expectedNumber)
+            }
 
-        assertEquals(listOf("One", "Two"), channels.map { it.name })
-        assertEquals(listOf(1, 2), channels.map { it.number })
-        assertEquals(listOf("p||One", "p||Two"), channels.map { it.key })
-        assertEquals(3, nextNumber)
-        assertEquals(channels.map { it.key }.toSet(), keys)
-        assertEquals(1, tail.removed)
+            val actual = ArrayList<LiveChannel>()
+            val actualKeys = HashSet<String>()
+            var actualNumber = 1
+            for (row in prefix) actualNumber = append(actual, actualKeys, row, actualNumber)
+            val tail = PlaylistChannelTail(actual, actualKeys, firstNumber)
+            for (row in rows) {
+                if (row.unmarked) tail.unmarkedEntry()
+                actualNumber = append(actual, actualKeys, row, actualNumber)
+            }
+            actualNumber = tail.removeStrays(actualNumber) { it.startsWith("Episode") }
+            assertEquals(expected, actual)
+            assertEquals(expectedKeys, actualKeys)
+            assertEquals(expectedNumber, actualNumber)
+            assertEquals(rows.count { it.unmarked && it.name.startsWith("Episode") }, tail.removed)
+        }
     }
 
-    @Test fun rollbackDropsPartialChannelsAndTheirReservedKeys() {
-        val channels = mutableListOf<LiveChannel>()
-        val keys = linkedSetOf<String>()
-        val tail = PlaylistChannelTail(channels, keys, firstNumber = 7)
-        append(tail, channels, keys, "Partial")
-
-        tail.rollback()
-
-        assertTrue(channels.isEmpty())
-        assertTrue(keys.isEmpty())
-    }
-
-    private fun append(
-        tail: PlaylistChannelTail,
-        channels: MutableList<LiveChannel>,
-        keys: MutableSet<String>,
-        name: String,
-    ) {
-        tail.unmarkedEntry()
-        val key = "p||$name"
-        keys += key
-        channels += LiveChannel(
-            key = key, sourceId = "p", sourceName = "Playlist", name = name,
-            tvgId = null, tvgName = null, logo = null, groupId = "group", group = "Group",
-            number = channels.size + 1, url = "https://example/$name", autoNumber = true
-        )
+    private fun append(channels: MutableList<LiveChannel>, keys: MutableSet<String>, row: Row, counter: Int): Int {
+        val base = "fixture|${row.tvgId ?: ""}|${row.name}"
+        var key = base
+        var suffix = 2
+        while (!keys.add(key)) key = "$base#${suffix++}"
+        val number = row.explicit ?: counter
+        channels += LiveChannel(key, "fixture", "Fixture", row.name, row.tvgId, null, null, "News", "News", number,
+            "http://fixture.test/${row.id}", autoNumber = row.explicit == null)
+        return maxOf(counter, number) + 1
     }
 }

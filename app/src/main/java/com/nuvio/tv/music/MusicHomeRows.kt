@@ -67,6 +67,10 @@ object MusicHomeRows {
         prefs = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
     }
 
+    /** Settings Sync wrote this from another TV: read it again. */
+    @Synchronized
+    fun reload() { val id = profileId; profileId = -1; if (id >= 0) useProfile(id) }
+
     @Synchronized
     fun useProfile(id: Int) {
         if (id == profileId) return

@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Notflix Launcher</string>
+    <string name="app_name">Nuvio</string>
     <string name="tv_channel_continue_watching">继续观看</string>
     <string name="type_movie">电影</string>
     <string name="type_movies">电影</string>
@@ -143,7 +143,6 @@
     <string name="cw_percent_watched">已观看 %1$d%%</string>
     <string name="cw_hours_min_left">剩余 %1$dh %2$dm</string>
     <string name="cw_min_left">剩余 %1$dm</string>
-    <string name="cw_almost_done">即将完成</string>
     <string name="cw_airs_date">播出时间 %1$s</string>
     <string name="cw_airs_today">今日播出</string>
     <string name="cw_airs_tomorrow">明日播出</string>
@@ -162,8 +161,7 @@
     <string name="cw_action_go_to_details">前往详情</string>
     <string name="cw_action_start_from_beginning">从头播放</string>
     <string name="cw_action_remove">移除</string>
-    <string name="cw_dialog_subtitle">选择您要对此项目进行的操作。</string>
-    <string name="home_poster_dialog_subtitle">标题操作</string>
+
     <string name="catalog_from_addon">来自 %1$s</string>
     <string name="action_see_all">查看全部</string>
     <string name="action_load_more">加载更多</string>
@@ -171,7 +169,6 @@
     <string name="hero_director">导演：%1$s</string>
     <string name="hero_writer">编剧：%1$s</string>
     <string name="hero_play">播放</string>
-    <string name="hero_play_episode">播放 S%1$d E%2$d</string>
     <string name="hero_add_to_library">加入媒体库</string>
     <string name="hero_remove_from_library">从媒体库移除</string>
     <string name="hero_mark_watched">标记为已观看</string>
@@ -180,7 +177,7 @@
     <string name="hero_press_back_trailer">按返回键退出预告片</string>
     <string name="hero_synopsis_read_more">阅读更多</string>
     <string name="hero_synopsis_dismiss_hint">按返回键关闭</string>
-    <string name="cd_rating">评分</string>
+
     <string name="episodes_season">第 %1$d 季</string>
     <string name="episodes_specials">特别篇</string>
     <string name="episodes_episode">集</string>
@@ -195,7 +192,7 @@
     <string name="episodes_play">播放</string>
     <string name="episodes_open_comments">打开剧集评论</string>
     <string name="play_manually">手动播放</string>
-    <string name="episodes_season_actions">季操作</string>
+
     <string name="detail_added_to_library">已加入媒体库</string>
     <string name="detail_removed_from_library">已从媒体库移除</string>
     <string name="detail_episode_marked_watched">剧集已标记为已观看</string>
@@ -238,10 +235,8 @@
     <string name="detail_section_production">制作公司</string>
     <string name="detail_comments_empty">暂无 Trakt 评论。</string>
     <string name="detail_comments_error">目前无法加载 Trakt 评论。</string>
-    <string name="detail_trailer_loading">正在加载预告片…</string>
     <string name="detail_trailer_error">目前无法加载预告片。</string>
     <string name="detail_comments_spoiler_hidden">此评论包含剧透。按确认键以显示。</string>
-    <string name="detail_comments_reveal_spoiler">显示剧透</string>
     <string name="detail_comments_reveal_spoiler_hint">按确认键以显示剧透。</string>
     <string name="detail_comments_back_hint">点击返回键关闭</string>
     <string name="detail_comments_badge_review">评论</string>
@@ -396,8 +391,7 @@
     <string name="update_channel_beta_description">早期更新，可能包含错误、破坏功能或出现异常行为。</string>
     <string name="about_privacy_policy">隐私政策</string>
     <string name="about_privacy_policy_subtitle">查看我们的隐私政策</string>
-    <string name="support_nuvio_name">支持 Notflix</string>
-    <string name="about_supporters_contributors">支持 Notflix</string>
+    <string name="support_nuvio_name">支持 Nuvio</string>
     <string name="about_supporters_contributors_subtitle">支持项目并查看社区致谢</string>
     <string name="about_licenses_attributions">许可与出处</string>
     <string name="about_licenses_attributions_subtitle">数据来源、致谢与 Android 许可</string>
@@ -440,13 +434,9 @@
     <string name="settings_content_discovery_subtitle">扩展、插件、目录与发现来源</string>
     <string name="settings_content_discovery_addons_subtitle">管理扩展、目录顺序和收藏</string>
     <string name="settings_content_discovery_plugins_subtitle">管理仓库和流提供者</string>
-    <string name="settings_plugins">插件</string>
-    <string name="settings_plugins_subtitle">仓库与提供者</string>
     <string name="settings_integration">集成</string>
     <string name="settings_playback">播放</string>
-    <string name="settings_trakt_subtitle">打开 Trakt 连接画面</string>
     <string name="settings_tracking_title">追踪</string>
-    <string name="settings_vpn">VPN</string>
     <string name="settings_tracking_description">连接追踪提供者，并选择由哪一个为您提供媒体库和继续观看数据。</string>
     <string name="tracking_accounts_title">账户</string>
     <string name="tracking_accounts_subtitle">连接并管理追踪服务</string>
@@ -473,8 +463,6 @@
     <string name="tracking_trakt_progress_required">当 Trakt 为观看进度来源时可用</string>
     <string name="trakt_name">Trakt</string>
     <string name="simkl_name">Simkl</string>
-    <string name="settings_network">网络速度</string>
-    <string name="settings_network_subtitle">延迟与下载诊断</string>
     <string name="settings_advanced">高级</string>
     <string name="settings_advanced_subtitle">性能、导航、缓存与诊断</string>
     <string name="experience_mode_essential">基础模式</string>
@@ -580,19 +568,10 @@
     <string name="advanced_section_dv_diagnostics" translatable="false">DV Diagnostics</string>
     <string name="advanced_fast_horizontal_navigation">快速水平导航</string>
     <string name="advanced_fast_horizontal_navigation_subtitle">提高 D-pad 在行内的重复速度，同时保留重复节流功能。</string>
-    <string name="advanced_nuvio_performance_mode">ExoPlayer 原生内存</string>
-    <string name="advanced_nuvio_performance_mode_subtitle">启用高性能原生分配器、堆外内存和网络优化，实现更流畅的播放</string>
-    <string name="buffer_device_ram_info">设备内存：%s</string>
-    <string name="buffer_safe_limit_info">建议安全限制：%d MB</string>
-    <string name="buffer_safe_status">安全：在您设备的建议限制内。</string>
-    <string name="buffer_unsafe_warning">警告：超出您的 %2$s 设备的建议安全限制 (%1$d MB)。可能导致应用崩溃。</string>
-    <string name="buffer_auto_limit_active">自动缩放安全限制：%d MB</string>
-    <string name="advanced_nuvio_focus_scroll">Notflix 焦点滚动</string>
-    <string name="advanced_nuvio_focus_scroll_subtitle">使用 Notflix 的自定义全局焦点滚动动画和定位。</string>
+    <string name="advanced_nuvio_focus_scroll">Nuvio 焦点滚动</string>
+    <string name="advanced_nuvio_focus_scroll_subtitle">使用 Nuvio 的自定义全局焦点滚动动画和定位。</string>
     <string name="advanced_rgb565">RGB565 图像解码</string>
     <string name="advanced_rgb565_subtitle">对符合条件的非透明图像使用更低内存的 16 位色彩。更改此项会重启应用。</string>
-    <string name="advanced_memory_only_vertical_scroll">仅内存垂直滚动</string>
-    <string name="advanced_memory_only_vertical_scroll_subtitle">在垂直滚动首页行时跳过磁盘和网络的图片请求。</string>
     <string name="advanced_compose_highlighter">Compose 高亮器</string>
     <string name="advanced_compose_highlighter_subtitle">为重组的 UI 元素闪烁边框，用于性能调试。</string>
     <string name="advanced_clear_cw_cache">清除继续观看缓存</string>
@@ -600,11 +579,8 @@
     <string name="advanced_clear_cw_cache_done">缓存已清除</string>
     <string name="advanced_remember_last_profile">记住上次使用的个人资料</string>
     <string name="advanced_remember_last_profile_subtitle">在启动时记住上次选择的个人资料</string>
-    <string name="advanced_confirm_exit">关闭时完全退出</string>
-    <string name="advanced_confirm_exit_subtitle">退出时完全终止应用并释放内存。需要按两次返回键以确认。</string>
     <string name="confirm_exit_toast">再按一次返回键退出</string>
     <string name="settings_debug">调试</string>
-    <string name="settings_plugins_section_subtitle">管理仓库、提供者和插件状态</string>
     <string name="settings_account_section_subtitle">账户与同步状态</string>
     <string name="account_stat_addons">扩展</string>
     <string name="account_stat_plugins">插件</string>
@@ -628,18 +604,7 @@
     <string name="action_none">无</string>
     <string name="action_back">返回</string>
     <string name="action_close">关闭</string>
-    <string name="supporters_contributors_title">支持 Notflix</string>
-    <string name="supporters_contributors_subtitle">支持 Notflix 的人们，以及在电视和移动设备上共同构建的贡献者。</string>
-    <string name="supporters_contributors_supporters_copy">支持者和捐赠者帮助项目持续推进，资助基础设施，并为雄心勃勃的功能创造空间。</string>
-    <string name="supporters_contributors_donate_copy">Notflix 将保持免费和开源。如果您想支持项目，可以帮助支付其背后的时间和基础设施费用。</string>
-    <string name="supporters_contributors_donation_progress_title">本月的服务器与维护</string>
-    <string name="supporters_contributors_donation_progress_complete">已覆盖。额外的支持现在用于开发。</string>
-    <string name="supporters_contributors_donation_progress_remaining">达到 100% 后，额外的支持将用于开发。</string>
-    <string name="supporters_contributors_loading_donation_progress">正在加载资金进度...</string>
-    <string name="supporters_contributors_donate_button">支持 Notflix</string>
-    <string name="supporters_contributors_qr_title">扫描以支持</string>
-    <string name="supporters_contributors_qr_subtitle">在手机上打开链接以支持 Notflix。</string>
-    <string name="supporters_contributors_qr_hint">将相机对准 QR 码或使用下方的按钮。</string>
+
     <string name="supporters_contributors_back_button">返回详情</string>
     <string name="supporter_membership_title">Notflix 支持者会员</string>
     <string name="supporter_membership_description">支持 Notflix 有助于支付基础设施和持续开发的费用，同时让核心体验对所有人保持免费。</string>
@@ -667,7 +632,6 @@
     <string name="supporters_loading">正在加载支持者…</string>
     <string name="supporters_empty">尚未找到支持者。</string>
     <string name="supporters_error_title">无法加载支持者</string>
-    <string name="supporters_no_message">未分享消息。</string>
     <string name="supporters_level_supporter">支持者</string>
     <string name="supporters_level_supporter_plus">支持者+</string>
     <string name="supporters_since">自 %1$s 起支持 Notflix</string>
@@ -682,7 +646,6 @@
     <string name="contributors_loading">正在加载 GitHub 贡献者…</string>
     <string name="contributors_empty">尚未找到贡献者。</string>
     <string name="contributors_error_title">无法加载贡献者</string>
-    <string name="contributors_total_contributions">共 %1$d 次贡献</string>
     <string name="contributors_open_github">打开 GitHub 个人资料</string>
     <string name="contributors_show_kofi_qr">显示 Ko-fi QR 码</string>
     <string name="contributors_hide_kofi_qr">隐藏 Ko-fi QR 码</string>
@@ -747,7 +710,6 @@
     <string name="playback_engine_exoplayer_desc">与目前 Notflix 功能兼容性最佳。</string>
     <string name="playback_engine_mvplayer_desc">使用带有 Notflix OSD 控制的 libmpv。实验性功能。</string>
     <string name="video_section">视频</string>
-    <string name="audio_trailer_section">预告片</string>
     <string name="audio_autoplay_trailers">自动播放预告片</string>
     <string name="audio_autoplay_trailers_sub">在详情和播放后画面自动播放预告片</string>
     <string name="audio_trailer_delay">预告片延迟</string>
@@ -826,7 +788,7 @@
     <string name="audio_decoder_prefer_device_desc">优先使用硬件解码器，不可用时回退到 FFmpeg。推荐大多数设备使用。</string>
     <string name="audio_decoder_prefer_app_desc">优先使用 FFmpeg 解码器。格式支持更好，但 CPU 使用率较高。</string>
     <string name="audio_decoder_controls">控制音频和视频使用硬件或软件 (FFmpeg) 解码器</string>
-    <string name="sub_section">字幕</string>
+
     <string name="sub_not_set">未设置</string>
     <string name="sub_forced_lang">强制</string>
     <string name="sub_preferred_lang">偏好语言</string>
@@ -837,7 +799,6 @@
     <string name="sub_show_only_preferred_languages_desc">从选择列表中隐藏所有其他字幕语言</string>
     <string name="sub_strip_sdh">移除 SDH 字幕</string>
     <string name="sub_strip_sdh_desc">从文本字幕中隐藏声音描述和说话人标签</string>
-    <string name="sub_organization">字幕排序</string>
     <string name="sub_size">大小</string>
     <string name="sub_vertical_offset">垂直偏移</string>
     <string name="sub_bold">粗体</string>
@@ -850,13 +811,7 @@
     <string name="sub_advanced_section">高级字幕渲染</string>
     <string name="sub_libass">对 ASS/SSA 字幕使用 libass</string>
     <string name="sub_libass_sub">实验性：高级 ASS/SSA 渲染 (样式、定位、动画)</string>
-    <string name="sub_libass_mode">Libass 渲染模式</string>
-    <string name="sub_org_none">无 (默认顺序)</string>
-    <string name="sub_org_by_lang">按语言</string>
-    <string name="sub_org_by_addon">按扩展</string>
-    <string name="sub_org_none_desc">以扩展默认顺序显示字幕。</string>
-    <string name="sub_org_by_lang_desc">按语言分组字幕。</string>
-    <string name="sub_org_by_addon_desc">按扩展来源分组字幕。</string>
+
     <string name="autoplay_reuse_last_link">重复使用上次链接</string>
     <string name="autoplay_reuse_last_link_sub">当缓存仍有效时，自动播放同一部电影/剧集的上次可用流</string>
     <string name="autoplay_last_link_cache">上次链接缓存持续时间</string>
@@ -887,7 +842,6 @@
     <string name="autoplay_threshold_pct_title">触发百分比</string>
     <string name="autoplay_threshold_pct_sub">当没有片尾时间戳时的备用方案。</string>
     <string name="autoplay_threshold_min_title">触发分钟数</string>
-    <string name="autoplay_threshold_min_sub">当没有片尾时间戳时的备用方案。</string>
     <string name="autoplay_scope_all">所有来源</string>
     <string name="autoplay_scope_addons">仅已安装的扩展</string>
     <string name="autoplay_scope_plugins">仅已启用的插件</string>
@@ -926,8 +880,6 @@
     <string name="layout_section_home_desc">选择结构和焦点区块来源。</string>
     <string name="layout_landscape_posters">横向海报</string>
     <string name="layout_landscape_posters_sub">在现代视图中切换竖式和横式卡片。</string>
-    <string name="layout_preview_row">显示预览行</string>
-    <string name="layout_preview_row_sub">在现代首页布局中显示下方行的局部预览。</string>
     <string name="layout_hero_catalogs">焦点区块目录</string>
     <string name="layout_hero_catalogs_sub">选择一个或多个目录作为焦点区块内容。</string>
     <string name="layout_section_content">首页内容</string>
@@ -1068,8 +1020,6 @@
     <string name="layout_preset_balanced">平衡</string>
     <string name="layout_preset_comfort">舒适</string>
     <string name="layout_preset_large">大</string>
-    <string name="layout_memory_only_scroll">仅内存垂直滚动</string>
-    <string name="layout_memory_only_scroll_sub">垂直滚动时跳过加载新图片。</string>
     <string name="layout_preset_sharp">锐利</string>
     <string name="layout_preset_subtle">柔和</string>
     <string name="layout_preset_classic">经典</string>
@@ -1127,28 +1077,10 @@
     <string name="mdblist_enable_title">启用 MDBList 评分</string>
     <string name="mdblist_enable_subtitle">在元数据详情画面中从外部提供者获取评分</string>
     <string name="mdblist_api_key_title">API 密钥</string>
-    <string name="mdblist_api_key_subtitle">从 MDBList 获取评分所需</string>
     <string name="mdblist_ratings_credentials_subtitle">使用您在「追踪」中连接的 MDBList 账户，或为评分单独输入 API 密钥。</string>
     <string name="mdblist_ratings_connected_account">使用已连接的账户</string>
     <string name="mdblist_ratings_key_override_subtitle">API 密钥将覆盖您已连接的账户用于评分。清除它以再次使用已连接的账户。</string>
-    <string name="mdblist_trakt_title">Trakt</string>
-    <string name="mdblist_trakt_subtitle">显示 Trakt 分数</string>
-    <string name="mdblist_imdb_title">IMDb</string>
-    <string name="mdblist_imdb_subtitle">显示 IMDb 分数 (并在可用时隐藏默认的 IMDb 行)</string>
-    <string name="mdblist_tmdb_title">TMDB</string>
-    <string name="mdblist_tmdb_subtitle">显示 TMDB 分数</string>
-    <string name="mdblist_letterboxd_title">Letterboxd</string>
-    <string name="mdblist_letterboxd_subtitle">显示 Letterboxd 分数</string>
-    <string name="mdblist_tomatoes_title">烂番茄</string>
-    <string name="mdblist_tomatoes_subtitle">显示影评人分数</string>
-    <string name="mdblist_audience_title">观众分数</string>
-    <string name="mdblist_audience_subtitle">显示观众分数</string>
-    <string name="mdblist_metacritic_title">Metacritic</string>
-    <string name="mdblist_metacritic_subtitle">显示 Metacritic 分数</string>
-    <string name="mdblist_mal_title">MyAnimeList</string>
-    <string name="mdblist_mal_subtitle">显示 MyAnimeList 评分</string>
     <string name="mdblist_dialog_title">MDBList API 密钥</string>
-    <string name="mdblist_dialog_subtitle">输入您的 API 密钥以获取外部评分</string>
     <string name="mdblist_dialog_placeholder">输入 MDBList API 密钥</string>
     <string name="mdblist_not_set">未设置</string>
     <string name="mdblist_invalid_api_key">无效的 MDBList API 密钥</string>
@@ -1166,25 +1098,11 @@
     <string name="debrid_section_instant_playback">链接准备</string>
     <string name="debrid_section_filters">过滤器与排序</string>
     <string name="debrid_section_formatting">格式设置</string>
-    <string name="debrid_provider_title">提供者</string>
-    <string name="debrid_provider_subtitle">其他提供者将在之后添加</string>
-    <string name="debrid_provider_torbox">Torbox</string>
-    <string name="debrid_provider_available">Torbox</string>
-    <string name="debrid_api_key_title">Torbox</string>
-    <string name="debrid_api_key_subtitle">连接您的 Torbox 账户。</string>
     <string name="debrid_provider_description">连接您的 %1$s 账户。</string>
     <string name="debrid_provider_device_description">在浏览器中链接您的 %1$s 账户。</string>
     <string name="debrid_api_key_dialog_title">%1$s API 密钥</string>
     <string name="debrid_api_key_dialog_subtitle">输入您的 %1$s API 密钥。</string>
     <string name="debrid_api_key_dialog_placeholder">输入 %1$s API 密钥</string>
-    <string name="debrid_dialog_title">Torbox API 密钥</string>
-    <string name="debrid_dialog_subtitle">输入您的 Torbox API 密钥。</string>
-    <string name="debrid_dialog_placeholder">输入 Torbox API 密钥</string>
-    <string name="debrid_real_debrid_api_key_title">Real-Debrid API 令牌</string>
-    <string name="debrid_real_debrid_api_key_subtitle">本地 Real-Debrid 链接解析所需</string>
-    <string name="debrid_real_debrid_dialog_title">Real-Debrid API 令牌</string>
-    <string name="debrid_real_debrid_dialog_subtitle">为 Direct Debrid 输入您的 Real-Debrid API 令牌</string>
-    <string name="debrid_real_debrid_dialog_placeholder">输入 Real-Debrid API 令牌</string>
     <string name="debrid_not_set">未设置</string>
     <string name="debrid_connected">已连接</string>
     <string name="debrid_connect_provider">连接 %1$s</string>
@@ -1192,15 +1110,12 @@
     <string name="debrid_disconnect">断开连接</string>
     <string name="debrid_device_auth_connected">%1$s 已在此设备上连接。</string>
     <string name="debrid_device_auth_starting">正在启动安全登录…</string>
-    <string name="debrid_device_auth_instructions">扫描 QR 码并输入此代码以批准 Notflix。</string>
-    <string name="debrid_device_auth_code_copied">代码已复制。</string>
+    <string name="debrid_device_auth_instructions">扫描 QR 码并输入此代码以批准 Nuvio。</string>
     <string name="debrid_device_auth_waiting">正在等待批准…</string>
     <string name="debrid_device_auth_failed">无法启动登录。</string>
     <string name="debrid_device_auth_missing_configuration">此登录方式未在此版本中配置。</string>
     <string name="debrid_device_auth_expired">此代码已过期。请重试。</string>
     <string name="debrid_key_invalid">无法验证此 API 密钥。</string>
-    <string name="debrid_invalid_torbox_api_key">无法验证此 API 密钥。</string>
-    <string name="debrid_invalid_real_debrid_api_key">无法验证此 API 密钥。</string>
     <string name="debrid_prepare_instant_playback">准备链接</string>
     <string name="debrid_prepare_instant_playback_description">在播放开始前解析可播放链接。</string>
     <string name="debrid_prepare_stream_count">要准备的链接数</string>
@@ -1219,29 +1134,7 @@
     <string name="debrid_stream_sort_smallest">最小优先</string>
     <string name="debrid_stream_sort_best_audio">最佳音频优先</string>
     <string name="debrid_stream_sort_language">语言优先</string>
-    <string name="debrid_stream_sort_default">原始顺序</string>
-    <string name="debrid_stream_sort_quality">最佳品质优先</string>
-    <string name="debrid_stream_sort_size_desc">最大优先</string>
-    <string name="debrid_stream_sort_size_asc">最小优先</string>
-    <string name="debrid_stream_min_quality_title">最低品质</string>
-    <string name="debrid_stream_min_quality_subtitle">隐藏低于所选分辨率的来源。</string>
-    <string name="debrid_stream_min_quality_any">任何品质</string>
-    <string name="debrid_stream_min_quality_720">720p 及以上</string>
-    <string name="debrid_stream_min_quality_1080">1080p 及以上</string>
-    <string name="debrid_stream_min_quality_2160">仅 4K</string>
-    <string name="debrid_stream_dolby_vision_title">Dolby Vision</string>
-    <string name="debrid_stream_dolby_vision_subtitle">显示、隐藏或要求 Dolby Vision 来源。</string>
-    <string name="debrid_stream_hdr_title">HDR</string>
-    <string name="debrid_stream_hdr_subtitle">显示、隐藏或要求 HDR 来源。</string>
-    <string name="debrid_stream_feature_any">任何</string>
-    <string name="debrid_stream_feature_exclude">隐藏</string>
-    <string name="debrid_stream_feature_only">仅限</string>
-    <string name="debrid_stream_codec_title">编解码器</string>
-    <string name="debrid_stream_codec_subtitle">按视频编解码器过滤来源。</string>
-    <string name="debrid_stream_codec_any">任何编解码器</string>
-    <string name="debrid_stream_codec_h264">H.264 / AVC</string>
-    <string name="debrid_stream_codec_hevc">HEVC / H.265</string>
-    <string name="debrid_stream_codec_av1">AV1</string>
+
     <!-- Debrid 流过滤对话框 -->
     <string name="debrid_stream_per_resolution_limit_title">按分辨率限制</string>
     <string name="debrid_stream_per_resolution_limit_subtitle">排序后限制重复的 2160p、1080p、720p 结果。</string>
@@ -1293,11 +1186,9 @@
     <string name="settings_stream_badge_position_bottom">下方</string>
     <string name="settings_stream_badge_urls_title">Fusion 徽章网址</string>
     <string name="settings_stream_badge_urls_description">导入最多 %1$d 个 Fusion 风格流徽章 JSON 网址。每个网址可以单独更新或删除。</string>
-    <string name="settings_stream_badge_urls_search_description">管理已导入的 Fusion 风格流徽章 JSON 网址。</string>
     <string name="settings_fusion_badges_summary">%1$d/%2$d 个网址，%3$d 个启用的 Fusion 徽章</string>
     <string name="settings_fusion_badges_empty">未导入 Fusion 徽章网址。</string>
     <string name="settings_fusion_badge_url_label">Fusion 徽章 JSON 网址</string>
-    <string name="settings_fusion_badge_urls_imported">已导入 %1$d/%2$d 个 Fusion 网址</string>
     <string name="settings_fusion_badge_url_active">启用</string>
     <string name="settings_fusion_badge_url_inactive">禁用</string>
     <string name="settings_fusion_badge_url_status_summary">%1$s，%2$d 个已启用徽章，%3$d 个组</string>
@@ -1356,14 +1247,12 @@
     <string name="tmdb_language_dialog_title">TMDB 语言</string>
     <string name="trakt_description">使用 Trakt 同步您的观看列表、观看进度、继续观看、记录和个人列表。</string>
     <string name="trakt_connected_as">以 %1$s 身份连接</string>
-    <string name="trakt_account_login">账户登录</string>
     <string name="trakt_awaiting_instruction">前往 trakt.tv/activate 并输入此代码：</string>
     <string name="trakt_waiting_approval">正在等待批准…</string>
     <string name="qr_login_approved">登录已批准。正在完成登录…</string>
     <string name="qr_login_pending">正在等待手机上的批准…</string>
     <string name="qr_login_expired">QR 码登录已过期。请生成新代码。</string>
     <string name="qr_login_preparing">正在准备 QR 码登录…</string>
-    <string name="qr_login_device_auth_failed">设备验证失败</string>
     <string name="qr_login_scan_prompt">扫描 QR 码并在手机上登录</string>
     <string name="qr_login_start_failed">启动 QR 码登录失败</string>
     <string name="qr_login_signing_in">正在为您登录…</string>
@@ -1371,38 +1260,20 @@
     <string name="qr_login_exchange_failed">无法完成 QR 码登录</string>
     <string name="trakt_code_expires">代码将在 %1$s 后过期</string>
     <string name="trakt_token_refreshes">Trakt 访问令牌将在 %1$s 后刷新</string>
-    <string name="trakt_login_instruction">按下「登录」以启动 Trakt 设备验证。QR 码将在此显示。</string>
     <string name="trakt_missing_credentials">local.properties 中缺少 TRAKT_CLIENT_ID / TRAKT_CLIENT_SECRET。</string>
     <string name="trakt_watch_progress_title">观看进度</string>
     <string name="trakt_watch_progress_subtitle">选择哪个进度来源提供继续播放和继续观看功能</string>
     <string name="trakt_watch_progress_dialog_title">观看进度</string>
-    <string name="trakt_watch_progress_dialog_subtitle">选择继续播放和继续观看应使用 Trakt 还是 Notflix Sync，同时 Trakt 记录保持启用。</string>
-    <string name="trakt_watch_progress_source_trakt">Trakt</string>
-    <string name="trakt_watch_progress_source_nuvio">Notflix Sync</string>
+    <string name="trakt_watch_progress_source_nuvio">Nuvio Sync</string>
     <string name="trakt_library_source_title">媒体库来源</string>
     <string name="trakt_library_source_subtitle">选择 Notflix 从哪里读取您的媒体库</string>
     <string name="trakt_library_source_dialog_title">媒体库来源</string>
-    <string name="trakt_library_source_dialog_subtitle">选择存储和管理媒体库项目的位置</string>
-    <string name="trakt_library_source_trakt">Trakt</string>
-    <string name="trakt_library_source_nuvio">Notflix 媒体库</string>
-    <string name="trakt_library_source_trakt_selected">已选择 Trakt 媒体库</string>
-    <string name="trakt_library_source_nuvio_selected">已选择 Notflix 媒体库</string>
-    <string name="trakt_setting_on">开启</string>
+    <string name="trakt_library_source_nuvio">Nuvio 媒体库</string>
     <string name="trakt_setting_off">关闭</string>
-    <string name="trakt_watch_progress_trakt_selected">观看进度来源设为 Trakt</string>
-    <string name="trakt_watch_progress_nuvio_selected">观看进度来源设为 Notflix Sync</string>
     <string name="trakt_continue_watching_window">继续观看范围</string>
     <string name="trakt_continue_watching_subtitle">纳入继续观看的 Trakt 历史记录</string>
-    <string name="trakt_unaired_next_up">未播出的下一集</string>
-    <string name="trakt_unaired_next_up_subtitle">在播出前显示即将播出的剧集</string>
-    <string name="trakt_unaired_shown">显示</string>
-    <string name="trakt_unaired_hidden">隐藏</string>
-    <string name="trakt_unaired_now_shown">现在显示未播出的下一集</string>
-    <string name="trakt_unaired_now_hidden">现在隐藏未播出的下一集</string>
     <string name="trakt_comments_title">评论</string>
     <string name="trakt_comments_subtitle">在元数据页面上显示 Trakt 评论</string>
-    <string name="trakt_comments_dialog_title">评论</string>
-    <string name="trakt_comments_dialog_subtitle">选择当您的账户已连接时，元数据页面是否应显示 Trakt 评论。</string>
     <string name="trakt_comments_now_shown">现在显示元数据页面上的 Trakt 评论</string>
     <string name="trakt_comments_now_hidden">现在隐藏元数据页面上的 Trakt 评论</string>
     <string name="trakt_more_like_this_source_title">更多类似内容来源</string>
@@ -1418,16 +1289,9 @@
     <string name="trakt_stat_watched_hours">观看小时数</string>
     <string name="trakt_disconnect">断开连接</string>
     <string name="trakt_disconnect_title">断开 Trakt 连接？</string>
-    <string name="trakt_disconnect_subtitle">这将断开您的 Trakt 账户与 Notflix 的连接。</string>
-    <string name="trakt_login">登录</string>
-    <string name="trakt_retry">重试</string>
-    <string name="trakt_back">返回</string>
+    <string name="trakt_disconnect_subtitle">这将断开您的 Trakt 账户与 Nuvio 的连接。</string>
     <string name="trakt_cw_window_title">继续观看范围</string>
     <string name="trakt_cw_window_subtitle">选择多少 Trakt 活动应出现在继续观看中。</string>
-    <string name="trakt_unaired_dialog_title">未播出的下一集</string>
-    <string name="trakt_unaired_dialog_subtitle">选择继续观看是否应包含播出前的即将播出剧集。</string>
-    <string name="trakt_show_unaired">显示未播出的剧集</string>
-    <string name="trakt_hide_unaired">隐藏未播出的剧集</string>
     <string name="trakt_all_history">所有历史记录</string>
     <string name="trakt_days_format">%1$d 天</string>
     <string name="debug_title">调试</string>
@@ -1475,23 +1339,13 @@
     <string name="profile_manage_title">管理个人资料</string>
     <string name="profile_manage_subtitle">选择要编辑、切换或创建新个人资料</string>
     <string name="profile_manage_hint">选择要管理的个人资料</string>
-    <string name="profile_primary_label">主要</string>
-    <string name="profile_shares_primary">共用主要用户的 %1$s</string>
     <string name="profile_edit_label">编辑</string>
     <string name="profile_edit_header">编辑个人资料</string>
-    <string name="profile_add">添加个人资料</string>
     <string name="profile_create_title">创建个人资料</string>
-    <string name="profile_edit_title">编辑个人资料 %1$s</string>
     <string name="profile_name_placeholder">个人资料名称</string>
-    <string name="profile_avatar_color">头像颜色</string>
-    <string name="profile_use_primary_addons">使用主要用户的扩展</string>
-    <string name="profile_use_primary_plugins">使用主要用户的插件</string>
     <string name="profile_creating">创建中…</string>
     <string name="profile_create_btn">创建</string>
-    <string name="profile_confirm">确认</string>
     <string name="profile_delete">删除</string>
-    <string name="profile_addons">扩展</string>
-    <string name="profile_plugins">插件</string>
     <string name="profile_choose_avatar">选择头像</string>
     <string name="profile_custom_avatar_web_panel_note">自定义头像网址可从 Notflix 网页面板配置。</string>
     <string name="profile_editor_tab_avatar">头像</string>
@@ -1500,7 +1354,6 @@
     <string name="profile_background_member_note">自定义背景网址可从 Notflix 网页面板配置。</string>
     <string name="profile_background_normal">普通</string>
     <string name="profile_background_custom">自定义</string>
-    <string name="profile_avatar_none_selected">未选择头像</string>
     <string name="profile_avatar_focus_hint">聚焦头像以查看其名称</string>
     <string name="profile_avatar_category_all">全部</string>
     <string name="profile_avatar_category_supporter">支持者</string>
@@ -1534,30 +1387,18 @@
     <string name="profile_copy_settings_created_success">已使用来自 %1$s 的设置创建个人资料。</string>
     <string name="profile_copy_settings_created_error">个人资料已创建，但无法复制设置。您可以从个人资料选项重试。</string>
     <string name="profile_create_error">无法创建个人资料。请重试。</string>
-    <string name="profile_pin_title">个人资料 PIN 锁</string>
-    <string name="profile_pin_enabled_subtitle">此个人资料在切换前需要输入 4 位数 PIN 码。</string>
-    <string name="profile_pin_disabled_subtitle">设置 4 位数 PIN 码以锁定此个人资料。</string>
     <string name="profile_pin_set">设置 PIN</string>
     <string name="profile_pin_change">更改 PIN</string>
     <string name="profile_pin_remove">移除 PIN</string>
-    <string name="profile_pin_set_title">设置个人资料 PIN</string>
-    <string name="profile_pin_set_subtitle">输入 4 位数 PIN 码并确认。</string>
     <string name="profile_pin_enter">输入 4 位数 PIN</string>
-    <string name="profile_pin_confirm">确认 4 位数 PIN</string>
-    <string name="profile_pin_mismatch">PIN 码不匹配。</string>
-    <string name="profile_pin_save">保存 PIN</string>
     <string name="profile_pin_unlock_title">解锁 %1$s</string>
-    <string name="profile_pin_unlock_subtitle">输入 4 位数 PIN 码以继续。</string>
     <string name="profile_pin_verifying">验证中…</string>
-    <string name="profile_pin_unlock_action">解锁</string>
     <string name="profile_pin_overlay_unlock_heading">输入您的 PIN 以访问 %1$s。</string>
     <string name="profile_pin_overlay_set_heading">为 %1$s 创建 4 位数 PIN。</string>
     <string name="profile_pin_overlay_confirm_heading">确认您的新 PIN。</string>
     <string name="profile_pin_overlay_unlock_support">使用遥控器或键盘输入 4 位数字。</string>
-    <string name="profile_pin_overlay_change_verify_kicker">需要安全验证。</string>
     <string name="profile_pin_overlay_change_verify_heading">输入当前的 PIN 以更改 %1$s 的 PIN。</string>
     <string name="profile_pin_overlay_change_verify_support">在设置新 PIN 之前输入当前的 4 位数 PIN。</string>
-    <string name="profile_pin_overlay_remove_verify_kicker">需要安全验证。</string>
     <string name="profile_pin_overlay_remove_verify_heading">输入当前的 PIN 以移除 %1$s 的锁定。</string>
     <string name="profile_pin_overlay_remove_verify_support">输入当前的 4 位数 PIN 以移除此锁定。</string>
     <string name="profile_pin_overlay_delete_verify_heading">输入当前的 PIN 以删除 %1$s。</string>
@@ -1587,7 +1428,6 @@
     <string name="addon_error_invalid_scheme">扩展网址必须以 http 或 https 开头</string>
     <string name="addon_installed_section">已安装</string>
     <string name="addon_empty">未安装扩展。请添加一个以开始使用。</string>
-    <string name="addon_remove">移除</string>
     <string name="addon_delete_confirm_title">删除扩展？</string>
     <string name="addon_delete_confirm_message">您确定要删除它吗？</string>
     <string name="addon_delete_no">否</string>
@@ -1638,8 +1478,6 @@
     <string name="debrid_missing_api_key">请在设置中添加 Debrid API 密钥。</string>
     <string name="debrid_not_cached">未在此服务上缓存。</string>
     <string name="debrid_resolution_failed">无法解析此 Debrid 流。</string>
-    <string name="stream_type_torrent">Torrent</string>
-    <string name="stream_type_youtube">YouTube</string>
     <string name="p2p_consent_title">P2P 流</string>
     <string name="p2p_consent_body">此流使用点对点 (P2P) 技术。启用 P2P 即表示您知悉并同意：\n\n\u2022 您的 IP 地址将对网络中的其他对等节点可见\n\u2022 您对所访问的内容负全部责任\n\u2022 您确认在您的司法管辖区内拥有流式传输此内容的合法权利\n\u2022 Notflix 不托管、分发或控制任何 P2P 内容\n\u2022 Notflix 对您因使用 P2P 流而产生的任何法律后果不承担任何责任\n\n您完全自行承担使用此功能的风险。P2P 可随时在设置中禁用。</string>
     <string name="p2p_consent_enable">启用 P2P</string>
@@ -1648,9 +1486,6 @@
     <string name="settings_p2p_subtitle">允许点对点 (torrent) 流</string>
     <string name="settings_p2p_hide_stats_title">隐藏 torrent 统计信息</string>
     <string name="settings_p2p_hide_stats_subtitle">在加载和播放期间隐藏缓冲、种子、对等节点和下载速度</string>
-    <string name="p2p_download_title">正在下载 P2P 引擎</string>
-    <string name="p2p_download_subtitle">这是 P2P 流所需的一次性下载。</string>
-    <string name="stream_type_external">外部</string>
     <string name="stream_player_picker_title">应使用哪个播放器？</string>
     <string name="stream_player_internal">内置</string>
     <string name="stream_player_external">外部</string>
@@ -1660,15 +1495,12 @@
     <string name="player_loading_preparing">正在准备流…</string>
     <string name="player_loading_detecting_format">正在检测流格式…</string>
     <string name="external_player_loading_skip_segments">正在加载片头/片尾片段…</string>
-    <string name="player_loading_subtitles">正在获取字幕…</string>
     <string name="player_loading_subtitles_from">正在从 %1$d 个扩展获取字幕…</string>
     <string name="player_loading_subtitles_progress">正在获取字幕… (%1$d / %2$d)</string>
     <string name="player_loading_subtitles_addon">字幕：%1$s (%2$d / %3$d)</string>
     <string name="player_loading_building">正在构建播放器…</string>
     <string name="player_loading_starting">正在启动流…</string>
     <string name="player_loading_buffering">缓冲中…</string>
-    <string name="player_loading_fallback_pcm_audio">音频轨道初始化失败 - 切换至 PCM 音频…</string>
-    <string name="player_loading_fallback_hevc_decoder">解码器初始化失败 - 切换至 HEVC 解码器…</string>
     <string name="player_engine_switching_title">正在切换播放引擎</string>
     <string name="player_engine_switching_message">启动失败。正在切换至 %1$s…</string>
     <string name="player_engine_switching_manual_message">正在切换至 %1$s…</string>
@@ -1741,13 +1573,11 @@
     <string name="stream_info_subtitle_source_embedded">内嵌</string>
     <string name="stream_info_player_engine">播放引擎</string>
     <string name="sources_title">来源</string>
-    <string name="sources_reload">重新加载</string>
     <string name="sources_close">关闭</string>
     <string name="sources_playing">播放中</string>
     <string name="sources_no_streams">找不到流</string>
     <string name="episodes_panel_close">关闭</string>
     <string name="episodes_panel_back">返回</string>
-    <string name="episodes_panel_reload">重新加载</string>
     <string name="episodes_panel_no_streams">找不到流</string>
     <string name="episodes_panel_no_episodes">没有可用的剧集</string>
     <string name="episodes_panel_title">剧集</string>
@@ -1762,8 +1592,6 @@
     <string name="player_aspect_mode_slight_zoom">轻微缩放</string>
     <string name="player_aspect_mode_cinema_zoom">电影缩放</string>
     <string name="audio_dialog_title">音频</string>
-    <string name="audio_dialog_tab_tracks">音轨</string>
-    <string name="audio_dialog_tab_mix">混音</string>
     <string name="audio_delay_label">音频延迟</string>
     <string name="audio_delay_range">范围：%1$.2fs 至 %2$.2fs</string>
     <string name="audio_mix_label">放大 (PCM)</string>
@@ -1780,31 +1608,17 @@
     <string name="audio_maintain_original_audio_on_downmix_title">混音下转时保留原始音频</string>
     <string name="audio_maintain_original_audio_on_downmix_subtitle">禁用时，混音下转归一化可能会降低整体音量。</string>
     <string name="subtitle_dialog_title">字幕</string>
-    <string name="subtitle_no_builtin">没有可用的内置字幕</string>
     <string name="subtitle_loading_addon">正在从扩展加载字幕…</string>
-    <string name="subtitle_no_addon">没有可用的扩展字幕</string>
     <string name="subtitle_text_color">文字颜色</string>
     <string name="subtitle_outline_color">外框颜色</string>
     <string name="subtitle_reset_defaults">重置为默认</string>
-    <string name="subtitle_tab_builtin">内置</string>
-    <string name="subtitle_tab_addons">扩展</string>
     <string name="subtitle_tab_languages">语言</string>
-    <string name="subtitle_tab_style">样式</string>
     <string name="subtitle_tab_delay">延迟</string>
     <string name="subtitle_delay_reset">重置</string>
     <string name="subtitle_none">无</string>
     <string name="subtitle_built_in">内置</string>
-    <string name="subtitle_all">全部</string>
-    <string name="subtitle_section_core">核心</string>
-    <string name="subtitle_section_advanced">高级</string>
-    <string name="subtitle_font_size">字体大小</string>
     <string name="subtitle_bold">粗体</string>
-    <string name="subtitle_outline">外框</string>
-    <string name="subtitle_bottom_offset">底部偏移</string>
-    <string name="subtitle_on">开启</string>
-    <string name="subtitle_off">关闭</string>
     <string name="subtitle_style_title">字幕样式</string>
-    <string name="subtitle_style_customize">自定义</string>
     <string name="subtitle_style_color">颜色</string>
     <string name="subtitle_style_reset">重置</string>
     <string name="subtitle_style_font_size">字体大小</string>
@@ -1817,8 +1631,7 @@
     <string name="subtitle_style_on">开启</string>
     <string name="subtitle_style_off">关闭</string>
     <string name="subtitle_style_weight">字重</string>
-    <string name="panel_failed_load_streams">加载流失败</string>
-    <string name="panel_failed_load_episodes">加载剧集失败</string>
+
     <string name="pause_you_are_watching">您正在观看</string>
     <string name="pause_cast_label">演员</string>
     <string name="pause_back_to_details">返回详情</string>
@@ -1857,7 +1670,8 @@
     <string name="skip_generic">跳过</string>
     <string name="display_mode_refresh">刷新率</string>
     <string name="display_mode_resolution">分辨率</string>
-    <string name="search_keyboard_hint">按键盘上的「完成」以搜索</string>
+
+
     <string name="search_placeholder">搜索电影与剧集</string>
     <string name="search_start_title">开始搜索</string>
     <string name="search_start_subtitle">请输入至少 2 个字符</string>
@@ -1872,7 +1686,7 @@
     <string name="search_no_results_title">无结果</string>
     <string name="search_no_results_subtitle">请尝试使用不同的关键词搜索</string>
     <string name="search_error_no_catalogs">在已安装的扩展中找不到可搜索的目录</string>
-    <string name="library_syncing">正在同步 Trakt 媒体库…</string>
+
     <string name="library_title">媒体库</string>
     <string name="library_filter_list">列表</string>
     <string name="library_filter_type">类型</string>
@@ -1925,14 +1739,12 @@
     <string name="genre_sporting_event">体育赛事</string>
     <string name="genre_superhero">超级英雄</string>
     <string name="genre_suspense">悬念</string>
-    <string name="library_sort_trakt_order">Trakt 顺序</string>
     <string name="library_sort_provider_order">提供者顺序</string>
     <string name="library_sort_added_desc">添加 ↓</string>
     <string name="library_sort_added_asc">添加 ↑</string>
     <string name="library_sort_title_asc">标题 A-Z</string>
     <string name="library_sort_title_desc">标题 Z-A</string>
     <string name="library_manage_lists">管理列表</string>
-    <string name="library_manage_trakt_lists">管理 Trakt 列表</string>
     <string name="library_no_lists">暂无个人列表。</string>
     <string name="library_list_create">创建</string>
     <string name="library_list_edit">编辑</string>
@@ -1946,10 +1758,7 @@
     <string name="library_list_privacy">隐私</string>
     <string name="library_delete_title">删除此列表？</string>
     <string name="library_delete_subtitle">这将从 Trakt 移除该列表及其所有项目。</string>
-    <string name="library_delete_confirm">删除</string>
     <string name="library_source_local">本地</string>
-    <string name="library_source_nuvio">NOTFLIX</string>
-    <string name="library_source_trakt">TRAKT</string>
     <string name="library_source_saved">已保存</string>
     <string name="library_source_cloud">云</string>
     <string name="library_watchlist">观看列表</string>
@@ -1968,18 +1777,13 @@
     <string name="library_list_edit_dialog_title">编辑列表</string>
     <string name="library_sync_btn">同步</string>
     <string name="library_syncing_btn">同步中…</string>
-    <string name="cloud_library_connect_action">连接账户</string>
     <string name="cloud_library_connect_message">在「已连接的服务」设置中连接账户，以从您的云媒体库浏览可播放的文件。</string>
     <string name="cloud_library_connect_title">未连接云账户</string>
-    <string name="cloud_library_disabled_action">打开已连接的服务</string>
     <string name="cloud_library_disabled_message">在「已连接的服务」设置中打开云媒体库，以从已连接账户浏览文件。</string>
     <string name="cloud_library_disabled_title">云媒体库已关闭</string>
     <string name="cloud_library_empty_message">没有可播放的云文件符合当前的过滤条件。</string>
     <string name="cloud_library_empty_title">这里还没有内容</string>
     <string name="cloud_library_file_picker_title">选择要播放的文件</string>
-    <string name="cloud_library_load_failed">无法加载 %1$s 云媒体库</string>
-    <string name="cloud_library_no_files_message">此项目未暴露可播放的视频文件。</string>
-    <string name="cloud_library_no_files_title">没有可播放的文件</string>
     <string name="cloud_library_no_playable_files">没有可播放的文件</string>
     <string name="cloud_library_one_playable_file">1 个可播放的文件</string>
     <string name="cloud_library_opening">打开中…</string>
@@ -2072,13 +1876,11 @@
     <string name="custom_server_save_failed">无法保存服务器配置。</string>
     <string name="custom_server_session_clear_failed">无法安全清除当前会话。服务器未被更改。</string>
     <string name="custom_server_restart_failed">服务器已保存，但应用无法自动重启。请手动重启。</string>
-    <string name="auth_qr_title">使用 QR 码登录</string>
+
     <string name="auth_qr_tagline">随时随地观看您的媒体库</string>
     <string name="auth_qr_finishing">正在完成登录…</string>
-    <string name="auth_qr_code_label">代码：%1$s</string>
     <string name="auth_qr_expires">将在 %1$s 后过期</string>
     <string name="auth_qr_scan_instruction">扫描 QR 码或在浏览器中输入短代码。</string>
-    <string name="auth_qr_code_display">代码：%1$s</string>
     <string name="auth_qr_manual_instruction">或前往 %1$s 并输入</string>
     <string name="auth_qr_refresh">刷新 QR</string>
     <string name="auth_qr_continue_without_account">不使用账户继续</string>
@@ -2113,7 +1915,6 @@
     <string name="plugin_repositories_section">仓库 (%1$d)</string>
     <string name="plugin_providers_section">提供者 (%1$d)</string>
     <string name="plugin_title">插件</string>
-    <string name="plugin_subtitle">管理本地爬虫和提供者</string>
     <string name="plugin_enable_plugins_title">全局启用插件提供者</string>
     <string name="plugin_enable_plugins_subtitle">在流发现期间使用插件提供者</string>
     <string name="plugin_group_by_repository_title">按仓库分组插件提供者</string>
@@ -2144,8 +1945,6 @@
     <string name="plugin_test_results">测试结果 (%1$d 个流)</string>
     <string name="plugin_and_more">... 还有 %1$d 个</string>
     <string name="plugin_providers_count">%1$d 个提供者</string>
-    <string name="plugin_enabled">已启用</string>
-    <string name="plugin_disabled">已禁用</string>
     <string name="plugin_no_repos">尚未添加仓库。\n添加仓库以开始使用。</string>
     <string name="plugin_error_invalid_url">请输入有效的网址</string>
     <string name="plugin_error_add_repo">添加仓库失败：%1$s</string>
@@ -2178,7 +1977,6 @@
     <string name="layout_selection_continue">继续</string>
     <string name="update_title">应用更新</string>
     <string name="update_available">有可用更新</string>
-    <string name="update_downloading">正在下载更新</string>
     <string name="update_download">下载</string>
     <string name="update_downloading_ellipsis">下载中…</string>
     <string name="update_downloading_progress">正在下载 %1$d%%</string>
@@ -2216,31 +2014,25 @@
     <!-- AddonManagerScreen -->
     <!-- PluginScreen -->
     <!-- ProfileSettingsContent -->
-    <string name="profile_edit_title_id">编辑个人资料 %1$d</string>
+
     <!-- PlaybackAudioSettings -->
     <string name="audio_passthrough_info">音频穿透 (TrueHD、DTS、AC-3 等) 是自动的。当通过 HDMI 连接至兼容的 AV 接收器或 Soundbar 时，无损音频会原样发送，不进行解码。</string>
-    <string name="audio_dv_title">DV7 - HEVC 备用</string>
-    <string name="audio_dv_sub">对于没有硬件 DV 支持的设备，将 Dolby Vision Profile 7 映射至标准 HEVC</string>
+
     <!-- SidebarNavigation / MainActivity -->
     <string name="nav_home">首页</string>
     <string name="nav_discover">发现</string>
     <string name="nav_search">搜索</string>
     <string name="nav_library">媒体库</string>
-    <string name="nav_addons">扩展</string>
-    <string name="nav_movies">电影</string>
-    <string name="nav_series">剧集</string>
     <string name="nav_settings">设置</string>
     <string name="action_select">选择</string>
     <string name="settings_rounded_ui">圆角 UI</string>
-    <string name="cd_expand_sidebar">展开侧边栏</string>
-    <string name="update_checking">正在检查更新…</string>
+
     <string name="update_waiting_for_stable">下一个稳定版本发布时您将收到通知</string>
     <string name="update_download_complete">下载完成。准备安装。</string>
-    <string name="update_up_to_date">系统已是最新。最新更改：</string>
     <string name="update_close">关闭</string>
     <string name="update_open_settings">打开设置</string>
     <string name="update_install">安装</string>
-    <string name="update_ignore">忽略</string>
+
     <!-- 更新流程错误 -->
     <string name="update_error_check_failed">更新检查失败</string>
     <string name="update_error_download_failed">下载失败</string>
@@ -2294,7 +2086,6 @@
     <!-- 账户错误 -->
     <!-- 搜索错误 -->
     <!-- 首页错误 -->
-    <string name="home_error_no_addons">未安装扩展</string>
     <string name="home_error_no_catalog_addons">未安装目录扩展</string>
     <!-- 播放器错误 -->
     <string name="player_error_failed_start_torrent">启动 torrent 失败：%1$s</string>
@@ -2314,7 +2105,6 @@
     <string name="cd_stream_info">流信息</string>
     <string name="cd_more_actions">更多操作</string>
     <string name="cd_close_more_actions">关闭更多操作</string>
-    <string name="cd_back">返回</string>
     <string name="cd_next_episode_thumbnail">下一集缩略图</string>
     <string name="cd_current">当前</string>
     <string name="cd_loading_backdrop">加载背景图</string>
@@ -2337,7 +2127,6 @@
     <string name="cd_open_discover">打开发现</string>
     <string name="cd_clear_search">清除搜索</string>
     <string name="cd_voice_search">语音搜索</string>
-    <string name="cd_donation_qr">赞助 QR 码</string>
     <string name="cd_contributor_qr">贡献者支持 QR 码</string>
     <string name="cd_expand">展开 %1$s</string>
     <string name="cd_collapse">折叠 %1$s</string>
@@ -2417,7 +2206,6 @@
     <string name="collections_editor_choose_emoji">选择表情符号</string>
     <string name="collections_editor_back">返回</string>
     <string name="collections_editor_edit_collection">编辑收藏</string>
-    <string name="collections_editor_catalog_count">%1$d 个目录</string>
     <string name="collections_editor_source_count">%1$d 个来源</string>
     <string name="collections_editor_sources">来源</string>
     <string name="collections_editor_source">来源</string>
@@ -2447,7 +2235,6 @@
     <string name="collections_editor_tmdb_collection_id">收藏 ID</string>
     <string name="collections_editor_tmdb_company_search">制作公司名称、ID 或网址</string>
     <string name="collections_editor_tmdb_display_title">显示标题</string>
-    <string name="collections_editor_tmdb_title_optional">标题 (可选)</string>
     <string name="collections_editor_tmdb_search">搜索</string>
     <string name="collections_editor_add_source">添加来源</string>
     <string name="collections_editor_save_source">保存来源</string>
@@ -2595,7 +2382,6 @@
     <string name="collections_card_subtitle">将目录分组到首页画面上的文件夹中</string>
     <string name="collections_tab_all">全部</string>
     <string name="collections_tab_combined">合并</string>
-    <string name="collection_editor_remove_cd">移除</string>
     <string name="collection_editor_choice_both">两者</string>
     <string name="collection_editor_resolved_trakt_list">已解析的 Trakt 列表</string>
     <string name="collection_editor_trakt_search_placeholder">搜索标题、Trakt 网址或列表 ID</string>
@@ -2676,7 +2462,6 @@
     <string name="player_error_stream_rate_limited">\n\n对流来源的请求过于频繁。请稍等片刻再重试。</string>
     <string name="player_error_stream_unavailable">\n\n流服务器当前不可用。请尝试其他来源。</string>
     <string name="player_error_source_invalid_content">来源错误：流来源返回无效或无法播放的内容。链接可能已过期或服务器返回了错误页面而非视频。\n\n请尝试其他来源。[%1$s]</string>
-    <string name="player_error_decoder">解码器错误</string>
     <string name="player_error_unsupported_format">此流使用的格式您的设备可能不支持。请尝试其他来源。[%1$s]</string>
     <string name="player_error_initialize_failed">初始化播放器失败</string>
     <string name="player_error_mpv_surface_failed">初始化 libmpv 表面失败</string>
@@ -2709,7 +2494,6 @@
     <string name="library_synced">媒体库已同步</string>
     <string name="library_error_refresh_failed">刷新媒体库失败</string>
     <string name="library_list_created">列表已创建</string>
-    <string name="library_error_invalid_list">无效的列表</string>
     <string name="library_list_updated">列表已更新</string>
     <string name="library_error_save_list_failed">保存列表失败</string>
     <string name="library_list_deleted">列表已删除</string>
@@ -2718,12 +2502,8 @@
     <string name="library_error_reorder_lists_failed">重新排序列表失败</string>
     <string name="library_list_fallback_title">列表</string>
     <!-- 媒体库隐私显示标签 -->
-    <string name="library_privacy_private">私有</string>
-    <string name="library_privacy_link">链接</string>
-    <string name="library_privacy_friends">好友</string>
-    <string name="library_privacy_public">公开</string>
+
     <!-- Trakt 错误 -->
-    <string name="trakt_error_auth_required">需要 Trakt 验证</string>
     <string name="trakt_library_error_request_failed">Trakt 请求失败</string>
     <string name="trakt_library_error_create_list_failed">创建列表失败</string>
     <string name="trakt_library_error_update_list_failed">更新列表失败</string>
@@ -2740,18 +2520,13 @@
     <string name="trakt_library_error_auth_expired">Trakt 验证已过期</string>
     <string name="trakt_library_error_list_not_found">找不到 Trakt 列表</string>
     <string name="trakt_library_error_list_limit_reached">已达 Trakt 列表上限。需要升级。</string>
-    <string name="trakt_error_insufficient_ids_mark_watched">标记已观看所需的 Trakt ID 不足</string>
     <string name="trakt_error_request_failed">Trakt 请求失败</string>
-    <string name="simkl_account_title">Simkl 账户</string>
     <string name="simkl_description">连接 Simkl 以同步列表、观看历史、播放进度和记录。</string>
-    <string name="simkl_connect">连接 Simkl</string>
-    <string name="simkl_disconnect">断开 Simkl 连接</string>
     <string name="simkl_disconnect_title">断开 Simkl 连接？</string>
     <string name="simkl_disconnect_subtitle">这将从此个人资料移除 Simkl 账户和缓存的 Simkl 数据。</string>
     <string name="simkl_connected_as">以 %1$s 身份连接</string>
     <string name="simkl_user_fallback">Simkl 用户</string>
     <string name="simkl_awaiting_instruction">打开 Simkl 验证页面并输入此代码。</string>
-    <string name="simkl_code_expires">代码将在 %1$s 后过期</string>
     <string name="simkl_sync_now">立即同步</string>
     <string name="simkl_visit">访问 Simkl</string>
     <string name="simkl_sync_info_action">同步如何工作</string>
@@ -2769,8 +2544,6 @@
     <string name="simkl_status_disconnected">已断开 Simkl 连接</string>
     <string name="simkl_status_syncing">正在同步 Simkl…</string>
     <string name="simkl_status_synced">Simkl 同步完成</string>
-    <string name="simkl_watch_progress_selected">已选择 Simkl 用于继续观看</string>
-    <string name="simkl_library_source_selected">已选择 Simkl 用于媒体库</string>
     <string name="simkl_error_code_expired">Simkl 代码已过期。请重新开始。</string>
     <string name="simkl_error_authorization_revoked">Simkl 授权已被撤销。请重新连接。</string>
     <string name="simkl_error_network">无法访问 Simkl。请重试。</string>
@@ -2799,13 +2572,11 @@
     <string name="stream_embedded_group">内嵌流</string>
     <string name="stream_embedded_fallback_name">内嵌流</string>
     <string name="stream_quality_unknown">未知</string>
-    <string name="stream_addon_unknown">未知</string>
-    <string name="tmdb_unknown_entity">未知</string>
     <string name="web_tmdb_company_fallback">TMDB 公司 %1$d</string>
     <string name="web_tmdb_collection_fallback">TMDB 收藏 %1$d</string>
     <string name="web_error_invalid_request_body">无效的请求主体</string>
     <!-- 字幕偏好语言备用文字 -->
-    <string name="language_english">英语</string>
+
     <!-- 支持者 / 贡献者 / 赞助商错误 -->
     <string name="supporters_error_load">无法加载支持者。</string>
     <string name="contributors_error_load">无法加载贡献者。</string>
@@ -2813,7 +2584,7 @@
     <string name="contributors_error_api_not_configured">贡献者 API 未配置。</string>
     <string name="contributors_error_api_http">贡献者 API 错误：%1$d</string>
     <string name="supporters_error_api_http">捐赠 API 错误：%1$d</string>
-    <string name="sponsors_error_api_http">赞助商 API 错误：%1$d</string>
+
     <!-- 贡献者角色徽章 -->
     <string name="contributor_role_translator">翻译者</string>
     <string name="contributor_role_maintainer">维护者</string>
@@ -2826,18 +2597,13 @@
     <!-- Torrent 服务 / TorrServer 二进制错误 -->
     <!-- 播放器运行时：流 / 外部链接错误 -->
     <string name="player_torrent_starting_engine">正在启动 P2P 引擎…</string>
-    <string name="player_torrent_rebuffer_status">%1$s 已缓冲</string>
     <string name="player_stream_error_invalid_external_url">无效的外部网址</string>
     <string name="player_stream_error_open_external_link_failed">无法打开外部链接</string>
     <string name="player_stream_error_invalid_url">无效的流网址</string>
     <string name="player_stream_error_missing_content_type">缺少内容类型</string>
     <!-- 元数据仓库：扩展详情错误片段 -->
     <string name="meta_error_detail_no_metadata_for_id">未为此 ID 返回元数据</string>
-    <string name="meta_error_detail_addon_unreachable">无法连接至扩展服务器</string>
-    <string name="meta_error_detail_addon_connection_failed">扩展连接失败</string>
-    <string name="meta_error_detail_addon_timeout">扩展请求超时</string>
-    <string name="meta_error_detail_addon_cleartext_blocked">扩展使用了 Android 阻止的不安全 HTTP 连接</string>
-    <string name="meta_error_detail_addon_request_failed">扩展请求失败</string>
+
     <!-- 流仓库：扩展详情错误片段 + 获取 -->
     <string name="stream_error_detail_no_streams_for_id">未为此 ID 返回流</string>
     <string name="stream_error_detail_addon_unreachable">无法连接至扩展服务器</string>
@@ -2858,8 +2624,8 @@
     <string name="trakt_related_error_request_failed">Trakt 相关请求失败</string>
     <string name="trakt_comments_error_request_failed">Trakt 评论请求失败</string>
     <string name="trakt_library_error_fetch_list_items">获取列表项目失败</string>
-    <string name="watchlist_removed">已从观看列表移除</string>
-    <string name="watchlist_added">已添加至观看列表</string>
+
+
     <!-- Debrid：过滤规则行 -->
     <string name="debrid_picker_preferred_resolutions_title">偏好的分辨率</string>
     <string name="debrid_picker_preferred_resolutions_subtitle">将所选分辨率按默认顺序排在前面。</string>
@@ -3072,13 +2838,11 @@
     <string name="stream_test_card_title">运行上次播放的流速度测试</string>
     <string name="stream_test_server_label">服务器：%1$s</string>
     <string name="stream_test_no_stream">未记录播放。请播放视频以对其主机运行诊断测试。</string>
-    <string name="stream_test_btn_start">开始测试</string>
     <string name="stream_test_btn_measuring_baseline">正在测量基准…</string>
     <string name="stream_test_btn_measuring_parallel1">正在测量并行 (1个连接)…</string>
     <string name="stream_test_btn_measuring_parallel4">正在测量并行 (4个连接)…</string>
     <string name="stream_test_btn_measuring_parallel8">正在测量并行 (8个连接)…</string>
     <string name="stream_test_btn_measuring_parallel16">正在测量并行 (16个连接)…</string>
-    <string name="stream_test_btn_run_again">再次运行</string>
     <string name="stream_test_btn_running">运行中…</string>
     <string name="stream_test_label_baseline">标准单连接 (基准)</string>
     <string name="stream_test_label_parallel1">并行连接 (1个连接)</string>

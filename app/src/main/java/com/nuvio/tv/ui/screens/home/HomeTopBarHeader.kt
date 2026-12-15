@@ -22,7 +22,6 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.window.Dialog
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -43,6 +42,7 @@ import androidx.compose.runtime.Composable
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -146,11 +146,11 @@ fun HomeTopBarHeader(
 
     Row(
         modifier = modifier
-            .padding(end = com.nuvio.tv.mobile.mobileHomeRowPadding(48.dp), top = 28.dp), // Fork: phone edge
+            .padding(end = com.nuvio.tv.mobile.mobileHomeRowPadding(48.dp), top = 28.dp), // Phone edge
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        // Launcher: what Spotify (or any other app) is playing, like the stock home's Now playing card.
+        // What Spotify (or any other app) is playing, like the stock home's Now playing card.
         HomeTopBarPlayingSlot() // Now Playing, and your teams' score (HomeSportsCard)
         HomeVpnChip()
         // Downloads Button
@@ -347,10 +347,59 @@ private fun ClockWithWeather(modifier: Modifier = Modifier) {
 }
 
 /** The time, to the right of Settings. Follows the TV's 12/24-hour setting and updates on the minute. */
+/** The screensaver's clock, top right and kept small (Google TV's style): the time, then the date and weather on one line. */
+@Composable
+internal fun ScreensaverClock(modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    val clockMode by LauncherClockFormat.mode.collectAsState()
+    val time by produceState(initialValue = formatClock(context), clockMode) {
+        while (true) {
+            value = formatClock(context)
+            val now = System.currentTimeMillis()
+            kotlinx.coroutines.delay(60_000L - now % 60_000L)
+        }
+    }
+    val date = remember(time) { java.text.SimpleDateFormat("EEE d MMM", Locale.getDefault()).format(java.util.Date()) }
+    val shadow = androidx.compose.ui.graphics.Shadow(Color.Black.copy(alpha = 0.5f), androidx.compose.ui.geometry.Offset(0f, 2f), 8f)
+    val line = androidx.compose.ui.text.TextStyle(fontSize = 16.sp, shadow = shadow)
+    val dim = Color.White.copy(alpha = 0.8f)
+    // The AM/PM is its own smaller text, centred on the digits (as a span on the light face it went missing). The date
+    // and weather sit centred under the time, split by a faint line as in the gear panel.
+    val marker = remember(time) {
+        java.text.DateFormatSymbols.getInstance(Locale.getDefault()).amPmStrings.firstOrNull { it.isNotBlank() && time.contains(it) }
+    }
+    val digits = marker?.let { time.replace(it, "").trim() } ?: time
+    val markerFirst = marker != null && time.trimStart().startsWith(marker)
+    androidx.compose.foundation.layout.Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            val amPm: @Composable () -> Unit = {
+                if (marker != null) Text(marker, color = Color.White, maxLines = 1, style = androidx.compose.ui.text.TextStyle(fontSize = 20.sp, shadow = shadow))
+            }
+            if (markerFirst) amPm()
+            Text(
+                digits, color = Color.White, maxLines = 1,
+                style = androidx.compose.ui.text.TextStyle(fontFamily = ClockFamily, fontWeight = FontWeight.Light, fontSize = 44.sp, lineHeight = 44.sp, shadow = shadow)
+            )
+            if (!markerFirst) amPm()
+        }
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(date, color = dim, style = line)
+            HomeWeather.now.collectAsState().value?.let { weather ->
+                Box(Modifier.width(1.dp).height(14.dp).background(Color.White.copy(alpha = 0.35f)))
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Icon(weather.icon, contentDescription = null, tint = dim, modifier = Modifier.size(16.dp))
+                    Text("${weather.degrees}°", color = dim, style = line)
+                }
+            }
+        }
+    }
+}
+
 @Composable
 private fun HomeTopBarClock() {
     val context = LocalContext.current
-    val time by produceState(initialValue = formatClock(context)) {
+    val clockMode by LauncherClockFormat.mode.collectAsState()
+    val time by produceState(initialValue = formatClock(context), clockMode) {
         while (true) {
             value = formatClock(context)
             val now = System.currentTimeMillis()
@@ -417,10 +466,36 @@ internal fun topBarTextStyle() = MaterialTheme.typography.titleMedium.copy(
     )
 )
 
+/** 12 or 24-hour for the launcher's clocks (Home, the gear panel, the screensaver): the TV's setting unless changed. */
+internal object LauncherClockFormat {
+    enum class Mode { AUTO, H12, H24 }
+    private const val PREFS = "launcher_clock"
+    private val _mode = kotlinx.coroutines.flow.MutableStateFlow<Mode?>(null)
+    val mode: kotlinx.coroutines.flow.StateFlow<Mode?> = _mode
+
+    fun get(context: Context): Mode = _mode.value ?: runCatching {
+        Mode.valueOf(context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("mode", null) ?: "AUTO")
+    }.getOrDefault(Mode.AUTO).also { _mode.value = it }
+
+    fun set(context: Context, mode: Mode) {
+        context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString("mode", mode.name).apply()
+        _mode.value = mode
+    }
+
+    /** Settings Sync wrote this from another TV: read it again. */
+    fun reload(context: Context) { _mode.value = null; get(context) }
+
+    fun is24(context: Context): Boolean = when (get(context)) {
+        Mode.AUTO -> DateFormat.is24HourFormat(context)
+        Mode.H12 -> false
+        Mode.H24 -> true
+    }
+}
+
 private fun formatClock(context: Context): String {
     val pattern = DateFormat.getBestDateTimePattern(
         Locale.getDefault(),
-        if (DateFormat.is24HourFormat(context)) "Hm" else "hmm"
+        if (LauncherClockFormat.is24(context)) "Hm" else "hmm"
     )
     return SimpleDateFormat(pattern, Locale.getDefault()).format(Date())
 }

@@ -17,11 +17,9 @@ import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.repository.CatalogRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
-import kotlinx.coroutines.flow.flowOn
 import java.net.URLEncoder
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -54,14 +52,7 @@ class CatalogRepositoryImpl @Inject constructor(
 
         if (ServerCatalog.isServerAddon(addonBaseUrl)) {
             val row = try {
-                // A media server that is offline must not hold one of Home's catalog slots
-                // forever; the row then stays a gray placeholder.
-                kotlinx.coroutines.withTimeout(75_000L) {
-                    serverCatalog.catalog(addonBaseUrl, addonId, addonName, catalogId, catalogName, type, skip, extraArgs)
-                }
-            } catch (error: kotlinx.coroutines.TimeoutCancellationException) {
-                emit(NetworkResult.Error("Timed out loading this catalog"))
-                return@flow
+                serverCatalog.catalog(addonBaseUrl, addonId, addonName, catalogId, catalogName, type, skip, extraArgs)
             } catch (error: CancellationException) {
                 throw error
             } catch (error: Exception) {
@@ -124,7 +115,7 @@ class CatalogRepositoryImpl @Inject constructor(
             }
             NetworkResult.Loading -> { /* Already emitted */ }
         }
-    }.flowOn(Dispatchers.Default) // Row mapping and de-duplication run off the thread that draws Home (issue 67).
+    }
 
     private fun buildCatalogUrl(
         baseUrl: String,

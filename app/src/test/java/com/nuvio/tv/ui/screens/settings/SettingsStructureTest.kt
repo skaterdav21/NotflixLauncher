@@ -13,6 +13,7 @@ class SettingsStructureTest {
     fun `playback sections follow the documented order`() {
         assertEquals(
             listOf(
+                PlaybackSection.TV_SETUP,
                 PlaybackSection.PLAYER,
                 PlaybackSection.STREAM_SELECTION,
                 PlaybackSection.UP_NEXT,
@@ -22,7 +23,6 @@ class SettingsStructureTest {
                 PlaybackSection.AUDIO,
                 PlaybackSection.SUBTITLES,
                 PlaybackSection.VIDEO,
-                PlaybackSection.CAPABILITIES,
                 PlaybackSection.BUFFER_NETWORK,
                 PlaybackSection.P2P
             ),
@@ -50,7 +50,6 @@ class SettingsStructureTest {
             listOf(
                 LayoutSection.HOME_LAYOUT,
                 LayoutSection.HOME_CONTENT,
-                LayoutSection.HOME_ROWS,
                 LayoutSection.SIDEBAR,
                 LayoutSection.CONTINUE_WATCHING,
                 LayoutSection.FOCUSED_POSTER,

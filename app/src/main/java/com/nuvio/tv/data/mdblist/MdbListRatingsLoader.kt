@@ -9,7 +9,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 internal class MdbListRatingsLoader(
     private val client: MdbListRatingsClient,
@@ -58,9 +57,8 @@ internal class MdbListRatingsLoader(
                 }
             }
         }
-        // Check disk cache before waiting for network. Its first use reads the cache file, so do
-        // it on IO: callers include view models on the main thread.
-        val diskCached = diskCache?.let { disk -> withContext(Dispatchers.IO) { disk.get(diskKey) } }
+        // Check disk cache before waiting for network.
+        val diskCached = diskCache?.get(diskKey)
         if (diskCached != null) {
             synchronized(lock) {
                 cache[key] = CacheEntry(diskCached, now() + CACHE_TTL_MS)
@@ -73,6 +71,22 @@ internal class MdbListRatingsLoader(
         val ratings = deferred.await()
         client.checkCredential(credential)
         return ratings
+    }
+
+    /** Ratings already held in memory, without waiting or starting a request; null when they still have to load. */
+    fun cachedRatings(
+        mediaProvider: String,
+        mediaType: String,
+        mediaId: String,
+        credential: MdbListRatingsCredential
+    ): MDBListRatings? {
+        try {
+            client.checkCredential(credential)
+        } catch (_: CancellationException) {
+            return null
+        }
+        val key = RequestKey(mediaProvider, mediaType, mediaId, credential)
+        return synchronized(lock) { cache[key]?.takeIf { it.expiresAtMs > now() }?.ratings }
     }
 
     suspend fun getRatings(

@@ -9,7 +9,6 @@
     <string name="home_rows_desc_sports">"%1$s · jusqu’à %2$d matchs"</string>
     <string name="home_rows_add_title">"Ajouter une rangée"</string>
     <string name="home_rows_add_subtitle">"Elle se place tout en haut de l’Accueil. Déplacez-la dans cette liste comme les autres rangées."</string>
-    <string name="home_rows_add_hint">"Choisissez ce que la rangée affiche."</string>
     <string name="home_rows_section_live">"Live TV"</string>
     <string name="home_rows_section_sports">"Sports"</string>
     <string name="home_rows_pick_favorites">"Favoris"</string>
@@ -22,7 +21,6 @@
     <string name="home_rows_pick_my_group_title">"Choisir un de vos groupes"</string>
     <string name="home_rows_pick_sports_all">"En direct : tous les sports"</string>
     <string name="home_rows_pick_sports_all_hint">"En direct, puis bientôt"</string>
-    <string name="home_rows_pick_sports_all_detail">"Les matchs en cours qui ont une chaîne, puis ceux qui vont commencer. Les mêmes cartes que sur la page Sports."</string>
     <string name="home_rows_pick_sports_one">"En direct : une ligue ou un sport"</string>
     <string name="home_rows_pick_sports_one_title">"Choisir un sport ou une ligue"</string>
     <string name="home_rows_sports_heading">"Sports"</string>
@@ -62,7 +60,6 @@
     <string name="home_rows_shape_landscape">"Paysage"</string>
     <string name="home_rows_option_remove">"Retirer cette rangée"</string>
     <string name="home_rows_vod_continue_title">"Reprendre On Demand"</string>
-    <string name="home_rows_vod_continue_hint">"Les films et épisodes de votre fournisseur commencés et non terminés, le dernier regardé d'abord. OK reprend là où vous vous êtes arrêté"</string>
     <string name="home_rows_add_pick_subtitle">"Choisissez-en une. Elle devient sa propre rangée sur l’Accueil."</string>
     <string name="home_rows_add_position">"%1$d sur %2$d"</string>
     <string name="home_rows_add_keys_main">"OK pour choisir · Retour pour fermer"</string>
@@ -86,7 +83,6 @@
     <string name="home_rows_until">"Jusqu\'à %1$s"</string>
     <string name="home_rows_playlist_names">"Nom de la playlist dans les titres"</string>
     <string name="home_rows_playlist_names_hint">"Les rangées TV en direct et à la demande issues d\'un groupe de playlist indiquent de quelle playlist il s\'agit (UK: Entertainment - HBStrong)."</string>
-    <string name="home_rows_limit_all">"Tous"</string>
     <string name="home_rows_type_vod">"À la demande"</string>
     <string name="home_rows_desc_vod">"%1$s · jusqu’à %2$d titres"</string>
     <string name="home_rows_hidden_empty">"Rien à afficher pour l’instant – masqué sur l’accueil"</string>

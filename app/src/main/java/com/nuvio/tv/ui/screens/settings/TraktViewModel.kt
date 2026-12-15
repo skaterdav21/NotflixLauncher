@@ -10,7 +10,12 @@ import com.nuvio.tv.data.local.TraktSettingsDataStore
 import com.nuvio.tv.data.local.NotflixIntegrationStore
 import com.nuvio.tv.data.local.MoreLikeThisSourcePreference
 import com.nuvio.tv.data.repository.TraktAuthService
-import com.nuvio.tv.data.repository.TraktProgressService
+import com.nuvio.tv.data.repository.TraktLibraryService
+import com.nuvio.tv.core.tracking.TrackingRefreshIntent
+import com.nuvio.tv.data.trakt.TraktCachedStats
+import com.nuvio.tv.data.trakt.TraktStatsService
+import com.nuvio.tv.data.trakt.toStats
+import com.nuvio.tv.data.trakt.TraktSyncRepository
 import com.nuvio.tv.data.repository.TraktTokenPollResult
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
@@ -20,6 +25,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -46,8 +53,7 @@ data class TraktUiState(
     val deviceCodeExpiresAtMillis: Long? = null,
     val continueWatchingDaysCap: Int = TraktSettingsDataStore.DEFAULT_CONTINUE_WATCHING_DAYS_CAP,
     val showMetaComments: Boolean = TraktSettingsDataStore.DEFAULT_SHOW_META_COMMENTS,
-    val promptToRateAfterWatching: Boolean = false,
-    val connectedStats: TraktProgressService.TraktCachedStats? = null,
+    val connectedStats: TraktCachedStats? = null,
     val statusMessage: String? = null,
     val errorMessage: String? = null,
     val moreLikeThisSource: MoreLikeThisSourcePreference = TraktSettingsDataStore.DEFAULT_MORE_LIKE_THIS_SOURCE
@@ -57,7 +63,9 @@ data class TraktUiState(
 class TraktViewModel @Inject constructor(
     private val traktAuthService: TraktAuthService,
     private val traktAuthDataStore: TraktAuthDataStore,
-    private val traktProgressService: TraktProgressService,
+    private val traktSyncRepository: TraktSyncRepository,
+    private val traktStatsService: TraktStatsService,
+    private val traktLibraryService: TraktLibraryService,
     private val traktSettingsDataStore: TraktSettingsDataStore,
     private val integrationStore: NotflixIntegrationStore,
     @dagger.hilt.android.qualifiers.ApplicationContext private val context: Context
@@ -74,6 +82,18 @@ class TraktViewModel @Inject constructor(
         observeIntegrationCredentials()
         observeSettings()
         observeAuthState()
+        observeStats()
+    }
+
+    private fun observeStats() {
+        viewModelScope.launch {
+            traktSyncRepository.state
+                .map { state -> state.snapshot.takeIf { it.isInitialized }?.toStats() }
+                .distinctUntilChanged()
+                .collect { stats ->
+                    if (stats != null) _uiState.update { it.copy(connectedStats = stats) }
+                }
+        }
     }
 
     private fun observeIntegrationCredentials() {
@@ -140,7 +160,6 @@ class TraktViewModel @Inject constructor(
     fun onContinueWatchingDaysCapSelected(days: Int) {
         viewModelScope.launch {
             traktSettingsDataStore.setContinueWatchingDaysCap(days)
-            traktProgressService.refreshNow()
             _uiState.update {
                 it.copy(
                     continueWatchingDaysCap = days,
@@ -245,6 +264,8 @@ class TraktViewModel @Inject constructor(
             pollJob?.cancel()
             _uiState.update { it.copy(isLoading = true, errorMessage = null) }
             traktAuthService.revokeAndLogout()
+            traktLibraryService.clearCurrentProfile()
+            traktSyncRepository.clearCurrentProfile()
             _uiState.update {
                 it.copy(
                     isLoading = false,
@@ -267,9 +288,9 @@ class TraktViewModel @Inject constructor(
                     statusMessage = context.getString(R.string.trakt_status_syncing)
                 )
             }
-            traktProgressService.refreshNow()
+            traktSyncRepository.refresh(TrackingRefreshIntent.USER_INITIATED)
             traktAuthService.fetchUserSettings()
-            val stats = traktProgressService.getCachedStats(forceRefresh = true)
+            val stats = traktStatsService.getCachedStats()
             _uiState.update {
                 it.copy(
                     isLoading = false,
@@ -289,34 +310,24 @@ class TraktViewModel @Inject constructor(
         }
     }
 
-    fun onPromptToRateAfterWatchingChanged(enabled: Boolean) {
-        viewModelScope.launch {
-            traktSettingsDataStore.setPromptToRateAfterWatching(enabled)
-            _uiState.update { it.copy(promptToRateAfterWatching = enabled) }
-        }
-    }
-
     private fun observeSettings() {
         viewModelScope.launch {
             combine(
                 traktSettingsDataStore.continueWatchingDaysCap,
                 traktSettingsDataStore.showMetaComments,
-                traktSettingsDataStore.moreLikeThisSource,
-                traktSettingsDataStore.promptToRateAfterWatching
-            ) { daysCap, showMetaComments, moreLikeThisSource, promptToRateAfterWatching ->
+                traktSettingsDataStore.moreLikeThisSource
+            ) { daysCap, showMetaComments, moreLikeThisSource ->
                 SettingsSnapshot(
                     continueWatchingDaysCap = daysCap,
                     showMetaComments = showMetaComments,
-                    moreLikeThisSource = moreLikeThisSource,
-                    promptToRateAfterWatching = promptToRateAfterWatching
+                    moreLikeThisSource = moreLikeThisSource
                 )
             }.collectLatest { snapshot ->
                 _uiState.update {
                     it.copy(
                         continueWatchingDaysCap = snapshot.continueWatchingDaysCap,
                         showMetaComments = snapshot.showMetaComments,
-                        moreLikeThisSource = snapshot.moreLikeThisSource,
-                        promptToRateAfterWatching = snapshot.promptToRateAfterWatching
+                        moreLikeThisSource = snapshot.moreLikeThisSource
                     )
                 }
             }
@@ -326,8 +337,7 @@ class TraktViewModel @Inject constructor(
     private data class SettingsSnapshot(
         val continueWatchingDaysCap: Int,
         val showMetaComments: Boolean,
-        val moreLikeThisSource: MoreLikeThisSourcePreference,
-        val promptToRateAfterWatching: Boolean
+        val moreLikeThisSource: MoreLikeThisSourcePreference
     )
 
     private fun applyAuthState(authState: TraktAuthState) {
@@ -370,15 +380,15 @@ class TraktViewModel @Inject constructor(
         }
 
         if (mode == TraktConnectionMode.CONNECTED && connectedIdentityChanged) {
-            loadConnectedStats(forceRefresh = true)
+            loadConnectedStats()
         } else if (mode == TraktConnectionMode.CONNECTED && lastMode == null) {
-            loadConnectedStats(forceRefresh = false)
+            loadConnectedStats()
         } else if (mode == TraktConnectionMode.CONNECTED &&
             (lastMode != TraktConnectionMode.CONNECTED || shouldAutoSyncNow())
         ) {
             autoSyncAfterConnected()
         } else if (mode == TraktConnectionMode.CONNECTED && _uiState.value.connectedStats == null) {
-            loadConnectedStats(forceRefresh = false)
+            loadConnectedStats()
         }
         lastMode = mode
 
@@ -399,9 +409,9 @@ class TraktViewModel @Inject constructor(
         lastAutoSyncAtMs = System.currentTimeMillis()
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, isStatsLoading = true, errorMessage = null, statusMessage = null) }
-            traktProgressService.refreshNow()
+            traktSyncRepository.refresh(TrackingRefreshIntent.USER_INITIATED)
             traktAuthService.fetchUserSettings()
-            val stats = traktProgressService.getCachedStats(forceRefresh = true)
+            val stats = traktStatsService.getCachedStats()
             _uiState.update {
                 it.copy(
                     isLoading = false,
@@ -413,10 +423,10 @@ class TraktViewModel @Inject constructor(
         }
     }
 
-    private fun loadConnectedStats(forceRefresh: Boolean) {
+    private fun loadConnectedStats() {
         viewModelScope.launch {
             _uiState.update { it.copy(isStatsLoading = true) }
-            val stats = traktProgressService.getCachedStats(forceRefresh = forceRefresh)
+            val stats = traktStatsService.getCachedStats()
             _uiState.update { current ->
                 current.copy(
                     isStatsLoading = false,
@@ -501,7 +511,8 @@ class TraktViewModel @Inject constructor(
                     }
 
                     is TraktTokenPollResult.Approved -> {
-                        traktProgressService.refreshNow()
+                        traktSyncRepository.clearCurrentProfile()
+                        traktSyncRepository.refreshAsync(TrackingRefreshIntent.INVALIDATED)
                         _uiState.update {
                             it.copy(
                                 isPolling = false,

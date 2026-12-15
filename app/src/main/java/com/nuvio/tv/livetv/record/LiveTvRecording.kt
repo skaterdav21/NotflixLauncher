@@ -38,30 +38,17 @@ data class LiveTvRecording(
     val fromCatchup: Boolean = false,
     /** Catch-up: how long the whole download should be (show plus extra time), in seconds; 0 = not known. */
     val expectedSec: Double = 0.0,
-    /** The media was mirrored to an SMB share; [dir] only holds metadata and playlists. */
-    val smb: Boolean = false,
-    /**
-     * Folder on the share holding the media, relative to the configured recording folder
-     * (for example `recordings/abc` or `abc`). Null means the recording's [id]; older
-     * recordings predate this field.
-     */
-    val smbDir: String? = null,
-    /**
-     * The one file the recording's pieces were joined into when it finished, as a name inside
-     * [dir]. The pieces and playlists it replaced are gone, so this is the recording's media:
-     * what the player opens and what has to be kept.
-     */
-    val joinedFile: String? = null,
-    /** Waiting for its commercial check (finished recordings only). */
+    /** Recorded by another TV that uses the same network folder (shown here, not saved by this TV). */
+    val fromOtherTv: Boolean = false,
+    /** Kept for good: "Delete recordings after" never removes it. */
+    val keepForever: Boolean = false,
     val commercialScanPending: Boolean = false,
-    /** The breaks found, as the EDL text ([RecordingCommercials]); null when not checked. */
+    /** Verified Comskip EDL for this recording's playback timeline. Empty means no usable breaks. */
     val detectedCommercials: String? = null,
-    /** How many breaks the check found; -1 until a check finishes. */
+    /** Breaks the last commercial check found (-1: never checked, or checked before this was kept). */
     val commercialBreakCount: Int = -1,
-    /** The last check failed (shown as "Couldn't check"). */
-    val commercialScanFailed: Boolean = false,
-    /** Recorded on another TV that shares this recordings folder (its own to keep or drop). */
-    val fromOtherTv: Boolean = false
+    /** The last commercial check couldn't finish (the detector failed every try). */
+    val commercialScanFailed: Boolean = false
 ) {
     val isRecording: Boolean get() = status == RecordingStatus.RECORDING
 
@@ -77,9 +64,7 @@ data class LiveTvRecording(
         put("seriesId", seriesId ?: "")
         put("fromCatchup", fromCatchup)
         put("expectedSec", expectedSec)
-        put("smb", smb)
-        put("smbDir", smbDir ?: "")
-        put("joinedFile", joinedFile ?: "")
+        put("keepForever", keepForever)
         if (commercialScanPending) put("commercialScanPending", true)
         detectedCommercials?.let { put("detectedCommercials", it) }
         if (commercialBreakCount >= 0) put("commercialBreakCount", commercialBreakCount)
@@ -109,9 +94,7 @@ data class LiveTvRecording(
                 seriesId = o.optString("seriesId").ifBlank { null },
                 fromCatchup = o.optBoolean("fromCatchup", false),
                 expectedSec = o.optDouble("expectedSec", 0.0).takeIf { !it.isNaN() } ?: 0.0,
-                smb = o.optBoolean("smb", false),
-                smbDir = o.optString("smbDir").ifBlank { null },
-                joinedFile = o.optString("joinedFile").ifBlank { null },
+                keepForever = o.optBoolean("keepForever", false),
                 commercialScanPending = o.optBoolean("commercialScanPending", false),
                 detectedCommercials = if (o.isNull("detectedCommercials")) null else
                     o.optString("detectedCommercials").takeIf { it.length <= RecordingCommercials.MAX_EDL_BYTES },
@@ -121,6 +104,3 @@ data class LiveTvRecording(
         }.getOrNull()
     }
 }
-
-/** Folder on the share holding this recording's media (TV root layout or mobile `recordings/`). */
-internal val LiveTvRecording.shareDir: String get() = (smbDir ?: id).trim('/')

@@ -13,8 +13,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.ui.res.stringResource
-import com.nuvio.tv.R
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -29,6 +27,7 @@ import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
+import com.nuvio.tv.R
 
 /**
  * "Channels from": which region's (or language's) channels a game's list shows.
@@ -42,31 +41,33 @@ internal object ChannelRegions {
     const val ENGLISH = "EN"
     private val ENGLISH_REGIONS = setOf("UK", "US", "IE", "CA", "AU")
 
-    private val LANGUAGES = listOf(
-        "es" to "Spanish", "fr" to "French", "de" to "German", "it" to "Italian", "pt" to "Portuguese",
-        "nl" to "Dutch", "pl" to "Polish", "tr" to "Turkish", "ar" to "Arabic", "ru" to "Russian"
+    private val LANGUAGES get() = listOf(
+        "es" to sportsText(R.string.sportsui_lang_es), "fr" to sportsText(R.string.sportsui_lang_fr), "de" to sportsText(R.string.sportsui_lang_de),
+        "it" to sportsText(R.string.sportsui_lang_it), "pt" to sportsText(R.string.sportsui_lang_pt), "nl" to sportsText(R.string.sportsui_lang_nl),
+        "pl" to sportsText(R.string.sportsui_lang_pl), "tr" to sportsText(R.string.sportsui_lang_tr), "ar" to sportsText(R.string.sportsui_lang_ar),
+        "ru" to sportsText(R.string.sportsui_lang_ru)
     )
 
     /** Every choice, for Sports settings (the game page offers only the ones its channels have). */
-    val all: List<Pair<String, String>> = listOf(
-        "" to "All regions",
-        ENGLISH to "English (UK, US, Ireland, Canada, Australia)",
-        "UK" to "United Kingdom",
-        "US" to "United States",
-        "IE" to "Ireland",
-        "CA" to "Canada",
-        "AU" to "Australia & New Zealand"
+    val all: List<Pair<String, String>> get() = listOf(
+        "" to sportsText(R.string.sportsui_all_regions),
+        ENGLISH to sportsText(R.string.sportsui_region_english_long),
+        "UK" to sportsText(R.string.sportsui_region_uk),
+        "US" to sportsText(R.string.sportsui_region_us),
+        "IE" to sportsText(R.string.sportsui_region_ie),
+        "CA" to sportsText(R.string.sportsui_region_ca),
+        "AU" to sportsText(R.string.sportsui_region_au)
     ) + LANGUAGES.map { (code, name) -> "lang:$code" to name }
 
     fun name(code: String): String = all.firstOrNull { it.first == code }?.second ?: code
 
     /** The short form, for the button on the game page. */
     fun shortName(code: String): String = when (code) {
-        "" -> "All regions"
-        ENGLISH -> "English"
+        "" -> sportsText(R.string.sportsui_all_regions)
+        ENGLISH -> sportsText(R.string.sportsui_region_english)
         "UK" -> "UK"
-        "US" -> "USA"
-        "AU" -> "Australia"
+        "US" -> sportsText(R.string.sportsui_region_usa_short)
+        "AU" -> sportsText(R.string.sportsui_region_australia_short)
         else -> name(code)
     }
 
@@ -174,17 +175,16 @@ internal fun RegionDialog(
 ) {
     val choices = remember(codes, current) { ChannelRegions.choicesFor(codes, current) }
     val selected = remember { FocusRequester() }
-    fun count(n: Int) = if (n == 1) "1 channel" else "$n channels"
+    fun count(n: Int) = sportsText(R.string.sportsui_channels_count, n)
     SportsDialog(onDismiss = onDismiss, width = 520.dp) {
-        LiveText(stringResource(R.string.iptv_sports_channels_from), color = Color.White, size = 20.sp, weight = FontWeight.Bold)
+        LiveText(sportsText(R.string.sportsui_channels_from), color = Color.White, size = 20.sp, weight = FontWeight.Bold)
         LiveText(
-            "Shows only that region's channels for every game (handy for commentary in your language). " +
-                "Reminders and Watch now use them first too. The others are one click away.",
+            sportsText(R.string.sportsui_region_explainer),
             color = SportsLook.Dim, size = 12.sp, maxLines = 3
         )
         Spacer(Modifier.height(10.dp))
         SportsMenuRow(
-            (if (current.isBlank()) "✓  " else "     ") + "All regions",
+            (if (current.isBlank()) "✓  " else "     ") + sportsText(R.string.sportsui_all_regions),
             if (current.isBlank()) Modifier.focusRequester(selected) else Modifier,
             detail = count(codes.size)
         ) { onPick("") }
@@ -192,7 +192,7 @@ internal fun RegionDialog(
             SportsMenuRow(
                 (if (code == current) "✓  " else "     ") + ChannelRegions.name(code),
                 if (code == current) Modifier.focusRequester(selected) else Modifier,
-                detail = if (n == 0) "None for this game" else count(n)
+                detail = if (n == 0) sportsText(R.string.sportsui_none_for_game) else count(n)
             ) { onPick(code) }
         }
     }

@@ -21,7 +21,6 @@ import com.nuvio.vpn.android.VpnHttpClient
 import com.nuvio.vpn.android.VpnPlaybackProtection
 import com.nuvio.vpn.core.ProtectionMode
 import com.nuvio.vpn.core.StreamRoutePolicy
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.suspendCancellableCoroutine

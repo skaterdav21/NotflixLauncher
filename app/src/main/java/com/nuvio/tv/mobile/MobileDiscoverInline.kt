@@ -11,7 +11,6 @@ import androidx.compose.ui.unit.dp
 import com.nuvio.tv.domain.model.DiscoverLocation
 import com.nuvio.tv.ui.components.PosterCardDefaults
 import com.nuvio.tv.ui.components.PosterCardStyle
-import com.nuvio.tv.ui.screens.home.HeroBackdropState
 import com.nuvio.tv.ui.screens.search.DiscoverSection
 import com.nuvio.tv.ui.screens.search.SearchEvent
 import com.nuvio.tv.ui.screens.search.SearchViewModel

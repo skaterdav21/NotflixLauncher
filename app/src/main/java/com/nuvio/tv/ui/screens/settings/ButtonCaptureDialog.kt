@@ -61,7 +61,6 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.core.apps.InstalledApp
 import com.nuvio.tv.core.launcher.ButtonAction
-import com.nuvio.tv.core.launcher.ButtonActionCategory
 import com.nuvio.tv.core.launcher.ButtonCaptureState
 import com.nuvio.tv.core.launcher.ButtonMapping
 import com.nuvio.tv.core.launcher.ButtonMappingScope

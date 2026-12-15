@@ -2,8 +2,6 @@
 <resources>
     <string name="iptv_storage_network_folder">Network Folder (%1$s)</string>
     <string name="iptv_settings_network_folder">Network Folder</string>
-    <string name="iptv_settings_network_folder_set_up">Network Folder (NAS or Computer)…</string>
-    <string name="iptv_settings_network_folder_change">Change Network Folder…</string>
     <string name="iptv_settings_network_folder_row_subtitle">Each recording is saved here first; every finished part is copied to the network folder, checked, and then removed from this device.</string>
     <string name="iptv_settings_network_space">Space to Use on This Device</string>
     <string name="iptv_settings_network_space_subtitle">The newest part of each recording waits here until it\'s copied. If the network folder can\'t be reached for a while, a recording stops cleanly once this fills up, keeping what it has.</string>
@@ -50,4 +48,12 @@
     <string name="iptv_network_find_create">Create</string>
     <string name="iptv_network_find_bad_folder_name">Type a folder name without \\ / : * ? " &lt; &gt; or |</string>
     <string name="iptv_network_find_loading_folders">Loading folders…</string>
+    <string name="iptv_network_home_address">Home address</string>
+    <string name="iptv_network_away_address">Away address (optional)</string>
+    <string name="iptv_network_away_hint">Tailscale IP or hostname</string>
+    <string name="iptv_network_away_bad_address">Enter just the Away IP address or hostname.</string>
+    <string name="iptv_network_location">Network Folder Location</string>
+    <string name="iptv_network_location_description">Switch addresses for the same shared folder.</string>
+    <string name="iptv_network_location_home">Home</string>
+    <string name="iptv_network_location_away">Away</string>
 </resources>

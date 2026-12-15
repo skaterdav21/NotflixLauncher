@@ -5,9 +5,11 @@ import android.util.Log
 import com.nuvio.tv.core.sync.androidtv.AndroidTvChannelManager
 import com.nuvio.tv.core.profile.ProfileScopedCredentialStore
 import com.nuvio.tv.core.offline.NotflixOfflineVideos
+import com.nuvio.tv.data.local.CalendarStore
 import com.nuvio.tv.data.local.ProfileDataStore
 import com.nuvio.tv.data.local.ProfileDataStoreFactory
 import com.nuvio.tv.data.local.ProfileLockStateDataStore
+import com.nuvio.tv.data.watchstats.WatchStatsRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.io.File
 import javax.inject.Inject
@@ -28,6 +30,7 @@ class AccountLocalDataResetService @Inject constructor(
     private val profileLockStateDataStore: ProfileLockStateDataStore,
     private val credentialStores: Set<@JvmSuppressWildcards ProfileScopedCredentialStore>,
     private val androidTvChannelManager: AndroidTvChannelManager,
+    private val watchStats: WatchStatsRepository,
     private val offlineVideos: NotflixOfflineVideos? = null,
 ) {
     suspend fun clearAfterSignOut() = withContext(Dispatchers.IO) {
@@ -35,7 +38,11 @@ class AccountLocalDataResetService @Inject constructor(
             // Begin can suspend after revocation; finally must cover that too.
             profileDataStoreFactory.beginAppearanceAccountReset()
             currentCoroutineContext().ensureActive()
-            runCatching { androidTvChannelManager.clearAll() }
+            runCatching {
+            watchStats.setTrackingEnabled(false)
+            watchStats.flushPending()
+        }.onFailure { Log.w(ACCOUNT_RESET_TAG, "Failed to stop watch activity tracking", it) }
+        runCatching { androidTvChannelManager.clearAll() }
                 .onFailure { Log.w(ACCOUNT_RESET_TAG, "Failed to clear Android TV channel data", it) }
             runCatching { offlineVideos?.clearAccountFiles() }
                 .onFailure { Log.w(ACCOUNT_RESET_TAG, "Failed to clear offline videos", it) }
@@ -70,6 +77,7 @@ class AccountLocalDataResetService @Inject constructor(
 
     private fun isAccountFile(file: File): Boolean {
         return file.name == "cw_enrichment" ||
+            file.name == CalendarStore.DIRECTORY ||
             file.name == "plugin_code" ||
             file.name.startsWith("plugin_code_p")
     }

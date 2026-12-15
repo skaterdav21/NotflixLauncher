@@ -5,6 +5,7 @@ import com.nuvio.tv.livetv.model.LiveTvSettings
 import com.nuvio.tv.livetv.model.LiveUserState
 import com.nuvio.tv.livetv.parental.ParentalControls
 import java.util.concurrent.atomic.AtomicBoolean
+import com.nuvio.tv.R
 
 /** Events come from SportsRepository.events, including its existing score delay. */
 internal data class SportsWatchGame(val event: SportsEvent, val channels: List<ChannelMatch>)
@@ -34,9 +35,7 @@ internal data class SportsWatchRules(
         if (!sports.showInSidebar) return false
         if (user.hidesPlaylistOf(channel)) return false
         if (!picked(channel) &&
-            (channel.sourceId in user.hiddenPlaylists ||
-                channel.key in user.hiddenChannels || channel.groupId in user.hiddenGroups ||
-                user.hidesByGroupTag(channel))) return false
+            (channel.key in user.hiddenChannels || channel.groupId in user.hiddenGroups)) return false
         if (ParentalControls.enabled(live)) {
             if (channel.groupId !in unlockedGroups &&
                 (channel.groupId in user.lockedGroups ||
@@ -103,9 +102,9 @@ internal object SportsWatchPolicy {
         val sports = games.mapNotNull { SportsCatalog.league(it.event.leagueId)?.sport }.distinct()
             .sortedBy { order.indexOf(it).let { i -> if (i < 0) 99 else i } }
         return buildList {
-            if (!follows.isEmpty) add(SportsWatchFilter(FILTER_MINE, "★", "My Sports"))
-            add(SportsWatchFilter(FILTER_ALL, "▦", "All Events"))
-            add(SportsWatchFilter(FILTER_LIVE, "●", "Live Now"))
+            if (!follows.isEmpty) add(SportsWatchFilter(FILTER_MINE, "★", sportsText(R.string.sportsui_my_sports)))
+            add(SportsWatchFilter(FILTER_ALL, "▦", sportsText(R.string.sportsui_all_events)))
+            add(SportsWatchFilter(FILTER_LIVE, "●", sportsText(R.string.sportsui_live_now_title)))
             sports.forEach { add(SportsWatchFilter(FILTER_SPORT + it.name, it.icon, it.label)) }
         }
     }
@@ -187,9 +186,9 @@ internal object SportsWatchPolicy {
         // This is the All Events page's visible section order. Untimed tournaments belong after
         // Live Now and Coming Up; sorting their week-start date ahead of today's games is wrong.
         return listOfNotNull(
-            row("live", "Live Now", page.sections.live),
-            row("upcoming", if (page.query.day > 0) "Schedule" else "Coming Up", page.sections.upcoming),
-            row("week", "This Week", page.sections.weekLong),
+            row("live", sportsText(R.string.sportsui_live_now_title), page.sections.live),
+            row("upcoming", if (page.query.day > 0) sportsText(R.string.sportsui_schedule_title) else sportsText(R.string.sportsui_coming_up_title), page.sections.upcoming),
+            row("week", sportsText(R.string.sportsui_this_week_title), page.sections.weekLong),
         )
     }
 

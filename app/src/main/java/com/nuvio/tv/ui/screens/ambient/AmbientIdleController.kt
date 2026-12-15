@@ -15,6 +15,9 @@ class AmbientIdleController {
 
     private var swallowedKeyCode: Int? = null
 
+    /** The screensaver is switched on in Settings (set by [AmbientModeHost]), so it can be started by hand. */
+    @Volatile var enabled: Boolean = false
+
     fun onInteraction() {
         _lastInteractionAt.value = SystemClock.uptimeMillis()
     }

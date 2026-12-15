@@ -10,7 +10,7 @@ import android.graphics.drawable.Drawable
 import android.os.Build
 
 /**
- * Launcher: artwork for the square app tile shapes (rounded square, circle, square), the way Projectivy draws them:
+ * Artwork for the square app tile shapes (rounded square, circle, square), the way Projectivy draws them:
  * the icon fills the whole shape, with no card colour showing around it.
  *  - An adaptive icon is drawn full-bleed (its background layer and foreground, without the system's own mask),
  *    so the tile shape is the only mask.

@@ -282,7 +282,7 @@ internal fun MusicSettingsScreen(onClose: () -> Unit) {
                 }
                 item(key = "download-folder") {
                     SettingsActionRow(
-                        title = "Save copies to a folder",
+                        title = "Save Copies to a Folder",
                         detail = downloadFolderUri?.let { "On · new downloads are also copied here" }
                             ?: "Off · choose a folder to reach downloads from outside the app",
                         onClick = { folderPicker.launch(null) }
@@ -291,7 +291,7 @@ internal fun MusicSettingsScreen(onClose: () -> Unit) {
                 if (downloadFolderUri != null) {
                     item(key = "download-folder-off") {
                         SettingsActionRow(
-                            title = "Stop saving copies to the folder",
+                            title = "Stop Saving Copies to the Folder",
                             detail = "Downloads stay in the app. Files already copied are kept.",
                             onClick = { MusicSettings.setDownloadFolderUri(null) }
                         )

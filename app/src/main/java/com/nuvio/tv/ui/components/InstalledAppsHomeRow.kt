@@ -38,6 +38,13 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 fun InstalledAppsHomeRow(
     startPadding: Dp,
     titleStyle: TextStyle? = null,
+    /**
+     * How much wider than the Apps Row Card Width number this layout draws a poster of the same-named poster Width
+     * setting, so Large apps are as wide as Large posters (each layout scales its posters differently).
+     */
+    widthScale: Float = 1f,
+    /** Width over height of this layout's posters (portrait mode), so banner tiles are as tall as the posters. Null: 16:9. */
+    tileAspect: Float? = null,
     viewModel: InstalledAppsViewModel = hiltViewModel()
 ) {
     // Folder pages and other screens reuse the home rows' layout; the Apps row is only for Home itself.
@@ -46,7 +53,6 @@ fun InstalledAppsHomeRow(
     var actionsFor by remember { mutableStateOf<com.nuvio.tv.core.apps.InstalledApp?>(null) }
     val move = rememberAppMoveState()
     val context = LocalContext.current
-    val tile = rememberHomeTile()
     val listState = androidx.compose.foundation.lazy.rememberLazyListState()
     // After each step the carried app gets the focus back and is kept on screen: when it moved to a place that was not
     // composed (off the row's edge) the highlight was lost and the D-pad did nothing, so moving seemed to freeze.
@@ -119,8 +125,9 @@ fun InstalledAppsHomeRow(
                         onLongClick = { actionsFor = app },
                         modifier = Modifier.focusRequester(requesters.getOrPut(app.packageName) { androidx.compose.ui.focus.FocusRequester() })
                             .reportAppsRowFocus(app) { viewModel.image(it) },
-                        width = (tile?.width ?: 160.dp) * com.nuvio.tv.core.apps.rememberAppsRowSize().scale,
+                        width = com.nuvio.tv.core.apps.rememberAppsRowSize().widthDp.dp * widthScale,
                         showLabel = false,
+                        bannerAspect = tileAspect,
                         moving = move.carrying == app.packageName
                     )
                 }
@@ -141,7 +148,7 @@ fun InstalledAppsHomeRow(
             onRename = { viewModel.rename(app, it) },
             iconChooser = viewModel.iconChooser(app),
             onSetHidden = { viewModel.setHidden(app, it) },
-            onSetHiddenOnPage = { viewModel.setHiddenOnPage(app, it) },
+            onSetHiddenOnPage = null, // on Home, Hide means from Home
             onSetPinned = { viewModel.setPinned(app, it) },
             onDismiss = { actionsFor = null }
         )

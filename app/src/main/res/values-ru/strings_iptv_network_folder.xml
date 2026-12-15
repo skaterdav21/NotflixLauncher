@@ -2,8 +2,6 @@
 <resources>
     <string name="iptv_storage_network_folder">"Сетевая папка (%1$s)"</string>
     <string name="iptv_settings_network_folder">"Сетевая папка"</string>
-    <string name="iptv_settings_network_folder_set_up">"Сетевая папка (NAS или компьютер)…"</string>
-    <string name="iptv_settings_network_folder_change">"Сменить сетевую папку…"</string>
     <string name="iptv_settings_network_folder_row_subtitle">"Каждая запись сначала сохраняется здесь; каждая готовая часть копируется в сетевую папку, проверяется и затем удаляется с этого устройства."</string>
     <string name="iptv_settings_network_space">"Место на этом устройстве"</string>
     <string name="iptv_settings_network_space_subtitle">"Самая новая часть каждой записи ждёт здесь, пока её не скопируют. Если сетевая папка какое-то время недоступна, запись аккуратно останавливается, когда это место заполнится, и сохраняет то, что успела."</string>
@@ -50,4 +48,12 @@
     <string name="iptv_network_find_create">"Создать"</string>
     <string name="iptv_network_find_bad_folder_name">"Введите имя папки без \\ / : * ? \" &lt; > и |"</string>
     <string name="iptv_network_find_loading_folders">"Загрузка папок…"</string>
+    <string name="iptv_network_home_address">Домашний адрес</string>
+    <string name="iptv_network_away_address">Адрес вне дома (необязательно)</string>
+    <string name="iptv_network_away_hint">IP или имя хоста Tailscale</string>
+    <string name="iptv_network_away_bad_address">Введите только IP-адрес или имя хоста вне дома.</string>
+    <string name="iptv_network_location">Расположение сетевой папки</string>
+    <string name="iptv_network_location_description">Переключение адресов для одной общей папки.</string>
+    <string name="iptv_network_location_home">Главная</string>
+    <string name="iptv_network_location_away">Вне дома</string>
 </resources>

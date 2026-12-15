@@ -2,21 +2,14 @@
 
 package com.nuvio.tv.ui.screens.player
 
-import com.nuvio.tv.mobile.mobileScrollX
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import com.nuvio.tv.ui.components.GlassFill
-import com.nuvio.tv.ui.components.GlassRimColor
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -71,6 +64,7 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.data.local.NightMode
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
+import com.nuvio.tv.ui.util.dpadRepeatThrottle
 import com.nuvio.tv.ui.util.languageCodeToName
 import java.util.Locale
 import kotlinx.coroutines.delay
@@ -187,20 +181,14 @@ internal fun AudioSelectionOverlay(
         onDismiss = onDismiss,
         modifier = modifier,
         captureKeys = false,
-        // Side drawer, like the subtitle menu: a translucent panel on the right, video visible on the left.
-        drawerEnd = true,
-        overlayTint = Color.Black.copy(alpha = 0.08f),
-        contentPadding = PaddingValues(start = 160.dp, end = 8.dp, top = 24.dp, bottom = 24.dp)
+        contentPadding = PaddingValues(start = 44.dp, end = 44.dp, top = 28.dp, bottom = 64.dp)
     ) {
-        // A narrow, shorter liquid-glass card, the same look as the subtitle menu.
         Column(
             modifier = Modifier
-                .width(250.dp)
-                .align(Alignment.CenterEnd)
-                .background(GlassFill, RoundedCornerShape(22.dp))
-                .border(NuvioTheme.spacing.hairline, GlassRimColor, RoundedCornerShape(22.dp))
-                .padding(NuvioTheme.spacing.md),
-            verticalArrangement = Arrangement.Top
+                .width(724.dp)
+                .align(Alignment.BottomStart)
+                .fillMaxHeight(),
+            verticalArrangement = Arrangement.Bottom
         ) {
             if (com.nuvio.tv.ui.appearance.LocalNotflixPresentation.current.active && onSwitchToSubtitles != null) {
                 NotflixAudioSubtitleTabs(audioSelected = true, onAudio = {}, onSubtitles = onSwitchToSubtitles)
@@ -212,14 +200,12 @@ internal fun AudioSelectionOverlay(
                 modifier = Modifier.padding(bottom = NuvioTheme.spacing.sm)
             )
 
-            // One small scrolling card: the tracks first, then the audio controls (sync and the rest) below.
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(max = 320.dp)
-                    .verticalScroll(rememberScrollState())
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
+                verticalAlignment = Alignment.Top,
+                modifier = Modifier.padding(bottom = NuvioTheme.spacing.sm)
             ) {
-                Box(modifier = Modifier.fillMaxWidth().height(150.dp)) {
+                Column(modifier = Modifier.width(444.dp)) {
                     AudioTracksContent(
                         tracks = tracks,
                         selectedIndex = selectedIndex,
@@ -238,7 +224,7 @@ internal fun AudioSelectionOverlay(
                         onTrackSelected = onTrackSelected
                     )
                 }
-                Column(modifier = Modifier.fillMaxWidth().padding(top = NuvioTheme.spacing.sm)) {
+                Column(modifier = Modifier.width(268.dp)) {
                     AudioControlsContent(
                         audioDelayMs = audioDelayMs,
                         audioAmplificationDb = audioAmplificationDb,
@@ -299,6 +285,9 @@ private fun AudioTracksContent(
         modifier = Modifier
             .heightIn(max = 620.dp)
             .fillMaxWidth()
+            // A held key repeats faster than a slow box moves focus here over playback, which
+            // starves frames: the list freezes, then jumps on release.
+            .dpadRepeatThrottle()
     ) {
         items(items = tracks, key = { track -> track.index }) { track ->
             AudioTrackCard(
@@ -336,14 +325,14 @@ private fun AudioTrackCard(
 
     Card(
         onClick = onClick,
-        modifier = Modifier.mobileTap(onClick = { onClick() }) // Fork: a finger tap in the mobile view
+        modifier = Modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
             .fillMaxWidth()
             .semantics {
                 role = Role.RadioButton
                 this.selected = isSelected
             }
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
-            .focusProperties { right = rightFocusRequester }
+            .focusProperties { end = rightFocusRequester }
             .onFocusChanged { if (it.isFocused) onFocused() },
         colors = CardDefaults.colors(
             containerColor = if (isSelected) NuvioTheme.colors.Secondary else Color.Transparent,
@@ -524,10 +513,11 @@ private fun AudioControlsContent(
         )
     }
 
-    // No scroll of its own: the drawer's one scroll (AudioSelectionOverlay) covers the whole card.
+    // Scrolls when the controls are taller than the overlay; focus brings the focused control into view.
     Column(
         modifier = Modifier
             .fillMaxWidth()
+            .verticalScroll(rememberScrollState())
             .padding(top = NuvioTheme.spacing.xs, bottom = NuvioTheme.spacing.sm),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
@@ -658,7 +648,7 @@ private fun AudioControlsContent(
                         .fillMaxWidth()
                         .focusRequester(nightModeFocusRequester)
                         .focusProperties {
-                            left = persistLeftFocusRequester
+                            start = persistLeftFocusRequester
                             up = persistUpFocusRequester
                             down = persistFocusRequester
                         },
@@ -690,7 +680,7 @@ private fun AudioControlsContent(
 
             Card(
                 onClick = { onPersistAmplificationChange(!persistAmplification) },
-                modifier = Modifier.mobileTap(onClick = { onPersistAmplificationChange(!persistAmplification) }) // Fork: a finger tap in the mobile view
+                modifier = Modifier.mobileTap(onClick = { onPersistAmplificationChange(!persistAmplification) }) // A finger tap in the mobile view
                     .fillMaxWidth()
                     .focusRequester(persistFocusRequester)
                     .semantics {
@@ -702,7 +692,7 @@ private fun AudioControlsContent(
                         }
                     }
                     .focusProperties {
-                        left = persistLeftFocusRequester
+                        start = persistLeftFocusRequester
                         up = if (isNightModeAvailable) nightModeFocusRequester else persistUpFocusRequester
                     },
                 colors = CardDefaults.colors(
@@ -861,8 +851,8 @@ private fun StepCard(
             .focusRequester(focusRequester)
             .focusProperties {
                 canFocus = enabled
-                left = leftFocusRequester
-                right = rightFocusRequester
+                start = leftFocusRequester
+                end = rightFocusRequester
                 upFocusRequester?.let { up = it }
                 downFocusRequester?.let { down = it }
             },

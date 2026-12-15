@@ -2,8 +2,6 @@
 <resources>
     <string name="iptv_storage_network_folder">"网络文件夹（%1$s）"</string>
     <string name="iptv_settings_network_folder">"网络文件夹"</string>
-    <string name="iptv_settings_network_folder_set_up">"网络文件夹（NAS 或电脑）…"</string>
-    <string name="iptv_settings_network_folder_change">"更改网络文件夹…"</string>
     <string name="iptv_settings_network_folder_row_subtitle">"每段录制先保存在这里；每个完成的部分会复制到网络文件夹、校验，然后从本设备删除。"</string>
     <string name="iptv_settings_network_space">"本设备上使用的空间"</string>
     <string name="iptv_settings_network_space_subtitle">"每段录制最新的部分会在这里等待复制。如果网络文件夹一段时间无法访问，空间用满后录制会干净地停止，并保留已录内容。"</string>
@@ -50,4 +48,12 @@
     <string name="iptv_network_find_create">"创建"</string>
     <string name="iptv_network_find_bad_folder_name">"请输入不含 \\ / : * ? \" &lt; > 或 | 的文件夹名称"</string>
     <string name="iptv_network_find_loading_folders">"正在加载文件夹…"</string>
+    <string name="iptv_network_home_address">家庭地址</string>
+    <string name="iptv_network_away_address">外出地址（可选）</string>
+    <string name="iptv_network_away_hint">Tailscale IP 或主机名</string>
+    <string name="iptv_network_away_bad_address">只输入外出 IP 地址或主机名。</string>
+    <string name="iptv_network_location">网络文件夹位置</string>
+    <string name="iptv_network_location_description">为同一共享文件夹切换地址。</string>
+    <string name="iptv_network_location_home">首页</string>
+    <string name="iptv_network_location_away">外出</string>
 </resources>

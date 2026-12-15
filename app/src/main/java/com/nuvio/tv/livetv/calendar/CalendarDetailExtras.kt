@@ -3,13 +3,12 @@ package com.nuvio.tv.livetv.calendar
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -34,7 +33,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.livetv.record.LiveTvNotice
-import com.nuvio.tv.ui.theme.NuvioTheme
 import dagger.hilt.android.EntryPointAccessors
 import kotlinx.coroutines.launch
 import java.time.Instant
@@ -47,7 +45,7 @@ import java.time.temporal.ChronoUnit
 data class CalendarBell(val on: Boolean, val toggle: () -> Unit)
 
 private fun repoOf(context: android.content.Context): CalendarRepository? = runCatching {
-    EntryPointAccessors.fromApplication(context.applicationContext, CalendarEntryPoint::class.java).calendarRepository()
+    EntryPointAccessors.fromApplication(context.applicationContext, CalendarEntryPoint::class.java).liveCalendarRepository()
 }.getOrNull()
 
 private fun Meta.isSeriesMeta() = CalendarRepository.isSeries(apiType)
@@ -108,18 +106,7 @@ private fun rememberMovieBell(meta: Meta): CalendarBell? {
  * episodes on the Calendar and on Home. Null when the Calendar is switched off.
  */
 @Composable
-fun rememberShowBell(
-    id: String,
-    imdbId: String?,
-    name: String,
-    poster: String?,
-    background: String?,
-    /**
-     * The scope the save runs in. A caller that dismisses itself on tap (the search hold-OK menu) must pass
-     * a scope that outlives that dismissal, or the save is cancelled before it is written.
-     */
-    scope: kotlinx.coroutines.CoroutineScope? = null,
-): CalendarBell? {
+fun rememberShowBell(id: String, imdbId: String?, name: String, poster: String?, background: String?): CalendarBell? {
     val context = LocalContext.current
     val repo = remember { repoOf(context) } ?: return null
     val follows by repo.follows.collectAsState()
@@ -128,11 +115,10 @@ fun rememberShowBell(
     if (SideMenuPages.CALENDAR in SideMenuPages.hidden(settings.sideMenuHidden)) return null
     val imdb = imdbId?.takeIf { it.startsWith("tt") } ?: id.takeIf { it.startsWith("tt") }
     val existing = follows.firstOrNull { it.id == id || (imdb != null && (it.imdbId == imdb || it.id == imdb)) }
-    val ownScope = rememberCoroutineScope()
-    val bellScope = scope ?: ownScope
+    val scope = rememberCoroutineScope()
     return CalendarBell(on = existing != null, toggle = {
         val follow = existing ?: CalendarFollow(id = imdb ?: id, type = "series", name = name, poster = poster, background = background, imdbId = imdb)
-        bellScope.launch {
+        scope.launch {
             val on = repo.toggleFollow(follow)
             LiveTvNotice.show(if (on) "Bell on: new episodes of $name will show on Home and in your Calendar" else "Bell turned off for $name")
         }
@@ -151,7 +137,7 @@ fun CalendarNextLine(meta: Meta, onFocused: () -> Unit = {}) {
     val entryPoint = remember {
         runCatching { EntryPointAccessors.fromApplication(context.applicationContext, CalendarEntryPoint::class.java) }.getOrNull()
     } ?: return
-    val repo = remember { entryPoint.calendarRepository() }
+    val repo = remember { entryPoint.liveCalendarRepository() }
     val settings by repo.settings.collectAsState()
     // Live TV changes (recordings, plans, reminders, picks) redraw the button.
     val plans by repo.plans.collectAsState()
@@ -207,7 +193,7 @@ fun CalendarNextLine(meta: Meta, onFocused: () -> Unit = {}) {
     ) {
         // The Live TV button first: Down from the page's buttons lands on it, right under Play.
         // OK: the Live TV options. Hold OK: the channel list (change or forget the channel).
-        if (settings.pageLiveTvOptions && e != null && hasLiveTv && series) {
+        if (e != null && hasLiveTv && series) {
             GuideChip(
                 text = when {
                     st.recording && g != null -> "Recording on ${repo.channelLabel(g)}"
@@ -240,7 +226,7 @@ fun rememberEpisodeLiveTv(videoId: String?, season: Int?, episode: Int?): List<P
     val entryPoint = remember {
         runCatching { EntryPointAccessors.fromApplication(context.applicationContext, CalendarEntryPoint::class.java) }.getOrNull()
     } ?: return emptyList()
-    val repo = remember { entryPoint.calendarRepository() }
+    val repo = remember { entryPoint.liveCalendarRepository() }
     val settings by repo.settings.collectAsState()
     val live = rememberLiveMenuState()
     val scope = rememberCoroutineScope()
@@ -281,9 +267,9 @@ private fun GuideChip(text: String, onFocused: () -> Unit, onClick: () -> Unit, 
     Row(
         Modifier
             .clip(shape)
-            // Solid, so it reads on any picture: white with dark text when highlighted.
-            .background(if (focused) Color.White else Color(0xFF2A2A30))
-            .border(1.dp, if (focused) Color.Transparent else Color.White.copy(alpha = 0.35f), shape)
+            // Solid dark, so it reads on any picture; the ring marks the highlighted one.
+            .background(Color(0xFF2A2A30))
+            .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, Color.White.copy(alpha = 0.35f)), shape)
             .onFocusChanged { focused = it.isFocused; if (it.isFocused) onFocused() }
             .combinedClickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick, onLongClick = onLongClick)
             .padding(horizontal = 12.dp, vertical = 5.dp),
@@ -293,7 +279,7 @@ private fun GuideChip(text: String, onFocused: () -> Unit, onClick: () -> Unit, 
         Spacer(Modifier.width(7.dp))
         androidx.tv.material3.Text(
             text, fontSize = 13.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
-            color = if (focused) Color(0xFF111111) else Color.White, maxLines = 1
+            color = Color.White, maxLines = 1
         )
     }
 }

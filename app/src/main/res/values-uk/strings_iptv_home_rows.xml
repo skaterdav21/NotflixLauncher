@@ -9,7 +9,6 @@
     <string name="home_rows_desc_sports">"%1$s · до %2$d матчів"</string>
     <string name="home_rows_add_title">"Додати рядок"</string>
     <string name="home_rows_add_subtitle">"Він з’явиться на самому верху Головної. Переміщуйте його в цьому списку, як будь-який інший рядок."</string>
-    <string name="home_rows_add_hint">"Виберіть, що показує рядок."</string>
     <string name="home_rows_section_live">"Live TV"</string>
     <string name="home_rows_section_sports">"Спорт"</string>
     <string name="home_rows_pick_favorites">"Обране"</string>
@@ -22,7 +21,6 @@
     <string name="home_rows_pick_my_group_title">"Виберіть одну з ваших груп"</string>
     <string name="home_rows_pick_sports_all">"Зараз в ефірі: увесь спорт"</string>
     <string name="home_rows_pick_sports_all_hint">"Зараз, потім скоро почнуться"</string>
-    <string name="home_rows_pick_sports_all_detail">"Матчі, що йдуть зараз і мають канал, потім матчі, які ось-ось почнуться. Ті самі картки, що на сторінці Спорту."</string>
     <string name="home_rows_pick_sports_one">"Зараз в ефірі: одна ліга чи вид спорту"</string>
     <string name="home_rows_pick_sports_one_title">"Виберіть вид спорту або лігу"</string>
     <string name="home_rows_sports_heading">"Види спорту"</string>
@@ -62,7 +60,6 @@
     <string name="home_rows_shape_landscape">"Горизонтальні"</string>
     <string name="home_rows_option_remove">"Видалити цей рядок"</string>
     <string name="home_rows_vod_continue_title">"Продовжити перегляд On Demand"</string>
-    <string name="home_rows_vod_continue_hint">"Фільми й серії від провайдера, які ви почали й не додивилися, спершу останні. OK продовжує з того місця, де ви зупинилися"</string>
     <string name="home_rows_add_pick_subtitle">"Виберіть одне. Це стане окремим рядком на головній."</string>
     <string name="home_rows_add_position">"%1$d з %2$d"</string>
     <string name="home_rows_add_keys_main">"OK — вибрати · Назад — закрити"</string>
@@ -86,7 +83,6 @@
     <string name="home_rows_until">"До %1$s"</string>
     <string name="home_rows_playlist_names">"Назва плейлиста в заголовках рядів"</string>
     <string name="home_rows_playlist_names_hint">"Ряди ТБ і відео за запитом із групи плейлиста показують, з якого він плейлиста (UK: Entertainment - HBStrong)."</string>
-    <string name="home_rows_limit_all">"Усі"</string>
     <string name="home_rows_type_vod">"On Demand"</string>
     <string name="home_rows_desc_vod">"%1$s · до %2$d позицій"</string>
     <string name="home_rows_hidden_empty">"Зараз нічого показати – приховано на головній"</string>

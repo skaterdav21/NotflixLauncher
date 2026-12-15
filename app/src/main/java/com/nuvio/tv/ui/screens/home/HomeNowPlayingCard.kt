@@ -63,7 +63,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
 
 /**
- * Launcher: the stock Android TV home's "Now playing" card, in Home's top bar beside Notifications: what is playing in
+ * The stock Android TV home's "Now playing" card, in Home's top bar beside Notifications: what is playing in
  * the background (another app such as Spotify, Nuvio's own Music, or a OneTube video carried on as audio). One card:
  * the song (OK opens the app on its player; Music: its page; OneTube: the video again), play/pause, and next.
  * Holding OK on the song stops the audio and closes the card.

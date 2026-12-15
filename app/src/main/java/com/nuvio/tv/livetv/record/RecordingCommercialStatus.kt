@@ -32,7 +32,7 @@ internal fun commercialStatusLabel(rec: LiveTvRecording): String? {
         else rec.detectedCommercials?.let { RecordingCommercials.edl(it, (rec.durationSec * 1000).toLong()).size } ?: -1
     }
     return when {
-        rec.commercialScanPending ->
+        rec.commercialScanPending && !rec.fromOtherTv ->
             if (scanning == rec.id) {
                 when (val stage = progress) {
                     CommercialScanProgress.RestartAfterLowMemory -> stringResource(R.string.iptv_dvr_status_memory_restart)

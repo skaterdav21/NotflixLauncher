@@ -407,6 +407,8 @@ class TidyViewSource @Inject constructor(
             .readTimeout(30, java.util.concurrent.TimeUnit.SECONDS)
             .callTimeout(120, java.util.concurrent.TimeUnit.SECONDS)
             .retryOnConnectionFailure(true)
+            // Our builds read nuvio-data's files through our own service (see ForkService).
+            .addInterceptor(com.nuvio.tv.livetv.data.ForkService.dataInterceptor)
             .build()
     }
 
@@ -806,8 +808,8 @@ class TidyViewSource @Inject constructor(
         const val SAMPLE = 150
         const val CANDIDATES = 80
         const val MAX_DIRECTORS = 40
-        /** Genre data from our own data repo (the `data` branch). */
-        const val GENRE_URL = "https://raw.githubusercontent.com/zoga2o3-ops/nuvioone-sports-data/data/genres/"
+        /** nuvio-data's genre file (through our own service in our builds). */
+        const val GENRE_URL = "https://raw.githubusercontent.com/homelessbrian/nuvio-data/main/genres/"
         const val GENRE_CHECK_MS = 12 * 60 * 60 * 1000L
         const val GENRE_RETRY_MS = 60 * 60 * 1000L
     }

@@ -5,6 +5,8 @@ import androidx.compose.ui.input.key.type
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -43,6 +45,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.foundation.focusGroup
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
@@ -73,6 +76,7 @@ import kotlin.math.roundToInt
  * "Play bar layout" (a page of switches, the bar changing underneath as you go) and Settings.
  * A glass panel just above the bar ([bottom] = how far up from the bottom of the screen).
  */
+@OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
 internal fun GearPanel(
     /** Page to open on: "" (main), "audio", "subs", "sleep", "size" or "info". */
@@ -133,6 +137,10 @@ internal fun GearPanel(
     onSettings: () -> Unit,
     /** Opens the manual zoom (width, height, position) for this channel; null where it isn't offered. */
     onManualZoom: (() -> Unit)? = null,
+    /** The manual zoom now, and changing or resetting it: shown as a page of this panel (Back returns to the panel). */
+    zoom: com.nuvio.tv.ui.screens.player.VideoZoom = com.nuvio.tv.ui.screens.player.VideoZoom.IDENTITY,
+    onZoomAdjust: (com.nuvio.tv.ui.screens.player.VideoZoomAxis, Int) -> Unit = { _, _ -> },
+    onZoomReset: () -> Unit = {},
     onDismiss: () -> Unit,
     /** "Add to Multiview" for the channel on screen (null where it does not apply). */
     onMultiview: (() -> Unit)? = null
@@ -140,7 +148,7 @@ internal fun GearPanel(
     var customizing by remember { mutableStateOf(false) }
     var sizing by remember { mutableStateOf(startPage == "size") }
     // "audio", "subs", "sleep" or "info" while one of those pages is open.
-    var page by remember { mutableStateOf(startPage.takeIf { it in setOf("audio", "subs", "sleep", "info") } ?: "") }
+    var page by remember { mutableStateOf(startPage.takeIf { it in setOf("audio", "subs", "sleep", "info", "zoom") } ?: "") }
     val first = remember { FocusRequester() }
     BackHandler {
         when {
@@ -174,7 +182,13 @@ internal fun GearPanel(
                 .align(Alignment.BottomEnd)
                 .padding(end = 36.dp, bottom = bottom)
                 .width(470.dp)
+                // Never taller than the room above the bar: the rest scrolls, and focus stays in the panel
+                // (Up past the first row or Down past the last used to leave it, with no way back).
+                .heightIn(max = (androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp.dp - bottom - 24.dp).coerceAtLeast(240.dp))
                 .glass(glassColor(background), RoundedCornerShape(20.dp))
+                .focusProperties { exit = { androidx.compose.ui.focus.FocusRequester.Cancel } }
+                .focusGroup()
+                .verticalScroll(rememberScrollState())
                 .padding(12.dp)
         ) {
             if (page == "quick" || page == "quickAdd") {
@@ -192,12 +206,13 @@ internal fun GearPanel(
                 // ---- Audio, Subtitles, Sleep timer, Stream info: one page each, like the others
                 val title = when (page) {
                     "audio" -> "Audio"; "subs" -> "Subtitles"; "sleep" -> "Sleep timer"
-                    "record" -> "Record"; "recordTime" -> "Record until"; else -> "Stream info"
+                    "record" -> "Record"; "recordTime" -> "Record until"; "zoom" -> "Manual zoom"; else -> "Stream info"
                 }
                 val hint = when (page) {
                     "sleep" -> "Stops playback after"; "audio" -> "Applies to this channel"
                     "subs" -> stringResource(R.string.settings_card_depth_fine_tune_hint_tv)
-                    "record" -> "Hold Record to skip this"; "recordTime" -> "◀ ▶ change the time"; else -> null
+                    "record" -> "Hold Record to skip this"; "recordTime" -> "◀ ▶ change the time"
+                    "zoom" -> com.nuvio.tv.ui.screens.player.VideoZoomPolicy.scaleLabel(zoom); else -> null
                 }
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)) {
                     LiveText("‹  $title", size = 14.sp, weight = FontWeight.Bold, modifier = Modifier.weight(1f))
@@ -326,6 +341,22 @@ internal fun GearPanel(
                                 LiveText("Start recording", size = 13.sp, weight = if (focused) FontWeight.Bold else FontWeight.Medium, color = gearText(focused), modifier = Modifier.weight(1f))
                             }
                         }
+                        "zoom" -> {
+                            val z = zoom
+                            fun pct(v: Float) = "${(v * 100).roundToInt()}%"
+                            fun signed(v: Float) = (v * 100).roundToInt().let { if (it > 0) "+$it%" else "$it%" }
+                            ZoomLine("Zoom", com.nuvio.tv.ui.screens.player.VideoZoomPolicy.scaleLabel(z), Modifier.focusRequester(first),
+                                { onZoomAdjust(com.nuvio.tv.ui.screens.player.VideoZoomAxis.Both, -1) }, { onZoomAdjust(com.nuvio.tv.ui.screens.player.VideoZoomAxis.Both, 1) })
+                            ZoomLine("Width", pct(z.scaleX), Modifier,
+                                { onZoomAdjust(com.nuvio.tv.ui.screens.player.VideoZoomAxis.Width, -1) }, { onZoomAdjust(com.nuvio.tv.ui.screens.player.VideoZoomAxis.Width, 1) })
+                            ZoomLine("Height", pct(z.scaleY), Modifier,
+                                { onZoomAdjust(com.nuvio.tv.ui.screens.player.VideoZoomAxis.Height, -1) }, { onZoomAdjust(com.nuvio.tv.ui.screens.player.VideoZoomAxis.Height, 1) })
+                            ZoomLine("Horizontal position", signed(z.panX), Modifier,
+                                { onZoomAdjust(com.nuvio.tv.ui.screens.player.VideoZoomAxis.PanX, -1) }, { onZoomAdjust(com.nuvio.tv.ui.screens.player.VideoZoomAxis.PanX, 1) })
+                            ZoomLine("Vertical position", signed(z.panY), Modifier,
+                                { onZoomAdjust(com.nuvio.tv.ui.screens.player.VideoZoomAxis.PanY, -1) }, { onZoomAdjust(com.nuvio.tv.ui.screens.player.VideoZoomAxis.PanY, 1) })
+                            choice("Reset zoom", false, false) { onZoomReset() }
+                        }
                         else -> {
                             val rows = remember { streamInfo() }
                             GearRow(Modifier.fillMaxWidth().focusRequester(first), onClick = { page = "" }) { focused ->
@@ -392,7 +423,7 @@ internal fun GearPanel(
                     bell?.let { (label, value, action) -> add(Triple(label, value, action)) }
                     onMultiview?.let { add(Triple(stringResource(R.string.iptv_gear_add_multiview), null, it)) }
                     add(Triple(stringResource(R.string.iptv_gear_screen_size), sizeLabel, { sizing = true }))
-                    onManualZoom?.let { add(Triple(stringResource(R.string.iptv_gear_manual_zoom), null, it)) }
+                    onManualZoom?.let { add(Triple(stringResource(R.string.iptv_gear_manual_zoom), null, { page = "zoom" })) }
                     add(Triple(stringResource(R.string.iptv_gear_sleep_timer), sleepLabel, { page = "sleep" }))
                     add(Triple(stringResource(R.string.iptv_gear_previous_channel), null, onPrevious))
                     add(Triple(stringResource(R.string.iptv_gear_stream_info), null, { page = "info" }))
@@ -498,9 +529,9 @@ internal fun GearPanel(
 
 @Composable
 internal fun gearText(focused: Boolean, dim: Boolean = false): Color =
-    if (focused) Color(0xFF111111).copy(alpha = if (dim) 0.65f else 1f) else Color.White.copy(alpha = if (dim) 0.6f else 0.95f)
+    Color.White.copy(alpha = if (dim) 0.6f else 0.95f)
 
-/** One line in the gear panel: white when highlighted. */
+/** One line in the gear panel: ring highlight when focused. */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun GearRow(modifier: Modifier, onClick: (() -> Unit)?, content: @Composable RowScope.(Boolean) -> Unit) {
@@ -508,7 +539,8 @@ internal fun GearRow(modifier: Modifier, onClick: (() -> Unit)?, content: @Compo
     Row(
         modifier
             .clip(RoundedCornerShape(10.dp))
-            .background(if (focused) Color.White else Color.Transparent)
+            .background(if (focused) NuvioTheme.colors.FocusBackground else Color.Transparent)
+            .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(2.dp, Color.Transparent), RoundedCornerShape(10.dp))
             .onFocusChanged { focused = it.isFocused }
             .then(
                 if (onClick == null) Modifier.focusable()
@@ -583,7 +615,8 @@ private fun GearTile(
     Column(
         modifier
             .clip(RoundedCornerShape(14.dp))
-            .background(if (focused) Color.White else Color.White.copy(alpha = 0.08f))
+            .background(if (focused) NuvioTheme.colors.FocusBackground else Color.White.copy(alpha = 0.08f))
+            .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(2.dp, Color.Transparent), RoundedCornerShape(14.dp))
             .onFocusChanged { focused = it.isFocused }
             .combinedClickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onLongClick = onLongClick, onClick = onClick)
             .padding(vertical = 9.dp, horizontal = 4.dp),
@@ -890,5 +923,16 @@ private fun BackupOrderPage(
                 LiveText(androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_backup_order_reset), size = 13.sp, weight = FontWeight.Medium, color = gearText(focused), modifier = Modifier.weight(1f))
             }
         }
+    }
+}
+
+/** One line of the manual zoom page: its name, then [-] value [+], styled like the panel's other rows. */
+@Composable
+private fun ZoomLine(label: String, value: String, firstModifier: Modifier, onMinus: () -> Unit, onPlus: () -> Unit) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        LiveText(label, size = 13.sp, weight = FontWeight.Medium, color = gearText(false), modifier = Modifier.weight(1f).padding(start = 10.dp))
+        GearRow(firstModifier.width(44.dp), onClick = onMinus) { _ -> LiveText("−", size = 15.sp, weight = FontWeight.Bold, color = gearText(false), modifier = Modifier.weight(1f)) }
+        LiveText(value, size = 13.sp, weight = FontWeight.Bold, color = gearText(false), modifier = Modifier.width(64.dp))
+        GearRow(Modifier.width(44.dp), onClick = onPlus) { _ -> LiveText("+", size = 15.sp, weight = FontWeight.Bold, color = gearText(false), modifier = Modifier.weight(1f)) }
     }
 }

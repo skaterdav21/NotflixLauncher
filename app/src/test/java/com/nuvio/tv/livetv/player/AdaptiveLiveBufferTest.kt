@@ -1,7 +1,5 @@
 package com.nuvio.tv.livetv.player
 
-import android.app.Application
-
 import androidx.media3.common.C
 import androidx.media3.common.Format
 import androidx.media3.common.MimeTypes
@@ -28,7 +26,7 @@ import org.robolectric.annotation.Config
 @OptIn(ExperimentalCoroutinesApi::class)
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 @RunWith(RobolectricTestRunner::class)
-@Config(application = Application::class, manifest = Config.NONE, sdk = [34])
+@Config(manifest = Config.NONE, sdk = [34])
 class AdaptiveLiveBufferTest {
     @Test fun `critical buffer slows PCM playback and a refill restores normal pitch and speed`() = runTest {
         val h = Harness(backgroundScope)

@@ -1,4 +1,5 @@
 package com.nuvio.tv.livetv.sports
+import com.nuvio.tv.R
 
 /**
  * Saved games can outlive the moment they were saved in. A team's schedule saved at halftime
@@ -72,9 +73,9 @@ internal object SportsStale {
     fun ageText(ms: Long): String {
         val minutes = ms / 60_000L
         return when {
-            minutes < 60 -> "$minutes min"
-            minutes < 48 * 60 -> "${minutes / 60} h"
-            else -> "${minutes / (24 * 60)} days"
+            minutes < 60 -> sportsText(R.string.sportsui_age_min, minutes)
+            minutes < 48 * 60 -> sportsText(R.string.sportsui_age_hours, minutes / 60)
+            else -> sportsText(R.string.sportsui_age_days, minutes / (24 * 60))
         }
     }
 }

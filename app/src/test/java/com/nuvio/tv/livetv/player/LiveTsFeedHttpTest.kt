@@ -1,7 +1,5 @@
 package com.nuvio.tv.livetv.player
 
-import android.app.Application
-
 import android.content.Context
 import android.net.Uri
 import androidx.media3.common.C
@@ -38,7 +36,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = Application::class, manifest = Config.NONE, sdk = [34])
+@Config(manifest = Config.NONE, sdk = [34])
 class LiveTsFeedHttpTest {
     @get:Rule val temporary = TemporaryFolder()
     private lateinit var recorder: LiveTvTimeshift

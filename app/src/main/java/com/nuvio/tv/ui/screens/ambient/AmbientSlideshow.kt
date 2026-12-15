@@ -236,8 +236,7 @@ private suspend fun loadSlide(
     widthPx: Int,
     heightPx: Int
 ): LoadedSlide? = coroutineScope {
-    // Decoded at screen size, not Coil's full-size default (issue 67).
-    val logo = slide.logoUrl?.let { url -> async { loadBitmap(context, url, widthPx to heightPx) } }
+    val logo = slide.logoUrl?.let { url -> async { loadBitmap(context, url, null) } }
     val backdrop = loadBitmap(context, slide.backdropUrl, widthPx to heightPx) ?: run {
         logo?.cancel()
         return@coroutineScope null

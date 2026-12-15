@@ -51,8 +51,10 @@ Other commands:
   package under test is resolved from the runner argument the baseline profile plugin fills
   in, and the device package list is only the fallback.
 - The labels of the journeys are the English ones. The generator and the benchmarks pin the
-  device locale to `en-US` for the duration of the run, so a device in another language does
-  not degrade every label lookup.
+  device locale and the app locale of the package under test (`cmd locale set-app-locales`)
+  to `en-US` for the duration of the run, so a device in another language does not degrade
+  every label lookup. The app locale also covers devices that deny `setprop
+  persist.sys.locale` to the shell, and the previous app locale is restored afterwards.
 
 ### Degraded journeys
 
@@ -108,11 +110,6 @@ The profile is collected on the device and written into the app:
 The generator collects the startup portion of the app (the launch and the settle of the first
 screen) with the startup flag, and the five journeys without it. The startup profile therefore
 carries the launch path only, the merged profile carries the rules of all five journeys.
-
-The fork-only sections are covered by manual wildcard rules at the end of
-`app/src/main/baseline-prof.txt`: OneTube, Music, Live TV, the shared player, the shared Compose
-components, the `com.music.bitchord` and `com.liskovsoft` engines, and the Media3 playback
-packages. The generator union-merges with that file, so the rules survive a profile regeneration.
 
 Regenerating the profile rewrites the two generated files, so they have to be reviewed (and
 usually restored) when the profile is not the change under test.

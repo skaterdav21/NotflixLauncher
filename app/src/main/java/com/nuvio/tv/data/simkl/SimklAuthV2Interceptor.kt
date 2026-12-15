@@ -13,7 +13,7 @@ import java.security.MessageDigest
 import java.util.concurrent.ConcurrentHashMap
 
 /**
- * Live TV fork: support for Simkl "Auth V2" client IDs.
+ * Support for Simkl "Auth V2" client IDs.
  *
  * Nuvio signs in to Simkl with the old PIN flow (GET /oauth/pin). Client IDs registered with
  * Simkl now are V2 apps, which reject that with "use POST /oauth2/device instead". This

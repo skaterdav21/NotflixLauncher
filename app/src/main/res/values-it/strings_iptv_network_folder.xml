@@ -2,8 +2,6 @@
 <resources>
     <string name="iptv_storage_network_folder">"Cartella di rete (%1$s)"</string>
     <string name="iptv_settings_network_folder">"Cartella di rete"</string>
-    <string name="iptv_settings_network_folder_set_up">"Cartella di rete (NAS o computer)…"</string>
-    <string name="iptv_settings_network_folder_change">"Cambia cartella di rete…"</string>
     <string name="iptv_settings_network_folder_row_subtitle">"Ogni registrazione viene salvata prima qui; ogni parte finita viene copiata nella cartella di rete, controllata e poi rimossa da questo dispositivo."</string>
     <string name="iptv_settings_network_space">"Spazio da usare su questo dispositivo"</string>
     <string name="iptv_settings_network_space_subtitle">"La parte più recente di ogni registrazione aspetta qui finché non viene copiata. Se la cartella di rete non è raggiungibile per un po’, la registrazione si ferma in modo pulito quando questo spazio si riempie, tenendo ciò che ha."</string>
@@ -50,4 +48,12 @@
     <string name="iptv_network_find_create">"Crea"</string>
     <string name="iptv_network_find_bad_folder_name">"Scrivi un nome di cartella senza \\ / : * ? \" &lt; > o |"</string>
     <string name="iptv_network_find_loading_folders">"Caricamento cartelle…"</string>
+    <string name="iptv_network_home_address">Indirizzo di casa</string>
+    <string name="iptv_network_away_address">Indirizzo fuori casa (facoltativo)</string>
+    <string name="iptv_network_away_hint">IP o nome host Tailscale</string>
+    <string name="iptv_network_away_bad_address">Inserisci solo l\'indirizzo IP o il nome host fuori casa.</string>
+    <string name="iptv_network_location">Posizione Cartella di rete</string>
+    <string name="iptv_network_location_description">Cambia indirizzo per la stessa cartella condivisa.</string>
+    <string name="iptv_network_location_home">Home</string>
+    <string name="iptv_network_location_away">Fuori casa</string>
 </resources>

@@ -35,21 +35,23 @@ internal fun homeCollectionKey(collectionId: String): String {
     return "collection_${collectionId}"
 }
 
-/**
- * Home rows that exist only on this device, so the synced list never mentions them: media-server
- * catalogs and the launcher's Apps row. A pull from the sync service rebuilds the order, the off
- * list and the custom titles from what the server has, so it must carry these over from the local
- * copy, or they are lost (an Apps row you turned off came back after every restart's pull).
- */
-internal fun isLocalOnlyHomeKey(key: String): Boolean =
-    ServerCatalog.isServerKey(key) || key == INSTALLED_APPS_CATALOG_KEY
-
 internal fun List<String>.withLocalServerKeys(local: List<String>): List<String> =
     local.withIndex()
         .filter { isLocalOnlyHomeKey(it.value) }
         .fold(filterNot(::isLocalOnlyHomeKey).toMutableList()) { keys, (index, key) ->
             keys.apply { add(index.coerceAtMost(size), key) }
         }
+
+/**
+ * Home rows the Nuvio account never hears about, so they keep their place when the account's
+ * row order comes in: media-server catalogs, (Live TV fork) Live TV and Sports rows, and the
+ * launcher's Apps row. A pull rebuilds the order, the off list and the custom titles from what the
+ * server has, so these are carried over from the local copy (an Apps row you turned off came back
+ * after every restart's pull).
+ */
+internal fun isLocalOnlyHomeKey(key: String): Boolean =
+    ServerCatalog.isServerKey(key) || com.nuvio.tv.livetv.home.isLiveHomeRowKey(key) ||
+        key == INSTALLED_APPS_CATALOG_KEY
 
 internal fun homeLegacyDisabledCatalogKey(
     addonBaseUrl: String,

@@ -12,7 +12,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 
 /**
- * Launcher: the speed-up compile (after the phone setup, and again after each update) waits until the TV goes to
+ * The speed-up compile (after the phone setup, and again after each update) waits until the TV goes to
  * standby. Run straight away it took every core for about a minute just when the user was starting to use the
  * launcher, making those first minutes laggy. Remembered across restarts ([arm] at app start); retried at the next
  * standby if it fails. A partial wake lock keeps the TV awake for the few minutes it takes.

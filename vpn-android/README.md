@@ -7,6 +7,8 @@ TV and Mobile open the same settings page from **Settings > VPN profiles**. Matc
 - **HTTP + HTTPS streams** protects both playback protocols. HTTPS keeps its original TLS session.
 - **Full app** uses Android VPN consent and restricts the VPN interface to the host package.
 
+Full app protection starts when a valid profile and scope are selected while Nuvio is visible, and resumes on foreground startup after the active Nuvio profile is known. An explicit VPN settings change may request Android consent. Passive startup and resume only connect with consent already granted; they do not reopen permission after a denial or revocation. HTTP playback modes remain on demand. The connection still must authenticate and pass the tunneled HTTPS probe before the app shows Connected. This is foreground activation, not Android always-on VPN or a promise of protection while the app process is stopped.
+
 ## Profiles and sync
 
 Import a WireGuard configuration or a self-contained OpenVPN TUN profile. OpenVPN supports UDP and TCP, inline CA and certificate material, and service credentials. Importing a profile with a bare `auth-user-pass` directive prompts for credentials. Use **OpenVPN service credentials** to update a previously imported profile. Desktop scripts, external credential files, interactive authentication challenges and external PKI are outside the supported profile format.
@@ -24,6 +26,8 @@ WireGuard profiles require interface addresses, DNS servers and one peer with an
 Profiles are encrypted with the device’s Android Keystore. HomelessBrian’s Setup Sync carries a portable `vpn_profiles_v1` entry with the configurations, selected profile and scope. Exported backups contain private VPN configuration, including saved OpenVPN service credentials. The destination validates and re-encrypts the profiles with its own key. Older backups without a VPN entry preserve the local setup.
 
 ## Integration and verification
+
+Waiting reports keep a bounded probe summary and fixed-label request stages (`gstatic`, `cloudflare`, `trace`). `dial` covers the private DNS lookup and TCP connection together; `pending` means that private dialer had not started. TLS, response headers and trace-body reads are distinguished without including URLs, profile addresses, error text or response bodies. These diagnostics do not change tunnel verification or routing.
 
 Keep `vpn-core` and `vpn-android` source in sync across the two repositories. The Java core owns route selection, profile preflight, encryption envelopes and versioned settings. Android owns the Keystore, playback gate, settings UI, private playback proxy and app-scoped VPN service. Host adapters connect these to the players and Setup Sync.
 

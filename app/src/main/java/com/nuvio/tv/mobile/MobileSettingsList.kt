@@ -4,9 +4,7 @@ import androidx.activity.compose.BackHandler
 import androidx.annotation.RawRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -22,7 +20,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -46,9 +43,9 @@ class MobileSettingsEntry(
     val onClick: () -> Unit,
 )
 
-/** The phone's Settings page: a big title, a search field, and the sections as rows grouped in cards. */
+/** The phone's Settings page: a big title and the sections as rows grouped in cards. */
 @Composable
-fun MobileSettingsList(entries: List<MobileSettingsEntry>, onSearch: () -> Unit) {
+fun MobileSettingsList(entries: List<MobileSettingsEntry>) {
     LazyColumn(
         Modifier
             .fillMaxSize()
@@ -58,19 +55,6 @@ fun MobileSettingsList(entries: List<MobileSettingsEntry>, onSearch: () -> Unit)
     ) {
         item {
             Text("Settings", color = NuvioTheme.colors.TextPrimary, fontSize = 38.sp, fontWeight = FontWeight.Bold)
-            Spacer(Modifier.height(16.dp))
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(NuvioTheme.colors.BackgroundCard)
-                    .clickable(role = Role.Button, onClick = onSearch)
-                    .padding(horizontal = 16.dp, vertical = 16.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Icon(Icons.Default.Search, contentDescription = null, tint = NuvioTheme.colors.TextSecondary)
-                Text("Search settings…", color = NuvioTheme.colors.TextTertiary, fontSize = 16.sp, modifier = Modifier.padding(start = 12.dp))
-            }
         }
         itemsIndexed(entries) { index, entry ->
             val first = index == 0 || entry.startsGroup

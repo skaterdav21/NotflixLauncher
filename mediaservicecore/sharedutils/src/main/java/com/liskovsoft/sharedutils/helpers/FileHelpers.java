@@ -10,7 +10,6 @@ import android.text.TextUtils;
 import androidx.annotation.Nullable;
 import androidx.core.content.FileProvider;
 import com.liskovsoft.sharedutils.mylogger.Log;
-import org.apache.commons.io.IOUtils;
 
 import java.io.ByteArrayInputStream;
 import java.io.Closeable;
@@ -307,18 +306,6 @@ public class FileHelpers {
                 Log.e(TAG, "Unable to copy: " + e.getMessage());
                 e.printStackTrace();
             }
-        }
-    }
-
-    public static void copy(InputStream source, File destination) {
-        if (destination.getParentFile() != null && !destination.getParentFile().exists()) {
-            destination.getParentFile().mkdirs();
-        }
-
-        try {
-            IOUtils.copy(source, new FileOutputStream(destination));
-        } catch (IOException e) {
-            e.printStackTrace();
         }
     }
 

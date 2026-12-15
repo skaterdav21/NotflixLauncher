@@ -6,7 +6,7 @@ import com.nuvio.tv.data.remote.api.TmdbApi
 import java.util.concurrent.ConcurrentHashMap
 
 /**
- * Launcher: lets [TmdbService.ensureTmdbId] resolve `tvdb:` IDs (what many anime and TV catalogs use) to a TMDB ID
+ * Lets [TmdbService.ensureTmdbId] resolve `tvdb:` IDs (what many anime and TV catalogs use) to a TMDB ID
  * through TMDB's find-by-TVDB-ID lookup, so those items get the same TMDB posters, logos, translated synopses and
  * episode data as items that carry an IMDb or TMDB ID. Fork file.
  */

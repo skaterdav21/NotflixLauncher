@@ -127,7 +127,7 @@ object BackgroundWork {
 
     /** Waits while Nuvio's player is open, or while the start-in-full-screen hold is on. */
     suspend fun awaitIdle() {
-        com.nuvio.tv.core.launcher.LauncherInFront.await() // Fork: also waits while another app is in front
+        com.nuvio.tv.core.launcher.LauncherInFront.await() // Also waits while another app is in front
         if (nuvioPlaying.value || liveHold.value) {
             kotlinx.coroutines.flow.combine(nuvioPlaying, liveHold) { a, b -> !a && !b }.first { it }
         }
@@ -147,12 +147,6 @@ object BackgroundWork {
 
     /** The guide is being built from the guide files right now. */
     val guideBuilding = MutableStateFlow(false)
-
-    /**
-     * The Live TV guide (or its player) is on screen. Sports' channel matching is heavy (it
-     * reads the whole guide), so it only runs while this is true or the Sports page is open.
-     */
-    val guideVisible = MutableStateFlow(false)
 
     /** One heavy job at a time: the next one waits for the one under way, instead of both running together. */
     private val oneAtATime = kotlinx.coroutines.sync.Mutex()

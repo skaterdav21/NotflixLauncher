@@ -36,7 +36,6 @@ import androidx.media3.common.MediaItem
 import androidx.media3.common.MimeTypes
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
-import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.exoplayer.source.MergingMediaSource
 import com.nuvio.tv.core.player.LetterboxDetector
@@ -91,6 +90,11 @@ fun TrailerPlayer(
     onError: () -> Unit = {},
     onFirstFrameRendered: () -> Unit = {},
     muted: Boolean = false,
+    /**
+     * The details page's trailer: with sound it takes the audio, so music playing in the background (Nuvio Music or
+     * another app) stops for it. Elsewhere (Home's trailers) the trailer leaves whatever is playing alone.
+     */
+    takesSound: Boolean = false,
     seekRequestToken: Int = 0,
     seekDeltaMs: Long = 0L,
     onProgressChanged: (positionMs: Long, durationMs: Long) -> Unit = { _, _ -> },
@@ -124,7 +128,9 @@ fun TrailerPlayer(
     val seamlessHandoff = remember(incomingHandoff, rootView) {
         incomingHandoff?.sourceBounds?.coversView(rootView.width, rootView.height) == true
     }
-    var hasRenderedFirstFrame by remember(trailerUrl) { mutableStateOf(seamlessHandoff) }
+    val hasRenderedFirstFrameState = remember(trailerUrl) { mutableStateOf(seamlessHandoff) }
+    var hasRenderedFirstFrame by hasRenderedFirstFrameState
+    val currentHasRenderedFirstFrameState by rememberUpdatedState(hasRenderedFirstFrameState)
     var subtitleTrack by remember(trailerUrl) { mutableStateOf<TrailerSubtitleTrack?>(null) }
     val currentSubtitleTrack by rememberUpdatedState(subtitleTrack)
     val subtitleStyle by remember(resolvedPool) {
@@ -158,9 +164,14 @@ fun TrailerPlayer(
     }
 
     // Configure player settings when acquired
-    LaunchedEffect(trailerPlayer, muted, cropToFill) {
+    LaunchedEffect(trailerPlayer, muted, cropToFill, takesSound) {
         val player = trailerPlayer ?: return@LaunchedEffect
         player.volume = if (muted) 0f else 1f
+        // The player is shared: every trailer says whether it takes the audio.
+        player.setAudioAttributes(
+            androidx.media3.common.AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MOVIE).build(),
+            takesSound && !muted
+        )
         player.videoScalingMode = if (cropToFill) {
             C.VIDEO_SCALING_MODE_SCALE_TO_FIT_WITH_CROPPING
         } else {
@@ -289,7 +300,7 @@ fun TrailerPlayer(
             }
 
             override fun onRenderedFirstFrame() {
-                hasRenderedFirstFrame = true
+                currentHasRenderedFirstFrameState.value = true
                 currentOnFirstFrameRendered()
             }
 
@@ -301,11 +312,14 @@ fun TrailerPlayer(
                 }
             }
         }
+        // Registering on a resumed screen delivers ON_RESUME at once; only reload media the
+        // lifecycle stopped, so the first load stays with the effect above and gets its subtitles.
+        var stoppedByLifecycle = false
         val observer = LifecycleEventObserver { _, event ->
             when (event) {
                 Lifecycle.Event.ON_RESUME -> {
                     if (currentIsPlaying && !currentTrailerUrl.isNullOrBlank()) {
-                        if (player.currentMediaItem == null) {
+                        if (player.currentMediaItem == null && stoppedByLifecycle) {
                             if (!currentTrailerAudioUrl.isNullOrBlank()) {
                                 val mediaSourceFactory = DefaultMediaSourceFactory(YoutubeChunkedDataSourceFactory())
                                 val videoSource = mediaSourceFactory.createMediaSource(buildTrailerMediaItem(currentTrailerUrl!!, currentSubtitleTrack))
@@ -322,6 +336,7 @@ fun TrailerPlayer(
                 }
                 Lifecycle.Event.ON_PAUSE,
                 Lifecycle.Event.ON_STOP -> {
+                    stoppedByLifecycle = true
                     player.playWhenReady = false
                     player.pause()
                     player.stop()

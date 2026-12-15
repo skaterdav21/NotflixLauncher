@@ -19,7 +19,7 @@ import androidx.tv.material3.Text
 import kotlin.math.floor
 
 /**
- * Live TV fork: one text size for every label in the side menu.
+ * One text size for every label in the side menu.
  *
  * Each label works out the largest size at which it fits its space; every label then uses the
  * smallest of those, so they all match and none is cut off ("Live…", "On Dem…") or shrunk on
@@ -51,7 +51,7 @@ internal fun SidebarLabel(
     /** Tells apart labels with the same text in different places (e.g. with an arrow beside it). */
     key: String = text,
     textAlign: TextAlign? = null,
-    /** Launcher: false for an app's own name, which takes the shared size and is cut short rather than shrinking every label. */
+    /** False for an app's own name, which takes the shared size and is cut short rather than shrinking every label. */
     sharesSize: Boolean = true
 ) {
     val style = LocalTextStyle.current

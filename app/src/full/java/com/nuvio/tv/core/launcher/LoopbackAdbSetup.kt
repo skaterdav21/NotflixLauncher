@@ -10,7 +10,6 @@ import io.github.muntashirakon.adb.AdbPairingRequiredException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.bouncycastle.asn1.ASN1EncodableVector
 import org.bouncycastle.asn1.ASN1Encoding
@@ -263,16 +262,36 @@ internal class LoopbackAdbSetup(private val context: Context) : LocalAdbSetup {
         grantSecureSettings(manager)
         // Best effort: unknown on older firmware, and not every TV restricts accessibility.
         runCatching { shell(manager, "appops set $pkg ACCESS_RESTRICTED_SETTINGS allow") }
+        // The app holds WRITE_SECURE_SETTINGS now, so it turns its own service on directly. This used to go through
+        // two more shell commands, and one that never answered (seen on a Chromecast) left the phone's setup page
+        // on "Taking over the Home button" with the service already running.
+        AccessibilityWatchdog.setOptIn(context, true)
         val service = ComponentName(context, LauncherAccessibilityService::class.java).flattenToString()
-        val current = runCatching { shell(manager, "settings get secure enabled_accessibility_services") }.getOrNull()
-        runCatching { shell(manager, "settings put secure enabled_accessibility_services ${DeviceCommands.withAccessibilityService(current, service)}") }
-        runCatching { shell(manager, "settings put secure accessibility_enabled 1") }
+        if (!LauncherAccessibilityService.isServiceEnabled(context)) {
+            val current = runCatching { shell(manager, "settings get secure enabled_accessibility_services") }.getOrNull()
+            runCatching { shell(manager, "settings put secure enabled_accessibility_services ${DeviceCommands.withAccessibilityService(current, service)}") }
+            runCatching { shell(manager, "settings put secure accessibility_enabled 1") }
+        }
         LauncherSetup.allowAccessibilityFallback(context)
         LauncherSelfSetup.finish(context)
     }
 
     /** Runs a shell command and returns its output, which is often empty. */
-    private fun shell(manager: AbsAdbConnectionManager, command: String): String =
+    private fun shell(manager: AbsAdbConnectionManager, command: String): String {
+        // A command the TV never answers must not hold setup forever: give up on it and let the next step run.
+        val result = java.util.concurrent.CompletableFuture.supplyAsync({ runShell(manager, command) }, shellExecutor)
+        return try {
+            result.get(SHELL_TIMEOUT_S, TimeUnit.SECONDS)
+        } catch (e: java.util.concurrent.TimeoutException) {
+            result.cancel(true)
+            Log.w(TAG, "adb shell $command: no answer in ${SHELL_TIMEOUT_S}s, moving on")
+            throw IOException("No answer to: $command", e)
+        } catch (e: java.util.concurrent.ExecutionException) {
+            throw e.cause ?: e
+        }
+    }
+
+    private fun runShell(manager: AbsAdbConnectionManager, command: String): String =
         manager.openStream("shell:$command").use { stream ->
             val input = stream.openInputStream()
             val output = StringBuilder()
@@ -294,6 +313,8 @@ internal class LoopbackAdbSetup(private val context: Context) : LocalAdbSetup {
         const val TAG = "LoopbackAdbSetup"
         /** How long network debugging's "Allow debugging?" prompt is given to be answered on the remote. */
         const val ALLOW_TIMEOUT_S = 90L
+        const val SHELL_TIMEOUT_S = 20L
+        val shellExecutor: java.util.concurrent.Executor = java.util.concurrent.Executors.newCachedThreadPool()
         /** Outlives the setup dialog, so the compile finishes after it closes. */
         val background = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     }

@@ -6,7 +6,6 @@
     <string name="iptv_settings_setup">"セットアップ"</string>
     <string name="iptv_settings_how_the_guide_looks_and_behaves_while_you">"閲覧中の番組表の見た目と動作"</string>
     <string name="iptv_settings_guide">"番組表"</string>
-    <string name="iptv_settings_picture_sound_pausing_and_recording">"映像、音声、一時停止、録画"</string>
     <string name="iptv_settings_playback">"再生"</string>
     <string name="iptv_settings_on_demand">"On Demand"</string>
     <string name="iptv_settings_movies_and_shows_from_your_provider">"プロバイダーの映画と番組"</string>
@@ -383,8 +382,6 @@
     <string name="iptv_settings_row_order">"行の順序"</string>
     <string name="iptv_settings_your_order_channel_number_or_the_shows_ending">"自分の順序、チャンネル番号、または終了が近い番組から"</string>
     <string name="iptv_settings_ending_soonest">"終了が近い順"</string>
-    <string name="iptv_settings_how_many_channels_the_row_shows">"行に表示するチャンネル数"</string>
-    <string name="iptv_settings_all">"すべて"</string>
     <string name="iptv_settings_hide_channels_with_no_listings">"番組表のないチャンネルを隠す"</string>
     <string name="iptv_settings_leaves_out_channels_showing_only_programming_or_no">"「番組」とだけ表示されるか情報がないチャンネルを除きます"</string>
     <string name="iptv_settings_ok_opens_the_guide">"OK で番組表を開く"</string>
@@ -448,7 +445,6 @@
     <string name="iptv_settings_stop_recording">"録画を停止"</string>
     <string name="iptv_settings_delete_old_recordings">"古い録画を削除しますか？"</string>
     <string name="iptv_settings_when_space_runs_low_the_oldest_recordings_on">"空き容量が少なくなると、新しい録画のためにそのドライブの最も古い録画が削除されます。"</string>
-    <string name="iptv_settings_1_s_can_t_be_used">"%1$s · 使用できません"</string>
     <string name="iptv_settings_1_s_can_t_be_used_2">"%1$s は使用できません"</string>
     <string name="iptv_settings_drive_not_listed">"ドライブが表示されない？"</string>
     <string name="iptv_settings_help">"ヘルプ"</string>
@@ -712,7 +708,6 @@
     <string name="iptv_settings_hide_stray_entries_desc">"一部のプロバイダーがプレイリストに加える妙な残りもの（1 件だけのグループに入ったエピソードなど）を除外します。本物のチャンネルは隠されません"</string>
     <string name="iptv_settings_hide_non_english_titles">"英語以外の作品を非表示"</string>
     <string name="iptv_settings_hide_non_english_titles_sub">"英語以外の言語で制作された映画やシリーズを除外します（TMDB とプロバイダーの言語グループ・ラベルで判定）。非表示の作品は読み込みも検索もされません。"</string>
-    <string name="iptv_settings_number_of_channels">"チャンネル数"</string>
     <string name="iptv_settings_lock_playlist_logins">"プレイリストのログイン情報をロック"</string>
     <string name="iptv_settings_lock_playlist_logins_description">"プレイリスト、ガイド、ネットワークフォルダの編集やバックアップの作成に PIN が必要になります。パスワードは点で表示されます。"</string>
     <string name="iptv_settings_enter_pin_for_logins">"プレイリストのログイン情報を見るには PIN を入力"</string>
@@ -736,7 +731,6 @@
     <string name="iptv_group_duplicate_channels_hint">局ごとに1行で表示。選択中の局のほかの配信は確認され、予備に残ります。</string>
     <string name="iptv_dvr_status_title">CM</string>
     <string name="iptv_dvr_status_waiting">CMの検出を待っています</string>
-    <string name="iptv_dvr_status_checking">CMを検出中…</string>
     <string name="iptv_dvr_status_checking_percent">CMを検出中… %1$d%%</string>
     <string name="iptv_dvr_status_logo">チャンネルロゴを識別中… %1$d:%2$02d</string>
     <string name="iptv_dvr_status_logo_paused">ロゴの識別を一時停止中</string>
@@ -745,4 +739,19 @@
     <string name="iptv_dvr_status_found">CM: %1$d 回</string>
     <string name="iptv_dvr_status_none">CMは見つかりませんでした</string>
     <string name="iptv_dvr_status_failed">CMを検出できませんでした</string>
+    <string name="iptv_settings_open_live_tv_on">"ライブTVを開くグループ"</string>
+    <string name="iptv_settings_open_live_tv_on_summary">"ライブTVを開いたときにチャンネルリストが表示するグループ"</string>
+    <string name="iptv_settings_open_group_last">"前回のグループ"</string>
+    <string name="iptv_settings_open_group_last_desc">"最後にチャンネルを視聴したグループ"</string>
+    <string name="iptv_settings_open_group_favorites_desc">"お気に入りのチャンネル（ない場合はデフォルトのグループ）"</string>
+    <string name="iptv_settings_open_group_default">"デフォルトのグループ"</string>
+    <string name="iptv_settings_open_group_default_desc">"すべてのチャンネル、またはそれが非表示の場合は最初のスター付きグループ"</string>
+    <string name="iptv_settings_adaptive_live_buffer">Live TV 適応バッファ</string>
+    <string name="iptv_settings_adaptive_live_buffer_description">20秒分のバッファ済み映像を目指します。その目標を下回ると再生が段階的に遅くなり、10秒以下では 0.90× まで下がります。声の高さは保たれます。バッファが低いままのときにフィードを切り替えるには、バックアップチャンネルを有効にしてください。</string>
+    <string name="iptv_settings_clean_vod_group_names">On Demand のグループ名を整理</string>
+    <string name="iptv_settings_clean_vod_group_names_description">映画とシリーズのグループに同じ整理用語を使います。カスタム名は設定したまま残ります。</string>
+    <plurals name="iptv_grouped_stream_count">
+        <item quantity="other">%d ストリーム</item>
+    </plurals>
+    <string name="iptv_choose_stream">ストリームを選択</string>
 </resources>

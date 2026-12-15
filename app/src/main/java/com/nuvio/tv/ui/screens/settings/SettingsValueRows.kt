@@ -3,6 +3,7 @@
 package com.nuvio.tv.ui.screens.settings
 
 import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.ui.util.isRtlLayout
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.keepLtr
 
@@ -42,9 +43,7 @@ import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.progressBarRangeInfo
-import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.text.style.TextOverflow
@@ -73,6 +72,7 @@ internal fun SliderSettingsItem(
     onFocused: () -> Unit = {},
     enabled: Boolean = true,
     modifier: Modifier = Modifier,
+    showStepper: Boolean = true,
     settingId: String? = null,
     notflixValueScale: Float = 1f,
     notflixValueLabel: ((Int) -> String)? = null
@@ -108,7 +108,8 @@ internal fun SliderSettingsItem(
             if (newValue != value) onValueChange(newValue)
         },
         onFocused = onFocused,
-        modifier = modifier
+        modifier = modifier,
+        showStepper = showStepper
     )
 }
 
@@ -175,11 +176,12 @@ private fun SliderSettingsItemLayout(
     onDecrease: () -> Unit,
     onIncrease: () -> Unit,
     onFocused: () -> Unit,
-    modifier: Modifier
+    modifier: Modifier,
+    showStepper: Boolean = true
 ) {
     var isFocused by remember { mutableStateOf(false) }
     val contentAlpha = if (enabled) 1f else 0.4f
-    val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val isRtl = isRtlLayout()
     val shape = settingsTallRowShape()
 
     Card(
@@ -265,13 +267,20 @@ private fun SliderSettingsItemLayout(
                 horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
                 modifier = Modifier.fillMaxWidth()
             ) {
-                SliderStepButton(
-                    icon = Icons.Default.Remove,
-                    contentDescription = stringResource(R.string.cd_decrease),
-                    enabled = enabled,
-                    onClick = onDecrease,
-                    onFocused = onFocused
-                )
+                /*
+                 * Plus and minus are optional: a row whose value is moved with the arrow keys on a
+                 * remote can hide them, while rows that rely on them keep looking the same, because
+                 * `showStepper` defaults to true.
+                 */
+                if (showStepper) {
+                    SliderStepButton(
+                        icon = Icons.Default.Remove,
+                        contentDescription = stringResource(R.string.cd_decrease),
+                        enabled = enabled,
+                        onClick = onDecrease,
+                        onFocused = onFocused
+                    )
+                }
 
                 Box(
                     modifier = Modifier
@@ -289,13 +298,15 @@ private fun SliderSettingsItemLayout(
                     )
                 }
 
-                SliderStepButton(
-                    icon = Icons.Default.Add,
-                    contentDescription = stringResource(R.string.cd_increase),
-                    enabled = enabled,
-                    onClick = onIncrease,
-                    onFocused = onFocused
-                )
+                if (showStepper) {
+                    SliderStepButton(
+                        icon = Icons.Default.Add,
+                        contentDescription = stringResource(R.string.cd_increase),
+                        enabled = enabled,
+                        onClick = onIncrease,
+                        onFocused = onFocused
+                    )
+                }
             }
         }
     }

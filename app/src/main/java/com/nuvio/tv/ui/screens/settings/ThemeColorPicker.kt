@@ -25,7 +25,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
@@ -91,7 +90,7 @@ internal fun ThemeColorPicker(
                 val swatchDescription = stringResource(R.string.cd_color_swatch, formatHexColor(swatch))
                 Card(
                     onClick = { onColorChanged(swatch) },
-                    modifier = Modifier.mobileTap(onClick = { onColorChanged(swatch) }) // Fork: a finger tap in the mobile view
+                    modifier = Modifier.mobileTap(onClick = { onColorChanged(swatch) }) // A finger tap in the mobile view
                         .size(30.dp)
                         .then(if (index == 0) Modifier.focusRequester(firstSwatchFocusRequester) else Modifier)
                         .semantics {
@@ -155,7 +154,7 @@ private fun ColorChannelSlider(
     val shape = RoundedCornerShape(10.dp)
     Card(
         onClick = {},
-        modifier = Modifier.mobileTap(onClick = {}) // Fork: a finger tap in the mobile view
+        modifier = Modifier.mobileTap(onClick = {}) // A finger tap in the mobile view
             .fillMaxWidth()
             .onPreviewKeyEvent { event ->
                 val native = event.nativeKeyEvent

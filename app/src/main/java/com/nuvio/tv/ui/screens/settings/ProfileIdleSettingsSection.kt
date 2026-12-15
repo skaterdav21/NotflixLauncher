@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
@@ -49,24 +50,23 @@ private fun idleLabel(minutes: Int): String = when {
 }
 
 /**
- * Launcher: "Return to profile picker after" in Settings -> Profile. Own file; ProfileSettingsContent makes the one
- * call. The limit itself is read by ProfileIdleReturn.
+ * "Return to Profile Picker After", a row in Settings -> Launcher -> Home (TV only, like that page). The limit
+ * itself is read by ProfileIdleReturn.
  */
 @Composable
-fun ProfileIdleSettingsSection() {
+fun ProfileIdleSettingsRow(icon: androidx.compose.ui.graphics.vector.ImageVector) {
     val context = LocalContext.current
     val saved by ProfileIdleStore.minutes.collectAsState()
     val current = remember(saved) { ProfileIdleStore.get(context) }
     var showDialog by remember { mutableStateOf(false) }
 
-    SettingsGroupCard(modifier = Modifier.fillMaxWidth()) {
-        SettingsActionRow(
-            title = stringResource(R.string.profile_idle_title),
-            subtitle = stringResource(R.string.profile_idle_subtitle),
-            value = idleLabel(current),
-            onClick = { showDialog = true }
-        )
-    }
+    SettingsActionRow(
+        title = stringResource(R.string.profile_idle_title),
+        subtitle = stringResource(R.string.profile_idle_subtitle),
+        value = idleLabel(current),
+        onClick = { showDialog = true },
+        leadingIcon = icon
+    )
 
     if (showDialog) {
         val focus = remember { FocusRequester() }
@@ -76,10 +76,13 @@ fun ProfileIdleSettingsSection() {
             title = stringResource(R.string.profile_idle_title),
             subtitle = stringResource(R.string.profile_idle_dialog_subtitle),
             width = 520.dp,
-            suppressFirstKeyUp = false,
-            scrollContent = true
+            suppressFirstKeyUp = false
         ) {
-            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+            // Scrolls: the choices are taller than the dialog on a 720p screen.
+            Column(
+                Modifier.fillMaxWidth().verticalScroll(androidx.compose.foundation.rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
+            ) {
                 ProfileIdleStore.OPTIONS_MINUTES.forEach { option ->
                     val isSelected = option == current
                     Card(

@@ -273,7 +273,12 @@ private fun SetupFlowScreen(onDone: () -> Unit) {
     val current = SetupStepId.entries.firstOrNull { isDone[it] != true && it !in skipped }
 
     val primaryFocus = remember(current) { FocusRequester() }
-    LaunchedEffect(current) { delay(150); runCatching { primaryFocus.requestFocus() } }
+    // The button may not be on screen yet (the done screen appears after the phone's setup finishes), so try again
+    // for a moment instead of giving up after one attempt.
+    LaunchedEffect(current) {
+        delay(150)
+        repeat(12) { if (runCatching { primaryFocus.requestFocus() }.isSuccess) return@LaunchedEffect; delay(150) }
+    }
 
     val phoneButton: @Composable (Boolean) -> Unit = { primary ->
         if (phoneSetup != null) {

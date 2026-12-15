@@ -56,7 +56,7 @@ internal fun AppIconPickerDialog(
     state: AppIconSettingsState,
     onSelected: (AppIconOption) -> Unit,
     onDismiss: () -> Unit,
-    /** Live TV fork: Nuvio One Live TV badge on the icon on or off. */
+    /** "+ IPTV" on the icon on or off. */
     onToggleIptv: (Boolean) -> Unit = {}
 ) {
     val selectedFocusRequester = remember { FocusRequester() }
@@ -82,7 +82,7 @@ internal fun AppIconPickerDialog(
         contentSpacing = 12.dp
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            // Live TV fork: show the Nuvio One Live TV badge, or use the plain Nuvio One icon.
+            // Show "+ IPTV" on the icon, or use Nuvio's original icons.
             com.nuvio.tv.livetv.branding.IptvIconToggle(
                 enabled = state.iptvBranding,
                 busy = state.pending != null,
@@ -154,7 +154,7 @@ internal fun AppIconChangeConfirmationDialog(
             }
             Button(
                 onClick = onConfirm,
-                modifier = Modifier.mobileTap(onClick = { onConfirm() }) // Fork: a finger tap in the mobile view
+                modifier = Modifier.mobileTap(onClick = { onConfirm() }) // A finger tap in the mobile view
                     .weight(1f)
                     .focusRequester(confirmFocusRequester),
                 colors = ButtonDefaults.colors(
@@ -180,7 +180,7 @@ private fun AppIconOptionCard(
     val shape = RoundedCornerShape(12.dp)
     Card(
         onClick = { if (enabled) onClick() },
-        modifier = modifier.mobileTap(onClick = { if (enabled) onClick() }) // Fork: a finger tap in the mobile view
+        modifier = modifier.mobileTap(onClick = { if (enabled) onClick() }) // A finger tap in the mobile view
             .alpha(if (enabled) 1f else 0.55f)
             .semantics {
                 role = Role.RadioButton

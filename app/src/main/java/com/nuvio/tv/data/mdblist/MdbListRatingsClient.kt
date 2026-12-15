@@ -24,7 +24,6 @@ class MdbListRatingsClient @Inject constructor(
     private val authStore: MdbListAuthStore,
     private val moshi: Moshi
 ) {
-    // Created on first use: the constructor runs on the main thread while Home is being built.
     private val mediaAdapter by lazy { moshi.adapter(MDBListMediaResponseDto::class.java) }
     private val batchAdapter by lazy {
         moshi.adapter<List<MDBListMediaResponseDto>>(

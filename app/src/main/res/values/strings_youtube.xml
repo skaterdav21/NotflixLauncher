@@ -33,10 +33,7 @@
     <string name="onetube_settings_tabs">Tabs</string>
     <string name="onetube_settings_sponsorblock">SponsorBlock</string>
     <string name="onetube_settings_title">OneTube settings</string>
-    <string name="onetube_send_debug_report">Send debug report</string>
     <string name="onetube_pinned">Pinned</string>
-    <string name="onetube_posters_per_row">Posters per row</string>
-    <string name="onetube_top_live_games">Top Live Games</string>
     <string name="onetube_check_connection">Check your connection and try again.</string>
     <string name="onetube_try_again">Try again</string>
     <string name="onetube_home_picked">Home is picked for you</string>
@@ -68,7 +65,6 @@
     <string name="onetube_block_channel">Block this channel</string>
     <string name="onetube_not_interested">Not interested</string>
     <string name="onetube_see_all">See all</string>
-    <string name="onetube_press_ok_play">press OK to play</string>
     <string name="onetube_resume">Resume</string>
     <string name="onetube_channel_tag">CHANNEL</string>
     <string name="onetube_playlist_tag">PLAYLIST</string>
@@ -83,21 +79,14 @@
     <string name="onetube_replies">Replies</string>
     <string name="onetube_no_chapters">No chapters or recommendations to show.</string>
     <string name="onetube_chapters_label">CHAPTERS</string>
-    <string name="onetube_video_actions">Video actions, comments &amp; playlists</string>
-    <string name="onetube_like">Like</string>
     <string name="onetube_liked">Liked   ✓</string>
-    <string name="onetube_dislike">Dislike</string>
     <string name="onetube_disliked">Disliked   ✓</string>
     <string name="onetube_subscribed">Subscribed   ✓</string>
-    <string name="onetube_hide_channel">Hide this channel</string>
-    <string name="onetube_hide_channel_sub">Keeps it off the OneTube page</string>
     <string name="onetube_loading_recommendations">Loading recommendations…</string>
     <string name="onetube_details_failed">Couldn\'t load this video\'s details.</string>
     <string name="onetube_no_playlists">You have no playlists.</string>
     <string name="onetube_no_comments">No comments to show.</string>
     <string name="onetube_no_replies">No replies to show.</string>
-    <string name="onetube_no_related">No related videos to show.</string>
-    <string name="onetube_sign_in_actions">Sign in on the OneTube page to like, subscribe or save.</string>
     <string name="onetube_hold_ok_like">Hold OK on a comment to like it.</string>
     <string name="onetube_sign_in_like_comments">Sign in on the OneTube page to like comments.</string>
     <string name="onetube_up_next">Up next</string>
@@ -109,7 +98,7 @@
     <string name="onetube_top">Top</string>
     <string name="onetube_newest">Newest</string>
     <string name="onetube_switch_hint">◀ ▶ to switch</string>
-    <string name="onetube_live_chat">Live chat</string>
+    <string name="onetube_live_chat">Live Chat</string>
     <string name="onetube_changes_now">Changes show up right away</string>
     <string name="onetube_position">Position</string>
     <string name="onetube_size">Size</string>
@@ -140,6 +129,7 @@
     <string name="onetube_up_next_seconds">Up next in %1$d</string>
     <string name="onetube_error_channel">"This channel can't be opened."</string>
     <string name="onetube_error_playlist">"This playlist can't be opened."</string>
+    <string name="onetube_error_unavailable">"This couldn't be loaded from YouTube right now. Try again in a moment."</string>
     <string name="onetube_load_failed">"Couldn't load this page."</string>
     <string name="onetube_playlists_failed">"Couldn't load your playlists."</string>
     <string name="onetube_playlist_no_delete">"This playlist can't be deleted from here."</string>

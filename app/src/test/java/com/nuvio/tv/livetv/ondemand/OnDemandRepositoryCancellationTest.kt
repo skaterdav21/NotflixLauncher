@@ -1,7 +1,5 @@
 package com.nuvio.tv.livetv.ondemand
 
-import android.app.Application
-
 import android.os.CancellationSignal
 import android.os.OperationCanceledException
 import com.nuvio.tv.livetv.data.LiveTvPreferences
@@ -28,7 +26,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = Application::class, manifest = Config.NONE, sdk = [28])
+@Config(manifest = Config.NONE, sdk = [28])
 class OnDemandRepositoryCancellationTest {
     @Test fun `canceling a browse stops SQLite without an uncaught operation canceled exception`() = runBlocking {
         val entered = CountDownLatch(1)

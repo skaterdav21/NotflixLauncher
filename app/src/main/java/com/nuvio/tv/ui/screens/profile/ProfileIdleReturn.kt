@@ -6,7 +6,9 @@ import android.os.SystemClock
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.platform.LocalContext
@@ -16,7 +18,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.delay
 
 /**
- * Launcher: after the idle limit (15 minutes unless the user changed it in Settings -> Profile; see [ProfileIdleStore])
+ * After the idle limit (15 minutes unless the user changed it in Settings -> Profile; see [ProfileIdleStore])
  * with no remote or touch input, the app returns to the profile picker.
  * Fork file; MainActivity calls [touch] on every input and shows [ProfileIdleReturn] next to its
  * existing "switch profile" action.
@@ -45,7 +47,7 @@ object ProfileIdleStore {
     private const val PREFS = "launcher_profile_idle"
     private const val KEY = "minutes"
     const val DEFAULT_MINUTES = 15
-    val OPTIONS_MINUTES = listOf(5, 10, 15, 30, 60, 120, 0)
+    val OPTIONS_MINUTES = listOf(0, 5, 10, 15, 30, 60, 120) // Off first
 
     private val _minutes = kotlinx.coroutines.flow.MutableStateFlow(-1)
     val minutes: kotlinx.coroutines.flow.StateFlow<Int> = _minutes
@@ -56,6 +58,9 @@ object ProfileIdleStore {
         }
         return _minutes.value
     }
+
+    /** Settings Sync wrote this from another TV: read it again. */
+    fun reload(context: Context) { _minutes.value = -1; get(context) }
 
     fun set(context: Context, minutes: Int) {
         context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putInt(KEY, minutes).apply()
@@ -69,7 +74,7 @@ object ProfileIdleStore {
  * posters used to count as idle and drop them on the picker.
  */
 @Composable
-fun ProfileIdleReturn(enabled: Boolean, onIdle: () -> Unit) {
+fun ProfileIdleReturn(enabled: Boolean, screensaverShowing: Boolean = false, onIdle: () -> Unit) {
     val context = LocalContext.current
     val rememberLastProfile by remember {
         dagger.hilt.android.EntryPointAccessors.fromApplication(
@@ -79,6 +84,16 @@ fun ProfileIdleReturn(enabled: Boolean, onIdle: () -> Unit) {
     if (!enabled || rememberLastProfile) return
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val onIdleNow by rememberUpdatedState(onIdle)
+    // The screensaver isn't interrupted by the picker: time up while it shows means the picker comes when it's woken.
+    val saverShowing by rememberUpdatedState(screensaverShowing)
+    var dueAfterSaver by remember { mutableStateOf(false) }
+    LaunchedEffect(screensaverShowing) {
+        if (!screensaverShowing && dueAfterSaver) {
+            dueAfterSaver = false
+            ProfileIdle.touch()
+            onIdleNow()
+        }
+    }
     LaunchedEffect(lifecycle) {
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             ProfileIdle.touch()
@@ -89,7 +104,9 @@ fun ProfileIdleReturn(enabled: Boolean, onIdle: () -> Unit) {
                     ProfileIdle.touch()
                 } else {
                     val limitMinutes = ProfileIdleStore.get(context)
-                    if (limitMinutes > 0 && ProfileIdle.idleFor() >= limitMinutes * 60_000L) {
+                    if (saverShowing) {
+                        if (limitMinutes > 0 && ProfileIdle.idleFor() >= limitMinutes * 60_000L) dueAfterSaver = true
+                    } else if (limitMinutes > 0 && ProfileIdle.idleFor() >= limitMinutes * 60_000L) {
                         ProfileIdle.touch()
                         onIdleNow()
                     }

@@ -8,7 +8,7 @@ import java.security.MessageDigest
 /**
  * Links marked as not working on this TV (for example a debrid addon's "Not ready yet" placeholder
  * that plays like a real link), either by hand (long-press OK on a source) or automatically when a
- * playback is far shorter than the title. Play best and the list leave them out until they're unmarked.
+ * playback is far shorter than the title. Best quality auto-play and the list leave them out until they're unmarked.
  * Kept on the device, not per profile, so a link that's dead for one profile is dead for all.
  */
 object BadStreamLinks {
@@ -60,13 +60,26 @@ object BadStreamLinks {
             ?: stream.name.orEmpty()
         val raw = "${stream.addonName}|$where"
         val digest = MessageDigest.getInstance("SHA-256").digest(raw.toByteArray(Charsets.UTF_8))
-        return com.nuvio.tv.launcher.lowerHex(digest) // Launcher: same text, without a String.format per byte
+        return lowerHex(digest)
     }
 
     /** The key for a link known only by its add-on and address (the player's current link). */
     fun keyForUrl(addonName: String?, url: String): String {
         val raw = "$addonName|$url"
         val digest = MessageDigest.getInstance("SHA-256").digest(raw.toByteArray(Charsets.UTF_8))
-        return com.nuvio.tv.launcher.lowerHex(digest) // Launcher: same text, without a String.format per byte
+        return lowerHex(digest)
+    }
+
+    private val HEX = "0123456789abcdef".toCharArray()
+
+    /** Lower-case hex of [bytes], the same text as `"%02x".format` per byte at a fraction of the cost. */
+    private fun lowerHex(bytes: ByteArray): String {
+        val out = CharArray(bytes.size * 2)
+        bytes.forEachIndexed { i, b ->
+            val v = b.toInt() and 0xff
+            out[i * 2] = HEX[v ushr 4]
+            out[i * 2 + 1] = HEX[v and 0x0f]
+        }
+        return String(out)
     }
 }

@@ -1,5 +1,5 @@
 <resources>
-    <string name="party_title">Watch party</string>
+    <string name="party_title">Watch Party</string>
     <string name="party_settings_description">Join friends with a party code</string>
     <string name="party_start_title">Watch together</string>
     <string name="party_start_description">Invite your friends. Everyone plays from their own sources and stays in sync.</string>
@@ -38,7 +38,7 @@
     <string name="party_removed">You were removed from the watch party</string>
     <string name="party_ended">The watch party has ended</string>
     <string name="party_media_changed">The party is now watching %1$s</string>
-    <string name="party_join_title">Join a watch party</string>
+    <string name="party_join_title">Join a Watch Party</string>
     <string name="party_join_description">Enter the 6-character code your friend shared.</string>
     <string name="party_join_action">Join</string>
     <string name="party_error_not_found">No watch party found with that code.</string>

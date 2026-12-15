@@ -109,7 +109,7 @@ internal object HlsPieces {
             ?.let { runCatching { Locale(it).isO3Language }.getOrNull() ?: it }
 
     /** The quality the player was showing (its bitrate and picture height; 0 when unknown). */
-    internal data class Watching(val bitrate: Int, val height: Int)
+    data class Watching(val bitrate: Int, val height: Int)
 
     private class Variant(val bw: Long, val uri: String, val line: String, val height: Int)
 
@@ -186,20 +186,23 @@ internal object HlsPieces {
 
     fun resolve(base: String, ref: String): String = runCatching { URL(URL(base), ref).toString() }.getOrDefault(ref)
 
-    /**
-     * A local master playlist joining the saved picture and sound playlists. [audioName] is null
-     * while there is no sound saved yet (or ever): the picture plays on its own until there is.
-     */
-    fun writeMaster(file: File, choice: Choice, videoName: String, audioName: String?) {
-        val text = if (audioName == null) {
-            "#EXTM3U\n#EXT-X-VERSION:6\n#EXT-X-STREAM-INF:${choice.streamAttrs}\n$videoName\n"
-        } else {
-            val lang = choice.audioLanguage?.let { ",LANGUAGE=\"$it\"" } ?: ""
-            "#EXTM3U\n#EXT-X-VERSION:6\n" +
-                "#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID=\"aud\",NAME=\"Audio\"$lang,DEFAULT=YES,AUTOSELECT=YES,URI=\"$audioName\"\n" +
-                "#EXT-X-STREAM-INF:${choice.streamAttrs},AUDIO=\"aud\"\n$videoName\n"
-        }
+    /** A local master playlist joining the saved picture and sound playlists. */
+    fun writeMaster(file: File, choice: Choice, videoName: String, audioName: String) {
+        val lang = choice.audioLanguage?.let { ",LANGUAGE=\"$it\"" } ?: ""
+        val text = "#EXTM3U\n#EXT-X-VERSION:6\n" +
+            "#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID=\"aud\",NAME=\"Audio\"$lang,DEFAULT=YES,AUTOSELECT=YES,URI=\"$audioName\"\n" +
+            "#EXT-X-STREAM-INF:${choice.streamAttrs},AUDIO=\"aud\"\n$videoName\n"
         writeAtomically(file, text)
+    }
+
+    /**
+     * A master with the picture only, for a recording whose separate sound track has no piece
+     * yet. The codec list is left out (it names the sound's codec too, for a track that isn't
+     * there); the player reads the codecs from the pieces.
+     */
+    fun writeVideoMaster(file: File, choice: Choice, videoName: String) {
+        val attrs = choice.streamAttrs.replace(Regex(""",?CODECS="[^"]*""""), "").trim(',')
+        writeAtomically(file, "#EXTM3U\n#EXT-X-VERSION:6\n#EXT-X-STREAM-INF:$attrs\n$videoName\n")
     }
 
     /** Seconds saved in a local playlist (for a master: in its picture playlist). */

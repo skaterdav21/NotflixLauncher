@@ -1,7 +1,5 @@
 package com.nuvio.tv.livetv.sports.probe
 
-import android.app.Application
-
 import android.net.Uri
 import androidx.media3.common.ParserException
 import androidx.media3.common.util.UnstableApi
@@ -19,7 +17,7 @@ import org.robolectric.annotation.Config
 
 @UnstableApi
 @RunWith(RobolectricTestRunner::class)
-@Config(application = Application::class, manifest = Config.NONE, sdk = [34])
+@Config(manifest = Config.NONE, sdk = [34])
 class SportsProbeHlsPlaylistParserTest {
     private val parser = SportsProbeHlsPlaylistParserFactory().createPlaylistParser()
     private val playlistUri = Uri.parse("https://fixture.invalid/sports/channel.m3u8")

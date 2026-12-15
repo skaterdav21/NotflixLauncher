@@ -62,7 +62,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 /**
- * Launcher: your followed teams' score in Home's top bar, in Now Playing's spot (HomeTopBarPlayingSlot). A live game
+ * Your followed teams' score in Home's top bar, in Now Playing's spot (HomeTopBarPlayingSlot). A live game
  * (several rotate), otherwise yesterday's or today's final, or a game later today. OK opens the game in Sports;
  * holding OK hides it.
  */
@@ -73,18 +73,16 @@ internal interface HomeSportsEntryPoint {
     fun sportsRepository(): SportsRepository
 }
 
-/** The Settings → Launcher switches (both on by default) and the games dismissed with a held OK. */
+/** The Settings → Launcher switch (on by default) and the games dismissed with a held OK. */
 object HomeSportsScores {
     private const val PREFS = "launcher_home_sports"
     private const val KEY_ON = "card_on_home"
     private const val KEY_DISMISSED = "dismissed"
-    private const val KEY_QUIET_WATCHED = "no_alerts_watching"
     private const val KEEP_DISMISSED = 40
 
     @Volatile private var loaded = false
     private val _on = MutableStateFlow(true)
     private val _dismissed = MutableStateFlow<List<String>>(emptyList())
-    private val _quietWatched = MutableStateFlow(true)
 
     private fun prefs(context: Context) = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
@@ -94,11 +92,13 @@ object HomeSportsScores {
             if (loaded) return
             val p = prefs(context)
             _on.value = p.getBoolean(KEY_ON, true)
-            _quietWatched.value = p.getBoolean(KEY_QUIET_WATCHED, true)
             _dismissed.value = p.getString(KEY_DISMISSED, "").orEmpty().split(',').filter { it.isNotBlank() }
             loaded = true
         }
     }
+
+    /** Settings Sync wrote this from another TV: read it again. */
+    fun reload(context: Context) { loaded = false; load(context) }
 
     fun enabled(context: Context): StateFlow<Boolean> { load(context); return _on.asStateFlow() }
 
@@ -106,15 +106,6 @@ object HomeSportsScores {
         load(context)
         _on.value = on
         prefs(context).edit().putBoolean(KEY_ON, on).apply()
-    }
-
-    /** No scoring alert for the game on the Live TV channel playing (LauncherWatchedGameAlerts). */
-    fun quietWatched(context: Context): StateFlow<Boolean> { load(context); return _quietWatched.asStateFlow() }
-
-    fun setQuietWatched(context: Context, on: Boolean) {
-        load(context)
-        _quietWatched.value = on
-        prefs(context).edit().putBoolean(KEY_QUIET_WATCHED, on).apply()
     }
 
     internal fun dismissed(context: Context): StateFlow<List<String>> { load(context); return _dismissed.asStateFlow() }

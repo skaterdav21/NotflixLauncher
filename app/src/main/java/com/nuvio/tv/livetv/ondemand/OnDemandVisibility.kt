@@ -1,7 +1,7 @@
 package com.nuvio.tv.livetv.ondemand
 
 /**
- * Launcher: which provider copies of a title may be offered. A copy is left out when its category is
+ * Which provider copies of a title may be offered. A copy is left out when its category is
  * hidden or locked, or its playlist is hidden, so disabling categories (say, everything but French) also
  * keeps those copies out of "Play Straight from My Provider" and the On Demand stream group.
  * Fork file; `OnDemandRepository.versions()` and `sourcesFor()` both call [allowed].

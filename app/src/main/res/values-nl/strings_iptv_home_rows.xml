@@ -9,7 +9,6 @@
     <string name="home_rows_desc_sports">"%1$s · tot %2$d wedstrijden"</string>
     <string name="home_rows_add_title">"Rij toevoegen"</string>
     <string name="home_rows_add_subtitle">"Hij komt bovenaan Home. Verplaats hem in deze lijst zoals elke andere rij."</string>
-    <string name="home_rows_add_hint">"Kies wat de rij toont."</string>
     <string name="home_rows_section_live">"Live TV"</string>
     <string name="home_rows_section_sports">"Sport"</string>
     <string name="home_rows_pick_favorites">"Favorieten"</string>
@@ -22,7 +21,6 @@
     <string name="home_rows_pick_my_group_title">"Kies een van je groepen"</string>
     <string name="home_rows_pick_sports_all">"Nu live: alle sporten"</string>
     <string name="home_rows_pick_sports_all_hint">"Nu bezig, dan binnenkort"</string>
-    <string name="home_rows_pick_sports_all_detail">"Wedstrijden die nu bezig zijn en een zender hebben, daarna wedstrijden die zo beginnen. Dezelfde kaarten als op de Sport-pagina."</string>
     <string name="home_rows_pick_sports_one">"Nu live: één competitie of sport"</string>
     <string name="home_rows_pick_sports_one_title">"Kies een sport of competitie"</string>
     <string name="home_rows_sports_heading">"Sporten"</string>
@@ -62,7 +60,6 @@
     <string name="home_rows_shape_landscape">"Liggend"</string>
     <string name="home_rows_option_remove">"Deze rij verwijderen"</string>
     <string name="home_rows_vod_continue_title">"Verder kijken On Demand"</string>
-    <string name="home_rows_vod_continue_hint">"Films en afleveringen van je provider die je begon en niet afmaakte, laatst bekeken eerst. OK gaat verder waar je was"</string>
     <string name="home_rows_add_pick_subtitle">"Kies er één. Het wordt een eigen rij op Home."</string>
     <string name="home_rows_add_position">"%1$d van %2$d"</string>
     <string name="home_rows_add_keys_main">"OK om te kiezen · Terug om te sluiten"</string>
@@ -86,7 +83,6 @@
     <string name="home_rows_until">"Tot %1$s"</string>
     <string name="home_rows_playlist_names">"Playlistnaam in rijtitels"</string>
     <string name="home_rows_playlist_names_hint">"Live-tv- en On Demand-rijen uit een groep van een playlist tonen welke playlist het is (UK: Entertainment - HBStrong)."</string>
-    <string name="home_rows_limit_all">"Alle"</string>
     <string name="home_rows_type_vod">"On Demand"</string>
     <string name="home_rows_desc_vod">"%1$s · tot %2$d titels"</string>
     <string name="home_rows_hidden_empty">"Nu niets te tonen – verborgen op Home"</string>

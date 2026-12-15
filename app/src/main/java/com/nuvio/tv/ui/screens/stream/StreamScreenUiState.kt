@@ -3,7 +3,6 @@ package com.nuvio.tv.ui.screens.stream
 import com.nuvio.tv.domain.model.AddonStreams
 import com.nuvio.tv.domain.model.Stream
 import com.nuvio.tv.ui.components.SourceChipItem
-import com.nuvio.tv.ui.components.SourceChipStatus
 
 data class StreamScreenUiState(
     val isLoading: Boolean = true,
@@ -33,18 +32,13 @@ data class StreamScreenUiState(
     val filteredStreams: List<Stream> = emptyList(),
     val availableAddons: List<String> = emptyList(),
     val sourceChips: List<SourceChipItem> = emptyList(),
-    // Smart-style list controls: sort, Instant only filter, and whether those choices are saved for every title.
-    val listSort: com.nuvio.tv.data.local.StreamListSort = com.nuvio.tv.data.local.StreamListSort.SOURCE_ORDER,
-    val instantOnly: Boolean = false,
-    // Play best on: the list stays in add-on order (no quality sort).
-    val playBestEnabled: Boolean = true,
-    val listFilters: com.nuvio.tv.core.player.StreamListFilters = com.nuvio.tv.core.player.StreamListFilters(),
-    val rememberListChoices: Boolean = true,
     val autoPlayStream: Stream? = null,
     val autoPlayPlaybackInfo: StreamPlaybackInfo? = null,
     val error: String? = null,
     // No enabled add-on, plugin or server can return videos for this title (catalog add-ons only).
     val noStreamAddons: Boolean = false,
+    /** A short line under the source chips, e.g. when add-ons didn't answer and only On Demand is listed. */
+    val sourceNotice: Int? = null,
     val playbackErrorMessage: String? = null
 ) {
     val isEpisode: Boolean get() = season != null && episode != null
@@ -52,11 +46,6 @@ data class StreamScreenUiState(
 
 sealed class StreamScreenEvent {
     data class OnAddonFilterSelected(val addonName: String?) : StreamScreenEvent()
-    data class OnListSortSelected(val sort: com.nuvio.tv.data.local.StreamListSort) : StreamScreenEvent()
-    data class OnInstantOnlyChanged(val enabled: Boolean) : StreamScreenEvent()
-    data class OnListFiltersChanged(val filters: com.nuvio.tv.core.player.StreamListFilters) : StreamScreenEvent()
-    data class OnRememberListChoicesChanged(val enabled: Boolean) : StreamScreenEvent()
-    data object OnClearListFilters : StreamScreenEvent()
     data class OnStreamSelected(val stream: Stream) : StreamScreenEvent()
     data object OnAutoPlayConsumed : StreamScreenEvent()
     data object OnRefresh : StreamScreenEvent()

@@ -1,7 +1,7 @@
 package com.nuvio.tv.music
 
 /**
- * Launcher: lets another screen (the Home Music pill) ask the Music page to open straight onto Now Playing.
+ * Lets another screen (the Home Music pill) ask the Music page to open straight onto Now Playing.
  * The Music page reads it once when it starts. Fork file; MusicScreen makes the one call.
  */
 object MusicLaunchRequest {

@@ -68,7 +68,7 @@ class LiveTvDriveSync @Inject constructor(
     @ApplicationContext private val context: Context,
     private val prefs: LiveTvPreferences,
     private val repository: LiveTvRepository
-) : DriveSyncController {
+) {
     private fun text(@StringRes id: Int, vararg args: Any): String = context.withAppLocale().getString(id, *args)
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -86,7 +86,7 @@ class LiveTvDriveSync @Inject constructor(
     private val clientSecret = BuildConfig.GOOGLE_DRIVE_CLIENT_SECRET
 
     private val _state = MutableStateFlow(loadState())
-    override val state: StateFlow<DriveSyncState> = _state.asStateFlow()
+    val state: StateFlow<DriveSyncState> = _state.asStateFlow()
 
     private var started = false
     private var signInJob: Job? = null
@@ -105,7 +105,7 @@ class LiveTvDriveSync @Inject constructor(
     data class BackupInfo(val savedAtMs: Long, val device: String, val fromThisTv: Boolean)
 
     /** About the saved copy, for the restore prompt (null: none, or Drive couldn't be reached). */
-    override suspend fun backupInfo(): BackupInfo? = withContext(Dispatchers.IO) {
+    suspend fun backupInfo(): BackupInfo? = withContext(Dispatchers.IO) {
         runCatching {
             val token = token() ?: return@runCatching null
             val text = readFile(token) ?: return@runCatching null
@@ -115,7 +115,7 @@ class LiveTvDriveSync @Inject constructor(
     }
 
     /** When this TV's setup was last changed on this TV (0: not since this version). */
-    override fun localChangedAt(): Long = store.getLong(KEY_LOCAL_CHANGED_AT, 0L)
+    fun localChangedAt(): Long = store.getLong(KEY_LOCAL_CHANGED_AT, 0L)
 
     private val deviceId: String
         get() = store.getString(KEY_DEVICE_ID, null) ?: UUID.randomUUID().toString().also {
@@ -138,8 +138,8 @@ class LiveTvDriveSync @Inject constructor(
         scope.launch {
             if (_state.value.connected && _state.value.autoSync) pull(force = false)
         }
-        // When this TV's own setup last changed (not by a restore or sync): the restore prompt
-        // warns when the saved copy is older than that.
+        // Portable setup (including native VPN storage), not watch history/download status.
+        // The restore prompt warns when the saved copy predates those local setup changes.
         scope.launch {
             prefs.changes.drop(1).collect {
                 val now = System.currentTimeMillis()
@@ -156,7 +156,7 @@ class LiveTvDriveSync @Inject constructor(
 
     // ------------------------------------------------------------------ sign-in
 
-    override fun beginSignIn(forImport: Boolean) {
+    fun beginSignIn(forImport: Boolean = false) {
         if (!_state.value.available) return
         importOnly = forImport
         signInJob?.cancel()
@@ -228,7 +228,7 @@ class LiveTvDriveSync @Inject constructor(
         }
     }
 
-    override fun cancelSignIn() {
+    fun cancelSignIn() {
         importOnly = false
         signInJob?.cancel()
         _state.value = _state.value.copy(signIn = null, busy = false)
@@ -271,7 +271,7 @@ class LiveTvDriveSync @Inject constructor(
         if (!pull(force = true, onlyIfExists = true)) push(force = true)
     }
 
-    override fun disconnect() {
+    fun disconnect() {
         val refresh = store.getString(KEY_REFRESH, null)
         store.edit().remove(KEY_REFRESH).remove(KEY_EMAIL).remove(KEY_FILE_ID).remove(KEY_LAST_HASH).remove(KEY_MODE).apply()
         runCatching { baseFile().delete() }
@@ -282,24 +282,25 @@ class LiveTvDriveSync @Inject constructor(
         }
     }
 
-    override fun setAutoSync(enabled: Boolean) {
+    fun setAutoSync(enabled: Boolean) {
         store.edit().putBoolean(KEY_AUTO, enabled).apply()
         _state.value = _state.value.copy(autoSync = enabled)
     }
 
-    override fun backUpNow() { scope.launch { push(force = true) } }
+    fun backUpNow() { scope.launch { push(force = true, explicitBackup = true) } }
     @Volatile private var emptyRefused = false
-    override fun restoreNow() { scope.launch { pull(force = true) } }
+    fun restoreNow() { scope.launch { pull(force = true) } }
 
     // ------------------------------------------------------------------ backup / restore
 
     /** Uploads this TV's setup. Skips the upload when nothing changed since the last one. */
-    private suspend fun push(force: Boolean) = mutex.withLock {
+    private suspend fun push(force: Boolean, explicitBackup: Boolean = false) = mutex.withLock {
         val token = token() ?: return@withLock
         emptyRefused = false
         _state.value = _state.value.copy(busy = true, message = if (force) text(R.string.iptv_status_backing_up) else null)
         val result = runCatching {
-            var data = prefs.exportForSync()
+            var data = if (force) prefs.exportForBackup(includeNetworkFolder = explicitBackup) else prefs.exportForSync()
+            if (!explicitBackup) data = DeviceSettingsBackup.withoutRecordingOptimization(data, stripDeviceSnapshot = true)
             val removedHere = prefs.removedSourceIds()
             val hash0 = sha(data.toString())
             if (!force && hash0 == store.getString(KEY_LAST_HASH, null)) return@runCatching false
@@ -310,21 +311,32 @@ class LiveTvDriveSync @Inject constructor(
             // without the playlists they had added (which then vanished from every TV).
             remoteCopy(token)?.let { remote ->
                 val remoteData = remote.optJSONObject("data")
+                if (remoteData != null) {
+                    if (!force || (!explicitBackup && remoteData.has(DeviceSettingsBackup.KEY))) {
+                        DeviceSettingsBackup.keepSaved(data, remoteData)
+                    }
+                    remoteData.keys().forEach { key ->
+                        if (TvSharedSettingsSync.isFamily(key) && !data.has(key)) data.put(key, remoteData.get(key))
+                    }
+                }
+                // An unreadable comparison cache uses the same merge as a first sync.
                 val base = readBase()
                 if (remoteData != null && remoteData.toString() != base?.toString()) {
-                    val report = com.nuvio.tv.livetv.data.AddonMergeReport()
-                    val merged = merge(base, local = data, remote = remoteData, localWinsWithoutBase = true, removedHere = removedHere, report = report)
-                    noteDuplicatesRemoved(report)
+                    val merged = merge(base, local = data, remote = remoteData, localWinsWithoutBase = true, removedHere = removedHere)
+                    // Back up now means this TV's device choices, even when another TV saved
+                    // different choices since our last agreed copy.
+                    if (force) DeviceSettingsBackup.keepSaved(merged, data)
                     if (merged.toString() != data.toString()) applyLocally(merged)
                     data = merged
                 }
             }
             // No playlists and no guides here (signed out, a fresh install, everything removed):
             // never write that over the backup. Automatic sync just skips it; Back up now says why.
-            if (!prefs.syncHasSources(data)) {
+            if (!(if (force) prefs.canRestoreBackup(data) else prefs.syncHasSources(data))) {
                 if (force) emptyRefused = true
                 return@runCatching false
             }
+            data = DeviceSettingsBackup.withoutRecordingOptimization(data)
             val hash = sha(data.toString())
             val now = System.currentTimeMillis()
             val body = JSONObject()
@@ -393,18 +405,17 @@ class LiveTvDriveSync @Inject constructor(
             val remoteData = json.optJSONObject("data") ?: return@runCatching false
             // Nothing new: saved by this TV, or the same as what this TV last synced. (Not judged
             // by the time it was saved: TVs' clocks differ, and a newer copy was skipped.)
-            val base = readBase()
+            // An explicit restore replaces the setup and does not depend on an old local cache.
+            val base = if (force) null else readBase()
             if (!force && (fromThisTv || remoteData.toString() == base?.toString())) return@runCatching false
             // A saved copy with no playlists or guides (made by an older version after signing
             // out): never let it empty this TV. Treated as no backup at all.
-            if (!prefs.syncHasSources(remoteData)) return@runCatching null
+            if (!(if (force && !onlyIfExists) prefs.canRestoreBackup(remoteData) else prefs.syncHasSources(remoteData))) return@runCatching null
             // "Restore" replaces this TV's setup; automatic sync keeps changes made on this TV
             // since the last sync and takes everything else from the other TV.
-            val report = com.nuvio.tv.livetv.data.AddonMergeReport()
             val data = if (force) remoteData
-            else merge(base, local = prefs.exportForSync(), remote = remoteData, localWinsWithoutBase = false, removedHere = prefs.removedSourceIds(), report = report)
-            noteDuplicatesRemoved(report)
-            applyLocally(data)
+            else merge(base, local = prefs.exportForSync(), remote = remoteData, localWinsWithoutBase = false, removedHere = prefs.removedSourceIds())
+            applyLocally(data, includeDeviceSettings = force && !onlyIfExists)
             store.edit()
                 .putLong(KEY_APPLIED_AT, savedAt)
                 .putLong(KEY_LAST_SYNC, System.currentTimeMillis())
@@ -433,14 +444,14 @@ class LiveTvDriveSync @Inject constructor(
 
     // ------------------------------------------------------------------ merging
 
-    override suspend fun applyLocally(data: JSONObject) {
+    internal suspend fun applyLocally(data: JSONObject, includeDeviceSettings: Boolean = false) {
         applying = true
         appliedAtMs = System.currentTimeMillis()
         try {
-            val before = prefs.exportForSync()
+            val before = if (includeDeviceSettings) prefs.exportForBackup() else prefs.exportForSync()
             val playlistsBefore = prefs.currentPlaylists()
-            val changed = prefs.importFromSync(data)
-            val after = prefs.exportForSync()
+            val changed = if (includeDeviceSettings) prefs.importFromBackup(data) else prefs.importFromSync(data)
+            val after = if (includeDeviceSettings) prefs.exportForBackup() else prefs.exportForSync()
             com.nuvio.tv.livetv.model.PlaylistServerChanges.lines(playlistsBefore, prefs.currentPlaylists())
                 .forEach { com.nuvio.tv.livetv.model.LiveTvLoadReport.add(it) }
             // What really changed here. Nothing: no reload at all (it used to reload Live TV,
@@ -477,16 +488,14 @@ class LiveTvDriveSync @Inject constructor(
     /**
      * Combines two setups setting by setting: whatever this TV changed since the last sync
      * ([base]) is kept, everything else comes from the other TV. Without a base, [localWinsWithoutBase]
-     * decides. Afterwards the add-on list on/off rule applies (see [applyTvAddonRules]); duplicate add-on
-     * lists taken out are noted in [report].
+     * decides.
      */
     internal fun merge(
         base: JSONObject?,
         local: JSONObject,
         remote: JSONObject,
         localWinsWithoutBase: Boolean,
-        removedHere: Set<String>,
-        report: com.nuvio.tv.livetv.data.AddonMergeReport? = null
+        removedHere: Set<String>
     ): JSONObject {
         if (base == null) {
             // Nothing synced on this TV yet (or since an older version): one side's settings win,
@@ -494,22 +503,30 @@ class LiveTvDriveSync @Inject constructor(
             // playlists only the other TVs had.
             val (first, second) = if (localWinsWithoutBase) local to remote else remote to local
             val out = JSONObject(first.toString())
-            for (k in (first.keys().asSequence() + second.keys().asSequence()).filter(::isSourceListKey).distinct()) {
+            // Older backups and devices can lack newer external settings. An absent family
+            // must not erase the copy held by the other device on the first reconciliation.
+            second.keys().forEach { key ->
+                if (!out.has(key) && (UsenetBackup.isKey(key) || PlaybackSettingsBackup.isKey(key) || TvSharedSettingsSync.isFamily(key) || key == DeviceSettingsBackup.KEY)) {
+                    out.put(key, second.get(key))
+                }
+            }
+            for (k in SOURCE_LISTS) {
                 val a = first.optJSONObject(k)
                 val b = second.optJSONObject(k)
-                if (b == null) continue
-                if (a == null) {
-                    val merged = runCatching {
-                        unionSources("[]", b.optString("v"), removedForKey(k, removedHere))
-                    }.getOrNull()
-                    out.put(k, JSONObject(b.toString()).put("v", merged ?: b.optString("v")))
-                    continue
-                }
-                runCatching { unionSources(a.optString("v"), b.optString("v"), removedForKey(k, removedHere)) }.getOrNull()
-                    ?.let { out.put(k, JSONObject(a.toString()).put("v", it)) }
+                val shell = a ?: b ?: continue
+                runCatching { unionSources(a?.optString("v") ?: "[]", b?.optString("v") ?: "[]", removedHere, local.optJSONObject(k)?.optString("v")) }.getOrNull()
+                    ?.let { out.put(k, JSONObject(shell.toString()).put("v", it)) }
             }
-            applyTvAddonRules(out, local, remote, report)
-            return out
+            // Favorites, your own groups, copies and hidden lists are combined item by item, never
+            // one side's list replacing the other's: signing in on a TV that already had groups
+            // used to lose them (or the saved copy's) on the first sync.
+            HashSet<String>().apply { local.keys().forEach { add(it) }; remote.keys().forEach { add(it) } }.forEach { k ->
+                if (k.replace(PROFILE_SUFFIX, "") !in ITEM_KEYS) return@forEach
+                val l = local.optJSONObject(k); val r = remote.optJSONObject(k)
+                if (l == null || r == null) { (l ?: r)?.let { out.put(k, it) }; return@forEach }
+                runCatching { mergeItems(k, null, l, r) }.getOrNull()?.let { out.put(k, it) }
+            }
+            return DeviceSettingsBackup.withoutRecordingOptimization(out)
         }
         val out = JSONObject(remote.toString())
         val keys = HashSet<String>().apply {
@@ -517,6 +534,22 @@ class LiveTvDriveSync @Inject constructor(
             base.keys().forEach { add(it) }
         }
         keys.forEach { k ->
+            if (UsenetBackup.isKey(k) || PlaybackSettingsBackup.isKey(k) || TvSharedSettingsSync.isFamily(k) || k == DeviceSettingsBackup.KEY) {
+                // An older app omits settings it cannot store. Explicit empty source
+                // configurations reset them; absence alone is never a credential deletion.
+                if (!local.has(k)) return@forEach
+                if (!remote.has(k)) { out.put(k, local.get(k)); return@forEach }
+            }
+            // On an upgrade both peers can have settings unknown to the common base. Prefer the
+            // saved setting until this TV has observed it, just as it would on a new installation.
+            if (TvSharedSettingsSync.isFamily(k) && !base.has(k) && remote.has(k)) return@forEach
+            // Favorites, your own groups, copies and hidden lists: a list missing on one side is
+            // never "everything was removed". Only items someone actually removed go (a profile's
+            // whole list missing from one device's copy used to wipe it on every device).
+            if (k.replace(PROFILE_SUFFIX, "") in ITEM_KEYS) {
+                if (!local.has(k) && base.has(k)) return@forEach
+                if (!remote.has(k) && local.has(k)) { out.put(k, local.get(k)); return@forEach }
+            }
             val l = local.opt(k)?.toString()
             val b = base.opt(k)?.toString()
             if (l != b) {
@@ -525,13 +558,13 @@ class LiveTvDriveSync @Inject constructor(
                 // playlist switched off, the server's time zone learned) threw away the other
                 // TV's edits, like a provider's new server address, and then sent the old one back.
                 // A list missing on one side counts as empty (never "remove everything").
-                val listMerged = if (isSourceListKey(k) && (local.has(k) || remote.has(k))) {
+                val listMerged = if (k in SOURCE_LISTS && (local.has(k) || remote.has(k))) {
                     runCatching {
                         mergeSources(
                             base.optJSONObject(k)?.optString("v"),
                             local.optJSONObject(k)?.optString("v") ?: "[]",
                             remote.optJSONObject(k)?.optString("v") ?: "[]",
-                            removedForKey(k, removedHere)
+                            removedHere
                         )
                     }.getOrNull()
                 } else null
@@ -549,67 +582,7 @@ class LiveTvDriveSync @Inject constructor(
                 }
             }
         }
-        applyTvAddonRules(out, local, remote, report)
-        return out
-    }
-
-    /**
-     * Add-on lists' on/off, in every profile's playlists in [out]: the most recent change wins,
-     * whichever device made it. Duplicate add-on lists are taken out (see AddonListDuplicates), each
-     * add-on list takes the newest entry of the on/off maps ("addon_enabled_by_tv", from [local],
-     * [remote] and [out]) unless its own "enabledAt" is strictly newer (see TvAddonEnabled.mapWins),
-     * and the map is written back from the result, as every device does after its merge. A list only
-     * carries a time once a user toggled it on some device; entries with no time never win.
-     * Lists already gone from [out] (removed on a device) are never added back.
-     */
-    private fun applyTvAddonRules(
-        out: JSONObject,
-        local: JSONObject,
-        remote: JSONObject,
-        report: com.nuvio.tv.livetv.data.AddonMergeReport?
-    ) {
-        val rules = com.nuvio.tv.livetv.data.TvAddonEnabled
-        out.keys().asSequence().toList().filter { it.replace(PROFILE_SUFFIX, "") == "playlists" }.forEach { k ->
-            val entry = out.optJSONObject(k) ?: return@forEach
-            val raw = entry.optString("v")
-            val localRaw = local.optJSONObject(k)?.optString("v")
-            val mapKey = rules.keyFor(k)
-            // This TV's own lists, the other device's own lists (its saved copy can hold a newer change than its
-            // map), and every map seen in this merge: the newest entry per list.
-            val remoteRaw = remote.optJSONObject(k)?.optString("v")
-            val marks = rules.newest(rules.fromPlaylists(localRaw), rules.fromPlaylists(remoteRaw), rules.read(local, mapKey), rules.read(remote, mapKey), rules.read(out, mapKey))
-            val fixed = runCatching {
-                val collapsed = com.nuvio.tv.livetv.data.AddonListDuplicates.collapseMerged(raw, localRaw, marks, profileOfKey(k), report)
-                rules.reconcile(collapsed, marks)
-            }.getOrNull() ?: return@forEach
-            if (fixed.first != raw) out.put(k, JSONObject(entry.toString()).put("v", fixed.first))
-            out.put(mapKey, rules.entry(fixed.second))
-        }
-    }
-
-    /** Notes the duplicate add-on lists a merge took out as removed, so the removal reaches the other devices. */
-    internal suspend fun noteDuplicatesRemoved(report: com.nuvio.tv.livetv.data.AddonMergeReport) {
-        runCatching {
-            report.removed.forEach { (profileId, ids) -> prefs.noteRemovedPlaylists(profileId, ids) }
-        }
-    }
-
-    /** The profile a stored key belongs to ("playlists_p2" is profile 2; no suffix is profile 1). */
-    private fun profileOfKey(key: String): Int = PROFILE_SUFFIX.find(key)?.value?.removePrefix("_p")?.toIntOrNull() ?: 1
-
-    private fun isSourceListKey(key: String): Boolean = key.replace(PROFILE_SUFFIX, "") in SOURCE_LISTS
-
-    /** New tombstones are profile-scoped; old unscoped ids only apply to profile 1. */
-    private fun removedForKey(key: String, removed: Set<String>): Set<String> {
-        val profileId = key.substringAfterLast("_p", "1").toIntOrNull() ?: 1
-        return removed.mapNotNullTo(HashSet()) { value ->
-            val delimiter = value.indexOf('|')
-            if (delimiter < 0) {
-                value.takeIf { profileId == 1 }
-            } else {
-                value.substring(delimiter + 1).takeIf { value.substring(0, delimiter).toIntOrNull() == profileId }
-            }
-        }
+        return DeviceSettingsBackup.withoutRecordingOptimization(out)
     }
 
     /**
@@ -617,12 +590,7 @@ class LiveTvDriveSync @Inject constructor(
      * or removed on either TV are added or removed, and within a source each setting changed on
      * this TV since the last sync is kept, everything else comes from the other TV.
      */
-    private fun mergeSources(
-        baseRaw: String?,
-        localRaw: String,
-        remoteRaw: String,
-        removedHere: Set<String>
-    ): String {
+    private fun mergeSources(baseRaw: String?, localRaw: String, remoteRaw: String, removedHere: Set<String>): String {
         fun read(raw: String?) = readSources(raw)
         val base = read(baseRaw)
         val local = read(localRaw)
@@ -711,11 +679,30 @@ class LiveTvDriveSync @Inject constructor(
                 mergeList(bg.keys.toList(), lg.keys.toList(), rg.keys.toList()).forEach { id ->
                     val lo = lg[id]; val bo = bg[id]; val ro = rg[id]
                     val g = JSONObject((ro ?: lo)!!.toString())
-                    if (lo != null && bo != null && ro != null) {
-                        if (lo.optString("name") != bo.optString("name")) g.put("name", lo.optString("name"))
+                    if (lo != null && ro != null) {
+                        // A group on both sides: channels combined (with nothing synced before, both
+                        // sides' channels are kept).
+                        if (bo != null && lo.optString("name") != bo.optString("name")) g.put("name", lo.optString("name"))
                         g.put("keys", org.json.JSONArray(mergeList(keys(bo), keys(lo), keys(ro))))
                     }
                     out.put(g)
+                }
+                shell.put("v", out.toString())
+            }
+            "recording_watched" -> {
+                // Where you'd got to in each recording: per recording, whichever side changed it last
+                // wins (each entry ends with the time it changed; see RecordingResume).
+                fun map(e: JSONObject?) = runCatching { JSONObject(e?.optString("v").orEmpty().ifBlank { "{}" }) }.getOrDefault(JSONObject())
+                fun stamp(v: String): Long {
+                    val p = v.split(',')
+                    val needed = if (p[0] == "W" || p[0] == "X") 2 else 3
+                    return if (p.size >= needed) p[needed - 1].toLongOrNull() ?: 0L else 0L
+                }
+                val lm = map(l); val rm = map(r)
+                val out = JSONObject()
+                (lm.keys().asSequence() + rm.keys().asSequence()).toSet().forEach { id ->
+                    val lv = lm.optString(id); val rv = rm.optString(id)
+                    out.put(id, if (rv.isBlank() || (lv.isNotBlank() && stamp(lv) > stamp(rv))) lv else rv)
                 }
                 shell.put("v", out.toString())
             }
@@ -763,22 +750,39 @@ class LiveTvDriveSync @Inject constructor(
      * Two source lists combined with nothing synced to compare against: every source in [firstRaw]
      * (its versions win), then those only in [secondRaw], except ones removed on this TV.
      */
-    private fun unionSources(firstRaw: String, secondRaw: String, removedHere: Set<String>): String {
+    private fun unionSources(firstRaw: String, secondRaw: String, removedHere: Set<String>, localRaw: String?): String {
         val first = readSources(firstRaw)
+        val presentHere = readSources(localRaw).keys
         val result = org.json.JSONArray()
-        first.values.forEach { result.put(it) }
+        // A missing baseline must not resurrect an explicit removal when the remote side
+        // wins settings. A source already re-added locally still wins its stale tombstone.
+        first.forEach { (id, o) -> if (id !in removedHere || id in presentHere) result.put(o) }
         for ((id, o) in readSources(secondRaw)) {
-            if (id !in first && id !in removedHere) result.put(o)
+            if (id !in first && (id !in removedHere || id in presentHere)) result.put(o)
         }
         return result.toString()
     }
 
     private fun baseFile() = java.io.File(context.filesDir, "livetv_drive_base.json")
 
-    private fun readBase(): JSONObject? = runCatching { JSONObject(com.nuvio.vpn.android.VpnBackup.openCache(baseFile().readText())) }.getOrNull()
+    private fun readBase(): JSONObject? {
+        if (!store.getBoolean(KEY_BASE_VALID, true)) return null
+        return runCatching {
+            baseFile().takeIf { it.exists() }?.let {
+                JSONObject(com.nuvio.vpn.android.VpnBackup.openCache(it.readText()))
+            }
+        }.getOrNull()
+    }
 
     private fun writeBase(data: JSONObject) {
-        runCatching { baseFile().writeText(com.nuvio.vpn.android.VpnBackup.sealCache(data.toString())) }
+        // A failed seal/write must not leave an older cache eligible for the next merge,
+        // even if storage also refuses its deletion. Existing caches remain valid by default.
+        store.edit().putBoolean(KEY_BASE_VALID, false).apply()
+        val written = runCatching {
+            baseFile().writeText(com.nuvio.vpn.android.VpnBackup.sealCache(data.toString()))
+        }.isSuccess
+        store.edit().putBoolean(KEY_BASE_VALID, written).apply()
+        if (!written) runCatching { baseFile().delete() }
     }
 
     // ------------------------------------------------------------------ Google plumbing
@@ -952,8 +956,8 @@ class LiveTvDriveSync @Inject constructor(
         const val TAG = "LiveTvDriveSync"
         /** Settings that are lists of sources, merged source by source. */
         val SOURCE_LISTS = setOf("playlists", "epg_sources")
-        val SET_ITEM_KEYS = setOf("hidden_channels", "hidden_groups", "vod_hidden_categories")
-        val ITEM_KEYS = SET_ITEM_KEYS + setOf("favorites", "custom_groups", "channel_copies")
+        val SET_ITEM_KEYS = setOf("hidden_channels", "hidden_groups", "vod_hidden_categories", "favorite_groups", "own_order_lists", "hidden_playlists")
+        val ITEM_KEYS = SET_ITEM_KEYS + setOf("favorites", "custom_groups", "channel_copies", "recording_watched")
         val PROFILE_SUFFIX = Regex("""_p\d+$""")
         const val MODE_APPDATA = "appdata"
         const val MODE_FILE = "file"
@@ -970,6 +974,7 @@ class LiveTvDriveSync @Inject constructor(
         const val KEY_AUTO = "auto_sync"
         const val KEY_FILE_ID = "file_id"
         const val KEY_LAST_HASH = "last_hash"
+        private const val KEY_BASE_VALID = "base_valid"
         const val KEY_LAST_SYNC = "last_sync"
         const val KEY_APPLIED_AT = "applied_at"
         const val KEY_LOCAL_CHANGED_AT = "local_changed_at"

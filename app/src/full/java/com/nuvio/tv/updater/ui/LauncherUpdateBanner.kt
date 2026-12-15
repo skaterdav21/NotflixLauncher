@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -28,7 +27,6 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.CloudDownload
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -57,7 +55,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 private const val AUTO_DISMISS_MS = 20_000
 
 /**
- * Launcher: updates show as a banner across the top of the screen, as in base Nuvio, instead of a popup. Two kinds:
+ * Updates show as a banner across the top of the screen, as in base Nuvio, instead of a popup. Two kinds:
  *  - a new version: Download / Install, Release notes and Close (download progress fills the banner);
  *  - just updated ([installedNotes] set): "Updated to …", Release notes and Dismiss, closing by itself after 20 seconds,
  *    with a thin bar along the bottom running down right to left. The time pauses while the banner has the highlight.
@@ -207,7 +205,7 @@ private fun BannerButton(text: String, onClick: () -> Unit, primary: Boolean = f
 }
 
 /**
- * Launcher: Nuvio One's [UpdateBannerHost], unchanged, with the banner above in place of its popup card. The host
+ * Nuvio One's [UpdateBannerHost], unchanged, with the banner above in place of its popup card. The host
  * still handles everything else (unknown-sources prompt, messages); it's only told there is no card to show. Kept
  * as a wrapper so Nuvio One's own update files merge in without conflicts. MainActivity calls this instead.
  */
@@ -217,6 +215,9 @@ fun LauncherUpdateBannerHost(
     onDismissBanner: () -> Unit,
     onDownload: () -> Unit,
     onInstall: () -> Unit,
+    onConfirmOptimizedInstall: () -> Unit,
+    onUseSystemInstaller: () -> Unit,
+    onDismissOptimizedInstallNotice: () -> Unit,
     onDismissUnknownSources: () -> Unit,
     onOpenUnknownSources: () -> Unit,
     onFeedbackShown: () -> Unit,
@@ -225,18 +226,18 @@ fun LauncherUpdateBannerHost(
     content: @Composable () -> Unit
 ) {
     var showReleaseNotes by remember { mutableStateOf(false) }
-    // A newer release first; otherwise "updated to …" once after an update (WhatsNewViewModel), or the release that
-    // was just installed automatically.
-    val whatsNew: com.nuvio.tv.updater.WhatsNewViewModel = androidx.hilt.navigation.compose.hiltViewModel()
-    val installedNotes by whatsNew.notes.collectAsState()
+    // A newer release first; otherwise the release that was just installed.
     val newer = state.update?.takeIf { state.showBanner }
-    val update = newer ?: installedNotes ?: state.installedUpdate?.takeIf { state.showBanner }
+    val update = newer ?: state.installedUpdate?.takeIf { state.showBanner }
 
     UpdateBannerHost(
         state = state.copy(showBanner = false),
         onDismissBanner = onDismissBanner,
         onDownload = onDownload,
         onInstall = onInstall,
+        onConfirmOptimizedInstall = onConfirmOptimizedInstall,
+        onUseSystemInstaller = onUseSystemInstaller,
+        onDismissOptimizedInstallNotice = onDismissOptimizedInstallNotice,
         onDismissUnknownSources = onDismissUnknownSources,
         onOpenUnknownSources = onOpenUnknownSources,
         onFeedbackShown = onFeedbackShown
@@ -251,7 +252,7 @@ fun LauncherUpdateBannerHost(
                     onDownload = onDownload,
                     onInstall = onInstall,
                     onShowReleaseNotes = { showReleaseNotes = true },
-                    onDismiss = { if (newer == null && installedNotes != null) whatsNew.dismiss() else onDismissBanner() },
+                    onDismiss = onDismissBanner,
                     modifier = Modifier.align(Alignment.TopCenter),
                     paused = showReleaseNotes
                 )

@@ -137,7 +137,7 @@ internal fun HexColorEditor(
                     row.forEachIndexed { columnIndex, character ->
                         Button(
                             onClick = { enter(character) },
-                            modifier = Modifier.mobileTap(onClick = { enter(character) }) // Fork: a finger tap in the mobile view
+                            modifier = Modifier.mobileTap(onClick = { enter(character) }) // A finger tap in the mobile view
                                 .weight(1f)
                                 .height(36.dp)
                                 .then(

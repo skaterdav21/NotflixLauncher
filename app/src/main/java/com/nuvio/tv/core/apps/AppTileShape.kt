@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 /**
- * Launcher: the shape of the app tiles on the Home Apps row, the Apps page and the gear panel.
+ * The shape of the app tiles on the Home Apps row, the Apps page and the gear panel.
  * [BANNER] is the original wide tile; [PILL] is a capsule as wide as a banner with the icon and the name; the
  * others are drawn from each app's square icon at the banner's height. Fork file; InstalledAppCard, the Apps page grid, the icon loader and
  * the Appearance setting use it.
@@ -66,6 +66,9 @@ object AppTileShapeStore {
         }
     }
 
+    /** Settings Sync wrote this from another TV: read it again. */
+    fun reload(context: Context) { loaded = false; ensureLoaded(context) }
+
     fun set(context: Context, value: AppTileShape, menu: Boolean = false) {
         ensureLoaded(context)
         val prefs = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -85,27 +88,38 @@ object AppTileShapeStore {
     }
 }
 
-/** How big the Home Apps row's tiles are, against the size of the poster rows. */
-enum class AppsRowSize(val key: String, val scale: Float) {
-    SMALL("small", 0.4f), // half of Medium
-    MEDIUM("medium", 0.8f),
-    /** The size before there was a setting (the poster rows' size). */
-    LARGE("large", 1f);
+/**
+ * How wide the Home Apps row's tiles are: the same six widths, and names, as Layout's poster card widths
+ * (LayoutPosterCardSection).
+ */
+enum class AppsRowSize(val key: String, val widthDp: Int) {
+    COMPACT("compact", 104),
+    DENSE("dense", 112),
+    STANDARD("standard", 120),
+    BALANCED("balanced", 126),
+    COMFORT("comfort", 134),
+    LARGE("large", 140);
 
     companion object {
         private const val PREFS = "launcher_app_tile_shape"
         private const val KEY = "row_size_v2" // sizes changed: earlier choices start again from the default
-        private val _size = MutableStateFlow(MEDIUM)
+        private val _size = MutableStateFlow(BALANCED)
         val size: StateFlow<AppsRowSize> = _size.asStateFlow()
         @Volatile private var loaded = false
 
         fun ensureLoaded(context: Context) {
             if (loaded) return
-            _size.value = values().firstOrNull {
-                it.key == context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, null)
-            } ?: MEDIUM
+            val saved = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, null)
+            // The earlier three sizes: Small (64dp), Medium (128dp) and Large (160dp).
+            _size.value = values().firstOrNull { it.key == saved } ?: when (saved) {
+                "small" -> COMPACT
+                else -> BALANCED
+            }
             loaded = true
         }
+
+        /** Settings Sync wrote this from another TV: read it again. */
+        fun reload(context: Context) { loaded = false; ensureLoaded(context) }
 
         fun set(context: Context, value: AppsRowSize) {
             ensureLoaded(context)
@@ -153,6 +167,9 @@ object AppNameModeStore {
             loaded = true
         }
     }
+
+    /** Settings Sync wrote this from another TV: read it again. */
+    fun reload(context: Context) { loaded = false; ensureLoaded(context) }
 
     fun set(context: Context, value: AppNameMode) {
         ensureLoaded(context)

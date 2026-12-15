@@ -12,7 +12,6 @@ import com.nuvio.tv.data.local.ContinueWatchingEnrichmentCache
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.data.local.TraktSettingsDataStore
 import com.nuvio.tv.domain.model.WatchProgress
-import com.nuvio.tv.ui.screens.home.ContinueWatchingItem
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -52,31 +51,14 @@ class AndroidTvChannelSyncService @Inject constructor(
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
-    // The launcher channel is only visible while the app is in the background. Reconciling on
-    // every in-playback cache bump (~10s) thrashes the TvProvider and stops launchers like
-    // Projectivy from repainting. We instead reconcile once when the app goes to background
-    // (user returns to the launcher) — see [onForegroundChanged].
-    @Volatile private var appInForeground = false
-
-    /** Called from the host Activity's onStart/onStop. On background we reconcile once so the
-     *  channel reflects the latest watch progress exactly as the launcher regains foreground. */
-    fun onForegroundChanged(foreground: Boolean) {
-        if (!com.nuvio.tv.core.launcher.LauncherHomeChannels.publish()) return // Fork: no TV Home rows from a launcher
-        val wasForeground = appInForeground
-        appInForeground = foreground
-        if (wasForeground && !foreground) {
-            scope.launch { reconcileFromCache() }
-        }
-    }
-
     @OptIn(FlowPreview::class)
     fun start() {
-        if (!com.nuvio.tv.core.launcher.LauncherHomeChannels.publish()) return // Fork: no TV Home rows from a launcher
+        if (!com.nuvio.tv.core.launcher.LauncherHomeChannels.publish()) return // No TV Home rows from a launcher
         if (!manager.isSupported()) {
             Log.d(TAG, "Non-leanback device; channel sync skipped")
             return
         }
-        TvChannelRefreshJobService.schedulePeriodic(context)
+        TvChannelRefreshJobService.cancelPeriodic(context)
 
         scope.launch {
             // Observe cache snapshot updates and settings changes to trigger reconciliation.
@@ -94,11 +76,6 @@ class AndroidTvChannelSyncService @Inject constructor(
             }
                 .debounce(DEBOUNCE_MS)
                 .collect { settings ->
-                    // Skip while the app is foregrounded — the launcher channel isn't visible
-                    // then, and reconciling on every ~10s in-playback cache bump thrashes the
-                    // provider (and stops launchers like Projectivy from repainting). The
-                    // background transition (onForegroundChanged) + periodic job cover it.
-                    if (appInForeground) return@collect
                     reconcileFromCache(settings)
                 }
         }

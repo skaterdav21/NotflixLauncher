@@ -9,7 +9,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 
 /**
- * Launcher: Home's rows keep the focused card at the row's start. Near the end of a row that asks for more scroll
+ * Home's rows keep the focused card at the row's start. Near the end of a row that asks for more scroll
  * than is left, and the scroll animation was cut off mid-flight at the row's end: a hard stop just as focus starts
  * walking right to the last cards. Asking for at most what is left lets the same animation ease into the end.
  */

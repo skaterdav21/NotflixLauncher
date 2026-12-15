@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="player_error_decoder_message">"Bu TV bu videoyu oynatamadı. Başka bir kaynak deneyin veya MPV'ye geçin."</string>
     <string name="iptv_settings_show_on_profiles">"Profillerde göster"</string>
     <string name="iptv_settings_show_on_profiles_value">"Profillerde göster: %1$s"</string>
     <string name="iptv_settings_show_on_profiles_all">"Tümü"</string>

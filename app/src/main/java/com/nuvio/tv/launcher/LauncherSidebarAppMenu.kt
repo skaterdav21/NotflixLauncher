@@ -10,7 +10,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 /**
- * Launcher: holding OK on an app in the side menu opens the same app menu as on the Apps row (unpin, rename, change
+ * Holding OK on an app in the side menu opens the same app menu as on the Apps row (unpin, rename, change
  * icon, app info). The side menu asks for it with [show]; [LauncherSidebarAppMenu] (one hook in MainActivity) shows it.
  */
 object LauncherSidebarAppMenuRequest {
@@ -36,8 +36,8 @@ fun LauncherSidebarAppMenu() {
         onAppInfo = { viewModel.openAppInfo(app) },
         onRename = { viewModel.rename(app, it) },
         iconChooser = viewModel.iconChooser(app),
-        onSetHidden = { viewModel.setHidden(app, it) },
-        onSetHiddenOnPage = { viewModel.setHiddenOnPage(app, it) },
+        onSetHidden = null, // in the side menu, Unpin is the way to take it off
+        onSetHiddenOnPage = null,
         onSetPinned = { viewModel.setPinned(app, it); if (!it) LauncherSidebarAppMenuRequest.close() },
         onDismiss = { LauncherSidebarAppMenuRequest.close() }
     )

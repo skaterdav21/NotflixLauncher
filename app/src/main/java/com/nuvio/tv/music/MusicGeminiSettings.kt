@@ -47,6 +47,10 @@ object MusicGeminiSettings {
         prefs = context.applicationContext.getSharedPreferences(FILE, Context.MODE_PRIVATE)
     }
 
+    /** Settings Sync wrote this from another TV: read it again. */
+    @Synchronized
+    fun reload() { if (currentProfileId >= 0) load(currentProfileId) }
+
     @Synchronized
     fun load(profileId: Int): GeminiSettings {
         prefs ?: return _state.value

@@ -13,7 +13,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 /**
- * YouTube Fork: videos started on the YouTube page, for a separate Continue Watching row.
+ * Videos started on the YouTube page, for a separate Continue Watching row.
  *
  * These never enter Nuvio's own WatchProgress store: they stay out of history, Trakt and Next Up.
  * The row only exists while the switch is on, and Nuvio's master Continue Watching switch still

@@ -20,7 +20,6 @@ import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
 
@@ -74,7 +73,7 @@ internal fun BoxScope.SettingsHorizontalScrollIndicators(
     state: ScrollableState,
     modifier: Modifier = Modifier
 ) {
-    if (com.nuvio.tv.mobile.rememberIsMobileView()) return // Fork: a finger swipes the rail, no arrows
+    if (com.nuvio.tv.mobile.rememberIsMobileView()) return // A finger swipes the rail, no arrows
     AnimatedVisibility(
         visible = state.canScrollBackward,
         modifier = modifier

@@ -13,12 +13,13 @@ import android.graphics.drawable.Drawable
 import android.os.Build
 import java.io.File
 
-/** Launcher: an app's icon for the side menu. [glyph]: a one-colour shape, tinted exactly like the menu's own icons. */
+/** An app's icon for the side menu. [glyph]: a one-colour shape, tinted exactly like the menu's own icons. */
 class MenuIcon(val bitmap: Bitmap, val glyph: Boolean)
 
 /**
- * Launcher: side-menu icons for apps, made to sit with the menu's own icons: the logo alone (no tile or background),
- * transparent, trimmed and sized like a page icon. Best first:
+ * Side-menu icons for apps, made to sit with the menu's own icons: the logo alone (no tile or background),
+ * transparent, trimmed and sized like a page icon. An icon the user chose in Apps (pack or picked image) is used
+ * like the plain icon (3.). Otherwise, best first:
  *  1. the adaptive icon's monochrome layer (Android 13+), one colour;
  *  2. the adaptive icon's foreground layer (the logo without its background), shown grey;
  *  3. the plain icon with a plain-coloured tile behind the logo cut away, shown grey.
@@ -33,9 +34,13 @@ object MenuIcons {
 
     @Volatile private var cleaned = false
 
-    /** [pkg]'s menu icon (see the class comment). Call off the main thread. Null when the app isn't installed. */
-    fun load(context: Context, pm: PackageManager, pkg: String): MenuIcon? {
+    /**
+     * [pkg]'s menu icon (see the class comment), from [chosen] when the user chose one in Apps. Call off the main
+     * thread. Null when the app isn't installed.
+     */
+    fun load(context: Context, pm: PackageManager, pkg: String, chosen: Bitmap? = null): MenuIcon? {
         dropOldGlyphs(context)
+        if (chosen != null) return shape(cutTile(fit(chosen, 192)))?.let { MenuIcon(it, false) }
         val icon = runCatching { pm.getApplicationInfo(pkg, 0).loadIcon(pm) }.getOrNull() ?: return null
         if (icon is AdaptiveIconDrawable) {
             if (Build.VERSION.SDK_INT >= 33) {
@@ -44,6 +49,18 @@ object MenuIcons {
             icon.foreground?.let { fg -> shape(cutTile(render(fg, 192)))?.let { return MenuIcon(it, false) } }
         }
         return shape(cutTile(render(icon, 192)))?.let { MenuIcon(it, false) }
+    }
+
+    /** [src] scaled to fit a [px] square, centred (icon pack icons and picked images come in any size). */
+    private fun fit(src: Bitmap, px: Int): Bitmap {
+        val out = Bitmap.createBitmap(px, px, Bitmap.Config.ARGB_8888)
+        val scale = px.toFloat() / maxOf(src.width, src.height)
+        val w = src.width * scale
+        val h = src.height * scale
+        val left = (px - w) / 2f
+        val top = (px - h) / 2f
+        Canvas(out).drawBitmap(src, null, RectF(left, top, left + w, top + h), Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG))
+        return out
     }
 
     /** Earlier test builds kept notification icons here; they are no longer used. */

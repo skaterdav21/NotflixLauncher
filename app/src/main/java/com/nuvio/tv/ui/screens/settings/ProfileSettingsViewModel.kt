@@ -9,19 +9,27 @@ import com.nuvio.tv.data.local.ProfileAgeLimitStore
 import com.nuvio.tv.data.local.ProfileLockStateDataStore
 import com.nuvio.tv.data.remote.supabase.SupabaseProfilePinVerifyResult
 import com.nuvio.tv.domain.model.UserProfile
+import com.nuvio.tv.core.tmdb.TmdbMetadataService
+import com.nuvio.tv.core.tmdb.TmdbService
+import com.nuvio.tv.data.local.TmdbSettingsDataStore
+import com.nuvio.tv.domain.model.ContentType
+import com.nuvio.tv.domain.repository.HiddenTitlesRepository
+import com.nuvio.tv.domain.repository.MetaRepository
+import com.nuvio.tv.livetv.data.LiveTvPreferences
 import com.nuvio.tv.domain.repository.HiddenTitlesRepository
 import com.nuvio.tv.domain.repository.MetaRepository
 import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.core.tmdb.TmdbService
 import com.nuvio.tv.core.tmdb.TmdbMetadataService
 import com.nuvio.tv.data.local.TmdbSettingsDataStore
-import com.nuvio.tv.livetv.data.LiveTvPreferences
+import com.nuvio.tv.ui.screens.addon.AddonManagementAccess
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
@@ -57,8 +65,7 @@ class ProfileSettingsViewModel @Inject constructor(
     private val metaRepository: MetaRepository,
     private val tmdbService: TmdbService,
     private val tmdbMetadataService: TmdbMetadataService,
-    tmdbSettings: TmdbSettingsDataStore,
-    private val liveTvPreferences: LiveTvPreferences
+    tmdbSettings: TmdbSettingsDataStore
 ) : ViewModel() {
 
     val profiles: StateFlow<List<UserProfile>> = profileManager.profiles
@@ -106,6 +113,12 @@ class ProfileSettingsViewModel @Inject constructor(
         .map { it == 1 }
         .stateIn(viewModelScope, SharingStarted.Eagerly, true)
 
+    /** Profiles that use the main profile's add-ons can't change home row order (same rule as the Add-ons screen). */
+    val isAddonManagementReadOnly: StateFlow<Boolean> =
+        combine(profileManager.profiles, profileManager.activeProfileId) { list, id ->
+            AddonManagementAccess.isReadOnly(list.find { it.id == id })
+        }.stateIn(viewModelScope, SharingStarted.Eagerly, false)
+
     val canAddProfile: Boolean
         get() = profileManager.canCreateProfile
 
@@ -141,22 +154,13 @@ class ProfileSettingsViewModel @Inject constructor(
         if (_isCreating.value) return
         viewModelScope.launch {
             _isCreating.value = true
-            val newProfile = profileManager.createProfile(
+            profileSyncService.createProfile(
                 name = name,
                 avatarColorHex = avatarColorHex,
+                usesPrimaryAddons = usesPrimaryAddons,
+                usesPrimaryPlugins = usesPrimaryPlugins,
                 avatarId = avatarId
             )
-            if (newProfile != null) {
-                if (usesPrimaryAddons || usesPrimaryPlugins) {
-                    profileManager.updateProfile(
-                        newProfile.copy(
-                            usesPrimaryAddons = usesPrimaryAddons,
-                            usesPrimaryPlugins = usesPrimaryPlugins
-                        )
-                    )
-                }
-                profileSyncService.pushToRemote()
-            }
             _isCreating.value = false
         }
     }
@@ -170,7 +174,6 @@ class ProfileSettingsViewModel @Inject constructor(
 
     fun deleteProfile(id: Int) {
         viewModelScope.launch {
-            liveTvPreferences.removeProfileData(id)
             profileManager.deleteProfile(id)
             profileSyncService.deleteProfileData(id)
             profileSyncService.pushToRemote()

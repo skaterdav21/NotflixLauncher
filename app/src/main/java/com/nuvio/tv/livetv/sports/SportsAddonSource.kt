@@ -14,7 +14,6 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
-import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.flow.first
 import java.net.URLEncoder
 import java.util.Calendar
@@ -66,9 +65,6 @@ class SportsAddonSource @Inject constructor(
 
     private val cache = ConcurrentHashMap<String, Cached>()
 
-    /** True once the installed add-on list has been read with some add-ons in it (see [installedAddons]). */
-    @Volatile private var addonListSettled = false
-
     /**
      * Every add-on is asked at the same time. [onPart] gets what's found so far each time one of
      * them answers with something, so a slow add-on doesn't hold the others back.
@@ -81,7 +77,7 @@ class SportsAddonSource @Inject constructor(
 
     private suspend fun find(ev: SportsEvent, replays: Boolean, onPart: ((Found) -> Unit)?): Found = coroutineScope {
         // null: couldn't read your add-ons (then nothing is recommended).
-        val all = installedAddons()
+        val all = runCatching { addons.getInstalledAddons().first() }.getOrNull()
         val installed = all.orEmpty().enabledAddons()
         val vodAddons = installed.filter { a -> a.catalogs.any { isVodCatalog(it) && usableForVod(it) } }
             .map { it.displayName }.distinct()
@@ -115,39 +111,11 @@ class SportsAddonSource @Inject constructor(
      * by name: Settings' playlist / add-on order for the Backups list.
      */
     suspend fun liveStreamAddonNames(): List<String> {
-        val installed = installedAddons().orEmpty().enabledAddons()
+        val installed = runCatching { addons.getInstalledAddons().first() }.getOrNull().orEmpty().enabledAddons()
         return installed.filter { a ->
             a.catalogs.any { isLiveCatalog(it) } ||
                 a.catalogs.any { it.apiType.equals("sport", true) && !isVodCatalog(it) && !needsGenre(it) }
         }.map { it.displayName }.distinct()
-    }
-
-    /**
-     * The add-ons installed right now, or null when they can't be read. The list is a StateFlow that
-     * starts empty, and its first value can hold only the add-ons whose manifests are cached; the rest
-     * arrive a moment later. Reading it once at that point hid the sports add-ons (the page then said
-     * none of your add-ons offer them). Until a list has settled, its emissions are read for a few
-     * seconds and the latest one wins; after that the current value is used as it is.
-     */
-    private suspend fun installedAddons(): List<Addon>? {
-        val now = try {
-            addons.getInstalledAddons().first()
-        } catch (e: CancellationException) {
-            throw e
-        } catch (_: Throwable) {
-            null
-        }
-        if (addonListSettled && now?.isNotEmpty() == true) return now
-        var latest = now
-        try {
-            withTimeoutOrNull(ADDON_SETTLE_MS) { addons.getInstalledAddons().collect { latest = it } }
-        } catch (e: CancellationException) {
-            throw e
-        } catch (_: Throwable) {
-            // Keep what was read first.
-        }
-        if (latest?.isNotEmpty() == true) addonListSettled = true
-        return latest
     }
 
     private suspend fun forAddon(a: Addon, ev: SportsEvent, replays: Boolean): Found {
@@ -167,7 +135,7 @@ class SportsAddonSource @Inject constructor(
     // ------------------------------------------------------------------ live
 
     private suspend fun liveFor(a: Addon, cats: List<CatalogDescriptor>, ev: SportsEvent): List<ChannelMatch> = coroutineScope {
-        val use = cats.take(catalogLimit())
+        val use = cats.take(MAX_CATALOGS)
         // All of the add-on's lists at once; a search only when none of them has the game.
         var found = use.map { c -> async { gamesOf(a, c, emptyMap(), LIVE_TTL).filter { gameScore(ev, it, false) > 0 } } }
             .awaitAll().flatten()
@@ -219,7 +187,7 @@ class SportsAddonSource @Inject constructor(
         }
         // Replay lists and highlight lists are looked through side by side.
         val (highlightLists, replayLists) = lists.partition { it.kind == VodKind.HIGHLIGHTS }
-        val replays = async { lookIn(a, replayLists.take(catalogLimit()), ev, ttl) }
+        val replays = async { lookIn(a, replayLists.take(MAX_CATALOGS), ev, ttl) }
         val highlights = async { lookIn(a, highlightLists.take(2), ev, ttl) }
         val hits = (replays.await() + highlights.await()).distinctBy { it.first.id }.take(6)
         class Vod(val g: AddonGame, val s: AddonStream, val i: Int, val kind: VodKind, val res: Int?, val single: Boolean)
@@ -396,9 +364,7 @@ class SportsAddonSource @Inject constructor(
     private fun base(a: Addon): Pair<String, String> {
         val clean = a.baseUrl.trimEnd('/')
         val q = clean.indexOf('?')
-        var path = if (q >= 0) clean.substring(0, q).trimEnd('/') else clean
-        // A base saved with its manifest address would put "/manifest.json" in front of every catalog path (404).
-        if (path.endsWith("/manifest.json", true)) path = path.dropLast("/manifest.json".length)
+        val path = if (q >= 0) clean.substring(0, q).trimEnd('/') else clean
         return path to (if (q >= 0) clean.substring(q) else "")
     }
 
@@ -485,17 +451,11 @@ class SportsAddonSource @Inject constructor(
         const val ADDON_SCORE = 100
 
         private const val LIVE_TTL = 90_000L
-        /** How long the add-on list is read for, to let its later emissions (uncached add-ons) arrive. */
-        private const val ADDON_SETTLE_MS = 4_000L
         private const val VOD_TTL = 10 * 60_000L
         private const val VOD_TTL_OLD = 60 * 60_000L
         /** Replay lists read before any others (see [lookIn]). */
         private const val FIRST_LISTS = 2
         private const val MAX_CATALOGS = 6
-
-    /** Low-RAM TVs ask fewer add-on lists at once; the full list is still available later. */
-    private fun catalogLimit(): Int =
-        if (com.nuvio.tv.ui.screens.settings.MemoryBudget.isLowRamTier) 3 else MAX_CATALOGS
         /** Extra pages read back through a recaps list that can't be searched. */
         private const val MAX_VOD_PAGES = 10
         private const val MAX_STREAMS = 12

@@ -20,7 +20,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 
 /**
- * Launcher: [ComponentActivity.setContent] with the accessibility tree switched off while nothing reads it.
+ * [ComponentActivity.setContent] with the accessibility tree switched off while nothing reads it.
  *
  * Compose keeps an accessibility tree up to date whenever any accessibility service is running, and the launcher's own
  * Home-button override is one. Nothing reads that tree for the override (it only filters key presses and never

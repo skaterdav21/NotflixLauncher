@@ -38,7 +38,6 @@
     <string name="tv_setup_afr_already">"Já ativado. Esta tela pode mudar a taxa de atualização (%1$s Hz)."</string>
     <string name="tv_setup_afr_single">"Esta tela só oferece %1$s Hz, então mudar não faz nada, mas pode apagar a imagem."</string>
     <string name="tv_setup_live_afr_title">"Ajustar taxa de quadros (Live TV)"</string>
-    <string name="tv_setup_live_afr_on_reason">"Esta tela pode mudar a taxa de atualização, então canais de 50 Hz e 60 Hz rodam suaves."</string>
     <string name="tv_setup_res_title">"Ajustar resolução"</string>
     <string name="tv_setup_res_choice">"Decide se a TV ou este aparelho amplia resoluções menores. O que fica melhor depende da sua TV, então você decide."</string>
     <string name="tv_setup_res_inert">"Esta tela tem uma só resolução, então isso não faz nada."</string>

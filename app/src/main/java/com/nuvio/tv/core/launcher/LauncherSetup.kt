@@ -199,7 +199,7 @@ internal object LauncherSetup {
         preferences(context).edit().putBoolean(NATIVE_HOME_OBSERVED, false).apply()
     }
 
-    /** Fork: a phone (narrow screen) is never asked to become the launcher. */
+    /** A phone (narrow screen) is never asked to become the launcher. */
     private fun isPhone(context: Context): Boolean {
         val c = context.resources.configuration
         // A TV is never a phone: most 1080p TV boxes report a 540dp short side.
@@ -215,7 +215,7 @@ internal object LauncherSetup {
 
     /** At most one automatic native dialog per installation. Manual retries remain available. */
     fun takeAutomaticRoleRequest(context: Context): Intent? {
-        if (isPhone(context)) return null // Fork: a phone is not offered the launcher role
+        if (isPhone(context)) return null // A phone is not offered the launcher role
         val capabilities = LauncherCapabilities.detect(context)
         val prefs = preferences(context)
         if (capabilities.isDefaultHome || capabilities.accessibilityEnabled || capabilities.homeRoleHeld) {

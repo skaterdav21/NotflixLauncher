@@ -215,9 +215,9 @@ final class OpenVpn2Session implements OpenVpnEngine, OpenVpn2Management.Callbac
         } finally { closeDescriptor(descriptor); }
     }
 
-    @Override public void openTun(String[] addresses, String[] dns, int mtu) throws IOException {
+    @Override public void openTun(String[] addresses, String[] dns, String[] routes, int mtu) throws IOException {
         if (closing) throw new IOException("The OpenVPN connection ended.");
-        int descriptor = OpenVpnTun.establish(service, proxy, addresses, dns, mtu);
+        int descriptor = OpenVpnTun.establish(service, proxy, addresses, dns, routes, mtu);
         if (descriptor < 0) throw new IOException("The protected OpenVPN tunnel could not be established.");
         try (ParcelFileDescriptor tun = ParcelFileDescriptor.adoptFd(descriptor)) {
             if (closing) throw new IOException("The OpenVPN connection ended.");
@@ -248,6 +248,9 @@ final class OpenVpn2Session implements OpenVpnEngine, OpenVpn2Management.Callbac
     @Override public String lastDetail() { return detail; }
     @Override public TunnelTraffic statistics() {
         if (!isUp()) management.end();
+        else if (management.wantsStateQuery()) {
+            try { command("state\n"); } catch (IOException failed) { management.stateQueryFailed(); }
+        }
         return management.statistics();
     }
     @Override public boolean probe() { return AppVpnProbe.verify(service); }

@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -212,7 +211,7 @@ internal fun LiveTvPlayerPanel(
     paused: Boolean,
     controls: List<PanelControl>,
     focused: PanelControl?,
-    onControl: ((PanelControl) -> Unit)? = null, // Fork: a finger on a bar button (phone)
+    onControl: ((PanelControl) -> Unit)? = null, // A finger on a bar button (phone)
     captionsOn: Boolean,
     audioLabel: String,
     sizeLabel: String,
@@ -526,7 +525,7 @@ private fun RoundButton(icon: ImageVector, focused: Boolean, big: Boolean, conte
             .clip(CircleShape)
             .background(if (focused) Color.White else Color.White.copy(alpha = if (big) 0.18f else 0.10f))
             .border(if (focused) 3.dp else 0.dp, if (focused) Color.White.copy(alpha = 0.25f) else Color.Transparent, CircleShape)
-            .then(if (onTap != null) Modifier.clickable(onClick = onTap) else Modifier), // Fork: touch
+            .then(if (onTap != null) Modifier.clickable(onClick = onTap) else Modifier), // Touch
         contentAlignment = Alignment.Center
     ) {
         Icon(icon, contentDescription = contentDescription, tint = if (focused) Color(0xFF111111) else colors.TextPrimary, modifier = Modifier.size(if (big) 18.dp else 15.dp))

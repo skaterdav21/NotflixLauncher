@@ -2,9 +2,6 @@
 
 package com.nuvio.tv.ui.screens.home
 
-import android.content.ActivityNotFoundException
-import android.content.Intent
-import android.provider.Settings
 import android.view.KeyEvent as AndroidKeyEvent
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -24,10 +21,6 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Apps
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Settings
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -124,11 +117,12 @@ fun HomeSettingsDrawer(
                 modifier = Modifier
                     .align(Alignment.CenterEnd)
                     .fillMaxHeight()
-                    .width(500.dp)
+                    // Narrow enough that the tiles hug their labels ("Launcher settings" on one line or two).
+                    .width(440.dp)
                     .padding(24.dp)
                     .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { },
                 shape = RoundedCornerShape(24.dp),
-                colors = SurfaceDefaults.colors(containerColor = Color(0xFF16191E).copy(alpha = 0.96f)),
+                colors = SurfaceDefaults.colors(containerColor = com.nuvio.tv.ui.components.LauncherGlass),
                 border = Border(BorderStroke(1.dp, Color.White.copy(alpha = 0.12f)))
             ) {
                 when (mode) {

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sportsui_age_min">%1$d min</string>
+    <string name="sportsui_all">\"Todos\"</string>
+    <string name="sportsui_away">Fora</string>
+    <string name="sportsui_away_caps">FORA</string>
+    <string name="sportsui_back">Voltar</string>
+    <string name="sportsui_cancel">Cancelar</string>
+    <string name="sportsui_channel_caps">CANAL</string>
+    <string name="sportsui_channels">Canais</string>
+    <string name="sportsui_channels_from">\"Canais de\"</string>
+    <string name="sportsui_close">Fechar</string>
+    <string name="sportsui_delay_minutes">%1$d min</string>
+    <string name="sportsui_delay_off">\"Desativado\"</string>
+    <string name="sportsui_done">Concluído</string>
+    <string name="sportsui_edit">\"Editar\"</string>
+    <string name="sportsui_home">Início</string>
+    <string name="sportsui_home_caps">INÍCIO</string>
+    <string name="sportsui_in_use">\"Em uso\"</string>
+    <string name="sportsui_leagues_on_of">%1$d de %2$d ligadas</string>
+    <string name="sportsui_live">EM DIRETO</string>
+    <string name="sportsui_live_word">Em direto</string>
+    <string name="sportsui_multiview">Multiview</string>
+    <string name="sportsui_next">SEGUINTE</string>
+    <string name="sportsui_origin_home">Início</string>
+    <string name="sportsui_origin_live_tv">\"Live TV\"</string>
+    <string name="sportsui_origin_on_demand">\"On Demand\"</string>
+    <string name="sportsui_pinned">Fixado</string>
+    <string name="sportsui_probe_waiting">Aguardando</string>
+    <string name="sportsui_remove">\"Remover\"</string>
+    <string name="sportsui_results">RESULTADOS</string>
+    <string name="sportsui_save">Salvar</string>
+    <string name="sportsui_saved">\"Salvos\"</string>
+    <string name="sportsui_season">Temporada %1$s</string>
+    <string name="sportsui_sports">Desporto</string>
+    <string name="sportsui_starting_now">\"Começa agora\"</string>
+    <string name="sportsui_stat_away">FORA</string>
+    <string name="sportsui_stat_home">INÍCIO</string>
+    <string name="sportsui_this_week">ESTA SEMANA</string>
+    <string name="sportsui_this_week_title">Esta Semana</string>
+    <string name="sportsui_today">Hoje</string>
+    <string name="sportsui_today_caps">HOJE</string>
+    <string name="sportsui_watch">Assistir</string>
+</resources>

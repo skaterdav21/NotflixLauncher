@@ -9,7 +9,6 @@ package com.nuvio.tv.ui.components
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.contentTextDirection
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -41,7 +40,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.focusRestorer
-import androidx.compose.ui.focus.focusProperties
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.gestures.BringIntoViewSpec
 import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
@@ -67,6 +65,7 @@ import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
+import coil3.Image
 import coil3.compose.AsyncImage
 import com.nuvio.tv.domain.model.Collection
 import com.nuvio.tv.domain.model.CardDepthSurface
@@ -79,6 +78,8 @@ fun CollectionRowSection(
     collection: Collection,
     onFolderClick: (String, String) -> Unit,
     modifier: Modifier = Modifier,
+    /** Holding OK on a collection folder (null = nothing happens, as on Home). */
+    onFolderLongPress: ((String, String) -> Unit)? = null,
     listState: LazyListState = rememberLazyListState(),
     posterCardStyle: PosterCardStyle = PosterCardDefaults.Style,
     focusedItemIndex: Int = -1,
@@ -88,6 +89,7 @@ fun CollectionRowSection(
     rowFocusRequester: FocusRequester = remember { FocusRequester() }
 ) {
     val currentOnFolderClick by rememberUpdatedState(onFolderClick)
+    val currentOnFolderLongPress by rememberUpdatedState(onFolderLongPress)
     val currentOnItemFocused by rememberUpdatedState(onItemFocused)
     val currentOnFolderFocused by rememberUpdatedState(onFolderFocused)
     val itemFocusRequesters = remember { mutableMapOf<String, FocusRequester>() }
@@ -219,6 +221,7 @@ fun CollectionRowSection(
                         collection = collection,
                         posterCardStyle = posterCardStyle,
                         onClick = remember(collection.id, folder.id) { { currentOnFolderClick(collection.id, folder.id) } },
+                        onLongClick = if (onFolderLongPress == null) null else remember(collection.id, folder.id) { { currentOnFolderLongPress?.invoke(collection.id, folder.id); Unit } },
                         onFocused = remember(index, folder.id) {
                             {
                                 if (lastFocusedItemIndex != index) {
@@ -248,39 +251,33 @@ private fun FolderCard(
     onClick: () -> Unit,
     onFocused: () -> Unit,
     modifier: Modifier = Modifier,
-    focusRequester: FocusRequester = remember { FocusRequester() }
+    focusRequester: FocusRequester = remember { FocusRequester() },
+    onLongClick: (() -> Unit)? = null
 ) {
     val tileWidth: Dp
     val tileHeight: Dp
     var isFocused by remember { mutableStateOf(false) }
-    // The row's height is the shared Home tile's; the folder's shape only decides how wide it is
-    // (landscape is the tile itself).
-    val homeTile = rememberHomeTile()
     when (folder.tileShape) {
-        PosterShape.POSTER -> {
-            tileWidth = homeTile?.let { it.height * (2f / 3f) } ?: posterCardStyle.width
-            tileHeight = homeTile?.height ?: posterCardStyle.height
-        }
-        PosterShape.LANDSCAPE -> {
-            tileWidth = homeTile?.width ?: (posterCardStyle.width * (16f / 9f))
-            tileHeight = homeTile?.height ?: posterCardStyle.width
-        }
-        PosterShape.SQUARE -> {
-            tileWidth = homeTile?.height ?: posterCardStyle.width
-            tileHeight = homeTile?.height ?: posterCardStyle.width
-        }
+        PosterShape.POSTER -> { tileWidth = posterCardStyle.width; tileHeight = posterCardStyle.height }
+        PosterShape.LANDSCAPE -> { tileWidth = posterCardStyle.width * (16f / 9f); tileHeight = posterCardStyle.width }
+        PosterShape.SQUARE -> { tileWidth = posterCardStyle.width; tileHeight = posterCardStyle.width }
     }
 
     val shape = RoundedCornerShape(posterCardStyle.cornerRadius)
     val cardDepthStyle = LocalCardDepthStyle.current
+    val activeImageUrl = collectionFolderCardImageUrl(folder, isFocused)
+    val coverRequest = rememberCollectionFolderCover(activeImageUrl)
+    val loadedCover = remember(activeImageUrl) { mutableStateOf<Image?>(null) }
     val cardGlow = rememberArtworkBackedCardGlow(
-        imageUrl = folder.coverImageUrl,
+        cover = loadedCover.value,
+        isFocused = isFocused,
         fallbackSeed = "${collection.title}:${folder.title}:${folder.coverEmoji.orEmpty()}",
         enabled = collection.focusGlowEnabled
     )
 
     Card(
         onClick = onClick,
+        onLongClick = onLongClick,
         modifier = modifier
             .width(tileWidth)
             .height(tileHeight)
@@ -313,16 +310,18 @@ private fun FolderCard(
                     style = cardDepthStyle
                 )
         ) {
-            val activeImageUrl = collectionFolderCardImageUrl(folder, isFocused)
-            if (!activeImageUrl.isNullOrBlank()) {
+            if (coverRequest != null) {
                 AsyncImage(
-                    model = activeImageUrl,
+                    model = coverRequest,
                     contentDescription = if (folder.hideTitle) folder.title else null,
                     modifier = Modifier
                         .fillMaxSize()
                         .clip(shape),
-                    contentScale = ContentScale.FillBounds
+                    contentScale = ContentScale.FillBounds,
+                    onSuccess = { loadedCover.value = it.result.image }
                 )
+            } else if (folder.textCardTint != null) {
+                TextFolderCardFace(title = folder.title, tint = folder.textCardTint, locked = folder.textCardLocked)
             } else if (!folder.coverEmoji.isNullOrBlank()) {
                 Box(
                     modifier = Modifier.fillMaxSize(),
@@ -347,7 +346,7 @@ private fun FolderCard(
             }
 
             // GIF overlay: show on top of cover image or emoji, visible only once loaded
-            val gifFocus = com.nuvio.tv.ui.screens.home.rememberSettledFocus(isFocused) // Fork: GIF only on the card focus stops on
+            val gifFocus = com.nuvio.tv.ui.screens.home.rememberSettledFocus(isFocused) // GIF only on the card focus stops on
             val focusGifUrl = if (gifFocus && folder.focusGifEnabled) folder.focusGifUrl else null
             if (!focusGifUrl.isNullOrBlank()) {
                 var gifLoaded by remember(focusGifUrl) { mutableStateOf(false) }

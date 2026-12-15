@@ -126,14 +126,6 @@ class LocalTsPlaylistTrackerTest {
         } finally { unmockkObject(NetworkFolderStore) }
     }
 
-    /** Recording sources carry the per-channel audio delay wrapper; the HLS source is inside it. */
-    private fun hls(source: androidx.media3.exoplayer.source.MediaSource): HlsMediaSource =
-        (if (source is com.nuvio.tv.ui.screens.player.AudioDelayMediaSource) unwrapped(source) else source) as HlsMediaSource
-
-    private fun unwrapped(source: androidx.media3.exoplayer.source.WrappingMediaSource): Any? =
-        androidx.media3.exoplayer.source.WrappingMediaSource::class.java.getDeclaredField("mediaSource")
-            .apply { isAccessible = true }.get(source)
-
     private fun sourceTracker(kind: LiveTvTimeshift.Kind = LiveTvTimeshift.Kind.TS,
                               owner: String = "timeshift", uri: Uri = Uri.parse(playlist.toURI().toString())): HlsPlaylistTracker {
         val recorder = field(controller, owner)
@@ -180,6 +172,13 @@ class LocalTsPlaylistTrackerTest {
             File(directory, "$name.json").writeText(org.json.JSONObject(values).toString(2))
         }
     }
+
+    /** The HLS source under the player's audio-delay wrapper ([com.nuvio.tv.ui.screens.player.AudioDelayMediaSource]). */
+    private fun hls(source: androidx.media3.exoplayer.source.MediaSource): HlsMediaSource =
+        (if (source is androidx.media3.exoplayer.source.WrappingMediaSource) {
+            androidx.media3.exoplayer.source.WrappingMediaSource::class.java.getDeclaredField("mediaSource")
+                .apply { isAccessible = true }.get(source)
+        } else source) as HlsMediaSource
 
     private fun field(owner: Any, name: String): Any = owner.javaClass.getDeclaredField(name)
         .apply { isAccessible = true }.get(owner)!!
