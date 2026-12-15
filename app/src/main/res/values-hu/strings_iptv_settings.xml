@@ -37,7 +37,7 @@
     <string name="iptv_settings_playback">\"Lejátszás\"</string>
     <string name="iptv_settings_on_demand">\"On Demand\"</string>
     <string name="iptv_settings_movies_and_shows_from_your_provider">\"Filmek és sorozatok a szolgáltatódtól\"</string>
-    <string name="iptv_settings_how_live_tv_shows_up_in_the_rest">\"Hogyan jelenik meg a Live TV a Nuvio többi részében\"</string>
+    <string name="iptv_settings_how_live_tv_shows_up_in_the_rest">\"Hogyan jelenik meg a Live TV a Notflix többi részében\"</string>
     <string name="iptv_settings_integration">\"Integráció\"</string>
     <string name="iptv_settings_always">\"Mindig\"</string>
     <string name="iptv_settings_with_player_controls">\"Lejátszóvezérlőkkel\"</string>
@@ -387,15 +387,15 @@
     <string name="iptv_settings_clear_posters_and_show_info_2">\"Törlöd a borítóképeket és műsorinfókat?\"</string>
     <string name="iptv_settings_live_tv_forgets_every_poster_and_show_description">\"A Live TV elfelejt minden talált borítóképet és műsorleírást. Böngészés közben újra kikeresődnek a kiegészítőidből.\"</string>
     <string name="iptv_settings_posters_and_show_info_cleared">\"Borítóképek és műsorinfók törölve\"</string>
-    <string name="iptv_settings_home_screen_nuvio">\"Kezdőképernyő és Nuvio\"</string>
-    <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">\"A Live TV sor a Nuvio kezdőlapján belül, és a menü\"</string>
+    <string name="iptv_settings_home_screen_nuvio">\"Kezdőképernyő és Notflix\"</string>
+    <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">\"A Live TV sor a Notflix kezdőlapján belül, és a menü\"</string>
     <string name="iptv_settings_rows_on_your_tv_s_home_screen">\"Sorok a TV-d kezdőképernyőjén\"</string>
     <string name="iptv_settings_card_shape">\"Kártya alakja\"</string>
     <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">\"Illeszd a launchered sorához: Széles Google TV-hez és a legtöbb launcherhez, Magas borítóképsorokhoz, Négyzet négyzetes sorokhoz. Minden kártya mutatja a csatornát, mi megy és meddig.\"</string>
     <string name="iptv_settings_tall">\"Magas\"</string>
     <string name="iptv_settings_square">\"Négyzet\"</string>
     <string name="iptv_settings_wide">\"Széles\"</string>
-    <string name="iptv_settings_row_inside_nuvio_s_home_page">\"Sor a Nuvio kezdőlapján belül\"</string>
+    <string name="iptv_settings_row_inside_nuvio_s_home_page">\"Sor a Notflix kezdőlapján belül\"</string>
     <string name="iptv_settings_live_tv_row_on_the_home_screen">\"Live TV sor a kezdőképernyőn\"</string>
     <string name="iptv_settings_for_this_profile_tucked_above_your_top_row">\"Ehhez a profilhoz. A felső sorod fölé rejtve: nyomd meg a Fel gombot a megjelenítéséhez.\"</string>
     <string name="iptv_settings_channels_in_the_row">\"Csatornák a sorban\"</string>
@@ -423,7 +423,7 @@
     <string name="iptv_settings_search_from_the_guide_shows">\"Keresés a műsorújságból mutatja\"</string>
     <string name="iptv_settings_channels_and_shows_in_the_guide">\"Csatornák és műsorok a műsorújságban\"</string>
     <string name="iptv_settings_movies_series_2">\"Filmek és sorozatok\"</string>
-    <string name="iptv_settings_titles_from_your_nuvio_addons">\"Címek a Nuvio kiegészítőidből\"</string>
+    <string name="iptv_settings_titles_from_your_nuvio_addons">\"Címek a Notflix kiegészítőidből\"</string>
     <string name="iptv_settings_your_provider_s_own_movies_and_series">\"A szolgáltatód saját filmjei és sorozatai\"</string>
     <string name="iptv_settings_search_from_on_demand_shows">\"Keresés az On Demandból mutatja\"</string>
     <string name="iptv_settings_streams_list">\"Streamlista\"</string>
@@ -639,7 +639,7 @@
     <string name="iptv_settings_advanced_provider_settings">\"Speciális szolgáltatói beállítások\"</string>
     <string name="iptv_settings_only_enter_values_supplied_by_your_provider">\"Csak a szolgáltatód által megadott értékeket add meg\"</string>
     <string name="iptv_settings_adds_the_provider_s_live_channels_to_the">\"Hozzáadja a szolgáltató élő csatornáit a TV-műsorújsághoz\"</string>
-    <string name="iptv_settings_adds_the_provider_s_movies_and_series_to">\"Hozzáadja a szolgáltató filmjeit és sorozatait az On Demandhoz és a Nuvio streamlistájához\"</string>
+    <string name="iptv_settings_adds_the_provider_s_movies_and_series_to">\"Hozzáadja a szolgáltató filmjeit és sorozatait az On Demandhoz és a Notflix streamlistájához\"</string>
     <string name="iptv_settings_this_tv_s_live_tv_setup_playlists_guides">\"Ennek a TV-nek a Live TV-beállításai (lejátszási listák, műsorújságok, kedvencek és beállítások) lecserélődnek a Google Drive-odon lévő másolatra.\"</string>
     <string name="iptv_settings_1_s_checking_when_it_was_saved">\"%1$s\\n\\nAnnak ellenőrzése, mikor mentették…\"</string>
     <string name="iptv_settings_less_than_an_hour_ago">\"kevesebb mint egy órája\"</string>

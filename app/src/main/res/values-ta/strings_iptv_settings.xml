@@ -37,7 +37,7 @@
     <string name="iptv_settings_playback">\"இயக்கம்\"</string>
     <string name="iptv_settings_on_demand">\"On Demand\"</string>
     <string name="iptv_settings_movies_and_shows_from_your_provider">\"உங்கள் வழங்குநரிடமிருந்து திரைப்படங்கள் மற்றும் நிகழ்ச்சிகள்\"</string>
-    <string name="iptv_settings_how_live_tv_shows_up_in_the_rest">\"Nuvio இன் மீதமுள்ள பகுதியில் Live TV எப்படி தோன்றுகிறது\"</string>
+    <string name="iptv_settings_how_live_tv_shows_up_in_the_rest">\"Notflix இன் மீதமுள்ள பகுதியில் Live TV எப்படி தோன்றுகிறது\"</string>
     <string name="iptv_settings_integration">\"ஒருங்கிணைப்பு\"</string>
     <string name="iptv_settings_always">\"எப்போதும்\"</string>
     <string name="iptv_settings_with_player_controls">\"பிளேயர் கட்டுப்பாடுகளுடன்\"</string>
@@ -387,7 +387,7 @@
     <string name="iptv_settings_clear_posters_and_show_info_2">\"போஸ்டர்கள் மற்றும் நிகழ்ச்சித் தகவலை அழிக்கவா?\"</string>
     <string name="iptv_settings_live_tv_forgets_every_poster_and_show_description">\"Live TV அது கண்டறிந்த ஒவ்வொரு போஸ்டரையும் நிகழ்ச்சி விளக்கத்தையும் மறந்துவிடுகிறது. நீங்கள் உலாவும் போது அவை உங்கள் ஆடான்களிலிருந்து மீண்டும் பார்க்கப்படுகின்றன.\"</string>
     <string name="iptv_settings_posters_and_show_info_cleared">\"போஸ்டர்களும் நிகழ்ச்சி தகவலும் அழிக்கப்பட்டன\"</string>
-    <string name="iptv_settings_home_screen_nuvio">\"முகப்புத் திரை &amp; Nuvio\"</string>
+    <string name="iptv_settings_home_screen_nuvio">\"முகப்புத் திரை &amp; Notflix\"</string>
     <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">\"Nuvio-இன் முகப்புப் பக்கத்திற்குள் உள்ள Live TV வரிசையும் மெனுவும்\"</string>
     <string name="iptv_settings_rows_on_your_tv_s_home_screen">\"உங்கள் TV-இன் முகப்புத் திரையில் உள்ள வரிசைகள்\"</string>
     <string name="iptv_settings_card_shape">\"அட்டை வடிவம்\"</string>
@@ -423,7 +423,7 @@
     <string name="iptv_settings_search_from_the_guide_shows">\"வழிகாட்டியிலிருந்து தேடல் காட்டுகிறது\"</string>
     <string name="iptv_settings_channels_and_shows_in_the_guide">\"வழிகாட்டியில் உள்ள சேனல்களும் நிகழ்ச்சிகளும்\"</string>
     <string name="iptv_settings_movies_series_2">\"திரைப்படங்கள் &amp; தொடர்கள்\"</string>
-    <string name="iptv_settings_titles_from_your_nuvio_addons">\"உங்கள் Nuvio ஆட்ஆன்களிலிருந்து தலைப்புகள்\"</string>
+    <string name="iptv_settings_titles_from_your_nuvio_addons">\"உங்கள் Notflix ஆட்ஆன்களிலிருந்து தலைப்புகள்\"</string>
     <string name="iptv_settings_your_provider_s_own_movies_and_series">\"உங்கள் வழங்குநரின் சொந்தத் திரைப்படங்களும் தொடர்களும்\"</string>
     <string name="iptv_settings_search_from_on_demand_shows">\"On Demand-இலிருந்து தேடல் காட்டுகிறது\"</string>
     <string name="iptv_settings_streams_list">\"ஸ்ட்ரீம்கள் பட்டியல்\"</string>
@@ -591,13 +591,13 @@
     <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">\"இந்த TV-இல் ஒத்திசைவதை நிறுத்தவும் (உங்கள் காப்புப்பிரதி Drive-இல் இருக்கும்)\"</string>
     <string name="iptv_settings_sign_in_to_nuvio_to_use_it">\"அதைப் பயன்படுத்த Nuvio-இல் உள்நுழையவும்\"</string>
     <string name="iptv_settings_setup_sync">\"அமைப்பு ஒத்திசைவு\"</string>
-    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">\"உங்கள் Nuvio கணக்கில் உள்நுழையவும் (அமைப்புகள் → கணக்கு) மற்றும் உங்கள் Live TV அமைப்பு நீங்கள் உள்நுழையும் ஒவ்வொரு TV-க்கும் உங்களைப் பின்தொடரும். வேறு எதையும் அமைக்க வேண்டாம்.\"</string>
+    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">\"உங்கள் Notflix கணக்கில் உள்நுழையவும் (அமைப்புகள் → கணக்கு) மற்றும் உங்கள் Live TV அமைப்பு நீங்கள் உள்நுழையும் ஒவ்வொரு TV-க்கும் உங்களைப் பின்தொடரும். வேறு எதையும் அமைக்க வேண்டாம்.\"</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">\"உங்கள் பிளேலிஸ்ட்கள் (அவற்றின் உள்நுழைவுகள் உட்பட), வழிகாட்டிகள், பிடித்தவை, விளையாட்டு மற்றும் காலண்டர் தேர்வுகள் மற்றும் Live TV அமைப்புகள் சேமிக்கப்பட்டு, நீங்கள் உள்நுழையும் ஒவ்வொரு சாதனத்திலும் ஒரே மாதிரியாக வைக்கப்படும். அது இயக்கப்பட்டவுடன், என்ன சேர்க்கப்படும் என்பதை நீங்கள் தேர்ந்தெடுக்கிறீர்கள்.\"</string>
     <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">\"இந்த TV-இன் அமைப்பைச் சேமித்து ஒவ்வொரு சாதனத்தையும் ஒரே மாதிரியாக வைக்கவும்\"</string>
     <string name="iptv_settings_import_from_google_drive_2">\"Google Drive-இலிருந்து இறக்குமதி செய்யவும்\"</string>
     <string name="iptv_settings_bring_your_google_drive_backup_over_to_this">\"உங்கள் Google Drive காப்புப்பிரதியை இந்த TV-க்குக் கொண்டு வந்து சேமிக்கவும்\"</string>
     <string name="iptv_settings_keeps_your_playlists_and_settings_the_same_on">\"நீங்கள் உள்நுழையும் ஒவ்வொரு சாதனத்திலும் உங்கள் பிளேலிஸ்ட்களையும் அமைப்புகளையும் ஒரே மாதிரியாக வைத்திருக்கிறது.\"</string>
-    <string name="iptv_settings_the_nuvio_sign_in_this_setup_follows">\"இந்த அமைப்பு பின்பற்றும் Nuvio உள்நுழைவு\"</string>
+    <string name="iptv_settings_the_nuvio_sign_in_this_setup_follows">\"இந்த அமைப்பு பின்பற்றும் Notflix உள்நுழைவு\"</string>
     <string name="iptv_settings_signed_in">\"உள்நுழைந்துள்ளது\"</string>
     <string name="iptv_settings_what_to_sync">\"எதை ஒத்திசைக்க வேண்டும்\"</string>
     <string name="iptv_settings_sync_now">\"இப்போது ஒத்திசைக்கவும்\"</string>
@@ -655,7 +655,7 @@
     <string name="iptv_settings_last">\"கடைசி\"</string>
     <string name="iptv_settings_live_tv_channels">\"Live TV சேனல்கள்\"</string>
     <string name="iptv_settings_on_demand_your_provider">\"On Demand (உங்கள் வழங்குநர்)\"</string>
-    <string name="iptv_settings_nuvio_catalogs_addons">\"Nuvio பட்டியல்கள் (ஆட்ஆன்கள்)\"</string>
+    <string name="iptv_settings_nuvio_catalogs_addons">\"Notflix பட்டியல்கள் (ஆட்ஆன்கள்)\"</string>
     <string name="iptv_settings_up_down_to_move_it_ok_to_put">\"அதை நகர்த்த மேல் / கீழ், இங்கே வைக்க OK\"</string>
     <string name="iptv_settings_moving">\"நகர்த்துகிறது\"</string>
     <string name="iptv_settings_source_counts">\"%1$s · %2$s\"</string>

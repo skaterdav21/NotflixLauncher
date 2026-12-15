@@ -213,7 +213,7 @@
     <string name="update_channel_beta_description">Tidiga versioner som kan innehålla fel, göra att funktioner slutar fungera eller bete sig oväntat.</string>
     <string name="about_privacy_policy">Integritetspolicy</string>
     <string name="about_privacy_policy_subtitle">Visa vår integritetspolicy</string>
-    <string name="support_nuvio_name">Stöd Nuvio</string>
+    <string name="support_nuvio_name">Stöd Notflix</string>
     <string name="about_supporters_contributors_subtitle">Stöd projektet och se vilka som har bidragit</string>
     <string name="about_licenses_attributions">Licenser och erkännanden</string>
     <string name="about_licenses_attributions_subtitle">Datakällor, tack och Android-licenser</string>
@@ -265,7 +265,7 @@
     <string name="tracking_accounts_title">Konton</string>
     <string name="tracking_accounts_subtitle">Anslut och hantera tjänster för visningshistorik</string>
     <string name="tracking_sources_title">Källor</string>
-    <string name="tracking_sources_subtitle">Välj varifrån Nuvio hämtar ditt bibliotek och dina uppspelningspositioner. Det du tittar på registreras hos alla anslutna tjänster.</string>
+    <string name="tracking_sources_subtitle">Välj varifrån Notflix hämtar ditt bibliotek och dina uppspelningspositioner. Det du tittar på registreras hos alla anslutna tjänster.</string>
     <string name="tracking_trakt_features_title">Trakt-funktioner</string>
     <string name="tracking_trakt_features_subtitle">Historik, recensioner och rekommendationer från Trakt</string>
     <string name="tracking_simkl_features_title">Simkl-funktioner</string>
@@ -303,8 +303,8 @@
     <string name="tracking_status_connecting">Ansluter</string>
     <string name="tracking_finish_connection">Slutför godkännandet av anslutningen</string>
     <string name="tracking_connecting_provider">Ansluter till %1$s…</string>
-    <string name="tracking_watch_progress_dialog_subtitle">Välj vilken tjänst Nuvio ska hämta uppspelningspositioner och Fortsätt titta från. Det du tittar på registreras fortfarande hos alla anslutna tjänster.</string>
-    <string name="tracking_library_source_dialog_subtitle">Välj vilken tjänst Nuvio ska hämta ditt bibliotek från. Det du tittar på registreras hos alla anslutna tjänster.</string>
+    <string name="tracking_watch_progress_dialog_subtitle">Välj vilken tjänst Notflix ska hämta uppspelningspositioner och Fortsätt titta från. Det du tittar på registreras fortfarande hos alla anslutna tjänster.</string>
+    <string name="tracking_library_source_dialog_subtitle">Välj vilken tjänst Notflix ska hämta ditt bibliotek från. Det du tittar på registreras hos alla anslutna tjänster.</string>
     <string name="tracking_trakt_progress_required">Tillgängligt när Trakt är källa för uppspelningspositioner</string>
     <string name="trakt_name">Trakt</string>
     <string name="simkl_name">Simkl</string>
@@ -337,7 +337,7 @@
     <string name="action_close">Stäng</string>
     <!-- SupportersContributorsScreen -->
     <string name="supporters_contributors_back_button">Tillbaka till detaljer</string>
-    <string name="supporter_membership_title">Stödmedlemskap i Nuvio</string>
+    <string name="supporter_membership_title">Stödmedlemskap i Notflix</string>
     <string name="supporter_membership_description">Ditt stöd hjälper till att betala för infrastrukturen och den fortsatta utvecklingen, så att Nuvios grundfunktioner kan förbli gratis för alla.</string>
     <string name="supporter_membership_view">Visa medlemskap</string>
     <string name="supporter_membership_manage">Hantera medlemskap</string>
@@ -365,13 +365,13 @@
     <string name="supporters_error_title">Kunde inte ladda supportrar</string>
     <string name="supporters_level_supporter">Supporter</string>
     <string name="supporters_level_supporter_plus">Supporter+</string>
-    <string name="supporters_since">Stöder Nuvio sedan %1$s</string>
-    <string name="supporters_since_unknown">Stolt stödmedlem i Nuvio</string>
+    <string name="supporters_since">Stöder Notflix sedan %1$s</string>
+    <string name="supporters_since_unknown">Stolt stödmedlem i Notflix</string>
     <string name="supporters_open_donations">Öppna donationssidan</string>
     <string name="sponsors_loading">Läser in sponsorer…</string>
     <string name="sponsors_empty">Inga sponsorer har hittats än.</string>
     <string name="sponsors_error_title">Det gick inte att läsa in sponsorerna</string>
-    <string name="sponsors_detail_copy">Sponsorerna hjälper Nuvio att utvecklas genom att stödja olika delar av arbetet.</string>
+    <string name="sponsors_detail_copy">Sponsorerna hjälper Notflix att utvecklas genom att stödja olika delar av arbetet.</string>
     <string name="sponsors_channel_unavailable">Sponsorns kanal är inte tillgänglig.</string>
     <string name="sponsors_open_channel">Öppna sponsorns kanal</string>
     <string name="contributors_loading">Laddar GitHub-bidragsgivare…</string>
@@ -904,7 +904,7 @@
     <string name="debrid_disconnect">Koppla från</string>
     <string name="debrid_device_auth_connected">%1$s är ansluten på den här enheten.</string>
     <string name="debrid_device_auth_starting">Startar säker inloggning…</string>
-    <string name="debrid_device_auth_instructions">Skanna QR-koden och ange koden för att godkänna Nuvio.</string>
+    <string name="debrid_device_auth_instructions">Skanna QR-koden och ange koden för att godkänna Notflix.</string>
     <string name="debrid_device_auth_waiting">Väntar på godkännande…</string>
     <string name="debrid_device_auth_failed">Det gick inte att starta inloggningen.</string>
     <string name="debrid_device_auth_missing_configuration">Den här inloggningsmetoden är inte konfigurerad i den här versionen.</string>
@@ -1069,7 +1069,7 @@
     <string name="trakt_stat_watched_hours">Tittartid i timmar</string>
     <string name="trakt_disconnect">Koppla från</string>
     <string name="trakt_disconnect_title">Koppla från Trakt?</string>
-    <string name="trakt_disconnect_subtitle">Detta kopplar från ditt Trakt-konto från Nuvio.</string>
+    <string name="trakt_disconnect_subtitle">Detta kopplar från ditt Trakt-konto från Notflix.</string>
     <string name="trakt_cw_window_title">Tidsintervall för Fortsätt titta</string>
     <string name="trakt_cw_window_subtitle">Välj hur långt tillbaka i Trakt-historiken Fortsätt titta ska söka.</string>
     <string name="trakt_all_history">All historik</string>
@@ -1650,7 +1650,7 @@
     <string name="catalog_see_all_empty_title">Inga objekt tillgängliga</string>
     <string name="catalog_see_all_empty_subtitle">Prova en annan katalog eller kom tillbaka senare</string>
     <!-- LayoutSelectionScreen -->
-    <string name="layout_selection_welcome">Välkommen till Nuvio</string>
+    <string name="layout_selection_welcome">Välkommen till Notflix</string>
     <string name="layout_selection_subtitle">Välj layout för startsidan</string>
     <string name="layout_selection_continue">Fortsätt</string>
     <!-- UpdatePromptDialog -->
@@ -2020,7 +2020,7 @@
     <!-- Missing: AddonManager -->
     <string name="addon_install_success">%1$s har installerats</string>
     <string name="addon_tracking_consent_title">Spårningstillägg</string>
-    <string name="addon_tracking_consent_body">%1$s är ett spårningstillägg. Nuvio skickar information till tillägget om vad du spelar upp, pausar och stoppar samt uppspelningspositionen, vad du lägger till i eller tar bort från biblioteket och vad du markerar som sett eller osett. Informationen skickas utanför Nuvio och hanteras av tilläggets utvecklare och den tjänst som tillägget ansluter till.</string>
+    <string name="addon_tracking_consent_body">%1$s är ett spårningstillägg. Notflix skickar information till tillägget om vad du spelar upp, pausar och stoppar samt uppspelningspositionen, vad du lägger till i eller tar bort från biblioteket och vad du markerar som sett eller osett. Informationen skickas utanför Notflix och hanteras av tilläggets utvecklare och den tjänst som tillägget ansluter till.</string>
     <string name="addon_tracking_consent_checkbox">Jag samtycker till att dela min visningsaktivitet och mitt bibliotek med det här tillägget</string>
     <string name="addon_tracking_consent_checked">Markerat</string>
     <string name="addon_tracking_consent_unchecked">Omarkerat</string>
@@ -2159,7 +2159,7 @@
     <string name="settings_advanced_subtitle">Prestanda, navigering, cache och diagnostik</string>
     <string name="experience_mode_essential">Grundläge</string>
     <string name="experience_mode_advanced">Avancerat läge</string>
-    <string name="experience_mode_choose_title">Välj hur du vill använda Nuvio</string>
+    <string name="experience_mode_choose_title">Välj hur du vill använda Notflix</string>
     <string name="experience_mode_choose_subtitle">Börja enkelt eller lås upp alla anpassningsmöjligheter. Du kan ändra när som helst.</string>
     <string name="experience_mode_essential_card_subtitle">Grundläggande inställningar, tillägg, uppspelningsinställningar, Trakt och kontoinställningar.</string>
     <string name="experience_mode_advanced_card_subtitle">Alla inställningar för layout, katalogordning, samlingar, insticksmoduler och diagnostik.</string>
@@ -2320,7 +2320,7 @@
     <string name="playback_player_auto">Automatiskt (Bäst för innehåll)</string>
     <string name="playback_player_auto_desc">ExoPlayer för filmer och serier · MPV för anime</string>
     <!-- App name -->
-    <string name="app_name">Nuvio</string>
+    <string name="app_name">Notflix</string>
     <string name="tv_channel_continue_watching">Fortsätt titta</string>
 
     <!-- WebConfigServers -->
@@ -2463,7 +2463,7 @@
     <string name="appearance_settings_style">Inställningarnas utseende</string>
     <string name="appearance_settings_style_subtitle">Välj hur inställningarna ska visas</string>
     <string name="appearance_launcher_artwork">Appens ikon och banner</string>
-    <string name="appearance_launcher_artwork_subtitle">Välj hur Nuvio ska visas på TV:ns startskärm</string>
+    <string name="appearance_launcher_artwork_subtitle">Välj hur Notflix ska visas på TV:ns startskärm</string>
     <string name="ambient_mode_title">Viloläge med bilder</string>
     <string name="ambient_mode_subtitle">Visa bilder från dina kataloger när TV:n inte används</string>
     <string name="ambient_mode_enabled_subtitle">Visa bakgrundsbilder i helskärm när fjärrkontrollen inte har använts på ett tag</string>
@@ -2483,7 +2483,7 @@
     <string name="appearance_app_icon_picker_title">Välj appikon och banner</string>
     <string name="appearance_app_icon_picker_subtitle">Varje stil har en kvadratisk ikon och en matchande TV-banner</string>
     <string name="appearance_app_icon_confirmation_title">Vill du byta appikon?</string>
-    <string name="appearance_app_icon_confirmation_message">Om du byter till %1$s stängs Nuvio. Du kan behöva starta om enheten för att den nya TV-bannern ska visas. Välj OK för att fortsätta.</string>
+    <string name="appearance_app_icon_confirmation_message">Om du byter till %1$s stängs Notflix. Du kan behöva starta om enheten för att den nya TV-bannern ska visas. Välj OK för att fortsätta.</string>
     <string name="appearance_app_icon_change_failed">Det gick inte att ändra ikonen och bannern. Försök igen.</string>
     <string name="appearance_app_icon_original">Original</string>
     <string name="appearance_app_icon_arctic_blue">Isblå</string>
@@ -2524,7 +2524,7 @@
     <string name="autoplay_fallback_next_source_blocked_by_engine_switch">Stäng först av automatiskt byte av uppspelningsmotor vid startfel.</string>
     <string name="player_error_source_startup_timeout">Källan startade inte inom %1$d sekunder.</string>
     <string name="playback_release_decoder_on_background">Frigör avkodaren i bakgrunden</string>
-    <string name="playback_release_decoder_on_background_sub">Frigör videoavkodaren när Nuvio hamnar i bakgrunden. Aktivera detta om ett avkodningsfel stoppar uppspelningen när du återvänder till appen. Spelaren läses in på nytt när du kommer tillbaka, även efter att skärmsläckaren har varit igång.</string>
+    <string name="playback_release_decoder_on_background_sub">Frigör videoavkodaren när Notflix hamnar i bakgrunden. Aktivera detta om ett avkodningsfel stoppar uppspelningen när du återvänder till appen. Spelaren läses in på nytt när du kommer tillbaka, även efter att skärmsläckaren har varit igång.</string>
     <string name="playback_external_forward_subtitles">Skicka undertexter till extern spelare</string>
     <string name="playback_external_forward_subtitles_sub">Hämta undertexter på ditt föredragna språk från tilläggen och skicka dem till den externa spelaren.</string>
     <string name="playback_external_send_skip_segments">Skicka tidskoder för intro och avslutning</string>
@@ -2576,7 +2576,7 @@
     <string name="qr_login_success">Inloggning lyckades</string>
     <string name="qr_login_exchange_failed">Kunde inte slutföra QR-inloggning</string>
     <string name="trakt_library_source_title">Bibliotekskälla</string>
-    <string name="trakt_library_source_subtitle">Välj vilken källa Nuvio ska läsa ditt bibliotek från.</string>
+    <string name="trakt_library_source_subtitle">Välj vilken källa Notflix ska läsa ditt bibliotek från.</string>
     <string name="trakt_library_source_dialog_title">Bibliotekskälla</string>
     <string name="trakt_library_source_nuvio">Nuvio-bibliotek</string>
 
@@ -2587,7 +2587,7 @@
     <string name="addon_qr_collections_scan_instruction">Skanna med din telefon för att hantera samlingar</string>
     <!-- StreamScreen / P2P -->
     <string name="p2p_consent_title">P2P-streaming</string>
-    <string name="p2p_consent_body">Den här strömmen använder P2P-teknik (peer-to-peer). När du aktiverar P2P bekräftar och godkänner du följande:\n\n• Din IP-adress blir synlig för andra noder i nätverket.\n• Du ansvarar själv för vilket innehåll du tar del av.\n• Du bekräftar att du har rätt att strömma innehållet enligt den lagstiftning som gäller där du befinner dig.\n• Nuvio varken lagrar, distribuerar eller kontrollerar något P2P-innehåll.\n• Nuvio tar inget ansvar för eventuella rättsliga följder av din användning av P2P-strömning.\n\nDu använder funktionen helt på egen risk. Du kan stänga av P2P när som helst i inställningarna.</string>
+    <string name="p2p_consent_body">Den här strömmen använder P2P-teknik (peer-to-peer). När du aktiverar P2P bekräftar och godkänner du följande:\n\n• Din IP-adress blir synlig för andra noder i nätverket.\n• Du ansvarar själv för vilket innehåll du tar del av.\n• Du bekräftar att du har rätt att strömma innehållet enligt den lagstiftning som gäller där du befinner dig.\n• Notflix varken lagrar, distribuerar eller kontrollerar något P2P-innehåll.\n• Notflix tar inget ansvar för eventuella rättsliga följder av din användning av P2P-strömning.\n\nDu använder funktionen helt på egen risk. Du kan stänga av P2P när som helst i inställningarna.</string>
     <string name="p2p_consent_enable">Aktivera P2P</string>
     <string name="p2p_consent_cancel">Avbryt</string>
     <string name="settings_p2p_title">P2P-streaming</string>
@@ -2850,7 +2850,7 @@
     <string name="cd_expand">Expandera %1$s</string>
     <string name="cd_collapse">Fäll ihop %1$s</string>
     <string name="cd_qr_login">QR-kod för inloggning</string>
-    <string name="cd_nuvio">Nuvio</string>
+    <string name="cd_nuvio">Notflix</string>
 
     <!-- Debug -->
     <string name="debug_signin_success">Inloggad</string>
@@ -3003,7 +3003,7 @@
     <string name="collections_editor_tmdb_list_helper">Exempel: https://www.themoviedb.org/list/8504994 eller 8504994.</string>
     <string name="collections_editor_tmdb_person_id">Personens id</string>
     <string name="collections_editor_tmdb_person_helper">Exempel: https://www.themoviedb.org/person/31-tom-hanks eller 31.</string>
-    <string name="collections_editor_tmdb_title_helper">Visas som namn på raden eller fliken. Om fältet är tomt skapar Nuvio ett namn utifrån källan.</string>
+    <string name="collections_editor_tmdb_title_helper">Visas som namn på raden eller fliken. Om fältet är tomt skapar Notflix ett namn utifrån källan.</string>
     <string name="collections_editor_tmdb_quick_genres">Snabbval för genrer</string>
     <string name="collections_editor_tmdb_quick_languages">Snabbval för språk</string>
     <string name="collections_editor_tmdb_quick_countries">Snabbval för länder</string>
@@ -3269,9 +3269,9 @@
     <string name="simkl_visit">Besök Simkl</string>
     <string name="simkl_sync_info_action">Så fungerar synkroniseringen</string>
     <string name="simkl_sync_info_title">Så fungerar synkroniseringen med Simkl</string>
-    <string name="simkl_sync_info_description">Nuvio söker automatiskt efter ändringar hos Simkl med minst %1$d minuters mellanrum. Det kan ta så lång tid innan ändringar som du gör i en annan app eller på Simkls webbplats visas här.</string>
-    <string name="simkl_sync_info_activity">Vid varje uppdatering kontrollerar Nuvio först om Simkl har några ändringar och hämtar sedan bara dessa. Det följer Simkls API-regler, minskar datatrafiken och hjälper till att hålla tjänsten stabil.</string>
-    <string name="simkl_sync_info_manual">Ändringar du gör i Nuvio skickas direkt till Simkl. Välj Synkronisera nu om du vill söka efter ändringar hos Simkl tidigare.</string>
+    <string name="simkl_sync_info_description">Notflix söker automatiskt efter ändringar hos Simkl med minst %1$d minuters mellanrum. Det kan ta så lång tid innan ändringar som du gör i en annan app eller på Simkls webbplats visas här.</string>
+    <string name="simkl_sync_info_activity">Vid varje uppdatering kontrollerar Notflix först om Simkl har några ändringar och hämtar sedan bara dessa. Det följer Simkls API-regler, minskar datatrafiken och hjälper till att hålla tjänsten stabil.</string>
+    <string name="simkl_sync_info_manual">Ändringar du gör i Notflix skickas direkt till Simkl. Välj Synkronisera nu om du vill söka efter ändringar hos Simkl tidigare.</string>
     <string name="simkl_sync_info_library_statuses">Serier på Simkls listor On Hold (pausade) eller Dropped (avbrutna) döljs från Fortsätt titta så länge de finns kvar på någon av listorna.</string>
     <string name="simkl_sync_info_docs">Läs guiden om synkronisering med Simkl</string>
     <string name="error_open_browser_failed">Det gick inte att öppna webbläsaren</string>
@@ -3895,7 +3895,7 @@
     <string name="usenet_sources_title">Inbyggda Usenet-källor</string>
     <string name="usenet_builtin_enabled">Sök med inbyggda indexeringstjänster</string>
     <string name="usenet_builtin_description">Hitta NZB-filer och spela upp innehållet direkt via dina leverantörer. Inloggningsuppgifterna sparas i den här profilen på enheten.</string>
-    <string name="usenet_notice_body">Nuvio ansluter direkt från den här enheten till dina indexeringstjänster och Usenet-leverantörer med dina egna konton. Ingen trafik går via Nuvio eller någon delad server.\n\n• Indexeringstjänsterna och leverantörerna ser enhetens IP-adress, precis som när du använder andra appar hemma.\n• API-nycklar och inloggningsuppgifter sparas lokalt i den här profilen.\n• Varje sökning gör API-anrop till alla aktiverade indexeringstjänster. Ge tjänster med låga gränser en lägre prioritet och aktivera Använd lägre prioritet endast som reserv.\n• Varje indexeringstjänst och leverantör har egna regler och gränser som fortfarande gäller.</string>
+    <string name="usenet_notice_body">Notflix ansluter direkt från den här enheten till dina indexeringstjänster och Usenet-leverantörer med dina egna konton. Ingen trafik går via Notflix eller någon delad server.\n\n• Indexeringstjänsterna och leverantörerna ser enhetens IP-adress, precis som när du använder andra appar hemma.\n• API-nycklar och inloggningsuppgifter sparas lokalt i den här profilen.\n• Varje sökning gör API-anrop till alla aktiverade indexeringstjänster. Ge tjänster med låga gränser en lägre prioritet och aktivera Använd lägre prioritet endast som reserv.\n• Varje indexeringstjänst och leverantör har egna regler och gränser som fortfarande gäller.</string>
     <string name="usenet_notice_turn_on">Aktivera</string>
     <string name="usenet_add_provider">Lägg till NNTP-leverantör</string>
     <string name="usenet_add_indexer">Lägg till Newznab-indexeringstjänst</string>
@@ -4025,9 +4025,9 @@
     <string name="usenet_sources_save_error">Det gick inte att läsa in eller spara Usenet-källorna. Kontrollera enhetens lagringsutrymme och försök igen.</string>
     <string name="usenet_user_agent">User-Agent</string>
     <string name="usenet_search_user_agent">User-Agent vid sökning och API-anrop</string>
-    <string name="usenet_search_user_agent_description">Hur Nuvio identifierar sig vid sökningar hos indexeringstjänster, kontroll av tjänsternas funktioner och anslutningstester. Ändra bara om en indexeringstjänst ber dig.</string>
+    <string name="usenet_search_user_agent_description">Hur Notflix identifierar sig vid sökningar hos indexeringstjänster, kontroll av tjänsternas funktioner och anslutningstester. Ändra bara om en indexeringstjänst ber dig.</string>
     <string name="usenet_download_user_agent">User-Agent vid NZB-hämtningar</string>
-    <string name="usenet_download_user_agent_description">Hur Nuvio identifierar sig när NZB-filer hämtas. Tilläggets eget User-Agent-värde har företräde. Ändra bara om en indexeringstjänst ber dig.</string>
+    <string name="usenet_download_user_agent_description">Hur Notflix identifierar sig när NZB-filer hämtas. Tilläggets eget User-Agent-värde har företräde. Ändra bara om en indexeringstjänst ber dig.</string>
     <string name="usenet_user_agent_default">%1$s (standard)</string>
     <string name="usenet_user_agent_invalid">Använd oformaterad text på en enda rad med högst 256 tecken.</string>
     <string name="usenet_user_agent_reset">Återställ till standardvärde</string>

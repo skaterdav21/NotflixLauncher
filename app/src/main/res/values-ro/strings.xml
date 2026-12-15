@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Nuvio</string>
+    <string name="app_name">Notflix</string>
     <string name="tv_channel_continue_watching">Continuă vizionarea</string>
     <string name="type_movie">Film</string>
     <string name="type_movies">Filme</string>
@@ -99,7 +99,7 @@
 
     <string name="home_no_addons">Niciun addon instalat. Adaugă unul pentru a începe.</string>
     <string name="home_no_catalog_addons">Niciun addon de catalog instalat. Instalează un addon de catalog pentru a vedea conținut.</string>
-    <string name="auth_notice_nuvio_logged_out">Ai fost deconectat de la Nuvio. Conectează-te din nou.</string>
+    <string name="auth_notice_nuvio_logged_out">Ai fost deconectat de la Notflix. Conectează-te din nou.</string>
     <string name="auth_notice_trakt_logged_out">Ai fost deconectat de la Trakt. Reconectează-te.</string>
     <string name="error_generic">A apărut o eroare</string>
 
@@ -371,7 +371,7 @@
     <string name="appearance_settings_style">Stil setări</string>
     <string name="appearance_settings_style_subtitle">Alege cum sunt afișate ecranele de setări</string>
     <string name="appearance_launcher_artwork">Grafică launcher</string>
-    <string name="appearance_launcher_artwork_subtitle">Alege cum apare Nuvio pe ecranul principal al TV-ului</string>
+    <string name="appearance_launcher_artwork_subtitle">Alege cum apare Notflix pe ecranul principal al TV-ului</string>
     <string name="ambient_mode_title">Mod ambiental</string>
     <string name="ambient_mode_subtitle">Afișează imagini din cataloagele tale când TV-ul este inactiv</string>
     <string name="ambient_mode_enabled_subtitle">Umple ecranul cu fundaluri după o perioadă fără activitate pe telecomandă</string>
@@ -392,7 +392,7 @@
     <string name="appearance_app_icon_picker_title">Alege pictograma &amp; bannerul</string>
     <string name="appearance_app_icon_picker_subtitle">Fiecare stil include o pictogramă pătrată și un banner TV potrivite</string>
     <string name="appearance_app_icon_confirmation_title">Schimbi pictograma aplicației?</string>
-    <string name="appearance_app_icon_confirmation_message">Schimbarea la %1$s va închide Nuvio. Bannerul TV poate necesita repornirea dispozitivului pentru a se actualiza. Selectează OK pentru a continua.</string>
+    <string name="appearance_app_icon_confirmation_message">Schimbarea la %1$s va închide Notflix. Bannerul TV poate necesita repornirea dispozitivului pentru a se actualiza. Selectează OK pentru a continua.</string>
     <string name="appearance_app_icon_change_failed">Pictograma și bannerul nu au putut fi schimbate. Încearcă din nou.</string>
     <string name="appearance_app_icon_original">Original</string>
     <string name="appearance_app_icon_arctic_blue">Albastru arctic</string>
@@ -433,7 +433,7 @@
     <string name="update_channel_beta_description">Actualizări timpurii care pot conține erori, pot strica funcții sau se pot comporta neașteptat.</string>
     <string name="about_privacy_policy">Politica de confidențialitate</string>
     <string name="about_privacy_policy_subtitle">Vezi politica noastră de confidențialitate</string>
-    <string name="support_nuvio_name">Susține Nuvio</string>
+    <string name="support_nuvio_name">Susține Notflix</string>
     <string name="about_supporters_contributors_subtitle">Susține proiectul și vezi contribuitorii comunității</string>
     <string name="about_licenses_attributions">Licențe &amp; Atribuiri</string>
     <string name="about_licenses_attributions_subtitle">Surse de date, mulțumiri și licențe Android</string>
@@ -484,7 +484,7 @@
     <string name="tracking_accounts_title">Conturi</string>
     <string name="tracking_accounts_subtitle">Conectează și gestionează serviciile de urmărire</string>
     <string name="tracking_sources_title">Surse</string>
-    <string name="tracking_sources_subtitle">Alege de unde citește Nuvio biblioteca și progresul de vizionare. Redarea trimite scrobble către toate serviciile conectate.</string>
+    <string name="tracking_sources_subtitle">Alege de unde citește Notflix biblioteca și progresul de vizionare. Redarea trimite scrobble către toate serviciile conectate.</string>
     <string name="tracking_trakt_features_title">Funcții Trakt</string>
     <string name="tracking_trakt_features_subtitle">Istoric, recenzii și recomandări specifice Trakt</string>
     <string name="tracking_simkl_features_title">Funcții Simkl</string>
@@ -522,8 +522,8 @@
     <string name="tracking_status_connecting">Se conectează</string>
     <string name="tracking_finish_connection">Finalizează aprobarea conexiunii</string>
     <string name="tracking_connecting_provider">Se pornește conexiunea %1$s…</string>
-    <string name="tracking_watch_progress_dialog_subtitle">Alege serviciul din care citește Nuvio progresul și Continuă vizionarea. Scrobbling-ul rămâne activ pentru toate serviciile conectate.</string>
-    <string name="tracking_library_source_dialog_subtitle">Alege serviciul din care citește Nuvio Biblioteca ta. Redarea trimite scrobble către toate serviciile conectate.</string>
+    <string name="tracking_watch_progress_dialog_subtitle">Alege serviciul din care citește Notflix progresul și Continuă vizionarea. Scrobbling-ul rămâne activ pentru toate serviciile conectate.</string>
+    <string name="tracking_library_source_dialog_subtitle">Alege serviciul din care citește Notflix Biblioteca ta. Redarea trimite scrobble către toate serviciile conectate.</string>
     <string name="tracking_trakt_progress_required">Disponibil când Trakt este sursa pentru progresul de vizionare</string>
     <string name="trakt_name">Trakt</string>
     <string name="simkl_name">Simkl</string>
@@ -531,7 +531,7 @@
     <string name="settings_advanced_subtitle">Performanță, navigare, cache și diagnosticare</string>
     <string name="experience_mode_essential">Esențial</string>
     <string name="experience_mode_advanced">Avansat</string>
-    <string name="experience_mode_choose_title">Alege experiența Nuvio</string>
+    <string name="experience_mode_choose_title">Alege experiența Notflix</string>
     <string name="experience_mode_choose_subtitle">Începe simplu sau deblochează toate personalizările. Poți schimba oricând.</string>
     <string name="experience_mode_essential_card_subtitle">Configurare rapidă, addon-uri, setări de bază pentru redare, Trakt și cont.</string>
     <string name="experience_mode_advanced_card_subtitle">Setări complete, controale de aranjament, ordinea cataloagelor, colecții, plugin-uri și diagnosticare.</string>
@@ -633,8 +633,8 @@
     <string name="advanced_section_network_tests">Teste de rețea</string>
     <string name="advanced_fast_horizontal_navigation">Navigare orizontală rapidă</string>
     <string name="advanced_fast_horizontal_navigation_subtitle">Crește viteza de repetare a tastelor D-pad în rânduri, păstrând limitarea activă.</string>
-    <string name="advanced_nuvio_focus_scroll">Derulare focus Nuvio</string>
-    <string name="advanced_nuvio_focus_scroll_subtitle">Folosește animația și poziționarea personalizată Nuvio pentru derularea focusului.</string>
+    <string name="advanced_nuvio_focus_scroll">Derulare focus Notflix</string>
+    <string name="advanced_nuvio_focus_scroll_subtitle">Folosește animația și poziționarea personalizată Notflix pentru derularea focusului.</string>
     <string name="advanced_rgb565">Decodare imagini RGB565</string>
     <string name="advanced_rgb565_subtitle">Folosește culori pe 16 biți cu consum redus de memorie pentru imaginile opace eligibile. Modificarea repornește aplicația.</string>
     <string name="advanced_hardware_bitmaps">Decodare hardware a imaginilor</string>
@@ -675,8 +675,8 @@
     <string name="action_close">Închide</string>
 
     <string name="supporters_contributors_back_button">Înapoi la detalii</string>
-    <string name="supporter_membership_title">Abonament de susținător Nuvio</string>
-    <string name="supporter_membership_description">Susținerea Nuvio ajută la acoperirea infrastructurii și dezvoltării continue, păstrând experiența de bază gratuită pentru toată lumea.</string>
+    <string name="supporter_membership_title">Abonament de susținător Notflix</string>
+    <string name="supporter_membership_description">Susținerea Notflix ajută la acoperirea infrastructurii și dezvoltării continue, păstrând experiența de bază gratuită pentru toată lumea.</string>
     <string name="supporter_membership_view">Vezi abonamentul</string>
     <string name="supporter_membership_manage">Administrează abonamentul</string>
     <string name="supporter_membership_refresh">Actualizează</string>
@@ -689,7 +689,7 @@
     <string name="supporter_membership_tier_supporter">Susținător</string>
     <string name="supporter_membership_tier_supporter_plus">Supporter Plus</string>
     <string name="supporter_membership_connected_title">Patreon este conectat</string>
-    <string name="supporter_membership_connected_description">Nu a fost găsit niciun nivel Nuvio activ pe acest cont Patreon. Vezi opțiunile disponibile sau actualizează după ce îți modifici abonamentul Patreon.</string>
+    <string name="supporter_membership_connected_description">Nu a fost găsit niciun nivel Notflix activ pe acest cont Patreon. Vezi opțiunile disponibile sau actualizează după ce îți modifici abonamentul Patreon.</string>
     <string name="supporter_membership_scan_support">Scanează pentru a vedea abonamentul</string>
     <string name="supporter_membership_scan_support_description">Deschide pagina abonamentului de susținător pe telefon.</string>
     <string name="supporter_membership_scan_manage">Scanează pentru a administra abonamentul</string>
@@ -703,13 +703,13 @@
     <string name="supporters_error_title">Nu s-au putut încărca susținătorii</string>
     <string name="supporters_level_supporter">Susținător</string>
     <string name="supporters_level_supporter_plus">Supporter+</string>
-    <string name="supporters_since">Susține Nuvio din %1$s</string>
-    <string name="supporters_since_unknown">Susține cu mândrie Nuvio</string>
+    <string name="supporters_since">Susține Notflix din %1$s</string>
+    <string name="supporters_since_unknown">Susține cu mândrie Notflix</string>
     <string name="supporters_open_donations">Deschide pagina de susținere</string>
     <string name="sponsors_loading">Se încarcă sponsorii…</string>
     <string name="sponsors_empty">Nu s-au găsit sponsori încă.</string>
     <string name="sponsors_error_title">Nu s-au putut încărca sponsorii</string>
-    <string name="sponsors_detail_copy">Sponsorii ajută Nuvio să evolueze prin susținerea diferitelor zone ale dezvoltării.</string>
+    <string name="sponsors_detail_copy">Sponsorii ajută Notflix să evolueze prin susținerea diferitelor zone ale dezvoltării.</string>
     <string name="sponsors_channel_unavailable">Canalul sponsorului nu este disponibil.</string>
     <string name="sponsors_open_channel">Deschide canalul sponsorului</string>
     <string name="contributors_loading">Se încarcă contribuitorii GitHub…</string>
@@ -783,7 +783,7 @@
     <string name="autoplay_fallback_next_source_blocked_by_engine_switch">Oprește schimbarea automată a motorului la eroare de pornire pentru a folosi această opțiune.</string>
     <string name="player_error_source_startup_timeout">Sursa nu a pornit în %1$d secunde.</string>
     <string name="playback_release_decoder_on_background">Eliberează decodorul în fundal</string>
-    <string name="playback_release_decoder_on_background_sub">Eliberează decodorul video când Nuvio trece în fundal. Activează dacă redarea dă eroare de decodor la revenirea în aplicație. Playerul se reîncarcă la revenire, inclusiv după screensaver.</string>
+    <string name="playback_release_decoder_on_background_sub">Eliberează decodorul video când Notflix trece în fundal. Activează dacă redarea dă eroare de decodor la revenirea în aplicație. Playerul se reîncarcă la revenire, inclusiv după screensaver.</string>
     <string name="playback_external_forward_subtitles">Trimite subtitrările către playerul extern</string>
     <string name="playback_external_forward_subtitles_sub">Descarcă subtitrările în limba ta preferată din addon-uri și le trimite către playerul extern.</string>
     <string name="playback_external_send_skip_segments">Trimite marcajele de intro și outro</string>
@@ -810,8 +810,8 @@
     <string name="playback_player_ask_desc">Alege playerul de fiecare dată</string>
     <string name="playback_player_auto">Automat (optim pentru conținut)</string>
     <string name="playback_player_auto_desc">ExoPlayer pentru Filme și Seriale · MPV pentru Anime</string>
-    <string name="playback_engine_exoplayer_desc">Cea mai bună compatibilitate cu funcțiile actuale Nuvio.</string>
-    <string name="playback_engine_mvplayer_desc">Folosește libmpv cu controalele OSD Nuvio. Experimental.</string>
+    <string name="playback_engine_exoplayer_desc">Cea mai bună compatibilitate cu funcțiile actuale Notflix.</string>
+    <string name="playback_engine_mvplayer_desc">Folosește libmpv cu controalele OSD Notflix. Experimental.</string>
 
     <string name="video_section">Video</string>
     <string name="playback_true_black_letterbox">Bare negre reale</string>
@@ -1327,7 +1327,7 @@
     <string name="debrid_disconnect">Deconectează</string>
     <string name="debrid_device_auth_connected">%1$s este conectat pe acest dispozitiv.</string>
     <string name="debrid_device_auth_starting">Se pornește conectarea securizată...</string>
-    <string name="debrid_device_auth_instructions">Scanează codul QR și introdu acest cod pentru a aproba Nuvio.</string>
+    <string name="debrid_device_auth_instructions">Scanează codul QR și introdu acest cod pentru a aproba Notflix.</string>
     <string name="debrid_device_auth_waiting">Se așteaptă aprobarea...</string>
     <string name="debrid_device_auth_failed">Nu s-a putut porni conectarea.</string>
     <string name="debrid_device_auth_missing_configuration">Această metodă de conectare nu este configurată în această versiune.</string>
@@ -1496,9 +1496,9 @@
     <string name="trakt_watch_progress_dialog_title">Progres vizionare</string>
     <string name="trakt_watch_progress_source_nuvio">Nuvio Sync</string>
     <string name="trakt_library_source_title">Sursă Bibliotecă</string>
-    <string name="trakt_library_source_subtitle">Alege ce sursă citește Nuvio pentru Biblioteca ta</string>
+    <string name="trakt_library_source_subtitle">Alege ce sursă citește Notflix pentru Biblioteca ta</string>
     <string name="trakt_library_source_dialog_title">Sursă Bibliotecă</string>
-    <string name="trakt_library_source_nuvio">Biblioteca Nuvio</string>
+    <string name="trakt_library_source_nuvio">Biblioteca Notflix</string>
     <string name="trakt_setting_off">Oprit</string>
     <string name="trakt_continue_watching_window">Interval Continuă vizionarea</string>
     <string name="trakt_continue_watching_subtitle">Istoricul Trakt luat în calcul pentru Continuă vizionarea</string>
@@ -1520,7 +1520,7 @@
     <string name="trakt_stat_watched_hours">Ore vizionate</string>
     <string name="trakt_disconnect">Deconectează</string>
     <string name="trakt_disconnect_title">Deconectezi Trakt?</string>
-    <string name="trakt_disconnect_subtitle">Aceasta va deconecta contul tău Trakt de la Nuvio.</string>
+    <string name="trakt_disconnect_subtitle">Aceasta va deconecta contul tău Trakt de la Notflix.</string>
     <string name="trakt_cw_window_title">Interval Continuă vizionarea</string>
     <string name="trakt_cw_window_subtitle">Alege cât din activitatea Trakt să apară în Continuă vizionarea.</string>
     <string name="trakt_all_history">Tot istoricul</string>
@@ -1580,11 +1580,11 @@
     <string name="profile_create_btn">Creează</string>
     <string name="profile_delete">Șterge</string>
     <string name="profile_choose_avatar">Alege avatarul</string>
-    <string name="profile_custom_avatar_web_panel_note">URL-urile pentru avatare personalizate pot fi configurate din panoul web Nuvio.</string>
+    <string name="profile_custom_avatar_web_panel_note">URL-urile pentru avatare personalizate pot fi configurate din panoul web Notflix.</string>
     <string name="profile_editor_tab_avatar">Avatar</string>
     <string name="profile_editor_tab_background">Fundal</string>
     <string name="profile_choose_background">Alege fundalul profilului</string>
-    <string name="profile_background_member_note">URL-urile pentru fundaluri personalizate pot fi configurate din panoul web Nuvio.</string>
+    <string name="profile_background_member_note">URL-urile pentru fundaluri personalizate pot fi configurate din panoul web Notflix.</string>
     <string name="profile_background_normal">Normal</string>
     <string name="profile_background_custom">Personalizat</string>
     <string name="profile_avatar_focus_hint">Selectează un avatar pentru a-i vedea numele</string>
@@ -1639,7 +1639,7 @@
     <string name="profile_pin_overlay_set_support">Acest PIN va fi solicitat înainte de deschiderea profilului.</string>
     <string name="profile_pin_overlay_confirm_support">Reintrodu aceleași 4 cifre pentru a finaliza configurarea.</string>
     <string name="profile_pin_overlay_mismatch">PIN-urile nu coincid. Introdu din nou un PIN nou.</string>
-    <string name="profile_pin_overlay_forgot_hint">Ai uitat PIN-ul? Resetează-l din contul tău Nuvio pe site-ul Nuvio.</string>
+    <string name="profile_pin_overlay_forgot_hint">Ai uitat PIN-ul? Resetează-l din contul tău Notflix pe site-ul Notflix.</string>
     <string name="profile_pin_overlay_back_hint">Apasă Înapoi pentru a anula</string>
 
 
@@ -1660,7 +1660,7 @@
     <string name="addon_install_btn">Instalează</string>
     <string name="addon_install_success">%1$s a fost instalat</string>
     <string name="addon_tracking_consent_title">Addon de urmărire</string>
-    <string name="addon_tracking_consent_body">%1$s este un addon de urmărire. Nuvio îi va trimite activitatea ta: ce redai, pui pe pauză și oprești împreună cu poziția de redare, ce adaugi sau elimini din Bibliotecă și ce marchezi ca vizionat sau nevizionat. Aceste date părăsesc Nuvio și sunt gestionate de dezvoltatorul addon-ului și de serviciul la care se conectează.</string>
+    <string name="addon_tracking_consent_body">%1$s este un addon de urmărire. Notflix îi va trimite activitatea ta: ce redai, pui pe pauză și oprești împreună cu poziția de redare, ce adaugi sau elimini din Bibliotecă și ce marchezi ca vizionat sau nevizionat. Aceste date părăsesc Notflix și sunt gestionate de dezvoltatorul addon-ului și de serviciul la care se conectează.</string>
     <string name="addon_tracking_consent_checkbox">Sunt de acord să partajez activitatea de vizionare și Biblioteca cu acest addon</string>
     <string name="addon_tracking_consent_checked">Bifat</string>
     <string name="addon_tracking_consent_unchecked">Nebifat</string>
@@ -1729,7 +1729,7 @@
     <string name="youtube_resolving_stream">Se încarcă videoclipul YouTube</string>
     <string name="youtube_resolution_failed">Nu s-a putut încărca acest videoclip YouTube.</string>
     <string name="p2p_consent_title">Streaming P2P</string>
-    <string name="p2p_consent_body">Acest stream folosește tehnologie peer-to-peer (P2P). Activând P2P, confirmi și ești de acord că:\n\n\u2022 Adresa ta IP va fi vizibilă pentru ceilalți utilizatori din rețea\n\u2022 Ești singurul responsabil pentru conținutul pe care îl accesezi\n\u2022 Confirmi că ai dreptul legal de a reda acest conținut în jurisdicția ta\n\u2022 Nuvio nu găzduiește, nu distribuie și nu controlează conținut P2P\n\u2022 Nuvio nu își asumă nicio răspundere pentru consecințele legale rezultate din folosirea streaming-ului P2P\n\nFolosești această funcție pe propriul risc. P2P poate fi dezactivat oricând din Setări.</string>
+    <string name="p2p_consent_body">Acest stream folosește tehnologie peer-to-peer (P2P). Activând P2P, confirmi și ești de acord că:\n\n\u2022 Adresa ta IP va fi vizibilă pentru ceilalți utilizatori din rețea\n\u2022 Ești singurul responsabil pentru conținutul pe care îl accesezi\n\u2022 Confirmi că ai dreptul legal de a reda acest conținut în jurisdicția ta\n\u2022 Notflix nu găzduiește, nu distribuie și nu controlează conținut P2P\n\u2022 Notflix nu își asumă nicio răspundere pentru consecințele legale rezultate din folosirea streaming-ului P2P\n\nFolosești această funcție pe propriul risc. P2P poate fi dezactivat oricând din Setări.</string>
     <string name="p2p_consent_enable">Activează P2P</string>
     <string name="p2p_consent_cancel">Anulează</string>
     <string name="settings_p2p_title">Streaming P2P</string>
@@ -2283,7 +2283,7 @@
     <string name="catalog_see_all_empty_title">Nu există elemente disponibile</string>
     <string name="catalog_see_all_empty_subtitle">Încearcă un alt catalog sau revino mai târziu</string>
 
-    <string name="layout_selection_welcome">Bun venit în Nuvio</string>
+    <string name="layout_selection_welcome">Bun venit în Notflix</string>
     <string name="layout_selection_subtitle">Alege aranjamentul ecranului Acasă</string>
     <string name="layout_selection_continue">Continuă</string>
 
@@ -2564,7 +2564,7 @@
     <string name="cd_expand">Extinde %1$s</string>
     <string name="cd_collapse">Restrânge %1$s</string>
     <string name="cd_qr_login">Cod QR de conectare</string>
-    <string name="cd_nuvio">Nuvio</string>
+    <string name="cd_nuvio">Notflix</string>
 
     <string name="debug_signin_success">Conectare reușită</string>
     <string name="debug_generate_description">Element %1$s generat pentru debug #%2$d</string>
@@ -2716,7 +2716,7 @@
     <string name="collections_editor_tmdb_list_helper">Exemplu: https://www.themoviedb.org/list/8504994 sau 8504994.</string>
     <string name="collections_editor_tmdb_person_id">ID persoană</string>
     <string name="collections_editor_tmdb_person_helper">Exemplu: https://www.themoviedb.org/person/31-tom-hanks sau 31.</string>
-    <string name="collections_editor_tmdb_title_helper">Afișat ca nume al rândului/filei. Dacă e gol, Nuvio generează unul din sursă.</string>
+    <string name="collections_editor_tmdb_title_helper">Afișat ca nume al rândului/filei. Dacă e gol, Notflix generează unul din sursă.</string>
     <string name="collections_editor_tmdb_quick_genres">Genuri rapide</string>
     <string name="collections_editor_tmdb_quick_languages">Limbi rapide</string>
     <string name="collections_editor_tmdb_quick_countries">Țări rapide</string>
@@ -2990,9 +2990,9 @@
     <string name="simkl_visit">Vizitează Simkl</string>
     <string name="simkl_sync_info_action">Cum funcționează sincronizarea</string>
     <string name="simkl_sync_info_title">Cum funcționează sincronizarea Simkl</string>
-    <string name="simkl_sync_info_description">Nuvio verifică automat Simkl cel mult o dată la %1$d minute. Modificările făcute dintr-o altă aplicație sau de pe site-ul Simkl pot dura atât până apar.</string>
+    <string name="simkl_sync_info_description">Notflix verifică automat Simkl cel mult o dată la %1$d minute. Modificările făcute dintr-o altă aplicație sau de pe site-ul Simkl pot dura atât până apar.</string>
     <string name="simkl_sync_info_activity">La fiecare actualizare, aplicația verifică mai întâi dacă Simkl raportează modificări și descarcă doar actualizările. Acest lucru respectă regulile API Simkl, reduce traficul inutil și ajută la stabilitatea serviciului.</string>
-    <string name="simkl_sync_info_manual">Modificările făcute în Nuvio sunt trimise imediat către Simkl. Folosește Sincronizează acum ori de câte ori vrei ca Nuvio să verifice mai devreme modificările din cont.</string>
+    <string name="simkl_sync_info_manual">Modificările făcute în Notflix sunt trimise imediat către Simkl. Folosește Sincronizează acum ori de câte ori vrei ca Notflix să verifice mai devreme modificările din cont.</string>
     <string name="simkl_sync_info_library_statuses">Serialele aflate în listele On Hold sau Dropped din Simkl sunt ascunse din Continuă vizionarea. Rămân ascunse cât timp se află în oricare dintre aceste liste.</string>
     <string name="simkl_sync_info_docs">Citește ghidul de sincronizare Simkl</string>
     <string name="error_open_browser_failed">Nu s-a putut deschide browserul</string>

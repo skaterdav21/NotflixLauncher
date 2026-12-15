@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Nuvio</string>
+    <string name="app_name">Notflix</string>
     <string name="tv_channel_continue_watching">Продовжити перегляд</string>
     <string name="type_movie">Фільм</string>
     <string name="type_movies">Фільми</string>
@@ -450,8 +450,8 @@
     <string name="advanced_section_dv_diagnostics" translatable="false">DV Diagnostics</string>
     <string name="advanced_fast_horizontal_navigation">Швидка горизонтальна навігація</string>
     <string name="advanced_fast_horizontal_navigation_subtitle">Збільшити швидкість повторення D-pad у рядках зі збереженням дроселювання повторень.</string>
-    <string name="advanced_nuvio_focus_scroll">Прокручування фокусу Nuvio</string>
-    <string name="advanced_nuvio_focus_scroll_subtitle">Використовувати власну глобальну анімацію прокручування та позиціонування фокусу Nuvio.</string>
+    <string name="advanced_nuvio_focus_scroll">Прокручування фокусу Notflix</string>
+    <string name="advanced_nuvio_focus_scroll_subtitle">Використовувати власну глобальну анімацію прокручування та позиціонування фокусу Notflix.</string>
     <string name="advanced_compose_highlighter">Підсвічування Compose</string>
     <string name="advanced_compose_highlighter_subtitle">Миготливі межі навколо перекомпозованих елементів UI для налагодження продуктивності.</string>
     <string name="advanced_clear_cw_cache">Очистити кеш «Продовжити перегляд»</string>
@@ -842,7 +842,7 @@
     <string name="debrid_disconnect">Відключити</string>
     <string name="debrid_device_auth_connected">%1$s підключено на цьому пристрої.</string>
     <string name="debrid_device_auth_starting">Запуск безпечного входу...</string>
-    <string name="debrid_device_auth_instructions">Відскануйте QR та введіть цей код для підтвердження Nuvio.</string>
+    <string name="debrid_device_auth_instructions">Відскануйте QR та введіть цей код для підтвердження Notflix.</string>
     <string name="debrid_device_auth_waiting">Очікування підтвердження...</string>
     <string name="debrid_device_auth_failed">Не вдалося запустити вхід.</string>
     <string name="debrid_device_auth_missing_configuration">Цей метод входу не налаштовано в даній збірці.</string>
@@ -997,7 +997,7 @@
     <string name="trakt_library_source_title">Джерело бібліотеки</string>
     <string name="trakt_library_source_subtitle">Оберіть бібліотеку для збереження та перегляду колекції</string>
     <string name="trakt_library_source_dialog_title">Джерело бібліотеки</string>
-    <string name="trakt_library_source_nuvio">Бібліотека Nuvio</string>
+    <string name="trakt_library_source_nuvio">Бібліотека Notflix</string>
     <string name="trakt_setting_off">Вимк</string>
     <string name="trakt_continue_watching_window">Вікно «Продовжити перегляд»</string>
     <string name="trakt_continue_watching_subtitle">Історія Trakt, що враховується для розділу «Продовжити перегляд»</string>
@@ -1018,7 +1018,7 @@
     <string name="trakt_stat_watched_hours">Годин переглянуто</string>
     <string name="trakt_disconnect">Відключити</string>
     <string name="trakt_disconnect_title">Відключити Trakt?</string>
-    <string name="trakt_disconnect_subtitle">Це відключить ваш акаунт Trakt від Nuvio.</string>
+    <string name="trakt_disconnect_subtitle">Це відключить ваш акаунт Trakt від Notflix.</string>
     <string name="trakt_cw_window_title">Вікно «Продовжити перегляд»</string>
     <string name="trakt_cw_window_subtitle">Оберіть, за який період активність Trakt повинна відображатися в «Продовжити перегляд».</string>
     <string name="trakt_all_history">Вся історія</string>
@@ -1065,7 +1065,7 @@
     <string name="profile_create_btn">Створити</string>
     <string name="profile_delete">Видалити</string>
     <string name="profile_choose_avatar">Обрати аватар</string>
-    <string name="profile_custom_avatar_web_panel_note">Користувацькі URL аватарів можна налаштувати у веб-панелі Nuvio.</string>
+    <string name="profile_custom_avatar_web_panel_note">Користувацькі URL аватарів можна налаштувати у веб-панелі Notflix.</string>
     <string name="profile_avatar_focus_hint">Сфокусуйтесь на аватарі, щоб побачити його назву</string>
     <string name="profile_avatar_category_all">Всі</string>
     <string name="profile_avatar_category_anime">Аніме</string>

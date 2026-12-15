@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Nuvio</string>
+    <string name="app_name">Notflix</string>
     <string name="tv_channel_continue_watching">Pokračovat ve sledování</string>
     <string name="type_movie">Film</string>
     <string name="type_movies">Filmy</string>
@@ -480,8 +480,8 @@
     <string name="advanced_section_dv_diagnostics" translatable="false">DV Diagnostics</string>
     <string name="advanced_fast_horizontal_navigation">Rychlá horizontální navigace</string>
     <string name="advanced_fast_horizontal_navigation_subtitle">Zvýšit rychlost opakování D-padu v řádcích při zachování omezení opakování.</string>
-    <string name="advanced_nuvio_focus_scroll">Nuvio Focus Scrolling</string>
-    <string name="advanced_nuvio_focus_scroll_subtitle">Použít vlastní globální animaci a umístění posunu fokusu Nuvio.</string>
+    <string name="advanced_nuvio_focus_scroll">Notflix Focus Scrolling</string>
+    <string name="advanced_nuvio_focus_scroll_subtitle">Použít vlastní globální animaci a umístění posunu fokusu Notflix.</string>
     <string name="advanced_compose_highlighter">Compose Highlighter</string>
     <string name="advanced_compose_highlighter_subtitle">Blikat okraje kolem překreslovaných UI prvků pro ladění výkonu.</string>
     <string name="advanced_clear_cw_cache">Vymazat mezipaměť Pokračovat ve sledování</string>
@@ -906,7 +906,7 @@
     <string name="debrid_disconnect">Odpojit</string>
     <string name="debrid_device_auth_connected">%1$s je na tomto zařízení připojeno.</string>
     <string name="debrid_device_auth_starting">Spouštění bezpečného přihlášení...</string>
-    <string name="debrid_device_auth_instructions">Naskenujte QR kód a pro schválení Nuvio zadejte tento kód.</string>
+    <string name="debrid_device_auth_instructions">Naskenujte QR kód a pro schválení Notflix zadejte tento kód.</string>
     <string name="debrid_device_auth_waiting">Čekání na schválení...</string>
     <string name="debrid_device_auth_failed">Nepodařilo se spustit přihlášení.</string>
     <string name="debrid_device_auth_missing_configuration">Tento způsob přihlášení není v tomto buildu nastaven.</string>
@@ -1064,7 +1064,7 @@
     <string name="trakt_library_source_title">Zdroj knihovny</string>
     <string name="trakt_library_source_subtitle">Vyberte, kterou knihovnu použít pro ukládání a prohlížení vaší sbírky</string>
     <string name="trakt_library_source_dialog_title">Zdroj knihovny</string>
-    <string name="trakt_library_source_nuvio">Nuvio knihovna</string>
+    <string name="trakt_library_source_nuvio">Notflix knihovna</string>
     <string name="trakt_setting_off">Vypnuto</string>
     <string name="trakt_continue_watching_window">Okno Pokračovat ve sledování</string>
     <string name="trakt_continue_watching_subtitle">Historie Trakt zvažovaná pro pokračovat ve sledování</string>
@@ -1085,7 +1085,7 @@
     <string name="trakt_stat_watched_hours">Zhlédnuté hodiny</string>
     <string name="trakt_disconnect">Odpojit</string>
     <string name="trakt_disconnect_title">Odpojit Trakt?</string>
-    <string name="trakt_disconnect_subtitle">Toto odpojí váš účet Trakt od Nuvio.</string>
+    <string name="trakt_disconnect_subtitle">Toto odpojí váš účet Trakt od Notflix.</string>
     <string name="trakt_cw_window_title">Okno Pokračovat ve sledování</string>
     <string name="trakt_cw_window_subtitle">Vyberte, kolik aktivity Trakt by se mělo objevit v pokračovat ve sledování.</string>
     <string name="trakt_all_history">Celá historie</string>
@@ -1138,7 +1138,7 @@
     <string name="profile_create_btn">Vytvořit</string>
     <string name="profile_delete">Smazat</string>
     <string name="profile_choose_avatar">Vybrat avatar</string>
-    <string name="profile_custom_avatar_web_panel_note">Vlastní URL avatarů lze konfigurovat z webového panelu Nuvio.</string>
+    <string name="profile_custom_avatar_web_panel_note">Vlastní URL avatarů lze konfigurovat z webového panelu Notflix.</string>
     <string name="profile_avatar_focus_hint">Zaměřte avatara pro zobrazení jeho jména</string>
     <string name="profile_avatar_category_all">Vše</string>
     <string name="profile_avatar_category_anime">Anime</string>

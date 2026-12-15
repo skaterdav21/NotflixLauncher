@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Nuvio</string>
+    <string name="app_name">Notflix</string>
     <string name="tv_channel_continue_watching">Nézés folytatása</string>
     <string name="type_movie">Film</string>
     <string name="type_movies">Filmek</string>
@@ -426,7 +426,7 @@
     <string name="update_channel_beta_description">Korai frissítések, amelyek hibásak lehetnek, elronthatnak egyes funkciókat, vagy váratlanul viselkedhetnek.</string>
     <string name="about_privacy_policy">Adatvédelmi irányelvek</string>
     <string name="about_privacy_policy_subtitle">Adatvédelmi irányelvek megtekintése</string>
-    <string name="support_nuvio_name">Nuvio támogatása</string>
+    <string name="support_nuvio_name">Notflix támogatása</string>
     <string name="about_supporters_contributors_subtitle">Támogasd a projektet, és nézd meg a közösségi közreműködőket</string>
     <string name="about_licenses_attributions">Licencek és köszönetnyilvánítások</string>
     <string name="about_licenses_attributions_subtitle">Adatforrások, köszönetnyilvánítások és Android licencek</string>
@@ -514,8 +514,8 @@
     <string name="tracking_status_connecting">Csatlakozás</string>
     <string name="tracking_finish_connection">Kapcsolat jóváhagyásának befejezése</string>
     <string name="tracking_connecting_provider">%1$s csatlakoztatása folyamatban...</string>
-    <string name="tracking_watch_progress_dialog_subtitle">Válaszd ki, melyik szolgáltatás alapján tudja a Nuvio, hol hagytad abba a lejátszást, és mi kerüljön a Nézés folytatása sorba. A lejátszási adatokat minden csatlakoztatott szolgáltatás megkapja (scrobbling).</string>
-    <string name="tracking_library_source_dialog_subtitle">Válaszd ki, melyik szolgáltatásból olvassa a Nuvio a Könyvtáradat. A lejátszási adatokat minden csatlakoztatott szolgáltatás megkapja (scrobbling).</string>
+    <string name="tracking_watch_progress_dialog_subtitle">Válaszd ki, melyik szolgáltatás alapján tudja a Notflix, hol hagytad abba a lejátszást, és mi kerüljön a Nézés folytatása sorba. A lejátszási adatokat minden csatlakoztatott szolgáltatás megkapja (scrobbling).</string>
+    <string name="tracking_library_source_dialog_subtitle">Válaszd ki, melyik szolgáltatásból olvassa a Notflix a Könyvtáradat. A lejátszási adatokat minden csatlakoztatott szolgáltatás megkapja (scrobbling).</string>
     <string name="tracking_trakt_progress_required">Akkor érhető el, ha a Trakt a megtekintési előrehaladás forrása</string>
     <string name="trakt_name">Trakt</string>
     <string name="simkl_name">Simkl</string>
@@ -626,8 +626,8 @@
     <string name="advanced_section_dv_diagnostics" translatable="false">DV Diagnostics</string>
     <string name="advanced_fast_horizontal_navigation">Gyors vízszintes navigáció</string>
     <string name="advanced_fast_horizontal_navigation_subtitle">Növeli az iránygomb (D-pad) ismétlési sebességét a sorokban, miközben a görgetés korlátozása aktív marad.</string>
-    <string name="advanced_nuvio_focus_scroll">Nuvio fókusz görgetés</string>
-    <string name="advanced_nuvio_focus_scroll_subtitle">A Nuvio saját, globális fókusz görgetési animációjának és pozicionálásának használata.</string>
+    <string name="advanced_nuvio_focus_scroll">Notflix fókusz görgetés</string>
+    <string name="advanced_nuvio_focus_scroll_subtitle">A Notflix saját, globális fókusz görgetési animációjának és pozicionálásának használata.</string>
     <string name="advanced_rgb565">Képek dekódolása RGB565 formátumban</string>
     <string name="advanced_rgb565_subtitle">Az arra alkalmas, átlátszatlan képeket 16 bites színmélységgel tölti be, így kevesebb memóriát használ. A beállítás módosítása újraindítja az alkalmazást.</string>
     <string name="advanced_hardware_bitmaps">Hardveres képdekódolás</string>
@@ -1283,7 +1283,7 @@
     <string name="debrid_disconnect">Leválasztás</string>
     <string name="debrid_device_auth_connected">A(z) %1$s csatlakoztatva van ezen az eszközön.</string>
     <string name="debrid_device_auth_starting">Biztonságos bejelentkezés indítása...</string>
-    <string name="debrid_device_auth_instructions">Olvasd be a QR-kódot, és írd be ezt a kódot a Nuvio jóváhagyásához.</string>
+    <string name="debrid_device_auth_instructions">Olvasd be a QR-kódot, és írd be ezt a kódot a Notflix jóváhagyásához.</string>
     <string name="debrid_device_auth_waiting">Várakozás a jóváhagyásra...</string>
     <string name="debrid_device_auth_failed">Nem sikerült elindítani a bejelentkezést.</string>
     <string name="debrid_device_auth_missing_configuration">Ez a bejelentkezési mód nincs konfigurálva ebben a verzióban.</string>

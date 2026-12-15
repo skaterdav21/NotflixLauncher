@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Nuvio</string>
+    <string name="app_name">Notflix</string>
     <string name="tv_channel_continue_watching">Continuar viendo</string>
     <string name="type_movie">Película</string>
     <string name="type_movies">Películas</string>
@@ -413,7 +413,7 @@
     <string name="update_channel_beta_description">Actualizaciones anticipadas que pueden contener errores, romper funciones o comportarse de forma inesperada.</string>
     <string name="about_privacy_policy">Política de privacidad</string>
     <string name="about_privacy_policy_subtitle">Ver nuestra política de privacidad</string>
-    <string name="support_nuvio_name">Apoya a Nuvio</string>
+    <string name="support_nuvio_name">Apoya a Notflix</string>
     <string name="about_supporters_contributors_subtitle">Apoya el proyecto y consulta los créditos de la comunidad</string>
     <string name="about_licenses_attributions">Licencias y atribución</string>
     <string name="about_licenses_attributions_subtitle">Fuentes de datos, agradecimientos y licencias de Android</string>
@@ -592,8 +592,8 @@
     <string name="advanced_section_dv_diagnostics" translatable="false">DV Diagnostics</string>
     <string name="advanced_fast_horizontal_navigation">Navegación horizontal rápida</string>
     <string name="advanced_fast_horizontal_navigation_subtitle">Aumenta la velocidad de repetición del D-pad en las filas manteniendo activada la limitación de repetición.</string>
-    <string name="advanced_nuvio_focus_scroll">Desplazamiento de enfoque de Nuvio</string>
-    <string name="advanced_nuvio_focus_scroll_subtitle">Usa la animación y el posicionamiento personalizados de desplazamiento de enfoque global de Nuvio.</string>
+    <string name="advanced_nuvio_focus_scroll">Desplazamiento de enfoque de Notflix</string>
+    <string name="advanced_nuvio_focus_scroll_subtitle">Usa la animación y el posicionamiento personalizados de desplazamiento de enfoque global de Notflix.</string>
     <string name="advanced_rgb565">Decodificación de imágenes RGB565</string>
     <string name="advanced_rgb565_subtitle">Usa color de 16 bits de menor consumo de memoria para imágenes opacas compatibles. Cambiar esto reinicia la app.</string>
     <string name="advanced_compose_highlighter">Resaltador de Compose</string>
@@ -1208,7 +1208,7 @@
     <string name="debrid_disconnect">Desconectar</string>
     <string name="debrid_device_auth_connected">%1$s está conectado en este dispositivo.</string>
     <string name="debrid_device_auth_starting">Iniciando sesión segura…</string>
-    <string name="debrid_device_auth_instructions">Escanea el QR e introduce este código para aprobar Nuvio.</string>
+    <string name="debrid_device_auth_instructions">Escanea el QR e introduce este código para aprobar Notflix.</string>
     <string name="debrid_device_auth_waiting">Esperando aprobación…</string>
     <string name="debrid_device_auth_failed">No se pudo iniciar sesión.</string>
     <string name="debrid_device_auth_missing_configuration">Este método de inicio de sesión no está configurado en esta compilación.</string>
@@ -1371,7 +1371,7 @@
     <string name="trakt_library_source_title">Fuente de biblioteca</string>
     <string name="trakt_library_source_subtitle">Elige de qué fuente lee Notflix tu biblioteca</string>
     <string name="trakt_library_source_dialog_title">Fuente de biblioteca</string>
-    <string name="trakt_library_source_nuvio">Biblioteca de Nuvio</string>
+    <string name="trakt_library_source_nuvio">Biblioteca de Notflix</string>
     <string name="trakt_setting_off">Desactivado</string>
     <string name="trakt_continue_watching_window">Ventana de continuar viendo</string>
     <string name="trakt_continue_watching_subtitle">Historial de Trakt considerado para continuar viendo</string>
@@ -1393,7 +1393,7 @@
     <string name="trakt_stat_watched_hours">Horas vistas</string>
     <string name="trakt_disconnect">Desconectar</string>
     <string name="trakt_disconnect_title">¿Desconectar Trakt?</string>
-    <string name="trakt_disconnect_subtitle">Esto desconectará tu cuenta de Trakt de Nuvio.</string>
+    <string name="trakt_disconnect_subtitle">Esto desconectará tu cuenta de Trakt de Notflix.</string>
     <string name="trakt_cw_window_title">Ventana de continuar viendo</string>
     <string name="trakt_cw_window_subtitle">Elige cuánta actividad de Trakt debe aparecer en continuar viendo.</string>
     <string name="trakt_all_history">Todo el historial</string>
@@ -3180,7 +3180,7 @@ Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar e
     <string name="music_party_channel_name">"fiesta de musica"</string>
     <string name="about_update_optimize_install_subtitle">"Primer inicio más rápido después de una actualización, pero la aplicación se cierra durante aproximadamente un minuto mientras se instala. Desactívelo para usar la pantalla del instalador de Android en su lugar"</string>
     <string name="about_update_optimize_install_title">"Optimice las actualizaciones durante la instalación"</string>
-    <string name="addon_tracking_consent_body">"%1$s es un complemento de seguimiento. Nuvio le enviará su actividad: lo que reproduce, pausa y detiene con la posición de reproducción, lo que agrega o elimina de su biblioteca y lo que marca como visto o no visto. Estos datos salen de Nuvio y son manejados por el desarrollador del complemento y el servicio al que se conecta."</string>
+    <string name="addon_tracking_consent_body">"%1$s es un complemento de seguimiento. Notflix le enviará su actividad: lo que reproduce, pausa y detiene con la posición de reproducción, lo que agrega o elimina de su biblioteca y lo que marca como visto o no visto. Estos datos salen de Notflix y son manejados por el desarrollador del complemento y el servicio al que se conecta."</string>
     <string name="addon_tracking_consent_cancel">"Cancelar"</string>
     <string name="addon_tracking_consent_checkbox">"Acepto compartir mi actividad de visualización y mi biblioteca con este complemento"</string>
     <string name="addon_tracking_consent_checked">"Comprobado"</string>

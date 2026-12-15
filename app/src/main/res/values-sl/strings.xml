@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Nuvio</string>
+    <string name="app_name">Notflix</string>
     <string name="tv_channel_continue_watching">Nadaljuj z ogledom</string>
     <string name="type_movie">Film</string>
     <string name="type_movies">Filmi</string>
@@ -99,7 +99,7 @@
 	<!-- HomeScreen -->
     <string name="home_no_addons">Ni nameščenih dodatkov. Dodajte enega za začetek.</string>
     <string name="home_no_catalog_addons">Nameščen ni noben dodatek za katalog. Namestite dodatek za katalog, da vidite vsebino.</string>
-    <string name="auth_notice_nuvio_logged_out">Odjavljeni ste bili iz storitve Nuvio. Prosimo, prijavite se znova.</string>
+    <string name="auth_notice_nuvio_logged_out">Odjavljeni ste bili iz storitve Notflix. Prosimo, prijavite se znova.</string>
     <string name="auth_notice_trakt_logged_out">Odjavljeni ste bili iz storitve Trakt. Prosimo, ponovno se povežite.</string>
     <string name="error_generic">Prišlo je do napake</string>
 	<!-- ErrorState -->
@@ -355,7 +355,7 @@
     <string name="settings_advanced_subtitle">Zmogljivost, navigacija, predpomnilnik in diagnostika</string>
     <string name="experience_mode_essential">Osnovno</string>
     <string name="experience_mode_advanced">Napredno</string>
-    <string name="experience_mode_choose_title">Izberite svojo izkušnjo Nuvio</string>
+    <string name="experience_mode_choose_title">Izberite svojo izkušnjo Notflix</string>
     <string name="experience_mode_choose_subtitle">Začnite preprosto ali odklenite vsako prilagoditev. Kadarkoli lahko preklopite.</string>
     <string name="experience_mode_essential_card_subtitle">Osredotočena nastavitev, dodatki, osnove predvajanja, Trakt in nastavitve računa.</string>
     <string name="experience_mode_advanced_card_subtitle">Vse nastavitve, kontrolniki postavitve, vrstni red kataloga, zbirke, vtičniki in diagnostika.</string>
@@ -435,8 +435,8 @@
     <string name="advanced_section_cache">Predpomnilnik</string>
     <string name="advanced_fast_horizontal_navigation">Hitra vodoravna navigacija</string>
     <string name="advanced_fast_horizontal_navigation_subtitle">Povečajte hitrost ponavljanja D-pad v vrsticah, hkrati pa obdržite omogočeno omejevanje ponavljanja.</string>
-    <string name="advanced_nuvio_focus_scroll">Drsenje s poudarkom Nuvio</string>
-    <string name="advanced_nuvio_focus_scroll_subtitle">Uporabi globalno animacijo drsenja in pozicioniranje Nuvio.</string>
+    <string name="advanced_nuvio_focus_scroll">Drsenje s poudarkom Notflix</string>
+    <string name="advanced_nuvio_focus_scroll_subtitle">Uporabi globalno animacijo drsenja in pozicioniranje Notflix.</string>
     <string name="advanced_compose_highlighter">Osvetljevalnik Compose</string>
     <string name="advanced_compose_highlighter_subtitle">Prikazuj utripajoče obrobe okoli elementov vmesnika, ki se znova izrisujejo, za odpravljanje težav z zmogljivostjo.</string>
     <string name="advanced_clear_cw_cache">Počisti predpomnilnik za Nadaljuj z ogledom</string>
@@ -536,8 +536,8 @@
     <string name="playback_player_ask_desc">Vsakič izberi predvajalnik</string>
     <string name="playback_player_auto">Samodejno (najboljše za vsebino)</string>
     <string name="playback_player_auto_desc">ExoPlayer za filme in TV-serije · MPV za anime</string>
-    <string name="playback_engine_exoplayer_desc">Najboljša združljivost s trenutnimi funkcijami Nuvio.</string>
-    <string name="playback_engine_mvplayer_desc">Uporablja libmpv s kontrolniki Nuvio OSD. Eksperimentalno.</string>
+    <string name="playback_engine_exoplayer_desc">Najboljša združljivost s trenutnimi funkcijami Notflix.</string>
+    <string name="playback_engine_mvplayer_desc">Uporablja libmpv s kontrolniki Notflix OSD. Eksperimentalno.</string>
     <!-- PlaybackAudioSettings -->
     <string name="audio_autoplay_trailers">Samodejno predvajaj napovednike</string>
     <string name="audio_autoplay_trailers_sub">Samodejno predvajaj napovednike na zaslonu s podrobnostmi po določenem času nedejavnosti</string>
@@ -830,7 +830,7 @@
 	<string name="trakt_library_source_title">Vir knjižnice</string>
     <string name="trakt_library_source_subtitle">Izberite, katero knjižnico želite uporabiti za shranjevanje in ogled svoje zbirke</string>
     <string name="trakt_library_source_dialog_title">Vir knjižnice</string>
-    <string name="trakt_library_source_nuvio">Knjižnica Nuvio</string>
+    <string name="trakt_library_source_nuvio">Knjižnica Notflix</string>
     <string name="trakt_setting_off">Izklopljeno</string>										 
     <string name="trakt_continue_watching_window">Časovni okvir za nadaljnje gledanje</string>
     <string name="trakt_continue_watching_subtitle">Zgodovina Trakt, ki se upošteva za nadaljnje gledanje</string>
@@ -853,7 +853,7 @@
     <string name="trakt_stat_watched_hours">Ure gledanja</string>
     <string name="trakt_disconnect">Prekini povezavo</string>
     <string name="trakt_disconnect_title">Prekinitev povezave s Trakt?</string>
-    <string name="trakt_disconnect_subtitle">To bo prekinilo povezavo vašega Trakt računa z Nuvio.</string>
+    <string name="trakt_disconnect_subtitle">To bo prekinilo povezavo vašega Trakt računa z Notflix.</string>
     <string name="trakt_cw_window_title">Okno za nadaljevanje gledanja</string>
     <string name="trakt_cw_window_subtitle">Izberite, koliko aktivnosti s Trakt naj se prikaže pri nadaljevanju gledanja.</string>
     <string name="trakt_all_history">Vsa zgodovina</string>
@@ -900,7 +900,7 @@
     <string name="profile_create_btn">Ustvari</string>
     <string name="profile_delete">Izbriši</string>
 	<string name="profile_choose_avatar">Izberite avatar</string>
-	<string name="profile_custom_avatar_web_panel_note">Naslove URL za avatarje po meri lahko konfigurirate v spletni nadzorni plošči Nuvio.</string>																														   
+	<string name="profile_custom_avatar_web_panel_note">Naslove URL za avatarje po meri lahko konfigurirate v spletni nadzorni plošči Notflix.</string>																														   
     <string name="profile_avatar_focus_hint">Označite avatar za prikaz imena</string>
     <string name="profile_avatar_category_all">Vse</string>
     <string name="profile_avatar_category_anime">Anime</string>
@@ -928,7 +928,7 @@
 	<string name="profile_pin_overlay_delete_verify_heading">Vnesite trenutno kodo PIN za izbris profila %1$s.</string>																								   
     <string name="profile_pin_overlay_set_support">Ta koda PIN bo zahtevana pred odpiranjem tega profila.</string>
     <string name="profile_pin_overlay_mismatch">Kodi PIN se nista ujemali. Ponovno vnesite novo kodo PIN.</string>
-    <string name="profile_pin_overlay_forgot_hint">Ste pozabili kodo PIN? Ponastavite jo v svojem računu Nuvio na spletni strani Nuvio.</string>
+    <string name="profile_pin_overlay_forgot_hint">Ste pozabili kodo PIN? Ponastavite jo v svojem računu Notflix na spletni strani Notflix.</string>
     <string name="profile_pin_overlay_back_hint">Pritisnite nazaj za preklic</string>
 	<!-- Essential addon setup wizard -->									 
 	<string name="essential_addon_setup_title">Nastavitev dodatkov</string>
@@ -989,7 +989,7 @@
     <string name="stream_no_streams_hint">Poskusite namestiti več dodatkov za iskanje prenosov</string>
     <string name="stream_finding_source">Iskanje vira prenosa</string>
 	<string name="p2p_consent_title">P2P pretakanje</string>
-    <string name="p2p_consent_body">To pretakanje uporablja tehnologijo peer-to-peer (P2P). Z omogočanjem P2P potrjujete in se strinjate z naslednjim:\n\n\u2022 Vaš IP naslov bo viden drugim uporabnikom v omrežju\n\u2022 Sami ste izključno odgovorni za vsebino, do katere dostopate\n\u2022 Potrjujete, da imate zakonsko pravico do pretakanja te vsebine v vaši državi/jurisdikciji\n\u2022 Nuvio ne gosti, distribuira ali nadzoruje nobene P2P vsebine\n\u2022 Nuvio ne prevzema nobene odgovornosti za morebitne pravne posledice, ki bi izhajale iz vaše uporabe P2P pretakanja\n\nTo funkcijo uporabljate izključno na lastno odgovornost. P2P lahko kadar koli onemogočite v nastavitvah.</string>
+    <string name="p2p_consent_body">To pretakanje uporablja tehnologijo peer-to-peer (P2P). Z omogočanjem P2P potrjujete in se strinjate z naslednjim:\n\n\u2022 Vaš IP naslov bo viden drugim uporabnikom v omrežju\n\u2022 Sami ste izključno odgovorni za vsebino, do katere dostopate\n\u2022 Potrjujete, da imate zakonsko pravico do pretakanja te vsebine v vaši državi/jurisdikciji\n\u2022 Notflix ne gosti, distribuira ali nadzoruje nobene P2P vsebine\n\u2022 Notflix ne prevzema nobene odgovornosti za morebitne pravne posledice, ki bi izhajale iz vaše uporabe P2P pretakanja\n\nTo funkcijo uporabljate izključno na lastno odgovornost. P2P lahko kadar koli onemogočite v nastavitvah.</string>
     <string name="p2p_consent_enable">Omogoči P2P</string>
     <string name="p2p_consent_cancel">Prekliči</string>
     <string name="settings_p2p_title">P2P pretakanje</string>
@@ -1646,7 +1646,7 @@
     <string name="collections_editor_tmdb_list_helper">Primer: https://www.themoviedb.org/list/8504994 ali 8504994.</string>
     <string name="collections_editor_tmdb_person_id">ID osebe</string>
     <string name="collections_editor_tmdb_person_helper">Primer: https://www.themoviedb.org/person/31-tom-hanks ali 31.</string>
-    <string name="collections_editor_tmdb_title_helper">Prikazano kot ime vrstice/zavihka. Če je prazno, ga Nuvio ustvari iz vira.</string>
+    <string name="collections_editor_tmdb_title_helper">Prikazano kot ime vrstice/zavihka. Če je prazno, ga Notflix ustvari iz vira.</string>
     <string name="collections_editor_tmdb_quick_genres">Hitri žanri</string>
     <string name="collections_editor_tmdb_quick_languages">Hitri jeziki</string>
     <string name="collections_editor_tmdb_quick_countries">Hitre države</string>

@@ -271,7 +271,7 @@
     <string name="appearance_app_tile_shape_circle">Circle</string>
     <string name="appearance_app_tile_shape_square">Square</string>
     <string name="appearance_icon_pack_row_title">Icon Pack</string>
-    <string name="launcher_accessibility_service_description">Allows Nuvio to detect the Home button and act as your default launcher.</string>
+    <string name="launcher_accessibility_service_description">Allows Notflix to detect the Home button and act as your default launcher.</string>
     <string name="licenses_attributions_nuvio_one_title">Nuvio One</string>
     <string name="iptv_gear_manual_zoom">Manual zoom</string>
     <string name="quick_settings_all_settings">All Settings</string>
@@ -303,8 +303,8 @@
     <string name="licenses_attributions_nuvio_one_body">This app is a fork of Nuvio One by zoga2o3 (GPL-3.0): OneTube, Music, the Live TV guide, Sports hub and the sync and sports data services all come from it. Not affiliated with or endorsed by Nuvio One.</string>
     <string name="apps_row_wallpaper_title">Apps Row Background</string>
     <string name="picture_browser_subtitle">Pictures on this device and any USB drive. Pick one with the remote</string>
-    <string name="picture_browser_asking">Allow Nuvio to read your pictures to choose one…</string>
-    <string name="picture_browser_denied">Nuvio needs permission to read pictures on this device.</string>
+    <string name="picture_browser_asking">Allow Notflix to read your pictures to choose one…</string>
+    <string name="picture_browser_denied">Notflix needs permission to read pictures on this device.</string>
     <string name="picture_browser_allow">Allow Access</string>
     <string name="picture_browser_loading">Looking for pictures…</string>
     <string name="picture_browser_empty">No pictures found. Copy a picture to the Pictures or Download folder, or plug in a USB drive that has one, then try again.</string>
@@ -325,7 +325,7 @@
     <string name="launcher_settings_subtitle">The Home button, app tiles and Now Playing.</string>
 <string name="launcher_settings_section_home">Home Button</string>
 <string name="launcher_settings_home_button">Home Button</string>
-<string name="launcher_settings_home_works">Opens Nuvio</string>
+<string name="launcher_settings_home_works">Opens Notflix</string>
 <string name="launcher_settings_home_not_set">Not set up</string>
 <string name="launcher_settings_section_apps">App Tiles</string>
 <string name="launcher_settings_apps_row_shown">Show Apps Row on Home</string>
@@ -376,8 +376,8 @@
 <string name="launcher_home_sports_team_scores">%1$s SCORE!</string>
 <string name="launcher_settings_playing_dots">Show a Dot on the App Playing Audio</string>
 <string name="launcher_settings_playing_in_menu">Playing App in Side Menu</string>
-<string name="launcher_safe_mode_title">Nuvio Safe Mode</string>
-<string name="launcher_safe_mode_body">Nuvio closed several times right after opening, so it has stopped here instead. Try again, or clear the Live TV guide (it downloads again) and try again. The crash report shows what went wrong.</string>
+<string name="launcher_safe_mode_title">Notflix Safe Mode</string>
+<string name="launcher_safe_mode_body">Notflix closed several times right after opening, so it has stopped here instead. Try again, or clear the Live TV guide (it downloads again) and try again. The crash report shows what went wrong.</string>
 <string name="launcher_safe_mode_try_again">Try Again</string>
 <string name="launcher_safe_mode_clear_guide">Clear Live TV Guide and Try Again</string>
 <string name="launcher_safe_mode_crash_report">Show Crash Report</string>
@@ -387,7 +387,7 @@
 <string name="launcher_settings_show">Show</string>
 <string name="launcher_settings_hide">Hide</string>
 <string name="launcher_settings_home_choice">Android\'s Home App</string>
-<string name="launcher_settings_nuvio">Nuvio</string>
+<string name="launcher_settings_nuvio">Notflix</string>
 <string name="launcher_settings_other">Other</string>
 <string name="launcher_settings_override">Home Button Override</string>
 <string name="launcher_settings_keep_override">Keep Override On</string>

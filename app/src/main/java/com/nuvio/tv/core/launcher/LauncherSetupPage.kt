@@ -205,14 +205,14 @@ function afterDone(d){
    b.textContent=u?'Sign in':(Date.now()-signSince>25000?'Sign in later in the TV\'s Settings':'Sign in');return}}
  show('done');el('doneMsg').textContent=doneMsg}
 // The TV stopped answering while a tool ran: say so instead of "Working…" for good.
-function lost(){if(!toolRun)return false;toolRun=false;el(toolOut).textContent='Lost the connection to the TV. Make sure Nuvio is open on the TV, then try again.';return true}
-// The TV not answering means it finished only once the setup was past Home (that step can restart Nuvio). Before
+function lost(){if(!toolRun)return false;toolRun=false;el(toolOut).textContent='Lost the connection to the TV. Make sure Notflix is open on the TV, then try again.';return true}
+// The TV not answering means it finished only once the setup was past Home (that step can restart Notflix). Before
 // that (waiting for a code while you're in the TV's Settings, or connecting) it's only out of reach: keep asking.
 function poll(){fetch('/api/status').then(function(r){return r.json()}).then(render).catch(function(){
  if(lost()||setupDone||!started)return;
- if(last==='notifications'||last==='checks'){show('done');el('doneMsg').textContent='The TV has finished. Press Home on your remote to open Nuvio.';setupDone=true;return}
+ if(last==='notifications'||last==='checks'){show('done');el('doneMsg').textContent='The TV has finished. Press Home on your remote to open Notflix.';setupDone=true;return}
  if(last==='needs_code')el('pairHint').innerHTML='Can\'t reach the TV right now. Keep this page open: once the TV shows the code, type it here.';
- else{show('fail');el('failMsg').textContent='Can\'t reach the TV right now. Keep this page open, with Nuvio open on the TV: it carries on when the TV answers.'}})
+ else{show('fail');el('failMsg').textContent='Can\'t reach the TV right now. Keep this page open, with Notflix open on the TV: it carries on when the TV answers.'}})
  .then(function(){setTimeout(poll,1000)})}
 el('signSkip').onclick=function(){signinDone=true;post('/api/skip-signin');show('done');el('doneMsg').textContent=doneMsg};
 el('start').onclick=function(){started=true;el('welcome').classList.add('hide')};

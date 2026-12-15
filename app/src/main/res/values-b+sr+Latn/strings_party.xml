@@ -4,7 +4,7 @@
     <string name="party_start_title">Gledajte zajedno</string>
     <string name="party_start_description">Pozovite prijatelje. Svako pušta sa svojih izvora i ostaje sinhronizovan.</string>
     <string name="party_start_action">Pokreni zajedničko gledanje</string>
-    <string name="party_sign_in_required">Prijavite se na svoj Nuvio nalog da biste koristili zajedničko gledanje.</string>
+    <string name="party_sign_in_required">Prijavite se na svoj Notflix nalog da biste koristili zajedničko gledanje.</string>
     <string name="party_unavailable">Zajedničko gledanje trenutno nije dostupno.</string>
     <string name="party_experimental">Zajedničko gledanje je eksperimentalno i možda neće raditi kako se očekuje.</string>
     <string name="party_code_label">Kod za pridruživanje</string>
@@ -72,7 +72,7 @@
     <string name="party_share_unavailable">Ovaj strim ne može da se deli.</string>
     <string name="party_shared_by">Podelio/la %1$s</string>
     <string name="party_invite_scan">Skenirajte telefonom da biste se pridružili</string>
-    <string name="party_invite_share">Ili podelite kod. Prijatelji ga mogu uneti u Zajedničkom gledanju u bilo kojoj Nuvio aplikaciji.</string>
+    <string name="party_invite_share">Ili podelite kod. Prijatelji ga mogu uneti u Zajedničkom gledanju u bilo kojoj Notflix aplikaciji.</string>
     <string name="party_invite_qr">QR kod pozivnice za zajedničko gledanje</string>
     <string name="party_phone_chat_note">Otvorite Zajedničko gledanje na telefonu sa ovim profilom da biste ćaskali.</string>
 </resources>

@@ -45,7 +45,7 @@
     <string name="iptv_move_into_app_folder">"אל התיקייה של האפליקציה"</string>
     <string name="iptv_move_new_ones_go_here">"לאן הולכות חדשות"</string>
     <string name="iptv_move_now_on">"עכשיו ב-%1$s."</string>
-    <string name="iptv_drive_folder_access_message_legacy">כדי לשמור בכל תיקייה בכונן, Android צריך שהרשאת האחסון תהיה מופעלת לאפליקציה זו. במסך הבא, יש לפתוח הרשאות ולהפעיל אחסון עבור Nuvio + IPTV, ואז ללחוץ חזרה. האפליקציה משתמשת בה רק לתיקיות שבוחרים.</string>
+    <string name="iptv_drive_folder_access_message_legacy">כדי לשמור בכל תיקייה בכונן, Android צריך שהרשאת האחסון תהיה מופעלת לאפליקציה זו. במסך הבא, יש לפתוח הרשאות ולהפעיל אחסון עבור Notflix + IPTV, ואז ללחוץ חזרה. האפליקציה משתמשת בה רק לתיקיות שבוחרים.</string>
     <string name="iptv_drive_folder_access_missing_legacy">למכשיר זה אין מסך הגדרות להרשאת האחסון, לכן אי אפשר לבחור כאן תיקייה בכונן.</string>
     <string name="iptv_place_network_use">שימוש בתיקיית הרשת</string>
     <string name="iptv_place_network_use_note">\"הקלטות חדשות נשמרות ב-%1$s\"</string>

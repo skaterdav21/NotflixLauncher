@@ -55,7 +55,7 @@
     <string name="iptv_status_sync_restored">\"U rikthye konfigurimi yt Live TV.\"</string>
     <string name="iptv_status_sync_saved">\"Konfigurimi yt Live TV është ruajtur.\"</string>
     <string name="iptv_status_sync_incomplete">\"Sinkronizimi nuk përfundoi dot. Do të provojë përsëri.\"</string>
-    <string name="iptv_status_sync_sign_in_again">\"Hyr përsëri në Nuvio për të sinkronizuar.\"</string>
+    <string name="iptv_status_sync_sign_in_again">\"Hyr përsëri në Notflix për të sinkronizuar.\"</string>
     <string name="iptv_status_sync_conflict">\"Konfigurimi yt i ruajtur ndryshoi në një televizor tjetër. Provo përsëri.\"</string>
     <string name="iptv_status_sync_too_big">\"Konfigurimi yt Live TV është shumë i madh për t\'u ruajtur në cloud.\"</string>
     <string name="iptv_status_sync_limit">\"Shumë ruajtje sot. Sinkronizimi vazhdon nesër.\"</string>

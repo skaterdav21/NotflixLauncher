@@ -55,7 +55,7 @@
     <string name="iptv_status_sync_restored">\"आपका Live TV सेटअप रिस्टोर किया गया।\"</string>
     <string name="iptv_status_sync_saved">\"आपका Live TV सेटअप सहेजा गया है।\"</string>
     <string name="iptv_status_sync_incomplete">\"सिंक पूरा नहीं कर सके। फिर से कोशिश करेंगे।\"</string>
-    <string name="iptv_status_sync_sign_in_again">\"सिंक करने के लिए Nuvio में फिर से साइन इन करें।\"</string>
+    <string name="iptv_status_sync_sign_in_again">\"सिंक करने के लिए Notflix में फिर से साइन इन करें।\"</string>
     <string name="iptv_status_sync_conflict">\"आपका सहेजा सेटअप दूसरे टीवी पर बदल गया। फिर से कोशिश करें।\"</string>
     <string name="iptv_status_sync_too_big">\"आपका Live TV सेटअप क्लाउड पर सहेजने के लिए बहुत बड़ा है।\"</string>
     <string name="iptv_status_sync_limit">\"आज बहुत अधिक सहेजे गए। सिंक कल जारी रहेगा।\"</string>

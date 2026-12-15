@@ -12,7 +12,7 @@
     <string name="iptv_backup_with_phone">Fă backup sau restaurează cu telefonul</string>
     <string name="iptv_backup_with_phone_description">Scanează un cod ca să salvezi fișierul pe telefon sau trimite unul înapoi</string>
     <string name="iptv_backup_save_on_tv">Salvează un backup pe acest televizor</string>
-    <string name="iptv_backup_save_on_tv_description">Salvat în Downloads › Nuvio + IPTV</string>
+    <string name="iptv_backup_save_on_tv_description">Salvat în Downloads › Notflix + IPTV</string>
     <string name="iptv_backup_restore_on_tv">Restaurează de pe acest televizor</string>
     <string name="iptv_backup_restore_on_tv_description">Backupuri salvate pe acest televizor, cele mai noi primele</string>
     <string name="iptv_backup_none_on_tv">Niciun backup salvat încă pe acest televizor. Salvează mai întâi unul sau folosește telefonul.</string>
@@ -25,11 +25,11 @@
     <string name="iptv_backup_restore_confirm_title">Restaurezi acest backup?</string>
     <string name="iptv_backup_restore_confirm_message">Salvat %1$s pe %2$s. Înlocuiește configurarea Live TV a acestui televizor. Cu Setup Sync pornit, se schimbă și celelalte televizoare ale tale.</string>
     <string name="iptv_backup_restore_confirm_button">Restaurează</string>
-    <string name="iptv_backup_not_a_backup">Acesta nu e un fișier de backup Nuvio + IPTV (.nptv).</string>
+    <string name="iptv_backup_not_a_backup">Acesta nu e un fișier de backup Notflix + IPTV (.nptv).</string>
     <string name="iptv_backup_private_note">Fișierul de backup conține datele de conectare ale playlisturilor tale. Păstrează-l privat.</string>
     <string name="iptv_backup_phone_steps">1. Pune telefonul pe aceeași rețea Wi-Fi ca acest televizor.\\n2. Scanează codul cu camera telefonului.\\n3. Salvează backupul sau alege un fișier de backup de trimis aici.</string>
     <string name="iptv_backup_phone_check_tv">Trimis. Alege Restaurează pe televizor ca să termini.</string>
-    <string name="iptv_backup_phone_title">Backup Nuvio + IPTV</string>
+    <string name="iptv_backup_phone_title">Backup Notflix + IPTV</string>
     <string name="iptv_backup_phone_save_heading">Salvează un backup</string>
     <string name="iptv_backup_phone_save_text">Salvează configurarea Live TV a acestui televizor pe telefonul tău ca fișier .nptv.</string>
     <string name="iptv_backup_phone_save_button">Salvează fișierul de backup</string>

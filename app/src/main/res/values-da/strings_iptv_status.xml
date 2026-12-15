@@ -55,7 +55,7 @@
     <string name="iptv_status_sync_restored">\"Gendannede din Live TV-opsætning.\"</string>
     <string name="iptv_status_sync_saved">\"Din Live TV-opsætning er gemt.\"</string>
     <string name="iptv_status_sync_incomplete">\"Kunne ikke afslutte synkroniseringen. Prøver igen.\"</string>
-    <string name="iptv_status_sync_sign_in_again">\"Log ind på Nuvio igen for at synkronisere.\"</string>
+    <string name="iptv_status_sync_sign_in_again">\"Log ind på Notflix igen for at synkronisere.\"</string>
     <string name="iptv_status_sync_conflict">\"Din gemte opsætning ændrede sig på et andet tv. Prøv igen.\"</string>
     <string name="iptv_status_sync_too_big">\"Din Live TV-opsætning er for stor til at gemme i skyen.\"</string>
     <string name="iptv_status_sync_limit">\"For mange gem i dag. Synkroniseringen fortsætter i morgen.\"</string>

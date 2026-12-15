@@ -2,7 +2,7 @@
     <string name="usenet_sources_title">Sorgenti Usenet integrate</string>
     <string name="usenet_builtin_enabled">Cerca negli indexer integrati</string>
     <string name="usenet_builtin_description">Trova gli NZB e riproducili direttamente con i tuoi provider. Le credenziali restano su questo dispositivo, in questo profilo.</string>
-    <string name="usenet_notice_body">Nuvio si collega ai tuoi indexer e provider Usenet direttamente da questo dispositivo, con i tuoi account. Nulla passa da server di Nuvio o condivisi.\n\n• I tuoi indexer e provider vedono l\'indirizzo IP di questo dispositivo, come qualsiasi altra app che usi in casa.\n• Chiavi API e credenziali restano su questo dispositivo, in questo profilo.\n• Ogni ricerca consuma richieste API su ogni indexer abilitato. Agli indexer con limiti bassi assegna una priorità più bassa e attiva Cerca nelle priorità inferiori solo come riserva.\n• Ogni indexer e provider applica comunque le proprie regole e i propri limiti.</string>
+    <string name="usenet_notice_body">Notflix si collega ai tuoi indexer e provider Usenet direttamente da questo dispositivo, con i tuoi account. Nulla passa da server di Notflix o condivisi.\n\n• I tuoi indexer e provider vedono l\'indirizzo IP di questo dispositivo, come qualsiasi altra app che usi in casa.\n• Chiavi API e credenziali restano su questo dispositivo, in questo profilo.\n• Ogni ricerca consuma richieste API su ogni indexer abilitato. Agli indexer con limiti bassi assegna una priorità più bassa e attiva Cerca nelle priorità inferiori solo come riserva.\n• Ogni indexer e provider applica comunque le proprie regole e i propri limiti.</string>
     <string name="usenet_notice_turn_on">Attiva</string>
     <string name="usenet_add_provider">Aggiungi provider NNTP</string>
     <string name="usenet_add_indexer">Aggiungi indexer Newznab</string>
@@ -132,9 +132,9 @@
     <string name="usenet_sources_save_error">Impossibile caricare o salvare le sorgenti Usenet. Controlla lo spazio del dispositivo e riprova.</string>
     <string name="usenet_user_agent">User-Agent</string>
     <string name="usenet_search_user_agent">User-Agent ricerca/API</string>
-    <string name="usenet_search_user_agent_description">Come Nuvio si identifica nelle ricerche sugli indexer, nelle verifiche delle funzionalità e nei test di connessione. Cambialo solo se un indexer ne chiede uno diverso.</string>
+    <string name="usenet_search_user_agent_description">Come Notflix si identifica nelle ricerche sugli indexer, nelle verifiche delle funzionalità e nei test di connessione. Cambialo solo se un indexer ne chiede uno diverso.</string>
     <string name="usenet_download_user_agent">User-Agent per il download NZB</string>
-    <string name="usenet_download_user_agent_description">Come Nuvio si identifica quando scarica gli NZB (grab). Lo User-Agent di un addon ha la precedenza. Cambialo solo se un indexer ne chiede uno diverso.</string>
+    <string name="usenet_download_user_agent_description">Come Notflix si identifica quando scarica gli NZB (grab). Lo User-Agent di un addon ha la precedenza. Cambialo solo se un indexer ne chiede uno diverso.</string>
     <string name="usenet_user_agent_default">%1$s (predefinito)</string>
     <string name="usenet_user_agent_invalid">Usa testo semplice su una riga, fino a 256 caratteri.</string>
     <string name="usenet_user_agent_reset">Ripristina predefinito</string>

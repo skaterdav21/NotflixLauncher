@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Nuvio</string>
+    <string name="app_name">Notflix</string>
     <string name="type_movie">फ़िल्म</string>
     <string name="type_series">सीरीज़</string>
     <string name="type_unknown">अज्ञात</string>
@@ -471,7 +471,7 @@
     <string name="trakt_stat_watched_hours">देखे गए घंटे</string>
     <string name="trakt_disconnect">डिस्कनेक्ट</string>
     <string name="trakt_disconnect_title">Trakt डिस्कनेक्ट करें?</string>
-    <string name="trakt_disconnect_subtitle">यह आपके Trakt अकाउंट को Nuvio से डिस्कनेक्ट कर देगा।</string>
+    <string name="trakt_disconnect_subtitle">यह आपके Trakt अकाउंट को Notflix से डिस्कनेक्ट कर देगा।</string>
     <string name="trakt_cw_window_title">कंटिन्यू वॉचिंग विंडो</string>
     <string name="trakt_cw_window_subtitle">चुनें कि कंटिन्यू वॉचिंग में कितना Trakt एक्टिविटी दिखे।</string>
     <string name="trakt_all_history">सारा इतिहास</string>

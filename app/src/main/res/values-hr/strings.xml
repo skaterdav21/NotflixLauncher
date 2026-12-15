@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Nuvio</string>
+    <string name="app_name">Notflix</string>
     <string name="tv_channel_continue_watching">Nastavi gledati</string>
     <string name="type_movie">Film</string>
     <string name="type_movies">Filmovi</string>
@@ -371,7 +371,7 @@
     <string name="appearance_settings_style">Stil postavki</string>
     <string name="appearance_settings_style_subtitle">Odaberi kako se prikazuju zasloni postavki</string>
     <string name="appearance_launcher_artwork">Grafika pokretača</string>
-    <string name="appearance_launcher_artwork_subtitle">Odaberi kako se Nuvio prikazuje na početnom zaslonu TV-a</string>
+    <string name="appearance_launcher_artwork_subtitle">Odaberi kako se Notflix prikazuje na početnom zaslonu TV-a</string>
     <string name="ambient_mode_title">Ambijentalni način</string>
     <string name="ambient_mode_subtitle">Prikaži grafike iz tvojih kataloga dok TV miruje</string>
     <string name="ambient_mode_enabled_subtitle">Ispuni zaslon pozadinskim slikama nakon razdoblja bez korištenja daljinskog upravljača</string>
@@ -432,7 +432,7 @@
     <string name="update_channel_beta_description">Rana ažuriranja koja mogu sadržavati greške, pokvariti značajke ili se ponašati neočekivano.</string>
     <string name="about_privacy_policy">Pravila o privatnosti</string>
     <string name="about_privacy_policy_subtitle">Pogledaj naša pravila o privatnosti</string>
-    <string name="support_nuvio_name">Podrži Nuvio</string>
+    <string name="support_nuvio_name">Podrži Notflix</string>
     <string name="about_supporters_contributors_subtitle">Podrži projekt i pogledaj zasluge zajednice</string>
     <string name="about_licenses_attributions">Licence i atribucije</string>
     <string name="about_licenses_attributions_subtitle">Izvori podataka, zahvale i Android licence</string>
@@ -631,8 +631,8 @@
     <string name="advanced_section_network_tests">Mrežni testovi</string>
     <string name="advanced_fast_horizontal_navigation">Brza vodoravna navigacija</string>
     <string name="advanced_fast_horizontal_navigation_subtitle">Povećaj brzinu ponavljanja D-pada u redovima uz zadržano ograničavanje ponavljanja.</string>
-    <string name="advanced_nuvio_focus_scroll">Nuvio fokus pomicanje</string>
-    <string name="advanced_nuvio_focus_scroll_subtitle">Koristi Nuvio prilagođenu globalnu animaciju pomicanja i pozicioniranje fokusa.</string>
+    <string name="advanced_nuvio_focus_scroll">Notflix fokus pomicanje</string>
+    <string name="advanced_nuvio_focus_scroll_subtitle">Koristi Notflix prilagođenu globalnu animaciju pomicanja i pozicioniranje fokusa.</string>
     <string name="advanced_rgb565">RGB565 dekodiranje slika</string>
     <string name="advanced_rgb565_subtitle">Koristi 16-bitne boje s manjom potrošnjom memorije za prikladne neprozirne slike. Promjena ponovno pokreće aplikaciju.</string>
     <string name="advanced_hardware_bitmaps">Hardversko dekodiranje slika</string>
@@ -780,7 +780,7 @@
     <string name="autoplay_fallback_next_source_blocked_by_engine_switch">Isključi automatsku promjenu pokretača pri pogrešci pokretanja kako bi koristio ovo.</string>
     <string name="player_error_source_startup_timeout">Izvor se nije pokrenuo unutar %1$d sekundi.</string>
     <string name="playback_release_decoder_on_background">Oslobodi dekoder u pozadini</string>
-    <string name="playback_release_decoder_on_background_sub">Oslobodi video dekoder kada Nuvio prijeđe u pozadinu. Uključi ako reprodukcija ne uspije zbog pogreške dekodera nakon povratka u aplikaciju. Reproduktor se ponovno učitava pri povratku, i nakon čuvara zaslona</string>
+    <string name="playback_release_decoder_on_background_sub">Oslobodi video dekoder kada Notflix prijeđe u pozadinu. Uključi ako reprodukcija ne uspije zbog pogreške dekodera nakon povratka u aplikaciju. Reproduktor se ponovno učitava pri povratku, i nakon čuvara zaslona</string>
     <string name="playback_external_forward_subtitles">Proslijedi titlove vanjskom playeru</string>
     <string name="playback_external_forward_subtitles_sub">Dohvati titlove na preferiranom jeziku iz dodataka i proslijedi ih vanjskom playeru.</string>
     <string name="playback_external_send_skip_segments">Pošalji vremenske oznake uvoda i odjave</string>
@@ -1490,7 +1490,7 @@
     <string name="trakt_library_source_title">Izvor biblioteke</string>
     <string name="trakt_library_source_subtitle">Odaberi koji izvor Notflix čita za tvoju biblioteku</string>
     <string name="trakt_library_source_dialog_title">Izvor biblioteke</string>
-    <string name="trakt_library_source_nuvio">Nuvio biblioteka</string>
+    <string name="trakt_library_source_nuvio">Notflix biblioteka</string>
     <string name="trakt_setting_off">Isključeno</string>
     <string name="trakt_continue_watching_window">Razdoblje za Nastavi gledati</string>
     <string name="trakt_continue_watching_subtitle">Trakt povijest koja se uzima u obzir za Nastavi gledati</string>
@@ -1648,7 +1648,7 @@
     <string name="addon_install_btn">Instaliraj</string>
     <string name="addon_install_success">Instalirano: %1$s</string>
     <string name="addon_tracking_consent_title">Dodatak za praćenje</string>
-    <string name="addon_tracking_consent_body">%1$s je dodatak za praćenje. Nuvio će mu slati tvoju aktivnost: što reproduciraš, pauziraš i zaustavljaš zajedno s položajem reprodukcije, što dodaješ u biblioteku ili iz nje uklanjaš te što označavaš kao pogledano ili nepogledano. Ti podaci napuštaju Nuvio, a njima upravljaju razvijatelj dodatka i usluga s kojom se povezuje.</string>
+    <string name="addon_tracking_consent_body">%1$s je dodatak za praćenje. Notflix će mu slati tvoju aktivnost: što reproduciraš, pauziraš i zaustavljaš zajedno s položajem reprodukcije, što dodaješ u biblioteku ili iz nje uklanjaš te što označavaš kao pogledano ili nepogledano. Ti podaci napuštaju Notflix, a njima upravljaju razvijatelj dodatka i usluga s kojom se povezuje.</string>
     <string name="addon_tracking_consent_checkbox">Pristajem dijeliti svoju aktivnost gledanja i biblioteku s ovim dodatkom</string>
     <string name="addon_tracking_consent_checked">Označeno</string>
     <string name="addon_tracking_consent_unchecked">Nije označeno</string>

@@ -37,7 +37,7 @@
     <string name="iptv_settings_playback">\"Reprodukcija\"</string>
     <string name="iptv_settings_on_demand">\"On Demand\"</string>
     <string name="iptv_settings_movies_and_shows_from_your_provider">\"Filmovi i emisije od Vašeg provajdera\"</string>
-    <string name="iptv_settings_how_live_tv_shows_up_in_the_rest">\"Kako se Live TV prikazuje u ostatku aplikacije Nuvio\"</string>
+    <string name="iptv_settings_how_live_tv_shows_up_in_the_rest">\"Kako se Live TV prikazuje u ostatku aplikacije Notflix\"</string>
     <string name="iptv_settings_integration">\"Integracija\"</string>
     <string name="iptv_settings_always">\"Uvijek\"</string>
     <string name="iptv_settings_with_player_controls">\"S kontrolama plejera\"</string>
@@ -387,7 +387,7 @@
     <string name="iptv_settings_clear_posters_and_show_info_2">\"Obrisati postere i informacije o emisijama?\"</string>
     <string name="iptv_settings_live_tv_forgets_every_poster_and_show_description">\"Live TV zaboravlja svaki poster i opis emisije koji je pronašao. Ponovo se traže iz Vaših addona dok pregledavate.\"</string>
     <string name="iptv_settings_posters_and_show_info_cleared">\"Posteri i informacije o emisijama obrisani\"</string>
-    <string name="iptv_settings_home_screen_nuvio">\"Početni ekran i Nuvio\"</string>
+    <string name="iptv_settings_home_screen_nuvio">\"Početni ekran i Notflix\"</string>
     <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">\"Red Live TV unutar početne stranice Nuvio-a i meni\"</string>
     <string name="iptv_settings_rows_on_your_tv_s_home_screen">\"Redovi na početnom ekranu Vašeg TV-a\"</string>
     <string name="iptv_settings_card_shape">\"Oblik kartice\"</string>
@@ -589,15 +589,15 @@
     <string name="iptv_settings_restore_from_google_drive_2">\"Vrati iz Google Drive-a\"</string>
     <string name="iptv_settings_replace_this_tv_s_setup_with_the_saved">\"Zamijeni postavke ovog TV-a sačuvanom kopijom\"</string>
     <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">\"Zaustavi sinhronizaciju na ovom TV-u (Vaša rezerva ostaje u Drive-u)\"</string>
-    <string name="iptv_settings_sign_in_to_nuvio_to_use_it">\"Prijavite se u Nuvio da biste koristili\"</string>
+    <string name="iptv_settings_sign_in_to_nuvio_to_use_it">\"Prijavite se u Notflix da biste koristili\"</string>
     <string name="iptv_settings_setup_sync">\"Sinhronizacija postavki\"</string>
-    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">\"Prijavite se na svoj Nuvio račun (Postavke → Račun) i Vaše postavke Live TV-a prate Vas na svaki TV na koji se prijavite. Ništa drugo ne treba postavljati.\"</string>
+    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">\"Prijavite se na svoj Notflix račun (Postavke → Račun) i Vaše postavke Live TV-a prate Vas na svaki TV na koji se prijavite. Ništa drugo ne treba postavljati.\"</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">\"Vaše plejliste (uključujući njihove prijave), vodiči, omiljeni, izbori za Sports i Kalendar i postavke Live TV-a čuvaju se i održavaju istim na svakom uređaju na koji se prijavite. Kada se uključi, Vi birate šta je uključeno.\"</string>
     <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">\"Sačuvaj postavke ovog TV-a i održavaj svaki uređaj istim\"</string>
     <string name="iptv_settings_import_from_google_drive_2">\"Uvezi iz Google Drive-a\"</string>
     <string name="iptv_settings_bring_your_google_drive_backup_over_to_this">\"Donesite svoju rezervu s Google Drive-a na ovaj TV i sačuvajte je\"</string>
     <string name="iptv_settings_keeps_your_playlists_and_settings_the_same_on">\"Održava Vaše plejliste i postavke istim na svakom uređaju na koji se prijavite.\"</string>
-    <string name="iptv_settings_the_nuvio_sign_in_this_setup_follows">\"Nuvio prijava koju ove postavke prate\"</string>
+    <string name="iptv_settings_the_nuvio_sign_in_this_setup_follows">\"Notflix prijava koju ove postavke prate\"</string>
     <string name="iptv_settings_signed_in">\"Prijavljeni\"</string>
     <string name="iptv_settings_what_to_sync">\"Šta sinhronizovati\"</string>
     <string name="iptv_settings_sync_now">\"Sinhronizuj sada\"</string>
@@ -639,7 +639,7 @@
     <string name="iptv_settings_advanced_provider_settings">\"Napredne postavke provajdera\"</string>
     <string name="iptv_settings_only_enter_values_supplied_by_your_provider">\"Unosite samo vrijednosti koje je dostavio Vaš provajder\"</string>
     <string name="iptv_settings_adds_the_provider_s_live_channels_to_the">\"Dodaje kanale uživo Vašeg provajdera u TV vodič\"</string>
-    <string name="iptv_settings_adds_the_provider_s_movies_and_series_to">\"Dodaje filmove i serije Vašeg provajdera u On Demand i u Nuvio listu streamova\"</string>
+    <string name="iptv_settings_adds_the_provider_s_movies_and_series_to">\"Dodaje filmove i serije Vašeg provajdera u On Demand i u Notflix listu streamova\"</string>
     <string name="iptv_settings_this_tv_s_live_tv_setup_playlists_guides">\"Postavke Live TV-a ovog TV-a (plejliste, vodiči, omiljeni i postavke) zamjenjuju se kopijom u Vašem Google Drive-u.\"</string>
     <string name="iptv_settings_1_s_checking_when_it_was_saved">\"%1$s\\n\\nProvjera kada je sačuvano…\"</string>
     <string name="iptv_settings_less_than_an_hour_ago">\"prije manje od sat vremena\"</string>
@@ -655,7 +655,7 @@
     <string name="iptv_settings_last">\"Posljednji\"</string>
     <string name="iptv_settings_live_tv_channels">\"Live TV kanali\"</string>
     <string name="iptv_settings_on_demand_your_provider">\"On Demand (Vaš provajder)\"</string>
-    <string name="iptv_settings_nuvio_catalogs_addons">\"Nuvio katalozi (addoni)\"</string>
+    <string name="iptv_settings_nuvio_catalogs_addons">\"Notflix katalozi (addoni)\"</string>
     <string name="iptv_settings_up_down_to_move_it_ok_to_put">\"Gore / Dolje da pomjerite, OK da stavite ovdje\"</string>
     <string name="iptv_settings_moving">\"Pomjeranje\"</string>
     <string name="iptv_settings_source_counts">\"%1$s · %2$s\"</string>

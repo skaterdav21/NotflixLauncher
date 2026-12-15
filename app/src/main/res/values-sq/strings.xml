@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Nuvio</string>
+    <string name="app_name">Notflix</string>
     <string name="tv_channel_continue_watching">Vazhdo shikimin</string>
     <string name="type_movie">Film</string>
     <string name="type_movies">Filma</string>
@@ -341,7 +341,7 @@
     <string name="about_check_updates_subtitle">Shkarko versionin më të fundit</string>
     <string name="about_privacy_policy">Politika e privatësisë</string>
     <string name="about_privacy_policy_subtitle">Shiko politikën tonë të privatësisë</string>
-    <string name="support_nuvio_name">Mbështet Nuvio</string>
+    <string name="support_nuvio_name">Mbështet Notflix</string>
     <string name="about_supporters_contributors_subtitle">Mbështet projektin dhe shiko kontributet e komunitetit</string>
     <string name="about_licenses_attributions">Licencat dhe atributet</string>
     <string name="about_licenses_attributions_subtitle">Burimet e të dhënave, falënderimet dhe licencat Android</string>
@@ -512,8 +512,8 @@
     <string name="advanced_section_dv_diagnostics" translatable="false">DV Diagnostics</string>
     <string name="advanced_fast_horizontal_navigation">Navigim i shpejtë horizontal</string>
     <string name="advanced_fast_horizontal_navigation_subtitle">Rrit shpejtësinë e përsëritjes së D-pad-it në rreshta duke mbajtur aktiv kufizimin e përsëritjes.</string>
-    <string name="advanced_nuvio_focus_scroll">Lëvizja e fokusit Nuvio</string>
-    <string name="advanced_nuvio_focus_scroll_subtitle">Përdor animacionin dhe pozicionimin e personalizuar global të lëvizjes së fokusit nga Nuvio.</string>
+    <string name="advanced_nuvio_focus_scroll">Lëvizja e fokusit Notflix</string>
+    <string name="advanced_nuvio_focus_scroll_subtitle">Përdor animacionin dhe pozicionimin e personalizuar global të lëvizjes së fokusit nga Notflix.</string>
     <string name="advanced_compose_highlighter">Theksuesi Compose</string>
     <string name="advanced_compose_highlighter_subtitle">Ndiz kufijtë rreth elementeve të ndërfaqes që rikompozohen për diagnostikim të performancës.</string>
     <string name="advanced_clear_cw_cache">Pastro cache-in e Vazhdo shikimin</string>
@@ -961,7 +961,7 @@
     <string name="debrid_disconnect">Shkëput</string>
     <string name="debrid_device_auth_connected">%1$s është i lidhur në këtë pajisje.</string>
     <string name="debrid_device_auth_starting">Duke nisur hyrjen e sigurt...</string>
-    <string name="debrid_device_auth_instructions">Skano QR-në dhe shkruaj këtë kod për të miratuar Nuvio.</string>
+    <string name="debrid_device_auth_instructions">Skano QR-në dhe shkruaj këtë kod për të miratuar Notflix.</string>
     <string name="debrid_device_auth_waiting">Në pritje të miratimit...</string>
     <string name="debrid_device_auth_failed">Nuk mund të nisej hyrja.</string>
     <string name="debrid_device_auth_missing_configuration">Kjo mënyrë hyrjeje nuk është konfiguruar në këtë build.</string>
@@ -1118,7 +1118,7 @@
     <string name="trakt_library_source_title">Burimi i bibliotekës</string>
     <string name="trakt_library_source_subtitle">Zgjidh cilin burim lexon Notflix për Bibliotekën tënde</string>
     <string name="trakt_library_source_dialog_title">Burimi i bibliotekës</string>
-    <string name="trakt_library_source_nuvio">Biblioteka Nuvio</string>
+    <string name="trakt_library_source_nuvio">Biblioteka Notflix</string>
     <string name="trakt_setting_off">Joaktiv</string>
     <string name="trakt_continue_watching_window">Dritarja e Vazhdo shikimin</string>
     <string name="trakt_continue_watching_subtitle">Historiku Trakt që merret parasysh për Vazhdo shikimin</string>
@@ -1139,7 +1139,7 @@
     <string name="trakt_stat_watched_hours">Orë të shikuara</string>
     <string name="trakt_disconnect">Shkëput</string>
     <string name="trakt_disconnect_title">Të shkëputet Trakt?</string>
-    <string name="trakt_disconnect_subtitle">Kjo do ta shkëpusë llogarinë tënde Trakt nga Nuvio.</string>
+    <string name="trakt_disconnect_subtitle">Kjo do ta shkëpusë llogarinë tënde Trakt nga Notflix.</string>
     <string name="trakt_cw_window_title">Dritarja e Vazhdo shikimin</string>
     <string name="trakt_cw_window_subtitle">Zgjidh sa aktivitet nga Trakt duhet të shfaqet te Vazhdo shikimin.</string>
     <string name="trakt_all_history">I gjithë historiku</string>

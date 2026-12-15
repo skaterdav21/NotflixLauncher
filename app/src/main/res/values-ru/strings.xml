@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Nuvio</string>
+    <string name="app_name">Notflix</string>
     <string name="type_movie">Фильм</string>
     <string name="type_series">Сериал</string>
     <string name="type_unknown">Неизвестно</string>
@@ -268,7 +268,7 @@
     <string name="update_channel_beta_description">Ранние обновления, которые могут содержать ошибки, нарушать работу функций или вести себя непредсказуемо.</string>
     <string name="about_privacy_policy">Политика конфиденциальности</string>
     <string name="about_privacy_policy_subtitle">Посмотреть политику конфиденциальности</string>
-    <string name="support_nuvio_name">Поддержать Nuvio</string>
+    <string name="support_nuvio_name">Поддержать Notflix</string>
     <string name="about_supporters_contributors_subtitle">Признание и титры проекта</string>
     <!-- SettingsScreen categories -->
     <string name="settings_account">Аккаунт</string>
@@ -738,7 +738,7 @@
     <string name="trakt_stat_watched_hours">Часов просмотрено</string>
     <string name="trakt_disconnect">Отключить</string>
     <string name="trakt_disconnect_title">Отключить Trakt?</string>
-    <string name="trakt_disconnect_subtitle">Это отключит ваш аккаунт Trakt от Nuvio.</string>
+    <string name="trakt_disconnect_subtitle">Это отключит ваш аккаунт Trakt от Notflix.</string>
     <string name="trakt_cw_window_title">Окно \"Продолжить просмотр\"</string>
     <string name="trakt_cw_window_subtitle">Выберите, за какой период активность Trakt должна отображаться в \"Продолжить просмотр\".</string>
     <string name="trakt_all_history">Вся история</string>
@@ -1751,8 +1751,8 @@
     <string name="advanced_section_cache">Кэш</string>
     <string name="advanced_fast_horizontal_navigation">Быстрая горизонтальная навигация</string>
     <string name="advanced_fast_horizontal_navigation_subtitle">Увеличить скорость повторения D-pad в строках при сохранении дросселирования повторений.</string>
-    <string name="advanced_nuvio_focus_scroll">Прокрутка фокуса Nuvio</string>
-    <string name="advanced_nuvio_focus_scroll_subtitle">Использовать собственную глобальную анимацию прокрутки и позиционирования фокуса Nuvio.</string>
+    <string name="advanced_nuvio_focus_scroll">Прокрутка фокуса Notflix</string>
+    <string name="advanced_nuvio_focus_scroll_subtitle">Использовать собственную глобальную анимацию прокрутки и позиционирования фокуса Notflix.</string>
     <string name="advanced_rgb565">Декодирование изображений RGB565</string>
     <string name="advanced_rgb565_subtitle">Использовать 16-битный цвет с меньшим расходом памяти для подходящих непрозрачных изображений. При изменении этого параметра приложение перезапустится.</string>
     <string name="advanced_compose_highlighter">Подсветка Compose</string>
@@ -1885,7 +1885,7 @@
     <string name="debrid_disconnect">Отключить</string>
     <string name="debrid_device_auth_connected">%1$s подключён на этом устройстве.</string>
     <string name="debrid_device_auth_starting">Запуск безопасного входа...</string>
-    <string name="debrid_device_auth_instructions">Отсканируйте QR и введите этот код для подтверждения Nuvio.</string>
+    <string name="debrid_device_auth_instructions">Отсканируйте QR и введите этот код для подтверждения Notflix.</string>
     <string name="debrid_device_auth_waiting">Ожидание подтверждения...</string>
     <string name="debrid_device_auth_failed">Не удалось запустить вход.</string>
     <string name="debrid_device_auth_missing_configuration">Этот метод входа не настроен в данной сборке.</string>
@@ -1987,7 +1987,7 @@
     <string name="trakt_library_source_title">Источник библиотеки</string>
     <string name="trakt_library_source_subtitle">Выберите библиотеку для сохранения и просмотра коллекции</string>
     <string name="trakt_library_source_dialog_title">Источник библиотеки</string>
-    <string name="trakt_library_source_nuvio">Библиотека Nuvio</string>
+    <string name="trakt_library_source_nuvio">Библиотека Notflix</string>
     <string name="trakt_more_like_this_source_title">Источник «Похожее»</string>
     <string name="trakt_more_like_this_source_subtitle">Выберите, откуда берутся рекомендации на страницах деталей</string>
     <string name="trakt_more_like_this_source_dialog_title">Источник «Похожее»</string>
@@ -2855,7 +2855,7 @@
     <string name="music_party_channel_name">"Музыкальная вечеринка"</string>
     <string name="about_update_optimize_install_subtitle">"Более быстрый первый запуск после обновления, но приложение закрывается примерно на минуту во время установки. Выключите, чтобы вместо этого использовать экран установщика Android."</string>
     <string name="about_update_optimize_install_title">"Оптимизация обновлений во время установки"</string>
-    <string name="addon_tracking_consent_body">"%1$s — это дополнение для отслеживания. Nuvio будет отправлять на него ваши действия: что вы воспроизводите, приостанавливаете и останавливаете с указанием позиции воспроизведения, что вы добавляете в свою библиотеку или удаляете из нее, а также что вы отмечаете как просмотренное или непросмотренное. Эти данные покидают Nuvio и обрабатываются разработчиком дополнения и службой, к которой оно подключается."</string>
+    <string name="addon_tracking_consent_body">"%1$s — это дополнение для отслеживания. Notflix будет отправлять на него ваши действия: что вы воспроизводите, приостанавливаете и останавливаете с указанием позиции воспроизведения, что вы добавляете в свою библиотеку или удаляете из нее, а также что вы отмечаете как просмотренное или непросмотренное. Эти данные покидают Notflix и обрабатываются разработчиком дополнения и службой, к которой оно подключается."</string>
     <string name="addon_tracking_consent_cancel">"Отмена"</string>
     <string name="addon_tracking_consent_checkbox">"Я согласен поделиться своей историей просмотра и библиотекой с этим дополнением"</string>
     <string name="addon_tracking_consent_checked">"Проверено"</string>

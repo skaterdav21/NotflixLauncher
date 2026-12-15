@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Nuvio</string>
+    <string name="app_name">Notflix</string>
     <string name="tv_channel_continue_watching">Fortsæt med at se</string>
     <string name="type_movie">Film</string>
     <string name="type_movies">Film</string>
@@ -449,8 +449,8 @@
     <string name="advanced_section_dv_diagnostics" translatable="false">DV Diagnostics</string>
     <string name="advanced_fast_horizontal_navigation">Hurtig vandret navigation</string>
     <string name="advanced_fast_horizontal_navigation_subtitle">Øg D-pad-gentagnelseshastighed i rækker mens gentagelsesbegrænsning forbliver aktiv.</string>
-    <string name="advanced_nuvio_focus_scroll">Nuvio fokusscrolling</string>
-    <string name="advanced_nuvio_focus_scroll_subtitle">Brug Nuvio\'s brugerdefinerede globale fokusscroll-animation og -positionering.</string>
+    <string name="advanced_nuvio_focus_scroll">Notflix fokusscrolling</string>
+    <string name="advanced_nuvio_focus_scroll_subtitle">Brug Notflix\'s brugerdefinerede globale fokusscroll-animation og -positionering.</string>
     <string name="advanced_compose_highlighter">Compose-fremhæver</string>
     <string name="advanced_compose_highlighter_subtitle">Flash kanter rundt om UI-elementer der rekomponeres, til ydeevnedebugging.</string>
     <string name="advanced_clear_cw_cache">Ryd cache for fortsæt med at se</string>
@@ -845,7 +845,7 @@
     <string name="debrid_disconnect">Afbryd</string>
     <string name="debrid_device_auth_connected">%1$s er tilknyttet på denne enhed.</string>
     <string name="debrid_device_auth_starting">Starter sikker login...</string>
-    <string name="debrid_device_auth_instructions">Scan QR-koden og indtast denne kode for at godkende Nuvio.</string>
+    <string name="debrid_device_auth_instructions">Scan QR-koden og indtast denne kode for at godkende Notflix.</string>
     <string name="debrid_device_auth_waiting">Venter på godkendelse...</string>
     <string name="debrid_device_auth_failed">Kunne ikke starte login.</string>
     <string name="debrid_device_auth_missing_configuration">Denne loginmetode er ikke konfigureret i dette build.</string>
@@ -1024,7 +1024,7 @@
     <string name="trakt_stat_watched_hours">Seede timer</string>
     <string name="trakt_disconnect">Afbryd</string>
     <string name="trakt_disconnect_title">Afbryd Trakt?</string>
-    <string name="trakt_disconnect_subtitle">Dette vil afbryde din Trakt-konto fra Nuvio.</string>
+    <string name="trakt_disconnect_subtitle">Dette vil afbryde din Trakt-konto fra Notflix.</string>
     <string name="trakt_cw_window_title">Fortsæt med at se-vindue</string>
     <string name="trakt_cw_window_subtitle">Vælg, hvor meget Trakt-aktivitet der skal vises i fortsæt med at se.</string>
     <string name="trakt_all_history">Al historik</string>

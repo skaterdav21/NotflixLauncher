@@ -37,7 +37,7 @@
     <string name="iptv_settings_playback">\"Prehrávanie\"</string>
     <string name="iptv_settings_on_demand">\"On Demand\"</string>
     <string name="iptv_settings_movies_and_shows_from_your_provider">\"Filmy a seriály od vášho poskytovateľa\"</string>
-    <string name="iptv_settings_how_live_tv_shows_up_in_the_rest">\"Ako sa Live TV zobrazuje vo zvyšku Nuvio\"</string>
+    <string name="iptv_settings_how_live_tv_shows_up_in_the_rest">\"Ako sa Live TV zobrazuje vo zvyšku Notflix\"</string>
     <string name="iptv_settings_integration">\"Integrácia\"</string>
     <string name="iptv_settings_always">\"Vždy\"</string>
     <string name="iptv_settings_with_player_controls">\"S ovládacími prvkami prehrávača\"</string>
@@ -387,7 +387,7 @@
     <string name="iptv_settings_clear_posters_and_show_info_2">\"Vymazať plagáty a informácie o programoch?\"</string>
     <string name="iptv_settings_live_tv_forgets_every_poster_and_show_description">\"Live TV zabudne všetky plagáty a popisy relácií, ktoré našla. Pri prehliadaní sa znova načítajú z vašich doplnkov.\"</string>
     <string name="iptv_settings_posters_and_show_info_cleared">\"Plagáty a informácie o reláciách boli vymazané\"</string>
-    <string name="iptv_settings_home_screen_nuvio">\"Domovská obrazovka a Nuvio\"</string>
+    <string name="iptv_settings_home_screen_nuvio">\"Domovská obrazovka a Notflix\"</string>
     <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">\"Riadok Live TV na domovskej stránke Nuvia a ponuka\"</string>
     <string name="iptv_settings_rows_on_your_tv_s_home_screen">\"Riadky na domovskej obrazovke vášho televízora\"</string>
     <string name="iptv_settings_card_shape">\"Tvar karty\"</string>
@@ -591,7 +591,7 @@
     <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">\"Zastaviť synchronizáciu na tomto televízore (vaša záloha zostane v Drive)\"</string>
     <string name="iptv_settings_sign_in_to_nuvio_to_use_it">\"Ak to chcete používať, prihláste sa do Nuvia\"</string>
     <string name="iptv_settings_setup_sync">\"Synchronizácia nastavenia\"</string>
-    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">\"Prihláste sa do svojho účtu Nuvio (Nastavenia → Účet) a vaše nastavenie Live TV vás bude sprevádzať na každý televízor, na ktorom sa prihlásite. Nič ďalšie netreba nastavovať.\"</string>
+    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">\"Prihláste sa do svojho účtu Notflix (Nastavenia → Účet) a vaše nastavenie Live TV vás bude sprevádzať na každý televízor, na ktorom sa prihlásite. Nič ďalšie netreba nastavovať.\"</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">\"Vaše playlisty (vrátane ich prihlásení), sprievodcovia, obľúbené, voľby Športu a Kalendára a nastavenia Live TV sa ukladajú a udržiavajú rovnaké na každom zariadení, na ktorom ste prihlásení. Keď je to zapnuté, vyberáte si, čo je zahrnuté.\"</string>
     <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">\"Uložiť nastavenie tohto televízora a udržať všetky zariadenia rovnaké\"</string>
     <string name="iptv_settings_import_from_google_drive_2">\"Importovať z Google Drive\"</string>

@@ -55,7 +55,7 @@
     <string name="iptv_status_sync_restored">\"Jūsų Live TV sąranka atkurta.\"</string>
     <string name="iptv_status_sync_saved">\"Jūsų Live TV sąranka išsaugota.\"</string>
     <string name="iptv_status_sync_incomplete">\"Nepavyko baigti sinchronizavimo. Bus bandoma vėl.\"</string>
-    <string name="iptv_status_sync_sign_in_again">\"Prisijunkite prie Nuvio vėl, kad sinchronizuotumėte.\"</string>
+    <string name="iptv_status_sync_sign_in_again">\"Prisijunkite prie Notflix vėl, kad sinchronizuotumėte.\"</string>
     <string name="iptv_status_sync_conflict">\"Jūsų išsaugota sąranka pasikeitė kitame TV. Bandykite vėl.\"</string>
     <string name="iptv_status_sync_too_big">\"Jūsų Live TV sąranka per didelė, kad būtų išsaugota debesyje.\"</string>
     <string name="iptv_status_sync_limit">\"Šiandien per daug išsaugojimų. Sinchronizavimas tęsis rytoj.\"</string>

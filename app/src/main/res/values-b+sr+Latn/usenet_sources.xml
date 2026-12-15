@@ -13,7 +13,7 @@
     <string name="usenet_sources_title">Ugrađeni Usenet izvori</string>
     <string name="usenet_builtin_enabled">Pretražuj ugrađene indeksere</string>
     <string name="usenet_builtin_description">Pronađi NZB fajlove i puštaj ih direktno preko svojih provajdera. Podaci za prijavu ostaju na ovom uređaju, u ovom profilu.</string>
-    <string name="usenet_notice_body">Nuvio se povezuje sa vašim indekserima i Usenet provajderima direktno sa ovog uređaja, preko vaših naloga. Ništa ne prolazi kroz Nuvio niti kroz deljeni server.\n\n• Vaši indekseri i provajderi vide IP adresu ovog uređaja, kao i kod svake druge aplikacije koju koristite kod kuće.\n• API ključevi i podaci za prijavu ostaju na ovom uređaju, u ovom profilu.\n• Svaka pretraga troši API pozive na svakom omogućenom indekseru. Indekserima sa niskim limitima dajte niži prioritet i uključite Pretražuj niže prioritete samo kao rezervu.\n• Svaki indekser i provajder i dalje primenjuje sopstvena pravila i ograničenja.</string>
+    <string name="usenet_notice_body">Notflix se povezuje sa vašim indekserima i Usenet provajderima direktno sa ovog uređaja, preko vaših naloga. Ništa ne prolazi kroz Notflix niti kroz deljeni server.\n\n• Vaši indekseri i provajderi vide IP adresu ovog uređaja, kao i kod svake druge aplikacije koju koristite kod kuće.\n• API ključevi i podaci za prijavu ostaju na ovom uređaju, u ovom profilu.\n• Svaka pretraga troši API pozive na svakom omogućenom indekseru. Indekserima sa niskim limitima dajte niži prioritet i uključite Pretražuj niže prioritete samo kao rezervu.\n• Svaki indekser i provajder i dalje primenjuje sopstvena pravila i ograničenja.</string>
     <string name="usenet_notice_turn_on">Uključi</string>
     <string name="usenet_add_provider">Dodaj NNTP provajdera</string>
     <string name="usenet_add_indexer">Dodaj Newznab indekser</string>
@@ -34,7 +34,7 @@
     <string name="usenet_addon_name_template">Šablon oznake rezultata</string>
     <string name="usenet_addon_name_insert_variable">Ubaci promenljivu</string>
     <string name="usenet_addon_name_preview">Primer: %1$s</string>
-    <string name="usenet_indexer_variable_custom_name">Naziv koji ste uneli u Nuvio</string>
+    <string name="usenet_indexer_variable_custom_name">Naziv koji ste uneli u Notflix</string>
     <string name="usenet_indexer_variable_name">Naziv koji prijavljuje indekser ili NZBHydra2</string>
     <string name="usenet_indexer_variable_aggregator">NZBHydra2 kada je on dao rezultat</string>
     <string name="usenet_indexer_variable_host">Naziv hosta indeksera ili agregatora</string>
@@ -180,9 +180,9 @@
     <string name="usenet_sources_save_error">Učitavanje ili čuvanje Usenet izvora nije uspelo. Proverite skladište uređaja i pokušajte ponovo.</string>
     <string name="usenet_user_agent">User-Agent</string>
     <string name="usenet_search_user_agent">User-Agent za pretragu/API</string>
-    <string name="usenet_search_user_agent_description">Kako se Nuvio predstavlja pri pretragama indeksera, proverama mogućnosti i testovima veze. Menjajte samo ako indekser traži drugačiji.</string>
+    <string name="usenet_search_user_agent_description">Kako se Notflix predstavlja pri pretragama indeksera, proverama mogućnosti i testovima veze. Menjajte samo ako indekser traži drugačiji.</string>
     <string name="usenet_download_user_agent">User-Agent za preuzimanje NZB-a</string>
-    <string name="usenet_download_user_agent_description">Kako se Nuvio predstavlja pri preuzimanju NZB fajlova. Sopstveni User-Agent dodatka ima prednost. Menjajte samo ako indekser traži drugačiji.</string>
+    <string name="usenet_download_user_agent_description">Kako se Notflix predstavlja pri preuzimanju NZB fajlova. Sopstveni User-Agent dodatka ima prednost. Menjajte samo ako indekser traži drugačiji.</string>
     <string name="usenet_user_agent_default">%1$s (podrazumevano)</string>
     <string name="usenet_user_agent_invalid">Koristite običan tekst u jednom redu, do 256 znakova.</string>
     <string name="usenet_user_agent_reset">Vrati na podrazumevano</string>

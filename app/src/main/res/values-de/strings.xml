@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Nuvio</string>
+    <string name="app_name">Notflix</string>
     <string name="tv_channel_continue_watching">Continue Watching</string>
     <string name="type_movie">Film</string>
     <string name="type_movies">Movies</string>
@@ -452,8 +452,8 @@
     <string name="advanced_section_cache">Cache</string>
     <string name="advanced_fast_horizontal_navigation">Fast Horizontal Navigation</string>
     <string name="advanced_fast_horizontal_navigation_subtitle">Increase D-pad repeat speed in rows while keeping repeat throttling enabled.</string>
-    <string name="advanced_nuvio_focus_scroll">Nuvio Focus Scrolling</string>
-    <string name="advanced_nuvio_focus_scroll_subtitle">Use Nuvio\'s custom global focus scroll animation and positioning.</string>
+    <string name="advanced_nuvio_focus_scroll">Notflix Focus Scrolling</string>
+    <string name="advanced_nuvio_focus_scroll_subtitle">Use Notflix\'s custom global focus scroll animation and positioning.</string>
     <string name="advanced_compose_highlighter">Compose Highlighter</string>
     <string name="advanced_compose_highlighter_subtitle">Flash borders around recomposing UI elements for performance debugging.</string>
     <string name="advanced_clear_cw_cache">Clear Continue Watching Cache</string>
@@ -850,7 +850,7 @@
     <string name="trakt_library_source_title">Bibliothek-Quellen</string>
     <string name="trakt_library_source_subtitle">Choose which library to use for saving and viewing your collection</string>
     <string name="trakt_library_source_dialog_title">Bibliothek-Quellen</string>
-    <string name="trakt_library_source_nuvio">Nuvio Bibliothek</string>
+    <string name="trakt_library_source_nuvio">Notflix Bibliothek</string>
     <string name="trakt_setting_off">Aus</string> 
     <string name="trakt_continue_watching_window">„Weiterschauen” Zeitrahmen</string>
     <string name="trakt_continue_watching_subtitle">Trakt-Verlauf für „Weiterschauen” berücksichtigt</string>
@@ -871,7 +871,7 @@
     <string name="trakt_stat_watched_hours">Gesehene Stunden</string>
     <string name="trakt_disconnect">Trennen</string>
     <string name="trakt_disconnect_title">Trakt trennen?</string>
-    <string name="trakt_disconnect_subtitle">Dadurch wird Ihr Trakt-Konto von Nuvio getrennt.</string>
+    <string name="trakt_disconnect_subtitle">Dadurch wird Ihr Trakt-Konto von Notflix getrennt.</string>
     <string name="trakt_cw_window_title">Fenster „Weiter ansehen”</string>
     <string name="trakt_cw_window_subtitle">Wählen Sie aus, wie viele Trakt-Aktivitäten in „Weiter ansehen” angezeigt werden sollen.</string>
     <string name="trakt_all_history">Gesamter Verlauf</string>
@@ -918,7 +918,7 @@
     <string name="profile_create_btn">Erstellen</string>
     <string name="profile_delete">Löschen</string>
     <string name="profile_choose_avatar">Avatar auswählen</string>
-    <string name="profile_custom_avatar_web_panel_note">Eigene Avatar-URLs können in der Nuvio Web-Oberfläche konfiguriert werden.</string>
+    <string name="profile_custom_avatar_web_panel_note">Eigene Avatar-URLs können in der Notflix Web-Oberfläche konfiguriert werden.</string>
     <string name="profile_avatar_focus_hint">Avatar fokussieren, um seinen Namen anzuzeigen</string>
     <string name="profile_avatar_category_all">Alle</string>
     <string name="profile_avatar_category_anime">Anime</string>
@@ -2061,7 +2061,7 @@
     <string name="music_party_channel_name">"Musikparty"</string>
     <string name="about_update_optimize_install_subtitle">"Schnellerer erster Start nach einem Update, aber die App wird während der Installation etwa eine Minute lang geschlossen. Deaktivieren Sie diese Option, um stattdessen den Installationsbildschirm von Android zu verwenden"</string>
     <string name="about_update_optimize_install_title">"Optimieren Sie Updates während der Installation"</string>
-    <string name="addon_tracking_consent_body">"%1$s ist ein Tracking-Addon. Nuvio sendet ihm Ihre Aktivität: was Sie mit der Wiedergabeposition abspielen, pausieren und stoppen, was Sie zu Ihrer Bibliothek hinzufügen oder daraus entfernen und was Sie als angesehen oder nicht angesehen markieren. Diese Daten verlassen Nuvio und werden vom Entwickler des Add-ons und dem Dienst, mit dem es eine Verbindung herstellt, verarbeitet."</string>
+    <string name="addon_tracking_consent_body">"%1$s ist ein Tracking-Addon. Notflix sendet ihm Ihre Aktivität: was Sie mit der Wiedergabeposition abspielen, pausieren und stoppen, was Sie zu Ihrer Bibliothek hinzufügen oder daraus entfernen und was Sie als angesehen oder nicht angesehen markieren. Diese Daten verlassen Notflix und werden vom Entwickler des Add-ons und dem Dienst, mit dem es eine Verbindung herstellt, verarbeitet."</string>
     <string name="addon_tracking_consent_cancel">"Stornieren"</string>
     <string name="addon_tracking_consent_checkbox">"Ich bin damit einverstanden, meine Watch-Aktivitäten und meine Bibliothek mit diesem Add-on zu teilen"</string>
     <string name="addon_tracking_consent_checked">"Geprüft"</string>

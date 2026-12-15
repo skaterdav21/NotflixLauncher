@@ -55,7 +55,7 @@
     <string name="iptv_status_sync_restored">\"Vaše nastavenie Live TV bolo obnovené.\"</string>
     <string name="iptv_status_sync_saved">\"Vaše nastavenie Live TV je uložené.\"</string>
     <string name="iptv_status_sync_incomplete">\"Synchronizáciu sa nepodarilo dokončiť. Skúsi sa to znova.\"</string>
-    <string name="iptv_status_sync_sign_in_again">\"Prihláste sa znova do Nuvio, aby sa mohlo synchronizovať.\"</string>
+    <string name="iptv_status_sync_sign_in_again">\"Prihláste sa znova do Notflix, aby sa mohlo synchronizovať.\"</string>
     <string name="iptv_status_sync_conflict">\"Vaše uložené nastavenie sa zmenilo na inom televízore. Skúste to znova.\"</string>
     <string name="iptv_status_sync_too_big">\"Vaše nastavenie Live TV je príliš veľké na uloženie do cloudu.\"</string>
     <string name="iptv_status_sync_limit">\"Príliš veľa uložení dnes. Synchronizácia pokračuje zajtra.\"</string>

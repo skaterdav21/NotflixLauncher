@@ -12,7 +12,7 @@
     <string name="iptv_backup_with_phone">Sikkerhetskopier eller gjenopprett med telefonen din</string>
     <string name="iptv_backup_with_phone_description">Skann en kode for å lagre filen på telefonen din, eller send en tilbake</string>
     <string name="iptv_backup_save_on_tv">Lagre en sikkerhetskopi på denne TV-en</string>
-    <string name="iptv_backup_save_on_tv_description">Lagret i Nedlastinger › Nuvio + IPTV</string>
+    <string name="iptv_backup_save_on_tv_description">Lagret i Nedlastinger › Notflix + IPTV</string>
     <string name="iptv_backup_restore_on_tv">Gjenopprett fra denne TV-en</string>
     <string name="iptv_backup_restore_on_tv_description">Sikkerhetskopier lagret på denne TV-en, nyeste først</string>
     <string name="iptv_backup_none_on_tv">Ingen sikkerhetskopier lagret på denne TV-en ennå. Lagre en først, eller bruk telefonen din.</string>
@@ -25,11 +25,11 @@
     <string name="iptv_backup_restore_confirm_title">Gjenopprette denne sikkerhetskopien?</string>
     <string name="iptv_backup_restore_confirm_message">Lagret %1$s på %2$s. Den erstatter denne TV-ens Live TV-oppsett. Med Setup Sync på endres de andre TV-ene dine også.</string>
     <string name="iptv_backup_restore_confirm_button">Gjenopprett</string>
-    <string name="iptv_backup_not_a_backup">Det er ikke en Nuvio + IPTV-sikkerhetskopifil (.nptv).</string>
+    <string name="iptv_backup_not_a_backup">Det er ikke en Notflix + IPTV-sikkerhetskopifil (.nptv).</string>
     <string name="iptv_backup_private_note">Sikkerhetskopifilen inneholder påloggingene til spillelistene dine. Hold den privat.</string>
     <string name="iptv_backup_phone_steps">1. Koble telefonen din til samme Wi-Fi som denne TV-en.\\n2. Skann koden med telefonens kamera.\\n3. Lagre sikkerhetskopien, eller velg en sikkerhetskopifil å sende hit.</string>
     <string name="iptv_backup_phone_check_tv">Sendt. Velg Gjenopprett på TV-en din for å fullføre.</string>
-    <string name="iptv_backup_phone_title">Nuvio + IPTV-sikkerhetskopi</string>
+    <string name="iptv_backup_phone_title">Notflix + IPTV-sikkerhetskopi</string>
     <string name="iptv_backup_phone_save_heading">Lagre en sikkerhetskopi</string>
     <string name="iptv_backup_phone_save_text">Lagrer denne TV-ens Live TV-oppsett på telefonen din som en .nptv-fil.</string>
     <string name="iptv_backup_phone_save_button">Lagre sikkerhetskopifil</string>

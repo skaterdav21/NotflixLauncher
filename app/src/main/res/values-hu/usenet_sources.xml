@@ -13,7 +13,7 @@
     <string name="usenet_sources_title">Beépített Usenet-források</string>
     <string name="usenet_builtin_enabled">Keresés a beépített indexelőkkel</string>
     <string name="usenet_builtin_description">NZB-k keresése és közvetlen lejátszása a szolgáltatóiddal. A hitelesítési adatok ezen az eszközön, ebben a profilban maradnak.</string>
-    <string name="usenet_notice_body">A Nuvio közvetlenül erről az eszközről, a saját fiókjaiddal csatlakozik az indexelőidhez és a Usenet-szolgáltatóidhoz. Semmi sem megy át a Nuvio vagy más közös szerverén.\n\n• Az indexelőid és a szolgáltatóid látják az eszköz IP-címét, mint bármely más otthon használt alkalmazás esetén.\n• Az API-kulcsok és a bejelentkezési adatok ezen az eszközön, ebben a profilban maradnak.\n• Minden keresés API-lekéréseket használ minden bekapcsolt indexelőnél. A szigorú korlátú indexelőknek adj alacsonyabb prioritást, és kapcsold be az Alacsonyabb prioritásúak csak tartalékként beállítást.\n• Minden indexelőre és szolgáltatóra továbbra is a saját szabályai és korlátai vonatkoznak.</string>
+    <string name="usenet_notice_body">A Notflix közvetlenül erről az eszközről, a saját fiókjaiddal csatlakozik az indexelőidhez és a Usenet-szolgáltatóidhoz. Semmi sem megy át a Notflix vagy más közös szerverén.\n\n• Az indexelőid és a szolgáltatóid látják az eszköz IP-címét, mint bármely más otthon használt alkalmazás esetén.\n• Az API-kulcsok és a bejelentkezési adatok ezen az eszközön, ebben a profilban maradnak.\n• Minden keresés API-lekéréseket használ minden bekapcsolt indexelőnél. A szigorú korlátú indexelőknek adj alacsonyabb prioritást, és kapcsold be az Alacsonyabb prioritásúak csak tartalékként beállítást.\n• Minden indexelőre és szolgáltatóra továbbra is a saját szabályai és korlátai vonatkoznak.</string>
     <string name="usenet_notice_turn_on">Bekapcsolás</string>
     <string name="usenet_add_provider">NNTP-szolgáltató hozzáadása</string>
     <string name="usenet_add_indexer">Newznab-indexelő hozzáadása</string>
@@ -178,9 +178,9 @@
     <string name="usenet_sources_save_error">Nem sikerült betölteni vagy menteni a Usenet-forrásokat. Ellenőrizd az eszköz tárhelyét, és próbáld újra.</string>
     <string name="usenet_user_agent">User-Agent</string>
     <string name="usenet_search_user_agent">Keresési/API User-Agent</string>
-    <string name="usenet_search_user_agent_description">Ezzel a névvel azonosítja magát a Nuvio az indexelőkeresésekhez, a képességellenőrzésekhez és a kapcsolattesztekhez. Csak akkor módosítsd, ha egy indexelő mást kér.</string>
+    <string name="usenet_search_user_agent_description">Ezzel a névvel azonosítja magát a Notflix az indexelőkeresésekhez, a képességellenőrzésekhez és a kapcsolattesztekhez. Csak akkor módosítsd, ha egy indexelő mást kér.</string>
     <string name="usenet_download_user_agent">NZB-letöltési User-Agent</string>
-    <string name="usenet_download_user_agent_description">Ezzel a névvel azonosítja magát a Nuvio az NZB-k letöltésekor (grab). A kiegészítő saját User-Agentje elsőbbséget élvez. Csak akkor módosítsd, ha egy indexelő mást kér.</string>
+    <string name="usenet_download_user_agent_description">Ezzel a névvel azonosítja magát a Notflix az NZB-k letöltésekor (grab). A kiegészítő saját User-Agentje elsőbbséget élvez. Csak akkor módosítsd, ha egy indexelő mást kér.</string>
     <string name="usenet_user_agent_default">%1$s (alapértelmezett)</string>
     <string name="usenet_user_agent_invalid">Egysoros, egyszerű szöveget adj meg, legfeljebb 256 karakterrel.</string>
     <string name="usenet_user_agent_reset">Visszaállítás alapértelmezettre</string>

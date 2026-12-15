@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Nuvio</string>
+    <string name="app_name">Notflix</string>
     <string name="tv_channel_continue_watching">متابعة المشاهدة</string>
     <string name="type_movies">أفلام</string>
     <string name="type_movie">فيلم</string>
@@ -514,8 +514,8 @@
     <string name="advanced_section_dv_diagnostics" translatable="false">DV Diagnostics</string>
     <string name="advanced_fast_horizontal_navigation">التنقل الأفقي السريع</string>
     <string name="advanced_fast_horizontal_navigation_subtitle">زيادة سرعة تكرار أزرار الاتجاهات (D-pad) في الصفوف مع إبقاء تقييد التكرار مفعّلًا.</string>
-    <string name="advanced_nuvio_focus_scroll">تمرير التركيز في Nuvio</string>
-    <string name="advanced_nuvio_focus_scroll_subtitle">استخدام حركة تمرير التركيز وموضعه المخصّصَين في Nuvio في جميع واجهات التطبيق.</string>
+    <string name="advanced_nuvio_focus_scroll">تمرير التركيز في Notflix</string>
+    <string name="advanced_nuvio_focus_scroll_subtitle">استخدام حركة تمرير التركيز وموضعه المخصّصَين في Notflix في جميع واجهات التطبيق.</string>
     <string name="advanced_rgb565">فك ترميز صور RGB565</string>
     <string name="advanced_rgb565_subtitle">استخدام ألوان 16 بت تستهلك ذاكرة أقل للصور غير الشفافة المؤهلة. تغيير هذا الخيار يعيد تشغيل التطبيق.</string>
     <string name="advanced_hardware_bitmaps">فك ترميز الصور بالعتاد</string>
@@ -554,8 +554,8 @@
     <string name="action_close">إغلاق</string>
 
     <string name="supporters_contributors_back_button">العودة إلى التفاصيل</string>
-    <string name="supporter_membership_title">عضوية داعم Nuvio</string>
-    <string name="supporter_membership_description">دعم Nuvio يساعد في تغطية البنية التحتية والتطوير المستمر مع بقاء التجربة الأساسية مجانية للجميع.</string>
+    <string name="supporter_membership_title">عضوية داعم Notflix</string>
+    <string name="supporter_membership_description">دعم Notflix يساعد في تغطية البنية التحتية والتطوير المستمر مع بقاء التجربة الأساسية مجانية للجميع.</string>
     <string name="supporter_membership_view">عرض العضوية</string>
     <string name="supporter_membership_manage">إدارة العضوية</string>
     <string name="supporter_membership_refresh">تحديث</string>
@@ -568,7 +568,7 @@
     <string name="supporter_membership_tier_supporter">داعم</string>
     <string name="supporter_membership_tier_supporter_plus">داعم بلس</string>
     <string name="supporter_membership_connected_title">Patreon متصل</string>
-    <string name="supporter_membership_connected_description">لم يُعثر على باقة Nuvio نشطة في حساب Patreon هذا. اعرض الخيارات المتاحة أو أعد التحديث بعد تغيير عضويتك في Patreon.</string>
+    <string name="supporter_membership_connected_description">لم يُعثر على باقة Notflix نشطة في حساب Patreon هذا. اعرض الخيارات المتاحة أو أعد التحديث بعد تغيير عضويتك في Patreon.</string>
     <string name="supporter_membership_scan_support">امسح لعرض العضوية</string>
     <string name="supporter_membership_scan_support_description">افتح صفحة عضوية الداعم على هاتفك.</string>
     <string name="supporter_membership_scan_manage">امسح لإدارة العضوية</string>
@@ -991,7 +991,7 @@
     <string name="debrid_disconnect">قطع الاتصال</string>
     <string name="debrid_device_auth_connected">حساب %1$s متصل على هذا الجهاز.</string>
     <string name="debrid_device_auth_starting">جارٍ بدء تسجيل الدخول الآمن…</string>
-    <string name="debrid_device_auth_instructions">امسح رمز QR وأدخل هذا الرمز للموافقة على Nuvio.</string>
+    <string name="debrid_device_auth_instructions">امسح رمز QR وأدخل هذا الرمز للموافقة على Notflix.</string>
     <string name="debrid_device_auth_waiting">بانتظار الموافقة…</string>
     <string name="debrid_device_auth_failed">تعذّر بدء تسجيل الدخول.</string>
     <string name="debrid_device_auth_missing_configuration">طريقة تسجيل الدخول هذه غير مُعدّة في هذه النسخة.</string>
@@ -1145,11 +1145,11 @@
     <string name="trakt_watch_progress_title">تقدّم المشاهدة</string>
     <string name="trakt_watch_progress_subtitle">اختر مصدر تقدّم المشاهدة الذي يعتمد عليه الاستئناف ومتابعة المشاهدة</string>
     <string name="trakt_watch_progress_dialog_title">تقدّم المشاهدة</string>
-    <string name="trakt_watch_progress_source_nuvio">مزامنة Nuvio</string>
+    <string name="trakt_watch_progress_source_nuvio">مزامنة Notflix</string>
     <string name="trakt_library_source_title">مصدر المكتبة</string>
     <string name="trakt_library_source_subtitle">اختر المصدر الذي يقرأ منه Notflix مكتبتك</string>
     <string name="trakt_library_source_dialog_title">مصدر المكتبة</string>
-    <string name="trakt_library_source_nuvio">مكتبة Nuvio</string>
+    <string name="trakt_library_source_nuvio">مكتبة Notflix</string>
     <string name="trakt_setting_off">معطّل</string>
     <string name="trakt_continue_watching_window">الفترة الزمنية لمتابعة المشاهدة</string>
     <string name="trakt_continue_watching_subtitle">تاريخ Trakt المعتمد لمتابعة المشاهدة</string>
@@ -1171,7 +1171,7 @@
     <string name="trakt_stat_watched_hours">ساعات المشاهدة</string>
     <string name="trakt_disconnect">قطع الاتصال</string>
     <string name="trakt_disconnect_title">قطع اتصال Trakt؟</string>
-    <string name="trakt_disconnect_subtitle">سيُفصَل حساب Trakt عن Nuvio.</string>
+    <string name="trakt_disconnect_subtitle">سيُفصَل حساب Trakt عن Notflix.</string>
     <string name="trakt_cw_window_title">الفترة الزمنية لمتابعة المشاهدة</string>
     <string name="trakt_cw_window_subtitle">اختر مقدار نشاط Trakt الذي يظهر في متابعة المشاهدة.</string>
     <string name="trakt_all_history">كل السجل</string>
@@ -1220,7 +1220,7 @@
     <string name="profile_create_btn">إنشاء</string>
     <string name="profile_delete">حذف</string>
     <string name="profile_choose_avatar">اختيار الصورة الرمزية</string>
-    <string name="profile_custom_avatar_web_panel_note">يمكن ضبط روابط الصور الرمزية المخصصة من لوحة تحكم Nuvio على الويب.</string>
+    <string name="profile_custom_avatar_web_panel_note">يمكن ضبط روابط الصور الرمزية المخصصة من لوحة تحكم Notflix على الويب.</string>
     <string name="profile_avatar_focus_hint">ركّز على صورة رمزية لعرض اسمها</string>
     <string name="profile_avatar_category_all">الكل</string>
     <string name="profile_avatar_category_anime">أنمي</string>
@@ -2558,7 +2558,7 @@
     <string name="appearance_settings_style">نمط الإعدادات</string>
     <string name="appearance_settings_style_subtitle">اختر طريقة عرض شاشات الإعدادات</string>
     <string name="appearance_launcher_artwork">صورة التطبيق في المشغّل</string>
-    <string name="appearance_launcher_artwork_subtitle">اختر شكل ظهور Nuvio على الشاشة الرئيسية للتلفاز</string>
+    <string name="appearance_launcher_artwork_subtitle">اختر شكل ظهور Notflix على الشاشة الرئيسية للتلفاز</string>
     <string name="ambient_mode_title">الوضع المحيطي</string>
     <string name="ambient_mode_subtitle">عرض صور من قوائمك عندما لا يُستخدم التلفاز</string>
     <string name="ambient_mode_enabled_subtitle">ملء الشاشة بالخلفيات بعد فترة من عدم استخدام جهاز التحكم</string>
@@ -2581,7 +2581,7 @@
     <string name="appearance_app_icon_picker_title">اختر أيقونة التطبيق والبانر</string>
     <string name="appearance_app_icon_picker_subtitle">كل نمط يشمل أيقونة مربعة مطابقة وبانرًا للتلفاز</string>
     <string name="appearance_app_icon_confirmation_title">تغيير أيقونة التطبيق؟</string>
-    <string name="appearance_app_icon_confirmation_message">عند التبديل إلى %1$s سيُغلق Nuvio. وقد يحتاج بانر التلفاز إلى إعادة تشغيل الجهاز قبل تحديثه. اضغط زر موافق للمتابعة.</string>
+    <string name="appearance_app_icon_confirmation_message">عند التبديل إلى %1$s سيُغلق Notflix. وقد يحتاج بانر التلفاز إلى إعادة تشغيل الجهاز قبل تحديثه. اضغط زر موافق للمتابعة.</string>
     <string name="appearance_app_icon_change_failed">تعذّر تغيير الأيقونة والبانر. حاول مرة أخرى.</string>
     <string name="appearance_app_icon_original">الأصلي</string>
     <string name="appearance_app_icon_arctic_blue">أزرق قطبي</string>
@@ -3003,7 +3003,7 @@
     <string name="sub_strip_sdh">إزالة ترجمات SDH</string>
     <string name="sub_strip_sdh_desc">إخفاء أوصاف الأصوات وأسماء المتحدثين من الترجمات النصية</string>
     <string name="subtitle_delay_reset">تصفير</string>
-    <string name="support_nuvio_name">ادعم Nuvio</string>
+    <string name="support_nuvio_name">ادعم Notflix</string>
     <string name="supporters_level_supporter">داعم</string>
     <string name="supporters_level_supporter_plus">داعم+</string>
     <string name="supporters_since">يدعم Notflix منذ %1$s</string>

@@ -37,7 +37,7 @@
     <string name="iptv_settings_playback">\"Uppspelning\"</string>
     <string name="iptv_settings_on_demand">\"On Demand\"</string>
     <string name="iptv_settings_movies_and_shows_from_your_provider">\"Filmer och serier från din leverantör\"</string>
-    <string name="iptv_settings_how_live_tv_shows_up_in_the_rest">\"Hur Live TV visas i resten av Nuvio\"</string>
+    <string name="iptv_settings_how_live_tv_shows_up_in_the_rest">\"Hur Live TV visas i resten av Notflix\"</string>
     <string name="iptv_settings_integration">\"Integration\"</string>
     <string name="iptv_settings_always">\"Alltid\"</string>
     <string name="iptv_settings_with_player_controls">\"Med spelarkontroller\"</string>
@@ -387,7 +387,7 @@
     <string name="iptv_settings_clear_posters_and_show_info_2">\"Rensa affischer och programinformation?\"</string>
     <string name="iptv_settings_live_tv_forgets_every_poster_and_show_description">\"Live TV glömmer alla affischer och programbeskrivningar den hittat. De slås upp igen från dina tillägg medan du bläddrar.\"</string>
     <string name="iptv_settings_posters_and_show_info_cleared">\"Affischer och programinformation rensade\"</string>
-    <string name="iptv_settings_home_screen_nuvio">\"Startskärm och Nuvio\"</string>
+    <string name="iptv_settings_home_screen_nuvio">\"Startskärm och Notflix\"</string>
     <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">\"Live TV-raden på Nuvios startsida, och menyn\"</string>
     <string name="iptv_settings_rows_on_your_tv_s_home_screen">\"Rader på din TV:s startskärm\"</string>
     <string name="iptv_settings_card_shape">\"Kortform\"</string>
@@ -589,7 +589,7 @@
     <string name="iptv_settings_restore_from_google_drive_2">\"Återställ från Google Drive\"</string>
     <string name="iptv_settings_replace_this_tv_s_setup_with_the_saved">\"Ersätt den här TV:ns installation med den sparade kopian\"</string>
     <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">\"Sluta synkronisera på den här TV:n (din säkerhetskopia stannar kvar i Drive)\"</string>
-    <string name="iptv_settings_sign_in_to_nuvio_to_use_it">\"Logga in på Nuvio för att använda det\"</string>
+    <string name="iptv_settings_sign_in_to_nuvio_to_use_it">\"Logga in på Notflix för att använda det\"</string>
     <string name="iptv_settings_setup_sync">\"Setup Sync\"</string>
     <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">\"Logga in på ditt Nuvio-konto (Inställningar → Konto) och din Live TV-installation följer med dig till varje TV du loggar in på. Inget annat att ställa in.\"</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">\"Dina spellistor (inklusive deras inloggningar), guider, favoriter, Sport- och kalenderval och Live TV-inställningar sparas och hålls desamma på varje enhet du loggar in på. När det är på väljer du vad som ingår.\"</string>

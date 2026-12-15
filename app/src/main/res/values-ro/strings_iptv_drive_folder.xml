@@ -8,12 +8,12 @@
     <string name="iptv_drive_folder_here">Dosar: %1$s</string>
     <string name="iptv_drive_folder_save_here">✓  Salvează înregistrările aici</string>
     <string name="iptv_drive_folder_make">＋  Dosar nou \\\"%1$s\\\"</string>
-    <string name="iptv_drive_folder_default_name">Nuvio Recordings</string>
+    <string name="iptv_drive_folder_default_name">Notflix Recordings</string>
     <string name="iptv_drive_folder_up">‹  Înapoi</string>
     <string name="iptv_drive_folder_cant_write">Acest dispozitiv nu lasă aplicația să salveze în acest dosar. Încearcă alt dosar sau altă unitate. O unitate NTFS ar putea necesita formatare ca exFAT.</string>
     <string name="iptv_drive_folder_access_title">Permite accesul la unități</string>
-    <string name="iptv_drive_folder_access_message">Pentru a salva în orice dosar de pe o unitate, Android are nevoie de \\\"Acces la toate fișierele\\\" activat pentru această aplicație. Pe ecranul următor, activează \\\"Permite accesul pentru gestionarea tuturor fișierelor\\\" pentru Nuvio + IPTV, apoi apasă Înapoi. Aplicația îl folosește doar pentru dosarele de înregistrări pe care le alegi.</string>
-    <string name="iptv_drive_folder_access_message_legacy">Pentru a salva în orice dosar de pe o unitate, Android are nevoie de permisiunea de stocare activată pentru această aplicație. Pe ecranul următor, deschide Permisiuni și activează Stocare pentru Nuvio + IPTV, apoi apasă Înapoi. Aplicația o folosește doar pentru dosarele pe care le alegi.</string>
+    <string name="iptv_drive_folder_access_message">Pentru a salva în orice dosar de pe o unitate, Android are nevoie de \\\"Acces la toate fișierele\\\" activat pentru această aplicație. Pe ecranul următor, activează \\\"Permite accesul pentru gestionarea tuturor fișierelor\\\" pentru Notflix + IPTV, apoi apasă Înapoi. Aplicația îl folosește doar pentru dosarele de înregistrări pe care le alegi.</string>
+    <string name="iptv_drive_folder_access_message_legacy">Pentru a salva în orice dosar de pe o unitate, Android are nevoie de permisiunea de stocare activată pentru această aplicație. Pe ecranul următor, deschide Permisiuni și activează Stocare pentru Notflix + IPTV, apoi apasă Înapoi. Aplicația o folosește doar pentru dosarele pe care le alegi.</string>
     <string name="iptv_drive_folder_access_open">Deschide Setările</string>
     <string name="iptv_drive_folder_access_missing">Acest dispozitiv nu are un ecran pentru \\\"Acces la toate fișierele\\\", așa că aici nu se poate alege un dosar de pe o unitate.</string>
     <string name="iptv_drive_folder_access_missing_legacy">Acest dispozitiv nu are un ecran de setări pentru permisiunea de stocare, așa că aici nu se poate alege un dosar de pe o unitate.</string>

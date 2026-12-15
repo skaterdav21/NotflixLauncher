@@ -34,7 +34,7 @@
     <string name="usenet_addon_name_template">Result Label Template</string>
     <string name="usenet_addon_name_insert_variable">Insert variable</string>
     <string name="usenet_addon_name_preview">Example preview: %1$s</string>
-    <string name="usenet_indexer_variable_custom_name">Name you entered in Nuvio</string>
+    <string name="usenet_indexer_variable_custom_name">Name you entered in Notflix</string>
     <string name="usenet_indexer_variable_name">Name reported by the indexer or NZBHydra2</string>
     <string name="usenet_indexer_variable_aggregator">NZBHydra2 when it supplied the result</string>
     <string name="usenet_indexer_variable_host">Indexer or aggregator hostname</string>
@@ -178,9 +178,9 @@
     <string name="usenet_sources_save_error">Could not load or save Usenet sources. Check device storage and try again.</string>
     <string name="usenet_user_agent">User-Agent</string>
     <string name="usenet_search_user_agent">Search/API User-Agent</string>
-    <string name="usenet_search_user_agent_description">How Nuvio names itself for indexer searches, capability checks and connection tests. Change it only if an indexer asks for a different one.</string>
+    <string name="usenet_search_user_agent_description">How Notflix names itself for indexer searches, capability checks and connection tests. Change it only if an indexer asks for a different one.</string>
     <string name="usenet_download_user_agent">NZB Download User-Agent</string>
-    <string name="usenet_download_user_agent_description">How Nuvio names itself when downloading NZBs (grabs). An addon’s own User-Agent takes precedence. Change it only if an indexer asks for a different one.</string>
+    <string name="usenet_download_user_agent_description">How Notflix names itself when downloading NZBs (grabs). An addon’s own User-Agent takes precedence. Change it only if an indexer asks for a different one.</string>
     <string name="usenet_user_agent_default">%1$s (default)</string>
     <string name="usenet_user_agent_invalid">Use plain text on one line, up to 256 characters.</string>
     <string name="usenet_user_agent_reset">Reset to default</string>

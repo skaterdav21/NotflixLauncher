@@ -37,7 +37,7 @@
     <string name="iptv_settings_playback">\"Luajtja\"</string>
     <string name="iptv_settings_on_demand">\"On Demand\"</string>
     <string name="iptv_settings_movies_and_shows_from_your_provider">\"Filma dhe shfaqje nga ofruesi yt\"</string>
-    <string name="iptv_settings_how_live_tv_shows_up_in_the_rest">\"Si shfaqet Live TV në pjesën tjetër të Nuvio\"</string>
+    <string name="iptv_settings_how_live_tv_shows_up_in_the_rest">\"Si shfaqet Live TV në pjesën tjetër të Notflix\"</string>
     <string name="iptv_settings_integration">\"Integrimi\"</string>
     <string name="iptv_settings_always">\"Gjithmonë\"</string>
     <string name="iptv_settings_with_player_controls">\"Me kontrollet e luajtësit\"</string>
@@ -387,7 +387,7 @@
     <string name="iptv_settings_clear_posters_and_show_info_2">\"Të pastrohen posterët dhe informacioni i shfaqjeve?\"</string>
     <string name="iptv_settings_live_tv_forgets_every_poster_and_show_description">\"Live TV harron çdo poster dhe përshkrim shfaqjeje që ka gjetur. Ato kërkohen sërish nga shtesat e tua ndërsa shfleton.\"</string>
     <string name="iptv_settings_posters_and_show_info_cleared">\"Posterët dhe informacioni i shfaqjeve u pastruan\"</string>
-    <string name="iptv_settings_home_screen_nuvio">\"Faqja kryesore dhe Nuvio\"</string>
+    <string name="iptv_settings_home_screen_nuvio">\"Faqja kryesore dhe Notflix\"</string>
     <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">\"Rreshti Live TV brenda faqes kryesore të Nuvio-s, dhe menyja\"</string>
     <string name="iptv_settings_rows_on_your_tv_s_home_screen">\"Rreshtat në ekranin kryesor të televizorit yt\"</string>
     <string name="iptv_settings_card_shape">\"Forma e kartës\"</string>
@@ -423,7 +423,7 @@
     <string name="iptv_settings_search_from_the_guide_shows">\"Kërkimi nga udhëzuesi tregon\"</string>
     <string name="iptv_settings_channels_and_shows_in_the_guide">\"Kanalet dhe emisionet në udhëzues\"</string>
     <string name="iptv_settings_movies_series_2">\"Filmat dhe serialet\"</string>
-    <string name="iptv_settings_titles_from_your_nuvio_addons">\"Titujt nga shtesat e tua Nuvio\"</string>
+    <string name="iptv_settings_titles_from_your_nuvio_addons">\"Titujt nga shtesat e tua Notflix\"</string>
     <string name="iptv_settings_your_provider_s_own_movies_and_series">\"Filmat dhe serialet e vetë ofruesit yt\"</string>
     <string name="iptv_settings_search_from_on_demand_shows">\"Kërkimi nga On Demand tregon\"</string>
     <string name="iptv_settings_streams_list">\"Lista e transmetimeve\"</string>
@@ -589,15 +589,15 @@
     <string name="iptv_settings_restore_from_google_drive_2">\"Rikthe nga Google Drive\"</string>
     <string name="iptv_settings_replace_this_tv_s_setup_with_the_saved">\"Zëvendëso konfigurimin e këtij televizori me kopjen e ruajtur\"</string>
     <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">\"Ndalo sinkronizimin në këtë televizor (rezerva jote mbetet në Drive)\"</string>
-    <string name="iptv_settings_sign_in_to_nuvio_to_use_it">\"Hyr në Nuvio për ta përdorur\"</string>
+    <string name="iptv_settings_sign_in_to_nuvio_to_use_it">\"Hyr në Notflix për ta përdorur\"</string>
     <string name="iptv_settings_setup_sync">\"Sinkronizimi i konfigurimit\"</string>
-    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">\"Hyr në llogarinë tënde Nuvio (Cilësimet → Llogaria) dhe konfigurimi yt Live TV të ndjek në çdo televizor ku hyn. Asgjë tjetër për të konfiguruar.\"</string>
+    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">\"Hyr në llogarinë tënde Notflix (Cilësimet → Llogaria) dhe konfigurimi yt Live TV të ndjek në çdo televizor ku hyn. Asgjë tjetër për të konfiguruar.\"</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">\"Listat e tua të kanaleve (përfshirë hyrjet e tyre), udhëzuesit, të preferuarat, zgjedhjet e Sports dhe Kalendarit dhe cilësimet e Live TV ruhen dhe mbahen njësoj në çdo pajisje ku hyn. Pasi të aktivizohet, ti zgjedh çfarë përfshihet.\"</string>
     <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">\"Ruaj konfigurimin e këtij televizori dhe mbaji të gjitha pajisjet njësoj\"</string>
     <string name="iptv_settings_import_from_google_drive_2">\"Importo nga Google Drive\"</string>
     <string name="iptv_settings_bring_your_google_drive_backup_over_to_this">\"Sille rezervën tënde nga Google Drive në këtë televizor dhe ruaje\"</string>
     <string name="iptv_settings_keeps_your_playlists_and_settings_the_same_on">\"I mban listat e tua të kanaleve dhe cilësimet njësoj në çdo pajisje ku hyn.\"</string>
-    <string name="iptv_settings_the_nuvio_sign_in_this_setup_follows">\"Hyrja Nuvio që ndjek ky konfigurim\"</string>
+    <string name="iptv_settings_the_nuvio_sign_in_this_setup_follows">\"Hyrja Notflix që ndjek ky konfigurim\"</string>
     <string name="iptv_settings_signed_in">\"I hyrë\"</string>
     <string name="iptv_settings_what_to_sync">\"Çfarë të sinkronizohet\"</string>
     <string name="iptv_settings_sync_now">\"Sinkronizo tani\"</string>
@@ -655,7 +655,7 @@
     <string name="iptv_settings_last">\"E fundit\"</string>
     <string name="iptv_settings_live_tv_channels">\"Kanalet Live TV\"</string>
     <string name="iptv_settings_on_demand_your_provider">\"On Demand (ofruesi yt)\"</string>
-    <string name="iptv_settings_nuvio_catalogs_addons">\"Katalogët Nuvio (shtesat)\"</string>
+    <string name="iptv_settings_nuvio_catalogs_addons">\"Katalogët Notflix (shtesat)\"</string>
     <string name="iptv_settings_up_down_to_move_it_ok_to_put">\"Lart / Poshtë për ta zhvendosur, OK për ta vendosur këtu\"</string>
     <string name="iptv_settings_moving">\"Po zhvendoset\"</string>
     <string name="iptv_settings_source_counts">\"%1$s · %2$s\"</string>

@@ -387,7 +387,7 @@
     <string name="iptv_settings_clear_posters_and_show_info_2">\"পোস্টার ও শো-এর তথ্য সরাবেন?\"</string>
     <string name="iptv_settings_live_tv_forgets_every_poster_and_show_description">\"Live TV পাওয়া প্রতিটি পোস্টার ও শো-এর বিবরণ ভুলে যায়। আপনি ব্রাউজ করার সময় আপনার অ্যাডন থেকে আবার খোঁজা হয়।\"</string>
     <string name="iptv_settings_posters_and_show_info_cleared">\"পোস্টার ও শো-এর তথ্য সরানো হয়েছে\"</string>
-    <string name="iptv_settings_home_screen_nuvio">\"হোম স্ক্রিন ও Nuvio\"</string>
+    <string name="iptv_settings_home_screen_nuvio">\"হোম স্ক্রিন ও Notflix\"</string>
     <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">\"Nuvio-এর হোম পেজের ভিতরে Live TV সারি, এবং মেনু\"</string>
     <string name="iptv_settings_rows_on_your_tv_s_home_screen">\"আপনার টিভির হোম স্ক্রিনে সারি\"</string>
     <string name="iptv_settings_card_shape">\"কার্ডের আকার\"</string>
@@ -423,7 +423,7 @@
     <string name="iptv_settings_search_from_the_guide_shows">\"গাইড থেকে সার্চ দেখায়\"</string>
     <string name="iptv_settings_channels_and_shows_in_the_guide">\"গাইডে চ্যানেল ও শো\"</string>
     <string name="iptv_settings_movies_series_2">\"মুভি ও সিরিজ\"</string>
-    <string name="iptv_settings_titles_from_your_nuvio_addons">\"আপনার Nuvio অ্যাডন থেকে টাইটেল\"</string>
+    <string name="iptv_settings_titles_from_your_nuvio_addons">\"আপনার Notflix অ্যাডন থেকে টাইটেল\"</string>
     <string name="iptv_settings_your_provider_s_own_movies_and_series">\"আপনার প্রোভাইডারের নিজের মুভি ও সিরিজ\"</string>
     <string name="iptv_settings_search_from_on_demand_shows">\"On Demand থেকে সার্চ দেখায়\"</string>
     <string name="iptv_settings_streams_list">\"স্ট্রিম তালিকা\"</string>
@@ -591,13 +591,13 @@
     <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">\"এই টিভিতে সিঙ্ক বন্ধ করুন (আপনার ব্যাকআপ Drive-এ থাকে)\"</string>
     <string name="iptv_settings_sign_in_to_nuvio_to_use_it">\"এটি ব্যবহার করতে Nuvio-তে সাইন ইন করুন\"</string>
     <string name="iptv_settings_setup_sync">\"সেটআপ সিঙ্ক\"</string>
-    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">\"আপনার Nuvio অ্যাকাউন্টে সাইন ইন করুন (সেটিংস → অ্যাকাউন্ট) এবং আপনার Live TV সেটআপ আপনি যে প্রতিটি টিভিতে সাইন ইন করেন সেখানে আপনার সঙ্গে যায়। আর কিছু সেট আপ করতে হবে না।\"</string>
+    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">\"আপনার Notflix অ্যাকাউন্টে সাইন ইন করুন (সেটিংস → অ্যাকাউন্ট) এবং আপনার Live TV সেটআপ আপনি যে প্রতিটি টিভিতে সাইন ইন করেন সেখানে আপনার সঙ্গে যায়। আর কিছু সেট আপ করতে হবে না।\"</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">\"আপনার প্লেলিস্ট (সেগুলোর লগিনসহ), গাইড, প্রিয়, স্পোর্টস ও ক্যালেন্ডারের পছন্দ এবং Live TV সেটিংস সেভ হয় এবং আপনি যে প্রতিটি ডিভাইসে সাইন ইন করেন সেখানে একই রাখা হয়। একবার চালু হলে, কী অন্তর্ভুক্ত হবে তা আপনি বেছে নেন।\"</string>
     <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">\"এই টিভির সেটআপ সেভ করুন এবং প্রতিটি ডিভাইস একই রাখুন\"</string>
     <string name="iptv_settings_import_from_google_drive_2">\"Google Drive থেকে ইমপোর্ট করুন\"</string>
     <string name="iptv_settings_bring_your_google_drive_backup_over_to_this">\"আপনার Google Drive ব্যাকআপ এই টিভিতে আনুন এবং সেভ করুন\"</string>
     <string name="iptv_settings_keeps_your_playlists_and_settings_the_same_on">\"আপনি যে প্রতিটি ডিভাইসে সাইন ইন করেন সেখানে আপনার প্লেলিস্ট ও সেটিংস একই রাখে।\"</string>
-    <string name="iptv_settings_the_nuvio_sign_in_this_setup_follows">\"এই সেটআপ যে Nuvio সাইন-ইন অনুসরণ করে\"</string>
+    <string name="iptv_settings_the_nuvio_sign_in_this_setup_follows">\"এই সেটআপ যে Notflix সাইন-ইন অনুসরণ করে\"</string>
     <string name="iptv_settings_signed_in">\"সাইন ইন করা হয়েছে\"</string>
     <string name="iptv_settings_what_to_sync">\"কী সিঙ্ক হবে\"</string>
     <string name="iptv_settings_sync_now">\"এখনই সিঙ্ক করুন\"</string>
@@ -655,7 +655,7 @@
     <string name="iptv_settings_last">\"শেষ\"</string>
     <string name="iptv_settings_live_tv_channels">\"Live TV চ্যানেল\"</string>
     <string name="iptv_settings_on_demand_your_provider">\"On Demand (আপনার প্রোভাইডার)\"</string>
-    <string name="iptv_settings_nuvio_catalogs_addons">\"Nuvio ক্যাটালগ (অ্যাডন)\"</string>
+    <string name="iptv_settings_nuvio_catalogs_addons">\"Notflix ক্যাটালগ (অ্যাডন)\"</string>
     <string name="iptv_settings_up_down_to_move_it_ok_to_put">\"সরাতে আপ / ডাউন, এখানে রাখতে OK\"</string>
     <string name="iptv_settings_moving">\"সরানো হচ্ছে\"</string>
     <string name="iptv_settings_source_counts">\"%1$s · %2$s\"</string>

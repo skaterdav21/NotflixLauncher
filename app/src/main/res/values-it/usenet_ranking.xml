@@ -52,7 +52,7 @@
     <string name="usenet_ranking_unmatched">Nessun livello di qualità con nome</string>
     <string name="usenet_ranking_score">Punteggio</string>
     <string name="usenet_ranking_import_export">Importa / esporta profilo</string>
-    <string name="usenet_ranking_import_hint">Condividi i profili Nuvio nativi senza password dei provider o chiavi degli indexer. Importa carica una bozza; controllala e premi Salva per applicarla.</string>
+    <string name="usenet_ranking_import_hint">Condividi i profili Notflix nativi senza password dei provider o chiavi degli indexer. Importa carica una bozza; controllala e premi Salva per applicarla.</string>
     <string name="usenet_ranking_export">Esporta</string>
     <string name="usenet_ranking_import">Importa</string>
     <string name="usenet_ranking_imported">Profilo importato come bozza. Usa Anteprima o Salva per applicarlo.</string>

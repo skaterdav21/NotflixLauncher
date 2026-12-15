@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Nuvio</string>
+    <string name="app_name">Notflix</string>
     <string name="tv_channel_continue_watching">Pokračovať v sledovaní</string>
     <string name="type_movie">Film</string>
     <string name="type_movies">Filmy</string>
@@ -441,8 +441,8 @@
     <string name="advanced_section_cache">Cache</string>
     <string name="advanced_fast_horizontal_navigation">Rýchla horizontálna navigácia</string>
     <string name="advanced_fast_horizontal_navigation_subtitle">Zvýšiť rýchlosť opakovania D-padu v radoch pri zachovaní obmedzovania opakovania.</string>
-    <string name="advanced_nuvio_focus_scroll">Nuvio rolovanie zamerania</string>
-    <string name="advanced_nuvio_focus_scroll_subtitle">Použiť vlastnú globálnu animáciu rolovania zamerania a polohovanie Nuvio.</string>
+    <string name="advanced_nuvio_focus_scroll">Notflix rolovanie zamerania</string>
+    <string name="advanced_nuvio_focus_scroll_subtitle">Použiť vlastnú globálnu animáciu rolovania zamerania a polohovanie Notflix.</string>
     <string name="advanced_compose_highlighter">Zvýrazňovač Compose</string>
     <string name="advanced_compose_highlighter_subtitle">Blikať okraje okolo prekresľovaných prvkov UI pre ladenie výkonu.</string>
     <string name="advanced_clear_cw_cache">Vymazať cache Pokračovať v sledovaní</string>
@@ -544,8 +544,8 @@
     <string name="playback_player_ask_desc">Vybrať prehrávač pri každom prehratí</string>
     <string name="playback_player_auto">Automaticky (Najlepšie pre obsah)</string>
     <string name="playback_player_auto_desc">ExoPlayer pre filmy a seriály · MPV pre anime</string>
-    <string name="playback_engine_exoplayer_desc">Najlepšia kompatibilita s aktuálnymi funkciami Nuvio.</string>
-    <string name="playback_engine_mvplayer_desc">Používa libmpv s ovládaním Nuvio OSD. Experimentálne.</string>
+    <string name="playback_engine_exoplayer_desc">Najlepšia kompatibilita s aktuálnymi funkciami Notflix.</string>
+    <string name="playback_engine_mvplayer_desc">Používa libmpv s ovládaním Notflix OSD. Experimentálne.</string>
 
     
     <string name="audio_autoplay_trailers">Automaticky prehrávať trailery</string>
@@ -802,7 +802,7 @@
     <string name="debrid_disconnect">Odpojiť</string>
     <string name="debrid_device_auth_connected">%1$s je pripojený na tomto zariadení.</string>
     <string name="debrid_device_auth_starting">Spúšťa sa bezpečné prihlásenie...</string>
-    <string name="debrid_device_auth_instructions">Naskenujte QR a zadajte tento kód na schválenie Nuvio.</string>
+    <string name="debrid_device_auth_instructions">Naskenujte QR a zadajte tento kód na schválenie Notflix.</string>
     <string name="debrid_device_auth_waiting">Čaká sa na schválenie...</string>
     <string name="debrid_device_auth_failed">Nepodarilo sa spustiť prihlásenie.</string>
     <string name="debrid_device_auth_missing_configuration">Táto metóda prihlásenia nie je v tomto builde nakonfigurovaná.</string>
@@ -923,7 +923,7 @@
     <string name="trakt_library_source_title">Zdroj knižnice</string>
     <string name="trakt_library_source_subtitle">Vyberte, ktorú knižnicu použiť na ukladanie a zobrazovanie vašej kolekcie</string>
     <string name="trakt_library_source_dialog_title">Zdroj knižnice</string>
-    <string name="trakt_library_source_nuvio">Nuvio knižnica</string>
+    <string name="trakt_library_source_nuvio">Notflix knižnica</string>
     <string name="trakt_setting_off">Vypnuté</string>
     <string name="trakt_continue_watching_window">Okno pokračovania v sledovaní</string>
     <string name="trakt_continue_watching_subtitle">História Trakt zohľadnená pre pokračovanie v sledovaní</string>
@@ -944,7 +944,7 @@
     <string name="trakt_stat_watched_hours">Hodiny sledovania</string>
     <string name="trakt_disconnect">Odpojiť</string>
     <string name="trakt_disconnect_title">Odpojiť Trakt?</string>
-    <string name="trakt_disconnect_subtitle">Týmto odpojíte svoj Trakt účet od Nuvio.</string>
+    <string name="trakt_disconnect_subtitle">Týmto odpojíte svoj Trakt účet od Notflix.</string>
     <string name="trakt_cw_window_title">Okno pokračovania v sledovaní</string>
     <string name="trakt_cw_window_subtitle">Vyberte, koľko Trakt aktivity sa má zobrazovať v pokračovaní v sledovaní.</string>
     <string name="trakt_all_history">Celá história</string>
@@ -989,7 +989,7 @@
     <string name="profile_create_btn">Vytvoriť</string>
     <string name="profile_delete">Odstrániť</string>
     <string name="profile_choose_avatar">Vybrať avatar</string>
-    <string name="profile_custom_avatar_web_panel_note">Vlastné URL avatara je možné nakonfigurovať z webového panela Nuvio.</string>
+    <string name="profile_custom_avatar_web_panel_note">Vlastné URL avatara je možné nakonfigurovať z webového panela Notflix.</string>
     <string name="profile_avatar_focus_hint">Zamerajte avatar pre zobrazenie jeho názvu</string>
     <string name="profile_avatar_category_all">Všetky</string>
     <string name="profile_avatar_category_anime">Anime</string>
@@ -2416,7 +2416,7 @@
 <string name="tracking_accounts_title">Účty</string>
 <string name="tracking_accounts_subtitle">Pripojiť a spravovať služby sledovania</string>
 <string name="tracking_sources_title">Zdroje</string>
-<string name="tracking_sources_subtitle">Vyberte, odkiaľ má Nuvio načítavať vašu knižnicu a priebeh sledovania. Prehrávanie sa scrobbluje do každej pripojenej služby.</string>
+<string name="tracking_sources_subtitle">Vyberte, odkiaľ má Notflix načítavať vašu knižnicu a priebeh sledovania. Prehrávanie sa scrobbluje do každej pripojenej služby.</string>
 <string name="tracking_trakt_features_title">Funkcie Trakt</string>
 <string name="tracking_trakt_features_subtitle">História, recenzie a odporúčania špecifické pre Trakt</string>
 <string name="tracking_simkl_features_title">Funkcie Simkl</string>
@@ -2453,8 +2453,8 @@
 <string name="tracking_status_connecting">Pripája sa</string>
 <string name="tracking_finish_connection">Dokončiť schválenie pripojenia</string>
 <string name="tracking_connecting_provider">Spúšťa sa pripojenie k %1$s…</string>
-<string name="tracking_watch_progress_dialog_subtitle">Vyberte službu, z ktorej má Nuvio načítavať pozíciu prehrávania a zoznam Pokračovať v sledovaní. Scrobblovanie zostáva aktívne pre všetky pripojené služby.</string>
-<string name="tracking_library_source_dialog_subtitle">Vyberte službu, z ktorej má Nuvio načítavať vašu Knižnicu. Prehrávanie sa scrobbluje do každej pripojenej služby.</string>
+<string name="tracking_watch_progress_dialog_subtitle">Vyberte službu, z ktorej má Notflix načítavať pozíciu prehrávania a zoznam Pokračovať v sledovaní. Scrobblovanie zostáva aktívne pre všetky pripojené služby.</string>
+<string name="tracking_library_source_dialog_subtitle">Vyberte službu, z ktorej má Notflix načítavať vašu Knižnicu. Prehrávanie sa scrobbluje do každej pripojenej služby.</string>
 <string name="tracking_trakt_progress_required">Dostupné, keď je Trakt nastavený ako zdroj priebehu sledovania</string>
 <string name="trakt_name">Trakt</string>
 <string name="simkl_name">Simkl</string>
@@ -2472,9 +2472,9 @@
 <string name="simkl_visit">Navštíviť Simkl</string>
 <string name="simkl_sync_info_action">Ako funguje synchronizácia</string>
 <string name="simkl_sync_info_title">Ako funguje synchronizácia Simkl</string>
-<string name="simkl_sync_info_description">Nuvio automaticky kontroluje Simkl najviac raz za %1$d minút. Zmeny vykonané prostredníctvom inej aplikácie alebo webu Simkl sa môžu zobraziť až po tomto čase.</string>
+<string name="simkl_sync_info_description">Notflix automaticky kontroluje Simkl najviac raz za %1$d minút. Zmeny vykonané prostredníctvom inej aplikácie alebo webu Simkl sa môžu zobraziť až po tomto čase.</string>
 <string name="simkl_sync_info_activity">Každé obnovenie najskôr skontroluje, či Simkl hlási nejaké zmeny, a stiahne iba aktualizácie. Tým sa dodržiavajú pravidlá API služby Simkl, znižuje sa zbytočné využitie dát a pomáha to udržiavať službu stabilnú.</string>
-<string name="simkl_sync_info_manual">Zmeny vykonané v Nuvio sa odosielajú na Simkl okamžite. Tlačidlo Synchronizovať teraz použite kedykoľvek, keď chcete, aby Nuvio skontrolovalo vzdialené zmeny skôr.</string>
+<string name="simkl_sync_info_manual">Zmeny vykonané v Notflix sa odosielajú na Simkl okamžite. Tlačidlo Synchronizovať teraz použite kedykoľvek, keď chcete, aby Notflix skontrolovalo vzdialené zmeny skôr.</string>
 <string name="simkl_sync_info_library_statuses">Seriály zaradené do zoznamov Pozastavené (On Hold) alebo Zrušené (Dropped) na Simkl sa v sekcii Pokračovať v sledovaní skryjú. Zostanú skryté dovtedy, kým sa nachádzajú v týchto zoznamoch.</string>
 <string name="simkl_sync_info_docs">Prečítať si sprievodcu synchronizáciou Simkl</string>
 <string name="error_open_browser_failed">Nepodarilo sa otvoriť prehliadač</string>

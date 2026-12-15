@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Nuvio</string>
+    <string name="app_name">Notflix</string>
     <string name="tv_channel_continue_watching">দেখা চালিয়ে যান</string>
     <string name="type_movie">মুভি</string>
     <string name="type_movies">সিনেমা</string>
@@ -556,7 +556,7 @@
     <string name="advanced_section_dv_diagnostics">DV ডায়াগনস্টিকস</string>
     <string name="advanced_fast_horizontal_navigation">ফাস্ট হরাইজন্টাল নেভিগেশন</string>
     <string name="advanced_fast_horizontal_navigation_subtitle">রিপিট থ্রটলিং চালু রেখে রো-তে D-pad রিপিট স্পিড বাড়ান।</string>
-    <string name="advanced_nuvio_focus_scroll">Nuvio ফোকাস স্ক্রোলিং</string>
+    <string name="advanced_nuvio_focus_scroll">Notflix ফোকাস স্ক্রোলিং</string>
     <string name="advanced_nuvio_focus_scroll_subtitle">Nuvio-এর কাস্টম গ্লোবাল ফোকাস স্ক্রোল অ্যানিমেশন এবং পজিশনিং ব্যবহার করুন।</string>
     <string name="advanced_rgb565">RGB565 ইমেজ ডিকোডিং</string>
     <string name="advanced_rgb565_subtitle">উপযুক্ত ওপেক ইমেজের জন্য লোয়ার-মেমোরি ১৬-বিট কালার ব্যবহার করুন। এটি পরিবর্তন করলে অ্যাপটি রিস্টার্ট হবে।</string>
@@ -1280,11 +1280,11 @@
     <string name="trakt_watch_progress_title">ওয়াচ প্রগ্রেস</string>
     <string name="trakt_watch_progress_subtitle">কোন প্রগ্রেস সোর্স \'রিজিউম\' এবং \'Continue Watching\' পরিচালনা করবে তা বাছুন</string>
     <string name="trakt_watch_progress_dialog_title">ওয়াচ প্রগ্রেস</string>
-    <string name="trakt_watch_progress_source_nuvio">Nuvio সিঙ্ক</string>
+    <string name="trakt_watch_progress_source_nuvio">Notflix সিঙ্ক</string>
     <string name="trakt_library_source_title">লাইব্রেরি সোর্স</string>
     <string name="trakt_library_source_subtitle">Notflix আপনার লাইব্রেরির জন্য কোনো সোর্সটি পড়বে তা বাছুন</string>
     <string name="trakt_library_source_dialog_title">লাইব্রেরি সোর্স</string>
-    <string name="trakt_library_source_nuvio">Nuvio লাইব্রেরি</string>
+    <string name="trakt_library_source_nuvio">Notflix লাইব্রেরি</string>
     <string name="trakt_setting_off">বন্ধ</string>
     <string name="trakt_continue_watching_window">\'Continue Watching\' উইন্ডো</string>
     <string name="trakt_continue_watching_subtitle">Trakt হিস্ট্রি দেখা চালিয়ে যাওয়ার জন্য বিবেচনা করা হয়</string>
@@ -1306,7 +1306,7 @@
     <string name="trakt_stat_watched_hours">দেখার সময় (ঘণ্টা)</string>
     <string name="trakt_disconnect">সংযোগ বিচ্ছিন্ন করুন</string>
     <string name="trakt_disconnect_title">Trakt ডিসকানেক্ট করবেন?</string>
-    <string name="trakt_disconnect_subtitle">এটি Nuvio থেকে আপনার Trakt অ্যাকাউন্ট সংযোগ বিচ্ছিন্ন করবে।</string>
+    <string name="trakt_disconnect_subtitle">এটি Notflix থেকে আপনার Trakt অ্যাকাউন্ট সংযোগ বিচ্ছিন্ন করবে।</string>
     <string name="trakt_cw_window_title">\'Continue Watching\' উইন্ডো</string>
     <string name="trakt_cw_window_subtitle">Trakt অ্যাক্টিভিটি কতটা দেখা যাবে তা বাছুন।</string>
     <string name="trakt_all_history">সমস্ত হিস্ট্রি</string>

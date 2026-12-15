@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Nuvio</string>
+    <string name="app_name">Notflix</string>
     <string name="tv_channel_continue_watching">繼續觀看</string>
     <string name="type_movie">電影</string>
     <string name="type_movies">電影</string>
@@ -391,7 +391,7 @@
     <string name="update_channel_beta_description">早期更新，可能包含錯誤、破壞功能或出現異常行為。</string>
     <string name="about_privacy_policy">隱私權政策</string>
     <string name="about_privacy_policy_subtitle">檢視我們的隱私權政策</string>
-    <string name="support_nuvio_name">支持 Nuvio</string>
+    <string name="support_nuvio_name">支持 Notflix</string>
     <string name="about_supporters_contributors_subtitle">支持專案並查看社群致謝</string>
     <string name="about_licenses_attributions">授權與出處</string>
     <string name="about_licenses_attributions_subtitle">資料來源、致謝與 Android 授權</string>
@@ -568,8 +568,8 @@
     <string name="advanced_section_dv_diagnostics" translatable="false">DV Diagnostics</string>
     <string name="advanced_fast_horizontal_navigation">快速水平導航</string>
     <string name="advanced_fast_horizontal_navigation_subtitle">提高 D-pad 在行內的重複速度，同時保留重複節流功能。</string>
-    <string name="advanced_nuvio_focus_scroll">Nuvio 焦點滾動</string>
-    <string name="advanced_nuvio_focus_scroll_subtitle">使用 Nuvio 的自訂全域焦點滾動動畫和定位。</string>
+    <string name="advanced_nuvio_focus_scroll">Notflix 焦點滾動</string>
+    <string name="advanced_nuvio_focus_scroll_subtitle">使用 Notflix 的自訂全域焦點滾動動畫和定位。</string>
     <string name="advanced_rgb565">RGB565 影像解碼</string>
     <string name="advanced_rgb565_subtitle">對符合條件的非透明影像使用更低記憶體的 16 位元色彩。變更此項會重新啟動應用程式。</string>
     <string name="advanced_compose_highlighter">Compose 高亮器</string>
@@ -1110,7 +1110,7 @@
     <string name="debrid_disconnect">中斷連線</string>
     <string name="debrid_device_auth_connected">%1$s 已在此裝置上連線。</string>
     <string name="debrid_device_auth_starting">正在啟動安全登入…</string>
-    <string name="debrid_device_auth_instructions">掃描 QR 碼並輸入此代碼以批准 Nuvio。</string>
+    <string name="debrid_device_auth_instructions">掃描 QR 碼並輸入此代碼以批准 Notflix。</string>
     <string name="debrid_device_auth_waiting">正在等待批准…</string>
     <string name="debrid_device_auth_failed">無法啟動登入。</string>
     <string name="debrid_device_auth_missing_configuration">此登入方式未在此版本中配置。</string>
@@ -1268,7 +1268,7 @@
     <string name="trakt_library_source_title">媒體庫來源</string>
     <string name="trakt_library_source_subtitle">選擇 Notflix 從哪裡讀取您的媒體庫</string>
     <string name="trakt_library_source_dialog_title">媒體庫來源</string>
-    <string name="trakt_library_source_nuvio">Nuvio 媒體庫</string>
+    <string name="trakt_library_source_nuvio">Notflix 媒體庫</string>
     <string name="trakt_setting_off">關閉</string>
     <string name="trakt_continue_watching_window">繼續觀看範圍</string>
     <string name="trakt_continue_watching_subtitle">納入繼續觀看的 Trakt 歷史記錄</string>
@@ -1289,7 +1289,7 @@
     <string name="trakt_stat_watched_hours">觀看時數</string>
     <string name="trakt_disconnect">中斷連線</string>
     <string name="trakt_disconnect_title">中斷 Trakt 連線？</string>
-    <string name="trakt_disconnect_subtitle">這將中斷您的 Trakt 帳戶與 Nuvio 的連線。</string>
+    <string name="trakt_disconnect_subtitle">這將中斷您的 Trakt 帳戶與 Notflix 的連線。</string>
     <string name="trakt_cw_window_title">繼續觀看範圍</string>
     <string name="trakt_cw_window_subtitle">選擇多少 Trakt 活動應出現在繼續觀看中。</string>
     <string name="trakt_all_history">所有歷史記錄</string>

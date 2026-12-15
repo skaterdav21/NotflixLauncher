@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Nuvio</string>
+    <string name="app_name">Notflix</string>
     <string name="tv_channel_continue_watching">Lanjutkan Menonton</string>
     <string name="type_movie">Film</string>
     <string name="type_movies">Film</string>
@@ -452,8 +452,8 @@
     <string name="advanced_section_cache">Cache</string>
     <string name="advanced_fast_horizontal_navigation">Navigasi Horizontal Cepat</string>
     <string name="advanced_fast_horizontal_navigation_subtitle">Tingkatkan kecepatan pengulangan D-pad di baris sambil menjaga pembatasan pengulangan tetap aktif.</string>
-    <string name="advanced_nuvio_focus_scroll">Gulir Fokus Nuvio</string>
-    <string name="advanced_nuvio_focus_scroll_subtitle">Gunakan animasi dan posisi gulir fokus global kustom Nuvio.</string>
+    <string name="advanced_nuvio_focus_scroll">Gulir Fokus Notflix</string>
+    <string name="advanced_nuvio_focus_scroll_subtitle">Gunakan animasi dan posisi gulir fokus global kustom Notflix.</string>
     <string name="advanced_compose_highlighter">Penyorot Compose</string>
     <string name="advanced_compose_highlighter_subtitle">Kedipkan batas di sekitar elemen UI yang sedang dikomposisi ulang untuk debugging performa.</string>
     <string name="advanced_clear_cw_cache">Hapus Cache Lanjutkan Menonton</string>
@@ -814,7 +814,7 @@
     <string name="debrid_disconnect">Terputus</string>
     <string name="debrid_device_auth_connected">%1$s telah terhubung di perangkat ini.</string>
     <string name="debrid_device_auth_starting">Memulai sign-in dengan aman...</string>
-    <string name="debrid_device_auth_instructions">Scan QR dan masukkan kode ini untuk mengizinkan Nuvio.</string>
+    <string name="debrid_device_auth_instructions">Scan QR dan masukkan kode ini untuk mengizinkan Notflix.</string>
     <string name="debrid_device_auth_waiting">Menunggu persetujuan...</string>
     <string name="debrid_device_auth_failed">Tidak dapat memulai sign-in.</string>
     <string name="debrid_device_auth_missing_configuration">Metode sign-in ini tidak dikonfigurasi dalam rilis ini.</string>
@@ -938,7 +938,7 @@
     <string name="trakt_library_source_title">Sumber Pustaka</string>
     <string name="trakt_library_source_subtitle">Pilih pustaka mana yang digunakan untuk menyimpan dan melihat koleksi Anda</string>
     <string name="trakt_library_source_dialog_title">Sumber Pustaka</string>
-    <string name="trakt_library_source_nuvio">Pustaka Nuvio</string>
+    <string name="trakt_library_source_nuvio">Pustaka Notflix</string>
     <string name="trakt_setting_off">Nonaktif</string>
     <string name="trakt_continue_watching_window">Jendela Lanjutkan Menonton</string>
     <string name="trakt_continue_watching_subtitle">Riwayat Trakt yang dipertimbangkan untuk lanjutkan menonton</string>
@@ -959,7 +959,7 @@
     <string name="trakt_stat_watched_hours">Jam Ditonton</string>
     <string name="trakt_disconnect">Putuskan</string>
     <string name="trakt_disconnect_title">Putuskan Trakt?</string>
-    <string name="trakt_disconnect_subtitle">Ini akan memutuskan akun Trakt Anda dari Nuvio.</string>
+    <string name="trakt_disconnect_subtitle">Ini akan memutuskan akun Trakt Anda dari Notflix.</string>
     <string name="trakt_cw_window_title">Jendela Lanjutkan Menonton</string>
     <string name="trakt_cw_window_subtitle">Pilih seberapa banyak aktivitas Trakt yang harus muncul di lanjutkan menonton.</string>
     <string name="trakt_all_history">Semua riwayat</string>
@@ -1006,7 +1006,7 @@
     <string name="profile_create_btn">Buat</string>
     <string name="profile_delete">Hapus</string>
     <string name="profile_choose_avatar">Pilih Avatar</string>
-    <string name="profile_custom_avatar_web_panel_note">URL avatar kustom dapat dikonfigurasi dari panel web Nuvio.</string>
+    <string name="profile_custom_avatar_web_panel_note">URL avatar kustom dapat dikonfigurasi dari panel web Notflix.</string>
     <string name="profile_avatar_focus_hint">Fokuskan avatar untuk melihat namanya</string>
     <string name="profile_avatar_category_all">Semua</string>
     <string name="profile_avatar_category_anime">Anime</string>
@@ -2257,8 +2257,8 @@
     <string name="confirm_exit_toast">Tekan kembali lagi untuk keluar</string>
     <string name="action_switch">Ganti</string>
     <string name="action_back">Kembali</string>
-    <string name="supporter_membership_title">Keanggotaan Pendukung Nuvio</string>
-    <string name="supporter_membership_description">Mendukung Nuvio membantu menutupi biaya infrastruktur dan pengembangan berkelanjutan sambil menjaga pengalaman inti tetap gratis untuk semua.</string>
+    <string name="supporter_membership_title">Keanggotaan Pendukung Notflix</string>
+    <string name="supporter_membership_description">Mendukung Notflix membantu menutupi biaya infrastruktur dan pengembangan berkelanjutan sambil menjaga pengalaman inti tetap gratis untuk semua.</string>
     <string name="supporter_membership_view">Lihat Keanggotaan</string>
     <string name="supporter_membership_manage">Kelola keanggotaan</string>
     <string name="supporter_membership_refresh">Segarkan</string>

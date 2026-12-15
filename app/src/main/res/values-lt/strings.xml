@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Nuvio</string>
+    <string name="app_name">Notflix</string>
     <string name="type_movie">Filmas</string>
     <string name="type_series">Serialas</string>
     <string name="type_unknown">Nežinoma</string>
@@ -466,7 +466,7 @@
     <string name="trakt_stat_watched_hours">Žiūrėta valandų</string>
     <string name="trakt_disconnect">Atsijungti</string>
     <string name="trakt_disconnect_title">Atsijungti nuo „Trakt“?</string>
-    <string name="trakt_disconnect_subtitle">Tai atsies jūsų „Trakt“ paskyrą nuo „Nuvio“.</string>
+    <string name="trakt_disconnect_subtitle">Tai atsies jūsų „Trakt“ paskyrą nuo „Notflix“.</string>
     <string name="trakt_cw_window_title">„Tęsti žiūrėjimą“ langas</string>
     <string name="trakt_cw_window_subtitle">Pasirinkite, kiek „Trakt“ veiklos turėtų būti rodoma „Tęsti žiūrėjimą“ lange.</string>
     <string name="trakt_all_history">Visa istorija</string>
@@ -1248,8 +1248,8 @@
     <string name="web_source_plural">šalt.</string>
     <string name="advanced_fast_horizontal_navigation">Greita horizontali navigacija</string>
     <string name="advanced_fast_horizontal_navigation_subtitle">Padidinti krypties mygtukų kartojimo greitį eilutėse, išlaikant kartojimo ribojimą.</string>
-    <string name="advanced_nuvio_focus_scroll">„Nuvio“ fokusavimo slinkimas</string>
-    <string name="advanced_nuvio_focus_scroll_subtitle">Naudoti pasirinktinę „Nuvio“ bendro fokusavimo slinkimo animaciją ir padėtį.</string>
+    <string name="advanced_nuvio_focus_scroll">„Notflix“ fokusavimo slinkimas</string>
+    <string name="advanced_nuvio_focus_scroll_subtitle">Naudoti pasirinktinę „Notflix“ bendro fokusavimo slinkimo animaciją ir padėtį.</string>
     <string name="advanced_rgb565">RGB565 vaizdų dekodavimas</string>
     <string name="advanced_rgb565_subtitle">Tinkamiems nepermatomiems vaizdams naudoti mažiau atminties užimančias 16 bitų spalvas. Pakeitus programa paleidžiama iš naujo.</string>
     <string name="advanced_compose_highlighter">„Compose“ paryškinimas</string>
@@ -1265,8 +1265,8 @@
     <string name="action_apply">Taikyti</string>
     <string name="sub_opacity">Nepermatomumas</string>
     <string name="action_back">Grįžti</string>
-    <string name="supporter_membership_title">„Nuvio“ rėmėjo narystė</string>
-    <string name="supporter_membership_description">Parama „Nuvio“ padeda padengti infrastruktūros ir tolesnio kūrimo išlaidas, o pagrindinės funkcijos visiems lieka nemokamos.</string>
+    <string name="supporter_membership_title">„Notflix“ rėmėjo narystė</string>
+    <string name="supporter_membership_description">Parama „Notflix“ padeda padengti infrastruktūros ir tolesnio kūrimo išlaidas, o pagrindinės funkcijos visiems lieka nemokamos.</string>
     <string name="supporter_membership_view">Peržiūrėti narystę</string>
     <string name="supporter_membership_manage">Tvarkyti narystę</string>
     <string name="supporter_membership_refresh">Atnaujinti</string>
@@ -1628,7 +1628,7 @@
     <string name="debrid_disconnect">Atjungti</string>
     <string name="debrid_device_auth_connected">%1$s prijungta šiame įrenginyje.</string>
     <string name="debrid_device_auth_starting">Pradedamas saugus prisijungimas...</string>
-    <string name="debrid_device_auth_instructions">Nuskaitykite QR kodą ir įveskite šį kodą, kad patvirtintumėte „Nuvio“.</string>
+    <string name="debrid_device_auth_instructions">Nuskaitykite QR kodą ir įveskite šį kodą, kad patvirtintumėte „Notflix“.</string>
     <string name="debrid_device_auth_waiting">Laukiama patvirtinimo...</string>
     <string name="debrid_device_auth_failed">Nepavyko pradėti prisijungimo.</string>
     <string name="debrid_device_auth_missing_configuration">Šioje programos versijoje šis prisijungimo būdas nesukonfigūruotas.</string>
@@ -1739,7 +1739,7 @@
     <string name="trakt_library_source_title">Bibliotekos šaltinis</string>
     <string name="trakt_library_source_subtitle">Pasirinkite bibliotekos šaltinį, iš kurio Notflix skaitys duomenis</string>
     <string name="trakt_library_source_dialog_title">Bibliotekos šaltinis</string>
-    <string name="trakt_library_source_nuvio">Nuvio biblioteka</string>
+    <string name="trakt_library_source_nuvio">Notflix biblioteka</string>
     <string name="trakt_setting_off">Išjungta</string>
     <string name="trakt_comments_title">Komentarai</string>
     <string name="trakt_comments_subtitle">Rodyti Trakt apžvalgas metaduomenų puslapiuose</string>

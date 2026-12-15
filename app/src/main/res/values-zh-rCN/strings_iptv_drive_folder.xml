@@ -45,7 +45,7 @@
     <string name="iptv_move_into_app_folder">"移到应用专属文件夹"</string>
     <string name="iptv_move_new_ones_go_here">"新录制保存位置"</string>
     <string name="iptv_move_now_on">"现在保存在 %1$s。"</string>
-    <string name="iptv_drive_folder_access_message_legacy">要保存到驱动器上的任意文件夹，Android 需要为此应用开启存储权限。在下一个屏幕上，打开“权限”并为 Nuvio + IPTV 开启“存储”，然后按返回键。应用仅将其用于你选择的文件夹。</string>
+    <string name="iptv_drive_folder_access_message_legacy">要保存到驱动器上的任意文件夹，Android 需要为此应用开启存储权限。在下一个屏幕上，打开“权限”并为 Notflix + IPTV 开启“存储”，然后按返回键。应用仅将其用于你选择的文件夹。</string>
     <string name="iptv_drive_folder_access_missing_legacy">此盒子没有存储权限的设置屏幕，因此无法在此选择驱动器上的文件夹。</string>
     <string name="iptv_place_network_use">使用网络文件夹</string>
     <string name="iptv_place_network_use_note">\"新录制保存到 %1$s\"</string>

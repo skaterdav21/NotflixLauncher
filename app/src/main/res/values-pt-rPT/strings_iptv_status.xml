@@ -55,7 +55,7 @@
     <string name="iptv_status_sync_restored">\"Restaurou a sua configuração de Live TV.\"</string>
     <string name="iptv_status_sync_saved">\"A sua configuração de Live TV está guardada.\"</string>
     <string name="iptv_status_sync_incomplete">\"Não foi possível concluir a sincronização. Tentará de novo.\"</string>
-    <string name="iptv_status_sync_sign_in_again">\"Inicie sessão no Nuvio de novo para sincronizar.\"</string>
+    <string name="iptv_status_sync_sign_in_again">\"Inicie sessão no Notflix de novo para sincronizar.\"</string>
     <string name="iptv_status_sync_conflict">\"A sua configuração guardada mudou noutra TV. Tente de novo.\"</string>
     <string name="iptv_status_sync_too_big">\"A sua configuração de Live TV é demasiado grande para guardar na nuvem.\"</string>
     <string name="iptv_status_sync_limit">\"Demasiados guardamentos hoje. A sincronização continua amanhã.\"</string>

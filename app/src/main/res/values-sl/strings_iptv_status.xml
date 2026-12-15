@@ -55,7 +55,7 @@
     <string name="iptv_status_sync_restored">\"Vaša nastavitev Live TV je obnovljena.\"</string>
     <string name="iptv_status_sync_saved">\"Vaša nastavitev Live TV je shranjena.\"</string>
     <string name="iptv_status_sync_incomplete">\"Sinhronizacije ni bilo mogoče dokončati. Poskus bo ponovljen.\"</string>
-    <string name="iptv_status_sync_sign_in_again">\"Za sinhronizacijo se znova prijavite v Nuvio.\"</string>
+    <string name="iptv_status_sync_sign_in_again">\"Za sinhronizacijo se znova prijavite v Notflix.\"</string>
     <string name="iptv_status_sync_conflict">\"Vaša shranjena nastavitev se je spremenila na drugem TV-ju. Poskusite znova.\"</string>
     <string name="iptv_status_sync_too_big">\"Vaša nastavitev Live TV je prevelika za shranjevanje v oblak.\"</string>
     <string name="iptv_status_sync_limit">\"Danes je bilo preveč shranjevanj. Sinhronizacija se nadaljuje jutri.\"</string>

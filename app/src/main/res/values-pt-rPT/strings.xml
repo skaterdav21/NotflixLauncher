@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Nuvio</string>
+    <string name="app_name">Notflix</string>
     <string name="tv_channel_continue_watching">Continuar a ver</string>
     <string name="type_movie">Filme</string>
     <string name="type_movies">Filmes</string>
@@ -412,7 +412,7 @@
     <string name="update_channel_beta_description">Atualizações antecipadas que podem conter erros, afetar funcionalidades ou ter um comportamento inesperado.</string>
     <string name="about_privacy_policy">Política de Privacidade</string>
     <string name="about_privacy_policy_subtitle">Ver a nossa política de privacidade</string>
-    <string name="support_nuvio_name">Apoiar o Nuvio</string>
+    <string name="support_nuvio_name">Apoiar o Notflix</string>
     <string name="about_supporters_contributors_subtitle">Apoia o projeto e vê os créditos da comunidade</string>
     <string name="about_licenses_attributions">Licenças e atribuições</string>
     <string name="about_licenses_attributions_subtitle">Fontes de dados, agradecimentos e licenças Android</string>
@@ -591,8 +591,8 @@
     <string name="advanced_section_dv_diagnostics" translatable="false">DV Diagnostics</string>
     <string name="advanced_fast_horizontal_navigation">Navegação horizontal rápida</string>
     <string name="advanced_fast_horizontal_navigation_subtitle">Aumentar a velocidade de repetição do comando direcional nas filas, mantendo a limitação de repetição ativada.</string>
-    <string name="advanced_nuvio_focus_scroll">Deslocamento de foco Nuvio</string>
-    <string name="advanced_nuvio_focus_scroll_subtitle">Usar a animação e o posicionamento personalizados de deslocamento global de foco do Nuvio.</string>
+    <string name="advanced_nuvio_focus_scroll">Deslocamento de foco Notflix</string>
+    <string name="advanced_nuvio_focus_scroll_subtitle">Usar a animação e o posicionamento personalizados de deslocamento global de foco do Notflix.</string>
     <string name="advanced_rgb565">Descodificação de imagens RGB565</string>
     <string name="advanced_rgb565_subtitle">Usar cor de 16 bits com menor consumo de memória para imagens opacas elegíveis. Alterar esta opção reinicia a aplicação.</string>
     <string name="advanced_hardware_bitmaps">Descodificação de imagens por hardware</string>
@@ -1274,7 +1274,7 @@
     <string name="debrid_disconnect">Desligar</string>
     <string name="debrid_device_auth_connected">%1$s está ligado neste dispositivo.</string>
     <string name="debrid_device_auth_starting">A iniciar sessão segura...</string>
-    <string name="debrid_device_auth_instructions">Lê o código QR e introduz este código para aprovar o Nuvio.</string>
+    <string name="debrid_device_auth_instructions">Lê o código QR e introduz este código para aprovar o Notflix.</string>
     <string name="debrid_device_auth_waiting">A aguardar aprovação...</string>
     <string name="debrid_device_auth_failed">Não foi possível iniciar sessão.</string>
     <string name="debrid_device_auth_missing_configuration">Este método de início de sessão não está configurado nesta compilação.</string>
@@ -1433,11 +1433,11 @@
     <string name="trakt_watch_progress_title">Progresso de visualização</string>
     <string name="trakt_watch_progress_subtitle">Escolhe qual a fonte de progresso que alimenta a retoma e o continuar a ver</string>
     <string name="trakt_watch_progress_dialog_title">Progresso de visualização</string>
-    <string name="trakt_watch_progress_source_nuvio">Sincronização Nuvio</string>
+    <string name="trakt_watch_progress_source_nuvio">Sincronização Notflix</string>
     <string name="trakt_library_source_title">Fonte da biblioteca</string>
     <string name="trakt_library_source_subtitle">Escolhe qual a fonte que o Notflix lê para a tua Biblioteca</string>
     <string name="trakt_library_source_dialog_title">Fonte da biblioteca</string>
-    <string name="trakt_library_source_nuvio">Biblioteca Nuvio</string>
+    <string name="trakt_library_source_nuvio">Biblioteca Notflix</string>
     <string name="trakt_setting_off">Desativado</string>
     <string name="trakt_continue_watching_window">Janela de Continuar a ver</string>
     <string name="trakt_continue_watching_subtitle">Histórico do Trakt considerado para continuar a ver</string>
@@ -1459,7 +1459,7 @@
     <string name="trakt_stat_watched_hours">Horas vistas</string>
     <string name="trakt_disconnect">Desligar</string>
     <string name="trakt_disconnect_title">Desligar Trakt?</string>
-    <string name="trakt_disconnect_subtitle">Isto irá desligar a tua conta Trakt do Nuvio.</string>
+    <string name="trakt_disconnect_subtitle">Isto irá desligar a tua conta Trakt do Notflix.</string>
     <string name="trakt_cw_window_title">Janela de Continuar a ver</string>
     <string name="trakt_cw_window_subtitle">Escolhe quanto da atividade do Trakt deve aparecer em continuar a ver.</string>
     <string name="trakt_all_history">Todo o histórico</string>
