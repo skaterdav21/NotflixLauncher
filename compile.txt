@@ -1,0 +1,85 @@
+run 49469000812 commit 6905cf719b2d590aa7fcf9ed28f69f1b54c436fe status success
+
+BUILD SUCCESSFUL in 55m 29s
+
+----- tail -----
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/youtube/YouTubeAccountViewModel.kt:46:5 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/youtube/YouTubeCaptionTranslation.kt:125:48 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ResponseBody'.
+w: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/youtube/YouTubeCaptionTranslation.kt:146:48 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ResponseBody'.
+w: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/youtube/YouTubeMpdServer.kt:266:41 Unnecessary safe call on a non-null receiver of type 'ResponseBody'.
+w: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/youtube/YouTubePlayerViewModel.kt:123:5 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/youtube/YouTubeScreen.kt:1803:40 Unnecessary safe call on a non-null receiver of type 'Function0<Unit>'.
+w: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/youtube/YouTubeViewModel.kt:71:5 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/youtube/YouTubeViewModel.kt:172:5 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/youtube/YouTubeViewModel.kt:864:60 Unnecessary safe call on a non-null receiver of type 'MediaItemMetadata'.
+
+> Task :app:compileFullReleaseJavaWithJavac
+> Task :app:hiltAggregateDepsFullRelease FROM-CACHE
+
+> Task :app:hiltJavaCompileFullRelease
+warning: Kapt support in Moshi Kotlin Code Gen is deprecated and will be removed in 2.0. Please migrate to KSP. https://github.com/square/moshi#codegen
+1 warning
+
+> Task :app:processFullReleaseJavaRes
+> Task :app:generateFullReleaseLintVitalReportModel
+> Task :app:mergeFullReleaseJavaResource
+> Task :app:transformFullReleaseClassesWithAsm
+> Task :app:mergeFullReleaseGeneratedProguardFiles
+> Task :app:expandFullReleaseArtProfileWildcards
+> Task :app:produceFullReleaseComposeMapping
+> Task :app:reportFullReleaseComposeMappingErrors
+> Task :app:lintVitalAnalyzeFullRelease
+> Task :app:minifyFullReleaseWithR8
+> Task :app:lintVitalReportFullRelease
+> Task :app:lintVitalFullRelease
+
+> Task :app:minifyFullReleaseWithR8
+WARNING: R8: Unable to include all startup classes in classes.dex. Startup classes were distributed in: classes.dex, classes2.dex.
+
+> Task :app:l8DexDesugarLibFullRelease
+> Task :app:mergeFullReleaseComposeMapping
+> Task :app:generateSentryProguardUuidFullRelease
+> Task :app:convertShrunkResourcesToBinaryFullRelease
+> Task :app:optimizeFullReleaseResources
+> Task :app:compileFullReleaseArtProfile
+> Task :app:embedFullReleaseUpdateDexMetadata
+> Task :app:mergeFullReleaseAssets
+> Task :app:injectSentryDebugMetaPropertiesIntoAssetsFullRelease
+> Task :app:compressFullReleaseAssets
+> Task :app:packageFullRelease
+> Task :app:createFullReleaseApkListingFileRedirect
+> Task :app:assembleFullRelease
+
+> Task :app:uploadSentryProguardMappingsFullRelease
+> skipping upload.
+
+[Incubating] Problems report is available at: file:///home/runner/work/NotflixLauncher/NotflixLauncher/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.13/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 55m 29s
+269 actionable tasks: 189 executed, 80 from cache
