@@ -1760,7 +1760,7 @@ private fun NfAddonCardContent(
                         ),
                         shape = ButtonDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md))
                     ) {
-                        Text(text = stringResource(R.string.addon_remove))
+                        Text(text = stringResource(R.string.web_btn_remove))
                     }
                 }
             }

@@ -38,7 +38,7 @@ internal fun PlayerRuntimeController.attachMpvView(view: NuvioMpvSurfaceView?) {
         resetNotflixSharpenForPlayback(view)
         refreshNotflixSharpenAvailability(view)
         view.setPlaybackSpeed(_uiState.value.playbackSpeed)
-        view.applyAudioAmplificationDb(effectiveAudioGainDb(_uiState.value.audioAmplificationDb))
+        view.applyAudioAmplificationDb(_uiState.value.audioAmplificationDb)
         view.applyNightModeDrc(_uiState.value.nightModeEnabled)
         view.applyAudioLanguagePreferences(mpvPreferredAudioLanguages)
         view.applySubtitleLanguagePreferences(
@@ -166,7 +166,7 @@ internal fun PlayerRuntimeController.initializeMpvPlayer(
             updatePlaybackTimeline(currentPosition = initialResumePosition)
         }
         view.setPlaybackSpeed(_uiState.value.playbackSpeed)
-        view.applyAudioAmplificationDb(effectiveAudioGainDb(_uiState.value.audioAmplificationDb))
+        view.applyAudioAmplificationDb(_uiState.value.audioAmplificationDb)
         view.applyNightModeDrc(_uiState.value.nightModeEnabled)
         view.applyAudioLanguagePreferences(mpvPreferredAudioLanguages)
         view.applySubtitleLanguagePreferences(

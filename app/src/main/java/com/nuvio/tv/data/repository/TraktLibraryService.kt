@@ -33,7 +33,6 @@ import com.nuvio.tv.domain.model.LibraryListPrivacy
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
@@ -473,7 +472,6 @@ class TraktLibraryService @Inject constructor(
         val profileId = profileManager.activeProfileId.value
         val generation = profileGeneration
         val now = System.currentTimeMillis()
-        val profileId = profileManager.activeProfileId.value
         return refreshMutex.withLock {
             if (!isCurrent(profileId, generation)) return@withLock false
             if (!force && now - lastRefreshMs <= cacheTtlMs && snapshotState.value.updatedAtMs > 0L) {

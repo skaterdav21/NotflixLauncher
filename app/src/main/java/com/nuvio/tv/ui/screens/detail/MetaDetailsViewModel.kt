@@ -2013,25 +2013,6 @@ class MetaDetailsViewModel @Inject constructor(
         }
     }
 
-    private var shownLocaleTag = com.nuvio.tv.LocaleCache.localeTag
-    private var trailerAppLanguage: String? = null
-
-    /** The play button keeps its resolved text; rebuild it when the app language changed with this page open. */
-    fun notifyLocaleChanged(appLanguage: String? = null) {
-        val tag = com.nuvio.tv.LocaleCache.localeTag
-        if (tag != shownLocaleTag) {
-            shownLocaleTag = tag
-            calculateNextToWatch()
-        }
-        if (trailerAppLanguage != appLanguage) {
-            trailerAppLanguage = appLanguage
-            idleTimerJob?.cancel()
-            trailerHasPlayed = false
-            _uiState.update { it.copy(trailerUrl = null, trailerAudioUrl = null) }
-            fetchTrailerUrl()
-        }
-    }
-
     private fun calculateNextToWatch() {
         refreshRewatchEpisodes()
         val meta = _uiState.value.meta ?: return

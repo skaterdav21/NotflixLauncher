@@ -181,8 +181,8 @@ class ProfileManager @Inject constructor(
             return profile
         }
         factory.markProfileCreated(profile.id)
-        factory.prepareAppearanceProfile(nextId)
-        setPendingCreatedProfileIds(pendingCreatedProfileIds() + nextId)
+        factory.prepareAppearanceProfile(profile.id)
+        setPendingCreatedProfileIds(pendingCreatedProfileIds() + profile.id)
         profileDataStore.upsertProfile(profile)
         profiles.first { entries -> entries.any { it.id == profile.id } }
         return profile

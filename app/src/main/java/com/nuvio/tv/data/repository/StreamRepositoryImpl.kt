@@ -202,7 +202,7 @@ class StreamRepositoryImpl @Inject constructor(
             streamSearchSessions.observe(
                 key = requestKey,
                 forceRefresh = false
-            ) {
+            ) { attempt ->
                 fetchStreamsFromAllSources(
                     type = type,
                     videoId = videoId,
@@ -210,12 +210,14 @@ class StreamRepositoryImpl @Inject constructor(
                     episode = episode,
                     addons = sourceConfiguration.addons,
                     debridSettings = sourceConfiguration.debridSettings,
+                    usenetSources = sourceConfiguration.usenetSources,
                     hasCompatiblePlugins = sourceConfiguration.pluginsEnabled &&
                         sourceConfiguration.enabledScrapers.any { scraper -> scraper.supportsType(type) },
                     serverSources = serverStreams.sources(type, videoId, season, episode, false),
                     priorityBingeGroup = null,
                     preferredPluginOnly = false,
-                    continuePluginOnly = false
+                    continuePluginOnly = false,
+                    attempt = attempt
                 )
             }.first { it !is NetworkResult.Loading }
         }

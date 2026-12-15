@@ -1,5 +1,7 @@
 package com.nuvio.tv.core.plugin
 
+import com.nuvio.tv.BuildConfig
+
 import android.util.Log
 import com.dokar.quickjs.binding.define
 import com.dokar.quickjs.binding.function

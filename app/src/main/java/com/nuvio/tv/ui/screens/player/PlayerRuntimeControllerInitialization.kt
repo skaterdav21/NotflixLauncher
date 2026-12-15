@@ -356,10 +356,10 @@ internal fun PlayerRuntimeController.initializePlayer(
                 "Stalker playback requires the internal ExoPlayer. Select ExoPlayer in player settings."
             }
             runtimeInternalPlayerEngineOverride =
-                if (youtubeVod) InternalPlayerEngine.EXOPLAYER else engineOverride
-            if (engineOverride == null && playerSettings.internalPlayerEngine == InternalPlayerEngine.AUTO && !youtubeVod) {
+                if (youtubeVod) InternalPlayerEngine.EXOPLAYER else overrideInternalPlayerEngine
+            if (overrideInternalPlayerEngine == null && playerSettings.internalPlayerEngine == InternalPlayerEngine.AUTO && !youtubeVod) {
                 resolvedAutoPlayerEngine = effectiveInternalPlayerEngine
-            } else if (engineOverride != null || youtubeVod) {
+            } else if (overrideInternalPlayerEngine != null || youtubeVod) {
                 resolvedAutoPlayerEngine = null
             }
             currentInternalPlayerEngine = effectiveInternalPlayerEngine

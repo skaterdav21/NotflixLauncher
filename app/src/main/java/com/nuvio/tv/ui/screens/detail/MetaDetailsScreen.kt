@@ -1017,7 +1017,7 @@ fun MetaDetailsScreen(
                         meta.apiType.equals("movie", ignoreCase = true) || isSeriesLikeType(meta.apiType)
                     }?.let { download -> { video -> download(meta, video) } },
                     onPlayManuallyClick = playTitleManually,
-                    onDownload = onDownloadClick?.takeIf { canDownload }?.let { download ->
+                    onNotflixDownload = onDownloadClick?.takeIf { canDownload }?.let { download ->
                         { video: Video? ->
                             val id = video?.id ?: meta.id
                             if (playbackAvailability.canStream(meta.apiType, id, meta.id, video)) {
@@ -1395,7 +1395,7 @@ internal fun MetaDetailsContent(
     onPlayClick: (String) -> Unit,
     onDownload: ((Video?) -> Unit)?,
     onPlayManuallyClick: (String) -> Unit,
-    onDownload: ((Video?) -> Unit)? = null,
+    onNotflixDownload: ((Video?) -> Unit)? = null,
     onPlayStartFromBeginningClick: (String) -> Unit = {},
     showManualPlayOption: Boolean,
     onPlayButtonFocused: () -> Unit,
@@ -2567,7 +2567,7 @@ internal fun MetaDetailsContent(
             onDownloadMovie = if (isSeries) null else onDownload?.let { { it(null) } },
             onPlayClick = { if (shufflePoolEmpty) showRandomEpisodeOverlay = true else heroPlayClick() },
             isPlayEnabled = shufflePoolEmpty || isPlayEnabled,
-            onDownload = onDownload?.takeIf { notflix && isPlayEnabled && (!isSeries || heroVideo != null) }
+            onDownload = onNotflixDownload?.takeIf { notflix && isPlayEnabled && (!isSeries || heroVideo != null) }
                 ?.let { download -> { download(heroVideo) } },
             onPlayLongPress = if (!shufflePoolEmpty && isPlayEnabled && (showManualPlayOption || nextToWatch?.isResume == true)) {
                 { showHeroPlayOptionsDialog = true }
@@ -3181,6 +3181,7 @@ internal fun MetaDetailsContent(
                         }
                     }
             }
+        }
 
         // Cast / More like this section
         if (hasVisiblePeopleSection) {

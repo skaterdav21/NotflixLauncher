@@ -1608,7 +1608,7 @@ open class MainActivity : ComponentActivity() {
                     val strNavLibrary = stringResource(R.string.nav_library)
                     val strNavMusic = stringResource(R.string.music_nav_label)
                     val strNavCalendar = stringResource(R.string.nav_calendar)
-                    val strNavDownloads = stringResource(R.string.notflix_offline_title)
+                    val strNavNotflixDownloads = stringResource(R.string.notflix_offline_title)
                     // M46: nombre de la pestaña Biblioteca en la apariencia Notflix.
                     val strNavMyList = stringResource(R.string.notflix_my_list)
                     val strNavMatch = stringResource(R.string.notflix_match_title)
@@ -1687,7 +1687,7 @@ open class MainActivity : ComponentActivity() {
                         }
                     }
                     // Calendario solo existe en la apariencia Notflix y va entre Biblioteca y Configuración.
-                    val shellDrawerItems = remember(drawerItems, strNavCalendar, strNavMyList, strNavDownloads, strNavMatch, notflixActive) {
+                    val shellDrawerItems = remember(drawerItems, strNavCalendar, strNavMyList, strNavNotflixDownloads, strNavMatch, notflixActive) {
                         if (!notflixActive) {
                             drawerItems
                         } else {
@@ -1697,7 +1697,7 @@ open class MainActivity : ComponentActivity() {
                                         if (drawerItems.none { it.route == Screen.DownloadsPage.route }) add(
                                             DrawerItem(
                                                 route = Screen.DownloadsPage.route,
-                                                label = strNavDownloads,
+                                                label = strNavNotflixDownloads,
                                                 iconRes = R.raw.sidebar_library
                                             )
                                         )
