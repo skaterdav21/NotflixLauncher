@@ -6,8 +6,6 @@
 package com.nuvio.tv.ui.screens.player
 
 import com.nuvio.tv.mobile.mobileSeek
-import com.nuvio.tv.ui.screens.settings.DebugReportDialog
-import com.nuvio.tv.ui.screens.player.autosync.AutoSyncToast
 import androidx.compose.ui.layout.layout
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.material.icons.filled.HighQuality
@@ -24,9 +22,7 @@ import android.view.inputmethod.InputMethodManager
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.text.TextStyle
-import com.nuvio.tv.data.local.PlayerControlButton
 import com.nuvio.tv.livetv.record.RecordingStorage
-import com.nuvio.tv.ui.components.GlobalPlaybackStats
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.mobile.mobilePlayerTap
 
@@ -1904,7 +1900,6 @@ fun PlayerScreen(
                 onShowAudioDialog = { viewModel.onEvent(PlayerEvent.OnShowAudioOverlay) },
                 onShowSubtitleDialog = { viewModel.onEvent(PlayerEvent.OnShowSubtitleOverlay) },
                 onShowSpeedDialog = { viewModel.onEvent(PlayerEvent.OnShowSpeedDialog) },
-                onShowDiscTitles = { viewModel.onEvent(PlayerEvent.OnShowDiscTitles) },
                 onToggleAspectRatio = {
                     Log.d("PlayerScreen", "onToggleAspectRatio called - dispatching event")
                     viewModel.onEvent(PlayerEvent.OnToggleAspectRatio)
@@ -1937,19 +1932,11 @@ fun PlayerScreen(
                 youtubeLoopOn = youtubeLoopOn,
                 onYouTubePrevious = onYouTubePrevious,
                 onYouTubeNext = onYouTubeNext,
-                onShowSubtitleDialog = { viewModel.onEvent(PlayerEvent.OnShowSubtitleOverlay) },
-                onDownloadClick = { showVodDownloadDialog = true },
-                onShowSpeedDialog = { viewModel.onEvent(PlayerEvent.OnShowSpeedDialog) },
-                onToggleAspectRatio = {
-                    Log.d("PlayerScreen", "onToggleAspectRatio called - dispatching event")
-                    viewModel.onEvent(PlayerEvent.OnToggleAspectRatio)
-                },
                 onToggleNotflixSharpen = { viewModel.onEvent(PlayerEvent.OnToggleNotflixSharpen) },
                 onToggleNightMode = { viewModel.onEvent(PlayerEvent.OnToggleNightMode) },
                 onShowSleepTimerDialog = { viewModel.onEvent(PlayerEvent.OnShowSleepTimerDialog) },
                 onSkipIntro = { viewModel.onEvent(PlayerEvent.OnSkipIntro) },
                 actionFocus = notflixActionsFocus,
-                onShowZoomDialog = { viewModel.onEvent(PlayerEvent.OnShowZoomDialog) },
                 onSwitchPlayerEngine = { viewModel.onEvent(PlayerEvent.OnSwitchInternalPlayerEngine) },
                 onReportPlaybackIssue = { viewModel.onEvent(PlayerEvent.OnReportPlaybackIssue) },
                 onToggleMoreActions = {
@@ -1992,7 +1979,8 @@ fun PlayerScreen(
                 },
                 onHideControls = { viewModel.hideControls() },
                 onBack = { exitPlayer() },
-                skipButtonVisible = skipButtonActuallyVisible
+                skipButtonVisible = skipButtonActuallyVisible,
+                onMarkCurrentLinkNotWorking = { viewModel.onEvent(PlayerEvent.OnCurrentLinkMarkedNotWorking) }
             )
         }
 
@@ -3141,7 +3129,7 @@ private fun PlayerControlsOverlay(
     playerBadges: List<StreamBadge>,
     viewModel: PlayerViewModel,
     playPauseFocusRequester: FocusRequester,
-    rightmostControlFocusRequester: FocusRequester,
+    rightmostControlFocusRequester: FocusRequester = remember { FocusRequester() },
     progressBarFocusRequester: FocusRequester,
     youtubeActionsFocusRequester: FocusRequester,
     streamInfoFocusRequester: FocusRequester,
@@ -3157,7 +3145,7 @@ private fun PlayerControlsOverlay(
     onShowPartyPanel: (() -> Unit)?,
     partyActive: Boolean,
     onShowAudioDialog: () -> Unit,
-    onShowQualityDialog: () -> Unit,
+    onShowQualityDialog: () -> Unit = {},
     onShowYouTubeRecommendations: () -> Unit,
     showYouTubeButton: Boolean,
     youtubeLive: Boolean,
@@ -3186,7 +3174,7 @@ private fun PlayerControlsOverlay(
     onYouTubePrevious: (() -> Unit)?,
     onYouTubeNext: (() -> Unit)?,
     onShowSubtitleDialog: () -> Unit,
-    onDownloadClick: () -> Unit,
+    onDownloadClick: () -> Unit = {},
     onShowSpeedDialog: () -> Unit,
     onToggleAspectRatio: () -> Unit,
     onToggleNotflixSharpen: () -> Unit,
@@ -3412,8 +3400,6 @@ internal fun PlayerControlsContent(
     BackHandler(notflix && uiState.showControls && !uiState.notflixActionPanelOpen() && !showEngineSwitchConfirm &&
         uiState.postPlayMode == null && !uiState.showPauseOverlay && uiState.error == null && !uiState.playbackEnded) { onHideControls() }
     var showMarkDeadLinkConfirm by remember { mutableStateOf(false) }
-    // OneTube: the bottom row's debug button opens the report dialog (Cancel / Send, ID stays up after).
-    var showYouTubeDebugReport by remember { mutableStateOf(false) }
     // Long-press Speed snaps back to 1x; long-pressing again restores the last chosen speed.
     var lastNonNormalSpeed by remember { mutableFloatStateOf(1.25f) }
     LaunchedEffect(uiState.playbackSpeed) {
@@ -3603,26 +3589,7 @@ internal fun PlayerControlsContent(
         }
         val progressBarContent: @Composable () -> Unit = {            // Resolution, codec and speed: just above the controls, in bright white (item 12).
             // OneTube shows resolution and codec as badges instead, so this line keeps only speed there.
-            val playbackInfo = viewModel?.let { rememberPlaybackInfoText(
-                it,
-                uiState,
-                // OneTube always shows its speed line (item 12); other playback follows the setting.
-                enabled = uiState.showPlaybackInfo || showYouTubeButton,
-                includeFormat = !showYouTubeButton
-            ) }
-            playbackInfo?.let { info ->
-                Text(
-                    text = info,
-                    style = MaterialTheme.typography.labelMedium,
-                    color = Color.White,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    textAlign = TextAlign.End,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(bottom = NuvioTheme.spacing.xs)
-                )
-            }
+
             // YouTube actions, above the seek bar.
             if (showYouTubeButton) {
                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
@@ -3807,38 +3774,7 @@ internal fun PlayerControlsContent(
                     val controlOrder = PlayerControlButton.defaultOrder
                     controlOrder.forEach { control ->
                         when (control) {
-                            PlayerControlButton.DOWNLOAD -> {
-                                if (!isLivePlayback && viewModel?.isYouTubePlayback() != true && vodType in setOf("movie", "tv", "series", "episode", "cloud") &&
-                                    PlayerControlButton.DOWNLOAD !in hiddenControls
-                                ) {
-                                    ControlButton(
-                                        icon = Icons.Default.Download,
-                                        contentDescription = stringResource(R.string.vod_download_title),
-                                        onClick = onDownloadClick,
-                                        upFocusRequester = progressUpTarget,
-                                        onDownKey = onMainDown,
-                                        onFocused = onResetHideTimer
-                                    )
-                                }
-                            }
-
-                            // Live TV fork: loop the current movie or episode. Hidden for live streams and
-                            // for OneTube, which has its own loop button in its action row.
-                            PlayerControlButton.REPEAT -> {
-                                if (!showYouTubeButton && !isLivePlayback && PlayerControlButton.REPEAT !in hiddenControls) {
-                                    ControlButton(
-                                        icon = if (uiState.repeatOne) Icons.Default.RepeatOne else Icons.Default.Repeat,
-                                        contentDescription = stringResource(
-                                            if (uiState.repeatOne) R.string.cd_repeat_video_stop else R.string.cd_repeat_video
-                                        ),
-                                        onClick = { viewModel?.controller?.toggleRepeatOne() },
-                                        upFocusRequester = progressUpTarget,
-                                        onDownKey = onMainDown,
-                                        onFocused = onResetHideTimer,
-                                        contentColor = if (uiState.repeatOne) Color(0xFFFF4D6A) else Color.White
-                                    )
-                                }
-                            }
+                            PlayerControlButton.DOWNLOAD, PlayerControlButton.REPEAT, PlayerControlButton.QUALITY -> Unit
 
                             PlayerControlButton.NEXT_EPISODE -> {
                                 if (showNextEpisodeButton && PlayerControlButton.NEXT_EPISODE !in hiddenControls) {
@@ -3867,19 +3803,6 @@ internal fun PlayerControlsContent(
                                             val target = if (abs(current - 1f) < 0.01f) lastNonNormalSpeed else 1f
                                             viewModel?.onEvent(PlayerEvent.OnSetPlaybackSpeed(target))
                                         },
-                                        upFocusRequester = progressUpTarget,
-                                        onDownKey = onMainDown,
-                                        onFocused = onResetHideTimer
-                                    )
-                                }
-                            }
-
-                            PlayerControlButton.QUALITY -> {
-                                if (uiState.videoQualities.isNotEmpty() && !isLivePlayback && PlayerControlButton.QUALITY !in hiddenControls) {
-                                    ControlButton(
-                                        icon = Icons.Default.HighQuality,
-                                        contentDescription = "Video quality",
-                                        onClick = onShowQualityDialog,
                                         upFocusRequester = progressUpTarget,
                                         onDownKey = onMainDown,
                                         onFocused = onResetHideTimer
@@ -4006,14 +3929,6 @@ internal fun PlayerControlsContent(
                                         onFocused = onResetHideTimer
                                     )
                                 }
-                                ControlButton(
-                                    icon = Icons.Default.BugReport,
-                                    contentDescription = stringResource(R.string.onetube_send_debug_report),
-                                    onClick = { showYouTubeDebugReport = true },
-                                    upFocusRequester = progressUpTarget,
-                                    onDownKey = onMainDown,
-                                    onFocused = onResetHideTimer
-                                )
                             } else {
                                 ControlButton(
                                     icon = Icons.Default.AspectRatio,
@@ -4224,9 +4139,6 @@ internal fun PlayerControlsContent(
         }
     }
 
-    if (showYouTubeDebugReport) {
-        DebugReportDialog(onDismiss = { showYouTubeDebugReport = false })
-    }
 
     if (showEngineSwitchConfirm) {
         val targetEngine = if (uiState.internalPlayerEngine == InternalPlayerEngine.MVP_PLAYER) {
@@ -4260,88 +4172,6 @@ internal fun PlayerControlsContent(
     }
 }
 
-/** Whether the experimental seek-bar thumbnails are turned on in Playback settings. */
-@Composable
-private fun rememberSeekPreviewEnabled(viewModel: PlayerViewModel): Boolean =
-    remember(viewModel) {
-        viewModel.uiState.map { it.seekPreviewEnabled }.distinctUntilChanged()
-    }.collectAsState(initial = false).value
-
-/** The preview picture controller for the stream being played, fed by the scrub position while you hold left or right. */
-@Composable
-private fun rememberScrubPreview(viewModel: PlayerViewModel, durationMs: Long, isLive: Boolean, warmPositionMs: Long? = null, enabled: Boolean = false): Pair<com.nuvio.tv.ui.screens.player.seekpreview.SeekPreviewController?, Long?> {
-    val scrubPosition by remember(viewModel) {
-        viewModel.uiState.map { it.pendingPreviewSeekPosition }.distinctUntilChanged()
-    }.collectAsState(initial = null)
-    val streamUrl = viewModel.getCurrentStreamUrl().takeIf { enabled && it.isNotBlank() && !isLive }
-    val isYouTube = viewModel.isYouTubePlayback()
-    val youtubeVideoId = if (isYouTube) viewModel.youtubeVideoId() else null
-    // OneTube's storyboard is fetched a moment after playback starts (the playback client
-    // doesn't always return it), so follow the store: without this the preview only worked
-    // when the storyboard happened to be ready before the player first composed.
-    val storyboardVersion by com.nuvio.tv.youtube.YouTubeStoryboards.version.collectAsState()
-    val storyboard = remember(youtubeVideoId, storyboardVersion) {
-        youtubeVideoId?.let(com.nuvio.tv.youtube.YouTubeStoryboards::get)
-    }
-    val controller = com.nuvio.tv.ui.screens.player.seekpreview.rememberSeekPreviewController(
-        url = streamUrl,
-        headers = remember(streamUrl) { viewModel.getCurrentHeaders() },
-        // A storyboard source has no decoder and can stay warm for the whole player session.
-        releaseAfterScrub = isYouTube && storyboard == null,
-        storyboard = storyboard,
-        storyboardVideoId = youtubeVideoId,
-        keepAlive = storyboard != null
-    )
-    LaunchedEffect(controller, scrubPosition, durationMs) {
-        val target = scrubPosition
-        if (target != null) controller?.request(target, durationMs) else controller?.endScrub()
-    }
-    // Start the hidden player (or download the first storyboard sheet) as soon as the bar is on
-    // screen, so the first picture is not a long wait.
-    LaunchedEffect(controller, storyboard) {
-        if (enabled && warmPositionMs != null && controller != null && (!isYouTube || storyboard != null)) {
-            kotlinx.coroutines.delay(800)
-            controller.warmUp(warmPositionMs, durationMs)
-        }
-    }
-    return controller to scrubPosition
-}
-
-/** The picture above the seek bar, placed along the bar at [fraction]. Draws nothing until a frame is ready. */
-@Composable
-private fun BoxScope.SeekPreviewThumbnail(
-    controller: com.nuvio.tv.ui.screens.player.seekpreview.SeekPreviewController?,
-    scrubbing: Boolean,
-    fraction: Float,
-    liftDp: Int
-) {
-    val shown = controller?.frame ?: return
-    if (!scrubbing) return
-    BoxWithConstraints(
-        modifier = Modifier
-            .fillMaxWidth()
-            .align(Alignment.TopStart)
-            // Report no height, so the picture floats over the bar instead of pushing it up.
-            .layout { measurable, constraints ->
-                val placeable = measurable.measure(constraints.copy(minHeight = 0, maxHeight = androidx.compose.ui.unit.Constraints.Infinity))
-                layout(placeable.width, 0) { placeable.place(0, 0) }
-            }
-    ) {
-        val thumbWidth = 240.dp
-        val thumbHeight = 135.dp
-        androidx.compose.foundation.Image(
-            bitmap = shown.bitmap,
-            contentDescription = null,
-            contentScale = androidx.compose.ui.layout.ContentScale.Crop,
-            modifier = Modifier
-                .offset(x = (maxWidth - thumbWidth).coerceAtLeast(0.dp) * fraction.coerceIn(0f, 1f), y = -(thumbHeight + liftDp.dp))
-                .size(width = thumbWidth, height = thumbHeight)
-                .clip(RoundedCornerShape(10.dp))
-                .border(2.dp, Color.White.copy(alpha = 0.85f), RoundedCornerShape(10.dp))
-        )
-    }
-}
-
 @Composable
 private fun PlayerControlsProgressBarHost(
     viewModel: PlayerViewModel,
@@ -4356,15 +4186,6 @@ private fun PlayerControlsProgressBarHost(
     forceLive: Boolean = false
 ) {
     val playbackTimeline by viewModel.playbackTimeline.collectAsState()
-    val seekPreviewEnabled = rememberSeekPreviewEnabled(viewModel)
-    val (previewController, scrubPosition) = rememberScrubPreview(
-        viewModel,
-        playbackTimeline.duration,
-        playbackTimeline.isLive,
-        warmPositionMs = playbackTimeline.currentPosition,
-        enabled = seekPreviewEnabled
-    )
-
     Box(modifier = Modifier.fillMaxWidth()) {
         Column {
             PlayerControlsProgressContent(playbackTimeline, chapters, focusRequester, upFocusRequester, downFocusRequester,
@@ -4373,13 +4194,45 @@ private fun PlayerControlsProgressBarHost(
                 onSeekCommit = { viewModel.onEvent(PlayerEvent.OnCommitPreviewSeek) },
                 isLive = playbackTimeline.isLive || forceLive)
         }
-        SeekPreviewThumbnail(
-            controller = previewController,
-            scrubbing = scrubPosition != null,
-            fraction = if (playbackTimeline.duration > 0L) playbackTimeline.currentPosition.toFloat() / playbackTimeline.duration.toFloat() else 0f,
-            liftDp = 36
-        )
+        SeekThumbOverBar(viewModel, playbackTimeline.currentPosition, playbackTimeline.duration)
     }
+}
+
+/**
+ * True while a seek is under way and for a moment after the button is let go,
+ * so a single tap still shows the picture (as the seek bar does).
+ */
+@Composable
+private fun rememberSeekThumbShown(viewModel: PlayerViewModel): Boolean {
+    val pending by remember(viewModel) {
+        viewModel.uiState.map { it.pendingPreviewSeekPosition != null }.distinctUntilChanged()
+    }.collectAsState(initial = false)
+    var lingering by remember { mutableStateOf(false) }
+    LaunchedEffect(pending) {
+        if (pending) {
+            lingering = true
+        } else if (lingering) {
+            delay(SEEK_THUMB_LINGER_MS)
+            lingering = false
+        }
+    }
+    return pending || lingering
+}
+
+private const val SEEK_THUMB_LINGER_MS = 1_500L
+
+/** The seek thumbnail above the bar while a seek is under way. */
+@Composable
+private fun BoxScope.SeekThumbOverBar(viewModel: PlayerViewModel, positionMs: Long, durationMs: Long) {
+    val pending = rememberSeekThumbShown(viewModel)
+    com.nuvio.tv.livetv.thumbs.SeekThumbAbove(
+        owner = com.nuvio.tv.livetv.thumbs.SeekThumbs.Owner.MAIN,
+        positionMs = positionMs,
+        fraction = if (durationMs > 0) positionMs.toFloat() / durationMs else 0f,
+        timeLabel = com.nuvio.tv.livetv.thumbs.seekThumbTime(positionMs),
+        visible = pending && durationMs > 0,
+        modifier = Modifier.align(Alignment.TopStart)
+    )
 }
 
 @Composable
@@ -4481,17 +4334,18 @@ internal fun ControlButton(
     iconPainter: Painter? = null,
     contentDescription: String,
     onClick: () -> Unit,
-    /** OneTube: hold OK (the channel button hides the channel). */
     onLongClick: (() -> Unit)? = null,
     focusRequester: FocusRequester? = null,
     upFocusRequester: FocusRequester? = null,
-    /** OneTube: where Down goes from its action row. */
     downFocusRequester: FocusRequester? = null,
+    /** Where Left and Right go from this button, for wrapping around the control row. */
+    leftFocusRequester: FocusRequester? = null,
+    rightFocusRequester: FocusRequester? = null,
     enabled: Boolean = true,
     onDownKey: (() -> Unit)? = null,
     onFocused: (() -> Unit)? = null,
     contentColor: Color = Color.White,
-    /** OneTube: a picture to show in place of the icon, drawn as a circle and not tinted. */
+    /** A picture to show in place of the icon, drawn as a circle and not tinted. */
     avatarUrl: String? = null,
     buttonSize: androidx.compose.ui.unit.Dp? = null,
     iconSize: androidx.compose.ui.unit.Dp? = null
@@ -4600,9 +4454,10 @@ internal fun ControlButton(
             },
         colors = IconButtonDefaults.colors(
             containerColor = Color.Transparent,
-            focusedContainerColor = if (chrome) Color.Transparent else if (LocalNotflixControlColors.current) NuvioTheme.colors.Secondary else Color.White,
+            // Focus reads as a lighter glass pill with a white icon, not a solid white disc.
+            focusedContainerColor = if (chrome) Color.Transparent else if (LocalNotflixControlColors.current) NuvioTheme.colors.Secondary else Color(0x40FFFFFF),
             contentColor = contentColor,
-            focusedContentColor = if (chrome) Color.White else if (LocalNotflixControlColors.current) NuvioTheme.colors.OnSecondary else Color.Black
+            focusedContentColor = if (chrome) Color.White else if (LocalNotflixControlColors.current) NuvioTheme.colors.OnSecondary else Color.White
         ),
         shape = IconButtonDefaults.shape(shape = CircleShape)
     ) {
