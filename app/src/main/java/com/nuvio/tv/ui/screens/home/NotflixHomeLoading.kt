@@ -28,7 +28,10 @@ internal fun notflixCardMetadata(base: MetaPreview, enriched: MetaPreview?): Met
         genres = enriched.genres.takeIf { it.isNotEmpty() } ?: base.genres,
         runtime = enriched.runtime?.takeIf { it.isNotBlank() } ?: base.runtime,
         imdbRating = enriched.imdbRating ?: base.imdbRating,
-        ratingSource = if (enriched.imdbRating == null) base.ratingSource else enriched.ratingSource
+        ratingSource = if (enriched.imdbRating == null) base.ratingSource else enriched.ratingSource,
+        // Notflix Launcher: the card's image cache key includes this fallback. Taking the enriched
+        // one changed the key when focus reached a row, so every poster in it loaded again.
+        rawPosterUrl = base.rawPosterUrl
     )
 }
 

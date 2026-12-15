@@ -22,14 +22,16 @@ class NotflixCardOpeningTest {
     @Test fun `the settings row cycles instant normal slow and back`() {
         assertEquals(NotflixCardOpening.NORMAL, NotflixCardOpening.INSTANT.next)
         assertEquals(NotflixCardOpening.SLOW, NotflixCardOpening.NORMAL.next)
-        assertEquals(NotflixCardOpening.INSTANT, NotflixCardOpening.SLOW.next)
+        assertEquals(NotflixCardOpening.SEC_3, NotflixCardOpening.SLOW.next)
+        assertEquals(NotflixCardOpening.INSTANT, NotflixCardOpening.SEC_8.next)
     }
 
-    @Test fun `unknown or corrupt stored values keep the normal default`() {
-        assertEquals(NotflixCardOpening.NORMAL, NotflixCardOpening.decode(null))
-        assertEquals(NotflixCardOpening.NORMAL, NotflixCardOpening.decode(0))
-        assertEquals(NotflixCardOpening.NORMAL, NotflixCardOpening.decode("2000"))
-        assertEquals(NotflixCardOpening.NORMAL, NotflixCardOpening.decode(false))
+    @Test fun `unknown or corrupt stored values keep the five second default`() {
+        assertEquals(NotflixCardOpening.SEC_5, NotflixCardOpening.decode(null))
+        assertEquals(NotflixCardOpening.SEC_5, NotflixCardOpening.decode(0))
+        assertEquals(NotflixCardOpening.SEC_5, NotflixCardOpening.decode("2000"))
+        assertEquals(NotflixCardOpening.SEC_5, NotflixCardOpening.decode(false))
+        assertEquals(NotflixCardOpening.NORMAL, NotflixCardOpening.decode(800))
         assertEquals(NotflixCardOpening.SLOW, NotflixCardOpening.decode(2000))
         assertEquals(NotflixCardOpening.INSTANT, NotflixCardOpening.decode(150L))
     }

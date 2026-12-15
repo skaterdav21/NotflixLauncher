@@ -1928,7 +1928,8 @@ open class MainActivity : ComponentActivity() {
                                 NotflixIntroScene(introOwner, IntroDecisionInput(
                                     resolved = introContext != null && actualRoute != null,
                                     binding = introContext?.let { IntroBinding(it, appearanceState.selectionGeneration) },
-                                    surfaceReady = introSplashReady,
+                                    // The intro plays straight away, over the splash, while Home loads beneath it.
+                                    surfaceReady = true,
                                     notflix = notflixActive,
                                     optionsValid = appearanceState.introOptionsValid && !appearanceState.readFailed,
                                     enabled = appearanceState.introEnabled,

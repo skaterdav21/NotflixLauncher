@@ -121,38 +121,38 @@ class NotflixAppearanceStoreTest {
         val store = NotflixAppearanceStore(factory)
         val context = capability(store)
         val disk = factory.get(1, NotflixAppearanceStore.FEATURE)
-        assertEquals(NotflixCardOpening.NORMAL, store.observe(context).first().cardOpening)
+        assertEquals(NotflixCardOpening.DEFAULT, store.observe(context).first().cardOpening)
         store.selectCardOpening(context, NotflixCardOpening.SLOW).getOrThrow()
         assertEquals(NotflixCardOpening.SLOW, store.observe(context).first().cardOpening)
         assertEquals(2000, disk.data.first()[intPreferencesKey(NotflixAppearanceStore.CARD_OPENING_MS)])
         // Corrupt values fail safe without being silently rewritten and without poisoning the rest.
         disk.edit { it[intPreferencesKey(NotflixAppearanceStore.CARD_OPENING_MS)] = 777 }
-        assertEquals(NotflixCardOpening.NORMAL, store.observe(context).first().cardOpening)
+        assertEquals(NotflixCardOpening.DEFAULT, store.observe(context).first().cardOpening)
         assertEquals(777, disk.data.first()[intPreferencesKey(NotflixAppearanceStore.CARD_OPENING_MS)])
         disk.edit { it[stringPreferencesKey(NotflixAppearanceStore.CARD_OPENING_MS)] = "2000" }
-        assertEquals(NotflixCardOpening.NORMAL, store.observe(context).first().cardOpening)
+        assertEquals(NotflixCardOpening.DEFAULT, store.observe(context).first().cardOpening)
         disk.edit {
             it[intPreferencesKey(NotflixAppearanceStore.CARD_OPENING_MS)] = 150
             it[intPreferencesKey("schema_version")] = 99
         }
-        assertEquals(NotflixCardOpening.NORMAL, store.observe(context).first().cardOpening)
+        assertEquals(NotflixCardOpening.DEFAULT, store.observe(context).first().cardOpening)
     }
 
     @Test fun `card opening persists per profile and installation through real reopen`() = runBlocking {
         val first = factory()
         val store = NotflixAppearanceStore(first)
         store.selectCardOpening(capability(store, 2), NotflixCardOpening.INSTANT).getOrThrow()
-        assertEquals(NotflixCardOpening.NORMAL, store.observe(capability(store, 1)).first().cardOpening)
+        assertEquals(NotflixCardOpening.DEFAULT, store.observe(capability(store, 1)).first().cardOpening)
         close(first)
         val reopened = NotflixAppearanceStore(factory())
         assertEquals(NotflixCardOpening.INSTANT, reopened.observe(capability(reopened, 2)).first().cardOpening)
-        assertEquals(NotflixCardOpening.NORMAL, reopened.observe(capability(reopened, 1)).first().cardOpening)
+        assertEquals(NotflixCardOpening.DEFAULT, reopened.observe(capability(reopened, 1)).first().cardOpening)
         val otherContext = mockk<Context>(relaxed = true)
         val otherDir = File(dir, "other-opening-installation").apply { mkdirs() }
         every { otherContext.filesDir } returns otherDir
         every { otherContext.applicationContext } returns otherContext
         val other = NotflixAppearanceStore(ProfileDataStoreFactory(otherContext).also { factories += it })
-        assertEquals(NotflixCardOpening.NORMAL, other.observe(capability(other, 2)).first().cardOpening)
+        assertEquals(NotflixCardOpening.DEFAULT, other.observe(capability(other, 2)).first().cardOpening)
     }
 
     @Test fun `card size defaults to Large and only the three approved sizes are trusted`() = runBlocking {

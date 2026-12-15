@@ -295,7 +295,14 @@ internal fun NotflixCardPanel(
     val endsAt = notflixEndsAt(now, minutes)?.let { stringResource(R.string.player_ends_at, formatter.format(Date(it))) }
     val optionsDescription = stringResource(R.string.notflix_hold_options)
     val actionsHint = stringResource(R.string.notflix_card_actions_hint)
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    // Notflix Launcher: the details fade in as the card opens rather than appearing at once.
+    // The buttons work from the first frame; only their look eases in.
+    val reveal = remember(identity) { Animatable(if (reducedMotion) 1f else 0f) }
+    LaunchedEffect(identity) {
+        if (!reducedMotion) reveal.animateTo(1f, tween(420, delayMillis = 120,
+            easing = com.nuvio.tv.ui.appearance.NotflixBrowseStyle.NetflixEase))
+    }
+    Column(modifier.graphicsLayer { alpha = reveal.value }, verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
             actions.forEachIndexed { index, action ->
                 val selected = cursor == index

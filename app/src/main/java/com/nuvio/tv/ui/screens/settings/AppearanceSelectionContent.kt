@@ -151,16 +151,8 @@ fun AppearanceSelectionContent(
                 settingId = "AppearanceSelectionContent.notflix_card_open_title",
                 title = stringResource(R.string.notflix_card_open_title),
                 subtitle = stringResource(R.string.notflix_card_open_help),
-                value = stringResource(when (state.cardOpening) {
-                    NotflixCardOpening.INSTANT -> R.string.notflix_card_open_instant
-                    NotflixCardOpening.NORMAL -> R.string.notflix_card_open_normal
-                    NotflixCardOpening.SLOW -> R.string.notflix_card_open_slow
-                }),
-                options = listOf(
-                    SettingsPickerOption(NotflixCardOpening.INSTANT, stringResource(R.string.notflix_card_open_instant)),
-                    SettingsPickerOption(NotflixCardOpening.NORMAL, stringResource(R.string.notflix_card_open_normal)),
-                    SettingsPickerOption(NotflixCardOpening.SLOW, stringResource(R.string.notflix_card_open_slow))
-                ),
+                value = stringResource(state.cardOpening.labelRes()),
+                options = NotflixCardOpening.entries.map { SettingsPickerOption(it, stringResource(it.labelRes())) },
                 selectedValue = state.cardOpening,
                 onOptionSelected = onSelectCardOpening,
                 stateKey = state.context,
@@ -354,3 +346,12 @@ private fun selectedBorder(selected: Boolean) = ButtonDefaults.border(
         com.nuvio.tv.ui.appearance.NotflixVisualSpec.Accent else NuvioTheme.colors.Secondary)) else Border.None)
 
 private fun marked(selected: Boolean, label: String) = if (selected) "✓ $label" else label
+
+private fun NotflixCardOpening.labelRes(): Int = when (this) {
+    NotflixCardOpening.INSTANT -> R.string.notflix_card_open_instant
+    NotflixCardOpening.NORMAL -> R.string.notflix_card_open_normal
+    NotflixCardOpening.SLOW -> R.string.notflix_card_open_slow
+    NotflixCardOpening.SEC_3 -> R.string.notflix_card_open_3s
+    NotflixCardOpening.SEC_5 -> R.string.notflix_card_open_5s
+    NotflixCardOpening.SEC_8 -> R.string.notflix_card_open_8s
+}

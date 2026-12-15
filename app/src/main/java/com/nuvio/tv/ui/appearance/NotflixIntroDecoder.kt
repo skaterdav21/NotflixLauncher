@@ -56,10 +56,14 @@ private fun requestedVolume(context: Context, sound: Boolean): Float = runCatchi
     val audio = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
     val notifications = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
     val filter = notifications.currentInterruptionFilter
+    // A TV has no ringer and often reports silent/vibrate or Do Not Disturb: there only the
+    // media volume decides, or the intro would always be silent.
+    val tv = (context.getSystemService(Context.UI_MODE_SERVICE) as android.app.UiModeManager).currentModeType ==
+        android.content.res.Configuration.UI_MODE_TYPE_TELEVISION
     introRequestedVolume(sound,
         mediaSilent = audio.isStreamMute(AudioManager.STREAM_MUSIC) || audio.getStreamVolume(AudioManager.STREAM_MUSIC) == 0,
-        ringerSilent = audio.ringerMode != AudioManager.RINGER_MODE_NORMAL,
-        interruptionSilent = filter != NotificationManager.INTERRUPTION_FILTER_ALL)
+        ringerSilent = !tv && audio.ringerMode != AudioManager.RINGER_MODE_NORMAL,
+        interruptionSilent = !tv && filter != NotificationManager.INTERRUPTION_FILTER_ALL)
 }.getOrDefault(0f)
 
 /** The sole media item is a packaged raw resource. No service, session, pool, main engine or URL input. */

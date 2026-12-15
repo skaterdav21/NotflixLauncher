@@ -19,6 +19,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -147,11 +148,20 @@ private fun NotflixStartupSplash(modifier: Modifier = Modifier) {
         ) {
             NotflixWordmark(height = 52.dp)
             Spacer(modifier = Modifier.height(NuvioTheme.spacing.xxl))
-            LoadingIndicator(
+            // A platform spinner: its animation runs on the render thread, so it keeps turning
+            // smoothly while startup keeps the main thread busy (the Compose one stuttered).
+            val accent = NotflixVisualSpec.Accent.toArgb()
+            androidx.compose.ui.viewinterop.AndroidView(
+                factory = { context ->
+                    android.widget.ProgressBar(context).apply {
+                        isIndeterminate = true
+                        indeterminateTintList = android.content.res.ColorStateList.valueOf(accent)
+                        isFocusable = false
+                    }
+                },
                 modifier = Modifier
                     .size(NuvioTheme.spacing.xxxl)
-                    .testTag("notflix_startup_spinner"),
-                color = NotflixVisualSpec.Accent
+                    .testTag("notflix_startup_spinner")
             )
         }
     }

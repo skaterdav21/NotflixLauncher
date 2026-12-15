@@ -36,6 +36,9 @@ object NotflixVisualSpec {
     const val HERO_HEIGHT = 390
     const val FOCUS_MS = 90
     const val EXPAND_MS = 150
+    /** Notflix Launcher: a card opens smoothly and closes quickly. */
+    const val EXPAND_OPEN_MS = 480
+    const val EXPAND_CLOSE_MS = 220
     /** La tarjeta enfocada pide una variante mayor del póster; el resto no. */
     const val SHARPER_FOCUSED_POSTER = true
     /** Tiempo sin pulsar antes de ocultar los controles de la vista grande del tráiler. */

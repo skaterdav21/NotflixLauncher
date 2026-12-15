@@ -39,7 +39,7 @@ object NotflixBrowseStyle {
     val trailerStart: StateFlow<TrailerStart> = _trailerStart.asStateFlow()
     private val _immersive = MutableStateFlow(true)
     val immersiveBackground: StateFlow<Boolean> = _immersive.asStateFlow()
-    private val _downIntoButtons = MutableStateFlow(false)
+    private val _downIntoButtons = MutableStateFlow(true)
     /** Down on an open card steps into its buttons (true) or moves to the next row (false, Netflix). */
     val downIntoButtons: StateFlow<Boolean> = _downIntoButtons.asStateFlow()
     private val _dimOthers = MutableStateFlow(true)
@@ -56,7 +56,8 @@ object NotflixBrowseStyle {
         _trailerStart.value = enumOr(sp.getString("trailer_start", null), TrailerStart.QUICK)
         _immersive.value = sp.getBoolean("immersive_background", true)
         _dimOthers.value = sp.getBoolean("dim_around_expanded", true)
-        _downIntoButtons.value = sp.getBoolean("down_into_buttons", false)
+        // v2 key: Down now steps into an open card's buttons by default (Left/Right then walk them).
+        _downIntoButtons.value = sp.getBoolean("down_into_buttons_v2", true)
     }
 
     fun setGlide(value: Glide) { _glide.value = value; prefs?.edit()?.putString("glide", value.name)?.apply() }
@@ -65,13 +66,13 @@ object NotflixBrowseStyle {
     fun setExpandOnHover(value: Boolean) { _expandOnHover.value = value; prefs?.edit()?.putBoolean("expand_on_hover", value)?.apply() }
     fun setTrailerStart(value: TrailerStart) { _trailerStart.value = value; prefs?.edit()?.putString("trailer_start", value.name)?.apply() }
     fun setImmersiveBackground(value: Boolean) { _immersive.value = value; prefs?.edit()?.putBoolean("immersive_background", value)?.apply() }
-    fun setDownIntoButtons(value: Boolean) { _downIntoButtons.value = value; prefs?.edit()?.putBoolean("down_into_buttons", value)?.apply() }
+    fun setDownIntoButtons(value: Boolean) { _downIntoButtons.value = value; prefs?.edit()?.putBoolean("down_into_buttons_v2", value)?.apply() }
     fun setDimAroundExpanded(value: Boolean) { _dimOthers.value = value; prefs?.edit()?.putBoolean("dim_around_expanded", value)?.apply() }
 
     /** Back to the Netflix-style defaults (Settings > Home > Browsing > Reset). */
     fun resetToDefaults() {
         setGlide(Glide.NETFLIX); setSpeed(Speed.NORMAL); setExpandShape(ExpandShape.WIDESCREEN)
-        setExpandOnHover(true); setTrailerStart(TrailerStart.QUICK); setImmersiveBackground(true); setDimAroundExpanded(true)
+        setExpandOnHover(true); setTrailerStart(TrailerStart.QUICK); setImmersiveBackground(true); setDimAroundExpanded(true); setDownIntoButtons(true)
         setDownIntoButtons(false)
     }
 

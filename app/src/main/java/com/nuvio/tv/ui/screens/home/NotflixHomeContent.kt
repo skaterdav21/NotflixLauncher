@@ -514,6 +514,7 @@ fun NotflixHomeContent(
         memory.editorialKey = hero?.let(::notflixMetaKey)
     }
     val column = rememberLazyListState(memory.columnIndex, memory.columnOffset)
+    val verticalGlider = remember(column) { NotflixVerticalGlider(column) }
     val visibleLoadKeys = remember { mutableSetOf<String>() }
     LaunchedEffect(column, rows, presentation.notflixCatalog, state.hideUnreleasedContent) {
         snapshotFlow { column.layoutInfo.visibleItemsInfo.map { it.key }.toSet() }.distinctUntilChanged().collect { visible ->
@@ -552,27 +553,25 @@ fun NotflixHomeContent(
     val prefetchCardSize = LocalNotflixPresentation.current.cardSize
     val prefetchDensity = LocalDensity.current
     val focusedRowIndex = focused?.rowIndex ?: -1
+    // Notflix Launcher: warms the next two rows with the exact request the cards make (same size and
+    // same cache key, fallback included), so a row is already decoded when focus lands on it.
     LaunchedEffect(focusedRowIndex, rows, prefetchCardSize) {
-        val nextRow = rows.getOrNull(focusedRowIndex + 1) ?: return@LaunchedEffect
-        if (nextRow.tiles.isEmpty()) return@LaunchedEffect
-        kotlinx.coroutines.delay(120)
         val loader = SingletonImageLoader.get(prefetchContext)
-        val (wPx, hPx) = with(prefetchDensity) {
-            if (nextRow.wide || Spec.CARD_LANDSCAPE) {
-                Spec.wideWidth(prefetchCardSize).dp.roundToPx() to Spec.wideHeight(prefetchCardSize).dp.roundToPx()
-            } else {
-                Spec.posterWidth(prefetchCardSize).dp.roundToPx() to Spec.posterHeight(prefetchCardSize).dp.roundToPx()
+        for (ahead in 1..2) {
+            val nextRow = rows.getOrNull(focusedRowIndex + ahead) ?: break
+            if (nextRow.tiles.isEmpty()) continue
+            val landscape = nextRow.wide || Spec.CARD_LANDSCAPE
+            val (wPx, hPx) = with(prefetchDensity) {
+                if (landscape) Spec.wideWidth(prefetchCardSize).dp.roundToPx() to Spec.wideHeight(prefetchCardSize).dp.roundToPx()
+                else Spec.posterWidth(prefetchCardSize).dp.roundToPx() to Spec.posterHeight(prefetchCardSize).dp.roundToPx()
             }
-        }
-        nextRow.tiles.take(6).forEach { tile ->
-            val url = if (nextRow.wide || Spec.CARD_LANDSCAPE) tile.backdrop ?: tile.poster else tile.poster
-            if (!url.isNullOrBlank()) {
-                loader.enqueue(
-                    ImageRequest.Builder(prefetchContext)
-                        .data(url)
-                        .size(wPx, hPx)
-                        .build()
-                )
+            nextRow.tiles.take(8).forEach { tile ->
+                val url = (if (landscape) tile.backdrop ?: tile.poster else tile.poster)?.takeIf { it.isNotBlank() } ?: return@forEach
+                val fallbackPoster = tile.meta?.rawPosterUrl
+                loader.enqueue(ImageRequest.Builder(prefetchContext).data(url).size(wPx, hPx).apply {
+                    if (!fallbackPoster.isNullOrBlank() && fallbackPoster != url) memoryCacheKeyExtras(
+                        mapOf(com.nuvio.tv.core.image.CustomPosterFallbackInterceptor.FALLBACK_URL_KEY to fallbackPoster))
+                }.build())
             }
         }
     }
@@ -752,7 +751,7 @@ fun NotflixHomeContent(
                             // Notflix Launcher: a row already on screen glides into place while focus moves now.
                             if ((glide || netflixGlide) && !reducedHome && onScreen != null && rowStates[destination.key] != null) {
                                 val distance = (onScreen.offset + columnOffset).toFloat()
-                                scope.launch { column.animateScrollBy(distance, if (glide) NotflixBrowseStyle.glideSpec() else NotflixBrowseStyle.heldGlideSpec()) }
+                                scope.launch { verticalGlider.glideBy(distance, held = !glide) }
                             } else column.scrollToItem(columnItem, columnOffset)
                             if (rowStates[destination.key] == null) {
                                 withFrameNanos { }
@@ -1839,10 +1838,15 @@ internal fun NotflixCard(tile: NotflixTile, identity: String, wide: Boolean, exp
         expanded -> Spec.expandedHeight(cardSize).dp
         else -> Spec.posterHeight(cardSize).dp
     }
-    val animatedWidth = animateDpAsState(targetWidth,
-        if (reducedMotion) snap() else tween(Spec.EXPAND_MS, easing = NotflixSnappyEasing), label = "notflix-t1-width")
-    val animatedHeight = animateDpAsState(targetHeight,
-        if (reducedMotion) snap() else tween(Spec.EXPAND_MS, easing = NotflixSnappyEasing), label = "notflix-t1-height")
+    // Notflix Launcher: opening glides out over about half a second (it was a 150 ms snap);
+    // closing stays brisk so moving on never waits.
+    val sizeSpec: androidx.compose.animation.core.AnimationSpec<androidx.compose.ui.unit.Dp> = when {
+        reducedMotion -> snap()
+        expanded -> tween(Spec.EXPAND_OPEN_MS, easing = NotflixBrowseStyle.NetflixEase)
+        else -> tween(Spec.EXPAND_CLOSE_MS, easing = NotflixSnappyEasing)
+    }
+    val animatedWidth = animateDpAsState(targetWidth, sizeSpec, label = "notflix-t1-width")
+    val animatedHeight = animateDpAsState(targetHeight, sizeSpec, label = "notflix-t1-height")
     val focusedLook = focused || looksFocused
     val targetScale = when {
         reducedMotion -> 1f
