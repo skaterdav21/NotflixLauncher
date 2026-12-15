@@ -48,7 +48,7 @@ jobs:
         run: |
           chmod +x gradlew
           set -o pipefail
-          ./gradlew :app:compileFullReleaseKotlin --continue \
+          ./gradlew :app:assembleFullRelease --continue -PlivetvBuildNumber=9${{ github.run_number }} -PlivetvVersionName=1.0.0-test.${{ github.run_number }} \
             -Dorg.gradle.jvmargs="-Xmx6g -XX:MaxMetaspaceSize=1g" 2>&1 | tee "$RUNNER_TEMP/build.log"
       - name: Save result
         if: always()
@@ -65,3 +65,19 @@ jobs:
           git add -f compile.txt
           git commit -qm "Compile result from run ${{ github.run_id }}"
           git push -qf origin ci-compile
+      - name: Publish test prerelease
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p out
+          for apk in $(find app/build/outputs/apk/full/release -name "*.apk"); do
+            case "$apk" in
+              *arm64*) cp "$apk" out/Notflix-arm64-v8a.apk ;;
+              *armeabi*) cp "$apk" out/Notflix-armeabi-v7a.apk ;;
+              *universal*) cp "$apk" out/Notflix-universal.apk ;;
+            esac
+          done
+          ls -la out
+          gh release create "merge-test-${{ github.run_number }}" out/*.apk --prerelease --target "${{ github.sha }}" \
+            --title "Merge test ${{ github.run_number }}" --notes "Test build of ${{ github.ref_name }}; not an update." -R ${{ github.repository }}
