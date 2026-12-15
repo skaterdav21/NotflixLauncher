@@ -14,7 +14,7 @@ import com.nuvio.tv.ui.appearance.NotflixBrowseStyle
  */
 internal class NotflixVerticalGlider(private val state: LazyListState) {
     private val anim = Animatable(0f)
-    private var velocity = 0f
+    private var lastVelocity = 0f
     private var lastFrameMs = 0L
 
     suspend fun glideBy(distance: Float, held: Boolean) {
@@ -23,14 +23,14 @@ internal class NotflixVerticalGlider(private val state: LazyListState) {
             var applied = 0f
             anim.snapTo(0f)
             // Carry the speed of a glide that a new press just interrupted.
-            val carry = if (SystemClock.uptimeMillis() - lastFrameMs < 120) velocity else 0f
+            val carry = if (SystemClock.uptimeMillis() - lastFrameMs < 120) lastVelocity else 0f
             anim.animateTo(distance, spec(held), initialVelocity = carry) {
                 val step = value - applied
                 applied += scrollBy(step)
-                velocity = this.velocity
+                lastVelocity = this.velocity
                 lastFrameMs = SystemClock.uptimeMillis()
             }
-            velocity = 0f
+            lastVelocity = 0f
         }
     }
 
