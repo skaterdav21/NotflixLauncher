@@ -6,6 +6,9 @@ on:
     branches: ["merge-**"]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 concurrency:
   group: compile-${{ github.ref }}
   cancel-in-progress: true
