@@ -16,12 +16,6 @@ import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.repository.HiddenTitlesRepository
 import com.nuvio.tv.domain.repository.MetaRepository
 import com.nuvio.tv.livetv.data.LiveTvPreferences
-import com.nuvio.tv.domain.repository.HiddenTitlesRepository
-import com.nuvio.tv.domain.repository.MetaRepository
-import com.nuvio.tv.domain.model.ContentType
-import com.nuvio.tv.core.tmdb.TmdbService
-import com.nuvio.tv.core.tmdb.TmdbMetadataService
-import com.nuvio.tv.data.local.TmdbSettingsDataStore
 import com.nuvio.tv.ui.screens.addon.AddonManagementAccess
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -29,7 +23,6 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn

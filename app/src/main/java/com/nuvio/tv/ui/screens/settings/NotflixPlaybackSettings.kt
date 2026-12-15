@@ -15,7 +15,8 @@ internal fun NotflixPlaybackSettings(
     onUpdate: PlaybackSettingsUpdate, onOpenDialog: (PlaybackDialog) -> Unit,
     onMemorySettingChanged: () -> Unit, onClearTorrentCache: () -> Unit,
     playerButtonsProfileId: () -> Int, open: (NotflixSettingsPage) -> Unit,
-    releaseDecoderOnBackground: Boolean = false
+    releaseDecoderOnBackground: Boolean = false,
+    zeroDoviLevel5: Boolean = false
 ) {
     if (page == NotflixSettingsPage.BUFFER && !settings.usesExoPlayerEngine) {
         // An asynchronous settings read may invalidate a restored buffer page after first focus.
@@ -40,11 +41,14 @@ internal fun NotflixPlaybackSettings(
                 NotflixSettingsPage.AUDIO -> PlaybackAudioSection(settings, onUpdate, onOpenDialog)
                 NotflixSettingsPage.UP_NEXT -> PlaybackUpNextSection(settings, onUpdate, onOpenDialog)
                 NotflixSettingsPage.PLAYER -> PlaybackPlayerSection(settings, releaseDecoderOnBackground, onUpdate, onOpenDialog)
-                NotflixSettingsPage.INTERFACE -> PlaybackPlayerInterfaceSection(settings, onUpdate, onOpenDialog)
+                NotflixSettingsPage.INTERFACE -> {
+                    PlaybackPlayerInterfaceSection(settings, onUpdate)
+                    PlaybackSeekThumbnailSection()
+                }
                 NotflixSettingsPage.SKIP -> PlaybackSkipSegmentsSection(settings, onUpdate)
                 NotflixSettingsPage.SUBTITLES, NotflixSettingsPage.SUBTITLES_ADVANCED ->
                     PlaybackSubtitlesSection(settings, onUpdate, onOpenDialog)
-                NotflixSettingsPage.VIDEO -> PlaybackVideoSection(settings, transparentLetterbox, onUpdate, onOpenDialog)
+                NotflixSettingsPage.VIDEO -> PlaybackVideoSection(settings, transparentLetterbox, zeroDoviLevel5, onUpdate, onOpenDialog)
                 NotflixSettingsPage.BUFFER -> PlaybackBufferNetworkSection(settings, onUpdate, onMemorySettingChanged)
                 NotflixSettingsPage.P2P -> PlaybackP2pSection(p2p, onUpdate, onOpenDialog, onClearTorrentCache)
                 else -> Unit

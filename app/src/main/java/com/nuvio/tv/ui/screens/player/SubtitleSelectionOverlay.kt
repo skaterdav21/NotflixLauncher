@@ -48,7 +48,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.focusGroup
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
@@ -1852,7 +1851,7 @@ private fun overlaySwatchColorLabel(color: Color): String {
     return "#" + rgb.toString(16).padStart(6, '0').uppercase()
 }
 
-internal object StyleFocusKey {    const val CustomizeAss = "customize_ass"
+internal object StyleFocusKey {
     const val CustomizeAss = "customize_ass"
     const val FontSizeDecrease = "font_size_decrease"
     const val FontSizeIncrease = "font_size_increase"

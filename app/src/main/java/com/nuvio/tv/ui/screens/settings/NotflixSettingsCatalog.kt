@@ -85,8 +85,7 @@ internal enum class NotflixSettingsPage(val section: NotflixSettingsSection, @pa
     LAUNCHER_SPORTS(NotflixSettingsSection.LAUNCHER, R.string.notflix_settings_launcher_sports),
     LAUNCHER_ONETUBE(NotflixSettingsSection.LAUNCHER, R.string.notflix_settings_launcher_onetube),
     LAUNCHER_CALENDAR(NotflixSettingsSection.LAUNCHER, R.string.notflix_settings_launcher_calendar),
-    LAUNCHER_LIBRARY(NotflixSettingsSection.LAUNCHER, R.string.settings_library),
-    LAUNCHER_VPN(NotflixSettingsSection.LAUNCHER, R.string.settings_vpn),
+    LAUNCHER_VPN(NotflixSettingsSection.LAUNCHER, com.nuvio.vpn.android.R.string.vpn_profiles_title),
     LAUNCHER_APPEARANCE(NotflixSettingsSection.LAUNCHER, R.string.appearance_title),
     LAUNCHER_LAYOUT(NotflixSettingsSection.LAUNCHER, R.string.settings_layout)
 }
@@ -94,14 +93,13 @@ internal enum class NotflixSettingsPage(val section: NotflixSettingsSection, @pa
 /** Notflix Launcher: the launcher settings page for a classic Settings category, for shortcuts into Settings. */
 internal fun SettingsCategory.notflixLauncherPage(): NotflixSettingsPage? = when (this) {
     SettingsCategory.DEFAULT_LAUNCHER -> NotflixSettingsPage.LAUNCHER_HOME_BUTTON
-    SettingsCategory.REMOTE_BUTTONS -> NotflixSettingsPage.LAUNCHER_REMOTE
+    SettingsCategory.LAUNCHER_BUTTONS -> NotflixSettingsPage.LAUNCHER_REMOTE
     SettingsCategory.SIDE_MENU -> NotflixSettingsPage.LAUNCHER_MENU
     SettingsCategory.LIVE_TV -> NotflixSettingsPage.LAUNCHER_LIVE_TV
     SettingsCategory.ON_DEMAND -> NotflixSettingsPage.LAUNCHER_ON_DEMAND
     SettingsCategory.SPORTS -> NotflixSettingsPage.LAUNCHER_SPORTS
     SettingsCategory.YOUTUBE -> NotflixSettingsPage.LAUNCHER_ONETUBE
     SettingsCategory.CALENDAR -> NotflixSettingsPage.LAUNCHER_CALENDAR
-    SettingsCategory.LIBRARY -> NotflixSettingsPage.LAUNCHER_LIBRARY
     SettingsCategory.VPN -> NotflixSettingsPage.LAUNCHER_VPN
     SettingsCategory.APPEARANCE -> NotflixSettingsPage.LAUNCHER_APPEARANCE
     SettingsCategory.LAYOUT -> NotflixSettingsPage.LAUNCHER_LAYOUT
@@ -149,7 +147,7 @@ internal fun notflixSettingsChildren(page: NotflixSettingsPage, primary: Boolean
         NotflixSettingsPage.LAUNCHER -> listOf(NotflixSettingsPage.LAUNCHER_HOME_BUTTON, NotflixSettingsPage.LAUNCHER_REMOTE,
             NotflixSettingsPage.LAUNCHER_MENU, NotflixSettingsPage.LAUNCHER_LIVE_TV, NotflixSettingsPage.LAUNCHER_ON_DEMAND,
             NotflixSettingsPage.LAUNCHER_SPORTS, NotflixSettingsPage.LAUNCHER_ONETUBE, NotflixSettingsPage.LAUNCHER_CALENDAR,
-            NotflixSettingsPage.LAUNCHER_LIBRARY, NotflixSettingsPage.LAUNCHER_VPN, NotflixSettingsPage.LAUNCHER_APPEARANCE,
+            NotflixSettingsPage.LAUNCHER_VPN, NotflixSettingsPage.LAUNCHER_APPEARANCE,
             NotflixSettingsPage.LAUNCHER_LAYOUT)
         else -> emptyList()
     }

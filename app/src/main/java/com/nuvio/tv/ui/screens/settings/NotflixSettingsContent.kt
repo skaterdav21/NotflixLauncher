@@ -113,7 +113,8 @@ internal fun NotflixSettingsContent(
             NotflixSettingsPage.ANIME_SKIP -> AnimeSkipSettingsContent()
             NotflixSettingsPage.DEBRID -> DebridSettingsContent()
             NotflixSettingsPage.ADDON_SERVICES -> ContentDiscoverySettingsContent(
-                onNavigateToAddons, onNavigateToPlugins, AppFeaturePolicy.pluginsEnabled, null, startAtServers = true)
+                onNavigateToAddons, onNavigateToPlugins, onNavigateToHomeRows = {}, showPlugins = AppFeaturePolicy.pluginsEnabled,
+                showHomeRows = false, initialFocusRequester = null, startAtServers = true)
 
             NotflixSettingsPage.SYSTEM -> Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -145,7 +146,6 @@ internal fun NotflixSettingsContent(
             NotflixSettingsPage.LAUNCHER_SPORTS -> SportsSettingsContent(onOpenTeams = onNavigateToSportsTeams, initialFocusRequester = null)
             NotflixSettingsPage.LAUNCHER_ONETUBE -> YouTubeSettingsContent(initialFocusRequester = null)
             NotflixSettingsPage.LAUNCHER_CALENDAR -> CalendarSettingsContent(initialFocusRequester = null)
-            NotflixSettingsPage.LAUNCHER_LIBRARY -> LibrarySettingsContent(initialFocusRequester = null)
             NotflixSettingsPage.LAUNCHER_VPN -> VpnSettingsContent(initialFocusRequester = null)
             NotflixSettingsPage.LAUNCHER_APPEARANCE -> ThemeSettingsContent(onNavigateToCollections = onNavigateToCollections,
                 collectionManagerReturnToken = collectionManagerReturnToken, initialFocusRequester = null)

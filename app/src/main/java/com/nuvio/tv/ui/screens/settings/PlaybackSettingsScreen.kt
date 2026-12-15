@@ -47,7 +47,7 @@ fun PlaybackSettingsScreen(
 }
 
 @Composable
-fun PlaybackSettingsContent(
+internal fun PlaybackSettingsContent(
     viewModel: PlaybackSettingsViewModel = hiltViewModel(),
     initialFocusRequester: FocusRequester? = null,
     notflixPage: NotflixSettingsPage? = null,
@@ -114,7 +114,7 @@ fun PlaybackSettingsContent(
                 .weight(1f)
         ) {
             if (notflixPage != null) {
-                NotflixPlaybackSettings(notflixPage, playerSettings, p2p, transparentLetterbox, onUpdate,
+                NotflixPlaybackSettings(notflixPage, playerSettings, p2p, transparentLetterbox, onUpdate, zeroDoviLevel5 = zeroDoviLevel5,
                     onOpenDialog = { openDialog = it }, onMemorySettingChanged = { memoryUsageTrigger++ },
                     onClearTorrentCache = {
                         torrentCacheClearResult = null; torrentCacheClearFailed = false

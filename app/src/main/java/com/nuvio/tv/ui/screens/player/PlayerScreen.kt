@@ -4256,8 +4256,7 @@ internal fun PlayerControlsProgressContent(
         onUpKey = onUpKey,
         onFocused = onFocused,
         onClick = onClick,
-        bufferedPosition = playbackTimeline.bufferedPosition,
-        isLive = isLive
+        bufferedPosition = playbackTimeline.bufferedPosition
     )
 }
 

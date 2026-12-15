@@ -53,8 +53,9 @@ import com.nuvio.tv.core.build.AppFeaturePolicy
 import com.nuvio.tv.ui.components.MemberBrandWordmark
 import com.nuvio.tv.updater.NotflixUpdateSource
 
-private const val NuvioPrivacyPolicyUrl = "https://nuvio.tv/privacy-policy"
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
+
+private const val NuvioPrivacyPolicyUrl = "https://nuvio.tv/privacy-policy"
 
 @Composable
 fun AboutScreen(
