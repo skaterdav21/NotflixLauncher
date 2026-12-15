@@ -41,7 +41,9 @@ internal fun NotflixIntroLifetime(owner: Any, coordinator: NotflixIntroCoordinat
 @Composable
 internal fun NotflixIntroScene(owner: Any, input: IntroDecisionInput,
     coordinator: NotflixIntroCoordinator = NotflixIntroProcess.coordinator,
-    motionAllowed: Boolean = introMotionAllowed(), systemMediaBusy: Boolean? = null) {
+    // Notflix Launcher: the intro is a video the user turned on in Settings, not a UI animation. Many
+    // TVs (and debloat tools) switch system animations off for speed, which used to skip it every time.
+    motionAllowed: Boolean = true, systemMediaBusy: Boolean? = null) {
     val state by LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsState()
     val context = LocalContext.current
     val busyAtEntry = remember(owner, input.binding) { systemMediaBusy ?: introSystemMediaBusy(context) }
