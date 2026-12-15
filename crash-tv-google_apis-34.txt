@@ -1,4 +1,4 @@
-Crash check google_apis API 34 x86_64 run 49478181750
+Crash check google_apis API 34 x86_64 run 49487291317
 Performing Streamed Install
 Success
 x86_64,arm64-v8a
@@ -7,8 +7,8 @@ Starting: Intent { cmp=com.nuvio.tv.notflixlauncher/com.nuvio.tv.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.nuvio.tv.notflixlauncher/com.nuvio.tv.MainActivity
-TotalTime: 2822
-WaitTime: 2843
+TotalTime: 3133
+WaitTime: 3143
 Complete
 == screen 1-start:
 text="Sign in to sync your library and your progress across all your screens."
@@ -114,8 +114,7 @@ text="7.4"
 content-desc="Wildwood"
 content-desc="Notifications"
 content-desc="Settings"
-text="6:23 AM"
-text="61°"
+text="7:26 AM"
 content-desc="Home"
 content-desc="Search"
 content-desc="Library"
@@ -124,6 +123,7 @@ content-desc="Live TV"
 content-desc="Sports"
 content-desc="OneTube"
 content-desc="Music"
+content-desc="Settings"
 == screen 4-home:
 content-desc="NOTFLIX"
 text="FILM"
@@ -155,8 +155,7 @@ text="7.4"
 content-desc="Wildwood"
 content-desc="Notifications"
 content-desc="Settings"
-text="6:23 AM"
-text="61°"
+text="7:26 AM"
 content-desc="Home"
 content-desc="Search"
 content-desc="Library"
@@ -165,6 +164,7 @@ content-desc="Live TV"
 content-desc="Sports"
 content-desc="OneTube"
 content-desc="Music"
+content-desc="Settings"
 == screen 5-browse:
 text="1"
 content-desc="You Can See Everything"
@@ -201,14 +201,14 @@ content-desc="OneTube"
 content-desc="Music"
 content-desc="Settings"
 == frames browse-single-presses:
-Total frames rendered: 48
-Janky frames: 47 (97.92%)
-Janky frames (legacy): 48 (100.00%)
+Total frames rendered: 47
+Janky frames: 47 (100.00%)
+Janky frames (legacy): 47 (100.00%)
 50th percentile: 65ms
-90th percentile: 105ms
+90th percentile: 85ms
 95th percentile: 113ms
 99th percentile: 250ms
-Number Slow UI thread: 5
+Number Slow UI thread: 1
 Number Slow bitmap uploads: 0
 Number Slow issue draw commands: 47
 Number Frame deadline missed: 47
@@ -232,7 +232,7 @@ content-desc="Hide this title"
 text="⋯"
 content-desc="Hold for options"
 text="2026– · 55 min"
-text="Ends at 7:18 AM"
+text="Ends at 8:21 AM"
 text="Drama · Horror · Thriller"
 text="A group of misbehaving Catholic school girls experience prophetic visions after a dance-team initiation goes wrong, triggering mass hysteria throughout their town."
 content-desc="Only Murders in the Building"
@@ -273,7 +273,7 @@ content-desc="Hide this title"
 text="⋯"
 content-desc="Hold for options"
 text="2026– · 55 min"
-text="Ends at 7:18 AM"
+text="Ends at 8:21 AM"
 text="Drama · Horror · Thriller"
 text="A group of misbehaving Catholic school girls experience prophetic visions after a dance-team initiation goes wrong, triggering mass hysteria throughout their town."
 content-desc="Only Murders in the Building"
@@ -334,18 +334,18 @@ content-desc="OneTube"
 content-desc="Music"
 content-desc="Settings"
 == frames held-key:
-Total frames rendered: 35
-Janky frames: 35 (100.00%)
-Janky frames (legacy): 35 (100.00%)
-50th percentile: 69ms
-90th percentile: 150ms
+Total frames rendered: 36
+Janky frames: 36 (100.00%)
+Janky frames (legacy): 36 (100.00%)
+50th percentile: 65ms
+90th percentile: 133ms
 95th percentile: 200ms
 99th percentile: 200ms
-Number Slow UI thread: 4
+Number Slow UI thread: 1
 Number Slow bitmap uploads: 0
-Number Slow issue draw commands: 35
-Number Frame deadline missed: 35
-Number Frame deadline missed (legacy): 35
+Number Slow issue draw commands: 36
+Number Frame deadline missed: 36
+Number Frame deadline missed (legacy): 36
 == screen 6b-back-row-start:
 text="1"
 content-desc="You Can See Everything"
@@ -407,8 +407,7 @@ text="7.4"
 content-desc="Wildwood"
 content-desc="Notifications"
 content-desc="Settings"
-text="6:23 AM"
-text="61°"
+text="7:26 AM"
 content-desc="Home"
 content-desc="Search"
 content-desc="Library"
@@ -417,6 +416,7 @@ content-desc="Live TV"
 content-desc="Sports"
 content-desc="OneTube"
 content-desc="Music"
+content-desc="Settings"
 == screen 6d-up-header:
 content-desc="NOTFLIX"
 text="FILM"
@@ -447,8 +447,7 @@ text="IMDb"
 text="7.4"
 content-desc="Wildwood"
 content-desc="Settings"
-text="6:23 AM"
-text="61°"
+text="7:26 AM"
 content-desc="Notifications"
 content-desc="Home"
 content-desc="Search"
@@ -458,6 +457,7 @@ content-desc="Live TV"
 content-desc="Sports"
 content-desc="OneTube"
 content-desc="Music"
+content-desc="Settings"
 == screen 6e-play-key:
 content-desc="NOTFLIX"
 content-desc="En nombre de otro"
@@ -501,8 +501,7 @@ text="7.4"
 content-desc="Wildwood"
 content-desc="Notifications"
 content-desc="Settings"
-text="6:24 AM"
-text="61°"
+text="7:27 AM"
 content-desc="Notflix Launcher"
 content-desc="Home"
 text="Home"
@@ -518,6 +517,7 @@ content-desc="Sports"
 text="Sports"
 content-desc="OneTube"
 text="OneTube"
+content-desc="Music"
 == screen 8-menu-page:
 text="Your list is empty"
 text="Add titles with the + button on any card or detail page"
@@ -532,17 +532,17 @@ content-desc="OneTube"
 content-desc="Music"
 content-desc="Settings"
 == frames menu-page:
-Total frames rendered: 57
-Janky frames: 49 (85.96%)
-Janky frames (legacy): 56 (98.25%)
-50th percentile: 46ms
-90th percentile: 117ms
+Total frames rendered: 55
+Janky frames: 48 (87.27%)
+Janky frames (legacy): 54 (98.18%)
+50th percentile: 53ms
+90th percentile: 121ms
 95th percentile: 150ms
 99th percentile: 150ms
-Number Slow UI thread: 16
-Number Slow bitmap uploads: 0
-Number Slow issue draw commands: 49
-Number Frame deadline missed: 49
+Number Slow UI thread: 19
+Number Slow bitmap uploads: 1
+Number Slow issue draw commands: 48
+Number Frame deadline missed: 48
 Number Frame deadline missed (legacy): 48
 == screen 9-after-back:
 text="Your list is empty"
@@ -595,8 +595,7 @@ text="7.4"
 content-desc="Wildwood"
 content-desc="Notifications"
 content-desc="Settings"
-text="6:24 AM"
-text="61°"
+text="7:27 AM"
 content-desc="Home"
 content-desc="Search"
 content-desc="Library"
@@ -630,18 +629,18 @@ content-desc="Mark as Watched"
 content-desc="Like"
 text="Playback unavailable"
 == frames detail:
-Total frames rendered: 26
-Janky frames: 20 (76.92%)
-Janky frames (legacy): 20 (76.92%)
-50th percentile: 48ms
+Total frames rendered: 28
+Janky frames: 22 (78.57%)
+Janky frames (legacy): 25 (89.29%)
+50th percentile: 65ms
 90th percentile: 150ms
 95th percentile: 200ms
-99th percentile: 250ms
-Number Slow UI thread: 7
-Number Slow bitmap uploads: 0
-Number Slow issue draw commands: 20
-Number Frame deadline missed: 20
-Number Frame deadline missed (legacy): 18
+99th percentile: 300ms
+Number Slow UI thread: 11
+Number Slow bitmap uploads: 1
+Number Slow issue draw commands: 22
+Number Frame deadline missed: 22
+Number Frame deadline missed (legacy): 21
 == screen 12-back-home:
 text="2026 · 102 min"
 text="Drama"
@@ -670,8 +669,7 @@ text="7.4"
 content-desc="Wildwood"
 content-desc="Notifications"
 content-desc="Settings"
-text="6:25 AM"
-text="61°"
+text="7:27 AM"
 content-desc="Home"
 content-desc="Search"
 content-desc="Library"
@@ -878,8 +876,7 @@ text="7.4"
 content-desc="Wildwood"
 content-desc="Notifications"
 content-desc="Settings"
-text="6:26 AM"
-text="61°"
+text="7:29 AM"
 content-desc="Notflix Launcher"
 content-desc="Home"
 text="Home"
@@ -895,6 +892,7 @@ content-desc="Sports"
 text="Sports"
 content-desc="OneTube"
 text="OneTube"
+content-desc="Music"
 == screen 21-apps:
 content-desc="NOTFLIX"
 content-desc="You Can See Everything"
@@ -1109,10 +1107,11 @@ content-desc="S1E5, —"
 content-desc="S1E6, —"
 == launch times
 warm: LaunchState: UNKNOWN (0)
-warm: WaitTime: 28
+warm: TotalTime: 0
+warm: WaitTime: 4
 cold: LaunchState: COLD
-cold: TotalTime: 707
-cold: WaitTime: 710
+cold: TotalTime: 824
+cold: WaitTime: 831
 == screen 13-cold-start:
 content-desc="NOTFLIX"
 text="FILM"
@@ -1132,6 +1131,8 @@ content-desc="Select title 5 of 6"
 content-desc="Select title 6 of 6"
 text="Popular - Movie"
 content-desc="You Can See Everything"
+text="IMDb"
+text="7.9"
 content-desc="En nombre de otro"
 content-desc="The Odyssey"
 text="IMDb"
@@ -1139,10 +1140,10 @@ text="8.4"
 content-desc="Clayface"
 text="IMDb"
 text="7.4"
+content-desc="Wildwood"
 content-desc="Notifications"
 content-desc="Settings"
-text="6:28 AM"
-text="61°"
+text="7:31 AM"
 content-desc="Home"
 content-desc="Search"
 content-desc="Library"
@@ -1152,12 +1153,20 @@ content-desc="Sports"
 content-desc="OneTube"
 content-desc="Music"
 content-desc="Settings"
-== app process: 9704
+== app process: 9940
 == intro log
-12-15 06:21:07.244  4373  4373 D NotflixIntro: finished reason=BACKGROUND
-12-15 06:22:38.115  6473  6473 D NotflixIntro: waiting
-12-15 06:22:38.553  6473  6473 D NotflixIntro: finished reason=SYSTEM_MOTION
-12-15 06:28:32.529  9704  9704 D NotflixIntro: waiting
-12-15 06:28:32.981  9704  9704 D NotflixIntro: finished reason=SYSTEM_MOTION
+12-15 07:24:04.044  4400  4400 D NotflixIntro: finished reason=BACKGROUND
+12-15 07:25:34.542  6137  6137 D NotflixIntro: waiting
+12-15 07:25:34.976  6137  6137 D NotflixIntro: start local_asset=true sound_preference=true requested_volume=1.0 audio_focus=true active=1
+12-15 07:25:34.982  6137  6137 D NotflixIntro: running
+12-15 07:25:36.068  6137  6137 D NotflixIntro: first_frame position_ms=0 elapsed_ms=1097
+12-15 07:25:38.966  6137  6137 D NotflixIntro: release active=0 elapsed_ms=3994
+12-15 07:25:38.978  6137  6137 D NotflixIntro: finished reason=COMPLETE
+12-15 07:31:29.280  9940  9940 D NotflixIntro: waiting
+12-15 07:31:29.929  9940  9940 D NotflixIntro: start local_asset=true sound_preference=true requested_volume=1.0 audio_focus=true active=1
+12-15 07:31:29.939  9940  9940 D NotflixIntro: running
+12-15 07:31:31.234  9940  9940 D NotflixIntro: first_frame position_ms=0 elapsed_ms=1309
+12-15 07:31:34.046  9940  9940 D NotflixIntro: release active=0 elapsed_ms=4121
+12-15 07:31:34.055  9940  9940 D NotflixIntro: finished reason=COMPLETE
 == App crashes
 == App errors
