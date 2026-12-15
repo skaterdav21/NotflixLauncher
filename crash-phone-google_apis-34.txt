@@ -1,4 +1,4 @@
-Crash check google_apis API 34 x86_64 run 49478181750
+Crash check google_apis API 34 x86_64 run 49487291317
 Performing Streamed Install
 Success
 x86_64,arm64-v8a
@@ -7,8 +7,8 @@ Starting: Intent { cmp=com.nuvio.tv.notflixlauncher/com.nuvio.tv.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.nuvio.tv.notflixlauncher/com.nuvio.tv.MainActivity
-TotalTime: 4126
-WaitTime: 4181
+TotalTime: 3057
+WaitTime: 3061
 Complete
 == screen 1-start:
 text="Sign in to sync your library and your progress across all your screens."
@@ -109,8 +109,13 @@ content-desc="Library"
 content-desc="Live TV"
 content-desc="More"
 text="P"
-== app process: 4277
+== app process: 4336
 == intro log
-12-15 06:21:30.189  4277  4277 D NotflixIntro: finished reason=BACKGROUND
+12-15 07:24:11.246  4336  4336 D NotflixIntro: waiting
+12-15 07:24:44.461  4336  4336 D NotflixIntro: start local_asset=true sound_preference=true requested_volume=1.0 audio_focus=true active=1
+12-15 07:24:44.482  4336  4336 D NotflixIntro: running
+12-15 07:24:46.636  4336  4336 D NotflixIntro: first_frame position_ms=0 elapsed_ms=2202
+12-15 07:24:49.528  4336  4336 D NotflixIntro: release active=0 elapsed_ms=5093
+12-15 07:24:49.548  4336  4336 D NotflixIntro: finished reason=COMPLETE
 == App crashes
 == App errors
