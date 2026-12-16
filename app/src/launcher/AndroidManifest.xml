@@ -120,6 +120,12 @@
             </intent-filter>
         </service>
 
+        <!-- Settings edited from a phone over the TV's ADB (Nuvio Remote). The provider refuses every caller but adb shell. -->
+        <provider
+            android:name=".core.server.PhoneSettingsProvider"
+            android:authorities="${applicationId}.phonesettings"
+            android:exported="true" />
+
         <!-- Opened by Home instead of the app after a start-up crash loop (core/launcher/LauncherSafeMode.kt). -->
         <activity
             android:name=".core.launcher.LauncherSafeModeActivity"
