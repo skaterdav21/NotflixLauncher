@@ -1,4 +1,4 @@
-Crash check google_apis API 34 x86_64 run 50582310442
+Crash check google_apis API 34 x86_64 run 50672724499
 Performing Streamed Install
 Success
 x86_64,arm64-v8a
@@ -7,8 +7,8 @@ Starting: Intent { cmp=com.nuvio.tv.notflixlauncher/com.nuvio.tv.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.nuvio.tv.notflixlauncher/com.nuvio.tv.MainActivity
-TotalTime: 3390
-WaitTime: 3414
+TotalTime: 3009
+WaitTime: 3119
 Complete
 == screen 1-start:
 text="Sign in to sync your library and your progress across all your screens."
@@ -22,8 +22,7 @@ text="Email address"
 text="or"
 text="Sign In with Link"
 text="Continue without account"
-content-desc="Server options"
-tap 'Continue without account' at 160 622
+tap 'Continue without account' at 160 608
 == screen 2-after-signin:
 content-desc="NOTFLIX"
 text="FILM"
@@ -52,6 +51,8 @@ content-desc="Library"
 content-desc="Live TV"
 content-desc="More"
 text="P"
+text="Download"
+text="Release notes"
 no 'Profile|Who.s watching|Main|Default|Guest|Kids' on screen
 == screen 3-after-profile:
 content-desc="NOTFLIX"
@@ -81,41 +82,26 @@ content-desc="Library"
 content-desc="Live TV"
 content-desc="More"
 text="P"
+text="Release notes"
+text="Download"
 == screen 4-after-ok:
-content-desc="NOTFLIX"
-text="FILM"
-content-desc="A Dog's Perfect Christmas"
-text="2026 · 102 min"
-text="Drama"
-text="A sage basset hound narrates how his family faces turmoil when Mrs. Goss falls into an induced coma, and a new Corgi pup helps unite the scattered household during their mother's absence."
-text="▶ Play"
-content-desc="Play A Dog's Perfect Christmas"
-text="ⓘ More information"
-content-desc="More information: A Dog's Perfect Christmas"
-content-desc="Select title 1 of 6"
-content-desc="Select title 2 of 6"
-content-desc="Select title 3 of 6"
-content-desc="Select title 4 of 6"
-content-desc="Select title 5 of 6"
-content-desc="Select title 6 of 6"
-text="Popular - Movie"
-content-desc="You Can See Everything"
-text="IMDb"
-text="7.9"
-content-desc="En nombre de otro"
-content-desc="Home"
-content-desc="Search"
-content-desc="Library"
-content-desc="Live TV"
-content-desc="More"
-text="P"
-== app process: 4198
+text="App Update"
+text="Allow installs from unknown sources to continue."
+text="Close"
+text="Open Settings"
+== app process: 4155
 == intro log
-12-20 04:47:20.148  4198  4198 D NotflixIntro: waiting
-12-20 04:47:53.632  4198  4198 D NotflixIntro: start local_asset=true sound_preference=true requested_volume=1.0 audio_focus=true active=1
-12-20 04:47:53.662  4198  4198 D NotflixIntro: running
-12-20 04:47:56.133  4198  4198 D NotflixIntro: first_frame position_ms=0 elapsed_ms=2524
-12-20 04:47:59.081  4198  4198 D NotflixIntro: release active=0 elapsed_ms=5472
-12-20 04:47:59.111  4198  4198 D NotflixIntro: finished reason=COMPLETE
+12-20 20:00:26.588  4155  4155 D NotflixIntro: waiting
+12-20 20:00:59.792  4155  4155 D NotflixIntro: start local_asset=true sound_preference=true requested_volume=1.0 audio_focus=true active=1
+12-20 20:00:59.813  4155  4155 D NotflixIntro: running
+12-20 20:01:01.129  4155  4155 D NotflixIntro: first_frame position_ms=0 elapsed_ms=1357
+12-20 20:01:05.437  4155  4155 D NotflixIntro: release active=0 elapsed_ms=5665
+12-20 20:01:05.480  4155  4155 D NotflixIntro: finished reason=COMPLETE
 == App crashes
 == App errors
+12-20 20:00:24.248   518   546 E AppHibernationService: Package com.nuvio.tv.notflixlauncher is not installed for user 0
+12-20 20:00:24.248   518   546 E AppHibernationService: Package com.nuvio.tv.notflixlauncher is not installed for any user
+12-20 20:00:24.249   518   546 E AppHibernationService: Package com.nuvio.tv.notflixlauncher is not installed for user 0
+12-20 20:00:24.249   518   546 E AppHibernationService: Package com.nuvio.tv.notflixlauncher is not installed for any user
+12-20 20:00:25.536   518   546 E AppHibernationService: Package com.nuvio.tv.notflixlauncher is not installed for user 0
+12-20 20:00:25.537   518   546 E AppHibernationService: Package com.nuvio.tv.notflixlauncher is not installed for any user
