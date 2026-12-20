@@ -76,7 +76,7 @@ internal enum class SeasonSelectionMode {
 class MetaDetailsViewModel @Inject constructor(
     @ApplicationContext internal val context: Context,
     internal val metaRepository: MetaRepository,
-    private val streamRepository: com.nuvio.tv.domain.repository.StreamRepository,
+    internal val streamRepository: com.nuvio.tv.domain.repository.StreamRepository,
     internal val tmdbSettingsDataStore: TmdbSettingsDataStore,
     internal val tmdbService: TmdbService,
     internal val tmdbMetadataService: TmdbMetadataService,
@@ -138,8 +138,8 @@ class MetaDetailsViewModel @Inject constructor(
 
     internal var idleTimerJob: Job? = null
     internal var trailerFetchJob: Job? = null
-    private var streamPrewarmJob: Job? = null
-    private var lastPrewarmedKey: String? = null
+    internal var streamPrewarmJob: Job? = null
+    internal var lastPrewarmedKey: String? = null
     internal var moreLikeThisJob: Job? = null
     internal var collectionJob: Job? = null
 

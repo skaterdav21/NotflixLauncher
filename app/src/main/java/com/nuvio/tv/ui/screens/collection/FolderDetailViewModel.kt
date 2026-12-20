@@ -220,7 +220,6 @@ class FolderDetailViewModel @Inject constructor(
         hiddenUndoTimeout.focus(undo, focused)
     private var hiddenWriteJob: Job? = null
     internal var derivedKidsFolder = false
-        private set
 
     init {
         posterOptions.bind(viewModelScope)

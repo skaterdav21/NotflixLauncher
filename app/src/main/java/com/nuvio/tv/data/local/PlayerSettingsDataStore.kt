@@ -38,7 +38,7 @@ import java.io.IOException
 @Singleton
 class PlayerSettingsDataStore @Inject constructor(
     private val factory: ProfileDataStoreFactory,
-    private val profileManager: ProfileManager,
+    internal val profileManager: ProfileManager,
     @ApplicationContext internal val context: Context
 ) {
     companion object {
@@ -60,7 +60,7 @@ class PlayerSettingsDataStore @Inject constructor(
 
     // Keys
     internal val playerPreferenceKey = stringPreferencesKey("player_preference")
-    private val notflixPlayerButtonsKey = stringPreferencesKey("notflix_player_buttons")
+    internal val notflixPlayerButtonsKey = stringPreferencesKey("notflix_player_buttons")
     internal val internalPlayerEngineKey = stringPreferencesKey("internal_player_engine")
     private val autoSwitchInternalPlayerOnErrorKey = booleanPreferencesKey("auto_switch_internal_player_on_error")
     private val useLibassKey = booleanPreferencesKey("use_libass")
@@ -119,8 +119,8 @@ class PlayerSettingsDataStore @Inject constructor(
     internal val streamAutoPlaySelectedAddonsKey = stringSetPreferencesKey("stream_auto_play_selected_addons")
     internal val streamAutoPlaySelectedPluginsKey = stringSetPreferencesKey("stream_auto_play_selected_plugins")
     internal val streamAutoPlayRegexKey = stringPreferencesKey("stream_auto_play_regex")
-    private val streamAutoPlayPriorityListKey = stringPreferencesKey("stream_auto_play_priority_list")
-    private val streamAutoPlayPriorityConfigKey = stringPreferencesKey("stream_auto_play_priority_config")
+    internal val streamAutoPlayPriorityListKey = stringPreferencesKey("stream_auto_play_priority_list")
+    internal val streamAutoPlayPriorityConfigKey = stringPreferencesKey("stream_auto_play_priority_config")
     internal val streamListSortKey = stringPreferencesKey("stream_list_sort")
     internal val streamQualityRulesKey = stringPreferencesKey("stream_quality_rules")
     internal val streamLowQualityGroupsKey = stringPreferencesKey("stream_low_quality_groups")
@@ -178,7 +178,7 @@ class PlayerSettingsDataStore @Inject constructor(
     internal val subtitleUseForcedSubtitlesKey = booleanPreferencesKey("subtitle_use_forced_subtitles")
     internal val subtitleShowOnlyPreferredLanguagesKey = booleanPreferencesKey("subtitle_show_only_preferred_languages")
     internal val subtitleStripSdhKey = booleanPreferencesKey("subtitle_strip_sdh")
-    private val subtitlesOnRewindKey = booleanPreferencesKey("subtitles_on_rewind")
+    internal val subtitlesOnRewindKey = booleanPreferencesKey("subtitles_on_rewind")
     internal val subtitleSizeKey = intPreferencesKey("subtitle_size")
     internal val subtitleVerticalOffsetKey = intPreferencesKey("subtitle_vertical_offset")
     internal val subtitleBoldKey = booleanPreferencesKey("subtitle_bold")
@@ -210,7 +210,7 @@ class PlayerSettingsDataStore @Inject constructor(
     internal val assSubtitleShadowEnabledKey = booleanPreferencesKey("ass_subtitle_shadow_enabled")
     internal val assSubtitleShadowOpacityKey = intPreferencesKey("ass_subtitle_shadow_opacity")
     internal val assSubtitleShadowSizeKey = intPreferencesKey("ass_subtitle_shadow_size")
-    private val subtitleCustomFontIdKey = stringPreferencesKey("subtitle_custom_font_id")
+    internal val subtitleCustomFontIdKey = stringPreferencesKey("subtitle_custom_font_id")
 
     // Buffer settings keys
     internal val minBufferMsKey = intPreferencesKey("min_buffer_ms")
