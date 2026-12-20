@@ -1148,7 +1148,6 @@ class HomeViewModel @Inject constructor(
             }
             if (cachedInProgress.isEmpty() && cachedNextUp.isEmpty()) return@launch
             if (profileManager.activeProfileId.value != targetProfileId) return@launch
-            if (profileManager.activeProfileId.value != expectedProfileId) return@launch
             val dismissedNextUp = traktSettingsDataStore.dismissedNextUpKeys.first()
             // Render cached items immediately — don't wait for Trakt/allProgress.
             // The pipeline will replace these with live data once it completes.
@@ -1223,12 +1222,12 @@ class HomeViewModel @Inject constructor(
                 mode = sortMode,
                 nextUpFromFurthestEpisode = layoutPreferenceDataStore.nextUpFromFurthestEpisode.first()
             )
-            if (items.isNotEmpty() && profileManager.activeProfileId.value == expectedProfileId) {
+            if (items.isNotEmpty() && profileManager.activeProfileId.value == targetProfileId) {
                 val (mainItems, upcomingOnly) = splitUpcomingItems(
                     filterContinueWatchingForAge(items),
                     sortMode
                 )
-                if (profileManager.activeProfileId.value != expectedProfileId) return@launch
+                if (profileManager.activeProfileId.value != targetProfileId) return@launch
                 withContext(Dispatchers.Main.immediate) {
                     if (profileManager.activeProfileId.value == targetProfileId) {
                         _uiState.update { it.copy(continueWatchingItems = mainItems, upcomingItems = upcomingOnly) }

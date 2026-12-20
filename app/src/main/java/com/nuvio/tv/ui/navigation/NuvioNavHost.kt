@@ -1183,7 +1183,6 @@ private fun PlaybackNavHost(
             SettingsScreen(
                 initialNotflixIntegrations = NotflixSettingsEntry.isNotflixIntegrationsRequested(entry.savedStateHandle),
                 initialNotflixDestination = notflixDestination,
-                onNavigateToCollections = { navController.navigate(Screen.Collections.route) },
                 collectionManagerReturnToken = collectionReturnToken,
                 showBuiltInHeader = !hideBuiltInHeaders,
                 onNavigateToSportsTeams = {

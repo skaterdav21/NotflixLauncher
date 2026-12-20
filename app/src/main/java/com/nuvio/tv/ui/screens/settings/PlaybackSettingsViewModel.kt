@@ -1,5 +1,10 @@
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.data.local.setStreamAutoPlayPriorityConfig
+import com.nuvio.tv.data.local.setSubtitleCustomFontId
+import com.nuvio.tv.data.local.setSubtitlesOnRewind
+import com.nuvio.tv.data.local.setNotflixPlayerButtons
+import com.nuvio.tv.data.local.activeProfileId
 import androidx.lifecycle.ViewModel
 import androidx.media3.common.util.UnstableApi
 import com.nuvio.tv.core.plugin.PluginManager

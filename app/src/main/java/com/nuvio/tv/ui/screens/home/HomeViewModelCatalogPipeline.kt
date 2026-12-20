@@ -103,14 +103,7 @@ internal fun HomeViewModel.observeLiveRowsPipeline() {
             )
         }
             .distinctUntilChanged()
-            .debounce {
-                if (!initialPrefsEmitted) {
-                    initialPrefsEmitted = true
-                    0L
-                } else {
-                    300L
-                }
-            }
+            .debounce(300)
             .collectLatest { input ->
                 val orderChanged = input.rows.map { it.first } != liveRowsCache.map { it.first }
                 liveRowsCache = input.rows
@@ -686,7 +679,7 @@ internal fun HomeViewModel.loadCatalogPipeline(
                             // Remove placeholder on error so it doesn't show forever
                             synchronized(catalogStateLock) {
                                 placeholderDescriptors.removeAll { it.catalogKey == key }
-                                notflixCatalogLedger.outcome(generation, errorKey, NotflixRowPhase.ERROR)
+                                notflixCatalogLedger.outcome(generation, key, NotflixRowPhase.ERROR)
                             }
                             if (!hasCountedCompletion) {
                                 pendingCatalogLoads = (pendingCatalogLoads - 1).coerceAtLeast(0)

@@ -257,7 +257,7 @@ internal fun NotflixLibraryPage(
         count = filtersCount
     )
     val selectedListTitle = state.listTabs.firstOrNull { it.key == state.selectedListKey }?.localizedTitle()
-    val trackingNotAuthenticated = state.sourceMode != LibrarySourceMode.LOCAL && !state.isTrackingAuthenticated
+    val trackingNotAuthenticated = state.sourceMode != LibrarySourceMode.LOCAL && !state.isSourceAvailable
     val noSavedItems = saved && state.visibleItems.isEmpty() && !state.isLoading
     val cloudRefreshingEmpty = !saved && state.visibleCloudItems.isEmpty() && state.cloudLibrary.isRefreshing
     val noCloudItems = !saved && state.visibleCloudItems.isEmpty() && !state.cloudLibrary.isRefreshing
@@ -679,7 +679,7 @@ internal fun NotflixSavedFiltersRow(
                     testTag = "notflix-library-filters"
                 )
             }
-            if (state.listManagement != null && state.isTrackingAuthenticated) {
+            if (state.listManagement != null && state.isSourceAvailable) {
                 NotflixFlatButton(
                     label = stringResource(R.string.library_manage_lists),
                     onClick = onManageLists,

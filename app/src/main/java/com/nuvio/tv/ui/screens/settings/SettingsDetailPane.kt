@@ -56,7 +56,6 @@ internal fun SettingsDetailPane(
     onNavigateToLicensesAttributions: () -> Unit,
     onNavigateToWatchParty: () -> Unit,
     onNavigateToSportsTeams: () -> Unit = {},
-    onNavigateToCollections: () -> Unit,
     collectionManagerReturnToken: Int
 ) {
     CompositionLocalProvider(LocalSettingsSearchJump provides searchJump) {

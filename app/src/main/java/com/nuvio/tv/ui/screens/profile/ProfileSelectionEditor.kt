@@ -787,7 +787,7 @@ private fun EditorSectionDivider() {
 }
 
 @Composable
-private fun ProfileNameField(
+internal fun ProfileNameField(
     value: String,
     onValueChange: (String) -> Unit,
     focusRequester: FocusRequester,

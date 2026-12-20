@@ -244,7 +244,7 @@ internal fun MetaDetailsViewModel.handleTrailerBackPress() {
         isBackgroundPlaying = true
     )
 }
-private fun scheduleSpeculativeStreamPrewarm() {
+internal fun MetaDetailsViewModel.scheduleSpeculativeStreamPrewarm() {
     val state = _uiState.value
     val meta = state.meta ?: return
     val isSeries = meta.apiType.equals("series", ignoreCase = true) ||
@@ -279,7 +279,7 @@ private fun scheduleSpeculativeStreamPrewarm() {
     }
 }
 
-private fun handlePlaySeasonRecap(seasonNumber: Int) {
+internal fun MetaDetailsViewModel.handlePlaySeasonRecap(seasonNumber: Int) {
     val meta = _uiState.value.meta ?: return
     if (seasonNumber <= 0) return
     val title = localizedContext.getString(R.string.recap_season_button, seasonNumber)

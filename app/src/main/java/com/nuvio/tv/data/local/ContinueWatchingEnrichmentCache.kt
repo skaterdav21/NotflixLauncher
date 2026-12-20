@@ -447,9 +447,10 @@ class ContinueWatchingEnrichmentCache @Inject constructor(
      * refresh cannot resurrect an item the user explicitly removed from Continue Watching.
      */
     suspend fun removeContentId(contentId: String) = withContext(Dispatchers.IO) {
+        val profileId = profileManager.activeProfileId.value
         mutex.withLock {
             try {
-                val ipFile = inProgressFile()
+                val ipFile = inProgressFile(profileId)
                 if (ipFile.exists()) {
                     val parsed: List<CachedInProgressItem> = gson.fromJson(
                         ipFile.readText(),
@@ -459,9 +460,10 @@ class ContinueWatchingEnrichmentCache @Inject constructor(
                     if (filtered.size != parsed.size) {
                         atomicWrite(ipFile, gson.toJson(filtered))
                         lastInProgressHash = filtered.hashCode()
+                        inProgressMemoryCache = null
                     }
                 }
-                val nuFile = nextUpFile()
+                val nuFile = nextUpFile(profileId)
                 if (nuFile.exists()) {
                     val parsed: List<CachedNextUpItem> = gson.fromJson(
                         nuFile.readText(),
@@ -471,6 +473,7 @@ class ContinueWatchingEnrichmentCache @Inject constructor(
                     if (filtered.size != parsed.size) {
                         atomicWrite(nuFile, gson.toJson(filtered))
                         lastNextUpHash = filtered.hashCode()
+                        nextUpMemoryCache = null
                     }
                 }
             } catch (e: Exception) {

@@ -9,7 +9,7 @@ fun FolderDetailViewModel.selectTab(index: Int) {
  * Reintento de una pestaña con error: repite la carga que ya existe para esa fuente, sin
  * cambiar qué se pide. La pantalla oficial no ofrecía botón; la rama Notflix de M49 lo usa.
  */
-fun retryTab(tabIndex: Int) {
+fun FolderDetailViewModel.retryTab(tabIndex: Int) {
     val tab = _uiState.value.tabs.getOrNull(tabIndex) ?: return
     val source = tab.source ?: return
     _uiState.update { state ->

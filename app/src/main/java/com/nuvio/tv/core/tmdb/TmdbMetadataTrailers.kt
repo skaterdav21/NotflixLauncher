@@ -94,7 +94,7 @@ internal fun TmdbMetadataService.rankTmdbTrailers(results: List<TmdbVideoResult>
         .toList()
 }
 
-suspend fun fetchEpisodeRatings(
+suspend fun TmdbMetadataService.fetchEpisodeRatings(
     tmdbId: Int,
     seasonNumbers: List<Int>,
     language: String = "en"

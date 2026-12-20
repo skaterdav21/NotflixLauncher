@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.home
 
+import com.nuvio.tv.ui.screens.collection.requestTrailerPreview
 import com.nuvio.tv.domain.model.MetaPreview
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job

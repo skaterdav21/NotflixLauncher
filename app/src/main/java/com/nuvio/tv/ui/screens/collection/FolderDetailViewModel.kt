@@ -1,5 +1,8 @@
 package com.nuvio.tv.ui.screens.collection
 
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.flow.map
 import com.nuvio.tv.core.util.withAppLocale
 import com.nuvio.tv.data.trailer.matchesNotflixTrailerLanguage
 
@@ -122,12 +125,12 @@ class FolderDetailViewModel @Inject constructor(
     internal val traktPublicListSourceResolver: TraktPublicListSourceResolver,
     internal val trailerPlayerPool: com.nuvio.tv.core.player.TrailerPlayerPool,
     internal val backgroundTrailerController: com.nuvio.tv.core.player.BackgroundTrailerController,
-    private val ageGate: ActiveProfileAgeGate,
+    internal val ageGate: ActiveProfileAgeGate,
     playerSettingsDataStore: com.nuvio.tv.data.local.PlayerSettingsDataStore,
     private val hiddenTitlesRepository: com.nuvio.tv.domain.repository.HiddenTitlesRepository,
     private val profileManager: com.nuvio.tv.core.profile.ProfileManager,
     // M68: the KIDS folder follows the same TMDB variant as the Home rows when a key is available.
-    private val integrationConfig: com.nuvio.tv.data.local.NotflixIntegrationConfig =
+    internal val integrationConfig: com.nuvio.tv.data.local.NotflixIntegrationConfig =
         com.nuvio.tv.data.local.NotflixIntegrationConfig { com.nuvio.tv.data.local.NotflixIntegrationCredentials() },
     val posterOptions: com.nuvio.tv.ui.components.posteroptions.PosterOptionsController
 ) : ViewModel() {
@@ -158,7 +161,7 @@ class FolderDetailViewModel @Inject constructor(
     val trailerPreviewAudioUrls: StateFlow<Map<String, String>> = _trailerPreviewAudioUrls.asStateFlow()
     internal val trailerPreviewLoadingIds = mutableSetOf<String>()
     internal val trailerPreviewNegativeCache = mutableSetOf<String>()
-    private var trailerPreviewAppLanguage: String? = null
+    internal var trailerPreviewAppLanguage: String? = null
     internal val trailerPreviewYoutubeKeys = mutableMapOf<String, String>()
     internal var continueTrailerInDetails = false
     internal val modernCarouselRowBuildCache = ModernCarouselRowBuildCache()
@@ -287,14 +290,14 @@ class FolderDetailViewModel @Inject constructor(
             return state.tabs.firstOrNull()?.isAllTab == true && folder.sources.size >= 2
         }
 
-    private suspend fun filterFolderItems(items: List<MetaPreview>): List<MetaPreview> =
+    internal suspend fun filterFolderItems(items: List<MetaPreview>): List<MetaPreview> =
         if (derivedKidsFolder) ageGate.filterForLimit(items, com.nuvio.tv.core.profile.AgeLevel.TP)
         else ageGate.filter(items)
 
-    private suspend fun filterFolderRow(row: CatalogRow): CatalogRow =
+    internal suspend fun filterFolderRow(row: CatalogRow): CatalogRow =
         if (derivedKidsFolder) row.copy(items = filterFolderItems(row.items)) else ageGate.filterRow(row)
 
-    private suspend fun publishAgeFilteredPage(row: CatalogRow, publish: (CatalogRow, Boolean) -> Unit) {
+    internal suspend fun publishAgeFilteredPage(row: CatalogRow, publish: (CatalogRow, Boolean) -> Unit) {
         if (derivedKidsFolder) {
             ageGate.filterKidsProgressively(row.items, com.nuvio.tv.core.profile.AgeLevel.TP) { items, complete ->
                 publish(row.copy(items = items), complete)

@@ -86,11 +86,9 @@ internal fun MetaDetailsViewModel.currentSeriesWatchedBadge(): SeriesWatchedBadg
     val episodesProfileId = watchedEpisodesProfileId?.takeIf { it == episodeProgressProfileId }
     return SeriesWatchedBadge(allIds, allWatched, episodesProfileId)
 }
-private var shownLocaleTag = com.nuvio.tv.LocaleCache.localeTag
-private var trailerAppLanguage: String? = null
 
 /** The play button keeps its resolved text; rebuild it when the app language changed with this page open. */
-fun notifyLocaleChanged(appLanguage: String? = null) {
+fun MetaDetailsViewModel.notifyLocaleChanged(appLanguage: String? = null) {
     val tag = com.nuvio.tv.LocaleCache.localeTag
     if (tag != shownLocaleTag) {
         shownLocaleTag = tag

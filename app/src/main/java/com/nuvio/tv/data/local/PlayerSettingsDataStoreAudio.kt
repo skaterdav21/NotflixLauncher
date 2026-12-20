@@ -113,12 +113,12 @@ suspend fun PlayerSettingsDataStore.setRememberAudioDelayPerDevice(enabled: Bool
 suspend fun PlayerSettingsDataStore.setPreferredAudioLanguage(language: String) {
     store().edit { it[preferredAudioLanguageKey] = normalizeSelectableLanguageCode(language.ifBlank { AudioLanguageOption.DEVICE }) }
 }
-suspend fun setNotflixPlayerButtons(ids: List<String>, profileId: Int = profileManager.activeProfileId.value) {
+suspend fun PlayerSettingsDataStore.setNotflixPlayerButtons(ids: List<String>, profileId: Int = profileManager.activeProfileId.value) {
     val normalized = com.nuvio.tv.domain.model.NotflixPlayerActions.normalize(ids)
     store(profileId).edit { it[notflixPlayerButtonsKey] = normalized.joinToString(",") }
 }
 
-fun activeProfileId(): Int = profileManager.activeProfileId.value
+fun PlayerSettingsDataStore.activeProfileId(): Int = profileManager.activeProfileId.value
 
 suspend fun PlayerSettingsDataStore.setSecondaryPreferredAudioLanguage(language: String?) {
     store().edit { prefs ->

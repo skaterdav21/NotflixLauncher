@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.player
 
+import kotlinx.coroutines.flow.map
 import androidx.media3.exoplayer.SeekParameters
 import com.nuvio.tv.R
 import com.nuvio.tv.core.party.OwnSeek

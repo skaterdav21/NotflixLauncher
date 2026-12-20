@@ -101,7 +101,7 @@ class MetaDetailsViewModel @Inject constructor(
     private val episodeShuffle: com.nuvio.tv.domain.model.EpisodeShuffle,
     private val playerSettingsDataStore: PlayerSettingsDataStore,
     internal val profileManager: ProfileManager,
-    private val activeProfileAgeGate: com.nuvio.tv.core.profile.ActiveProfileAgeGate,
+    internal val activeProfileAgeGate: com.nuvio.tv.core.profile.ActiveProfileAgeGate,
     internal val metaDetailsSessionState: MetaDetailsSessionState,
     internal val watchedSeriesStateHolder: com.nuvio.tv.data.local.WatchedSeriesStateHolder,
     val posterOptions: com.nuvio.tv.ui.components.posteroptions.PosterOptionsController,
@@ -114,6 +114,8 @@ class MetaDetailsViewModel @Inject constructor(
     internal val itemType: String = savedStateHandle["itemType"] ?: ""
     internal val preferredAddonBaseUrl: String? = savedStateHandle["addonBaseUrl"]
 
+    internal var shownLocaleTag = com.nuvio.tv.LocaleCache.localeTag
+    internal var trailerAppLanguage: String? = null
     internal val _uiState = MutableStateFlow(MetaDetailsUiState())
     private val shuffleVisit = System.nanoTime()
     val uiState: StateFlow<MetaDetailsUiState> by lazy {

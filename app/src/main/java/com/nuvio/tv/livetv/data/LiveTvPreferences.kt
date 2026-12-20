@@ -90,7 +90,7 @@ class LiveTvPreferences @Inject internal constructor(
      * Small, frequently written, this-TV-only data (quality badges, On Demand import times),
      * kept apart so saving it doesn't rewrite and re-read the main settings every time.
      */
-    private val deviceStore: DataStore<Preferences> = RetryingReads(PreferenceDataStoreFactory.create(
+    internal val deviceStore: DataStore<Preferences> = RetryingReads(PreferenceDataStoreFactory.create(
         scope = background,
         produceFile = { context.preferencesDataStoreFile("live_tv_device") }
     ))

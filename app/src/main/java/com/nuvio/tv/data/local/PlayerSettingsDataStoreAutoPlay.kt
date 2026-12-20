@@ -45,18 +45,18 @@ suspend fun PlayerSettingsDataStore.setStreamAutoPlayRegex(regex: String) {
         prefs[streamAutoPlayRegexKey] = regex.trim()
     }
 }
-suspend fun setStreamAutoPlayPriorityConfig(config: StreamAutoPlayPriorityConfig) {
+suspend fun PlayerSettingsDataStore.setStreamAutoPlayPriorityConfig(config: StreamAutoPlayPriorityConfig) {
     store().edit { prefs ->
         prefs[streamAutoPlayPriorityConfigKey] = encodeStreamAutoPlayPriorityConfig(config)
     }
 }
 
 /** The saved config wins; older installs only have the pair list, which is read exactly as before. */
-private fun priorityRulesFrom(prefs: androidx.datastore.preferences.core.Preferences): List<StreamAutoPlayPriorityRule> =
+internal fun PlayerSettingsDataStore.priorityRulesFrom(prefs: androidx.datastore.preferences.core.Preferences): List<StreamAutoPlayPriorityRule> =
     decodeStreamAutoPlayPriorityConfig(prefs[streamAutoPlayPriorityConfigKey])?.toRules()
         ?: decodeStreamAutoPlayPriorityList(prefs[streamAutoPlayPriorityListKey])
 
-private fun priorityConfigFrom(prefs: androidx.datastore.preferences.core.Preferences): StreamAutoPlayPriorityConfig =
+internal fun PlayerSettingsDataStore.priorityConfigFrom(prefs: androidx.datastore.preferences.core.Preferences): StreamAutoPlayPriorityConfig =
     decodeStreamAutoPlayPriorityConfig(prefs[streamAutoPlayPriorityConfigKey])
         ?: StreamAutoPlayPriorityConfig.fromRules(decodeStreamAutoPlayPriorityList(prefs[streamAutoPlayPriorityListKey]))
 

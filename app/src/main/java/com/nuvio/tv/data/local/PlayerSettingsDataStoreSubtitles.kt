@@ -44,7 +44,7 @@ suspend fun PlayerSettingsDataStore.setSubtitleOutlineWidth(width: Int, ass: Boo
         )
     }
 }
-suspend fun setSubtitleCustomFontId(fontId: String?) {
+suspend fun PlayerSettingsDataStore.setSubtitleCustomFontId(fontId: String?) {
     store().edit { prefs ->
         val clean = fontId?.trim()?.takeIf { it.isNotEmpty() }
         if (clean == null) prefs.remove(subtitleCustomFontIdKey)
@@ -141,7 +141,7 @@ suspend fun PlayerSettingsDataStore.setSubtitleShowOnlyPreferredLanguages(enable
                 isSubtitleLanguageChoice(prefs[subtitleSecondaryLanguageKey]))
     }
 }
-suspend fun setSubtitlesOnRewind(enabled: Boolean) {
+suspend fun PlayerSettingsDataStore.setSubtitlesOnRewind(enabled: Boolean) {
     store().edit { it[subtitlesOnRewindKey] = enabled }
 }
 

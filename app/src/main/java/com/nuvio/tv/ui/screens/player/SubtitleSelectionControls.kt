@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.player
 
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.util.isRtlLayout

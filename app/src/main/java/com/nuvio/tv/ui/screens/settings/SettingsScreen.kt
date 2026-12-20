@@ -204,7 +204,6 @@ fun SettingsScreen(
     profileViewModel: ProfileSettingsViewModel = hiltViewModel(),
     experienceModeViewModel: ExperienceModeSettingsViewModel = hiltViewModel(),
     partyViewModel: PartyViewModel = hiltViewModel(),
-    onNavigateToCollections: () -> Unit = {},
     collectionManagerReturnToken: Int = 0,
     initialNotflixIntegrations: Boolean = false,
     initialNotflixDestination: String? = null
@@ -904,7 +903,6 @@ fun SettingsScreen(
                                 onNavigateToLicensesAttributions = onNavigateToLicensesAttributions,
                                 onNavigateToWatchParty = onNavigateToWatchParty,
                                 onNavigateToSportsTeams = onNavigateToSportsTeams,
-                                onNavigateToCollections = onNavigateToCollections,
                                 collectionManagerReturnToken = collectionManagerReturnToken
                             )
                         }
@@ -1081,7 +1079,6 @@ fun SettingsScreen(
                         onNavigateToLicensesAttributions = onNavigateToLicensesAttributions,
                         onNavigateToWatchParty = onNavigateToWatchParty,
                         onNavigateToSportsTeams = onNavigateToSportsTeams,
-                                onNavigateToCollections = onNavigateToCollections,
                                 collectionManagerReturnToken = collectionManagerReturnToken
                     )
                 }

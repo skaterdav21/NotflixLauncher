@@ -40,16 +40,16 @@ private val TALK_SHOW_HOST_CHARACTER_REGEX = Regex("\\b(co-?)?host(s|ess)?\\b", 
 @Singleton
 class TmdbMetadataService(
     internal val tmdbApi: TmdbApi,
-    private val ioDispatcher: CoroutineDispatcher,
+    internal val ioDispatcher: CoroutineDispatcher,
     private val integrationConfig: NotflixIntegrationConfig
 ) {
     @Inject
     constructor(tmdbApi: TmdbApi, integrationConfig: NotflixIntegrationConfig) :
         this(tmdbApi, Dispatchers.IO, integrationConfig)
 
-    private fun tmdbKey(): String = integrationConfig.tmdbApiKey()
+    internal fun tmdbKey(): String = integrationConfig.tmdbApiKey()
     @Volatile private var missingKeyLogged = false
-    private fun tmdbEnabled(): Boolean {
+    internal fun tmdbEnabled(): Boolean {
         if (integrationConfig.isTmdbEnabled()) return true
         if (!missingKeyLogged) {
             missingKeyLogged = true
@@ -637,7 +637,7 @@ private fun preferredRegions(normalizedLanguage: String): List<String> {
     }.distinct()
 }
 
-private fun selectMovieAgeRating(
+internal fun selectMovieAgeRating(
     countries: List<com.nuvio.tv.data.remote.api.TmdbMovieReleaseDateCountry>,
     normalizedLanguage: String
 ): String? {
@@ -656,7 +656,7 @@ private fun selectMovieAgeRating(
     )
 }
 
-private fun selectTvAgeRating(
+internal fun selectTvAgeRating(
     ratings: List<com.nuvio.tv.data.remote.api.TmdbTvContentRatingItem>,
     normalizedLanguage: String
 ): String? {
