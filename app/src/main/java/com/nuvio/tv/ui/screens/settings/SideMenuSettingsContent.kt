@@ -46,6 +46,7 @@ import dagger.hilt.android.EntryPointAccessors
 import kotlinx.coroutines.launch
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.livetv.calendar.refresh
 
 /** One page's row in Menu & Features: a switch, or a choice when [value] is set. */
 private data class PageRow(val title: String, val subtitle: String, val on: Boolean, val value: String? = null, val onClick: () -> Unit)
@@ -102,7 +103,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
                 else "Continue Watching, new-episode cards and your rows. Off: Home leaves the menu, and anything that would go back to Home goes to the page the app opens on.",
                 !off) {
                 if (!off && startRoute == null) {
-                    LiveTvNotice.show("Pick another page in Open the App On first")
+                    LiveTvNotice.show(context.getString(R.string.iptv_side_menu_notice_pick_other_start))
                     dialog = "start"
                 } else setHidden(id, !off)
             }
@@ -160,8 +161,8 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
             id !in hidden
         ) { setHidden(id, id !in hidden) }
         SideMenuPages.YOUTUBE -> PageRow(
-            "OneTube",
-            "The OneTube YouTube section: Home, subscriptions, search, playlists and playback",
+            "nuTube",
+            "The nuTube YouTube section: Home, subscriptions, search, playlists and playback",
             id !in hidden
         ) { setHidden(id, id !in hidden) }
         SideMenuPages.MUSIC -> PageRow(
@@ -174,7 +175,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
 
     val startChoices = buildList {
         add("HOME" to "Home")
-        if (SideMenuPages.YOUTUBE !in hidden) add("YOUTUBE" to "OneTube")
+        if (SideMenuPages.YOUTUBE !in hidden) add("YOUTUBE" to "nuTube")
         if (SideMenuPages.MUSIC !in hidden) add("MUSIC" to musicLabel)
         if (s.showInSidebar) add("LIVE_TV" to "Live TV")
         if (sportsSettings.showInSidebar) add("SPORTS" to "Sports")
@@ -188,8 +189,8 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
     val first = initialFocusRequester ?: remember { FocusRequester() }
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
         SettingsDetailHeader(
-            title = "Menu & Features",
-            subtitle = "What's in the app, its order in the side menu, and the page it opens on. A page that's off is off everywhere."
+            title = stringResource(R.string.iptv_side_menu_menu_features),
+            subtitle = stringResource(R.string.iptv_side_menu_what_s_in_the_app_its_order_in)
         )
         LazyColumn(
             state = rememberSettingsSearchListState(),
@@ -198,10 +199,10 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
         ) {
             item(key = "start") {
-                SettingsGroupCard(title = "When the App Starts") {
+                SettingsGroupCard(title = stringResource(R.string.iptv_side_menu_when_the_app_starts)) {
                     SettingsActionRow(
-                        title = "Open the App On",
-                        subtitle = "The app opens straight on this page; Back opens the menu as usual. Takes effect the next time the app starts.",
+                        title = stringResource(R.string.iptv_settings_open_the_app_on),
+                        subtitle = stringResource(R.string.iptv_side_menu_the_app_opens_straight_on_this_page_back),
                         value = startLabel,
                         onClick = { dialog = "start" },
                         modifier = Modifier.focusRequester(first)
@@ -209,7 +210,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
                 }
             }
             item(key = "pages") {
-                SettingsGroupCard(title = "Pages", subtitle = "OK turns a page on or off. The arrows move it up or down the menu. Settings stays at the bottom when it's on the menu. Apps you pin (hold OK on an app → Pin to side menu) show up here too.") {
+                SettingsGroupCard(title = stringResource(R.string.iptv_side_menu_pages), subtitle = stringResource(R.string.iptv_side_menu_ok_turns_a_page_on_or_off_the)) {
                     order.forEachIndexed { index, id ->
                         val r = rowFor(id)
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -236,24 +237,24 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
                         }
                     }
                     SettingsToggleRow(
-                        title = "Settings",
-                        subtitle = "Off: Settings leaves the side menu. The gear at the top of Home still opens it.",
+                        title = stringResource(R.string.iptv_gear_settings),
+                        subtitle = stringResource(R.string.iptv_side_menu_off_settings_leaves_the_side_menu_the_gear),
                         checked = SideMenuPages.SETTINGS !in hidden,
                         onToggle = { setHidden(SideMenuPages.SETTINGS, SideMenuPages.SETTINGS !in hidden) }
                     )
                 }
             }
             item(key = "look") {
-                SettingsGroupCard(title = "How the Menu Looks") {
+                SettingsGroupCard(title = stringResource(R.string.iptv_side_menu_how_the_menu_looks)) {
                     SettingsToggleRow(
-                        title = "Line Above Live TV",
-                        subtitle = "The thin line between Notflix's pages and the Live TV pages. Off: the pages sit a little closer together.",
+                        title = stringResource(R.string.iptv_side_menu_line_above_live_tv),
+                        subtitle = stringResource(R.string.iptv_side_menu_the_thin_line_between_nuvio_s_pages_and),
                         checked = s.sideMenuLine,
                         onToggle = { update { it.copy(sideMenuLine = !it.sideMenuLine) } }
                     )
                     SettingsToggleRow(
-                        title = "Shrink the Menu to Fit",
-                        subtitle = "When there are more pages than fit on screen, the menu gets a little smaller so everything shows without scrolling. Off: the menu scrolls.",
+                        title = stringResource(R.string.iptv_side_menu_shrink_the_menu_to_fit),
+                        subtitle = stringResource(R.string.iptv_side_menu_when_there_are_more_pages_than_fit_on),
                         checked = s.sideMenuFit,
                         onToggle = { update { it.copy(sideMenuFit = !it.sideMenuFit) } }
                     )
@@ -262,11 +263,11 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
             item(key = "reset") {
                 SettingsGroupCard {
                     SettingsActionRow(
-                        title = "Put Back the Usual Order",
-                        subtitle = "Home, Discover, Search, Library, Calendar, Live TV, Sports, On Demand, Recordings",
+                        title = stringResource(R.string.iptv_side_menu_put_back_the_usual_order),
+                        subtitle = stringResource(R.string.iptv_side_menu_home_discover_search_library_calendar_live_tv_sports),
                         onClick = {
                             update { it.copy(sideMenuOrder = "") }
-                            LiveTvNotice.show("Menu order put back")
+                            LiveTvNotice.show(context.getString(R.string.iptv_side_menu_notice_order_reset))
                         }
                     )
                 }
@@ -276,7 +277,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
 
     when (dialog) {
         "start" -> SettingsSingleChoiceDialog(
-            title = "Open the App On",
+            title = stringResource(R.string.iptv_settings_open_the_app_on),
             options = startChoices.map { SettingsPickerOption(it.first, it.second) },
             selectedValue = if (startRoute == null) "HOME" else s.openOn,
             onOptionSelected = { v ->
@@ -290,7 +291,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
             onDismiss = { dialog = null }
         )
         "discover" -> SettingsSingleChoiceDialog(
-            title = "Discover",
+            title = stringResource(R.string.iptv_side_menu_discover),
             options = listOf(
                 SettingsPickerOption(DiscoverLocation.IN_SIDEBAR, "In the menu", "Its own page in the side menu"),
                 SettingsPickerOption(DiscoverLocation.IN_SEARCH, "Inside Search", "A tab on the Search page"),
@@ -301,7 +302,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
             onDismiss = { dialog = null }
         )
         "on_demand" -> SettingsSingleChoiceDialog(
-            title = "On Demand",
+            title = stringResource(R.string.iptv_settings_on_demand),
             options = listOf(
                 SettingsPickerOption("ON", "On", "In the menu, in Search and in the stream list"),
                 SettingsPickerOption("NO_MENU", "Off the menu only", "No page in the menu; still in Search and in the stream list"),
@@ -315,7 +316,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
             onDismiss = { dialog = null }
         )
         "calendar" -> SettingsSingleChoiceDialog(
-            title = "Calendar",
+            title = stringResource(R.string.iptv_settings_sync_calendar),
             options = listOf(
                 SettingsPickerOption("BELL", "Automatic", "In the menu once your shows have episodes coming"),
                 SettingsPickerOption("ALWAYS", "Always in the menu", "Including Airing Today, before you follow anything"),
@@ -389,8 +390,8 @@ fun CalendarSettingsContent(initialFocusRequester: FocusRequester? = null) {
     val first = initialFocusRequester ?: remember { FocusRequester() }
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
         SettingsDetailHeader(
-            title = "Calendar",
-            subtitle = "When your shows' new episodes and your movies come out (shows whose bell you rang, your Library, and what you're watching)"
+            title = stringResource(R.string.iptv_settings_sync_calendar),
+            subtitle = stringResource(R.string.iptv_side_menu_when_your_shows_new_episodes_and_your_movies)
         )
         LazyColumn(
             state = rememberSettingsSearchListState(),
@@ -399,7 +400,7 @@ fun CalendarSettingsContent(initialFocusRequester: FocusRequester? = null) {
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
         ) {
             item(key = "home") {
-                SettingsGroupCard(title = "On Home") {
+                SettingsGroupCard(title = stringResource(R.string.iptv_side_menu_on_home)) {
                     SettingsToggleRow(
                         "New Episode Cards",
                         "A card in Continue Watching when a new episode of a show whose bell you rang is out. OK finds its sources.",
@@ -416,7 +417,7 @@ fun CalendarSettingsContent(initialFocusRequester: FocusRequester? = null) {
                 }
             }
             item(key = "page") {
-                SettingsGroupCard(title = "The Calendar") {
+                SettingsGroupCard(title = stringResource(R.string.iptv_side_menu_the_calendar)) {
                     SettingsToggleRow(
                         "Games for Teams You Follow",
                         "Your Sports teams' games, with the channel showing them (not whole leagues). Scores follow Hide Scores in Sports settings",
@@ -430,8 +431,8 @@ fun CalendarSettingsContent(initialFocusRequester: FocusRequester? = null) {
                         { update { it.copy(calendarHideSpoilers = !it.calendarHideSpoilers) } }
                     )
                     SettingsActionRow(
-                        title = "Opens In",
-                        subtitle = "The list by day, a week, or a month at a time",
+                        title = stringResource(R.string.iptv_side_menu_opens_in),
+                        subtitle = stringResource(R.string.iptv_side_menu_the_list_by_day_a_week_or_a),
                         value = when (s.calendarView) { "MONTH" -> "Month"; "WEEK" -> "Week"; else -> "Agenda" },
                         onClick = {
                             update {
@@ -440,22 +441,22 @@ fun CalendarSettingsContent(initialFocusRequester: FocusRequester? = null) {
                         }
                     )
                     SettingsActionRow(
-                        title = "Picking an Episode in Your Guide",
-                        subtitle = "OK on an episode that's in your Live TV guide opens its Live TV options (watch, record, remind) or the show's page",
+                        title = stringResource(R.string.iptv_side_menu_picking_an_episode_in_your_guide),
+                        subtitle = stringResource(R.string.iptv_side_menu_ok_on_an_episode_that_s_in_your),
                         value = if (s.calendarOkAction == "PAGE") "Show page" else "Live TV options",
                         onClick = { update { it.copy(calendarOkAction = if (it.calendarOkAction == "PAGE") "LIVE" else "PAGE") } }
                     )
                     var savedOpen by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
                     SettingsActionRow(
-                        title = "Saved Channels",
-                        subtitle = "Channels you told the Calendar to use, for a network or for one show: change or forget them",
+                        title = stringResource(R.string.iptv_side_menu_saved_channels),
+                        subtitle = stringResource(R.string.iptv_side_menu_channels_you_told_the_calendar_to_use_for),
                         value = "Open",
                         onClick = { savedOpen = true }
                     )
                     if (savedOpen) com.nuvio.tv.livetv.calendar.CalendarSavedChannelsDialog(onDismiss = { savedOpen = false })
                     SettingsActionRow(
-                        title = "Your Country",
-                        subtitle = "For Airing Today and movie release dates",
+                        title = stringResource(R.string.iptv_side_menu_your_country),
+                        subtitle = stringResource(R.string.iptv_side_menu_for_airing_today_and_movie_release_dates),
                         value = countries.firstOrNull { it.first == s.calendarCountry }?.second ?: s.calendarCountry,
                         onClick = {
                             val i = countries.indexOfFirst { it.first == s.calendarCountry }
@@ -471,15 +472,15 @@ fun CalendarSettingsContent(initialFocusRequester: FocusRequester? = null) {
                 }
             }
             item(key = "data") {
-                SettingsGroupCard(title = "Your Shows") {
+                SettingsGroupCard(title = stringResource(R.string.iptv_side_menu_your_shows)) {
                     SettingsActionRow(
-                        title = "Look Up All Shows Again",
+                        title = stringResource(R.string.iptv_side_menu_look_up_all_shows_again),
                         subtitle = if (state.loading) "Looking up…" else
                             "${state.showCount} shows and movies on your Calendar · ${follows.size} bell${if (follows.size == 1) "" else "s"} rung" +
                                 if (hiddenShows.isNotEmpty()) " · ${hiddenShows.size} hidden" else "",
                         onClick = {
                             calendar.refresh(force = true)
-                            LiveTvNotice.show("Looking up your shows again")
+                            LiveTvNotice.show(context.getString(R.string.iptv_side_menu_notice_shows_again))
                         }
                     )
                 }

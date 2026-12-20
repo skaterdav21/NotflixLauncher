@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_pl_go_live">Ir para o ao vivo</string>
+    <string name="iptv_pl_si_resolution">Resolução</string>
+    <string name="iptv_pl_si_video">Vídeo</string>
+    <string name="iptv_pl_si_unknown">Desconhecido</string>
+    <string name="iptv_pl_si_audio">Áudio</string>
+    <string name="iptv_pl_si_source">Fonte</string>
+</resources>

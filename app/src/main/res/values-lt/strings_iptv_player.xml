@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gear_add_multiview">Pridėti į Multiview</string>
+    <string name="iptv_gear_hide_channel">Slėpti kanalą</string>
+    <string name="iptv_gear_previous_channel">Ankstesnis kanalas</string>
+    <string name="iptv_gear_reload_stream">Įkelti srautą iš naujo</string>
+    <string name="iptv_gear_screen_size">Ekrano dydis</string>
+    <string name="iptv_gear_sleep_timer">Miego laikmatis</string>
+    <string name="iptv_gear_stream_info">Srauto informacija</string>
+    <string name="iptv_player_ok_to_play_now_back_to_stop">OK – leisti dabar · Atgal – sustabdyti</string>
+    <string name="iptv_player_rec">● ĮRAŠ.</string>
+    <string name="iptv_player_audio">Garsas</string>
+    <string name="iptv_player_subtitles">Subtitrai</string>
+    <string name="iptv_player_no_tracks_available">Nėra galimų takelių</string>
+    <string name="iptv_player_off">Išjungta</string>
+    <string name="iptv_player_backups">Atsarginės kopijos</string>
+    <string name="iptv_player_watching">Žiūrima</string>
+    <string name="iptv_player_stops_playback_after">Sustabdo atkūrimą po</string>
+    <string name="iptv_player_tv_guide">TV gidas</string>
+    <string name="iptv_player_no_channels_here_yet">Čia kanalų dar nėra</string>
+    <string name="iptv_player_watching_caps">ŽIŪRIMA</string>
+    <string name="iptv_player_clear">Išvalyti</string>
+    <string name="iptv_player_close">Uždaryti</string>
+    <string name="iptv_player_no_program_information">Programos informacijos nėra</string>
+    <string name="iptv_player_live">TIESIOGIAI</string>
+    <string name="iptv_player_no_program_information_for_this_channel">Šiam kanalui programos informacijos nėra</string>
+    <string name="iptv_player_up_next_in">Kitas po %1$d</string>
+    <string name="iptv_player_notice_pause_failed">Šio kanalo nepavyko įrašyti, kad jį pristabdytumėte, todėl grįžta į tiesioginę transliaciją</string>
+    <string name="iptv_player_notice_switched_same_game">%1$s šiuo metu neveikia. Perjungta į %2$s, rodomos tos pačios rungtynės.</string>
+    <string name="iptv_player_notice_thumbs_paused">Paieškos miniatiūros pristabdytos, kad atkūrimas būtų sklandus (mažai atminties)</string>
+    <string name="iptv_player_a11y_play">Leisti</string>
+    <string name="iptv_player_a11y_pause">Pristabdyti</string>
+    <string name="iptv_player_game">Rungtynės</string>
+    <string name="iptv_player_a11y_sources">Šaltiniai</string>
+    <string name="iptv_player_a11y_pinned">Prisegta</string>
+    <string name="iptv_player_a11y_bell">Įjungti varpelį</string>
+    <string name="iptv_player_a11y_bell_on">Varpelis įjungtas</string>
+    <string name="iptv_player_a11y_back">Atgal</string>
+</resources>

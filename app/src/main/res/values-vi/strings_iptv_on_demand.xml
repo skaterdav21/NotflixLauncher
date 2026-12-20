@@ -197,4 +197,10 @@
     <string name="iptv_od_moving_stop">Dừng di chuyển</string>
     <string name="iptv_od_moving_keep">Tiếp tục</string>
     <string name="iptv_od_not_connected">Chưa kết nối · hãy cắm %1$s</string>
+    <string name="iptv_on_demand_choose_version">Chọn một phiên bản</string>
+    <string name="iptv_on_demand_choose_version_hint">Nhà cung cấp của bạn có tiêu đề này nhiều lần.</string>
+    <string name="iptv_on_demand_search_row">\"On Demand\"</string>
+    <string name="iptv_on_demand_kind_series">"Phim bộ"</string>
+    <string name="iptv_on_demand_kind_movie">Phim</string>
+    <string name="iptv_od_dl_folder_failed">Không thể mở thư mục tải xuống.</string>
 </resources>

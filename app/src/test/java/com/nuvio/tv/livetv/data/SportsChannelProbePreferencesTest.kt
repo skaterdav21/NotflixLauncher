@@ -33,10 +33,13 @@ class SportsChannelProbePreferencesTest {
     private lateinit var preferences: LiveTvPreferences
 
     @Before fun setUp() {
+        // As the app does at start: sharing choices saved in memory for the test.
+        com.nuvio.tv.settings.sharing.SharingPolicy.install(null) { true }
         directory = Files.createTempDirectory("sports-channel-check-prefs").toFile()
         val context = mockk<Context>(relaxed = true) {
             every { applicationContext } returns this
             every { filesDir } returns directory
+            every { getExternalFilesDir(any()) } returns null
         }
         val profileManager = mockk<ProfileManager> {
             every { activeProfileId } returns MutableStateFlow(1)
@@ -56,6 +59,7 @@ class SportsChannelProbePreferencesTest {
 
     @After fun tearDown() {
         unmockkStatic(VpnBackup::class)
+        kotlinx.coroutines.runBlocking { preferences.close() } // Stop its stores and jobs before the folder goes
         directory.deleteRecursively()
     }
 

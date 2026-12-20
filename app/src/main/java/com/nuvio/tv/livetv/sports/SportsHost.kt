@@ -1,5 +1,7 @@
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.ui.theme.NuvioColors
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -245,14 +247,14 @@ private fun ReminderDialog(
             Spacer(Modifier.width(8.dp))
             LiveText(
                 listOfNotNull(SportsCatalog.league(ev.leagueId)?.name, best?.channel?.name ?: ev.broadcasts.firstOrNull()).joinToString(" · "),
-                color = SportsLook.Dim, size = 12.sp
+                color = SportsLook.Dim, size = SportsType.Small
             )
         }
         if (switchingTo != null && switchAt != null) {
             Spacer(Modifier.height(6.dp))
             LiveText(
                 sportsText(R.string.sportsui_switches_by_itself, switchingTo.channel.name, com.nuvio.tv.livetv.ui.formatClock(switchAt, use24h)),
-                color = Color.White, size = 13.sp
+                color = NuvioColors.TextPrimary, size = SportsType.Body
             )
         }
         Spacer(Modifier.height(10.dp))
@@ -279,7 +281,7 @@ private fun SwitchCountdown(ev: SportsEvent, match: ChannelMatch, onSwitch: () -
         Row(verticalAlignment = Alignment.CenterVertically) {
             SportsBadge(sportsText(R.string.sportsui_switching_in, left), NuvioTheme.colors.Secondary, NuvioTheme.colors.OnSecondary)
             Spacer(Modifier.width(8.dp))
-            LiveText(match.channel.name, color = SportsLook.Dim, size = 12.sp)
+            LiveText(match.channel.name, color = SportsLook.Dim, size = SportsType.Small)
         }
         Spacer(Modifier.height(10.dp))
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -302,16 +304,16 @@ private fun ScoringAlertCard(a: SportsAlert) {
             .sportsFrame(focused = false, playing = true, accent = SportsLook.Flash)
     ) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 7.dp), verticalAlignment = Alignment.CenterVertically) {
-            if (a.final) SportsBadge(if (a.league.sport == Sport.FOOTBALL || a.league.sport == Sport.HANDBALL) sportsText(R.string.sportsui_full_time_caps) else sportsText(R.string.sportsui_final_caps), Color.White, SportsLook.Ink)
+            if (a.final) SportsBadge(if (a.league.sport == Sport.FOOTBALL || a.league.sport == Sport.HANDBALL) sportsText(R.string.sportsui_full_time_caps) else sportsText(R.string.sportsui_final_caps), NuvioColors.TextPrimary, SportsLook.Ink)
             else SportsBadge(sportsText(R.string.sportsui_flash_score, a.team.name.uppercase()), SportsLook.Flash, SportsLook.Ink)
             Spacer(Modifier.weight(1f))
-            if (!a.final) ev.status?.let { LiveText(it, color = Color.White, size = 11.sp, weight = FontWeight.Black) }
+            if (!a.final) ev.status?.let { LiveText(it, color = NuvioColors.TextPrimary, size = SportsType.Small, weight = FontWeight.Black) }
         }
         if (sides.size == 2) {
             val lead = sides.maxByOrNull { it.score?.toDoubleOrNull() ?: 0.0 }
             val tied = sides[0].score == sides[1].score
             sides.forEach { s ->
-                TeamBand(ev.id, s, showScore = true, dim = !tied && s != lead, followed = false, modifier = Modifier.height(40.dp), logo = 28.dp, name = 13.sp, score = 20.sp)
+                TeamBand(ev.id, s, showScore = true, dim = !tied && s != lead, followed = false, modifier = Modifier.height(40.dp), logo = 28.dp, name = SportsType.Body, score = SportsType.Large)
             }
         }
     }
@@ -337,7 +339,7 @@ fun SportsScoreTag(channelKey: String?) {
     if (sides.size != 2) return
     Spacer(Modifier.width(6.dp))
     Row(
-        Modifier.clip(RoundedCornerShape(6.dp)).background(SportsLook.Card).border(1.dp, Color.White.copy(alpha = 0.14f), RoundedCornerShape(6.dp)),
+        Modifier.clip(RoundedCornerShape(6.dp)).background(SportsLook.Card).border(1.dp, NuvioColors.TextPrimary.copy(alpha = 0.14f), RoundedCornerShape(6.dp)),
         verticalAlignment = Alignment.CenterVertically
     ) {
         sides.forEachIndexed { i, s ->
@@ -345,13 +347,13 @@ fun SportsScoreTag(channelKey: String?) {
                 Modifier.background(bandColor(teamColor(s.team))).padding(horizontal = 6.dp, vertical = 1.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                LiveText(s.team.abbr.ifBlank { s.team.name }, color = Color.White, size = 10.sp, weight = FontWeight.Black)
+                LiveText(s.team.abbr.ifBlank { s.team.name }, color = NuvioColors.TextPrimary, size = SportsType.Tiny, weight = FontWeight.Black)
                 Spacer(Modifier.width(4.dp))
-                ScoreLabel(ev.id, s.score.orEmpty(), dim = false, size = 11.sp, teamId = s.team.id)
+                ScoreLabel(ev.id, s.score.orEmpty(), dim = false, size = SportsType.Small, teamId = s.team.id)
             }
             if (i == 0) Box(Modifier.width(1.dp).height(14.dp).background(SportsLook.Divider))
         }
-        ev.status?.let { LiveText(it, color = Color.White, size = 10.sp, weight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 6.dp)) }
+        ev.status?.let { LiveText(it, color = NuvioColors.TextPrimary, size = SportsType.Tiny, weight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 6.dp)) }
     }
 }
 
@@ -387,7 +389,7 @@ fun SportsCornerCard(channelKey: String?, use24h: Boolean, modifier: Modifier = 
                 val lead = if (showScore) sides.maxByOrNull { it.score?.toDoubleOrNull() ?: 0.0 } else null
                 val tied = showScore && sides[0].score == sides[1].score
                 sides.forEach { s ->
-                    TeamBand(ev.id, s, showScore, showScore && !tied && s != lead, followed = false, modifier = Modifier.weight(1f), logo = 26.dp, name = 12.sp, score = 19.sp)
+                    TeamBand(ev.id, s, showScore, showScore && !tied && s != lead, followed = false, modifier = Modifier.weight(1f), logo = 26.dp, name = SportsType.Small, score = SportsType.Large)
                 }
             } else {
                 EventBand(ev, league, league.sport, Modifier.fillMaxSize())
@@ -460,12 +462,12 @@ fun SportsPosterCard(ev: SportsEvent, modifier: Modifier = Modifier) {
                     // A long score (112 – 124) steps down instead of running off the poster.
                     val size = (h.value * (if (a.length + b.length >= 6) 0.10f else 0.12f)).sp
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        LiveText(a, color = Color.White.copy(alpha = if (dimA) 0.6f else 1f), size = size, weight = FontWeight.Black, shadow = true)
-                        LiveText(" – ", color = Color.White, size = size, weight = FontWeight.Black, shadow = true)
-                        LiveText(b, color = Color.White.copy(alpha = if (dimB) 0.6f else 1f), size = size, weight = FontWeight.Black, shadow = true)
+                        LiveText(a, color = NuvioColors.TextPrimary.copy(alpha = if (dimA) 0.6f else 1f), size = size, weight = FontWeight.Black, shadow = true)
+                        LiveText(" – ", color = NuvioColors.TextPrimary, size = size, weight = FontWeight.Black, shadow = true)
+                        LiveText(b, color = NuvioColors.TextPrimary.copy(alpha = if (dimB) 0.6f else 1f), size = size, weight = FontWeight.Black, shadow = true)
                     }
                 } else {
-                    LiveText("vs", color = Color.White, size = (h.value * 0.10f).sp, weight = FontWeight.Black, maxLines = 1, shadow = true)
+                    LiveText(sportsText(R.string.iptv_calendar_vs), color = NuvioColors.TextPrimary, size = (h.value * 0.10f).sp, weight = FontWeight.Black, maxLines = 1, shadow = true)
                 }
                 if (!tiny) {
                     val status = ev.status?.takeIf { it.isNotBlank() }
@@ -474,11 +476,11 @@ fun SportsPosterCard(ev: SportsEvent, modifier: Modifier = Modifier) {
                         Spacer(Modifier.height(2.dp))
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             if (live) {
-                                com.nuvio.tv.livetv.ui.LiveTag("● " + sportsText(R.string.sportsui_live), SportsLook.Live, Color.White)
+                                com.nuvio.tv.livetv.ui.LiveTag("● " + sportsText(R.string.sportsui_live), SportsLook.Live, NuvioColors.TextPrimary)
                                 if (status != null) Spacer(Modifier.width(6.dp))
                             }
                             status?.let {
-                                LiveText(it, color = Color.White, size = (h.value * 0.055f).coerceAtLeast(9f).sp, weight = FontWeight.Bold, maxLines = 1, shadow = true)
+                                LiveText(it, color = NuvioColors.TextPrimary, size = (h.value * 0.055f).coerceAtLeast(9f).sp, weight = FontWeight.Bold, maxLines = 1, shadow = true)
                             }
                         }
                     }

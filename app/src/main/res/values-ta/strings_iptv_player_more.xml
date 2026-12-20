@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_pl_captions_on">வசனங்கள் இயக்கத்தில் உள்ளன</string>
+    <string name="iptv_pl_no_captions">இந்தச் சேனலில் வசனங்கள் இல்லை</string>
+    <string name="iptv_pl_captions_off">வசனங்கள் முடக்கப்பட்டுள்ளன</string>
+    <string name="iptv_pl_score_pinned">மதிப்பெண் மூலையில் பின் செய்யப்பட்டது</string>
+    <string name="iptv_pl_score_unpinned">மதிப்பெண் பின் நீக்கப்பட்டது</string>
+    <string name="iptv_pl_no_channel_shows">உங்கள் சேனல்கள் எதுவும் இப்போது %1$s-ஐக் காட்டவில்லை</string>
+    <string name="iptv_pl_recent_cleared">சமீபத்தில் பார்த்தவை அழிக்கப்பட்டன</string>
+    <string name="iptv_pl_no_backups">இந்தச் சேனலுக்கு காப்புச் சேனல்கள் எதுவும் இல்லை</string>
+    <string name="iptv_pl_no_previous">இன்னும் முந்தைய சேனல் இல்லை</string>
+    <string name="iptv_pl_nothing_playing">எதுவும் இயங்கவில்லை</string>
+    <string name="iptv_pl_rec_starting">பதிவைத் தொடங்குகிறது…</string>
+    <string name="iptv_pl_rec_play_failed">இந்தப் பதிவை இயக்க முடியவில்லை · மீண்டும் முயற்சிக்க OK அழுத்தவும்</string>
+    <string name="iptv_pl_stream_unavailable">ஸ்ட்ரீம் கிடைக்கவில்லை · மீண்டும் முயற்சிக்க OK அழுத்தவும்</string>
+    <string name="iptv_pl_reconnecting_attempt">மீண்டும் இணைக்கிறது… (முயற்சி %1$d)</string>
+    <string name="iptv_pl_stop_watching">பார்ப்பதை நிறுத்தவும்</string>
+    <string name="iptv_pl_back_to_live">நேரலைக்குத் திரும்பவும்</string>
+    <string name="iptv_pl_go_live">நேரலைக்குச் செல்</string>
+    <string name="iptv_pl_sleep_off">உறக்க நேரம் முடக்கப்பட்டுள்ளது</string>
+    <string name="iptv_pl_sleep_on">உறக்க நேரம்: %1$d நிமிடம்</string>
+    <string name="iptv_pl_bell_on_it">அதில் உள்ளது</string>
+    <string name="iptv_pl_screen_size">திரை அளவு: %1$s</string>
+    <string name="iptv_pl_si_resolution">தெளிவுத்திறன்</string>
+    <string name="iptv_pl_si_shape">வடிவம்</string>
+    <string name="iptv_pl_si_frame_rate">ஃபிரேம் வீதம்</string>
+    <string name="iptv_pl_si_unknown">தெரியாதது</string>
+    <string name="iptv_pl_si_video_bitrate">வீடியோ பிட்ரேட்</string>
+    <string name="iptv_pl_si_not_known">இன்னும் தெரியவில்லை</string>
+    <string name="iptv_pl_si_audio">ஒலி</string>
+    <string name="iptv_pl_si_captions">வசனங்கள்</string>
+    <string name="iptv_pl_si_buffered">பஃபர் செய்யப்பட்டது</string>
+    <string name="iptv_pl_si_source">மூலம்</string>
+</resources>

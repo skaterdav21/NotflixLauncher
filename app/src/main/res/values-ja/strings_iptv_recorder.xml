@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_recorder_could_not_start">「%1$s」の録画を開始できませんでした：%2$s</string>
+    <string name="iptv_recorder_no_space">「%1$s」を録画する十分な空き容量がありません</string>
+    <string name="iptv_recorder_network_nearly_full">ネットワークフォルダーの空き容量が少なくなっています（%1$s空き）。「%2$s」は途中で止まる可能性があります</string>
+    <string name="iptv_recorder_network_unreachable">今はネットワークフォルダーに接続できません（%1$s）。「%2$s」はこのデバイスで録画され、復旧後にコピーされます</string>
+    <string name="iptv_recorder_recording_elsewhere_stop">別のテレビで録画中です。そちらで停止してください</string>
+    <string name="iptv_recorder_recording_elsewhere_delete">別のテレビでまだ録画中です。終了後に削除してください</string>
+    <string name="iptv_recorder_names_not_refreshed">ネットワークフォルダーから録画名を更新できませんでした。録画をもう一度開いてください</string>
+    <string name="iptv_recorder_already_moving">すでに録画を移動中です。終わるまでお待ちください</string>
+    <string name="iptv_recorder_nothing_to_move">移動するものはありません：すでに%1$sにあります</string>
+    <string name="iptv_recorder_not_enough_room">%1$sの空き容量が不足しています：%2$s必要で、空きは%3$sです</string>
+    <string name="iptv_recorder_title_problem">「%1$s」：%2$s</string>
+    <string name="iptv_recorder_deleted_oldest">空き容量が少ないため、最も古い録画「%1$s」を削除しました</string>
+    <string name="iptv_recorder_storage_unavailable">ストレージを利用できません</string>
+</resources>

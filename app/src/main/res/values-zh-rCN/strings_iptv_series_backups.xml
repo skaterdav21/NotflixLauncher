@@ -15,4 +15,12 @@
     <string name="iptv_series_backup_switching">“%1$s”的回看在 %2$s 上失败。改从 %3$s 保存。</string>
     <string name="iptv_series_backup_no_catchup_notice">此副本没有回看，因此无法使用。</string>
     <string name="iptv_series_backup_close">关闭</string>
+    <string name="iptv_recordings_recordings">"录像"</string>
+    <string name="iptv_recordings_no_recordings_yet">还没有录制</string>
+    <string name="iptv_recordings_in_the_live_tv_guide_hold_ok_on">在 Live TV 节目单中，按住 OK 选择“录制”或“录制剧集”。也可以用“+ 新建录制”按时间或关键词安排录制。</string>
+    <string name="iptv_recordings_to_cancel_hold_ok_on_this_recording">要取消，请按住 OK 选择此录制</string>
+    <string name="iptv_recordings_moving_recordings">正在移动录制</string>
+    <string name="iptv_recordings_watched">已观看</string>
+    <string name="iptv_recordings_new">新</string>
+    <string name="iptv_recordings_breadcrumb">录制 › %1$s</string>
 </resources>

@@ -1,6 +1,8 @@
 package com.nuvio.tv.livetv.ui
 
 import androidx.compose.foundation.background
+import com.nuvio.tv.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -108,17 +110,17 @@ internal object BarPart {
     const val BELL = "bell"
 
     /** In the order the toggles show, with what each is called there. */
-    val ALL: List<Triple<String, String, String?>> = listOf(
-        Triple(POSTER, "Poster", null),
-        Triple(CHANNEL, "Channel name & logo", null),
-        Triple(GROUP, "Group name", "On the bar and in the backups lists"),
-        Triple(TAGS, "Tags", "Live, quality, sound, catch-up"),
-        Triple(DESCRIPTION, "Description", null),
-        Triple(PROGRESS, "Progress bar", "Always shown while paused"),
-        Triple(CLOCK, "Clock", null),
-        Triple(NEXT, "Up next", null),
-        Triple(RECENT, "Quick channels tab", "The tab under the bar (▼ opens it)"),
-        Triple(BELL, "Bell", "Follow the show, or put the movie on your Calendar")
+    val ALL: List<Triple<String, Int, Int?>> = listOf(
+        Triple(POSTER, R.string.iptv_bar_poster, null),
+        Triple(CHANNEL, R.string.iptv_bar_channel, null),
+        Triple(GROUP, R.string.iptv_bar_group, R.string.iptv_bar_group_hint),
+        Triple(TAGS, R.string.iptv_bar_tags, R.string.iptv_bar_tags_hint),
+        Triple(DESCRIPTION, R.string.iptv_bar_description, null),
+        Triple(PROGRESS, R.string.iptv_bar_progress, R.string.iptv_bar_progress_hint),
+        Triple(CLOCK, R.string.iptv_bar_clock, null),
+        Triple(NEXT, R.string.iptv_bar_up_next, null),
+        Triple(RECENT, R.string.iptv_bar_quick_tab, R.string.iptv_bar_quick_tab_hint),
+        Triple(BELL, R.string.iptv_bar_bell, R.string.iptv_bar_bell_hint)
     )
 
     fun parse(raw: String): Set<String> = raw.split(',').map { it.trim() }.filter { it.isNotEmpty() }.toSet()
@@ -351,17 +353,17 @@ internal fun LiveTvPlayerPanel(
                             }
                             if (showTags) {
                                 when (mode) {
-                                    PanelMode.LIVE -> LiveTag("● LIVE", LIVE_RED, Color.White)
-                                    PanelMode.CATCHUP -> LiveTag("CATCH-UP", accent, colors.OnSecondary)
-                                    PanelMode.SHIFT -> LiveTag(timeline?.status?.uppercase() ?: "PAUSED LIVE", Color.White.copy(alpha = 0.22f), Color.White)
+                                    PanelMode.LIVE -> LiveTag(stringResource(R.string.iptv_bar_tag_live), LIVE_RED, Color.White)
+                                    PanelMode.CATCHUP -> LiveTag(stringResource(R.string.iptv_bar_tag_catchup), accent, colors.OnSecondary)
+                                    PanelMode.SHIFT -> LiveTag(timeline?.status?.uppercase() ?: stringResource(R.string.iptv_bar_tag_paused), Color.White.copy(alpha = 0.22f), Color.White)
                                 }
                                 // The score first, so a long line of chips can't push it off the bar.
                                 if (mode == PanelMode.LIVE) com.nuvio.tv.livetv.sports.SportsScoreTag(channel.key)
                                 // A first showing: the guide's NEW mark as a tag, not left in the title.
-                                if (marks.isNew && mode == PanelMode.LIVE) { Spacer(Modifier.width(6.dp)); GlassChip("NEW") }
+                                if (marks.isNew && mode == PanelMode.LIVE) { Spacer(Modifier.width(6.dp)); GlassChip(stringResource(R.string.iptv_gx_tag_new)) }
                                 resolution?.let { Spacer(Modifier.width(6.dp)); GlassChip(it.uppercase()) }
                                 audioBadge?.let { Spacer(Modifier.width(6.dp)); GlassChip(it) }
-                                if (catchupAvailable && mode == PanelMode.LIVE) { Spacer(Modifier.width(6.dp)); GlassChip("CATCH-UP") }
+                                if (catchupAvailable && mode == PanelMode.LIVE) { Spacer(Modifier.width(6.dp)); GlassChip(stringResource(R.string.iptv_bar_tag_catchup)) }
                             }
                         }
                         Spacer(Modifier.height(4.dp))
@@ -387,6 +389,11 @@ internal fun LiveTvPlayerPanel(
                                         },
                                         focused = focused == c && !inRow,
                                         big = c == PanelControl.PLAY,
+                                        contentDescription = when (c) {
+                                            PanelControl.BACK -> stringResource(R.string.iptv_player_a11y_back_30)
+                                            PanelControl.FORWARD -> stringResource(R.string.iptv_player_a11y_forward_30)
+                                            else -> stringResource(if (paused) R.string.iptv_player_a11y_play else R.string.iptv_player_a11y_pause)
+                                        },
                                         onTap = onControl?.let { f -> { f(c) } }
                                     )
                                     Spacer(Modifier.width(8.dp))
@@ -406,30 +413,32 @@ internal fun LiveTvPlayerPanel(
                             if (full) {
                                 Spacer(Modifier.width(10.dp))
                                 if (PanelControl.GAME in controls) {
-                                    PillButton(Icons.Default.Leaderboard, "Game", focused = focused == PanelControl.GAME && !inRow)
+                                    PillButton(Icons.Default.Leaderboard, stringResource(R.string.iptv_player_game), focused = focused == PanelControl.GAME && !inRow)
                                     Spacer(Modifier.width(8.dp))
                                 }
                                 if (PanelControl.SOURCES in controls) {
-                                    RoundButton(Icons.Default.Cloud, focused = focused == PanelControl.SOURCES && !inRow, big = false, onTap = onControl?.let { f -> { f(PanelControl.SOURCES) } })
+                                    RoundButton(Icons.Default.Cloud, focused = focused == PanelControl.SOURCES && !inRow, big = false, contentDescription = stringResource(R.string.iptv_player_a11y_sources), onTap = onControl?.let { f -> { f(PanelControl.SOURCES) } })
                                     Spacer(Modifier.width(8.dp))
                                 }
                                 if (PanelControl.PIN in controls) {
                                     RoundButton(
                                         if (pinOn) Icons.Default.PushPin else Icons.Outlined.PushPin,
-                                        focused = focused == PanelControl.PIN && !inRow, big = false, onTap = onControl?.let { f -> { f(PanelControl.PIN) } }
+                                        focused = focused == PanelControl.PIN && !inRow, big = false,
+                                        contentDescription = stringResource(if (pinOn) R.string.iptv_player_a11y_pinned else R.string.iptv_player_a11y_pin), onTap = onControl?.let { f -> { f(PanelControl.PIN) } }
                                     )
                                     Spacer(Modifier.width(8.dp))
                                 }
                                 if (PanelControl.BELL in controls) {
                                     RoundButton(
                                         if (bellOn) Icons.Default.NotificationsActive else Icons.Default.NotificationsNone,
-                                        focused = focused == PanelControl.BELL && !inRow, big = false, onTap = onControl?.let { f -> { f(PanelControl.BELL) } }
+                                        focused = focused == PanelControl.BELL && !inRow, big = false,
+                                        contentDescription = stringResource(if (bellOn) R.string.iptv_player_a11y_bell_on else R.string.iptv_player_a11y_bell), onTap = onControl?.let { f -> { f(PanelControl.BELL) } }
                                     )
                                     Spacer(Modifier.width(8.dp))
                                 }
                                 if (PanelControl.BACKUPS in controls) {
                                     Box(Modifier.onGloballyPositioned { onBackupsBounds(it.boundsInWindow()) }) {
-                                        RoundButton(Icons.Default.FilterNone, focused = focused == PanelControl.BACKUPS && !inRow, big = false, onTap = onControl?.let { f -> { f(PanelControl.BACKUPS) } })
+                                        RoundButton(Icons.Default.FilterNone, focused = focused == PanelControl.BACKUPS && !inRow, big = false, contentDescription = stringResource(R.string.iptv_player_backups), onTap = onControl?.let { f -> { f(PanelControl.BACKUPS) } })
                                     }
                                     Spacer(Modifier.width(8.dp))
                                 }
@@ -438,7 +447,7 @@ internal fun LiveTvPlayerPanel(
                                         onClick = onMultiview)
                                     Spacer(Modifier.width(8.dp))
                                 }
-                                RoundButton(Icons.Default.Settings, focused = focused == PanelControl.MORE && !inRow, big = false, onTap = onControl?.let { f -> { f(PanelControl.MORE) } })
+                                RoundButton(Icons.Default.Settings, focused = focused == PanelControl.MORE && !inRow, big = false, contentDescription = stringResource(R.string.iptv_player_a11y_settings), onTap = onControl?.let { f -> { f(PanelControl.MORE) } })
                             }
                         }
                     }
@@ -454,7 +463,7 @@ internal fun LiveTvPlayerPanel(
                         if (showNext) {
                             if (showClock) Spacer(Modifier.height(4.dp))
                             LiveText(
-                                "UP NEXT" + (nextTime?.let { " · " + it.substringBefore(" –") } ?: ""),
+                                stringResource(R.string.iptv_bar_up_next_heading) + (nextTime?.let { " · " + it.substringBefore(" –") } ?: ""),
                                 size = 10.sp, weight = FontWeight.Bold, color = colors.TextTertiary
                             )
                             LiveText(nextTitle!!, size = 13.sp, weight = FontWeight.Bold, color = colors.TextPrimary, maxLines = 2)
@@ -774,12 +783,12 @@ private fun RecentRow(recent: List<PanelRecent>, focus: Int?, showClear: Boolean
             RecentTile(focused = f, width = 64.dp) {
                 Icon(Icons.Default.GridView, contentDescription = null, tint = fg, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.height(3.dp))
-                LiveText("TV Guide", size = 10.sp, weight = FontWeight.SemiBold, color = fg)
+                LiveText(stringResource(R.string.iptv_player_tv_guide), size = 10.sp, weight = FontWeight.SemiBold, color = fg)
             }
         }
         if (recent.isEmpty()) item(key = "empty") {
             Box(Modifier.height(TILE_H).padding(horizontal = 8.dp), contentAlignment = Alignment.Center) {
-                LiveText("No channels here yet", size = 11.sp, color = colors.TextTertiary)
+                LiveText(stringResource(R.string.iptv_player_no_channels_here_yet), size = 11.sp, color = colors.TextTertiary)
             }
         }
         recent.forEachIndexed { i, r ->
@@ -794,7 +803,7 @@ private fun RecentRow(recent: List<PanelRecent>, focus: Int?, showClear: Boolean
                         {
                             if (showNumber) LiveText("${r.channel.number}", size = 9.sp, weight = FontWeight.Bold, color = fgDim)
                             Spacer(Modifier.weight(1f))
-                            if (watching) LiveText("WATCHING", size = 8.sp, weight = FontWeight.Bold, color = if (f) fg else LIVE_RED)
+                            if (watching) LiveText(stringResource(R.string.iptv_player_watching_caps), size = 8.sp, weight = FontWeight.Bold, color = if (f) fg else LIVE_RED)
                         }
                     } else null
                 ) {
@@ -812,7 +821,7 @@ private fun RecentRow(recent: List<PanelRecent>, focus: Int?, showClear: Boolean
             RecentTile(focused = f, width = 64.dp) {
                 Icon(Icons.Default.DeleteSweep, contentDescription = null, tint = fg, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.height(3.dp))
-                LiveText("Clear", size = 10.sp, weight = FontWeight.SemiBold, color = fg)
+                LiveText(stringResource(R.string.iptv_player_clear), size = 10.sp, weight = FontWeight.SemiBold, color = fg)
             }
         }
     }
@@ -852,7 +861,7 @@ private fun GamesRow(games: List<PanelGame>, focus: Int?, hideScores: Boolean, u
             RecentTile(focused = f, width = 64.dp) {
                 Icon(Icons.Default.GridView, contentDescription = null, tint = fg, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.height(3.dp))
-                LiveText("TV Guide", size = 10.sp, weight = FontWeight.SemiBold, color = fg)
+                LiveText(stringResource(R.string.iptv_player_tv_guide), size = 10.sp, weight = FontWeight.SemiBold, color = fg)
             }
         }
         games.forEachIndexed { i, g ->
@@ -873,7 +882,7 @@ private fun GamesRow(games: List<PanelGame>, focus: Int?, hideScores: Boolean, u
                             size = 8.sp, weight = FontWeight.Bold, color = if (f) fg else if (live) LIVE_RED else fgDim
                         )
                         Spacer(Modifier.weight(1f))
-                        if (g.watching) LiveText("WATCHING", size = 8.sp, weight = FontWeight.Bold, color = if (f) fg else colors.Secondary)
+                        if (g.watching) LiveText(stringResource(R.string.iptv_player_watching_caps), size = 8.sp, weight = FontWeight.Bold, color = if (f) fg else colors.Secondary)
                     }
                 ) {
                     Spacer(Modifier.height(8.dp))

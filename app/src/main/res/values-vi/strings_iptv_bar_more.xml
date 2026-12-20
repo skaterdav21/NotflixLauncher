@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_bar_poster">Áp phích</string>
+    <string name="iptv_bar_channel">Tên kênh &amp; logo</string>
+    <string name="iptv_bar_group">Tên nhóm</string>
+    <string name="iptv_bar_group_hint">Trên thanh và trong danh sách bản sao lưu</string>
+    <string name="iptv_bar_tags">Thẻ gắn</string>
+    <string name="iptv_bar_tags_hint">Trực tiếp, chất lượng, âm thanh, xem lại</string>
+    <string name="iptv_bar_description">Mô tả</string>
+    <string name="iptv_bar_progress">Thanh tiến trình</string>
+    <string name="iptv_bar_progress_hint">Luôn hiển thị khi tạm dừng</string>
+    <string name="iptv_bar_clock">Đồng hồ</string>
+    <string name="iptv_bar_up_next">Tập tiếp theo</string>
+    <string name="iptv_bar_quick_tab">Tab kênh nhanh</string>
+    <string name="iptv_bar_quick_tab_hint">Tab dưới thanh (▼ mở tab)</string>
+    <string name="iptv_bar_bell">Chuông</string>
+    <string name="iptv_bar_bell_hint">Theo dõi chương trình, hoặc đưa phim lên Lịch của bạn</string>
+    <string name="iptv_bar_tag_live">● TRỰC TIẾP</string>
+    <string name="iptv_bar_tag_catchup">XEM LẠI</string>
+    <string name="iptv_bar_tag_paused">TRỰC TIẾP ĐÃ TẠM DỪNG</string>
+    <string name="iptv_bar_up_next_heading">TIẾP THEO</string>
+    <string name="iptv_bar_mv_back_all">Quay lại: tất cả các ô</string>
+    <string name="iptv_bar_mv_hold_full">Giữ OK: toàn màn hình</string>
+    <string name="iptv_bar_mv_pick_game_again">OK: chọn trận khác</string>
+    <string name="iptv_bar_mv_try_next">OK: thử luồng khác · Tiếp theo: %1$s</string>
+    <string name="iptv_bar_mv_try_next_more">OK: thử luồng khác · Tiếp theo: %1$s · thêm %2$d</string>
+    <string name="iptv_bar_mv_pick_game">OK để chọn một trận</string>
+    <string name="iptv_bar_mv_pick_channel">OK để chọn một kênh</string>
+    <string name="iptv_bar_mv_sports">THỂ THAO</string>
+    <string name="iptv_bar_mv_streams">Luồng</string>
+    <string name="iptv_bar_mv_all_panes">Tất cả các ô</string>
+    <string name="iptv_bar_mv_full_screen">Toàn màn hình</string>
+    <string name="iptv_bar_catchup">Xem lại</string>
+    <string name="iptv_bar_mv_exit">Thoát</string>
+    <string name="iptv_bar_tied">hòa nhau</string>
+</resources>

@@ -1,9 +1,11 @@
 package com.nuvio.tv.livetv.ui
 
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.foundation.background
+import com.nuvio.tv.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.border
 import androidx.compose.foundation.focusable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -449,11 +451,11 @@ private fun OverlayModeContent(
             when (level) {
                 OverlayLevel.GROUPS -> {
                     GroupsPanel(groups, groupRows, groupIndex, headingAt, settings.showGroupCounts, playlistNames, collapsed)
-                    ChannelsPanel(ui.groups.firstOrNull { it.id == ui.selectedGroupId }?.title ?: "Channels",
+                    ChannelsPanel(ui.groups.firstOrNull { it.id == ui.selectedGroupId }?.title ?: stringResource(R.string.iptv_mx_channels),
                         channels, chIndex, focused = false, playingRow, programs, now, user.favorites, settings.showChannelNumbers, settings.showChannelLogos)
                 }
                 OverlayLevel.CHANNELS -> {
-                    ChannelsPanel(ui.groups.firstOrNull { it.id == ui.selectedGroupId }?.title ?: "Channels",
+                    ChannelsPanel(ui.groups.firstOrNull { it.id == ui.selectedGroupId }?.title ?: stringResource(R.string.iptv_mx_channels),
                         channels, chIndex, focused = true, playingRow, programs, now, user.favorites, settings.showChannelNumbers, settings.showChannelLogos)
                     if (settings.overlayShowDetails) settledChannel?.let { SchedulePreview(it, programs[it.key].orEmpty(), now, use24h) }
                 }
@@ -546,37 +548,34 @@ private fun OverlayModeContent(
     futurePrompt?.let { (ch, p) ->
         val first = remember { FocusRequester() }
         val bell = com.nuvio.tv.livetv.calendar.rememberLiveBell(p, ch)
-        LiveDialog(onDismiss = { futurePrompt = null; activity++ }, width = 460.dp) {
-            LiveText(titleMarks(p.title).title, size = osp(20f), weight = FontWeight.Bold, maxLines = 2)
+        com.nuvio.tv.ui.components.NuvioMenuDialog(titleMarks(p.title).title, onDismiss = { futurePrompt = null; activity++ }, details = {
             LiveText(
                 "${dayLabels.label(p.startMs, now, fullWeekday = true)}, ${formatRange(p.startMs, p.stopMs, use24h)} · ${ch.name}",
                 color = NuvioTheme.colors.TextSecondary, size = osp(13f)
             )
-            Spacer(Modifier.height(14.dp))
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                MenuItem("Find & stream in Nuvio", Modifier.focusRequester(first)) {
-                    futurePrompt = null
-                    onFindInNuvio(p, ch)
-                }
-                MenuItem(
-                    if (user.reminders.any { it.channelKey == ch.key && it.startMs == p.startMs }) "Cancel reminder" else "Remind me"
-                ) {
-                    viewModel.toggleReminder(ch, p)
-                    futurePrompt = null
-                    activity++
-                }
-                if (bell != null) MenuItem(bell.label) {
-                    bell.toggle()
-                    futurePrompt = null
-                    activity++
-                }
-                MenuItem("Watch this channel now") {
-                    futurePrompt = null
-                    viewModel.preview(ch)
-                    onClose()
-                }
-                MenuItem("Close") { futurePrompt = null; activity++ }
+        }) {
+            MenuItem(stringResource(R.string.iptv_menu_find_and_stream_in_nuvio), Modifier.focusRequester(first)) {
+                futurePrompt = null
+                onFindInNuvio(p, ch)
             }
+            MenuItem(
+                if (user.reminders.any { it.channelKey == ch.key && it.startMs == p.startMs }) stringResource(R.string.iptv_gx_cancel_reminder) else stringResource(R.string.iptv_gx_remind_me)
+            ) {
+                viewModel.toggleReminder(ch, p)
+                futurePrompt = null
+                activity++
+            }
+            if (bell != null) MenuItem(bell.label) {
+                bell.toggle()
+                futurePrompt = null
+                activity++
+            }
+            MenuItem(stringResource(R.string.iptv_menu_watch_this_channel_now)) {
+                futurePrompt = null
+                viewModel.preview(ch)
+                onClose()
+            }
+            MenuItem(stringResource(R.string.iptv_menu_close)) { futurePrompt = null; activity++ }
         }
         LaunchedEffect(Unit) { delay(60); runCatching { first.requestFocus() } }
     }
@@ -589,55 +588,52 @@ private fun OverlayModeContent(
         val onNow = now >= p.startMs && now < p.stopMs
         val recordingNow = recordingsList.any { it.channelKey == ch.key && it.isRecording }
         val recordLabel = when {
-            onNow && recordingNow -> "Stop recording"
-            schedulesList.any { it.channel.key == ch.key && it.startMs == p.startMs } -> "Cancel recording"
-            p.stopMs <= now -> if (CatchupUrlBuilder.isAvailable(ch, p, now)) "Save to Recordings" else null
-            else -> "Record"
+            onNow && recordingNow -> stringResource(R.string.iptv_gx_rec_stop)
+            schedulesList.any { it.channel.key == ch.key && it.startMs == p.startMs } -> stringResource(R.string.iptv_gx_rec_cancel)
+            p.stopMs <= now -> if (CatchupUrlBuilder.isAvailable(ch, p, now)) stringResource(R.string.iptv_gx_rec_save) else null
+            else -> stringResource(R.string.iptv_gx_rec_record)
         }
         val seriesLabel = if (p.stopMs <= now) null else {
             val n = com.nuvio.tv.livetv.data.LiveTvRepository.normalize(titleMarks(p.title).title)
-            if (seriesList.any { !it.matchKeyword && it.channel.key == ch.key && it.norm == n }) "Stop recording series" else "Record series"
+            if (seriesList.any { !it.matchKeyword && it.channel.key == ch.key && it.norm == n }) stringResource(R.string.iptv_gx_rec_series_stop) else stringResource(R.string.iptv_gx_rec_series)
         }
-        LiveDialog(onDismiss = { recordMenu = null; activity++ }, width = 460.dp) {
-            LiveText(titleMarks(p.title).title, size = osp(20f), weight = FontWeight.Bold, maxLines = 2)
+        com.nuvio.tv.ui.components.NuvioMenuDialog(titleMarks(p.title).title, onDismiss = { recordMenu = null; activity++ }, details = {
             LiveText(
                 "${dayLabels.label(p.startMs, now, fullWeekday = true)}, ${formatRange(p.startMs, p.stopMs, use24h)} · ${ch.name}",
                 color = NuvioTheme.colors.TextSecondary, size = osp(13f)
             )
-            Spacer(Modifier.height(14.dp))
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                if (recordLabel != null) MenuItem(recordLabel, Modifier.focusRequester(first)) {
-                    if (onNow && recordingNow) viewModel.toggleRecording(ch) else viewModel.toggleScheduled(ch, p)
-                    recordMenu = null
-                    activity++
-                }
-                if (seriesLabel != null) MenuItem(seriesLabel) {
-                    com.nuvio.tv.livetv.record.LiveTvNotice.show(viewModel.toggleSeries(ch, p))
-                    recordMenu = null
-                    activity++
-                }
-                if (seriesLabel == "Record series") MenuItem("Record new episodes only") {
-                    com.nuvio.tv.livetv.record.LiveTvNotice.show(viewModel.toggleSeries(ch, p, newOnly = true))
-                    recordMenu = null
-                    activity++
-                }
-                val streams = ui.alternatives(ch.key).size
-                if (streams > 1 && onNow) MenuItem(
-                    androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_choose_stream) + " · " +
-                        androidx.compose.ui.res.pluralStringResource(com.nuvio.tv.R.plurals.iptv_grouped_stream_count, streams, streams)
-                ) {
-                    recordMenu = null
-                    stationPicker = ch
-                }
-                MenuItem("Program info", Modifier.focusRequester(infoItem)) {
-                    recordMenu = null
-                    infoMenu = ch to p
-                    activity++
-                }
-                MenuItem("Close", if (recordLabel == null && seriesLabel == null) Modifier.focusRequester(first) else Modifier) {
-                    recordMenu = null
-                    activity++
-                }
+        }) {
+            if (recordLabel != null) MenuItem(recordLabel, Modifier.focusRequester(first)) {
+                if (onNow && recordingNow) viewModel.toggleRecording(ch) else viewModel.toggleScheduled(ch, p)
+                recordMenu = null
+                activity++
+            }
+            if (seriesLabel != null) MenuItem(seriesLabel) {
+                com.nuvio.tv.livetv.record.LiveTvNotice.show(viewModel.toggleSeries(ch, p))
+                recordMenu = null
+                activity++
+            }
+            if (seriesLabel == stringResource(R.string.iptv_gx_rec_series)) MenuItem(stringResource(R.string.iptv_menu_record_new_episodes_only)) {
+                com.nuvio.tv.livetv.record.LiveTvNotice.show(viewModel.toggleSeries(ch, p, newOnly = true))
+                recordMenu = null
+                activity++
+            }
+            val streams = ui.alternatives(ch.key).size
+            if (streams > 1 && onNow) MenuItem(
+                androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_choose_stream) + " · " +
+                    androidx.compose.ui.res.pluralStringResource(com.nuvio.tv.R.plurals.iptv_grouped_stream_count, streams, streams)
+            ) {
+                recordMenu = null
+                stationPicker = ch
+            }
+            MenuItem(stringResource(R.string.iptv_menu_program_info), Modifier.focusRequester(infoItem)) {
+                recordMenu = null
+                infoMenu = ch to p
+                activity++
+            }
+            MenuItem(stringResource(R.string.iptv_menu_close), if (recordLabel == null && seriesLabel == null) Modifier.focusRequester(first) else Modifier) {
+                recordMenu = null
+                activity++
             }
         }
         LaunchedEffect(Unit) {
@@ -693,7 +689,7 @@ private fun OverlayModeContent(
                 )
                 Spacer(Modifier.height(16.dp))
                 LiveFocusRow(modifier = Modifier.focusRequester(close), onClick = back) { f ->
-                    LiveText("Close", color = focusedTextColor(f))
+                    LiveText(stringResource(R.string.iptv_player_close), color = focusedTextColor(f))
                 }
             }
         }
@@ -820,7 +816,7 @@ private fun ChannelsPanel(
                             LiveText(ch.name, color = colors.text, size = osp(15f), modifier = Modifier.weight(1f, fill = false), marquee = isFocused && i == restingIndex)
                             if (ch.catchup != null) {
                                 Spacer(Modifier.width(4.dp))
-                                Icon(androidx.compose.material.icons.Icons.Default.History, contentDescription = "Catch-up", tint = NuvioTheme.colors.TextSecondary, modifier = Modifier.size(odp(13f)))
+                                Icon(androidx.compose.material.icons.Icons.Default.History, contentDescription = stringResource(R.string.iptv_bar_catchup), tint = NuvioTheme.colors.TextSecondary, modifier = Modifier.size(odp(13f)))
                             }
                             if (ch.key in favorites) LiveText("  ★", color = NuvioTheme.colors.Rating, size = osp(12f))
                         }
@@ -844,7 +840,7 @@ private fun ChannelsPanel(
                         }
                     }
                     if (ch.key == playingKey) {
-                        Icon(Icons.Default.PlayArrow, contentDescription = "Playing", tint = accent, modifier = Modifier.size(odp(20f)))
+                        Icon(Icons.Default.PlayArrow, contentDescription = stringResource(R.string.iptv_mx_a11y_playing), tint = accent, modifier = Modifier.size(odp(20f)))
                     }
                 }
             }
@@ -906,7 +902,7 @@ private fun GroupsPanel(
                     ) {
                         LiveText(if (isCollapsed) "▸" else "▾", color = colors.text, size = osp(13f), modifier = Modifier.width(18.dp))
                         LiveText(
-                            (playlistNames[src] ?: "Playlist").uppercase(),
+                            (playlistNames[src] ?: stringResource(R.string.iptv_gx_playlist)).uppercase(),
                             color = colors.text, size = osp(12f), weight = FontWeight.Bold,
                             modifier = Modifier.weight(1f), marquee = focused
                         )
@@ -968,7 +964,7 @@ private fun SchedulePreview(channel: LiveChannel, list: List<EpgProgram>, now: L
         }
         Spacer(Modifier.height(8.dp))
         if (shown.isEmpty()) {
-            LiveText("No program information", color = NuvioTheme.colors.TextSecondary, modifier = Modifier.padding(18.dp))
+            LiveText(stringResource(R.string.iptv_player_no_program_information), color = NuvioTheme.colors.TextSecondary, modifier = Modifier.padding(18.dp))
         }
         shown.forEach { p ->
             val live = now >= p.startMs && now < p.stopMs
@@ -987,7 +983,7 @@ private fun SchedulePreview(channel: LiveChannel, list: List<EpgProgram>, now: L
                 if (live) {
                     Spacer(Modifier.width(6.dp))
                     LiveText(
-                        "LIVE",
+                        stringResource(R.string.iptv_player_live),
                         modifier = Modifier
                             .border(1.dp, color.copy(alpha = 0.7f), RoundedCornerShape(4.dp))
                             .padding(horizontal = 5.dp, vertical = 1.dp),
@@ -1026,7 +1022,7 @@ private fun SchedulePanel(
             }
         }
         if (rows.isEmpty()) {
-            LiveText("No program information for this channel", color = NuvioTheme.colors.TextSecondary, modifier = Modifier.padding(18.dp))
+            LiveText(stringResource(R.string.iptv_player_no_program_information_for_this_channel), color = NuvioTheme.colors.TextSecondary, modifier = Modifier.padding(18.dp))
         }
         LazyColumn(state = state, modifier = Modifier.fillMaxSize()) {
             itemsIndexed(rows) { i, row ->
@@ -1073,7 +1069,7 @@ private fun SchedulePanel(
                             if (live) {
                                 Spacer(Modifier.width(6.dp))
                                 LiveText(
-                                    "LIVE",
+                                    stringResource(R.string.iptv_player_live),
                                     modifier = Modifier
                                         .border(1.dp, colors.text.copy(alpha = 0.7f), RoundedCornerShape(4.dp))
                                         .padding(horizontal = 5.dp, vertical = 1.dp),
@@ -1288,7 +1284,7 @@ private fun BackupFlyoutContent(
         PanelHeader {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    LiveText("Backups", size = osp(17f), weight = FontWeight.SemiBold)
+                    LiveText(stringResource(R.string.iptv_player_backups), size = osp(17f), weight = FontWeight.SemiBold)
                     if (gameTitle.isNotBlank() && gameChannels.isNotEmpty()) LiveText(
                         androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.livetv_backups_also_showing, gameTitle),
                         color = NuvioTheme.colors.TextSecondary, size = osp(11f), maxLines = 1
@@ -1435,7 +1431,7 @@ private fun FlyoutRow(
             }
         }
         if (ch.key == playingKey) {
-            Icon(Icons.Default.PlayArrow, contentDescription = "Playing", tint = accent, modifier = Modifier.size(odp(20f)))
+            Icon(Icons.Default.PlayArrow, contentDescription = stringResource(R.string.iptv_mx_a11y_playing), tint = accent, modifier = Modifier.size(odp(20f)))
         }
     }
 }

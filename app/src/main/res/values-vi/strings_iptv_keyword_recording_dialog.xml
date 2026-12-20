@@ -7,4 +7,15 @@
     <string name="iptv_keyword_recording_dialog_duplicate">Ghi hình theo từ khóa này đã tồn tại trên kênh này.</string>
     <string name="iptv_keyword_recording_dialog_invalid">Nhập một từ hoặc cụm từ có ít nhất một chữ cái hoặc chữ số.</string>
     <string name="iptv_keyword_recording_dialog_save_failed">Không thể lưu ghi hình theo từ khóa. Hãy thử lại.</string>
+    <string name="iptv_manual_rec_schedule_a_recording">Lên lịch ghi hình</string>
+    <string name="iptv_manual_rec_change_the_highlighted_setting">◀ ▶ thay đổi cài đặt đang chọn</string>
+    <string name="iptv_manual_rec_schedule">Lịch thi đấu</string>
+    <string name="iptv_manual_rec_cancel">Hủy</string>
+    <string name="iptv_manual_rec_start_time">Giờ bắt đầu</string>
+    <string name="iptv_manual_rec_recording_name">Tên bản ghi</string>
+    <string name="iptv_manual_rec_repeat_on">Lặp lại vào</string>
+    <string name="iptv_manual_rec_ok_ticks_a_day">OK tick một ngày</string>
+    <string name="iptv_manual_rec_new_recording">Bản ghi mới</string>
+    <string name="iptv_manual_rec_your_favorites_and_recent_channels_for_any_other">Các kênh yêu thích và kênh xem gần đây của bạn. Với kênh khác, nhấn giữ kênh đó trong hướng dẫn rồi chọn Lên lịch ghi hình.</string>
+    <string name="iptv_manual_rec_no_favorites_or_recent_channels_yet">Chưa có kênh yêu thích hay kênh xem gần đây nào.</string>
 </resources>

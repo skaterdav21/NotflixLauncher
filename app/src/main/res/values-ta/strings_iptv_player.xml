@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gear_add_multiview">Multiview இல் சேர்</string>
+    <string name="iptv_gear_hide_channel">சேனலை மறை</string>
+    <string name="iptv_gear_previous_channel">முந்தைய சேனல்</string>
+    <string name="iptv_gear_reload_stream">ஸ்ட்ரீமை மீண்டும் ஏற்றவும்</string>
+    <string name="iptv_gear_screen_size">திரை அளவு</string>
+    <string name="iptv_gear_sleep_timer">உறக்க நேரம்</string>
+    <string name="iptv_gear_stream_info">ஸ்ட்ரீம் தகவல்</string>
+    <string name="iptv_player_ok_to_play_now_back_to_stop">இப்போது இயக்க OK · நிறுத்த Back</string>
+    <string name="iptv_player_rec">● பதிவு</string>
+    <string name="iptv_player_audio">ஒலி</string>
+    <string name="iptv_player_subtitles">உபதலைப்புகள்</string>
+    <string name="iptv_player_no_tracks_available">டிராக்குகள் எதுவும் இல்லை</string>
+    <string name="iptv_player_off">அணை</string>
+    <string name="iptv_player_backups">காப்புப்பிரதிகள்</string>
+    <string name="iptv_player_watching">பார்த்துக்கொண்டிருக்கிறது</string>
+    <string name="iptv_player_stops_playback_after">இதற்குப் பிறகு இயக்கம் நிற்கும்</string>
+    <string name="iptv_player_tv_guide">TV வழிகாட்டி</string>
+    <string name="iptv_player_no_channels_here_yet">இங்கே இன்னும் சேனல்கள் எதுவும் இல்லை</string>
+    <string name="iptv_player_watching_caps">பார்க்கிறது</string>
+    <string name="iptv_player_clear">அழி</string>
+    <string name="iptv_player_close">மூடு</string>
+    <string name="iptv_player_no_program_information">நிகழ்ச்சித் தகவல் இல்லை</string>
+    <string name="iptv_player_live">நேரலை</string>
+    <string name="iptv_player_no_program_information_for_this_channel">இந்தச் சேனலுக்கு நிகழ்ச்சித் தகவல் இல்லை</string>
+    <string name="iptv_player_up_next_in">அடுத்து %1$d-இல்</string>
+    <string name="iptv_player_notice_pause_failed">இந்தச் சேனலை இடைநிறுத்தப் பதிவு செய்ய முடியவில்லை, எனவே அது மீண்டும் நேரலைக்கு வந்தது</string>
+    <string name="iptv_player_notice_switched_same_game">%1$s இப்போது சரியாக வேலை செய்யவில்லை. அதே விளையாட்டைக் காட்டும் %2$s-க்கு மாற்றப்பட்டது.</string>
+    <string name="iptv_player_notice_thumbs_paused">இயக்கம் சீராக இருக்க தேடல் சிறுபடங்கள் இடைநிறுத்தப்பட்டன (குறைந்த நினைவகம்)</string>
+    <string name="iptv_player_a11y_play">இயக்கு</string>
+    <string name="iptv_player_a11y_pause">இடைநிறுத்து</string>
+    <string name="iptv_player_game">போட்டி</string>
+    <string name="iptv_player_a11y_sources">மூலங்கள்</string>
+    <string name="iptv_player_a11y_pinned">பின் செய்யப்பட்டது</string>
+    <string name="iptv_player_a11y_bell">மணியை அடிக்கவும்</string>
+    <string name="iptv_player_a11y_bell_on">மணி இயக்கத்தில் உள்ளது</string>
+    <string name="iptv_player_a11y_back">பின்</string>
+</resources>

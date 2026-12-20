@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_vm_watch_from_rec_start">Xem từ đầu bản ghi</string>
+    <string name="iptv_vm_rec_uses_connection">Bản ghi \"%1$s\" đang dùng một kết nối tới nhà cung cấp này. Nếu kênh này không phát được, tài khoản của bạn có thể chỉ cho phép một kết nối cùng lúc.</string>
+    <string name="iptv_vm_top_favorites">Đã ở đầu mục Yêu thích.</string>
+    <string name="iptv_vm_bottom_favorites">Đã ở cuối mục Yêu thích.</string>
+    <string name="iptv_vm_top_group">Đã ở đầu nhóm này.</string>
+    <string name="iptv_vm_bottom_group">Đã ở cuối nhóm này.</string>
+    <string name="iptv_vm_rec_cancelled">Đã hủy ghi hình</string>
+    <string name="iptv_vm_series_stopped">Đã dừng ghi \"%1$s\"</string>
+    <string name="iptv_vm_rec_stopped">Đã dừng ghi hình. Bản ghi ở trong Bản ghi.</string>
+    <string name="iptv_vm_already_recording">Kênh này đang ghi rồi</string>
+    <string name="iptv_vm_rec_is_starting">Bản ghi này đang bắt đầu</string>
+    <string name="iptv_vm_rec_starting">Đang bắt đầu ghi \"%1$s\"</string>
+    <string name="iptv_vm_rec_not_started">Không thể bắt đầu ghi hình</string>
+    <string name="iptv_vm_rec_until_low">Đang ghi \"%1$s\" tới %2$s. Dung lượng thấp nên có thể dừng sớm.</string>
+    <string name="iptv_vm_rec_until">Đang ghi \"%1$s\" tới %2$s</string>
+    <string name="iptv_vm_storage_unavailable">bộ nhớ không khả dụng</string>
+    <string name="iptv_vm_rec_start_failed">Không thể bắt đầu ghi \"%1$s\": %2$s</string>
+</resources>

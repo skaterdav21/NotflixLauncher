@@ -122,4 +122,6 @@
     <string name="home_rows_recordings_title">"التسجيلات"</string>
     <string name="home_rows_pick_recordings_hint">"البرامج التي سجّلتها من Live TV، الأحدث أولاً"</string>
     <string name="home_rows_options_saved_subtitle">"صف المحفوظات"</string>
+    <string name="iptv_home_row_live_tv">\"Live TV\"</string>
+    <string name="iptv_home_row_next">"التالي: %1$s %2$s"</string>
 </resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_recorder_could_not_start">לא ניתן היה להתחיל להקליט את \"%1$s\": %2$s</string>
+    <string name="iptv_recorder_no_space">אין מספיק מקום אחסון כדי להקליט את \"%1$s\"</string>
+    <string name="iptv_recorder_network_nearly_full">תיקיית הרשת כמעט מלאה (%1$s פנוי), אז \"%2$s\" עלול להיעצר מוקדם</string>
+    <string name="iptv_recorder_network_unreachable">לא ניתן להגיע כרגע לתיקיית הרשת (%1$s). \"%2$s\" מוקלט במכשיר הזה ויועתק לשם כשהיא תחזור</string>
+    <string name="iptv_recorder_recording_elsewhere_stop">זה מוקלט בטלוויזיה אחרת: עצרו את זה שם</string>
+    <string name="iptv_recorder_recording_elsewhere_delete">זה עדיין מוקלט בטלוויזיה אחרת: מחקו את זה כשהוא מסתיים</string>
+    <string name="iptv_recorder_names_not_refreshed">לא ניתן היה לרענן את שמות ההקלטות מתיקיית הרשת. נסו לפתוח שוב את ההקלטות</string>
+    <string name="iptv_recorder_already_moving">כבר מעבירים הקלטות: חכו שזה יסתיים</string>
+    <string name="iptv_recorder_nothing_to_move">אין מה להעביר: כבר ב-%1$s</string>
+    <string name="iptv_recorder_not_enough_room">אין מספיק מקום ב-%1$s: צריך %2$s, יש %3$s פנוי</string>
+    <string name="iptv_recorder_deleted_oldest">המקום באחסון נמוך: נמחקה ההקלטה הישנה ביותר, \"%1$s\"</string>
+    <string name="iptv_recorder_storage_unavailable">אחסון לא זמין</string>
+</resources>

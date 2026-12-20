@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.calendar
 
+import com.nuvio.tv.R
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.livetv.data.LiveTvPreferences
@@ -96,7 +97,7 @@ class CalendarViewModel @Inject constructor(
     fun hide(e: CalendarEntry) {
         viewModelScope.launch {
             repo.hide(e.contentId, e.title)
-            LiveTvNotice.show("${e.title} is hidden from the Calendar (Hidden shows brings it back)")
+            LiveTvNotice.show(repo.text(R.string.iptv_calendar_notice_hidden, e.title))
         }
     }
 
@@ -104,7 +105,7 @@ class CalendarViewModel @Inject constructor(
     fun hide(f: CalendarFollow) {
         viewModelScope.launch {
             repo.hide(f.imdbId ?: f.id, f.name)
-            LiveTvNotice.show("${f.name} is hidden from the Calendar (Hidden shows brings it back)")
+            LiveTvNotice.show(repo.text(R.string.iptv_calendar_notice_hidden, f.name))
         }
     }
 
@@ -193,7 +194,7 @@ class CalendarViewModel @Inject constructor(
     suspend fun fresh(e: CalendarEntry): CalendarEntry = repo.rematch(e)
 
     fun forgetSaved(pickKey: String) {
-        viewModelScope.launch { repo.forgetSaved(pickKey); LiveTvNotice.show("Forgotten: the Calendar finds the channel itself again") }
+        viewModelScope.launch { repo.forgetSaved(pickKey); LiveTvNotice.show(repo.text(R.string.iptv_calendar_notice_forgotten)) }
     }
 
     fun setOkAction(action: String) {

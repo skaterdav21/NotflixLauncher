@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gp_record_until">Snemaj do</string>
+    <string name="iptv_gp_sleep_hint">Predvajanje ustavi po</string>
+    <string name="iptv_gp_audio_hint">Velja za ta kanal</string>
+    <string name="iptv_gp_record_hint">Držite Snemaj, da to preskočite</string>
+    <string name="iptv_gp_record_time_hint">◀ ▶ spremenita čas</string>
+    <string name="iptv_gp_more_captions">Več stez s podnapisi</string>
+    <string name="iptv_gp_until_i_stop">Dokler ne ustavim</string>
+    <string name="iptv_gp_my_groups">\"Moje skupine\"</string>
+    <string name="iptv_gp_first_list">Prvi seznam</string>
+    <string name="iptv_gp_last_used">Nazadnje uporabljeni</string>
+    <string name="iptv_gp_playlist_group">%1$s · skupina seznama predvajanja</string>
+    <string name="iptv_gp_your_group">Vaša skupina</string>
+    <string name="iptv_gp_group_not_found">Skupine ni mogoče najti</string>
+    <string name="iptv_gp_not_in_playlists">Trenutno ni v vaših seznamih predvajanja</string>
+</resources>

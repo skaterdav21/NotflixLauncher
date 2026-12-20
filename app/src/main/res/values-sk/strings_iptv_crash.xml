@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_crash_no_details">Neboli uložené žiadne podrobnosti o páde.</string>
+    <string name="iptv_crash_freeze_recovered">Zamrznutie pri spustení filmu bolo obnovené</string>
+    <string name="iptv_crash_slow_start">Pomalé spustenie filmu</string>
+    <string name="iptv_crash_stopped">Notflix Launcher sa zastavilo</string>
+    <string name="iptv_crash_restart">Reštartovať aplikáciu</string>
+    <string name="iptv_crash_close">Zavrieť</string>
+</resources>

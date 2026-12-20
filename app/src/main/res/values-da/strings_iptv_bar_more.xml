@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_bar_poster">Plakat</string>
+    <string name="iptv_bar_channel">Kanalnavn og logo</string>
+    <string name="iptv_bar_group">Gruppenavn</string>
+    <string name="iptv_bar_group_hint">På linjen og i sikkerhedskopilisterne</string>
+    <string name="iptv_bar_tags">Mærker</string>
+    <string name="iptv_bar_tags_hint">Live, kvalitet, lyd, catch-up</string>
+    <string name="iptv_bar_description">Beskrivelse</string>
+    <string name="iptv_bar_progress">Statuslinje</string>
+    <string name="iptv_bar_progress_hint">Vises altid, mens der er pause</string>
+    <string name="iptv_bar_clock">Ur</string>
+    <string name="iptv_bar_up_next">Næste</string>
+    <string name="iptv_bar_quick_tab">Fanen Hurtige kanaler</string>
+    <string name="iptv_bar_quick_tab_hint">Fanen under linjen (▼ åbner den)</string>
+    <string name="iptv_bar_bell">Klokke</string>
+    <string name="iptv_bar_bell_hint">Følg programmet, eller sæt filmen på din Kalender</string>
+    <string name="iptv_bar_tag_paused">LIVE PÅ PAUSE</string>
+    <string name="iptv_bar_up_next_heading">NÆSTE</string>
+    <string name="iptv_bar_mv_back_all">Tilbage: alle ruder</string>
+    <string name="iptv_bar_mv_hold_full">Hold OK nede: fuld skærm</string>
+    <string name="iptv_bar_mv_pick_game_again">OK: vælg en anden kamp</string>
+    <string name="iptv_bar_mv_try_next">OK: prøv en anden stream · Næste: %1$s</string>
+    <string name="iptv_bar_mv_try_next_more">OK: prøv en anden stream · Næste: %1$s · %2$d mere</string>
+    <string name="iptv_bar_mv_pick_game">OK for at vælge en kamp</string>
+    <string name="iptv_bar_mv_pick_channel">OK for at vælge en kanal</string>
+    <string name="iptv_bar_mv_sports">SPORT</string>
+    <string name="iptv_bar_mv_all_panes">Alle ruder</string>
+    <string name="iptv_bar_mv_full_screen">Fuld skærm</string>
+    <string name="iptv_bar_mv_exit">Afslut</string>
+    <string name="iptv_bar_tied">uafgjort</string>
+</resources>

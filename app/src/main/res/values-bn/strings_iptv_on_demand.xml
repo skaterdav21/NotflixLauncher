@@ -197,4 +197,10 @@
     <string name="iptv_od_moving_stop">সরানো বন্ধ করুন</string>
     <string name="iptv_od_moving_keep">চালিয়ে যান</string>
     <string name="iptv_od_not_connected">সংযুক্ত নেই · %1$s লাগান</string>
+    <string name="iptv_on_demand_choose_version">একটি সংস্করণ বেছে নিন</string>
+    <string name="iptv_on_demand_choose_version_hint">আপনার প্রোভাইডারের কাছে এই টাইটেল একাধিকবার আছে।</string>
+    <string name="iptv_on_demand_search_row">\"On Demand\"</string>
+    <string name="iptv_on_demand_kind_series">সিরিজ</string>
+    <string name="iptv_on_demand_kind_movie">মুভি</string>
+    <string name="iptv_od_dl_folder_failed">ডাউনলোড ফোল্ডার খোলা যায়নি।</string>
 </resources>

@@ -1,6 +1,8 @@
 package com.nuvio.tv.livetv.ondemand
 
 import android.content.Context
+import com.nuvio.tv.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
@@ -61,7 +63,7 @@ object OnDemandPlay {
         val repo = onDemandRepository(context)
         val item = repo.itemByUid(uid) ?: return null
         val name = OnDemandDatabase.displayTitle(item.name)
-        return if (item.kind == VodKind.MOVIE) {
+        val resolved = if (item.kind == VodKind.MOVIE) {
             repo.movieUrl(item)?.let { Resolved(it, name, item.icon) }
         } else {
             val info = repo.info(item) ?: return null
@@ -69,6 +71,9 @@ object OnDemandPlay {
                 ?: if (season == null && episode == null) info.episodes.firstOrNull() else null
             ep?.let { Resolved(it.url, "$name · S${it.season}E${it.episode}", ep.image ?: item.icon) }
         }
+        // Fork: the player can't tell this is the provider's; with "Live TV outside the VPN" on it plays direct.
+        resolved?.let { com.nuvio.vpn.android.VpnIptvBypass.register(it.url) }
+        return resolved
     }
 }
 
@@ -84,8 +89,8 @@ fun OnDemandVersionPicker(
 ) {
     val first = remember { FocusRequester() }
     LiveDialog(onDismiss = onDismiss, width = 560.dp) {
-        LiveText("Choose a version", size = 20.sp, weight = FontWeight.Bold)
-        LiveText("Your provider has this title more than once.", color = NuvioTheme.colors.TextSecondary, size = 13.sp)
+        LiveText(stringResource(R.string.iptv_on_demand_choose_version), size = 20.sp, weight = FontWeight.Bold)
+        LiveText(stringResource(R.string.iptv_on_demand_choose_version_hint), color = NuvioTheme.colors.TextSecondary, size = 13.sp)
         Spacer(Modifier.height(12.dp))
         LazyColumn(modifier = Modifier.heightIn(max = 320.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             items(versions, key = { it.item.uid }) { v ->

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gear_add_multiview">Tambahkan ke Multiview</string>
+    <string name="iptv_gear_hide_channel">Sembunyikan saluran</string>
+    <string name="iptv_gear_previous_channel">Channel sebelumnya</string>
+    <string name="iptv_gear_reload_stream">Muat ulang stream</string>
+    <string name="iptv_gear_screen_size">Ukuran layar</string>
+    <string name="iptv_gear_sleep_timer">Timer tidur</string>
+    <string name="iptv_gear_stream_info">Info stream</string>
+    <string name="iptv_player_ok_to_play_now_back_to_stop">OK untuk putar sekarang · Kembali untuk berhenti</string>
+    <string name="iptv_player_subtitles">Subtitle</string>
+    <string name="iptv_player_no_tracks_available">Tidak ada trek tersedia</string>
+    <string name="iptv_player_off">Mati</string>
+    <string name="iptv_player_backups">Cadangan</string>
+    <string name="iptv_player_watching">Sedang Ditonton</string>
+    <string name="iptv_player_stops_playback_after">Menghentikan pemutaran setelah</string>
+    <string name="iptv_player_tv_guide">\"Panduan TV\"</string>
+    <string name="iptv_player_no_channels_here_yet">Belum ada channel di sini</string>
+    <string name="iptv_player_watching_caps">MENONTON</string>
+    <string name="iptv_player_clear">Kosongkan</string>
+    <string name="iptv_player_close">Tutup</string>
+    <string name="iptv_player_no_program_information">Tidak ada info acara</string>
+    <string name="iptv_player_no_program_information_for_this_channel">Tidak ada info acara untuk channel ini</string>
+    <string name="iptv_player_up_next_in">Berikutnya dalam %1$d</string>
+    <string name="iptv_player_notice_pause_failed">Channel ini tidak bisa direkam untuk dijeda, jadi kembali ke live</string>
+    <string name="iptv_player_notice_switched_same_game">%1$s sedang tidak berfungsi. Beralih ke %2$s, menayangkan pertandingan yang sama.</string>
+    <string name="iptv_player_notice_thumbs_paused">Thumbnail pencarian dijeda agar pemutaran tetap lancar (memori rendah)</string>
+    <string name="iptv_player_a11y_play">Putar</string>
+    <string name="iptv_player_a11y_pause">Jeda</string>
+    <string name="iptv_player_game">Pertandingan</string>
+    <string name="iptv_player_a11y_sources">Sumber</string>
+    <string name="iptv_player_a11y_pinned">Disematkan</string>
+    <string name="iptv_player_a11y_bell">Nyalakan lonceng</string>
+    <string name="iptv_player_a11y_bell_on">Lonceng aktif</string>
+    <string name="iptv_player_a11y_back">"Kembali"</string>
+</resources>

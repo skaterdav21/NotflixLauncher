@@ -197,4 +197,10 @@
     <string name="iptv_od_moving_stop">停止移动</string>
     <string name="iptv_od_moving_keep">继续</string>
     <string name="iptv_od_not_connected">未连接 · 请插入 %1$s</string>
+    <string name="iptv_on_demand_choose_version">选择版本</string>
+    <string name="iptv_on_demand_choose_version_hint">你的提供方有多个同名内容。</string>
+    <string name="iptv_on_demand_search_row">\"On Demand\"</string>
+    <string name="iptv_on_demand_kind_series">"剧集"</string>
+    <string name="iptv_on_demand_kind_movie">电影</string>
+    <string name="iptv_od_dl_folder_failed">无法打开下载文件夹。</string>
 </resources>

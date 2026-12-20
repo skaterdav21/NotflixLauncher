@@ -117,4 +117,6 @@
     <string name="home_rows_recordings_title">"Bản ghi"</string>
     <string name="home_rows_pick_recordings_hint">"Chương trình bạn đã ghi từ Live TV, mới nhất trước"</string>
     <string name="home_rows_options_saved_subtitle">"Hàng đã lưu"</string>
+    <string name="iptv_home_row_live_tv">\"Live TV\"</string>
+    <string name="iptv_home_row_next">"Tiếp theo: %1$s %2$s"</string>
 </resources>

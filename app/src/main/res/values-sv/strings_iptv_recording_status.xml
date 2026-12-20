@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_rec_hevc_kept_shared">Behöll originalet: inspelningar i delade mappar konverteras inte på den här TV:n</string>
+    <string name="iptv_rec_hevc_couldnt_queue">Kunde inte köa HEVC-konvertering: %1$s</string>
+    <string name="iptv_rec_hevc_storage_unavailable">lagring inte tillgänglig</string>
+    <string name="iptv_rec_hevc_cancelled">Konverteringen avbröts; originalet behölls</string>
+    <string name="iptv_rec_hevc_paused">Pausad: inspelningsoptimering är Av</string>
+    <string name="iptv_rec_hevc_waiting">Väntar tills uppspelning och inspelning stoppar</string>
+    <string name="iptv_rec_hevc_kept_original">Behöll originalet: %1$s</string>
+    <string name="iptv_rec_hevc_preparing">Förbereder HEVC-konvertering</string>
+    <string name="iptv_rec_hevc_converting">Konverterar till HEVC</string>
+    <string name="iptv_rec_hevc_saved">Sparade %1$s med HEVC</string>
+    <string name="iptv_rec_hevc_couldnt_finish">Kunde inte slutföra HEVC-konverteringen: %1$s</string>
+    <string name="iptv_rec_hevc_conversion_failed">konverteringen misslyckades</string>
+    <string name="iptv_rec_hevc_temp_files">Tillfälliga konverteringsfiler kunde inte tas bort; originalet behölls</string>
+    <string name="iptv_rec_hevc_why_android">HEVC-optimering kräver Android 10 eller nyare.</string>
+    <string name="iptv_rec_hevc_why_no_encoder">Den här enheten har ingen HEVC-kodare i hårdvara som stöds.</string>
+    <string name="iptv_rec_hevc_why_bitrate">Den här inspelningens videobithastighet är redan låg eller kan inte mätas.</string>
+    <string name="iptv_rec_hevc_why_resolution">HEVC-kodaren i hårdvara kan inte bevara den här inspelningens upplösning och bildfrekvens.</string>
+    <string name="iptv_rec_hevc_why_space">Inte tillräckligt med tillfälligt utrymme för att optimera den här inspelningen säkert.</string>
+    <string name="iptv_rec_hevc_why_verify">Den konverterade inspelningens fragmenterade MP4 kunde inte verifieras.</string>
+    <string name="iptv_rec_hevc_why_changed">Originalinspelningen ändrades medan den optimerades.</string>
+    <string name="iptv_rec_hevc_why_not_smaller">HEVC gjorde inte den här inspelningen märkbart mindre.</string>
+    <string name="iptv_rec_hevc_why_features">Inspelningen kan inte optimeras utan att förlora funktioner.</string>
+    <string name="iptv_rec_notif_channel">Inspelningar</string>
+    <string name="iptv_rec_notif_channel_desc">Visas medan Live TV spelar in</string>
+    <string name="iptv_rec_notif_recording">Spelar in Live TV</string>
+</resources>

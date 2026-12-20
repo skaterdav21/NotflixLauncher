@@ -109,7 +109,7 @@
     <string name="error_state_fix_retry_soon">poskusite znova čez trenutek.</string>
     <string name="error_state_issue_no_metadata_any_addon">Podatkov o tem ID-ju ni bilo mogoče naložiti, ker nobeden od nameščenih dodatkov ni vrnil metapodatkov.</string>
     <string name="error_state_fix_no_metadata_any_addon">poskusite z drugim dodatkom, onemogočite možnost \"Prednost zunanjemu meta dodatku\" v nastavitvah postavitve ali preverite, ali nameščeni dodatek podpira ta ID.</string>
-    <string name="error_state_prefix_no_supported_metadata">Noben nameščen dodatek ne podpira metapodatkov za </string>
+    <string name="error_state_prefix_no_supported_metadata">"Noben nameščen dodatek ne podpira metapodatkov za "</string>
     <string name="error_state_prefix_no_addon_for_id">Noben nameščen dodatek ni mogel zagotoviti metapodatkov za id=</string>
     <string name="error_state_fix_no_supported_metadata">namestite ali posodobite dodatek, ki podpira to vrsto vsebine, in poskusite znova.</string>
     <string name="error_state_prefix_tried_meta_addons">Preizkušeni meta dodatki:</string>
@@ -135,16 +135,16 @@
     <string name="error_stream_no_supported_addon">Noben nameščen dodatek ne podpira virov za \"%1$s\".</string>
     <string name="error_stream_tried_none">Preizkušeni dodatki za vire: %1$s. Nobeden od njih ni vrnil virov za id=%2$s (vrsta=%3$s).</string>
     <string name="error_stream_tried_generic">Preizkušeni dodatki za vire: %1$s. Virov ni bilo mogoče naložiti za id=%2$s (vrsta=%3$s).</string>
-    <string name="error_stream_tried_issues">Preizkušeni dodatki za vire: %1$s. Virov ni bilo mogoče naložiti za id=%2$s (vrsta=%3$s). Težave: %4$s.</string>
-    <!-- ContinueWatchingSection -->
+    <string name="error_stream_tried_issues">Preizkušeni dodatki za vire: %1$s. Virov ni bilo mogoče naložiti za id=%2$s (vrsta=%3$s). Težave: %4$s.</string>																   
+	<!-- ContinueWatchingSection -->
     <string name="continue_watching">Nadaljuj z gledanjem</string>
     <string name="cw_upcoming">Prihajajoče</string>
     <string name="cw_next_up">Naslednje na vrsti</string>
-    <string name="cw_new_episode">Nova epizoda</string>
-    <string name="cw_new_season">Nova sezona</string>
-    <string name="cw_resume">Nadaljuj</string>
-    <string name="cw_percent_watched">%1$d%% ogledano</string>
-    <string name="cw_hours_min_left">Še %1$dh %2$dm</string>
+	<string name="cw_new_episode">Nova epizoda</string>
+    <string name="cw_new_season">Nova sezona</string>												  
+	<string name="cw_resume">Nadaljuj</string>
+	<string name="cw_percent_watched">%1$d%% ogledano</string>														 
+	<string name="cw_hours_min_left">Še %1$dh %2$dm</string>
     <string name="cw_min_left">Še %1$dm</string>
     <string name="cw_airs_date">Na sporedu %1$s</string>
     <string name="cw_airs_today">Na sporedu danes</string>
@@ -161,7 +161,7 @@
     <!-- CatalogRowSection -->
     <string name="catalog_from_addon">od %1$s</string>
     <string name="action_see_all">Prikaži vse</string>
-    <string name="action_load_more">Naloži več</string>
+	<string name="action_load_more">Naloži več</string>												  
     <!-- HeroSection -->
     <string name="hero_creator">Ustvarjalec: %1$s</string>
     <string name="hero_director">Režiser: %1$s</string>
@@ -288,7 +288,7 @@
     <string name="appearance_language_system">Sistemsko privzeto</string>
     <string name="appearance_language_dialog_title">Izberite jezik</string>
     <string name="appearance_language_restart_hint">Ponovno zaženite aplikacijo, da uveljavite spremembo jezika.</string>
-    <!-- Font -->
+	<!-- Font -->												
     <string name="appearance_font">Pisava aplikacije</string>
     <string name="appearance_font_subtitle">Izberite želeno pisavo</string>
     <string name="appearance_font_dialog_title">Izberite pisavo</string>
@@ -346,7 +346,7 @@
     <string name="licenses_attributions_libmpv_body">Uporablja se kot mehanizem za predvajanje v sistemu Android. Ovoj libmpv-android je licenciran pod licenco MIT; mpv/libmpv in priložene izvorne komponente ohranjajo svoje izvirne licenčne pogoje.</string>
 	<!-- SettingsScreen categories -->
     <string name="settings_experience">Uporabniška izkušnja</string>
-    <string name="settings_account">Račun</string>
+	<string name="settings_account">Račun</string>
     <string name="settings_profiles">Profili</string>
     <string name="settings_layout">Postavitev</string>
     <string name="settings_integration">Integracija</string>
@@ -462,8 +462,8 @@
     <string name="cd_decrease">Zmanjšaj</string>
     <string name="cd_increase">Povečaj</string>
     <string name="action_cancel">Prekliči</string>
-    <string name="action_apply">Uveljavi</string>
-    <string name="sub_opacity">Prosojnost</string>
+	<string name="action_apply">Uveljavi</string>										  
+	<string name="sub_opacity">Prosojnost</string>
     <string name="action_none">Brez</string>
 	<string name="action_close">Zapri</string>										  
 	<!-- SupportersContributorsScreen -->										 
@@ -495,7 +495,7 @@
     <string name="playback_pause_overlay_sub">Prikaži prekrivanje s podrobnostmi po 5 sekundah v pavzi.</string>
     <string name="playback_show_clock_sub">Prikaži trenutni čas in čas konca, ko so kontrole vidne.</string>
     <string name="playback_osd_clock">OSD ura</string>
-    <string name="playback_skip_intro">Preskoči uvod</string>
+	<string name="playback_skip_intro">Preskoči uvod</string>
     <string name="playback_skip_intro_sub">Uporabi introdb.app za zaznavanje uvodov in povzetkov.</string>
 	<string name="playback_auto_skip_segments">Samodejno preskakovanje</string>
     <string name="playback_auto_skip_segments_sub">Izberite, kateri segmenti se preskočijo samodejno.</string>
@@ -550,9 +550,9 @@
 	<string name="audio_preferred_lang">Prednostni jezik zvoka</string>
     <string name="audio_skip_silence">Preskoči tišino</string>
     <string name="audio_skip_silence_sub">Preskoči tihe dele zvoka med predvajanjem</string>
-    <string name="audio_remember_delay_per_device">Zapomni si zamik zvoka za vsako napravo</string>
-    <string name="audio_remember_delay_per_device_sub">Shrani in obnovi zamik zvoka v predvajalniku za trenutni zvočni izhod</string>
-    <string name="audio_advanced_section">Napredni zvok</string>
+	<string name="audio_remember_delay_per_device">Zapomni si zamik zvoka za vsako napravo</string>
+    <string name="audio_remember_delay_per_device_sub">Shrani in obnovi zamik zvoka v predvajalniku za trenutni zvočni izhod</string>																					   
+	<string name="audio_advanced_section">Napredni zvok</string>
     <string name="audio_advanced_warning">Te nastavitve lahko povzročijo težave na nekaterih napravah. Spremenite samo, če veste, kaj počnete.</string>
     <string name="audio_decoder_device_only">Samo dekoderji naprave</string>
     <string name="audio_decoder_prefer_device">Preferiraj dekoderje naprave</string>
@@ -576,6 +576,7 @@
 	<string name="audio_decoder_prefer_device_desc">Uporabi strojne dekoderje, ko so na voljo, sicer FFmpeg. Priporočeno za večino naprav.</string>
     <string name="audio_decoder_prefer_app_desc">Uporabi FFmpeg dekoderje, ko so na voljo. Boljša podpora za formate, vendar višja poraba procesorja.</string>
     <string name="audio_decoder_controls">Nadzira, ali se za zvok in video uporabljajo strojni ali programski (FFmpeg) dekoderji</string>
+
     <!-- PlaybackSubtitleSettings -->
     <string name="sub_not_set">Ni nastavljeno</string>
     <string name="sub_forced_lang">Prisiljeni</string>
@@ -774,7 +775,7 @@
     <string name="animeskip_dialog_placeholder">Vnesite ID odjemalca</string>
     <string name="animeskip_invalid_client_id">Neveljaven ID odjemalca</string>
     <string name="action_clear">Počisti</string>
-    <!-- TmdbSettingsScreen -->
+	<!-- TmdbSettingsScreen -->
     <string name="tmdb_title">Obogatitev s TMDB</string>
     <string name="tmdb_subtitle">Izberite, katera polja metapodatkov naj prihajajo iz TMDB</string>
     <string name="tmdb_enable_title">Omogoči obogatitev s TMDB</string>
@@ -791,7 +792,7 @@
     <string name="tmdb_basic_info_subtitle">Opis, žanri in ocena iz TMDB</string>
     <string name="tmdb_details_title">Podrobnosti</string>
     <string name="tmdb_details_subtitle">Čas izvajanja, datum izdaje, država in jezik iz TMDB</string>
-    <string name="tmdb_credits_title">Zasedba</string>
+	<string name="tmdb_credits_title">Zasedba</string>
     <string name="tmdb_credits_subtitle">Igralska zasedba s fotografijami, režiser in scenarist iz TMDB</string>
     <string name="tmdb_productions_title">Produkcije</string>
     <string name="tmdb_productions_subtitle">Produkcijska podjetja iz TMDB</string>
@@ -799,14 +800,14 @@
     <string name="tmdb_networks_subtitle">Televizijska mreže z logotipi iz TMDB</string>
     <string name="tmdb_episodes_title">Epizode</string>
     <string name="tmdb_episodes_subtitle">Naslovi epizod, pregledi, sličice in čas izvajanja iz TMDB</string>
-    <string name="tmdb_trailers_title">Napovedniki</string>
-    <string name="tmdb_trailers_subtitle">Kandidati za napovednike iz videoposnetkov TMDb za razdelek s podrobnostmi</string>
+	<string name="tmdb_trailers_title">Napovedniki</string>
+    <string name="tmdb_trailers_subtitle">Kandidati za napovednike iz videoposnetkov TMDb za razdelek s podrobnostmi</string>																							 
     <string name="tmdb_more_like_this_title">Podobno temu</string>
     <string name="tmdb_more_like_this_subtitle">Ozadja priporočil TMDB na strani s podrobnostmi</string>
     <string name="tmdb_collections_title">Zbirke</string>
     <string name="tmdb_collections_subtitle">TMDB filmske zbirke po vrstnem redu izdaje</string>
     <string name="tmdb_language_dialog_title">TMDB Jezik</string>
-    <!-- TraktScreen -->
+	<!-- TraktScreen -->
     <string name="trakt_description">Sinhronizirajte svoj seznam za ogled, napredek ogledov, nadaljevanje gledanja, beleženje in osebne sezname s Trakt.</string>
     <string name="trakt_connected_as">Povezan kot %1$s</string>
     <string name="trakt_awaiting_instruction">Pojdite na trakt.tv/activate in vnesite to kodo:</string>
@@ -846,7 +847,7 @@
     <string name="trakt_more_like_this_source_dialog_subtitle">Izberite vir za priporočila, ki so prikazana na straneh s podrobnostmi.</string>
     <string name="trakt_more_like_this_source_trakt">Trakt</string>
     <string name="trakt_more_like_this_source_tmdb">TMDB</string>
-    <string name="trakt_cached_label">V predpomnilniku</string>
+	<string name="trakt_cached_label">V predpomnilniku</string>
     <string name="trakt_stat_movies">Filmi</string>
     <string name="trakt_stat_shows">Serije</string>
     <string name="trakt_stat_episodes">Epizode</string>
@@ -952,14 +953,14 @@
     <string name="addon_empty">Ni nameščenih dodatkov. Dodajte enega za začetek.</string>
     <string name="addon_manage_from_phone_title">Upravljajte s telefonom</string>
     <string name="addon_manage_from_phone_subtitle">Skenirajte QR kodo za upravljanje dodatkov in domačih katalogov s telefona</string>
-    <string name="addon_manage_addons_only_from_phone_subtitle">Skenirajte kodo QR za namestitev ali odstranitev dodatkov prek telefona</string>
-    <string name="addon_manage_collections_from_phone_subtitle">Skenirajte kodo QR za upravljanje zbirk prek telefona</string>
-    <string name="addon_reorder_title">Prerazporedi domače kataloge</string>
+	<string name="addon_manage_addons_only_from_phone_subtitle">Skenirajte kodo QR za namestitev ali odstranitev dodatkov prek telefona</string>
+    <string name="addon_manage_collections_from_phone_subtitle">Skenirajte kodo QR za upravljanje zbirk prek telefona</string>																																
+	<string name="addon_reorder_title">Prerazporedi domače kataloge</string>
     <string name="addon_reorder_subtitle">Nadzira vrstni red katalogov na domačem zaslonu (Klasični + Moderni + Mrežni)</string>
     <string name="addon_qr_scan_instruction">Skenirajte s telefonom za upravljanje dodatkov in katalogov</string>
-    <string name="addon_qr_addons_only_scan_instruction">Skenirajte s telefonom za namestitev ali odstranitev dodatkov</string>
-    <string name="addon_qr_collections_scan_instruction">Skenirajte s telefonom za upravljanje zbirk</string>
-    <string name="addon_qr_close">Zapri</string>
+	<string name="addon_qr_addons_only_scan_instruction">Skenirajte s telefonom za namestitev ali odstranitev dodatkov</string>
+    <string name="addon_qr_collections_scan_instruction">Skenirajte s telefonom za upravljanje zbirk</string>																											   
+	<string name="addon_qr_close">Zapri</string>
     <string name="addon_confirm_title">Potrdi spremembe dodatkov in katalogov</string>
     <string name="addon_confirm_subtitle">S telefona so bile narejene naslednje spremembe:</string>
     <string name="addon_confirm_added">Dodano:</string>
@@ -970,17 +971,17 @@
     <string name="addon_confirm_no_changes">Ni zaznanih vidnih sprememb</string>
     <string name="addon_confirm_reject">Zavrni</string>
     <string name="addon_confirm_confirm">Potrdi</string>
-    <string name="addon_refresh_action">Osveži dodatke</string>
+	<string name="addon_refresh_action">Osveži dodatke</string>
     <string name="addon_refresh_default_subtitle">Prenesi zadnje spremembe dodatkov za trenutni profil</string>
     <string name="addon_refresh_done_subtitle">Dodatki so bili ravnokar osveženi</string>
     <string name="addon_pending_collections_updated">Zbirke so posodobljene</string>
-    <string name="addon_pending_collections_replace">Trenutne zbirke bodo zamenjane z naslednjim številom novih: %1$d</string>
-    <!-- CatalogOrderScreen -->
+    <string name="addon_pending_collections_replace">Trenutne zbirke bodo zamenjane z naslednjim številom novih: %1$d</string>														   
+	<!-- CatalogOrderScreen -->
     <string name="catalog_order_title">Prerazporedi domače kataloge</string>
     <string name="catalog_order_subtitle">To nadzira vrstni red katalogov na domačem zaslonu (Klasični + Moderni + Mrežni).</string>
     <string name="catalog_order_empty">Domači katalogi še niso na voljo.</string>
     <string name="catalog_order_follow_addons_desc">Katalogi sledijo vrstnemu redu v manifestu dodatkov. Zbirke je še vedno mogoče premikati med dodatki.</string>
-    <string name="catalog_order_disabled_on_home">Onemogočeno na domačem zaslonu</string>
+    <string name="catalog_order_disabled_on_home">Onemogočeno na domačem zaslonu</string>			   
     <string name="catalog_order_enable">Omogoči</string>
     <string name="catalog_order_disable">Onemogoči</string>
     <!-- StreamScreen -->
@@ -999,7 +1000,7 @@
     <string name="stream_player_picker_title">Kateri predvajalnik naj se uporabi?</string>
     <string name="stream_player_internal">Notranji</string>
     <string name="stream_player_external">Zunanji</string>
-    <string name="stream_filter_all">All</string>
+	<string name="stream_filter_all">All</string>											 
     <!-- PlayerScreen -->
     <string name="player_no_external_player">Zunanjega predvajalnika ni bilo mogoče najti</string>
 	<string name="player_loading_preparing">Pripravljanje predvajanja…</string>
@@ -1025,9 +1026,9 @@
     <string name="subtitle_timing_no_lines_found">Okoli tega trenutka ni bilo mogoče najti nobene vrstice podnapisov.</string>
     <string name="subtitle_timing_press_back_cancel">Pritisnite »Nazaj« za preklic</string>
     <string name="subtitle_timing_captured_at">Zajeto ob %1$s</string>
-    <string name="subtitle_timing_capturing">Zajemanje…</string>
-    <!-- ParentalGuideOverlay -->
-    <string name="parental_nudity">Gola vsebina</string>
+    <string name="subtitle_timing_capturing">Zajemanje…</string>	  
+	<!-- ParentalGuideOverlay -->													   
+	<string name="parental_nudity">Gola vsebina</string>
     <string name="parental_violence">Nasilje</string>
     <string name="parental_profanity">Vulgarno izražanje</string>
     <string name="parental_alcohol">Alkohol/Droge</string>
@@ -1036,8 +1037,8 @@
     <string name="parental_severity_moderate">Zmerno</string>
     <string name="parental_severity_mild">Blago</string>
     <string name="player_ends_at">Konča se ob %1$s</string>
-    <!-- Season/episode code shown in player UI (e.g. S01E02). %1$d = season, %2$d = episode. -->
-    <string name="season_episode_format">S%1$d E%2$d</string>
+	 <!-- Season/episode code shown in player UI (e.g. S01E02). %1$d = season, %2$d = episode. -->																							 
+	<string name="season_episode_format">S%1$d E%2$d</string>														 
     <string name="player_subtitle_delay">Zakasnitev podnapisov</string>
     <string name="player_error_title">Napaka pri predvajanju</string>
     <string name="player_go_back">Nazaj</string>
@@ -1069,14 +1070,14 @@
 	<!-- StreamSourcesSidePanel -->
     <string name="sources_title">Viri</string>
     <string name="sources_close">Zapri</string>
-    <string name="sources_playing">Predvajanje</string>
+	<string name="sources_playing">Predvajanje</string>											   
     <string name="sources_no_streams">Prenosi niso najdeni</string>
-    <!-- EpisodesSidePanel -->
+	<!-- EpisodesSidePanel -->
     <string name="episodes_panel_close">Zapri</string>
     <string name="episodes_panel_back">Nazaj</string>
     <string name="episodes_panel_no_streams">Prenosi niso najdeni</string>
     <string name="episodes_panel_no_episodes">Epizode niso na voljo</string>
-    <string name="episodes_panel_title">Epizode</string>
+	<string name="episodes_panel_title">Epizode</string>
     <string name="episodes_panel_streams_title">Viri (Streami)</string>
     <string name="player_speed_normal">Običajno</string>
     <string name="player_aspect_fit">Prilagodi (Izvirno)</string>
@@ -1115,7 +1116,7 @@
     <string name="subtitle_style_font_size">Velikost pisave</string>
     <string name="subtitle_style_bold">Krepko</string>
     <string name="subtitle_style_text_color">Barva besedila</string>
-    <string name="subtitle_style_text_opacity">Prosojnost besedila</string>
+	<string name="subtitle_style_text_opacity">Prosojnost besedila</string>		
     <string name="subtitle_style_outline">Obroba</string>
     <string name="subtitle_style_bottom_offset">Odmik od spodaj</string>
     <string name="subtitle_style_defaults">Privzeto</string>
@@ -1126,22 +1127,22 @@
     <string name="pause_cast_label">Zasedba</string>
     <string name="pause_back_to_details">Nazaj na podrobnosti</string>
     <string name="pause_as_character">kot %1$s</string>
-    <!-- PostPlayOverlay -->
+    <!-- PostPlayOverlay -->	
     <string name="next_episode_label">Naslednja epizoda</string>
-    <string name="next_episode_finding_source">Iskanje vira…</string>
+	<string name="next_episode_finding_source">Iskanje vira…</string>
     <string name="next_episode_playing_via">Predvajanje prek %1$s čez %2$ds</string>
     <string name="next_episode_play">Predvajaj</string>
     <string name="next_episode_unaired">Še ni izdano</string>
     <string name="next_episode_not_aired_yet">Naslednja epizoda še ni bila predvajana</string>
-    <string name="still_watching_title">Ali še gledate?</string>
+	<string name="still_watching_title">Ali še gledate?</string>
     <string name="still_watching_continue">Predvajaj</string>
     <string name="still_watching_exit">Izhod</string>
     <string name="still_watching_countdown">Zaustavitev čez: %1$d</string>
     <string name="still_watching_setting_title">Ali še gledate?</string>
     <string name="still_watching_setting_sub">Prikaži opozorilo po zaporedoma samodejno predvajanih epizodah.</string>
     <string name="still_watching_threshold_title">Prag epizod</string>
-    <string name="still_watching_threshold_sub">Število samodejno predvajanih epizod pred prikazom opozorila.</string>
-    <string name="skip_intro">Preskoči uvod</string>
+    <string name="still_watching_threshold_sub">Število samodejno predvajanih epizod pred prikazom opozorila.</string>		
+	<string name="skip_intro">Preskoči uvod</string>
     <string name="skip_ending">Preskoči konec</string>
     <string name="skip_recap">Preskoči obnovo</string>
     <string name="skip_generic">Preskoči</string>
@@ -1207,7 +1208,7 @@
     <string name="library_list_delete">Izbriši</string>
     <string name="library_list_close">Zapri</string>
     <string name="library_list_name_label">Ime</string>
-    <string name="library_error_list_name_required">Vnesti morate ime seznama</string>
+	<string name="library_error_list_name_required">Vnesti morate ime seznama</string>																			  
     <string name="library_list_description_label">Opis</string>
     <string name="library_list_privacy">Zasebnost</string>
     <string name="library_delete_title">Izbriši ta seznam?</string>
@@ -1221,7 +1222,7 @@
     <!-- AccountSettingsContent -->
     <string name="account_loading">Nalaganje\u2026</string>
     <string name="account_sync_description">Sinhronizirajte svojo knjižnico, napredek ogledov, dodatke in vtičnike na več napravah.</string>
-    <string name="account_sync_restart_note">Sinhronizacija med aktivnimi napravami ne poteka v realnem času. Po prijavi ali za uveljavitev sprememb, narejenih drugje, znova zaženite to napravo.</string>
+	<string name="account_sync_restart_note">Sinhronizacija med aktivnimi napravami ne poteka v realnem času. Po prijavi ali za uveljavitev sprememb, narejenih drugje, znova zaženite to napravo.</string>																																										 
     <string name="account_signin_qr_title">Prijava s QR</string>
     <string name="account_signin_qr_subtitle">Skenirajte QR kodo in dokončajte prijavo z e-pošto na telefonu</string>
     <string name="account_signed_in_label">Prijavljeni</string>
@@ -1244,8 +1245,8 @@
     <string name="auth_qr_unavailable">QR koda ni na voljo. Osvežite za ponovni poskus.</string>
     <string name="auth_qr_please_wait">Prosimo, počakajte\u2026</string>
     <string name="auth_qr_continue">Nadaljuj</string>
-    <string name="auth_qr_back">Nazaj</string>
-    <!-- SyncCodeGenerateScreen -->
+    <string name="auth_qr_back">Nazaj</string>																															
+	<!-- SyncCodeGenerateScreen -->
     <string name="sync_generate_title">Generiraj kodo za sinhronizacijo</string>
     <string name="sync_generate_subtitle">Ustvarite PIN za zaščito vaše kode za sinhronizacijo. Delite kodo s svojimi drugimi napravami.</string>
     <string name="sync_generate_code_label">Vaša koda za sinhronizacijo</string>
@@ -1270,8 +1271,8 @@
 	<string name="plugin_enable_plugins_title">Omogoči ponudnike vtičnikov</string>
     <string name="plugin_enable_plugins_subtitle">Uporabi ponudnike vtičnikov med iskanjem pretokov</string>
     <string name="plugin_group_by_repository_title">Združi ponudnike vtičnikov po repozitoriju</string>
-    <string name="plugin_group_by_repository_subtitle">V razdelku Pretoki prikaži enega ponudnika na repozitorij namesto enega na vir</string>
-    <string name="plugin_add_repository">Dodaj repozitorij</string>
+    <string name="plugin_group_by_repository_subtitle">V razdelku Pretoki prikaži enega ponudnika na repozitorij namesto enega na vir</string>																					
+	<string name="plugin_add_repository">Dodaj repozitorij</string>
     <string name="plugin_add_btn">Dodaj</string>
     <string name="plugin_manage_from_phone_title">Upravljajte s telefonom</string>
     <string name="plugin_manage_from_phone_subtitle">Skenirajte QR kodo, da dodate ali odstranite repozitorije s telefona</string>
@@ -1285,7 +1286,7 @@
     <string name="plugin_confirm_total">Skupno število repozitorijev: %1$d</string>
     <string name="plugin_confirm_reject">Zavrni</string>
     <string name="plugin_confirm_confirm">Potrdi</string>
-    <string name="plugin_url_or_short_code_placeholder">Naslov URL ali kratka koda</string>
+	<string name="plugin_url_or_short_code_placeholder">Naslov URL ali kratka koda</string>
     <string name="plugin_diagnostics_collapse">Diagnostika (kliknite za strnitev)</string>
     <string name="plugin_diagnostics_expand">Diagnostika (kliknite za razširitev)</string>
     <string name="plugin_risky_enable_title">Želite omogočiti ponudnika?</string>
@@ -1301,12 +1302,12 @@
     <string name="profile_selection_hint">Uporabite smerne tipke za izbiro profila</string>
     <string name="profile_selection_empty">Ni najdenih profilov</string>
     <string name="profile_selection_primary_badge">GLAVNI</string>
-    <string name="profile_selection_options_title">Možnosti profila</string>
+	<string name="profile_selection_options_title">Možnosti profila</string>
     <string name="profile_delete_confirm_title">Izbrišem profil?</string>
     <string name="profile_delete_confirm_subtitle">S tem boste trajno izbrisali ta profil in vse njegove podatke, vključno s knjižnico, zgodovino ogledov in nastavitvami dodatkov. Tega dejanja ni mogoče razveljaviti.</string>
     <string name="profile_delete_btn">Izbriši profil</string>
-    <string name="profile_saving">Shranjevanje\u2026</string>
-    <!-- CastDetailScreen -->
+    <string name="profile_saving">Shranjevanje\u2026</string>																	   
+	<!-- CastDetailScreen -->
     <string name="cast_detail_error">Nekaj je šlo narobe</string>
 	<string name="cast_detail_retry">Poskusi znova</string>
     <string name="cast_detail_filmography">Filmografija</string>
@@ -1337,7 +1338,7 @@
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Nalaganje ocen epizod...</string>
     <string name="ratings_unavailable">Ocene epizod niso na voljo.</string>
-    <string name="ratings_load_error">Ocen epizod ni bilo mogoče naložiti.</string>
+	<string name="ratings_load_error">Ocen epizod ni bilo mogoče naložiti.</string>																  
     <string name="ratings_season_summary">Sezona %1$d - %2$d epizod</string>
     <!-- SearchDiscoverSection -->
     <string name="discover_title">Odkrij</string>
@@ -1503,9 +1504,9 @@
     <string name="cd_expand">Razširi %1$s</string>
     <string name="cd_collapse">Strni %1$s</string>
     <string name="cd_qr_login">QR koda za prijavo</string>
-    <string name="cd_nuvio">Notflix</string>
-    <!-- Debug -->
-    <string name="debug_signin_success">Prijava uspešna</string>
+    <string name="cd_nuvio">Notflix</string>									
+	<!-- Debug -->			  
+	<string name="debug_signin_success">Prijava uspešna</string>
     <string name="debug_generate_description">Sistem debug je ustvaril %1$s element #%2$d</string>
     <string name="debug_generate_result_failed">Ni uspelo: %1$s</string>																   
 	<string name="debug_generate_library_result_added">V knjižnico je bilo dodanih toliko elementov: %1$d</string>
@@ -1980,6 +1981,8 @@
     <string name="trakt_comments_error_request_failed">Zahteva za komentarje Trakt ni uspela</string>
     <string name="trakt_library_error_fetch_list_items">Pridobivanje elementov seznama ni uspelo</string>
 
+    <string name="settings_home_screen_rows">Vrstice začetnega zaslona</string>
+    <string name="settings_home_screen_rows_subtitle">Izberite vrstni red vrstic na začetnem zaslonu</string>
     <string name="autoplay_priority_audio_languages_title">Jeziki zvoka</string>
     <string name="autoplay_priority_audio_languages_desc">Izberite enega ali več jezikov. Če ni izbran noben, je sprejet kateri koli jezik.</string>
     <string name="autoplay_priority_audio_languages_any">Kateri koli</string>
@@ -2056,8 +2059,6 @@
     <string name="notflix_billboard_info_description">Več informacij: %1$s</string>
     <string name="notflix_billboard_select">Izberi naslov %1$d od %2$d</string>
     <string name="playback_unavailable_message">Noben dodatek z viri ne more predvajati tega naslova. Namestite ga v Nastavitve › Dodatki (vodniki na r/NotflixTV).</string>
-    <string name="settings_home_screen_rows">Vrstice začetnega zaslona</string>
-    <string name="settings_home_screen_rows_subtitle">Izberite vrstni red vrstic na začetnem zaslonu</string>
     <string name="settings_p2p_cache_memory_only">Samo pomnilnik</string>
     <string name="settings_p2p_cache_memory_only_description">Podatki torrenta ostanejo v RAM-u in se nikoli ne zapišejo v shrambo. Previjanje nazaj jih znova prenese.</string>
     <string name="subtitle_style_customize_ass">Prilagodi slog ASS/SSA</string>

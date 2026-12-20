@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_vm_watch_from_rec_start">रिकॉर्डिंग की शुरुआत से देखें</string>
+    <string name="iptv_vm_rec_uses_connection">\"%1$s\" रिकॉर्ड करने में इस प्रोवाइडर का एक कनेक्शन इस्तेमाल हो रहा है। अगर यह चैनल नहीं चलता, तो आपका खाता एक बार में सिर्फ़ एक की अनुमति दे सकता है।</string>
+    <string name="iptv_vm_top_favorites">पसंदीदा में पहले से सबसे ऊपर है।</string>
+    <string name="iptv_vm_bottom_favorites">पसंदीदा में पहले से सबसे नीचे है।</string>
+    <string name="iptv_vm_top_group">इस ग्रुप में पहले से सबसे ऊपर है।</string>
+    <string name="iptv_vm_bottom_group">इस ग्रुप में पहले से सबसे नीचे है।</string>
+    <string name="iptv_vm_rec_cancelled">रिकॉर्डिंग रद्द हो गई</string>
+    <string name="iptv_vm_series_stopped">\"%1$s\" की रिकॉर्डिंग रोक दी गई</string>
+    <string name="iptv_vm_rec_stopped">रिकॉर्डिंग रुक गई। यह रिकॉर्डिंग में है।</string>
+    <string name="iptv_vm_already_recording">यह चैनल पहले से रिकॉर्ड हो रहा है</string>
+    <string name="iptv_vm_rec_is_starting">यह रिकॉर्डिंग शुरू हो रही है</string>
+    <string name="iptv_vm_rec_starting">\"%1$s\" की रिकॉर्डिंग शुरू हो रही है</string>
+    <string name="iptv_vm_rec_not_started">रिकॉर्डिंग शुरू नहीं हो सकी</string>
+    <string name="iptv_vm_rec_until_low">\"%1$s\" %2$s तक रिकॉर्ड हो रहा है। स्टोरेज कम है, इसलिए यह जल्दी रुक सकता है।</string>
+    <string name="iptv_vm_rec_until">\"%1$s\" %2$s तक रिकॉर्ड हो रहा है</string>
+    <string name="iptv_vm_storage_unavailable">स्टोरेज उपलब्ध नहीं है</string>
+    <string name="iptv_vm_rec_start_failed">\"%1$s\" की रिकॉर्डिंग शुरू नहीं हो सकी: %2$s</string>
+</resources>

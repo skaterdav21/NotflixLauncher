@@ -197,4 +197,10 @@
     <string name="iptv_od_moving_stop">Зупинити переміщення</string>
     <string name="iptv_od_moving_keep">Продовжити</string>
     <string name="iptv_od_not_connected">Не підключено · підключіть %1$s</string>
+    <string name="iptv_on_demand_choose_version">Виберіть версію</string>
+    <string name="iptv_on_demand_choose_version_hint">У вашого провайдера ця назва є більше ніж один раз.</string>
+    <string name="iptv_on_demand_search_row">\"On Demand\"</string>
+    <string name="iptv_on_demand_kind_series">"Серіали"</string>
+    <string name="iptv_on_demand_kind_movie">Фільм</string>
+    <string name="iptv_od_dl_folder_failed">Не вдалося відкрити папку завантажень.</string>
 </resources>

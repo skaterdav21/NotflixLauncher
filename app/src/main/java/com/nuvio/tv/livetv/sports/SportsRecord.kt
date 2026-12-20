@@ -1,5 +1,7 @@
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.ui.theme.NuvioColors
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -109,9 +111,9 @@ internal fun RecordDialog(
     val startAt = if (live) System.currentTimeMillis() else ev.startMs - early
     val endAt = ev.startMs + minutes * 60_000L + postMin * 60_000L
     SportsDialog(onDismiss = onDismiss, width = 560.dp, header = { GameHeaderBands(ev, hideScores) }) {
-        LiveText(sportsText(R.string.sportsui_record), color = Color.White, size = 18.sp, weight = FontWeight.Black)
+        LiveText(sportsText(R.string.sportsui_record), color = NuvioColors.TextPrimary, size = SportsType.Large, weight = FontWeight.Black)
         Spacer(Modifier.height(10.dp))
-        LiveText(sportsText(R.string.sportsui_channel_caps), color = SportsLook.Dim, size = 10.sp, weight = FontWeight.Black)
+        LiveText(sportsText(R.string.sportsui_channel_caps), color = SportsLook.Dim, size = SportsType.Tiny, weight = FontWeight.Black)
         Spacer(Modifier.height(4.dp))
         LazyColumn(Modifier.heightIn(max = 210.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             itemsIndexed(channels, key = { _, m -> m.channel.key }) { i, m ->
@@ -129,7 +131,7 @@ internal fun RecordDialog(
         LiveText(
             (if (live) sportsText(R.string.sportsui_starts_now) else sportsText(R.string.sportsui_starts_at_early, formatClock(startAt, use24h), (early / 60_000).toInt())) +
                 "  ·  " + sportsText(R.string.sportsui_ends_at, formatClock(endAt, use24h)) + (if (postMin > 0) " " + sportsText(R.string.sportsui_with_extra, postMin) else ""),
-            color = SportsLook.Dim, size = 12.sp
+            color = SportsLook.Dim, size = SportsType.Small
         )
         Spacer(Modifier.height(12.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -149,7 +151,7 @@ private fun LengthPicker(minutes: Int, onChange: (Int) -> Unit) {
         Modifier
             .fillMaxWidth()
             .clip(SportsLook.SmallShape)
-            .background(Color.White.copy(alpha = 0.05f))
+            .background(NuvioColors.TextPrimary.copy(alpha = 0.05f))
             .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(0.dp, Color.Transparent), SportsLook.SmallShape)
             .onFocusChanged { focused = it.isFocused }
             .onPreviewKeyEvent { e ->
@@ -169,16 +171,16 @@ private fun LengthPicker(minutes: Int, onChange: (Int) -> Unit) {
             .padding(horizontal = 14.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        val ink = Color.White
-        LiveText(sportsText(R.string.sportsui_record_for), color = ink, size = 15.sp, weight = FontWeight.Bold, modifier = Modifier.weight(1f))
-        LiveText("◂", color = if (focused) ink else SportsLook.Dim, size = 15.sp, weight = FontWeight.Black)
+        val ink = NuvioColors.TextPrimary
+        LiveText(sportsText(R.string.sportsui_record_for), color = ink, size = SportsType.Title, weight = FontWeight.Bold, modifier = Modifier.weight(1f))
+        LiveText("◂", color = if (focused) ink else SportsLook.Dim, size = SportsType.Title, weight = FontWeight.Black)
         Spacer(Modifier.width(10.dp))
-        LiveText(SportsRecordings.label(minutes), color = ink, size = 16.sp, weight = FontWeight.Black)
+        LiveText(SportsRecordings.label(minutes), color = ink, size = SportsType.Title, weight = FontWeight.Black)
         Spacer(Modifier.width(10.dp))
-        LiveText("▸", color = if (focused) ink else SportsLook.Dim, size = 15.sp, weight = FontWeight.Black)
+        LiveText("▸", color = if (focused) ink else SportsLook.Dim, size = SportsType.Title, weight = FontWeight.Black)
     }
 }
 
 /** The red "● REC" tag. */
 @Composable
-internal fun RecBadge() = SportsBadge("● " + sportsText(R.string.sportsui_rec), Color(0xFFE53935), Color.White)
+internal fun RecBadge() = SportsBadge("● " + sportsText(R.string.sportsui_rec), SportsLook.Live, NuvioColors.TextPrimary)

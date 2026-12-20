@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_recorder_could_not_start">Nepavyko pradėti įrašyti „%1$s“: %2$s</string>
+    <string name="iptv_recorder_no_space">Nepakanka vietos įrašyti „%1$s“</string>
+    <string name="iptv_recorder_network_nearly_full">Tinklo aplankas beveik pilnas (laisva %1$s), todėl „%2$s“ gali sustoti anksčiau</string>
+    <string name="iptv_recorder_network_unreachable">Šiuo metu nepavyko pasiekti tinklo aplanko (%1$s). „%2$s“ įrašomas šiame įrenginyje ir bus nukopijuotas, kai aplankas vėl bus pasiekiamas</string>
+    <string name="iptv_recorder_recording_elsewhere_stop">Tai įrašoma kitame televizoriuje: sustabdykite ten</string>
+    <string name="iptv_recorder_recording_elsewhere_delete">Tai vis dar įrašoma kitame televizoriuje: ištrinkite, kai baigsis</string>
+    <string name="iptv_recorder_names_not_refreshed">Įrašų pavadinimų nepavyko atnaujinti iš tinklo aplanko. Bandykite dar kartą atidaryti Įrašus</string>
+    <string name="iptv_recorder_already_moving">Įrašai jau perkeliami: palaukite, kol baigsis</string>
+    <string name="iptv_recorder_nothing_to_move">Nėra ko perkelti: jau yra %1$s</string>
+    <string name="iptv_recorder_not_enough_room">Nepakanka vietos %1$s: reikia %2$s, laisva %3$s</string>
+    <string name="iptv_recorder_title_problem">„%1$s“: %2$s</string>
+    <string name="iptv_recorder_deleted_oldest">Vietos mažai: ištrintas seniausias įrašas „%1$s“</string>
+    <string name="iptv_recorder_storage_unavailable">saugykla nepasiekiama</string>
+</resources>

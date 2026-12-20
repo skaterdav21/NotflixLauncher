@@ -2,7 +2,9 @@
 
 package com.nuvio.tv.ui.screens.setup
 
+import android.content.ComponentName
 import android.content.Context
+import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -23,6 +25,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -44,16 +47,22 @@ import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.OutlinedButton
 import androidx.tv.material3.Text
+import com.nuvio.tv.MainActivity
 import com.nuvio.tv.R
+import com.nuvio.tv.core.launcher.AccessibilityWatchdog
+import com.nuvio.tv.core.launcher.DeviceCommands
 import com.nuvio.tv.core.launcher.LauncherAccessibilityService
 import com.nuvio.tv.core.launcher.LauncherSetup
-import com.nuvio.tv.core.launcher.LocalAdbSetupFactory
+import com.nuvio.tv.core.launcher.LauncherSelfSetup
+import com.nuvio.tv.core.launcher.LauncherSetupCommands
 import com.nuvio.tv.core.notification.LauncherNotificationListenerService
+import com.nuvio.tv.core.server.DeviceIpAddress
+import com.nuvio.tv.ui.components.LauncherLogo
 import com.nuvio.tv.ui.components.brandGradientBackground
 import com.nuvio.tv.ui.components.rememberLauncherSetupState
-import com.nuvio.tv.ui.screens.settings.LocalAdbSetupDialog
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
 
 /** Whether the first-run launcher setup has been finished or skipped. Kept simple on purpose. */
 object LauncherSetupWizardPrefs {
@@ -77,6 +86,32 @@ object LauncherSetupWizardPrefs {
         runCatching { context.getSharedPreferences(FILE, Context.MODE_PRIVATE).edit().putBoolean(KEY_DONE, true).apply() }
     }
 
+    private const val KEY_SUGGESTIONS = "suggestions_offered"
+
+    /** The end-of-setup playback suggestions were shown once (they stay in Settings → Playback after that). */
+    fun suggestionsOffered(context: Context): Boolean =
+        runCatching { context.getSharedPreferences(FILE, Context.MODE_PRIVATE).getBoolean(KEY_SUGGESTIONS, false) }.getOrDefault(false)
+
+    fun markSuggestionsOffered(context: Context) {
+        runCatching { context.getSharedPreferences(FILE, Context.MODE_PRIVATE).edit().putBoolean(KEY_SUGGESTIONS, true).apply() }
+    }
+
+    /** Bumped by [openFromStart]: LauncherSetupGate shows the setup again. */
+    val openRequests = MutableStateFlow(0)
+    @Volatile private var startAtWelcome = false
+
+    /** Settings → Launcher → Home Button: the whole setup again, from its first screen. */
+    fun openFromStart(context: Context) {
+        runCatching {
+            context.getSharedPreferences(FILE, Context.MODE_PRIVATE).edit().putBoolean(KEY_DONE, false).apply()
+        }
+        startAtWelcome = true
+        openRequests.value++
+    }
+
+    /** True once after [openFromStart]: the setup opens at its first screen even when it is under way. */
+    fun takeStartAtWelcome(): Boolean = startAtWelcome.also { startAtWelcome = false }
+
     /** Shows the setup again at the checklist (not the welcome screen), e.g. after an update turned the override off. */
     fun reopen(context: Context) {
         runCatching {
@@ -88,28 +123,49 @@ object LauncherSetupWizardPrefs {
 
 private enum class SetupStepId { HOME, OVERRIDE, NOTIFICATIONS }
 
+/** Where first run is: the first screen, Nuvio sign-in (TV route), the TV's steps, then the playback suggestions. */
+private enum class Stage { WELCOME, SIGN_IN, STEPS, SUGGESTIONS, FINISH }
+
 private val PaneBackground = Color.White.copy(alpha = 0.022f)
 private val PaneBorder = Color.White.copy(alpha = 0.07f)
-private val Warning = Color(0xFFFFB74D)
 
 /**
- * First run, before the sign-in screen: walks through making this app the TV's Home screen, one step at a time.
- * Progress is read from the real system state, so it is always right after a restart or a trip to Settings.
- * Everything is optional and can be done later from Settings → Default launcher.
+ * First run: makes this app the TV's Home screen. Nuvio sign-in comes first ([needsSignIn]; [onSignInFinished] starts
+ * the account sync, so it runs while the rest of the setup does): on the phone route the setup's one QR code does both,
+ * on the TV route Nuvio's sign-in screen shows before the steps. Progress is read from the real system state, so it is
+ * always right after a restart or a trip to Settings. Everything is optional and can be done later from Settings →
+ * Launcher; "Not Now, Just Use the App" leaves it all for later.
  */
 @Composable
-fun LauncherSetupWizard(onFinished: () -> Unit) {
+fun LauncherSetupWizard(needsSignIn: Boolean, onSignInFinished: () -> Unit, onFinished: () -> Unit) {
     val context = LocalContext.current
-    // After a restart (or coming back from Settings) skip the welcome screen when setup is already under way:
+    // After a restart (or coming back from Settings) skip the first screen when setup is already under way:
     // either it was started before, or some of the system state is already in place.
-    var started by remember {
-        mutableStateOf(
+    // Opened from Settings → Launcher → Home Button: from the first screen, and Back there closes it.
+    val fromSettings = remember { LauncherSetupWizardPrefs.takeStartAtWelcome() }
+    var stage by remember {
+        val underWay = !fromSettings && (
             LauncherSetupWizardPrefs.isStarted(context) || LauncherSetup.homeAppSet(context) ||
                 LauncherAccessibilityService.isServiceEnabled(context) ||
                 LauncherNotificationListenerService.isAccessGranted(context)
-        )
+            )
+        mutableStateOf(if (underWay) Stage.STEPS else Stage.WELCOME)
     }
-    BackHandler(enabled = started) { started = false }
+    // Back from the suggestions (or the finish screen) goes to the screen before them (the phone's QR code, or the TV's steps).
+    var beforeSuggestions by remember { mutableStateOf(Stage.STEPS) }
+    fun begin() {
+        LauncherSetupWizardPrefs.markStarted(context)
+        stage = if (needsSignIn) Stage.SIGN_IN else Stage.STEPS
+    }
+    // The last screen offers to optimize the app, where the setup gave the access it needs.
+    fun goToFinish() {
+        if (canOptimizeNow(context)) stage = Stage.FINISH else onFinished()
+    }
+    fun finishSteps() {
+        beforeSuggestions = stage
+        if (LauncherSetupWizardPrefs.suggestionsOffered(context)) goToFinish() else stage = Stage.SUGGESTIONS
+    }
+    BackHandler(enabled = fromSettings && stage == Stage.WELCOME) { onFinished() }
     // Notflix Launcher: first run already looks like Notflix (red buttons, Notflix wordmark).
     com.nuvio.tv.ui.appearance.NotflixPresentationTheme(active = true) {
     Box(
@@ -118,27 +174,37 @@ fun LauncherSetupWizard(onFinished: () -> Unit) {
             .background(Color.Black)
             .brandGradientBackground()
     ) {
-        // Where the phone setup works, the first screen is its QR code: the phone does the rest, and the TV moves on
-        // by itself when it's done (PhoneSetupWelcome).
-        val phone = remember { if (started) null else com.nuvio.tv.core.launcher.PhoneSetupHost.start(context) }
-        if (!started && phone != null) {
-            PhoneSetupWelcome(
-                session = phone,
-                onTvInstead = {
-                    com.nuvio.tv.core.launcher.PhoneSetupHost.stop()
-                    LauncherSetupWizardPrefs.markStarted(context)
-                    started = true
-                },
-                onSkip = { com.nuvio.tv.core.launcher.PhoneSetupHost.stop(); onFinished() },
-                onDone = onFinished
+        when (stage) {
+            Stage.WELCOME -> {
+                // Where the phone setup works, the first screen is its QR code: the phone signs in and does the rest,
+                // and the TV moves on by itself when it's done (PhoneSetupWelcome).
+                val phone = remember { com.nuvio.tv.core.launcher.PhoneSetupHost.start(context) }
+                if (phone != null) {
+                    PhoneSetupWelcome(
+                        session = phone,
+                        needsSignIn = needsSignIn,
+                        onSignInFinished = onSignInFinished,
+                        onTvInstead = { com.nuvio.tv.core.launcher.PhoneSetupHost.stop(); begin() },
+                        onSkip = { com.nuvio.tv.core.launcher.PhoneSetupHost.stop(); onFinished() },
+                        onDone = { LauncherSetupWizardPrefs.markStarted(context); finishSteps() }
+                    )
+                } else {
+                    WelcomeScreen(onStart = { begin() }, onSkip = onFinished)
+                }
+            }
+            Stage.SIGN_IN -> com.nuvio.tv.ui.screens.account.AuthQrSignInScreen(
+                onBackPress = { stage = Stage.WELCOME },
+                onContinue = { onSignInFinished(); stage = Stage.STEPS }
             )
-        } else if (!started) {
-            WelcomeScreen(
-                onStart = { LauncherSetupWizardPrefs.markStarted(context); started = true },
-                onSkip = onFinished
+            Stage.STEPS -> SetupFlowScreen(onBack = { stage = Stage.WELCOME }, onDone = { finishSteps() })
+            Stage.SUGGESTIONS -> SetupSuggestions(
+                onBack = { stage = beforeSuggestions },
+                onDone = {
+                    LauncherSetupWizardPrefs.markSuggestionsOffered(context)
+                    goToFinish()
+                }
             )
-        } else {
-            SetupFlowScreen(onDone = onFinished)
+            Stage.FINISH -> SetupFinish(onBack = { stage = beforeSuggestions }, onDone = onFinished)
         }
     }
     }
@@ -158,7 +224,7 @@ internal fun TwoPaneLayout(
                 .padding(horizontal = 56.dp),
             verticalArrangement = Arrangement.Center
         ) {
-            com.nuvio.tv.ui.appearance.NotflixWordmark(height = 52.dp)
+            LauncherLogo(modifier = Modifier.height(72.dp))
             Spacer(Modifier.height(32.dp))
             left()
         }
@@ -226,20 +292,33 @@ private fun WelcomeScreen(onStart: () -> Unit, onSkip: () -> Unit) {
     )
 }
 
+/**
+ * The TV route: one button per step, done with the remote. When a step's button can't work on this TV (Android blocks
+ * the override switch, or there's no notification-access page), the step says why and offers the computer command
+ * ([SetupComputerStepsDialog]) or Continue. Back (on screen or the remote) goes to the step before, and from the first
+ * step to the first screen ([onBack]); a step that's already done says so, with Next. Ends ([onDone]) after the last.
+ */
 @Composable
-private fun SetupFlowScreen(onDone: () -> Unit) {
+private fun SetupFlowScreen(onBack: () -> Unit, onDone: () -> Unit) {
     val context = LocalContext.current
     val setup = rememberLauncherSetupState()
-    // Null where the on-device setup isn't available (the Play build, or before Android 11).
-    val phoneSetup = remember { LocalAdbSetupFactory.create(context) }
-    var showPhoneSetup by remember { mutableStateOf(false) }
     var revision by remember { mutableIntStateOf(0) }
+    var notificationsFailed by remember { mutableStateOf(false) }
+    var notificationsOpenedAt by remember { mutableLongStateOf(0L) }
 
-    // The phone setup and Android's own screens change things behind our back, so look again on return,
-    // and every second: the next step appears by itself as soon as the previous one is done.
+    // Android's own screens change things behind our back, so look again on return, and every second: the next step
+    // appears by itself as soon as the previous one is done.
     val lifecycleOwner = LocalLifecycleOwner.current
     DisposableEffect(lifecycleOwner) {
-        val observer = LifecycleEventObserver { _, event -> if (event == Lifecycle.Event.ON_RESUME) revision++ }
+        val observer = LifecycleEventObserver { _, event ->
+            if (event != Lifecycle.Event.ON_RESUME) return@LifecycleEventObserver
+            revision++
+            // Back within a moment, still off: the TV opened nothing usable (some just close the page at once).
+            if (notificationsOpenedAt != 0L && System.currentTimeMillis() - notificationsOpenedAt < QUICK_RETURN_MS &&
+                !LauncherNotificationListenerService.isAccessGranted(context)
+            ) notificationsFailed = true
+            notificationsOpenedAt = 0L
+        }
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
@@ -250,9 +329,9 @@ private fun SetupFlowScreen(onDone: () -> Unit) {
     val roleIgnored = remember { com.nuvio.tv.core.launcher.DebuggingStatus.homeRoleIgnored(context) }
     val homeOn = setup.isDefaultHome || roleIgnored
     // Android really sends Home here (not just "holds the role"): then the override isn't needed (and costs frame time).
-    val nativeHome = remember(revision) { com.nuvio.tv.core.launcher.LauncherSetup.isDefaultHome(context) }
+    val nativeHome = remember(revision) { LauncherSetup.isDefaultHome(context) }
     val overrideOn = setup.isAccessibilityActive || nativeHome
-    // Once the phone setup has granted the permission, notification access needs no step at all.
+    // Once the permission is granted (phone setup, or pm grant from a computer), notification access needs no step.
     val notificationsOn = remember(revision) {
         LauncherNotificationListenerService.isAccessGranted(context) || LauncherNotificationListenerService.enableDirectly(context)
     }
@@ -270,29 +349,56 @@ private fun SetupFlowScreen(onDone: () -> Unit) {
         SetupStepId.OVERRIDE to overrideOn,
         SetupStepId.NOTIFICATIONS to notificationsOn
     )
-    val current = SetupStepId.entries.firstOrNull { isDone[it] != true && it !in skipped }
-
-    val primaryFocus = remember(current) { FocusRequester() }
-    // The button may not be on screen yet (the done screen appears after the phone's setup finishes), so try again
-    // for a moment instead of giving up after one attempt.
-    LaunchedEffect(current) {
-        delay(150)
-        repeat(12) { if (runCatching { primaryFocus.requestFocus() }.isSuccess) return@LaunchedEffect; delay(150) }
+    val steps = SetupStepId.entries
+    // Opens at the first step still to do, or the first step when all are done, so they can be gone over again.
+    var position by remember { mutableIntStateOf(steps.indexOfFirst { isDone[it] != true }.coerceAtLeast(0)) }
+    val current = steps[position]
+    val currentDone = isDone[current] == true
+    fun next() {
+        val later = (position + 1..steps.lastIndex).firstOrNull { isDone[steps[it]] != true }
+        if (later == null) onDone() else position = later
+    }
+    fun back() {
+        if (position > 0) position-- else onBack()
+    }
+    BackHandler { back() }
+    // Done while it's on screen (not a step gone back to): move on by itself.
+    val doneOnArrival = remember(position) { currentDone }
+    LaunchedEffect(position, currentDone) { if (currentDone && !doneOnArrival) next() }
+    // The computer command (pm grant) lets the app switch its own override on: do it as soon as it's granted.
+    LaunchedEffect(current, revision) {
+        if (current == SetupStepId.OVERRIDE && AccessibilityWatchdog.canWriteSecureSettings(context)) LauncherSelfSetup.finish(context)
+    }
+    val failed = when (current) {
+        SetupStepId.HOME -> setup.settingsUnavailable || setup.showFallback
+        SetupStepId.OVERRIDE -> overrideBlocked
+        SetupStepId.NOTIFICATIONS -> notificationsFailed
     }
 
-    val phoneButton: @Composable (Boolean) -> Unit = { primary ->
-        if (phoneSetup != null) {
-            val modifier = Modifier.fillMaxWidth()
-            if (primary) {
-                Button(onClick = { showPhoneSetup = true }, modifier = modifier.focusRequester(primaryFocus)) {
-                    Text(stringResource(R.string.wizard_phone_setup))
-                }
-            } else {
-                OutlinedButton(onClick = { showPhoneSetup = true }, modifier = modifier) {
-                    Text(stringResource(R.string.wizard_phone_setup))
-                }
-            }
-        }
+    val primaryFocus = remember(current, failed, currentDone) { FocusRequester() }
+    val focusManager = androidx.compose.ui.platform.LocalFocusManager.current
+    LaunchedEffect(current, failed, currentDone) {
+        delay(150)
+        // When the page's focused button goes away, Compose can hand focus to the new button in the same frame it
+        // appears, before the button follows its own focus: it then has focus but draws unfocused (seen on the
+        // last page, Dec 13). Dropping focus and taking it again lets it see the change.
+        focusManager.clearFocus(force = true)
+        repeat(12) { if (primaryFocus.tryRequestFocus()) return@LaunchedEffect; delay(150) }
+    }
+
+    val ip = remember { DeviceIpAddress.get(context) }
+    val command = when (current) {
+        SetupStepId.HOME -> DeviceCommands.setHome(ComponentName(context, MainActivity::class.java).flattenToString())
+        SetupStepId.OVERRIDE -> "pm grant ${context.packageName} android.permission.WRITE_SECURE_SETTINGS"
+        SetupStepId.NOTIFICATIONS -> DeviceCommands.allowNotificationListener(
+            ComponentName(context, LauncherNotificationListenerService::class.java).flattenToString()
+        )
+    }.let { LauncherSetupCommands.adb(ip, it) }
+    var showCommand by remember { mutableStateOf(false) }
+    val skip: () -> Unit = { skipped = skipped + current; next() }
+    fun openNotifications() {
+        if (LauncherNotificationListenerService.openAccessSettings(context)) notificationsOpenedAt = System.currentTimeMillis()
+        else notificationsFailed = true
     }
 
     TwoPaneLayout(
@@ -311,100 +417,90 @@ private fun SetupFlowScreen(onDone: () -> Unit) {
         },
         right = {
             if (overrideLost && !overrideOn) {
-                Text(stringResource(R.string.wizard_override_lost), style = MaterialTheme.typography.bodyMedium, color = Warning)
+                Text(stringResource(R.string.wizard_override_lost), style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.Warning)
                 Spacer(Modifier.height(16.dp))
             }
             when (current) {
-                SetupStepId.HOME -> {
-                    StepHeader(1, stringResource(R.string.setup_home_title), stringResource(R.string.setup_home_body))
-                    Button(onClick = { setup.requestDefaultHome() }, modifier = Modifier.fillMaxWidth().focusRequester(primaryFocus)) {
-                        Text(stringResource(R.string.wizard_make_home))
-                    }
-                    SkipButton { skipped = skipped + SetupStepId.HOME }
+                SetupStepId.HOME -> StepHeader(1, stringResource(R.string.setup_home_title), stringResource(R.string.setup_home_body))
+                SetupStepId.OVERRIDE -> StepHeader(2, stringResource(R.string.setup_override_title), stringResource(R.string.setup_override_body))
+                SetupStepId.NOTIFICATIONS -> StepHeader(3, stringResource(R.string.setup_notifications_title), stringResource(R.string.setup_notifications_body))
+            }
+            if (currentDone) {
+                Text(stringResource(R.string.setup_step_done), style = MaterialTheme.typography.bodyLarge, color = NuvioTheme.colors.TextPrimary)
+                Spacer(Modifier.height(20.dp))
+                Button(onClick = { next() }, modifier = Modifier.fillMaxWidth().focusRequester(primaryFocus)) {
+                    Text(stringResource(R.string.setup_next))
                 }
-                SetupStepId.OVERRIDE -> {
-                    StepHeader(2, stringResource(R.string.setup_override_title), stringResource(R.string.setup_override_body))
-                    if (overrideBlocked && phoneSetup != null) {
-                        // The switch on this TV will not stay on: lead with the way that works.
-                        Text(stringResource(R.string.setup_override_blocked), style = MaterialTheme.typography.bodyMedium, color = Warning)
-                        Spacer(Modifier.height(16.dp))
-                        phoneButton(true)
+            } else if (failed) {
+                Text(
+                    stringResource(
+                        when (current) {
+                            SetupStepId.HOME -> R.string.setup_home_unavailable
+                            SetupStepId.OVERRIDE -> R.string.setup_override_blocked
+                            SetupStepId.NOTIFICATIONS -> R.string.setup_notifications_unavailable
+                        }
+                    ),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = NuvioTheme.colors.Warning
+                )
+                Spacer(Modifier.height(8.dp))
+                Text(stringResource(R.string.setup_step_failed_hint), style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary)
+                Spacer(Modifier.height(20.dp))
+                Button(onClick = { showCommand = true }, modifier = Modifier.fillMaxWidth().focusRequester(primaryFocus)) {
+                    Text(stringResource(R.string.setup_show_computer_steps))
+                }
+                Spacer(Modifier.height(10.dp))
+                OutlinedButton(onClick = skip, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.setup_continue))
+                }
+            } else {
+                Button(
+                    onClick = {
+                        when (current) {
+                            SetupStepId.HOME -> setup.requestDefaultHome()
+                            SetupStepId.OVERRIDE -> setup.openAccessibilitySettings()
+                            SetupStepId.NOTIFICATIONS -> openNotifications()
+                        }
+                    },
+                    modifier = Modifier.fillMaxWidth().focusRequester(primaryFocus)
+                ) {
+                    Text(
+                        stringResource(
+                            when (current) {
+                                SetupStepId.HOME -> R.string.wizard_make_home
+                                SetupStepId.OVERRIDE -> R.string.wizard_turn_on_override
+                                SetupStepId.NOTIFICATIONS -> R.string.setup_open_notifications
+                            }
+                        )
+                    )
+                }
+                when (current) {
+                    SetupStepId.OVERRIDE -> {
                         Spacer(Modifier.height(10.dp))
-                        OutlinedButton(onClick = { setup.openAccessibilitySettings() }, modifier = Modifier.fillMaxWidth()) {
-                            Text(stringResource(R.string.setup_try_on_tv))
-                        }
-                    } else {
-                        Button(onClick = { setup.openAccessibilitySettings() }, modifier = Modifier.fillMaxWidth().focusRequester(primaryFocus)) {
-                            Text(stringResource(R.string.wizard_turn_on_override))
-                        }
-                        if (phoneSetup != null) {
-                            Spacer(Modifier.height(10.dp))
-                            phoneButton(false)
-                            Spacer(Modifier.height(8.dp))
-                            Text(stringResource(R.string.setup_override_phone_hint), style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary)
-                        }
+                        Text(stringResource(R.string.setup_override_note), style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary)
                     }
-                    Spacer(Modifier.height(10.dp))
-                    Text(stringResource(R.string.setup_override_note), style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary)
-                    SkipButton { skipped = skipped + SetupStepId.OVERRIDE }
-                }
-                SetupStepId.NOTIFICATIONS -> {
-                    StepHeader(3, stringResource(R.string.setup_notifications_title), stringResource(R.string.setup_notifications_body))
-                    // The TV's Notification access page can't be driven with the remote on some devices, so when the
-                    // phone setup is available it leads, and the page is the fallback.
-                    if (phoneSetup != null) {
-                        phoneButton(true)
-                        Spacer(Modifier.height(8.dp))
-                        Text(stringResource(R.string.setup_notifications_phone_hint), style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary)
-                        Spacer(Modifier.height(12.dp))
-                        OutlinedButton(
-                            onClick = { LauncherNotificationListenerService.openAccessSettings(context) },
-                            modifier = Modifier.fillMaxWidth()
-                        ) { Text(stringResource(R.string.setup_open_notifications)) }
-                    } else {
-                        Button(
-                            onClick = { LauncherNotificationListenerService.openAccessSettings(context) },
-                            modifier = Modifier.fillMaxWidth().focusRequester(primaryFocus)
-                        ) { Text(stringResource(R.string.setup_open_notifications)) }
+                    SetupStepId.NOTIFICATIONS -> {
                         Spacer(Modifier.height(8.dp))
                         Text(stringResource(R.string.setup_notifications_hint), style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary)
                     }
-                    SkipButton { skipped = skipped + SetupStepId.NOTIFICATIONS }
+                    SetupStepId.HOME -> Unit
                 }
-                null -> {
-                    val all = isDone.values.all { it }
-                    Text(
-                        stringResource(if (all) R.string.setup_done_title else R.string.setup_partial_title),
-                        style = MaterialTheme.typography.headlineMedium,
-                        color = NuvioTheme.colors.TextPrimary
-                    )
-                    Spacer(Modifier.height(12.dp))
-                    Text(
-                        stringResource(if (all) R.string.setup_done_body else R.string.setup_partial_body),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = NuvioTheme.colors.TextSecondary
-                    )
-                    Spacer(Modifier.height(28.dp))
-                    Button(onClick = onDone, modifier = Modifier.fillMaxWidth().focusRequester(primaryFocus)) {
-                        Text(stringResource(R.string.wizard_continue))
-                    }
-                }
+                SkipButton(skip)
             }
-            if (current != null) {
-                Spacer(Modifier.height(20.dp))
-                Text(stringResource(R.string.wizard_later), style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary)
+            Spacer(Modifier.height(10.dp))
+            OutlinedButton(onClick = { back() }, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.setup_back))
             }
+            Spacer(Modifier.height(20.dp))
+            Text(stringResource(R.string.wizard_later), style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary)
         }
     )
 
-    if (showPhoneSetup && phoneSetup != null) {
-        LocalAdbSetupDialog(
-            setup = phoneSetup,
-            onDismiss = { showPhoneSetup = false; revision++ },
-            onFinished = { showPhoneSetup = false; revision++ }
-        )
-    }
+    if (showCommand) SetupComputerStepsDialog(command = command, onDismiss = { showCommand = false })
 }
+
+/** How soon after opening a Settings page a return with nothing changed counts as "the page didn't open". */
+private const val QUICK_RETURN_MS = 2_000L
 
 @Composable
 private fun StepHeader(number: Int, title: String, body: String) {

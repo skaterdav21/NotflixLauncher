@@ -7,4 +7,15 @@
     <string name="iptv_keyword_recording_dialog_duplicate">Cet enregistrement par mot-clé existe déjà sur cette chaîne.</string>
     <string name="iptv_keyword_recording_dialog_invalid">Entrez un mot ou une expression avec au moins une lettre ou un chiffre.</string>
     <string name="iptv_keyword_recording_dialog_save_failed">Impossible d’enregistrer l’enregistrement par mot-clé. Réessayez.</string>
+    <string name="iptv_manual_rec_schedule_a_recording">Programmer un enregistrement</string>
+    <string name="iptv_manual_rec_change_the_highlighted_setting">◀ ▶ changer le réglage surligné</string>
+    <string name="iptv_manual_rec_schedule">Programme</string>
+    <string name="iptv_manual_rec_cancel">Annuler</string>
+    <string name="iptv_manual_rec_start_time">Heure de début</string>
+    <string name="iptv_manual_rec_recording_name">Nom de l’enregistrement</string>
+    <string name="iptv_manual_rec_repeat_on">Répéter le</string>
+    <string name="iptv_manual_rec_ok_ticks_a_day">OK coche un jour</string>
+    <string name="iptv_manual_rec_new_recording">Nouvel enregistrement</string>
+    <string name="iptv_manual_rec_your_favorites_and_recent_channels_for_any_other">Vos favoris et vos chaînes récentes. Pour toute autre chaîne, maintenez-la enfoncée dans le guide et choisissez Programmer un enregistrement.</string>
+    <string name="iptv_manual_rec_no_favorites_or_recent_channels_yet">Aucun favori ni chaîne récente pour le moment.</string>
 </resources>

@@ -24,6 +24,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
+import com.nuvio.tv.data.local.setSubtitleFontId
 
 data class SubtitleFontImportState(
     val isActive: Boolean = false,

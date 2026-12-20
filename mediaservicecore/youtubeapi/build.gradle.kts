@@ -4,6 +4,8 @@ plugins {
 }
 
 android {
+    // Sources: SmartTube's, pinned, with ours on top (root build.gradle.kts, prepareEngineSources).
+    sourceSets["main"].java.srcDir(rootProject.layout.buildDirectory.dir("engine/youtubeapi"))
     namespace = "com.liskovsoft.youtubeapi"
     compileSdk = 36
     defaultConfig { minSdk = 24 }
@@ -37,3 +39,5 @@ dependencies {
 }
 
 kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_1_8) } }
+
+tasks.named("preBuild") { dependsOn(":prepareEngineSources") }

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_rec_hevc_kept_shared">Original behalten: Aufnahmen im geteilten Ordner werden auf diesem TV nicht umgewandelt</string>
+    <string name="iptv_rec_hevc_couldnt_queue">HEVC-Umwandlung konnte nicht in die Warteschlange: %1$s</string>
+    <string name="iptv_rec_hevc_storage_unavailable">Speicher nicht verfügbar</string>
+    <string name="iptv_rec_hevc_cancelled">Umwandlung abgebrochen; Original behalten</string>
+    <string name="iptv_rec_hevc_paused">Pausiert: Aufnahmeoptimierung ist aus</string>
+    <string name="iptv_rec_hevc_waiting">Wartet, bis Wiedergabe und Aufnahme stoppen</string>
+    <string name="iptv_rec_hevc_kept_original">Original behalten: %1$s</string>
+    <string name="iptv_rec_hevc_preparing">HEVC-Umwandlung wird vorbereitet</string>
+    <string name="iptv_rec_hevc_converting">Wird in HEVC umgewandelt</string>
+    <string name="iptv_rec_hevc_saved">%1$s mit HEVC gespeichert</string>
+    <string name="iptv_rec_hevc_couldnt_finish">HEVC-Umwandlung konnte nicht abgeschlossen werden: %1$s</string>
+    <string name="iptv_rec_hevc_conversion_failed">Umwandlung fehlgeschlagen</string>
+    <string name="iptv_rec_hevc_temp_files">Temporäre Umwandlungsdateien konnten nicht entfernt werden; Original behalten</string>
+    <string name="iptv_rec_hevc_why_android">HEVC-Optimierung braucht Android 10 oder neuer.</string>
+    <string name="iptv_rec_hevc_why_no_encoder">Dieses Gerät hat keinen unterstützten Hardware-HEVC-Encoder.</string>
+    <string name="iptv_rec_hevc_why_bitrate">Die Video-Bitrate dieser Aufnahme ist bereits niedrig oder kann nicht gemessen werden.</string>
+    <string name="iptv_rec_hevc_why_resolution">Der Hardware-HEVC-Encoder kann Auflösung und Bildrate dieser Aufnahme nicht erhalten.</string>
+    <string name="iptv_rec_hevc_why_space">Nicht genug temporärer Speicher, um diese Aufnahme sicher zu optimieren.</string>
+    <string name="iptv_rec_hevc_why_verify">Das fragmentierte MP4 der umgewandelten Aufnahme konnte nicht geprüft werden.</string>
+    <string name="iptv_rec_hevc_why_changed">Die Originalaufnahme hat sich während der Optimierung geändert.</string>
+    <string name="iptv_rec_hevc_why_not_smaller">HEVC hat diese Aufnahme nicht deutlich kleiner gemacht.</string>
+    <string name="iptv_rec_hevc_why_features">Die Aufnahme kann ohne Funktionsverlust nicht optimiert werden.</string>
+    <string name="iptv_rec_notif_channel">"Aufnahmen"</string>
+    <string name="iptv_rec_notif_channel_desc">Wird gezeigt, während Live TV aufnimmt</string>
+    <string name="iptv_rec_notif_recording">Live TV wird aufgenommen</string>
+</resources>

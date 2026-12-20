@@ -108,7 +108,7 @@
 <string name="error_state_fix_retry_soon">riprova tra un attimo.</string>
 <string name="error_state_issue_no_metadata_any_addon">Impossibile caricare i dettagli per questo ID: nessun addon installato ha restituito metadati.</string>
 <string name="error_state_fix_no_metadata_any_addon">prova un altro addon, disattiva \"Preferisci meta da addon esterni\" nelle impostazioni Layout o verifica che un addon installato supporti questo ID.</string>
-<string name="error_state_prefix_no_supported_metadata">Nessun addon installato supporta i metadati per </string>
+<string name="error_state_prefix_no_supported_metadata">"Nessun addon installato supporta i metadati per "</string>
 <string name="error_state_prefix_no_addon_for_id">Nessun addon installato può fornire metadati per id=</string>
 <string name="error_state_fix_no_supported_metadata">installa o aggiorna un addon che supporti questo tipo di contenuto, poi riprova.</string>
 <string name="error_state_prefix_tried_meta_addons">Addon meta provati:</string>
@@ -155,9 +155,9 @@
         <item quantity="other">In onda tra %d giorni</item>
     </plurals>
     <!-- Short versions for compact card styles (wide/poster) -->
-    <string name="cw_airs_date_short">%1$s</string>
-    <string name="cw_airs_today_short">Oggi</string>
-    <string name="cw_airs_tomorrow_short">Domani</string>
+<string name="cw_airs_date_short">%1$s</string>
+<string name="cw_airs_today_short">Oggi</string>
+<string name="cw_airs_tomorrow_short">Domani</string>
     <plurals name="cw_airs_in_days_short">
         <item quantity="one">Tra %d giorno</item>
         <item quantity="other">Tra %d giorni</item>
@@ -286,15 +286,15 @@
 <string name="tmdb_entity_empty_subtitle">TMDB non ha titoli consultabili per questa selezione.</string>
 <string name="episodes_unavailable">Non disponibile</string>
     <!-- Status labels for series (some languages need gendered forms) -->
-    <string name="series_status_ended">Conclusa</string>
-    <string name="series_status_continuing">In corso</string>
-    <string name="series_status_current">In corso</string>
-    <string name="series_status_cancelled">Cancellata</string>
-    <string name="series_status_released">Uscita</string>
-    <string name="series_status_planned">Pianificata</string>
-    <string name="series_status_rumored">Solo voci</string>
-    <string name="series_status_in_production">In produzione</string>
-    <string name="series_status_post_production">Post-produzione</string>
+<string name="series_status_ended">Conclusa</string>
+<string name="series_status_continuing">In corso</string>
+<string name="series_status_current">In corso</string>
+<string name="series_status_cancelled">Cancellata</string>
+<string name="series_status_released">Uscita</string>
+<string name="series_status_planned">Pianificata</string>
+<string name="series_status_rumored">Solo voci</string>
+<string name="series_status_in_production">In produzione</string>
+<string name="series_status_post_production">Post-produzione</string>
     <!-- Status labels for movies (allows gendered translations in languages that need it) -->
 <string name="movie_status_ended">Concluso</string>
 <string name="movie_status_continuing">In corso</string>
@@ -423,7 +423,6 @@
 <string name="settings_layout">Aspetto</string>
 <string name="settings_content_discovery">Contenuti e scoperta</string>
 <string name="settings_content_discovery_subtitle">Add-on, plugin, cataloghi e sorgenti di scoperta</string>
-<string name="settings_content_discovery_addons_subtitle">Gestisci add-on, ordine dei cataloghi e collezioni</string>
 <string name="settings_content_discovery_plugins_subtitle">Gestisci repository e provider di stream</string>
 <string name="settings_integration">Integrazioni</string>
 <string name="settings_playback">Riproduzione</string>
@@ -1366,13 +1365,13 @@
 
 
     <!-- Essential addon setup wizard -->
-    <string name="essential_addon_setup_title">Configura gli add-on</string>
-    <string name="essential_addon_setup_subtitle">Installa un add-on per iniziare lo streaming. Puoi aggiungerne altri in seguito dalla sezione Add-on.</string>
-    <string name="essential_addon_show_qr">Mostra QR</string>
+<string name="essential_addon_setup_title">Configura gli add-on</string>
+<string name="essential_addon_setup_subtitle">Installa un add-on per iniziare lo streaming. Puoi aggiungerne altri in seguito dalla sezione Add-on.</string>
+<string name="essential_addon_show_qr">Mostra QR</string>
     <!-- Collection editor fallbacks -->
-    <string name="collection_editor_no_trakt_lists_found">Nessuna lista Trakt trovata</string>
-    <string name="collection_editor_untitled_folder">Cartella senza titolo</string>
-    <string name="collection_editor_untitled_collection">Collezione senza titolo</string>
+<string name="collection_editor_no_trakt_lists_found">Nessuna lista Trakt trovata</string>
+<string name="collection_editor_untitled_folder">Cartella senza titolo</string>
+<string name="collection_editor_untitled_collection">Collezione senza titolo</string>
     <!-- AddonManagerScreen -->
 <string name="addon_title">Addon</string>
 <string name="addon_readonly_notice">Stai usando gli addon del profilo principale, non possono essere modificati</string>
@@ -1480,28 +1479,28 @@
 <string name="subtitle_timing_capturing">Cattura in corso…</string>
 
     <!-- ParentalGuideOverlay -->
-    <string name="parental_nudity">Nudità</string>
-    <string name="parental_violence">Violenza</string>
-    <string name="parental_profanity">Volgarità</string>
-    <string name="parental_alcohol">Alcol/Droga</string>
-    <string name="parental_frightening">Paura</string>
-    <string name="parental_severity_severe">Severa</string>
-    <string name="parental_severity_moderate">Moderata</string>
-    <string name="parental_severity_mild">Lieve</string>
-    <string name="player_ends_at">Finisce alle: %1$s</string>
-    <string name="player_live_watched">LIVE  %1$s</string>
+<string name="parental_nudity">Nudità</string>
+<string name="parental_violence">Violenza</string>
+<string name="parental_profanity">Volgarità</string>
+<string name="parental_alcohol">Alcol/Droga</string>
+<string name="parental_frightening">Paura</string>
+<string name="parental_severity_severe">Severa</string>
+<string name="parental_severity_moderate">Moderata</string>
+<string name="parental_severity_mild">Lieve</string>
+<string name="player_ends_at">Finisce alle: %1$s</string>
+<string name="player_live_watched">LIVE  %1$s</string>
     <!-- Season/episode code shown in player UI (e.g. S01E02). %1$d = season, %2$d = episode. -->
-    <string name="season_episode_format">S%1$d E%2$d</string>
-    <string name="player_subtitle_delay">Ritardo sottotitoli</string>
-    <string name="player_error_title">Errore di riproduzione</string>
-    <string name="player_go_back">Torna indietro</string>
-    <string name="player_report_issue">Segnala problema</string>
-    <string name="player_report_issue_sending">Invio del resoconto di riproduzione...</string>
-    <string name="player_report_issue_sending_button">Invio...</string>
-    <string name="player_report_issue_sent">Resoconto inviato: %1$s</string>
-    <string name="player_report_issue_sent_button">Resoconto inviato</string>
-    <string name="player_report_issue_failed">Impossibile inviare il resoconto</string>
-    <string name="player_report_loading_issue">Segnala problema di caricamento</string>
+<string name="season_episode_format">S%1$d E%2$d</string>
+<string name="player_subtitle_delay">Ritardo sottotitoli</string>
+<string name="player_error_title">Errore di riproduzione</string>
+<string name="player_go_back">Torna indietro</string>
+<string name="player_report_issue">Segnala problema</string>
+<string name="player_report_issue_sending">Invio del resoconto di riproduzione...</string>
+<string name="player_report_issue_sending_button">Invio...</string>
+<string name="player_report_issue_sent">Resoconto inviato: %1$s</string>
+<string name="player_report_issue_sent_button">Resoconto inviato</string>
+<string name="player_report_issue_failed">Impossibile inviare il resoconto</string>
+<string name="player_report_loading_issue">Segnala problema di caricamento</string>
     <plurals name="player_report_loading_issue_prompt">
         <item quantity="one">Ancora in caricamento da %1$d secondo</item>
         <item quantity="other">Ancora in caricamento da %1$d secondi</item>
@@ -1771,8 +1770,9 @@
 <string name="cloud_library_type_files">File</string>
 
     <!-- Cloud library repository errors -->
-    <string name="cloud_library_error_provider_unavailable">La libreria cloud non è disponibile per %1$s.</string>
-    <string name="cloud_library_error_disabled">La libreria cloud è disattivata.</string>
+<string name="cloud_library_error_provider_unavailable">La libreria cloud non è disponibile per %1$s.</string>
+<string name="cloud_library_error_disabled">La libreria cloud è disattivata.</string>
+
     <!-- AccountSettingsContent -->
 <string name="account_loading">Caricamento\u2026</string>
 <string name="account_sync_description">Sincronizza la tua libreria, l\'avanzamento della visione, gli addon e i plugin su tutti i tuoi dispositivi.</string>
@@ -1963,33 +1963,38 @@
 <string name="update_latest_version">Stai usando l\'ultima versione.</string>
 <string name="update_unknown_sources">Consenti l\'installazione da sorgenti sconosciute per continuare.</string>
     <!-- AccountScreen -->
-    <string name="account_title">Account</string>
-    <string name="account_sign_in_description">Accedi per sincronizzare libreria, avanzamento visione, addon e plugin tra i dispositivi. La libreria usa Notflix Sync quando Trakt non è collegato; l\'avanzamento visione può usare Trakt o Notflix Sync.</string>
-    <string name="account_sync_code_title">Codice di sincronizzazione</string>
-    <string name="account_sync_code_description">Sincronizza su tutti i dispositivi senza creare un account.</string>
-    <string name="account_linked_devices">Dispositivi collegati (%1$d)</string>
-    <string name="account_no_linked_devices">Nessun dispositivo collegato</string>
-    <string name="account_unlink">Scollega</string>
+<string name="account_title">Account</string>
+<string name="account_sign_in_description">Accedi per sincronizzare libreria, avanzamento visione, addon e plugin tra i dispositivi. La libreria usa Notflix Sync quando Trakt non è collegato; l\'avanzamento visione può usare Trakt o Notflix Sync.</string>
+<string name="account_sync_code_title">Codice di sincronizzazione</string>
+<string name="account_sync_code_description">Sincronizza su tutti i dispositivi senza creare un account.</string>
+<string name="account_linked_devices">Dispositivi collegati (%1$d)</string>
+<string name="account_no_linked_devices">Nessun dispositivo collegato</string>
+<string name="account_unlink">Scollega</string>
+
     <!-- EpisodeRatingsSection -->
-    <string name="ratings_loading">Caricamento valutazioni episodi\u2026</string>
-    <string name="ratings_unavailable">Valutazioni episodi non disponibili.</string>
-    <string name="ratings_load_error">Impossibile caricare le valutazioni degli episodi.</string>
-    <string name="ratings_season_summary">Stagione %1$d - %2$d episodi</string>
+<string name="ratings_loading">Caricamento valutazioni episodi\u2026</string>
+<string name="ratings_unavailable">Valutazioni episodi non disponibili.</string>
+<string name="ratings_load_error">Impossibile caricare le valutazioni degli episodi.</string>
+<string name="ratings_season_summary">Stagione %1$d - %2$d episodi</string>
+
     <!-- SearchDiscoverSection -->
-    <string name="discover_title">Scopri</string>
-    <string name="discover_load_more">Carica altri</string>
-    <string name="discover_loading">Caricamento\u2026</string>
-    <string name="discover_filter_type">Tipo</string>
-    <string name="discover_filter_catalog">Catalogo</string>
-    <string name="discover_filter_genre">Genere</string>
-    <string name="discover_select_catalog">Seleziona</string>
-    <string name="discover_genre_default">Predefinito</string>
-    <string name="discover_empty_no_catalog_title">Seleziona un catalogo</string>
-    <string name="discover_empty_no_catalog_subtitle">Scegli un catalogo da sfogliare</string>
-    <string name="discover_empty_no_content_title">Nessun contenuto trovato</string>
-    <string name="discover_empty_no_content_subtitle">Prova un genere o un catalogo differente</string>
+<string name="discover_title">Scopri</string>
+<string name="discover_load_more">Carica altri</string>
+<string name="discover_loading">Caricamento\u2026</string>
+<string name="discover_filter_type">Tipo</string>
+<string name="discover_filter_catalog">Catalogo</string>
+<string name="discover_filter_genre">Genere</string>
+<string name="discover_select_catalog">Seleziona</string>
+<string name="discover_genre_default">Predefinito</string>
+<string name="discover_empty_no_catalog_title">Seleziona un catalogo</string>
+<string name="discover_empty_no_catalog_subtitle">Scegli un catalogo da sfogliare</string>
+<string name="discover_empty_no_content_title">Nessun contenuto trovato</string>
+<string name="discover_empty_no_content_subtitle">Prova un genere o un catalogo differente</string>
+
     <!-- AddonManagerScreen -->
+
     <!-- PluginScreen -->
+
     <!-- ProfileSettingsContent -->
 
     <!-- PlaybackAudioSettings -->
@@ -2032,62 +2037,76 @@
 <string name="update_install">Installa</string>
 
     <!-- Update flow errors -->
-    <string name="update_error_check_failed">Controllo aggiornamento fallito</string>
-    <string name="update_error_download_failed">Download fallito</string>
-    <string name="update_error_apk_missing">Il file scaricato è mancante</string>
+<string name="update_error_check_failed">Controllo aggiornamento fallito</string>
+<string name="update_error_download_failed">Download fallito</string>
+<string name="update_error_apk_missing">Il file scaricato è mancante</string>
+
     <!-- Profile PIN errors -->
-    <string name="profile_pin_save_error">Impossibile salvare il PIN. Riprova.</string>
-    <string name="profile_pin_locked">Il profilo è bloccato. Riprova tra %1$ds.</string>
-    <string name="profile_pin_invalid">PIN non valido. Riprova.</string>
-    <string name="profile_pin_verify_error">Impossibile verificare il PIN. Riprova.</string>
-    <string name="profile_pin_incorrect">Il PIN attuale non è corretto.</string>
-    <string name="profile_pin_current_required">Questo profilo ha già un PIN. Inserisci il PIN attuale per modificarlo.</string>
+<string name="profile_pin_save_error">Impossibile salvare il PIN. Riprova.</string>
+<string name="profile_pin_locked">Il profilo è bloccato. Riprova tra %1$ds.</string>
+<string name="profile_pin_invalid">PIN non valido. Riprova.</string>
+<string name="profile_pin_verify_error">Impossibile verificare il PIN. Riprova.</string>
+<string name="profile_pin_incorrect">Il PIN attuale non è corretto.</string>
+<string name="profile_pin_current_required">Questo profilo ha già un PIN. Inserisci il PIN attuale per modificarlo.</string>
+
     <!-- Account Screen -->
+
     <!-- Sync screens -->
+
     <!-- Search -->
-    <string name="discover_disabled_title">Scopri è disattivato</string>
-    <string name="discover_disabled_subtitle">Abilita Scopri nelle impostazioni</string>
+<string name="discover_disabled_title">Scopri è disattivato</string>
+<string name="discover_disabled_subtitle">Abilita Scopri nelle impostazioni</string>
+
     <!-- Library -->
+
     <!-- Error messages (shared) -->
-    <string name="error_network_required">Connettiti al Wi-Fi o Ethernet per usare questa funzione</string>
-    <string name="error_server_ports_unavailable">Impossibile avviare il server. Tutte le porte sono in uso.</string>
+<string name="error_network_required">Connettiti al Wi-Fi o Ethernet per usare questa funzione</string>
+<string name="error_server_ports_unavailable">Impossibile avviare il server. Tutte le porte sono in uso.</string>
+
     <!-- Plugin errors -->
-    <string name="plugin_repo_added_with_providers">Aggiunto %1$s con %2$d provider</string>
-    <string name="plugin_repo_removed">Repository rimosso</string>
-    <string name="plugin_repo_refreshed">Repository aggiornato</string>
+<string name="plugin_repo_added_with_providers">Aggiunto %1$s con %2$d provider</string>
+<string name="plugin_repo_removed">Repository rimosso</string>
+<string name="plugin_repo_refreshed">Repository aggiornato</string>
+
     <!-- Trakt errors -->
-    <string name="trakt_error_code_expired">Codice dispositivo scaduto. Ricomincia.</string>
-    <string name="trakt_error_code_used">Codice dispositivo già usato. Ricomincia.</string>
-    <string name="trakt_error_denied">Autorizzazione negata su Trakt.</string>
-    <string name="trakt_error_missing_credentials">Credenziali TRAKT mancanti</string>
-    <string name="trakt_error_network_retry">Errore di rete, riprova</string>
-    <string name="trakt_error_network_will_retry">Errore di rete, nuovo tentativo in corso</string>
-    <string name="trakt_error_rate_limited_minutes">Trakt sta limitando le richieste. Riprova tra circa %1$d min</string>
-    <string name="trakt_error_failed_start_code">Impossibile avviare l\'autenticazione Trakt (%1$d)</string>
-    <string name="trakt_error_no_active_device_code">Nessun codice dispositivo Trakt attivo</string>
-    <string name="trakt_error_invalid_device_code">Codice dispositivo non valido</string>
-    <string name="trakt_error_token_polling_failed_code">Polling del token fallito (%1$d)</string>
-    <string name="trakt_error_public_request_failed">Richiesta Trakt fallita</string>
-    <string name="trakt_error_list_not_found_or_private">Lista Trakt non trovata o non pubblica</string>
-    <string name="trakt_error_rate_limit_reached">Limite di richieste Trakt raggiunto</string>
-    <string name="trakt_status_enter_activation_code">Inserisci il codice su trakt.tv/activate</string>
-    <string name="trakt_status_syncing">Sincronizzazione in corso…</string>
-    <string name="trakt_status_sync_completed">Sincronizzazione completata</string>
-    <string name="trakt_status_disconnected">Disconnesso da Trakt</string>
-    <string name="trakt_status_cw_window_updated">Finestra \"Continua a guardare\" aggiornata</string>
-    <string name="trakt_status_rate_limited_slowing_polling">Limite raggiunto, rallentamento del polling…</string>
-    <string name="trakt_user_fallback">Utente Trakt</string>
-    <string name="trakt_error_failed_start">Impossibile avviare l\'autenticazione Trakt</string>
+
+<string name="trakt_error_code_expired">Codice dispositivo scaduto. Ricomincia.</string>
+<string name="trakt_error_code_used">Codice dispositivo già usato. Ricomincia.</string>
+<string name="trakt_error_denied">Autorizzazione negata su Trakt.</string>
+<string name="trakt_error_missing_credentials">Credenziali TRAKT mancanti</string>
+<string name="trakt_error_network_retry">Errore di rete, riprova</string>
+<string name="trakt_error_network_will_retry">Errore di rete, nuovo tentativo in corso</string>
+<string name="trakt_error_rate_limited_minutes">Trakt sta limitando le richieste. Riprova tra circa %1$d min</string>
+<string name="trakt_error_failed_start_code">Impossibile avviare l\'autenticazione Trakt (%1$d)</string>
+<string name="trakt_error_no_active_device_code">Nessun codice dispositivo Trakt attivo</string>
+<string name="trakt_error_invalid_device_code">Codice dispositivo non valido</string>
+<string name="trakt_error_token_polling_failed_code">Polling del token fallito (%1$d)</string>
+<string name="trakt_error_public_request_failed">Richiesta Trakt fallita</string>
+<string name="trakt_error_list_not_found_or_private">Lista Trakt non trovata o non pubblica</string>
+<string name="trakt_error_rate_limit_reached">Limite di richieste Trakt raggiunto</string>
+<string name="trakt_status_enter_activation_code">Inserisci il codice su trakt.tv/activate</string>
+<string name="trakt_status_syncing">Sincronizzazione in corso…</string>
+<string name="trakt_status_sync_completed">Sincronizzazione completata</string>
+<string name="trakt_status_disconnected">Disconnesso da Trakt</string>
+<string name="trakt_status_cw_window_updated">Finestra \"Continua a guardare\" aggiornata</string>
+<string name="trakt_status_rate_limited_slowing_polling">Limite raggiunto, rallentamento del polling…</string>
+<string name="trakt_user_fallback">Utente Trakt</string>
+<string name="trakt_error_failed_start">Impossibile avviare l\'autenticazione Trakt</string>
+
     <!-- General errors -->
-    <string name="error_unknown">Errore sconosciuto</string>
-    <string name="addon_error_not_found">Add-on non trovato</string>
+<string name="error_unknown">Errore sconosciuto</string>
+<string name="addon_error_not_found">Add-on non trovato</string>
+
     <!-- Account errors -->
+
     <!-- Search errors -->
+
     <!-- Home errors -->
 <string name="home_error_no_catalog_addons">Nessun addon catalogo installato</string>
 
     <!-- Player errors -->
-    <string name="player_error_failed_start_torrent">Impossibile avviare il torrent: %1$s</string>
+<string name="player_error_failed_start_torrent">Impossibile avviare il torrent: %1$s</string>
+
     <!-- Playback subtitle settings -->
 
 <string name="ratings_season_label">S%1$d</string>
@@ -2140,42 +2159,43 @@
 <string name="debug_generate_library_result_added">Aggiunti %1$d elementi alla libreria</string>
 
     <!-- Collection Management -->
-    <string name="collections_header">Collezioni</string>
-    <string name="collections_delete_confirm_title">Eliminare la collezione?</string>
-    <string name="collections_delete_confirm">Elimina</string>
-    <string name="collections_delete_confirm_subtitle">Questo eliminerà permanentemente \"%1$s\". L\'azione è irreversibile.</string>
-    <string name="collections_empty">Nessuna collezione. Creane una per organizzare i tuoi cataloghi.</string>
-    <string name="collections_new">Nuova collezione</string>
-    <string name="collections_import">Importa</string>
-    <string name="collections_export_file">Esporta file</string>
-    <string name="collections_saved_downloads">Salvato in Download</string>
-    <string name="collections_export_failed">Esportazione fallita</string>
-    <string name="collections_import_header">Importa collezioni</string>
-    <string name="collections_import_description">Importa collezioni da JSON. I cataloghi provenienti da addon non installati mostreranno un avviso.</string>
-    <string name="collections_import_url_placeholder">https://esempio.it/collezioni.json</string>
-    <string name="collections_import_failed_fetch_http">Recupero fallito: HTTP %1$d</string>
-    <string name="collections_import_failed_fetch_url">Impossibile recuperare l\'URL: %1$s</string>
-    <string name="collections_import_paste_json_required">Incolla il JSON delle collezioni per importare</string>
-    <string name="collections_import_no_data">Nessun dato da importare</string>
-    <string name="collections_import_invalid_or_empty">Formato non valido o collezioni vuote</string>
-    <string name="collections_import_file_not_found_downloads">File non trovato nei Download.\nEsporta prima le collezioni per crearlo.</string>
-    <string name="collections_import_failed_read_file">Lettura file fallita: %1$s</string>
-    <string name="collections_cancel">Annulla</string>
-    <string name="collections_mode_paste">Incolla JSON</string>
-    <string name="collections_mode_file">Da file</string>
-    <string name="collections_mode_url">Da URL</string>
-    <string name="collections_paste_clipboard">Incolla dagli appunti</string>
-    <string name="collections_validate">Convalida</string>
-    <string name="collections_paste_hint">Incolla qui il JSON delle collezioni…</string>
-    <string name="collections_file_description">Legge nuvio-collections.json dalla cartella Download.</string>
-    <string name="collections_load_file">Carica file</string>
-    <string name="collections_file_loaded">File caricato (%1$d caratteri)</string>
-    <string name="collections_fetch_url">Recupera URL</string>
-    <string name="collections_fetching">Recupero in corso…</string>
-    <string name="collections_valid_json">JSON valido</string>
-    <string name="collections_valid_summary">%1$d collezione(i), %2$d cartella(e)</string>
-    <string name="collections_confirm_import">Conferma importazione</string>
-    <string name="collections_folder_count">%1$d cartella(e)</string>
+<string name="collections_header">Collezioni</string>
+<string name="collections_delete_confirm_title">Eliminare la collezione?</string>
+<string name="collections_delete_confirm">Elimina</string>
+<string name="collections_delete_confirm_subtitle">Questo eliminerà permanentemente \"%1$s\". L\'azione è irreversibile.</string>
+<string name="collections_empty">Nessuna collezione. Creane una per organizzare i tuoi cataloghi.</string>
+<string name="collections_new">Nuova collezione</string>
+<string name="collections_import">Importa</string>
+<string name="collections_export_file">Esporta file</string>
+<string name="collections_saved_downloads">Salvato in Download</string>
+<string name="collections_export_failed">Esportazione fallita</string>
+<string name="collections_import_header">Importa collezioni</string>
+<string name="collections_import_description">Importa collezioni da JSON. I cataloghi provenienti da addon non installati mostreranno un avviso.</string>
+<string name="collections_import_url_placeholder">https://esempio.it/collezioni.json</string>
+<string name="collections_import_failed_fetch_http">Recupero fallito: HTTP %1$d</string>
+<string name="collections_import_failed_fetch_url">Impossibile recuperare l\'URL: %1$s</string>
+<string name="collections_import_paste_json_required">Incolla il JSON delle collezioni per importare</string>
+<string name="collections_import_no_data">Nessun dato da importare</string>
+<string name="collections_import_invalid_or_empty">Formato non valido o collezioni vuote</string>
+<string name="collections_import_file_not_found_downloads">File non trovato nei Download.\nEsporta prima le collezioni per crearlo.</string>
+<string name="collections_import_failed_read_file">Lettura file fallita: %1$s</string>
+<string name="collections_cancel">Annulla</string>
+<string name="collections_mode_paste">Incolla JSON</string>
+<string name="collections_mode_file">Da file</string>
+<string name="collections_mode_url">Da URL</string>
+<string name="collections_paste_clipboard">Incolla dagli appunti</string>
+<string name="collections_validate">Convalida</string>
+<string name="collections_paste_hint">Incolla qui il JSON delle collezioni…</string>
+<string name="collections_file_description">Legge nuvio-collections.json dalla cartella Download.</string>
+<string name="collections_load_file">Carica file</string>
+<string name="collections_file_loaded">File caricato (%1$d caratteri)</string>
+<string name="collections_fetch_url">Recupera URL</string>
+<string name="collections_fetching">Recupero in corso…</string>
+<string name="collections_valid_json">JSON valido</string>
+<string name="collections_valid_summary">%1$d collezione(i), %2$d cartella(e)</string>
+<string name="collections_confirm_import">Conferma importazione</string>
+<string name="collections_folder_count">%1$d cartella(e)</string>
+
     <!-- Collection Editor -->
 <string name="collections_editor_row_title">Titolo riga</string>
 <string name="collections_editor_save">Salva</string>
@@ -2408,57 +2428,61 @@
 <string name="tmdb_entity_error_load">Impossibile caricare l\'entità TMDB</string>
 
     <!-- Catalog see-all fallback -->
-    <string name="catalog_see_all_title_fallback">Catalogo</string>
+<string name="catalog_see_all_title_fallback">Catalogo</string>
+
     <!-- Collection editor: emoji categories -->
-    <string name="collections_editor_emoji_category_streaming">Streaming</string>
-    <string name="collections_editor_emoji_category_genres">Generi</string>
-    <string name="collections_editor_emoji_category_sports">Sport</string>
-    <string name="collections_editor_emoji_category_music">Musica</string>
-    <string name="collections_editor_emoji_category_nature">Natura</string>
-    <string name="collections_editor_emoji_category_animals">Animali</string>
-    <string name="collections_editor_emoji_category_food">Cibo</string>
-    <string name="collections_editor_emoji_category_travel">Viaggi</string>
-    <string name="collections_editor_emoji_category_people">Persone</string>
-    <string name="collections_editor_emoji_category_objects">Oggetti</string>
-    <string name="collections_editor_emoji_category_flags">Bandiere</string>
-    <string name="collections_editor_emoji_category_symbols">Simboli</string>
+<string name="collections_editor_emoji_category_streaming">Streaming</string>
+<string name="collections_editor_emoji_category_genres">Generi</string>
+<string name="collections_editor_emoji_category_sports">Sport</string>
+<string name="collections_editor_emoji_category_music">Musica</string>
+<string name="collections_editor_emoji_category_nature">Natura</string>
+<string name="collections_editor_emoji_category_animals">Animali</string>
+<string name="collections_editor_emoji_category_food">Cibo</string>
+<string name="collections_editor_emoji_category_travel">Viaggi</string>
+<string name="collections_editor_emoji_category_people">Persone</string>
+<string name="collections_editor_emoji_category_objects">Oggetti</string>
+<string name="collections_editor_emoji_category_flags">Bandiere</string>
+<string name="collections_editor_emoji_category_symbols">Simboli</string>
     <!-- Collection editor: TMDB picker placeholders + genres -->
-    <string name="collections_editor_tmdb_network_placeholder_example">1024 per Prime Video, 49 per HBO, 2739 per Disney+</string>
-    <string name="collections_editor_tmdb_collection_placeholder_example">10 per Star Wars Collection</string>
-    <string name="collections_editor_tmdb_company_placeholder_example">Marvel Studios, 420 o URL società</string>
-    <string name="collections_editor_tmdb_genre_action">Azione</string>
-    <string name="collections_editor_tmdb_genre_adventure">Avventura</string>
-    <string name="collections_editor_tmdb_genre_animation">Animazione</string>
-    <string name="collections_editor_tmdb_genre_comedy">Commedia</string>
-    <string name="collections_editor_tmdb_genre_horror">Horror</string>
-    <string name="collections_editor_tmdb_genre_scifi">Fantascienza</string>
-    <string name="collections_editor_tmdb_genre_drama">Drammatico</string>
-    <string name="collections_editor_tmdb_genre_crime">Crimine</string>
-    <string name="collections_editor_tmdb_genre_reality">Reality show</string>
+<string name="collections_editor_tmdb_network_placeholder_example">1024 per Prime Video, 49 per HBO, 2739 per Disney+</string>
+<string name="collections_editor_tmdb_collection_placeholder_example">10 per Star Wars Collection</string>
+<string name="collections_editor_tmdb_company_placeholder_example">Marvel Studios, 420 o URL società</string>
+<string name="collections_editor_tmdb_genre_action">Azione</string>
+<string name="collections_editor_tmdb_genre_adventure">Avventura</string>
+<string name="collections_editor_tmdb_genre_animation">Animazione</string>
+<string name="collections_editor_tmdb_genre_comedy">Commedia</string>
+<string name="collections_editor_tmdb_genre_horror">Horror</string>
+<string name="collections_editor_tmdb_genre_scifi">Fantascienza</string>
+<string name="collections_editor_tmdb_genre_drama">Drammatico</string>
+<string name="collections_editor_tmdb_genre_crime">Crimine</string>
+<string name="collections_editor_tmdb_genre_reality">Reality show</string>
     <!-- Auto-play regex presets -->
-    <string name="autoplay_regex_preset_any_1080p_plus">Qualsiasi 1080p+</string>
-    <string name="autoplay_regex_preset_4k_remux">4K / Remux</string>
-    <string name="autoplay_regex_preset_1080p_standard">1080p Standard</string>
-    <string name="autoplay_regex_preset_720p_smaller">720p / Minore</string>
-    <string name="autoplay_regex_preset_web_sources">Sorgenti WEB</string>
-    <string name="autoplay_regex_preset_bluray_quality">Qualità BluRay</string>
-    <string name="autoplay_regex_preset_hevc_x265">HEVC / x265</string>
-    <string name="autoplay_regex_preset_avc_x264">AVC / x264</string>
-    <string name="autoplay_regex_preset_hdr_dolby_vision">HDR / Dolby Vision</string>
-    <string name="autoplay_regex_preset_dolby_atmos_dts">Dolby Atmos / DTS</string>
-    <string name="autoplay_regex_preset_english">Inglese</string>
-    <string name="autoplay_regex_preset_no_cam_ts">No CAM/TS</string>
-    <string name="autoplay_regex_preset_no_remux_hdr">No REMUX/HDR</string>
+<string name="autoplay_regex_preset_any_1080p_plus">Qualsiasi 1080p+</string>
+<string name="autoplay_regex_preset_4k_remux">4K / Remux</string>
+<string name="autoplay_regex_preset_1080p_standard">1080p Standard</string>
+<string name="autoplay_regex_preset_720p_smaller">720p / Minore</string>
+<string name="autoplay_regex_preset_web_sources">Sorgenti WEB</string>
+<string name="autoplay_regex_preset_bluray_quality">Qualità BluRay</string>
+<string name="autoplay_regex_preset_hevc_x265">HEVC / x265</string>
+<string name="autoplay_regex_preset_avc_x264">AVC / x264</string>
+<string name="autoplay_regex_preset_hdr_dolby_vision">HDR / Dolby Vision</string>
+<string name="autoplay_regex_preset_dolby_atmos_dts">Dolby Atmos / DTS</string>
+<string name="autoplay_regex_preset_english">Inglese</string>
+<string name="autoplay_regex_preset_no_cam_ts">No CAM/TS</string>
+<string name="autoplay_regex_preset_no_remux_hdr">No REMUX/HDR</string>
+
     <!-- Playback settings sections -->
-    <string name="playback_player_internal_desc">Usa il lettore integrato di Notflix TV</string>
+<string name="playback_player_internal_desc">Usa il lettore integrato di Notflix TV</string>
+
     <!-- Player runtime: torrent overlay + tracks -->
-    <string name="player_torrent_peer_info">%1$d seed · %2$d peer</string>
-    <string name="player_torrent_buffered_status">%1$s bufferizzati · %2$s · %3$s</string>
-    <string name="player_torrent_status">%1$s · %2$s</string>
-    <string name="player_torrent_stats">%1$d peer · %2$d seed · %3$d%%</string>
-    <string name="player_torrent_connecting_peers">Connessione ai peer in corso…</string>
-    <string name="player_track_audio_fallback">Audio %1$d</string>
-    <string name="player_track_subtitle_fallback">Sottotitolo %1$d</string>
+<string name="player_torrent_peer_info">%1$d seed · %2$d peer</string>
+<string name="player_torrent_buffered_status">%1$s bufferizzati · %2$s · %3$s</string>
+<string name="player_torrent_status">%1$s · %2$s</string>
+<string name="player_torrent_stats">%1$d peer · %2$d seed · %3$d%%</string>
+<string name="player_torrent_connecting_peers">Connessione ai peer in corso…</string>
+<string name="player_track_audio_fallback">Audio %1$d</string>
+<string name="player_track_subtitle_fallback">Sottotitolo %1$d</string>
+
     <!-- Player runtime: error recovery -->
 <string name="player_error_stream_blocked">\n\nLa sorgente streaming è bloccata o limitata. Prova una sorgente diversa.</string>
 <string name="player_error_stream_removed">\n\nIl link dello streaming è scaduto o è stato rimosso. Prova una sorgente diversa.</string>
@@ -2473,27 +2497,29 @@
 <string name="player_error_torrent">Errore torrent: %1$s</string>
 <string name="player_error_playback_fallback">Errore di riproduzione</string>
     <!-- Subtitle timing recovery -->
-    <string name="subtitle_timing_file_no_lines">Nessuna riga di sottotitoli trovata in questo file.</string>
-    <string name="subtitle_timing_load_lines_failed">Impossibile caricare le righe dei sottotitoli.</string>
-    <string name="subtitle_download_failed_http">Download sottotitoli fallito (HTTP %1$d)</string>
-    <string name="subtitle_download_empty_content">Il download dei sottotitoli ha restituito un contenuto vuoto.</string>
+<string name="subtitle_timing_file_no_lines">Nessuna riga di sottotitoli trovata in questo file.</string>
+<string name="subtitle_timing_load_lines_failed">Impossibile caricare le righe dei sottotitoli.</string>
+<string name="subtitle_download_failed_http">Download sottotitoli fallito (HTTP %1$d)</string>
+<string name="subtitle_download_empty_content">Il download dei sottotitoli ha restituito un contenuto vuoto.</string>
+
     <!-- Collection import errors -->
-    <string name="collections_import_error_empty_input">Input vuoto</string>
-    <string name="collections_import_error_expected_array">Formato non valido: atteso un array</string>
-    <string name="collections_import_error_empty_array">Array vuoto: nessuna collezione trovata</string>
-    <string name="collections_import_error_missing_id">Collezione %1$d: \"id\" mancante o non valido</string>
-    <string name="collections_import_error_missing_title">Collezione \"%1$s\": \"title\" mancante o non valido</string>
-    <string name="collections_import_error_folders_array">Collezione \"%1$s\": \"folders\" deve essere un array</string>
-    <string name="collections_import_error_folder_invalid">Collezione \"%1$s\", cartella %2$d: formato non valido</string>
-    <string name="collections_import_error_folder_missing_id">Collezione \"%1$s\", cartella %2$d: \"id\" mancante</string>
-    <string name="collections_import_error_folder_missing_title">Collezione \"%1$s\", cartella \"%2$s\": \"title\" mancante</string>
-    <string name="collections_import_error_sources_array">Collezione \"%1$s\", cartella \"%2$s\": \"sources\" deve essere un array</string>
-    <string name="collections_import_error_invalid_tile_shape">Collezione \"%1$s\", cartella \"%2$s\": tileShape \"%3$s\" non valido</string>
-    <string name="collections_import_error_source_invalid">Collezione \"%1$s\", cartella \"%2$s\", sorgente %3$d: formato non valido</string>
-    <string name="collections_import_error_source_required_fields">Collezione \"%1$s\", cartella \"%2$s\", sorgente %3$d: campi obbligatori mancanti</string>
-    <string name="collections_import_error_missing_tmdb_type">Collezione \"%1$s\", cartella \"%2$s\", sorgente %3$d: tipo sorgente TMDB mancante</string>
-    <string name="collections_import_error_missing_trakt_list_id">Collezione \"%1$s\", cartella \"%2$s\", sorgente %3$d: ID lista Trakt mancante</string>
-    <string name="collections_import_error_json_parse">Errore di analisi JSON: %1$s</string>
+<string name="collections_import_error_empty_input">Input vuoto</string>
+<string name="collections_import_error_expected_array">Formato non valido: atteso un array</string>
+<string name="collections_import_error_empty_array">Array vuoto: nessuna collezione trovata</string>
+<string name="collections_import_error_missing_id">Collezione %1$d: \"id\" mancante o non valido</string>
+<string name="collections_import_error_missing_title">Collezione \"%1$s\": \"title\" mancante o non valido</string>
+<string name="collections_import_error_folders_array">Collezione \"%1$s\": \"folders\" deve essere un array</string>
+<string name="collections_import_error_folder_invalid">Collezione \"%1$s\", cartella %2$d: formato non valido</string>
+<string name="collections_import_error_folder_missing_id">Collezione \"%1$s\", cartella %2$d: \"id\" mancante</string>
+<string name="collections_import_error_folder_missing_title">Collezione \"%1$s\", cartella \"%2$s\": \"title\" mancante</string>
+<string name="collections_import_error_sources_array">Collezione \"%1$s\", cartella \"%2$s\": \"sources\" deve essere un array</string>
+<string name="collections_import_error_invalid_tile_shape">Collezione \"%1$s\", cartella \"%2$s\": tileShape \"%3$s\" non valido</string>
+<string name="collections_import_error_source_invalid">Collezione \"%1$s\", cartella \"%2$s\", sorgente %3$d: formato non valido</string>
+<string name="collections_import_error_source_required_fields">Collezione \"%1$s\", cartella \"%2$s\", sorgente %3$d: campi obbligatori mancanti</string>
+<string name="collections_import_error_missing_tmdb_type">Collezione \"%1$s\", cartella \"%2$s\", sorgente %3$d: tipo sorgente TMDB mancante</string>
+<string name="collections_import_error_missing_trakt_list_id">Collezione \"%1$s\", cartella \"%2$s\", sorgente %3$d: ID lista Trakt mancante</string>
+<string name="collections_import_error_json_parse">Errore di analisi JSON: %1$s</string>
+
     <!-- Library messages -->
 <string name="library_synced">Libreria sincronizzata</string>
 <string name="library_error_refresh_failed">Aggiornamento libreria fallito</string>
@@ -2562,16 +2588,18 @@
 <string name="trakt_error_mark_watched_failed">Segnatura come visto su Trakt fallita (%1$d)</string>
 
     <!-- Detail / poster options errors -->
-    <string name="detail_error_update_library_failed">Aggiornamento libreria fallito</string>
-    <string name="detail_error_load_lists_failed">Caricamento liste fallito</string>
-    <string name="detail_error_update_lists_failed">Aggiornamento liste fallito</string>
-    <string name="detail_error_update_watched_failed">Aggiornamento stato \"visto\" fallito</string>
-    <string name="detail_error_update_episode_watched_failed">Aggiornamento stato \"visto\" episodio fallito</string>
-    <string name="poster_options_error_load_lists_failed">Caricamento liste fallito</string>
-    <string name="poster_options_error_update_lists_failed">Aggiornamento liste fallito</string>
+<string name="detail_error_update_library_failed">Aggiornamento libreria fallito</string>
+<string name="detail_error_load_lists_failed">Caricamento liste fallito</string>
+<string name="detail_error_update_lists_failed">Aggiornamento liste fallito</string>
+<string name="detail_error_update_watched_failed">Aggiornamento stato \"visto\" fallito</string>
+<string name="detail_error_update_episode_watched_failed">Aggiornamento stato \"visto\" episodio fallito</string>
+<string name="poster_options_error_load_lists_failed">Caricamento liste fallito</string>
+<string name="poster_options_error_update_lists_failed">Aggiornamento liste fallito</string>
+
     <!-- Search errors -->
-    <string name="search_error_load_addons_failed">Caricamento add-on fallito</string>
-    <string name="search_error_failed">Ricerca fallita</string>
+<string name="search_error_load_addons_failed">Caricamento add-on fallito</string>
+<string name="search_error_failed">Ricerca fallita</string>
+
     <!-- Stream / TMDB / addons fallbacks -->
 <string name="stream_unknown">Streaming sconosciuto</string>
 <string name="stream_embedded_group">Streaming incorporati (Embed)</string>
@@ -2592,15 +2620,19 @@
 <string name="supporters_error_api_http">Errore API donazioni: %1$d</string>
 
     <!-- Contributor role badges -->
-    <string name="contributor_role_translator">Traduttore</string>
-    <string name="contributor_role_maintainer">Manutentore</string>
+<string name="contributor_role_translator">Traduttore</string>
+<string name="contributor_role_maintainer">Manutentore</string>
+
     <!-- Network / safe API errors -->
-    <string name="network_error_empty_response_body">Corpo della risposta vuoto</string>
-    <string name="network_error_unknown">Si è verificato un errore sconosciuto</string>
+<string name="network_error_empty_response_body">Corpo della risposta vuoto</string>
+<string name="network_error_unknown">Si è verificato un errore sconosciuto</string>
+
     <!-- Network settings: fast.com errors -->
-    <string name="network_fast_error_script_path_missing">fast.com: percorso script non trovato</string>
-    <string name="network_fast_error_token_missing">fast.com: token non trovato nel bundle</string>
+<string name="network_fast_error_script_path_missing">fast.com: percorso script non trovato</string>
+<string name="network_fast_error_token_missing">fast.com: token non trovato nel bundle</string>
+
     <!-- Torrent service / TorrServer binary errors -->
+
     <!-- Player runtime: stream / external link errors -->
 <string name="player_torrent_starting_engine">Avvio motore P2P in corso…</string>
 <string name="player_stream_error_invalid_external_url">URL esterno non valido</string>
@@ -2612,21 +2644,25 @@
 <string name="meta_error_detail_no_metadata_for_id">non ha restituito metadati per questo ID</string>
 
     <!-- Stream repository: addon detail error fragments + fetch -->
-    <string name="stream_error_detail_no_streams_for_id">non ha restituito flussi streaming per questo ID</string>
-    <string name="stream_error_detail_addon_unreachable">impossibile raggiungere il server dell\'add-on</string>
-    <string name="stream_error_detail_addon_connection_failed">connessione all\'add-on fallita</string>
-    <string name="stream_error_detail_addon_timeout">la richiesta all\'add-on è andata in timeout</string>
-    <string name="stream_error_detail_addon_cleartext_blocked">l\'add-on utilizza una connessione HTTP insicura bloccata da Android</string>
-    <string name="stream_error_detail_addon_request_failed">richiesta dell\'add-on fallita</string>
-    <string name="stream_error_fetch_failed">Recupero flussi streaming fallito</string>
+<string name="stream_error_detail_no_streams_for_id">non ha restituito flussi streaming per questo ID</string>
+<string name="stream_error_detail_addon_unreachable">impossibile raggiungere il server dell\'add-on</string>
+<string name="stream_error_detail_addon_connection_failed">connessione all\'add-on fallita</string>
+<string name="stream_error_detail_addon_timeout">la richiesta all\'add-on è andata in timeout</string>
+<string name="stream_error_detail_addon_cleartext_blocked">l\'add-on utilizza una connessione HTTP insicura bloccata da Android</string>
+<string name="stream_error_detail_addon_request_failed">richiesta dell\'add-on fallita</string>
+<string name="stream_error_fetch_failed">Recupero flussi streaming fallito</string>
+
     <!-- Trakt: paginated fetch + comments -->
-    <string name="trakt_library_error_paginated_fetch_failed">Recupero impaginato Trakt fallito (%1$d)</string>
+<string name="trakt_library_error_paginated_fetch_failed">Recupero impaginato Trakt fallito (%1$d)</string>
+
     <!-- Home: poster long-press list picker errors -->
-    <string name="home_poster_lists_error_load_failed">Caricamento liste fallito</string>
-    <string name="home_poster_lists_error_update_failed">Aggiornamento liste fallito</string>
+<string name="home_poster_lists_error_load_failed">Caricamento liste fallito</string>
+<string name="home_poster_lists_error_update_failed">Aggiornamento liste fallito</string>
+
     <!-- Profile selection: PIN overlay messages -->
-    <string name="profile_pin_saved_for_profile">PIN salvato per %1$s.</string>
-    <string name="profile_pin_lock_removed_for_profile">Blocco PIN rimosso per %1$s.</string>
+<string name="profile_pin_saved_for_profile">PIN salvato per %1$s.</string>
+<string name="profile_pin_lock_removed_for_profile">Blocco PIN rimosso per %1$s.</string>
+
     <!-- Trakt: Related / comments / list items error fallbacks -->
 <string name="trakt_related_error_request_failed">Richiesta contenuti correlati Trakt fallita</string>
 <string name="trakt_comments_error_request_failed">Richiesta commenti Trakt fallita</string>
@@ -2634,67 +2670,71 @@
 
 
     <!-- Debrid: filter rule rows (title + subtitle pairs) -->
-    <string name="debrid_picker_preferred_resolutions_title">Risoluzioni preferite</string>
-    <string name="debrid_picker_preferred_resolutions_subtitle">Ordina prima le risoluzioni selezionate, nell\'ordine predefinito.</string>
-    <string name="debrid_picker_required_resolutions_title">Risoluzioni richieste</string>
-    <string name="debrid_picker_required_resolutions_subtitle">Mostra solo le risoluzioni selezionate.</string>
-    <string name="debrid_picker_excluded_resolutions_title">Risoluzioni escluse</string>
-    <string name="debrid_picker_excluded_resolutions_subtitle">Nascondi le risoluzioni selezionate.</string>
-    <string name="debrid_picker_preferred_qualities_title">Qualità preferite</string>
-    <string name="debrid_picker_preferred_qualities_subtitle">Ordina prima le qualità selezionate, nell\'ordine predefinito.</string>
-    <string name="debrid_picker_required_qualities_title">Qualità richieste</string>
-    <string name="debrid_picker_required_qualities_subtitle">Mostra solo le qualità sorgente selezionate.</string>
-    <string name="debrid_picker_excluded_qualities_title">Qualità escluse</string>
-    <string name="debrid_picker_excluded_qualities_subtitle">Nascondi le qualità sorgente selezionate.</string>
-    <string name="debrid_picker_preferred_visual_tags_title">Tag visivi preferiti</string>
-    <string name="debrid_picker_preferred_visual_tags_subtitle">Ordina per primi i tag DV, HDR, 10bit, IMAX e simili.</string>
-    <string name="debrid_picker_required_visual_tags_title">Tag visivi richiesti</string>
-    <string name="debrid_picker_required_visual_tags_subtitle">Richiedi tag DV, HDR, 10bit, IMAX, SDR e simili.</string>
-    <string name="debrid_picker_excluded_visual_tags_title">Tag visivi esclusi</string>
-    <string name="debrid_picker_excluded_visual_tags_subtitle">Nascondi tag DV, HDR, 10bit, 3D e simili.</string>
-    <string name="debrid_picker_preferred_audio_tags_title">Tag audio preferiti</string>
-    <string name="debrid_picker_preferred_audio_tags_subtitle">Ordina per primi i tag Atmos, TrueHD, DTS, AAC e simili.</string>
-    <string name="debrid_picker_required_audio_tags_title">Tag audio richiesti</string>
-    <string name="debrid_picker_required_audio_tags_subtitle">Richiedi tag Atmos, TrueHD, DTS, AAC e simili.</string>
-    <string name="debrid_picker_excluded_audio_tags_title">Tag audio esclusi</string>
-    <string name="debrid_picker_excluded_audio_tags_subtitle">Nascondi i tag audio selezionati.</string>
-    <string name="debrid_picker_preferred_audio_channels_title">Canali preferiti</string>
-    <string name="debrid_picker_preferred_audio_channels_subtitle">Ordina prima i layout di canali preferiti.</string>
-    <string name="debrid_picker_required_audio_channels_title">Canali richiesti</string>
-    <string name="debrid_picker_required_audio_channels_subtitle">Mostra solo i layout di canali selezionati.</string>
-    <string name="debrid_picker_excluded_audio_channels_title">Canali esclusi</string>
-    <string name="debrid_picker_excluded_audio_channels_subtitle">Nascondi i layout di canali selezionati.</string>
-    <string name="debrid_picker_preferred_encodes_title">Codifiche preferite</string>
-    <string name="debrid_picker_preferred_encodes_subtitle">Ordina per prime le codifiche AV1, HEVC, AVC e simili.</string>
-    <string name="debrid_picker_required_encodes_title">Codifiche richieste</string>
-    <string name="debrid_picker_required_encodes_subtitle">Richiedi codifiche AV1, HEVC, AVC e simili.</string>
-    <string name="debrid_picker_excluded_encodes_title">Codifiche escluse</string>
-    <string name="debrid_picker_excluded_encodes_subtitle">Nascondi le codifiche selezionate.</string>
-    <string name="debrid_picker_preferred_languages_title">Lingue preferite</string>
-    <string name="debrid_picker_preferred_languages_subtitle">Ordina prima le lingue audio preferite.</string>
-    <string name="debrid_picker_required_languages_title">Lingue richieste</string>
-    <string name="debrid_picker_required_languages_subtitle">Mostra solo i flussi con le lingue selezionate.</string>
-    <string name="debrid_picker_excluded_languages_title">Lingue escluse</string>
-    <string name="debrid_picker_excluded_languages_subtitle">Nascondi i flussi in cui tutte le lingue sono escluse.</string>
-    <string name="debrid_picker_required_release_groups_title">Gruppi release richiesti</string>
-    <string name="debrid_picker_required_release_groups_subtitle">Mostra solo i gruppi release selezionati.</string>
-    <string name="debrid_picker_excluded_release_groups_title">Gruppi release esclusi</string>
-    <string name="debrid_picker_excluded_release_groups_subtitle">Nascondi i gruppi release selezionati.</string>
+<string name="debrid_picker_preferred_resolutions_title">Risoluzioni preferite</string>
+<string name="debrid_picker_preferred_resolutions_subtitle">Ordina prima le risoluzioni selezionate, nell\'ordine predefinito.</string>
+<string name="debrid_picker_required_resolutions_title">Risoluzioni richieste</string>
+<string name="debrid_picker_required_resolutions_subtitle">Mostra solo le risoluzioni selezionate.</string>
+<string name="debrid_picker_excluded_resolutions_title">Risoluzioni escluse</string>
+<string name="debrid_picker_excluded_resolutions_subtitle">Nascondi le risoluzioni selezionate.</string>
+<string name="debrid_picker_preferred_qualities_title">Qualità preferite</string>
+<string name="debrid_picker_preferred_qualities_subtitle">Ordina prima le qualità selezionate, nell\'ordine predefinito.</string>
+<string name="debrid_picker_required_qualities_title">Qualità richieste</string>
+<string name="debrid_picker_required_qualities_subtitle">Mostra solo le qualità sorgente selezionate.</string>
+<string name="debrid_picker_excluded_qualities_title">Qualità escluse</string>
+<string name="debrid_picker_excluded_qualities_subtitle">Nascondi le qualità sorgente selezionate.</string>
+<string name="debrid_picker_preferred_visual_tags_title">Tag visivi preferiti</string>
+<string name="debrid_picker_preferred_visual_tags_subtitle">Ordina per primi i tag DV, HDR, 10bit, IMAX e simili.</string>
+<string name="debrid_picker_required_visual_tags_title">Tag visivi richiesti</string>
+<string name="debrid_picker_required_visual_tags_subtitle">Richiedi tag DV, HDR, 10bit, IMAX, SDR e simili.</string>
+<string name="debrid_picker_excluded_visual_tags_title">Tag visivi esclusi</string>
+<string name="debrid_picker_excluded_visual_tags_subtitle">Nascondi tag DV, HDR, 10bit, 3D e simili.</string>
+<string name="debrid_picker_preferred_audio_tags_title">Tag audio preferiti</string>
+<string name="debrid_picker_preferred_audio_tags_subtitle">Ordina per primi i tag Atmos, TrueHD, DTS, AAC e simili.</string>
+<string name="debrid_picker_required_audio_tags_title">Tag audio richiesti</string>
+<string name="debrid_picker_required_audio_tags_subtitle">Richiedi tag Atmos, TrueHD, DTS, AAC e simili.</string>
+<string name="debrid_picker_excluded_audio_tags_title">Tag audio esclusi</string>
+<string name="debrid_picker_excluded_audio_tags_subtitle">Nascondi i tag audio selezionati.</string>
+<string name="debrid_picker_preferred_audio_channels_title">Canali preferiti</string>
+<string name="debrid_picker_preferred_audio_channels_subtitle">Ordina prima i layout di canali preferiti.</string>
+<string name="debrid_picker_required_audio_channels_title">Canali richiesti</string>
+<string name="debrid_picker_required_audio_channels_subtitle">Mostra solo i layout di canali selezionati.</string>
+<string name="debrid_picker_excluded_audio_channels_title">Canali esclusi</string>
+<string name="debrid_picker_excluded_audio_channels_subtitle">Nascondi i layout di canali selezionati.</string>
+<string name="debrid_picker_preferred_encodes_title">Codifiche preferite</string>
+<string name="debrid_picker_preferred_encodes_subtitle">Ordina per prime le codifiche AV1, HEVC, AVC e simili.</string>
+<string name="debrid_picker_required_encodes_title">Codifiche richieste</string>
+<string name="debrid_picker_required_encodes_subtitle">Richiedi codifiche AV1, HEVC, AVC e simili.</string>
+<string name="debrid_picker_excluded_encodes_title">Codifiche escluse</string>
+<string name="debrid_picker_excluded_encodes_subtitle">Nascondi le codifiche selezionate.</string>
+<string name="debrid_picker_preferred_languages_title">Lingue preferite</string>
+<string name="debrid_picker_preferred_languages_subtitle">Ordina prima le lingue audio preferite.</string>
+<string name="debrid_picker_required_languages_title">Lingue richieste</string>
+<string name="debrid_picker_required_languages_subtitle">Mostra solo i flussi con le lingue selezionate.</string>
+<string name="debrid_picker_excluded_languages_title">Lingue escluse</string>
+<string name="debrid_picker_excluded_languages_subtitle">Nascondi i flussi in cui tutte le lingue sono escluse.</string>
+<string name="debrid_picker_required_release_groups_title">Gruppi release richiesti</string>
+<string name="debrid_picker_required_release_groups_subtitle">Mostra solo i gruppi release selezionati.</string>
+<string name="debrid_picker_excluded_release_groups_title">Gruppi release esclusi</string>
+<string name="debrid_picker_excluded_release_groups_subtitle">Nascondi i gruppi release selezionati.</string>
+
     <!-- Debrid: selection count + size range labels -->
-    <string name="debrid_selection_count_any">Qualsiasi</string>
+<string name="debrid_selection_count_any">Qualsiasi</string>
     <plurals name="debrid_selection_count_value">
         <item quantity="one">%d selezionato</item>
         <item quantity="other">%d selezionati</item>
     </plurals>
-    <string name="debrid_size_range_any">Qualsiasi</string>
-    <string name="debrid_size_range_up_to">Fino a %1$dGB</string>
-    <string name="debrid_size_range_min_plus">%1$d GB+</string>
-    <string name="debrid_size_range_min_max">%1$d-%2$d GB</string>
+<string name="debrid_size_range_any">Qualsiasi</string>
+<string name="debrid_size_range_up_to">Fino a %1$dGB</string>
+<string name="debrid_size_range_min_plus">%1$d GB+</string>
+<string name="debrid_size_range_min_max">%1$d-%2$d GB</string>
+
     <!-- Subtitle selection: unknown language fallback -->
-    <string name="subtitle_language_unknown">Sconosciuto</string>
+<string name="subtitle_language_unknown">Sconosciuto</string>
+
     <!-- External playback keep-alive service -->
-    <string name="external_playback_notification_text">Riproduzione nel player esterno</string>
-    <string name="external_playback_channel_description">Mantiene l\'app attiva durante la riproduzione nel player esterno</string>
+<string name="external_playback_notification_text">Riproduzione nel player esterno</string>
+<string name="external_playback_channel_description">Mantiene l\'app attiva durante la riproduzione nel player esterno</string>
+
     <!-- Web config page: Direct Debrid formatter -->
 <string name="web_debrid_title">Impostazioni Direct Debrid</string>
 <string name="web_debrid_intro_title">Personalizza i flussi Debrid</string>
@@ -2716,124 +2756,131 @@
 <string name="web_debrid_status_load_error">Impossibile caricare le impostazioni Debrid</string>
 
     <!-- Web config pages: shared save status -->
-    <string name="web_status_saving">Salvataggio...</string>
-    <string name="web_status_saved_streams">Salvato. I nuovi flussi useranno queste impostazioni.</string>
-    <string name="web_status_could_not_save">Impossibile salvare</string>
+<string name="web_status_saving">Salvataggio...</string>
+<string name="web_status_saved_streams">Salvato. I nuovi flussi useranno queste impostazioni.</string>
+<string name="web_status_could_not_save">Impossibile salvare</string>
+
     <!-- Web config page: stream badge import status -->
-    <string name="web_stream_badge_importing">Importazione...</string>
-    <string name="web_stream_badge_imported">URL badge importato.</string>
-    <string name="web_stream_badge_import_error">Importazione badge fallita.</string>
-    <string name="web_stream_badge_deleted">URL badge eliminato.</string>
-    <string name="web_stream_badge_load_error">Impossibile caricare le impostazioni dei badge flusso</string>
-    <string name="web_stream_badge_error_url_required">Inserisci un URL JSON per il badge.</string>
-    <string name="web_stream_badge_error_url_scheme">L\'URL del badge deve iniziare con http:// o https://.</string>
-    <string name="web_stream_badge_error_import_limit">Puoi importare fino a %1$d URL badge.</string>
+<string name="web_stream_badge_importing">Importazione...</string>
+<string name="web_stream_badge_imported">URL badge importato.</string>
+<string name="web_stream_badge_import_error">Importazione badge fallita.</string>
+<string name="web_stream_badge_deleted">URL badge eliminato.</string>
+<string name="web_stream_badge_load_error">Impossibile caricare le impostazioni dei badge flusso</string>
+<string name="web_stream_badge_error_url_required">Inserisci un URL JSON per il badge.</string>
+<string name="web_stream_badge_error_url_scheme">L\'URL del badge deve iniziare con http:// o https://.</string>
+<string name="web_stream_badge_error_import_limit">Puoi importare fino a %1$d URL badge.</string>
+
     <!-- Playback — Buffer & Network settings -->
-    <string name="playback_section_buffer_network">Buffer e rete</string>
-    <string name="playback_section_buffer_network_desc">Quanto contenuto tenere in memoria e come recuperare i flussi.</string>
-    <string name="playback_net_device_memory_info">Memoria del dispositivo: %1$s | Limite di sicurezza consigliato: %2$d MB</string>
-    <string name="playback_net_nuvio_performance_mode">Memoria nativa ExoPlayer</string>
-    <string name="playback_net_nuvio_performance_mode_sub">Abilita l\'allocatore nativo off-heap e le ottimizzazioni di pulizia.</string>
-    <string name="playback_net_nuvio_performance_mode_not_supported">Questa funzionalità non è supportata dal tuo dispositivo.</string>
-    <string name="playback_buffer_custom">Buffer di riproduzione personalizzati</string>
-    <string name="playback_buffer_custom_sub">Sostituisce il buffering predefinito di Media3 con i valori qui sotto. Quando è disattivato, il player usa le durate di buffer e la dimensione target standard di Media3.</string>
-    <string name="playback_buffer_header">Buffer</string>
-    <string name="playback_buffer_warning">Queste impostazioni influenzano il comportamento del buffering. Valori errati possono causare problemi di riproduzione.</string>
-    <string name="playback_buffer_min">Durata minima buffer</string>
-    <string name="playback_buffer_min_sub">Quantità minima di contenuto da mettere in buffer. Il player cercherà di mantenere sempre almeno questa quantità di contenuto già bufferizzata davanti alla posizione corrente di riproduzione.</string>
-    <string name="playback_buffer_max">Durata massima buffer</string>
-    <string name="playback_buffer_max_sub">Quantità massima di contenuto da mettere in buffer. Deve essere almeno la durata minima del buffer. Valori più alti usano più memoria ma garantiscono una riproduzione più fluida su connessioni instabili.</string>
-    <string name="playback_buffer_value_same_as_min">%1$ds (uguale al minimo)</string>
-    <string name="playback_buffer_initial">Buffer iniziale</string>
-    <string name="playback_buffer_initial_sub">Quanto contenuto deve essere bufferizzato prima che inizi la riproduzione. Valori più bassi avviano più velocemente ma possono causare scatti iniziali su connessioni lente.</string>
-    <string name="playback_buffer_after_rebuffer">Buffer dopo rebuffer</string>
-    <string name="playback_buffer_after_rebuffer_sub">Quanto contenuto bufferizzare dopo che la riproduzione si ferma a causa del buffering. Valori più alti riducono le interruzioni ripetute del buffering.</string>
-    <string name="playback_buffer_back">Durata back buffer</string>
-    <string name="playback_buffer_back_sub">Quanto contenuto già riprodotto tenere in memoria. Consente di tornare indietro velocemente senza riscaricare. Imposta 0 per disattivarlo e risparmiare memoria.</string>
-    <string name="playback_buffer_back_reserve">Riserva ~%1$dMB in aggiunta al buffer target. Aumentare la durata massima del buffer riduce questa riserva senza perdere il tempo di back buffer.</string>
-    <string name="playback_buffer_managed">Budget memoria gestito</string>
-    <string name="playback_buffer_managed_sub">Limita il buffer a una quota sicura della memoria del dispositivo. Disattivalo per impostare manualmente la dimensione del buffer target (avanzato - valori grandi possono mandare in crash i dispositivi con poca memoria).</string>
-    <string name="playback_buffer_target">Dimensione buffer target</string>
-    <string name="playback_buffer_target_sub">RAM massima usata per il buffering in avanti. Il massimo viene calcolato dalla memoria disponibile del dispositivo (heap limit per app di Android), quindi i dispositivi con più RAM sbloccano automaticamente limiti più alti.</string>
-    <string name="playback_buffer_target_managed_hint">Gestito dal budget di memoria del dispositivo. Disattiva Budget memoria gestito per impostarlo manualmente.</string>
-    <string name="playback_buffer_target_warning">Avviso: sopra il limite di sicurezza del dispositivo (%1$d MB). L\'app potrebbe bloccarsi durante la riproduzione.</string>
-    <string name="playback_buffer_target_danger_warning">Pericolo: sopra il limite di avviso (%1$d MB). Alto rischio di crash.</string>
-    <string name="playback_buffer_allow_large">Consenti buffer target più grandi</string>
-    <string name="playback_buffer_allow_large_sub">Rimuove il limite imposto dalla memoria del dispositivo sul cursore della dimensione buffer target, consentendo valori fino a 2GB. Può causare crash su dispositivi con meno di 2GB di RAM.</string>
-    <string name="playback_cache_header">Cache su disco</string>
-    <string name="playback_cache_vod">Cache VOD su disco</string>
-    <string name="playback_cache_vod_sub">Mantiene su disco i byte scaricati per lo stream corrente. Estende il seek-back istantaneo oltre il back buffer in memoria e resiste a brevi cadute di rete. Si applica solo ai flussi progressivi (no HLS/DASH).</string>
-    <string name="playback_cache_auto_size">Dimensione automatica</string>
-    <string name="playback_cache_auto_size_sub">Quando attivo, la cache viene dimensionata in base allo spazio libero su disco. Disattivalo per scegliere una dimensione manualmente.</string>
-    <string name="playback_cache_vod_size">Dimensione cache VOD</string>
-    <string name="playback_cache_vod_size_sub">Utilizzo massimo su disco per la cache VOD progressiva (evict LRU).</string>
-    <string name="playback_cache_info_range">Intervallo: %1$d-%2$d MB.</string>
-    <string name="playback_cache_info_auto">La modalità automatica punta a circa il 10% dello spazio libero.</string>
-    <string name="playback_cache_info_manual_headroom">La modalità manuale mantiene circa %1$dMB di margine.</string>
-    <string name="playback_cache_info_free_disk">Spazio libero disponibile: %1$s.</string>
-    <string name="playback_cache_info_restart">Il nuovo limite cache si applica dopo il riavvio dell\'app quando si cambia modalità o dimensione.</string>
-    <string name="playback_reset_to_default">Ripristina predefinito</string>
-    <string name="playback_net_custom">Rete personalizzata</string>
-    <string name="playback_net_custom_sub">Usa più connessioni parallele per recuperare flussi progressivi. Quando è disattivato, viene usata una sola connessione.</string>
-    <string name="playback_net_parallel">Connessioni parallele</string>
-    <string name="playback_net_parallel_sub">Usa più connessioni in parallelo per recuperare i flussi. Attivalo se hai buffering anche se la tua velocità di download è chiaramente sufficiente.</string>
-    <string name="playback_net_connection_count">Numero connessioni</string>
-    <string name="playback_net_connection_count_sub">Numero di connessioni TCP parallele. Valori più alti aumentano l\'uso di memoria e la capacità, ma con rendimenti decrescenti.</string>
-    <string name="playback_net_chunk_size">Dimensione chunk</string>
-    <string name="playback_net_chunk_size_sub">Dimensione di ogni chunk di download per connessione. Chunk più grandi riducono l\'overhead ma usano più memoria.</string>
+<string name="playback_section_buffer_network">Buffer e rete</string>
+<string name="playback_section_buffer_network_desc">Quanto contenuto tenere in memoria e come recuperare i flussi.</string>
+<string name="playback_net_device_memory_info">Memoria del dispositivo: %1$s | Limite di sicurezza consigliato: %2$d MB</string>
+<string name="playback_net_nuvio_performance_mode">Memoria nativa ExoPlayer</string>
+<string name="playback_net_nuvio_performance_mode_sub">Abilita l\'allocatore nativo off-heap e le ottimizzazioni di pulizia.</string>
+<string name="playback_net_nuvio_performance_mode_not_supported">Questa funzionalità non è supportata dal tuo dispositivo.</string>
+<string name="playback_buffer_custom">Buffer di riproduzione personalizzati</string>
+<string name="playback_buffer_custom_sub">Sostituisce il buffering predefinito di Media3 con i valori qui sotto. Quando è disattivato, il player usa le durate di buffer e la dimensione target standard di Media3.</string>
+<string name="playback_buffer_header">Buffer</string>
+<string name="playback_buffer_warning">Queste impostazioni influenzano il comportamento del buffering. Valori errati possono causare problemi di riproduzione.</string>
+<string name="playback_buffer_min">Durata minima buffer</string>
+<string name="playback_buffer_min_sub">Quantità minima di contenuto da mettere in buffer. Il player cercherà di mantenere sempre almeno questa quantità di contenuto già bufferizzata davanti alla posizione corrente di riproduzione.</string>
+<string name="playback_buffer_max">Durata massima buffer</string>
+<string name="playback_buffer_max_sub">Quantità massima di contenuto da mettere in buffer. Deve essere almeno la durata minima del buffer. Valori più alti usano più memoria ma garantiscono una riproduzione più fluida su connessioni instabili.</string>
+<string name="playback_buffer_value_same_as_min">%1$ds (uguale al minimo)</string>
+<string name="playback_buffer_initial">Buffer iniziale</string>
+<string name="playback_buffer_initial_sub">Quanto contenuto deve essere bufferizzato prima che inizi la riproduzione. Valori più bassi avviano più velocemente ma possono causare scatti iniziali su connessioni lente.</string>
+<string name="playback_buffer_after_rebuffer">Buffer dopo rebuffer</string>
+<string name="playback_buffer_after_rebuffer_sub">Quanto contenuto bufferizzare dopo che la riproduzione si ferma a causa del buffering. Valori più alti riducono le interruzioni ripetute del buffering.</string>
+<string name="playback_buffer_back">Durata back buffer</string>
+<string name="playback_buffer_back_sub">Quanto contenuto già riprodotto tenere in memoria. Consente di tornare indietro velocemente senza riscaricare. Imposta 0 per disattivarlo e risparmiare memoria.</string>
+<string name="playback_buffer_back_reserve">Riserva ~%1$dMB in aggiunta al buffer target. Aumentare la durata massima del buffer riduce questa riserva senza perdere il tempo di back buffer.</string>
+<string name="playback_buffer_managed">Budget memoria gestito</string>
+<string name="playback_buffer_managed_sub">Limita il buffer a una quota sicura della memoria del dispositivo. Disattivalo per impostare manualmente la dimensione del buffer target (avanzato - valori grandi possono mandare in crash i dispositivi con poca memoria).</string>
+<string name="playback_buffer_target">Dimensione buffer target</string>
+<string name="playback_buffer_target_sub">RAM massima usata per il buffering in avanti. Il massimo viene calcolato dalla memoria disponibile del dispositivo (heap limit per app di Android), quindi i dispositivi con più RAM sbloccano automaticamente limiti più alti.</string>
+<string name="playback_buffer_target_managed_hint">Gestito dal budget di memoria del dispositivo. Disattiva Budget memoria gestito per impostarlo manualmente.</string>
+<string name="playback_buffer_target_warning">Avviso: sopra il limite di sicurezza del dispositivo (%1$d MB). L\'app potrebbe bloccarsi durante la riproduzione.</string>
+<string name="playback_buffer_target_danger_warning">Pericolo: sopra il limite di avviso (%1$d MB). Alto rischio di crash.</string>
+<string name="playback_buffer_allow_large">Consenti buffer target più grandi</string>
+<string name="playback_buffer_allow_large_sub">Rimuove il limite imposto dalla memoria del dispositivo sul cursore della dimensione buffer target, consentendo valori fino a 2GB. Può causare crash su dispositivi con meno di 2GB di RAM.</string>
+<string name="playback_cache_header">Cache su disco</string>
+<string name="playback_cache_vod">Cache VOD su disco</string>
+<string name="playback_cache_vod_sub">Mantiene su disco i byte scaricati per lo stream corrente. Estende il seek-back istantaneo oltre il back buffer in memoria e resiste a brevi cadute di rete. Si applica solo ai flussi progressivi (no HLS/DASH).</string>
+<string name="playback_cache_auto_size">Dimensione automatica</string>
+<string name="playback_cache_auto_size_sub">Quando attivo, la cache viene dimensionata in base allo spazio libero su disco. Disattivalo per scegliere una dimensione manualmente.</string>
+<string name="playback_cache_vod_size">Dimensione cache VOD</string>
+<string name="playback_cache_vod_size_sub">Utilizzo massimo su disco per la cache VOD progressiva (evict LRU).</string>
+<string name="playback_cache_info_range">Intervallo: %1$d-%2$d MB.</string>
+<string name="playback_cache_info_auto">La modalità automatica punta a circa il 10% dello spazio libero.</string>
+<string name="playback_cache_info_manual_headroom">La modalità manuale mantiene circa %1$dMB di margine.</string>
+<string name="playback_cache_info_free_disk">Spazio libero disponibile: %1$s.</string>
+<string name="playback_cache_info_restart">Il nuovo limite cache si applica dopo il riavvio dell\'app quando si cambia modalità o dimensione.</string>
+<string name="playback_reset_to_default">Ripristina predefinito</string>
+<string name="playback_net_custom">Rete personalizzata</string>
+<string name="playback_net_custom_sub">Usa più connessioni parallele per recuperare flussi progressivi. Quando è disattivato, viene usata una sola connessione.</string>
+<string name="playback_net_parallel">Connessioni parallele</string>
+<string name="playback_net_parallel_sub">Usa più connessioni in parallelo per recuperare i flussi. Attivalo se hai buffering anche se la tua velocità di download è chiaramente sufficiente.</string>
+<string name="playback_net_connection_count">Numero connessioni</string>
+<string name="playback_net_connection_count_sub">Numero di connessioni TCP parallele. Valori più alti aumentano l\'uso di memoria e la capacità, ma con rendimenti decrescenti.</string>
+<string name="playback_net_chunk_size">Dimensione chunk</string>
+<string name="playback_net_chunk_size_sub">Dimensione di ogni chunk di download per connessione. Chunk più grandi riducono l\'overhead ma usano più memoria.</string>
+
     <!-- Playback diagnostics card -->
-    <string name="diag_last_playback_title">Ultima diagnostica di riproduzione</string>
-    <string name="diag_no_data">Nessun dato di riproduzione ancora disponibile. Riproduci uno stream e torna qui per vedere i dettagli della decisione DV per quella riproduzione.</string>
-    <string name="diag_section_source_hardware">Sorgente e hardware</string>
-    <string name="diag_section_source_hardware_sub">Fai una foto di questa scheda se segnali un problema.</string>
-    <string name="diag_label_host">Host</string>
-    <string name="diag_label_when">Quando</string>
-    <string name="diag_label_device">Dispositivo</string>
-    <string name="diag_label_display">Visualizzazione</string>
-    <string name="diag_label_dv7_decoder">Decoder DV7</string>
-    <string name="diag_label_dv_decoder">Decoder DV</string>
-    <string name="diag_label_dv_bridge">Bridge DV</string>
-    <string name="diag_label_bridge_version">Versione bridge</string>
-    <string name="diag_label_bridge_reason">Motivo bridge</string>
-    <string name="diag_section_decision_settings">Decisione e impostazioni</string>
-    <string name="diag_label_dv_mode_requested">Modalità DV (richiesta)</string>
-    <string name="diag_label_dv_mode_effective">Modalità DV (effettiva)</string>
-    <string name="diag_label_auto_decision">Decisione AUTO</string>
-    <string name="diag_label_source_profile">Profilo sorgente</string>
-    <string name="diag_label_conversions">Conversioni</string>
-    <string name="diag_label_signal_rewrites">Riscritture segnale</string>
-    <string name="diag_label_custom_buffers">Buffer personalizzati</string>
-    <string name="diag_label_custom_network_cache">Rete/Cache personalizzate</string>
-    <string name="diag_section_outcome">Risultato</string>
-    <string name="diag_label_hdr_format_intended">Formato HDR (previsto)</string>
-    <string name="diag_label_first_frame">Primo frame</string>
-    <string name="diag_label_rebuffers">Rebuffer</string>
-    <string name="diag_label_result">Risultato</string>
-    <string name="diag_value_available">Disponibile</string>
-    <string name="diag_value_not_available">Non disponibile</string>
-    <string name="diag_value_none">Nessuno</string>
-    <string name="diag_value_ready">Pronto</string>
-    <string name="diag_value_not_ready">Non pronto</string>
-    <string name="diag_value_decoder_hidden">%1$s (nascosto)</string>
-    <string name="diag_value_on">Attivo</string>
-    <string name="diag_value_off">Off</string>
-    <string name="diag_value_conversions_fmt">%1$d di %2$d riuscite</string>
-    <string name="diag_value_never_rendered">Mai renderizzato</string>
+<string name="diag_last_playback_title">Ultima diagnostica di riproduzione</string>
+<string name="diag_no_data">Nessun dato di riproduzione ancora disponibile. Riproduci uno stream e torna qui per vedere i dettagli della decisione DV per quella riproduzione.</string>
+<string name="diag_section_source_hardware">Sorgente e hardware</string>
+<string name="diag_section_source_hardware_sub">Fai una foto di questa scheda se segnali un problema.</string>
+<string name="diag_label_host">Host</string>
+<string name="diag_label_when">Quando</string>
+<string name="diag_label_device">Dispositivo</string>
+<string name="diag_label_display">Visualizzazione</string>
+<string name="diag_label_dv7_decoder">Decoder DV7</string>
+<string name="diag_label_dv_decoder">Decoder DV</string>
+<string name="diag_label_dv_bridge">Bridge DV</string>
+<string name="diag_label_bridge_version">Versione bridge</string>
+<string name="diag_label_bridge_reason">Motivo bridge</string>
+<string name="diag_section_decision_settings">Decisione e impostazioni</string>
+<string name="diag_label_dv_mode_requested">Modalità DV (richiesta)</string>
+<string name="diag_label_dv_mode_effective">Modalità DV (effettiva)</string>
+<string name="diag_label_auto_decision">Decisione AUTO</string>
+<string name="diag_label_source_profile">Profilo sorgente</string>
+<string name="diag_label_conversions">Conversioni</string>
+<string name="diag_label_signal_rewrites">Riscritture segnale</string>
+<string name="diag_label_custom_buffers">Buffer personalizzati</string>
+<string name="diag_label_custom_network_cache">Rete/Cache personalizzate</string>
+<string name="diag_section_outcome">Risultato</string>
+<string name="diag_label_hdr_format_intended">Formato HDR (previsto)</string>
+<string name="diag_label_first_frame">Primo frame</string>
+<string name="diag_label_rebuffers">Rebuffer</string>
+<string name="diag_label_result">Risultato</string>
+<string name="diag_value_available">Disponibile</string>
+<string name="diag_value_not_available">Non disponibile</string>
+<string name="diag_value_none">Nessuno</string>
+<string name="diag_value_ready">Pronto</string>
+<string name="diag_value_not_ready">Non pronto</string>
+<string name="diag_value_decoder_hidden">%1$s (nascosto)</string>
+<string name="diag_value_on">Attivo</string>
+<string name="diag_value_off">Off</string>
+<string name="diag_value_conversions_fmt">%1$d di %2$d riuscite</string>
+<string name="diag_value_never_rendered">Mai renderizzato</string>
+
     <!-- Player errors -->
-    <string name="player_error_play_stream_failed">Impossibile riprodurre il flusso selezionato</string>
+<string name="player_error_play_stream_failed">Impossibile riprodurre il flusso selezionato</string>
+
     <!-- Size and speed units -->
-    <string name="unit_size_b">%1$d B</string>
-    <string name="unit_size_kb">%1$s KB</string>
-    <string name="unit_size_mb">%1$s MB</string>
-    <string name="unit_size_gb">%1$s GB</string>
-    <string name="unit_speed_b_s">%1$d B/s</string>
-    <string name="unit_speed_kb_s">%1$s KB/s</string>
-    <string name="unit_speed_mb_s">%1$s MB/s</string>
+<string name="unit_size_b">%1$d B</string>
+<string name="unit_size_kb">%1$s KB</string>
+<string name="unit_size_mb">%1$s MB</string>
+<string name="unit_size_gb">%1$s GB</string>
+<string name="unit_speed_b_s">%1$d B/s</string>
+<string name="unit_speed_kb_s">%1$s KB/s</string>
+<string name="unit_speed_mb_s">%1$s MB/s</string>
+
     <!-- Misc fallbacks -->
-    <string name="playback_estimated_memory_usage">Uso stimato della memoria: %1$d / %2$d MB</string>
-    <string name="profile_default_name">Profilo %1$d</string>
-    <string name="detail_tmdb_fallback_title">TMDB %1$d</string>
-    <string name="collections_editor_tmdb_collection_fallback">Collezione TMDB %1$d</string>
+<string name="playback_estimated_memory_usage">Uso stimato della memoria: %1$d / %2$d MB</string>
+<string name="profile_default_name">Profilo %1$d</string>
+<string name="detail_tmdb_fallback_title">TMDB %1$d</string>
+<string name="collections_editor_tmdb_collection_fallback">Collezione TMDB %1$d</string>
+
     <!-- Stream Throughput Speed & Chunk Diagnostic Test -->
 <string name="stream_test_section_header">Diagnostica throughput flussi</string>
 <string name="stream_test_card_title">Esegui il test di velocità dell\'ultimo stream riprodotto</string>
@@ -3085,81 +3132,6 @@
     <string name="autosync_label_synced">Sincronizzato automaticamente</string>
     <string name="stream_resume_from_time">Riprendi da %1$s</string>
     <string name="stream_resume_from_percent">Riprendi dal %1$d%%</string>
-    <string name="autoplay_priority_audio_languages_title">Lingue audio</string>
-    <string name="autoplay_priority_audio_languages_desc">Scegli una o più lingue. Se non ne selezioni nessuna, viene accettata qualsiasi lingua.</string>
-    <string name="autoplay_priority_audio_languages_any">Qualsiasi</string>
-    <string name="autoplay_priority_priority_title">Dai priorità</string>
-    <string name="autoplay_priority_priority_desc">«Qualità» mantiene l\'ordine attuale. «Lingua» prova tutte le qualità della prima lingua prima di passare alla successiva.</string>
-    <string name="autoplay_priority_priority_quality">Qualità</string>
-    <string name="autoplay_priority_priority_language">Lingua</string>
-    <string name="autoplay_priority_audio_order_title">Lingue selezionate, in ordine</string>
-    <string name="layout_cw_card_style_title">Stile di Continua a guardare</string>
-    <string name="notflix_for_you">Per te</string>
-    <string name="notflix_player_seek_backward">Indietro di %1$d s</string>
-    <string name="notflix_player_seek_forward">Avanti di %1$d s</string>
-    <string name="cd_notflix_sharpen_on">Nitidezza attiva</string>
-    <string name="cd_notflix_sharpen_off">Nitidezza disattivata</string>
-    <string name="notflix_intro_enabled">Intro all’avvio</string>
-    <string name="notflix_intro_sound">Audio dell’intro</string>
-    <string name="notflix_intro_on">Attivo</string>
-    <string name="notflix_intro_off">Disattivo</string>
-    <string name="notflix_intro_skip">Salta intro</string>
-    <string name="notflix_intro_help">Solo questo profilo e dispositivo. Le modifiche si applicano al prossimo avvio dell’app.</string>
-    <string name="notflix_preview_enabled">Trailer nelle schede</string>
-    <string name="notflix_preview_sound">Audio dei trailer</string>
-    <string name="notflix_ui_sounds">Suoni dell’interfaccia</string>
-    <string name="notflix_preview_help">Solo questo profilo e dispositivo. Una scheda in fuoco stabile può riprodurre un’anteprima. Il movimento ridotto della Home mantiene l’artwork statico.</string>
-    <string name="notflix_ratings_via_mdblist">Valutazioni · MDBList</string>
-    <string name="notflix_ratings_rt_critics">Rotten Tomatoes · Critica</string>
-    <string name="notflix_ratings_rt_audience">Rotten Tomatoes · Pubblico</string>
-    <string name="notflix_wikipedia_enabled">Estratto da Wikipedia</string>
-    <string name="notflix_wikipedia_help">Solo questo profilo e dispositivo. Aprendo una scheda idonea si interrogano Wikidata e Wikipedia con il suo identificatore pubblico e il titolo della voce. Disattiva per fermare queste richieste esterne.</string>
-    <string name="notflix_wikipedia_title">Cosa hanno detto i critici · Wikipedia</string>
-    <string name="notflix_wikipedia_english">Estratto enciclopedico di ricezione critica · in inglese</string>
-    <string name="notflix_wikipedia_spanish">Estratto enciclopedico di ricezione critica · in spagnolo</string>
-    <string name="notflix_wikipedia_credit">Estratto dai contributori di Wikipedia · CC BY-SA 4.0 · selezionato e accorciato</string>
-    <string name="notflix_wikipedia_source">Fonte e attribuzione</string>
-    <string name="notflix_wikipedia_section">Sezione: %1$s</string>
-    <string name="notflix_wikipedia_revision">Revisione della voce: %1$s</string>
-    <string name="notflix_wikipedia_fetched">Consultato: %1$s (UTC)</string>
-    <string name="notflix_wikipedia_changes">Paragrafi selezionati e frasi complete; riferimenti ed elementi non testuali rimossi. Non è un consenso di Rotten Tomatoes né un riassunto di IA. Nessuna traduzione automatica.</string>
-    <string name="notflix_wikipedia_close">Chiudi</string>
-    <string name="notflix_home_collection_title">Pagina iniziale Notflix</string>
-    <string name="notflix_home_folder_popular_movies">Film popolari</string>
-    <string name="notflix_home_folder_popular_series">Serie popolari</string>
-    <string name="notflix_home_folder_animated_movies">Film animati</string>
-    <string name="notflix_home_folder_new_movies">Nuovi film</string>
-    <string name="notflix_home_folder_new_series">Nuove serie</string>
-    <string name="notflix_home_folder_family_movies">Film per famiglie</string>
-    <string name="notflix_home_folder_action">Azione</string>
-    <string name="notflix_home_folder_comedy">Commedia</string>
-    <string name="notflix_home_folder_sci_fi">Fantascienza</string>
-    <string name="notflix_home_folder_drama_series">Serie drammatiche</string>
-    <string name="notflix_home_folder_featured_movies">Film in evidenza</string>
-    <string name="notflix_kids_folder_animated_series">Serie animate</string>
-    <string name="notflix_kids_folder_family_series">Serie per famiglie</string>
-    <string name="notflix_kids_tmdb_required">I profili KIDS hanno bisogno di una chiave TMDB per conoscere la classificazione per età di ogni titolo.</string>
-    <string name="notflix_collection_help">Crea la raccolta ufficiale %1$s con undici cartelle. Le raccolte e le modifiche esistenti vengono conservate.</string>
-    <string name="notflix_collection_create">Crea %1$s</string>
-    <string name="notflix_collection_creating">Creazione di %1$s…</string>
-    <string name="notflix_collection_manage">Gestisci collezioni</string>
-    <string name="notflix_collection_created_local">Creata su questo dispositivo. Senza account non è stata caricata.</string>
-    <string name="notflix_collection_exists">Esiste già una collezione con questo nome o identificatore. Le sue modifiche sono state conservate.</string>
-    <string name="notflix_collection_context_changed">Il profilo o l’aspetto è cambiato. La creazione non è iniziata.</string>
-    <string name="notflix_collection_account_pending">La creazione con account attende una sincronizzazione sicura. Nessuna collezione è stata modificata.</string>
-    <string name="notflix_collection_failed">Impossibile creare la collezione. Le collezioni esistenti sono state conservate.</string>
-    <string name="notflix_collection_account_checking">Controllo dell’account…</string>
-    <string name="notflix_collection_account_local">Nessun account: la collezione sarà salvata su questo dispositivo.</string>
-    <string name="notflix_collection_see_all">Vedi tutto</string>
-    <string name="notflix_collection_empty">%1$s · Nessun titolo disponibile</string>
-    <string name="notflix_collection_unavailable">%1$s · Impossibile caricare i titoli</string>
-    <string name="notflix_billboard_play">Riproduci</string>
-    <string name="notflix_billboard_info">Più informazioni</string>
-    <string name="notflix_billboard_film">FILM</string>
-    <string name="notflix_billboard_series">SERIE</string>
-    <string name="notflix_billboard_play_description">Riproduci %1$s</string>
-    <string name="notflix_billboard_info_description">Più informazioni: %1$s</string>
-    <string name="notflix_billboard_select">Seleziona titolo %1$d di %2$d</string>
     <string name="settings_home_screen_rows">Righe della schermata Home</string>
     <string name="settings_home_screen_rows_subtitle">Scegli l\'ordine delle righe nella schermata Home</string>
 
@@ -3390,6 +3362,81 @@
     </plurals>
     <string name="music_downloads_channel_name">"Download di musica"</string>
     <string name="music_party_channel_name">"Festa musicale"</string>
+    <string name="autoplay_priority_audio_languages_title">Lingue audio</string>
+    <string name="autoplay_priority_audio_languages_desc">Scegli una o più lingue. Se non ne selezioni nessuna, viene accettata qualsiasi lingua.</string>
+    <string name="autoplay_priority_audio_languages_any">Qualsiasi</string>
+    <string name="autoplay_priority_priority_title">Dai priorità</string>
+    <string name="autoplay_priority_priority_desc">«Qualità» mantiene l\'ordine attuale. «Lingua» prova tutte le qualità della prima lingua prima di passare alla successiva.</string>
+    <string name="autoplay_priority_priority_quality">Qualità</string>
+    <string name="autoplay_priority_priority_language">Lingua</string>
+    <string name="autoplay_priority_audio_order_title">Lingue selezionate, in ordine</string>
+    <string name="layout_cw_card_style_title">Stile di Continua a guardare</string>
+    <string name="notflix_for_you">Per te</string>
+    <string name="notflix_player_seek_backward">Indietro di %1$d s</string>
+    <string name="notflix_player_seek_forward">Avanti di %1$d s</string>
+    <string name="cd_notflix_sharpen_on">Nitidezza attiva</string>
+    <string name="cd_notflix_sharpen_off">Nitidezza disattivata</string>
+    <string name="notflix_intro_enabled">Intro all’avvio</string>
+    <string name="notflix_intro_sound">Audio dell’intro</string>
+    <string name="notflix_intro_on">Attivo</string>
+    <string name="notflix_intro_off">Disattivo</string>
+    <string name="notflix_intro_skip">Salta intro</string>
+    <string name="notflix_intro_help">Solo questo profilo e dispositivo. Le modifiche si applicano al prossimo avvio dell’app.</string>
+    <string name="notflix_preview_enabled">Trailer nelle schede</string>
+    <string name="notflix_preview_sound">Audio dei trailer</string>
+    <string name="notflix_ui_sounds">Suoni dell’interfaccia</string>
+    <string name="notflix_preview_help">Solo questo profilo e dispositivo. Una scheda in fuoco stabile può riprodurre un’anteprima. Il movimento ridotto della Home mantiene l’artwork statico.</string>
+    <string name="notflix_ratings_via_mdblist">Valutazioni · MDBList</string>
+    <string name="notflix_ratings_rt_critics">Rotten Tomatoes · Critica</string>
+    <string name="notflix_ratings_rt_audience">Rotten Tomatoes · Pubblico</string>
+    <string name="notflix_wikipedia_enabled">Estratto da Wikipedia</string>
+    <string name="notflix_wikipedia_help">Solo questo profilo e dispositivo. Aprendo una scheda idonea si interrogano Wikidata e Wikipedia con il suo identificatore pubblico e il titolo della voce. Disattiva per fermare queste richieste esterne.</string>
+    <string name="notflix_wikipedia_title">Cosa hanno detto i critici · Wikipedia</string>
+    <string name="notflix_wikipedia_english">Estratto enciclopedico di ricezione critica · in inglese</string>
+    <string name="notflix_wikipedia_spanish">Estratto enciclopedico di ricezione critica · in spagnolo</string>
+    <string name="notflix_wikipedia_credit">Estratto dai contributori di Wikipedia · CC BY-SA 4.0 · selezionato e accorciato</string>
+    <string name="notflix_wikipedia_source">Fonte e attribuzione</string>
+    <string name="notflix_wikipedia_section">Sezione: %1$s</string>
+    <string name="notflix_wikipedia_revision">Revisione della voce: %1$s</string>
+    <string name="notflix_wikipedia_fetched">Consultato: %1$s (UTC)</string>
+    <string name="notflix_wikipedia_changes">Paragrafi selezionati e frasi complete; riferimenti ed elementi non testuali rimossi. Non è un consenso di Rotten Tomatoes né un riassunto di IA. Nessuna traduzione automatica.</string>
+    <string name="notflix_wikipedia_close">Chiudi</string>
+    <string name="notflix_home_collection_title">Pagina iniziale Notflix</string>
+    <string name="notflix_home_folder_popular_movies">Film popolari</string>
+    <string name="notflix_home_folder_popular_series">Serie popolari</string>
+    <string name="notflix_home_folder_animated_movies">Film animati</string>
+    <string name="notflix_home_folder_new_movies">Nuovi film</string>
+    <string name="notflix_home_folder_new_series">Nuove serie</string>
+    <string name="notflix_home_folder_family_movies">Film per famiglie</string>
+    <string name="notflix_home_folder_action">Azione</string>
+    <string name="notflix_home_folder_comedy">Commedia</string>
+    <string name="notflix_home_folder_sci_fi">Fantascienza</string>
+    <string name="notflix_home_folder_drama_series">Serie drammatiche</string>
+    <string name="notflix_home_folder_featured_movies">Film in evidenza</string>
+    <string name="notflix_kids_folder_animated_series">Serie animate</string>
+    <string name="notflix_kids_folder_family_series">Serie per famiglie</string>
+    <string name="notflix_kids_tmdb_required">I profili KIDS hanno bisogno di una chiave TMDB per conoscere la classificazione per età di ogni titolo.</string>
+    <string name="notflix_collection_help">Crea la raccolta ufficiale %1$s con undici cartelle. Le raccolte e le modifiche esistenti vengono conservate.</string>
+    <string name="notflix_collection_create">Crea %1$s</string>
+    <string name="notflix_collection_creating">Creazione di %1$s…</string>
+    <string name="notflix_collection_manage">Gestisci collezioni</string>
+    <string name="notflix_collection_created_local">Creata su questo dispositivo. Senza account non è stata caricata.</string>
+    <string name="notflix_collection_exists">Esiste già una collezione con questo nome o identificatore. Le sue modifiche sono state conservate.</string>
+    <string name="notflix_collection_context_changed">Il profilo o l’aspetto è cambiato. La creazione non è iniziata.</string>
+    <string name="notflix_collection_account_pending">La creazione con account attende una sincronizzazione sicura. Nessuna collezione è stata modificata.</string>
+    <string name="notflix_collection_failed">Impossibile creare la collezione. Le collezioni esistenti sono state conservate.</string>
+    <string name="notflix_collection_account_checking">Controllo dell’account…</string>
+    <string name="notflix_collection_account_local">Nessun account: la collezione sarà salvata su questo dispositivo.</string>
+    <string name="notflix_collection_see_all">Vedi tutto</string>
+    <string name="notflix_collection_empty">%1$s · Nessun titolo disponibile</string>
+    <string name="notflix_collection_unavailable">%1$s · Impossibile caricare i titoli</string>
+    <string name="notflix_billboard_play">Riproduci</string>
+    <string name="notflix_billboard_info">Più informazioni</string>
+    <string name="notflix_billboard_film">FILM</string>
+    <string name="notflix_billboard_series">SERIE</string>
+    <string name="notflix_billboard_play_description">Riproduci %1$s</string>
+    <string name="notflix_billboard_info_description">Più informazioni: %1$s</string>
+    <string name="notflix_billboard_select">Seleziona titolo %1$d di %2$d</string>
     <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
     <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
     <string name="sub_on_rewind">Sottotitoli quando torni indietro</string>

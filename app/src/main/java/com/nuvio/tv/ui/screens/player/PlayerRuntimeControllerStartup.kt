@@ -46,6 +46,11 @@ internal fun PlayerRuntimeController.startInitialPlaybackIfNeeded() {
         "startInitialPlayback: infoHash=$infoHash host=${currentStreamUrl.safeStartupHost()} " +
             "urlHash=${currentStreamUrl.hashCode().toUInt().toString(16)}"
     )
+    // nuTube opened the player before the video's stream was found: wait for it here, under the spinner.
+    com.nuvio.tv.youtube.NuTubeStart.videoIdOf(initialStreamUrl)?.let { videoId ->
+        startNuTubePlayback(videoId)
+        return
+    }
     if (infoHash != null && !initialStreamUrl.startsWith("http")) {
         torrentStreamJob = scope.launch {
             try {

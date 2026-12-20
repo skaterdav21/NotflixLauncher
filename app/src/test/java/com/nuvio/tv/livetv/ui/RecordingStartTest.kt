@@ -180,6 +180,12 @@ class RecordingStartTest {
             coEvery { prefs.currentSettings() } returns LiveTvSettings()
             coEvery { prefs.collapsedPlaylists() } returns emptySet()
             every { repository.status } returns MutableStateFlow(LiveTvStatus())
+            // Notice text: no app resources in unit tests, so the values stand in for the sentence.
+            val text = mockk<android.content.Context> {
+                every { getString(any()) } returns ""
+                every { getString(any(), *anyVararg()) } answers { (args[1] as Array<*>).joinToString(" ") }
+            }
+            every { repository.localeContext() } returns text
             every { repository.channels } returns MutableStateFlow(emptyList())
             every { repository.programs } returns programs
             every { repository.epgSources } returns MutableStateFlow(emptyList())
@@ -208,6 +214,7 @@ class RecordingStartTest {
             val sports = mockk<SportsRepository> {
                 every { known } returns MutableStateFlow(emptyList())
                 every { matches } returns MutableStateFlow(emptyMap())
+                every { settings } returns MutableStateFlow(com.nuvio.tv.livetv.sports.SportsSettings())
             }
             viewModel = LiveTvViewModel(repository, prefs, playback, LiveTvSession(repository, prefs), channels, mockk(relaxed = true),
                 mockk(relaxed = true), layout, mockk(relaxed = true), recorder, scheduler, mockk(relaxed = true), sports, mockk(relaxed = true))

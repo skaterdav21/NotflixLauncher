@@ -6,6 +6,7 @@
     <string name="type_series">Serie</string>
     <string name="type_series_plural">Series</string>
     <string name="type_unknown">Onbekend</string>
+
     <string name="web_manage_addons_title">Add-ons beheren</string>
     <string name="web_manage_addons_subtitle">Beheer add-ons, catalogi en collecties</string>
     <string name="web_manage_addons_only_subtitle">Add-ons installeren of verwijderen</string>
@@ -94,18 +95,20 @@
     <string name="web_import_error_source_missing_trakt_id">Collectie \"{collection}\", map \"{folder}\", bron {index}: Trakt-lijst-ID ontbreekt</string>
     <string name="web_import_success">{count} collectie(s) geïmporteerd. Controleer ze en druk op Wijzigingen opslaan om ze toe te passen.</string>
     <string name="web_import_invalid_json">Ongeldige JSON</string>
+
     <string name="home_no_addons">Er zijn geen add-ons geïnstalleerd. Voeg er één toe om te beginnen.</string>
     <string name="home_no_catalog_addons">Er zijn geen catalogus-add-ons geïnstalleerd. Installeer een catalogus-add-on om de inhoud te bekijken.</string>
     <string name="auth_notice_nuvio_logged_out">Je bent afgemeld bij Notflix. Meld je opnieuw aan.</string>
     <string name="auth_notice_trakt_logged_out">Je bent afgemeld bij Trakt. Maak opnieuw verbinding.</string>
     <string name="error_generic">Er is een fout opgetreden</string>
+
     <string name="action_retry">Opnieuw proberen</string>
     <string name="error_state_generic_issue">Er is iets misgegaan.</string>
     <string name="error_state_possible_fix">Mogelijke oplossing: %1$s</string>
     <string name="error_state_fix_retry_soon">probeer het zo meteen opnieuw.</string>
     <string name="error_state_issue_no_metadata_any_addon">De details van dit id konden niet worden geladen omdat geen enkele geïnstalleerde add-on metadata heeft geretourneerd.</string>
     <string name="error_state_fix_no_metadata_any_addon">probeer een andere add-on, schakel \"Externe meta-add-on verkiezen\" uit bij de indelingsinstellingen, of controleer of een geïnstalleerde add-on dit id ondersteunt.</string>
-    <string name="error_state_prefix_no_supported_metadata">Geen enkele geïnstalleerde add-on ondersteunt metadata voor </string>
+    <string name="error_state_prefix_no_supported_metadata">"Geen enkele geïnstalleerde add-on ondersteunt metadata voor "</string>
     <string name="error_state_prefix_no_addon_for_id">Geen enkele geïnstalleerde add-on kon metadata leveren voor id=</string>
     <string name="error_state_fix_no_supported_metadata">installeer of werk een add-on bij die dit inhoudstype ondersteunt en probeer het opnieuw.</string>
     <string name="error_state_prefix_tried_meta_addons">Geprobeerde meta-add-ons:</string>
@@ -132,6 +135,7 @@
     <string name="error_stream_tried_none">Geprobeerde stream-add-ons: %1$s. Geen enkele leverde streams voor id=%2$s (type=%3$s).</string>
     <string name="error_stream_tried_generic">Geprobeerde stream-add-ons: %1$s. Streams konden niet worden geladen voor id=%2$s (type=%3$s).</string>
     <string name="error_stream_tried_issues">Geprobeerde stream-add-ons: %1$s. Streams konden niet worden geladen voor id=%2$s (type=%3$s). Problemen: %4$s.</string>
+
     <string name="continue_watching">Verder kijken</string>
     <string name="cw_upcoming">Aankomend</string>
     <string name="cw_next_up">Volgende aflevering</string>
@@ -139,6 +143,14 @@
     <string name="cw_new_episode">Nieuwe aflevering</string>
     <string name="cw_new_episode_short">Nieuw</string>
     <string name="cw_new_season">Nieuw seizoen</string>
+    <string name="cw_premiere">Première</string>
+    <string name="cw_premiere_date">Première op %1$s</string>
+    <string name="cw_premiere_today">Première vandaag</string>
+    <string name="cw_premiere_tomorrow">Première morgen</string>
+    <plurals name="cw_premiere_in_days">
+        <item quantity="one">Première over %d dag</item>
+        <item quantity="other">Première over %d dagen</item>
+    </plurals>
     <string name="cw_resume">Hervatten</string>
     <string name="cw_percent_watched">%1$d%% bekeken</string>
     <string name="cw_hours_min_left">%1$du %2$dm resterend</string>
@@ -165,6 +177,7 @@
     <string name="catalog_from_addon">van %1$s</string>
     <string name="action_see_all">Alles bekijken</string>
     <string name="action_load_more">Meer laden</string>
+
     <string name="hero_creator">Maker: %1$s</string>
     <string name="hero_director">Regisseur: %1$s</string>
     <string name="hero_writer">Schrijver: %1$s</string>
@@ -197,6 +210,7 @@
     <string name="play_manually">Handmatig afspelen</string>
 
     <string name="detail_added_to_library">Toegevoegd aan bibliotheek</string>
+    <string name="cd_in_library">In bibliotheek</string>
     <string name="detail_removed_from_library">Verwijderd uit bibliotheek</string>
     <string name="detail_episode_marked_watched">Aflevering gemarkeerd als bekeken</string>
     <string name="detail_episode_marked_unwatched">Aflevering gemarkeerd als onbekeken</string>
@@ -216,6 +230,7 @@
     <string name="detail_marked_previous_watched">Voorgaande afleveringen gemarkeerd als bekeken: %1$d</string>
     <string name="playback_unavailable">Afspelen niet beschikbaar</string>
     <string name="playback_unavailable_message">Deze titel kan met je huidige configuratie niet worden afgespeeld.</string>
+
     <string name="detail_btn_play">Afspelen</string>
     <string name="detail_btn_resume">Hervatten</string>
     <string name="detail_btn_play_episode">Speel S%1$d A%2$d</string>
@@ -305,14 +320,17 @@
     <string name="detail_lists_subtitle">Selecteer in welke lijsten deze titel moet worden opgenomen.</string>
     <string name="action_save">Opslaan</string>
     <string name="action_saving">Opslaan…</string>
+
     <string name="appearance_language">App-taal</string>
     <string name="appearance_language_subtitle">Systeemtaal overschrijven</string>
     <string name="appearance_language_system">Systeemstandaard</string>
     <string name="appearance_language_dialog_title">Kies taal</string>
     <string name="appearance_language_restart_hint">Herstart de app om de taalwijziging toe te passen.</string>
+
     <string name="appearance_font">App-lettertype</string>
     <string name="appearance_font_subtitle">Kies je gewenste lettertype</string>
     <string name="appearance_font_dialog_title">Kies lettertype</string>
+
     <string name="appearance_title">Weergave</string>
     <string name="appearance_subtitle">Kies je kleurenthema, lettertype en taal</string>
     <string name="appearance_color_theme">Kleurthema</string>
@@ -396,6 +414,7 @@
     <string name="appearance_font_and_language">Lettertype en taal</string>
     <string name="appearance_font_and_language_subtitle">Kies het lettertype en de taal die in de hele app worden gebruikt</string>
     <string name="cd_selected">Geselecteerd</string>
+
     <string name="about_title">Over</string>
     <string name="about_subtitle">App-informatie, updates en juridische links</string>
     <string name="about_made_with_love">Met ❤️ gemaakt door Tapframe en vrienden</string>
@@ -453,6 +472,7 @@
     <string name="licenses_attributions_exoplayer_body">Gebruikt als Android-afspeelengine. Gelicentieerd onder de Apache License, versie 2.0.</string>
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
     <string name="licenses_attributions_libmpv_body">Gebruikt als Android-afspeelengine. De libmpv-android-wrapper is gelicentieerd onder de MIT-licentie; mpv/libmpv en meegeleverde native componenten behouden hun oorspronkelijke licentievoorwaarden.</string>
+
     <!-- SettingsScreen categories -->
     <string name="settings_experience">Ervaring</string>
     <string name="settings_account">Account</string>
@@ -460,7 +480,9 @@
     <string name="settings_layout">Indeling</string>
     <string name="settings_content_discovery">Inhoud &amp; ontdekken</string>
     <string name="settings_content_discovery_subtitle">Add-ons, plug-ins, catalogi en ontdekkingsbronnen</string>
-    <string name="settings_content_discovery_addons_subtitle">Beheer add-ons, catalogusvolgorde en collecties</string>
+    <string name="settings_content_discovery_addons_list_subtitle">Installeer, verwijder en orden je add-ons</string>
+    <string name="settings_content_discovery_section_sources">Bronnen</string>
+    <string name="settings_content_discovery_section_home">Home</string>
     <string name="settings_content_discovery_plugins_subtitle">Beheer repositories en streamproviders</string>
     <string name="settings_integration">Integraties</string>
     <string name="settings_playback">Afspelen</string>
@@ -618,7 +640,7 @@
     <string name="advanced_section_network_tests">Netwerktests</string>
     <string name="advanced_fast_horizontal_navigation">Snelle horizontale navigatie</string>
     <string name="advanced_fast_horizontal_navigation_subtitle">Verhoog de herhaalsnelheid van de D-pad in rijen terwijl de herhalingsbegrenzing ingeschakeld blijft.</string>
-    <string name="advanced_nuvio_focus_scroll">Nuvio-focusscrollen</string>
+    <string name="advanced_nuvio_focus_scroll">Notflix-focusscrollen</string>
     <string name="advanced_nuvio_focus_scroll_subtitle">Gebruik de eigen globale focus-scrollanimatie en -positionering van Notflix.</string>
     <string name="advanced_rgb565">RGB565-beelddecodering</string>
     <string name="advanced_rgb565_subtitle">Gebruik 16-bits kleur met minder geheugengebruik voor geschikte ondoorzichtige afbeeldingen. Bij wijziging wordt de app opnieuw gestart.</string>
@@ -725,6 +747,7 @@
     <string name="sub_languages_label">Talen</string>
     <string name="sub_style_label">Stijl</string>
     <string name="autoplay_selected_count">%1$d geselecteerd</string>
+
     <string name="playback_loading_overlay">Laadoverlay</string>
     <string name="playback_loading_overlay_sub">Toon het laadscherm tot het eerste videoframe verschijnt.</string>
     <string name="playback_pause_overlay">Pauze-overlay</string>
@@ -796,6 +819,7 @@
     <string name="playback_player_auto_desc">ExoPlayer voor films en series · MPV voor anime</string>
     <string name="playback_engine_exoplayer_desc">Beste compatibiliteit met de huidige Notflix-functies.</string>
     <string name="playback_engine_mvplayer_desc">Gebruikt libmpv met de OSD-bediening van Notflix. Experimenteel.</string>
+
     <string name="video_section">Video</string>
     <string name="playback_true_black_letterbox">Puur zwarte balken</string>
     <string name="playback_true_black_letterbox_sub">Teken de balken rond het beeld niet, zodat ze bij HDR puur zwart blijven. Laat dit uit als er een lichte lijn op de balken verschijnt.</string>
@@ -805,6 +829,7 @@
     <string name="playback_chapter_title_sub">Toon de naam van het huidige hoofdstuk boven de voortgangsbalk.</string>
     <string name="audio_autoplay_trailers">Trailers automatisch afspelen</string>
     <string name="audio_autoplay_trailers_sub">Speel trailers automatisch af op het detailscherm en na afloop van een film of aflevering</string>
+    <string name="audio_autoplay_trailers_sub_direct_only">Trailers automatisch afspelen op het detailscherm en na het afspelen. Vereist een meta-add-on met directe trailerstreams; YouTube-trailers worden in deze versie niet ondersteund.</string>
     <string name="audio_trailer_delay">Trailervertraging</string>
     <string name="audio_section">Audio</string>
     <string name="audio_lang_default">Standaard (mediabestand)</string>
@@ -944,6 +969,7 @@
     <string name="sub_libass_render_mode_overlay_sub">Geeft ondertitels weer op een aparte laag. Behoudt HDR-uitvoer. De timing van ondertitels is op sommige apparaten mogelijk niet helemaal nauwkeurig.</string>
     <string name="autoplay_preload_next_episode">Bronnen voor volgende aflevering vooraf laden</string>
     <string name="autoplay_preload_next_episode_sub">Begin op de achtergrond met zoeken naar bronnen voordat de knop voor de volgende aflevering verschijnt.</string>
+
     <string name="autoplay_reuse_last_link">Laatste link hergebruiken</string>
     <string name="autoplay_reuse_last_link_sub">Speel automatisch je laatst werkende stream voor dezelfde film/aflevering af zolang de cache geldig is</string>
     <string name="autoplay_last_link_cache">Cacheduur laatste link</string>
@@ -1000,6 +1026,7 @@
     <string name="autoplay_regex_matches">Matcht op streamnaam/titel/beschrijving/add-on/url. Voorbeeld: 4K|2160p|Remux</string>
     <string name="autoplay_regex_presets">Voorinstellingen</string>
     <string name="autoplay_invalid_regex">Ongeldig regex-patroon</string>
+
     <string name="layout_title">Indelingsinstellingen</string>
     <string name="layout_subtitle">Pas de indeling van het startscherm, de zichtbaarheid van inhoud en het postergedrag aan</string>
     <string name="layout_classic">Klassieke weergave</string>
@@ -1022,6 +1049,8 @@
     <string name="layout_section_custom_poster_desc">Gebruik illustraties van een externe posterservice.</string>
     <string name="layout_collapse_sidebar">Zijbalk inklappen</string>
     <string name="layout_collapse_sidebar_sub">Verberg de zijbalk standaard; toon bij focus.</string>
+    <string name="layout_hide_calendar">Kalender verbergen</string>
+    <string name="layout_hide_calendar_sub">Verwijder Kalender uit de zijbalk.</string>
     <string name="layout_hide_floating_pill">Zwevende pil verbergen</string>
     <string name="layout_hide_floating_pill_sub">Verberg de zwevende navigatie-indicator op het startscherm.</string>
     <string name="layout_modern_sidebar">Moderne zijbalk</string>
@@ -1069,6 +1098,8 @@
     <string name="layout_cw_enabled_sub">Toon de rij Verder kijken op het startscherm.</string>
     <string name="layout_use_episode_thumbnails_cw">Afleveringsminiaturen in Verder kijken gebruiken</string>
     <string name="layout_use_episode_thumbnails_cw_sub">Gebruik afleveringsminiaturen als standaardafbeelding. Als dit uitstaat, wordt de achtergrondafbeelding gebruikt.</string>
+    <string name="layout_use_episode_thumbnails_calendar">Afleveringsminiaturen in de kalender gebruiken</string>
+    <string name="layout_use_episode_thumbnails_calendar_sub">Posterkaarten tonen geen afleveringsminiaturen, dus dit geldt alleen voor de afleveringskalender. Als dit uitstaat, wordt de achtergrondafbeelding gebruikt.</string>
     <string name="layout_season_posters">Seizoensposters</string>
     <string name="layout_season_posters_sub">Toon seizoenen als posters in plaats van teksttabbladen, indien beschikbaar.</string>
     <string name="layout_blur_unwatched">Onbekeken afleveringen vervagen</string>
@@ -1083,10 +1114,14 @@
     <string name="layout_episode_options_overlay_blur_desc">Gebruik de volledige schermindeling met vervaagde afleveringsillustratie.</string>
     <string name="layout_blur_cw_next_up">Onbekeken vervagen in Verder kijken</string>
     <string name="layout_blur_cw_next_up_sub">Vervaag miniaturen van onbekeken afleveringen in Verder kijken om spoilers te voorkomen.</string>
+    <string name="layout_blur_calendar">Onbekeken vervagen in de kalender</string>
+    <string name="layout_blur_calendar_sub">Posterkaarten tonen geen afleveringsminiaturen, dus dit geldt alleen voor de afleveringskalender.</string>
     <string name="layout_next_up_furthest_episode">Volgende vanaf verste aflevering</string>
     <string name="layout_next_up_furthest_episode_sub">Toon de volgende aflevering op basis van de verst bekeken aflevering. Schakel dit uit bij herkijken om in plaats daarvan de meest recent bekeken aflevering te gebruiken.</string>
     <string name="layout_show_unaired_next_up">Nog niet uitgezonden afleveringen tonen</string>
     <string name="layout_show_unaired_next_up_sub">Neem komende afleveringen op in Verder kijken voordat ze worden uitgezonden.</string>
+    <string name="layout_show_premieres_in_cw">Premières in Verder kijken tonen</string>
+    <string name="layout_show_premieres_in_cw_sub">Toon de eerste aflevering van nieuwe series uit je bibliotheek in Verder kijken.</string>
     <string name="layout_cw_card_style_card">Kaart</string>
     <string name="layout_cw_card_style_wide">Breed</string>
     <string name="layout_cw_card_style_poster">Poster</string>
@@ -1133,7 +1168,9 @@
     <string name="layout_autoplay_trailer">Trailer automatisch afspelen</string>
     <string name="layout_autoplay_trailer_expanded">Trailer automatisch afspelen in uitgevouwen kaart</string>
     <string name="layout_autoplay_trailer_sub">Speel een trailerpreview af voor inhoud met focus, indien beschikbaar.</string>
+    <string name="layout_autoplay_trailer_sub_direct_only">Trailervoorbeeld afspelen voor de geselecteerde titel, indien beschikbaar. Vereist een meta-add-on met directe trailerstreams; YouTube-trailers worden in deze versie niet ondersteund.</string>
     <string name="layout_autoplay_trailer_expanded_sub">Speel de trailer af binnen de uitgevouwen achtergrond, indien beschikbaar.</string>
+    <string name="layout_autoplay_trailer_expanded_sub_direct_only">Trailer afspelen in de uitgevouwen achtergrond, indien beschikbaar. Vereist een meta-add-on met directe trailerstreams; YouTube-trailers worden in deze versie niet ondersteund.</string>
     <string name="layout_trailer_muted">Trailer gedempt afspelen</string>
     <string name="layout_trailer_muted_sub_preview">Demp het trailergeluid tijdens de automatische preview.</string>
     <string name="layout_trailer_muted_sub_expanded">Demp het trailergeluid in uitgevouwen kaarten.</string>
@@ -1205,6 +1242,8 @@
     <string name="layout_custom_poster_screen_tv_recommendations">Tv-aanbevelingen</string>
     <string name="layout_always_show_landscape_clearlogo">Altijd achtergrond met logo voor liggende posters</string>
     <string name="layout_always_show_landscape_clearlogo_sub">Negeer de liggende poster van de add-on en gebruik in plaats daarvan de achtergrond met een clearlogo-overlay.</string>
+    <string name="layout_show_library_badge">Badge \"In bibliotheek\" tonen</string>
+    <string name="layout_show_library_badge_sub">Markeer posters van titels in je bibliotheek met een bladwijzerbadge.</string>
     <string name="layout_hero_description_auto_scroll">Beschrijvingen automatisch scrollen</string>
     <string name="layout_hero_description_auto_scroll_sub">Scrol lange beschrijvingen op het startscherm langzaam door in plaats van ze af te kappen.</string>
     <string name="web_custom_poster_title">Aangepaste posterbron</string>
@@ -1250,6 +1289,8 @@
     <string name="mdblist_unavailable">Synchroniseren met MDBList is mislukt. Probeer het opnieuw.</string>
     <string name="mdblist_rate_limited">De verzoeklimiet van MDBList is bereikt. Het synchroniseren gaat verder zodra de limiet is gereset.</string>
     <string name="mdblist_revoke_failed">Verbinding op dit apparaat verbroken. Verwijder deze app in je MDBList-accountinstellingen om de toegang in te trekken.</string>
+
+
     <string name="mdblist_title">MDBList-beoordelingen</string>
     <string name="mdblist_subtitle">Stel de externe beoordelingen in die in de detail-hero worden getoond</string>
     <string name="mdblist_enable_title">MDBList-beoordelingen inschakelen</string>
@@ -1271,6 +1312,7 @@
     <string name="mdblist_library_lists_summary">%1$d van %2$d getoond</string>
     <string name="tracking_mdblist_features_title">MDBList-functies</string>
     <string name="tracking_mdblist_features_subtitle">MDBList-specifieke instellingen</string>
+
     <string name="debrid_title">Verbonden services</string>
     <string name="debrid_subtitle">Verbind accounts voor links en bibliotheektoegang</string>
     <string name="debrid_experimental_notice">Deze integraties zijn experimenteel en kunnen later worden behouden, gewijzigd of verwijderd.</string>
@@ -1353,11 +1395,14 @@
     <string name="debrid_stream_release_groups_required">Vereiste releasegroepen</string>
     <string name="debrid_stream_release_groups_excluded">Uitgesloten releasegroepen</string>
     <string name="debrid_stream_release_groups_input_subtitle">Voer één groep per regel in.</string>
+
     <string name="debrid_formatter_title">Web-editor</string>
     <string name="debrid_formatter_subtitle">Configureer bronweergave, filters en sortering vanaf een ander apparaat.</string>
     <string name="debrid_formatter_configure">Web-editor openen</string>
     <string name="debrid_formatter_reset_title">Opmaak herstellen</string>
     <string name="debrid_formatter_reset_subtitle">Herstel de standaardopmaak van bronnen.</string>
+    <string name="debrid_format_server_results">Gebruiken voor mediaservers</string>
+    <string name="debrid_format_server_results_description">Toon resultaten van mediaservers met deze sjablonen in plaats van de gebruikelijke details.</string>
     <string name="debrid_formatter_qr_instruction">Scan deze QR-code met je telefoon om de instellingen van Debrid-bronnen te configureren.</string>
     <string name="settings_stream_badges_section">Fusion-stijl</string>
     <string name="settings_stream_size_badges_title">Groottelabels</string>
@@ -1394,6 +1439,7 @@
     <string name="streams_size">GROOTTE %1$s</string>
     <string name="action_import">Importeren</string>
     <string name="action_delete">Verwijderen</string>
+
     <!-- Anime-Skip -->
     <string name="animeskip_title">Anime Skip</string>
     <string name="animeskip_subtitle">Configureer je Anime Skip Client ID voor intro-/outro-overslaan</string>
@@ -1406,6 +1452,7 @@
     <string name="animeskip_dialog_placeholder">Voer Client ID in</string>
     <string name="animeskip_invalid_client_id">Ongeldig client-ID</string>
     <string name="action_clear">Wissen</string>
+
     <string name="tmdb_title">TMDB-verrijking</string>
     <string name="tmdb_subtitle">Kies welke metadata van TMDB moet komen</string>
     <string name="tmdb_enable_title">TMDB-verrijking inschakelen</string>
@@ -1438,7 +1485,9 @@
     <string name="tmdb_more_like_this_subtitle">Achtergronden van TMDB-aanbevelingen op de detailpagina en na afloop van het afspelen</string>
     <string name="tmdb_collections_title">Collecties</string>
     <string name="tmdb_collections_subtitle">TMDB-filmcollecties in releasevolgorde</string>
+
     <string name="tmdb_language_dialog_title">TMDB-taal</string>
+
     <string name="trakt_description">Synchroniseer je kijklijst, kijkvoortgang, Verder kijken, scrobbelen en persoonlijke lijsten met Trakt.</string>
     <string name="trakt_connected_as">Verbonden als %1$s</string>
     <string name="trakt_awaiting_instruction">Ga naar trakt.tv/activate en voer deze code in:</string>
@@ -1462,7 +1511,7 @@
     <string name="trakt_library_source_title">Bibliotheekbron</string>
     <string name="trakt_library_source_subtitle">Kies welke bron Notflix uitleest voor je bibliotheek</string>
     <string name="trakt_library_source_dialog_title">Bibliotheekbron</string>
-    <string name="trakt_library_source_nuvio">Nuvio-bibliotheek</string>
+    <string name="trakt_library_source_nuvio">Notflix-bibliotheek</string>
     <string name="trakt_setting_off">Uit</string>
     <string name="trakt_continue_watching_window">Verder kijken-venster</string>
     <string name="trakt_continue_watching_subtitle">Trakt-geschiedenis die wordt meegenomen voor Verder kijken</string>
@@ -1489,6 +1538,7 @@
     <string name="trakt_cw_window_subtitle">Kies hoeveel Trakt-activiteit wordt weergegeven bij Verder kijken.</string>
     <string name="trakt_all_history">Volledige geschiedenis</string>
     <string name="trakt_days_format">%1$d dagen</string>
+
     <string name="debug_title">Debug</string>
     <string name="debug_subtitle">Ontwikkelaarstools en feature flags (alleen debug-builds)</string>
     <string name="debug_section_popup">Pop-ups en dialoogvensters testen</string>
@@ -1528,6 +1578,7 @@
     <string name="debug_generate_library_placeholder">Aantal items</string>
     <string name="debug_generate_library_button">Genereren</string>
     <string name="debug_generating_library">Genereren\u2026</string>
+
     <string name="profile_title">Profielen</string>
     <string name="profile_subtitle">Beheer gebruikersprofielen voor dit account</string>
     <string name="profile_manage_button">Profielen beheren</string>
@@ -1603,6 +1654,8 @@
     <string name="profile_pin_overlay_mismatch">De pincodes kwamen niet overeen. Voer opnieuw een nieuwe pincode in.</string>
     <string name="profile_pin_overlay_forgot_hint">Pincode vergeten? Stel deze opnieuw in via je Notflix-account op de Notflix-website.</string>
     <string name="profile_pin_overlay_back_hint">Druk op terug om te annuleren</string>
+
+
     <!-- Essential addon setup wizard -->
     <string name="essential_addon_setup_title">Add-ons instellen</string>
     <string name="essential_addon_setup_subtitle">Installeer één add-on om te beginnen met streamen. Je kunt er later meer toevoegen via Add-ons.</string>
@@ -1663,6 +1716,7 @@
     <string name="addon_confirm_total_addons">Totaal add-ons: %1$d</string>
     <string name="addon_confirm_total_catalogs">Totaal catalogi: %1$d</string>
     <string name="addon_catalogs_types">Catalogi: %1$d - Typen: %2$s</string>
+
     <string name="catalog_order_title">Startcatalogi herschikken</string>
     <string name="catalog_order_subtitle">Dit bepaalt de volgorde van catalogusrijen op het startscherm (Klassieke weergave + Moderne weergave + Rasterweergave).</string>
     <string name="catalog_order_follow_addons">Volgorde van add-ons volgen</string>
@@ -1722,6 +1776,7 @@
     <string name="stream_player_external">Extern</string>
     <string name="stream_filter_all">Alle</string>
     <string name="stream_episode_label">S%1$d A%2$d</string>
+
     <string name="player_no_external_player">Geen externe speler gevonden</string>
     <string name="player_loading_preparing">Stream voorbereiden…</string>
     <string name="player_loading_detecting_format">Streamformaat detecteren…</string>
@@ -1750,6 +1805,7 @@
     <string name="subtitle_timing_press_back_cancel">Druk op terug om te annuleren</string>
     <string name="subtitle_timing_captured_at">Vastgelegd op %1$s</string>
     <string name="subtitle_timing_capturing">Vastleggen…</string>
+
     <!-- ParentalGuideOverlay -->
     <string name="parental_nudity">Naaktheid</string>
     <string name="parental_violence">Geweld</string>
@@ -1767,6 +1823,8 @@
     <string name="player_error_title">Afspeelfout</string>
     <string name="player_go_back">Terug</string>
     <string name="player_switch_to_mpv">Overschakelen naar MPV-speler</string>
+    <string name="player_play_without_audio">Toch afspelen zonder geluid</string>
+    <string name="player_audio_unavailable_hint">Het audiospoor van deze stream kan niet worden ontsleuteld omdat de DRM-sleutel ontbreekt. Je kunt de video nog steeds zonder geluid bekijken.</string>
     <string name="player_report_issue">Probleem melden</string>
     <string name="player_report_issue_sending">Afspeelrapport verzenden...</string>
     <string name="player_report_issue_sending_button">Verzenden...</string>
@@ -1784,6 +1842,8 @@
     <string name="player_more_aspect_ratio">Beeldverhouding</string>
     <string name="player_more_open_external">Openen in externe speler</string>
     <string name="player_error_no_stream_url">Geen stream-URL opgegeven</string>
+
+
     <string name="stream_info_section_source">BRON</string>
     <string name="stream_info_section_file">BESTAND</string>
     <string name="stream_info_section_video">VIDEO</string>
@@ -1792,6 +1852,7 @@
     <string name="stream_info_filename">Bestandsnaam</string>
     <string name="stream_info_size">Grootte</string>
     <string name="stream_info_codec">Codec</string>
+    <string name="stream_info_dolby_vision">Dolby Vision</string>
     <string name="stream_info_resolution">Resolutie</string>
     <string name="stream_info_frame_rate">Framerate</string>
     <string name="stream_info_bitrate">Bitrate</string>
@@ -1805,10 +1866,12 @@
     <string name="stream_info_subtitle_source_addon">Add-on</string>
     <string name="stream_info_subtitle_source_embedded">Ingesloten</string>
     <string name="stream_info_player_engine">Spelerengine</string>
+
     <string name="sources_title">Bronnen</string>
     <string name="sources_close">Sluiten</string>
     <string name="sources_playing">Wordt afgespeeld</string>
     <string name="sources_no_streams">Geen streams gevonden</string>
+
     <string name="episodes_panel_close">Sluiten</string>
     <string name="episodes_panel_back">Terug</string>
     <string name="episodes_panel_no_streams">Geen streams gevonden</string>
@@ -1824,6 +1887,7 @@
     <string name="player_aspect_tunneling_unavailable">Niet beschikbaar tijdens getunneld afspelen</string>
     <string name="player_aspect_mode_slight_zoom">Lichte zoom</string>
     <string name="player_aspect_mode_cinema_zoom">Bioscoopzoom</string>
+
     <string name="audio_dialog_title">Audio</string>
     <string name="audio_delay_label">Audiovertraging</string>
     <string name="audio_delay_range">Bereik: %1$.2fs tot %2$.2fs</string>
@@ -1846,6 +1910,7 @@
     <string name="audio_downmix_lfe_level_off">Uit</string>
     <string name="audio_downmix_lfe_level_half">50%</string>
     <string name="audio_downmix_lfe_level_full">100%</string>
+
     <string name="subtitle_dialog_title">Ondertiteling</string>
     <string name="subtitle_loading_addon">Ondertitels laden van add-ons\u2026</string>
     <string name="subtitle_no_subtitles_found">Geen ondertitels gevonden</string>
@@ -1880,6 +1945,7 @@
     <string name="pause_cast_label">Cast</string>
     <string name="pause_back_to_details">Terug naar details</string>
     <string name="pause_as_character">als %1$s</string>
+
     <!-- PostPlayOverlay -->
     <string name="next_episode_label">Volgende aflevering</string>
     <string name="next_episode_finding_source">Bron zoeken…</string>
@@ -1932,6 +1998,26 @@
     <string name="search_error_no_catalogs">Geen doorzoekbare catalogi gevonden in de geïnstalleerde add-ons</string>
 
     <string name="library_title">Bibliotheek</string>
+    <string name="calendar_title">Kalender</string>
+    <string name="calendar_today">Vandaag</string>
+    <string name="calendar_tomorrow">Morgen</string>
+    <string name="calendar_yesterday">Gisteren</string>
+    <string name="calendar_updating">Bijwerken…</string>
+    <string name="calendar_empty_title">Geen komende afleveringen</string>
+    <string name="calendar_empty_subtitle">Nieuwe afleveringen van series in je bibliotheek en de series die je kijkt, verschijnen hier</string>
+    <string name="calendar_view_month">Maand</string>
+    <string name="calendar_view_agenda">Agenda</string>
+    <string name="calendar_previous_month">Vorige maand</string>
+    <string name="calendar_next_month">Volgende maand</string>
+    <string name="calendar_day_empty">Geen uitzendingen</string>
+    <string name="calendar_aired">Uitgezonden</string>
+    <string name="calendar_upcoming">Aankomend</string>
+    <string name="calendar_premiere">Première</string>
+    <string name="calendar_next_airing">Volgende: %1$s</string>
+    <plurals name="calendar_episode_count">
+        <item quantity="one">%d aflevering</item>
+        <item quantity="other">%d afleveringen</item>
+    </plurals>
     <string name="library_filter_list">Lijst</string>
     <string name="library_filter_type">Type</string>
     <string name="library_filter_sort">Sorteren</string>
@@ -2053,9 +2139,11 @@
     <string name="cloud_library_type_usenet">Usenet</string>
     <string name="cloud_library_type_web">Web</string>
     <string name="cloud_library_type_files">Bestanden</string>
+
     <!-- Cloud library repository errors -->
     <string name="cloud_library_error_provider_unavailable">De cloudbibliotheek is niet beschikbaar voor %1$s.</string>
     <string name="cloud_library_error_disabled">De cloudbibliotheek is uitgeschakeld.</string>
+
     <!-- AccountSettingsContent -->
     <string name="account_loading">Laden\u2026</string>
     <string name="account_sync_description">Synchroniseer je bibliotheek, kijkvoortgang, add-ons en plug-ins op al je apparaten.</string>
@@ -2078,6 +2166,7 @@
     <string name="account_signed_in_as">Aangemeld als</string>
     <string name="account_generate_sync_signed_in_desc">Maak een code zodat andere apparaten met dit account kunnen synchroniseren.</string>
     <string name="account_unknown_device">Onbekend apparaat</string>
+
     <string name="auth_signin_title">Aanmelden</string>
     <string name="auth_signin_tv_disabled">Invoer van e-mailadres en wachtwoord op tv is uitgeschakeld. Ga door met QR-aanmelding.</string>
     <string name="auth_signin_qr_btn">Doorgaan met QR</string>
@@ -2144,6 +2233,7 @@
     <string name="auth_qr_back">Terug</string>
     <string name="auth_qr_terms_prefix">Door me te registreren / aan te melden ga ik akkoord met de</string>
     <string name="auth_qr_terms_link">Voorwaarden</string>
+
     <string name="sync_generate_title">Synchronisatiecode genereren</string>
     <string name="sync_generate_subtitle">Maak een pincode om je synchronisatiecode te beschermen. Deel de code met je andere apparaten.</string>
     <string name="sync_generate_code_label">Je synchronisatiecode</string>
@@ -2153,6 +2243,7 @@
     <string name="sync_generate_pin_placeholder">Voer pincode in</string>
     <string name="sync_generate_generating">Genereren\u2026</string>
     <string name="sync_generate_code_btn">Code genereren</string>
+
     <string name="sync_claim_title">Apparaat koppelen</string>
     <string name="sync_claim_subtitle">Voer de synchronisatiecode en pincode van je andere apparaat in om dit apparaat te koppelen.</string>
     <string name="sync_claim_success">Apparaat succesvol gekoppeld! Je add-ons en plug-ins worden nu gesynchroniseerd.</string>
@@ -2162,6 +2253,7 @@
     <string name="sync_claim_pin_label">Pincode</string>
     <string name="sync_claim_pin_placeholder">Voer pincode in</string>
     <string name="sync_claim_linking">Koppelen\u2026</string>
+
     <string name="plugin_readonly_notice">Gebruikt plug-ins van het primaire profiel en kan niet worden gewijzigd</string>
     <string name="plugin_repositories_section">Repositories (%1$d)</string>
     <string name="plugin_providers_section">Providers (%1$d)</string>
@@ -2204,6 +2296,7 @@
     <string name="plugin_test_no_results">Geen resultaten gevonden</string>
     <string name="plugin_test_found_streams">%1$d streams gevonden</string>
     <string name="plugin_version">Versie %1$s</string>
+
     <string name="profile_selection_title">Wie kijkt er?</string>
     <string name="profile_selection_subtitle">Selecteer een profiel om verder te gaan</string>
     <string name="profile_selection_hint">Houd ingedrukt om het profiel te beheren</string>
@@ -2214,6 +2307,7 @@
     <string name="profile_delete_confirm_subtitle">Hiermee worden dit profiel en alle bijbehorende gegevens permanent verwijderd, waaronder de bibliotheek, kijkgeschiedenis en add-oninstellingen. Dit kan niet ongedaan worden gemaakt.</string>
     <string name="profile_delete_btn">Profiel verwijderen</string>
     <string name="profile_saving">Opslaan\u2026</string>
+
     <string name="cast_detail_error">Er is iets misgegaan</string>
     <string name="cast_detail_retry">Opnieuw proberen</string>
     <string name="cast_detail_filmography">Filmografie</string>
@@ -2221,12 +2315,15 @@
     <string name="cast_detail_born">Geboren: %1$s</string>
     <string name="cast_detail_born_died">Geboren: %1$s — †%2$s</string>
     <string name="cast_detail_age">%1$d jaar</string>
+
     <string name="catalog_see_all_from">van %1$s</string>
     <string name="catalog_see_all_empty_title">Geen items beschikbaar</string>
     <string name="catalog_see_all_empty_subtitle">Probeer een andere catalogus of kom later terug</string>
+
     <string name="layout_selection_welcome">Welkom bij Notflix</string>
     <string name="layout_selection_subtitle">Kies je startschermindeling</string>
     <string name="layout_selection_continue">Doorgaan</string>
+
     <string name="update_title">App-update</string>
     <string name="update_available">Update beschikbaar</string>
     <string name="update_download">Downloaden</string>
@@ -2245,11 +2342,13 @@
     <string name="account_linked_devices">Verbonden apparaten (%1$d)</string>
     <string name="account_no_linked_devices">Geen verbonden apparaten</string>
     <string name="account_unlink">Koppeling verwijderen</string>
+
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Afleveringsbeoordelingen laden\u2026</string>
     <string name="ratings_unavailable">Afleveringsbeoordelingen zijn niet beschikbaar.</string>
     <string name="ratings_load_error">Kan de beoordelingen van afleveringen niet laden.</string>
     <string name="ratings_season_summary">Seizoen %1$d - %2$d afleveringen</string>
+
     <!-- SearchDiscoverSection -->
     <string name="discover_title">Ontdekken</string>
     <string name="discover_load_more">Meer laden</string>
@@ -2263,8 +2362,11 @@
     <string name="discover_empty_no_catalog_subtitle">Kies een catalogus om te bladeren</string>
     <string name="discover_empty_no_content_title">Geen inhoud gevonden</string>
     <string name="discover_empty_no_content_subtitle">Probeer een ander genre of catalogus</string>
+
     <!-- AddonManagerScreen -->
+
     <!-- PluginScreen -->
+
     <!-- ProfileSettingsContent -->
 
     <!-- PlaybackAudioSettings -->
@@ -2275,6 +2377,10 @@
     <string name="nav_discover">Ontdekken</string>
     <string name="nav_search">Zoeken</string>
     <string name="nav_library">Bibliotheek</string>
+    <string name="nav_calendar">Agenda</string>
+    <string name="nav_addons">Add-ons</string>
+    <string name="nav_movies">Films</string>
+    <string name="nav_series">Series</string>
     <string name="nav_settings">Instellingen</string>
     <string name="action_select">Selecteren</string>
     <string name="settings_rounded_ui">Afgeronde UI</string>
@@ -2292,10 +2398,12 @@
     <string name="update_optimized_install_message_reopens">Omdat \"Updates optimaliseren tijdens installatie\" aanstaat, sluit de app terwijl Android de update installeert en optimaliseert, en kan de app pas weer worden geopend als dat klaar is. Dit kan ongeveer een minuut duren. Dit is normaal: de app opent vanzelf weer zodra dit klaar is.</string>
     <string name="update_use_system_installer">Android-installatieprogramma gebruiken zonder optimalisatie</string>
     <string name="update_ignore">Negeren</string>
+
     <!-- Update flow errors -->
     <string name="update_error_check_failed">Controle op updates mislukt</string>
     <string name="update_error_download_failed">Downloaden mislukt</string>
     <string name="update_error_apk_missing">Het gedownloade bestand ontbreekt</string>
+
     <!-- Profile PIN errors -->
     <string name="profile_pin_save_error">Kon de pincode niet opslaan. Probeer het opnieuw.</string>
     <string name="profile_pin_locked">Het profiel is vergrendeld. Probeer het over %1$d s opnieuw.</string>
@@ -2303,15 +2411,21 @@
     <string name="profile_pin_verify_error">Kon de pincode niet verifiëren. Probeer het opnieuw.</string>
     <string name="profile_pin_incorrect">De huidige pincode is onjuist.</string>
     <string name="profile_pin_current_required">Dit profiel heeft al een pincode. Voer de huidige pincode in om deze te wijzigen.</string>
+
     <!-- Account Screen -->
+
     <!-- Sync screens -->
+
     <!-- Search -->
     <string name="discover_disabled_title">Ontdekken is uitgeschakeld</string>
     <string name="discover_disabled_subtitle">Schakel Ontdekken in bij de indelingsinstellingen</string>
+
     <!-- Library -->
+
     <!-- Error messages (shared) -->
     <string name="error_network_required">Maak verbinding met Wi-Fi of ethernet om deze functie te gebruiken</string>
     <string name="error_server_ports_unavailable">Kon de server niet starten. Alle poorten zijn in gebruik.</string>
+
     <!-- Plugin errors -->
     <string name="plugin_repo_added_with_providers">%1$s toegevoegd met %2$d providers</string>
     <string name="plugin_repo_removed">Repository verwijderd</string>
@@ -2322,6 +2436,7 @@
     <string name="plugin_repo_delete_yes">Ja</string>
 
     <!-- Trakt errors -->
+
     <string name="trakt_error_code_expired">De apparaatcode is verlopen. Begin opnieuw.</string>
     <string name="trakt_error_code_used">De apparaatcode is al gebruikt. Begin opnieuw.</string>
     <string name="trakt_error_denied">Autorisatie geweigerd op Trakt.</string>
@@ -2344,18 +2459,26 @@
     <string name="trakt_status_rate_limited_slowing_polling">Verzoeklimiet bereikt, het ophalen wordt vertraagd...</string>
     <string name="trakt_user_fallback">Trakt-gebruiker</string>
     <string name="trakt_error_failed_start">Kon Trakt-verificatie niet starten</string>
+
     <!-- General errors -->
     <string name="error_unknown">Onbekende fout</string>
     <string name="addon_error_not_found">Add-on niet gevonden</string>
+
     <!-- Account errors -->
+
     <!-- Search errors -->
+
     <!-- Home errors -->
     <string name="home_error_no_catalog_addons">Geen catalogus-add-ons geïnstalleerd</string>
+
     <!-- Player errors -->
     <string name="player_error_failed_start_torrent">Kon de torrent niet starten: %1$s</string>
+
     <!-- Playback subtitle settings -->
+
     <string name="ratings_season_label">S%1$d</string>
     <string name="ratings_episode_label">A%1$d</string>
+
     <string name="cd_play">Afspelen</string>
     <string name="cd_pause">Pauzeren</string>
     <string name="cd_subtitles">Ondertiteling</string>
@@ -2407,10 +2530,12 @@
     <string name="cd_collapse">%1$s samenvouwen</string>
     <string name="cd_qr_login">QR-aanmeldcode</string>
     <string name="cd_nuvio">Notflix</string>
+
     <string name="debug_signin_success">Aanmelden gelukt</string>
     <string name="debug_generate_description">Door debug gegenereerd %1$s-item #%2$d</string>
     <string name="debug_generate_result_failed">Mislukt: %1$s</string>
     <string name="debug_generate_library_result_added">%1$d items toegevoegd aan de bibliotheek</string>
+
     <!-- Collection Management -->
     <string name="collections_header">Collecties</string>
     <string name="collections_delete_confirm_title">Collectie verwijderen?</string>
@@ -2691,8 +2816,10 @@
     <string name="cast_error_load_details_for">Kon de details voor %1$s niet laden</string>
     <string name="tmdb_entity_error_load_named">Kon %1$s niet laden</string>
     <string name="tmdb_entity_error_load">Kon de TMDB-entiteit niet laden</string>
+
     <!-- Catalog see-all fallback -->
     <string name="catalog_see_all_title_fallback">Catalogus</string>
+
     <!-- Collection editor: emoji categories -->
     <string name="collections_editor_emoji_category_streaming">Streaming</string>
     <string name="collections_editor_emoji_category_genres">Genres</string>
@@ -2733,8 +2860,10 @@
     <string name="autoplay_regex_preset_english">Engels</string>
     <string name="autoplay_regex_preset_no_cam_ts">Geen CAM/TS</string>
     <string name="autoplay_regex_preset_no_remux_hdr">Geen REMUX/HDR</string>
+
     <!-- Playback settings sections -->
     <string name="playback_player_internal_desc">Gebruik de ingebouwde speler van Notflix TV</string>
+
     <!-- Player runtime: torrent overlay + tracks -->
     <string name="player_torrent_peer_info">%1$d seeds · %2$d peers</string>
     <string name="player_torrent_buffered_status">%1$s gebufferd · %2$s · %3$s</string>
@@ -2747,6 +2876,7 @@
     <string name="player_torrent_loading_status">%1$s gedownload · %2$s · %3$s</string>
     <string name="player_track_audio_fallback">Audio %1$d</string>
     <string name="player_track_subtitle_fallback">Ondertiteling %1$d</string>
+
     <!-- Player runtime: error recovery -->
     <string name="player_error_stream_blocked">\n\nDe streambron is geblokkeerd of beperkt. Probeer een andere bron.</string>
     <string name="player_error_stream_removed">\n\nDe streamlink is verlopen of verwijderd. Probeer een andere bron.</string>
@@ -2765,6 +2895,7 @@
     <string name="subtitle_timing_load_lines_failed">Kon de ondertitelregels niet laden.</string>
     <string name="subtitle_download_failed_http">Downloaden van ondertiteling mislukt (HTTP %1$d)</string>
     <string name="subtitle_download_empty_content">Het downloaden van de ondertiteling leverde lege inhoud op.</string>
+
     <!-- Collection import errors -->
     <string name="collections_import_error_empty_input">Lege invoer</string>
     <string name="collections_import_error_expected_array">Ongeldige indeling: er werd een array verwacht</string>
@@ -2782,6 +2913,7 @@
     <string name="collections_import_error_missing_tmdb_type">Collectie \"%1$s\", map \"%2$s\", bron %3$d: TMDB-brontype ontbreekt</string>
     <string name="collections_import_error_missing_trakt_list_id">Collectie \"%1$s\", map \"%2$s\", bron %3$d: Trakt-lijst-ID ontbreekt</string>
     <string name="collections_import_error_json_parse">Fout bij verwerken van JSON: %1$s</string>
+
     <!-- Library messages -->
     <string name="library_synced">Bibliotheek gesynchroniseerd</string>
     <string name="library_error_refresh_failed">Kon de bibliotheek niet vernieuwen</string>
@@ -2848,6 +2980,7 @@
     <string name="cd_simkl_qr">QR-code voor Simkl-activering</string>
     <string name="cd_simkl_logo">Simkl-logo</string>
     <string name="trakt_error_mark_watched_failed">Kon niet als bekeken markeren op Trakt (%1$d)</string>
+
     <!-- Detail / poster options errors -->
     <string name="detail_error_update_library_failed">Kon de bibliotheek niet bijwerken</string>
     <string name="detail_error_load_lists_failed">Kon de lijsten niet laden</string>
@@ -2856,9 +2989,11 @@
     <string name="detail_error_update_episode_watched_failed">Kon de bekeken-status van de aflevering niet bijwerken</string>
     <string name="poster_options_error_load_lists_failed">Kon de lijsten niet laden</string>
     <string name="poster_options_error_update_lists_failed">Kon de lijsten niet bijwerken</string>
+
     <!-- Search errors -->
     <string name="search_error_load_addons_failed">Kon de add-ons niet laden</string>
     <string name="search_error_failed">Zoeken mislukt</string>
+
     <!-- Stream / TMDB / addons fallbacks -->
     <string name="stream_unknown">Onbekende stream</string>
     <string name="stream_embedded_group">Ingesloten streams</string>
@@ -2867,6 +3002,7 @@
     <string name="web_tmdb_company_fallback">TMDB-bedrijf %1$d</string>
     <string name="web_tmdb_collection_fallback">TMDB-collectie %1$d</string>
     <string name="web_error_invalid_request_body">Ongeldige verzoekinhoud</string>
+
     <!-- Subtitle preferred language fallback -->
 
     <!-- Supporters / contributors / sponsors errors -->
@@ -2880,20 +3016,25 @@
     <!-- Contributor role badges -->
     <string name="contributor_role_translator">Vertaler</string>
     <string name="contributor_role_maintainer">Beheerder</string>
+
     <!-- Network / safe API errors -->
     <string name="network_error_empty_response_body">Lege antwoordinhoud</string>
     <string name="network_error_unknown">Er is een onbekende fout opgetreden</string>
+
     <!-- Network settings: fast.com errors -->
     <string name="network_fast_error_script_path_missing">fast.com: scriptpad niet gevonden</string>
     <string name="network_fast_error_token_missing">fast.com: token niet gevonden in de bundel</string>
     <string name="torrent_error_start_timeout">Torrentstream is niet binnen %1$ds gestart</string>
+
     <!-- Torrent service / TorrServer binary errors -->
+
     <!-- Player runtime: stream / external link errors -->
     <string name="player_torrent_starting_engine">P2P-engine starten…</string>
     <string name="player_stream_error_invalid_external_url">Ongeldige externe URL</string>
     <string name="player_stream_error_open_external_link_failed">Kan de externe link niet openen</string>
     <string name="player_stream_error_invalid_url">Ongeldige stream-URL</string>
     <string name="player_stream_error_missing_content_type">Inhoudstype ontbreekt</string>
+
     <!-- Meta repository: addon detail error fragments -->
     <string name="meta_error_detail_no_metadata_for_id">gaf geen metadata terug voor dit id</string>
 
@@ -2905,14 +3046,18 @@
     <string name="stream_error_detail_addon_cleartext_blocked">de add-on gebruikt een onveilige HTTP-verbinding die door Android wordt geblokkeerd</string>
     <string name="stream_error_detail_addon_request_failed">het verzoek aan de add-on is mislukt</string>
     <string name="stream_error_fetch_failed">Kon de streams niet ophalen</string>
+
     <!-- Trakt: paginated fetch + comments -->
     <string name="trakt_library_error_paginated_fetch_failed">Gepagineerd ophalen bij Trakt mislukt (%1$d)</string>
+
     <!-- Home: poster long-press list picker errors -->
     <string name="home_poster_lists_error_load_failed">Kon de lijsten niet laden</string>
     <string name="home_poster_lists_error_update_failed">Kon de lijsten niet bijwerken</string>
+
     <!-- Profile selection: PIN overlay messages -->
     <string name="profile_pin_saved_for_profile">Pincode opgeslagen voor %1$s.</string>
     <string name="profile_pin_lock_removed_for_profile">Pincodevergrendeling verwijderd voor %1$s.</string>
+
     <!-- Trakt: Related / comments / list items error fallbacks -->
     <string name="trakt_related_error_request_failed">Trakt-verzoek voor gerelateerde titels mislukt</string>
     <string name="trakt_comments_error_request_failed">Trakt-verzoek voor reacties mislukt</string>
@@ -2966,6 +3111,7 @@
     <string name="debrid_picker_required_release_groups_subtitle">Toon alleen geselecteerde releasegroepen.</string>
     <string name="debrid_picker_excluded_release_groups_title">Uitgesloten releasegroepen</string>
     <string name="debrid_picker_excluded_release_groups_subtitle">Verberg geselecteerde releasegroepen.</string>
+
     <!-- Debrid: selection count + size range labels -->
     <string name="debrid_selection_count_any">Alle</string>
     <plurals name="debrid_selection_count_value">
@@ -2976,11 +3122,14 @@
     <string name="debrid_size_range_up_to">Tot %1$d GB</string>
     <string name="debrid_size_range_min_plus">%1$d GB+</string>
     <string name="debrid_size_range_min_max">%1$d-%2$d GB</string>
+
     <!-- Subtitle selection: unknown language fallback -->
     <string name="subtitle_language_unknown">Onbekend</string>
+
     <!-- External playback keep-alive service -->
     <string name="external_playback_notification_text">Afspelen in externe speler</string>
     <string name="external_playback_channel_description">Houdt de app actief tijdens afspelen in een externe speler</string>
+
     <!-- Web config page: Direct Debrid formatter -->
     <string name="web_debrid_title">Instellingen voor Direct Debrid</string>
     <string name="web_debrid_intro_title">Debrid-streams aanpassen</string>
@@ -2997,12 +3146,15 @@
     <string name="web_debrid_min_size_gb">Min. grootte in GB</string>
     <string name="web_debrid_max_size_gb">Max. grootte in GB</string>
     <string name="web_debrid_restore_default">Standaard herstellen</string>
+    <string name="web_debrid_preset_detailed">Uitgebreide voorinstelling</string>
     <string name="web_debrid_save_settings">Instellingen opslaan</string>
     <string name="web_debrid_status_load_error">Kon de Debrid-instellingen niet laden</string>
+
     <!-- Web config pages: shared save status -->
     <string name="web_status_saving">Opslaan…</string>
     <string name="web_status_saved_streams">Opgeslagen. Nieuwe streams gebruiken deze instellingen.</string>
     <string name="web_status_could_not_save">Kon niet opslaan</string>
+
     <!-- Web config page: stream badge import status -->
     <string name="web_stream_badge_importing">Importeren…</string>
     <string name="web_stream_badge_imported">Label-URL geïmporteerd.</string>
@@ -3012,6 +3164,7 @@
     <string name="web_stream_badge_error_url_required">Voer een JSON-URL voor labels in.</string>
     <string name="web_stream_badge_error_url_scheme">De label-URL moet met http:// of https:// beginnen.</string>
     <string name="web_stream_badge_error_import_limit">Je kunt maximaal %1$d label-URL\'s importeren.</string>
+
     <!-- Playback — Buffer & Network settings -->
     <string name="playback_section_buffer_network">Buffer &amp; netwerk</string>
     <string name="playback_section_buffer_network_desc">Hoeveel inhoud in het geheugen wordt bewaard en hoe streams worden opgehaald.</string>
@@ -3066,6 +3219,7 @@
     <string name="playback_net_connection_count_sub">Het aantal parallelle TCP-verbindingen. Hogere waarden verhogen het geheugengebruik en de doorvoer, maar met steeds minder effect.</string>
     <string name="playback_net_chunk_size">Blokgrootte</string>
     <string name="playback_net_chunk_size_sub">De grootte van elk downloadblok per verbinding. Grotere blokken verlagen de overhead maar gebruiken meer geheugen.</string>
+
     <!-- Playback diagnostics card -->
     <string name="diag_last_playback_title">Diagnostiek van laatste weergave</string>
     <string name="diag_no_data">Nog geen afspeelgegevens. Speel een stream af en kom hier terug om de DV-beslissingsdetails van die weergave te zien.</string>
@@ -3111,8 +3265,10 @@
     <string name="diag_value_off">Uit</string>
     <string name="diag_value_conversions_fmt">%1$d van %2$d geslaagd</string>
     <string name="diag_value_never_rendered">Nooit weergegeven</string>
+
     <!-- Player errors -->
     <string name="player_error_play_stream_failed">Kon de geselecteerde stream niet afspelen</string>
+
     <!-- Size and speed units -->
     <string name="unit_size_b">%1$d B</string>
     <string name="unit_size_kb">%1$s KB</string>
@@ -3121,11 +3277,13 @@
     <string name="unit_speed_b_s">%1$d B/s</string>
     <string name="unit_speed_kb_s">%1$s KB/s</string>
     <string name="unit_speed_mb_s">%1$s MB/s</string>
+
     <!-- Misc fallbacks -->
     <string name="playback_estimated_memory_usage">Geschat geheugengebruik: %1$d / %2$d MB</string>
     <string name="profile_default_name">Profiel %1$d</string>
     <string name="detail_tmdb_fallback_title">TMDB %1$d</string>
     <string name="collections_editor_tmdb_collection_fallback">TMDB-collectie %1$d</string>
+
     <!-- Stream Throughput Speed & Chunk Diagnostic Test -->
     <string name="stream_test_section_header">Diagnostiek van streamdoorvoer</string>
     <string name="stream_test_card_title">Snelheidstest van laatst afgespeelde stream uitvoeren</string>
@@ -3189,6 +3347,27 @@
     <string name="autosync_status_no_fit">Komt mogelijk niet overeen</string>
     <string name="autosync_status_no_reference">Geen ingesloten ondertitels</string>
     <string name="autosync_status_failed">Mislukt</string>
+    <string name="autosync_status_disabled">Uitgeschakeld</string>
+    <string name="subtitle_sync_panel_title">Ondertitelsynchronisatie</string>
+    <string name="subtitle_sync_force_audio">Synchroniseren met audio</string>
+    <string name="subtitle_sync_force_audio_desc">Negeer de ingesloten ondertitels en stem deze ondertitel af op de dialoog</string>
+    <string name="subtitle_sync_use_embedded">Synchroniseren met ingesloten ondertitels</string>
+    <string name="subtitle_sync_use_embedded_desc">Ga terug naar de timing die is afgestemd op de ondertitels in de video</string>
+    <string name="subtitle_sync_disable">Automatische synchronisatie uitschakelen</string>
+    <string name="subtitle_sync_disable_desc">Toon deze ondertitel met de originele timing</string>
+    <string name="subtitle_sync_enable">Automatische synchronisatie inschakelen</string>
+    <string name="subtitle_sync_enable_desc">Synchroniseer deze ondertitel opnieuw</string>
+    <string name="subtitle_sync_stat_source">Gesynchroniseerd met</string>
+    <string name="subtitle_sync_source_embedded">Ingesloten ondertitels</string>
+    <string name="subtitle_sync_source_audio">Audio</string>
+    <string name="subtitle_sync_stat_offset">Huidige verschuiving</string>
+    <string name="subtitle_sync_stat_offset_kept">Gemeten verschuiving (niet toegepast)</string>
+    <string name="subtitle_sync_stat_speed">Snelheidscorrectie</string>
+    <string name="subtitle_sync_stat_segments">Delen met verschillende verschuivingen</string>
+    <string name="subtitle_sync_stat_coverage">Overeenkomende regels</string>
+    <string name="subtitle_sync_stat_user_delay">Je vertraging</string>
+    <string name="player_subtitles_turned_on">Ondertiteling aan</string>
+    <string name="player_subtitles_turned_off">Ondertiteling uit</string>
     <string name="stream_resume_from_time">Hervatten vanaf %1$s</string>
     <string name="stream_resume_from_percent">Hervatten vanaf %1$d%%</string>
     <string name="player_disc_titles">Disctitels</string>
@@ -3201,6 +3380,10 @@
         <item quantity="other">%d clips</item>
     </plurals>
 
+    <string name="settings_home_screen_rows">Rijen op startscherm</string>
+    <string name="settings_home_screen_rows_subtitle">Kies de volgorde van de rijen op je startscherm</string>
+    <string name="music_downloads_channel_name">"Muziek downloaden"</string>
+    <string name="music_party_channel_name">"Muziek feest"</string>
     <string name="autoplay_priority_audio_languages_title">Audiotalen</string>
     <string name="autoplay_priority_audio_languages_desc">Kies een of meer talen. Als er geen is geselecteerd, wordt elke taal geaccepteerd.</string>
     <string name="autoplay_priority_audio_languages_any">Elke taal</string>
@@ -3276,10 +3459,6 @@
     <string name="notflix_billboard_play_description">%1$s afspelen</string>
     <string name="notflix_billboard_info_description">Meer informatie: %1$s</string>
     <string name="notflix_billboard_select">Titel %1$d van %2$d selecteren</string>
-    <string name="settings_home_screen_rows">Rijen op startscherm</string>
-    <string name="settings_home_screen_rows_subtitle">Kies de volgorde van de rijen op je startscherm</string>
-    <string name="music_downloads_channel_name">"Muziek downloaden"</string>
-    <string name="music_party_channel_name">"Muziek feest"</string>
     <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
     <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
     <string name="sub_on_rewind">Ondertiteling bij terugspoelen</string>
@@ -3336,10 +3515,4 @@
     <string name="profile_pin_overlay_edit_verify_support">Voer de 4-cijferige pincode van het profiel in voordat je het wijzigt.</string>
     <string name="profile_pin_overlay_age_limit_verify_heading">Voer de pincode van %1$s in om een leeftijdsgrens te wijzigen.</string>
     <string name="profile_pin_overlay_age_limit_verify_support">Alleen een profiel met pincode kan leeftijdsgrenzen wijzigen.</string>
-    <string name="nav_calendar">Agenda</string>
-    <string name="player_play_without_audio">Toch afspelen zonder geluid</string>
-    <string name="player_audio_unavailable_hint">Het audiospoor van deze stream kan niet worden ontsleuteld omdat de DRM-sleutel ontbreekt. Je kunt de video nog steeds zonder geluid bekijken.</string>
-    <string name="audio_autoplay_trailers_sub_direct_only">Trailers automatisch afspelen op het detailscherm en na het afspelen. Vereist een meta-add-on met directe trailerstreams; YouTube-trailers worden in deze versie niet ondersteund.</string>
-    <string name="layout_autoplay_trailer_sub_direct_only">Trailervoorbeeld afspelen voor de geselecteerde titel, indien beschikbaar. Vereist een meta-add-on met directe trailerstreams; YouTube-trailers worden in deze versie niet ondersteund.</string>
-    <string name="layout_autoplay_trailer_expanded_sub_direct_only">Trailer afspelen in de uitgevouwen achtergrond, indien beschikbaar. Vereist een meta-add-on met directe trailerstreams; YouTube-trailers worden in deze versie niet ondersteund.</string>
 </resources>

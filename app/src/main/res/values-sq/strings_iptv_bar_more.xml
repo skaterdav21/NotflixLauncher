@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_bar_poster">Posteri</string>
+    <string name="iptv_bar_channel">Emri dhe logo e kanalit</string>
+    <string name="iptv_bar_group">Emri i grupit</string>
+    <string name="iptv_bar_group_hint">Në shirit dhe në listat e kopjeve rezervë</string>
+    <string name="iptv_bar_tags">Etiketat</string>
+    <string name="iptv_bar_tags_hint">Direkt, cilësia, zëri, catch-up</string>
+    <string name="iptv_bar_description">Përshkrimi</string>
+    <string name="iptv_bar_progress">Shiriti i përparimit</string>
+    <string name="iptv_bar_progress_hint">Shfaqet gjithmonë ndërsa është në pauzë</string>
+    <string name="iptv_bar_clock">Ora</string>
+    <string name="iptv_bar_up_next">Tjetra</string>
+    <string name="iptv_bar_quick_tab">Skeda e kanaleve të shpejta</string>
+    <string name="iptv_bar_quick_tab_hint">Skeda nën shirit (▼ e hap)</string>
+    <string name="iptv_bar_bell">Zilja</string>
+    <string name="iptv_bar_bell_hint">Ndiq emisionin, ose vëre filmin në Kalendarin tuaj</string>
+    <string name="iptv_bar_tag_live">● DIREKT</string>
+    <string name="iptv_bar_tag_paused">DIREKT NË PAUZË</string>
+    <string name="iptv_bar_up_next_heading">TJETRA</string>
+    <string name="iptv_bar_mv_back_all">Prapa: të gjitha panelet</string>
+    <string name="iptv_bar_mv_hold_full">Mbani shtypur OK: ekran i plotë</string>
+    <string name="iptv_bar_mv_pick_game_again">OK: zgjidhni një ndeshje tjetër</string>
+    <string name="iptv_bar_mv_try_next">OK: provoni një transmetim tjetër · Tjetra: %1$s</string>
+    <string name="iptv_bar_mv_try_next_more">OK: provoni një transmetim tjetër · Tjetra: %1$s · %2$d të tjera</string>
+    <string name="iptv_bar_mv_pick_game">OK për të zgjedhur një ndeshje</string>
+    <string name="iptv_bar_mv_pick_channel">OK për të zgjedhur një kanal</string>
+    <string name="iptv_bar_mv_sports">SPORTET</string>
+    <string name="iptv_bar_mv_streams">Transmetimet</string>
+    <string name="iptv_bar_mv_all_panes">Të gjitha panelet</string>
+    <string name="iptv_bar_mv_full_screen">Ekran i plotë</string>
+    <string name="iptv_bar_mv_exit">Dil</string>
+    <string name="iptv_bar_tied">barazim</string>
+</resources>

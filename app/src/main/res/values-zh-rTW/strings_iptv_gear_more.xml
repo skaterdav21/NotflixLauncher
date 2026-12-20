@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gp_record_until">錄製到</string>
+    <string name="iptv_gp_sleep_hint">之後停止播放</string>
+    <string name="iptv_gp_audio_hint">僅適用於本頻道</string>
+    <string name="iptv_gp_record_hint">按住“錄製”可跳過此項</string>
+    <string name="iptv_gp_record_time_hint">◀ ▶ 更改時間</string>
+    <string name="iptv_gp_more_captions">更多字幕音軌</string>
+    <string name="iptv_gp_until_i_stop">直到我停止</string>
+    <string name="iptv_gp_my_groups">"我的分組"</string>
+    <string name="iptv_gp_first_list">"第一個列表"</string>
+    <string name="iptv_gp_last_used">"上次使用的"</string>
+    <string name="iptv_gp_playlist_group">"%1$s · 播放清單分組"</string>
+    <string name="iptv_gp_your_group">"你的分組"</string>
+    <string name="iptv_gp_group_not_found">"未找到分組"</string>
+    <string name="iptv_gp_not_in_playlists">"當前不在你的播放清單中"</string>
+</resources>

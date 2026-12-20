@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gp_record_until">Rekam sampai</string>
+    <string name="iptv_gp_sleep_hint">Menghentikan pemutaran setelah</string>
+    <string name="iptv_gp_audio_hint">Berlaku untuk channel ini</string>
+    <string name="iptv_gp_record_hint">Tahan Rekam untuk melewati ini</string>
+    <string name="iptv_gp_record_time_hint">◀ ▶ ubah waktu</string>
+    <string name="iptv_gp_more_captions">Trek teks lainnya</string>
+    <string name="iptv_gp_until_i_stop">Sampai aku menghentikannya</string>
+    <string name="iptv_gp_my_groups">"Grup saya"</string>
+    <string name="iptv_gp_first_list">"Daftar pertama"</string>
+    <string name="iptv_gp_last_used">"Terakhir digunakan"</string>
+    <string name="iptv_gp_playlist_group">"%1$s · grup playlist"</string>
+    <string name="iptv_gp_your_group">"Grup Anda"</string>
+    <string name="iptv_gp_group_not_found">"Grup tidak ditemukan"</string>
+    <string name="iptv_gp_not_in_playlists">"Saat ini tidak ada di playlist Anda"</string>
+</resources>

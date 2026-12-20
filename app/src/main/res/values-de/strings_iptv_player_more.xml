@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_pl_captions_on">Untertitel an</string>
+    <string name="iptv_pl_no_captions">Keine Untertitel auf diesem Sender</string>
+    <string name="iptv_pl_captions_off">Untertitel aus</string>
+    <string name="iptv_pl_score_pinned">Spielstand in der Ecke angeheftet</string>
+    <string name="iptv_pl_score_unpinned">Spielstand losgelöst</string>
+    <string name="iptv_pl_no_channel_shows">Keiner deiner Sender zeigt %1$s gerade</string>
+    <string name="iptv_pl_recent_cleared">Zuletzt gesehene gelöscht</string>
+    <string name="iptv_pl_no_backups">Keine Ersatzsender für diesen Sender</string>
+    <string name="iptv_pl_no_previous">Noch kein vorheriger Sender</string>
+    <string name="iptv_pl_nothing_playing">Es läuft nichts</string>
+    <string name="iptv_pl_rec_starting">Aufnahme wird gestartet…</string>
+    <string name="iptv_pl_rec_play_failed">Diese Aufnahme konnte nicht abgespielt werden · Drücke OK, um es erneut zu versuchen</string>
+    <string name="iptv_pl_stream_unavailable">Stream nicht verfügbar · Drücke OK, um es erneut zu versuchen</string>
+    <string name="iptv_pl_reconnecting_attempt">Verbinde erneut… (Versuch %1$d)</string>
+    <string name="iptv_pl_stop_watching">Ansehen beenden</string>
+    <string name="iptv_pl_back_to_live">Zurück zu Live</string>
+    <string name="iptv_pl_go_live">Zu Live</string>
+    <string name="iptv_pl_sleep_off">Sleep-Timer aus</string>
+    <string name="iptv_pl_sleep_on">Sleep-Timer: %1$d Min.</string>
+    <string name="iptv_pl_bell_on_it">Darauf</string>
+    <string name="iptv_pl_screen_size">Bildschirmgröße: %1$s</string>
+    <string name="iptv_pl_si_resolution">Auflösung</string>
+    <string name="iptv_pl_si_shape">Format</string>
+    <string name="iptv_pl_si_frame_rate">Bildrate</string>
+    <string name="iptv_pl_si_unknown">Unbekannt</string>
+    <string name="iptv_pl_si_video_bitrate">Video-Bitrate</string>
+    <string name="iptv_pl_si_not_known">Noch nicht bekannt</string>
+    <string name="iptv_pl_si_audio">Ton</string>
+    <string name="iptv_pl_si_captions">Untertitel</string>
+    <string name="iptv_pl_si_buffered">Gepuffert</string>
+    <string name="iptv_pl_si_source">Quelle</string>
+</resources>

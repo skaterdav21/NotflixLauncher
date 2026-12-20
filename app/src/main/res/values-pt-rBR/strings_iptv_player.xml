@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gear_hide_channel">Ocultar canal</string>
+    <string name="iptv_gear_screen_size">Tamanho da tela</string>
+    <string name="iptv_gear_sleep_timer">Timer de desligamento</string>
+    <string name="iptv_gear_stream_info">Informações da fonte</string>
+    <string name="iptv_player_audio">Áudio</string>
+    <string name="iptv_player_subtitles">Legendas</string>
+    <string name="iptv_player_off">Desativado</string>
+    <string name="iptv_player_backups">Alternativos</string>
+    <string name="iptv_player_watching">Assistindo</string>
+    <string name="iptv_player_tv_guide">Guia de TV</string>
+    <string name="iptv_player_no_channels_here_yet">Ainda não há canais aqui</string>
+    <string name="iptv_player_clear">Limpar</string>
+    <string name="iptv_player_close">Fechar</string>
+    <string name="iptv_player_a11y_play">Assistir</string>
+    <string name="iptv_player_a11y_pause">Pausar</string>
+    <string name="iptv_player_game">Jogo</string>
+    <string name="iptv_player_a11y_sources">Fontes</string>
+    <string name="iptv_player_a11y_pinned">Fixado</string>
+    <string name="iptv_player_a11y_back">Voltar</string>
+</resources>

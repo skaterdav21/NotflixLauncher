@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_phone_server_label">Servidor</string>
+    <string name="iptv_phone_username_label">Nome de usuário</string>
+    <string name="iptv_phone_password_label">Senha</string>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_calendar_calendar">Calendario</string>
+    <string name="iptv_calendar_nothing_airing">No hay episodios programados</string>
+    <string name="iptv_calendar_bell_off">Desactivado</string>
+    <string name="iptv_calendar_bell_on">Activado</string>
+    <string name="iptv_calendar_badge_recorded">GRABADO</string>
+    <string name="iptv_calendar_pick_favorite">Favorito</string>
+    <string name="iptv_calendar_day_today">Hoy</string>
+    <string name="iptv_calendar_day_tomorrow">Mañana</string>
+    <string name="iptv_calendar_day_yesterday">Ayer</string>
+    <string name="iptv_calendar_next">Siguiente: %1$s</string>
+    <string name="iptv_calendar_ui_following">Siguiendo</string>
+    <string name="iptv_calendar_ui_calendar">Calendario</string>
+    <string name="iptv_calendar_ui_upcoming">Próximos</string>
+    <string name="iptv_calendar_ui_hidden">Ocultos</string>
+    <string name="iptv_calendar_ui_shows">Series</string>
+    <string name="iptv_calendar_ui_movies">Películas</string>
+    <string name="iptv_calendar_ui_sports">Deportes</string>
+    <string name="iptv_calendar_ui_retry">Reintentar</string>
+    <string name="iptv_calendar_ui_refresh">Actualizar</string>
+    <string name="iptv_calendar_ui_movie">Película</string>
+    <string name="iptv_calendar_ui_on_now">Ahora</string>
+    <string name="iptv_calendar_ui_today">Hoy</string>
+    <string name="iptv_calendar_ui_month">Mes</string>
+</resources>

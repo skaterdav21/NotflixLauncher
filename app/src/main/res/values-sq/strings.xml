@@ -105,7 +105,7 @@
     <string name="error_state_fix_retry_soon">provoni përsëri pas pak.</string>
     <string name="error_state_issue_no_metadata_any_addon">Ky id nuk mundi të ngarkojë detajet sepse asnjë nga shtesat e instaluara nuk ktheu metadata.</string>
     <string name="error_state_fix_no_metadata_any_addon">provoni një shtesë tjetër, çaktivizoni \"Prefer external meta addon\" te cilësimet e paraqitjes, ose konfirmoni që një shtesë e instaluar e mbështet këtë id.</string>
-    <string name="error_state_prefix_no_supported_metadata">Asnjë shtesë e instaluar nuk mbështet metadata për </string>
+    <string name="error_state_prefix_no_supported_metadata">"Asnjë shtesë e instaluar nuk mbështet metadata për "</string>
     <string name="error_state_prefix_no_addon_for_id">Asnjë shtesë e instaluar nuk mundi të japë metadata për id=</string>
     <string name="error_state_fix_no_supported_metadata">instaloni ose përditësoni një shtesë që e mbështet këtë lloj përmbajtjeje, pastaj provoni përsëri.</string>
     <string name="error_state_prefix_tried_meta_addons">Shtesat meta të provuara:</string>
@@ -379,7 +379,6 @@
     <string name="settings_layout">Paraqitja</string>
     <string name="settings_content_discovery">Përmbajtja dhe zbulimi</string>
     <string name="settings_content_discovery_subtitle">Shtesa, shtojca, katalogë dhe burime zbulimi</string>
-    <string name="settings_content_discovery_addons_subtitle">Menaxho shtesat, renditjen e katalogëve dhe koleksionet</string>
     <string name="settings_content_discovery_plugins_subtitle">Menaxho depot dhe ofruesit e transmetimeve</string>
     <string name="settings_integration">Integrimet</string>
     <string name="settings_playback">Riprodhimi</string>
@@ -2626,6 +2625,8 @@
     <string name="stream_test_error_prefix">Gabim: %1$s</string>
     <string name="stream_test_video_bitrate">Bitrate mesatar i videos: %1$s</string>
     <string name="stream_test_error_connection">Lidhja dështoi. Lidhja e transmetimit të luajtur së fundi mund të ketë skaduar ose të jetë e paarritshme. Ju lutemi luajeni videon përsëri dhe provoni sërish.</string>
+    <string name="settings_home_screen_rows">Rreshtat e ekranit kryesor</string>
+    <string name="settings_home_screen_rows_subtitle">Zgjidhni renditjen e rreshtave në ekranin kryesor</string>
     <string name="autoplay_priority_audio_languages_title">Gjuhët e audios</string>
     <string name="autoplay_priority_audio_languages_desc">Zgjidhni një ose më shumë gjuhë. Nëse nuk zgjidhni asnjë, pranohet çdo gjuhë.</string>
     <string name="autoplay_priority_audio_languages_any">Çfarëdo</string>
@@ -2702,8 +2703,6 @@
     <string name="notflix_billboard_info_description">Më shumë informacion: %1$s</string>
     <string name="notflix_billboard_select">Zgjidh titullin %1$d nga %2$d</string>
     <string name="playback_unavailable_message">Asnjë shtojcë burimesh nuk mund ta luajë këtë titull. Instaloni një te Cilësimet › Shtojcat (udhëzues në r/NotflixTV).</string>
-    <string name="settings_home_screen_rows">Rreshtat e ekranit kryesor</string>
-    <string name="settings_home_screen_rows_subtitle">Zgjidhni renditjen e rreshtave në ekranin kryesor</string>
     <string name="settings_p2p_cache_memory_only">Vetëm memorie</string>
     <string name="settings_p2p_cache_memory_only_description">Të dhënat e torrentit mbeten në RAM dhe nuk shkruhen kurrë në hapësirën ruajtëse. Kthimi prapa i shkarkon përsëri.</string>
     <string name="subtitle_style_customize_ass">Përshtat stilin ASS/SSA</string>

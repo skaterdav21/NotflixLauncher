@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Phone only: hints worded for taps, in place of the TV ones that name remote keys (see mobile/MobileTouchHints.kt). -->
+    <string name="sportsui_hold_ok_browse_touch">Press and hold a game to watch it here while you browse. Tap opens the game info.</string>
+    <string name="sportsui_hold_ok_watch_here_touch">Press and hold a game to watch it here while you browse.</string>
+    <string name="sportsui_on_channel_hold_touch">On %1$s  ·  Press and hold to watch it here</string>
+    <string name="sportsui_on_n_channels_hold_touch">On %1$d of your channels  ·  Press and hold to watch it here</string>
+    <string name="sportsui_finished_ok_results_touch">Finished  ·  Tap: results, highlights and replays</string>
+    <string name="sportsui_not_found_ok_page_touch">Not found on your channels yet  ·  Tap: game page</string>
+    <string name="sportsui_team_card_touch">Tap a team for its card</string>
+    <string name="sportsui_networks_hint_touch">Tap: watch  ·  Press and hold: other copies, pick a channel</string>
+    <string name="sportsui_ok_stop_following_touch">Tap one to stop following it</string>
+    <string name="iptv_recui_empty_scheduled_touch">Nothing scheduled. In the guide, press and hold a show and choose Record.</string>
+    <string name="iptv_recui_empty_series_touch">No series set to record. In the guide, press and hold a show and choose Record Series.</string>
+    <string name="iptv_recordings_guide_hold_touch">In the Live TV guide, press and hold a show and choose Record or Record Series. Use + New Recording to schedule by time or keyword.</string>
+    <string name="iptv_recordings_cancel_hold_touch">To cancel, press and hold this recording</string>
+    <string name="iptv_calendar_hold_more_touch">Press and hold  More options</string>
+    <string name="iptv_calendar_show_again_touch">Tap: show it on the Calendar again</string>
+    <string name="iptv_calendar_pick_hint_watch_touch">Tap watches it (or records it, if it hasn\'t started there) · Press and hold to record</string>
+    <string name="iptv_calendar_forget_touch">Tap: forget it (the Calendar picks the channel itself again)</string>
+    <string name="iptv_gx_empty_search_touch">Tap Groups above the channels, then Search.</string>
+    <string name="iptv_settings_support_report_subtitle_touch">Since the app started.</string>
+    <string name="onetube_hold_like_touch">Press and hold a comment to like it.</string>
+    <string name="home_rows_option_hold_page_touch">Press and hold for the game page</string>
+    <string name="home_rows_option_hold_play_touch">Press and hold to play the game straight away</string>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_bar_poster">פוסטר</string>
+    <string name="iptv_bar_channel">שם ערוץ ולוגו</string>
+    <string name="iptv_bar_group">שם הקבוצה</string>
+    <string name="iptv_bar_group_hint">בסרגל וברשימות הגיבויים</string>
+    <string name="iptv_bar_tags">תגיות</string>
+    <string name="iptv_bar_tags_hint">חי, איכות, צליל, צפייה חוזרת</string>
+    <string name="iptv_bar_description">תיאור</string>
+    <string name="iptv_bar_progress">סרגל התקדמות</string>
+    <string name="iptv_bar_progress_hint">תמיד מוצג בזמן השהיה</string>
+    <string name="iptv_bar_clock">שעון</string>
+    <string name="iptv_bar_up_next">הבא בתור</string>
+    <string name="iptv_bar_quick_tab">לשונית ערוצים מהירים</string>
+    <string name="iptv_bar_quick_tab_hint">הלשונית מתחת לסרגל (▼ פותח אותה)</string>
+    <string name="iptv_bar_bell">פעמון</string>
+    <string name="iptv_bar_bell_hint">מעקב אחר התוכנית, או הוספת הסרט ליומן</string>
+    <string name="iptv_bar_tag_live">● בשידור חי</string>
+    <string name="iptv_bar_tag_catchup">צפייה חוזרת</string>
+    <string name="iptv_bar_tag_paused">חי מושהה</string>
+    <string name="iptv_bar_up_next_heading">הבא</string>
+    <string name="iptv_bar_mv_back_all">חזרה: כל החלוניות</string>
+    <string name="iptv_bar_mv_hold_full">החזקת OK: מסך מלא</string>
+    <string name="iptv_bar_mv_pick_game_again">OK: בחירת משחק אחר</string>
+    <string name="iptv_bar_mv_try_next">OK: ניסיון זרם אחר · הבא: %1$s</string>
+    <string name="iptv_bar_mv_try_next_more">OK: ניסיון זרם אחר · הבא: %1$s · עוד %2$d</string>
+    <string name="iptv_bar_mv_pick_game">OK לבחירת משחק</string>
+    <string name="iptv_bar_mv_pick_channel">OK לבחירת ערוץ</string>
+    <string name="iptv_bar_mv_sports">ספורט</string>
+    <string name="iptv_bar_mv_streams">מקורות</string>
+    <string name="iptv_bar_mv_all_panes">כל החלוניות</string>
+    <string name="iptv_bar_mv_full_screen">מסך מלא</string>
+    <string name="iptv_bar_catchup">צפייה בדיעבד</string>
+    <string name="iptv_bar_mv_exit">לא, תודה</string>
+    <string name="iptv_bar_tied">תיקו</string>
+</resources>

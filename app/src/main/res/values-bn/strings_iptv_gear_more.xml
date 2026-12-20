@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gp_record_until">রেকর্ড করবে যতক্ষণ</string>
+    <string name="iptv_gp_sleep_hint">প্লেব্যাক বন্ধ হবে এর পর</string>
+    <string name="iptv_gp_audio_hint">এই চ্যানেলের ক্ষেত্রে প্রযোজ্য</string>
+    <string name="iptv_gp_record_hint">এটি এড়াতে রেকর্ড বোতাম চেপে ধরে রাখুন</string>
+    <string name="iptv_gp_record_time_hint">◀ ▶ সময় বদলান</string>
+    <string name="iptv_gp_more_captions">আরও ক্যাপশন ট্র্যাক</string>
+    <string name="iptv_gp_until_i_stop">আমি না থামানো পর্যন্ত</string>
+    <string name="iptv_gp_my_groups">\"আমার গ্রুপ\"</string>
+    <string name="iptv_gp_first_list">প্রথম তালিকা</string>
+    <string name="iptv_gp_last_used">শেষ ব্যবহৃতটি</string>
+    <string name="iptv_gp_playlist_group">%1$s · প্লেলিস্ট গ্রুপ</string>
+    <string name="iptv_gp_your_group">আপনার গ্রুপ</string>
+    <string name="iptv_gp_group_not_found">গ্রুপ পাওয়া যায়নি</string>
+    <string name="iptv_gp_not_in_playlists">এই মুহূর্তে আপনার প্লেলিস্টগুলোতে নেই</string>
+</resources>

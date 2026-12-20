@@ -60,4 +60,17 @@
     <string name="iptv_status_sync_too_big">"Sua configuração de TV ao vivo é grande demais para salvar na nuvem."</string>
     <string name="iptv_status_sync_limit">"Salvamentos demais hoje. A sincronização continua amanhã."</string>
     <string name="iptv_status_sync_unreachable">"Não foi possível alcançar a sincronização. Vai tentar de novo."</string>
+    <string name="iptv_setup_sync_heading">"Sincronização da configuração"</string>
+    <string name="iptv_setup_sync_keep_question">\"Manter sua configuração de Live TV em todos os seus dispositivos?\"</string>
+    <string name="iptv_setup_sync_save">\"Salvar minha configuração\"</string>
+    <string name="iptv_setup_sync_not_now">\"Agora não\"</string>
+    <string name="iptv_setup_sync_saved_title">\"Você tem uma configuração de Live TV salva\"</string>
+    <string name="iptv_setup_sync_saved_body">\"Esta TV também tem sua própria configuração. Combinar mantém as playlists e os guias das duas. Usar a configuração salva substitui o que está nesta TV.\"</string>
+    <string name="iptv_setup_sync_combine">\"Combinar as duas\"</string>
+    <string name="iptv_setup_sync_use_saved">\"Usar a configuração salva\"</string>
+    <string name="iptv_live_notice_switched_backup">%1$s não está funcionando agora. Trocado para %2$s de %3$s.</string>
+    <string name="iptv_live_notice_not_in_favorites">Esse canal não está mais na sua lista de Favoritos, então não pode ser movido.</string>
+    <string name="iptv_live_notice_finding_in_nuvio">Procurando \"%1$s\" no Notflix…</string>
+    <string name="iptv_live_notice_not_in_group">Esse canal não está mais neste grupo, então não pode ser movido.</string>
+    <string name="iptv_live_notice_not_restarted">Live TV fechou enquanto %1$s estava começando da última vez, então não foi iniciado novamente. Escolha-o para tentar de novo.</string>
 </resources>

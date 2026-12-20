@@ -78,7 +78,8 @@ internal fun SidebarLabel(
             onDispose { }
         }
         Text(
-            text = text,
+            text = sidebarLabelText(text),
+            inlineContent = sidebarLabelInline(color),
             color = color,
             style = style.copy(fontSize = SidebarLabelSizes.shared(maxSize)),
             maxLines = 1,

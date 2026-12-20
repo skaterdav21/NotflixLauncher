@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_mr_pick_days">Napok kiválasztása</string>
+    <string name="iptv_mr_every_day">Minden nap</string>
+    <string name="iptv_mr_weekdays">Hétköznapok</string>
+    <string name="iptv_mr_weekends">Hétvégék</string>
+    <string name="iptv_mr_today">Ma</string>
+    <string name="iptv_mr_tomorrow">Holnap</string>
+    <string name="iptv_mr_len_min">%1$d p</string>
+    <string name="iptv_mr_len_h">%1$d ó</string>
+    <string name="iptv_mr_len_h_min">%1$d ó %2$d p</string>
+    <string name="iptv_mr_repeat">Ismétlés</string>
+    <string name="iptv_mr_day">Nap</string>
+    <string name="iptv_mr_length">Hossz</string>
+    <string name="iptv_mr_name">Név</string>
+    <string name="iptv_mr_ends_at">%1$s-kor ér véget. A Korai kezdés és a Felvétel folytatása utána idejeid hozzáadódnak.</string>
+    <string name="iptv_mr_need_day">Válassz legalább egy napot az ismétléshez.</string>
+    <string name="iptv_mr_time_passed">Ez az időpont már elmúlt. Válassz későbbi napot vagy időpontot.</string>
+    <string name="iptv_mr_bad_time">Nem sikerült időpontként értelmezni ezt: „%1$s”. Próbáld így: 8:30 PM vagy 20:30.</string>
+    <string name="iptv_mr_set">Beállítás</string>
+</resources>

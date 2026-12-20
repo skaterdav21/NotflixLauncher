@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.ui.theme.NuvioColors
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -61,9 +63,9 @@ internal class GuideLine(val kind: GuideKind, val text: String, val detail: Stri
 
 /** The colour for a [GuideKind]: green showing it, the accent later, amber something else on, grey unknown. */
 internal fun guideColor(kind: GuideKind, accent: Color): Color = when (kind) {
-    GuideKind.NOW -> Color(0xFF5FD38D)
+    GuideKind.NOW -> SportsLook.Good
     GuideKind.LATER -> accent
-    GuideKind.OTHER -> Color(0xFFF0C36A)
+    GuideKind.OTHER -> NuvioColors.Warning
     GuideKind.UNKNOWN, GuideKind.ENDED -> SportsLook.Dim
 }
 
@@ -99,7 +101,7 @@ internal fun guideLine(ev: SportsEvent, m: ChannelMatch, onNow: EpgProgram?, now
 @Composable
 internal fun GuideLineText(
     line: GuideLine,
-    size: androidx.compose.ui.unit.TextUnit = 10.sp,
+    size: androidx.compose.ui.unit.TextUnit = SportsType.Tiny,
     modifier: Modifier = Modifier,
     /** The words in another colour (the dot keeps the guide's colour). */
     textColor: Color? = null,
@@ -184,27 +186,27 @@ private fun StripCard(ev: SportsEvent, open: Boolean, hideScores: Boolean, use24
         verticalArrangement = Arrangement.SpaceBetween
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            LiveText(league?.name ?: "", color = SportsLook.Dim, size = 9.sp, weight = FontWeight.Bold, modifier = Modifier.weight(1f))
+            LiveText(league?.name ?: "", color = SportsLook.Dim, size = SportsType.Tiny, weight = FontWeight.Bold, modifier = Modifier.weight(1f))
             val live = ev.state == GameState.LIVE
             val status = cornerStatus(ev, use24h, hideScores)
             LiveText(
                 if (live) "● $status" else status,
-                color = if (live) SportsLook.Live else Color(0xFFC9CCD6), size = 9.sp, weight = FontWeight.Black
+                color = if (live) SportsLook.Live else SportsLook.Soft, size = SportsType.Tiny, weight = FontWeight.Black
             )
         }
         if (sides.size == 2) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 TeamLogo(sides[0].team, 15.dp)
                 Spacer(Modifier.width(4.dp))
-                LiveText(teamShort(sides[0].team), color = Color.White, size = 11.sp, weight = FontWeight.ExtraBold)
-                if (showScore) LiveText(" ${sides[0].score.orEmpty()}–${sides[1].score.orEmpty()} ", color = Color.White, size = 11.sp, weight = FontWeight.Black)
-                else LiveText("  v  ", color = SportsLook.Dim, size = 10.sp)
-                LiveText(teamShort(sides[1].team), color = Color.White, size = 11.sp, weight = FontWeight.ExtraBold)
+                LiveText(teamShort(sides[0].team), color = NuvioColors.TextPrimary, size = SportsType.Small, weight = FontWeight.ExtraBold)
+                if (showScore) LiveText(" ${sides[0].score.orEmpty()}–${sides[1].score.orEmpty()} ", color = NuvioColors.TextPrimary, size = SportsType.Small, weight = FontWeight.Black)
+                else LiveText("  v  ", color = SportsLook.Dim, size = SportsType.Tiny)
+                LiveText(teamShort(sides[1].team), color = NuvioColors.TextPrimary, size = SportsType.Small, weight = FontWeight.ExtraBold)
                 Spacer(Modifier.width(4.dp))
                 TeamLogo(sides[1].team, 15.dp)
             }
         } else {
-            LiveText(eventLook(ev, league).headline, color = Color.White, size = 11.sp, weight = FontWeight.ExtraBold)
+            LiveText(eventLook(ev, league).headline, color = NuvioColors.TextPrimary, size = SportsType.Small, weight = FontWeight.ExtraBold)
         }
     }
 }
@@ -236,8 +238,8 @@ internal fun GameTabButton(text: String, selected: Boolean, modifier: Modifier =
             .onFocusChanged { focused = it.isFocused; if (it.isFocused) onSelect() }
             .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 8.dp),
-        color = if (selected) NuvioTheme.colors.OnSecondary else Color.White,
-        size = 12.sp, weight = FontWeight.ExtraBold
+        color = if (selected) NuvioTheme.colors.OnSecondary else NuvioColors.TextPrimary,
+        size = SportsType.Small, weight = FontWeight.ExtraBold
     )
 }
 
@@ -286,15 +288,15 @@ internal fun GameChannelsDialog(
     SportsDialog(onDismiss = onDismiss, width = 600.dp) {
         LiveText(
             if (sides.size == 2) sides.joinToString(" v ") { it.team.name } else ev.title,
-            size = 18.sp, weight = FontWeight.Bold
+            size = SportsType.Large, weight = FontWeight.Bold
         )
         LiveText(
             listOfNotNull(league?.name, cornerStatus(ev, use24h, hideScores = true), sportsText(R.string.sportsui_choose_channel)).joinToString("  ·  "),
-            color = SportsLook.Dim, size = 12.sp
+            color = SportsLook.Dim, size = SportsType.Small
         )
         Spacer(Modifier.height(10.dp))
         if (rows.isEmpty()) {
-            LiveText(sportsText(R.string.sportsui_none_show_game), color = SportsLook.Dim, size = 13.sp)
+            LiveText(sportsText(R.string.sportsui_none_show_game), color = SportsLook.Dim, size = SportsType.Body)
             return@SportsDialog
         }
         androidx.compose.foundation.lazy.LazyColumn(
@@ -306,16 +308,16 @@ internal fun GameChannelsDialog(
                 androidx.compose.foundation.layout.Column(Modifier.fillMaxWidth()) {
                 if (headed) headingAt[i]?.let { sec ->
                     Row(Modifier.fillMaxWidth().padding(start = 2.dp, top = if (i == 0) 0.dp else 6.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                        LiveText(sec.title.uppercase(), color = SportsLook.Dim, size = 10.sp, weight = FontWeight.Bold, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
+                        LiveText(sec.title.uppercase(), color = SportsLook.Dim, size = SportsType.Tiny, weight = FontWeight.Bold, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
                         if (sec.addon) {
                             Spacer(Modifier.width(6.dp))
                             LiveText(
-                                androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.livetv_backups_addon_tag), color = SportsLook.Dim, size = 8.sp, weight = FontWeight.Bold,
+                                androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.livetv_backups_addon_tag), color = SportsLook.Dim, size = SportsType.Tiny, weight = FontWeight.Bold,
                                 modifier = Modifier.border(1.dp, SportsLook.Border, RoundedCornerShape(3.dp)).padding(horizontal = 4.dp)
                             )
                         }
                         Spacer(Modifier.weight(1f))
-                        LiveText("${sec.channels.size}", color = SportsLook.Dim, size = 10.sp)
+                        LiveText("${sec.channels.size}", color = SportsLook.Dim, size = SportsType.Tiny)
                     }
                 }
                 val guide = if (m.channel.sourceId == SportsAddonSource.SOURCE_ID) null else guideLine(ev, m, onNow(m.channel.key), now, use24h)
@@ -326,15 +328,15 @@ internal fun GameChannelsDialog(
                 ) {
                     Column(Modifier.weight(1f)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            OneLine(m.channel.name, Color.White, 13.sp, FontWeight.ExtraBold, Modifier.weight(1f, fill = false))
+                            OneLine(m.channel.name, NuvioColors.TextPrimary, SportsType.Body, FontWeight.ExtraBold, Modifier.weight(1f, fill = false))
                             m.quality?.let {
                                 Spacer(Modifier.width(6.dp))
-                                LiveText(it, color = NuvioTheme.colors.Secondary, size = 9.sp, weight = FontWeight.Black)
+                                LiveText(it, color = NuvioTheme.colors.Secondary, size = SportsType.Tiny, weight = FontWeight.Black)
                             }
                         }
                         if (guide != null) GuideLineText(guide, modifier = Modifier.padding(top = 2.dp))
-                        else if (m.channel.sourceId == SportsAddonSource.SOURCE_ID) LiveText(sportsText(R.string.sportsui_addon_stream, m.channel.sourceName), color = SportsLook.Dim, size = 10.sp)
-                        else if (!m.sure) LiveText(sportsText(R.string.sportsui_might_show), color = SportsLook.Dim, size = 10.sp)
+                        else if (m.channel.sourceId == SportsAddonSource.SOURCE_ID) LiveText(sportsText(R.string.sportsui_addon_stream, m.channel.sourceName), color = SportsLook.Dim, size = SportsType.Tiny)
+                        else if (!m.sure) LiveText(sportsText(R.string.sportsui_might_show), color = SportsLook.Dim, size = SportsType.Tiny)
                     }
                     Spacer(Modifier.width(8.dp))
                     SportsAction("▶  " + sportsText(R.string.sportsui_watch), modifier = if (i == 0) Modifier.focusRequester(first) else Modifier) { onWatch(m) }

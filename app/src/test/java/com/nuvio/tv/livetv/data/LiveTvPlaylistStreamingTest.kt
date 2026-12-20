@@ -53,7 +53,9 @@ class LiveTvPlaylistStreamingTest {
     }
 
     private suspend fun build(repo: LiveTvRepository): Unit = suspendCoroutineUninterceptedOrReturn { continuation ->
-        LiveTvRepository::class.java.declaredMethods.single { it.name == "buildChannels" }.apply { isAccessible = true }
+        // It returns a Result, so Kotlin adds a suffix to its JVM name ("buildChannels-gIAlu-s").
+        LiveTvRepository::class.java.declaredMethods
+            .single { it.name.startsWith("buildChannels") && !it.name.endsWith("\$default") && !java.lang.reflect.Modifier.isStatic(it.modifiers) }.apply { isAccessible = true }
             .invoke(repo, "fixture", continuation)
     }
 

@@ -3,6 +3,7 @@
 package com.nuvio.tv.ui.screens.settings
 
 import androidx.compose.foundation.layout.Arrangement
+import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -67,7 +68,7 @@ internal fun ListChannelsDialog(onDismiss: () -> Unit) {
         LaunchedEffect(Unit) {
             repeat(5) {
                 withFrameNanos { }
-                if (runCatching { first.requestFocus() }.isSuccess) return@LaunchedEffect
+                if (first.tryRequestFocus()) return@LaunchedEffect
             }
         }
         if (channels.isEmpty()) {
@@ -117,7 +118,7 @@ private fun ColumnScope.ListChannelEditor(initial: ListChannel, onDone: () -> Un
     LaunchedEffect(Unit) {
         repeat(5) {
             withFrameNanos { }
-            if (runCatching { field.requestFocus() }.isSuccess) return@LaunchedEffect
+            if (field.tryRequestFocus()) return@LaunchedEffect
         }
     }
     // Typing is optional: with no name, the channel takes the name of its first list.

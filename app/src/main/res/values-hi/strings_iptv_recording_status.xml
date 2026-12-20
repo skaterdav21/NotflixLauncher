@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_rec_hevc_kept_shared">मूल रखा गया: साझा-फ़ोल्डर रिकॉर्डिंग इस टीवी पर कन्वर्ट नहीं होतीं</string>
+    <string name="iptv_rec_hevc_couldnt_queue">HEVC कन्वर्ज़न कतार में नहीं लगाया जा सका: %1$s</string>
+    <string name="iptv_rec_hevc_storage_unavailable">स्टोरेज उपलब्ध नहीं है</string>
+    <string name="iptv_rec_hevc_cancelled">कन्वर्ज़न रद्द हो गया; मूल रखा गया</string>
+    <string name="iptv_rec_hevc_paused">रुका हुआ: रिकॉर्डिंग ऑप्टिमाइज़ेशन बंद है</string>
+    <string name="iptv_rec_hevc_waiting">प्लेबैक और रिकॉर्डिंग रुकने का इंतज़ार है</string>
+    <string name="iptv_rec_hevc_kept_original">मूल रखा गया: %1$s</string>
+    <string name="iptv_rec_hevc_preparing">HEVC कन्वर्ज़न तैयार हो रहा है</string>
+    <string name="iptv_rec_hevc_converting">HEVC में कन्वर्ट हो रहा है</string>
+    <string name="iptv_rec_hevc_saved">HEVC के साथ %1$s सहेजा गया</string>
+    <string name="iptv_rec_hevc_couldnt_finish">HEVC कन्वर्ज़न पूरा नहीं हो सका: %1$s</string>
+    <string name="iptv_rec_hevc_conversion_failed">कन्वर्ज़न नहीं हो सका</string>
+    <string name="iptv_rec_hevc_temp_files">अस्थायी कन्वर्ज़न फ़ाइलें हटाई नहीं जा सकीं; मूल रखा गया</string>
+    <string name="iptv_rec_hevc_why_android">HEVC ऑप्टिमाइज़ेशन के लिए Android 10 या नया चाहिए।</string>
+    <string name="iptv_rec_hevc_why_no_encoder">इस डिवाइस में समर्थित हार्डवेयर HEVC एनकोडर नहीं है।</string>
+    <string name="iptv_rec_hevc_why_bitrate">इस रिकॉर्डिंग की वीडियो बिटरेट पहले से कम है या मापी नहीं जा सकती।</string>
+    <string name="iptv_rec_hevc_why_resolution">हार्डवेयर HEVC एनकोडर इस रिकॉर्डिंग का रिज़ॉल्यूशन और फ़्रेम दर नहीं बचा सकता।</string>
+    <string name="iptv_rec_hevc_why_space">इस रिकॉर्डिंग को सुरक्षित रूप से ऑप्टिमाइज़ करने के लिए पर्याप्त अस्थायी जगह नहीं है।</string>
+    <string name="iptv_rec_hevc_why_verify">कन्वर्ट की गई रिकॉर्डिंग का टुकड़ों वाला MP4 सत्यापित नहीं हो सका।</string>
+    <string name="iptv_rec_hevc_why_changed">ऑप्टिमाइज़ होते हुए मूल रिकॉर्डिंग बदल गई।</string>
+    <string name="iptv_rec_hevc_why_not_smaller">HEVC ने इस रिकॉर्डिंग को खास छोटा नहीं किया।</string>
+    <string name="iptv_rec_hevc_why_features">फ़ीचर खोए बिना इस रिकॉर्डिंग को ऑप्टिमाइज़ नहीं किया जा सकता।</string>
+    <string name="iptv_rec_notif_channel">रिकॉर्डिंग</string>
+    <string name="iptv_rec_notif_channel_desc">Live TV रिकॉर्ड हो रहा हो तब दिखता है</string>
+    <string name="iptv_rec_notif_recording">Live TV रिकॉर्ड हो रहा है</string>
+</resources>

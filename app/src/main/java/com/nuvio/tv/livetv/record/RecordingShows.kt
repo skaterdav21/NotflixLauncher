@@ -3,6 +3,9 @@
 package com.nuvio.tv.livetv.record
 
 import androidx.compose.foundation.focusGroup
+import com.nuvio.tv.R
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
@@ -142,8 +145,8 @@ internal fun groupRecorded(done: List<LiveTvRecording>, posters: Map<String, Str
 /** Where you are in one recording. */
 internal data class EpisodeState(val watched: Boolean, val resumeMs: Long?)
 
-internal fun episodeLabel(rec: LiveTvRecording): String =
-    rec.episode?.takeIf { it.isNotBlank() } ?: shortDayLabel(airedMs(rec))
+internal fun episodeLabel(c: android.content.Context, rec: LiveTvRecording): String =
+    rec.episode?.takeIf { it.isNotBlank() } ?: shortDayLabel(c, airedMs(rec))
 
 /**
  * The episode's own name: the guide's sub-title when it gave one (and it isn't just the show's
@@ -224,8 +227,8 @@ internal fun RecordedFolderCard(
             marquee = focused
         )
         LiveText(
-            (if (watched >= show.episodes.size) "All watched" else "$watched of ${show.episodes.size} watched") +
-                " · " + shortDayLabel(airedMs(newest)),
+            (if (watched >= show.episodes.size) stringResource(R.string.iptv_recui_all_watched) else stringResource(R.string.iptv_recui_watched_of, watched, show.episodes.size)) +
+                " · " + shortDayLabel(androidx.compose.ui.platform.LocalContext.current, airedMs(newest)),
             size = 12.sp,
             color = colors.TextSecondary
         )
@@ -316,7 +319,7 @@ internal fun RecordedShowPage(
             ) {
                 // Same height as the Episodes line across, so the thumbnail lines up with the first episode.
                 Box(Modifier.height(HEADER_LINE), contentAlignment = Alignment.CenterStart) {
-                    LiveText("Recordings  ›  ${show.title}", size = 14.sp, color = colors.TextSecondary)
+                    LiveText(stringResource(R.string.iptv_recordings_breadcrumb, show.title), size = 14.sp, color = colors.TextSecondary)
                 }
                 ArtThumb(
                     art[newestOf(show).id], newestOf(show).channelLogo, show.title,
@@ -324,19 +327,19 @@ internal fun RecordedShowPage(
                 )
                 LiveText(show.title, size = 28.sp, weight = FontWeight.Bold, maxLines = 2)
                 PillButton(
-                    (if (nextResume != null) "Resume " else "Play ") + episodeLabel(next),
+                    stringResource(if (nextResume != null) R.string.iptv_recui_resume_ep else R.string.iptv_recui_play_ep, episodeLabel(androidx.compose.ui.platform.LocalContext.current, next)),
                     primary = true,
                     modifier = Modifier.fillMaxWidth().focusRequester(first).focusRequester(buttons[0])
                         .then(if (pageFocus != null) Modifier.focusRequester(pageFocus) else Modifier),
                     onFocus = { if (it) lastButton = 0 }, onClick = { onPlay(next) }, onMenu = { onMenu(next) }
                 )
                 if (watchedCount < show.episodes.size) {
-                    PillButton("Mark All as Watched", primary = false, modifier = Modifier.fillMaxWidth().focusRequester(buttons[1]), onFocus = { if (it) lastButton = 1 }, onClick = onMarkAllWatched, onMenu = onMarkAllWatched)
+                    PillButton(stringResource(R.string.iptv_recui_mark_all_watched), primary = false, modifier = Modifier.fillMaxWidth().focusRequester(buttons[1]), onFocus = { if (it) lastButton = 1 }, onClick = onMarkAllWatched, onMenu = onMarkAllWatched)
                 } else if (lastButton == 1) lastButton = 0
                 onMoveAll?.let {
-                    PillButton("Move All to…", primary = false, modifier = Modifier.fillMaxWidth().focusRequester(buttons[2]), onFocus = { f -> if (f) lastButton = 2 }, onClick = it, onMenu = it)
+                    PillButton(stringResource(R.string.iptv_recui_move_all), primary = false, modifier = Modifier.fillMaxWidth().focusRequester(buttons[2]), onFocus = { f -> if (f) lastButton = 2 }, onClick = it, onMenu = it)
                 }
-                PillButton("Delete All Episodes", primary = false, modifier = Modifier.fillMaxWidth().focusRequester(buttons[3]), onFocus = { if (it) lastButton = 3 }, onClick = onDeleteAll, onMenu = onDeleteAll)
+                PillButton(stringResource(R.string.iptv_recui_delete_all_episodes), primary = false, modifier = Modifier.fillMaxWidth().focusRequester(buttons[3]), onFocus = { if (it) lastButton = 3 }, onClick = onDeleteAll, onMenu = onDeleteAll)
             }
             Column(
                 Modifier.weight(1f).onPreviewKeyEvent { e ->
@@ -348,10 +351,10 @@ internal fun RecordedShowPage(
             ) {
                 EpisodesHeader(
                     listOf(
-                        "${show.episodes.size} episodes",
-                        "$watchedCount watched",
-                        "$freshCount new".takeIf { freshCount > 0 },
-                        durationLabel(totalSec).takeIf { totalSec > 0 },
+                        pluralStringResource(R.plurals.iptv_recui_episodes, show.episodes.size, show.episodes.size),
+                        stringResource(R.string.iptv_recui_watched_count, watchedCount),
+                        stringResource(R.string.iptv_recui_new_count, freshCount).takeIf { freshCount > 0 },
+                        durationLabel(androidx.compose.ui.platform.LocalContext.current, totalSec).takeIf { totalSec > 0 },
                         sizeLabel(totalBytes).takeIf { totalBytes > 0 }
                     ).filterNotNull()
                 )
@@ -477,19 +480,19 @@ private fun EpisodeRow(
                     modifier = Modifier.weight(1f, fill = false)
                 )
                 Spacer(Modifier.width(10.dp))
-                LiveText(episodeLabel(rec), size = 13.sp, weight = FontWeight.Medium, color = colors.TextSecondary, maxLines = 1)
+                LiveText(episodeLabel(androidx.compose.ui.platform.LocalContext.current, rec), size = 13.sp, weight = FontWeight.Medium, color = colors.TextSecondary, maxLines = 1)
             } else LiveText(
-                episodeLabel(rec),
+                episodeLabel(androidx.compose.ui.platform.LocalContext.current, rec),
                 size = 17.sp,
                 weight = FontWeight.SemiBold,
                 color = if (state.watched) colors.TextSecondary else colors.TextPrimary,
                 marquee = focused
             )
             LiveText(
-                if (failed) rec.problem ?: "Couldn't be recorded"
+                if (failed) rec.problem ?: stringResource(R.string.iptv_recui_couldnt_record)
                 else listOfNotNull(
-                    dateLabel(airedMs(rec)),
-                    durationLabel(rec.durationSec).takeIf { rec.durationSec > 0 },
+                    dateLabel(androidx.compose.ui.platform.LocalContext.current, airedMs(rec)),
+                    durationLabel(androidx.compose.ui.platform.LocalContext.current, rec.durationSec).takeIf { rec.durationSec > 0 },
                     sizeLabel(rec.sizeBytes).takeIf { rec.sizeBytes > 0 }
                 ).joinToString(" · "),
                 size = 13.sp,
@@ -503,11 +506,11 @@ private fun EpisodeRow(
         }
         Spacer(Modifier.width(12.dp))
         when {
-            state.watched -> LiveText("Watched", size = 13.sp, color = colors.TextTertiary)
+            state.watched -> LiveText(stringResource(R.string.iptv_recordings_watched), size = 13.sp, color = colors.TextTertiary)
             minutesLeft != null -> LiveText("$minutesLeft min left", size = 13.sp, weight = FontWeight.SemiBold)
             else -> Box(
                 Modifier.clip(RoundedCornerShape(50)).background(colors.Secondary).padding(horizontal = 10.dp, vertical = 2.dp)
-            ) { LiveText("NEW", size = 12.sp, weight = FontWeight.Bold, color = colors.Background) }
+            ) { LiveText(stringResource(R.string.iptv_recordings_new), size = 12.sp, weight = FontWeight.Bold, color = colors.Background) }
         }
     }
 }

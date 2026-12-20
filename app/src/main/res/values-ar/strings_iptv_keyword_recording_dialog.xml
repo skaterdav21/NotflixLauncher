@@ -7,4 +7,15 @@
     <string name="iptv_keyword_recording_dialog_duplicate">هذا التسجيل بالكلمة المفتاحية موجود أصلًا على هذه القناة.</string>
     <string name="iptv_keyword_recording_dialog_invalid">أدخل كلمة أو عبارة فيها حرف أو رقم واحد على الأقل.</string>
     <string name="iptv_keyword_recording_dialog_save_failed">تعذّر حفظ التسجيل بالكلمة المفتاحية. حاول مجددًا.</string>
+    <string name="iptv_manual_rec_schedule_a_recording">جدولة تسجيل</string>
+    <string name="iptv_manual_rec_change_the_highlighted_setting">◀ ▶ تغيير الإعداد المحدد</string>
+    <string name="iptv_manual_rec_schedule">الجدول</string>
+    <string name="iptv_manual_rec_cancel">إلغاء</string>
+    <string name="iptv_manual_rec_start_time">وقت البدء</string>
+    <string name="iptv_manual_rec_recording_name">اسم التسجيل</string>
+    <string name="iptv_manual_rec_repeat_on">التكرار في</string>
+    <string name="iptv_manual_rec_ok_ticks_a_day">زر OK يحدّد يومًا</string>
+    <string name="iptv_manual_rec_new_recording">تسجيل جديد</string>
+    <string name="iptv_manual_rec_your_favorites_and_recent_channels_for_any_other">قنواتك المفضلة والحديثة. لأي قناة أخرى، اضغط مطولًا عليها في الدليل واختر «جدولة تسجيل».</string>
+    <string name="iptv_manual_rec_no_favorites_or_recent_channels_yet">لا توجد قنوات مفضلة أو حديثة بعد.</string>
 </resources>

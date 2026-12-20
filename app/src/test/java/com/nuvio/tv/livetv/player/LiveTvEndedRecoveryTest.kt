@@ -35,6 +35,7 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
+import com.nuvio.tv.livetv.declaredKotlinMethod
 
 /** The real controller listener and stall watchdog, with source creation and the player replaced. */
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -312,7 +313,7 @@ class LiveTvEndedRecoveryTest {
 
     private fun checkStallAt(nowMs: Long) {
         every { SystemClock.elapsedRealtime() } returns nowMs
-        controller.javaClass.getDeclaredMethod("checkStall").apply { isAccessible = true }.invoke(controller)
+        controller.javaClass.declaredKotlinMethod("checkStall").apply { isAccessible = true }.invoke(controller)
     }
 
     private fun channel(id: String, extension: String = "ts") = LiveChannel(

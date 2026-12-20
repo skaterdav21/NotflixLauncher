@@ -197,4 +197,10 @@
     <string name="iptv_od_moving_stop">Zaustavi premeštanje</string>
     <string name="iptv_od_moving_keep">Nastavi</string>
     <string name="iptv_od_not_connected">Nije povezano · priključite %1$s</string>
+    <string name="iptv_on_demand_choose_version">Izaberite verziju</string>
+    <string name="iptv_on_demand_choose_version_hint">Vaš provajder ima ovaj naslov više puta.</string>
+    <string name="iptv_on_demand_search_row">\"On Demand\"</string>
+    <string name="iptv_on_demand_kind_series">Serija</string>
+    <string name="iptv_on_demand_kind_movie">Film</string>
+    <string name="iptv_od_dl_folder_failed">Fascikla za preuzimanje nije mogla da se otvori.</string>
 </resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gp_record_until">Nahrávať do</string>
+    <string name="iptv_gp_sleep_hint">Zastaví prehrávanie po</string>
+    <string name="iptv_gp_audio_hint">Platí pre tento kanál</string>
+    <string name="iptv_gp_record_hint">Podržte Nahrávanie, ak chcete toto preskočiť</string>
+    <string name="iptv_gp_record_time_hint">◀ ▶ zmeniť čas</string>
+    <string name="iptv_gp_more_captions">Ďalšie stopy titulkov</string>
+    <string name="iptv_gp_until_i_stop">Kým to nezastavím</string>
+    <string name="iptv_gp_my_groups">\"Moje skupiny\"</string>
+    <string name="iptv_gp_first_list">Prvý zoznam</string>
+    <string name="iptv_gp_last_used">Naposledy použitý</string>
+    <string name="iptv_gp_playlist_group">%1$s · skupina playlistu</string>
+    <string name="iptv_gp_your_group">Vaša skupina</string>
+    <string name="iptv_gp_group_not_found">Skupina sa nenašla</string>
+    <string name="iptv_gp_not_in_playlists">Práve teraz nie je vo vašich playlistoch</string>
+</resources>

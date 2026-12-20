@@ -91,6 +91,7 @@ internal class SportsScoreDelay {
         fun label(seconds: Int): String = when {
             seconds <= 0 -> sportsText(R.string.sportsui_delay_off)
             seconds < 60 -> sportsText(R.string.sportsui_delay_seconds, seconds)
+            seconds < 120 -> sportsText(R.string.sportsui_delay_minute)
             else -> sportsText(R.string.sportsui_delay_minutes, seconds / 60)
         }
 

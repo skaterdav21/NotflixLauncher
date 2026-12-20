@@ -197,4 +197,10 @@
     <string name="iptv_od_moving_stop">Спиране на преместването</string>
     <string name="iptv_od_moving_keep">Продължаване</string>
     <string name="iptv_od_not_connected">Не е свързано · включете %1$s</string>
+    <string name="iptv_on_demand_choose_version">Изберете версия</string>
+    <string name="iptv_on_demand_choose_version_hint">Доставчикът ви има това заглавие повече от веднъж.</string>
+    <string name="iptv_on_demand_search_row">\"On Demand\"</string>
+    <string name="iptv_on_demand_kind_series">Сериали</string>
+    <string name="iptv_on_demand_kind_movie">Филм</string>
+    <string name="iptv_od_dl_folder_failed">Папката за изтегляния не можа да се отвори.</string>
 </resources>

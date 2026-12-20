@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_recui_off">Desativado</string>
+    <string name="iptv_recui_tab_series">Série</string>
+    <string name="iptv_recui_all_episodes">Todos os episódios</string>
+    <string name="iptv_recui_fix_match">Corrigir correspondência</string>
+    <string name="iptv_recui_keep_all_value">Todos</string>
+    <string name="iptv_recui_default_value">Padrão (%1$s)</string>
+    <string name="iptv_recui_resume">Continuar</string>
+    <string name="iptv_recui_play">Assistir</string>
+    <string name="iptv_recui_delete">Apagar</string>
+    <string name="iptv_recui_cancel">Cancelar</string>
+    <string name="iptv_recui_stop">Parar</string>
+    <string name="iptv_recui_min_left" formatted="true">Faltam %1$d min</string>
+    <string name="iptv_recui_info_channel">Canal</string>
+    <string name="iptv_recui_info_episode">Episódio</string>
+    <string name="iptv_recui_info_size">Tamanho</string>
+    <string name="iptv_recui_today">Hoje</string>
+    <string name="iptv_recui_tomorrow">Amanhã</string>
+    <string name="iptv_recui_play_ep">Reproduzir %1$s</string>
+</resources>

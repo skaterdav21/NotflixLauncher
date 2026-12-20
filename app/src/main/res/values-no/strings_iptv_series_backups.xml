@@ -15,4 +15,12 @@
     <string name="iptv_series_backup_switching">Catch-up for «%1$s» feilet på %2$s. Lagrer den fra %3$s i stedet.</string>
     <string name="iptv_series_backup_no_catchup_notice">Denne kopien har ikke catch-up, så den kan ikke brukes.</string>
     <string name="iptv_series_backup_close">Lukk</string>
+    <string name="iptv_recordings_recordings">Opptak</string>
+    <string name="iptv_recordings_no_recordings_yet">Ingen opptak ennå</string>
+    <string name="iptv_recordings_in_the_live_tv_guide_hold_ok_on">I Live TV-guiden holder du inne OK på et program og velger Ta opp eller Ta opp serie. Bruk + Nytt opptak for å planlegge etter tid eller nøkkelord.</string>
+    <string name="iptv_recordings_to_cancel_hold_ok_on_this_recording">For å avbryte, hold inne OK på dette opptaket</string>
+    <string name="iptv_recordings_moving_recordings">Flytter opptak</string>
+    <string name="iptv_recordings_watched">Sett</string>
+    <string name="iptv_recordings_new">NY</string>
+    <string name="iptv_recordings_breadcrumb">Opptak  ›  %1$s</string>
 </resources>

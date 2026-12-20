@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_recorder_could_not_start">Δεν ήταν δυνατή η έναρξη εγγραφής του \"%1$s\": %2$s</string>
+    <string name="iptv_recorder_no_space">Δεν υπάρχει αρκετός χώρος αποθήκευσης για την εγγραφή του \"%1$s\"</string>
+    <string name="iptv_recorder_network_nearly_full">Ο φάκελος δικτύου είναι σχεδόν γεμάτος (%1$s ελεύθερα), οπότε το \"%2$s\" μπορεί να σταματήσει νωρίς</string>
+    <string name="iptv_recorder_network_unreachable">Δεν είναι δυνατή η πρόσβαση στον φάκελο δικτύου αυτή τη στιγμή (%1$s). Το \"%2$s\" εγγράφεται σε αυτή τη συσκευή και αντιγράφεται μόλις επανέλθει</string>
+    <string name="iptv_recorder_recording_elsewhere_stop">Αυτό εγγράφεται σε άλλη τηλεόραση: σταματήστε το εκεί</string>
+    <string name="iptv_recorder_recording_elsewhere_delete">Αυτό εξακολουθεί να εγγράφεται σε άλλη τηλεόραση: διαγράψτε το μόλις ολοκληρωθεί</string>
+    <string name="iptv_recorder_names_not_refreshed">Δεν ήταν δυνατή η ανανέωση των ονομάτων εγγραφών από τον φάκελο δικτύου. Δοκιμάστε να ανοίξετε ξανά τις Εγγραφές</string>
+    <string name="iptv_recorder_already_moving">Οι εγγραφές ήδη μετακινούνται: περιμένετε να ολοκληρωθεί</string>
+    <string name="iptv_recorder_nothing_to_move">Τίποτα για μετακίνηση: είναι ήδη στο %1$s</string>
+    <string name="iptv_recorder_not_enough_room">Δεν υπάρχει αρκετός χώρος στο %1$s: χρειάζεται %2$s, έχει %3$s ελεύθερα</string>
+    <string name="iptv_recorder_deleted_oldest">Ο χώρος αποθήκευσης είναι χαμηλός: διαγράφηκε η παλαιότερη εγγραφή, \"%1$s\"</string>
+    <string name="iptv_recorder_storage_unavailable">ο αποθηκευτικός χώρος δεν είναι διαθέσιμος</string>
+</resources>

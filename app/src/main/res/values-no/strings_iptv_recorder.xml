@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_recorder_could_not_start">Kunne ikke starte opptak av «%1$s»: %2$s</string>
+    <string name="iptv_recorder_no_space">Ikke nok lagringsplass til å ta opp «%1$s»</string>
+    <string name="iptv_recorder_network_nearly_full">Nettverksmappen er nesten full (%1$s ledig), så «%2$s» kan stoppe tidlig</string>
+    <string name="iptv_recorder_network_unreachable">Får ikke kontakt med nettverksmappen akkurat nå (%1$s). «%2$s» tas opp på denne enheten og kopieres over når den er tilbake</string>
+    <string name="iptv_recorder_recording_elsewhere_stop">Det tas opp på en annen TV: stopp det der</string>
+    <string name="iptv_recorder_recording_elsewhere_delete">Det tas fortsatt opp på en annen TV: slett det når det er ferdig</string>
+    <string name="iptv_recorder_names_not_refreshed">Opptaksnavn kunne ikke oppdateres fra nettverksmappen. Prøv å åpne Opptak igjen</string>
+    <string name="iptv_recorder_already_moving">Flytter allerede opptak: vent til det er ferdig</string>
+    <string name="iptv_recorder_nothing_to_move">Ingenting å flytte: allerede på %1$s</string>
+    <string name="iptv_recorder_not_enough_room">Ikke nok plass på %1$s: trenger %2$s, har %3$s ledig</string>
+    <string name="iptv_recorder_title_problem">«%1$s»: %2$s</string>
+    <string name="iptv_recorder_deleted_oldest">Lagringen er lav: slettet det eldste opptaket, «%1$s»</string>
+    <string name="iptv_recorder_storage_unavailable">lagring utilgjengelig</string>
+</resources>

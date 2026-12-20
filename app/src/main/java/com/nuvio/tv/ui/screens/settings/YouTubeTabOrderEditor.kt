@@ -1,14 +1,16 @@
 package com.nuvio.tv.ui.screens.settings
 
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -28,18 +30,19 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.nuvio.tv.R
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
+import com.nuvio.tv.R
+import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.youtube.YtTab
 
 /**
- * Puts the YouTube tabs in the order you want. It handles the remote itself and keeps it until you press
- * Back: Up and Down choose a tab, OK picks it up, Up and Down then move it, and OK puts it down.
+ * Puts the nuTube tabs in the order you want, in Nuvio's dialog. The list handles the remote itself: Up and Down
+ * choose a tab, OK picks it up, Up and Down then move it, OK puts it down, and Back closes the dialog.
  */
 @Composable
 internal fun TabOrderEditor(
@@ -49,75 +52,96 @@ internal fun TabOrderEditor(
     onDone: () -> Unit
 ) {
     val focus = remember { FocusRequester() }
+    val listState = rememberLazyListState()
     var selected by remember { mutableIntStateOf(0) }
     var grabbed by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
-    BackHandler { onDone() }
+    // The list follows the highlighted tab, scrolling only when it isn't fully in view.
+    LaunchedEffect(selected) {
+        val info = listState.layoutInfo
+        val row = info.visibleItemsInfo.firstOrNull { it.index == selected }
+        if (row == null || row.offset < 0 || row.offset + row.size > info.viewportEndOffset) {
+            listState.animateScrollToItem(selected)
+        }
+    }
 
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .focusRequester(focus)
-            .focusable()
-            .onPreviewKeyEvent { e ->
-                val handled = when (e.key) {
-                    Key.DirectionDown, Key.DirectionUp, Key.DirectionLeft, Key.DirectionRight,
-                    Key.DirectionCenter, Key.Enter, Key.NumPadEnter -> true
-                    else -> false
-                }
-                if (handled && e.type == KeyEventType.KeyDown) {
-                    val last = order.lastIndex
-                    when (e.key) {
-                        Key.DirectionDown -> if (selected < last) {
-                            if (grabbed) onChange(order.toMutableList().also { it.add(selected + 1, it.removeAt(selected)) })
-                            selected += 1
-                        }
-                        Key.DirectionUp -> if (selected > 0) {
-                            if (grabbed) onChange(order.toMutableList().also { it.add(selected - 1, it.removeAt(selected)) })
-                            selected -= 1
-                        }
-                        Key.DirectionCenter, Key.Enter, Key.NumPadEnter -> grabbed = !grabbed
-                        else -> Unit
-                    }
-                }
-                handled
-            }
-            .padding(vertical = NuvioTheme.spacing.xs),
-        verticalArrangement = Arrangement.spacedBy(6.dp)
+    NuvioDialog(
+        onDismiss = onDone,
+        title = stringResource(R.string.onetube_settings_change_the_order),
+        subtitle = stringResource(R.string.launcher_mx_tab_order_hint)
     ) {
-        Text(
-            text = "Up and Down choose a tab. Press OK to pick it up, move it, then OK to put it down. Back when you're done.",
-            style = MaterialTheme.typography.bodyMedium,
-            color = NuvioTheme.colors.TextSecondary,
-            modifier = Modifier.padding(bottom = 4.dp)
-        )
-        order.forEachIndexed { index, tab ->
-            val isSelected = index == selected
-            val isGrabbed = isSelected && grabbed
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(10.dp))
-                    .background(if (isGrabbed) Color(0xFF3A2A33) else Color(0xFF1C1C1E))
-                    .border(2.dp, if (isSelected) Color.White else Color.Transparent, RoundedCornerShape(10.dp))
-                    .padding(horizontal = 14.dp, vertical = 10.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text("${index + 1}", color = Color.Gray, style = MaterialTheme.typography.bodyMedium)
-                Text(
-                    if (tab.name in hidden) {
-                        stringResource(R.string.onetube_tab_hidden, stringResource(tab.titleRes))
-                    } else {
-                        stringResource(tab.titleRes)
-                    },
-                    color = if (tab.name in hidden) Color.Gray else NuvioTheme.colors.TextPrimary,
-                    style = MaterialTheme.typography.bodyLarge,
-                    fontWeight = if (isGrabbed) FontWeight.Bold else FontWeight.Normal,
-                    modifier = Modifier.weight(1f)
-                )
-                if (isGrabbed) Text("▲ ▼", color = Color.White, style = MaterialTheme.typography.bodyMedium)
+        LazyColumn(
+            state = listState,
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(max = 340.dp)
+                .focusRequester(focus)
+                .focusable()
+                .onPreviewKeyEvent { e ->
+                    val handled = when (e.key) {
+                        Key.DirectionDown, Key.DirectionUp, Key.DirectionLeft, Key.DirectionRight,
+                        Key.DirectionCenter, Key.Enter, Key.NumPadEnter -> true
+                        else -> false
+                    }
+                    if (handled && e.type == KeyEventType.KeyDown) {
+                        when (e.key) {
+                            Key.DirectionDown -> if (selected < order.lastIndex) {
+                                if (grabbed) onChange(order.toMutableList().also { it.add(selected + 1, it.removeAt(selected)) })
+                                selected += 1
+                            }
+                            Key.DirectionUp -> if (selected > 0) {
+                                if (grabbed) onChange(order.toMutableList().also { it.add(selected - 1, it.removeAt(selected)) })
+                                selected -= 1
+                            }
+                            Key.DirectionCenter, Key.Enter, Key.NumPadEnter -> grabbed = !grabbed
+                            else -> Unit
+                        }
+                    }
+                    handled
+                },
+            verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)
+        ) {
+            itemsIndexed(order, key = { _, tab -> tab.name }) { index, tab ->
+                val isSelected = index == selected
+                val isGrabbed = isSelected && grabbed
+                val shape = RoundedCornerShape(NuvioTheme.radii.lg)
+                val isHidden = tab.name in hidden
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .clip(shape)
+                        .background(
+                            when {
+                                isGrabbed -> NuvioTheme.colors.Secondary
+                                isSelected -> NuvioTheme.colors.FocusBackground
+                                else -> NuvioTheme.colors.BackgroundCard
+                            }
+                        )
+                        .then(
+                            if (isSelected) Modifier.border(NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs), shape)
+                            else Modifier.border(NuvioTheme.spacing.xxs, Color.Transparent, shape)
+                        )
+                        .padding(horizontal = NuvioTheme.spacing.md, vertical = NuvioTheme.spacing.sm),
+                    horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    val textColor = when {
+                        isGrabbed -> NuvioTheme.colors.OnSecondary
+                        isHidden -> NuvioTheme.colors.TextTertiary
+                        else -> NuvioTheme.colors.TextPrimary
+                    }
+                    Text("${index + 1}", color = textColor, style = MaterialTheme.typography.bodyMedium)
+                    Text(
+                        if (isHidden) stringResource(R.string.onetube_tab_hidden, stringResource(tab.titleRes))
+                        else stringResource(tab.titleRes),
+                        color = textColor,
+                        style = MaterialTheme.typography.bodyLarge,
+                        fontWeight = if (isGrabbed) FontWeight.Bold else FontWeight.Normal,
+                        modifier = Modifier.weight(1f)
+                    )
+                    if (isGrabbed) Text("▲ ▼", color = textColor, style = MaterialTheme.typography.bodyMedium)
+                }
             }
         }
     }

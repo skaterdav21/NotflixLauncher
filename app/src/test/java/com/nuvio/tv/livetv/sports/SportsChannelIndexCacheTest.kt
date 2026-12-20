@@ -13,6 +13,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.SQLiteMode
+import com.nuvio.tv.livetv.data.sportsRowsInfo
 
 /** Result caches precede index preparation, including a restart with no optional index. */
 @RunWith(RobolectricTestRunner::class)

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_pl_captions_on">Podnapisi vklopljeni</string>
+    <string name="iptv_pl_no_captions">Na tem kanalu ni podnapisov</string>
+    <string name="iptv_pl_captions_off">Podnapisi izklopljeni</string>
+    <string name="iptv_pl_score_pinned">Rezultat pripet v kot</string>
+    <string name="iptv_pl_score_unpinned">Rezultat odpnet</string>
+    <string name="iptv_pl_no_channel_shows">Nobeden od vaših kanalov trenutno ne prikazuje %1$s</string>
+    <string name="iptv_pl_recent_cleared">Nedavno gledano počiscano</string>
+    <string name="iptv_pl_no_backups">Ni rezervnih kanalov za ta kanal</string>
+    <string name="iptv_pl_no_previous">Ni še prejšnjega kanala</string>
+    <string name="iptv_pl_nothing_playing">Nič se ne predvaja</string>
+    <string name="iptv_pl_rec_starting">Začenjam snemanje …</string>
+    <string name="iptv_pl_rec_play_failed">Tega posnetka ni bilo mogoče predvajati · pritisnite OK za ponovni poskus</string>
+    <string name="iptv_pl_stream_unavailable">Tok ni na voljo · pritisnite OK za ponovni poskus</string>
+    <string name="iptv_pl_reconnecting_attempt">Ponovno vzpostavljanje povezave … (poskus %1$d)</string>
+    <string name="iptv_pl_stop_watching">Nehajte gledati</string>
+    <string name="iptv_pl_back_to_live">Nazaj v živo</string>
+    <string name="iptv_pl_go_live">Pojdi v živo</string>
+    <string name="iptv_pl_sleep_off">Časovnik za spanje izklopljen</string>
+    <string name="iptv_pl_sleep_on">Časovnik za spanje: %1$d min</string>
+    <string name="iptv_pl_bell_on_it">Vklopljeno</string>
+    <string name="iptv_pl_screen_size">Velikost zaslona: %1$s</string>
+    <string name="iptv_pl_si_resolution">Ločljivost</string>
+    <string name="iptv_pl_si_shape">Oblika</string>
+    <string name="iptv_pl_si_frame_rate">Hitrost sličic</string>
+    <string name="iptv_pl_si_unknown">Neznano</string>
+    <string name="iptv_pl_si_video_bitrate">Bitna hitrost videa</string>
+    <string name="iptv_pl_si_not_known">Še ni znano</string>
+    <string name="iptv_pl_si_audio">Zvok</string>
+    <string name="iptv_pl_si_captions">Podnapisi</string>
+    <string name="iptv_pl_si_buffered">Medpomnilnik</string>
+    <string name="iptv_pl_si_source">Vir</string>
+</resources>

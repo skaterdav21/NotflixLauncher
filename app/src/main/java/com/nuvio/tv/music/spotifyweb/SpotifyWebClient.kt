@@ -401,7 +401,6 @@ internal class SpotifyWebClient private constructor(
     }
 
     private fun JsonObject?.obj(key: String): JsonObject? = this?.get(key) as? JsonObject
-    private fun JsonObject?.objOrNull(): JsonObject? = this
     private fun JsonObject?.array(key: String): List<JsonObject>? =
         (this?.get(key) as? JsonArray)?.mapNotNull { it as? JsonObject }
     private fun JsonObject?.string(key: String): String? =
@@ -422,7 +421,6 @@ internal class SpotifyWebClient private constructor(
         )
         private const val PageSize = 343
         private const val LibraryPage = 50
-        private const val Cdn = "https://open.spotifycdn.com/cdn/build/web-player/"
         private val Operations = listOf("fetchPlaylist", "fetchLibraryTracks", "libraryV3", "profileAttributes")
 
         suspend fun connect(

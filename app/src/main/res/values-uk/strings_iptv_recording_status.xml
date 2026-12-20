@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_rec_hevc_kept_shared">Збережено оригінал: записи зі спільної папки на цьому ТБ не перетворюються</string>
+    <string name="iptv_rec_hevc_couldnt_queue">Не вдалося поставити в чергу перетворення на HEVC: %1$s</string>
+    <string name="iptv_rec_hevc_storage_unavailable">сховище недоступне</string>
+    <string name="iptv_rec_hevc_cancelled">Перетворення скасовано; оригінал збережено</string>
+    <string name="iptv_rec_hevc_paused">Призупинено: оптимізація записів вимкнена</string>
+    <string name="iptv_rec_hevc_waiting">Очікування, доки зупиняться відтворення та запис</string>
+    <string name="iptv_rec_hevc_kept_original">Збережено оригінал: %1$s</string>
+    <string name="iptv_rec_hevc_preparing">Підготовка перетворення на HEVC</string>
+    <string name="iptv_rec_hevc_converting">Перетворення на HEVC</string>
+    <string name="iptv_rec_hevc_saved">Збережено %1$s у HEVC</string>
+    <string name="iptv_rec_hevc_couldnt_finish">Не вдалося завершити перетворення на HEVC: %1$s</string>
+    <string name="iptv_rec_hevc_conversion_failed">перетворення не вдалося</string>
+    <string name="iptv_rec_hevc_temp_files">Не вдалося видалити тимчасові файли перетворення; оригінал збережено</string>
+    <string name="iptv_rec_hevc_why_android">Для оптимізації HEVC потрібен Android 10 або новіший.</string>
+    <string name="iptv_rec_hevc_why_no_encoder">На цьому пристрої немає підтримуваного апаратного кодувальника HEVC.</string>
+    <string name="iptv_rec_hevc_why_bitrate">Бітрейт відео цього запису вже низький або його не можна виміряти.</string>
+    <string name="iptv_rec_hevc_why_resolution">Апаратний кодувальник HEVC не може зберегти роздільну здатність і частоту кадрів цього запису.</string>
+    <string name="iptv_rec_hevc_why_space">Недостатньо тимчасового місця, щоб безпечно оптимізувати цей запис.</string>
+    <string name="iptv_rec_hevc_why_verify">Не вдалося перевірити фрагментований MP4 перетвореного запису.</string>
+    <string name="iptv_rec_hevc_why_changed">Оригінальний запис змінився під час оптимізації.</string>
+    <string name="iptv_rec_hevc_why_not_smaller">HEVC не зробив цей запис істотно меншим.</string>
+    <string name="iptv_rec_hevc_why_features">Цей запис не можна оптимізувати без втрати функцій.</string>
+    <string name="iptv_rec_notif_channel">"Записи"</string>
+    <string name="iptv_rec_notif_channel_desc">Показується, поки Live TV записує</string>
+    <string name="iptv_rec_notif_recording">Запис Live TV</string>
+</resources>

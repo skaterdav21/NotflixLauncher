@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_pl_captions_on">字幕已開</string>
+    <string name="iptv_pl_no_captions">本頻道沒有字幕</string>
+    <string name="iptv_pl_captions_off">字幕已關</string>
+    <string name="iptv_pl_score_pinned">比分已固定在角落</string>
+    <string name="iptv_pl_score_unpinned">比分已取消固定</string>
+    <string name="iptv_pl_no_channel_shows">你的頻道目前都沒有播出 %1$s</string>
+    <string name="iptv_pl_recent_cleared">最近觀看已清除</string>
+    <string name="iptv_pl_no_backups">本頻道沒有備用頻道</string>
+    <string name="iptv_pl_no_previous">還沒有上一個頻道</string>
+    <string name="iptv_pl_nothing_playing">沒有正在播放的內容</string>
+    <string name="iptv_pl_rec_starting">正在開始錄製…</string>
+    <string name="iptv_pl_rec_play_failed">無法播放此錄製 · 按 OK 重試</string>
+    <string name="iptv_pl_stream_unavailable">訊號源不可用 · 按 OK 重試</string>
+    <string name="iptv_pl_reconnecting_attempt">正在重新連線…（第 %1$d 次）</string>
+    <string name="iptv_pl_stop_watching">停止觀看</string>
+    <string name="iptv_pl_back_to_live">回到直播</string>
+    <string name="iptv_pl_go_live">回到直播</string>
+    <string name="iptv_pl_sleep_off">睡眠定時已關</string>
+    <string name="iptv_pl_sleep_on">睡眠定時：%1$d 分鐘</string>
+    <string name="iptv_pl_bell_on_it">已設定</string>
+    <string name="iptv_pl_screen_size">畫面尺寸：%1$s</string>
+    <string name="iptv_pl_si_resolution">解析度</string>
+    <string name="iptv_pl_si_shape">畫面比例</string>
+    <string name="iptv_pl_si_frame_rate">幀率</string>
+    <string name="iptv_pl_si_video">影片</string>
+    <string name="iptv_pl_si_unknown">未知</string>
+    <string name="iptv_pl_si_video_bitrate">影片位元速率</string>
+    <string name="iptv_pl_si_not_known">暫不清楚</string>
+    <string name="iptv_pl_si_audio">音訊</string>
+    <string name="iptv_pl_si_captions">字幕</string>
+    <string name="iptv_pl_si_buffered">已緩衝</string>
+    <string name="iptv_pl_si_source">來源</string>
+</resources>

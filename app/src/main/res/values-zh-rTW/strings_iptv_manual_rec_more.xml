@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_mr_pick_days">選擇日期</string>
+    <string name="iptv_mr_every_day">每天</string>
+    <string name="iptv_mr_weekdays">工作日</string>
+    <string name="iptv_mr_weekends">週末</string>
+    <string name="iptv_mr_today">今天</string>
+    <string name="iptv_mr_tomorrow">明天</string>
+    <string name="iptv_mr_len_min">%1$d 分鐘</string>
+    <string name="iptv_mr_len_h">%1$d 小時</string>
+    <string name="iptv_mr_len_h_min">%1$d 小時 %2$d 分鐘</string>
+    <string name="iptv_mr_repeat">重複</string>
+    <string name="iptv_mr_day">日期</string>
+    <string name="iptv_mr_length">時長</string>
+    <string name="iptv_mr_name">名稱</string>
+    <string name="iptv_mr_ends_at">結束於 %1$s。已加上你的“提前開始”和“結束後繼續錄製”時間。</string>
+    <string name="iptv_mr_need_day">請至少選擇一天進行重複。</string>
+    <string name="iptv_mr_time_passed">該時間已經過去。請選擇更晚的日期或時間。</string>
+    <string name="iptv_mr_bad_time">無法將“%1$s”識別為時間。請嘗試晚上 8:30 或 20:30。</string>
+    <string name="iptv_mr_set">設定</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_cx_all">"Vše"</string>
+    <string name="iptv_cx_ok_sports">OK  Otevřít ve Sportu</string>
+    <string name="iptv_cx_ok_live">OK  Možnosti Live TV</string>
+    <string name="iptv_cx_ok_show">OK  Stránka pořadu</string>
+    <string name="iptv_cx_bell_on">Zvonek zapnut</string>
+</resources>

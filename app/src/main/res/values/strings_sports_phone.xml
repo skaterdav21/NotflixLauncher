@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sports: touch wording for the phone layout (the TV words name remote keys). -->
+    <string name="sportsui_hint_touch">Tap: game info  ·  Press and hold: watch it</string>
+    <string name="sportsui_hint_touch_window">Tap: game info  ·  Press and hold: watch it in the player</string>
+    <string name="sportsui_hold_game_touch">Press and hold a game, or open it and pick a channel</string>
+</resources>

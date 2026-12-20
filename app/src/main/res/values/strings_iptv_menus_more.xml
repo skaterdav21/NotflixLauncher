@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Live TV search results, the backup channel menu and the player overlay. -->
+    <string name="iptv_mx_view_posters">Posters</string>
+    <string name="iptv_mx_view_list">List</string>
+    <string name="iptv_mx_view_cards">Cards</string>
+    <string name="iptv_mx_view_label">View: %1$s</string>
+    <string name="iptv_mx_show_more">Show %1$d more</string>
+    <string name="iptv_mx_ch_line">CH: %1$s</string>
+    <string name="iptv_mx_tag_playing">PLAYING</string>
+    <string name="iptv_mx_tag_upcoming">UPCOMING</string>
+    <string name="iptv_mx_watching">Watching</string>
+    <string name="iptv_mx_channels">Channels</string>
+    <string name="iptv_mx_a11y_playing">Playing</string>
+    <plurals name="iptv_mx_more_match">
+        <item quantity="one">%d more channel matches</item>
+        <item quantity="other">%d more channels match</item>
+    </plurals>
+</resources>

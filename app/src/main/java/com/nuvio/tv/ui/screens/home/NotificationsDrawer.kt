@@ -2,12 +2,7 @@
 
 package com.nuvio.tv.ui.screens.home
 
-import android.app.ActivityOptions
 import android.content.Context
-import android.content.Intent
-import android.net.Uri
-import android.os.Build
-import android.provider.Settings
 import android.view.KeyEvent as AndroidKeyEvent
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
@@ -172,50 +167,6 @@ fun NotificationsDrawer(
                 }
             }
         }
-    }
-}
-
-private fun activateNotification(context: Context, item: LauncherNotificationItem) {
-    val sentPendingIntent = runCatching {
-        val pendingIntent = item.contentIntent ?: return@runCatching false
-        if (Build.VERSION.SDK_INT >= 34) {
-            val options = ActivityOptions.makeBasic()
-                .setPendingIntentBackgroundActivityStartMode(
-                    ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED
-                )
-                .toBundle()
-            pendingIntent.send(context, 0, null, null, null, null, options)
-        } else {
-            pendingIntent.send()
-        }
-        true
-    }.getOrDefault(false)
-
-    if (!sentPendingIntent) {
-        val pm = context.packageManager
-        val launchIntent = pm.getLeanbackLaunchIntentForPackage(item.packageName)
-            ?: pm.getLaunchIntentForPackage(item.packageName)
-        val launchedApp = if (launchIntent != null) {
-            runCatching {
-                launchIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                context.startActivity(launchIntent)
-                true
-            }.getOrDefault(false)
-        } else {
-            false
-        }
-        if (!launchedApp) {
-            runCatching {
-                val settingsIntent = Intent(
-                    Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-                    Uri.fromParts("package", item.packageName, null)
-                ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                context.startActivity(settingsIntent)
-            }
-        }
-    }
-    if (item.isClearable) {
-        LauncherNotificationListenerService.instance?.dismiss(item.key)
     }
 }
 

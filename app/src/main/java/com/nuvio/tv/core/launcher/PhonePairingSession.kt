@@ -27,9 +27,7 @@ import kotlinx.coroutines.launch
  */
 internal class PhonePairingSession(
     context: Context,
-    private val setup: LocalAdbSetup,
-    /** First run (PhoneSetupHost): after setup the phone offers Nuvio sign-in, then the extras. */
-    private val firstRun: Boolean = false
+    private val setup: LocalAdbSetup
 ) {
     sealed interface State {
         data object Idle : State
@@ -37,9 +35,8 @@ internal class PhonePairingSession(
         data class Working(val step: SetupStep? = null) : State
         /** Wireless debugging needs this TV paired: the phone asks for the 6-digit code. */
         data object NeedsCode : State
-        /** [tool]: the result of one of the page's extra tools, not of the setup. */
-        data class Done(val message: String? = null, val tool: Boolean = false) : State
-        data class Failed(val message: String, val tool: Boolean = false) : State
+        data class Done(val message: String? = null) : State
+        data class Failed(val message: String) : State
     }
 
     private val appContext = context.applicationContext
@@ -108,26 +105,13 @@ internal class PhonePairingSession(
         return true
     }
 
-    /** Runs one of the page's extra tools on this TV. False when something is already running. */
-    fun runAction(action: DeviceAction): Boolean {
-        if (!begin()) return false
-        scope.launch {
-            val result = guarded { setup.run(action, null) }
-            mutableState.value = result.fold(
-                onSuccess = { State.Done(it, tool = true) },
-                onFailure = { State.Failed(friendlyError(it), tool = true) }
-            )
-        }
-        return true
-    }
-
     /** Only what still needs the person: everything else just worked. */
     private fun completionMessage(): String {
         val works = LauncherSetup.homeWorks(appContext) ||
             (LauncherSetup.homeAppSet(appContext) && LauncherAccessibilityService.isServiceEnabled(appContext))
         val notifications = com.nuvio.tv.core.notification.LauncherNotificationListenerService.isAccessGranted(appContext)
         val left = buildList {
-            if (!works) add("Home still opens the TV's own launcher. Try \"Turn on Home button override\" under More options.")
+            if (!works) add("Home still opens the TV's own launcher. Try \"Run setup again\" under More options.")
             if (!notifications) add("Notifications didn't switch on. Try again under More options.")
         }
         return if (left.isEmpty()) "Press Home on your remote to try it." else left.joinToString(" ")
@@ -199,17 +183,15 @@ internal class PhonePairingSession(
             "devPath" to DebuggingStatus.developerOptionsPath(appContext),
             "debugName" to DebuggingStatus.debuggingName(appContext),
             "debugPath" to DebuggingStatus.debuggingPath(appContext),
-            "stockTools" to (DebuggingStatus.family(appContext).let { it == TvFamily.GOOGLE_TV || it == TvFamily.SHIELD }),
-            "firstRun" to firstRun,
-            "signInUrl" to PhoneSignInBridge.url.value,
-            "signedIn" to PhoneSignInBridge.signedIn.value
+            "signInPending" to PhoneSignInBridge.pending.value,
+            "signInUrl" to PhoneSignInBridge.url.value
         )
         val state = when (val s = mutableState.value) {
             State.Idle -> mapOf("state" to "idle")
             is State.Working -> mapOf("state" to "working", "step" to s.step?.id)
             State.NeedsCode -> mapOf("state" to "needs_code")
-            is State.Done -> mapOf("state" to "done", "message" to (s.message ?: "Done."), "tool" to s.tool)
-            is State.Failed -> mapOf("state" to "failed", "message" to s.message, "tool" to s.tool)
+            is State.Done -> mapOf("state" to "done", "message" to (s.message ?: "Done."))
+            is State.Failed -> mapOf("state" to "failed", "message" to s.message)
         }
         return base + state
     }
@@ -225,7 +207,6 @@ internal class PhonePairingSession(
                 newFixedLengthResponse(Response.Status.OK, "text/html", pageHtml)
             session.method == Method.GET && session.uri == "/api/status" -> json(Response.Status.OK, statusBody())
             session.method == Method.POST && session.uri == "/api/setup" -> handleSetup(session)
-            session.method == Method.POST && session.uri == "/api/run" -> handleRun(session)
             session.method == Method.POST && session.uri == "/api/skip-signin" ->
                 json(Response.Status.OK, mapOf("ok" to PhoneSignInBridge.skip()))
             else -> newFixedLengthResponse(Response.Status.NOT_FOUND, MIME_PLAINTEXT, "Not found")
@@ -239,15 +220,6 @@ internal class PhonePairingSession(
             }
             return if (submit(code)) json(Response.Status.OK, statusBody())
             else json(Response.Status.CONFLICT, mapOf("state" to "failed", "message" to "Setup is already running."))
-        }
-
-        private fun handleRun(session: IHTTPSession): Response {
-            runCatching { session.parseBody(HashMap()) }
-            val id = session.parms["action"]?.trim()
-            val action = DeviceAction.fromId(id)
-                ?: return json(Response.Status.BAD_REQUEST, mapOf("state" to "failed", "message" to "Unknown action."))
-            return if (runAction(action)) json(Response.Status.OK, statusBody())
-            else json(Response.Status.CONFLICT, mapOf("state" to "failed", "message" to "Something is already running. Wait a moment."))
         }
 
         private fun json(status: Response.Status, body: Map<String, Any?>): Response =
@@ -266,8 +238,8 @@ internal class PhonePairingSession(
     }
 }
 
-/** Turns a raw network or ADB error into something a person on a phone can act on. */
-private fun friendlyError(t: Throwable): String {
+/** Turns a raw network or ADB error into something a person can act on. */
+internal fun friendlyError(t: Throwable): String {
     val raw = t.message ?: t.javaClass.simpleName
     val low = raw.lowercase()
     return when {

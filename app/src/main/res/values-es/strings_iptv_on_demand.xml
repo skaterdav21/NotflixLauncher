@@ -197,4 +197,9 @@
     <string name="iptv_od_moving_stop">Detener movimiento</string>
     <string name="iptv_od_moving_keep">Seguir</string>
     <string name="iptv_od_not_connected">No conectado · conecta %1$s</string>
+    <string name="iptv_on_demand_choose_version">Elige una versión</string>
+    <string name="iptv_on_demand_choose_version_hint">Tu proveedor tiene este título más de una vez.</string>
+    <string name="iptv_on_demand_search_row">"A la carta"</string>
+    <string name="iptv_on_demand_kind_movie">Película</string>
+    <string name="iptv_od_dl_folder_failed">No se pudo abrir la carpeta de descargas.</string>
 </resources>

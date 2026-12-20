@@ -215,6 +215,7 @@ internal fun PlayerRuntimeController.refreshSubtitlesForCurrentEpisode() {
     pendingAddonSubtitleTrackId = null
     pendingAudioSelectionAfterSubtitleRefresh = null
     resetSubtitleAutoSyncState()
+    invalidateAutomaticSubtitleSyncPlayback() // AutoSync hook
     attachedAddonSubtitleKeys = emptySet()
     stopSidecarAddonSubtitle(clearView = true)
     _uiState.update {
@@ -354,9 +355,9 @@ internal fun PlayerRuntimeController.observeSubtitleSettings() {
                     assSubtitleStyle = settings.assSubtitleStyle,
                     loadingOverlayEnabled = settings.loadingOverlayEnabled,
                     showPlayerLoadingStatus = settings.showPlayerLoadingStatus,
-                    playbackIssueReportsEnabled = settings.playbackIssueReportsEnabled,
+                    playbackIssueReportsEnabled = settings.playbackIssueReportsEnabled && com.nuvio.tv.data.repository.playbackReportsAvailable,
                     showLoadingOverlay = shouldShowOverlay,
-                    loadingIssueReportVisible = if (settings.playbackIssueReportsEnabled) {
+                    loadingIssueReportVisible = if (settings.playbackIssueReportsEnabled && com.nuvio.tv.data.repository.playbackReportsAvailable) {
                         state.loadingIssueReportVisible
                     } else {
                         false
@@ -770,6 +771,7 @@ internal fun PlayerRuntimeController.tryApplyPendingResumeProgress(player: Playe
     if (!player.isCurrentMediaItemSeekable) {
         pendingResumeProgress = null
         _uiState.update { it.copy(pendingSeekPosition = null) }
+        releaseHeldPercentResumeFrame()
         return
     }
     val duration = player.duration
@@ -786,6 +788,13 @@ internal fun PlayerRuntimeController.tryApplyPendingResumeProgress(player: Playe
     }
     _uiState.update { it.copy(pendingSeekPosition = null) }
     pendingResumeProgress = null
+    if (target <= 0L) releaseHeldPercentResumeFrame()
+}
+
+private fun PlayerRuntimeController.releaseHeldPercentResumeFrame() {
+    val release = heldPercentResumeFrameRelease ?: return
+    heldPercentResumeFrameRelease = null
+    release()
 }
 
 internal fun PlayerRuntimeController.resolvePendingInitialResumePosition(): Long {

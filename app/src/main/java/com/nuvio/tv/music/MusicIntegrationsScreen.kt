@@ -182,22 +182,21 @@ internal fun MusicIntegrationsScreen(
                     tint = MusicPalette.accentTeal,
                     title = "Emby / Jellyfin",
                     subtitle = if (emby.configured) {
-                        "Connected to ${emby.server}" + if (emby.isJellyfin) " (Jellyfin)" else " (Emby)"
+                        stringResource(R.string.music_mx_emby_connected, emby.server, if (emby.isJellyfin) "Jellyfin" else "Emby")
                     } else {
-                        "Your music on an Emby or Jellyfin server. The video side of these servers " +
-                            "is under Sources; this adds their music."
+                        stringResource(R.string.music_mx_emby_card)
                     }
                 ) {
                     IntegrationPill(
                         icon = Icons.Default.Album,
-                        label = if (emby.configured) "Open" else "Connect",
+                        label = if (emby.configured) stringResource(R.string.music_mx_open) else stringResource(R.string.music_mx_connect),
                         primary = !emby.configured,
                         onClick = { if (emby.configured) onOpenEmby() else showEmbySetup = true }
                     )
                     if (emby.configured) {
                         IntegrationPill(
                             icon = Icons.Default.Album,
-                            label = "Setup",
+                            label = stringResource(R.string.music_mx_setup),
                             primary = false,
                             onClick = { showEmbySetup = true }
                         )
@@ -476,7 +475,6 @@ internal fun MusicIntegrationsScreen(
                                     importError = null
                                     scope.launch {
                                         MusicSpotifyImport.import(
-                                            context,
                                             spotifyUrl,
                                             onProgress = { done, total ->
                                                 withContext(Dispatchers.Main) {

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_multiview_multiview_2">Multivisão</string>
+    <string name="iptv_multiview_all_channels">Todos os canais</string>
+    <string name="iptv_multiview_title_search">Pesquisa</string>
+    <string name="iptv_multiview_title_game">Jogo</string>
+    <string name="iptv_multiview_title_channels">Canais</string>
+    <string name="iptv_multiview_tab_sports">Esportes</string>
+    <string name="iptv_multiview_done">Concluído</string>
+    <string name="iptv_multiview_clear">Limpar</string>
+    <string name="iptv_multiview_retry">Tentar novamente</string>
+    <string name="iptv_multiview_open">Exibir</string>
+    <string name="iptv_multiview_layout_one_hint">Tela cheia</string>
+</resources>

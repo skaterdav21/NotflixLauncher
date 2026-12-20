@@ -43,4 +43,32 @@
     <string name="sportsui_tomorrow">Amanhã</string>
     <string name="sportsui_tomorrow_caps">AMANHÃ</string>
     <string name="sportsui_unavailable">Indisponível</string>
+    <string name="sportsui_also_on">Também em %1$s</string>
+    <string name="sportsui_auto_switch">Troca automática</string>
+    <string name="sportsui_auto_switch_on">Troca automática ligada</string>
+    <string name="sportsui_edit_league_list">Editar lista de ligas</string>
+    <string name="sportsui_extra_time">Tempo extra</string>
+    <string name="sportsui_following">Seguindo</string>
+    <string name="sportsui_from_guide">Do seu guia</string>
+    <string name="sportsui_goal">Gol</string>
+    <string name="sportsui_hint_row_window">OK: info do jogo  ·  Segure OK: assista na janela  ·  ◀ ▶ pela fileira</string>
+    <string name="sportsui_league_table" formatted="true">Tabela do %1$s</string>
+    <string name="sportsui_leagues_on_of" formatted="true">%1$d de %2$d ativadas</string>
+    <string name="sportsui_live_word">Ao vivo</string>
+    <string name="sportsui_multiview">Multivisão</string>
+    <string name="sportsui_no_matched_channel">Nenhum canal correspondente</string>
+    <string name="sportsui_on_n_channels_hold">Em %1$d dos seus canais  ·  Segure OK para assistir aqui</string>
+    <string name="sportsui_pin_score">Fixar placar</string>
+    <string name="sportsui_pinned">Fixado</string>
+    <string name="sportsui_record">Gravar</string>
+    <string name="sportsui_recording_set">Gravação agendada</string>
+    <string name="sportsui_remind_me">Lembrar-me</string>
+    <string name="sportsui_score_alerts">Alertas de placar</string>
+    <string name="sportsui_score_alerts_on">Alertas de placar ligados</string>
+    <string name="sportsui_shows_it_at">Passa às %1$s</string>
+    <string name="sportsui_starts">Início</string>
+    <string name="sportsui_stats">Estatísticas</string>
+    <string name="sportsui_turn_all_off">Desativar todas</string>
+    <string name="sportsui_turn_all_on">Ativar todas</string>
+    <string name="sportsui_settings_watching">Assistindo</string>
 </resources>

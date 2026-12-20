@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_recorder_could_not_start">Nem sikerült elindítani a(z) „%1$s” felvételét: %2$s</string>
+    <string name="iptv_recorder_no_space">Nincs elég tárhely a(z) „%1$s” felvételéhez</string>
+    <string name="iptv_recorder_network_nearly_full">A hálózati mappa majdnem tele van (%1$s szabad), ezért a(z) „%2$s” idő előtt leállhat</string>
+    <string name="iptv_recorder_network_unreachable">Most nem érhető el a hálózati mappa (%1$s). A(z) „%2$s” ezen az eszközön kerül felvételre, és átmásolódik, amint újra elérhető</string>
+    <string name="iptv_recorder_recording_elsewhere_stop">Ezt egy másik tévén veszik fel: állítsd le ott</string>
+    <string name="iptv_recorder_recording_elsewhere_delete">Ezt még mindig egy másik tévén veszik fel: töröld, ha kész</string>
+    <string name="iptv_recorder_names_not_refreshed">A felvételneveket nem sikerült frissíteni a hálózati mappából. Próbáld újra megnyitni a Felvételeket</string>
+    <string name="iptv_recorder_already_moving">Már mozgatja a felvételeket: várd meg, amíg kész</string>
+    <string name="iptv_recorder_nothing_to_move">Nincs mit mozgatni: már a(z) %1$s helyen van</string>
+    <string name="iptv_recorder_not_enough_room">Nincs elég hely a(z) %1$s helyen: %2$s kell, %3$s szabad</string>
+    <string name="iptv_recorder_title_problem">„%1$s”: %2$s</string>
+    <string name="iptv_recorder_deleted_oldest">Kevés a tárhely: törölve a legrégebbi felvétel, „%1$s”</string>
+    <string name="iptv_recorder_storage_unavailable">a tárhely nem elérhető</string>
+</resources>

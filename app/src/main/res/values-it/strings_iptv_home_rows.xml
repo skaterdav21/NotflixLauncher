@@ -119,4 +119,6 @@
     <string name="home_rows_recordings_title">"Registrazioni"</string>
     <string name="home_rows_pick_recordings_hint">"Programmi registrati da Live TV, prima i più recenti"</string>
     <string name="home_rows_options_saved_subtitle">"Riga dei salvati"</string>
+    <string name="iptv_home_row_live_tv">"TV in diretta"</string>
+    <string name="iptv_home_row_next">"Dopo: %1$s %2$s"</string>
 </resources>

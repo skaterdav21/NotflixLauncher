@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_bar_poster">海報</string>
+    <string name="iptv_bar_channel">頻道名稱與標誌</string>
+    <string name="iptv_bar_group">分組名稱</string>
+    <string name="iptv_bar_group_hint">在播放條和備份清單中</string>
+    <string name="iptv_bar_tags">標籤</string>
+    <string name="iptv_bar_tags_hint">直播、畫質、聲音、回看</string>
+    <string name="iptv_bar_description">描述</string>
+    <string name="iptv_bar_progress">進度條</string>
+    <string name="iptv_bar_progress_hint">暫停時始終顯示</string>
+    <string name="iptv_bar_clock">時鐘</string>
+    <string name="iptv_bar_up_next">下一集</string>
+    <string name="iptv_bar_quick_tab">快捷頻道標籤</string>
+    <string name="iptv_bar_quick_tab_hint">播放條下方的標籤（▼ 開啟它）</string>
+    <string name="iptv_bar_bell">提醒</string>
+    <string name="iptv_bar_bell_hint">關注節目，或將電影加入日曆</string>
+    <string name="iptv_bar_tag_live">● 直播</string>
+    <string name="iptv_bar_tag_catchup">回看</string>
+    <string name="iptv_bar_tag_paused">已暫停的直播</string>
+    <string name="iptv_bar_up_next_heading">接下來</string>
+    <string name="iptv_bar_mv_back_all">返回：全部視窗</string>
+    <string name="iptv_bar_mv_hold_full">按住 OK：全屏</string>
+    <string name="iptv_bar_mv_pick_game_again">OK：選擇另一場比賽</string>
+    <string name="iptv_bar_mv_try_next">OK：嘗試另一個訊號源 · 下一個：%1$s</string>
+    <string name="iptv_bar_mv_try_next_more">OK：嘗試另一個訊號源 · 下一個：%1$s · 還有 %2$d 個</string>
+    <string name="iptv_bar_mv_pick_game">按 OK 選擇比賽</string>
+    <string name="iptv_bar_mv_pick_channel">按 OK 選擇頻道</string>
+    <string name="iptv_bar_mv_sports">體育</string>
+    <string name="iptv_bar_mv_streams">串流</string>
+    <string name="iptv_bar_mv_all_panes">全部視窗</string>
+    <string name="iptv_bar_mv_full_screen">全螢幕</string>
+    <string name="iptv_bar_catchup">回看</string>
+    <string name="iptv_bar_mv_exit">退出</string>
+    <string name="iptv_bar_tied">打平</string>
+</resources>

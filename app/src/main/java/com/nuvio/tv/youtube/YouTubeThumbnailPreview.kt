@@ -33,6 +33,9 @@ import kotlinx.coroutines.delay
 /** How long a card plays its preview before it goes back to the still thumbnail. */
 private const val PREVIEW_LIMIT_MS = 30_000L
 
+/** A stopped preview is released once the page (or the player opening over it) has settled. */
+private const val RELEASE_DELAY_MS = 1_000L
+
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 @Composable
 internal fun YouTubeThumbnailPreview(item: YtItem, viewModel: YouTubeViewModel) {
@@ -121,7 +124,8 @@ internal fun YouTubeThumbnailPreview(item: YtItem, viewModel: YouTubeViewModel) 
         onDispose {
             player.removeListener(listener)
             runCatching { player.stop() }
-            player.release()
+            // release() waits on the playback thread; done now it stalls the frame that opens the video.
+            android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({ player.release() }, RELEASE_DELAY_MS)
         }
     }
     AndroidView(

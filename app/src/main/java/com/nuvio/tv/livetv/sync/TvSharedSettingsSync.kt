@@ -82,7 +82,7 @@ class TvSharedSettingsSync @Inject constructor(
                 }
             }
             DNS -> {com.nuvio.tv.livetv.data.ForkDns.init(context);mapOf("choice" to com.nuvio.tv.livetv.data.ForkDns.choice.name)}
-            ICON -> icons.get().state.value.let {mapOf("color" to it.selected.name,"iptv_branding" to it.iptvBranding)}
+            ICON -> icons.get().state.value.let {mapOf("color" to it.selected.name,"launcher_follows_icon_color" to it.launcherFollowsColour)}
             LANGUAGE -> mapOf("locale_tag" to "")
             "image_performance" -> mapOf("rgb565_enabled" to true,"hardware_bitmaps_enabled" to (android.os.Build.VERSION.SDK_INT<=30))
             NETWORK -> mapOf("buffer_mb" to com.nuvio.tv.livetv.record.NetworkFolderStore.bufferMb(context))
@@ -163,11 +163,7 @@ class TvSharedSettingsSync @Inject constructor(
             if (manager.state.value.selected == option) prefs(ICON).edit().putString("color", name).apply()
             else check(manager.select(option)) { "Could not restore the launcher icon" }
         }
-        (value(ICON, "iptv_branding") as? Boolean)?.let { enabled ->
-            val manager = icons.get()
-            if (manager.state.value.iptvBranding == enabled) prefs(ICON).edit().putBoolean("iptv_branding", enabled).apply()
-            else check(manager.setIptvBranding(enabled)) { "Could not restore the launcher branding" }
-        }
+        (value(ICON, "launcher_follows_icon_color") as? Boolean)?.let { icons.get().setLauncherFollowsColour(it) }
     }
 
     private fun playbackChoices(data: JSONObject): JSONObject {
@@ -205,7 +201,7 @@ class TvSharedSettingsSync @Inject constructor(
                 "maxConsecutiveMissing" to "i", "fallbackEnabled" to "b", "fallbackMaxAttempts" to "i",
                 "searchUserAgent" to "str", "downloadUserAgent" to "str",
             ),
-            ICON to mapOf("iptv_branding" to "b", "color" to "str"),
+            ICON to mapOf("launcher_follows_icon_color" to "b", "color" to "str"),
             LANGUAGE to mapOf("locale_tag" to "str"),
             MULTIVIEW to mapOf("layout" to "str", "collapsed_playlists" to "s"),
         )

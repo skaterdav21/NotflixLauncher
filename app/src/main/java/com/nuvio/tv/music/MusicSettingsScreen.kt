@@ -155,7 +155,7 @@ internal fun MusicSettingsScreen(onClose: () -> Unit) {
                 contentPadding = PaddingValues(bottom = 24.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                item(key = "playback-label") { SettingsSection("Playback") }
+                item(key = "playback-label") { SettingsSection(stringResource(R.string.music_mx_h_playback)) }
                 item(key = "audio-quality") {
                     SettingsSelector(
                         title = stringResource(R.string.music_settings_audio_quality),
@@ -170,7 +170,7 @@ internal fun MusicSettingsScreen(onClose: () -> Unit) {
                     SettingsSelector(
                         title = stringResource(R.string.music_settings_autoplay),
                         detail = stringResource(R.string.music_settings_detail_radio),
-                        options = listOf("Off", "On"),
+                        options = listOf(stringResource(R.string.music_mx_off), stringResource(R.string.music_mx_on)),
                         selectedIndex = if (autoplay) 1 else 0,
                         onSelect = { MusicPlayer.setAutoplay(it == 1) }
                     )
@@ -195,7 +195,7 @@ internal fun MusicSettingsScreen(onClose: () -> Unit) {
                     SettingsSelector(
                         title = stringResource(R.string.music_settings_track_transition),
                         detail = stringResource(R.string.music_settings_detail_gapless),
-                        options = listOf("Gapless", "Fade 2s", "Fade 4s"),
+                        options = listOf(stringResource(R.string.music_mx_gapless), stringResource(R.string.music_mx_fade, 2), stringResource(R.string.music_mx_fade, 4)),
                         selectedIndex = when (fadeSeconds) {
                             2 -> 1
                             4 -> 2
@@ -210,13 +210,13 @@ internal fun MusicSettingsScreen(onClose: () -> Unit) {
                     SettingsSelector(
                         title = stringResource(R.string.music_settings_skip_silence),
                         detail = stringResource(R.string.music_settings_detail_skip_silence),
-                        options = listOf("Off", "On"),
+                        options = listOf(stringResource(R.string.music_mx_off), stringResource(R.string.music_mx_on)),
                         selectedIndex = if (skipSilence) 1 else 0,
                         onSelect = { MusicPlayer.setSkipSilence(it == 1) }
                     )
                 }
 
-                item(key = "sound-label") { SettingsSection("Sound") }
+                item(key = "sound-label") { SettingsSection(stringResource(R.string.music_mx_h_sound)) }
                 val speeds = listOf(0.75f, 1f, 1.25f, 1.5f, 2f)
                 item(key = "playback-speed") {
                     SettingsSelector(
@@ -230,7 +230,7 @@ internal fun MusicSettingsScreen(onClose: () -> Unit) {
                 item(key = "equalizer") {
                     SettingsSelector(
                         title = stringResource(R.string.music_settings_equalizer),
-                        detail = if (equalizerAvailable) "Seven-band EQ · Music profile" else stringResource(R.string.music_settings_unsupported),
+                        detail = if (equalizerAvailable) stringResource(R.string.music_mx_eq_detail) else stringResource(R.string.music_settings_unsupported),
                         options = SevenBandPreset.selectable.map { it.label },
                         selectedIndex = SevenBandPreset.selectable.indexOf(equalizerProfile.preset).coerceAtLeast(0),
                         onSelect = { MusicPlayer.setEqualizerPreset(SevenBandPreset.selectable[it]) }
@@ -249,7 +249,7 @@ internal fun MusicSettingsScreen(onClose: () -> Unit) {
                     }
                     item(key = "music-equalizer-hint") {
                         Text(
-                            text = "Focus a band and press Up/Down to adjust it · OK resets that band",
+                            text = stringResource(R.string.music_mx_eq_hint),
                             color = MusicPalette.textMuted,
                             fontSize = 11.sp,
                             modifier = Modifier.padding(start = 8.dp, bottom = 8.dp)
@@ -257,11 +257,11 @@ internal fun MusicSettingsScreen(onClose: () -> Unit) {
                     }
                 }
 
-                item(key = "downloads-label") { SettingsSection("Downloads") }
+                item(key = "downloads-label") { SettingsSection(stringResource(R.string.music_mx_h_downloads)) }
                 item(key = "download-quality") {
                     SettingsSelector(
                         title = stringResource(R.string.music_settings_download_quality),
-                        detail = "${downloadQuality.detail} · applies to new downloads.",
+                        detail = stringResource(R.string.music_mx_quality_detail, downloadQuality.detail),
                         options = MusicAudioQuality.entries.map { it.label },
                         selectedIndex = MusicAudioQuality.entries.indexOf(downloadQuality),
                         onSelect = { MusicSettings.setDownloadQuality(MusicAudioQuality.entries[it]) }
@@ -275,30 +275,30 @@ internal fun MusicSettingsScreen(onClose: () -> Unit) {
                         } else {
                             stringResource(R.string.music_settings_downloads_mobile)
                         },
-                        options = listOf("Off", "On"),
+                        options = listOf(stringResource(R.string.music_mx_off), stringResource(R.string.music_mx_on)),
                         selectedIndex = if (wifiOnlyDownloads) 1 else 0,
                         onSelect = { MusicSettings.setWifiOnlyDownloads(it == 1) }
                     )
                 }
                 item(key = "download-folder") {
                     SettingsActionRow(
-                        title = "Save Copies to a Folder",
-                        detail = downloadFolderUri?.let { "On · new downloads are also copied here" }
-                            ?: "Off · choose a folder to reach downloads from outside the app",
+                        title = stringResource(R.string.music_mx_folder_title),
+                        detail = downloadFolderUri?.let { stringResource(R.string.music_mx_folder_on) }
+                            ?: stringResource(R.string.music_mx_folder_off),
                         onClick = { folderPicker.launch(null) }
                     )
                 }
                 if (downloadFolderUri != null) {
                     item(key = "download-folder-off") {
                         SettingsActionRow(
-                            title = "Stop Saving Copies to the Folder",
-                            detail = "Downloads stay in the app. Files already copied are kept.",
+                            title = stringResource(R.string.music_mx_folder_stop),
+                            detail = stringResource(R.string.music_mx_folder_stop_detail),
                             onClick = { MusicSettings.setDownloadFolderUri(null) }
                         )
                     }
                 }
 
-                item(key = "home-label") { SettingsSection("Home") }
+                item(key = "home-label") { SettingsSection(stringResource(R.string.music_mx_h_home)) }
                 item(key = "pin-library") {
                     SettingsToggle(
                         title = stringResource(R.string.music_settings_pin_library),
@@ -337,7 +337,7 @@ internal fun MusicSettingsScreen(onClose: () -> Unit) {
                     )
                 }
 
-                item(key = "timer-label") { SettingsSection("Timer") }
+                item(key = "timer-label") { SettingsSection(stringResource(R.string.music_mx_h_timer)) }
                 val timerOptions = listOf<Int?>(null, 15, 30, 45, 60, 90)
                 val remaining = playback.sleepTimerRemainingMs
                 item(key = "sleep-timer") {
@@ -348,7 +348,7 @@ internal fun MusicSettingsScreen(onClose: () -> Unit) {
                         } else {
                             stringResource(R.string.music_settings_pauses_after)
                         },
-                        options = timerOptions.map { if (it == null) "Off" else "${it}m" },
+                        options = timerOptions.map { if (it == null) stringResource(R.string.music_mx_off) else stringResource(R.string.music_mx_timer_minutes, it) },
                         selectedIndex = timerOptions.indexOf(playback.sleepTimerMinutes)
                             .coerceAtLeast(0),
                         onSelect = { MusicPlayer.setSleepTimer(timerOptions[it]) }

@@ -1,6 +1,7 @@
 package com.nuvio.tv.music
 
 import androidx.compose.animation.core.animateFloatAsState
+import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -372,7 +373,7 @@ private fun MusicDetailHeader(
                                 if (event.type == KeyEventType.KeyDown &&
                                     event.key == Key.DirectionDown
                                 ) {
-                                    runCatching { firstTrackFocus.requestFocus() }.isSuccess
+                                    firstTrackFocus.tryRequestFocus()
                                 } else false
                             }
                             .clickable(onClick = onPlay)
@@ -417,7 +418,7 @@ private fun MusicDetailHeader(
                                 if (event.type == KeyEventType.KeyDown &&
                                     event.key == Key.DirectionDown
                                 ) {
-                                    runCatching { firstTrackFocus.requestFocus() }.isSuccess
+                                    firstTrackFocus.tryRequestFocus()
                                 } else false
                             }
                             .clickable(onClick = onDownload)

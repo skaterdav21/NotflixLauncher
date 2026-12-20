@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_bar_poster">Afiş</string>
+    <string name="iptv_bar_channel">Kanal adı ve logosu</string>
+    <string name="iptv_bar_group">Grup adı</string>
+    <string name="iptv_bar_group_hint">Çubukta ve yedek listelerinde</string>
+    <string name="iptv_bar_tags">Etiketler</string>
+    <string name="iptv_bar_tags_hint">Canlı, kalite, ses, geriye dönük yayın</string>
+    <string name="iptv_bar_description">Açıklama</string>
+    <string name="iptv_bar_progress">İlerleme çubuğu</string>
+    <string name="iptv_bar_progress_hint">Duraklatıldığında her zaman gösterilir</string>
+    <string name="iptv_bar_clock">Saat</string>
+    <string name="iptv_bar_up_next">Sıradaki</string>
+    <string name="iptv_bar_quick_tab">Hızlı kanallar sekmesi</string>
+    <string name="iptv_bar_quick_tab_hint">Çubuğun altındaki sekme (▼ açar)</string>
+    <string name="iptv_bar_bell">Zil</string>
+    <string name="iptv_bar_bell_hint">Programı takip et veya filmi Takvimine ekle</string>
+    <string name="iptv_bar_tag_live">● CANLI</string>
+    <string name="iptv_bar_tag_catchup">GERİYE DÖNÜK YAYIN</string>
+    <string name="iptv_bar_tag_paused">DURAKLATILMIŞ CANLI</string>
+    <string name="iptv_bar_up_next_heading">SIRADAKİ</string>
+    <string name="iptv_bar_mv_back_all">Geri: tüm bölmeler</string>
+    <string name="iptv_bar_mv_hold_full">OK\'e basılı tut: tam ekran</string>
+    <string name="iptv_bar_mv_pick_game_again">OK: başka bir maç seç</string>
+    <string name="iptv_bar_mv_try_next">OK: başka bir yayın dene · Sıradaki: %1$s</string>
+    <string name="iptv_bar_mv_try_next_more">OK: başka bir yayın dene · Sıradaki: %1$s · %2$d tane daha</string>
+    <string name="iptv_bar_mv_pick_game">Maç seçmek için OK</string>
+    <string name="iptv_bar_mv_pick_channel">Kanal seçmek için OK</string>
+    <string name="iptv_bar_mv_sports">SPOR</string>
+    <string name="iptv_bar_mv_streams">Yayınlar</string>
+    <string name="iptv_bar_mv_all_panes">Tüm bölmeler</string>
+    <string name="iptv_bar_mv_full_screen">Tam ekran</string>
+    <string name="iptv_bar_catchup">Geriye dönük izleme</string>
+    <string name="iptv_bar_mv_exit">Çık</string>
+    <string name="iptv_bar_tied">berabere</string>
+</resources>

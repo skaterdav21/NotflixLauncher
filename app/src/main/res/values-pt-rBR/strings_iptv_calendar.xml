@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_calendar_bell_off">Desativado</string>
+    <string name="iptv_calendar_bell_on">Ativado</string>
+    <string name="iptv_calendar_badge_recorded">GRAVADO</string>
+    <string name="iptv_calendar_pick_favorite">Favorito</string>
+    <string name="iptv_calendar_day_today">Hoje</string>
+    <string name="iptv_calendar_day_tomorrow">Amanhã</string>
+    <string name="iptv_calendar_tv">Séries e TV</string>
+    <string name="iptv_calendar_ui_following">Seguindo</string>
+    <string name="iptv_calendar_ui_upcoming">Em breve</string>
+    <string name="iptv_calendar_ui_hidden">Ocultos</string>
+    <string name="iptv_calendar_ui_shows">Séries</string>
+    <string name="iptv_calendar_ui_movies">Filmes</string>
+    <string name="iptv_calendar_ui_sports">Esportes</string>
+    <string name="iptv_calendar_ui_retry">Tentar novamente</string>
+    <string name="iptv_calendar_ui_refresh">Atualizar</string>
+    <string name="iptv_calendar_ui_movie">Filme</string>
+    <string name="iptv_calendar_ui_on_now">Agora</string>
+    <string name="iptv_calendar_ui_today">Hoje</string>
+</resources>

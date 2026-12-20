@@ -70,20 +70,20 @@ class StalkerMediaPolicy internal constructor(
                 chain.proceed(next.build())
             }.build()
         client = baseline
-        return OkHttpDataSource.Factory(VpnHttpClient.wrap(baseline)).also { factory = it }
+        return OkHttpDataSource.Factory(VpnHttpClient.wrapIptv(baseline)).also { factory = it }
     }
 
     suspend fun probeMimeType(url: String): String? {
         if (!StalkerMimeProbe.needsProbe(url)) return null
         httpFactory()
-        return StalkerMimeProbe.probe(url, VpnHttpClient.wrap(checkNotNull(client)))
+        return StalkerMimeProbe.probe(url, VpnHttpClient.wrapIptv(checkNotNull(client)))
     }
 
     /** Direct file transfers use the same credential and redirect boundary as playback. */
     @Synchronized
     internal fun mediaCalls(): Call.Factory {
         httpFactory()
-        return VpnHttpClient.wrap(checkNotNull(client))
+        return VpnHttpClient.wrapIptv(checkNotNull(client))
     }
 
     @Synchronized

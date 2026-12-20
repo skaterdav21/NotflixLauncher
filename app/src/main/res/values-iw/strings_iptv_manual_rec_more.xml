@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_mr_pick_days">בחירת ימים</string>
+    <string name="iptv_mr_every_day">בכל יום</string>
+    <string name="iptv_mr_weekdays">ימי חול</string>
+    <string name="iptv_mr_weekends">סופי שבוע</string>
+    <string name="iptv_mr_today">היום</string>
+    <string name="iptv_mr_tomorrow">מחר</string>
+    <string name="iptv_mr_len_min">%1$d דק\'</string>
+    <string name="iptv_mr_len_h">%1$d שעות</string>
+    <string name="iptv_mr_len_h_min">%1$d ש\' %2$d דק\'</string>
+    <string name="iptv_mr_repeat">חזרה</string>
+    <string name="iptv_mr_day">יום</string>
+    <string name="iptv_mr_length">משך</string>
+    <string name="iptv_mr_name">שם</string>
+    <string name="iptv_mr_ends_at">מסתיים ב-%1$s. זמני התחלה מוקדמת והמשך הקלטה אחרי שלכם מתווספים.</string>
+    <string name="iptv_mr_need_day">בחרו לפחות יום אחד לחזרה.</string>
+    <string name="iptv_mr_time_passed">הזמן הזה כבר עבר. בחרו יום או שעה מאוחרים יותר.</string>
+    <string name="iptv_mr_bad_time">לא ניתן היה לקרוא את \"%1$s\" כשעה. נסו 8:30 PM או 20:30.</string>
+    <string name="iptv_mr_set">נקבע</string>
+</resources>

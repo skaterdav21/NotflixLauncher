@@ -118,4 +118,6 @@
     <string name="home_rows_recordings_title">Optagelser</string>
     <string name="home_rows_pick_recordings_hint">Programmer, du har optaget fra Live TV, nyeste først</string>
     <string name="home_rows_options_saved_subtitle">Gemt række</string>
+    <string name="iptv_home_row_live_tv">\"Live TV\"</string>
+    <string name="iptv_home_row_next">Næste: %1$s %2$s</string>
 </resources>

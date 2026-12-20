@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_mx_view_posters">Plagáty</string>
+    <string name="iptv_mx_view_list">Zoznam</string>
+    <string name="iptv_mx_view_cards">Karty</string>
+    <string name="iptv_mx_view_label">Zobrazenie: %1$s</string>
+    <string name="iptv_mx_show_more">Zobraziť ďalších %1$d</string>
+    <string name="iptv_mx_ch_line">KAN: %1$s</string>
+    <string name="iptv_mx_tag_playing">PREHRÁVA SA</string>
+    <string name="iptv_mx_watching">Sledujem</string>
+    <string name="iptv_mx_channels">Kanály</string>
+    <string name="iptv_mx_a11y_playing">Prehráva sa</string>
+</resources>

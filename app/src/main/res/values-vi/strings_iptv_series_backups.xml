@@ -15,4 +15,12 @@
     <string name="iptv_series_backup_switching">Xem lại cho \"%1$s\" thất bại trên %2$s. Đang lưu từ %3$s.</string>
     <string name="iptv_series_backup_no_catchup_notice">Bản sao này không có xem lại nên không dùng được.</string>
     <string name="iptv_series_backup_close">Đóng</string>
+    <string name="iptv_recordings_recordings">"Bản ghi"</string>
+    <string name="iptv_recordings_no_recordings_yet">Chưa có bản ghi nào</string>
+    <string name="iptv_recordings_in_the_live_tv_guide_hold_ok_on">Trong hướng dẫn Live TV, giữ OK trên một chương trình rồi chọn Ghi hình hoặc Ghi hình loạt chương trình. Dùng + Bản ghi mới để lên lịch theo giờ hoặc từ khóa.</string>
+    <string name="iptv_recordings_to_cancel_hold_ok_on_this_recording">Để hủy, giữ OK trên bản ghi này</string>
+    <string name="iptv_recordings_moving_recordings">Đang chuyển bản ghi</string>
+    <string name="iptv_recordings_watched">Đã xem</string>
+    <string name="iptv_recordings_new">MỚI</string>
+    <string name="iptv_recordings_breadcrumb">Bản ghi  ›  %1$s</string>
 </resources>

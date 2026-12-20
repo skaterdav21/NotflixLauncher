@@ -96,7 +96,9 @@ class ProfileSettingsPluginSyncTest {
 
         val restored = ambient.settings.first()
         assertEquals(1, restored.timeoutMinutes)
-        assertFalse(restored.enabled)
+        // Ambient mode on/off is a performance setting in the sharing catalog (beta.6.2): it stays on
+        // this device unless sharing is turned on for it, so after clearing it is back at the default.
+        assertTrue(restored.enabled)
     }
 
     @Test

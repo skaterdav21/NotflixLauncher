@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_crash_no_details">Δεν αποθηκεύτηκαν λεπτομέρειες σφάλματος.</string>
+    <string name="iptv_crash_freeze_recovered">Ανακτήθηκε πάγωμα εκκίνησης ταινίας</string>
+    <string name="iptv_crash_slow_start">Αργή εκκίνηση ταινίας</string>
+    <string name="iptv_crash_stopped">Το Notflix Launcher σταμάτησε</string>
+    <string name="iptv_crash_restart">Επανεκκίνηση εφαρμογής</string>
+    <string name="iptv_crash_close">Κλείσιμο</string>
+</resources>

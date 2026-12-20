@@ -197,4 +197,10 @@
     <string name="iptv_od_moving_stop">Stopp flytting</string>
     <string name="iptv_od_moving_keep">Fortsett</string>
     <string name="iptv_od_not_connected">Ikke koblet til · koble til %1$s</string>
+    <string name="iptv_on_demand_choose_version">Velg en versjon</string>
+    <string name="iptv_on_demand_choose_version_hint">Leverandøren din har denne tittelen mer enn én gang.</string>
+    <string name="iptv_on_demand_search_row">\"On Demand\"</string>
+    <string name="iptv_on_demand_kind_series">Serie</string>
+    <string name="iptv_on_demand_kind_movie">Film</string>
+    <string name="iptv_od_dl_folder_failed">Kunne ikke åpne nedlastingsmappen.</string>
 </resources>

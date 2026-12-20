@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_mr_pick_days">Dagen kiezen</string>
+    <string name="iptv_mr_every_day">Elke dag</string>
+    <string name="iptv_mr_weekdays">Doordeweeks</string>
+    <string name="iptv_mr_weekends">Weekenden</string>
+    <string name="iptv_mr_today">Vandaag</string>
+    <string name="iptv_mr_tomorrow">Morgen</string>
+    <string name="iptv_mr_len_h">%1$d u</string>
+    <string name="iptv_mr_len_h_min">%1$d u %2$d min</string>
+    <string name="iptv_mr_repeat">Herhalen</string>
+    <string name="iptv_mr_day">Dag</string>
+    <string name="iptv_mr_length">Duur</string>
+    <string name="iptv_mr_name">Naam</string>
+    <string name="iptv_mr_ends_at">Eindigt om %1$s. Je tijden voor Vroeg starten en Langer door laten lopen worden erbij opgeteld.</string>
+    <string name="iptv_mr_need_day">Kies ten minste één dag om te herhalen.</string>
+    <string name="iptv_mr_time_passed">Die tijd is al voorbij. Kies een latere dag of tijd.</string>
+    <string name="iptv_mr_bad_time">\"%1$s\" kon niet als tijd worden gelezen. Probeer 20:30 of 8:30 PM.</string>
+    <string name="iptv_mr_set">Instellen</string>
+</resources>

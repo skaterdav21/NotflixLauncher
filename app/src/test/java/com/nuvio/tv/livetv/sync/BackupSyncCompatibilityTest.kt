@@ -21,6 +21,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
 import org.json.JSONObject
 import org.junit.Assert.*
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -30,6 +31,11 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [28])
 class BackupSyncCompatibilityTest {
+
+    @Before fun sharing() {
+        // As the app does at start: sharing choices saved in memory for the test.
+        com.nuvio.tv.settings.sharing.SharingPolicy.install(null) { true }
+    }
     private fun entry(value: String) = JSONObject().put("t", "str").put("v", value)
 
     @Test fun `TV reads existing Mobile backup envelopes without accepting unknown native file versions`() {
@@ -163,6 +169,7 @@ class BackupSyncCompatibilityTest {
             verify(exactly = 1) { repository.reloadAfterSync(any()) }
             assertTrue(LiveTvLoadReport.lines.value.last().contains("nothing to reload"))
         } finally {
+            preferences.close() // Stop its stores and jobs before the folder goes
             unmockkStatic(VpnBackup::class)
             directory.deleteRecursively()
         }

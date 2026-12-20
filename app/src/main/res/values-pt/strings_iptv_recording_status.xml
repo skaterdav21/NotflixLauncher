@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_rec_hevc_kept_shared">Original mantido: gravações de pasta compartilhada não são convertidas nesta TV</string>
+    <string name="iptv_rec_hevc_couldnt_queue">Não foi possível enfileirar a conversão HEVC: %1$s</string>
+    <string name="iptv_rec_hevc_storage_unavailable">armazenamento indisponível</string>
+    <string name="iptv_rec_hevc_cancelled">Conversão cancelada; original mantido</string>
+    <string name="iptv_rec_hevc_paused">Pausado: a otimização de gravações está desligada</string>
+    <string name="iptv_rec_hevc_waiting">Aguardando a reprodução e a gravação pararem</string>
+    <string name="iptv_rec_hevc_kept_original">Original mantido: %1$s</string>
+    <string name="iptv_rec_hevc_preparing">Preparando a conversão HEVC</string>
+    <string name="iptv_rec_hevc_converting">Convertendo para HEVC</string>
+    <string name="iptv_rec_hevc_saved">%1$s economizados com HEVC</string>
+    <string name="iptv_rec_hevc_couldnt_finish">Não foi possível concluir a conversão HEVC: %1$s</string>
+    <string name="iptv_rec_hevc_conversion_failed">a conversão falhou</string>
+    <string name="iptv_rec_hevc_temp_files">Os arquivos temporários de conversão não puderam ser removidos; original mantido</string>
+    <string name="iptv_rec_hevc_why_android">A otimização HEVC requer Android 10 ou mais recente.</string>
+    <string name="iptv_rec_hevc_why_no_encoder">Este dispositivo não tem codificador HEVC de hardware compatível.</string>
+    <string name="iptv_rec_hevc_why_bitrate">A taxa de bits de vídeo desta gravação já está baixa ou não pode ser medida.</string>
+    <string name="iptv_rec_hevc_why_resolution">O codificador HEVC de hardware não consegue preservar a resolução e a taxa de quadros desta gravação.</string>
+    <string name="iptv_rec_hevc_why_space">Espaço temporário insuficiente para otimizar esta gravação com segurança.</string>
+    <string name="iptv_rec_hevc_why_verify">O MP4 fragmentado da gravação convertida não pôde ser verificado.</string>
+    <string name="iptv_rec_hevc_why_changed">A gravação original mudou enquanto estava sendo otimizada.</string>
+    <string name="iptv_rec_hevc_why_not_smaller">O HEVC não deixou esta gravação significativamente menor.</string>
+    <string name="iptv_rec_hevc_why_features">A gravação não pode ser otimizada sem perder recursos.</string>
+    <string name="iptv_rec_notif_channel">"Gravações"</string>
+    <string name="iptv_rec_notif_channel_desc">Mostrado enquanto Live TV está gravando</string>
+    <string name="iptv_rec_notif_recording">Gravando Live TV</string>
+</resources>

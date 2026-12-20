@@ -35,6 +35,8 @@ internal fun PlayerOverlayScaffold(
     dismissOnCenter: Boolean = false,
     dismissOnBackgroundClick: Boolean = false,
     overlayTint: Color = Color.Black.copy(alpha = 0.34f),
+    /** A soft dark band along the bottom, behind text that sits there; 0 for none. */
+    bottomBandAlpha: Float = 0f,
     contentPadding: PaddingValues = PaddingValues(),
     topEndContent: (@Composable () -> Unit)? = null,
     content: @Composable BoxScope.() -> Unit
@@ -130,6 +132,15 @@ internal fun PlayerOverlayScaffold(
                                 drawRect(color = if (notflix) Color.Black.copy(alpha = .72f) else overlayTint)
                             }
                             drawRect(brush = verticalGradient)
+                            if (bottomBandAlpha > 0f) {
+                                drawRect(
+                                    brush = Brush.verticalGradient(
+                                        0.3f to Color.Transparent,
+                                        0.75f to Color.Black.copy(alpha = bottomBandAlpha * 0.6f), // theme-check: ok: dark scrim over video, like the gradients above
+                                        1f to Color.Black.copy(alpha = bottomBandAlpha) // theme-check: ok: dark scrim over video, like the gradients above
+                                    )
+                                )
+                            }
                         }
                     }
                     .padding(contentPadding)

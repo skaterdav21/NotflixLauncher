@@ -100,7 +100,7 @@ internal fun LiveHeroTitle(hero: LiveHero, modifier: Modifier = Modifier) {
                     }
                     hero.status.forEachIndexed { i, s ->
                         if (i > 0) Text("·", style = type.bodyLarge, color = colors.TextTertiary)
-                        Text(s, style = type.bodyLarge, color = colors.TextSecondary, maxLines = 1)
+                        Text(s, style = type.bodyLarge, color = colors.TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                 }
             }
@@ -124,7 +124,7 @@ internal fun LiveHeroTitle(hero: LiveHero, modifier: Modifier = Modifier) {
                     Text(stringResource(R.string.home_hero_watch_on), style = type.bodyMedium, color = colors.TextSecondary)
                     hero.watchOn.forEach { name ->
                         Text(
-                            name, style = type.labelLarge.copy(fontWeight = FontWeight.SemiBold), color = colors.TextPrimary, maxLines = 1,
+                            name, style = type.labelLarge.copy(fontWeight = FontWeight.SemiBold), color = colors.TextPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.border(1.dp, colors.TextPrimary.copy(alpha = 0.22f), RoundedCornerShape(6.dp))
                                 .padding(horizontal = 9.dp, vertical = 3.dp)
                         )

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_pl_captions_on">Субтитры включены</string>
+    <string name="iptv_pl_no_captions">На этом канале нет субтитров</string>
+    <string name="iptv_pl_captions_off">Субтитры выключены</string>
+    <string name="iptv_pl_score_pinned">Счёт закреплён в углу</string>
+    <string name="iptv_pl_score_unpinned">Счёт откреплён</string>
+    <string name="iptv_pl_no_channel_shows">Сейчас ни один из ваших каналов не показывает %1$s</string>
+    <string name="iptv_pl_recent_cleared">Недавно просмотренное очищено</string>
+    <string name="iptv_pl_no_backups">Нет запасных каналов для этого канала</string>
+    <string name="iptv_pl_no_previous">Предыдущего канала пока нет</string>
+    <string name="iptv_pl_nothing_playing">Ничего не идёт</string>
+    <string name="iptv_pl_rec_starting">Начинаю запись…</string>
+    <string name="iptv_pl_rec_play_failed">Не удалось воспроизвести эту запись · нажмите OK, чтобы попробовать ещё раз</string>
+    <string name="iptv_pl_stream_unavailable">Поток недоступен · нажмите OK, чтобы повторить</string>
+    <string name="iptv_pl_reconnecting_attempt">Переподключение… (попытка %1$d)</string>
+    <string name="iptv_pl_stop_watching">Прекратить просмотр</string>
+    <string name="iptv_pl_back_to_live">Вернуться к прямому эфиру</string>
+    <string name="iptv_pl_go_live">В прямой эфир</string>
+    <string name="iptv_pl_sleep_off">Таймер сна выключен</string>
+    <string name="iptv_pl_sleep_on">Таймер сна: %1$d мин</string>
+    <string name="iptv_pl_bell_on_it">На нём</string>
+    <string name="iptv_pl_screen_size">Размер экрана: %1$s</string>
+    <string name="iptv_pl_si_resolution">Разрешение</string>
+    <string name="iptv_pl_si_shape">Форма</string>
+    <string name="iptv_pl_si_frame_rate">Частота кадров</string>
+    <string name="iptv_pl_si_video">Видео</string>
+    <string name="iptv_pl_si_unknown">Неизвестно</string>
+    <string name="iptv_pl_si_video_bitrate">Битрейт видео</string>
+    <string name="iptv_pl_si_not_known">Пока неизвестно</string>
+    <string name="iptv_pl_si_audio">Аудио</string>
+    <string name="iptv_pl_si_captions">Субтитры</string>
+    <string name="iptv_pl_si_buffered">В буфере</string>
+    <string name="iptv_pl_si_source">Источник</string>
+</resources>

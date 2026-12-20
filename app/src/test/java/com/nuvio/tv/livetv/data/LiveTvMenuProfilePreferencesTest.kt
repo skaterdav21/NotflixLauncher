@@ -35,10 +35,11 @@ class LiveTvMenuProfilePreferencesTest {
         val context = mockk<Context>(relaxed = true) {
             every { applicationContext } returns this
             every { filesDir } returns tempDir
+            every { getExternalFilesDir(any()) } returns null
         }
         activeProfile = MutableStateFlow(1)
         val profileManager = mockk<ProfileManager> {
-            every { activeProfileId } returns activeProfile
+            every { activeProfileId } returns this@LiveTvMenuProfilePreferencesTest.activeProfile
             every { profiles } returns MutableStateFlow(
                 listOf(
                     UserProfile(1, "Primary", "#1E88E5"),
@@ -56,6 +57,9 @@ class LiveTvMenuProfilePreferencesTest {
 
     @After
     fun tearDown() {
+        // Stop its stores and background jobs first: left running, they kept its files open (Windows can't delete
+        // or replace an open file) and slowed the next test.
+        kotlinx.coroutines.runBlocking { preferences.close() }
         unmockkStatic(VpnBackup::class)
         tempDir.deleteRecursively()
     }

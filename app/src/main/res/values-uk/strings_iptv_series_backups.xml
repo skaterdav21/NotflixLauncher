@@ -15,4 +15,12 @@
     <string name="iptv_series_backup_switching">Архів для «%1$s» на %2$s не спрацював. Зберігається з %3$s.</string>
     <string name="iptv_series_backup_no_catchup_notice">Ця копія не має архіву, тому її не можна використати.</string>
     <string name="iptv_series_backup_close">Закрити</string>
+    <string name="iptv_recordings_recordings">"Записи"</string>
+    <string name="iptv_recordings_no_recordings_yet">Записів ще немає</string>
+    <string name="iptv_recordings_in_the_live_tv_guide_hold_ok_on">У гіді Live TV утримуйте OK на шоу та виберіть «Записати» або «Записати серіал». Щоб запланувати за часом або ключовим словом, скористайтеся «+ Новий запис».</string>
+    <string name="iptv_recordings_to_cancel_hold_ok_on_this_recording">Щоб скасувати, утримуйте OK на цьому записі</string>
+    <string name="iptv_recordings_moving_recordings">Переміщення записів</string>
+    <string name="iptv_recordings_watched">Переглянуто</string>
+    <string name="iptv_recordings_new">НОВЕ</string>
+    <string name="iptv_recordings_breadcrumb">Записи  ›  %1$s</string>
 </resources>

@@ -113,6 +113,13 @@ internal fun PlaybackStreamSelectionSection(
         onToggle = { com.nuvio.tv.data.local.NotflixDirectPlayPreference.setEnabled(directPlayContext, !directPlayEnabled) }
     )
 
+    SettingsToggleRow(
+        title = stringResource(R.string.best_match_title),
+        subtitle = stringResource(R.string.best_match_sub),
+        checked = settings.bestMatch,
+        onToggle = { onUpdate { setBestMatch(!settings.bestMatch) } }
+    )
+
     SettingsActionRow(
         settingId = "PlaybackAutoPlaySettings.autoplay_stream_selection",
         title = stringResource(R.string.autoplay_stream_selection),
@@ -266,12 +273,6 @@ internal fun PlaybackStreamSelectionSection(
         subtitle = stringResource(R.string.autoplay_preload_next_episode_sub),
         checked = settings.preloadNextEpisodeSources,
         onToggle = { onUpdate { setPreloadNextEpisodeSources(!settings.preloadNextEpisodeSources) } }
-    )
-    SettingsToggleRow(
-        title = stringResource(R.string.autoplay_search_before_play),
-        subtitle = stringResource(R.string.autoplay_search_before_play_sub),
-        checked = settings.searchSourcesBeforePlay,
-        onToggle = { onUpdate { setSearchSourcesBeforePlay(!settings.searchSourcesBeforePlay) } }
     )
 
     SettingsToggleRow(
@@ -660,7 +661,7 @@ private fun StreamAutoPlaySourceDialog(
 }
 
 @Composable
-internal fun StreamAutoPlayProviderSelectionDialog(
+private fun StreamAutoPlayProviderSelectionDialog(
     title: String,
     allLabel: String,
     items: List<String>,

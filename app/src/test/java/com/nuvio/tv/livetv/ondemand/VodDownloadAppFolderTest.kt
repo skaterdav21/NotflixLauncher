@@ -15,7 +15,7 @@ import java.util.UUID
  * reopen, and an unknown drive must refuse rather than guess.
  */
 @RunWith(RobolectricTestRunner::class)
-@Config(manifest = Config.NONE, sdk = [34])
+@Config(sdk = [34])
 class VodDownloadAppFolderTest {
 
     @Test fun appFolderRoundTripOnThisDevice() {
@@ -32,7 +32,7 @@ class VodDownloadAppFolderTest {
 
         val uri = checkNotNull(files.saved(movie))
         assertArrayEquals(bytes, File(checkNotNull(uri.path)).readBytes())
-        assertTrue(uri.path!!.contains("/downloads/"))
+        assertEquals("downloads", File(uri.path!!).parentFile?.name) // not a "/" match: Windows paths use "\\"
 
         // A fresh instance (as after an app restart) finds the same file.
         val reopened = VodDownloadFiles(context, target.id)

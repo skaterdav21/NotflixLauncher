@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_recorder_could_not_start">Nu s-a putut porni înregistrarea „%1$s”: %2$s</string>
+    <string name="iptv_recorder_no_space">Nu este suficient spațiu de stocare pentru a înregistra „%1$s”</string>
+    <string name="iptv_recorder_network_nearly_full">Dosarul de rețea este aproape plin (%1$s liber), așa că „%2$s” s-ar putea opri mai devreme</string>
+    <string name="iptv_recorder_network_unreachable">Nu se poate ajunge acum la dosarul de rețea (%1$s). „%2$s” înregistrează pe acest dispozitiv și se copiază odată ce revine</string>
+    <string name="iptv_recorder_recording_elsewhere_stop">Asta se înregistrează pe alt televizor: oprește-o acolo</string>
+    <string name="iptv_recorder_recording_elsewhere_delete">Asta încă se înregistrează pe alt televizor: șterge-o după ce se termină</string>
+    <string name="iptv_recorder_names_not_refreshed">Numele înregistrărilor nu au putut fi actualizate din dosarul de rețea. Încearcă să deschizi din nou Înregistrări</string>
+    <string name="iptv_recorder_already_moving">Se mută deja înregistrări: așteaptă să se termine</string>
+    <string name="iptv_recorder_nothing_to_move">Nimic de mutat: este deja pe %1$s</string>
+    <string name="iptv_recorder_not_enough_room">Nu este suficient loc pe %1$s: trebuie %2$s, sunt %3$s liberi</string>
+    <string name="iptv_recorder_title_problem">„%1$s”: %2$s</string>
+    <string name="iptv_recorder_deleted_oldest">Stocare redusă: s-a șters cea mai veche înregistrare, „%1$s”</string>
+    <string name="iptv_recorder_storage_unavailable">stocare indisponibilă</string>
+</resources>

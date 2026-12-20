@@ -83,9 +83,12 @@ import com.nuvio.tv.ui.screens.settings.TrackingSettingsScreen
 import com.nuvio.tv.ui.screens.settings.TmdbSettingsScreen
 import com.nuvio.tv.ui.screens.stream.StreamScreen
 import com.nuvio.tv.ui.screens.home.ContinueWatchingItem
+import com.nuvio.tv.ui.screens.home.contentId
+import com.nuvio.tv.ui.screens.home.contentType
 import com.nuvio.tv.ui.screens.account.AuthQrSignInScreen
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.type
+import com.nuvio.tv.youtube.NuTubeMiniWindowHost
 import com.nuvio.tv.youtube.SponsorBlockUi
 import com.nuvio.tv.youtube.SponsorSkipCard
 import com.nuvio.tv.youtube.YouTubeChatOverlay
@@ -98,9 +101,14 @@ import com.nuvio.tv.ui.screens.tmdb.TmdbEntityBrowseScreen
 import com.nuvio.tv.ui.screens.home.HeroBackdropState
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.filled.KeyboardArrowDown
+import com.nuvio.tv.youtube.openChannel
+import com.nuvio.tv.youtube.playById
+import com.nuvio.tv.youtube.playNext
+import com.nuvio.tv.youtube.playPrevious
+import com.nuvio.tv.youtube.prefetchFirstContinueWatching
 
 /** The player route for a YouTube video; used from the page and when autoplay moves on. */
-private fun youtubePlayerRoute(v: com.nuvio.tv.youtube.YtPlayable): String =
+internal fun youtubePlayerRoute(v: com.nuvio.tv.youtube.YtPlayable): String =
     Screen.Player.createRoute(
         streamUrl = v.url,
         title = v.title,
@@ -109,8 +117,24 @@ private fun youtubePlayerRoute(v: com.nuvio.tv.youtube.YtPlayable): String =
         contentType = "youtube",
         contentName = v.title,
         poster = v.poster,
-        addonName = "OneTube",
+        addonName = "nuTube",
         youtubeLive = v.isLive
+    )
+
+/** Opens the player for a nuTube video whose stream is still being looked up ([com.nuvio.tv.youtube.NuTubeStart]). */
+internal fun youtubeStartRoute(item: com.nuvio.tv.youtube.YtItem): String =
+    youtubeStartRoute(item.videoId.orEmpty(), item.title, item.thumbnail, item.isLive)
+
+internal fun youtubeStartRoute(videoId: String, title: String, poster: String?, live: Boolean = false): String =
+    Screen.Player.createRoute(
+        streamUrl = com.nuvio.tv.youtube.NuTubeStart.address(videoId),
+        title = title,
+        contentId = com.nuvio.tv.youtube.YouTubeProgress.ID_PREFIX + videoId,
+        contentType = "youtube",
+        contentName = title,
+        poster = poster,
+        addonName = "nuTube",
+        youtubeLive = live
     )
 
 @Composable
@@ -131,6 +155,7 @@ fun NuvioNavHost(
                     BackgroundTrailerLayer(controller = controller)
                 }
                 PlaybackNavHost(navController, startDestination, hideBuiltInHeaders, discoverIsRoot)
+                NuTubeMiniWindowHost() // nuTube's small window over every page
             }
         }
     }
@@ -294,7 +319,9 @@ private fun PlaybackNavHost(
             val isAutoPlayNav = targetState.arguments
                 ?.getString("autoPlayNav")
                 ?.toBooleanStrictOrNull() == true
-            if (isStreamToPlayer(from, to) && isAutoPlayNav) {
+            if (NuTubePlayerTransition.applies(from, to)) {
+                NuTubePlayerTransition.enter
+            } else if (isStreamToPlayer(from, to) && isAutoPlayNav) {
                 EnterTransition.None
             } else {
                 fadeIn(animationSpec = tween(NuvioMotion.tokens.durations.medium))
@@ -306,7 +333,9 @@ private fun PlaybackNavHost(
             val isAutoPlayNav = targetState.arguments
                 ?.getString("autoPlayNav")
                 ?.toBooleanStrictOrNull() == true
-            if (isStreamToPlayer(from, to) && isAutoPlayNav) {
+            if (NuTubePlayerTransition.applies(from, to)) {
+                NuTubePlayerTransition.exit
+            } else if (isStreamToPlayer(from, to) && isAutoPlayNav) {
                 ExitTransition.None
             } else if (isLeavingFramedHeroTrailer()) {
                 fadeOut(animationSpec = tween(NuvioMotion.tokens.durations.medium), targetAlpha = 1f)
@@ -320,7 +349,9 @@ private fun PlaybackNavHost(
             val isAutoPlayNav = initialState.arguments
                 ?.getString("autoPlayNav")
                 ?.toBooleanStrictOrNull() == true
-            if (isPlayerToStream(from, to) && isAutoPlayNav) {
+            if (NuTubePlayerTransition.applies(from, to)) {
+                NuTubePlayerTransition.enter
+            } else if (isPlayerToStream(from, to) && isAutoPlayNav) {
                 EnterTransition.None
             } else {
                 fadeIn(animationSpec = tween(NuvioMotion.tokens.durations.medium))
@@ -332,7 +363,9 @@ private fun PlaybackNavHost(
             val isAutoPlayNav = initialState.arguments
                 ?.getString("autoPlayNav")
                 ?.toBooleanStrictOrNull() == true
-            if (isPlayerToStream(from, to) && isAutoPlayNav) {
+            if (NuTubePlayerTransition.applies(from, to)) {
+                NuTubePlayerTransition.exit
+            } else if (isPlayerToStream(from, to) && isAutoPlayNav) {
                 ExitTransition.None
             } else {
                 fadeOut(animationSpec = tween(NuvioMotion.tokens.durations.medium))
@@ -435,7 +468,11 @@ private fun PlaybackNavHost(
             // the same player route, so the controls match and the saved position is used.
             val youtubePlayVm: com.nuvio.tv.youtube.YouTubeViewModel = androidx.hilt.navigation.compose.hiltViewModel()
             // Warm the first Continue Watching video now, so the first click doesn't wait for a cold start.
-            androidx.compose.runtime.LaunchedEffect(Unit) { youtubePlayVm.prefetchFirstContinueWatching() }
+            // A few seconds in, so it doesn't compete with Home's own loading.
+            androidx.compose.runtime.LaunchedEffect(Unit) {
+                kotlinx.coroutines.delay(5_000L)
+                youtubePlayVm.prefetchFirstContinueWatching()
+            }
             fun playYouTubeContinueWatching(
                 item: ContinueWatchingItem,
                 startFromBeginning: Boolean
@@ -452,10 +489,7 @@ private fun PlaybackNavHost(
                     positionMs = progress.position,
                     durationMs = progress.duration,
                     startFromBeginning = startFromBeginning,
-                    onReady = { v -> navController.navigate(youtubePlayerRoute(v)) },
-                    onFailure = { message ->
-                        Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
-                    }
+                    onOpen = { navController.navigate(youtubeStartRoute(videoId, progress.name, progress.poster)) }
                 )
                 return true
             }
@@ -543,7 +577,19 @@ private fun PlaybackNavHost(
                     navController.navigate(Screen.LiveTvPlayer.route) { launchSingleTop = true }
                 },
                 // Not as a menu page: Back comes straight back to Home.
-                onOpenRecordings = { navController.navigate(Screen.RecordingsOpened.route) { launchSingleTop = true } }
+                onOpenRecordings = { navController.navigate(Screen.RecordingsOpened.route) { launchSingleTop = true } },
+                // nuTube and Music rows: a video opens at once; a playlist plays in the background; See all opens the page.
+                appRows = com.nuvio.tv.livetv.home.HomeAppRowActions(
+                    playNuTube = { videoId, title, thumbnail ->
+                        youtubePlayVm.playById(
+                            videoId = videoId, title = title, thumbnail = thumbnail,
+                            positionMs = 0L, durationMs = 0L, startFromBeginning = false,
+                            onOpen = { navController.navigate(youtubeStartRoute(videoId, title, thumbnail)) }
+                        )
+                    },
+                    openNuTube = { navController.navigate(Screen.YouTube.route) { launchSingleTop = true } },
+                    openMusic = { navController.navigate(Screen.Music.route) { launchSingleTop = true } }
+                )
             ) {
             HomeScreen(
                 onOpenMusic = {
@@ -575,6 +621,17 @@ private fun PlaybackNavHost(
                             itemType = itemType,
                             addonBaseUrl = addonBaseUrl,
                             heroBackdropUrl = heroBackdrop
+                        )
+                    )
+                },
+                onContinueWatchingDetails = { item ->
+                    val episode = (item as? ContinueWatchingItem.NextUp)?.info
+                    navController.navigate(
+                        Screen.Detail.createRoute(
+                            itemId = item.contentId(),
+                            itemType = item.contentType(),
+                            heroBackdropUrl = HeroBackdropState.consumeAndClear(),
+                            entryEpisodeFocus = episode?.let { DetailEntryEpisodeFocus(it.videoId, it.season, it.episode) }
                         )
                     )
                 },
@@ -644,1329 +701,11 @@ private fun PlaybackNavHost(
             }
         }
 
-        composable(
-            route = Screen.Detail.route,
-            arguments = listOf(
-                navArgument("itemId") { type = NavType.StringType },
-                navArgument("itemType") { type = NavType.StringType },
-                navArgument("addonBaseUrl") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                },
-                navArgument("returnFocusSeason") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                },
-                navArgument("returnFocusEpisode") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                },
-                navArgument("returnFocusAllowSeasonAdvance") {
-                    type = NavType.BoolType
-                    defaultValue = true
-                },
-                navArgument("returnToHomeOnBack") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = "false"
-                },
-                navArgument("heroBackdropUrl") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                },
-                navArgument("playOnLoad") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = "false"
-                },
-                navArgument("manualSelection") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = "false"
-                },
-                navArgument("chooseDownloadEpisode") {
-                    type = NavType.StringType
-                    defaultValue = "false"
-                }
-            )
-        ) { backStackEntry ->
-            val detailArgs = backStackEntry.arguments
-            if (ServerCatalog.isCollection(detailArgs?.getString("itemId"), detailArgs?.getString("itemType"))) {
-                ServerCatalogDestination(navController, backStackEntry)
-                return@composable
-            }
-            val savedState = backStackEntry.savedStateHandle
-            val returnToHomeOnBack = detailArgs
-                ?.getString("returnToHomeOnBack")
-                ?.toBooleanStrictOrNull() == true
-            val returnFocusSeason by savedState.getStateFlow(
-                "returnFocusSeason", detailArgs?.getString("returnFocusSeason")?.toIntOrNull()
-            ).collectAsState()
-            val returnFocusEpisode by savedState.getStateFlow(
-                "returnFocusEpisode", detailArgs?.getString("returnFocusEpisode")?.toIntOrNull()
-            ).collectAsState()
-            val returnFocusAllowSeasonAdvance by savedState.getStateFlow(
-                "returnFocusAllowSeasonAdvance",
-                detailArgs?.getBoolean("returnFocusAllowSeasonAdvance", true) ?: true
-            ).collectAsState()
-            val heroRestoreToken by savedState.getStateFlow(
-                "heroRestoreToken", 0
-            ).collectAsState()
-            val heroBackdropUrl = detailArgs?.getString("heroBackdropUrl")?.takeIf { it.isNotBlank() }
-            val playOnLoad = detailArgs?.getString("playOnLoad")?.toBooleanStrictOrNull() == true
-            val manualSelection = detailArgs?.getString("manualSelection")?.toBooleanStrictOrNull() == true
-            val onDemandScope = androidx.compose.runtime.rememberCoroutineScope()
-            var onDemandVersions by androidx.compose.runtime.remember {
-                androidx.compose.runtime.mutableStateOf<List<com.nuvio.tv.livetv.ondemand.OnDemandRepository.Version>?>(null)
-            }
-            var onDemandPlayVersion by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf<(String) -> Unit>({}) }
-            onDemandVersions?.let { versions ->
-                com.nuvio.tv.livetv.ondemand.OnDemandVersionPicker(
-                    versions = versions,
-                    onPick = { v -> onDemandVersions = null; onDemandPlayVersion(v.item.uid) },
-                    onDismiss = { onDemandVersions = null }
-                )
-            }
-            val playlistUid by savedState.getStateFlow<String?>(
-                com.nuvio.tv.livetv.ondemand.OnDemandPlay.KEY, null
-            ).collectAsState()
-            val playlistDownload = playlistUid?.let { uid ->
-                com.nuvio.tv.livetv.ondemand.rememberMatchedDownloadAction(uid)
-            }
-            val download: (Meta, Video?) -> Unit = { meta, video ->
-                if (playlistDownload != null) playlistDownload(video?.season, video?.episode)
-                else navController.navigate(catalogDownloadRoute(meta, video))
-            }
-            if (detailArgs?.getString("chooseDownloadEpisode")?.toBooleanStrictOrNull() == true) {
-                EpisodeDownloadChooser(onDismiss = { navController.popBackStack() }, onDownload = download)
-                return@composable
-            }
-            DetailChildHost(parentNavController = navController) { childNav ->
-            MetaDetailsScreen(
-                onDownload = download,
-                returnFocusSeason = returnFocusSeason,
-                returnFocusEpisode = returnFocusEpisode,
-                returnFocusAllowSeasonAdvance = returnFocusAllowSeasonAdvance,
-                heroRestoreToken = heroRestoreToken,
-                heroBackdropUrl = heroBackdropUrl,
-                playOnLoad = playOnLoad,
-                playOnLoadManually = manualSelection,
-                onReturnFocusConsumed = {
-                    savedState["returnFocusSeason"] = null
-                    savedState["returnFocusEpisode"] = null
-                    savedState["returnFocusAllowSeasonAdvance"] = true
-                },
-                onBackPress = {
-                    if (returnToHomeOnBack) {
-                        val popped = navController.popBackStack(Screen.Home.route, inclusive = false)
-                        if (!popped) {
-                            navController.navigate(Screen.Home.route) {
-                                launchSingleTop = true
-                            }
-                        }
-                    } else {
-                        navController.popBackStack()
-                    }
-                },
-                onNavigateToCastDetail = { personId, personName, preferCrew ->
-                    childNav.navigate(Screen.CastDetail.createRoute(personId, personName, preferCrew))
-                },
-                onNavigateToTmdbEntityBrowse = { entityKind, entityId, entityName, sourceType ->
-                    childNav.navigate(
-                        Screen.TmdbEntityBrowse.createRoute(
-                            entityKind = entityKind,
-                            entityId = entityId,
-                            entityName = entityName,
-                            sourceType = sourceType
-                        )
-                    )
-                },
-                onNavigateToDetail = { itemId, itemType, addonBaseUrl ->
-                    childNav.navigateNestedDetail(itemId, itemType, addonBaseUrl)
-                },
-                onPlayClick = { videoId, contentType, contentId, title, poster, backdrop, logo, season, episode, episodeName, genres, year, runtime, contentLanguage ->
-                  // Play shows every source, also for titles opened from On Demand.
-                  val onDemandUid = savedState.get<String>(com.nuvio.tv.livetv.ondemand.OnDemandPlay.KEY)
-                  val openStreams = {
-                    navController.navigate(
-                        Screen.Stream.createRoute(
-                            videoId = videoId,
-                            contentType = contentType,
-                            title = title,
-                            poster = poster,
-                            backdrop = backdrop,
-                            logo = logo,
-                            season = season,
-                            episode = episode,
-                            episodeName = episodeName,
-                            genres = genres,
-                            year = year,
-                            contentId = contentId,
-                            contentName = title,
-                            runtime = runtime,
-                            returnToDetailOnBack = contentType.equals("series", ignoreCase = true),
-                            contentLanguage = contentLanguage
-                        )
-                    )
-                  }
-                  fun playVersion(uid: String) = onDemandScope.launch {
-                      val resolved = runCatching {
-                          com.nuvio.tv.livetv.ondemand.OnDemandPlay.resolve(context, uid, season, episode)
-                      }.getOrNull()
-                      if (resolved == null) openStreams()
-                      else navController.navigate(
-                          Screen.Player.createRoute(
-                              streamUrl = resolved.url,
-                              title = resolved.title,
-                              // Everything Nuvio needs to track progress, so it shows up in
-                              // Continue Watching (and Trakt / watched marks) like any stream.
-                              year = year,
-                              contentId = contentId,
-                              contentType = contentType,
-                              contentName = title,
-                              poster = poster ?: resolved.poster,
-                              backdrop = backdrop,
-                              logo = logo,
-                              videoId = videoId,
-                              season = season,
-                              episode = episode,
-                              episodeTitle = episodeName,
-                              addonName = com.nuvio.tv.livetv.ondemand.OnDemandStreams.GROUP_NAME,
-                              bingeGroup = com.nuvio.tv.livetv.ondemand.OnDemandStreams.BINGE_GROUP,
-                              contentLanguage = contentLanguage
-                          )
-                      )
-                  }
-                  // Play shows every source (your addons, debrid and 📡 On Demand) unless "Play Straight
-                  // from My Provider" is on and the title was opened from On Demand.
-                  if (onDemandUid == null) openStreams() else onDemandScope.launch {
-                      if (!com.nuvio.tv.livetv.ondemand.OnDemandPlay.playDirect(context)) {
-                          openStreams()
-                          return@launch
-                      }
-                      // Several copies (4K / HD, other providers): ask which one.
-                      val versions = runCatching {
-                          com.nuvio.tv.livetv.ondemand.OnDemandPlay.versions(context, onDemandUid)
-                      }.getOrDefault(emptyList())
-                      if (versions.size > 1) {
-                          onDemandVersions = versions
-                          onDemandPlayVersion = { uid -> playVersion(uid) }
-                      } else playVersion(onDemandUid)
-                  }
-                },
-                onPlayManuallyClick = { videoId, contentType, contentId, title, poster, backdrop, logo, season, episode, episodeName, genres, year, runtime, contentLanguage ->
-                    navController.navigate(
-                        Screen.Stream.createRoute(
-                            videoId = videoId,
-                            contentType = contentType,
-                            title = title,
-                            poster = poster,
-                            backdrop = backdrop,
-                            logo = logo,
-                            season = season,
-                            episode = episode,
-                            episodeName = episodeName,
-                            genres = genres,
-                            year = year,
-                            contentId = contentId,
-                            contentName = title,
-                            runtime = runtime,
-                            manualSelection = true,
-                            returnToDetailOnBack = contentType.equals("series", ignoreCase = true),
-                            contentLanguage = contentLanguage
-                        )
-                    )
-                },
-                onDownloadClick = navController::navigateToDetailDownload,
-                onPlayStartFromBeginningClick = { videoId, contentType, contentId, title, poster, backdrop, logo, season, episode, episodeName, genres, year, runtime, contentLanguage ->
-                    navController.navigate(
-                        Screen.Stream.createRoute(
-                            videoId = videoId,
-                            contentType = contentType,
-                            title = title,
-                            poster = poster,
-                            backdrop = backdrop,
-                            logo = logo,
-                            season = season,
-                            episode = episode,
-                            episodeName = episodeName,
-                            genres = genres,
-                            year = year,
-                            contentId = contentId,
-                            contentName = title,
-                            runtime = runtime,
-                            startFromBeginning = true,
-                            returnToDetailOnBack = contentType.equals("series", ignoreCase = true),
-                            contentLanguage = contentLanguage
-                        )
-                    )
-                }
-            )
-            }
-        }
+        detailDestination(navController, context)
 
-        composable(
-            route = Screen.Stream.route,
-            arguments = listOf(
-                navArgument("videoId") { type = NavType.StringType },
-                navArgument("contentType") { type = NavType.StringType },
-                navArgument("title") {
-                    type = NavType.StringType
-                    nullable = true
-                },
-                navArgument("poster") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                },
-                navArgument("backdrop") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                },
-                navArgument("logo") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                },
-                navArgument("season") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                },
-                navArgument("episode") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                },
-                navArgument("episodeName") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                },
-                navArgument("genres") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                },
-                navArgument("year") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                },
-                navArgument("contentId") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                },
-                navArgument("contentName") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                },
-                navArgument("runtime") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                },
-                navArgument("downloadSelection") {
-                    type = NavType.StringType
-                    defaultValue = "false"
-                },
-                navArgument("manualSelection") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = "false"
-                },
-                navArgument("returnToDetailOnBack") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = "false"
-                },
-                navArgument("returnToHomeOnBack") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = "false"
-                },
-                navArgument("startFromBeginning") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = "false"
-                },
-                navArgument("contentLanguage") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                },
-                navArgument("profileId") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                },
-                navArgument("downloadMode") {
-                    type = NavType.StringType
-                    defaultValue = "false"
-                }
-            )
-        ) { backStackEntry ->
-            val streamArgs = backStackEntry.arguments
-            val streamSavedState = backStackEntry.savedStateHandle
-            val restoreSourceSelection by streamSavedState.getStateFlow(
-                SOURCE_SELECTION_RESTORE_STATE_KEY, false
-            ).collectAsState()
-            val returnToDetailOnBack = streamArgs
-                ?.getString("returnToDetailOnBack")
-                ?.toBooleanStrictOrNull() == true
-            val returnToHomeOnBack = streamArgs
-                ?.getString("returnToHomeOnBack")
-                ?.toBooleanStrictOrNull() == true
-            val startFromBeginning = streamArgs
-                ?.getString("startFromBeginning")
-                ?.toBooleanStrictOrNull() == true
-            val downloadMode = streamArgs?.getString("downloadMode")?.toBooleanStrictOrNull() == true
-            val downloadSelection = streamArgs?.getString("downloadSelection") == "true"
-            StreamScreen(
-                onNavigateToAddons = { navController.navigate(Screen.AddonManager.route) },
-                downloadSelection = downloadSelection,
-                startFromBeginning = startFromBeginning,
-                restoreSourceSelection = restoreSourceSelection,
-                onSourceSelectionRestoreHandled = {
-                    streamSavedState[SOURCE_SELECTION_RESTORE_STATE_KEY] = false
-                },
-                onBackPress = onBackPress@{
-                    if (downloadMode || downloadSelection) {
-                        navController.popBackStack()
-                        return@onBackPress
-                    }
-                    val streamContentType = streamArgs?.getString("contentType").orEmpty()
-                    val streamContentId = streamArgs?.getString("contentId").orEmpty()
-                    val season = streamArgs?.getString("season")?.toIntOrNull()
-                    val episode = streamArgs?.getString("episode")?.toIntOrNull()
-                    if (streamContentType.equals("series", ignoreCase = true) && streamContentId.isNotBlank()) {
-                        val detailEntry = runCatching { navController.getBackStackEntry(Screen.Detail.route) }.getOrNull()
-                        if (detailEntry != null) {
-                            detailEntry.savedStateHandle["returnFocusSeason"] = season
-                            detailEntry.savedStateHandle["returnFocusEpisode"] = episode
-                            detailEntry.savedStateHandle["returnFocusAllowSeasonAdvance"] = false
-                            navController.popBackStack(Screen.Detail.route, inclusive = false)
-                        } else {
-                            navController.navigate(
-                                Screen.Detail.createRoute(
-                                    itemId = streamContentId,
-                                    itemType = streamContentType,
-                                    addonBaseUrl = null,
-                                    returnFocusSeason = season,
-                                    returnFocusEpisode = episode,
-                                    returnFocusAllowSeasonAdvance = false,
-                                    returnToHomeOnBack = returnToHomeOnBack,
-                                    heroBackdropUrl = streamArgs?.getString("backdrop")
-                                )
-                            ) {
-                                popUpTo(Screen.Stream.route) { inclusive = true }
-                                launchSingleTop = true
-                            }
-                        }
-                    } else {
-                        navController.popBackStack()
-                    }
-                },
-                onStreamSelected = { playbackInfo ->
-                    val streamUrl = playbackInfo.url
-                        ?: if (playbackInfo.isTorrent) "torrent://${playbackInfo.infoHash}" else null
-                    streamUrl?.let { url ->
-                        navController.navigate(
-                            Screen.Player.createRoute(
-                                streamUrl = url,
-                                title = playbackInfo.title,
-                                streamName = playbackInfo.streamName,
-                                year = playbackInfo.year,
-                                headers = playbackInfo.headers,
-                                contentId = playbackInfo.contentId,
-                                contentType = playbackInfo.contentType,
-                                contentName = playbackInfo.contentName,
-                                poster = playbackInfo.poster,
-                                backdrop = playbackInfo.backdrop,
-                                logo = playbackInfo.logo,
-                                videoId = playbackInfo.videoId,
-                                season = playbackInfo.season,
-                                episode = playbackInfo.episode,
-                                episodeTitle = playbackInfo.episodeTitle,
-                                bingeGroup = playbackInfo.bingeGroup,
-                                autoPlayNav = false,
-                                returnToDetailOnBack = returnToDetailOnBack,
-                                returnToHomeOnBack = returnToHomeOnBack,
-                                filename = playbackInfo.filename,
-                                videoHash = playbackInfo.videoHash,
-                                videoSize = playbackInfo.videoSize,
-                                startFromBeginning = startFromBeginning,
-                                addonName = playbackInfo.addonName,
-                                addonLogo = playbackInfo.addonLogo,
-                                streamDescription = playbackInfo.streamDescription,
-                                infoHash = playbackInfo.infoHash,
-                                fileIdx = playbackInfo.fileIdx,
-                                sources = playbackInfo.sources,
-                                contentLanguage = playbackInfo.contentLanguage,
-                                profileId = playbackInfo.profileId,
-                                audioDelayMs = playbackInfo.audioDelayMs,
-                                audioDelayLanguage = playbackInfo.audioDelayLanguage,
-                                clearKeys = playbackInfo.clearKeys,
-                                streamType = playbackInfo.streamType,
-                                autoPlayAudioLanguage = playbackInfo.autoPlayAudioLanguage
-                            )
-                        )
-                    }
-                },
-                onAutoPlayResolved = { playbackInfo ->
-                    val autoPlayUrl = playbackInfo.url
-                        ?: if (playbackInfo.isTorrent) "torrent://${playbackInfo.infoHash}" else null
-                    autoPlayUrl?.let { url ->
-                        navController.navigate(
-                            Screen.Player.createRoute(
-                                streamUrl = url,
-                                title = playbackInfo.title,
-                                streamName = playbackInfo.streamName,
-                                year = playbackInfo.year,
-                                headers = playbackInfo.headers,
-                                contentId = playbackInfo.contentId,
-                                contentType = playbackInfo.contentType,
-                                contentName = playbackInfo.contentName,
-                                poster = playbackInfo.poster,
-                                backdrop = playbackInfo.backdrop,
-                                logo = playbackInfo.logo,
-                                videoId = playbackInfo.videoId,
-                                season = playbackInfo.season,
-                                episode = playbackInfo.episode,
-                                episodeTitle = playbackInfo.episodeTitle,
-                                bingeGroup = playbackInfo.bingeGroup,
-                                autoPlayNav = true,
-                                returnToDetailOnBack = returnToDetailOnBack,
-                                returnToHomeOnBack = returnToHomeOnBack,
-                                filename = playbackInfo.filename,
-                                videoHash = playbackInfo.videoHash,
-                                videoSize = playbackInfo.videoSize,
-                                startFromBeginning = startFromBeginning,
-                                addonName = playbackInfo.addonName,
-                                addonLogo = playbackInfo.addonLogo,
-                                streamDescription = playbackInfo.streamDescription,
-                                infoHash = playbackInfo.infoHash,
-                                fileIdx = playbackInfo.fileIdx,
-                                sources = playbackInfo.sources,
-                                contentLanguage = playbackInfo.contentLanguage,
-                                profileId = playbackInfo.profileId,
-                                audioDelayMs = playbackInfo.audioDelayMs,
-                                audioDelayLanguage = playbackInfo.audioDelayLanguage,
-                                clearKeys = playbackInfo.clearKeys,
-                                fromLinkCache = playbackInfo.fromLinkCache,
-                                streamType = playbackInfo.streamType,
-                                autoPlayAudioLanguage = playbackInfo.autoPlayAudioLanguage
-                            )
-                        ) {
-                            popUpTo(Screen.Stream.route) { inclusive = true }
-                        }
-                    }
-                }
-            )
-        }
+        streamDestination(navController)
 
-        composable(
-            route = Screen.Player.route,
-            arguments = listOf(
-                navArgument("streamUrl") { type = NavType.StringType },
-                navArgument("title") {
-                    type = NavType.StringType
-                    nullable = true
-                },
-                navArgument("streamName") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                },
-                navArgument("year") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                },
-                navArgument("headers") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                },
-                navArgument("contentId") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                },
-                navArgument("contentType") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                },
-                navArgument("contentName") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                },
-                navArgument("poster") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                },
-                navArgument("backdrop") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                },
-                navArgument("logo") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                },
-                navArgument("videoId") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                },
-                navArgument("season") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                },
-                navArgument("episode") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                },
-                navArgument("episodeTitle") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                },
-                navArgument("bingeGroup") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                },
-                navArgument("autoPlayNav") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = "false"
-                },
-                navArgument("fromLinkCache") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = "false"
-                },
-                navArgument("streamType") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                },
-                navArgument("returnToDetailOnBack") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = "false"
-                },
-                navArgument("returnToHomeOnBack") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = "false"
-                },
-                navArgument("filename") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                },
-                navArgument("videoHash") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                },
-                navArgument("videoSize") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                },
-                navArgument("startFromBeginning") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = "false"
-                },
-                navArgument("addonName") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                },
-                navArgument("addonLogo") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                },
-                navArgument("streamDescription") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                },
-                navArgument("contentLanguage") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                },
-                navArgument("cloudSessionToken") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                },
-                navArgument("launchStartedAtMs") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                },
-                navArgument("profileId") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                },
-                navArgument("audioDelayMs") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                },
-                navArgument("audioDelayLanguage") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                },
-                navArgument("youtubeLive") { // OneTube
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = "false"
-                },
-                navArgument("clearKeys") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                },
-                navArgument("autoPlayAudioLanguage") {
-                    type = NavType.StringType
-                    nullable = true
-                    defaultValue = null
-                }
-            )
-        ) { backStackEntry ->
-            fun popBackToStream(): Boolean {
-                val autoPlayNavigation = backStackEntry.arguments
-                    ?.getString("autoPlayNav")
-                    ?.toBooleanStrictOrNull() == true
-                val restoreEntry = navController.previousBackStackEntry?.takeIf { previousEntry ->
-                    shouldArmSourceSelectionRestore(
-                        autoPlayNavigation = autoPlayNavigation,
-                        previousRoute = previousEntry.destination.route
-                    )
-                }
-                val returnedToStream = navController.popBackStack(Screen.Stream.route, inclusive = false)
-                if (returnedToStream && restoreEntry != null) {
-                    restoreEntry.savedStateHandle[SOURCE_SELECTION_RESTORE_STATE_KEY] = true
-                }
-                return returnedToStream
-            }
-
-            fun navigateFromPostPlay(
-                recommendation: PostPlayRecommendation,
-                playOnLoad: Boolean,
-                manualSelection: Boolean = false
-            ) {
-                val returnToHomeOnBack = backStackEntry.arguments
-                    ?.getString("returnToHomeOnBack")
-                    ?.toBooleanStrictOrNull() == true
-                val playbackRootRoute = postPlayRecommendationPopUpRoute(
-                    navController.previousBackStackEntry?.destination?.route
-                )
-                navController.navigate(
-                    Screen.Detail.createRoute(
-                        itemId = recommendation.id,
-                        itemType = recommendation.contentType,
-                        addonBaseUrl = recommendation.sourceAddonBaseUrl,
-                        returnToHomeOnBack = returnToHomeOnBack,
-                        heroBackdropUrl = recommendation.backdrop,
-                        playOnLoad = playOnLoad,
-                        manualSelection = manualSelection
-                    )
-                ) {
-                    popUpTo(playbackRootRoute) { inclusive = true }
-                }
-            }
-
-            // The YouTube page is still underneath the player, and its view model knows what plays next.
-            val playerContext = androidx.compose.ui.platform.LocalContext.current
-            val youtubeEntry: androidx.navigation.NavBackStackEntry? =
-                runCatching { navController.getBackStackEntry(Screen.YouTube.route) }.getOrNull()
-            val upNextVideoId = backStackEntry.arguments?.getString("contentId")
-                ?.takeIf { com.nuvio.tv.youtube.YouTubeProgress.isYouTubeId(it) }
-                ?.removePrefix(com.nuvio.tv.youtube.YouTubeProgress.ID_PREFIX)
-            // The OneTube page's view model when it's underneath; otherwise (Continue Watching on Home)
-            // the player's own, so the OneTube controls still work. Only for OneTube videos.
-            val youtubeVm: com.nuvio.tv.youtube.YouTubeViewModel? = when {
-                youtubeEntry != null -> androidx.hilt.navigation.compose.hiltViewModel<com.nuvio.tv.youtube.YouTubeViewModel>(youtubeEntry)
-                upNextVideoId != null -> androidx.hilt.navigation.compose.hiltViewModel<com.nuvio.tv.youtube.YouTubeViewModel>()
-                else -> null
-            }
-            // The same view model the player screen uses, so the card can follow the playback position.
-            val upNextPlayerVm: com.nuvio.tv.ui.screens.player.PlayerViewModel =
-                androidx.hilt.navigation.compose.hiltViewModel()
-
-            val ytPlayerVm: com.nuvio.tv.youtube.YouTubePlayerViewModel = androidx.hilt.navigation.compose.hiltViewModel()
-
-            val ytState by ytPlayerVm.state.collectAsState()
-            // Know the channel and whether you're subscribed from the start, so the buttons are right.
-            androidx.compose.runtime.LaunchedEffect(upNextVideoId) { upNextVideoId?.let { ytPlayerVm.load(it) } }
-            // Say what a button did, whether or not the panel is open.
-            androidx.compose.runtime.LaunchedEffect(ytState.message) {
-                ytState.message?.let { message ->
-                    android.widget.Toast.makeText(playerContext, message, android.widget.Toast.LENGTH_SHORT).show()
-                    ytPlayerVm.clearMessage()
-                }
-            }
-
-            // Live chat on or off, and the OK press that has just answered the "skip?" card.
-            val chatOn = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
-            val loopOn = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
-            // The chat's look, and the settings panel that changes it while the chat is on screen.
-            val chatAppearance = androidx.compose.runtime.remember {
-                androidx.compose.runtime.mutableStateOf(com.nuvio.tv.youtube.loadChatAppearance(playerContext))
-            }
-            val chatSettingsOn = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
-            val consumeConfirmUp = androidx.compose.runtime.remember { booleanArrayOf(false) }
-            androidx.compose.runtime.DisposableEffect(upNextVideoId) {
-                onDispose {
-                    SponsorBlockUi.clear()
-                    ytPlayerVm.stopChat()
-                }
-            }
-            // OneTube keeps playing as audio when you leave a video (Settings → OneTube).
-            com.nuvio.tv.youtube.OneTubeBackgroundPlayerHooks(backStackEntry.arguments, upNextVideoId, upNextPlayerVm) { ytState.info }
-
-            PlayerScreen(
-                previewKeyHook = hook@{ e ->
-                    val key = e.key
-                    val confirm = key == androidx.compose.ui.input.key.Key.DirectionCenter ||
-                        key == androidx.compose.ui.input.key.Key.Enter ||
-                        key == androidx.compose.ui.input.key.Key.NumPadEnter
-                    if (!confirm) return@hook false
-                    when {
-                        e.type == androidx.compose.ui.input.key.KeyEventType.KeyDown && SponsorBlockUi.accept() -> {
-                            consumeConfirmUp[0] = true
-                            true
-                        }
-                        e.type == androidx.compose.ui.input.key.KeyEventType.KeyUp && consumeConfirmUp[0] -> {
-                            consumeConfirmUp[0] = false
-                            true
-                        }
-                        else -> false
-                    }
-                },
-                youtubeChatOn = chatOn.value,
-                youtubeLoopOn = loopOn.value,
-                onYouTubeLoop = if (upNextVideoId != null) ({
-                    loopOn.value = !loopOn.value
-                    upNextPlayerVm.setRepeatOne(loopOn.value)
-                }) else null,
-                onYouTubePrevious = if (upNextVideoId != null && ytState.info?.isLive != true && youtubeVm != null) ({
-                    youtubeVm.playPrevious(
-                        currentVideoId = upNextVideoId,
-                        onReady = { v ->
-                            navController.navigate(youtubePlayerRoute(v)) {
-                                popUpTo(backStackEntry.destination.id) { inclusive = true }
-                            }
-                        },
-                        onNone = {
-                            android.widget.Toast.makeText(
-                                playerContext, "No previous video", android.widget.Toast.LENGTH_SHORT
-                            ).show()
-                        }
-                    )
-                }) else null,
-                onYouTubeNext = if (upNextVideoId != null && ytState.info?.isLive != true && youtubeVm != null) ({
-                    youtubeVm.playNext(
-                        currentVideoId = upNextVideoId,
-                        onReady = { v ->
-                            navController.navigate(youtubePlayerRoute(v)) {
-                                popUpTo(backStackEntry.destination.id) { inclusive = true }
-                            }
-                        },
-                        onNone = {
-                            android.widget.Toast.makeText(
-                                playerContext, "No next video", android.widget.Toast.LENGTH_SHORT
-                            ).show()
-                        }
-                    )
-                }) else null,
-                onYouTubeChat = if (ytState.info?.liveChatKey != null) ({
-                    if (!chatOn.value) {
-                        // First press: show the chat and its settings together, so changes are visible.
-                        chatOn.value = true
-                        chatSettingsOn.value = true
-                        ytPlayerVm.startChat()
-                    } else {
-                        chatOn.value = false
-                        chatSettingsOn.value = false
-                        ytPlayerVm.stopChat()
-                    }
-                }) else null,
-                // The YouTube page has to be underneath for the panel and buttons to work.
-                showYouTubeButton = upNextVideoId != null && youtubeVm != null,
-                youtubeLive = ytState.info?.isLive == true,
-                youtubeSubscribed = ytState.info?.subscribed == true,
-                youtubeLiked = ytState.info?.liked == true,
-                youtubeDisliked = ytState.info?.disliked == true,
-                youtubeChannelImage = ytState.info?.authorImage,
-                youtubeChannelName = ytState.info?.author,
-                youtubeSubscribers = ytState.info?.subscribers,
-                youtubeViewCount = ytState.info?.viewCount,
-                youtubePublishedDate = ytState.info?.publishedDate,
-                youtubeLikeCount = ytState.info?.likeCount,
-                youtubeDislikeCount = ytState.info?.dislikeCount,
-                onYouTubeSubscribe = if (upNextVideoId != null) ({ ytPlayerVm.toggleSubscribe() }) else null,
-                onYouTubeLike = if (upNextVideoId != null) ({ ytPlayerVm.toggleLike() }) else null,
-                onYouTubeDislike = if (upNextVideoId != null) ({ ytPlayerVm.toggleDislike() }) else null,
-                onYouTubeComments = if (upNextVideoId != null) ({
-                    upNextPlayerVm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnShowYouTubeComments)
-                }) else null,
-                onYouTubeSavePlaylist = if (upNextVideoId != null) ({
-                    upNextPlayerVm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnShowYouTubePlaylists)
-                }) else null,
-                onYouTubeChannel = ytState.info?.channelId?.let { channel ->
-                    {
-                        youtubeVm?.openChannel(channel, ytState.info?.author.orEmpty())
-                        navController.popBackStack()
-                    }
-                },
-                onYouTubeHideChannel = if (upNextVideoId != null) ({ ytPlayerVm.toggleHideChannel() }) else null,
-                youtubeChannelHidden = ytState.channelHidden,
-                extraOverlay = {
-                    if (upNextVideoId != null && youtubeVm != null) {
-                        val timeline by upNextPlayerVm.playbackTimeline.collectAsState()
-                        val playerUi by upNextPlayerVm.uiState.collectAsState()
-                        // The video's own chapters; set again once the stream is playing, in case it reset them.
-                        androidx.compose.runtime.LaunchedEffect(ytState.info?.chapters, timeline.duration > 0) {
-                            val chapters = ytState.info?.chapters.orEmpty()
-                            if (chapters.isNotEmpty() && timeline.duration > 0) {
-                                upNextPlayerVm.setExternalChapters(
-                                    chapters.map { (title, start) ->
-                                        com.nuvio.tv.ui.screens.player.PlayerChapter(startMs = start, title = title)
-                                    }
-                                )
-                            }
-                        }
-                        YouTubeUpNext(
-                            upNextVideoId,
-                            youtubeVm,
-                            timeline,
-                            isLiveStream = ytState.info?.isLive == true,
-                            looping = loopOn.value
-                        )
-                        if (ytState.info?.isLive == true && (playerUi.showControls || !playerUi.isPlaying)) {
-                            com.nuvio.tv.youtube.YouTubeLiveBadge(
-                                androidx.compose.ui.Modifier.align(androidx.compose.ui.Alignment.TopStart)
-                            )
-                        }
-                        SponsorSkipCard()
-                        if (chatOn.value) YouTubeChatOverlay(ytPlayerVm, chatAppearance.value)
-                        if (chatSettingsOn.value) {
-                            com.nuvio.tv.youtube.YouTubeChatSettingsPanel(
-                                appearance = chatAppearance.value,
-                                onChange = { updated ->
-                                    chatAppearance.value = updated
-                                    com.nuvio.tv.youtube.saveChatAppearance(updated, playerContext)
-                                },
-                                onClose = { chatSettingsOn.value = false }
-                            )
-                        }
-                        if (playerUi.showYouTubePanel) {
-                            YouTubePlayerPanel(
-                                videoId = upNextVideoId,
-                                viewModel = ytPlayerVm,
-                                onClose = {
-                                    upNextPlayerVm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnSetYouTubeScrollFraction(0f))
-                                    upNextPlayerVm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnDismissTransientOverlay)
-                                },
-                                // Up from the related list: back to the video. Same as Back, which keeps the controls
-                                // showing; toggling them here would hide the controls and drop focus.
-                                onReturnToVideo = {
-                                    upNextPlayerVm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnSetYouTubeScrollFraction(0f))
-                                    upNextPlayerVm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnDismissTransientOverlay)
-                                },
-                                onOpenChannel = { channelId, name ->
-                                    youtubeVm.openChannel(channelId, name)
-                                    navController.popBackStack()
-                                },
-                                onPlayVideo = { item ->
-                                    youtubeVm.activate(
-                                        item = item,
-                                        from = ytPlayerVm.state.value.related,
-                                        onReady = { v ->
-                                            navController.navigate(youtubePlayerRoute(v)) {
-                                                popUpTo(backStackEntry.destination.id) { inclusive = true }
-                                            }
-                                        }
-                                    )
-                                },
-                                onSeekTo = { positionMs ->
-                                    upNextPlayerVm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnSeekTo(positionMs))
-                                },
-                                startWithRecommendations = playerUi.youTubePanelStartWithRecommendations,
-                                startInComments = playerUi.youTubePanelStartWithComments,
-                                startInPlaylists = playerUi.youTubePanelStartWithPlaylists,
-                                scrollFraction = playerUi.youTubeScrollFraction,
-                                onScrollFractionChange = { fraction ->
-                                    upNextPlayerVm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnSetYouTubeScrollFraction(fraction))
-                                }
-                            )
-                        }
-                        // A hint that related videos are further down: press Down to bring them up.
-                        if (com.nuvio.tv.ui.screens.player.YouTubePageScrollUi.ENABLED &&
-                            !playerUi.showYouTubePanel && playerUi.showControls
-                        ) {
-                            androidx.compose.foundation.layout.Box(
-                                androidx.compose.ui.Modifier
-                                    .align(androidx.compose.ui.Alignment.BottomCenter)
-                                    .padding(bottom = 10.dp)
-                            ) {
-                                androidx.compose.material3.Icon(
-                                    imageVector = androidx.compose.material.icons.Icons.Default.KeyboardArrowDown,
-                                    contentDescription = "Related videos",
-                                    tint = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.85f),
-                                    modifier = androidx.compose.ui.Modifier.size(34.dp)
-                                )
-                            }
-                        }
-                    }
-                },
-                onBackPress = { currentVideoId, currentSeason, currentEpisode, autoPlayEnabled, playbackCompleted ->
-                    val args = backStackEntry.arguments
-                    // A recording goes back to Recordings (it has no details page).
-                    if (com.nuvio.tv.livetv.record.RecordingResume.isRecording(args?.getString("contentType"))) {
-                        navController.popBackStack()
-                        return@PlayerScreen
-                    }
-                    val initialSeason = args?.getString("season")?.toIntOrNull()
-                    val initialEpisode = args?.getString("episode")?.toIntOrNull()
-                    val episodeChangedInPlace = (currentSeason != null || currentEpisode != null) &&
-                        (currentSeason != initialSeason || currentEpisode != initialEpisode)
-                    val returnToDetailOnBack = args?.getString("returnToDetailOnBack")
-                        ?.toBooleanStrictOrNull() == true
-                    val returnToHomeOnBack = args?.getString("returnToHomeOnBack")
-                        ?.toBooleanStrictOrNull() == true
-                    val contentType = args?.getString("contentType").orEmpty()
-                    val contentId = args?.getString("contentId").orEmpty()
-                    val focusSeason = currentSeason ?: initialSeason
-                    val focusEpisode = currentEpisode ?: initialEpisode
-                    fun returnToDetail() {
-                        val detailEntry = navController.currentBackStack.value
-                            .lastOrNull {
-                                val itemId = it.arguments?.getString("itemId").orEmpty()
-                                val itemType = it.arguments?.getString("itemType").orEmpty()
-                                it.destination.route?.startsWith("detail/") == true &&
-                                    itemId == contentId &&
-                                    (itemType.isBlank() || contentType.isBlank() || itemType.equals(contentType, ignoreCase = true))
-                            }
-                        if (detailEntry != null) {
-                            detailEntry.savedStateHandle["returnFocusSeason"] = focusSeason
-                            detailEntry.savedStateHandle["returnFocusEpisode"] = focusEpisode
-                            detailEntry.savedStateHandle["returnFocusAllowSeasonAdvance"] = playbackCompleted
-                            navController.popBackStack(Screen.Detail.route, inclusive = false)
-                        } else {
-                            navController.navigate(
-                                Screen.Detail.createRoute(
-                                    itemId = contentId,
-                                    itemType = contentType,
-                                    addonBaseUrl = null,
-                                    returnFocusSeason = focusSeason,
-                                    returnFocusEpisode = focusEpisode,
-                                    returnFocusAllowSeasonAdvance = playbackCompleted,
-                                    returnToHomeOnBack = returnToHomeOnBack,
-                                    heroBackdropUrl = args?.getString("backdrop")
-                                )
-                            ) {
-                                popUpTo(Screen.Player.route) { inclusive = true }
-                                launchSingleTop = true
-                            }
-                        }
-                    }
-
-                    when {
-                        playbackCompleted && contentId.isNotBlank() -> {
-                            returnToDetail()
-                        }
-                        episodeChangedInPlace && autoPlayEnabled -> {
-                            // autoplay moved to next episode — skip Stream, go to detail
-                            if (returnToDetailOnBack && contentType.equals("series", ignoreCase = true) && contentId.isNotBlank()) {
-                                returnToDetail()
-                            } else if (
-                                navController.previousBackStackEntry?.destination?.route
-                                    ?.startsWith("stream/") == true
-                            ) {
-                                // Binge group reuse keeps the first episode's manual Stream screen
-                                // below the player; drop it like the autoplay path does
-                                navController.popBackStack(Screen.Stream.route, inclusive = true)
-                                navController.currentBackStackEntry
-                                    ?.takeIf { it.destination.route?.startsWith("detail/") == true }
-                                    ?.savedStateHandle
-                                    ?.let { state ->
-                                        state["returnFocusSeason"] = focusSeason
-                                        state["returnFocusEpisode"] = focusEpisode
-                                        state["returnFocusAllowSeasonAdvance"] = playbackCompleted
-                                    }
-                            } else {
-                                navController.popBackStack()
-                            }
-                        }
-                        playerBackOpensCurrentEpisodeStreams(episodeChangedInPlace, autoPlayEnabled) -> {
-                            // manual stream switch to next episode — go to Stream of current episode
-                            val videoId = currentVideoId ?: args?.getString("videoId").orEmpty()
-                            if (videoId.isNotBlank() && contentType.isNotBlank()) {
-                                navController.navigate(
-                                    Screen.Stream.createRoute(
-                                        videoId = videoId,
-                                        contentType = contentType,
-                                        title = args?.getString("title").orEmpty(),
-                                        poster = args?.getString("poster"),
-                                        backdrop = args?.getString("backdrop"),
-                                        logo = args?.getString("logo"),
-                                        season = focusSeason,
-                                        episode = focusEpisode,
-                                        year = args?.getString("year"),
-                                        contentId = contentId.takeIf { it.isNotBlank() },
-                                        contentName = args?.getString("contentName"),
-                                        manualSelection = true,
-                                        returnToDetailOnBack = returnToDetailOnBack,
-                                        returnToHomeOnBack = returnToHomeOnBack,
-                                        profileId = args?.getString("profileId")?.toIntOrNull()
-                                    )
-                                ) {
-                                    popUpTo(Screen.Stream.route) { inclusive = true }
-                                    launchSingleTop = true
-                                }
-                            } else {
-                                navController.popBackStack()
-                            }
-                        }
-                        else -> {
-                            val returnedToStream = popBackToStream()
-                            if (!returnedToStream) {
-                                if (returnToDetailOnBack && contentType.equals("series", ignoreCase = true) && contentId.isNotBlank()) {
-                                    returnToDetail()
-                                } else {
-                                    navController.popBackStack()
-                                }
-                            }
-                        }
-                    }
-                },
-                onPlaybackEnded = { nextVideoId, nextSeason, nextEpisode, exitReason ->
-                    val args = backStackEntry.arguments
-                    // A video that ends by itself carries on with the next one, if autoplay is on.
-                    val endedYouTubeId = args?.getString("contentId")
-                        ?.takeIf { com.nuvio.tv.youtube.YouTubeProgress.isYouTubeId(it) }
-                        ?.removePrefix(com.nuvio.tv.youtube.YouTubeProgress.ID_PREFIX)
-                    if (endedYouTubeId != null && exitReason == null && youtubeVm != null &&
-                        com.nuvio.tv.youtube.YouTubeSettings.autoplayNext(playerContext)
-                    ) {
-                        android.util.Log.i(
-                            "YouTubeAutoplay",
-                            "ended video=$endedYouTubeId, moving to next"
-                        )
-                        youtubeVm.playNext(
-                            currentVideoId = endedYouTubeId,
-                            onReady = { v ->
-                                android.util.Log.i(
-                                    "YouTubeAutoplay",
-                                    "next ready video=${v.videoId} title=${v.title}"
-                                )
-                                navController.navigate(youtubePlayerRoute(v)) {
-                                    popUpTo(backStackEntry.destination.id) { inclusive = true }
-                                }
-                            },
-                            onNone = { navController.popBackStack() }
-                        )
-                        return@PlayerScreen
-                    }
-                    // A recording that finishes goes back to Recordings.
-                    if (com.nuvio.tv.livetv.record.RecordingResume.isRecording(args?.getString("contentType"))) {
-                        navController.popBackStack()
-                        return@PlayerScreen
-                    }
-                    val contentType = args?.getString("contentType").orEmpty()
-                    val contentId = args?.getString("contentId").orEmpty()
-                    val returnToDetailOnBack = args?.getString("returnToDetailOnBack")
-                        ?.toBooleanStrictOrNull() == true
-                    val returnToHomeOnBack = args?.getString("returnToHomeOnBack")
-                        ?.toBooleanStrictOrNull() == true
-                    if (nextVideoId != null && nextSeason != null && nextEpisode != null) {
-                        val route = Screen.Stream.createRoute(
-                            videoId = nextVideoId,
-                            contentType = contentType,
-                            title = args?.getString("title").orEmpty(),
-                            poster = args?.getString("poster"),
-                            backdrop = args?.getString("backdrop"),
-                            logo = args?.getString("logo"),
-                            season = nextSeason,
-                            episode = nextEpisode,
-                            episodeName = null,
-                            genres = null,
-                            year = args?.getString("year"),
-                            contentId = contentId.takeIf { it.isNotBlank() },
-                            contentName = args?.getString("contentName"),
-                            runtime = null,
-                            returnToDetailOnBack = returnToDetailOnBack,
-                            returnToHomeOnBack = returnToHomeOnBack,
-                            profileId = args?.getString("profileId")?.toIntOrNull()
-                        )
-                        navController.navigate(route) {
-                            popUpTo(Screen.Player.route) { inclusive = true }
-                        }
-                    } else {
-                        if (exitReason == PlayerExitReason.StillWatchingPrompt) {
-                            val detailEntry = navController.currentBackStack.value
-                                .lastOrNull { it.destination.route?.startsWith("detail/") == true }
-                            if (detailEntry != null) {
-                                detailEntry.savedStateHandle["returnFocusSeason"] = null
-                                detailEntry.savedStateHandle["returnFocusEpisode"] = null
-                                detailEntry.savedStateHandle["returnFocusAllowSeasonAdvance"] = true
-                                val token = (detailEntry.savedStateHandle.get<Int>("heroRestoreToken") ?: 0) + 1
-                                detailEntry.savedStateHandle["heroRestoreToken"] = token
-                                navController.popBackStack(Screen.Detail.route, inclusive = false)
-                            } else {
-                                val contentId = args?.getString("contentId").orEmpty()
-                                val contentType = args?.getString("contentType").orEmpty()
-                                val returnToHomeOnBack = args?.getString("returnToHomeOnBack")
-                                    ?.toBooleanStrictOrNull() == true
-                                if (contentId.isNotBlank()) {
-                                    navController.navigate(
-                                        Screen.Detail.createRoute(
-                                            itemId = contentId,
-                                            itemType = contentType,
-                                            addonBaseUrl = null,
-                                            returnToHomeOnBack = returnToHomeOnBack,
-                                            heroBackdropUrl = args?.getString("backdrop")
-                                        )
-                                    ) {
-                                        popUpTo(Screen.Player.route) { inclusive = true }
-                                        launchSingleTop = true
-                                    }
-                                } else {
-                                    val poppedToStream = navController.popBackStack(Screen.Stream.route, inclusive = true)
-                                    if (!poppedToStream) {
-                                        navController.popBackStack()
-                                    }
-                                }
-                            }
-                        } else {
-                            val contentId = args?.getString("contentId").orEmpty()
-                            val contentType = args?.getString("contentType").orEmpty()
-                            val returnToHomeOnBack = args?.getString("returnToHomeOnBack")
-                                ?.toBooleanStrictOrNull() == true
-                            val focusSeason = args?.getString("season")?.toIntOrNull()
-                            val focusEpisode = args?.getString("episode")?.toIntOrNull()
-                            if (contentId.isNotBlank()) {
-                                val detailEntry = navController.currentBackStack.value
-                                    .lastOrNull {
-                                        val itemId = it.arguments?.getString("itemId").orEmpty()
-                                        val itemType = it.arguments?.getString("itemType").orEmpty()
-                                        it.destination.route?.startsWith("detail/") == true &&
-                                            itemId == contentId &&
-                                            (itemType.isBlank() || contentType.isBlank() || itemType.equals(contentType, ignoreCase = true))
-                                    }
-                                if (detailEntry != null) {
-                                    detailEntry.savedStateHandle["returnFocusSeason"] = focusSeason
-                                    detailEntry.savedStateHandle["returnFocusEpisode"] = focusEpisode
-                                    detailEntry.savedStateHandle["returnFocusAllowSeasonAdvance"] = true
-                                    navController.popBackStack(Screen.Detail.route, inclusive = false)
-                                } else {
-                                    navController.navigate(
-                                        Screen.Detail.createRoute(
-                                            itemId = contentId,
-                                            itemType = contentType,
-                                            addonBaseUrl = null,
-                                            returnFocusSeason = focusSeason,
-                                            returnFocusEpisode = focusEpisode,
-                                            returnToHomeOnBack = returnToHomeOnBack,
-                                            heroBackdropUrl = args?.getString("backdrop")
-                                        )
-                                    ) {
-                                        popUpTo(Screen.Player.route) { inclusive = true }
-                                        launchSingleTop = true
-                                    }
-                                }
-                            } else {
-                                val poppedToStream = navController.popBackStack(Screen.Stream.route, inclusive = true)
-                                if (!poppedToStream) {
-                                    navController.popBackStack()
-                                }
-                            }
-                        }
-                    }
-                },
-                onPlayRecommendation = { recommendation, manualSelection ->
-                    navigateFromPostPlay(
-                        recommendation = recommendation,
-                        playOnLoad = true,
-                        manualSelection = manualSelection
-                    )
-                },
-                onOpenRecommendationDetails = { recommendation ->
-                    navigateFromPostPlay(
-                        recommendation = recommendation,
-                        playOnLoad = false
-                    )
-                },
-                onOpenPartyMedia = ::openPartyMedia,
-                onPlaybackErrorBack = {
-                    val returnedToStream = popBackToStream()
-                    if (!returnedToStream) {
-                        val args = backStackEntry.arguments
-                        val videoId = args?.getString("videoId").orEmpty()
-                        val contentType = args?.getString("contentType").orEmpty()
-                        val title = args?.getString("title").orEmpty()
-
-                        if (videoId.isBlank() || contentType.isBlank() || title.isBlank()) {
-                            navController.popBackStack()
-                        } else {
-                            val route = Screen.Stream.createRoute(
-                                videoId = videoId,
-                                contentType = contentType,
-                                title = title,
-                                poster = args?.getString("poster"),
-                                backdrop = args?.getString("backdrop"),
-                                logo = args?.getString("logo"),
-                                season = args?.getString("season")?.toIntOrNull(),
-                                episode = args?.getString("episode")?.toIntOrNull(),
-                                episodeName = args?.getString("episodeTitle"),
-                                genres = null,
-                                year = args?.getString("year"),
-                                contentId = args?.getString("contentId"),
-                                contentName = args?.getString("contentName"),
-                                runtime = null,
-                                manualSelection = true,
-                                returnToDetailOnBack = args?.getString("returnToDetailOnBack")
-                                    ?.toBooleanStrictOrNull() == true,
-                                returnToHomeOnBack = args?.getString("returnToHomeOnBack")
-                                    ?.toBooleanStrictOrNull() == true,
-                                profileId = args?.getString("profileId")?.toIntOrNull()
-                            )
-
-                            navController.navigate(route) {
-                                popUpTo(Screen.Player.route) { inclusive = true }
-                                launchSingleTop = true
-                            }
-                        }
-                    }
-                }
-            )
-        }
+        playerDestination(navController, ::openPartyMedia)
 
         rootComposable(Screen.Search.route) { backStackEntry ->
             val searchViewModel: com.nuvio.tv.ui.screens.search.SearchViewModel =
@@ -2118,14 +857,17 @@ private fun PlaybackNavHost(
                 // Only these sit on top of the guide and come back to it; anywhere else counts as leaving Live TV.
                 leftLiveTv = {
                     navController.currentDestination?.route !in setOf(
-                        Screen.LiveTvPlayer.route, Screen.LiveTvSettings.route, Screen.Recordings.route,
+                        Screen.LiveTvPlayer.route, Screen.Settings.route, Screen.Recordings.route,
                         Screen.LiveTvMultiview.route, Screen.SportsMultiview.route, Screen.Search.route
                     )
                 },
                 onOpenFullscreen = {
                     navController.navigate(Screen.LiveTvPlayer.route) { launchSingleTop = true }
                 },
-                onOpenSettings = { navController.navigate(Screen.LiveTvSettings.route) },
+                // Settings › Live TV, over the guide (Back comes back to it).
+                onOpenSettings = {
+                    com.nuvio.tv.launcher.SettingsCategoryLaunch.openOver(navController, com.nuvio.tv.ui.screens.settings.SettingsCategory.LIVE_TV)
+                },
                 // Recordings opens from the guide now (Back comes back to the guide).
                 onOpenRecordings = { navController.navigate(Screen.Recordings.route) { launchSingleTop = true } },
                 onOpenMultiview = { navController.navigate(Screen.LiveTvMultiview.route) { launchSingleTop = true } },
@@ -2194,7 +936,7 @@ private fun PlaybackNavHost(
                 onOpenSettings = {
                     com.nuvio.tv.launcher.SettingsCategoryLaunch.openOver(navController, com.nuvio.tv.ui.screens.settings.SettingsCategory.YOUTUBE)
                 },
-                onPlay = { v -> navController.navigate(youtubePlayerRoute(v)) }
+                onPlay = { item -> navController.navigate(youtubeStartRoute(item)) }
             )
         }
 
@@ -2429,16 +1171,6 @@ private fun PlaybackNavHost(
             }
         }
 
-        composable(Screen.LiveTvSettings.route) {
-            com.nuvio.tv.ui.screens.settings.LiveTvSettingsScreen(
-                onBack = { navController.popBackStack() },
-                onOpenSharing = {
-                    com.nuvio.tv.settings.sharing.SharingLaunch.pending.value = com.nuvio.tv.settings.sharing.SharingLaunch.Mode.SYNC
-                    navController.navigate(Screen.Settings.route) { launchSingleTop = true }
-                }
-            )
-        }
-
 
 
         composable(Screen.Match.route) {
@@ -2454,7 +1186,6 @@ private fun PlaybackNavHost(
                 onNavigateToCollections = { navController.navigate(Screen.Collections.route) },
                 collectionManagerReturnToken = collectionReturnToken,
                 showBuiltInHeader = !hideBuiltInHeaders,
-                onNavigateToLiveTv = { navController.navigate(Screen.LiveTvSettings.route) },
                 onNavigateToSportsTeams = {
                     com.nuvio.tv.livetv.sports.SportsLaunch.openPicker()
                     navController.navigate(Screen.Sports.route) {
@@ -2464,7 +1195,8 @@ private fun PlaybackNavHost(
                 },
                 onNavigateToAddons = { navController.navigate(Screen.AddonManager.route) },
                 onNavigateToPlugins = { navController.navigate(Screen.Plugins.route) },
-                onNavigateToHomeRows = { navController.navigate(Screen.CatalogOrder.route) },
+                onNavigateToCatalogOrder = { navController.navigate(Screen.CatalogOrder.route) },
+                onNavigateToCollections = { navController.navigate(Screen.Collections.route) },
                 onNavigateToAuthQrSignIn = { navController.navigate(Screen.AuthQrSignIn.route) },
                 onNavigateToManageProfiles = { navController.navigate(Screen.ManageProfiles.route) },
                 onNavigateToSupportersContributors = {

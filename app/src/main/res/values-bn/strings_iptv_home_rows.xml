@@ -118,4 +118,6 @@
     <string name="home_rows_recordings_title">রেকর্ডিং</string>
     <string name="home_rows_pick_recordings_hint">আপনার Live TV থেকে রেকর্ড করা শোগুলো, নতুনগুলো আগে</string>
     <string name="home_rows_options_saved_subtitle">সংরক্ষিত সারি</string>
+    <string name="iptv_home_row_live_tv">\"Live TV\"</string>
+    <string name="iptv_home_row_next">পরবর্তী: %1$s %2$s</string>
 </resources>

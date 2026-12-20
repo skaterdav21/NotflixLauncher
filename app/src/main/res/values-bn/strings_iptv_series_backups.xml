@@ -15,4 +15,12 @@
     <string name="iptv_series_backup_switching">%2$s-এ \"%1$s\"-এর ক্যাচ-আপ ব্যর্থ হয়েছে। এর বদলে %3$s থেকে সংরক্ষণ করা হচ্ছে।</string>
     <string name="iptv_series_backup_no_catchup_notice">এই কপিতে ক্যাচ-আপ নেই, তাই এটি ব্যবহার করা যাবে না।</string>
     <string name="iptv_series_backup_close">বন্ধ করুন</string>
+    <string name="iptv_recordings_recordings">রেকর্ডিং</string>
+    <string name="iptv_recordings_no_recordings_yet">এখনও কোনো রেকর্ডিং নেই</string>
+    <string name="iptv_recordings_in_the_live_tv_guide_hold_ok_on">Live TV গাইডে একটি শোতে OK চেপে ধরে রেকর্ড বা সিরিজ রেকর্ড বেছে নিন। সময় বা কীওয়ার্ড দিয়ে শিডিউল করতে + নতুন রেকর্ডিং ব্যবহার করুন।</string>
+    <string name="iptv_recordings_to_cancel_hold_ok_on_this_recording">বাতিল করতে এই রেকর্ডিংয়ে OK চেপে ধরে রাখুন</string>
+    <string name="iptv_recordings_moving_recordings">রেকর্ডিং সরানো হচ্ছে</string>
+    <string name="iptv_recordings_watched">দেখেছি</string>
+    <string name="iptv_recordings_new">নতুন</string>
+    <string name="iptv_recordings_breadcrumb">রেকর্ডিং  ›  %1$s</string>
 </resources>

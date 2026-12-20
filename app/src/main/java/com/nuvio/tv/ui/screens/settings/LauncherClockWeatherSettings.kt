@@ -29,9 +29,11 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.screens.home.HomeWeather
 import com.nuvio.tv.ui.screens.home.LauncherClockFormat
+import com.nuvio.tv.ui.screens.home.LauncherClockVisibility
+import com.nuvio.tv.ui.screens.home.rememberHiddenClockSpots
 import kotlinx.coroutines.launch
 
-/** Settings → Launcher → Clock & Weather: 12/24-hour, °C/°F and where the weather is for. */
+/** Settings → Launcher → Clock & Weather: what shows on Home and in Ambient Mode, 12/24-hour, °C/°F and where the weather is for. */
 @Composable
 internal fun LauncherClockWeatherSettings() {
     val context = LocalContext.current
@@ -43,7 +45,34 @@ internal fun LauncherClockWeatherSettings() {
     var typed by remember { mutableStateOf("") }
     var notFound by remember { mutableStateOf(false) }
 
+    val hidden = rememberHiddenClockSpots()
     SettingsSectionLabel(stringResource(R.string.launcher_settings_section_clock_weather))
+    listOf(
+        Triple(LauncherClockVisibility.Spot.HOME_CLOCK, R.string.launcher_settings_show_home_clock, R.string.launcher_settings_show_home_clock_desc),
+        Triple(LauncherClockVisibility.Spot.HOME_WEATHER, R.string.launcher_settings_show_home_weather, R.string.launcher_settings_show_home_weather_desc),
+        Triple(LauncherClockVisibility.Spot.AMBIENT_CLOCK, R.string.launcher_settings_show_ambient_clock, R.string.launcher_settings_show_ambient_clock_desc),
+        Triple(LauncherClockVisibility.Spot.AMBIENT_WEATHER, R.string.launcher_settings_show_ambient_weather, R.string.launcher_settings_show_ambient_weather_desc)
+    ).forEach { (spot, label, description) ->
+        SettingsToggleRow(
+            title = stringResource(label),
+            subtitle = stringResource(description),
+            checked = spot !in hidden,
+            onToggle = { LauncherClockVisibility.setShown(context, spot, spot in hidden) }
+        )
+    }
+    // Off by default: Notifications keep their own button. On, the button goes and the gear panel lists them.
+    SettingsToggleRow(
+        title = stringResource(R.string.launcher_settings_notifications_in_gear),
+        subtitle = stringResource(R.string.launcher_settings_notifications_in_gear_desc),
+        checked = LauncherClockVisibility.Spot.NOTIFICATIONS_BUTTON in hidden,
+        onToggle = {
+            LauncherClockVisibility.setShown(
+                context,
+                LauncherClockVisibility.Spot.NOTIFICATIONS_BUTTON,
+                LauncherClockVisibility.Spot.NOTIFICATIONS_BUTTON in hidden
+            )
+        }
+    )
     PageChoice(
         label = stringResource(R.string.launcher_settings_clock_format),
         icon = Icons.Default.Schedule,

@@ -40,6 +40,8 @@ object LauncherInFront {
         val receiver = object : BroadcastReceiver() {
             override fun onReceive(context: Context, intent: Intent) {
                 screenOn.value = intent.action != Intent.ACTION_SCREEN_OFF
+                StartPageReturn.screenChanged(screenOn.value) // Fork: the start page after the TV wakes
+                if (screenOn.value) WakeFocusRescue.check(WakeFocusRescue.AFTER_SCREEN_ON_MS)
             }
         }
         val filter = IntentFilter(Intent.ACTION_SCREEN_OFF).apply { addAction(Intent.ACTION_SCREEN_ON) }

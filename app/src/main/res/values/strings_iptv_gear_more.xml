@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The Live TV player's gear panel pages, and the nuTube sign-in lines. -->
+    <string name="iptv_gp_record_until">Record until</string>
+    <string name="iptv_gp_sleep_hint">Stops playback after</string>
+    <string name="iptv_gp_audio_hint">Applies to this channel</string>
+    <string name="iptv_gp_record_hint">Hold Record to skip this</string>
+    <string name="iptv_gp_record_time_hint">◀ ▶ change the time</string>
+    <string name="iptv_gp_more_captions">More caption tracks</string>
+    <string name="iptv_gp_until_i_stop">Until I stop it</string>
+    <string name="iptv_gp_my_groups">My groups</string>
+    <string name="iptv_gp_first_list">First list</string>
+    <string name="iptv_gp_last_used">Last one used</string>
+    <string name="iptv_gp_playlist_group">%1$s · playlist group</string>
+    <string name="iptv_gp_your_group">Your group</string>
+    <string name="iptv_gp_group_not_found">Group not found</string>
+    <string name="iptv_gp_not_in_playlists">Not in your playlists right now</string>
+    <string name="iptv_gp_onetube_go_to">On your phone or computer, go to %1$s and enter:</string>
+    <string name="iptv_gp_onetube_connected">Your nuTube account is connected</string>
+    <string name="iptv_gp_onetube_get_code">Get a code to enter at youtube.com/activate</string>
+</resources>

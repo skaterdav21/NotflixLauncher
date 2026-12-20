@@ -4,6 +4,7 @@ import com.nuvio.tv.livetv.data.EpgDatabase
 import com.nuvio.tv.livetv.model.EpgProgram
 import com.nuvio.tv.livetv.model.LiveChannel
 import org.junit.Assert.*
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -13,6 +14,8 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(manifest = Config.NONE, sdk = [34])
 class SportsGuideTitleExclusionsTest {
+    /** Match reasons ("Guide: …") come from the app's strings. */
+    @Before fun strings() = SportsStrings.init(RuntimeEnvironment.getApplication())
     @Test fun `title phrases match consecutive complete words with Unicode and guide punctuation`() {
         val exclusions = SportsGuideTitleExclusions(listOf(" Paddock   live-show ", "BÖX", "東京 大会", "[.*]"))
         assertTrue(exclusions.matches("MotoGP: PADDOCK – LIVE SHOW (Saturday)"))

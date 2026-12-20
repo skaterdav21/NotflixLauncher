@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_pl_captions_on">Ondertiteling aan</string>
+    <string name="iptv_pl_no_captions">Geen ondertiteling op deze zender</string>
+    <string name="iptv_pl_captions_off">Ondertiteling uit</string>
+    <string name="iptv_pl_score_pinned">Score vastgepind in de hoek</string>
+    <string name="iptv_pl_score_unpinned">Score losgepind</string>
+    <string name="iptv_pl_no_channel_shows">Geen van je zenders toont %1$s op dit moment</string>
+    <string name="iptv_pl_recent_cleared">Recent bekeken gewist</string>
+    <string name="iptv_pl_no_backups">Geen reserve-zenders voor deze zender</string>
+    <string name="iptv_pl_no_previous">Nog geen vorige zender</string>
+    <string name="iptv_pl_nothing_playing">Niets aan het spelen</string>
+    <string name="iptv_pl_rec_starting">Opname starten…</string>
+    <string name="iptv_pl_rec_play_failed">Deze opname kon niet worden afgespeeld · druk op OK om het opnieuw te proberen</string>
+    <string name="iptv_pl_stream_unavailable">Stream niet beschikbaar · druk op OK om het opnieuw te proberen</string>
+    <string name="iptv_pl_reconnecting_attempt">Opnieuw verbinden… (poging %1$d)</string>
+    <string name="iptv_pl_stop_watching">Stoppen met kijken</string>
+    <string name="iptv_pl_back_to_live">Terug naar live</string>
+    <string name="iptv_pl_go_live">Naar live</string>
+    <string name="iptv_pl_sleep_off">Slaaptimer uit</string>
+    <string name="iptv_pl_sleep_on">Slaaptimer: %1$d min</string>
+    <string name="iptv_pl_bell_on_it">Aan</string>
+    <string name="iptv_pl_screen_size">Schermgrootte: %1$s</string>
+    <string name="iptv_pl_si_resolution">Resolutie</string>
+    <string name="iptv_pl_si_shape">Vorm</string>
+    <string name="iptv_pl_si_frame_rate">Framerate</string>
+    <string name="iptv_pl_si_unknown">Onbekend</string>
+    <string name="iptv_pl_si_video_bitrate">Videobitrate</string>
+    <string name="iptv_pl_si_not_known">Nog niet bekend</string>
+    <string name="iptv_pl_si_captions">Ondertiteling</string>
+    <string name="iptv_pl_si_buffered">Gebufferd</string>
+    <string name="iptv_pl_si_source">Bron</string>
+</resources>

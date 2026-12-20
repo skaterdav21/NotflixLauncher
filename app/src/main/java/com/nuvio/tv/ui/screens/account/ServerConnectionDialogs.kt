@@ -2,8 +2,9 @@
 
 package com.nuvio.tv.ui.screens.account
 
+import com.nuvio.tv.ui.components.NuvioMenuDialog
+import com.nuvio.tv.ui.components.NuvioMenuRow
 import com.nuvio.tv.mobile.mobileTap
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.runtime.CompositionLocalProvider
@@ -23,9 +24,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.MenuDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -38,14 +36,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Button
 import androidx.tv.material3.ButtonDefaults
@@ -65,7 +61,8 @@ import kotlinx.coroutines.delay
 @Composable
 internal fun ServerOptionsMenuHost(
     viewModel: ServerConnectionViewModel,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    trigger: (@Composable (open: () -> Unit) -> Unit)? = null // Fork: lets Settings > Account open this menu from a row
 ) {
     val uiState by viewModel.uiState.collectAsState()
     var expanded by remember { mutableStateOf(false) }
@@ -89,7 +86,7 @@ internal fun ServerOptionsMenuHost(
         }
     }
 
-    Box(modifier = modifier) {
+    if (trigger != null) trigger { expanded = true } else Box(modifier = modifier) {
         IconButton(
             onClick = { expanded = true },
             modifier = Modifier.mobileTap(onClick = { expanded = true }).size(48.dp),
@@ -109,20 +106,13 @@ internal fun ServerOptionsMenuHost(
             )
         }
 
-        DropdownMenu(
-            expanded = expanded,
-            onDismissRequest = { expanded = false },
-            offset = DpOffset(x = 0.dp, y = 12.dp),
-            modifier = Modifier.width(320.dp),
-            shape = RoundedCornerShape(14.dp),
-            containerColor = NuvioTheme.colors.BackgroundCard,
-            tonalElevation = 0.dp,
-            shadowElevation = NuvioTheme.spacing.sm,
-            border = BorderStroke(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border)
-        ) {
+    }
+
+    if (expanded) {
+        NuvioMenuDialog(title = stringResource(R.string.server_options_content_description), onDismiss = { expanded = false }) {
             if (uiState.activeServer.isCustom) {
-                ServerMenuItem(
-                    text = stringResource(R.string.server_options_use_official),
+                NuvioMenuRow(
+                    stringResource(R.string.server_options_use_official),
                     modifier = Modifier.focusRequester(firstMenuItemFocusRequester),
                     onClick = {
                         expanded = false
@@ -130,8 +120,8 @@ internal fun ServerOptionsMenuHost(
                     }
                 )
             }
-            ServerMenuItem(
-                text = if (uiState.activeServer.isCustom) {
+            NuvioMenuRow(
+                if (uiState.activeServer.isCustom) {
                     stringResource(R.string.server_options_change_custom)
                 } else {
                     stringResource(R.string.server_options_connect_custom)
@@ -175,43 +165,6 @@ internal fun ServerOptionsMenuHost(
             }
         )
     }
-}
-
-@Composable
-private fun ServerMenuItem(
-    text: String,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    var isFocused by remember { mutableStateOf(false) }
-    val itemColor = if (isFocused) NuvioTheme.colors.OnSecondary else NuvioTheme.colors.TextPrimary
-
-    DropdownMenuItem(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(horizontal = 6.dp, vertical = NuvioTheme.spacing.xxs)
-            .background(
-                color = if (isFocused) NuvioTheme.colors.Secondary else Color.Transparent,
-                shape = RoundedCornerShape(10.dp)
-            )
-            .border(
-                width = if (isFocused) NuvioTheme.spacing.xxs else NuvioTheme.spacing.hairline,
-                color = if (isFocused) NuvioTheme.colors.FocusRing else Color.Transparent,
-                shape = RoundedCornerShape(10.dp)
-            )
-            .onFocusChanged { state -> isFocused = state.isFocused || state.hasFocus },
-        text = {
-            Text(
-                text = text,
-                color = itemColor,
-                style = MaterialTheme.typography.titleSmall,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-        },
-        onClick = onClick,
-        colors = MenuDefaults.itemColors(textColor = itemColor)
-    )
 }
 
 @Composable

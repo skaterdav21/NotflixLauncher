@@ -30,10 +30,13 @@ class RecordingOptimizationPreferencesTest {
     private lateinit var preferences: LiveTvPreferences
 
     @Before fun setup() {
+        // As the app does at start: sharing choices saved in memory for the test.
+        com.nuvio.tv.settings.sharing.SharingPolicy.install(null) { true }
         directory = Files.createTempDirectory("recording-optimization-prefs").toFile()
         val context = mockk<Context>(relaxed = true) {
             every { applicationContext } returns this
             every { filesDir } returns directory
+            every { getExternalFilesDir(any()) } returns null
         }
         val profileManager = mockk<ProfileManager> {
             every { activeProfileId } returns MutableStateFlow(1)
@@ -51,6 +54,7 @@ class RecordingOptimizationPreferencesTest {
 
     @After fun cleanup() {
         unmockkStatic(VpnBackup::class)
+        kotlinx.coroutines.runBlocking { preferences.close() } // Stop its stores and jobs before the folder goes
         directory.deleteRecursively()
     }
 
@@ -168,8 +172,11 @@ class RecordingOptimizationPreferencesTest {
             names.forEach { key ->
                 assertNull(SyncParts.partOf(key))
                 assertFalse(parts.strip(saved).has(key))
-                assertFalse(parts.keep(saved, local).has(key))
-                assertFalse(parts.freshen(local, saved).has(key))
+                // Since beta.6.2 keep() leaves a never-synced key at the other side's own value instead
+                // of dropping it: the upload sends the cloud's value back, a restore keeps this device's.
+                // Either way the compression choice never crosses over.
+                assertEquals(local.get(key).toString(), parts.keep(saved, local).opt(key)?.toString())
+                assertEquals(local.get(key).toString(), parts.freshen(local, saved).opt(key)?.toString())
             }
         }
         assertEquals(0, CloudPreferencePatch.onlyChoices(saved).length())

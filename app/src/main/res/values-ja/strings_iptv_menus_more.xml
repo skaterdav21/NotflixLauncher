@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_mx_view_posters">ポスター</string>
+    <string name="iptv_mx_view_list">リスト</string>
+    <string name="iptv_mx_view_cards">カード</string>
+    <string name="iptv_mx_view_label">表示：%1$s</string>
+    <string name="iptv_mx_show_more">さらに%1$d件表示</string>
+    <string name="iptv_mx_ch_line">CH：%1$s</string>
+    <string name="iptv_mx_tag_playing">再生中</string>
+    <string name="iptv_mx_watching">視聴中</string>
+    <string name="iptv_mx_channels">"チャンネル"</string>
+    <string name="iptv_mx_a11y_playing">再生中</string>
+</resources>

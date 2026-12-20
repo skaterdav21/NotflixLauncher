@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gp_record_until">Spela in till</string>
+    <string name="iptv_gp_sleep_hint">Stoppar uppspelningen efter</string>
+    <string name="iptv_gp_audio_hint">Gäller den här kanalen</string>
+    <string name="iptv_gp_record_hint">Håll in Spela in för att hoppa över detta</string>
+    <string name="iptv_gp_record_time_hint">◀ ▶ ändra tiden</string>
+    <string name="iptv_gp_more_captions">Fler textningsspår</string>
+    <string name="iptv_gp_until_i_stop">Tills jag stoppar den</string>
+    <string name="iptv_gp_my_groups">\"Mina grupper\"</string>
+    <string name="iptv_gp_first_list">Första listan</string>
+    <string name="iptv_gp_last_used">Senast använda</string>
+    <string name="iptv_gp_playlist_group">%1$s · spellistegrupp</string>
+    <string name="iptv_gp_your_group">Din grupp</string>
+    <string name="iptv_gp_group_not_found">Gruppen hittades inte</string>
+    <string name="iptv_gp_not_in_playlists">Finns inte i dina spellistor just nu</string>
+</resources>

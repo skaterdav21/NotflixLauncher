@@ -3,7 +3,13 @@ package com.nuvio.tv.ui.util
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
+/** Robolectric: the runtime label comes from Android's ICU (MeasureFormat), missing on the plain JVM. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
 class HeroMetadataFormatterTest {
 
     @Test

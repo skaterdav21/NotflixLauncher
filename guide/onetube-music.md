@@ -1,8 +1,8 @@
 [← Back to the README](../README.md)
 
-# OneTube and Music
+# nuTube and Music
 
-## OneTube: YouTube, built in
+## nuTube: YouTube, built in
 
 YouTube has its own page in the side menu. **Nothing from YouTube shows up on Nuvio's Home or in Continue Watching.** Your YouTube watching stays on the YouTube page.
 
@@ -16,7 +16,7 @@ YouTube has its own page in the side menu. **Nothing from YouTube shows up on Nu
 ### Accounts
 - **Sign in with a QR code:** scan it with your phone and approve. No typing on the TV.
 - **Several accounts and channel profiles:** the account button at the top of the page switches between them.
-- **Separate from Music:** OneTube and Music each keep their own YouTube sign-in and profile, so changing one never changes the other.
+- **Separate from Music:** nuTube and Music each keep their own YouTube sign-in and profile, so changing one never changes the other.
 - **Watch progress goes back to YouTube,** so History and the "resume" bar match what you see on other devices.
 
 ### Playing
@@ -46,7 +46,7 @@ Open the YouTube button in the player for:
 - **Hidden words and channels:** anything matching a word or phrase, or coming from a channel you hide, is removed from the feeds.
 
 ### How it works
-YouTube is handled by **MediaServiceCore**, the engine behind SmartTube, vendored in `mediaservicecore/`. The app plays through a small loopback server so Nuvio's ExoPlayer gets a proper DASH manifest. The OneTube code lives in `app/src/main/java/com/nuvio/tv/youtube/`.
+YouTube is handled by **MediaServiceCore**, the engine behind SmartTube, vendored in `mediaservicecore/`. The app plays through a small loopback server so Nuvio's ExoPlayer gets a proper DASH manifest. The nuTube code lives in `app/src/main/java/com/nuvio/tv/youtube/`.
 
 ---
 
@@ -63,7 +63,7 @@ Music has its own page in the side menu, with top tabs, an Up Next list and plai
 - **Synced lyrics and music videos:** follow the lyrics, then jump between the song and its video.
 - **Playlists, queue, radio and shuffle,** plus **Explore** for moods and genres and a search for any track.
 - **Last.fm scrobbling** and **Party mode** for listening together.
-- **Its own YouTube sign-in,** separate from OneTube.
+- **Its own YouTube sign-in,** separate from nuTube.
 
 ---
 

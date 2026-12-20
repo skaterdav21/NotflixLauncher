@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_vm_watch_from_rec_start">Se fra starten af optagelsen</string>
+    <string name="iptv_vm_rec_uses_connection">Optagelsen \"%1$s\" bruger en forbindelse til denne udbyder. Hvis denne kanal ikke afspilles, tillader din konto muligvis kun én ad gangen.</string>
+    <string name="iptv_vm_top_favorites">Allerede øverst i Favoritter.</string>
+    <string name="iptv_vm_bottom_favorites">Allerede nederst i Favoritter.</string>
+    <string name="iptv_vm_top_group">Allerede øverst i denne gruppe.</string>
+    <string name="iptv_vm_bottom_group">Allerede nederst i denne gruppe.</string>
+    <string name="iptv_vm_rec_cancelled">Optagelse annulleret</string>
+    <string name="iptv_vm_series_stopped">Stoppede optagelse af \"%1$s\"</string>
+    <string name="iptv_vm_rec_stopped">Optagelse stoppet. Den er i Optagelser.</string>
+    <string name="iptv_vm_already_recording">Denne kanal optager allerede</string>
+    <string name="iptv_vm_rec_is_starting">Denne optagelse starter</string>
+    <string name="iptv_vm_rec_starting">Starter optagelse af \"%1$s\"</string>
+    <string name="iptv_vm_rec_not_started">Optagelsen kunne ikke starte</string>
+    <string name="iptv_vm_rec_until_low">Optager \"%1$s\" indtil %2$s. Lagerpladsen er lav, så den stopper muligvis tidligt.</string>
+    <string name="iptv_vm_rec_until">Optager \"%1$s\" indtil %2$s</string>
+    <string name="iptv_vm_storage_unavailable">lager utilgængeligt</string>
+    <string name="iptv_vm_rec_start_failed">Kunne ikke starte optagelse af \"%1$s\": %2$s</string>
+</resources>

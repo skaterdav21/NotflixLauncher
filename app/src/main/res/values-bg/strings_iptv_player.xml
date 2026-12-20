@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gear_add_multiview">Добави към Multiview</string>
+    <string name="iptv_gear_hide_channel">Скрий канал</string>
+    <string name="iptv_gear_previous_channel">Предишен канал</string>
+    <string name="iptv_gear_reload_stream">Презареди потока</string>
+    <string name="iptv_gear_screen_size">Размер на екрана</string>
+    <string name="iptv_gear_sleep_timer">Таймер за заспиване</string>
+    <string name="iptv_gear_stream_info">Информация за източника</string>
+    <string name="iptv_player_ok_to_play_now_back_to_stop">OK, за да пуснете сега · Назад, за да спрете</string>
+    <string name="iptv_player_rec">● ЗАПИС</string>
+    <string name="iptv_player_audio">Аудио</string>
+    <string name="iptv_player_subtitles">Субтитри</string>
+    <string name="iptv_player_no_tracks_available">Няма налични писти</string>
+    <string name="iptv_player_off">Изключено</string>
+    <string name="iptv_player_backups">Резервни копия</string>
+    <string name="iptv_player_watching">Наблюдава се</string>
+    <string name="iptv_player_stops_playback_after">Спира възпроизвеждането след</string>
+    <string name="iptv_player_tv_guide">Програмен водач</string>
+    <string name="iptv_player_no_channels_here_yet">Още няма канали тук</string>
+    <string name="iptv_player_watching_caps">ГЛЕДА СЕ</string>
+    <string name="iptv_player_clear">Изчистване</string>
+    <string name="iptv_player_close">Затвори</string>
+    <string name="iptv_player_no_program_information">Няма информация за програмата</string>
+    <string name="iptv_player_no_program_information_for_this_channel">Няма информация за програмата за този канал</string>
+    <string name="iptv_player_up_next_in">Следващ след %1$d</string>
+    <string name="iptv_player_notice_pause_failed">Този канал не можа да се запише, за да се спре на пауза, затова се върна на живо</string>
+    <string name="iptv_player_notice_switched_same_game">%1$s не работи в момента. Превключено към %2$s, показва същия мач.</string>
+    <string name="iptv_player_notice_thumbs_paused">Миниатюрите за търсене са спрени, за да остане възпроизвеждането гладко (малко памет)</string>
+    <string name="iptv_player_a11y_play">Учаватват</string>
+    <string name="iptv_player_a11y_pause">Пауза</string>
+    <string name="iptv_player_game">Мач</string>
+    <string name="iptv_player_a11y_sources">Източници</string>
+    <string name="iptv_player_a11y_pinned">Закачено</string>
+    <string name="iptv_player_a11y_bell">Включи камбанката</string>
+    <string name="iptv_player_a11y_bell_on">Камбанката е включена</string>
+    <string name="iptv_player_a11y_back">Назад</string>
+</resources>

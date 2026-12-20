@@ -30,6 +30,10 @@ class RecordingScheduleGuideTest {
     private fun scheduler(context: Context): LiveTvRecordingScheduler {
         every { context.filesDir } returns files.root
         every { context.getSystemService(Context.ALARM_SERVICE) } returns null
+        // The alarm notice reads its text from strings (d4fcb69d6); without this the background fire
+        // throws on the mock and the error lands in whichever test runs next.
+        every { context.getString(any<Int>()) } returns "notice"
+        every { context.getString(any<Int>(), *anyVararg()) } returns "notice"
         coEvery { prefs.currentSettings() } returns LiveTvSettings(epgOffsetMinutes = 30)
         every { repository.channels } returns MutableStateFlow(listOf(channel))
         return LiveTvRecordingScheduler(context, recorder, repository, prefs)

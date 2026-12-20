@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_pl_captions_on">Feliratok bekapcsolva</string>
+    <string name="iptv_pl_no_captions">Ezen a csatornán nincsenek feliratok</string>
+    <string name="iptv_pl_captions_off">Feliratok kikapcsolva</string>
+    <string name="iptv_pl_score_pinned">Az eredmény a sarokba van kitűzve</string>
+    <string name="iptv_pl_score_unpinned">Eredmény kitűzése megszüntetve</string>
+    <string name="iptv_pl_no_channel_shows">Egyik csatornád sem mutatja most ezt: %1$s</string>
+    <string name="iptv_pl_recent_cleared">Nemrég nézett törölve</string>
+    <string name="iptv_pl_no_backups">Nincsenek tartalék csatornák ehhez a csatornához</string>
+    <string name="iptv_pl_no_previous">Még nincs előző csatorna</string>
+    <string name="iptv_pl_nothing_playing">Semmi nem megy</string>
+    <string name="iptv_pl_rec_starting">A felvétel indítása…</string>
+    <string name="iptv_pl_rec_play_failed">Nem sikerült lejátszani ezt a felvételt · nyomd meg az OK gombot az újrapróbálkozáshoz</string>
+    <string name="iptv_pl_stream_unavailable">A stream nem elérhető · nyomd meg az OK gombot az újrapróbálkozáshoz</string>
+    <string name="iptv_pl_reconnecting_attempt">Újracsatlakozás… (%1$d. próbálkozás)</string>
+    <string name="iptv_pl_stop_watching">Nézés leállítása</string>
+    <string name="iptv_pl_back_to_live">Vissza az élőre</string>
+    <string name="iptv_pl_go_live">Élő adásra</string>
+    <string name="iptv_pl_sleep_off">Elalvásidőzítő kikapcsolva</string>
+    <string name="iptv_pl_sleep_on">Elalvásidőzítő: %1$d perc</string>
+    <string name="iptv_pl_bell_on_it">Bekapcsolva</string>
+    <string name="iptv_pl_screen_size">Képernyőméret: %1$s</string>
+    <string name="iptv_pl_si_resolution">Felbontás</string>
+    <string name="iptv_pl_si_shape">Képarány</string>
+    <string name="iptv_pl_si_frame_rate">Képkockasebesség</string>
+    <string name="iptv_pl_si_video">Videó</string>
+    <string name="iptv_pl_si_unknown">Ismeretlen</string>
+    <string name="iptv_pl_si_video_bitrate">Videó bitráta</string>
+    <string name="iptv_pl_si_not_known">Még nem ismert</string>
+    <string name="iptv_pl_si_audio">Hang</string>
+    <string name="iptv_pl_si_captions">Feliratok</string>
+    <string name="iptv_pl_si_buffered">Pufferelve</string>
+    <string name="iptv_pl_si_source">Forrás</string>
+</resources>

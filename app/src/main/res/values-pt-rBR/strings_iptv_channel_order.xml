@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_backup_order_loading">Carregando…</string>
+    <string name="iptv_backup_order_remove">Remover</string>
+</resources>

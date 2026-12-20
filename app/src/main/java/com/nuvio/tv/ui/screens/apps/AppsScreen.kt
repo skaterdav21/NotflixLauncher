@@ -1,6 +1,7 @@
 package com.nuvio.tv.ui.screens.apps
 
 import androidx.compose.foundation.layout.Arrangement
+import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -23,7 +24,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
@@ -50,9 +50,9 @@ fun AppsScreen(viewModel: InstalledAppsViewModel = hiltViewModel()) {
     var actionsFor by remember { mutableStateOf<com.nuvio.tv.core.apps.InstalledApp?>(null) }
     val move = rememberAppMoveState()
     val gridState = rememberLazyGridState()
-    // The Home Apps row's size (Settings → Launcher), which follows the poster cards: as wide as a poster and, in portrait
-    // posters, as tall as one, so the tiles here match Library's and Home's rather than being small banners.
-    val landscape = com.nuvio.tv.ui.components.LocalLandscapePosterMode.current
+    // The Home Apps row's size and orientation (Settings → Launcher): as wide as a poster and, when portrait, as tall
+    // as one, so the tiles here match Home's rather than being small banners.
+    val landscape = com.nuvio.tv.core.apps.rememberAppsRowLandscape()
     val tileWidth = com.nuvio.tv.core.apps.rememberAppsRowSize().widthDp.dp * (if (landscape) 1.5f else 1f)
     val tileAspect = if (landscape) null else 2f / 3f
     val menuShape = com.nuvio.tv.core.apps.rememberAppTileShape(menu = true)
@@ -101,7 +101,7 @@ fun AppsScreen(viewModel: InstalledAppsViewModel = hiltViewModel()) {
             }
         }
         repeat(6) {
-            if (runCatching { requesterFor(pkg).requestFocus() }.isSuccess) return@LaunchedEffect
+            if (requesterFor(pkg).tryRequestFocus()) return@LaunchedEffect
             kotlinx.coroutines.delay(40)
         }
     }
@@ -162,9 +162,9 @@ fun AppsScreen(viewModel: InstalledAppsViewModel = hiltViewModel()) {
                         onClick = { viewModel.launch(app) },
                         onLongClick = { actionsFor = app },
                         moving = move.carrying == app.packageName,
-                        modifier = Modifier.focusRequester(requesterFor(app.packageName))
-                            // Hidden from the Home row: still here so it can be shown again.
-                            .alpha(if (app.hidden) 0.45f else 1f),
+                        modifier = Modifier.focusRequester(requesterFor(app.packageName)),
+                        // Hidden from the Home row: still here so it can be shown again.
+                        dimmed = app.hidden,
                         width = if (pills) pillWidth else tileWidth,
                         menu = true,
                         bannerAspect = tileAspect,

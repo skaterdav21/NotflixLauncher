@@ -118,4 +118,6 @@
     <string name="home_rows_recordings_title">Regjistrimet</string>
     <string name="home_rows_pick_recordings_hint">Programet që ke regjistruar nga Live TV, më të rejat të parat</string>
     <string name="home_rows_options_saved_subtitle">Rreshti i ruajtur</string>
+    <string name="iptv_home_row_live_tv">\"Live TV\"</string>
+    <string name="iptv_home_row_next">Tjetra: %1$s %2$s</string>
 </resources>

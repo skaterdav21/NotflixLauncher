@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_cx_all">"Wszystkie"</string>
+    <string name="iptv_cx_ok_sports">OK  Otwórz w Sport</string>
+    <string name="iptv_cx_ok_live">OK  Opcje Live TV</string>
+    <string name="iptv_cx_ok_show">OK  Strona programu</string>
+    <string name="iptv_cx_bell_on">Dzwonek włączony</string>
+</resources>

@@ -3,6 +3,7 @@ package com.nuvio.tv.youtube
 import android.content.Context
 import android.util.Log
 import com.liskovsoft.mediaserviceinterfaces.data.MediaItem
+import com.nuvio.tv.core.profile.ActiveProfile
 import com.liskovsoft.sharedutils.prefs.GlobalPreferences
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.Executors
@@ -47,6 +48,9 @@ data class YouTubeHistoryItem(
  * The local copy also holds the title, channel and thumbnail, which is what the optional
  * Continue Watching row on Home reads. It never becomes a normal WatchProgress entry: YouTube
  * stays out of Nuvio's history, Trakt and Next Up.
+ *
+ * Each Nuvio profile has its own copy, like its own YouTube sign-in ([YouTubeAccountScopes]):
+ * profile 1 keeps the store from before profiles were separated, others get `<store>_p<id>`.
  */
 object YouTubeProgress {
     private const val TAG = "YouTubeProgress"
@@ -73,9 +77,8 @@ object YouTubeProgress {
 
     private val _changes = MutableStateFlow(0)
 
-    /** One backfill per process; a failure must not retry on every progress tick. */
-    @Volatile private var backfillAttempted = false
-    @Volatile private var backfillAtMs = 0L
+    /** When each profile's backfill last ran; a failure must not retry on every progress tick. */
+    private val backfillAtMs = ConcurrentHashMap<Int, Long>()
     private const val BACKFILL_COOLDOWN_MS = 10L * 60L * 1000L
 
     /** Bumped whenever a video's saved place or details change; Home rebuilds its row from it. */
@@ -96,16 +99,18 @@ object YouTubeProgress {
         val videoId = contentId?.removePrefix(ID_PREFIX)?.takeIf { it.isNotBlank() } ?: return
         if (positionMs < 1000) return
         val app = context.applicationContext
+        val profile = ActiveProfile.id
         // Watching a video again puts it back on the row it was taken off.
-        unhideFromContinueWatching(app, videoId)
-        store(app, videoId, positionMs, durationMs, title, channel, poster)
+        unhideFromContinueWatching(app, videoId, profile)
+        store(app, videoId, positionMs, durationMs, title, channel, poster, profile)
 
         val now = android.os.SystemClock.elapsedRealtime()
-        val last = lastReported[videoId] ?: 0L
+        val reportKey = "$profile:$videoId"
+        val last = lastReported[reportKey] ?: 0L
         // Always report the end of a video; otherwise keep to the interval.
         val finished = durationMs > 0 && positionMs >= durationMs - 5_000L
         if (!finished && now - last < REPORT_EVERY_MS) return
-        lastReported[videoId] = now
+        lastReported[reportKey] = now
 
         worker.execute {
             runCatching {
@@ -125,9 +130,10 @@ object YouTubeProgress {
         title: String?,
         channel: String?,
         poster: String?,
+        profile: Int = ActiveProfile.id,
     ) {
         runCatching {
-            val prefs = prefs(context)
+            val prefs = prefs(context, profile)
             val previous = parse(videoId, prefs.getString(videoId, null))
             val savedDuration = durationMs.takeIf { it > 0L } ?: previous?.durationMs ?: 0L
             val json = JSONObject().apply {
@@ -155,39 +161,35 @@ object YouTubeProgress {
     fun hideFromContinueWatching(context: Context, contentIdOrVideoId: String?) {
         val videoId = contentIdOrVideoId?.removePrefix(ID_PREFIX)?.takeIf { it.isNotBlank() } ?: return
         runCatching {
-            context.applicationContext.getSharedPreferences(HIDDEN_PREFS, Context.MODE_PRIVATE)
-                .edit().putLong(videoId, System.currentTimeMillis()).apply()
+            hiddenPrefs(context).edit().putLong(videoId, System.currentTimeMillis()).apply()
             _changes.value = _changes.value + 1
         }.onFailure { Log.w(TAG, "couldn't hide $videoId", it) }
     }
 
-    private fun unhideFromContinueWatching(context: Context, videoId: String) {
+    private fun unhideFromContinueWatching(context: Context, videoId: String, profile: Int) {
         runCatching {
-            val hidden = context.getSharedPreferences(HIDDEN_PREFS, Context.MODE_PRIVATE)
+            val hidden = hiddenPrefs(context, profile)
             if (hidden.contains(videoId)) hidden.edit().remove(videoId).apply()
         }
     }
 
     private fun hiddenFromContinueWatching(context: Context): Set<String> =
         runCatching {
-            context.applicationContext.getSharedPreferences(HIDDEN_PREFS, Context.MODE_PRIVATE).all.keys.toSet()
+            hiddenPrefs(context).all.keys.toSet()
         }.getOrDefault(emptySet())
 
     /** How much of the video you've watched, 0 to 100, from this device. */
     fun localPercent(context: Context, videoId: String?): Int {
         if (videoId == null) return 0
         val entry = runCatching {
-            val prefs = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-            parse(videoId, prefs.getString(videoId, null))
+            parse(videoId, prefs(context).getString(videoId, null))
         }.getOrNull() ?: return 0
         return entry.percent
     }
 
     /** Everything with a saved place, newest first. */
     fun history(context: Context, limit: Int = 60): List<YouTubeHistoryItem> {
-        val prefs = runCatching {
-            context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        }.getOrNull() ?: return emptyList()
+        val prefs = runCatching { prefs(context) }.getOrNull() ?: return emptyList()
         return prefs.all.asSequence()
             .mapNotNull { (id, value) -> parse(id, value as? String) }
             .sortedByDescending { it.lastWatched }
@@ -282,16 +284,14 @@ object YouTubeProgress {
      */
     fun backfillMissingDetails(context: Context) {
         val now = android.os.SystemClock.elapsedRealtime()
-        if (backfillAttempted && now - backfillAtMs < BACKFILL_COOLDOWN_MS) return
+        val profile = ActiveProfile.id
+        val last = backfillAtMs[profile]
+        if (last != null && now - last < BACKFILL_COOLDOWN_MS) return
+        backfillAtMs[profile] = now
         val missing = history(context)
             .filter { it.title.isBlank() || it.durationMs <= 0L }
             .take(12)
-        if (missing.isEmpty()) {
-            backfillAttempted = true
-            return
-        }
-        backfillAttempted = true
-        backfillAtMs = now
+        if (missing.isEmpty()) return
         GlobalPreferences.instance(context.applicationContext)
         for (entry in missing) {
             val meta = runCatching {
@@ -306,12 +306,39 @@ object YouTubeProgress {
                 title = meta.title,
                 channel = meta.author,
                 poster = "https://i.ytimg.com/vi/${entry.videoId}/hqdefault.jpg",
+                profile = profile,
             )
         }
     }
 
-    private fun prefs(context: Context) =
-        context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+    /** Profile 1 keeps the name the store had before profiles were separated. */
+    internal fun storeName(base: String, profile: Int) = if (profile == 1) base else "${base}_p$profile"
+
+    private fun prefs(context: Context, profile: Int = ActiveProfile.id) =
+        context.applicationContext.getSharedPreferences(storeName(PREFS, profile), Context.MODE_PRIVATE)
+
+    private fun hiddenPrefs(context: Context, profile: Int = ActiveProfile.id) =
+        context.applicationContext.getSharedPreferences(storeName(HIDDEN_PREFS, profile), Context.MODE_PRIVATE)
+
+    /** Forgets a deleted profile's saved places, so a new profile reusing its id starts empty. */
+    fun removeProfile(context: Context, profile: Int) {
+        if (profile == 1) return
+        val app = context.applicationContext
+        for (base in listOf(PREFS, HIDDEN_PREFS)) {
+            runCatching {
+                app.getSharedPreferences(storeName(base, profile), Context.MODE_PRIVATE).edit().clear().commit()
+                app.deleteSharedPreferences(storeName(base, profile))
+            }.onFailure { Log.w(TAG, "couldn't remove profile $profile's $base", it) }
+        }
+        lastReported.keys.removeIf { it.startsWith("$profile:") }
+        backfillAtMs.remove(profile)
+        _changes.value = _changes.value + 1
+    }
+
+    /** Called when the active profile changes, so Home rebuilds its row from that profile's store. */
+    fun profileChanged() {
+        _changes.value = _changes.value + 1
+    }
 
     private fun parse(videoId: String, raw: String?): YouTubeHistoryItem? {
         if (raw.isNullOrBlank()) return null

@@ -5,9 +5,7 @@ import com.nuvio.vpn.android.VpnInitializationProvider
 import com.nuvio.vpn.android.VpnPlaybackProtection
 import io.mockk.mockk
 import java.io.File
-import java.io.InputStream
 import java.nio.file.Files
-import kotlin.coroutines.intrinsics.suspendCoroutineUninterceptedOrReturn
 import kotlinx.coroutines.runBlocking
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
@@ -137,14 +135,10 @@ class LiveTvDownloadContentTest {
     private fun repository() = LiveTvRepository(RuntimeEnvironment.getApplication(), mockk(relaxed = true), mockk(relaxed = true), mockk(relaxed = true))
 
     private suspend fun download(repo: LiveTvRepository, url: String, file: File, full: Boolean = false): Boolean =
-        suspendCoroutineUninterceptedOrReturn { continuation ->
-            LiveTvRepository::class.java.declaredMethods.single { it.name == "download" }.apply { isAccessible = true }
-                .invoke(repo, url, file, "fixture-agent", null, full, "Fixture guide", false, continuation)
-        }
+        repo.download(url, file, "fixture-agent", null, full, "Fixture guide", false)
 
     private fun readDecoded(repo: LiveTvRepository, file: File): String =
-        (LiveTvRepository::class.java.declaredMethods.single { it.name == "openMaybeGzip" }.apply { isAccessible = true }
-            .invoke(repo, file, null) as InputStream).use { String(it.readBytes()) }
+        repo.openMaybeGzip(file, null).use { String(it.readBytes()) }
 
     private fun response(bytes: ByteArray, etag: String) = MockResponse()
         .setHeader("ETag", etag).setHeader("Last-Modified", DATE)

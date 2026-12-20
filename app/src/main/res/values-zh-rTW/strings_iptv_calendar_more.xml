@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_cx_all">"全部"</string>
+    <string name="iptv_cx_ok_sports">OK  在體育中開啟</string>
+    <string name="iptv_cx_ok_live">OK  Live TV 選項</string>
+    <string name="iptv_cx_ok_show">OK  節目頁面</string>
+    <string name="iptv_cx_bell_on">提醒已開</string>
+</resources>

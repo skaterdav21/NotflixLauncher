@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_bar_channel">Naziv kanala i logo</string>
+    <string name="iptv_bar_group">Naziv grupe</string>
+    <string name="iptv_bar_group_hint">Na traci i u listama rezervnih kopija</string>
+    <string name="iptv_bar_tags">Oznake</string>
+    <string name="iptv_bar_tags_hint">Uživo, kvalitet, zvuk, catch-up</string>
+    <string name="iptv_bar_description">Opis</string>
+    <string name="iptv_bar_progress">Traka napretka</string>
+    <string name="iptv_bar_progress_hint">Uvijek prikazano dok je pauzirano</string>
+    <string name="iptv_bar_clock">Sat</string>
+    <string name="iptv_bar_up_next">Sljedeće</string>
+    <string name="iptv_bar_quick_tab">Kartica brzih kanala</string>
+    <string name="iptv_bar_quick_tab_hint">Kartica ispod trake (▼ je otvara)</string>
+    <string name="iptv_bar_bell">Zvono</string>
+    <string name="iptv_bar_bell_hint">Pratite emisiju ili stavite film na vaš Kalendar</string>
+    <string name="iptv_bar_tag_live">● UŽIVO</string>
+    <string name="iptv_bar_tag_paused">PAUZIRANO UŽIVO</string>
+    <string name="iptv_bar_up_next_heading">SLJEDEĆE</string>
+    <string name="iptv_bar_mv_back_all">Nazad: sva okna</string>
+    <string name="iptv_bar_mv_hold_full">Držite OK: cijeli ekran</string>
+    <string name="iptv_bar_mv_pick_game_again">OK: odaberite drugu utakmicu</string>
+    <string name="iptv_bar_mv_try_next">OK: probajte drugi strim · Sljedeći: %1$s</string>
+    <string name="iptv_bar_mv_try_next_more">OK: probajte drugi strim · Sljedeći: %1$s · još %2$d</string>
+    <string name="iptv_bar_mv_pick_game">OK za odabir utakmice</string>
+    <string name="iptv_bar_mv_pick_channel">OK za odabir kanala</string>
+    <string name="iptv_bar_mv_sports">SPORT</string>
+    <string name="iptv_bar_mv_streams">Streamovi</string>
+    <string name="iptv_bar_mv_all_panes">Sva okna</string>
+    <string name="iptv_bar_mv_full_screen">Cijeli ekran</string>
+    <string name="iptv_bar_mv_exit">Izlaz</string>
+    <string name="iptv_bar_tied">izjednačeno</string>
+</resources>

@@ -197,4 +197,10 @@
     <string name="iptv_od_moving_stop">Stoppa flytten</string>
     <string name="iptv_od_moving_keep">Fortsätt</string>
     <string name="iptv_od_not_connected">Inte ansluten · anslut %1$s</string>
+    <string name="iptv_on_demand_choose_version">Välj en version</string>
+    <string name="iptv_on_demand_choose_version_hint">Din leverantör har den här titeln mer än en gång.</string>
+    <string name="iptv_on_demand_search_row">\"On Demand\"</string>
+    <string name="iptv_on_demand_kind_series">Serier</string>
+    <string name="iptv_on_demand_kind_movie">Film</string>
+    <string name="iptv_od_dl_folder_failed">Kunde inte öppna nedladdningsmappen.</string>
 </resources>

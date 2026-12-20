@@ -11,10 +11,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -33,7 +31,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -43,9 +40,6 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.Border
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
-import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Surface
 import androidx.tv.material3.SurfaceDefaults
@@ -121,9 +115,10 @@ fun HomeSettingsDrawer(
                     .width(440.dp)
                     .padding(24.dp)
                     .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { },
-                shape = RoundedCornerShape(24.dp),
-                colors = SurfaceDefaults.colors(containerColor = com.nuvio.tv.ui.components.LauncherGlass),
-                border = Border(BorderStroke(1.dp, Color.White.copy(alpha = 0.12f)))
+                // Nuvio's dialog surface (docs/THEME.md).
+                shape = RoundedCornerShape(NuvioTheme.radii.xl),
+                colors = SurfaceDefaults.colors(containerColor = NuvioTheme.colors.BackgroundElevated),
+                border = Border(BorderStroke(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border))
             ) {
                 when (mode) {
                     // Laid out like Google TV's quick settings (see HomeQuickSettings.kt).
@@ -194,27 +189,6 @@ fun HomeSettingsDrawer(
                 onDismiss = { actionsFor = null },
                 onHome = onDismiss
             )
-        }
-    }
-}
-
-@Composable
-private fun DrawerRow(icon: ImageVector, label: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    Card(
-        onClick = onClick,
-        modifier = modifier.fillMaxWidth(),
-        shape = CardDefaults.shape(RoundedCornerShape(14.dp)),
-        colors = CardDefaults.colors(containerColor = Color.White.copy(alpha = 0.06f), focusedContainerColor = NuvioTheme.colors.FocusBackground),
-        border = CardDefaults.border(focusedBorder = Border(BorderStroke(2.dp, NuvioTheme.colors.FocusRing), shape = RoundedCornerShape(14.dp))),
-        scale = CardDefaults.scale(focusedScale = 1f)
-    ) {
-        Row(
-            Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(14.dp)
-        ) {
-            Icon(icon, contentDescription = null, tint = Color.White)
-            Text(label, style = MaterialTheme.typography.titleMedium, color = Color.White)
         }
     }
 }

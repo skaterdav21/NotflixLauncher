@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_rec_hevc_kept_shared">Aslinya dipertahankan: rekaman folder bersama tidak dikonversi di TV ini</string>
+    <string name="iptv_rec_hevc_couldnt_queue">Gagal mengantrekan konversi HEVC: %1$s</string>
+    <string name="iptv_rec_hevc_storage_unavailable">penyimpanan tidak tersedia</string>
+    <string name="iptv_rec_hevc_cancelled">Konversi dibatalkan; aslinya dipertahankan</string>
+    <string name="iptv_rec_hevc_paused">Dijeda: optimasi rekaman Mati</string>
+    <string name="iptv_rec_hevc_waiting">Menunggu pemutaran dan rekaman berhenti</string>
+    <string name="iptv_rec_hevc_kept_original">Aslinya dipertahankan: %1$s</string>
+    <string name="iptv_rec_hevc_preparing">Menyiapkan konversi HEVC</string>
+    <string name="iptv_rec_hevc_converting">Mengonversi ke HEVC</string>
+    <string name="iptv_rec_hevc_saved">Menghemat %1$s dengan HEVC</string>
+    <string name="iptv_rec_hevc_couldnt_finish">Gagal menyelesaikan konversi HEVC: %1$s</string>
+    <string name="iptv_rec_hevc_conversion_failed">konversi gagal</string>
+    <string name="iptv_rec_hevc_temp_files">File konversi sementara gagal dihapus; aslinya dipertahankan</string>
+    <string name="iptv_rec_hevc_why_android">Optimasi HEVC membutuhkan Android 10 atau lebih baru.</string>
+    <string name="iptv_rec_hevc_why_no_encoder">Perangkat ini tidak punya encoder HEVC perangkat keras yang didukung.</string>
+    <string name="iptv_rec_hevc_why_bitrate">Bitrate video rekaman ini sudah rendah atau tidak bisa diukur.</string>
+    <string name="iptv_rec_hevc_why_resolution">Encoder HEVC perangkat keras tidak bisa mempertahankan resolusi dan frame rate rekaman ini.</string>
+    <string name="iptv_rec_hevc_why_space">Ruang sementara tidak cukup untuk mengoptimalkan rekaman ini dengan aman.</string>
+    <string name="iptv_rec_hevc_why_verify">MP4 terfragmentasi dari rekaman hasil konversi tidak bisa diverifikasi.</string>
+    <string name="iptv_rec_hevc_why_changed">Rekaman asli berubah saat sedang dioptimalkan.</string>
+    <string name="iptv_rec_hevc_why_not_smaller">HEVC tidak membuat rekaman ini jauh lebih kecil.</string>
+    <string name="iptv_rec_hevc_why_features">Rekaman tidak bisa dioptimalkan tanpa kehilangan fitur.</string>
+    <string name="iptv_rec_notif_channel">"Rekaman"</string>
+    <string name="iptv_rec_notif_channel_desc">Ditampilkan saat Live TV merekam</string>
+    <string name="iptv_rec_notif_recording">Merekam Live TV</string>
+</resources>

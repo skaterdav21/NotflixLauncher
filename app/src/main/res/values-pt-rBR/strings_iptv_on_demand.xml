@@ -164,4 +164,7 @@
     <string name="iptv_od_hide">Ocultar</string>
     <string name="stream_notice_addons_retrying">Os add-ons não responderam, então só On Demand está aparecendo. Tentando de novo…</string>
     <string name="stream_notice_addons_failed">Os add-ons não responderam, então só On Demand está aparecendo. Aperte Atualizar para tentar de novo.</string>
+    <string name="iptv_on_demand_choose_version">Escolha uma versão</string>
+    <string name="iptv_on_demand_kind_series">Série</string>
+    <string name="iptv_on_demand_kind_movie">Filme</string>
 </resources>

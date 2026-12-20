@@ -21,6 +21,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.transformLatest
 import kotlinx.coroutines.launch
+import com.nuvio.tv.livetv.data.providerGuideCoverage
 
 internal data class GuideFilterCoverage(
     val listingByKey: Map<String, GuideListings>? = null,

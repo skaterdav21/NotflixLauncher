@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gear_add_multiview">Προσθήκη στο Multiview</string>
+    <string name="iptv_gear_hide_channel">Απόκρυψη καναλιού</string>
+    <string name="iptv_gear_previous_channel">Προηγούμενο κανάλι</string>
+    <string name="iptv_gear_reload_stream">Επαναφόρτωση ροής</string>
+    <string name="iptv_gear_screen_size">Μέγεθος οθόνης</string>
+    <string name="iptv_gear_sleep_timer">Χρονοδιακόπτης ύπνου</string>
+    <string name="iptv_gear_stream_info">Πληροφορίες ροής</string>
+    <string name="iptv_player_ok_to_play_now_back_to_stop">OK για αναπαραγωγή τώρα · Back για διακοπή</string>
+    <string name="iptv_player_audio">Ήχος</string>
+    <string name="iptv_player_subtitles">Υπότιτλοι</string>
+    <string name="iptv_player_no_tracks_available">Δεν υπάρχουν διαθέσιμα κομμάτια</string>
+    <string name="iptv_player_off">Ανενεργό</string>
+    <string name="iptv_player_backups">Εφεδρικά αντίγραφα</string>
+    <string name="iptv_player_watching">Παρακολουθώ</string>
+    <string name="iptv_player_stops_playback_after">Διακόπτει την αναπαραγωγή μετά από</string>
+    <string name="iptv_player_tv_guide">Οδηγός TV</string>
+    <string name="iptv_player_no_channels_here_yet">Δεν υπάρχουν ακόμα κανάλια εδώ</string>
+    <string name="iptv_player_watching_caps">ΠΑΡΑΚΟΛΟΥΘΗΣΗ</string>
+    <string name="iptv_player_clear">Καθαρισμός</string>
+    <string name="iptv_player_close">Κλείσιμο</string>
+    <string name="iptv_player_no_program_information">Δεν υπάρχουν πληροφορίες προγράμματος</string>
+    <string name="iptv_player_live">ΖΩΝΤΑΝΑ</string>
+    <string name="iptv_player_no_program_information_for_this_channel">Δεν υπάρχουν πληροφορίες προγράμματος για αυτό το κανάλι</string>
+    <string name="iptv_player_up_next_in">Επόμενο σε %1$d</string>
+    <string name="iptv_player_notice_pause_failed">Αυτό το κανάλι δεν μπορούσε να εγγραφεί για παύση, οπότε επέστρεψε στο ζωντανό</string>
+    <string name="iptv_player_notice_switched_same_game">Το %1$s δεν δουλεύει σωστά αυτή τη στιγμή. Αλλάξαμε στο %2$s, που δείχνει τον ίδιο αγώνα.</string>
+    <string name="iptv_player_notice_thumbs_paused">Οι μικρογραφίες αναζήτησης τέθηκαν σε παύση για ομαλή αναπαραγωγή (χαμηλή μνήμη)</string>
+    <string name="iptv_player_a11y_play">Αναπαραγωγή</string>
+    <string name="iptv_player_a11y_pause">Παύση</string>
+    <string name="iptv_player_game">Αγώνας</string>
+    <string name="iptv_player_a11y_sources">Πηγές</string>
+    <string name="iptv_player_a11y_pinned">Καρφιτσωμένο</string>
+    <string name="iptv_player_a11y_bell">Ενεργοποίηση καμπανακιού</string>
+    <string name="iptv_player_a11y_bell_on">Καμπανάκι ενεργό</string>
+    <string name="iptv_player_a11y_back">Πίσω</string>
+</resources>

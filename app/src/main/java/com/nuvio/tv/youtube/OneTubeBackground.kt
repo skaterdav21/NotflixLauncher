@@ -57,8 +57,14 @@ object OneTubeBackground {
     private var idleJob: Job? = null
     private var appContext: Context? = null
 
+    private val _route = MutableStateFlow<String?>(null)
+    /** The route on screen now, to watch (the small window hides over a player). */
+    val route: StateFlow<String?> = _route.asStateFlow()
+
     /** The route on screen now, set by the nav host. */
-    @Volatile var currentRoute: String? = null
+    var currentRoute: String?
+        get() = _route.value
+        set(value) { _route.value = value }
 
     /** Nuvio is on screen (MainActivity's onStart / onStop): closing the app never starts the audio. */
     @Volatile var appVisible: Boolean = true
@@ -248,8 +254,8 @@ fun OneTubeBackgroundSettingRow() {
     val context = androidx.compose.ui.platform.LocalContext.current
     var on by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(OneTubeBackground.enabled(context)) }
     com.nuvio.tv.ui.screens.settings.SettingsToggleRow(
-        title = "Keep playing in the background",
-        subtitle = "OneTube audio continues in the background while you navigate Nuvio.",
+        title = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.launcher_mx_onetube_bg_title),
+        subtitle = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.launcher_mx_onetube_bg_sub),
         checked = on,
         onToggle = {
             on = !on

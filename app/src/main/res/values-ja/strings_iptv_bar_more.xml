@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_bar_poster">ポスター</string>
+    <string name="iptv_bar_channel">チャンネル名とロゴ</string>
+    <string name="iptv_bar_group">グループ名</string>
+    <string name="iptv_bar_group_hint">バーとバックアップ一覧に表示</string>
+    <string name="iptv_bar_tags">タグ</string>
+    <string name="iptv_bar_tags_hint">ライブ、画質、音声、キャッチアップ</string>
+    <string name="iptv_bar_description">説明</string>
+    <string name="iptv_bar_progress">プログレスバー</string>
+    <string name="iptv_bar_progress_hint">一時停止中は常に表示</string>
+    <string name="iptv_bar_clock">時計</string>
+    <string name="iptv_bar_up_next">次のエピソード</string>
+    <string name="iptv_bar_quick_tab">クイックチャンネルタブ</string>
+    <string name="iptv_bar_quick_tab_hint">バーの下のタブ（▼で開きます）</string>
+    <string name="iptv_bar_bell">ベル</string>
+    <string name="iptv_bar_bell_hint">番組をフォローする、または映画をカレンダーに載せる</string>
+    <string name="iptv_bar_tag_catchup">キャッチアップ</string>
+    <string name="iptv_bar_tag_paused">一時停止中のライブ</string>
+    <string name="iptv_bar_up_next_heading">次の番組</string>
+    <string name="iptv_bar_mv_back_all">戻る：すべてのペイン</string>
+    <string name="iptv_bar_mv_hold_full">OK長押し：フルスクリーン</string>
+    <string name="iptv_bar_mv_pick_game_again">OK：別の試合を選ぶ</string>
+    <string name="iptv_bar_mv_try_next">OK：別のストリームを試す・次：%1$s</string>
+    <string name="iptv_bar_mv_try_next_more">OK：別のストリームを試す・次：%1$s・ほか%2$d件</string>
+    <string name="iptv_bar_mv_pick_game">OKで試合を選ぶ</string>
+    <string name="iptv_bar_mv_pick_channel">OKでチャンネルを選ぶ</string>
+    <string name="iptv_bar_mv_sports">スポーツ</string>
+    <string name="iptv_bar_mv_streams">ストリーム</string>
+    <string name="iptv_bar_mv_all_panes">すべてのペイン</string>
+    <string name="iptv_bar_mv_full_screen">全画面</string>
+    <string name="iptv_bar_catchup">キャッチアップ</string>
+    <string name="iptv_bar_mv_exit">終了</string>
+    <string name="iptv_bar_tied">同点</string>
+</resources>

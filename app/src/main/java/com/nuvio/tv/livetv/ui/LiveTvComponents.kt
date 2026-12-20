@@ -600,17 +600,14 @@ internal fun LiveTag(text: String, background: Color, color: Color, modifier: Mo
             .background(background)
             .padding(horizontal = 6.dp, vertical = 1.dp)
     ) {
-        Text(text = text, color = color, fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1)
+        Text(text = text, color = color, fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 
 /**
- * How dark [LiveDialog] panels are ("standard", "darker" or "solid", as [glassColor] takes them).
- * The player sets it to the play bar's darkness, so menus over the video match the bar.
+ * Live TV's pop-up: Nuvio's dialog ([NuvioDialog]'s colour, corners, border and padding; docs/THEME.md).
+ * Content-sized up to [width].
  */
-internal val LocalLiveDialogGlass = androidx.compose.runtime.staticCompositionLocalOf { "darker" }
-
-/** Centered modal panel used by the context menu, program info and text input dialogs. */
 @Composable
 internal fun LiveDialog(
     onDismiss: () -> Unit,
@@ -621,15 +618,15 @@ internal fun LiveDialog(
      */
     anchor: androidx.compose.ui.geometry.Rect? = null,
     minWidth: Dp = 320.dp,
-    corner: Dp = 20.dp,
-    pad: Dp = 20.dp,
+    corner: Dp = NuvioTheme.radii.xl,
+    pad: Dp = NuvioTheme.spacing.xl,
     content: @Composable () -> Unit
 ) {
     // A dialog opened by a long press appears while OK is still held. Swallow the rest of that
     // press (its repeats and its release) so it can't click the first menu item and close the menu.
     var sawKeyDown by remember { mutableStateOf(false) }
     val openedAt = remember { android.os.SystemClock.uptimeMillis() }
-    val glassLevel = LocalLiveDialogGlass.current
+    val shape = RoundedCornerShape(corner)
     val body: @Composable () -> Unit = {
         Column(
             modifier = Modifier
@@ -655,8 +652,9 @@ internal fun LiveDialog(
                 }
                 .widthIn(min = minWidth, max = width)
                 .heightIn(max = 620.dp)
-                // The same dark glass as the play bar and the ⚙ panels.
-                .glass(glassColor(glassLevel), RoundedCornerShape(corner))
+                .clip(shape)
+                .background(NuvioTheme.colors.BackgroundElevated, shape)
+                .border(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border, shape)
                 .padding(pad)
         ) {
             content()

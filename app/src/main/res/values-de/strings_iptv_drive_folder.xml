@@ -8,7 +8,7 @@
     <string name="iptv_drive_folder_here">"Ordner: %1$s"</string>
     <string name="iptv_drive_folder_save_here">"✓  Aufnahmen hier speichern"</string>
     <string name="iptv_drive_folder_make">"＋  Neuer Ordner „%1$s“"</string>
-    <string name="iptv_drive_folder_default_name">"Nuvio-Aufnahmen"</string>
+    <string name="iptv_drive_folder_default_name">"Notflix-Aufnahmen"</string>
     <string name="iptv_drive_folder_up">"‹  Zurück"</string>
     <string name="iptv_drive_folder_cant_write">"Diese Box lässt die App in diesem Ordner nicht speichern. Versuche einen anderen Ordner oder ein anderes Laufwerk. Ein NTFS-Laufwerk muss eventuell als exFAT formatiert werden."</string>
     <string name="iptv_drive_folder_access_title">"Zugriff auf Laufwerke erlauben"</string>

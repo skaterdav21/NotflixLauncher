@@ -30,6 +30,12 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import javax.inject.Inject
+import com.nuvio.tv.data.local.setAllowLargeTargetBuffer
+import com.nuvio.tv.data.local.setBufferBudgetManaged
+import com.nuvio.tv.data.local.setDv7HandlingMode
+import com.nuvio.tv.data.local.setForceOpticalPassthrough
+import com.nuvio.tv.data.local.setFrameRateMatchingMode
+import com.nuvio.tv.data.local.setStripHdr10PlusSei
 
 /** Settings > Playback > "Set up for this TV". */
 @Composable
@@ -38,7 +44,6 @@ internal fun PlaybackTvSetupSection(viewModel: TvSetupViewModel = hiltViewModel(
     val state by viewModel.state.collectAsStateWithLifecycle()
     LaunchedEffect(Unit) { viewModel.check() }
     var applied by remember { mutableStateOf<Int?>(null) }
-
     SettingsNote(stringResource(R.string.tv_setup_intro))
     val facts = state.facts
     if (facts == null) {

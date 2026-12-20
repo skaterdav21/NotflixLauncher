@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_cx_all">"すべて"</string>
+    <string name="iptv_cx_ok_sports">OK  スポーツで開く</string>
+    <string name="iptv_cx_ok_live">OK  Live TVのオプション</string>
+    <string name="iptv_cx_ok_show">OK  番組ページ</string>
+    <string name="iptv_cx_bell_on">ベルがオン</string>
+</resources>

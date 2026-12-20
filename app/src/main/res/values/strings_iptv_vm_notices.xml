@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Live TV notices from the view model: recording start and stop, moving channels. -->
+    <string name="iptv_vm_watch_from_rec_start">Watch from the start of the recording</string>
+    <string name="iptv_vm_rec_uses_connection">Recording \"%1$s\" is using a connection to this provider. If this channel doesn\'t play, your account may allow only one at a time.</string>
+    <string name="iptv_vm_top_favorites">Already at the top of Favorites.</string>
+    <string name="iptv_vm_bottom_favorites">Already at the bottom of Favorites.</string>
+    <string name="iptv_vm_top_group">Already at the top of this group.</string>
+    <string name="iptv_vm_bottom_group">Already at the bottom of this group.</string>
+    <string name="iptv_vm_rec_cancelled">Recording cancelled</string>
+    <string name="iptv_vm_series_stopped">Stopped recording \"%1$s\"</string>
+    <string name="iptv_vm_rec_stopped">Recording stopped. It\'s in Recordings.</string>
+    <string name="iptv_vm_already_recording">This channel is already recording</string>
+    <string name="iptv_vm_rec_is_starting">This recording is starting</string>
+    <string name="iptv_vm_rec_starting">Starting recording \"%1$s\"</string>
+    <string name="iptv_vm_until_you_stop">you stop it</string>
+    <string name="iptv_vm_rec_not_started">The recording could not start</string>
+    <string name="iptv_vm_rec_until_low">Recording \"%1$s\" until %2$s. Storage is low, so it may stop early.</string>
+    <string name="iptv_vm_rec_until">Recording \"%1$s\" until %2$s</string>
+    <string name="iptv_vm_storage_unavailable">storage unavailable</string>
+    <string name="iptv_vm_rec_start_failed">Couldn\'t start recording \"%1$s\": %2$s</string>
+</resources>

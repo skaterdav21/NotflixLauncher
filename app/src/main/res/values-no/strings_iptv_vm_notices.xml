@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_vm_watch_from_rec_start">Se fra starten av opptaket</string>
+    <string name="iptv_vm_rec_uses_connection">Opptak av «%1$s» bruker en tilkobling til denne leverandøren. Hvis denne kanalen ikke spiller, tillater kontoen din kanskje bare én om gangen.</string>
+    <string name="iptv_vm_top_favorites">Allerede øverst i Favoritter.</string>
+    <string name="iptv_vm_bottom_favorites">Allerede nederst i Favoritter.</string>
+    <string name="iptv_vm_top_group">Allerede øverst i denne gruppen.</string>
+    <string name="iptv_vm_bottom_group">Allerede nederst i denne gruppen.</string>
+    <string name="iptv_vm_rec_cancelled">Opptak avbrutt</string>
+    <string name="iptv_vm_series_stopped">Stoppet opptak av «%1$s»</string>
+    <string name="iptv_vm_rec_stopped">Opptak stoppet. Det er i Opptak.</string>
+    <string name="iptv_vm_already_recording">Denne kanalen tas allerede opp</string>
+    <string name="iptv_vm_rec_is_starting">Dette opptaket starter</string>
+    <string name="iptv_vm_rec_starting">Starter opptak av «%1$s»</string>
+    <string name="iptv_vm_rec_not_started">Opptaket kunne ikke starte</string>
+    <string name="iptv_vm_rec_until_low">Tar opp «%1$s» til %2$s. Lagringen er lav, så det kan stoppe tidlig.</string>
+    <string name="iptv_vm_rec_until">Tar opp «%1$s» til %2$s</string>
+    <string name="iptv_vm_storage_unavailable">lagring utilgjengelig</string>
+    <string name="iptv_vm_rec_start_failed">Kunne ikke starte opptak av «%1$s»: %2$s</string>
+</resources>

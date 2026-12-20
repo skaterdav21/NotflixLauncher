@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_rec_hevc_kept_shared">அசல் வைக்கப்பட்டது: பகிரப்பட்ட கோப்புறைப் பதிவுகள் இந்த டிவியில் மாற்றப்படுவதில்லை</string>
+    <string name="iptv_rec_hevc_couldnt_queue">HEVC மாற்றத்தை வரிசைப்படுத்த முடியவில்லை: %1$s</string>
+    <string name="iptv_rec_hevc_storage_unavailable">சேமிப்பு கிடைக்கவில்லை</string>
+    <string name="iptv_rec_hevc_cancelled">மாற்றம் ரத்து செய்யப்பட்டது; அசல் வைக்கப்பட்டது</string>
+    <string name="iptv_rec_hevc_paused">இடைநிறுத்தப்பட்டது: பதிவு மேம்படுத்தல் முடக்கப்பட்டுள்ளது</string>
+    <string name="iptv_rec_hevc_waiting">இயக்கம் மற்றும் பதிவு நிற்கும் வரை காத்திருக்கிறது</string>
+    <string name="iptv_rec_hevc_kept_original">அசல் வைக்கப்பட்டது: %1$s</string>
+    <string name="iptv_rec_hevc_preparing">HEVC மாற்றத்தைத் தயாரிக்கிறது</string>
+    <string name="iptv_rec_hevc_converting">HEVC-க்கு மாற்றுகிறது</string>
+    <string name="iptv_rec_hevc_saved">HEVC உடன் %1$s சேமிக்கப்பட்டது</string>
+    <string name="iptv_rec_hevc_couldnt_finish">HEVC மாற்றத்தை முடிக்க முடியவில்லை: %1$s</string>
+    <string name="iptv_rec_hevc_conversion_failed">மாற்றம் தோல்வியடைந்தது</string>
+    <string name="iptv_rec_hevc_temp_files">தற்காலிக மாற்றக் கோப்புகளை அகற்ற முடியவில்லை; அசல் வைக்கப்பட்டது</string>
+    <string name="iptv_rec_hevc_why_android">HEVC மேம்படுத்தலுக்கு Android 10 அல்லது புதியது தேவை.</string>
+    <string name="iptv_rec_hevc_why_no_encoder">இந்தச் சாதனத்தில் ஆதரிக்கப்படும் வன்பொருள் HEVC குறியாக்கி இல்லை.</string>
+    <string name="iptv_rec_hevc_why_bitrate">இந்தப் பதிவின் வீடியோ பிட்ரேட் ஏற்கனவே குறைவாக உள்ளது அல்லது அளவிட முடியாது.</string>
+    <string name="iptv_rec_hevc_why_resolution">வன்பொருள் HEVC குறியாக்கியால் இந்தப் பதிவின் தெளிவுத்திறன் மற்றும் ஃபிரேம் வீதத்தைப் பாதுகாக்க முடியாது.</string>
+    <string name="iptv_rec_hevc_why_space">இந்தப் பதிவைப் பாதுகாப்பாக மேம்படுத்த போதுமான தற்காலிக இடம் இல்லை.</string>
+    <string name="iptv_rec_hevc_why_verify">மாற்றப்பட்ட பதிவின் துண்டுகளான MP4-ஐச் சரிபார்க்க முடியவில்லை.</string>
+    <string name="iptv_rec_hevc_why_changed">மேம்படுத்தப்படும்போது அசல் பதிவு மாறியது.</string>
+    <string name="iptv_rec_hevc_why_not_smaller">HEVC இந்தப் பதிவை அர்த்தமுள்ள அளவில் சிறியதாக்கவில்லை.</string>
+    <string name="iptv_rec_hevc_why_features">அம்சங்களை இழக்காமல் பதிவை மேம்படுத்த முடியாது.</string>
+    <string name="iptv_rec_notif_channel">பதிவுகள்</string>
+    <string name="iptv_rec_notif_channel_desc">Live TV பதிவாகும்போது காட்டப்படும்</string>
+    <string name="iptv_rec_notif_recording">Live TV-யைப் பதிவு செய்கிறது</string>
+</resources>

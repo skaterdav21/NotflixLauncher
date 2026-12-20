@@ -188,6 +188,9 @@ data class PlaybackIssuePlaybackSettingsInput(
     val adaptiveVodBufferEnabled: Boolean = false
 )
 
+/** False in builds with no report server (ours): the report setting and buttons are hidden, since sending can't work. */
+val playbackReportsAvailable: Boolean get() = BuildConfig.PLAYBACK_REPORTS_BASE_URL.isNotBlank()
+
 @Singleton
 class PlaybackIssueReportRepository @Inject constructor(
     private val playbackIssueReportApi: PlaybackIssueReportApi

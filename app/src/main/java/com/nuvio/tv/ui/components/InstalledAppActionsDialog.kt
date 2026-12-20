@@ -2,18 +2,6 @@
 
 package com.nuvio.tv.ui.components
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Image
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.OpenWith
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.PushPin
-import androidx.compose.material.icons.filled.Restore
-import androidx.compose.material.icons.filled.Visibility
-import androidx.compose.material.icons.filled.Wallpaper
-import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -77,36 +65,33 @@ fun InstalledAppActionsDialog(
         AppIconChoiceDialog(app = app, chooser = iconChooser, onDismiss = { choosingIcon = false })
     }
     if (choosingBackground) AppBackgroundDialog(app = app, onDismiss = { choosingBackground = false })
-    LauncherMenuDialog(title = app.label, onDismiss = onDismiss, onHome = onHome) {
-        LauncherRow(stringResource(R.string.app_action_open), icon = Icons.Default.PlayArrow, onClick = { onDismiss(); onOpen() }, modifier = Modifier.focusRequester(first))
-        if (onMove != null) LauncherRow(stringResource(R.string.app_action_move), icon = Icons.Default.OpenWith, enabled = canMove, onClick = { onDismiss(); onMove() })
+    NuvioMenuDialog(title = app.label, onDismiss = onDismiss, onHome = onHome) {
+        NuvioMenuRow(stringResource(R.string.app_action_open), onClick = { onDismiss(); onOpen() }, modifier = Modifier.focusRequester(first))
+        if (onMove != null) NuvioMenuRow(stringResource(R.string.app_action_move), enabled = canMove, onClick = { onDismiss(); onMove() })
         if (onSetHidden != null) {
-            LauncherRow(
+            NuvioMenuRow(
                 stringResource(if (app.hidden) R.string.app_action_show_on_home else R.string.app_action_hide_from_home),
-                icon = if (app.hidden) Icons.Default.Visibility else Icons.Default.VisibilityOff,
                 onClick = { onDismiss(); onSetHidden(!app.hidden) }
             )
         }
         if (onSetHiddenOnPage != null) {
-            LauncherRow(
+            NuvioMenuRow(
                 stringResource(if (app.hiddenOnPage) R.string.app_action_show_on_page else R.string.app_action_hide_from_page),
-                icon = if (app.hiddenOnPage) Icons.Default.Visibility else Icons.Default.VisibilityOff,
                 onClick = { onDismiss(); onSetHiddenOnPage(!app.hiddenOnPage) }
             )
         }
         if (onSetPinned != null) {
-            LauncherRow(
+            NuvioMenuRow(
                 stringResource(if (app.pinned) R.string.app_action_unpin_from_menu else R.string.app_action_pin_to_menu),
-                icon = Icons.Default.PushPin,
                 onClick = { onDismiss(); onSetPinned(!app.pinned) }
             )
         }
-        LauncherRow(stringResource(R.string.app_action_rename), icon = Icons.Default.Edit, onClick = { renaming = true })
+        NuvioMenuRow(stringResource(R.string.app_action_rename), onClick = { renaming = true })
         if (iconChooser != null) {
-            LauncherRow(stringResource(R.string.app_action_change_icon), icon = Icons.Default.Image, chevron = true, onClick = { choosingIcon = true })
-            LauncherRow(stringResource(R.string.app_action_change_background), icon = Icons.Default.Wallpaper, chevron = true, onClick = { choosingBackground = true })
+            NuvioMenuRow(stringResource(R.string.app_action_change_icon), onClick = { choosingIcon = true })
+            NuvioMenuRow(stringResource(R.string.app_action_change_background), onClick = { choosingBackground = true })
         }
-        LauncherRow(stringResource(R.string.app_action_info), icon = Icons.Default.Info, onClick = { onDismiss(); onAppInfo() })
+        NuvioMenuRow(stringResource(R.string.app_action_info), onClick = { onDismiss(); onAppInfo() })
     }
 }
 
@@ -139,7 +124,7 @@ private fun RenameDialog(app: InstalledApp, onSave: (String?) -> Unit, onDismiss
                 .background(NuvioTheme.colors.BackgroundCard)
                 .padding(14.dp)
         )
-        LauncherRow(stringResource(R.string.app_rename_save), icon = Icons.Default.Check, onClick = { onSave(text); onDismiss() })
-        LauncherRow(stringResource(R.string.app_rename_reset), icon = Icons.Default.Restore, onClick = { onSave(null); onDismiss() })
+        NuvioMenuRow(stringResource(R.string.app_rename_save), onClick = { onSave(text); onDismiss() })
+        NuvioMenuRow(stringResource(R.string.app_rename_reset), onClick = { onSave(null); onDismiss() })
     }
 }

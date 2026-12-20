@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_vm_watch_from_rec_start">Assistir do início da gravação</string>
+    <string name="iptv_vm_rec_uses_connection">A gravação de \"%1$s\" está usando uma conexão com este provedor. Se este canal não tocar, sua conta pode permitir só uma por vez.</string>
+    <string name="iptv_vm_top_favorites">Já está no topo dos Favoritos.</string>
+    <string name="iptv_vm_bottom_favorites">Já está no fim dos Favoritos.</string>
+    <string name="iptv_vm_top_group">Já está no topo deste grupo.</string>
+    <string name="iptv_vm_bottom_group">Já está no fim deste grupo.</string>
+    <string name="iptv_vm_rec_cancelled">Gravação cancelada</string>
+    <string name="iptv_vm_series_stopped">Parou de gravar \"%1$s\"</string>
+    <string name="iptv_vm_rec_stopped">Gravação parada. Está em Gravações.</string>
+    <string name="iptv_vm_already_recording">Este canal já está gravando</string>
+    <string name="iptv_vm_rec_is_starting">Esta gravação está começando</string>
+    <string name="iptv_vm_rec_starting">Começando a gravar \"%1$s\"</string>
+    <string name="iptv_vm_rec_not_started">A gravação não pôde começar</string>
+    <string name="iptv_vm_rec_until_low">Gravando \"%1$s\" até %2$s. O armazenamento está baixo, então pode parar antes do fim.</string>
+    <string name="iptv_vm_rec_until">Gravando \"%1$s\" até %2$s</string>
+    <string name="iptv_vm_storage_unavailable">armazenamento indisponível</string>
+    <string name="iptv_vm_rec_start_failed">Não foi possível começar a gravar \"%1$s\": %2$s</string>
+</resources>

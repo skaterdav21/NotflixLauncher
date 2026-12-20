@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_vm_watch_from_rec_start">Vom Anfang der Aufnahme ansehen</string>
+    <string name="iptv_vm_rec_uses_connection">Aufnahme „%1$s“ nutzt eine Verbindung zu diesem Anbieter. Wenn dieser Sender nicht spielt, erlaubt dein Konto vielleicht nur eine gleichzeitig.</string>
+    <string name="iptv_vm_top_favorites">Bereits ganz oben in den Favoriten.</string>
+    <string name="iptv_vm_bottom_favorites">Bereits ganz unten in den Favoriten.</string>
+    <string name="iptv_vm_top_group">Bereits ganz oben in dieser Gruppe.</string>
+    <string name="iptv_vm_bottom_group">Bereits ganz unten in dieser Gruppe.</string>
+    <string name="iptv_vm_rec_cancelled">Aufnahme abgebrochen</string>
+    <string name="iptv_vm_series_stopped">Aufnahme von „%1$s“ gestoppt</string>
+    <string name="iptv_vm_rec_stopped">Aufnahme gestoppt. Sie ist in Aufnahmen.</string>
+    <string name="iptv_vm_already_recording">Dieser Sender nimmt bereits auf</string>
+    <string name="iptv_vm_rec_is_starting">Diese Aufnahme startet</string>
+    <string name="iptv_vm_rec_starting">Aufnahme von „%1$s“ startet</string>
+    <string name="iptv_vm_rec_not_started">Die Aufnahme konnte nicht starten</string>
+    <string name="iptv_vm_rec_until_low">Aufnahme von „%1$s“ bis %2$s. Der Speicher ist knapp, also könnte sie früh enden.</string>
+    <string name="iptv_vm_rec_until">Aufnahme von „%1$s“ bis %2$s</string>
+    <string name="iptv_vm_storage_unavailable">Speicher nicht verfügbar</string>
+    <string name="iptv_vm_rec_start_failed">Aufnahme von „%1$s“ konnte nicht gestartet werden: %2$s</string>
+</resources>

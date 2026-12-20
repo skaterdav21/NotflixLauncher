@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_mr_pick_days">Vybrať dni</string>
+    <string name="iptv_mr_every_day">Každý deň</string>
+    <string name="iptv_mr_weekdays">Pracovné dni</string>
+    <string name="iptv_mr_weekends">Víkendy</string>
+    <string name="iptv_mr_today">Dnes</string>
+    <string name="iptv_mr_tomorrow">Zajtra</string>
+    <string name="iptv_mr_repeat">Opakovať</string>
+    <string name="iptv_mr_day">Deň</string>
+    <string name="iptv_mr_length">Dĺžka</string>
+    <string name="iptv_mr_name">Názov</string>
+    <string name="iptv_mr_ends_at">Končí o %1$s. Pridajú sa vaše časy Začať skôr a Pokračovať v nahrávaní po skončení.</string>
+    <string name="iptv_mr_need_day">Vyberte aspoň jeden deň na opakovanie.</string>
+    <string name="iptv_mr_time_passed">Tento čas už uplynul. Vyberte neskorší deň alebo čas.</string>
+    <string name="iptv_mr_bad_time">Nepodarilo sa prečítať „%1$s“ ako čas. Skúste 20:30 alebo 8:30 PM.</string>
+    <string name="iptv_mr_set">Nastaviť</string>
+</resources>

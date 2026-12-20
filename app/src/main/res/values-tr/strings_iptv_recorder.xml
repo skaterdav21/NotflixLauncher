@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_recorder_could_not_start">\"%1$s\" kaydı başlatılamadı: %2$s</string>
+    <string name="iptv_recorder_no_space">\"%1$s\" kaydetmek için yeterli depolama alanı yok</string>
+    <string name="iptv_recorder_network_nearly_full">Ağ klasörü neredeyse dolu (%1$s boş), o yüzden \"%2$s\" erken durabilir</string>
+    <string name="iptv_recorder_network_unreachable">Ağ klasörüne şu anda ulaşılamıyor (%1$s). \"%2$s\" bu cihaza kaydedilir ve klasör geri gelince kopyalanır</string>
+    <string name="iptv_recorder_recording_elsewhere_stop">Bu başka bir TV\'de kaydediliyor: orada durdur</string>
+    <string name="iptv_recorder_recording_elsewhere_delete">Bu başka bir TV\'de hâlâ kaydediliyor: bitince sil</string>
+    <string name="iptv_recorder_names_not_refreshed">Kayıt adları ağ klasöründen yenilenemedi. Kayıtlar\'ı yeniden açmayı dene</string>
+    <string name="iptv_recorder_already_moving">Kayıtlar zaten taşınıyor: bitmesini bekle</string>
+    <string name="iptv_recorder_nothing_to_move">Taşınacak bir şey yok: zaten %1$s üzerinde</string>
+    <string name="iptv_recorder_not_enough_room">%1$s üzerinde yeterli yer yok: %2$s gerekli, %3$s boş var</string>
+    <string name="iptv_recorder_deleted_oldest">Depolama az: en eski kayıt silindi, \"%1$s\"</string>
+    <string name="iptv_recorder_storage_unavailable">depolama yok</string>
+</resources>

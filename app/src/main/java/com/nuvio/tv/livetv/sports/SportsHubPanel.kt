@@ -1,11 +1,16 @@
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.ui.theme.NuvioColors
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -70,7 +75,7 @@ internal fun LeagueChip(league: League?, label: String, selected: Boolean, modif
             LeagueMark(league, 22.dp)
             Spacer(Modifier.width(7.dp))
         }
-        LiveText(label, color = if (selected) NuvioTheme.colors.OnSecondary else Color.White, size = 12.sp, weight = FontWeight.ExtraBold)
+        LiveText(label, color = if (selected) NuvioTheme.colors.OnSecondary else NuvioColors.TextPrimary, size = SportsType.Small, weight = FontWeight.ExtraBold)
     }
 }
 
@@ -85,8 +90,8 @@ internal fun NextMatchDayNote(text: String, sub: String) {
             .border(1.dp, NuvioTheme.colors.Secondary.copy(alpha = 0.35f), SportsLook.SmallShape)
             .padding(horizontal = 14.dp, vertical = 9.dp)
     ) {
-        LiveText(text, color = Color.White, size = 13.sp, weight = FontWeight.Bold)
-        LiveText(sub, color = SportsLook.Dim, size = 11.sp)
+        LiveText(text, color = NuvioColors.TextPrimary, size = SportsType.Body, weight = FontWeight.Bold)
+        LiveText(sub, color = SportsLook.Dim, size = SportsType.Small)
     }
 }
 
@@ -112,8 +117,8 @@ internal fun HubIdlePanel(
     Column(modifier) {
         if (ev == null) {
             Column(Modifier.fillMaxWidth().sportsFrame(false, accent = NuvioTheme.colors.Secondary).padding(16.dp)) {
-                LiveText(sportsText(R.string.sportsui_pick_game), color = Color.White, size = 14.sp, weight = FontWeight.Bold)
-                LiveText(sportsText(R.string.sportsui_hold_ok_watch_here), color = SportsLook.Dim, size = 11.sp)
+                LiveText(sportsText(R.string.sportsui_pick_game), color = NuvioColors.TextPrimary, size = SportsType.Body, weight = FontWeight.Bold)
+                LiveText(sportsText(com.nuvio.tv.mobile.touchHint(R.string.sportsui_hold_ok_watch_here, R.string.sportsui_hold_ok_watch_here_touch)), color = SportsLook.Dim, size = SportsType.Small)
             }
             return@Column
         }
@@ -128,12 +133,12 @@ internal fun HubIdlePanel(
         LiveText(
             when {
                 !hasChannels -> sportsText(R.string.sportsui_no_playlist_yet)
-                ms.isEmpty() && ev.state == GameState.POST -> sportsText(R.string.sportsui_finished_ok_results)
-                ms.isEmpty() -> sportsText(R.string.sportsui_not_found_ok_page)
-                ms.size == 1 -> sportsText(R.string.sportsui_on_channel_hold, ms[0].channel.name)
-                else -> sportsText(R.string.sportsui_on_n_channels_hold, ms.size)
+                ms.isEmpty() && ev.state == GameState.POST -> sportsText(com.nuvio.tv.mobile.touchHint(R.string.sportsui_finished_ok_results, R.string.sportsui_finished_ok_results_touch))
+                ms.isEmpty() -> sportsText(com.nuvio.tv.mobile.touchHint(R.string.sportsui_not_found_ok_page, R.string.sportsui_not_found_ok_page_touch))
+                ms.size == 1 -> sportsText(com.nuvio.tv.mobile.touchHint(R.string.sportsui_on_channel_hold, R.string.sportsui_on_channel_hold_touch), ms[0].channel.name)
+                else -> sportsText(com.nuvio.tv.mobile.touchHint(R.string.sportsui_on_n_channels_hold, R.string.sportsui_on_n_channels_hold_touch), ms.size)
             },
-            color = SportsLook.Dim, size = 11.sp, weight = FontWeight.Bold, maxLines = 1,
+            color = SportsLook.Dim, size = SportsType.Small, weight = FontWeight.Bold, maxLines = 1,
             modifier = Modifier.padding(start = 4.dp)
         )
         Spacer(Modifier.height(10.dp))
@@ -171,7 +176,7 @@ internal fun GameTablePanel(
         when {
             settings.hideScores -> if (channelsWhenHidden) ChannelsList(ev, ms, viewModel, now, use24h)
             canHave && table != null -> MiniTable(table, ev.sides.map { it.team.id }.toSet(), league, Modifier.fillMaxWidth().weight(1f), rowH)
-            canHave && !failed -> LiveText(sportsText(R.string.sportsui_getting_league_table, league?.name ?: ""), color = SportsLook.Dim, size = 11.sp, modifier = Modifier.padding(start = 4.dp))
+            canHave && !failed -> LiveText(sportsText(R.string.sportsui_getting_league_table, league?.name ?: ""), color = SportsLook.Dim, size = SportsType.Small, modifier = Modifier.padding(start = 4.dp))
             else -> ChannelsList(ev, ms, viewModel, now, use24h)
         }
     }
@@ -185,8 +190,8 @@ internal fun GameTablePanel(
 private fun ChannelsList(ev: SportsEvent, ms: List<ChannelMatch>, viewModel: SportsViewModel, now: Long, use24h: Boolean) {
     if (ms.isEmpty()) {
         LiveText(
-            if (ev.state == GameState.POST) sportsText(R.string.sportsui_finished_ok_results) else sportsText(R.string.sportsui_not_found_yet),
-            color = SportsLook.Dim, size = 11.sp, modifier = Modifier.padding(start = 4.dp)
+            if (ev.state == GameState.POST) sportsText(com.nuvio.tv.mobile.touchHint(R.string.sportsui_finished_ok_results, R.string.sportsui_finished_ok_results_touch)) else sportsText(R.string.sportsui_not_found_yet),
+            color = SportsLook.Dim, size = SportsType.Small, modifier = Modifier.padding(start = 4.dp)
         )
         return
     }
@@ -198,7 +203,7 @@ private fun ChannelsList(ev: SportsEvent, ms: List<ChannelMatch>, viewModel: Spo
         if (ev.state == GameState.POST || keys.isEmpty()) return@LaunchedEffect
         guideNow = runCatching { viewModel.repo.nowAndNext(keys).mapValues { it.value.first } }.getOrDefault(guideNow)
     }
-    LiveText(sportsText(R.string.sportsui_on_your_channels), color = SportsLook.Dim, size = 10.sp, weight = FontWeight.Black, modifier = Modifier.padding(start = 4.dp, bottom = 4.dp))
+    LiveText(sportsText(R.string.sportsui_on_your_channels), color = SportsLook.Dim, size = SportsType.Tiny, weight = FontWeight.Black, modifier = Modifier.padding(start = 4.dp, bottom = 4.dp))
     shown.forEach { m ->
         val line = if (ev.state == GameState.POST || m.channel.sourceId == SportsAddonSource.SOURCE_ID) null
         else guideLine(ev, m, guideNow[m.channel.key], clock, use24h)
@@ -208,10 +213,10 @@ private fun ChannelsList(ev: SportsEvent, ms: List<ChannelMatch>, viewModel: Spo
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(Modifier.weight(1f)) {
-                OneLine(m.channel.name, Color.White, 12.sp, FontWeight.ExtraBold, Modifier.fillMaxWidth())
-                line?.let { GuideLineText(it, 9.sp) }
+                OneLine(m.channel.name, NuvioColors.TextPrimary, SportsType.Small, FontWeight.ExtraBold, Modifier.fillMaxWidth())
+                line?.let { GuideLineText(it, SportsType.Tiny) }
             }
-            m.quality?.let { LiveText(it, color = NuvioTheme.colors.Secondary, size = 9.sp, weight = FontWeight.Black) }
+            m.quality?.let { LiveText(it, color = NuvioTheme.colors.Secondary, size = SportsType.Tiny, weight = FontWeight.Black) }
         }
     }
 }
@@ -238,46 +243,52 @@ private fun MiniTable(table: Standings, marked: Set<String>, league: League?, mo
         val columns = remember(all, maxWidth) {
             val room = maxWidth - POS_W - 34.dp - 100.dp
             var cols = all
-            while (cols.size > 2 && cols.fold(0.dp) { a, c -> a + cellWidth(c.key) } > room) cols = cols.drop(1)
+            // A phone's panel is narrow: down to one column there, so the team names still show.
+            val fewest = if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) 1 else 2
+            while (cols.size > fewest && cols.fold(0.dp) { a, c -> a + cellWidth(c.key) } > room) cols = cols.drop(1)
             cols
         }
-        Column {
+        Column(Modifier.fillMaxHeight()) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = 4.dp, bottom = 2.dp)) {
                 LiveText(
                     if (table.kind == StandingsKind.RACING) sportsText(R.string.sportsui_league_standings, league?.name ?: sportsText(R.string.sportsui_league)) else sportsText(R.string.sportsui_league_table, league?.name ?: sportsText(R.string.sportsui_league)),
-                    color = Color.White, size = 13.sp, weight = FontWeight.Black
+                    color = NuvioColors.TextPrimary, size = SportsType.Body, weight = FontWeight.Black
                 )
             }
             Row(Modifier.fillMaxWidth().padding(end = 8.dp, bottom = 2.dp), verticalAlignment = Alignment.CenterVertically) {
                 Spacer(Modifier.width(POS_W))
                 LiveText(
                     if (table.kind == StandingsKind.RACING) sportsText(R.string.sportsui_driver_caps) else sportsText(R.string.sportsui_col_team),
-                    color = SportsLook.Dim, size = 9.sp, weight = FontWeight.Black,
+                    color = SportsLook.Dim, size = SportsType.Tiny, weight = FontWeight.Black,
                     modifier = Modifier.weight(1f).padding(start = 28.dp)
                 )
                 columns.forEach { c ->
-                    LiveText(c.label, color = SportsLook.Dim, size = 9.sp, weight = FontWeight.Black, align = TextAlign.End, modifier = Modifier.width(cellWidth(c.key)))
+                    LiveText(c.label, color = SportsLook.Dim, size = SportsType.Tiny, weight = FontWeight.Black, align = TextAlign.End, modifier = Modifier.width(cellWidth(c.key)))
                 }
                 Spacer(Modifier.width(8.dp))
             }
             windows.forEachIndexed { wi, w ->
                 if (w.title != null) {
                     LiveText(
-                        w.title.uppercase(), color = SportsLook.Dim, size = 9.sp, weight = FontWeight.Black,
+                        w.title.uppercase(), color = SportsLook.Dim, size = SportsType.Tiny, weight = FontWeight.Black,
                         modifier = Modifier.padding(start = 6.dp, top = if (wi == 0) 2.dp else 6.dp, bottom = 2.dp)
                     )
                 } else if (wi > 0) {
-                    LiveText("···", color = SportsLook.Faint, size = 10.sp, weight = FontWeight.Black, modifier = Modifier.padding(start = 12.dp))
+                    LiveText("···", color = SportsLook.Faint, size = SportsType.Tiny, weight = FontWeight.Black, modifier = Modifier.padding(start = 12.dp))
                 }
                 w.rows.forEach { r ->
-                    StandingsLine(
-                        table = table, columns = columns, row = r,
-                        mine = false, marked = r.id in marked,
-                        showChange = false, showForm = false,
-                        modifier = Modifier.padding(bottom = gap),
-                        onFocus = {}, onClick = {},
-                        selectable = false, height = rowH
-                    )
+                    // The rows share the height left, so the table ends level with the video beside
+                    // it; never more than half again their size (a short table stays compact).
+                    Box(Modifier.weight(1f, fill = false).heightIn(min = rowH + gap, max = rowH * 1.5f + gap)) {
+                        StandingsLine(
+                            table = table, columns = columns, row = r,
+                            mine = false, marked = r.id in marked,
+                            showChange = false, showForm = false,
+                            modifier = Modifier.fillMaxHeight().padding(bottom = gap),
+                            onFocus = {}, onClick = {},
+                            selectable = false, height = androidx.compose.ui.unit.Dp.Unspecified
+                        )
+                    }
                 }
             }
         }

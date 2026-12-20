@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_rec_hevc_kept_shared">U mbajt origjinali: regjistrimet e dosjes së përbashkët nuk konvertohen në këtë TV</string>
+    <string name="iptv_rec_hevc_couldnt_queue">Konvertimi HEVC nuk u vu dot në radhë: %1$s</string>
+    <string name="iptv_rec_hevc_storage_unavailable">hapësira nuk është e disponueshme</string>
+    <string name="iptv_rec_hevc_cancelled">Konvertimi u anulua; origjinali u mbajt</string>
+    <string name="iptv_rec_hevc_paused">Në pauzë: optimizimi i regjistrimit është Fikur</string>
+    <string name="iptv_rec_hevc_waiting">Po pret derisa të ndalen luajtja dhe regjistrimi</string>
+    <string name="iptv_rec_hevc_kept_original">U mbajt origjinali: %1$s</string>
+    <string name="iptv_rec_hevc_preparing">Po përgatitet konvertimi HEVC</string>
+    <string name="iptv_rec_hevc_converting">Po konvertohet në HEVC</string>
+    <string name="iptv_rec_hevc_saved">U ruajt %1$s me HEVC</string>
+    <string name="iptv_rec_hevc_couldnt_finish">Konvertimi HEVC nuk u përfundua dot: %1$s</string>
+    <string name="iptv_rec_hevc_conversion_failed">konvertimi dështoi</string>
+    <string name="iptv_rec_hevc_temp_files">Skedarët e përkohshëm të konvertimit nuk u hoqën dot; origjinali u mbajt</string>
+    <string name="iptv_rec_hevc_why_android">Optimizimi HEVC kërkon Android 10 ose më të ri.</string>
+    <string name="iptv_rec_hevc_why_no_encoder">Kjo pajisje nuk ka kodues harduerik HEVC të mbështetur.</string>
+    <string name="iptv_rec_hevc_why_bitrate">Shpejtësia e bitëve të videos së këtij regjistrimi është tashmë e ulët ose nuk mund të matet.</string>
+    <string name="iptv_rec_hevc_why_resolution">Koduesi harduerik HEVC nuk mund ta ruajë rezolucionin dhe shpejtësinë e kuadrove të këtij regjistrimi.</string>
+    <string name="iptv_rec_hevc_why_space">Nuk ka hapësirë të mjaftueshme të përkohshme për të optimizuar sigurt këtë regjistrim.</string>
+    <string name="iptv_rec_hevc_why_verify">MP4-ja e fragmentuar e regjistrimit të konvertuar nuk u verifikua dot.</string>
+    <string name="iptv_rec_hevc_why_changed">Regjistrimi origjinal ndryshoi ndërsa po optimizohej.</string>
+    <string name="iptv_rec_hevc_why_not_smaller">HEVC nuk e bëri këtë regjistrim dukshëm më të vogël.</string>
+    <string name="iptv_rec_hevc_why_features">Regjistrimi nuk mund të optimizohet pa humbur veçori.</string>
+    <string name="iptv_rec_notif_channel">Regjistrimet</string>
+    <string name="iptv_rec_notif_channel_desc">Shfaqet ndërsa Live TV po regjistron</string>
+    <string name="iptv_rec_notif_recording">Po regjistron Live TV</string>
+</resources>

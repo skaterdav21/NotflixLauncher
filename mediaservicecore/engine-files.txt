@@ -1,0 +1,120 @@
+# SmartTube's engine is pinned unchanged in third_party/MediaServiceCore (docs/ONETUBE_ENGINE.md).
+# Its Java and Kotlin sources are compiled from there, with these exceptions (paths under <module>/src/main/java):
+#   changed <module> <path> <sha1>: our version in mediaservicecore/<module>/ours/<path> is used instead. The sha1 is
+#     SmartTube's version that ours was made from (line endings and trailing blanks ignored); the build stops if
+#     SmartTube's file no longer matches it, so a pin bump never silently drops our change or theirs.
+#   removed <module> <path>: not compiled (nothing in the app reaches it).
+# Files in ours/ with no line here are our own additions.
+changed mediaserviceinterfaces com/liskovsoft/mediaserviceinterfaces/ContentService.java 59bb4bd0390ab3fda99cda03aa97b987dbf0098e
+changed mediaserviceinterfaces com/liskovsoft/mediaserviceinterfaces/ServiceManager.java 6dab16cea34c9774eb1ba00525baca553f1b70ae
+changed mediaserviceinterfaces com/liskovsoft/mediaserviceinterfaces/SignInService.java a4b13b9b577d31a1f4982c1a92397583ccd1c9d9
+changed mediaserviceinterfaces com/liskovsoft/mediaserviceinterfaces/data/MediaItemMetadata.java 1f9989f2ac3d646164a9f8ee100ac2a21f96b284
+changed sharedutils com/liskovsoft/sharedutils/helpers/FileHelpers.java ac0819a4ac5e57def0d1af69a22dd3177f01ae85
+changed sharedutils com/liskovsoft/sharedutils/okhttp/DohProviders.kt 4b28957ffaba2c8072c2eb7ed1427bacb25b389f
+changed sharedutils com/liskovsoft/sharedutils/okhttp/OkHttpManager.java ff3efa9c0c96ebdc7670605efa97835f49bbef46
+changed sharedutils com/liskovsoft/sharedutils/rx/RxHelper.java 838804ea9f19d39b5d7f983856e5c3dbefff5e55
+changed youtubeapi com/liskovsoft/googlecommon/common/converters/jsonpath/typeadapter/JsonPathSkipTypeAdapter.java 105ba0b64c4bcc926efaff9e2b16e209d6cc64f5
+changed youtubeapi com/liskovsoft/googlecommon/common/helpers/RetrofitOkHttpHelper.kt b9a6fa621f370dee0dc5474b2fcd44915490e53d
+changed youtubeapi com/liskovsoft/googlecommon/common/locale/LocaleManager.java 5b99be20dec52dad977680508ed6408cf85b5c2e
+changed youtubeapi com/liskovsoft/youtubeapi/app/nsigsolver/common/InfoExtractor.kt 6c26646175d830b1921ea89b616646cc30ffad9e
+changed youtubeapi com/liskovsoft/youtubeapi/app/potokennp2/generators/PoTokenWebView.kt 7af677ce3aef1c533c67e03c245e361b79c0a1c8
+changed youtubeapi com/liskovsoft/youtubeapi/app/potokennp2/generators/PoTokenWebView4.kt 71945013f2f97be2ba227d78ba0b564b523875cb
+changed youtubeapi com/liskovsoft/youtubeapi/app/potokennp2/generators/TvPoTokenWebView4.kt 878b48bfbe74de79c59f69f5c369fa51263a35c0
+changed youtubeapi com/liskovsoft/youtubeapi/app/potokennp2/misc/JavaScriptUtil.kt f7760ed33d54dc42f84403c8124a7aa8a48307c8
+changed youtubeapi com/liskovsoft/youtubeapi/auth/V2/AuthService.java ac136e4d210dd066f273a4a032e3d8c998c60e61
+changed youtubeapi com/liskovsoft/youtubeapi/browse/v2/BrowseApiHelper.kt 496b3aede17957e043c9af75b883f9042a567cd8
+changed youtubeapi com/liskovsoft/youtubeapi/browse/v2/BrowseService2.kt 815d69f3b83586ff528d92ace7a2f15902c3e751
+changed youtubeapi com/liskovsoft/youtubeapi/comments/gen/CommentsResult.kt 9bf14015969a048daf6129cd12b9594acd1a9e5f
+changed youtubeapi com/liskovsoft/youtubeapi/comments/impl/CommentGroupImpl.kt fb9a9cc3bf2786a15410596f13e1459dc673dc1b
+changed youtubeapi com/liskovsoft/youtubeapi/comments/impl/CommentItemImpl.kt 004e44d1b6d1f36b3d6e854c8df882e65a97dd7a
+changed youtubeapi com/liskovsoft/youtubeapi/common/helpers/AppClient.kt 484d83f02ee5281d99b4379e2c5e9dc19ee67714
+changed youtubeapi com/liskovsoft/youtubeapi/common/models/gen/CommonHelper.kt ca86134bd5d9297dcd087bcc8b94e97159afc65f
+changed youtubeapi com/liskovsoft/youtubeapi/common/models/gen/CommonItems.kt d4657fb9f05804508d81705cee56379dcc69c233
+changed youtubeapi com/liskovsoft/youtubeapi/common/models/items/ItemWrapper.java d55e96962f828cabf2112041c8e4dd3db0af0416
+changed youtubeapi com/liskovsoft/youtubeapi/formatbuilders/mpdbuilder/YouTubeMPDBuilder.java 3f4d18a94aea0bc44c15307cea2e6ab0581b4eb7
+changed youtubeapi com/liskovsoft/youtubeapi/innertube/InnertubeService.kt b9deef21136e455d6dfe87113bb5a1758a3c3824
+changed youtubeapi com/liskovsoft/youtubeapi/innertube/initialresponse/InitialResponseService.kt b3e1ec20897ba359a59ba63d1336a08c6f5e9cbd
+changed youtubeapi com/liskovsoft/youtubeapi/innertube/utils/Constants.kt 59f91178460749823ab1eaecb7dc8325f658f5ec
+changed youtubeapi com/liskovsoft/youtubeapi/next/v2/gen/WatchNextHelper.kt 5b43a030a54ec0d4b8005b8a0c4d77e00a5e3a3a
+changed youtubeapi com/liskovsoft/youtubeapi/next/v2/impl/MediaItemMetadataImpl.kt 4abba6344257af88df4cf278f32886f95016c1ed
+changed youtubeapi com/liskovsoft/youtubeapi/service/YouTubeContentService.java 3d61a598b39dd0d18760966e583c91084c4dd12d
+changed youtubeapi com/liskovsoft/youtubeapi/service/YouTubeServiceManager.java 48e76b510ffee630b24dfe19d4be97544fb1005f
+changed youtubeapi com/liskovsoft/youtubeapi/service/YouTubeSignInService.java bf2527b0c18c07609383ae6051ae844388f0fc1d
+changed youtubeapi com/liskovsoft/youtubeapi/service/data/YouTubeMediaItem.java f08cfc3ec2594758956c45f4fd92c067a8aba017
+changed youtubeapi com/liskovsoft/youtubeapi/service/internal/YouTubeAccountManager.java 8845dbd90aaba5f6824f3a50c0df1cea37b5ad92
+changed youtubeapi com/liskovsoft/youtubeapi/videoinfo/V2/VideoInfoApiHelper.java 0d6f11806bfa4bf22d72eaa4803f0cb95cae3a54
+changed youtubeapi com/liskovsoft/youtubeapi/videoinfo/V2/VideoInfoService.java 205f1089bf3f61f07f5603c8620adbda3b5eea65
+changed youtubeapi com/liskovsoft/youtubeapi/videoinfo/models/VideoInfo.java d9487440e2952dd8759c1853ac18383bec59e4ca
+removed sharedutils com/liskovsoft/sharedutils/configparser/AssetPropertyParser2.java
+removed sharedutils com/liskovsoft/sharedutils/configparser/ConfigParser.java
+removed sharedutils com/liskovsoft/sharedutils/cronet/CronetEngineWrapper.java
+removed sharedutils com/liskovsoft/sharedutils/dialogs/CombinedChoiceSelectorDialog.java
+removed sharedutils com/liskovsoft/sharedutils/dialogs/GenericSelectorDialog.java
+removed sharedutils com/liskovsoft/sharedutils/dialogs/MultiChoiceSelectorDialog.java
+removed sharedutils com/liskovsoft/sharedutils/dialogs/SingleChoiceSelectorDialog.java
+removed sharedutils com/liskovsoft/sharedutils/dialogs/YesNoDialog.java
+removed sharedutils com/liskovsoft/sharedutils/helpers/AssetHelper.java
+removed sharedutils com/liskovsoft/sharedutils/helpers/CacheHelpers.java
+removed sharedutils com/liskovsoft/sharedutils/helpers/GlobalConstants.java
+removed sharedutils com/liskovsoft/sharedutils/helpers/NetworkHelpers.kt
+removed sharedutils com/liskovsoft/sharedutils/helpers/ScreenHelper.java
+removed sharedutils com/liskovsoft/sharedutils/locale/LocaleContextWrapper.java
+removed sharedutils com/liskovsoft/sharedutils/locale/LocaleContextWrapperAlt.java
+removed sharedutils com/liskovsoft/sharedutils/misc/PaddingBackgroundColorSpan.java
+removed sharedutils com/liskovsoft/sharedutils/misc/RoundedBackgroundSpan.java
+removed sharedutils com/liskovsoft/sharedutils/okhttp/interceptors/UnzippingInterceptorOld.java
+removed sharedutils com/liskovsoft/sharedutils/okhttp/old/PreferIpv4Dns.java
+removed sharedutils com/liskovsoft/sharedutils/rx/AppSchedulerProvider.java
+removed sharedutils com/liskovsoft/sharedutils/rx/SchedulerProvider.java
+removed youtubeapi com/liskovsoft/googleapi/drive3/DriveApi.kt
+removed youtubeapi com/liskovsoft/googleapi/drive3/DriveApiHelper.kt
+removed youtubeapi com/liskovsoft/googleapi/drive3/DriveServiceInt.kt
+removed youtubeapi com/liskovsoft/googleapi/drive3/data/FileMetadata.kt
+removed youtubeapi com/liskovsoft/googleapi/drive3/data/GeneratedIds.kt
+removed youtubeapi com/liskovsoft/googleapi/drive3/data/ListResult.kt
+removed youtubeapi com/liskovsoft/googleapi/oauth2/OAuth2Api.java
+removed youtubeapi com/liskovsoft/googleapi/oauth2/OAuth2ApiHelper.java
+removed youtubeapi com/liskovsoft/googleapi/oauth2/OAuth2Service.java
+removed youtubeapi com/liskovsoft/googleapi/oauth2/impl/GoogleAccount.java
+removed youtubeapi com/liskovsoft/googleapi/oauth2/impl/GoogleSignInService.java
+removed youtubeapi com/liskovsoft/googleapi/oauth2/manager/OAuth2AccountManager.java
+removed youtubeapi com/liskovsoft/googleapi/oauth2/manager/OAuth2AccountManagerBase.java
+removed youtubeapi com/liskovsoft/googleapi/service/DriveService.kt
+removed youtubeapi com/liskovsoft/googleapi/service/YouTubeDataService.kt
+removed youtubeapi com/liskovsoft/googlecommon/common/helpers/tests/ApiKeys.java
+removed youtubeapi com/liskovsoft/googlecommon/common/helpers/tests/TestHelpers.java
+removed youtubeapi com/liskovsoft/googlecommon/common/helpers/tests/TestHelpersBase.java
+removed youtubeapi com/liskovsoft/youtubeapi/app/models/cached/PlayerDataCached.java
+removed youtubeapi com/liskovsoft/youtubeapi/app/playerdata/NSigData.kt
+removed youtubeapi com/liskovsoft/youtubeapi/app/playerdata/NSigExtractor.kt
+removed youtubeapi com/liskovsoft/youtubeapi/app/playerdata/PlayerUrlResolver.java
+removed youtubeapi com/liskovsoft/youtubeapi/app/playerdata/SigExtractor.kt
+removed youtubeapi com/liskovsoft/youtubeapi/app/potokencloud/Constants.kt
+removed youtubeapi com/liskovsoft/youtubeapi/app/potokencloud/PoTokenCloudApi.kt
+removed youtubeapi com/liskovsoft/youtubeapi/app/potokencloud/PoTokenCloudService.kt
+removed youtubeapi com/liskovsoft/youtubeapi/app/potokencloud2/Constants.kt
+removed youtubeapi com/liskovsoft/youtubeapi/app/potokencloud2/PoTokenCloudApi.kt
+removed youtubeapi com/liskovsoft/youtubeapi/app/potokencloud2/PoTokenCloudService.kt
+removed youtubeapi com/liskovsoft/youtubeapi/app/potokencloud2/PoTokenResponse.kt
+removed youtubeapi com/liskovsoft/youtubeapi/app/potokennp2/core/PoTokenProvider.java
+removed youtubeapi com/liskovsoft/youtubeapi/app/potokennp2/generators/PoTokenV8.kt
+removed youtubeapi com/liskovsoft/youtubeapi/app/potokennp2/generators/PoTokenWebView2.kt
+removed youtubeapi com/liskovsoft/youtubeapi/app/potokennp2/generators/PoTokenWebView3.kt
+removed youtubeapi com/liskovsoft/youtubeapi/app/potokennp2/misc/V8Wrapper.kt
+removed youtubeapi com/liskovsoft/youtubeapi/auth/V1/AuthApiHelper.java
+removed youtubeapi com/liskovsoft/youtubeapi/auth/V1/AuthService.java
+removed youtubeapi com/liskovsoft/youtubeapi/channelgroups/importing/pockettube/gen/Items.kt
+removed youtubeapi com/liskovsoft/youtubeapi/common/helpers/tests/ApiKeys.java
+removed youtubeapi com/liskovsoft/youtubeapi/formatbuilders/mpdbuilder/MPDParser.java
+removed youtubeapi com/liskovsoft/youtubeapi/formatbuilders/mpdbuilder/YouTubeMPDParser.java
+removed youtubeapi com/liskovsoft/youtubeapi/next/v1/WatchNextApi.java
+removed youtubeapi com/liskovsoft/youtubeapi/next/v1/WatchNextApiHelper.java
+removed youtubeapi com/liskovsoft/youtubeapi/next/v1/WatchNextServiceOld.java
+removed youtubeapi com/liskovsoft/youtubeapi/videoinfo/V1/VideoInfoApiSigned.java
+removed youtubeapi com/liskovsoft/youtubeapi/videoinfo/V1/VideoInfoApiUnsigned.java
+removed youtubeapi com/liskovsoft/youtubeapi/videoinfo/V1/VideoInfoServiceSigned.java
+removed youtubeapi com/liskovsoft/youtubeapi/videoinfo/V1/VideoInfoServiceUnsigned.java
+removed youtubeapi com/liskovsoft/youtubeapi/videoinfo/kt/VideoInfoApi.kt
+removed youtubeapi com/liskovsoft/youtubeapi/videoinfo/kt/gen/VideoInfoHelper.kt
+removed youtubeapi com/liskovsoft/youtubeapi/videoinfo/kt/gen/VideoInfoItems.kt
+removed youtubeapi com/liskovsoft/youtubeapi/videoinfo/kt/gen/VideoInfoResult.kt

@@ -47,7 +47,6 @@ object MusicSpotifyImport {
     private val idPattern = Regex("""(?:playlist/|playlist:)([A-Za-z0-9]+)""")
 
     suspend fun import(
-        context: Context,
         playlistUrl: String,
         onProgress: suspend (done: Int, total: Int) -> Unit
     ): Result<SpotifyImportResult> = withContext(Dispatchers.IO) {

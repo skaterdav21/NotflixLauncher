@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_vm_watch_from_rec_start">பதிவின் தொடக்கத்திலிருந்து பார்க்கவும்</string>
+    <string name="iptv_vm_rec_uses_connection">\"%1$s\"-ஐப் பதிவு செய்வது இந்த வழங்குநருக்கு ஒரு இணைப்பைப் பயன்படுத்துகிறது. இந்தச் சேனல் இயங்கவில்லை என்றால், உங்கள் கணக்கு ஒரு நேரத்தில் ஒன்றை மட்டுமே அனுமதிக்கலாம்.</string>
+    <string name="iptv_vm_top_favorites">பிடித்தவைகளின் மேலே ஏற்கனவே உள்ளது.</string>
+    <string name="iptv_vm_bottom_favorites">பிடித்தவைகளின் கீழே ஏற்கனவே உள்ளது.</string>
+    <string name="iptv_vm_top_group">இந்தக் குழுவின் மேலே ஏற்கனவே உள்ளது.</string>
+    <string name="iptv_vm_bottom_group">இந்தக் குழுவின் கீழே ஏற்கனவே உள்ளது.</string>
+    <string name="iptv_vm_rec_cancelled">பதிவு ரத்து செய்யப்பட்டது</string>
+    <string name="iptv_vm_series_stopped">\"%1$s\"-ஐப் பதிவு செய்வது நிறுத்தப்பட்டது</string>
+    <string name="iptv_vm_rec_stopped">பதிவு நின்றது. அது பதிவுகளில் உள்ளது.</string>
+    <string name="iptv_vm_already_recording">இந்தச் சேனல் ஏற்கனவே பதிவாகிக்கொண்டிருக்கிறது</string>
+    <string name="iptv_vm_rec_is_starting">இந்தப் பதிவு தொடங்குகிறது</string>
+    <string name="iptv_vm_rec_starting">\"%1$s\"-ஐப் பதிவு செய்யத் தொடங்குகிறது</string>
+    <string name="iptv_vm_rec_not_started">பதிவைத் தொடங்க முடியவில்லை</string>
+    <string name="iptv_vm_rec_until_low">%2$s வரை \"%1$s\"-ஐப் பதிவு செய்கிறது. சேமிப்பு குறைவாக உள்ளது, எனவே இது முன்கூட்டியே நிற்கலாம்.</string>
+    <string name="iptv_vm_rec_until">%2$s வரை \"%1$s\"-ஐப் பதிவு செய்கிறது</string>
+    <string name="iptv_vm_storage_unavailable">சேமிப்பு கிடைக்கவில்லை</string>
+    <string name="iptv_vm_rec_start_failed">\"%1$s\"-ஐப் பதிவு செய்யத் தொடங்க முடியவில்லை: %2$s</string>
+</resources>

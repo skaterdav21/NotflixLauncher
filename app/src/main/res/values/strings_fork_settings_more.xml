@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Music settings and Emby sign-in; also nuTube background play, the YouTube tab order hint and the side menu name dialog. -->
+    <string name="music_mx_emby_couldnt_connect">Couldn\'t connect.</string>
+    <string name="music_mx_emby_title">Emby / Jellyfin music</string>
+    <string name="music_mx_emby_intro">Signs in to your server and lists its music albums in the Library. Your password is used once and is not saved; only the access token is kept.</string>
+    <string name="music_mx_emby_server">Server</string>
+    <string name="music_mx_emby_username">Username</string>
+    <string name="music_mx_emby_password">Password</string>
+    <string name="music_mx_connecting">Connecting…</string>
+    <string name="music_mx_connect">Connect</string>
+    <string name="music_mx_cancel">Cancel</string>
+    <string name="music_mx_disconnect">Disconnect</string>
+    <string name="music_mx_emby_connected">Connected to %1$s (%2$s)</string>
+    <string name="music_mx_emby_card">Your music on an Emby or Jellyfin server. The video side of these servers is under Sources; this adds their music.</string>
+    <string name="music_mx_open">Open</string>
+    <string name="music_mx_setup">Setup</string>
+    <string name="music_mx_off">Off</string>
+    <string name="music_mx_on">On</string>
+    <string name="music_mx_gapless">Gapless</string>
+    <string name="music_mx_fade">Fade %1$ds</string>
+    <string name="music_mx_eq_detail">Seven-band EQ · Music profile</string>
+    <string name="music_mx_eq_hint">Focus a band and press Up/Down to adjust it · OK resets that band</string>
+    <string name="music_mx_h_playback">Playback</string>
+    <string name="music_mx_h_sound">Sound</string>
+    <string name="music_mx_h_downloads">Downloads</string>
+    <string name="music_mx_h_home">Home</string>
+    <string name="music_mx_h_timer">Timer</string>
+    <string name="music_mx_quality_detail">%1$s · applies to new downloads.</string>
+    <string name="music_mx_folder_title">Save Copies to a Folder</string>
+    <string name="music_mx_folder_on">On · new downloads are also copied here</string>
+    <string name="music_mx_folder_off">Off · choose a folder to reach downloads from outside the app</string>
+    <string name="music_mx_folder_stop">Stop Saving Copies to the Folder</string>
+    <string name="music_mx_folder_stop_detail">Downloads stay in the app. Files already copied are kept.</string>
+    <string name="music_mx_timer_minutes">%1$dm</string>
+    <string name="launcher_mx_onetube_bg_title">Keep playing in the background</string>
+    <string name="launcher_mx_onetube_bg_sub">nuTube audio continues in the background while you navigate Notflix.</string>
+    <string name="launcher_mx_tab_order_hint">Up and Down choose a tab. Press OK to pick it up, move it, then OK to put it down. Back when you\'re done.</string>
+    <string name="launcher_mx_menu_rename_a11y">Rename in the side menu</string>
+    <string name="launcher_mx_menu_name_title">Name in the Side Menu</string>
+    <string name="launcher_mx_save">Save</string>
+    <string name="launcher_mx_use_app_name">Use the App\'s Name</string>
+    <string name="launcher_mx_close">Close</string>
+</resources>

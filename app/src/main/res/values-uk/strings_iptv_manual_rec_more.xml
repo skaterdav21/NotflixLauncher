@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_mr_pick_days">Виберіть дні</string>
+    <string name="iptv_mr_every_day">Щодня</string>
+    <string name="iptv_mr_weekdays">У будні</string>
+    <string name="iptv_mr_weekends">У вихідні</string>
+    <string name="iptv_mr_today">Сьогодні</string>
+    <string name="iptv_mr_tomorrow">Завтра</string>
+    <string name="iptv_mr_len_min">%1$d хв</string>
+    <string name="iptv_mr_len_h">%1$d год</string>
+    <string name="iptv_mr_len_h_min">%1$d год %2$d хв</string>
+    <string name="iptv_mr_repeat">Повторювати</string>
+    <string name="iptv_mr_day">День</string>
+    <string name="iptv_mr_length">Тривалість</string>
+    <string name="iptv_mr_name">Назва</string>
+    <string name="iptv_mr_ends_at">Закінчується о %1$s. Додаються ваші часи «Починати запис раніше» та «Продовжувати запис після».</string>
+    <string name="iptv_mr_need_day">Виберіть щонайменше один день для повтору.</string>
+    <string name="iptv_mr_time_passed">Цей час уже минув. Виберіть пізніший день або час.</string>
+    <string name="iptv_mr_bad_time">Не вдалося прочитати «%1$s» як час. Спробуйте 8:30 PM або 20:30.</string>
+    <string name="iptv_mr_set">Задати</string>
+</resources>

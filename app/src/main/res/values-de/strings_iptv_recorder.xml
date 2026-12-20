@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_recorder_could_not_start">Aufnahme von „%1$s“ konnte nicht gestartet werden: %2$s</string>
+    <string name="iptv_recorder_no_space">Nicht genug Speicherplatz, um „%1$s“ aufzunehmen</string>
+    <string name="iptv_recorder_network_nearly_full">Der Netzwerkordner ist fast voll (%1$s frei), also könnte „%2$s“ früh enden</string>
+    <string name="iptv_recorder_network_unreachable">Der Netzwerkordner ist gerade nicht erreichbar (%1$s). „%2$s“ nimmt auf diesem Gerät auf und wird kopiert, sobald er wieder da ist</string>
+    <string name="iptv_recorder_recording_elsewhere_stop">Das wird auf einem anderen TV aufgenommen: Beende es dort</string>
+    <string name="iptv_recorder_recording_elsewhere_delete">Das wird noch auf einem anderen TV aufgenommen: Lösche es, sobald es fertig ist</string>
+    <string name="iptv_recorder_names_not_refreshed">Aufnahmenamen konnten aus dem Netzwerkordner nicht aktualisiert werden. Öffne Aufnahmen erneut</string>
+    <string name="iptv_recorder_already_moving">Aufnahmen werden bereits verschoben: Warte, bis es fertig ist</string>
+    <string name="iptv_recorder_nothing_to_move">Nichts zu verschieben: bereits auf %1$s</string>
+    <string name="iptv_recorder_not_enough_room">Nicht genug Platz auf %1$s: braucht %2$s, %3$s frei</string>
+    <string name="iptv_recorder_title_problem">„%1$s“: %2$s</string>
+    <string name="iptv_recorder_deleted_oldest">Speicher knapp: älteste Aufnahme „%1$s“ gelöscht</string>
+    <string name="iptv_recorder_storage_unavailable">Speicher nicht verfügbar</string>
+</resources>

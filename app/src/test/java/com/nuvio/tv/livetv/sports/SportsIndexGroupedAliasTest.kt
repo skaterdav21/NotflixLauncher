@@ -9,6 +9,9 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.SQLiteMode
+import com.nuvio.tv.livetv.data.revision
+import com.nuvio.tv.livetv.data.sportsRowsInfo
+import com.nuvio.tv.livetv.data.sportsRowsWords
 
 /** Compare the actual index with a direct full-guide boolean oracle, including traversal order. */
 @RunWith(RobolectricTestRunner::class)

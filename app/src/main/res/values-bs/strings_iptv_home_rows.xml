@@ -119,4 +119,6 @@
     <string name="home_rows_recordings_title">Snimci</string>
     <string name="home_rows_pick_recordings_hint">Serije koje ste snimili s Live TV-a, najnovije prve</string>
     <string name="home_rows_options_saved_subtitle">Spremljeni red</string>
+    <string name="iptv_home_row_live_tv">\"Live TV\"</string>
+    <string name="iptv_home_row_next">Sljedeće: %1$s %2$s</string>
 </resources>

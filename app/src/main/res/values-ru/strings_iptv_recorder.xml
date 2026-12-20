@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_recorder_could_not_start">Не удалось начать запись «%1$s»: %2$s</string>
+    <string name="iptv_recorder_no_space">Не хватает места для записи «%1$s»</string>
+    <string name="iptv_recorder_network_nearly_full">Сетевая папка почти заполнена (свободно %1$s), поэтому «%2$s» может остановиться раньше</string>
+    <string name="iptv_recorder_network_unreachable">Сейчас не удаётся связаться с сетевой папкой (%1$s). «%2$s» записывается на этом устройстве и будет скопирована, когда папка вернётся</string>
+    <string name="iptv_recorder_recording_elsewhere_stop">Это записывается на другом ТВ: остановите запись там</string>
+    <string name="iptv_recorder_recording_elsewhere_delete">Это всё ещё записывается на другом ТВ: удалите, когда запись завершится</string>
+    <string name="iptv_recorder_names_not_refreshed">Не удалось обновить названия записей из сетевой папки. Попробуйте снова открыть «Записи»</string>
+    <string name="iptv_recorder_already_moving">Записи уже перемещаются: дождитесь завершения</string>
+    <string name="iptv_recorder_nothing_to_move">Перемещать нечего: уже на %1$s</string>
+    <string name="iptv_recorder_not_enough_room">Не хватает места на %1$s: нужно %2$s, свободно %3$s</string>
+    <string name="iptv_recorder_title_problem">«%1$s»: %2$s</string>
+    <string name="iptv_recorder_deleted_oldest">Мало места: удалена самая старая запись «%1$s»</string>
+    <string name="iptv_recorder_storage_unavailable">хранилище недоступно</string>
+</resources>

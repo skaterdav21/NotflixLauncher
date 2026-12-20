@@ -197,4 +197,10 @@
     <string name="iptv_od_moving_stop">Áthelyezés leállítása</string>
     <string name="iptv_od_moving_keep">Folytatás</string>
     <string name="iptv_od_not_connected">Nincs csatlakoztatva · csatlakoztasd: %1$s</string>
+    <string name="iptv_on_demand_choose_version">Válassz verziót</string>
+    <string name="iptv_on_demand_choose_version_hint">A szolgáltatód ezt a címet többször is tartalmazza.</string>
+    <string name="iptv_on_demand_search_row">\"On Demand\"</string>
+    <string name="iptv_on_demand_kind_series">Sorozat</string>
+    <string name="iptv_on_demand_kind_movie">Film</string>
+    <string name="iptv_od_dl_folder_failed">Nem sikerült megnyitni a letöltési mappát.</string>
 </resources>

@@ -54,7 +54,7 @@ class ButtonKeyEventHandler(
         scheduler = scheduler,
         timingConfig = repository.currentSnapshot().timingConfig,
         onPassthroughBack = { source ->
-            actionExecutor.executePassthroughBack(source)
+            actionExecutor.executePassthroughBack()
         },
         onActionResolved = { gesture ->
             actionExecutor.execute(gesture.action)

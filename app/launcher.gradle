@@ -60,6 +60,13 @@ def releaseType = android.buildTypes.getByName("release")
 releaseType.buildConfigField("String", "SUPABASE_URL", "\"${launcherSupabase("NUVIO_SUPABASE_URL", launcherDefaultSupabaseUrl, releaseSources)}\"".toString())
 releaseType.buildConfigField("String", "SUPABASE_ANON_KEY", "\"${launcherSupabase("NUVIO_SUPABASE_ANON_KEY", launcherDefaultSupabaseAnonKey, releaseSources)}\"".toString())
 
+// Episode ratings (episode cards, the show page's ratings section) come from SeriesGraph, the service NuvioTV's apps
+// use. Its address was only ever set by a secret this repo never had, so every build asked http://localhost/ and no
+// episode showed a rating. Same lookup order as above, with the public service as the fallback.
+def launcherDefaultSeriesGraphUrl = "https://seriesgraph.com/"
+debugType.buildConfigField("String", "IMDB_RATINGS_API_BASE_URL", "\"${launcherSupabase("IMDB_RATINGS_API_BASE_URL", launcherDefaultSeriesGraphUrl, debugSources)}\"".toString())
+releaseType.buildConfigField("String", "IMDB_RATINGS_API_BASE_URL", "\"${launcherSupabase("IMDB_RATINGS_API_BASE_URL", launcherDefaultSeriesGraphUrl, releaseSources)}\"".toString())
+
 // On-device ADB client used by the phone-driven Home button setup (runs the commands on this TV).
 dependencies.add("fullImplementation", "com.github.MuntashirAkon:libadb-android:3.0.0")
 // libadb-android only exposes BouncyCastle at runtime; used to create the ADB identity cert.
@@ -164,4 +171,11 @@ if (devAbi) {
     def goTask = otherAbi == "arm64-v8a" ? "compileHttpTunnelArm64" : "compileHttpTunnelArm"
     rootProject.findProject(":vpn-android")?.tasks?.matching { it.name == goTask }?.configureEach { enabled = false }
     tasks.matching { it.name == "buildRecordingComskip${otherAbi.replace("-", "_")}" }.configureEach { enabled = false }
+}
+// Unit tests: Gradle's 512 MB default heap ran out about 700 classes in (the Robolectric and Live TV tests), and an
+// OutOfMemoryError in the test worker hangs the whole run instead of failing it. A fresh test JVM every 150 classes
+// keeps what one test leaks from reaching the next ones.
+tasks.withType(Test).configureEach {
+    maxHeapSize = "3g"
+    forkEvery = 150
 }

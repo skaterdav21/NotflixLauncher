@@ -44,6 +44,116 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
+import com.nuvio.tv.data.local.resetBufferSettingsToDefaults
+import com.nuvio.tv.data.local.resetNetworkSettingsToDefaults
+import com.nuvio.tv.data.local.resetStreamQualityRules
+import com.nuvio.tv.data.local.resetSubtitleAppearance
+import com.nuvio.tv.data.local.setAdaptiveVodBufferEnabled
+import com.nuvio.tv.data.local.setAllowLargeTargetBuffer
+import com.nuvio.tv.data.local.setAudioOutputChannels
+import com.nuvio.tv.data.local.setAutoSkipSegmentTypeEnabled
+import com.nuvio.tv.data.local.setBufferBackBufferDurationMs
+import com.nuvio.tv.data.local.setBufferBudgetManaged
+import com.nuvio.tv.data.local.setBufferEngineEnabled
+import com.nuvio.tv.data.local.setBufferForPlaybackAfterRebufferMs
+import com.nuvio.tv.data.local.setBufferForPlaybackMs
+import com.nuvio.tv.data.local.setBufferMaxBufferMs
+import com.nuvio.tv.data.local.setBufferMinBufferMs
+import com.nuvio.tv.data.local.setBufferRetainBackBufferFromKeyframe
+import com.nuvio.tv.data.local.setBufferTargetSizeMb
+import com.nuvio.tv.data.local.setChapterTitleEnabled
+import com.nuvio.tv.data.local.setDecoderPriority
+import com.nuvio.tv.data.local.setDownmixEnabled
+import com.nuvio.tv.data.local.setDownmixLfeLevel
+import com.nuvio.tv.data.local.setDv5ToDv81Enabled
+import com.nuvio.tv.data.local.setDv7HandlingMode
+import com.nuvio.tv.data.local.setDv7LibdoviModeOverride
+import com.nuvio.tv.data.local.setDv7ToDv81PreserveMappingEnabled
+import com.nuvio.tv.data.local.setExoChaptersEnabled
+import com.nuvio.tv.data.local.setExternalPlayerForwardSubtitles
+import com.nuvio.tv.data.local.setExternalPlayerSendSkipSegments
+import com.nuvio.tv.data.local.setForceOpticalPassthrough
+import com.nuvio.tv.data.local.setFrameRateMatchingMode
+import com.nuvio.tv.data.local.setInternalPlayerEngine
+import com.nuvio.tv.data.local.setLibassRenderMode
+import com.nuvio.tv.data.local.setLibassRenderScale
+import com.nuvio.tv.data.local.setLibassRenderType
+import com.nuvio.tv.data.local.setLoadingOverlayEnabled
+import com.nuvio.tv.data.local.setMaintainOriginalAudioOnDownmix
+import com.nuvio.tv.data.local.setMpvHardwareDecodeMode
+import com.nuvio.tv.data.local.setMpvHi10pGnextSoftwareFallbackEnabled
+import com.nuvio.tv.data.local.setNextEpisodeThresholdMinutesBeforeEnd
+import com.nuvio.tv.data.local.setNextEpisodeThresholdMode
+import com.nuvio.tv.data.local.setNextEpisodeThresholdPercent
+import com.nuvio.tv.data.local.setNightMode
+import com.nuvio.tv.data.local.setNuvioPerformanceModeEnabled
+import com.nuvio.tv.data.local.setOsdClockEnabled
+import com.nuvio.tv.data.local.setParallelChunkSizeKb
+import com.nuvio.tv.data.local.setParallelConnectionCount
+import com.nuvio.tv.data.local.setParallelNetworkEnabled
+import com.nuvio.tv.data.local.setParentalGuideEnabled
+import com.nuvio.tv.data.local.setPauseOverlayEnabled
+import com.nuvio.tv.data.local.setPlayerPreference
+import com.nuvio.tv.data.local.setPostPlayMovieThresholdPercent
+import com.nuvio.tv.data.local.setPostPlayRecommendationsEnabled
+import com.nuvio.tv.data.local.setPreferredAudioLanguage
+import com.nuvio.tv.data.local.setPreloadNextEpisodeSources
+import com.nuvio.tv.data.local.setRememberAudioDelayPerDevice
+import com.nuvio.tv.data.local.setRememberVideoZoom
+import com.nuvio.tv.data.local.setResolutionMatchingEnabled
+import com.nuvio.tv.data.local.setBestMatch
+import com.nuvio.tv.data.local.setSecondaryPreferredAudioLanguage
+import com.nuvio.tv.data.local.setShowPlayerLoadingStatus
+import com.nuvio.tv.data.local.setSkipIntroEnabled
+import com.nuvio.tv.data.local.setSkipSilence
+import com.nuvio.tv.data.local.setStillWatchingEnabled
+import com.nuvio.tv.data.local.setStillWatchingEpisodeThreshold
+import com.nuvio.tv.data.local.setStreamAutoPlayFallbackMaxSources
+import com.nuvio.tv.data.local.setStreamAutoPlayFallbackOnFailure
+import com.nuvio.tv.data.local.setStreamAutoPlayFallbackStartupTimeoutSeconds
+import com.nuvio.tv.data.local.setStreamAutoPlayMode
+import com.nuvio.tv.data.local.setStreamAutoPlayNextEpisodeEnabled
+import com.nuvio.tv.data.local.setStreamAutoPlayNextEpisodeFallbackEnabled
+import com.nuvio.tv.data.local.setStreamAutoPlayPreferBingeGroupForNextEpisode
+import com.nuvio.tv.data.local.setStreamAutoPlayRegex
+import com.nuvio.tv.data.local.setStreamAutoPlayReuseBingeGroup
+import com.nuvio.tv.data.local.setStreamAutoPlaySelectedAddons
+import com.nuvio.tv.data.local.setStreamAutoPlaySelectedPlugins
+import com.nuvio.tv.data.local.setStreamAutoPlaySource
+import com.nuvio.tv.data.local.setStreamAutoPlayTimeoutSeconds
+import com.nuvio.tv.data.local.setStreamListSort
+import com.nuvio.tv.data.local.setStreamLowQualityGroups
+import com.nuvio.tv.data.local.setStreamQualityRules
+import com.nuvio.tv.data.local.setStreamReuseLastLinkCacheHours
+import com.nuvio.tv.data.local.setStreamReuseLastLinkEnabled
+import com.nuvio.tv.data.local.setStripHdr10PlusSei
+import com.nuvio.tv.data.local.setSubtitleBackgroundColor
+import com.nuvio.tv.data.local.setSubtitleBackgroundRadius
+import com.nuvio.tv.data.local.setSubtitleBold
+import com.nuvio.tv.data.local.setSubtitleFontId
+import com.nuvio.tv.data.local.setSubtitleHdrBrightness
+import com.nuvio.tv.data.local.setSubtitleHdrDimPlayerControls
+import com.nuvio.tv.data.local.setSubtitleHdrStyleEnabled
+import com.nuvio.tv.data.local.setSubtitleHdrTextColor
+import com.nuvio.tv.data.local.setSubtitleOrganizationMode
+import com.nuvio.tv.data.local.setSubtitleOutlineColor
+import com.nuvio.tv.data.local.setSubtitleOutlineEnabled
+import com.nuvio.tv.data.local.setSubtitleOutlineWidth
+import com.nuvio.tv.data.local.setSubtitleSecondaryLanguage
+import com.nuvio.tv.data.local.setSubtitleShadowEnabled
+import com.nuvio.tv.data.local.setSubtitleShadowOpacity
+import com.nuvio.tv.data.local.setSubtitleShadowSize
+import com.nuvio.tv.data.local.setSubtitleShowOnlyPreferredLanguages
+import com.nuvio.tv.data.local.setSubtitleStripSdh
+import com.nuvio.tv.data.local.setSubtitleTextColor
+import com.nuvio.tv.data.local.setSubtitleVerticalOffset
+import com.nuvio.tv.data.local.setTunnelingEnabled
+import com.nuvio.tv.data.local.setUseForcedSubtitles
+import com.nuvio.tv.data.local.setUseParallelConnections
+import com.nuvio.tv.data.local.setVodCacheEnabled
+import com.nuvio.tv.data.local.setVodCacheSizeMb
+import com.nuvio.tv.data.local.setVodCacheSizeMode
+import com.nuvio.tv.data.local.updateMemorySettings
 
 @HiltViewModel
 class PlaybackSettingsViewModel @Inject constructor(
@@ -646,8 +756,8 @@ class PlaybackSettingsViewModel @Inject constructor(
         playerSettingsDataStore.setPreloadNextEpisodeSources(enabled)
     }
 
-    suspend fun setSearchSourcesBeforePlay(enabled: Boolean) {
-        playerSettingsDataStore.setSearchSourcesBeforePlay(enabled)
+    suspend fun setBestMatch(enabled: Boolean) {
+        playerSettingsDataStore.setBestMatch(enabled)
     }
 
     suspend fun setStillWatchingEnabled(enabled: Boolean) {

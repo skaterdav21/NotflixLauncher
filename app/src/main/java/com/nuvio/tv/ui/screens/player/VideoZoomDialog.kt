@@ -3,6 +3,16 @@
 package com.nuvio.tv.ui.screens.player
 
 import com.nuvio.tv.mobile.mobileTap
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.MutableTransitionState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
+import com.nuvio.tv.ui.util.towardEnd
+import kotlinx.coroutines.delay
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -54,8 +64,9 @@ import kotlin.math.roundToInt
 
 /**
  * Manual zoom (adapted from TuvoraTV, GPL-3.0): width, height and position on top of the aspect mode, one D-pad row per
- * axis. A Dialog (like the speed picker) so it owns focus and Back; the window is NOT dimmed and the
- * card sits at the bottom, because the whole point is watching the picture change while adjusting.
+ * axis. It slides in from the right like the chapters, episodes and sources panels and is styled like them, but
+ * stays a Dialog (like the speed picker) so it owns focus and Back. There is no scrim and the window is NOT dimmed,
+ * because the whole point is watching the picture change while adjusting.
  */
 @Composable
 internal fun VideoZoomDialog(
@@ -65,98 +76,125 @@ internal fun VideoZoomDialog(
     onDismiss: () -> Unit,
 ) {
     val firstFocus = remember { FocusRequester() }
+    val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val shown = remember { MutableTransitionState(false).apply { targetState = true } }
+    var closing by remember { mutableStateOf(false) }
+    val close: () -> Unit = { if (!closing) { closing = true; shown.targetState = false } }
+    // Dismiss once the panel has slid out, so it leaves the way it came in.
+    LaunchedEffect(shown.isIdle, shown.currentState) {
+        if (closing && shown.isIdle && !shown.currentState) onDismiss()
+    }
     LaunchedEffect(Unit) {
+        delay(PANEL_SLIDE_MS.toLong())
         runCatching { firstFocus.requestFocus() }
     }
 
     Dialog(
-        onDismissRequest = onDismiss,
+        onDismissRequest = close,
         properties = DialogProperties(usePlatformDefaultWidth = false),
     ) {
         (LocalView.current.parent as? DialogWindowProvider)?.window?.setDimAmount(0f)
-        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
-            Column(
-                modifier = Modifier
-                    .padding(bottom = NuvioTheme.spacing.xl)
-                    .width(560.dp)
-                    .clip(RoundedCornerShape(NuvioTheme.radii.xl))
-                    .background(NuvioTheme.colors.BackgroundElevated.copy(alpha = 0.94f))
-                    .padding(NuvioTheme.spacing.lg),
-                verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
+        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.CenterEnd) {
+            AnimatedVisibility(
+                visibleState = shown,
+                enter = slideInHorizontally(tween(PANEL_SLIDE_MS)) { it.towardEnd(isRtl) },
+                exit = slideOutHorizontally(tween(PANEL_SLIDE_MS)) { it.towardEnd(isRtl) },
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        text = stringResource(R.string.player_zoom_title),
-                        style = MaterialTheme.typography.titleMedium,
-                        color = NuvioTheme.colors.TextPrimary,
-                        modifier = Modifier.weight(1f),
-                    )
-                    Text(
-                        text = VideoZoomPolicy.scaleLabel(zoom),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = NuvioTheme.colors.TextSecondary,
-                    )
-                }
-                ZoomRow(
-                    label = stringResource(R.string.player_zoom_both),
-                    value = VideoZoomPolicy.scaleLabel(zoom),
-                    onDecrease = { onAdjust(VideoZoomAxis.Both, -1) },
-                    onIncrease = { onAdjust(VideoZoomAxis.Both, +1) },
-                    decreaseModifier = Modifier.focusRequester(firstFocus),
-                )
-                ZoomRow(
-                    label = stringResource(R.string.player_zoom_width),
-                    value = percent(zoom.scaleX),
-                    onDecrease = { onAdjust(VideoZoomAxis.Width, -1) },
-                    onIncrease = { onAdjust(VideoZoomAxis.Width, +1) },
-                )
-                ZoomRow(
-                    label = stringResource(R.string.player_zoom_height),
-                    value = percent(zoom.scaleY),
-                    onDecrease = { onAdjust(VideoZoomAxis.Height, -1) },
-                    onIncrease = { onAdjust(VideoZoomAxis.Height, +1) },
-                )
-                ZoomRow(
-                    label = stringResource(R.string.player_zoom_position_horizontal),
-                    value = signedPercent(zoom.panX),
-                    onDecrease = { onAdjust(VideoZoomAxis.PanX, -1) },
-                    onIncrease = { onAdjust(VideoZoomAxis.PanX, +1) },
-                )
-                ZoomRow(
-                    label = stringResource(R.string.player_zoom_position_vertical),
-                    value = signedPercent(zoom.panY),
-                    onDecrease = { onAdjust(VideoZoomAxis.PanY, -1) },
-                    onIncrease = { onAdjust(VideoZoomAxis.PanY, +1) },
-                )
-                Spacer(Modifier.size(NuvioTheme.spacing.xs))
-                Card(
-                    onClick = onReset,
-                    modifier = Modifier.mobileTap(onClick = { onReset() }).fillMaxWidth(),
-                    colors = CardDefaults.colors(
-                        containerColor = NuvioTheme.colors.BackgroundCard,
-                        focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                    ),
-                    border = CardDefaults.border(
-                        focusedBorder = androidx.tv.material3.Border(
-                            border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                            shape = RoundedCornerShape(10.dp),
-                        ),
-                    ),
-                    shape = CardDefaults.shape(shape = RoundedCornerShape(10.dp)),
-                    // No focus zoom: the panel clips to its rounded corners, so a scaled-up card would be cut off at the edges.
-                    scale = CardDefaults.scale(focusedScale = 1f, pressedScale = 1f),
+                Column(
+                    modifier = Modifier
+                        .fillMaxHeight()
+                        .width(520.dp)
+                        .clip(RoundedCornerShape(topStart = NuvioTheme.spacing.lg, bottomStart = NuvioTheme.spacing.lg))
+                        .background(NuvioTheme.colors.BackgroundElevated)
+                        .padding(NuvioTheme.spacing.xl),
+                    verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
                 ) {
-                    Text(
-                        text = stringResource(R.string.player_zoom_reset),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = NuvioTheme.colors.TextPrimary,
-                        modifier = Modifier.padding(horizontal = NuvioTheme.spacing.lg, vertical = 12.dp),
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = stringResource(R.string.player_zoom_title),
+                                style = MaterialTheme.typography.headlineSmall,
+                                color = NuvioTheme.colors.TextPrimary,
+                            )
+                            Text(
+                                text = VideoZoomPolicy.scaleLabel(zoom),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = NuvioTheme.colors.TextSecondary,
+                            )
+                        }
+                        DialogButton(
+                            text = stringResource(R.string.episodes_panel_close),
+                            onClick = close,
+                            isPrimary = false,
+                        )
+                    }
+                    Spacer(Modifier.size(NuvioTheme.spacing.sm))
+                    ZoomRow(
+                        label = stringResource(R.string.player_zoom_both),
+                        value = VideoZoomPolicy.scaleLabel(zoom),
+                        onDecrease = { onAdjust(VideoZoomAxis.Both, -1) },
+                        onIncrease = { onAdjust(VideoZoomAxis.Both, +1) },
+                        decreaseModifier = Modifier.focusRequester(firstFocus),
                     )
+                    ZoomRow(
+                        label = stringResource(R.string.player_zoom_width),
+                        value = percent(zoom.scaleX),
+                        onDecrease = { onAdjust(VideoZoomAxis.Width, -1) },
+                        onIncrease = { onAdjust(VideoZoomAxis.Width, +1) },
+                    )
+                    ZoomRow(
+                        label = stringResource(R.string.player_zoom_height),
+                        value = percent(zoom.scaleY),
+                        onDecrease = { onAdjust(VideoZoomAxis.Height, -1) },
+                        onIncrease = { onAdjust(VideoZoomAxis.Height, +1) },
+                    )
+                    ZoomRow(
+                        label = stringResource(R.string.player_zoom_position_horizontal),
+                        value = signedPercent(zoom.panX),
+                        onDecrease = { onAdjust(VideoZoomAxis.PanX, -1) },
+                        onIncrease = { onAdjust(VideoZoomAxis.PanX, +1) },
+                    )
+                    ZoomRow(
+                        label = stringResource(R.string.player_zoom_position_vertical),
+                        value = signedPercent(zoom.panY),
+                        onDecrease = { onAdjust(VideoZoomAxis.PanY, -1) },
+                        onIncrease = { onAdjust(VideoZoomAxis.PanY, +1) },
+                    )
+                    Spacer(Modifier.size(NuvioTheme.spacing.xs))
+                    Card(
+                        onClick = onReset,
+                        modifier = Modifier.mobileTap(onClick = { onReset() }).fillMaxWidth(),
+                        colors = CardDefaults.colors(
+                            containerColor = NuvioTheme.colors.BackgroundCard,
+                            focusedContainerColor = NuvioTheme.colors.FocusBackground,
+                        ),
+                        border = CardDefaults.border(
+                            focusedBorder = androidx.tv.material3.Border(
+                                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
+                                shape = RoundedCornerShape(NuvioTheme.radii.xl),
+                            ),
+                        ),
+                        shape = CardDefaults.shape(shape = RoundedCornerShape(NuvioTheme.radii.xl)),
+                        scale = CardDefaults.scale(focusedScale = 1.01f),
+                    ) {
+                        Text(
+                            text = stringResource(R.string.player_zoom_reset),
+                            style = MaterialTheme.typography.titleMedium,
+                            color = NuvioTheme.colors.TextPrimary,
+                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+                        )
+                    }
                 }
             }
         }
     }
 }
+
+private const val PANEL_SLIDE_MS = 220
 
 @Composable
 private fun ZoomRow(
@@ -167,13 +205,17 @@ private fun ZoomRow(
     decreaseModifier: Modifier = Modifier,
 ) {
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(NuvioTheme.radii.xl))
+            .background(NuvioTheme.colors.BackgroundCard)
+            .padding(horizontal = 14.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
     ) {
         Text(
             text = label,
-            style = MaterialTheme.typography.bodyLarge,
+            style = MaterialTheme.typography.titleMedium,
             color = NuvioTheme.colors.TextPrimary,
             modifier = Modifier.weight(1f),
         )

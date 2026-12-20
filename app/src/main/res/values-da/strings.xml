@@ -6,6 +6,7 @@
     <string name="type_series">Serie</string>
     <string name="type_series_plural">Serier</string>
     <string name="type_unknown">Ukendt</string>
+
     <string name="web_manage_addons_title">Administrer addons</string>
     <string name="web_manage_addons_subtitle">Administrer addons, kataloger og samlinger</string>
     <string name="web_manage_addons_only_subtitle">Installer eller fjern add-ons</string>
@@ -94,18 +95,20 @@
     <string name="web_import_error_source_missing_trakt_id">Samling \"{collection}\", mappe \"{folder}\", kilde {index}: manglende Trakt-liste-ID</string>
     <string name="web_import_success">Importerede {count} samling(er). Gennemgå og tryk Gem ændringer for at anvende.</string>
     <string name="web_import_invalid_json">Ugyldig JSON</string>
+
     <string name="home_no_addons">Ingen addons installeret. Tilføj en for at komme i gang.</string>
     <string name="home_no_catalog_addons">Ingen katalog-addons installeret. Installer en katalog-addon for at se indhold.</string>
     <string name="auth_notice_nuvio_logged_out">Du er blevet logget ud af Notflix. Log venligst ind igen.</string>
     <string name="auth_notice_trakt_logged_out">Du er blevet logget ud af Trakt. Tilslut venligst igen.</string>
     <string name="error_generic">Der opstod en fejl</string>
+
     <string name="action_retry">Prøv igen</string>
     <string name="error_state_generic_issue">Noget gik galt.</string>
     <string name="error_state_possible_fix">Mulig løsning: %1$s</string>
     <string name="error_state_fix_retry_soon">prøv igen om et øjeblik.</string>
     <string name="error_state_issue_no_metadata_any_addon">Dette id kunne ikke indlæse detaljer, fordi ingen af de installerede addons returnerede metadata.</string>
     <string name="error_state_fix_no_metadata_any_addon">prøv en anden addon, deaktivér \"Foretræk ekstern meta-addon\" i layoutindstillinger, eller bekræft at en installeret addon understøtter dette id.</string>
-    <string name="error_state_prefix_no_supported_metadata">Ingen installeret addon understøtter metadata for </string>
+    <string name="error_state_prefix_no_supported_metadata">"Ingen installeret addon understøtter metadata for "</string>
     <string name="error_state_prefix_no_addon_for_id">Ingen installeret addon kunne levere metadata for id=</string>
     <string name="error_state_fix_no_supported_metadata">installer eller opdater en addon der understøtter denne indholdstype, og prøv derefter igen.</string>
     <string name="error_state_prefix_tried_meta_addons">Afprøvede meta-addons:</string>
@@ -132,6 +135,7 @@
     <string name="error_stream_tried_none">Afprøvede stream-addons: %1$s. Ingen af dem returnerede streams for id=%2$s (type=%3$s).</string>
     <string name="error_stream_tried_generic">Afprøvede stream-addons: %1$s. Streams kunne ikke indlæses for id=%2$s (type=%3$s).</string>
     <string name="error_stream_tried_issues">Afprøvede stream-addons: %1$s. Streams kunne ikke indlæses for id=%2$s (type=%3$s). Problemer: %4$s.</string>
+
     <string name="continue_watching">Fortsæt med at se</string>
     <string name="cw_upcoming">Kommende</string>
     <string name="cw_next_up">Næste</string>
@@ -165,6 +169,7 @@
     <string name="catalog_from_addon">fra %1$s</string>
     <string name="action_see_all">Se alle</string>
     <string name="action_load_more">Indlæs mere</string>
+
     <string name="hero_creator">Skaber: %1$s</string>
     <string name="hero_director">Instruktør: %1$s</string>
     <string name="hero_writer">Forfatter: %1$s</string>
@@ -205,6 +210,7 @@
     <string name="detail_marked_episodes_watched">Episoder markeret som set: %1$d</string>
     <string name="detail_marked_episodes_unwatched">Episoder markeret som ikke set: %1$d</string>
     <string name="detail_marked_previous_watched">Tidligere episoder markeret som set: %1$d</string>
+
     <string name="detail_btn_play">Afspil</string>
     <string name="detail_btn_resume">Genoptag</string>
     <string name="detail_btn_play_episode">Afspil S%1$d E%2$d</string>
@@ -290,14 +296,17 @@
     <string name="detail_lists_subtitle">Vælg hvilke lister der skal inkludere denne titel.</string>
     <string name="action_save">Gem</string>
     <string name="action_saving">Gemmer…</string>
+
     <string name="appearance_language">App-sprog</string>
     <string name="appearance_language_subtitle">Tilsidesæt systemsproget</string>
     <string name="appearance_language_system">Systemstandard</string>
     <string name="appearance_language_dialog_title">Vælg sprog</string>
     <string name="appearance_language_restart_hint">Genstart appen for at anvende sprogændringen.</string>
+
     <string name="appearance_font">App-skrifttype</string>
     <string name="appearance_font_subtitle">Vælg din foretrukne skrifttype</string>
     <string name="appearance_font_dialog_title">Vælg skrifttype</string>
+
     <string name="appearance_title">Udseende</string>
     <string name="appearance_subtitle">Vælg farvetema, skrifttype og sprog</string>
     <string name="appearance_color_theme">Farvetema</string>
@@ -316,6 +325,7 @@
     <string name="appearance_font_and_language">Skrifttype og sprog</string>
     <string name="appearance_font_and_language_subtitle">Vælg skrifttype og lokalitet der bruges i hele appen</string>
     <string name="cd_selected">Valgt</string>
+
     <string name="about_title">Om</string>
     <string name="about_subtitle">App-information, opdateringer og juridiske links</string>
     <string name="about_made_with_love">Lavet med ❤️ af Tapframe og venner</string>
@@ -352,6 +362,7 @@
     <string name="licenses_attributions_exoplayer_body">Brugt som Android-afspilningsmotor. Licenseret under Apache License, Version 2.0.</string>
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
     <string name="licenses_attributions_libmpv_body">Brugt som Android-afspilningsmotor. libmpv-android-wrapperen er licenseret under MIT-licensen; mpv/libmpv og medfølgende native-komponenter bevarer deres upstream-licensvilkår.</string>
+
     <!-- SettingsScreen categories -->
     <string name="settings_experience">Oplevelse</string>
     <string name="settings_account">Konto</string>
@@ -359,7 +370,6 @@
     <string name="settings_layout">Layout</string>
     <string name="settings_content_discovery">Indhold &amp; Opdagelse</string>
     <string name="settings_content_discovery_subtitle">Add-ons, plugins, kataloger og opdagelseskilder</string>
-    <string name="settings_content_discovery_addons_subtitle">Administrer add-ons, katalogrækkefølge og samlinger</string>
     <string name="settings_content_discovery_plugins_subtitle">Administrer repositories og stream-udbydere</string>
     <string name="settings_integration">Integrationer</string>
     <string name="settings_playback">Afspilning</string>
@@ -471,6 +481,7 @@
     <string name="settings_mdblist_subtitle">Eksterne vurderingsudbydere</string>
     <string name="settings_animeskip_subtitle">Anime intro/outro spring-over-tidsstempler</string>
     <string name="settings_debrid_subtitle">Eksperimentelle cloud-kontokilder</string>
+
     <string name="playback_title">Afspilningsindstillinger</string>
     <string name="playback_subtitle">Konfigurer videoafspilning og undertekstindstillinger</string>
     <string name="cd_decrease">Mindsk</string>
@@ -502,6 +513,7 @@
     <string name="contributors_show_kofi_qr">Vis Ko-fi QR</string>
     <string name="contributors_hide_kofi_qr">Skjul Ko-fi QR</string>
     <string name="contributors_profile_unavailable">GitHub-profillink utilgængeligt.</string>
+
     <string name="playback_loading_overlay">Indlæsningsoverlay</string>
     <string name="playback_loading_overlay_sub">Vis indlæsningsskærm indtil første videobillede vises.</string>
     <string name="playback_pause_overlay">Pauseoverlay</string>
@@ -555,6 +567,7 @@
     <string name="playback_player_auto_desc">ExoPlayer til film &amp; TV-serier · MPV til anime</string>
     <string name="playback_engine_exoplayer_desc">Bedst kompatibilitet med nuværende Notflix-funktioner.</string>
     <string name="playback_engine_mvplayer_desc">Bruger libmpv med Notflix OSD-kontrol. Eksperimentel.</string>
+
     <string name="video_section">Video</string>
     <string name="audio_autoplay_trailers">Afspil Trailere Automatisk</string>
     <string name="audio_autoplay_trailers_sub">Afspil automatisk trailere på detaljesiden efter en periode uden aktivitet</string>
@@ -703,6 +716,7 @@
     <string name="autoplay_regex_matches">Matcher mod stream-navn/titel/beskrivelse/addon/url. Eksempel: 4K|2160p|Remux</string>
     <string name="autoplay_regex_presets">Forudindstillinger</string>
     <string name="autoplay_invalid_regex">Ugyldigt regex-mønster</string>
+
     <string name="layout_title">Layoutindstillinger</string>
     <string name="layout_subtitle">Tilpas hjemmelayout, indholdssynlighed og posteradfærd</string>
     <string name="layout_classic">Klassisk visning</string>
@@ -811,6 +825,8 @@
     <string name="layout_card_radius">Hjørneradius</string>
     <string name="layout_reset_default">Nulstil til standard</string>
     <string name="layout_custom">Brugerdefineret</string>
+
+
     <string name="mdblist_title">MDBList-bedømmelser</string>
     <string name="mdblist_enable_title">Aktivér MDBList-bedømmelser</string>
     <string name="mdblist_enable_subtitle">Hent bedømmelser fra eksterne udbydere i metadata-detaljesiden</string>
@@ -819,6 +835,7 @@
     <string name="mdblist_dialog_placeholder">Indtast MDBList API-nøgle</string>
     <string name="mdblist_not_set">Ikke angivet</string>
     <string name="mdblist_invalid_api_key">Ugyldig MDBList API-nøgle</string>
+
     <string name="debrid_title">Tilknyttede tjenester</string>
     <string name="debrid_subtitle">Tilknyt konti for links og adgang til bibliotek</string>
     <string name="debrid_experimental_notice">Disse integrationer er eksperimentelle og kan blive bevaret, ændret eller fjernet senere.</string>
@@ -901,6 +918,7 @@
     <string name="debrid_stream_release_groups_required">Påkrævede udgivelsesgrupper</string>
     <string name="debrid_stream_release_groups_excluded">Udelukkede udgivelsesgrupper</string>
     <string name="debrid_stream_release_groups_input_subtitle">Indtast én gruppe pr. linje.</string>
+
     <string name="debrid_formatter_title">Webeditor</string>
     <string name="debrid_formatter_subtitle">Konfigurér kildevisning, filtre og sortering fra en anden enhed.</string>
     <string name="debrid_formatter_configure">Åbn webeditor</string>
@@ -937,6 +955,7 @@
     <string name="streams_size">STØRRELSE %1$s</string>
     <string name="action_import">Importér</string>
     <string name="action_delete">Slet</string>
+
     <!-- Anime-Skip -->
     <string name="animeskip_title">Anime Skip</string>
     <string name="animeskip_subtitle">Konfigurér dit Anime Skip Client ID til at springe anime-intro/-outro over</string>
@@ -949,6 +968,7 @@
     <string name="animeskip_dialog_placeholder">Indtast Client ID</string>
     <string name="animeskip_invalid_client_id">Ugyldigt Client ID</string>
     <string name="action_clear">Ryd</string>
+
     <string name="tmdb_title">TMDB-berigelse</string>
     <string name="tmdb_subtitle">Vælg hvilke metadatafelter der skal hentes fra TMDB</string>
     <string name="tmdb_enable_title">Aktivér TMDB-berigelse</string>
@@ -979,7 +999,9 @@
     <string name="tmdb_more_like_this_subtitle">TMDB-anbefalingsbaggrunde på detaljesiden</string>
     <string name="tmdb_collections_title">Samlinger</string>
     <string name="tmdb_collections_subtitle">TMDB-filmsamlinger i udgivelsesrækkefølge</string>
+
     <string name="tmdb_language_dialog_title">TMDB-sprog</string>
+
     <string name="trakt_description">Synkronisér din watchlist, se-fremdrift, fortsæt med at se, scrobbles og personlige lister med Trakt.</string>
     <string name="trakt_connected_as">Tilknyttet som %1$s</string>
     <string name="trakt_awaiting_instruction">Gå til trakt.tv/activate og indtast denne kode:</string>
@@ -1003,7 +1025,7 @@
     <string name="trakt_library_source_title">Bibliotekskilde</string>
     <string name="trakt_library_source_subtitle">Vælg hvilket bibliotek der bruges til at gemme og se din samling</string>
     <string name="trakt_library_source_dialog_title">Bibliotekskilde</string>
-    <string name="trakt_library_source_nuvio">Nuvio-bibliotek</string>
+    <string name="trakt_library_source_nuvio">Notflix-bibliotek</string>
     <string name="trakt_setting_off">Fra</string>
     <string name="trakt_continue_watching_window">Fortsæt med at se-vindue</string>
     <string name="trakt_continue_watching_subtitle">Trakt-historik inkluderet i fortsæt med at se</string>
@@ -1029,6 +1051,7 @@
     <string name="trakt_cw_window_subtitle">Vælg, hvor meget Trakt-aktivitet der skal vises i fortsæt med at se.</string>
     <string name="trakt_all_history">Al historik</string>
     <string name="trakt_days_format">%1$d dage</string>
+
     <string name="debug_title">Debug</string>
     <string name="debug_subtitle">Udviklerværktøjer og feature flags (kun debug-builds)</string>
     <string name="debug_section_popup">Popup / Dialog-test</string>
@@ -1057,6 +1080,7 @@
     <string name="debug_generate_library_placeholder">Antal elementer</string>
     <string name="debug_generate_library_button">Generér</string>
     <string name="debug_generating_library">Genererer\u2026</string>
+
     <string name="profile_title">Profiler</string>
     <string name="profile_subtitle">Administrer brugerprofiler for denne konto</string>
     <string name="profile_manage_button">Administrer profiler</string>
@@ -1071,7 +1095,7 @@
     <string name="profile_create_btn">Opret</string>
     <string name="profile_delete">Slet</string>
     <string name="profile_choose_avatar">Vælg avatar</string>
-    <string name="profile_custom_avatar_web_panel_note">Brugerdefinerede avatar-URL\'er kan konfigureres fra Nuvio-webpanelet.</string>
+    <string name="profile_custom_avatar_web_panel_note">Brugerdefinerede avatar-URL\'er kan konfigureres fra Notflix-webpanelet.</string>
     <string name="profile_avatar_focus_hint">Fokusér på en avatar for at se dens navn</string>
     <string name="profile_avatar_category_all">Alle</string>
     <string name="profile_avatar_category_anime">Anime</string>
@@ -1103,6 +1127,8 @@
     <string name="profile_pin_overlay_mismatch">PIN-koderne stemte ikke overens. Indtast en ny PIN igen.</string>
     <string name="profile_pin_overlay_forgot_hint">Glemt PIN? Nulstil den fra din Notflix-konto på Notflix-webstedet.</string>
     <string name="profile_pin_overlay_back_hint">Tryk tilbage for at annullere</string>
+
+
     <!-- Essential addon setup wizard -->
     <string name="essential_addon_setup_title">Opsæt add-ons</string>
     <string name="essential_addon_setup_subtitle">Installér ét add-on for at begynde at streame. Du kan tilføje flere senere under Addons.</string>
@@ -1152,6 +1178,7 @@
     <string name="addon_confirm_total_addons">Addons i alt: %1$d</string>
     <string name="addon_confirm_total_catalogs">Kataloger i alt: %1$d</string>
     <string name="addon_catalogs_types">Kataloger: %1$d – Typer: %2$s</string>
+
     <string name="catalog_order_title">Omarranger hjem-kataloger</string>
     <string name="catalog_order_subtitle">Dette styrer katalogrækkefølgen på Hjem (Klassisk + Moderne + Gitter).</string>
     <string name="catalog_order_follow_addons">Følg addon-rækkefølgen</string>
@@ -1160,6 +1187,8 @@
     <string name="catalog_order_disabled_on_home">Deaktiveret på Hjem</string>
     <string name="catalog_order_enable">Aktivér</string>
     <string name="catalog_order_disable">Deaktivér</string>
+
+
     <string name="stream_retry">Prøv igen</string>
     <string name="stream_no_streams">Ingen streams fundet</string>
     <string name="stream_no_streams_hint">Prøv at installere flere addons for at finde streams</string>
@@ -1182,6 +1211,7 @@
     <string name="stream_player_external">Ekstern</string>
     <string name="stream_filter_all">Alle</string>
     <string name="stream_episode_label">S%1$d E%2$d</string>
+
     <string name="player_no_external_player">Ingen ekstern afspiller fundet</string>
     <string name="player_loading_preparing">Forbereder stream…</string>
     <string name="player_loading_detecting_format">Registrerer stream-format…</string>
@@ -1207,6 +1237,7 @@
     <string name="subtitle_timing_press_back_cancel">Tryk tilbage for at annullere</string>
     <string name="subtitle_timing_captured_at">Fanget ved %1$s</string>
     <string name="subtitle_timing_capturing">Fanger…</string>
+
     <!-- ParentalGuideOverlay -->
     <string name="parental_nudity">Nøgenhed</string>
     <string name="parental_violence">Vold</string>
@@ -1228,6 +1259,8 @@
     <string name="player_more_aspect_ratio">Billedformat</string>
     <string name="player_more_open_external">Åbn i ekstern afspiller</string>
     <string name="player_error_no_stream_url">Ingen stream-URL angivet</string>
+
+
     <string name="stream_info_section_source">KILDE</string>
     <string name="stream_info_section_file">FIL</string>
     <string name="stream_info_section_video">VIDEO</string>
@@ -1247,10 +1280,12 @@
     <string name="stream_info_subtitle_source_addon">Addon</string>
     <string name="stream_info_subtitle_source_embedded">Indbygget</string>
     <string name="stream_info_player_engine">Afspillermotor</string>
+
     <string name="sources_title">Kilder</string>
     <string name="sources_close">Luk</string>
     <string name="sources_playing">Afspiller</string>
     <string name="sources_no_streams">Ingen streams fundet</string>
+
     <string name="episodes_panel_close">Luk</string>
     <string name="episodes_panel_back">Tilbage</string>
     <string name="episodes_panel_no_streams">Ingen streams fundet</string>
@@ -1266,6 +1301,7 @@
     <string name="player_aspect_tunneling_unavailable">Ikke tilgængelig under tunelleret afspilning</string>
     <string name="player_aspect_mode_slight_zoom">Let zoom</string>
     <string name="player_aspect_mode_cinema_zoom">Biograf-zoom</string>
+
     <string name="audio_dialog_title">Lyd</string>
     <string name="audio_delay_label">Lydforsinkelse</string>
     <string name="audio_delay_range">Område: %1$.2fs til %2$.2fs</string>
@@ -1282,6 +1318,7 @@
     <string name="audio_center_mix_unavailable">Center-mix er kun tilgængeligt, når FFmpeg-downmix er aktivt.</string>
     <string name="audio_maintain_original_audio_on_downmix_title">Bevar original lyd ved downmix</string>
     <string name="audio_maintain_original_audio_on_downmix_subtitle">Når deaktiveret, kan downmix-normalisering reducere den samlede lydstyrke.</string>
+
     <string name="subtitle_dialog_title">Undertekster</string>
     <string name="subtitle_loading_addon">Indlæser undertekster fra addons\u2026</string>
     <string name="subtitle_text_color">Tekstfarve</string>
@@ -1310,6 +1347,7 @@
     <string name="pause_cast_label">Medvirkende</string>
     <string name="pause_back_to_details">Tilbage til detaljer</string>
     <string name="pause_as_character">som %1$s</string>
+
     <!-- PostPlayOverlay -->
     <string name="next_episode_label">Næste episode</string>
     <string name="next_episode_finding_source">Finder kilde…</string>
@@ -1437,9 +1475,11 @@
     <string name="cloud_library_type_usenet">Usenet</string>
     <string name="cloud_library_type_web">Web</string>
     <string name="cloud_library_type_files">Filer</string>
+
     <!-- Cloud library repository errors -->
     <string name="cloud_library_error_provider_unavailable">Cloud-bibliotek er ikke tilgængeligt for %1$s.</string>
     <string name="cloud_library_error_disabled">Cloud-bibliotek er deaktiveret.</string>
+
     <!-- AccountSettingsContent -->
     <string name="account_loading">Indlæser\u2026</string>
     <string name="account_sync_description">Synkroniser dit bibliotek, seerfremskridt, addons og plugins på tværs af enheder.</string>
@@ -1458,6 +1498,7 @@
     <string name="account_signed_in_as">Logget ind som</string>
     <string name="account_generate_sync_signed_in_desc">Opret en kode, så andre enheder kan synkronisere med denne konto.</string>
     <string name="account_unknown_device">Ukendt enhed</string>
+
     <string name="auth_signin_title">Log ind</string>
     <string name="auth_signin_tv_disabled">Indtastning af e-mail/adgangskode på TV er deaktiveret. Fortsæt med QR-login.</string>
     <string name="auth_signin_qr_btn">Fortsæt med QR</string>
@@ -1474,6 +1515,7 @@
     <string name="auth_qr_please_wait">Vent venligst\u2026</string>
     <string name="auth_qr_continue">Fortsæt</string>
     <string name="auth_qr_back">Tilbage</string>
+
     <string name="sync_generate_title">Generer synkroniseringskode</string>
     <string name="sync_generate_subtitle">Opret en PIN-kode for at beskytte din synkroniseringskode. Del koden med dine andre enheder.</string>
     <string name="sync_generate_code_label">Din synkroniseringskode</string>
@@ -1483,6 +1525,7 @@
     <string name="sync_generate_pin_placeholder">Indtast PIN-kode</string>
     <string name="sync_generate_generating">Genererer\u2026</string>
     <string name="sync_generate_code_btn">Generer kode</string>
+
     <string name="sync_claim_title">Tilknyt enhed</string>
     <string name="sync_claim_subtitle">Indtast synkroniseringskoden og PIN-koden fra din anden enhed for at tilknytte denne enhed.</string>
     <string name="sync_claim_success">Enhed tilknyttet! Dine addons og plugins synkroniseres nu.</string>
@@ -1492,6 +1535,7 @@
     <string name="sync_claim_pin_label">PIN-kode</string>
     <string name="sync_claim_pin_placeholder">Indtast PIN-kode</string>
     <string name="sync_claim_linking">Tilknytter\u2026</string>
+
     <string name="plugin_readonly_notice">Bruger primær profils plugins og kan ikke ændres</string>
     <string name="plugin_repositories_section">Repositories (%1$d)</string>
     <string name="plugin_providers_section">Udbydere (%1$d)</string>
@@ -1534,6 +1578,7 @@
     <string name="plugin_test_no_results">Ingen resultater fundet</string>
     <string name="plugin_test_found_streams">Fandt %1$d streams</string>
     <string name="plugin_version">Version %1$s</string>
+
     <string name="profile_selection_title">Hvem ser med?</string>
     <string name="profile_selection_subtitle">Vælg en profil for at fortsætte</string>
     <string name="profile_selection_hint">Hold nede for at administrere profil</string>
@@ -1544,18 +1589,22 @@
     <string name="profile_delete_confirm_subtitle">Dette vil permanent slette denne profil og alle dens data, herunder bibliotek, se-historik og addon-indstillinger. Dette kan ikke fortrydes.</string>
     <string name="profile_delete_btn">Slet profil</string>
     <string name="profile_saving">Gemmer\u2026</string>
+
     <string name="cast_detail_error">Noget gik galt</string>
     <string name="cast_detail_retry">Prøv igen</string>
     <string name="cast_detail_filmography">Filmografi</string>
     <string name="cast_detail_born">Født: %1$s</string>
     <string name="cast_detail_born_died">Født: %1$s — †%2$s</string>
     <string name="cast_detail_age">alder %1$d</string>
+
     <string name="catalog_see_all_from">fra %1$s</string>
     <string name="catalog_see_all_empty_title">Ingen indhold tilgængeligt</string>
     <string name="catalog_see_all_empty_subtitle">Prøv et andet katalog, eller kom tilbage senere</string>
+
     <string name="layout_selection_welcome">Velkommen til Notflix</string>
     <string name="layout_selection_subtitle">Vælg dit startskærm-layout</string>
     <string name="layout_selection_continue">Fortsæt</string>
+
     <string name="update_title">App-opdatering</string>
     <string name="update_download">Download</string>
     <string name="update_downloading_ellipsis">Downloader…</string>
@@ -1568,11 +1617,13 @@
     <string name="account_linked_devices">Tilknyttede enheder (%1$d)</string>
     <string name="account_no_linked_devices">Ingen tilknyttede enheder</string>
     <string name="account_unlink">Fjern tilknytning</string>
+
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Indlæser episodebedømmelser...</string>
     <string name="ratings_unavailable">Episodebedømmelser er ikke tilgængelige.</string>
     <string name="ratings_load_error">Kan ikke indlæse episodebedømmelser.</string>
     <string name="ratings_season_summary">Sæson %1$d - %2$d episoder</string>
+
     <!-- SearchDiscoverSection -->
     <string name="discover_title">Opdag</string>
     <string name="discover_load_more">Indlæs mere</string>
@@ -1586,8 +1637,11 @@
     <string name="discover_empty_no_catalog_subtitle">Vælg et opdagelseskatalog at gennemse</string>
     <string name="discover_empty_no_content_title">Intet indhold fundet</string>
     <string name="discover_empty_no_content_subtitle">Prøv en anden genre eller et andet katalog</string>
+
     <!-- AddonManagerScreen -->
+
     <!-- PluginScreen -->
+
     <!-- ProfileSettingsContent -->
 
     <!-- PlaybackAudioSettings -->
@@ -1611,6 +1665,7 @@
     <string name="update_error_check_failed">Opdateringskontrol mislykkedes</string>
     <string name="update_error_download_failed">Download mislykkedes</string>
     <string name="update_error_apk_missing">Den downloadede fil mangler</string>
+
     <!-- Profile PIN errors -->
     <string name="profile_pin_save_error">Kunne ikke gemme PIN. Prøv igen.</string>
     <string name="profile_pin_locked">Profil er låst. Prøv igen om %1$ds.</string>
@@ -1618,20 +1673,28 @@
     <string name="profile_pin_verify_error">Kunne ikke bekræfte PIN. Prøv igen.</string>
     <string name="profile_pin_incorrect">Den nuværende PIN er forkert.</string>
     <string name="profile_pin_current_required">Denne profil har allerede en PIN. Indtast den nuværende PIN for at ændre den.</string>
+
     <!-- Account Screen -->
+
     <!-- Sync screens -->
+
     <!-- Search -->
     <string name="discover_disabled_title">Opdag er deaktiveret</string>
     <string name="discover_disabled_subtitle">Aktivér Opdag i layout-indstillinger</string>
+
     <!-- Library -->
+
     <!-- Error messages (shared) -->
     <string name="error_network_required">Opret forbindelse til Wi-Fi eller Ethernet for at bruge denne funktion</string>
     <string name="error_server_ports_unavailable">Kunne ikke starte server. Alle porte er i brug.</string>
+
     <!-- Plugin errors -->
     <string name="plugin_repo_added_with_providers">Tilføjede %1$s med %2$d udbydere</string>
     <string name="plugin_repo_removed">Repository fjernet</string>
     <string name="plugin_repo_refreshed">Repository opdateret</string>
+
     <!-- Trakt errors -->
+
     <string name="trakt_error_code_expired">Enhedskode udløbet. Start forfra.</string>
     <string name="trakt_error_code_used">Enhedskode allerede brugt. Start forfra.</string>
     <string name="trakt_error_denied">Autorisation afvist på Trakt.</string>
@@ -1654,18 +1717,26 @@
     <string name="trakt_status_rate_limited_slowing_polling">Hastighedsbegrænset, nedsætter polling-hastighed...</string>
     <string name="trakt_user_fallback">Trakt-bruger</string>
     <string name="trakt_error_failed_start">Kunne ikke starte Trakt-godkendelse</string>
+
     <!-- General errors -->
     <string name="error_unknown">Ukendt fejl</string>
     <string name="addon_error_not_found">Addon ikke fundet</string>
+
     <!-- Account errors -->
+
     <!-- Search errors -->
+
     <!-- Home errors -->
     <string name="home_error_no_catalog_addons">Ingen katalog-addons installeret</string>
+
     <!-- Player errors -->
     <string name="player_error_failed_start_torrent">Kunne ikke starte torrent: %1$s</string>
+
     <!-- Playback subtitle settings -->
+
     <string name="ratings_season_label">S%1$d</string>
     <string name="ratings_episode_label">E%1$d</string>
+
     <string name="cd_play">Afspil</string>
     <string name="cd_pause">Pause</string>
     <string name="cd_subtitles">Undertekster</string>
@@ -1705,10 +1776,12 @@
     <string name="cd_collapse">Skjul %1$s</string>
     <string name="cd_qr_login">QR-loginkode</string>
     <string name="cd_nuvio">Notflix</string>
+
     <string name="debug_signin_success">Logget ind</string>
     <string name="debug_generate_description">Debug-genereret %1$s element nr. %2$d</string>
     <string name="debug_generate_result_failed">Mislykkedes: %1$s</string>
     <string name="debug_generate_library_result_added">Tilføjede %1$d elementer til bibliotek</string>
+
     <!-- Collection Management -->
     <string name="collections_header">Samlinger</string>
     <string name="collections_delete_confirm_title">Slet samling?</string>
@@ -1746,6 +1819,7 @@
     <string name="collections_valid_summary">%1$d samling(er), %2$d mappe(r)</string>
     <string name="collections_confirm_import">Bekræft import</string>
     <string name="collections_folder_count">%1$d mappe(r)</string>
+
     <!-- Collection Editor -->
     <string name="collections_editor_row_title">Rækketitel</string>
     <string name="collections_editor_save">Gem</string>
@@ -1967,8 +2041,10 @@
     <string name="cast_error_load_details_for">Kunne ikke indlæse detaljer for %1$s</string>
     <string name="tmdb_entity_error_load_named">Kunne ikke indlæse %1$s</string>
     <string name="tmdb_entity_error_load">Kunne ikke indlæse TMDB-entitet</string>
+
     <!-- Catalog see-all fallback -->
     <string name="catalog_see_all_title_fallback">Katalog</string>
+
     <!-- Collection editor: emoji categories -->
     <string name="collections_editor_emoji_category_streaming">Streaming</string>
     <string name="collections_editor_emoji_category_genres">Genrer</string>
@@ -2009,8 +2085,10 @@
     <string name="autoplay_regex_preset_english">Engelsk</string>
     <string name="autoplay_regex_preset_no_cam_ts">No CAM/TS</string>
     <string name="autoplay_regex_preset_no_remux_hdr">No REMUX/HDR</string>
+
     <!-- Playback settings sections -->
     <string name="playback_player_internal_desc">Brug Notflix TV\'s indbyggede afspiller</string>
+
     <!-- Player runtime: torrent overlay + tracks -->
     <string name="player_torrent_peer_info">%1$d seeders · %2$d peers</string>
     <string name="player_torrent_buffered_status">%1$s bufferet · %2$s · %3$s</string>
@@ -2019,6 +2097,7 @@
     <string name="player_torrent_connecting_peers">Opretter forbindelse til peers…</string>
     <string name="player_track_audio_fallback">Lyd %1$d</string>
     <string name="player_track_subtitle_fallback">Undertekst %1$d</string>
+
     <!-- Player runtime: error recovery -->
     <string name="player_error_stream_blocked">\n\nStream-kilden er blokeret eller begrænset. Prøv en anden kilde.</string>
     <string name="player_error_stream_removed">\n\nStream-linket er udløbet eller fjernet. Prøv en anden kilde.</string>
@@ -2037,6 +2116,7 @@
     <string name="subtitle_timing_load_lines_failed">Kunne ikke indlæse undertekstlinjer.</string>
     <string name="subtitle_download_failed_http">Undertekst-download mislykkedes (HTTP %1$d)</string>
     <string name="subtitle_download_empty_content">Undertekst-download returnerede tomt indhold.</string>
+
     <!-- Collection import errors -->
     <string name="collections_import_error_empty_input">Tomt input</string>
     <string name="collections_import_error_expected_array">Ugyldigt format: forventede et array</string>
@@ -2054,6 +2134,7 @@
     <string name="collections_import_error_missing_tmdb_type">Samling \"%1$s\", mappe \"%2$s\", kilde %3$d: manglende TMDB-kildetype</string>
     <string name="collections_import_error_missing_trakt_list_id">Samling \"%1$s\", mappe \"%2$s\", kilde %3$d: manglende Trakt-liste-ID</string>
     <string name="collections_import_error_json_parse">JSON-parse-fejl: %1$s</string>
+
     <!-- Library messages -->
     <string name="library_synced">Bibliotek synkroniseret</string>
     <string name="library_error_refresh_failed">Kunne ikke opdatere bibliotek</string>
@@ -2086,6 +2167,7 @@
     <string name="trakt_library_error_list_limit_reached">Trakt-listelimit nået. Opgradering påkrævet.</string>
     <string name="trakt_error_request_failed">Trakt-forespørgsel mislykkedes</string>
     <string name="trakt_error_mark_watched_failed">Markering som set på Trakt mislykkedes (%1$d)</string>
+
     <!-- Detail / poster options errors -->
     <string name="detail_error_update_library_failed">Opdatering af bibliotek mislykkedes</string>
     <string name="detail_error_load_lists_failed">Indlæsning af lister mislykkedes</string>
@@ -2094,9 +2176,11 @@
     <string name="detail_error_update_episode_watched_failed">Opdatering af episodens set-status mislykkedes</string>
     <string name="poster_options_error_load_lists_failed">Indlæsning af lister mislykkedes</string>
     <string name="poster_options_error_update_lists_failed">Opdatering af lister mislykkedes</string>
+
     <!-- Search errors -->
     <string name="search_error_load_addons_failed">Indlæsning af addons mislykkedes</string>
     <string name="search_error_failed">Søgning mislykkedes</string>
+
     <!-- Stream / TMDB / addons fallbacks -->
     <string name="stream_unknown">Ukendt stream</string>
     <string name="stream_embedded_group">Indlejrede streams</string>
@@ -2105,6 +2189,7 @@
     <string name="web_tmdb_company_fallback">TMDB Company %1$d</string>
     <string name="web_tmdb_collection_fallback">TMDB Collection %1$d</string>
     <string name="web_error_invalid_request_body">Ugyldig forespørgselstekst</string>
+
     <!-- Subtitle preferred language fallback -->
 
     <!-- Supporters / contributors / sponsors errors -->
@@ -2118,19 +2203,24 @@
     <!-- Contributor role badges -->
     <string name="contributor_role_translator">Oversætter</string>
     <string name="contributor_role_maintainer">Vedligeholder</string>
+
     <!-- Network / safe API errors -->
     <string name="network_error_empty_response_body">Tom svartekst</string>
     <string name="network_error_unknown">Ukendt fejl opstod</string>
+
     <!-- Network settings: fast.com errors -->
     <string name="network_fast_error_script_path_missing">fast.com: scriptsti ikke fundet</string>
     <string name="network_fast_error_token_missing">fast.com: token ikke fundet i bundle</string>
+
     <!-- Torrent service / TorrServer binary errors -->
+
     <!-- Player runtime: stream / external link errors -->
     <string name="player_torrent_starting_engine">Starter P2P-motor…</string>
     <string name="player_stream_error_invalid_external_url">Ugyldig ekstern URL</string>
     <string name="player_stream_error_open_external_link_failed">Kunne ikke åbne eksternt link</string>
     <string name="player_stream_error_invalid_url">Ugyldig stream-URL</string>
     <string name="player_stream_error_missing_content_type">Manglende indholdstype</string>
+
     <!-- Meta repository: addon detail error fragments -->
     <string name="meta_error_detail_no_metadata_for_id">returnerede ingen metadata for dette id</string>
 
@@ -2142,14 +2232,18 @@
     <string name="stream_error_detail_addon_cleartext_blocked">addon\'en bruger en usikker HTTP-forbindelse blokeret af Android</string>
     <string name="stream_error_detail_addon_request_failed">addon-forespørgslen mislykkedes</string>
     <string name="stream_error_fetch_failed">Hentning af streams mislykkedes</string>
+
     <!-- Trakt: paginated fetch + comments -->
     <string name="trakt_library_error_paginated_fetch_failed">Trakt pagineret hentning mislykkedes (%1$d)</string>
+
     <!-- Home: poster long-press list picker errors -->
     <string name="home_poster_lists_error_load_failed">Indlæsning af lister mislykkedes</string>
     <string name="home_poster_lists_error_update_failed">Opdatering af lister mislykkedes</string>
+
     <!-- Profile selection: PIN overlay messages -->
     <string name="profile_pin_saved_for_profile">PIN gemt for %1$s.</string>
     <string name="profile_pin_lock_removed_for_profile">PIN-lås fjernet for %1$s.</string>
+
     <!-- Trakt: Related / comments / list items error fallbacks -->
     <string name="trakt_related_error_request_failed">Trakt relateret forespørgsel mislykkedes</string>
     <string name="trakt_comments_error_request_failed">Trakt kommentar-forespørgsel mislykkedes</string>
@@ -2203,6 +2297,7 @@
     <string name="debrid_picker_required_release_groups_subtitle">Vis kun valgte udgivelsesgrupper.</string>
     <string name="debrid_picker_excluded_release_groups_title">Ekskluderede udgivelsesgrupper</string>
     <string name="debrid_picker_excluded_release_groups_subtitle">Skjul valgte udgivelsesgrupper.</string>
+
     <!-- Debrid: selection count + size range labels -->
     <string name="debrid_selection_count_any">Alle</string>
     <plurals name="debrid_selection_count_value">
@@ -2213,11 +2308,14 @@
     <string name="debrid_size_range_up_to">Op til %1$dGB</string>
     <string name="debrid_size_range_min_plus">%1$dGB+</string>
     <string name="debrid_size_range_min_max">%1$d-%2$dGB</string>
+
     <!-- Subtitle selection: unknown language fallback -->
     <string name="subtitle_language_unknown">Ukendt</string>
+
     <!-- External playback keep-alive service -->
     <string name="external_playback_notification_text">Afspiller i ekstern afspiller</string>
     <string name="external_playback_channel_description">Holder appen aktiv under afspilning i ekstern afspiller</string>
+
     <!-- Web config page: Direct Debrid formatter -->
     <string name="web_debrid_title">Direkte Debrid-indstillinger</string>
     <string name="web_debrid_intro_title">Tilpas Debrid-streams</string>
@@ -2236,10 +2334,12 @@
     <string name="web_debrid_restore_default">Gendan standard</string>
     <string name="web_debrid_save_settings">Gem indstillinger</string>
     <string name="web_debrid_status_load_error">Kunne ikke indlæse Debrid-indstillinger</string>
+
     <!-- Web config pages: shared save status -->
     <string name="web_status_saving">Gemmer…</string>
     <string name="web_status_saved_streams">Gemt. Nye streams vil bruge disse indstillinger.</string>
     <string name="web_status_could_not_save">Kunne ikke gemme</string>
+
     <!-- Web config page: stream badge import status -->
     <string name="web_stream_badge_importing">Importerer…</string>
     <string name="web_stream_badge_imported">Badge-URL importeret.</string>
@@ -2249,6 +2349,7 @@
     <string name="web_stream_badge_error_url_required">Indtast en badge JSON-URL.</string>
     <string name="web_stream_badge_error_url_scheme">Badge-URL skal starte med http:// eller https://.</string>
     <string name="web_stream_badge_error_import_limit">Du kan importere op til %1$d badge-URL\'er.</string>
+
     <!-- Playback — Buffer & Network settings -->
     <string name="playback_section_buffer_network">Buffer &amp; netværk</string>
     <string name="playback_section_buffer_network_desc">Hvor meget indhold der holdes i hukommelsen, og hvordan streams hentes.</string>
@@ -2297,6 +2398,7 @@
     <string name="playback_net_connection_count_sub">Antal parallelle TCP-forbindelser. Højere værdier øger hukommelsesforbrug og gennemstrømning, men med aftagende udbytte.</string>
     <string name="playback_net_chunk_size">Chunkstørrelse</string>
     <string name="playback_net_chunk_size_sub">Størrelsen på hvert download-chunk per forbindelse. Større chunks reducerer overhead, men bruger mere hukommelse.</string>
+
     <!-- Playback diagnostics card -->
     <string name="diag_last_playback_title">Seneste afspilningsdiagnostik</string>
     <string name="diag_no_data">Ingen afspilningsdata endnu. Afspil en stream og vend tilbage for at se DV-beslutningsdetaljer for den afspilning.</string>
@@ -2335,8 +2437,10 @@
     <string name="diag_value_off">Fra</string>
     <string name="diag_value_conversions_fmt">%1$d af %2$d lykkedes</string>
     <string name="diag_value_never_rendered">Aldrig vist</string>
+
     <!-- Player errors -->
     <string name="player_error_play_stream_failed">Afspilning af valgt stream mislykkedes</string>
+
     <!-- Size and speed units -->
     <string name="unit_size_b">%1$d B</string>
     <string name="unit_size_kb">%1$s KB</string>
@@ -2345,11 +2449,14 @@
     <string name="unit_speed_b_s">%1$d B/s</string>
     <string name="unit_speed_kb_s">%1$s KB/s</string>
     <string name="unit_speed_mb_s">%1$s MB/s</string>
+
     <!-- Misc fallbacks -->
     <string name="playback_estimated_memory_usage">Estimeret hukommelsesforbrug: %1$d / %2$d MB</string>
     <string name="profile_default_name">Profil %1$d</string>
     <string name="detail_tmdb_fallback_title">TMDB %1$d</string>
     <string name="collections_editor_tmdb_collection_fallback">TMDB Collection %1$d</string>
+    <string name="settings_home_screen_rows">Rækker på startskærmen</string>
+    <string name="settings_home_screen_rows_subtitle">Vælg rækkefølgen af rækker på din startskærm</string>
     <string name="autoplay_priority_audio_languages_title">Lydsprog</string>
     <string name="autoplay_priority_audio_languages_desc">Vælg et eller flere sprog. Hvis ingen er valgt, accepteres alle sprog.</string>
     <string name="autoplay_priority_audio_languages_any">Alle</string>
@@ -2426,8 +2533,6 @@
     <string name="notflix_billboard_info_description">Mere information: %1$s</string>
     <string name="notflix_billboard_select">Vælg titel %1$d af %2$d</string>
     <string name="playback_unavailable_message">Ingen kildetilføjelse kan afspille denne titel. Installer en i Indstillinger › Tilføjelser (guides på r/NotflixTV).</string>
-    <string name="settings_home_screen_rows">Rækker på startskærmen</string>
-    <string name="settings_home_screen_rows_subtitle">Vælg rækkefølgen af rækker på din startskærm</string>
     <string name="settings_p2p_cache_memory_only">Kun hukommelse</string>
     <string name="settings_p2p_cache_memory_only_description">Torrentdata bliver i RAM og skrives aldrig til lageret. Spoler du tilbage, hentes de igen.</string>
     <string name="subtitle_style_customize_ass">Tilpas ASS/SSA-stil</string>

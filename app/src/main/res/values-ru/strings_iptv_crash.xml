@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_crash_no_details">Подробности сбоя не сохранены.</string>
+    <string name="iptv_crash_freeze_recovered">Зависание при запуске фильма устранено</string>
+    <string name="iptv_crash_slow_start">Медленный запуск фильма</string>
+    <string name="iptv_crash_stopped">Notflix Launcher остановлено</string>
+    <string name="iptv_crash_restart">Перезапустить приложение</string>
+    <string name="iptv_crash_close">Закрыть</string>
+</resources>

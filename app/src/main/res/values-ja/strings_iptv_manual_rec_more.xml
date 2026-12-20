@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_mr_pick_days">曜日を選択</string>
+    <string name="iptv_mr_every_day">毎日</string>
+    <string name="iptv_mr_weekdays">平日</string>
+    <string name="iptv_mr_weekends">週末</string>
+    <string name="iptv_mr_today">今日</string>
+    <string name="iptv_mr_tomorrow">明日</string>
+    <string name="iptv_mr_len_min">%1$d分</string>
+    <string name="iptv_mr_len_h">%1$d時間</string>
+    <string name="iptv_mr_len_h_min">%1$d時間%2$d分</string>
+    <string name="iptv_mr_repeat">繰り返し</string>
+    <string name="iptv_mr_day">日</string>
+    <string name="iptv_mr_length">長さ</string>
+    <string name="iptv_mr_name">名前</string>
+    <string name="iptv_mr_ends_at">%1$sに終了します。開始を早める時間と終了後に続ける時間が追加されます。</string>
+    <string name="iptv_mr_need_day">繰り返す曜日を1つ以上選んでください。</string>
+    <string name="iptv_mr_time_passed">その時刻はすでに過ぎています。あとの曜日または時刻を選んでください。</string>
+    <string name="iptv_mr_bad_time">「%1$s」を時刻として読み取れませんでした。8:30 PMまたは20:30で試してください。</string>
+    <string name="iptv_mr_set">設定</string>
+</resources>

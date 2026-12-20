@@ -15,4 +15,12 @@
     <string name="iptv_series_backup_switching">Terugkijken voor \"%1$s\" is mislukt op %2$s. Wordt opgeslagen vanaf %3$s.</string>
     <string name="iptv_series_backup_no_catchup_notice">Deze kopie heeft geen terugkijken en kan dus niet worden gebruikt.</string>
     <string name="iptv_series_backup_close">Sluiten</string>
+    <string name="iptv_recordings_recordings">"Opnames"</string>
+    <string name="iptv_recordings_no_recordings_yet">Nog geen opnames</string>
+    <string name="iptv_recordings_in_the_live_tv_guide_hold_ok_on">Houd in de Live TV-gids OK ingedrukt op een programma en kies Opnemen of Serie opnemen. Gebruik + Nieuwe opname om op tijd of trefwoord te plannen.</string>
+    <string name="iptv_recordings_to_cancel_hold_ok_on_this_recording">Houd OK ingedrukt op deze opname om te annuleren</string>
+    <string name="iptv_recordings_moving_recordings">Opnames verplaatsen</string>
+    <string name="iptv_recordings_watched">Bekeken</string>
+    <string name="iptv_recordings_new">NIEUW</string>
+    <string name="iptv_recordings_breadcrumb">Opnames  ›  %1$s</string>
 </resources>

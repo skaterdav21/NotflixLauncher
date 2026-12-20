@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_bar_channel">Zendernaam &amp; logo</string>
+    <string name="iptv_bar_group">Groepsnaam</string>
+    <string name="iptv_bar_group_hint">Op de balk en in de back-uplijsten</string>
+    <string name="iptv_bar_tags">Labels</string>
+    <string name="iptv_bar_tags_hint">Live, kwaliteit, geluid, terugkijken</string>
+    <string name="iptv_bar_description">Beschrijving</string>
+    <string name="iptv_bar_progress">Voortgangsbalk</string>
+    <string name="iptv_bar_progress_hint">Altijd getoond tijdens pauze</string>
+    <string name="iptv_bar_clock">Klok</string>
+    <string name="iptv_bar_up_next">Volgende aflevering</string>
+    <string name="iptv_bar_quick_tab">Tabblad Snelle zenders</string>
+    <string name="iptv_bar_quick_tab_hint">Het tabblad onder de balk (▼ opent het)</string>
+    <string name="iptv_bar_bell">Bel</string>
+    <string name="iptv_bar_bell_hint">Volg het programma, of zet de film op je Agenda</string>
+    <string name="iptv_bar_tag_catchup">TERUGKIJKEN</string>
+    <string name="iptv_bar_tag_paused">GEPAUZEERD LIVE</string>
+    <string name="iptv_bar_up_next_heading">HIERNA</string>
+    <string name="iptv_bar_mv_back_all">Terug: alle panelen</string>
+    <string name="iptv_bar_mv_hold_full">Houd OK ingedrukt: volledig scherm</string>
+    <string name="iptv_bar_mv_pick_game_again">OK: kies een andere wedstrijd</string>
+    <string name="iptv_bar_mv_try_next">OK: probeer een andere stream · Volgende: %1$s</string>
+    <string name="iptv_bar_mv_try_next_more">OK: probeer een andere stream · Volgende: %1$s · nog %2$d</string>
+    <string name="iptv_bar_mv_pick_game">OK om een wedstrijd te kiezen</string>
+    <string name="iptv_bar_mv_pick_channel">OK om een zender te kiezen</string>
+    <string name="iptv_bar_mv_sports">SPORT</string>
+    <string name="iptv_bar_mv_all_panes">Alle panelen</string>
+    <string name="iptv_bar_mv_full_screen">Volledig scherm</string>
+    <string name="iptv_bar_mv_exit">Afsluiten</string>
+    <string name="iptv_bar_tied">gelijk</string>
+</resources>

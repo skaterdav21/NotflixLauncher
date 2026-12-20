@@ -48,6 +48,8 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import javax.inject.Inject
+import com.nuvio.tv.core.player.launchPlayer
+import com.nuvio.tv.core.player.resolveNextEpisodeSnapshot
 
 @HiltViewModel
 class PlayerViewModel @Inject constructor(
@@ -113,6 +115,8 @@ class PlayerViewModel @Inject constructor(
         // Release trailer player codec resources so the full-screen player can
         // claim hardware decoders without contention (prevents black screen).
         trailerPlayerPool.yield()
+        // Its details page shouldn't autoplay the trailer on the way back.
+        trailerPlayerPool.watchedItemId = savedStateHandle.get<String>("contentId")
     }
 
     /** Chapters for the video playing, and repeating it. */

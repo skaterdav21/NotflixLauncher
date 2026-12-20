@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_mx_view_posters">পোস্টার</string>
+    <string name="iptv_mx_view_list">তালিকা</string>
+    <string name="iptv_mx_view_cards">কার্ড</string>
+    <string name="iptv_mx_view_label">ভিউ: %1$s</string>
+    <string name="iptv_mx_show_more">আরও %1$dটি দেখান</string>
+    <string name="iptv_mx_ch_line">চ্যানেল: %1$s</string>
+    <string name="iptv_mx_tag_playing">চলছে</string>
+    <string name="iptv_mx_watching">দেখছি</string>
+    <string name="iptv_mx_channels">চ্যানেলগুলি</string>
+    <string name="iptv_mx_a11y_playing">চলছে</string>
+</resources>

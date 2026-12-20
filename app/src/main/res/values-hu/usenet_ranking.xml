@@ -52,7 +52,7 @@
     <string name="usenet_ranking_unmatched">Nincs megnevezett minőségi szint</string>
     <string name="usenet_ranking_score">Pontszám</string>
     <string name="usenet_ranking_import_export">Profil importálása/exportálása</string>
-    <string name="usenet_ranking_import_hint">Natív Nuvio-profilok megosztása a szolgáltatói jelszavak és az indexelőkulcsok nélkül. Az Importálás piszkozatként tölti be a profilt; ellenőrizd, majd a Mentéssel alkalmazd.</string>
+    <string name="usenet_ranking_import_hint">Natív Notflix-profilok megosztása a szolgáltatói jelszavak és az indexelőkulcsok nélkül. Az Importálás piszkozatként tölti be a profilt; ellenőrizd, majd a Mentéssel alkalmazd.</string>
     <string name="usenet_ranking_export">Exportálás</string>
     <string name="usenet_ranking_import">Importálás</string>
     <string name="usenet_ranking_imported">A profil piszkozatként importálva. Az alkalmazásához használd az Előnézetet vagy a Mentést.</string>

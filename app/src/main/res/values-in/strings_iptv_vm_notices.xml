@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_vm_watch_from_rec_start">Tonton dari awal rekaman</string>
+    <string name="iptv_vm_rec_uses_connection">Merekam \"%1$s\" memakai satu koneksi ke penyedia ini. Jika channel ini tidak bisa diputar, akunmu mungkin hanya mengizinkan satu koneksi.</string>
+    <string name="iptv_vm_top_favorites">Sudah di paling atas Favorit.</string>
+    <string name="iptv_vm_bottom_favorites">Sudah di paling bawah Favorit.</string>
+    <string name="iptv_vm_top_group">Sudah di paling atas grup ini.</string>
+    <string name="iptv_vm_bottom_group">Sudah di paling bawah grup ini.</string>
+    <string name="iptv_vm_rec_cancelled">Rekaman dibatalkan</string>
+    <string name="iptv_vm_series_stopped">Berhenti merekam \"%1$s\"</string>
+    <string name="iptv_vm_rec_stopped">Rekaman berhenti. Ada di Rekaman.</string>
+    <string name="iptv_vm_already_recording">Channel ini sedang merekam</string>
+    <string name="iptv_vm_rec_is_starting">Rekaman ini dimulai</string>
+    <string name="iptv_vm_rec_starting">Memulai rekaman \"%1$s\"</string>
+    <string name="iptv_vm_rec_not_started">Rekaman tidak bisa dimulai</string>
+    <string name="iptv_vm_rec_until_low">Merekam \"%1$s\" sampai %2$s. Penyimpanan hampir habis, jadi bisa berhenti lebih awal.</string>
+    <string name="iptv_vm_rec_until">Merekam \"%1$s\" sampai %2$s</string>
+    <string name="iptv_vm_storage_unavailable">penyimpanan tidak tersedia</string>
+    <string name="iptv_vm_rec_start_failed">Gagal mulai merekam \"%1$s\": %2$s</string>
+</resources>

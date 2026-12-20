@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_recorder_could_not_start">無法開始錄製“%1$s”：%2$s</string>
+    <string name="iptv_recorder_no_space">儲存空間不足，無法錄製“%1$s”</string>
+    <string name="iptv_recorder_network_nearly_full">網路資料夾快滿了（剩餘 %1$s），因此“%2$s”可能會提前停止</string>
+    <string name="iptv_recorder_network_unreachable">目前無法存取網路資料夾（%1$s）。“%2$s”會先錄製在本裝置上，恢復後會複製過去</string>
+    <string name="iptv_recorder_recording_elsewhere_stop">正在另一臺電視上錄製：請在那邊停止</string>
+    <string name="iptv_recorder_recording_elsewhere_delete">仍在另一臺電視上錄製：完成後才能刪除</string>
+    <string name="iptv_recorder_names_not_refreshed">無法從網路資料夾重新整理錄製名稱。請重新開啟“錄製”</string>
+    <string name="iptv_recorder_already_moving">已在移動錄製：請等待完成</string>
+    <string name="iptv_recorder_nothing_to_move">無需移動：已在 %1$s 上</string>
+    <string name="iptv_recorder_not_enough_room">%1$s 空間不足：需要 %2$s，剩餘 %3$s</string>
+    <string name="iptv_recorder_title_problem">“%1$s”：%2$s</string>
+    <string name="iptv_recorder_deleted_oldest">儲存空間不足：已刪除最舊的錄製“%1$s”</string>
+    <string name="iptv_recorder_storage_unavailable">儲存不可用</string>
+</resources>

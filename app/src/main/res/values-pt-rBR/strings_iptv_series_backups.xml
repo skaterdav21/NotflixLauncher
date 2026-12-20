@@ -15,4 +15,5 @@
     <string name="iptv_series_backup_switching">O catch-up de \"%1$s\" falhou em %2$s. Salvando a partir de %3$s.</string>
     <string name="iptv_series_backup_no_catchup_notice">Esta cópia não tem catch-up, então não pode ser usada.</string>
     <string name="iptv_series_backup_close">Fechar</string>
+    <string name="iptv_recordings_watched">Assistido</string>
 </resources>

@@ -153,8 +153,8 @@ class ThemeSettingsViewModel @Inject constructor(
 
     fun selectAppIcon(option: AppIconOption): Boolean = appIconManager.select(option)
 
-    /** "+ IPTV" on the app icon on or off. */
-    fun setIptvBranding(enabled: Boolean): Boolean = appIconManager.setIptvBranding(enabled)
+    /** The word LAUNCHER in the start-up animation takes the icon's colours. */
+    fun setLauncherFollowsColour(enabled: Boolean) = appIconManager.setLauncherFollowsColour(enabled)
 
     private fun selectTheme(theme: AppTheme) {
         if (currentTheme() == theme) return

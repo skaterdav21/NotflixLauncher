@@ -1,6 +1,7 @@
 package com.nuvio.tv.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
+import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -73,7 +74,7 @@ fun InstalledAppsHomeRow(
             }
         }
         repeat(6) {
-            if (runCatching { requesters.getOrPut(pkg) { androidx.compose.ui.focus.FocusRequester() }.requestFocus() }.isSuccess) {
+            if ((requesters.getOrPut(pkg) { androidx.compose.ui.focus.FocusRequester() }).tryRequestFocus()) {
                 return@LaunchedEffect
             }
             kotlinx.coroutines.delay(40)
@@ -88,7 +89,23 @@ fun InstalledAppsHomeRow(
         listState.scrollToItem(0)
         repeat(30) {
             androidx.compose.runtime.withFrameNanos { }
-            if (runCatching { requesters.getOrPut(pkg) { androidx.compose.ui.focus.FocusRequester() }.requestFocus() }.isSuccess) {
+            if ((requesters.getOrPut(pkg) { androidx.compose.ui.focus.FocusRequester() }).tryRequestFocus()) {
+                return@LaunchedEffect
+            }
+        }
+    }
+    // An app hidden from the row: once it's gone, the app that slid into its place (or the new last one) takes the
+    // focus. Left alone, the focus went to the app after that one.
+    var hiddenFrom by remember { androidx.compose.runtime.mutableStateOf<Pair<String, Int>?>(null) }
+    val shownPackages = apps.map { it.packageName }
+    androidx.compose.runtime.LaunchedEffect(hiddenFrom, shownPackages) {
+        val (gone, at) = hiddenFrom ?: return@LaunchedEffect
+        if (gone in shownPackages) return@LaunchedEffect
+        hiddenFrom = null
+        val pkg = shownPackages.getOrNull(at.coerceAtMost(shownPackages.lastIndex)) ?: return@LaunchedEffect
+        repeat(30) {
+            androidx.compose.runtime.withFrameNanos { }
+            if ((requesters.getOrPut(pkg) { androidx.compose.ui.focus.FocusRequester() }).tryRequestFocus()) {
                 return@LaunchedEffect
             }
         }
@@ -147,7 +164,10 @@ fun InstalledAppsHomeRow(
             onAppInfo = { viewModel.openAppInfo(app) },
             onRename = { viewModel.rename(app, it) },
             iconChooser = viewModel.iconChooser(app),
-            onSetHidden = { viewModel.setHidden(app, it) },
+            onSetHidden = {
+                if (it) hiddenFrom = app.packageName to index
+                viewModel.setHidden(app, it)
+            },
             onSetHiddenOnPage = null, // on Home, Hide means from Home
             onSetPinned = { viewModel.setPinned(app, it) },
             onDismiss = { actionsFor = null }

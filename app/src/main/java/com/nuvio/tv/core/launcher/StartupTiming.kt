@@ -24,15 +24,21 @@ object StartupTiming {
         val line = "+$since ms  [${Thread.currentThread().name}]  $label"
         Log.i(TAG, line)
         if (context != null && appContext == null) appContext = context.applicationContext
-        synchronized(lines) {
+        val text = synchronized(lines) {
             lines += line
-            val ctx = appContext ?: return
+            "process start (uptime ms): ${Process.getStartElapsedRealtime()}\n" + lines.joinToString("\n") + "\n"
+        }
+        val ctx = appContext ?: return
+        // The file is written off the main thread, so timing start-up doesn't slow it down.
+        writer.execute {
             runCatching {
-                val dir = ctx.getExternalFilesDir(null) ?: return
-                File(dir, "startup-timing.txt").writeText(
-                    "process start (uptime ms): ${Process.getStartElapsedRealtime()}\n" + lines.joinToString("\n") + "\n"
-                )
+                val dir = ctx.getExternalFilesDir(null) ?: return@runCatching
+                File(dir, "startup-timing.txt").writeText(text)
             }
         }
+    }
+
+    private val writer = java.util.concurrent.Executors.newSingleThreadExecutor { r ->
+        Thread(r, "StartupTiming").apply { isDaemon = true }
     }
 }

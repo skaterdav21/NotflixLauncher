@@ -60,6 +60,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import com.nuvio.tv.livetv.sports.setViewing
 
 /**
  * Your followed teams' score in Home's top bar, in Now Playing's spot (HomeTopBarPlayingSlot). A live game

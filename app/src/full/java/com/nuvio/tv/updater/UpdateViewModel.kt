@@ -355,12 +355,16 @@ class UpdateViewModel @Inject constructor(
         }
 
         _uiState.update { it.copy(showUnknownSourcesDialog = false) }
-        // Without dex metadata a session install gains nothing over the system installer, whose screen stays up
-        // while the app is closed for the install and offers to open it again.
-        val useSystemInstaller = !ApkInstaller.supportsDexMetadata || !_uiState.value.optimizeDuringInstall
+        // Fork: see updateInstallRoute. Before Android 13, without dex metadata a session install gains nothing over
+        // the system installer, whose screen stays up while the app is closed and offers to open it again.
+        val route = updateInstallRoute(Build.VERSION.SDK_INT, _uiState.value.optimizeDuringInstall)
         viewModelScope.launch(Dispatchers.IO) {
-            if (useSystemInstaller) {
+            if (route == UpdateInstallRoute.SYSTEM_INSTALLER) {
                 launchSystemInstaller(apkFile)
+                return@launch
+            }
+            if (route == UpdateInstallRoute.SESSION) {
+                installWithoutProfile(apkFile)
                 return@launch
             }
             if (!updatePreferences.optimizedInstallNoticeShown.first()) {
@@ -387,7 +391,19 @@ class UpdateViewModel @Inject constructor(
     fun installWithSystemInstaller() {
         _uiState.update { it.copy(showOptimizedInstallNotice = false) }
         val apkFile = _uiState.value.downloadedApkPath?.let(::File) ?: return
-        viewModelScope.launch(Dispatchers.IO) { launchSystemInstaller(apkFile) }
+        viewModelScope.launch(Dispatchers.IO) {
+            // Fork: from Android 13 the system installer would switch the Home button override off (updateInstallRoute).
+            if (updateInstallRoute(Build.VERSION.SDK_INT, optimize = false) == UpdateInstallRoute.SESSION) installWithoutProfile(apkFile)
+            else launchSystemInstaller(apkFile)
+        }
+    }
+
+    private fun installWithoutProfile(apkFile: File) {
+        runCatching { ApkInstaller.install(context, apkFile, background = false, withDexMetadata = false) }
+            .onFailure {
+                Log.w(TAG, "Session install failed, falling back to the system installer", it)
+                launchSystemInstaller(apkFile)
+            }
     }
 
     fun dismissOptimizedInstallNotice() {

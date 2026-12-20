@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_crash_no_details">未儲存崩潰詳情。</string>
+    <string name="iptv_crash_freeze_recovered">電影啟動卡死已恢復</string>
+    <string name="iptv_crash_slow_start">電影啟動緩慢</string>
+    <string name="iptv_crash_stopped">Notflix Launcher 已停止</string>
+    <string name="iptv_crash_restart">重啟應用程式</string>
+    <string name="iptv_crash_close">關閉</string>
+</resources>

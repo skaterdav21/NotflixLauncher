@@ -78,7 +78,7 @@ fun LoadReportDialog(onDismiss: () -> Unit) {
     LiveDialog(onDismiss = onDismiss, width = 860.dp) {
         LiveText(reportTitle, size = 20.sp, weight = FontWeight.Bold)
         LiveText(
-            stringResource(R.string.iptv_settings_support_report_subtitle),
+            stringResource(com.nuvio.tv.mobile.touchHint(R.string.iptv_settings_support_report_subtitle, R.string.iptv_settings_support_report_subtitle_touch)),
             color = NuvioTheme.colors.TextSecondary, size = 13.sp
         )
         LiveText(LiveTvLoadReport.buildLine, color = NuvioTheme.colors.TextSecondary, size = 13.sp)

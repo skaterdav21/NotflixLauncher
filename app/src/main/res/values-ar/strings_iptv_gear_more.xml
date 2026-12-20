@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gp_record_until">التسجيل حتى</string>
+    <string name="iptv_gp_sleep_hint">إيقاف التشغيل بعد</string>
+    <string name="iptv_gp_audio_hint">ينطبق على هذه القناة</string>
+    <string name="iptv_gp_record_hint">اضغط مطولًا على «تسجيل» لتخطي هذا</string>
+    <string name="iptv_gp_record_time_hint">◀ ▶ تغيير الوقت</string>
+    <string name="iptv_gp_more_captions">المزيد من مسارات الترجمة</string>
+    <string name="iptv_gp_until_i_stop">حتى أوقفه</string>
+    <string name="iptv_gp_my_groups">"مجموعاتي"</string>
+    <string name="iptv_gp_first_list">"القائمة الأولى"</string>
+    <string name="iptv_gp_last_used">"آخر قائمة مستخدمة"</string>
+    <string name="iptv_gp_playlist_group">"%1$s · مجموعة قائمة تشغيل"</string>
+    <string name="iptv_gp_your_group">"مجموعتك"</string>
+    <string name="iptv_gp_group_not_found">"المجموعة غير موجودة"</string>
+    <string name="iptv_gp_not_in_playlists">"ليست في قوائم التشغيل حاليًا"</string>
+</resources>

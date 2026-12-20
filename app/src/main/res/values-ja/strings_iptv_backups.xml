@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="livetv_backups_also_showing">"%1$sを放送中の他のチャンネル"</string>
+    <string name="iptv_backup_menu_now">現在：%1$s</string>
+    <string name="iptv_backup_menu_hidden">%1$sを非表示にしました。バックアップには引き続き表示されます。</string>
 </resources>

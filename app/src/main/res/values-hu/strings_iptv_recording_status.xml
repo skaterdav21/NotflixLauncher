@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_rec_hevc_kept_shared">Eredeti megtartva: a megosztott mappás felvételek ezen a tévén nem konvertálódnak</string>
+    <string name="iptv_rec_hevc_couldnt_queue">Nem sikerült sorba állítani a HEVC konvertálást: %1$s</string>
+    <string name="iptv_rec_hevc_storage_unavailable">a tárhely nem elérhető</string>
+    <string name="iptv_rec_hevc_cancelled">Konvertálás megszakítva; eredeti megtartva</string>
+    <string name="iptv_rec_hevc_paused">Szüneteltetve: a felvételi optimalizálás ki van kapcsolva</string>
+    <string name="iptv_rec_hevc_waiting">Várakozás a lejátszás és a felvétel leállására</string>
+    <string name="iptv_rec_hevc_kept_original">Eredeti megtartva: %1$s</string>
+    <string name="iptv_rec_hevc_preparing">HEVC konvertálás előkészítése</string>
+    <string name="iptv_rec_hevc_converting">Konvertálás HEVC-re</string>
+    <string name="iptv_rec_hevc_saved">%1$s mentve HEVC-vel</string>
+    <string name="iptv_rec_hevc_couldnt_finish">Nem sikerült befejezni a HEVC konvertálást: %1$s</string>
+    <string name="iptv_rec_hevc_conversion_failed">a konvertálás nem sikerült</string>
+    <string name="iptv_rec_hevc_temp_files">Az ideiglenes konvertálási fájlokat nem sikerült eltávolítani; eredeti megtartva</string>
+    <string name="iptv_rec_hevc_why_android">A HEVC optimalizáláshoz Android 10 vagy újabb szükséges.</string>
+    <string name="iptv_rec_hevc_why_no_encoder">Ez az eszköz nem rendelkezik támogatott hardveres HEVC kódolóval.</string>
+    <string name="iptv_rec_hevc_why_bitrate">Ennek a felvételnek a videó bitrátája már alacsony, vagy nem mérhető.</string>
+    <string name="iptv_rec_hevc_why_resolution">A hardveres HEVC kódoló nem tudja megőrizni ennek a felvételnek a felbontását és képkockasebességét.</string>
+    <string name="iptv_rec_hevc_why_space">Nincs elég ideiglenes hely a felvétel biztonságos optimalizálásához.</string>
+    <string name="iptv_rec_hevc_why_verify">A konvertált felvétel darabolt MP4 fájlja nem ellenőrizhető.</string>
+    <string name="iptv_rec_hevc_why_changed">Az eredeti felvétel megváltozott az optimalizálás közben.</string>
+    <string name="iptv_rec_hevc_why_not_smaller">A HEVC nem tette jelentősen kisebbé ezt a felvételt.</string>
+    <string name="iptv_rec_hevc_why_features">A felvétel nem optimalizálható funkciók elvesztése nélkül.</string>
+    <string name="iptv_rec_notif_channel">Felvételek</string>
+    <string name="iptv_rec_notif_channel_desc">Megjelenik, miközben a Live TV vesz fel</string>
+    <string name="iptv_rec_notif_recording">Live TV felvétele</string>
+</resources>

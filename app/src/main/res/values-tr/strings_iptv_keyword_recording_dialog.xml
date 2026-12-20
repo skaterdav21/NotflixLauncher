@@ -7,4 +7,15 @@
     <string name="iptv_keyword_recording_dialog_duplicate">Bu anahtar kelime kaydı bu kanalda zaten var.</string>
     <string name="iptv_keyword_recording_dialog_invalid">En az bir harf veya rakam içeren bir kelime veya ifade gir.</string>
     <string name="iptv_keyword_recording_dialog_save_failed">Anahtar kelime kaydı kaydedilemedi. Tekrar dene.</string>
+    <string name="iptv_manual_rec_schedule_a_recording">Kayıt Zamanla</string>
+    <string name="iptv_manual_rec_change_the_highlighted_setting">◀ ▶ vurgulanan ayarı değiştir</string>
+    <string name="iptv_manual_rec_schedule">Fikstür</string>
+    <string name="iptv_manual_rec_cancel">İptal</string>
+    <string name="iptv_manual_rec_start_time">Başlangıç saati</string>
+    <string name="iptv_manual_rec_recording_name">Kayıt adı</string>
+    <string name="iptv_manual_rec_repeat_on">Tekrarlama günleri</string>
+    <string name="iptv_manual_rec_ok_ticks_a_day">OK bir günü işaretler</string>
+    <string name="iptv_manual_rec_new_recording">Yeni Kayıt</string>
+    <string name="iptv_manual_rec_your_favorites_and_recent_channels_for_any_other">Favorilerin ve son kanalların. Diğer kanallar için rehberde üzerine uzun bas ve Kayıt Zamanla\'yı seç.</string>
+    <string name="iptv_manual_rec_no_favorites_or_recent_channels_yet">Henüz favori veya son kanal yok.</string>
 </resources>

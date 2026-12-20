@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_vm_watch_from_rec_start">Shiko nga fillimi i regjistrimit</string>
+    <string name="iptv_vm_rec_uses_connection">Regjistrimi i \"%1$s\" po përdor një lidhje me këtë ofrues. Nëse ky kanal nuk luhet, llogaria juaj mund të lejojë vetëm një në të njëjtën kohë.</string>
+    <string name="iptv_vm_top_favorites">Është tashmë në krye të të Preferuarave.</string>
+    <string name="iptv_vm_bottom_favorites">Është tashmë në fund të të Preferuarave.</string>
+    <string name="iptv_vm_top_group">Është tashmë në krye të këtij grupi.</string>
+    <string name="iptv_vm_bottom_group">Është tashmë në fund të këtij grupi.</string>
+    <string name="iptv_vm_rec_cancelled">Regjistrimi u anulua</string>
+    <string name="iptv_vm_series_stopped">U ndal regjistrimi i \"%1$s\"</string>
+    <string name="iptv_vm_rec_stopped">Regjistrimi u ndal. Është te Regjistrimet.</string>
+    <string name="iptv_vm_already_recording">Ky kanal po regjistron tashmë</string>
+    <string name="iptv_vm_rec_is_starting">Ky regjistrim po nis</string>
+    <string name="iptv_vm_rec_starting">Po nis regjistrimi i \"%1$s\"</string>
+    <string name="iptv_vm_rec_not_started">Regjistrimi nuk nisi dot</string>
+    <string name="iptv_vm_rec_until_low">Po regjistron \"%1$s\" deri %2$s. Hapësira është e pakët, ndaj mund të ndalet herët.</string>
+    <string name="iptv_vm_rec_until">Po regjistron \"%1$s\" deri %2$s</string>
+    <string name="iptv_vm_storage_unavailable">hapësira nuk është e disponueshme</string>
+    <string name="iptv_vm_rec_start_failed">Regjistrimi i \"%1$s\" nuk nisi dot: %2$s</string>
+</resources>

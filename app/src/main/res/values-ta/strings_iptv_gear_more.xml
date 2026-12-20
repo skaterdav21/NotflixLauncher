@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gp_record_until">பதிவு செய்யும் வரை</string>
+    <string name="iptv_gp_sleep_hint">இதற்குப் பிறகு இயக்கம் நிற்கும்</string>
+    <string name="iptv_gp_audio_hint">இந்தச் சேனலுக்கு மட்டும் பொருந்தும்</string>
+    <string name="iptv_gp_record_hint">இதைத் தவிர்க்க Record-ஐ அழுத்திப் பிடிக்கவும்</string>
+    <string name="iptv_gp_record_time_hint">◀ ▶ நேரத்தை மாற்றவும்</string>
+    <string name="iptv_gp_more_captions">மேலும் வசன டிராக்குகள்</string>
+    <string name="iptv_gp_until_i_stop">நான் நிறுத்தும் வரை</string>
+    <string name="iptv_gp_my_groups">\"எனது குழுக்கள்\"</string>
+    <string name="iptv_gp_first_list">முதல் பட்டியல்</string>
+    <string name="iptv_gp_last_used">கடைசியாகப் பயன்படுத்தியது</string>
+    <string name="iptv_gp_playlist_group">%1$s · பிளேலிஸ்ட் குழு</string>
+    <string name="iptv_gp_your_group">உங்கள் குழு</string>
+    <string name="iptv_gp_group_not_found">குழு கிடைக்கவில்லை</string>
+    <string name="iptv_gp_not_in_playlists">இப்போது உங்கள் பிளேலிஸ்ட்களில் இல்லை</string>
+</resources>

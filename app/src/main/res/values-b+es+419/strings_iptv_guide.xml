@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_guide_rename_group">Renombrar grupo</string>
+    <string name="iptv_guide_search">Búsqueda</string>
+    <string name="iptv_guide_close">Cerrar</string>
+    <string name="iptv_guide_channels">Canales</string>
+    <string name="iptv_fix_match_year">Año</string>
+    <string name="iptv_fix_match_current">Actual</string>
+    <string name="iptv_guide_assign_search">Búsqueda</string>
+    <string name="iptv_guide_assign_all_channels">Todos los canales</string>
+    <string name="iptv_menu_hide_channel">Ocultar canal</string>
+    <string name="iptv_menu_done">Listo</string>
+    <string name="iptv_menu_close">Cerrar</string>
+    <string name="iptv_menu_off">Desactivado</string>
+    <string name="iptv_menu_dismiss">Cerrar</string>
+</resources>

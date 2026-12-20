@@ -15,4 +15,12 @@
     <string name="iptv_series_backup_switching">Catch-up untuk \"%1$s\" gagal di %2$s. Menyimpannya dari %3$s.</string>
     <string name="iptv_series_backup_no_catchup_notice">Salinan ini tidak punya catch-up, jadi tidak bisa dipakai.</string>
     <string name="iptv_series_backup_close">Tutup</string>
+    <string name="iptv_recordings_recordings">"Rekaman"</string>
+    <string name="iptv_recordings_no_recordings_yet">Belum ada rekaman</string>
+    <string name="iptv_recordings_in_the_live_tv_guide_hold_ok_on">Di panduan Live TV, tahan OK pada acara lalu pilih Rekam atau Rekam Serial. Gunakan + Rekaman Baru untuk menjadwalkan berdasarkan waktu atau kata kunci.</string>
+    <string name="iptv_recordings_to_cancel_hold_ok_on_this_recording">Untuk membatalkan, tahan OK pada rekaman ini</string>
+    <string name="iptv_recordings_moving_recordings">Memindahkan rekaman</string>
+    <string name="iptv_recordings_watched">Sudah ditonton</string>
+    <string name="iptv_recordings_new">BARU</string>
+    <string name="iptv_recordings_breadcrumb">Rekaman  ›  %1$s</string>
 </resources>

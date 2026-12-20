@@ -4,11 +4,11 @@ import com.nuvio.tv.livetv.data.CatchupUrlBuilder
 import com.nuvio.tv.livetv.data.EpgDatabase
 import com.nuvio.tv.livetv.model.EpgProgram
 import com.nuvio.tv.livetv.model.LiveChannel
-import com.nuvio.tv.livetv.model.LiveTvLoadReport
 import com.nuvio.tv.livetv.sports.SportsCatalog.hasWord
 import com.nuvio.tv.livetv.sports.SportsCatalog.norm
 import java.io.File
 import com.nuvio.tv.R
+import com.nuvio.tv.livetv.data.revision
 
 /**
  * Finds which of your channels show each game, in four ways (best first):
@@ -19,20 +19,20 @@ import com.nuvio.tv.R
  * Works for any country: UK users get Sky Sports / TNT Sports from their own guide.
  */
 internal class SportsMatcher(
-    private val db: EpgDatabase,
+    internal val db: EpgDatabase,
     /** Where what was found in the guide is saved, so a restart with the same guide doesn't search it all again. */
-    private val dir: File? = null,
+    internal val dir: File? = null,
     /**
      * Read the optional guide index when its revision, time window and terms cover a query.
      */
-    private val sportsTable: Boolean = false,
+    internal val sportsTable: Boolean = false,
     /** Diagnostic builds can compare indexed reads against the full guide once per rebuild. */
-    private val validateSportsTable: Boolean = false,
-    private val indexLimits: SportsChannelIndex.Limits = SportsChannelIndex.Limits(),
+    internal val validateSportsTable: Boolean = false,
+    internal val indexLimits: SportsChannelIndex.Limits = SportsChannelIndex.Limits(),
     /** Periodic cooperative checks, outside the innermost text/term comparisons. */
-    private val checkpoint: () -> Unit = {}
+    internal val checkpoint: () -> Unit = {}
 ) {
-    private var nativeTextEnabled = true
+    internal var nativeTextEnabled = true
 
     /** A reference run uses the identical pipeline with the managed text path. */
     internal constructor(db: EpgDatabase, dir: File?, sportsTable: Boolean, checkpoint: () -> Unit,
@@ -74,7 +74,7 @@ internal class SportsMatcher(
     )
 
     /** One guide find from step 1, kept to be used again while the guide and the half-hour's games stay the same. */
-    private class SlotFind(val eventId: String, val key: String, val score: Int, val how: String, val program: EpgProgram)
+    internal class SlotFind(val eventId: String, val key: String, val score: Int, val how: String, val program: EpgProgram)
     @Volatile private var slotCacheKey = 0L
     @Volatile private var slotCache: Map<Long, List<SlotFind>> = emptyMap()
     /** The saved copy has been looked at (once per app start), and which cache it holds. */
@@ -643,43 +643,10 @@ internal class SportsMatcher(
     /** A league's sports words, made matchable once (they never change). */
     private val sportyWords = java.util.concurrent.ConcurrentHashMap<String, List<String>>()
 
-    /**
-     * The show on at [atMs] (guide time) on each of [keys]: the earliest-starting show that's
-     * still on then. Asks the guide for each channel's current show directly (two rows a
-     * channel), instead of reading six hours of listings for every network channel once per
-     * half-hour, which took most of a minute on big playlists. If that can't be read, the old
-     * way is used.
-     */
-    private fun showsOnAt(atMs: Long, keys: List<String>): Map<String, EpgProgram> {
-        sportsCatching {
-            return db.nowNext(atMs, channels = keys, checkpoint = checkpoint)
-                .mapNotNull { (k, l) -> l.firstOrNull()?.takeIf { it.startMs <= atMs && it.stopMs > atMs }?.let { k to it } }
-                .toMap()
-        }
-        return sportsCatching {
-            db.range(atMs, atMs + 1, light = true, channels = keys, checkpoint = checkpoint)
-                .mapNotNull { (k, l) -> l.firstOrNull()?.let { k to it } }.toMap()
-        }.getOrDefault(emptyMap())
-    }
-
-    /**
-     * Shows in the guide for sports ESPN doesn't cover (darts, snooker, rugby…) and names you
-     * follow: live shows on [dayStart, dayEnd) whose title says so.
-     */
-    fun guideEvents(
-        dayStart: Long,
-        dayEnd: Long,
-        leagues: List<League>,
-        followedWords: List<String>,
-        channels: Map<String, LiveChannel>,
-        shiftMs: Long,
-        now: Long
-    ): List<SportsEvent> = guideEventsDays(listOf(dayStart to dayEnd), leagues, followedWords, channels, shiftMs, now)[dayStart].orEmpty()
-
     /** What [guideEventsDays] read from the guide last time, kept while the guide and the words stay the same. */
-    private class DayHits(val key: Long, val byDay: Map<Long, List<Pair<String, EpgProgram>>>)
-    @Volatile private var dayHits: DayHits? = null
-    @Volatile private var daysLoaded = false
+    internal class DayHits(val key: Long, val byDay: Map<Long, List<Pair<String, EpgProgram>>>)
+    @Volatile internal var dayHits: DayHits? = null
+    @Volatile internal var daysLoaded = false
 
     /**
      * [guideEvents] for several days at once, by day start: the guide is read once for all of
@@ -705,276 +672,11 @@ internal class SportsMatcher(
         fun events(exclusions: SportsGuideTitleExclusions): Map<Long, List<SportsEvent>>
     }
 
-    fun guideListingsDays(
-        days: List<Pair<Long, Long>>,
-        leagues: List<League>,
-        followedWords: List<String>,
-        channels: Map<String, LiveChannel>,
-        shiftMs: Long,
-        now: Long,
-        savedOnly: Boolean = false
-    ): GuideListings? {
-        checkpoint()
-        if (days.isEmpty()) return null
-        val leagueWords = leagues.flatMap { l -> l.guideWords.map { it to l } }
-        val titleWords = leagueWords.map { norm(it.first).trim() }.filter { it.length >= 3 }.toSet()
-        val followed = followedWords.map { norm(it).trim() }.filter { it.length >= 3 }.toSet()
-        val guideAt = db.changes
-        val rev = sportsCatching { db.revision() }.getOrNull()
-        var key = (rev ?: guideAt) * 31 + shiftMs
-        for (d in days) key = key * 31 + d.first * 7 + d.second
-        for (w in titleWords.sorted()) key = key * 31 + w.hashCode()
-        key = key * 17
-        for (w in followed.sorted()) key = key * 31 + w.hashCode()
-        fun listings(hits: Map<Long, List<Pair<String, EpgProgram>>>) = GuideListings { exclusions ->
-            days.associate { (ds, _) -> ds to guideEventsFrom(hits[ds].orEmpty(), leagueWords, followedWords, channels, shiftMs, now, exclusions) }
-        }
-        if (savedOnly) {
-            // Doesn't use up the one disk read at start: the words may not all be known yet.
-            if (rev != null && dayHits?.key != key) loadDays(key)?.let { dayHits = DayHits(key, it) }
-            val saved = dayHits?.takeIf { it.key == key }?.byDay ?: return null
-            return listings(saved)
-        }
-        if (!daysLoaded) {
-            daysLoaded = true
-            if (rev != null && dayHits?.key != key) loadDays(key)?.let { dayHits = DayHits(key, it) }
-        }
-        val byDay = dayHits?.takeIf { it.key == key }?.byDay ?: run {
-            val out = days.associate { it.first to ArrayList<Pair<String, EpgProgram>>() }
-            var ok = true
-            if (titleWords.isNotEmpty() || followed.isNotEmpty()) sportsCatching {
-                val firstTitle = HashMap<String, MutableList<String>>()
-                titleWords.forEach { w -> firstTitle.getOrPut(w.substringBefore(' ')) { ArrayList() } += w }
-                val firstFollowed = HashMap<String, MutableList<String>>()
-                followed.forEach { w -> firstFollowed.getOrPut(w.substringBefore(' ')) { ArrayList() } += w }
-                fun has(text: String, index: Map<String, List<String>>): Boolean {
-                    if (index.isEmpty() || text.length <= 2) return false
-                    for (tok in text.split(' ')) {
-                        if (tok.isEmpty()) continue
-                        val cands = index[tok] ?: continue
-                        if (cands.any { hasWord(text, it) }) return true
-                    }
-                    return false
-                }
-                val from = days.minOf { it.first } - shiftMs
-                val to = days.maxOf { it.second } - shiftMs
-                // (A description is only cleaned up when names you follow are looked for in it.)
-                val wantDesc = firstFollowed.isNotEmpty()
-                fun collect(src: From, into: Map<Long, ArrayList<Pair<String, EpgProgram>>>) {
-                    fun consider(channels: List<String>, start: Long, stop: Long, title: String, descr: String?, cat: String?, nt: String, nd: String) {
-                        val hit = has(nt, firstTitle) || has(nt, firstFollowed) || (wantDesc && has(nd, firstFollowed))
-                        if (!hit) return
-                        for ((ds, de) in days) {
-                            if (start >= ds - shiftMs && start < de - shiftMs && stop > ds - shiftMs) {
-                                val program = EpgProgram(startMs = start, stopMs = stop, title = title, description = descr, category = cat)
-                                channels.forEach { ch -> into[ds]?.add(ch to program) }
-                            }
-                        }
-                    }
-                    if (src == From.GUIDE) {
-                        scanGuideText(from, to, from, wantDesc, gentle = false,
-                            words = titleWords + followed, onRow = ::consider)
-                    } else {
-                        readRows(src, from, to, from, wantDesc, gentle = false) { ch, start, stop, title, descr, cat, nt, nd ->
-                            consider(listOf(ch), start, stop, title, descr, cat, nt, nd)
-                        }
-                    }
-                }
-                var src = pickSource(rev, from, to, titleWords + followed)
-                val t0 = System.currentTimeMillis()
-                val collected = sportsCatching { collect(src, out) }
-                if (collected.isFailure && src == From.TABLE) {
-                    rejectTable("read failed; whole guide used")
-                    out.values.forEach { it.clear() }
-                    src = From.GUIDE
-                    collect(src, out)
-                } else collected.getOrThrow()
-                if (src == From.TABLE) {
-                    val tTable = System.currentTimeMillis() - t0
-                    if (checkDays) {
-                        val full = days.associate { it.first to ArrayList<Pair<String, EpgProgram>>() }
-                        val t1 = System.currentTimeMillis()
-                        collect(From.GUIDE, full)
-                        checkDays = false
-                        val tFull = System.currentTimeMillis() - t1
-                        fun ids(m: Map<Long, List<Pair<String, EpgProgram>>>) =
-                            m.mapValues { (_, list) -> canonicalHits(list) }
-                        val a = ids(out); val b = ids(full)
-                        if (a == b) tableNote("check: guide-only sports and followed names the same (${full.values.sumOf { it.size }} shows; table ${tTable} ms, whole guide ${tFull / 1000} s)")
-                        else {
-                            rejectTable("guide-only sports differ; whole guide used")
-                            days.forEach { (ds, _) -> out[ds]?.clear(); out[ds]?.addAll(full[ds].orEmpty()) }
-                        }
-                    }
-                }
-            }.onFailure { ok = false }
-            val read: Map<Long, List<Pair<String, EpgProgram>>> = out
-            // Not kept when the guide couldn't be read, or changed while it was being read.
-            if (ok && db.changes == guideAt) {
-                dayHits = DayHits(key, read)
-                if (rev != null) saveDays(key, read)
-            }
-            read
-        }
-        return listings(byDay)
-    }
-
-    private fun guideEventsFrom(
-        hits: List<Pair<String, EpgProgram>>,
-        leagueWords: List<Pair<String, League>>,
-        followedWords: List<String>,
-        channels: Map<String, LiveChannel>,
-        shiftMs: Long,
-        now: Long,
-        exclusions: SportsGuideTitleExclusions
-    ): List<SportsEvent> {
-        val groups = LinkedHashMap<String, MutableList<Pair<String, EpgProgram>>>()
-        val meta = HashMap<String, Pair<League?, String?>>()
-        val seen = HashSet<String>()
-        for ((key, p0) in hits) {
-            val ch = channels[key] ?: continue
-            if (exclusions.matches(p0.title)) continue
-            if (!seen.add("$key|${p0.startMs}")) continue
-            val p = if (shiftMs == 0L) p0 else p0.copy(startMs = p0.startMs + shiftMs, stopMs = p0.stopMs + shiftMs)
-            val nt = norm(p.title)
-            val nd = norm(p.description.orEmpty())
-            if (SportsCatalog.NOT_LIVE_WORDS.any { hasWord(nt, it) }) continue
-            // The first listed sport the title names, unless the show is plainly another sport
-            // ("Australian Volleyball Super League" isn't rugby league's Super League).
-            val league = leagueWords.firstOrNull { (w, l) -> hasWord(nt, norm(w).trim()) && !otherSport(l.sport, nt, nd) }?.second
-            // 24/7 and loop channels ("NETFLIX WWE", a movie channel called "… NXT"): not live sport.
-            if (fillerOrLoop(ch, p)) continue
-            // Wrestling words turn up in other shows' titles ("RuPaul's Drag Race - Lip Sync
-            // Smackdown", "The Goldbergs - WrestleMania"): the title must start with the show's
-            // name, or name the promotion (WWE, AEW, TNA).
-            if (league?.sport == Sport.WRESTLING && !wrestlingTitle(cleanTitle(p.title), league)) continue
-            // Looks back and talk shows ("WWE's Greatest Moments", "The Deal With…"): never live.
-            if (league?.sport == Sport.WRESTLING && SportsCatalog.WRESTLING_NOT_LIVE.any { hasWord(nt, norm(it).trim()) }) continue
-            val saysLive = isLive(nt, nd)
-            // Wrestling's weekly shows are live without the guide saying so, but not on a channel
-            // named after the show or league (those run old shows all day), and only when the
-            // title names a real show or big event (Raw, SmackDown, WrestleMania…), not just "WWE".
-            if (!saysLive && (league?.liveByDefault != true || league.guideWords.any { hasWord(nameNorm(ch.name), norm(it).trim()) } ||
-                    !SportsCatalog.wrestlingLiveShow(nt))) continue
-            val word = followedWords.firstOrNull { w -> hasWord(nt, norm(w).trim()) || hasWord(nd, norm(w).trim()) }
-            if (league == null && word == null) continue
-            val clean = cleanTitle(p.title)
-            val g = norm(clean).trim() + "|" + (p.startMs / (15 * MINUTE))
-            groups.getOrPut(g) { ArrayList() } += key to p
-            val prev = meta[g]
-            meta[g] = (prev?.first ?: league) to (prev?.second ?: word)
-        }
-        return mergeSameSession(groups.map { (g, list) ->
-            val p = list.first().second
-            val (league, word) = meta[g] ?: (null to null)
-            SportsEvent(
-                id = "guide:" + g.hashCode().toUInt().toString(16) + ":" + (p.startMs / 60_000),
-                leagueId = league?.id ?: OTHER_ID,
-                startMs = p.startMs,
-                hasTime = true,
-                state = when {
-                    now >= p.stopMs -> GameState.POST
-                    now >= p.startMs -> GameState.LIVE
-                    else -> GameState.PRE
-                },
-                title = cleanTitle(p.title),
-                subtitle = p.description?.takeIf { it.isNotBlank() }?.let { d -> d.take(140) + if (d.length > 140) "…" else "" },
-                status = null,
-                away = null, home = null,
-                source = EventSource.GUIDE,
-                guideHits = list,
-                endMs = p.stopMs,
-                word = word
-            )
-        }, now)
-    }
-
-    /**
-     * One session listed under different names by different channels ("MotoGP: Malaysia
-     * Warm-Up", "MotoGP - Malaysia Practice 3", "(L) MotoGP Malaysia: Warm Up, Round 20"):
-     * one entry with every channel. Same sport, on at the same time, and the titles share a
-     * word that isn't the sport's own or a session word (here "Malaysia"), so two different
-     * games on at once ("Wigan v Leeds", "Hull v Warrington") stay separate. Wrestling has its
-     * own merging (SportsRepository) and names you follow are left as they are.
-     *
-     * Event sports (snooker, darts, golf…) are often listed with nothing but the sport and the
-     * tournament ("Snooker: UK Championship", "World Snooker Tour - UK Championship"), which
-     * leaves no word to compare. Those plain listings, on at the same time, are one event; a
-     * plain one also joins a named one when that's the only one of the sport on then.
-     */
-    private fun mergeSameSession(events: List<SportsEvent>, now: Long): List<SportsEvent> {
-        if (events.size < 2) return events
-        class Run(val league: League, first: SportsEvent) {
-            val items = arrayListOf(first)
-            val words = HashSet(sessionWords(first.title, league))
-            var end = first.endMs ?: first.startMs
-        }
-        val out = ArrayList<SportsEvent>(events.size)
-        val runs = ArrayList<Run>()
-        for (ev in events.sortedBy { it.startMs }) {
-            val league = SportsCatalog.league(ev.leagueId)
-            if (league == null || ev.word != null || league.sport == Sport.WRESTLING) { out += ev; continue }
-            val words = sessionWords(ev.title, league)
-            fun onWith(r: Run) = r.league.id == league.id &&
-                (ev.startMs < r.end || ev.startMs - r.items.first().startMs <= 30 * MINUTE) &&
-                ev.startMs - r.items.first().startMs <= 60 * MINUTE
-            val run = if (words.isNotEmpty()) runs.firstOrNull { r -> onWith(r) && words.any { it in r.words } }
-            else if (league.kind != LeagueKind.EVENT) null
-            else runs.firstOrNull { r -> onWith(r) && r.words.isEmpty() }
-                ?: runs.filter { r -> onWith(r) }.singleOrNull()
-            if (run == null) {
-                runs += Run(league, ev)
-            } else {
-                run.items += ev
-                run.words += words
-                run.end = maxOf(run.end, ev.endMs ?: ev.startMs)
-            }
-        }
-        for (r in runs) {
-            if (r.items.size == 1) { out += r.items.first(); continue }
-            // The first listing (earliest, then by name) names it, so its id stays the same
-            // between updates (a channel you picked for it is kept).
-            val first = r.items.minWith(compareBy<SportsEvent>({ it.startMs }, { it.title }))
-            val start = r.items.minOf { it.startMs }
-            val end = r.items.mapNotNull { it.endMs }.maxOrNull()
-            out += first.copy(
-                startMs = start,
-                endMs = end,
-                state = when {
-                    end != null && now >= end -> GameState.POST
-                    now >= start -> GameState.LIVE
-                    else -> GameState.PRE
-                },
-                subtitle = first.subtitle ?: r.items.firstNotNullOfOrNull { it.subtitle },
-                guideHits = r.items.flatMap { it.guideHits }.distinctBy { (key, p) -> key + "|" + p.startMs }
-            )
-        }
-        return out.sortedBy { it.startMs }
-    }
-
-    /** A title's words that tell one session or game from another (not the sport's own words, session words or numbers). */
-    private fun sessionWords(title: String, league: League): Set<String> {
-        val own = league.guideWords.flatMapTo(HashSet()) { norm(it).trim().split(' ') }
-        return norm(title).trim().split(' ').filterTo(HashSet()) { w ->
-            w.length >= 3 && w.any { it.isLetter() } && w !in own && w !in GENERIC_TOURNAMENT_WORDS && w !in SESSION_WORDS
-        }
-    }
-
-    /** The show is plainly a different sport from [sport]: its title (or, failing that, description) names another sport and never its own. */
-    private fun otherSport(sport: Sport, nt: String, nd: String): Boolean {
-        fun names(text: String, s: Sport) = SPORT_NAMES[s].orEmpty().any { hasWord(text, it) }
-        fun another(text: String) = SPORT_NAMES.keys.any { it != sport && names(text, it) }
-        if (names(nt, sport) || names(nd, sport)) return false
-        return another(nt) || another(nd)
-    }
-
-    // ------------------------------------------------------------------ the guide, read once
-
     /** A guide show's title (with the match-up line some guides put first in the description) and description, cleaned up for matching. */
     private class ShowText(val nt: String, val nd: String, val discGolf: Boolean)
 
     /** One half-hour of games: its guide window and every word its games are looked for by. */
-    private class GuideSlot(
+    internal class GuideSlot(
         val slot: List<SportsEvent>,
         val fromMs: Long,
         val toMs: Long,
@@ -982,181 +684,13 @@ internal class SportsMatcher(
         val words: Set<String>
     )
 
-    /**
-     * The guide shows for each slot, in the same order as [slots]: shows starting in the slot's window
-     * (and still on at its minimum stop time) whose title or description has one of its words.
-     * One pass over the guide for all slots; a show is split into words once and looked up, rather
-     * than every show being compared with every word for every slot. With [gentle], a short pause
-     * every so often so the screen and video keep priority on slower boxes.
-     */
-    private fun guideHitsBySlot(slots: List<GuideSlot>, gentle: Boolean, rev: Long? = null): List<List<Pair<String, EpgProgram>>> {
-        if (slots.size <= 1) return guideHitsBySlotOnce(slots, gentle, rev)
-        // Half-hours far apart (a game now and one tomorrow evening, with everything in between
-        // unchanged) are read as separate stretches: one read from the first to the last used
-        // to go through the whole guide in between for nothing. Each half-hour only uses shows
-        // inside its own window, so what's found is the same.
-        val order = slots.indices.sortedBy { slots[it].fromMs }
-        val groups = ArrayList<MutableList<Int>>()
-        var groupTo = Long.MIN_VALUE
-        for (i in order) {
-            val s = slots[i]
-            if (groups.isEmpty() || s.fromMs > groupTo + 2 * HOUR) { groups += mutableListOf(i); groupTo = s.toMs }
-            else { groups.last() += i; groupTo = maxOf(groupTo, s.toMs) }
-        }
-        if (groups.size == 1) return guideHitsBySlotOnce(slots, gentle, rev)
-        val out = arrayOfNulls<List<Pair<String, EpgProgram>>>(slots.size)
-        for (g in groups) {
-            checkpoint()
-            val got = guideHitsBySlotOnce(g.map { slots[it] }, gentle, rev)
-            g.forEachIndexed { j, i -> out[i] = got[j] }
-        }
-        return out.map { it.orEmpty() }
-    }
-
-    private fun guideHitsBySlotOnce(slots: List<GuideSlot>, gentle: Boolean, rev: Long? = null): List<List<Pair<String, EpgProgram>>> {
-        if (slots.isEmpty()) return emptyList()
-        val words = slots.flatMapTo(HashSet<String>()) { it.words }
-        val from = slots.minOf { it.fromMs }
-        val to = slots.maxOf { it.toMs }
-        val minStop = slots.minOf { it.minStopMs }
-        val src = pickSource(rev, from, to, words)
-        val t0 = System.currentTimeMillis()
-        val out = if (src == From.TABLE) sportsCatching {
-            hitsBySlot(src, slots, words, from, to, minStop, gentle)
-        }.getOrElse {
-            rejectTable("read failed; whole guide used")
-            return hitsBySlot(From.GUIDE, slots, words, from, to, minStop, gentle)
-        } else hitsBySlot(src, slots, words, from, to, minStop, gentle)
-        if (src != From.TABLE) return out
-        val tTable = System.currentTimeMillis() - t0
-        if (!checkSlots) {
-            tableNote("${slots.size} half-hours read from it in $tTable ms")
-            return out
-        }
-        // First use since it was built: the whole guide too, to check nothing is missed.
-        val t1 = System.currentTimeMillis()
-        val full = hitsBySlot(From.GUIDE, slots, words, from, to, minStop, gentle)
-        checkSlots = false
-        val tFull = System.currentTimeMillis() - t1
-        val differ = slots.indices.filter { i ->
-            canonicalHits(out[i]) != canonicalHits(full[i])
-        }
-        if (differ.isEmpty()) {
-            tableNote("check: same shows for all ${slots.size} half-hours (table $tTable ms, whole guide ${tFull / 1000} s)")
-            return out
-        }
-        rejectTable("check: ${differ.size} of ${slots.size} half-hours DIFFER (" +
-            differ.take(3).joinToString { i -> slots[i].slot.first().title.take(40) } + "); the whole guide's result is used")
-        return full
-    }
-
-    private fun hitsBySlot(
-        src: From,
-        slots: List<GuideSlot>,
-        words: Set<String>,
-        from: Long,
-        to: Long,
-        minStop: Long,
-        gentle: Boolean
-    ): List<List<Pair<String, EpgProgram>>> {
-        val out = List(slots.size) { ArrayList<Pair<String, EpgProgram>>() }
-        // Every word looked for, by its first word, so a show only needs checking against the few that start like one of its own words.
-        val wordIndex = SportsGuideWords(words)
-        val seen = List(slots.size) { HashSet<String>() }
-        // The part that has to run in the guide's order (who gets which show); the text matching before it doesn't.
-        fun place(channels: List<String>, start: Long, stop: Long, title: String, descr: String?, cat: String?, m: Set<String>) {
-            for (i in slots.indices) {
-                val s = slots[i]
-                if (start < s.fromMs || start >= s.toMs || stop <= s.minStopMs) continue
-                if (s.words.none { it in m }) continue
-                val program = EpgProgram(startMs = start, stopMs = stop, title = title, description = descr, category = cat)
-                for (ch in channels) {
-                    if (!seen[i].add("$ch|$start")) continue
-                    out[i] += ch to program
-                }
-            }
-        }
-        fun consider(channels: List<String>, start: Long, stop: Long, title: String, descr: String?, cat: String?, nt: String, nd: String) {
-            val m = wordIndex.matched(nt, nd) ?: return
-            place(channels, start, stop, title, descr, cat, m)
-        }
-        if (src == From.GUIDE) {
-            val scanT0 = System.nanoTime()
-            scanGuideText(from, to, minStop, wantDesc = true, gentle = gentle, words = words, onRow = ::consider)
-            LiveTvLoadReport.add("Sports guide scan: ${(System.nanoTime() - scanT0) / 1_000_000} ms (${slots.size} half-hours, ${words.size} words)")
-        } else {
-            readRows(src, from, to, minStop, wantDesc = true, gentle = gentle) { ch, start, stop, title, descr, cat, nt, nd ->
-                consider(listOf(ch), start, stop, title, descr, cat, nt, nd)
-            }
-        }
-        return out
-    }
-
-    /** Words by their first word for the optional bounded index. */
-    private fun byFirstWord(words: Collection<String>): Map<String, List<String>> {
-        val byFirst = HashMap<String, MutableList<String>>()
-        words.forEach { w -> byFirst.getOrPut(w.substringBefore(' ')) { ArrayList() } += w }
-        return byFirst
-    }
-
-    // ------------------------------------------------------------------ where the guide is read from
-
-    private enum class From { GUIDE, TABLE }
-
-    private fun scanGuideText(
-        from: Long, to: Long, minStop: Long, wantDesc: Boolean, gentle: Boolean, words: Collection<String>,
-        onRow: (List<String>, Long, Long, String, String?, String?, String, String) -> Unit,
-    ) {
-        val pace = Pacer(gentle)
-        SportsGuideText(words, wantDesc, checkpoint, onRow, nativeEnabled = nativeTextEnabled).use { text ->
-            db.scanListingsGrouped(from, to, minStop) { channels, start, stop, title, descr, cat ->
-                pace.tick()
-                text.add(channels, start, stop, title, descr, cat)
-            }
-            text.finish()
-        }
-    }
-
-    /**
-     * Guide shows starting in [from, to) and still on after [minStop], with their title and
-     * description cleaned up for matching ([wantDesc] false: the description isn't, "" instead).
-     * From the whole guide, or from the sports-shows table (already cleaned up there).
-     * With [gentle], a short pause every so often so the screen and video keep priority.
-     */
-    private fun readRows(
-        src: From,
-        from: Long,
-        to: Long,
-        minStop: Long,
-        wantDesc: Boolean,
-        gentle: Boolean,
-        onRow: (ch: String, start: Long, stop: Long, title: String, descr: String?, cat: String?, nt: String, nd: String) -> Unit
-    ) {
-        val pace = Pacer(gentle)
-        if (src == From.TABLE) {
-            db.scanSportsRows(from, to, minStop) { ch, start, stop, title, descr, cat, nt, nd ->
-                pace.tick()
-                onRow(ch, start, stop, title, descr, cat, nt, if (wantDesc) nd else "")
-            }
-        } else {
-            db.scanListingsGrouped(from, to, minStop) { channels, start, stop, title, descr, cat ->
-                // HD, SD and backup channels often point to the same guide show. Normalize
-                // its text once, then hand the result to each channel that uses it.
-                val nt = norm(title)
-                val nd = if (wantDesc && !descr.isNullOrEmpty()) norm(descr) else ""
-                for (ch in channels) {
-                    pace.tick()
-                    onRow(ch, start, stop, title, descr, cat, nt, nd)
-                }
-            }
-        }
-    }
+    internal enum class From { GUIDE, TABLE }
 
     /**
      * Quiet reading: every 1000 shows, rest about as long as the last stretch of work took (at most
      * 80 ms), so the search uses about half a core instead of a whole one while nobody is waiting on it.
      */
-    private inner class Pacer(private val on: Boolean) {
+    internal inner class Pacer(private val on: Boolean) {
         private var rows = 0
         private var since = System.nanoTime()
         fun tick() {
@@ -1169,82 +703,18 @@ internal class SportsMatcher(
     }
 
     /** The sports-shows table as last read: which guide it's for, the time span, and the words it was built for. */
-    private class TableState(val stamp: String, val rev: Long, val fromMs: Long, val toMs: Long, val rows: Int, val words: Set<String>)
-    @Volatile private var tableState: TableState? = null
+    internal class TableState(val stamp: String, val rev: Long, val fromMs: Long, val toMs: Long, val rows: Int, val words: Set<String>)
+    @Volatile internal var tableState: TableState? = null
     /** The table was just (re)built: the next guide reads also read the whole guide, to compare. */
-    @Volatile private var checkSlots = false
-    @Volatile private var checkDays = false
-    @Volatile private var rejectedTable: String? = null
-    @Volatile private var limitedRevision: Long? = null
-    private class TableRequest(val events: List<SportsEvent>, val leagues: List<League>,
+    @Volatile internal var checkSlots = false
+    @Volatile internal var checkDays = false
+    @Volatile internal var rejectedTable: String? = null
+    @Volatile internal var limitedRevision: Long? = null
+    internal class TableRequest(val events: List<SportsEvent>, val leagues: List<League>,
         val followedWords: List<String>, val now: Long, val gentle: Boolean)
-    @Volatile private var tableRequest: TableRequest? = null
+    @Volatile internal var tableRequest: TableRequest? = null
 
-    /** Stage inputs only. Cached day/slot results never pay for optional index preparation. */
-    fun configureTable(events: List<SportsEvent>, leagues: List<League>, followedWords: List<String>, now: Long, gentle: Boolean) {
-        tableRequest = TableRequest(events, leagues, followedWords, now, gentle)
-    }
-    private val tableNotes = ArrayList<String>()
-
-    private fun tableNote(text: String) = synchronized(tableNotes) { tableNotes += text }
-
-    private fun rejectTable(reason: String) {
-        rejectedTable = tableState?.stamp
-        tableNote(reason)
-    }
-
-    private fun canonicalHits(hits: List<Pair<String, EpgProgram>>): List<Pair<String, EpgProgram>> =
-        hits.distinctBy { (channel, program) -> channel to program.startMs }
-
-    private fun takeTableNotes(): String = synchronized(tableNotes) {
-        if (tableNotes.isEmpty()) "" else (" · guide sports table: " + tableNotes.joinToString("; ")).also { tableNotes.clear() }
-    }
-
-    private fun refreshTable() {
-        val info = db.sportsRowsInfo()
-        if (info?.stamp == tableState?.stamp) return
-        // Old test builds published no capacity metadata. Never load/reuse their unrestricted
-        // word set or rows; a real cache miss rebuilds them using the current limits.
-        tableState = info?.takeIf {
-            it.formatVersion == EpgDatabase.SPORTS_ROWS_FORMAT && it.rows in 0..indexLimits.rows &&
-                it.textBytes in 0..indexLimits.textBytes && it.wordCount in 0..indexLimits.words &&
-                it.wordTextBytes in 0..indexLimits.wordTextBytes
-        }?.let {
-            val words = db.sportsRowsWords()
-            if (words.size != it.wordCount || words.sumOf { word -> word.length.toLong() * 2 } != it.wordTextBytes) null
-            else TableState(it.stamp, it.rev, it.fromMs, it.toMs, it.rows, words)
-        }
-        checkSlots = validateSportsTable && tableState != null
-        checkDays = validateSportsTable && tableState != null
-    }
-
-    /**
-     * The table, when it's built for this guide, covers [from, to) and was built for every one of
-     * [words] (then it holds every show the whole guide would give for them); otherwise the whole guide.
-     */
-    private fun pickSource(rev: Long?, from: Long, to: Long, words: Collection<String>): From {
-        if (!sportsTable || rev == null) return From.GUIDE
-        refreshTable()
-        if (!tableCovers(rev, from, to, words)) {
-            tableRequest?.let { request ->
-                // Requests outside the index's normal build span keep the direct guide path.
-                if (from >= request.now - 60 * HOUR && to <= request.now + 8 * 24 * HOUR)
-                    prepareTable(request.events, request.leagues, request.followedWords, request.now, request.gentle)
-            }
-        }
-        val t = tableState ?: return From.GUIDE
-        if (t.stamp == rejectedTable || t.rows > indexLimits.rows) return From.GUIDE
-        if (t.rev != rev || from < t.fromMs || to > t.toMs) return From.GUIDE
-        if (!t.words.containsAll(words)) {
-            tableNote("whole guide read: ${(words - t.words).size} words the table wasn't built for")
-            return From.GUIDE
-        }
-        return From.TABLE
-    }
-
-    private fun tableCovers(rev: Long, from: Long, to: Long, words: Collection<String>): Boolean =
-        tableState?.let { it.stamp != rejectedTable && it.rev == rev && from >= it.fromMs &&
-            to <= it.toMs && it.words.containsAll(words) } == true
+    internal val tableNotes = ArrayList<String>()
 
     /**
      * Makes sure the guide's sports-shows table is there for the guide stored now and
@@ -1280,75 +750,7 @@ internal class SportsMatcher(
         }.onFailure { tableNote("couldn't be built (${it.javaClass.simpleName})") }
     }
 
-    /** Every word a search might look for: each game's ([termsFor]), the listed sports' guide words, names you follow. */
-    private fun tableWords(events: List<SportsEvent>, leagues: List<League>, followedWords: List<String>): Set<String> {
-        val out = HashSet<String>()
-        for (ev in events) {
-            val fight = ev.source == EventSource.GUIDE && SportsCatalog.league(ev.leagueId)?.sport == Sport.FIGHTING &&
-                SportsCatalog.fightSides(ev.title) != null
-            if (ev.source == EventSource.GUIDE && !fight) continue
-            termsFor(ev).sqlWords.forEach { w -> w.trim().takeIf { it.length >= 3 }?.let(out::add) }
-        }
-        leagues.forEach { l -> l.guideWords.forEach { w -> norm(w).trim().takeIf { it.length >= 3 }?.let(out::add) } }
-        followedWords.forEach { w -> norm(w).trim().takeIf { it.length >= 3 }?.let(out::add) }
-        return out
-    }
-
-    private fun buildTable(rev: Long, from: Long, to: Long, words: Set<String>, gentle: Boolean) {
-        val t0 = System.currentTimeMillis()
-        val byFirst = byFirstWord(words)
-        val writer = db.startSportsRows()
-        val budget = SportsChannelIndex.Budget(indexLimits)
-        val pace = Pacer(gentle)
-        var read = 0
-        val ok = try {
-            db.scanListingsGrouped(from, to, from) { channels, start, stop, title, descr, cat ->
-                val nt = norm(title)
-                val nd = if (descr.isNullOrEmpty()) "" else norm(descr)
-                if (channels.isEmpty()) return@scanListingsGrouped
-                // Check before the text work as before, then once per remaining alias. The
-                // shared listing only needs one boolean answer, not a set for every alias.
-                pace.tick()
-                val keep = hasAnySportsGuideWord(nt, nd, byFirst)
-                channels.forEachIndexed { i, ch ->
-                    if (i > 0) pace.tick()
-                    read++
-                    if (!keep) return@forEachIndexed
-                    val textBytes = (ch.length.toLong() + title.length + (descr?.length ?: 0) +
-                        (cat?.length ?: 0) + nt.length + nd.length) * 2
-                    if (!budget.add(textBytes)) {
-                        limitedRevision = rev
-                        throw IllegalStateException("Sports index storage budget reached")
-                    }
-                    writer.add(ch, start, stop, title, descr, cat, nt, nd)
-                }
-            }
-            writer.finish(rev, from, to, words)
-        } catch (e: Throwable) {
-            writer.abort()
-            throw e
-        }
-        val secs = (System.currentTimeMillis() - t0) / 1000
-        if (ok) {
-            checkSlots = validateSportsTable; checkDays = validateSportsTable
-            tableNote("built: ${writer.rows} of $read shows kept, for ${words.size} words, in $secs s")
-        } else {
-            tableNote("guide changed while it was built (${secs} s): whole guide read until the next try")
-        }
-    }
-
-    // ------------------------------------------------------------------ saved between app starts
-
-    // Saved as plain lines, not one JSON document: the whole file used to be read into memory,
-    // turned into a tree of JSON objects (several times the file's size on a big guide) and only
-    // then checked against the current guide, which after every guide change it no longer
-    // matched. Now the first line says which guide it was made for, so a stale file is passed
-    // over after one line, and the rest is read a line at a time. A show that's on several
-    // channels (or found for several games) is written once and shared when read back.
-    //   line 1: "<KIND>\t<key>"; then "P" shows (start, stop, title, description, category),
-    //   then the finds pointing at them by number.
-
-    private class ShowKey(val p: EpgProgram) {
+    internal class ShowKey(val p: EpgProgram) {
         override fun equals(other: Any?): Boolean = other is ShowKey && other.p.startMs == p.startMs &&
             other.p.stopMs == p.stopMs && other.p.title == p.title &&
             other.p.description == p.description && other.p.category == p.category
@@ -1356,133 +758,7 @@ internal class SportsMatcher(
             (p.description?.hashCode() ?: 0)
     }
 
-    private fun esc(v: String?): String {
-        if (v == null) return "\\0"
-        if (v.none { it == '\\' || it == '\t' || it == '\n' || it == '\r' }) return v
-        val b = StringBuilder(v.length + 8)
-        for (c in v) when (c) {
-            '\\' -> b.append("\\\\")
-            '\t' -> b.append("\\t")
-            '\n' -> b.append("\\n")
-            '\r' -> b.append("\\r")
-            else -> b.append(c)
-        }
-        return b.toString()
-    }
-
-    private fun unesc(v: String): String? {
-        if (v == "\\0") return null
-        if ('\\' !in v) return v
-        val b = StringBuilder(v.length)
-        var i = 0
-        while (i < v.length) {
-            val c = v[i]
-            if (c == '\\' && i + 1 < v.length) {
-                when (v[i + 1]) {
-                    't' -> b.append('\t'); 'n' -> b.append('\n'); 'r' -> b.append('\r'); else -> b.append(v[i + 1])
-                }
-                i += 2
-            } else { b.append(c); i++ }
-        }
-        return b.toString()
-    }
-
-    /** Writes [name] through a temporary file, so a half-written copy is never read back. */
-    private fun saveLines(name: String, write: (java.io.Writer) -> Unit) {
-        val d = dir ?: return
-        val tmp = File(d, "$name.tmp")
-        sportsCatching {
-            d.mkdirs()
-            tmp.bufferedWriter().use(write)
-            if (!tmp.renameTo(File(d, name))) { File(d, name).delete(); tmp.renameTo(File(d, name)) }
-            // The copy an earlier version saved as one JSON document: no longer read.
-            File(d, name.removeSuffix(".txt") + ".json").delete()
-        }.onFailure { tmp.delete() }
-    }
-
-    /** Reads [name] when it was saved as [kind] for [key]; null otherwise (after reading one line). */
-    private fun <T> loadLines(name: String, kind: String, key: Long, read: (java.io.BufferedReader) -> T): T? {
-        val d = dir ?: return null
-        val f = File(d, name).takeIf { it.exists() } ?: return null
-        return sportsCatching {
-            f.bufferedReader().use { r ->
-                val head = r.readLine()?.split('\t') ?: return@use null
-                if (head.size < 2 || head[0] != kind || head[1].toLongOrNull() != key) return@use null
-                read(r)
-            }
-        }.getOrNull()
-    }
-
-    /** Writes [p] as a "P" line and remembers its number. */
-    private fun writeShow(w: java.io.Writer, shows: HashMap<ShowKey, Int>, p: EpgProgram): Int =
-        shows.getOrPut(ShowKey(p)) {
-            w.write("P\t${p.startMs}\t${p.stopMs}\t${esc(p.title)}\t${esc(p.description)}\t${esc(p.category)}\n")
-            shows.size
-        }
-
-    private fun readShow(parts: List<String>): EpgProgram = EpgProgram(
-        startMs = parts[1].toLong(), stopMs = parts[2].toLong(), title = unesc(parts[3]).orEmpty(),
-        description = unesc(parts[4]), category = unesc(parts[5])
-    )
-
-    private fun saveSlots(key: Long, cache: Map<Long, List<SlotFind>>) = saveLines(SLOTS_FILE) { w ->
-        w.write("$SLOTS_KIND\t$key\n")
-        val shows = HashMap<ShowKey, Int>()
-        val at = HashMap<SlotFind, Int>()
-        cache.values.forEach { finds -> finds.forEach { x -> at[x] = writeShow(w, shows, x.program) } }
-        cache.forEach { (sig, finds) ->
-            w.write("S\t$sig\n")
-            finds.forEach { x -> w.write("F\t${esc(x.eventId)}\t${esc(x.key)}\t${x.score}\t${esc(x.how)}\t${at.getValue(x)}\n") }
-        }
-    }
-
-    /** The saved half-hour finds, when they were saved for [key] (same guide, channels and time shift). */
-    private fun loadSlots(key: Long): Map<Long, List<SlotFind>>? = loadLines(SLOTS_FILE, SLOTS_KIND, key) { r ->
-        val shows = ArrayList<EpgProgram>()
-        val out = HashMap<Long, List<SlotFind>>()
-        var current: ArrayList<SlotFind>? = null
-        while (true) {
-            val line = r.readLine() ?: break
-            val x = line.split('\t')
-            when (x[0]) {
-                "P" -> shows += readShow(x)
-                "S" -> current = ArrayList<SlotFind>().also { out[x[1].toLong()] = it }
-                "F" -> current?.add(SlotFind(unesc(x[1]).orEmpty(), unesc(x[2]).orEmpty(), x[3].toInt(), unesc(x[4]).orEmpty(), shows[x[5].toInt()]))
-            }
-        }
-        out
-    }
-
-    private fun saveDays(key: Long, byDay: Map<Long, List<Pair<String, EpgProgram>>>) = saveLines(DAYS_FILE) { w ->
-        w.write("$DAYS_KIND\t$key\n")
-        val shows = HashMap<ShowKey, Int>()
-        val numbers = byDay.mapValues { (_, hits) -> hits.map { (_, p) -> writeShow(w, shows, p) } }
-        byDay.forEach { (ds, hits) ->
-            w.write("D\t$ds\n")
-            val n = numbers.getValue(ds)
-            hits.forEachIndexed { i, (ch, _) -> w.write("H\t${esc(ch)}\t${n[i]}\n") }
-        }
-    }
-
-    private fun loadDays(key: Long): Map<Long, List<Pair<String, EpgProgram>>>? = loadLines(DAYS_FILE, DAYS_KIND, key) { r ->
-        val shows = ArrayList<EpgProgram>()
-        val out = HashMap<Long, List<Pair<String, EpgProgram>>>()
-        var current: ArrayList<Pair<String, EpgProgram>>? = null
-        while (true) {
-            val line = r.readLine() ?: break
-            val x = line.split('\t')
-            when (x[0]) {
-                "P" -> shows += readShow(x)
-                "D" -> current = ArrayList<Pair<String, EpgProgram>>().also { out[x[1].toLong()] = it }
-                "H" -> current?.add(unesc(x[1]).orEmpty() to shows[x[2].toInt()])
-            }
-        }
-        out
-    }
-
-    // ------------------------------------------------------------------ how a game is named
-
-    private class Terms(
+    internal class Terms(
         val a: List<String>, val aWeak: List<String>,
         val b: List<String>, val bWeak: List<String>,
         val abbrA: String?, val abbrB: String?,
@@ -1574,79 +850,9 @@ internal class SportsMatcher(
         }
     }
 
-    /** A wrestling show's own title: starts with one of the league's names, or names the promotion. */
-    private fun wrestlingTitle(title: String, league: League): Boolean {
-        val t = norm(title)
-        if (listOf("wwe", "aew", "tna", "njpw", "all elite wrestling", "impact wrestling").any { hasWord(t, it) }) return true
-        val start = t.trim()
-        return league.guideWords.any { w ->
-            val n = norm(w).trim()
-            start == n || start.startsWith("$n ") || start.startsWith("friday night $n") || start.startsWith("monday night $n")
-        }
-    }
-
-    /** A channel name without "US:" and quality words, for comparing with show titles. */
-    private fun nameNorm(name: String): String =
-        norm(name.replace(NAME_PREFIX, "")).replace(NAME_NOISE, " ").replace(Regex(" +"), " ")
-
-    /**
-     * Not a real broadcast of a game or show: a 24/7 channel, a block of 6 hours or more, or a
-     * listing that's just the channel's own name ("CINE PRO NXT" on CINE PRO NXT).
-     */
-    private fun fillerOrLoop(ch: LiveChannel, p: EpgProgram): Boolean {
-        if (com.nuvio.tv.livetv.data.LiveTvPosterResolver.is247(ch)) return true
-        if (p.stopMs - p.startMs >= 6 * HOUR) return true
-        val t = nameNorm(cleanTitle(p.title)).trim()
-        val c = nameNorm(ch.name).trim()
-        if (t.isEmpty() || c.isEmpty()) return t.isEmpty()
-        if (t == c) return true
-        // A team's own channel ("ATLANTA HAWKS") showing its game ("Atlanta Hawks @ Orlando
-        // Magic"): a real game, not the channel's name repeated.
-        if (MATCHUP.containsMatchIn(" " + norm(p.title.replace("@", " at ")).trim() + " ")) return false
-        // The listing repeats the whole (multi-word) channel name: filler ("CINE PRO NXT").
-        return c.contains(' ') && c.length >= 8 && " $t ".contains(" $c ")
-    }
-
-    private fun termsFor(ev: SportsEvent): Terms {
-        val league = SportsCatalog.league(ev.leagueId)
-        val leagueWords = league?.guideWords.orEmpty().map { norm(it).trim() }.filter { it.length >= 2 }
-        val away = ev.away
-        val home = ev.home
-        if (league != null && away != null && home != null) {
-            val (a, aw) = SportsCatalog.teamNames(away.team, league)
-            val (b, bw) = SportsCatalog.teamNames(home.team, league)
-            fun ab(t: TeamInfo) = norm(t.abbr).trim().takeIf { it.length in 2..4 }
-            return Terms(a, aw, b, bw, ab(away.team), ab(home.team), leagueWords, emptyList(), (a + b).distinct())
-        }
-        // A wrestling show: its own name ("RAW #1743" -> "raw", "SmackDown", "NXT"), so a channel
-        // called "LIVE EVENT 01 - WWE Monday Night RAW" is found.
-        if (league?.sport == Sport.WRESTLING) {
-            val show = norm(wrestlingHeadline(ev.title)).trim()
-            val words = listOf(show).filter { it.length >= 3 }
-            if (words.isNotEmpty()) return Terms(emptyList(), emptyList(), emptyList(), emptyList(), null, null, leagueWords, words, (words + leagueWords).distinct())
-        }
-        // One event (a race, a fight card, a tournament): its own words ("mexico city", "pantoja").
-        val core = norm(ev.title).trim()
-            .split(" vs ", " v ", " at ")
-            .flatMap { part -> listOf(part.trim()) + part.trim().split(' ').filter { it.length >= 5 } }
-            .map { it.trim() }
-            .filter { it.length >= 4 && it !in GENERIC_EVENT_WORDS && leagueWords.none { lw -> lw == it } }
-            .distinct()
-            .take(8)
-        // A fight ("Canelo Álvarez vs Christian Mbilli"): event channels are named after the two
-        // fighters and rarely say "Boxing", so naming both is enough.
-        val fight = if (league?.sport == Sport.FIGHTING) SportsCatalog.fightSides(ev.title) else null
-        return Terms(
-            emptyList(), emptyList(), emptyList(), emptyList(), null, null, leagueWords, core,
-            (core + leagueWords + fight?.first.orEmpty() + fight?.second.orEmpty()).filter { it.length >= 3 }.distinct(),
-            fightA = fight?.first.orEmpty(),
-            fightB = fight?.second.orEmpty()
-        )
-    }
-
     companion object {
-        private const val MINUTE = 60_000L
-        private const val HOUR = 60 * MINUTE
+        internal const val MINUTE = 60_000L
+        internal const val HOUR = 60 * MINUTE
         private val UFC_NUMBER = Regex("""\bufc\s+(\d{1,4})\b""")
         private val FIGHT_STUDIO_WORDS = listOf("weigh in", "weigh ins", "weighin", "countdown", "press conference")
         /** How far ahead games are looked for in your channels (most guides cover 2–3 days). */
@@ -1657,19 +863,19 @@ internal class SportsMatcher(
         /** What the guide gave each half-hour of games, and the guide-only sports by day (see [match], [guideEventsDays]). */
         // New names: a copy saved as one JSON document by an earlier version is never read
         // (it's deleted when the new one is first saved; see saveLines).
-        private const val SLOTS_FILE = "matcher_slots.txt"
-        private const val DAYS_FILE = "matcher_days.txt"
-        private const val SLOTS_KIND = "SLOTS2"
-        private const val DAYS_KIND = "DAYS2"
+        internal const val SLOTS_FILE = "matcher_slots.txt"
+        internal const val DAYS_FILE = "matcher_days.txt"
+        internal const val SLOTS_KIND = "SLOTS2"
+        internal const val DAYS_KIND = "DAYS2"
 
-        private val NAME_PREFIX = Regex("""^\s*[A-Za-z]{2,3}\s*[:|\-]\s*""")
-        private val NAME_NOISE = Regex(""" (fhd|uhd|hd|sd|4k|hevc|raw|backup|vip) """)
+        internal val NAME_PREFIX = Regex("""^\s*[A-Za-z]{2,3}\s*[:|\-]\s*""")
+        internal val NAME_NOISE = Regex(""" (fhd|uhd|hd|sd|4k|hevc|raw|backup|vip) """)
 
         /** Shows found in the guide for a followed name that isn't one of the listed sports. */
         const val OTHER_ID = "guide/other"
 
         /** Session and filler words in event titles ("Warm-Up", "Round 20", "(L)"). */
-        private val SESSION_WORDS = setOf(
+        internal val SESSION_WORDS = setOf(
             "warm", "practise", "session", "day", "night", "coverage", "from", "with", "matches", "match",
             "game", "games", "league", "super", "premier", "full", "main", "event", "stage", "leg", "heat", "heats",
             "pre", "post", "show", "build", "studio", "uncut", "only", "action", "free"
@@ -1679,7 +885,7 @@ internal class SportsMatcher(
          * Words that name a sport, for telling when a show is plainly a different sport from the
          * listed one its title happened to match. Already through norm ("Women's" -> "women s").
          */
-        private val SPORT_NAMES: Map<Sport, List<String>> = mapOf(
+        internal val SPORT_NAMES: Map<Sport, List<String>> = mapOf(
             Sport.RUGBY to listOf("rugby", "nrl"),
             Sport.FOOTBALL to listOf("soccer", "football", "women s super league", "wsl", "indian super league",
                 "chinese super league", "super league greece", "swiss super league", "super league kerala"),
@@ -1703,7 +909,7 @@ internal class SportsMatcher(
         )
 
         /** Words too common to tell one tournament or race from another ("Hall of Fame Open" is hall/fame, never open). */
-        private val GENERIC_TOURNAMENT_WORDS = setOf(
+        internal val GENERIC_TOURNAMENT_WORDS = setOf(
             "atp", "wta", "tour", "tennis", "golf", "open", "cup", "championship", "championships", "masters",
             "classic", "international", "invitational", "presented", "the", "for", "and", "ladies", "mens", "womens",
             "grand", "prix", "race", "series", "world", "trophy", "tournament", "challenger", "final", "finals",
@@ -1725,7 +931,7 @@ internal class SportsMatcher(
             return name.length >= 6 && letters * 10 < name.length * 4
         }
 
-        private val GENERIC_EVENT_WORDS = setOf(
+        internal val GENERIC_EVENT_WORDS = setOf(
             "grand prix", "grand", "prix", "championship", "championships", "open", "classic", "tour", "the", "final",
             "finals", "race", "series", "invitational", "masters", "trophy", "fight night", "night", "main card", "prelims"
         )
@@ -1736,12 +942,12 @@ internal class SportsMatcher(
             "nfl", "nba", "nhl", "mlb", "mls", "playoff", "playoffs", "bowl", "series"
         )
 
-        private fun isLive(nt: String, nd: String): Boolean =
+        internal fun isLive(nt: String, nd: String): Boolean =
             nt.startsWith(" live ") || hasWord(nt, "live") || nd.startsWith(" live ") ||
                 hasWord(nd, "live coverage") || hasWord(nd, "live action") || hasWord(nd, "coverage of")
 
         /** "x at y", "x vs y", "x v y" in a show title (text already through norm). */
-        private val MATCHUP = Regex("""\s(?:at|vs|v|versus)\s""")
+        internal val MATCHUP = Regex("""\s(?:at|vs|v|versus)\s""")
 
         private val LIVE_PREFIX = Regex("""^\s*(?:live\s*[:\-–|]?\s*)""", RegexOption.IGNORE_CASE)
         // Guides mark first showings: "New: AEW Collision", "AEW Collision (New)", "… - NEW". Only

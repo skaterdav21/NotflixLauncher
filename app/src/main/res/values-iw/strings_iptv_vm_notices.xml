@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_vm_watch_from_rec_start">צפייה מתחילת ההקלטה</string>
+    <string name="iptv_vm_rec_uses_connection">ההקלטה \"%1$s\" משתמשת בחיבור לספק הזה. אם הערוץ הזה לא מתנגן, ייתכן שהחשבון שלכם מאפשר רק אחד בכל פעם.</string>
+    <string name="iptv_vm_top_favorites">כבר בראש המועדפים.</string>
+    <string name="iptv_vm_bottom_favorites">כבר בתחתית המועדפים.</string>
+    <string name="iptv_vm_top_group">כבר בראש הקבוצה הזו.</string>
+    <string name="iptv_vm_bottom_group">כבר בתחתית הקבוצה הזו.</string>
+    <string name="iptv_vm_rec_cancelled">ההקלטה בוטלה</string>
+    <string name="iptv_vm_series_stopped">הופסקה ההקלטה של \"%1$s\"</string>
+    <string name="iptv_vm_rec_stopped">ההקלטה הופסקה. היא נמצאת בהקלטות.</string>
+    <string name="iptv_vm_already_recording">הערוץ הזה כבר מקליט</string>
+    <string name="iptv_vm_rec_is_starting">ההקלטה הזו מתחילה</string>
+    <string name="iptv_vm_rec_starting">מתחיל להקליט את \"%1$s\"</string>
+    <string name="iptv_vm_rec_not_started">לא ניתן היה להתחיל את ההקלטה</string>
+    <string name="iptv_vm_rec_until_low">מקליט את \"%1$s\" עד %2$s. המקום באחסון נמוך, אז זה עלול להיעצר מוקדם.</string>
+    <string name="iptv_vm_rec_until">מקליט את \"%1$s\" עד %2$s</string>
+    <string name="iptv_vm_storage_unavailable">אחסון לא זמין</string>
+    <string name="iptv_vm_rec_start_failed">לא ניתן היה להתחיל להקליט את \"%1$s\": %2$s</string>
+</resources>

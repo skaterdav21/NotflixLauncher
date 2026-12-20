@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_rec_hevc_kept_shared">Ponechán originál: nahrávky ze sdílené složky se na této TV nepřevádějí</string>
+    <string name="iptv_rec_hevc_couldnt_queue">Převod do HEVC se nepodařilo zařadit: %1$s</string>
+    <string name="iptv_rec_hevc_storage_unavailable">úložiště není k dispozici</string>
+    <string name="iptv_rec_hevc_cancelled">Převod zrušen; originál ponechán</string>
+    <string name="iptv_rec_hevc_paused">Pozastaveno: optimalizace nahrávek je vypnutá</string>
+    <string name="iptv_rec_hevc_waiting">Čekám, až skončí přehrávání a nahrávání</string>
+    <string name="iptv_rec_hevc_kept_original">Ponechán originál: %1$s</string>
+    <string name="iptv_rec_hevc_preparing">Připravuji převod do HEVC</string>
+    <string name="iptv_rec_hevc_converting">Převádím do HEVC</string>
+    <string name="iptv_rec_hevc_saved">Ušetřeno %1$s díky HEVC</string>
+    <string name="iptv_rec_hevc_couldnt_finish">Převod do HEVC se nepodařilo dokončit: %1$s</string>
+    <string name="iptv_rec_hevc_conversion_failed">převod selhal</string>
+    <string name="iptv_rec_hevc_temp_files">Dočasné soubory převodu se nepodařilo odebrat; originál ponechán</string>
+    <string name="iptv_rec_hevc_why_android">Optimalizace HEVC vyžaduje Android 10 nebo novější.</string>
+    <string name="iptv_rec_hevc_why_no_encoder">Toto zařízení nemá podporovaný hardwarový kodér HEVC.</string>
+    <string name="iptv_rec_hevc_why_bitrate">Datový tok videa této nahrávky je už nízký nebo ho nelze změřit.</string>
+    <string name="iptv_rec_hevc_why_resolution">Hardwarový kodér HEVC nedokáže zachovat rozlišení a snímkovou frekvenci této nahrávky.</string>
+    <string name="iptv_rec_hevc_why_space">Není dost dočasného místa pro bezpečnou optimalizaci této nahrávky.</string>
+    <string name="iptv_rec_hevc_why_verify">Fragmentovaný MP4 převedené nahrávky se nepodařilo ověřit.</string>
+    <string name="iptv_rec_hevc_why_changed">Původní nahrávka se během optimalizace změnila.</string>
+    <string name="iptv_rec_hevc_why_not_smaller">HEVC tuto nahrávku výrazně nezmenšilo.</string>
+    <string name="iptv_rec_hevc_why_features">Nahrávku nelze optimalizovat bez ztráty funkcí.</string>
+    <string name="iptv_rec_notif_channel">"Nahrávky"</string>
+    <string name="iptv_rec_notif_channel_desc">Zobrazuje se, zatímco Live TV nahrává</string>
+    <string name="iptv_rec_notif_recording">Nahrávání Live TV</string>
+</resources>

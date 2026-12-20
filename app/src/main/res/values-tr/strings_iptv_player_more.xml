@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_pl_captions_on">Altyazılar açık</string>
+    <string name="iptv_pl_no_captions">Bu kanalda altyazı yok</string>
+    <string name="iptv_pl_captions_off">Altyazılar kapalı</string>
+    <string name="iptv_pl_score_pinned">Skor köşeye sabitlendi</string>
+    <string name="iptv_pl_score_unpinned">Skor sabitlemesi kaldırıldı</string>
+    <string name="iptv_pl_no_channel_shows">Kanallarından hiçbiri şu anda %1$s göstermiyor</string>
+    <string name="iptv_pl_recent_cleared">Son izlenenler temizlendi</string>
+    <string name="iptv_pl_no_backups">Bu kanal için yedek kanal yok</string>
+    <string name="iptv_pl_no_previous">Henüz önceki kanal yok</string>
+    <string name="iptv_pl_nothing_playing">Oynatılan bir şey yok</string>
+    <string name="iptv_pl_rec_starting">Kayıt başlatılıyor…</string>
+    <string name="iptv_pl_rec_play_failed">Bu kayıt oynatılamadı · tekrar denemek için OK\'e bas</string>
+    <string name="iptv_pl_stream_unavailable">Yayın yok · yeniden denemek için OK\'e bas</string>
+    <string name="iptv_pl_reconnecting_attempt">Yeniden bağlanılıyor… (deneme %1$d)</string>
+    <string name="iptv_pl_stop_watching">İzlemeyi durdur</string>
+    <string name="iptv_pl_back_to_live">Canlıya dön</string>
+    <string name="iptv_pl_go_live">Canlıya dön</string>
+    <string name="iptv_pl_sleep_off">Uyku zamanlayıcısı kapalı</string>
+    <string name="iptv_pl_sleep_on">Uyku zamanlayıcısı: %1$d dk</string>
+    <string name="iptv_pl_bell_on_it">Açık</string>
+    <string name="iptv_pl_screen_size">Ekran boyutu: %1$s</string>
+    <string name="iptv_pl_si_resolution">Çözünürlük</string>
+    <string name="iptv_pl_si_shape">Görüntü biçimi</string>
+    <string name="iptv_pl_si_frame_rate">Kare hızı</string>
+    <string name="iptv_pl_si_unknown">Bilinmiyor</string>
+    <string name="iptv_pl_si_video_bitrate">Video bit hızı</string>
+    <string name="iptv_pl_si_not_known">Henüz bilinmiyor</string>
+    <string name="iptv_pl_si_audio">Ses</string>
+    <string name="iptv_pl_si_captions">Altyazılar</string>
+    <string name="iptv_pl_si_buffered">Arabelleğe alındı</string>
+    <string name="iptv_pl_si_source">Kaynak</string>
+</resources>

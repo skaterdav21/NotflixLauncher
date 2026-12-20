@@ -118,4 +118,6 @@
     <string name="home_rows_recordings_title">"Kayıtlar"</string>
     <string name="home_rows_pick_recordings_hint">"Live TV\'den kaydettiğiniz programlar, en yeniler önce"</string>
     <string name="home_rows_options_saved_subtitle">"Kaydedilenler satırı"</string>
+    <string name="iptv_home_row_live_tv">"Canlı TV"</string>
+    <string name="iptv_home_row_next">"Sonra: %1$s %2$s"</string>
 </resources>

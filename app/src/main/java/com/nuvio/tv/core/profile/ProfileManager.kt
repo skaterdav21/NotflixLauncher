@@ -13,37 +13,69 @@ import com.nuvio.tv.domain.model.PersistedAppearanceProfile
 import com.nuvio.tv.livetv.parental.ParentalControls
 import com.nuvio.tv.youtube.YouTubeAccountScopes
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.take
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import java.io.File
 import java.io.IOException
 import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
-class ProfileManager @Inject constructor(
+class ProfileManager internal constructor(
     private val profileDataStore: ProfileDataStore,
     private val factory: ProfileDataStoreFactory,
     private val credentialStores: Set<@JvmSuppressWildcards ProfileScopedCredentialStore>,
-    @ApplicationContext private val context: Context,
+    private val context: Context,
     private val watchStats: WatchStatsRepository,
     private val offlineVideos: NotflixOfflineVideos? = null,
+    private val dispatcher: CoroutineDispatcher
 ) {
+    @Inject
+    constructor(
+        profileDataStore: ProfileDataStore,
+        factory: ProfileDataStoreFactory,
+        credentialStores: Set<@JvmSuppressWildcards ProfileScopedCredentialStore>,
+        @ApplicationContext context: Context,
+        watchStats: WatchStatsRepository,
+        offlineVideos: NotflixOfflineVideos
+    ) : this(profileDataStore, factory, credentialStores, context, watchStats, offlineVideos, Dispatchers.IO)
+
     companion object {
         const val MAX_PROFILES = 6
     }
 
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    /**
+     * Collects the profile store, and runs a removed profile's data removal ([dispatcher] is
+     * Dispatchers.IO outside tests); tests pass a test dispatcher to run it step by step.
+     */
+    private val scope = CoroutineScope(SupervisorJob() + dispatcher)
+
+    /**
+     * Held by a local delete and by a sync's [replaceAllProfiles], so neither runs inside the other. A
+     * sync that listed an id mid-delete would clear its deleted mark, and the delete would then unlist it:
+     * an unlisted, unmarked id whose in-flight writes recreate its files for the next profile to reuse it.
+     */
+    private val profileListMutex = Mutex()
+
+    val resolvedActiveProfileId: StateFlow<Int?> = profileDataStore.activeProfileId
+        .stateIn(scope, SharingStarted.Eagerly, null)
 
     // Code that has only a Context (the apps row) reads the profile in use from ActiveProfile.
     val activeProfileId: StateFlow<Int> = profileDataStore.activeProfileId
@@ -51,11 +83,20 @@ class ProfileManager @Inject constructor(
             ActiveProfile.id = it
             VpnPlaybackProtection.setActiveUserProfile(it)
             YouTubeAccountScopes.setProfile(it)
+            com.nuvio.tv.youtube.YouTubeProgress.profileChanged()
         }
         .stateIn(scope, SharingStarted.Eagerly, 1)
 
-    val activeProfileReady: StateFlow<Boolean> = profileDataStore.activeProfileId
-        .map { true }
+    /**
+     * True once [activeProfileId] holds the persisted profile. Each flow above collects the store on
+     * its own, so readiness waits for [activeProfileId] itself: a reader that waits for it and then
+     * reads [activeProfileId] never gets the default profile 1 on a cold start. Stays true after.
+     */
+    val activeProfileReady: StateFlow<Boolean> = combine(resolvedActiveProfileId, activeProfileId) { resolved, active ->
+        resolved != null && resolved == active
+    }
+        .filter { it }
+        .take(1)
         .stateIn(scope, SharingStarted.Eagerly, false)
 
     // A persisted id is available before the official UI's session/PIN decision.
@@ -115,6 +156,14 @@ class ProfileManager @Inject constructor(
 
     val canCreateProfile: Boolean
         get() = profiles.value.size < MAX_PROFILES
+
+    suspend fun currentPersistedActiveProfileId(): Int = profileDataStore.activeProfileId.first()
+
+    /**
+     * True from the moment [profileId]'s data starts being deleted until a profile reusing its id is
+     * created. Writes pinned to a profile skip it, so they cannot recreate a deleted profile's files.
+     */
+    fun isProfileDeleted(profileId: Int): Boolean = factory.isProfileDeleted(profileId)
 
     suspend fun setActiveProfile(id: Int) {
         val exists = profiles.value.any { it.id == id }
@@ -192,8 +241,16 @@ class ProfileManager @Inject constructor(
         if (id == 1) return false
         if (profiles.value.none { it.id == id }) return false
         setPendingCreatedProfileIds(pendingCreatedProfileIds() - id)
-        removeLocalProfileData(id)
-        profileDataStore.deleteProfile(id)
+        // Not cancellable: the profile is marked deleted as soon as its data starts going. A caller
+        // cancelled in between (e.g. Back mid-delete) would otherwise leave a listed profile marked
+        // deleted, and its writes would be skipped for the rest of the session. Off the caller's thread:
+        // callers are screens on the main thread, and the removal does blocking I/O.
+        withContext(NonCancellable + dispatcher) {
+            profileListMutex.withLock {
+                removeLocalProfileData(id)
+                profileDataStore.deleteProfile(id)
+            }
+        }
         return true
     }
 
@@ -204,7 +261,7 @@ class ProfileManager @Inject constructor(
      * Profiles created here that the server has not confirmed yet are kept; returns true when
      * any was kept so the caller pushes them again.
      */
-    suspend fun replaceAllProfiles(serverProfiles: List<UserProfile>): Boolean {
+    suspend fun replaceAllProfiles(serverProfiles: List<UserProfile>): Boolean = profileListMutex.withLock {
         val local = profileDataStore.profilesList.first()
         val serverIds = serverProfiles.map { it.id }.toSet()
         markProfilesSynced(serverIds)
@@ -212,22 +269,25 @@ class ProfileManager @Inject constructor(
         val kept = local.filter { it.id in pending && it.id !in serverIds }
         val remoteProfiles = (serverProfiles + kept).take(MAX_PROFILES)
         val previousIds = local.map { it.id }.toSet()
-        val addedIds = remoteProfiles.map { it.id }.toSet() - previousIds
-        addedIds.forEach { id -> factory.prepareAppearanceProfile(id) }
-        profileDataStore.replaceAllProfiles(remoteProfiles)
         val remoteIds = remoteProfiles.map { it.id }.toSet()
+        (remoteIds - previousIds).forEach { id -> factory.prepareAppearanceProfile(id) }
+        // Every listed id, before the list is published: a listed profile can become active at once,
+        // and its writes are skipped while its id is still marked deleted (a reused id, or a local
+        // delete of the same id that finished before this sync).
+        remoteIds.forEach { id -> factory.markProfileCreated(id) }
+        profileDataStore.replaceAllProfiles(remoteProfiles)
         (previousIds - remoteIds).forEach { id -> removeLocalProfileData(id) }
-        (remoteIds - previousIds).forEach { id -> factory.markProfileCreated(id) }
-        return kept.isNotEmpty()
+        kept.isNotEmpty()
     }
 
-    private suspend fun removeLocalProfileData(id: Int) {
-        if (id == 1) return
+    private suspend fun removeLocalProfileData(id: Int) = withContext(dispatcher) {
+        if (id == 1) return@withContext
         try {
             watchStats.clearProfile(id)
         } catch (failure: IOException) {
             Log.w("ProfileManager", "Could not clear watch stats before removing profile data", failure)
         }
+        // Credential stores write synchronously (e.g. SharedPreferences.commit()).
         offlineVideos?.clearProfile(id)
         credentialStores.forEach { store -> store.removeProfile(id) }
         deleteProfileDataAsync(id)
@@ -239,8 +299,9 @@ class ProfileManager @Inject constructor(
         return true
     }
 
-    private suspend fun deleteProfileDataAsync(profileId: Int) = withContext(Dispatchers.IO) {
-        if (profileId == 1) return@withContext
+    /** Runs on [dispatcher], from [removeLocalProfileData]. */
+    private suspend fun deleteProfileDataAsync(profileId: Int) {
+        if (profileId == 1) return
 
         VpnPlaybackProtection.removeUserProfile(profileId)
         factory.clearProfile(profileId)
@@ -262,9 +323,11 @@ class ProfileManager @Inject constructor(
             pluginCodeDir.deleteRecursively()
         }
 
-        // Continue Watching cache that Home shows before its pipeline has run.
+        // Continue Watching cache that Home shows before its pipeline has run. Profile ids are reused,
+        // so every per-profile file goes, or a new profile with this id would start with them.
+        val cwCacheFiles = listOf("inprogress", "nextup", "nonextup", "premieres").map { "${it}_$profileId.json" }
         File(context.filesDir, "cw_enrichment").listFiles()?.forEach { file ->
-            if (file.name == "inprogress_$profileId.json" || file.name == "nextup_$profileId.json") {
+            if (file.name in cwCacheFiles) {
                 file.delete()
             }
         }

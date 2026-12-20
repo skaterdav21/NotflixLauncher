@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gp_record_until">הקלטה עד</string>
+    <string name="iptv_gp_sleep_hint">מפסיק את ההפעלה לאחר</string>
+    <string name="iptv_gp_audio_hint">חל על הערוץ הזה</string>
+    <string name="iptv_gp_record_hint">החזיקו את כפתור ההקלטה כדי לדלג על זה</string>
+    <string name="iptv_gp_record_time_hint">◀ ▶ שינוי השעה</string>
+    <string name="iptv_gp_more_captions">רצועות כתוביות נוספות</string>
+    <string name="iptv_gp_until_i_stop">עד שאעצור את זה</string>
+    <string name="iptv_gp_my_groups">"הקבוצות שלי"</string>
+    <string name="iptv_gp_first_list">"הרשימה הראשונה"</string>
+    <string name="iptv_gp_last_used">"האחרונה שבשימוש"</string>
+    <string name="iptv_gp_playlist_group">"%1$s · קבוצה מרשימת השמעה"</string>
+    <string name="iptv_gp_your_group">"הקבוצה שלך"</string>
+    <string name="iptv_gp_group_not_found">"הקבוצה לא נמצאה"</string>
+    <string name="iptv_gp_not_in_playlists">"לא נמצאת כרגע ברשימות ההשמעה"</string>
+</resources>

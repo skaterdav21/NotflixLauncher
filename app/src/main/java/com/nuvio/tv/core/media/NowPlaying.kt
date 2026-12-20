@@ -192,7 +192,7 @@ object NowPlaying {
                     val oneTube = com.nuvio.tv.youtube.OneTubeBackground.owns(song)
                     NowPlayingInfo(
                         packageName = app.packageName,
-                        appLabel = if (oneTube) "OneTube" else musicLabel,
+                        appLabel = if (oneTube) "nuTube" else musicLabel,
                         title = song.title,
                         subtitle = song.artist,
                         art = null,

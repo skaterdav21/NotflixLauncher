@@ -15,4 +15,12 @@
     <string name="iptv_series_backup_switching">Archiv pro „%1$s“ na %2$s selhal. Ukládá se z %3$s.</string>
     <string name="iptv_series_backup_no_catchup_notice">Tato kopie nemá archiv, takže ji nelze použít.</string>
     <string name="iptv_series_backup_close">Zavřít</string>
+    <string name="iptv_recordings_recordings">"Nahrávky"</string>
+    <string name="iptv_recordings_no_recordings_yet">Zatím žádné nahrávky</string>
+    <string name="iptv_recordings_in_the_live_tv_guide_hold_ok_on">V průvodci Live TV podržte OK na pořadu a zvolte Nahrát nebo Nahrávat seriál. Pomocí + Nová nahrávka naplánujete nahrávání podle času nebo klíčového slova.</string>
+    <string name="iptv_recordings_to_cancel_hold_ok_on_this_recording">Pro zrušení podržte OK na této nahrávce</string>
+    <string name="iptv_recordings_moving_recordings">Přesouvám nahrávky</string>
+    <string name="iptv_recordings_watched">Zhlédnuto</string>
+    <string name="iptv_recordings_new">NOVÉ</string>
+    <string name="iptv_recordings_breadcrumb">Nahrávky  ›  %1$s</string>
 </resources>

@@ -35,9 +35,10 @@ internal fun protectHttpFactory(
     headers: Map<String, String>,
     userAgent: String,
 ): androidx.media3.datasource.HttpDataSource.Factory {
-    val protected = androidx.media3.datasource.okhttp.OkHttpDataSource.Factory(com.nuvio.vpn.android.VpnHttpClient.wrap(playbackClient))
+    // Fork: Live TV's streams are the IPTV provider's, so "Live TV outside the VPN" applies (VpnIptvBypass).
+    val protected = androidx.media3.datasource.okhttp.OkHttpDataSource.Factory(com.nuvio.vpn.android.VpnHttpClient.wrapIptv(playbackClient))
         .setDefaultRequestProperties(headers).setUserAgent(userAgent)
-    return com.nuvio.vpn.android.VpnDataSources.route(upstream, protected)
+    return com.nuvio.vpn.android.VpnDataSources.routeIptv(upstream, protected)
 }
 
 internal suspend fun awaitNativeVpnProxy(context: Context): VpnPlaybackProtection.NativeProxy? =

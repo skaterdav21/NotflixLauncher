@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gp_record_until">Gravar até</string>
+    <string name="iptv_gp_sleep_hint">Interrompe a reprodução após</string>
+    <string name="iptv_gp_audio_hint">Vale para este canal</string>
+    <string name="iptv_gp_record_hint">Segure Gravar para pular isto</string>
+    <string name="iptv_gp_record_time_hint">◀ ▶ mudar a hora</string>
+    <string name="iptv_gp_more_captions">Mais faixas de legenda</string>
+    <string name="iptv_gp_until_i_stop">Até eu parar</string>
+    <string name="iptv_gp_my_groups">"Meus grupos"</string>
+    <string name="iptv_gp_first_list">"Primeira lista"</string>
+    <string name="iptv_gp_last_used">"A última usada"</string>
+    <string name="iptv_gp_playlist_group">"%1$s · grupo da playlist"</string>
+    <string name="iptv_gp_your_group">"Seu grupo"</string>
+    <string name="iptv_gp_group_not_found">"Grupo não encontrado"</string>
+    <string name="iptv_gp_not_in_playlists">"Não está nas suas playlists agora"</string>
+</resources>

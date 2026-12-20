@@ -38,6 +38,11 @@ object CalendarHomeFeed {
         val p = context.applicationContext.getSharedPreferences("calendar_home", Context.MODE_PRIVATE)
         prefs = p
         synchronized(dismissed) { dismissed += p.getStringSet("dismissed", emptySet()).orEmpty() }
+        // The last air times, so Home has them before the Calendar's first build of this run.
+        if (airTimes.isEmpty()) airTimes = runCatching {
+            val o = org.json.JSONObject(p.getString("air_times", null) ?: "{}")
+            o.keys().asSequence().associateWith { o.getString(it) }
+        }.getOrDefault(emptyMap())
         synchronized(snoozed) {
             p.getStringSet("snoozed", emptySet()).orEmpty().forEach { v ->
                 val until = v.substringAfterLast('@').toLongOrNull() ?: return@forEach
@@ -68,7 +73,33 @@ object CalendarHomeFeed {
         _version.value++
     }
 
+    /** Each episode the Calendar knows: its real air time (ISO instant), or its day (ISO date) when it has none. */
+    @Volatile private var airTimes: Map<String, String> = emptyMap()
+
+    /**
+     * The release value to show for an episode. An add-on that only knows the day sends it as midnight UTC, which
+     * the app reads as a time (in America, the evening before). When the add-on's value is exactly midnight UTC and
+     * the Calendar has this episode (TVmaze's air time), the Calendar's value is used, so Home, the details page
+     * and the Calendar agree. Anything else is the add-on's value unchanged.
+     */
+    fun releaseFor(contentId: String?, season: Int?, episode: Int?, addonReleased: String?): String? {
+        if (contentId == null || season == null || episode == null || addonReleased == null) return addonReleased
+        val instant = runCatching { Instant.parse(addonReleased.trim()) }.getOrNull() ?: return addonReleased
+        val utc = instant.atZone(java.time.ZoneOffset.UTC)
+        if (utc.hour != 0 || utc.minute != 0 || utc.second != 0) return addonReleased
+        return airTimes[key(contentId, season, episode)] ?: addonReleased
+    }
+
     fun publish(releasedEntries: List<CalendarEntry>, upcomingEntries: List<CalendarEntry>, movieEntries: List<CalendarEntry> = emptyList()) {
+        // One entry can stand for several episodes out at once (a streaming season): each of them gets its time.
+        airTimes = (releasedEntries + upcomingEntries)
+            .filter { it.season != null && it.episode != null }
+            .flatMap { e ->
+                val value = e.airMs?.let { Instant.ofEpochMilli(it).toString() } ?: e.day.toString()
+                (e.episode!!..(e.lastEpisode ?: e.episode)).map { n -> key(e.contentId, e.season, n) to value }
+            }
+            .toMap()
+        prefs?.edit()?.putString("air_times", org.json.JSONObject(airTimes).toString())?.apply()
         released = releasedEntries.mapNotNull { toNextUp(it, aired = true) }
         upcoming = upcomingEntries.mapNotNull { toNextUp(it, aired = false) }
         movies = movieEntries.filter { it.contentId.startsWith("tt") }.map { e ->

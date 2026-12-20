@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_rec_hevc_kept_shared">Orijinal korundu: paylaşılan klasördeki kayıtlar bu TV\'de dönüştürülmez</string>
+    <string name="iptv_rec_hevc_couldnt_queue">HEVC dönüştürme sıraya alınamadı: %1$s</string>
+    <string name="iptv_rec_hevc_storage_unavailable">depolama yok</string>
+    <string name="iptv_rec_hevc_cancelled">Dönüştürme iptal edildi; orijinal korundu</string>
+    <string name="iptv_rec_hevc_paused">Duraklatıldı: kayıt iyileştirme Kapalı</string>
+    <string name="iptv_rec_hevc_waiting">Oynatma ve kayıt durana kadar bekleniyor</string>
+    <string name="iptv_rec_hevc_kept_original">Orijinal korundu: %1$s</string>
+    <string name="iptv_rec_hevc_preparing">HEVC dönüştürme hazırlanıyor</string>
+    <string name="iptv_rec_hevc_converting">HEVC\'ye dönüştürülüyor</string>
+    <string name="iptv_rec_hevc_saved">%1$s, HEVC ile kaydedildi</string>
+    <string name="iptv_rec_hevc_couldnt_finish">HEVC dönüştürme tamamlanamadı: %1$s</string>
+    <string name="iptv_rec_hevc_conversion_failed">dönüştürme başarısız oldu</string>
+    <string name="iptv_rec_hevc_temp_files">Geçici dönüştürme dosyaları kaldırılamadı; orijinal korundu</string>
+    <string name="iptv_rec_hevc_why_android">HEVC iyileştirme Android 10 veya daha yenisini gerektirir.</string>
+    <string name="iptv_rec_hevc_why_no_encoder">Bu cihazda desteklenen donanım HEVC kodlayıcı yok.</string>
+    <string name="iptv_rec_hevc_why_bitrate">Bu kaydın video bit hızı zaten düşük veya ölçülemiyor.</string>
+    <string name="iptv_rec_hevc_why_resolution">Donanım HEVC kodlayıcı bu kaydın çözünürlüğünü ve kare hızını koruyamıyor.</string>
+    <string name="iptv_rec_hevc_why_space">Bu kaydı güvenle iyileştirmek için yeterli geçici alan yok.</string>
+    <string name="iptv_rec_hevc_why_verify">Dönüştürülen kaydın parçalı MP4\'ü doğrulanamadı.</string>
+    <string name="iptv_rec_hevc_why_changed">Orijinal kayıt iyileştirilirken değişti.</string>
+    <string name="iptv_rec_hevc_why_not_smaller">HEVC bu kaydı anlamlı ölçüde küçültmedi.</string>
+    <string name="iptv_rec_hevc_why_features">Kayıt, özellikler kaybolmadan iyileştirilemez.</string>
+    <string name="iptv_rec_notif_channel">"Kayıtlar"</string>
+    <string name="iptv_rec_notif_channel_desc">Live TV kaydederken gösterilir</string>
+    <string name="iptv_rec_notif_recording">Live TV kaydediliyor</string>
+</resources>

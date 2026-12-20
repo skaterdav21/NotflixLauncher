@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_multiview_search_channels">Zenders zoeken</string>
+    <string name="iptv_multiview_no_streams_available_for_this_game">Geen streams beschikbaar voor deze wedstrijd.</string>
+    <string name="iptv_multiview_loading_games">Wedstrijden laden…</string>
+    <string name="iptv_multiview_no_live_games_available">Geen livewedstrijden beschikbaar</string>
+    <string name="iptv_multiview_your_sports_games_appear_here_when_they_are">Je sportwedstrijden verschijnen hier als ze live zijn of bijna beginnen.</string>
+    <string name="iptv_multiview_no_available_channels_add_a_playlist_in_live">Geen beschikbare zenders. Voeg een afspeellijst toe in de Live TV-instellingen.</string>
+    <string name="iptv_multiview_layout">Indeling</string>
+    <string name="iptv_multiview_ok_apply_back_close">OK: toepassen · Terug: sluiten</string>
+    <string name="iptv_multiview_playback_paused_select_a_pane_to_retry_sound">Afspelen gepauzeerd. Selecteer een paneel om het geluid opnieuw te proberen.</string>
+    <string name="iptv_multiview_reconnecting">Opnieuw verbinden…</string>
+    <string name="iptv_multiview_sound">GELUID</string>
+    <string name="iptv_multiview_all_channels">Alle zenders</string>
+    <string name="iptv_multiview_no_matched_channel">Geen passende zender voor deze wedstrijd. Kies eerst een uitzending op de Sportpagina.</string>
+    <string name="iptv_multiview_no_available_stream">Geen beschikbare stream voor deze wedstrijd op dit moment. Kies een andere wedstrijd of bekijk de uitzendingen ervan op de Sportpagina.</string>
+    <string name="iptv_multiview_no_other_streams">Geen andere streams voor deze wedstrijd op dit moment.</string>
+    <string name="iptv_multiview_title_search">Zoeken</string>
+    <string name="iptv_multiview_title_game">Wedstrijd</string>
+    <string name="iptv_multiview_title_other_streams">Andere streams</string>
+    <string name="iptv_multiview_title_games">Wedstrijden</string>
+    <string name="iptv_multiview_title_channels">"Zenders"</string>
+    <string name="iptv_multiview_tab_sports">"Sport"</string>
+    <string name="iptv_multiview_done">"Klaar"</string>
+    <string name="iptv_multiview_clear">Wissen</string>
+    <string name="iptv_multiview_retry">Opnieuw proberen</string>
+    <string name="iptv_multiview_change_stream">Stream wijzigen</string>
+    <string name="iptv_multiview_change_stream_hint">Kies een andere uitzending van deze wedstrijd</string>
+    <string name="iptv_multiview_view_in_sports_hub">Bekijken in de Sporthub</string>
+    <string name="iptv_multiview_no_matching_channels">Geen passende zenders.</string>
+    <string name="iptv_multiview_folded">Ingeklapt</string>
+    <string name="iptv_multiview_no_program_info">Geen programma-informatie</string>
+    <string name="iptv_multiview_playing_here">Speelt hier af</string>
+    <string name="iptv_multiview_pane">Paneel %1$d</string>
+    <string name="iptv_multiview_current">HUIDIG</string>
+    <string name="iptv_multiview_layout_1_screen">1 scherm</string>
+    <string name="iptv_multiview_layout_2_screens">2 schermen</string>
+    <string name="iptv_multiview_layout_3_screens">3 schermen</string>
+    <string name="iptv_multiview_layout_4_screens">4 schermen</string>
+    <string name="iptv_multiview_layout_one_hint">Volledig scherm</string>
+    <string name="iptv_multiview_layout_two_hint">Naast elkaar</string>
+    <string name="iptv_multiview_layout_two_stacked_hint">Gestapeld</string>
+    <string name="iptv_multiview_layout_three_hint">2 boven, 1 breed onder</string>
+    <string name="iptv_multiview_layout_three_wide_top_hint">1 breed boven, 2 onder</string>
+    <string name="iptv_multiview_layout_three_big_left_hint">1 groot links, 2 rechts</string>
+    <string name="iptv_multiview_layout_four_wide_top_hint">1 breed boven, 3 onder</string>
+</resources>

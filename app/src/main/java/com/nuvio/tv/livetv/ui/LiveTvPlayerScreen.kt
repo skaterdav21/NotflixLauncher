@@ -1,6 +1,9 @@
 package com.nuvio.tv.livetv.ui
 
 import com.nuvio.tv.livetv.data.LiveTvRepository
+import com.nuvio.tv.R
+import com.nuvio.tv.core.util.withAppLocale
+import androidx.compose.ui.res.stringResource
 import android.view.KeyEvent as AndroidKeyEvent
 import androidx.activity.compose.BackHandler
 import com.nuvio.tv.mobile.mobileSwipeVertical
@@ -13,8 +16,6 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
@@ -23,12 +24,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -55,6 +53,8 @@ import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.FontWeight
@@ -72,12 +72,27 @@ import com.nuvio.tv.livetv.record.recordingCommercialBreaks
 import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.livetv.model.PanelRowLists
 import com.nuvio.tv.livetv.model.matchFrameRate
-import com.nuvio.tv.livetv.player.LiveTrackOption
 import com.nuvio.tv.livetv.player.LiveFrameRateStabilizer
 import com.nuvio.tv.livetv.player.liveFrameRateForSession
-import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import com.nuvio.tv.livetv.sports.gameChannelsFor
+import com.nuvio.tv.livetv.sports.lookForStreamsOn
+import com.nuvio.tv.livetv.player.audioBadge
+import com.nuvio.tv.livetv.player.audioLabel
+import com.nuvio.tv.livetv.player.awaitRecordingPosition
+import com.nuvio.tv.livetv.player.captionsInfo
+import com.nuvio.tv.livetv.player.captionsNote
+import com.nuvio.tv.livetv.player.captionsOn
+import com.nuvio.tv.livetv.player.frameRateDiagnostics
+import com.nuvio.tv.livetv.player.moreCaptionTracks
+import com.nuvio.tv.livetv.player.ownTimelineNow
+import com.nuvio.tv.livetv.player.pickAudio
+import com.nuvio.tv.livetv.player.pickSubtitle
+import com.nuvio.tv.livetv.player.playListSource
+import com.nuvio.tv.livetv.player.shiftEarliestWallMs
+import com.nuvio.tv.livetv.player.subtitleTracks
+import com.nuvio.tv.livetv.player.toggleCaptions
 
 private enum class PlayerDialog { NONE, OPTIONS, AUDIO, SUBTITLES, SCREEN_SIZE, STREAM_INFO, SLEEP, BACKUPS, BACKUP_FLYOUT, SOURCES, MANUAL_ZOOM }
 private enum class ChannelOverlay { NONE, RECENT_CHANNELS, BROWSER, SIMPLE_GUIDE }
@@ -152,7 +167,6 @@ fun LiveTvPlayerScreen(
     KeepScreenAwake(true)
 
     val rootFocus = remember { FocusRequester() }
-    val listFocus = remember { FocusRequester() }
     var bannerVisible by remember { mutableStateOf(true) }
     var bannerToken by remember { mutableIntStateOf(0) }
     var channelOverlay by remember { mutableStateOf(ChannelOverlay.NONE) }
@@ -181,6 +195,9 @@ fun LiveTvPlayerScreen(
     // Which page the ⚙ panel opens on ("" = the main one; "audio", "subs", "sleep", "size", "info").
     var gearStart by remember { mutableStateOf("") }
     val context = androidx.compose.ui.platform.LocalContext.current
+    // The app's language, worked out once (not on every notice or stream info refresh).
+    val textContext = remember(context) { context.withAppLocale() }
+    fun playerText(id: Int, vararg args: Any): String = if (args.isEmpty()) textContext.getString(id) else textContext.getString(id, *args)
     var numberBuffer by remember { mutableStateOf("") }
     var longPressFired by remember { mutableStateOf(false) }
     var okHoldJob by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
@@ -241,15 +258,15 @@ fun LiveTvPlayerScreen(
     // Row's lists, last, with that league's games on now. It's only there while the game is.
     val liveGameHere = com.nuvio.tv.livetv.sports.rememberLiveGameOn(current?.key)
         ?.takeIf { playback.catchupTitle == null && sportsSettings.showInSidebar }
-    val gamesTabTitle = liveGameHere?.let { g -> com.nuvio.tv.livetv.sports.SportsCatalog.league(g.leagueId)?.name ?: "Games" }
+    val gamesTabTitle = liveGameHere?.let { g -> com.nuvio.tv.livetv.sports.SportsCatalog.league(g.leagueId)?.name ?: playerText(R.string.iptv_multiview_title_games) }
 
     // ---- the Channel Row under the full bar: its lists (switched on and still there), the one
     // showing, and that list's channels (only worked out while the full bar is up).
     val rowTabs: List<PanelRowTab> = remember(settings.panelRowLists, settings.panelRow, ui.groups, gamesTabTitle) {
         PanelRowLists.parse(settings).filter { it.on }.mapNotNull { l ->
             when (l.id) {
-                PanelRowLists.RECENT -> PanelRowTab(l.id, "Recently Watched", PanelRowTab.Kind.RECENT)
-                PanelRowLists.FAVORITES -> PanelRowTab(l.id, "Favorites", PanelRowTab.Kind.FAVORITES)
+                PanelRowLists.RECENT -> PanelRowTab(l.id, playerText(R.string.iptv_quick_channels_recent), PanelRowTab.Kind.RECENT)
+                PanelRowLists.FAVORITES -> PanelRowTab(l.id, playerText(R.string.iptv_quick_channels_favorites), PanelRowTab.Kind.FAVORITES)
                 else -> ui.groups.firstOrNull { it.id == l.id && !it.special && !it.locked }
                     ?.let { PanelRowTab(it.id, it.title, PanelRowTab.Kind.GROUP) }
             }
@@ -521,7 +538,7 @@ fun LiveTvPlayerScreen(
         delay(1_300)
         val n = numberBuffer.toIntOrNull()
         numberBuffer = ""
-        n?.let { viewModel.channelByNumber(it) }?.let { viewModel.preview(it) } ?: run { if (n != null) toast = "No channel $n" }
+        n?.let { viewModel.channelByNumber(it) }?.let { viewModel.preview(it) } ?: run { if (n != null) toast = playerText(R.string.iptv_pl_no_channel, n) }
     }
     LaunchedEffect(channelOverlay, sportsGamesOpen) {
         if (channelOverlay == ChannelOverlay.NONE && !sportsGamesOpen) {
@@ -551,6 +568,10 @@ fun LiveTvPlayerScreen(
     // so it's ready when the info bar opens).
     val nowProgram = rememberShowDetails(current?.key, current?.let { ch -> programs[ch.key]?.firstOrNull { now >= it.startMs && now < it.stopMs } })
     val watchingTitle = playback.catchupTitle ?: nowProgram?.title
+    // Fork: what TalkBack reads for the full-screen player (it holds the focus, not the bar's buttons).
+    val playerLabel = current?.let { ch ->
+        watchingTitle?.let { stringResource(R.string.iptv_player_a11y_now, ch.name, it) } ?: ch.name
+    } ?: stringResource(R.string.iptv_player_tv_guide)
     // The Calendar's bell for what's on (play bar and the full-screen menu).
     val liveBell = com.nuvio.tv.livetv.calendar.rememberLiveBell(nowProgram.takeIf { playback.catchupTitle == null }, current)
     val bellInBar = liveBell != null && BarPart.BELL !in BarPart.parse(settings.barHidden)
@@ -579,7 +600,7 @@ fun LiveTvPlayerScreen(
         sourcesUi = sourcesState(emptyList(), null, loading = true)
         scope.launch {
             val streams = com.nuvio.tv.livetv.lists.ListChannels.sourceStreams(ch.url)
-            sourcesUi = sourcesState(streams, null, loading = false, error = if (streams.isEmpty()) "No sources found" else null)
+            sourcesUi = sourcesState(streams, null, loading = false, error = if (streams.isEmpty()) playerText(R.string.iptv_pl_no_sources) else null)
         }
     }
     // Sports: the live game on this channel, if it can be pinned to the corner.
@@ -777,7 +798,7 @@ fun LiveTvPlayerScreen(
             }
             PanelControl.CC -> {
                 captionsOn = viewModel.playback.toggleCaptions()
-                toast = if (captionsOn) "Captions on" else if (viewModel.playback.subtitleTracks().isEmpty()) "No captions on this channel" else "Captions off"
+                toast = if (captionsOn) playerText(R.string.iptv_pl_captions_on) else if (viewModel.playback.subtitleTracks().isEmpty()) playerText(R.string.iptv_pl_no_captions) else playerText(R.string.iptv_pl_captions_off)
             }
             PanelControl.AUDIO -> openGear("audio")
             PanelControl.SIZE -> openGear("size")
@@ -786,7 +807,7 @@ fun LiveTvPlayerScreen(
             PanelControl.GAME -> openGamePanel(null)
             PanelControl.PIN -> pinGame?.let { g ->
                 val pinned = com.nuvio.tv.livetv.sports.SportsLive.togglePin(g.id)
-                com.nuvio.tv.livetv.record.LiveTvNotice.show(if (pinned) "Score pinned to the corner" else "Score unpinned")
+                com.nuvio.tv.livetv.record.LiveTvNotice.show(if (pinned) playerText(R.string.iptv_pl_score_pinned) else playerText(R.string.iptv_pl_score_unpinned))
             }
             PanelControl.BACKUPS -> dialog = PlayerDialog.BACKUPS
             PanelControl.SOURCES -> current?.let { openSources(it) }
@@ -952,7 +973,7 @@ fun LiveTvPlayerScreen(
                                     else { closeFull(); bannerVisible = false; onOpenSportsGame(g.event.id) }
                                 } else {
                                     val pick = gamesNow.firstOrNull { it.event.id == g.event.id }
-                                    if (pick == null) toast = "None of your channels show ${g.event.title} right now"
+                                    if (pick == null) toast = playerText(R.string.iptv_pl_no_channel_shows, g.event.title)
                                     else {
                                         // Its add-on streams join the list as they're found.
                                         sports.lookForStreams(pick.event.id)
@@ -964,7 +985,7 @@ fun LiveTvPlayerScreen(
                             hasClear && rf >= lastTile -> {
                                 viewModel.clearRecent()
                                 recentFocus = 0
-                                toast = "Recently watched cleared"
+                                toast = playerText(R.string.iptv_pl_recent_cleared)
                             }
                             else -> rowChannels.getOrNull(rf - 1)?.let { ch ->
                                 closeFull()
@@ -1141,7 +1162,7 @@ fun LiveTvPlayerScreen(
                                         closeFull()
                                         bannerVisible = false
                                         dialog = PlayerDialog.BACKUP_FLYOUT
-                                    } else toast = "No backup channels for this channel"
+                                    } else toast = playerText(R.string.iptv_pl_no_backups)
                                 } else {
                                     lastRightTapAt = tapAt
                                     showBanner()
@@ -1155,7 +1176,7 @@ fun LiveTvPlayerScreen(
                                     browseKey = null
                                     viewModel.preview(prev)
                                     showBanner()
-                                } else toast = "No previous channel yet"
+                                } else toast = playerText(R.string.iptv_pl_no_previous)
                             }
                             else -> Unit
                         }
@@ -1188,6 +1209,7 @@ fun LiveTvPlayerScreen(
                 }
             }
             .focusable()
+            .semantics { contentDescription = playerLabel } // Fork: TalkBack names the player
     ) {
         if (!embedded) LivePlayerSurface(
             player = viewModel.playback.player,
@@ -1205,17 +1227,17 @@ fun LiveTvPlayerScreen(
         val slowLoading = rememberDelayedTrue(playback.isBuffering, 1_200)
         val recStarting by viewModel.playback.recordingStarting.collectAsStateWithLifecycle()
         val centerMessage = when {
-            current == null -> "Nothing playing"
+            current == null -> stringResource(R.string.iptv_pl_nothing_playing)
             playback.error != null -> null // shown with its reason below
-            recStarting -> "Starting the recording…"
-            else -> if (slowLoading) "Loading…" else null
+            recStarting -> stringResource(R.string.iptv_pl_rec_starting)
+            else -> if (slowLoading) stringResource(R.string.iptv_gx_loading) else null
         }
         // A problem: what's happening, and why underneath (wrapped, so it isn't cut off).
         playback.error?.let { reason ->
             PlayerStatusMessage(
-                title = if (playingRecording) "Couldn't play this recording · press OK to try again"
-                    else if (playback.reconnectAttempt > 8) "Stream unavailable · press OK to retry"
-                    else "Reconnecting… (attempt ${playback.reconnectAttempt})",
+                title = if (playingRecording) stringResource(R.string.iptv_pl_rec_play_failed)
+                    else if (playback.reconnectAttempt > 8) stringResource(R.string.iptv_pl_stream_unavailable)
+                    else stringResource(R.string.iptv_pl_reconnecting_attempt, playback.reconnectAttempt),
                 detail = reason,
                 modifier = Modifier.align(Alignment.Center)
             )
@@ -1286,7 +1308,7 @@ fun LiveTvPlayerScreen(
                     },
                 contentAlignment = Alignment.Center
             ) {
-                androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = Color.White)
+                androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.iptv_player_a11y_back), tint = Color.White)
             }
         }
         if (browseChannel != null && bannerVisible) {
@@ -1672,11 +1694,11 @@ fun LiveTvPlayerScreen(
                     .padding(horizontal = 22.dp, vertical = 16.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
-                LiveText("Up next in $upNextSec", size = 13.sp, weight = FontWeight.Medium, color = Color.White.copy(alpha = 0.7f))
+                LiveText(stringResource(R.string.iptv_player_up_next_in, upNextSec), size = 13.sp, weight = FontWeight.Medium, color = Color.White.copy(alpha = 0.7f))
                 LiveText(titleMarks(n.title).title, size = 20.sp, weight = FontWeight.Bold, color = Color.White)
                 LiveText(n.episode, size = 15.sp, color = Color.White.copy(alpha = 0.85f))
                 Spacer(Modifier.height(6.dp))
-                LiveText("OK to play now · Back to stop", size = 12.sp, color = Color.White.copy(alpha = 0.6f))
+                LiveText(stringResource(R.string.iptv_player_ok_to_play_now_back_to_stop), size = 12.sp, color = Color.White.copy(alpha = 0.6f))
             }
         }
         toast?.let {
@@ -1794,7 +1816,7 @@ fun LiveTvPlayerScreen(
             modifier = Modifier.align(Alignment.TopEnd)
         ) {
             LiveText(
-                "● REC",
+                stringResource(R.string.iptv_player_rec),
                 modifier = Modifier
                     .padding(top = 24.dp, end = 28.dp)
                     .clip(RoundedCornerShape(8.dp))
@@ -1807,18 +1829,16 @@ fun LiveTvPlayerScreen(
         }
     }
 
-    // Menus over the video are as dark as the play bar (Settings › Play Bar Background).
-    androidx.compose.runtime.CompositionLocalProvider(LocalLiveDialogGlass provides settings.panelBackground) {
     when (dialog) {
         PlayerDialog.OPTIONS -> current?.let { ch ->
             val archive = playback.catchupTitle != null
             val canRestart = !archive && viewModel.canWatchFromStart(ch)
             val shifting = shiftStartedAt != null || (ownTimeline && viewModel.playback.ownTimelineNow()?.live == true && viewModel.playback.shiftIsBehind())
             val timeAction = when {
-                playingRecording -> "Stop watching"
-                archive -> "Back to live"
+                playingRecording -> stringResource(R.string.iptv_pl_stop_watching)
+                archive -> stringResource(R.string.iptv_pl_back_to_live)
                 canRestart -> viewModel.restartLabel(ch)
-                shifting -> "Go live"
+                shifting -> stringResource(R.string.iptv_pl_go_live)
                 else -> null
             }
             GearPanel(
@@ -1837,12 +1857,12 @@ fun LiveTvPlayerScreen(
                 },
                 onPickSleep = { minutes ->
                     viewModel.setSleepTimer(minutes)
-                    toast = if (minutes == null) "Sleep timer off" else "Sleep timer: $minutes min"
+                    toast = if (minutes == null) playerText(R.string.iptv_pl_sleep_off) else playerText(R.string.iptv_pl_sleep_on, minutes)
                     dialog = PlayerDialog.NONE
                     scope.launch { delay(60); runCatching { rootFocus.requestFocus() } }
                 },
                 streamInfo = {
-                    streamInfoRows(viewModel.playback.player, ch, viewModel.pictureShapeOf(ch.key), viewModel.playback.captionsInfo())
+                    streamInfoRows(textContext, viewModel.playback.player, ch, viewModel.pictureShapeOf(ch.key), viewModel.playback.captionsInfo())
                 },
                 bottom = 168.dp,
                 background = settings.panelBackground,
@@ -1899,7 +1919,7 @@ fun LiveTvPlayerScreen(
                     dialog = PlayerDialog.NONE
                     viewModel.previousChannel()?.let { viewModel.preview(it) }
                 },
-                bell = liveBell?.let { b -> Triple(if (b.isMovie) "Calendar" else "Bell", if (b.isMovie) (if (b.on) "On it" else "Add") else b.value, b.toggle) },
+                bell = liveBell?.let { b -> Triple(if (b.isMovie) stringResource(R.string.nav_calendar) else stringResource(R.string.iptv_bar_bell), if (b.isMovie) (if (b.on) stringResource(R.string.iptv_pl_bell_on_it) else stringResource(R.string.cd_add)) else b.value, b.toggle) },
                 onSearch = viewModel.currentProgram(ch.key)
                     ?.let { p ->
                         {
@@ -1934,14 +1954,14 @@ fun LiveTvPlayerScreen(
             onDismiss = { dialog = PlayerDialog.NONE; scope.launch { delay(60); runCatching { rootFocus.requestFocus() } } }
         )
         PlayerDialog.AUDIO -> TrackDialog(
-            title = "Audio",
+            title = stringResource(R.string.iptv_player_audio),
             options = viewModel.playback.audioTracks(),
             allowOff = false,
             onPick = { option -> option?.let { viewModel.playback.pickAudio(it) }; dialog = PlayerDialog.NONE },
             onDismiss = { dialog = PlayerDialog.NONE }
         )
         PlayerDialog.SUBTITLES -> TrackDialog(
-            title = "Subtitles",
+            title = stringResource(R.string.iptv_player_subtitles),
             options = viewModel.playback.subtitleTracks(),
             allowOff = true,
             more = viewModel.playback.moreCaptionTracks(),
@@ -1977,7 +1997,7 @@ fun LiveTvPlayerScreen(
                     onStreamSelected = { stream ->
                         close()
                         if (ch != null) {
-                            toast = "Switching source…"
+                            toast = playerText(R.string.iptv_pl_switching_source)
                             scope.launch {
                                 try {
                                     val playable = com.nuvio.tv.livetv.lists.ListChannels.resolveSource(ch, stream)
@@ -1985,7 +2005,7 @@ fun LiveTvPlayerScreen(
                                 } catch (cancel: kotlinx.coroutines.CancellationException) {
                                     throw cancel
                                 } catch (error: Exception) {
-                                    toast = error.message ?: "Couldn't play that source"
+                                    toast = error.message ?: playerText(R.string.iptv_pl_source_failed)
                                 }
                             }
                         }
@@ -1997,7 +2017,7 @@ fun LiveTvPlayerScreen(
         PlayerDialog.SLEEP -> SleepTimerDialog(
             onPick = { minutes ->
                 viewModel.setSleepTimer(minutes)
-                toast = if (minutes == null) "Sleep timer off" else "Sleep timer: $minutes min"
+                toast = if (minutes == null) playerText(R.string.iptv_pl_sleep_off) else playerText(R.string.iptv_pl_sleep_on, minutes)
                 dialog = PlayerDialog.NONE
                 scope.launch { delay(60); runCatching { rootFocus.requestFocus() } }
             },
@@ -2036,7 +2056,7 @@ fun LiveTvPlayerScreen(
             onPick = { mode ->
                 // Remembered for every channel, until you change it again.
                 viewModel.updateSettings { it.copy(aspectMode = mode.name) }
-                toast = "Screen size: ${context.getString(mode.labelResId)}"
+                toast = playerText(R.string.iptv_pl_screen_size, playerText(mode.labelResId))
                 dialog = PlayerDialog.NONE
                 scope.launch { delay(60); runCatching { rootFocus.requestFocus() } }
             },
@@ -2072,484 +2092,6 @@ fun LiveTvPlayerScreen(
             onDismiss = { backupMenuFor = null; backupsTick++ }
         )
     }
-    }
-    }
-}
-
-@Composable
-private fun TrackDialog(
-    title: String,
-    options: List<LiveTrackOption>,
-    allowOff: Boolean,
-    /** Extra caption tracks, behind "More caption tracks" (hidden when there are none). */
-    more: List<LiveTrackOption> = emptyList(),
-    /** Shown above the list when it has nothing to pick ("No captions on this channel"). */
-    note: String? = null,
-    onPick: (LiveTrackOption?) -> Unit,
-    onDismiss: () -> Unit
-) {
-    val first = remember { FocusRequester() }
-    // Opened already when one of the extra tracks is the one on.
-    var showMore by remember { mutableStateOf(more.any { it.selected }) }
-    LiveDialog(onDismiss = onDismiss, width = 480.dp) {
-        LiveText(title, size = 20.sp, weight = FontWeight.Bold)
-        Spacer(Modifier.height(12.dp))
-        if (options.isEmpty() && !allowOff) {
-            LiveText("No tracks available", color = NuvioTheme.colors.TextSecondary)
-        }
-        note?.let {
-            LiveText(it, color = NuvioTheme.colors.TextSecondary)
-            Spacer(Modifier.height(8.dp))
-        }
-        LazyColumn(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            if (allowOff) {
-                item {
-                    LiveFocusRow(modifier = Modifier.fillMaxWidth().focusRequester(first), onClick = { onPick(null) }) { f ->
-                        LiveText("Off", color = focusedTextColor(f))
-                    }
-                }
-            }
-            items(options) { o ->
-                val isFirst = !allowOff && o == options.first()
-                LiveFocusRow(
-                    modifier = Modifier.fillMaxWidth().then(if (isFirst) Modifier.focusRequester(first) else Modifier),
-                    selected = o.selected,
-                    onClick = { onPick(o) }
-                ) { f ->
-                    LiveText((if (o.selected) "✓  " else "") + o.label, color = if (o.selected && !f) NuvioTheme.colors.OnSecondary else focusedTextColor(f))
-                }
-            }
-            if (more.isNotEmpty()) {
-                item {
-                    LiveFocusRow(modifier = Modifier.fillMaxWidth(), onClick = { showMore = !showMore }) { f ->
-                        LiveText(
-                            (if (showMore) "▾  " else "▸  ") + "More caption tracks",
-                            color = focusedTextColor(f).copy(alpha = 0.85f)
-                        )
-                    }
-                }
-                if (showMore) {
-                    items(more) { o ->
-                        LiveFocusRow(
-                            modifier = Modifier.fillMaxWidth().padding(start = 18.dp),
-                            selected = o.selected,
-                            onClick = { onPick(o) }
-                        ) { f ->
-                            LiveText((if (o.selected) "✓  " else "") + o.label, color = if (o.selected && !f) NuvioTheme.colors.OnSecondary else focusedTextColor(f))
-                        }
-                    }
-                }
-            }
-        }
-    }
-    LaunchedEffect(Unit) { delay(60); runCatching { first.requestFocus() } }
-}
-
-/**
- * The bar's backup button: this channel's other copies (same name, any quality, any playlist,
- * hidden ones too). The one playing is marked; OK on another switches to it; holding OK opens
- * that copy's options ([onLongPress]). [focusKey] is the copy highlighted on opening, if set.
- */
-@Composable
-private fun BackupChannelsDialog(
-    viewModel: LiveTvViewModel,
-    channels: List<LiveChannel>,
-    playingKey: String?,
-    gameTitle: String = "",
-    gameChannels: List<LiveChannel> = emptyList(),
-    /** What a game channel's guide says about the game, for its line. */
-    gameGuide: (LiveChannel) -> com.nuvio.tv.livetv.sports.GuideLine? = { null },
-    nowTitle: (String) -> String?,
-    onPick: (LiveChannel) -> Unit,
-    onDismiss: () -> Unit,
-    anchor: androidx.compose.ui.geometry.Rect? = null,
-    onLongPress: (LiveChannel) -> Unit = {},
-    startKey: String? = null,
-    showGroup: Boolean = true,
-    settings: com.nuvio.tv.livetv.model.LiveTvSettings,
-    playlistNames: Map<String, String>
-) {
-    val first = remember { FocusRequester() }
-    val colors = NuvioTheme.colors
-    // A game's other channels and this channel's copies together, under the headings chosen in
-    // Channel Order (playlist / add-on, quality or none).
-    val checks = if (settings.groupDuplicateChannels) stationChecks(viewModel, playingKey, channels, showResults = true) else emptyMap()
-    val copies = channels
-    val sections = rememberBackupSections(copies, gameChannels, settings, playlistNames)
-    val all = remember(sections) { sections.flatMap { it.channels } }
-    val headed = sections.any { it.title.isNotBlank() }
-    val gameKeys = remember(gameChannels) { gameChannels.mapTo(HashSet()) { it.key } }
-    val sameKeys = remember(copies, gameChannels, playingKey) { sameChannelKeys(copies, gameChannels, playingKey) }
-    val firstOfSection = remember(sections) {
-        var i = 0
-        sections.associate { sec -> (i to sec).also { i += sec.channels.size } }
-    }
-    val focusKey = startKey?.takeIf { k -> all.any { it.key == k } }
-        ?: all.firstOrNull { it.key != playingKey }?.key ?: all.first().key
-    // A small flyout above the button (a centered panel if the button's spot isn't known yet).
-    LiveDialog(onDismiss = onDismiss, width = 260.dp, anchor = anchor, minWidth = 240.dp, corner = 12.dp, pad = 10.dp) {
-        LiveText("Backups", size = 13.sp, weight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 4.dp))
-        if (gameTitle.isNotBlank() && gameChannels.isNotEmpty()) LiveText(
-            androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.livetv_backups_also_showing, gameTitle),
-            size = 10.sp, color = colors.TextSecondary, maxLines = 1, modifier = Modifier.padding(horizontal = 4.dp)
-        )
-        Spacer(Modifier.height(6.dp))
-        androidx.compose.foundation.lazy.LazyColumn(
-            Modifier.fillMaxWidth().heightIn(max = 190.dp),
-            verticalArrangement = Arrangement.spacedBy(2.dp)
-        ) {
-            items(all.size, key = { all[it].key }) { i ->
-                Column(Modifier.fillMaxWidth()) {
-                    if (headed) firstOfSection[i]?.let { sec -> BackupsHeading(sec.title, sec.addon, sec.channels.size) }
-                    val ch = all[i]
-                    val guide = if (ch.key in gameKeys) gameGuide(ch) else null
-                    val playing = ch.key == playingKey
-                    LiveFocusRow(
-                        modifier = Modifier.fillMaxWidth().then(if (ch.key == focusKey) Modifier.focusRequester(first) else Modifier),
-                        selected = playing,
-                        onClick = { onPick(ch) },
-                        onLongClick = { onLongPress(ch) },
-                        horizontalPadding = 10.dp,
-                        verticalPadding = 6.dp
-                    ) { f ->
-                        Column(Modifier.fillMaxWidth()) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                LiveText(ch.name, size = 12.sp, color = focusedTextColor(f), weight = FontWeight.Bold, maxLines = 1, modifier = Modifier.weight(1f))
-                                backupQuality(ch.name)?.let { q ->
-                                    Spacer(Modifier.width(6.dp))
-                                    LiveText(q, size = 9.sp, weight = FontWeight.Bold, color = focusedTextColor(f))
-                                }
-                                if (playing) {
-                                    Spacer(Modifier.width(6.dp))
-                                    LiveText("Watching", size = 9.sp, color = focusedTextColor(f))
-                                }
-                                if (ch.key in sameKeys) {
-                                    Spacer(Modifier.width(6.dp))
-                                    LiveText(androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.livetv_backups_same_channel), size = 9.sp, color = focusedTextColor(f))
-                                }
-                            }
-                            // A game channel: what its guide says about the game, coloured.
-                            checks[ch.key]?.let { com.nuvio.tv.livetv.sports.probe.SportsProbeStatusLine(it, System.currentTimeMillis()) }
-                            if (guide != null) {
-                                val gc = if (f) focusedTextColor(f) else com.nuvio.tv.livetv.sports.guideColor(guide.kind, colors.Secondary)
-                                LiveText("● " + guide.text, size = 9.sp, color = gc, weight = FontWeight.Bold, maxLines = 1)
-                            }
-                            // Only the highlighted copy shows where it comes from and what's on.
-                            if (f) {
-                                val line = listOf(ch.sourceName, ch.group.takeIf { showGroup }.orEmpty(), nowTitle(ch.key)?.let { "Now: $it" }.orEmpty())
-                                    .filter { it.isNotBlank() }.joinToString(" · ")
-                                if (line.isNotBlank()) LiveText(line, size = 9.sp, color = focusedTextColor(f), maxLines = 1)
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-    LaunchedEffect(Unit) { delay(60); runCatching { first.requestFocus() } }
-}
-
-/** A heading in the bar's backups list: a playlist, an add-on ([addon]) or a quality, and how many. */
-@Composable
-private fun BackupsHeading(text: String, addon: Boolean, count: Int) {
-    val dim = NuvioTheme.colors.TextSecondary
-    Row(Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = 6.dp, bottom = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-        LiveText(text.uppercase(), size = 10.sp, weight = FontWeight.SemiBold, color = dim, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
-        if (addon) {
-            Spacer(Modifier.width(5.dp))
-            LiveText(
-                androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.livetv_backups_addon_tag), size = 8.sp, weight = FontWeight.Bold, color = dim,
-                modifier = Modifier.border(1.dp, dim.copy(alpha = 0.4f), androidx.compose.foundation.shape.RoundedCornerShape(3.dp)).padding(horizontal = 4.dp)
-            )
-        }
-        Spacer(Modifier.weight(1f))
-        LiveText("$count", size = 10.sp, color = dim)
-    }
-}
-
-/** Picture size, with the same choices as Nuvio's movie player (Fit, Crop, Stretch, Cinema Zoom, …). */
-@Composable
-private fun ScreenSizeDialog(
-    selected: com.nuvio.tv.ui.screens.player.AspectMode,
-    label: (com.nuvio.tv.ui.screens.player.AspectMode) -> String,
-    onPick: (com.nuvio.tv.ui.screens.player.AspectMode) -> Unit,
-    onDismiss: () -> Unit
-) {
-    val first = remember { FocusRequester() }
-    LiveDialog(onDismiss = onDismiss, width = 420.dp) {
-        LiveText("Screen size", size = 20.sp, weight = FontWeight.Bold)
-        Spacer(Modifier.height(12.dp))
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            com.nuvio.tv.ui.screens.player.AspectMode.entries.forEach { mode ->
-                val isSelected = mode == selected
-                LiveFocusRow(
-                    modifier = Modifier.fillMaxWidth().then(if (isSelected) Modifier.focusRequester(first) else Modifier),
-                    selected = isSelected,
-                    onClick = { onPick(mode) }
-                ) { f ->
-                    LiveText((if (isSelected) "✓  " else "") + label(mode), color = focusedTextColor(f))
-                }
-            }
-        }
-    }
-    LaunchedEffect(Unit) { delay(60); runCatching { first.requestFocus() } }
-}
-
-private fun formatDuration(ms: Long): String {
-    val total = (ms / 1000).coerceAtLeast(0)
-    val h = total / 3600
-    val m = (total % 3600) / 60
-    val sec = total % 60
-    return if (h > 0) "%d:%02d:%02d".format(h, m, sec) else "%d:%02d".format(m, sec)
-}
-
-/** Resolution, frame rate, codecs and bitrate of what's playing. */
-@Composable
-private fun StreamInfoDialog(
-    player: androidx.media3.common.Player?,
-    channel: LiveChannel,
-    shape: com.nuvio.tv.livetv.player.PictureShape = com.nuvio.tv.livetv.player.PictureShape.AUTO,
-    captions: String? = null,
-    onDismiss: () -> Unit
-) {
-    val rows = streamInfoRows(player, channel, shape, captions)
-    val first = remember { FocusRequester() }
-    LiveDialog(onDismiss = onDismiss, width = 520.dp) {
-        LiveText("Stream info", size = 20.sp, weight = FontWeight.Bold)
-        Spacer(Modifier.height(12.dp))
-        rows.forEach { (k, value) ->
-            Row(modifier = Modifier.padding(vertical = 3.dp)) {
-                LiveText(k, color = NuvioTheme.colors.TextSecondary, size = 14.sp, modifier = Modifier.width(130.dp))
-                LiveText(value, size = 14.sp, maxLines = 2, modifier = Modifier.weight(1f))
-            }
-        }
-        Spacer(Modifier.height(12.dp))
-        MenuItem("Close", Modifier.focusRequester(first), onDismiss)
-    }
-    LaunchedEffect(Unit) { delay(60); runCatching { first.requestFocus() } }
-}
-
-private fun streamInfoRows(
-    player: androidx.media3.common.Player?,
-    channel: LiveChannel,
-    shape: com.nuvio.tv.livetv.player.PictureShape,
-    captions: String?
-): List<Pair<String, String>> {
-    val exo = player as? androidx.media3.exoplayer.ExoPlayer
-    val v = exo?.videoFormat
-    val a = exo?.audioFormat
-    return buildList {
-        add("Channel" to "${channel.number}  ${channel.name}")
-        v?.let { f ->
-            if (f.width > 0) add("Resolution" to "${f.width} × ${f.height}" + qualityName(f.height)?.let { "  ($it)" }.orEmpty())
-            val size = exo?.videoSize ?: androidx.media3.common.VideoSize.UNKNOWN
-            val par = if (size.width > 0) size.pixelWidthHeightRatio else f.pixelWidthHeightRatio
-            val w = if (size.width > 0) size.width else f.width
-            val h = if (size.height > 0) size.height else f.height
-            com.nuvio.tv.livetv.player.LivePictureShape.aspect(w, h, par, shape)?.let { aspect ->
-                val pic = com.nuvio.tv.livetv.player.LivePictureShape
-                val note = when {
-                    pic.ignoresFlag(w, par, shape) -> "  (stream's shape ignored: it says ${pic.ratioText(w * par / h)})"
-                    pic.hasFlag(par) -> "  (stream's shape)"
-                    else -> ""
-                }
-                add("Shape" to "${pic.ratioText(aspect)}$note")
-            }
-            if (f.frameRate > 0f) add("Frame rate" to "%.2f fps".format(f.frameRate).replace(".00", ""))
-            add("Video" to listOfNotNull(f.sampleMimeType?.substringAfter('/'), f.codecs).joinToString(" · ").ifBlank { "Unknown" })
-            val br = if (f.bitrate > 0) f.bitrate else f.averageBitrate
-            if (br > 0) add("Video bitrate" to "%.1f Mbps".format(br / 1_000_000f))
-        } ?: add("Video" to "Not known yet")
-        a?.let { f ->
-            add(
-                "Audio" to listOfNotNull(
-                    f.sampleMimeType?.substringAfter('/'),
-                    f.channelCount.takeIf { it > 0 }?.let { c -> when (c) { 1 -> "mono"; 2 -> "stereo"; 6 -> "5.1"; 8 -> "7.1"; else -> "$c ch" } },
-                    f.sampleRate.takeIf { it > 0 }?.let { r -> "${r / 1000} kHz" },
-                    f.language
-                ).joinToString(" · ")
-            )
-        }
-        captions?.let { add("Captions" to it) }
-        exo?.let { p -> add("Buffered" to "${p.totalBufferedDuration / 1000} s") }
-        add("Source" to (runCatching { android.net.Uri.parse(channel.url).host }.getOrNull() ?: "—"))
-    }
-}
-
-private fun qualityName(height: Int): String? = when {
-    height >= 1800 -> "4K"
-    height >= 1000 -> "Full HD"
-    height >= 700 -> "HD"
-    height > 0 -> "SD"
-    else -> null
-}
-
-@Composable
-private fun SleepTimerDialog(onPick: (Int?) -> Unit, onDismiss: () -> Unit) {
-    val first = remember { FocusRequester() }
-    LiveDialog(onDismiss = onDismiss, width = 380.dp) {
-        LiveText("Sleep timer", size = 20.sp, weight = FontWeight.Bold)
-        LiveText("Stops playback after", color = NuvioTheme.colors.TextSecondary, size = 13.sp)
-        Spacer(Modifier.height(12.dp))
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            MenuItem("Off", Modifier.focusRequester(first)) { onPick(null) }
-            listOf(15, 30, 45, 60, 90, 120).forEach { m ->
-                MenuItem(if (m < 60) "$m minutes" else if (m == 60) "1 hour" else "${m / 60.0} hours".replace(".0 ", " ")) { onPick(m) }
-            }
-        }
-    }
-    LaunchedEffect(Unit) { delay(60); runCatching { first.requestFocus() } }
-}
-
-/**
- * Match frame rate: while the player is on screen, asks the TV for a display mode whose refresh
- * rate fits the video (24 → 24 Hz, 25 → 50 Hz, 30 → 60 Hz…). [restore] ("On start/stop"): puts
- * the original mode back when the player closes; otherwise ("On start") the TV stays switched.
- * With [matchResolution] the TV's resolution follows the picture too (the smallest size that fits it, never below 720p),
- * and a changed resolution is always put back when the player closes, so the guide and Home aren't left at 720p.
- */
-@Composable
-private fun MatchFrameRate(
-    enabled: Boolean,
-    fps: Float,
-    restore: Boolean,
-    channelKey: String? = null,
-    matchResolution: Boolean = false,
-    videoWidth: Int = 0,
-    videoHeight: Int = 0,
-    diagnostics: () -> String = { "" },
-    pause: () -> Boolean = { false },
-    resume: (Boolean) -> Unit = {}
-) {
-    val context = androidx.compose.ui.platform.LocalContext.current
-    val activity = remember(context) {
-        var c: android.content.Context? = context
-        while (c is android.content.ContextWrapper && c !is android.app.Activity) c = c.baseContext
-        c as? android.app.Activity
-    } ?: return
-    val originalMode = remember { activity.window.attributes.preferredDisplayModeId }
-    val restoreNow = androidx.compose.runtime.rememberUpdatedState(restore)
-    // Set once this player has changed the TV's resolution (not just its refresh rate).
-    val resolutionChanged = remember { booleanArrayOf(false) }
-    DisposableEffect(Unit) {
-        onDispose {
-            if (!restoreNow.value && !resolutionChanged[0]) return@onDispose
-            val attrs = activity.window.attributes
-            if (attrs.preferredDisplayModeId != originalMode) {
-                attrs.preferredDisplayModeId = originalMode
-                activity.window.attributes = attrs
-            }
-        }
-    }
-    // Say why nothing happened, so the Start-Up Report shows which part is missing.
-    val fpsNow = androidx.compose.runtime.rememberUpdatedState(fps)
-    val diagnosticsNow = androidx.compose.runtime.rememberUpdatedState(diagnostics)
-    LaunchedEffect(enabled, channelKey) {
-        if (!enabled) return@LaunchedEffect
-        delay(20_000)
-        if (fpsNow.value <= 0f) com.nuvio.tv.livetv.model.LiveTvLoadReport.add(
-            "Match frame rate: still waiting for usable frame timing; will retry while playing (" + diagnosticsNow.value() + ")"
-        )
-    }
-    // The per-channel stabilizer has already normalized and confirmed the rate.
-    val target = fps
-    LaunchedEffect(enabled, target, channelKey, matchResolution, videoWidth, videoHeight) {
-        if (!enabled || target <= 0f) return@LaunchedEffect
-        // The picture size is needed to pick a resolution; it arrives with the first frames.
-        if (matchResolution && (videoWidth <= 0 || videoHeight <= 0)) return@LaunchedEffect
-        val fps = target
-        // The window's own display (what the switch applies to).
-        @Suppress("DEPRECATION")
-        val display = activity.window?.decorView?.display ?: activity.windowManager.defaultDisplay ?: return@LaunchedEffect
-        val current = display.mode
-        val candidates = display.supportedModes.filter {
-            it.physicalWidth == current.physicalWidth && it.physicalHeight == current.physicalHeight
-        }
-        // With Match resolution: the sizes that hold the picture (never under 720p), smallest first. A picture bigger
-        // than anything the display offers stays at the current size.
-        val resolutionGroups: List<List<android.view.Display.Mode>> =
-            if (matchResolution) {
-                display.supportedModes
-                    .filter { it.physicalWidth >= videoWidth && it.physicalHeight >= videoHeight && it.physicalHeight >= 720 }
-                    .groupBy { it.physicalWidth to it.physicalHeight }
-                    .entries.sortedBy { it.key.first.toLong() * it.key.second }
-                    .map { it.value }
-                    .ifEmpty { listOf(candidates) }
-            } else listOf(candidates)
-        // The refresh rates that show every frame for the same time: a whole multiple of the
-        // frame rate (25 fps: 25, 50, 75 Hz; 29.97 fps: 59.94 Hz). Close enough counts, but an
-        // exact match wins (59.94 over 60 Hz for 29.97 fps, which otherwise skips a frame every
-        // 16 seconds). Of those, the highest up to 60 Hz: sports at 25 fps are usually
-        // interlaced and move 50 times a second, so 25 Hz stuttered where 50 Hz is smooth.
-        fun error(refresh: Float): Float = (1..4).minOf { k -> kotlin.math.abs(refresh - fps * k) }
-        // The first (smallest) size that has a refresh rate that fits.
-        val best = resolutionGroups.firstNotNullOfOrNull { group ->
-            group.filter { error(it.refreshRate) <= 0.6f }.sortedWith(
-                compareBy<android.view.Display.Mode>(
-                    { if (error(it.refreshRate) < 0.02f) 0 else 1 },
-                    { if (it.refreshRate <= 61f) 0 else 1 },
-                    { -it.refreshRate }
-                )
-            ).firstOrNull()
-        }
-        if (best == null) {
-            com.nuvio.tv.livetv.model.LiveTvLoadReport.add(
-                "Match frame rate: video %.3f fps, but at %dx%d this box only offers ".format(fps, current.physicalWidth, current.physicalHeight) +
-                    candidates.map { it.refreshRate }.distinct().sorted().joinToString(", ") { "%.2f Hz".format(it) } +
-                    " (other resolutions: " + display.supportedModes.size + " modes in all)"
-            )
-            return@LaunchedEffect
-        }
-        if (best.modeId == current.modeId) {
-            com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Match frame rate: video %.3f fps, display already at %.3f Hz".format(fps, current.refreshRate))
-            return@LaunchedEffect
-        }
-        if (best.physicalWidth != current.physicalWidth || best.physicalHeight != current.physicalHeight) {
-            resolutionChanged[0] = true
-            com.nuvio.tv.livetv.model.LiveTvLoadReport.add(
-                "Match resolution: video %dx%d, display %dx%d → %dx%d".format(
-                    videoWidth, videoHeight, current.physicalWidth, current.physicalHeight, best.physicalWidth, best.physicalHeight
-                )
-            )
-        }
-        com.nuvio.tv.livetv.model.LiveTvLoadReport.add(
-            "Match frame rate: video %.3f fps, display %.3f Hz → %.3f Hz".format(fps, current.refreshRate, best.refreshRate)
-        )
-        // Paused while the TV switches, then on again once it has (or after a few seconds).
-        val wasPlaying = pause()
-        fun ask() {
-            val attrs = activity.window.attributes
-            attrs.preferredDisplayModeId = best.modeId
-            activity.window.attributes = attrs
-        }
-        fun now(): android.view.Display.Mode? = activity.window?.decorView?.display?.mode
-        try {
-            ask()
-            var switched = false
-            var stable = 0
-            for (i in 0 until 40) {
-                delay(100)
-                if (now()?.let { it.modeId == best.modeId || kotlin.math.abs(it.refreshRate - best.refreshRate) < 0.05f } == true) {
-                    if (++stable >= 3) { switched = true; break }
-                } else stable = 0
-            }
-            if (!switched) {
-                // Asked once more: some boxes miss a request made while the picture is busy.
-                ask()
-                for (i in 0 until 30) {
-                    delay(100)
-                    if (now()?.modeId == best.modeId) { switched = true; break }
-                }
-            }
-            if (!switched) {
-                val after = now()
-                com.nuvio.tv.livetv.model.LiveTvLoadReport.add(
-                    "Match frame rate: asked for %.3f Hz but the display stayed at %.3f Hz (the box didn't switch: check its own display settings, e.g. Match content frame rate)".format(best.refreshRate, after?.refreshRate ?: 0f)
-                )
-            }
-        } finally {
-            resume(wasPlaying)
-        }
     }
 }
 

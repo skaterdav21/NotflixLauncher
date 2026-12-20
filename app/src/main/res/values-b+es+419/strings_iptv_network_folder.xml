@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_network_username">Nombre de usuario</string>
+    <string name="iptv_network_password">Contraseña</string>
+    <string name="iptv_network_remove">Eliminar</string>
+    <string name="iptv_network_find_back">Atrás</string>
+    <string name="iptv_network_find_signing_in">Iniciando sesión…</string>
+    <string name="iptv_network_find_create">Crear</string>
+    <string name="iptv_network_location_home">Inicio</string>
+</resources>

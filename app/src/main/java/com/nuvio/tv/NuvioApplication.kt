@@ -1,11 +1,16 @@
 package com.nuvio.tv
 
+import android.app.Activity
 import android.app.ActivityManager
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.collect
 import android.app.Application
 import android.content.Context
 import android.os.Build
+import android.os.Bundle
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import coil3.ImageLoader
 import coil3.SingletonImageLoader
 import coil3.network.NetworkFetcher
@@ -41,8 +46,11 @@ import com.nuvio.tv.data.mediaserver.plex.PlexArtworkInterceptor
 import com.nuvio.tv.data.mediaserver.plex.PlexArtworkSigner
 import com.nuvio.tv.data.mediaserver.silo.SiloArtworkInterceptor
 import com.nuvio.tv.data.mediaserver.silo.SiloArtworkRefresher
+import com.nuvio.tv.data.repository.LibraryStatusAutomation
 import com.nuvio.tv.data.simkl.SimklAnimeIdPreferenceHolder
+import com.nuvio.tv.ui.screens.home.HomeCatalogPrefetcher
 import com.nuvio.tv.ui.screens.settings.MemoryBudget
+import dagger.Lazy
 import dagger.hilt.android.HiltAndroidApp
 import okhttp3.Cookie
 import okhttp3.CookieJar
@@ -67,6 +75,18 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
     @Inject lateinit var plexArtworkSigner: dagger.Lazy<PlexArtworkSigner>
     @Inject lateinit var siloArtworkRefresher: dagger.Lazy<SiloArtworkRefresher>
     @Inject lateinit var sharingAuth: dagger.Lazy<com.nuvio.tv.core.auth.AuthManager>
+    @Inject lateinit var libraryStatusAutomation: dagger.Lazy<LibraryStatusAutomation>
+    @Inject lateinit var homeCatalogPrefetcher: dagger.Lazy<HomeCatalogPrefetcher>
+
+    private val appStartupScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val deferredServicesStarted = java.util.concurrent.atomic.AtomicBoolean(false)
+
+    /** Called by MainActivity once Home has drawn: work Home does not need waits until then. */
+    fun startDeferredServices() {
+        if (!deferredServicesStarted.compareAndSet(false, true)) return
+        appStartupScope.launch { runCatching { androidTvChannelSyncService.get().start() } }
+        appStartupScope.launch { runCatching { libraryStatusAutomation.get().start() } }
+    }
 
     companion object {
         /**
@@ -116,6 +136,7 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
         }
         // Before super.onCreate(): Hilt creates injected services there, and the budget is read once.
         com.nuvio.tv.core.launcher.StartupTiming.mark(this, "Application.onCreate start")
+        com.nuvio.tv.core.launcher.DebugStrictMode.install()
         val sharingPrefs=getSharedPreferences("settings_sharing",MODE_PRIVATE)
         com.nuvio.tv.settings.sharing.SharingPolicy.install(sharingPrefs.getString(com.nuvio.tv.settings.sharing.SharingPolicy.KEY,null)) {
             sharingPrefs.edit().putString(com.nuvio.tv.settings.sharing.SharingPolicy.KEY,it).commit()
@@ -137,6 +158,17 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
             sharingAuth.get().authState.collect { com.nuvio.tv.settings.sharing.SharingPolicy.ensureAccount() }
         }
         registerActivityLifecycleCallbacks(com.nuvio.tv.core.usenet.UsenetAppLifecycle())
+        registerActivityLifecycleCallbacks(object : ActivityLifecycleCallbacks {
+            override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {
+                if (activity is MainActivity) appStartupScope.launch { homeCatalogPrefetcher.get().startIfNeeded() }
+            }
+            override fun onActivityStarted(activity: Activity) = Unit
+            override fun onActivityResumed(activity: Activity) = Unit
+            override fun onActivityPaused(activity: Activity) = Unit
+            override fun onActivityStopped(activity: Activity) = Unit
+            override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) = Unit
+            override fun onActivityDestroyed(activity: Activity) = Unit
+        })
         PluginRuntimeHooks.onApplicationCreate(this)
         // VPN progress lines go into the start-up report.
         com.nuvio.vpn.android.VpnPlaybackProtection.diagnostics =
@@ -167,7 +199,6 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
             // Creating these starts their own work (the account sync, the Simkl id flow), as it did when they were eager.
             runCatching { startupSyncService.get() }
             runCatching { simklAnimeIdPreferenceHolder.get() }
-            runCatching { androidTvChannelSyncService.get().start() }
             runCatching { serverUserStateProjection.get().start() }
             // Keeps this app's own accessibility service switched on once the phone setup has
             // granted the permission. Reads system settings, so it runs off the main thread.

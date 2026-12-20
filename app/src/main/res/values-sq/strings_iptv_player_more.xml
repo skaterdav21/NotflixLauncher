@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_pl_captions_on">Titrat ndezur</string>
+    <string name="iptv_pl_no_captions">Nuk ka titra në këtë kanal</string>
+    <string name="iptv_pl_captions_off">Titrat fikur</string>
+    <string name="iptv_pl_score_pinned">Rezultati u fiksua në cep</string>
+    <string name="iptv_pl_score_unpinned">Rezultati u hoq nga cepi</string>
+    <string name="iptv_pl_no_channel_shows">Asnjë nga kanalet tuaja nuk po tregon %1$s tani</string>
+    <string name="iptv_pl_recent_cleared">Të shikuarat së fundi u pastruan</string>
+    <string name="iptv_pl_no_backups">Nuk ka kanale rezervë për këtë kanal</string>
+    <string name="iptv_pl_no_previous">Ende nuk ka kanal të mëparshëm</string>
+    <string name="iptv_pl_nothing_playing">Asgjë nuk po luhet</string>
+    <string name="iptv_pl_rec_starting">Po nis regjistrimi…</string>
+    <string name="iptv_pl_rec_play_failed">Ky regjistrim nuk u luajt dot · shtypni OK për të provuar sërish</string>
+    <string name="iptv_pl_stream_unavailable">Transmetimi nuk është i disponueshëm · shtypni OK për të provuar sërish</string>
+    <string name="iptv_pl_reconnecting_attempt">Po rilidhet… (përpjekja %1$d)</string>
+    <string name="iptv_pl_stop_watching">Ndalo shikimin</string>
+    <string name="iptv_pl_back_to_live">Kthehu te transmetimi direkt</string>
+    <string name="iptv_pl_go_live">Shko direkt</string>
+    <string name="iptv_pl_sleep_off">Kohëmatësi i gjumit fikur</string>
+    <string name="iptv_pl_sleep_on">Kohëmatësi i gjumit: %1$d min</string>
+    <string name="iptv_pl_bell_on_it">Te ajo</string>
+    <string name="iptv_pl_screen_size">Madhësia e ekranit: %1$s</string>
+    <string name="iptv_pl_si_resolution">Rezolucioni</string>
+    <string name="iptv_pl_si_shape">Forma</string>
+    <string name="iptv_pl_si_frame_rate">Shpejtësia e kuadrove</string>
+    <string name="iptv_pl_si_unknown">E panjohur</string>
+    <string name="iptv_pl_si_video_bitrate">Shpejtësia e bitëve të videos</string>
+    <string name="iptv_pl_si_not_known">Ende nuk dihet</string>
+    <string name="iptv_pl_si_captions">Titrat</string>
+    <string name="iptv_pl_si_buffered">E ngarkuar paraprakisht</string>
+    <string name="iptv_pl_si_source">Burimi</string>
+</resources>

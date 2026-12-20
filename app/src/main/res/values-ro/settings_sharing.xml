@@ -171,7 +171,6 @@
     <string name="sharing_f_shared_livetv_app_icon_color">Culoare pictogramă aplicație</string>
     <string name="sharing_f_profile_theme_settings_selected_theme">@string/appearance_color_theme</string>
     <string name="sharing_f_profile_theme_settings_custom_theme_colors">Culori temă personalizate</string>
-    <string name="sharing_f_shared_livetv_app_icon_iptv_branding">Branding IPTV pe pictograma aplicației</string>
     <string name="sharing_f_shared_app_locale_locale_tag">@string/appearance_language</string>
     <string name="sharing_f_profile_theme_settings_selected_font">@string/sub_font</string>
     <string name="sharing_f_profile_theme_settings_settings_ui_style">@string/appearance_settings_style</string>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_pl_captions_on">Legendas ligadas</string>
+    <string name="iptv_pl_no_captions">Sem legendas neste canal</string>
+    <string name="iptv_pl_captions_off">Legendas desligadas</string>
+    <string name="iptv_pl_score_pinned">Resultado fixado no canto</string>
+    <string name="iptv_pl_score_unpinned">Resultado desfixado</string>
+    <string name="iptv_pl_no_channel_shows">Nenhum dos seus canais está a mostrar %1$s neste momento</string>
+    <string name="iptv_pl_recent_cleared">Vistos recentemente limpos</string>
+    <string name="iptv_pl_no_backups">Sem canais de reserva para este canal</string>
+    <string name="iptv_pl_no_previous">Ainda não há canal anterior</string>
+    <string name="iptv_pl_nothing_playing">Nada a reproduzir</string>
+    <string name="iptv_pl_rec_starting">A iniciar a gravação…</string>
+    <string name="iptv_pl_rec_play_failed">Não foi possível reproduzir esta gravação · prima OK para tentar novamente</string>
+    <string name="iptv_pl_stream_unavailable">Transmissão indisponível · prima OK para tentar novamente</string>
+    <string name="iptv_pl_reconnecting_attempt">A ligar novamente… (tentativa %1$d)</string>
+    <string name="iptv_pl_stop_watching">Parar de ver</string>
+    <string name="iptv_pl_back_to_live">Voltar ao direto</string>
+    <string name="iptv_pl_go_live">Ir para o direto</string>
+    <string name="iptv_pl_sleep_off">Temporizador de suspensão desligado</string>
+    <string name="iptv_pl_sleep_on">Temporizador de suspensão: %1$d min</string>
+    <string name="iptv_pl_bell_on_it">Nesse</string>
+    <string name="iptv_pl_screen_size">Tamanho do ecrã: %1$s</string>
+    <string name="iptv_pl_si_resolution">Resolução</string>
+    <string name="iptv_pl_si_shape">Formato</string>
+    <string name="iptv_pl_si_frame_rate">Taxa de fotogramas</string>
+    <string name="iptv_pl_si_video">Vídeo</string>
+    <string name="iptv_pl_si_unknown">Desconhecido</string>
+    <string name="iptv_pl_si_video_bitrate">Taxa de bits de vídeo</string>
+    <string name="iptv_pl_si_not_known">Ainda não se sabe</string>
+    <string name="iptv_pl_si_audio">Áudio</string>
+    <string name="iptv_pl_si_captions">Legendas</string>
+    <string name="iptv_pl_si_buffered">Em buffer</string>
+    <string name="iptv_pl_si_source">Fonte</string>
+</resources>

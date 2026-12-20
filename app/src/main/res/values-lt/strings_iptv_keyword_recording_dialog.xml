@@ -7,4 +7,15 @@
     <string name="iptv_keyword_recording_dialog_duplicate">Šis įrašymas pagal raktinį žodį šiame kanale jau yra.</string>
     <string name="iptv_keyword_recording_dialog_invalid">Įveskite žodį arba frazę su bent viena raide arba skaičiumi.</string>
     <string name="iptv_keyword_recording_dialog_save_failed">Nepavyko išsaugoti įrašymo pagal raktinį žodį. Bandykite dar kartą.</string>
+    <string name="iptv_manual_rec_schedule_a_recording">Suplanuoti įrašymą</string>
+    <string name="iptv_manual_rec_change_the_highlighted_setting">◀ ▶ keisti pažymėtą nustatymą</string>
+    <string name="iptv_manual_rec_schedule">Tvarkaraštis</string>
+    <string name="iptv_manual_rec_cancel">Atšaukti</string>
+    <string name="iptv_manual_rec_start_time">Pradžios laikas</string>
+    <string name="iptv_manual_rec_recording_name">Įrašo pavadinimas</string>
+    <string name="iptv_manual_rec_repeat_on">Kartoti</string>
+    <string name="iptv_manual_rec_ok_ticks_a_day">OK pažymi dieną</string>
+    <string name="iptv_manual_rec_new_recording">Naujas įrašymas</string>
+    <string name="iptv_manual_rec_your_favorites_and_recent_channels_for_any_other">Jūsų mėgstami ir neseniai žiūrėti kanalai. Kitam kanalui ilgai paspauskite jį programoje ir pasirinkite „Suplanuoti įrašymą“.</string>
+    <string name="iptv_manual_rec_no_favorites_or_recent_channels_yet">Mėgstamų ar neseniai žiūrėtų kanalų dar nėra.</string>
 </resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_vm_watch_from_rec_start">مشاهدة من بداية التسجيل</string>
+    <string name="iptv_vm_rec_uses_connection">يستخدم تسجيل \"%1$s\" اتصالًا بهذا المزوّد. إذا لم تعمل هذه القناة، فقد يسمح حسابك باتصال واحد فقط في كل مرة.</string>
+    <string name="iptv_vm_top_favorites">موجودة مسبقًا في أعلى المفضلة.</string>
+    <string name="iptv_vm_bottom_favorites">موجودة مسبقًا في أسفل المفضلة.</string>
+    <string name="iptv_vm_top_group">موجودة مسبقًا في أعلى هذه المجموعة.</string>
+    <string name="iptv_vm_bottom_group">موجودة مسبقًا في أسفل هذه المجموعة.</string>
+    <string name="iptv_vm_rec_cancelled">تم إلغاء التسجيل</string>
+    <string name="iptv_vm_series_stopped">تم إيقاف تسجيل \"%1$s\"</string>
+    <string name="iptv_vm_rec_stopped">تم إيقاف التسجيل. إنه في التسجيلات.</string>
+    <string name="iptv_vm_already_recording">هذه القناة تُسجَّل مسبقًا</string>
+    <string name="iptv_vm_rec_is_starting">هذا التسجيل يبدأ</string>
+    <string name="iptv_vm_rec_starting">جارٍ بدء تسجيل \"%1$s\"</string>
+    <string name="iptv_vm_rec_not_started">تعذّر بدء التسجيل</string>
+    <string name="iptv_vm_rec_until_low">جارٍ تسجيل \"%1$s\" حتى %2$s. التخزين منخفض، لذا قد يتوقف مبكرًا.</string>
+    <string name="iptv_vm_rec_until">جارٍ تسجيل \"%1$s\" حتى %2$s</string>
+    <string name="iptv_vm_storage_unavailable">التخزين غير متاح</string>
+    <string name="iptv_vm_rec_start_failed">تعذّر بدء تسجيل \"%1$s\": %2$s</string>
+</resources>

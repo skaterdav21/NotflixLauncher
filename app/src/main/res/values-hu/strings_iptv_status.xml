@@ -60,4 +60,17 @@
     <string name="iptv_status_sync_too_big">\"A Live TV-beállításaid túl nagyok a felhőbe mentéshez.\"</string>
     <string name="iptv_status_sync_limit">\"Túl sok mentés ma. A szinkronizálás holnap folytatódik.\"</string>
     <string name="iptv_status_sync_unreachable">\"Nem sikerült elérni a szinkronizálást. Újra próbálja.\"</string>
+    <string name="iptv_setup_sync_heading">\"Beállítások szinkronizálása\"</string>
+    <string name="iptv_setup_sync_keep_question">\"Megtartod a Live TV beállításodat az összes eszközödön?\"</string>
+    <string name="iptv_setup_sync_save">\"Beállításom mentése\"</string>
+    <string name="iptv_setup_sync_not_now">\"Most nem\"</string>
+    <string name="iptv_setup_sync_saved_title">\"Van egy mentett Live TV beállításod\"</string>
+    <string name="iptv_setup_sync_saved_body">\"Ennek a tévének is van saját beállítása. Az Egyesítés megtartja mindkettő lejátszási listáit és műsorújságjait. A Mentett beállítás használata lecseréli azt, ami ezen a tévén van.\"</string>
+    <string name="iptv_setup_sync_combine">\"Mindkettő egyesítése\"</string>
+    <string name="iptv_setup_sync_use_saved">\"Mentett beállítás használata\"</string>
+    <string name="iptv_live_notice_switched_backup">%1$s most nem működik. Átváltva a(z) %2$s csatornára innen: %3$s.</string>
+    <string name="iptv_live_notice_not_in_favorites">Ez a csatorna már nincs a Kedvencek listádban, ezért nem mozgatható.</string>
+    <string name="iptv_live_notice_finding_in_nuvio">„%1$s” keresése a Notflix-ban…</string>
+    <string name="iptv_live_notice_not_in_group">Ez a csatorna már nincs ebben a csoportban, ezért nem mozgatható.</string>
+    <string name="iptv_live_notice_not_restarted">A Live TV bezárult, miközben %1$s legutóbb indult, ezért nem indult újra. Válaszd ki az újrapróbálkozáshoz.</string>
 </resources>

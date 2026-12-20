@@ -15,4 +15,17 @@
     <string name="iptv_series_backup_switching">Catch-up for \"%1$s\" failed on %2$s. Saving it from %3$s instead.</string>
     <string name="iptv_series_backup_no_catchup_notice">This copy has no catch-up, so it can\'t be used.</string>
     <string name="iptv_series_backup_close">Close</string>
+    <string name="iptv_recordings_recordings">"Recordings"</string>
+    <string name="iptv_recordings_no_recordings_yet">"No recordings yet"</string>
+    <string name="iptv_recordings_in_the_live_tv_guide_hold_ok_on">"In the Live TV guide, hold OK on a show and choose Record or Record Series. Use + New Recording to schedule by time or keyword."</string>
+    <string name="iptv_recordings_to_cancel_hold_ok_on_this_recording">"To cancel, hold OK on this recording"</string>
+    <string name="iptv_recordings_moving_recordings">"Moving recordings"</string>
+    <string name="iptv_recordings_rec">"REC"</string>
+    <string name="iptv_recordings_watched">"Watched"</string>
+    <string name="iptv_recordings_new">"NEW"</string>
+    <string name="iptv_recordings_breadcrumb">"Recordings  ›  %1$s"</string>
+    <plurals name="iptv_recordings_more_now">
+        <item quantity="one">"And %d more recording now"</item>
+        <item quantity="other">"And %d more recording now"</item>
+    </plurals>
 </resources>

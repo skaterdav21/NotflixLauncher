@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_recorder_could_not_start">\"%1$s\" की रिकॉर्डिंग शुरू नहीं हो सकी: %2$s</string>
+    <string name="iptv_recorder_no_space">\"%1$s\" रिकॉर्ड करने के लिए पर्याप्त स्टोरेज नहीं है</string>
+    <string name="iptv_recorder_network_nearly_full">नेटवर्क फ़ोल्डर लगभग भर गया है (%1$s खाली है), इसलिए \"%2$s\" जल्दी रुक सकता है</string>
+    <string name="iptv_recorder_network_unreachable">अभी नेटवर्क फ़ोल्डर तक नहीं पहुँच सके (%1$s)। \"%2$s\" इस डिवाइस पर रिकॉर्ड होता है और वापस आते ही उधर कॉपी हो जाता है</string>
+    <string name="iptv_recorder_recording_elsewhere_stop">यह दूसरे टीवी पर रिकॉर्ड हो रहा है: उसे वहीं रोकें</string>
+    <string name="iptv_recorder_recording_elsewhere_delete">यह दूसरे टीवी पर अब भी रिकॉर्ड हो रहा है: खत्म होने पर उसे हटाएँ</string>
+    <string name="iptv_recorder_names_not_refreshed">नेटवर्क फ़ोल्डर से रिकॉर्डिंग के नाम ताज़ा नहीं हो सके। रिकॉर्डिंग फिर से खोलकर कोशिश करें</string>
+    <string name="iptv_recorder_already_moving">रिकॉर्डिंग पहले से ले जाई जा रही हैं: खत्म होने का इंतज़ार करें</string>
+    <string name="iptv_recorder_nothing_to_move">ले जाने को कुछ नहीं है: पहले से %1$s पर है</string>
+    <string name="iptv_recorder_not_enough_room">%1$s पर पर्याप्त जगह नहीं है: %2$s चाहिए, %3$s खाली है</string>
+    <string name="iptv_recorder_deleted_oldest">स्टोरेज कम है: सबसे पुरानी रिकॉर्डिंग, \"%1$s\", हटा दी गई</string>
+    <string name="iptv_recorder_storage_unavailable">स्टोरेज उपलब्ध नहीं है</string>
+</resources>

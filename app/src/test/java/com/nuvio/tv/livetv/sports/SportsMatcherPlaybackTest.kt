@@ -13,6 +13,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.SQLiteMode
+import com.nuvio.tv.livetv.data.program
 
 @RunWith(RobolectricTestRunner::class)
 @Config(manifest = Config.NONE, sdk = [34])
@@ -25,6 +26,7 @@ class SportsMatcherPlaybackTest {
 
     @Before fun createGuide() {
         val context = RuntimeEnvironment.getApplication()
+        SportsStrings.init(context) // match reasons ("Guide: …") come from the app's strings
         context.deleteDatabase("livetv_guide2.db")
         database = EpgDatabase(context)
         channels = (0 until 768).map { index -> channel("guide-$index", "Station $index") } + listOf(

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The Live TV player's notices, status lines and stream info labels. -->
+    <string name="iptv_pl_no_channel">No channel %1$s</string>
+    <string name="iptv_pl_no_sources">No sources found</string>
+    <string name="iptv_pl_captions_on">Captions on</string>
+    <string name="iptv_pl_no_captions">No captions on this channel</string>
+    <string name="iptv_pl_captions_off">Captions off</string>
+    <string name="iptv_pl_score_pinned">Score pinned to the corner</string>
+    <string name="iptv_pl_score_unpinned">Score unpinned</string>
+    <string name="iptv_pl_no_channel_shows">None of your channels show %1$s right now</string>
+    <string name="iptv_pl_recent_cleared">Recently watched cleared</string>
+    <string name="iptv_pl_no_backups">No backup channels for this channel</string>
+    <string name="iptv_pl_no_previous">No previous channel yet</string>
+    <string name="iptv_pl_nothing_playing">Nothing playing</string>
+    <string name="iptv_pl_rec_starting">Starting the recording…</string>
+    <string name="iptv_pl_rec_play_failed">Couldn\'t play this recording · press OK to try again</string>
+    <string name="iptv_pl_stream_unavailable">Stream unavailable · press OK to retry</string>
+    <string name="iptv_pl_reconnecting_attempt">Reconnecting… (attempt %1$d)</string>
+    <string name="iptv_pl_stop_watching">Stop watching</string>
+    <string name="iptv_pl_back_to_live">Back to live</string>
+    <string name="iptv_pl_go_live">Go live</string>
+    <string name="iptv_pl_sleep_off">Sleep timer off</string>
+    <string name="iptv_pl_sleep_on">Sleep timer: %1$d min</string>
+    <string name="iptv_pl_bell_on_it">On it</string>
+    <string name="iptv_pl_switching_source">Switching source…</string>
+    <string name="iptv_pl_source_failed">Couldn\'t play that source</string>
+    <string name="iptv_pl_screen_size">Screen size: %1$s</string>
+    <string name="iptv_pl_si_resolution">Resolution</string>
+    <string name="iptv_pl_si_shape_ignored">(stream\'s shape ignored: it says %1$s)</string>
+    <string name="iptv_pl_si_shape_stream">(stream\'s shape)</string>
+    <string name="iptv_pl_si_shape">Shape</string>
+    <string name="iptv_pl_si_frame_rate">Frame rate</string>
+    <string name="iptv_pl_si_video">Video</string>
+    <string name="iptv_pl_si_unknown">Unknown</string>
+    <string name="iptv_pl_si_video_bitrate">Video bitrate</string>
+    <string name="iptv_pl_si_not_known">Not known yet</string>
+    <string name="iptv_pl_si_audio">Audio</string>
+    <string name="iptv_pl_si_captions">Captions</string>
+    <string name="iptv_pl_si_buffered">Buffered</string>
+    <string name="iptv_pl_si_source">Source</string>
+    <string name="iptv_pl_si_full_hd">Full HD</string>
+</resources>

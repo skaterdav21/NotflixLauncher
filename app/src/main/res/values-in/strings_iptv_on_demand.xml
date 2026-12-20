@@ -197,4 +197,10 @@
     <string name="iptv_od_moving_stop">Hentikan Pemindahan</string>
     <string name="iptv_od_moving_keep">Lanjutkan</string>
     <string name="iptv_od_not_connected">Tidak terhubung · colokkan %1$s</string>
+    <string name="iptv_on_demand_choose_version">Pilih versi</string>
+    <string name="iptv_on_demand_choose_version_hint">Penyediamu punya judul ini lebih dari sekali.</string>
+    <string name="iptv_on_demand_search_row">\"On Demand\"</string>
+    <string name="iptv_on_demand_kind_series">"Serial"</string>
+    <string name="iptv_on_demand_kind_movie">Film</string>
+    <string name="iptv_od_dl_folder_failed">Folder unduhan tidak bisa dibuka.</string>
 </resources>

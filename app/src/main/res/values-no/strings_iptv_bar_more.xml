@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_bar_poster">Plakat</string>
+    <string name="iptv_bar_channel">Kanalnavn og logo</string>
+    <string name="iptv_bar_group">Gruppenavn</string>
+    <string name="iptv_bar_group_hint">På linjen og i sikkerhetskopilistene</string>
+    <string name="iptv_bar_tags">Merker</string>
+    <string name="iptv_bar_tags_hint">Direkte, kvalitet, lyd, catch-up</string>
+    <string name="iptv_bar_description">Beskrivelse</string>
+    <string name="iptv_bar_progress">Fremdriftslinje</string>
+    <string name="iptv_bar_progress_hint">Alltid vist mens pauset</string>
+    <string name="iptv_bar_clock">Klokke</string>
+    <string name="iptv_bar_up_next">Neste</string>
+    <string name="iptv_bar_quick_tab">Hurtigkanaler-fane</string>
+    <string name="iptv_bar_quick_tab_hint">Fanen under linjen (▼ åpner den)</string>
+    <string name="iptv_bar_bell">Bjelle</string>
+    <string name="iptv_bar_bell_hint">Følg programmet, eller sett filmen på kalenderen din</string>
+    <string name="iptv_bar_tag_live">● DIREKTE</string>
+    <string name="iptv_bar_tag_paused">PAUSET DIREKTE</string>
+    <string name="iptv_bar_up_next_heading">NESTE</string>
+    <string name="iptv_bar_mv_back_all">Tilbake: alle ruter</string>
+    <string name="iptv_bar_mv_hold_full">Hold inne OK: fullskjerm</string>
+    <string name="iptv_bar_mv_pick_game_again">OK: velg en annen kamp</string>
+    <string name="iptv_bar_mv_try_next">OK: prøv en annen strøm · Neste: %1$s</string>
+    <string name="iptv_bar_mv_try_next_more">OK: prøv en annen strøm · Neste: %1$s · %2$d til</string>
+    <string name="iptv_bar_mv_pick_game">OK for å velge en kamp</string>
+    <string name="iptv_bar_mv_pick_channel">OK for å velge en kanal</string>
+    <string name="iptv_bar_mv_sports">SPORT</string>
+    <string name="iptv_bar_mv_streams">Strømmer</string>
+    <string name="iptv_bar_mv_all_panes">Alle ruter</string>
+    <string name="iptv_bar_mv_full_screen">Fullskjerm</string>
+    <string name="iptv_bar_mv_exit">Avslutt</string>
+    <string name="iptv_bar_tied">delt</string>
+</resources>

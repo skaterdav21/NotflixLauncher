@@ -7,4 +7,15 @@
     <string name="iptv_keyword_recording_dialog_duplicate">Такая запись по ключевому слову уже есть на этом канале.</string>
     <string name="iptv_keyword_recording_dialog_invalid">Введите слово или фразу хотя бы с одной буквой или цифрой.</string>
     <string name="iptv_keyword_recording_dialog_save_failed">Не удалось сохранить запись по ключевому слову. Попробуйте ещё раз.</string>
+    <string name="iptv_manual_rec_schedule_a_recording">Запланировать запись</string>
+    <string name="iptv_manual_rec_change_the_highlighted_setting">◀ ▶ изменить выделенную настройку</string>
+    <string name="iptv_manual_rec_schedule">Расписание</string>
+    <string name="iptv_manual_rec_cancel">Отмена</string>
+    <string name="iptv_manual_rec_start_time">Время начала</string>
+    <string name="iptv_manual_rec_recording_name">Название записи</string>
+    <string name="iptv_manual_rec_repeat_on">Повторять</string>
+    <string name="iptv_manual_rec_ok_ticks_a_day">OK отмечает день</string>
+    <string name="iptv_manual_rec_new_recording">Новая запись</string>
+    <string name="iptv_manual_rec_your_favorites_and_recent_channels_for_any_other">Ваши избранные и недавние каналы. Для любого другого канала удерживайте его в гиде и выберите «Запланировать запись».</string>
+    <string name="iptv_manual_rec_no_favorites_or_recent_channels_yet">Пока нет избранных или недавних каналов.</string>
 </resources>

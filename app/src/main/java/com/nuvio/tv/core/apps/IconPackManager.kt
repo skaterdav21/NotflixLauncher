@@ -42,7 +42,6 @@ class IconPackManager @Inject constructor(
     @ApplicationContext private val context: Context
 ) {
     companion object {
-        private const val TAG = "IconPackManager"
 
         /** Standard launcher and Android TV / Projectivy icon pack intent filter actions. */
         val ICON_PACK_ACTIONS = listOf(

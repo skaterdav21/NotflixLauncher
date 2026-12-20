@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_bar_poster">Плакат</string>
+    <string name="iptv_bar_channel">Име и лого на канала</string>
+    <string name="iptv_bar_group">Име на групата</string>
+    <string name="iptv_bar_group_hint">На лентата и в списъците с архиви</string>
+    <string name="iptv_bar_tags">Етикети</string>
+    <string name="iptv_bar_tags_hint">На живо, качество, звук, архив</string>
+    <string name="iptv_bar_description">Описание</string>
+    <string name="iptv_bar_progress">Лента за напредъка</string>
+    <string name="iptv_bar_progress_hint">Винаги се показва, докато е на пауза</string>
+    <string name="iptv_bar_clock">Часовник</string>
+    <string name="iptv_bar_up_next">Следва</string>
+    <string name="iptv_bar_quick_tab">Раздел за бързи канали</string>
+    <string name="iptv_bar_quick_tab_hint">Разделът под лентата (▼ го отваря)</string>
+    <string name="iptv_bar_bell">Камбанка</string>
+    <string name="iptv_bar_bell_hint">Следвай предаването или сложи филма в календара си</string>
+    <string name="iptv_bar_tag_live">● НА ЖИВО</string>
+    <string name="iptv_bar_tag_catchup">АРХИВ</string>
+    <string name="iptv_bar_tag_paused">СПРЯНО НА ЖИВО</string>
+    <string name="iptv_bar_up_next_heading">СЛЕДВА</string>
+    <string name="iptv_bar_mv_back_all">Назад: всички панели</string>
+    <string name="iptv_bar_mv_hold_full">Задръж OK: цял екран</string>
+    <string name="iptv_bar_mv_pick_game_again">OK: избери друг мач</string>
+    <string name="iptv_bar_mv_try_next">OK: опитай друг поток · Следващ: %1$s</string>
+    <string name="iptv_bar_mv_try_next_more">OK: опитай друг поток · Следващ: %1$s · още %2$d</string>
+    <string name="iptv_bar_mv_pick_game">OK, за да изберете мач</string>
+    <string name="iptv_bar_mv_pick_channel">OK, за да изберете канал</string>
+    <string name="iptv_bar_mv_sports">СПОРТ</string>
+    <string name="iptv_bar_mv_streams">Източници</string>
+    <string name="iptv_bar_mv_all_panes">Всички панели</string>
+    <string name="iptv_bar_mv_full_screen">Цял екран</string>
+    <string name="iptv_bar_mv_exit">Изход</string>
+    <string name="iptv_bar_tied">равни</string>
+</resources>

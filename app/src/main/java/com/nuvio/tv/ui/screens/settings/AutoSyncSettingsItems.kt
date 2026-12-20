@@ -24,10 +24,9 @@ internal fun autoSyncSettingsItems(enabled: Boolean) {
         enabled = enabled,
     )
 
-    // Tolerance and search depth only matter while AutoSync is on.
+    // Tolerance only matters while AutoSync is on.
     if (checked) {
         val toleranceMs by AutoSyncPreferences.syncToleranceMs.collectAsStateWithLifecycle()
-        val thorough by AutoSyncPreferences.aggressiveMode.collectAsStateWithLifecycle()
 
         SliderSettingsItem(
             settingId = "AutoSyncSettingsItems.autosync_tolerance_title",
@@ -41,15 +40,6 @@ internal fun autoSyncSettingsItems(enabled: Boolean) {
                 stringResource(R.string.autosync_tolerance_off)
             },
             onValueChange = { AutoSyncPreferences.setSyncToleranceMs(context, it) },
-            enabled = enabled,
-        )
-
-        SettingsToggleRow(
-            settingId = "AutoSyncSettingsItems.autosync_thorough_title",
-            title = stringResource(R.string.autosync_thorough_title),
-            subtitle = stringResource(R.string.autosync_thorough_description),
-            checked = thorough,
-            onToggle = { AutoSyncPreferences.setAggressiveMode(context, !thorough) },
             enabled = enabled,
         )
     }

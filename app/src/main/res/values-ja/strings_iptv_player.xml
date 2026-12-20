@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gear_add_multiview">Multiviewに追加</string>
+    <string name="iptv_gear_hide_channel">チャンネルを非表示</string>
+    <string name="iptv_gear_previous_channel">前のチャンネル</string>
+    <string name="iptv_gear_reload_stream">ストリームを再読み込み</string>
+    <string name="iptv_gear_screen_size">画面サイズ</string>
+    <string name="iptv_gear_sleep_timer">スリープタイマー</string>
+    <string name="iptv_gear_stream_info">ストリーム情報</string>
+    <string name="iptv_player_ok_to_play_now_back_to_stop">OKで今すぐ再生・戻るで停止</string>
+    <string name="iptv_player_rec">● 録画中</string>
+    <string name="iptv_player_audio">音声</string>
+    <string name="iptv_player_subtitles">字幕</string>
+    <string name="iptv_player_no_tracks_available">利用できるトラックがありません</string>
+    <string name="iptv_player_off">オフ</string>
+    <string name="iptv_player_backups">バックアップ</string>
+    <string name="iptv_player_watching">視聴中</string>
+    <string name="iptv_player_stops_playback_after">再生を停止するまでの時間</string>
+    <string name="iptv_player_tv_guide">\"番組表\"</string>
+    <string name="iptv_player_no_channels_here_yet">まだチャンネルがありません</string>
+    <string name="iptv_player_watching_caps">視聴中</string>
+    <string name="iptv_player_clear">クリア</string>
+    <string name="iptv_player_close">閉じる</string>
+    <string name="iptv_player_no_program_information">番組情報がありません</string>
+    <string name="iptv_player_no_program_information_for_this_channel">このチャンネルの番組情報がありません</string>
+    <string name="iptv_player_up_next_in">次は%1$d後に</string>
+    <string name="iptv_player_notice_pause_failed">一時停止するためにこのチャンネルを録画できませんでした。そのためライブに戻ります</string>
+    <string name="iptv_player_notice_switched_same_game">%1$sは今正常に動作していません。同じ試合を表示する%2$sに切り替えました。</string>
+    <string name="iptv_player_notice_thumbs_paused">再生をスムーズに保つため、シークサムネイルを一時停止しました（メモリ不足）</string>
+    <string name="iptv_player_a11y_play">再生</string>
+    <string name="iptv_player_a11y_pause">一時停止</string>
+    <string name="iptv_player_game">試合</string>
+    <string name="iptv_player_a11y_sources">ソース</string>
+    <string name="iptv_player_a11y_pinned">固定中</string>
+    <string name="iptv_player_a11y_bell">ベルを鳴らす</string>
+    <string name="iptv_player_a11y_bell_on">ベルがオン</string>
+    <string name="iptv_player_a11y_now">%1$s、%2$s</string>
+    <string name="iptv_player_a11y_back">"戻る"</string>
+</resources>

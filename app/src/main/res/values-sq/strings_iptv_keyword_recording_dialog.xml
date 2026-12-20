@@ -7,4 +7,15 @@
     <string name="iptv_keyword_recording_dialog_duplicate">Ky regjistrim me fjalë kyçe ekziston tashmë në këtë kanal.</string>
     <string name="iptv_keyword_recording_dialog_invalid">Shkruaj një fjalë ose frazë me të paktën një shkronjë ose numër.</string>
     <string name="iptv_keyword_recording_dialog_save_failed">Regjistrimi me fjalë kyçe nuk u ruajt. Provo përsëri.</string>
+    <string name="iptv_manual_rec_schedule_a_recording">Programo një regjistrim</string>
+    <string name="iptv_manual_rec_change_the_highlighted_setting">◀ ▶ ndrysho cilësimin e theksuar</string>
+    <string name="iptv_manual_rec_schedule">Orari</string>
+    <string name="iptv_manual_rec_cancel">Anulo</string>
+    <string name="iptv_manual_rec_start_time">Ora e fillimit</string>
+    <string name="iptv_manual_rec_recording_name">Emri i regjistrimit</string>
+    <string name="iptv_manual_rec_repeat_on">Përsërit më</string>
+    <string name="iptv_manual_rec_ok_ticks_a_day">OK shënon një ditë</string>
+    <string name="iptv_manual_rec_new_recording">Regjistrim i ri</string>
+    <string name="iptv_manual_rec_your_favorites_and_recent_channels_for_any_other">Të preferuarat dhe kanalet tuaja të fundit. Për çdo kanal tjetër, mbani shtypur gjatë te ai në udhëzues dhe zgjidhni Programo një regjistrim.</string>
+    <string name="iptv_manual_rec_no_favorites_or_recent_channels_yet">Ende nuk ka të preferuara ose kanale të fundit.</string>
 </resources>

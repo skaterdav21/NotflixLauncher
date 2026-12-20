@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_cx_all">\"Alla\"</string>
+    <string name="iptv_cx_ok_sports">OK  Öppna i Sport</string>
+    <string name="iptv_cx_ok_live">OK  Live TV-alternativ</string>
+    <string name="iptv_cx_ok_show">OK  Programsida</string>
+    <string name="iptv_cx_bell_on">Klockan på</string>
+</resources>

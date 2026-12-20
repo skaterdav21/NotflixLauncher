@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gear_add_multiview">Adaugă la Multiview</string>
+    <string name="iptv_gear_hide_channel">Ascunde canalul</string>
+    <string name="iptv_gear_previous_channel">Canalul anterior</string>
+    <string name="iptv_gear_reload_stream">Reîncarcă fluxul</string>
+    <string name="iptv_gear_screen_size">Dimensiunea ecranului</string>
+    <string name="iptv_gear_sleep_timer">Temporizator de oprire</string>
+    <string name="iptv_gear_stream_info">Informații stream</string>
+    <string name="iptv_player_ok_to_play_now_back_to_stop">OK pentru a reda acum · Înapoi pentru a opri</string>
+    <string name="iptv_player_subtitles">Subtitrări</string>
+    <string name="iptv_player_no_tracks_available">Nu există piste disponibile</string>
+    <string name="iptv_player_off">Oprit</string>
+    <string name="iptv_player_backups">Copii de rezervă</string>
+    <string name="iptv_player_watching">În vizionare</string>
+    <string name="iptv_player_stops_playback_after">Oprește redarea după</string>
+    <string name="iptv_player_tv_guide">Ghid TV</string>
+    <string name="iptv_player_no_channels_here_yet">Niciun canal aici încă</string>
+    <string name="iptv_player_watching_caps">VIZIONARE</string>
+    <string name="iptv_player_clear">Șterge tot</string>
+    <string name="iptv_player_close">Închide</string>
+    <string name="iptv_player_no_program_information">Nicio informație despre program</string>
+    <string name="iptv_player_no_program_information_for_this_channel">Nicio informație despre program pentru acest canal</string>
+    <string name="iptv_player_up_next_in">Urmează în %1$d</string>
+    <string name="iptv_player_notice_pause_failed">Acest canal nu a putut fi înregistrat pentru pauză, așa că a revenit la direct</string>
+    <string name="iptv_player_notice_switched_same_game">%1$s nu funcționează acum. S-a comutat la %2$s, care difuzează același meci.</string>
+    <string name="iptv_player_notice_thumbs_paused">Miniaturile de căutare sunt întrerupte pentru a menține redarea fluidă (memorie redusă)</string>
+    <string name="iptv_player_a11y_play">Redă</string>
+    <string name="iptv_player_a11y_pause">Pauză</string>
+    <string name="iptv_player_game">Meci</string>
+    <string name="iptv_player_a11y_sources">Surse</string>
+    <string name="iptv_player_a11y_pinned">Fixat</string>
+    <string name="iptv_player_a11y_bell">Activează clopoțelul</string>
+    <string name="iptv_player_a11y_bell_on">Clopoțel activat</string>
+    <string name="iptv_player_a11y_back">Înapoi</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gp_record_until">録画終了</string>
+    <string name="iptv_gp_sleep_hint">再生を停止するまでの時間</string>
+    <string name="iptv_gp_audio_hint">このチャンネルに適用</string>
+    <string name="iptv_gp_record_hint">スキップするには録画ボタンを長押し</string>
+    <string name="iptv_gp_record_time_hint">◀ ▶ で時間を変更</string>
+    <string name="iptv_gp_more_captions">その他の字幕トラック</string>
+    <string name="iptv_gp_until_i_stop">自分で止めるまで</string>
+    <string name="iptv_gp_my_groups">"マイグループ"</string>
+    <string name="iptv_gp_first_list">"最初のリスト"</string>
+    <string name="iptv_gp_last_used">"前回使ったリスト"</string>
+    <string name="iptv_gp_playlist_group">"%1$s · プレイリストのグループ"</string>
+    <string name="iptv_gp_your_group">"マイグループ"</string>
+    <string name="iptv_gp_group_not_found">"グループが見つかりません"</string>
+    <string name="iptv_gp_not_in_playlists">"現在プレイリストにありません"</string>
+</resources>

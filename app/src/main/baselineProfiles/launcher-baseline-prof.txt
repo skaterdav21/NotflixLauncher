@@ -66,8 +66,8 @@ Lcom/nuvio/tv/ui/screens/home/*HomeSettingsDrawer*;
 HSPLcom/nuvio/tv/ui/screens/home/*HomeSettingsDrawer*;->**(**)**
 Lcom/nuvio/tv/ui/screens/home/*HomeQuickSettings*;
 HSPLcom/nuvio/tv/ui/screens/home/*HomeQuickSettings*;->**(**)**
-Lcom/nuvio/tv/ui/screens/home/*NotificationsDrawer*;
-HSPLcom/nuvio/tv/ui/screens/home/*NotificationsDrawer*;->**(**)**
+Lcom/nuvio/tv/ui/screens/home/*HomeNotifications*;
+HSPLcom/nuvio/tv/ui/screens/home/*HomeNotifications*;->**(**)**
 Lcom/nuvio/tv/ui/screens/setup/*LauncherHostCompose*;
 HSPLcom/nuvio/tv/ui/screens/setup/*LauncherHostCompose*;->**(**)**
 Lcom/nuvio/tv/ui/screens/home/*HomeSportsCard*;

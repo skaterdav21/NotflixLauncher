@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_mr_pick_days">Alege zilele</string>
+    <string name="iptv_mr_every_day">În fiecare zi</string>
+    <string name="iptv_mr_weekdays">Zile lucrătoare</string>
+    <string name="iptv_mr_weekends">Weekenduri</string>
+    <string name="iptv_mr_today">Azi</string>
+    <string name="iptv_mr_tomorrow">Mâine</string>
+    <string name="iptv_mr_repeat">Repetă</string>
+    <string name="iptv_mr_day">Zi</string>
+    <string name="iptv_mr_length">Durată</string>
+    <string name="iptv_mr_name">Nume</string>
+    <string name="iptv_mr_ends_at">Se termină la %1$s. Se adaugă timpii tăi Începe mai devreme și Continuă înregistrarea după.</string>
+    <string name="iptv_mr_need_day">Alege cel puțin o zi pentru repetare.</string>
+    <string name="iptv_mr_time_passed">Ora respectivă a trecut deja. Alege o zi sau o oră ulterioară.</string>
+    <string name="iptv_mr_bad_time">Nu s-a putut citi „%1$s” ca oră. Încearcă 8:30 PM sau 20:30.</string>
+    <string name="iptv_mr_set">Setează</string>
+</resources>

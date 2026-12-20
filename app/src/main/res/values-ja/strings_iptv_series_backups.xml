@@ -15,4 +15,12 @@
     <string name="iptv_series_backup_switching">「%1$s」のキャッチアップが %2$s で失敗しました。代わりに %3$s から保存します。</string>
     <string name="iptv_series_backup_no_catchup_notice">このコピーにはキャッチアップがないため使用できません。</string>
     <string name="iptv_series_backup_close">閉じる</string>
+    <string name="iptv_recordings_recordings">"録画"</string>
+    <string name="iptv_recordings_no_recordings_yet">まだ録画がありません</string>
+    <string name="iptv_recordings_in_the_live_tv_guide_hold_ok_on">Live TVの番組表で番組を選び、OKを長押しして「録画」または「シリーズ録画」を選んでください。「+ 新しい録画」では時間やキーワードで予約できます。</string>
+    <string name="iptv_recordings_to_cancel_hold_ok_on_this_recording">キャンセルするには、この録画でOKを長押ししてください</string>
+    <string name="iptv_recordings_moving_recordings">録画を移動中</string>
+    <string name="iptv_recordings_watched">視聴済み</string>
+    <string name="iptv_recordings_new">新着</string>
+    <string name="iptv_recordings_breadcrumb">録画  ›  %1$s</string>
 </resources>

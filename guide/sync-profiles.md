@@ -21,7 +21,7 @@ The launcher follows Nuvio + IPTV here, so profiles work the same way as in Nuvi
 - Watch history, Continue Watching, library and reminders
 - Nuvio's own settings: theme, layout, player and the Apps row
 - Live TV favorites, recent channels, hidden channels and groups, and group order
-- OneTube and Music use the settings and sign-ins of the whole app
+- nuTube and Music use the settings and sign-ins of the whole app
 
 **Shared by every profile:**
 - Live TV playlists, guides, Live TV settings, channel renames and numbers, guide (EPG) choices and parental locks

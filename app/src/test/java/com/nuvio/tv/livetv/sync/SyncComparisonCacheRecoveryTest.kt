@@ -65,6 +65,8 @@ class SyncComparisonCacheRecoveryTest {
     private val removed = setOf("removed", "removed-guide", "readded", "readded-guide")
 
     @Before fun setUp() {
+        // As the app does at start: sharing choices saved in memory for the test.
+        com.nuvio.tv.settings.sharing.SharingPolicy.install(null) { true }
         // Host tests do not package the app's string resources. Keep status reporting real,
         // with stable labels instead of depending on an Android resource APK.
         val application = RuntimeEnvironment.getApplication()
@@ -284,6 +286,13 @@ class SyncComparisonCacheRecoveryTest {
     }
 
     @Test fun `account sync saves seek choices without a playlist and restores a fresh installation`() {
+        // Seek previews are performance settings (beta.6.2 sharing catalog): they sync only when the
+        // user shares them, so share them here, as such a user would.
+        val seekFields = com.nuvio.tv.settings.sharing.SharingCatalog.byOwner["shared:seek_thumbnails"].orEmpty()
+        assertEquals(4, seekFields.size)
+        com.nuvio.tv.settings.sharing.SharingPolicy.install(seekFields.fold(com.nuvio.tv.settings.sharing.SharingRules()) { rules, field ->
+            rules.withSync(field, 1, true)
+        }.encode()) { true }
         local = JSONObject().put("seek_thumbs_enabled", JSONObject().put("t", "b").put("v", true))
             .put("seek_thumbs_include_4k", JSONObject().put("t", "b").put("v", false))
             .put("seek_thumbs_when", entry("SEEKING"))
@@ -326,7 +335,7 @@ class SyncComparisonCacheRecoveryTest {
         for (explicitBackup in listOf(false, true)) {
             val backup = copy(local).put(DeviceSettingsBackup.KEY, DeviceSettingsBackup.encode(
                 JSONObject().put("recording_optimization", entry("HEVC")).put("aspect_mode", entry("FIT")), JSONObject()))
-            coEvery { prefs.exportForBackup() } answers { copy(backup) }
+            coEvery { prefs.exportForBackup(any()) } answers { copy(backup) }
             val drive = newDrive()
             prepareDrive(drive)
             var uploaded: JSONObject? = null

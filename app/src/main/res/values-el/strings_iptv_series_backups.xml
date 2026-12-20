@@ -15,4 +15,12 @@
     <string name="iptv_series_backup_switching">Το catch-up για «%1$s» απέτυχε στο %2$s. Αποθηκεύεται από το %3$s.</string>
     <string name="iptv_series_backup_no_catchup_notice">Αυτό το αντίγραφο δεν έχει catch-up, οπότε δεν μπορεί να χρησιμοποιηθεί.</string>
     <string name="iptv_series_backup_close">Κλείσιμο</string>
+    <string name="iptv_recordings_recordings">Εγγραφές</string>
+    <string name="iptv_recordings_no_recordings_yet">Δεν υπάρχουν εγγραφές ακόμα</string>
+    <string name="iptv_recordings_in_the_live_tv_guide_hold_ok_on">Στον οδηγό Live TV, κρατήστε πατημένο το OK σε μια εκπομπή και επιλέξτε Εγγραφή ή Εγγραφή σειράς. Χρησιμοποιήστε το + Νέα εγγραφή για προγραμματισμό με βάση την ώρα ή λέξη-κλειδί.</string>
+    <string name="iptv_recordings_to_cancel_hold_ok_on_this_recording">Για ακύρωση, κρατήστε πατημένο το OK σε αυτήν την εγγραφή</string>
+    <string name="iptv_recordings_moving_recordings">Μετακίνηση εγγραφών</string>
+    <string name="iptv_recordings_watched">Προβλήθηκε</string>
+    <string name="iptv_recordings_new">ΝΕΟ</string>
+    <string name="iptv_recordings_breadcrumb">Εγγραφές  ›  %1$s</string>
 </resources>

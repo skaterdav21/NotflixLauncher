@@ -119,4 +119,6 @@
     <string name="home_rows_recordings_title">"הקלטות"</string>
     <string name="home_rows_pick_recordings_hint">"תוכניות שהקלטת מ-Live TV, החדשות קודם"</string>
     <string name="home_rows_options_saved_subtitle">"שורת שמורים"</string>
+    <string name="iptv_home_row_live_tv">\"Live TV\"</string>
+    <string name="iptv_home_row_next">"הבא: %1$s %2$s"</string>
 </resources>

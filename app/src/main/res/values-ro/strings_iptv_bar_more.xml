@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_bar_channel">Numele și sigla canalului</string>
+    <string name="iptv_bar_group">Numele grupului</string>
+    <string name="iptv_bar_group_hint">Pe bară și în listele de copii de rezervă</string>
+    <string name="iptv_bar_tags">Etichete</string>
+    <string name="iptv_bar_tags_hint">Live, calitate, sunet, reluare</string>
+    <string name="iptv_bar_description">Descriere</string>
+    <string name="iptv_bar_progress">Bara de progres</string>
+    <string name="iptv_bar_progress_hint">Afișat mereu în pauză</string>
+    <string name="iptv_bar_clock">Ceas</string>
+    <string name="iptv_bar_up_next">Urmează</string>
+    <string name="iptv_bar_quick_tab">Fila canale rapide</string>
+    <string name="iptv_bar_quick_tab_hint">Fila de sub bară (▼ o deschide)</string>
+    <string name="iptv_bar_bell">Clopoțel</string>
+    <string name="iptv_bar_bell_hint">Urmărește emisiunea sau pune filmul în Calendar</string>
+    <string name="iptv_bar_tag_live">● ÎN DIRECT</string>
+    <string name="iptv_bar_tag_catchup">RELUARE</string>
+    <string name="iptv_bar_tag_paused">LIVE ÎNTRERUPT</string>
+    <string name="iptv_bar_up_next_heading">URMEAZĂ</string>
+    <string name="iptv_bar_mv_back_all">Înapoi: toate panourile</string>
+    <string name="iptv_bar_mv_hold_full">Ține apăsat OK: tot ecranul</string>
+    <string name="iptv_bar_mv_pick_game_again">OK: alege alt meci</string>
+    <string name="iptv_bar_mv_try_next">OK: încearcă alt flux · Următorul: %1$s</string>
+    <string name="iptv_bar_mv_try_next_more">OK: încearcă alt flux · Următorul: %1$s · încă %2$d</string>
+    <string name="iptv_bar_mv_pick_game">OK pentru a alege un meci</string>
+    <string name="iptv_bar_mv_pick_channel">OK pentru a alege un canal</string>
+    <string name="iptv_bar_mv_sports">SPORT</string>
+    <string name="iptv_bar_mv_streams">Stream-uri</string>
+    <string name="iptv_bar_mv_all_panes">Toate panourile</string>
+    <string name="iptv_bar_mv_full_screen">Ecran complet</string>
+    <string name="iptv_bar_catchup">Reluare</string>
+    <string name="iptv_bar_mv_exit">Ieși</string>
+    <string name="iptv_bar_tied">la egalitate</string>
+</resources>

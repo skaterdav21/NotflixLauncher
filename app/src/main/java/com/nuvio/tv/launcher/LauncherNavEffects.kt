@@ -89,13 +89,13 @@ fun LauncherNavEffects(navController: NavHostController) {
             navController.navigate(
                 Screen.Player.createRoute(
                     streamUrl = url,
-                    title = song?.title?.takeIf { it.isNotBlank() } ?: "OneTube",
+                    title = song?.title?.takeIf { it.isNotBlank() } ?: "nuTube",
                     contentId = YouTubeProgress.ID_PREFIX + req.videoId,
                     contentType = "youtube",
                     contentName = song?.title,
                     poster = song?.thumbnailUrl,
                     videoId = req.videoId,
-                    addonName = "OneTube",
+                    addonName = "nuTube",
                     returnToHomeOnBack = !req.fromOneTube,
                     startFromBeginning = false
                 )

@@ -43,20 +43,44 @@ public final class VpnDataSources {
             @Override public HttpDataSource createDataSource() { return new Routed(baseline.createDataSource(), httpOnly.createDataSource()); }
         };
     }
+
+    /**
+     * Fork: {@link #route} for the IPTV provider's streams (Live TV, catch-up). Every address it opens
+     * is remembered, so with "Live TV outside the VPN" on it connects directly (see VpnIptvBypass).
+     * [httpOnly] must be an OkHttp source over {@link VpnHttpClient#wrapIptv}.
+     */
+    public static HttpDataSource.Factory routeIptv(HttpDataSource.Factory baseline, HttpDataSource.Factory httpOnly) {
+        return new HttpDataSource.Factory() {
+            @Override public HttpDataSource.Factory setDefaultRequestProperties(Map<String, String> headers) {
+                baseline.setDefaultRequestProperties(headers);
+                httpOnly.setDefaultRequestProperties(headers);
+                return this;
+            }
+            @Override public HttpDataSource createDataSource() {
+                return new Routed(baseline.createDataSource(), httpOnly.createDataSource(), true, true);
+            }
+        };
+    }
     // Package-local so a host can preserve optional reader capabilities from its Media3 fork.
     // This module deliberately compiles against the stock HttpDataSource interface.
     static class Routed implements HttpDataSource {
         private final HttpDataSource baseline, httpOnly;
         private final boolean routeRequests;
+        /** Fork: an IPTV source (routeIptv): its addresses are registered with VpnIptvBypass. */
+        private final boolean iptv;
         private HttpDataSource active;
         private VpnPlaybackDiagnostics.Transfer transfer;
         Routed(HttpDataSource baseline, HttpDataSource httpOnly) { this(baseline, httpOnly, true); }
         Routed(HttpDataSource baseline, HttpDataSource httpOnly, boolean routeRequests) {
-            this.baseline = baseline; this.httpOnly = httpOnly; this.routeRequests = routeRequests; active = baseline;
+            this(baseline, httpOnly, routeRequests, false);
+        }
+        Routed(HttpDataSource baseline, HttpDataSource httpOnly, boolean routeRequests, boolean iptv) {
+            this.baseline = baseline; this.httpOnly = httpOnly; this.routeRequests = routeRequests; this.iptv = iptv; active = baseline;
         }
         final VpnPlaybackDiagnostics.Transfer observedTransfer() { return transfer; }
         @Override public long open(DataSpec spec) throws HttpDataSourceException {
             if (transfer != null) { transfer.close(); transfer = null; }
+            if (iptv) VpnIptvBypass.register(spec.uri.getHost());
             long gateStarted = SystemClock.elapsedRealtime();
             com.nuvio.vpn.core.VpnPreferences cached = VpnPlaybackProtection.cachedSettingsForDiagnostics();
             boolean protectedBeforeGate = routeRequests && cached != null && VpnPlaybackDiagnostics.protectedSource(spec.uri.toString(), cached.getMode());
@@ -68,7 +92,10 @@ public final class VpnDataSources {
                 ProtectionMode mode = routeRequests ? VpnPlaybackProtection.settings().getMode()
                         : cached == null ? ProtectionMode.OFF : cached.getMode();
                 boolean scopeKnown = routeRequests || cached != null;
-                active = routeRequests && mode.isPlaybackScoped() ? httpOnly : baseline;
+                // Fork: an IPTV server with "Live TV outside the VPN" on takes the OkHttp side in every
+                // mode, whose client connects it directly (VpnHttpClient, VpnIptvBypass).
+                boolean outside = routeRequests && VpnIptvBypass.covers(spec.uri.getHost());
+                active = routeRequests && (mode.isPlaybackScoped() || outside) ? httpOnly : baseline;
                 long openStarted = SystemClock.elapsedRealtime();
                 boolean initiallyProtected = VpnPlaybackDiagnostics.protectedSource(spec.uri.toString(), mode);
                 if (initiallyProtected)

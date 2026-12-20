@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_crash_no_details">Strigties detalių neišsaugota.</string>
+    <string name="iptv_crash_freeze_recovered">Filmo paleidimo užstrigimas atstatytas</string>
+    <string name="iptv_crash_slow_start">Lėtas filmo paleidimas</string>
+    <string name="iptv_crash_stopped">Notflix Launcher sustojo</string>
+    <string name="iptv_crash_restart">Paleisti programą iš naujo</string>
+    <string name="iptv_crash_close">Uždaryti</string>
+</resources>

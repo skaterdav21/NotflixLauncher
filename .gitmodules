@@ -1,0 +1,3 @@
+[submodule "third_party/MediaServiceCore"]
+	path = third_party/MediaServiceCore
+	url = https://github.com/yuliskov/MediaServiceCore.git

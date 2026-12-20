@@ -1,6 +1,9 @@
 package com.nuvio.tv.livetv.ui
 
 import androidx.compose.ui.focus.onFocusChanged
+import com.nuvio.tv.R
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -46,6 +49,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.livetv.model.EpgProgram
 import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.ui.theme.NuvioTheme
+import androidx.compose.ui.text.style.TextOverflow
 
 data class LiveSearchHit(
     val channel: LiveChannel,
@@ -276,7 +280,7 @@ fun LiveTvSearchRow(
     val count = minOf(shown, results.hits.size)
     val chipFocus = remember { FocusRequester() }
     val nextView = when (view) { "posters" -> "cards"; "cards" -> "list"; else -> "posters" }
-    val viewName = when (view) { "posters" -> "Posters"; "list" -> "List"; else -> "Cards" }
+    val viewName = when (view) { "posters" -> stringResource(R.string.iptv_mx_view_posters); "list" -> stringResource(R.string.iptv_mx_view_list); else -> stringResource(R.string.iptv_mx_view_cards) }
     fun cardFor(index: Int, style: String, upToChip: Boolean, modifier: Modifier = Modifier): @Composable () -> Unit = {
         val hit = results.hits[index]
         LiveSearchCard(
@@ -301,14 +305,14 @@ fun LiveTvSearchRow(
             verticalAlignment = Alignment.CenterVertically
         ) {
             androidx.tv.material3.Text(
-                text = "Live TV",
+                text = stringResource(R.string.iptv_search_live_tv),
                 style = androidx.tv.material3.MaterialTheme.typography.headlineMedium,
                 color = NuvioTheme.colors.TextPrimary,
-                maxLines = 1
+                maxLines = 1, overflow = TextOverflow.Ellipsis
             )
             Spacer(Modifier.width(18.dp))
             ViewChip(
-                label = "View: $viewName",
+                label = stringResource(R.string.iptv_mx_view_label, viewName),
                 modifier = Modifier
                     .focusRequester(chipFocus)
                     .focusProperties { if (upFocusRequester != null) up = upFocusRequester },
@@ -341,8 +345,8 @@ fun LiveTvSearchRow(
                     Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
                         Box(Modifier.weight(1f)) {
                             SearchResultWideCard(
-                                title = "Show $more more",
-                                lines = listOf("${results.hits.size - count} more channels match"),
+                                title = stringResource(R.string.iptv_mx_show_more, more),
+                                lines = listOf(pluralStringResource(R.plurals.iptv_mx_more_match, results.hits.size - count, results.hits.size - count)),
                                 poster = null, logo = null, thumbText = "+$more",
                                 posterCardStyle = posterCardStyle,
                                 onClick = { shown = count + more }
@@ -420,7 +424,7 @@ fun LiveTvSearchPreview(results: LiveTvSearchResults, modifier: Modifier = Modif
         Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.62f)))
         playback.error?.let {
             PlayerStatusMessage(
-                "Reconnecting…", it,
+                stringResource(R.string.iptv_gx_reconnecting), it,
                 modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 24.dp),
                 compact = true
             )
@@ -456,12 +460,12 @@ private fun LiveSearchCard(
         posterFor(hit)?.let { value = it }
     }
     val title = p?.title?.takeIf { !LiveTvRepository.isPlaceholderTitle(it) }?.let { titleMarks(it).title } ?: hit.channel.name
-    val channelLine = if (title != hit.channel.name) "CH: ${hit.channel.name}" else null
+    val channelLine = if (title != hit.channel.name) stringResource(R.string.iptv_mx_ch_line, hit.channel.name) else null
     val tagBadge: @Composable androidx.compose.foundation.layout.BoxScope.() -> Unit = {
         val tag = when {
-            playing -> "PLAYING"
-            live -> "LIVE"
-            upcoming -> "UPCOMING"
+            playing -> stringResource(R.string.iptv_mx_tag_playing)
+            live -> stringResource(R.string.iptv_gx_tag_live)
+            upcoming -> stringResource(R.string.iptv_mx_tag_upcoming)
             else -> null
         }
         tag?.let {
@@ -485,7 +489,7 @@ private fun LiveSearchCard(
     when (style) {
         "posters" -> SearchResultCard(
             title = title,
-            lines = listOfNotNull("CH: ${hit.channel.name}", playlistName),
+            lines = listOfNotNull(stringResource(R.string.iptv_mx_ch_line, hit.channel.name), playlistName),
             poster = poster,
             logo = hit.channel.logo,
             posterCardStyle = posterCardStyle,
@@ -519,15 +523,6 @@ private fun LiveSearchCard(
             onLongClick = onLongClick,
             badge = tagBadge
         )
-    }
-}
-
-private fun startsInLabel(ms: Long): String {
-    val min = (ms / 60_000L).coerceAtLeast(1)
-    return when {
-        min < 60 -> "in $min min"
-        min < 24 * 60 -> "in ${min / 60}h ${min % 60}m"
-        else -> "in ${min / (24 * 60)} days"
     }
 }
 
@@ -615,34 +610,34 @@ private fun ChannelQuickMenu(channel: LiveChannel, viewModel: LiveTvViewModel, p
     val first = remember { FocusRequester() }
     when (step) {
         "rename" -> TextInputDialog(
-            title = "Rename channel",
+            title = stringResource(R.string.iptv_channel_edit_rename_channel),
             initial = channel.name,
-            hint = "Leave empty to use the playlist name",
-            confirmLabel = "Save",
+            hint = stringResource(R.string.iptv_channel_edit_leave_empty_to_use_the_playlist_name),
+            confirmLabel = stringResource(R.string.iptv_gx_save),
             onDismiss = onDismiss,
             onConfirm = { viewModel.renameChannel(channel, it); onDismiss() }
         )
         "number" -> TextInputDialog(
-            title = "Channel number",
+            title = stringResource(R.string.iptv_channel_edit_channel_number),
             initial = channel.number.toString(),
-            hint = "Leave empty to use the playlist number",
-            confirmLabel = "Save",
+            hint = stringResource(R.string.iptv_channel_edit_leave_empty_to_use_the_playlist_number),
+            confirmLabel = stringResource(R.string.iptv_gx_save),
             numeric = true,
             onDismiss = onDismiss,
             onConfirm = { viewModel.setChannelNumber(channel, it.trim().toIntOrNull()); onDismiss() }
         )
         "newgroup" -> TextInputDialog(
-            title = "New group",
+            title = stringResource(R.string.iptv_channel_edit_new_group),
             initial = "",
-            hint = "Group name",
-            confirmLabel = "Save",
+            hint = stringResource(R.string.iptv_channel_edit_group_name),
+            confirmLabel = stringResource(R.string.iptv_gx_save),
             onDismiss = onDismiss,
             onConfirm = { name -> viewModel.createGroupWith(name, channel); onDismiss() }
         )
         "group" -> GroupPickerDialog(
             channel = channel,
             groups = viewModel.copyTargets(channel),
-            title = "Copy \"${channel.name}\" to…",
+            title = stringResource(R.string.iptv_gx_copy_to, channel.name),
             onDismiss = onDismiss,
             onPick = { g -> viewModel.copyToGroup(g.id, channel); onDismiss() },
             onNewGroup = { step = "newgroup" }
@@ -651,26 +646,25 @@ private fun ChannelQuickMenu(channel: LiveChannel, viewModel: LiveTvViewModel, p
             val isFavorite = channel.key in viewModel.userState.value.favorites
             // The Calendar's bell for the show in this result (follow the show / put the movie on the Calendar).
             val bell = com.nuvio.tv.livetv.calendar.rememberLiveBell(program, channel)
-            LiveDialog(onDismiss = onDismiss, width = 440.dp) {
-                LiveText("${channel.number}  ${channel.name}", size = 20.sp, weight = FontWeight.Bold)
-                LiveText(channel.group, color = NuvioTheme.colors.TextSecondary, size = 13.sp)
-                Spacer(Modifier.height(14.dp))
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    MenuItem(if (isFavorite) "Remove from favorites" else "Add to favorites", Modifier.focusRequester(first)) {
-                        viewModel.toggleFavorite(channel)
-                        onDismiss()
-                    }
-                    if (bell != null) MenuItem(bell.label) {
-                        bell.toggle()
-                        onDismiss()
-                    }
-                    MenuItem("Copy to group…") { step = "group" }
-                    MenuItem("Rename channel…") { step = "rename" }
-                    MenuItem("Change channel number…") { step = "number" }
-                    MenuItem("Hide channel") {
-                        viewModel.hideChannel(channel)
-                        onDismiss()
-                    }
+            com.nuvio.tv.ui.components.NuvioMenuDialog(
+                title = "${channel.number}  ${channel.name}",
+                subtitle = channel.group.takeIf { it.isNotBlank() },
+                onDismiss = onDismiss
+            ) {
+                MenuItem(if (isFavorite) stringResource(R.string.iptv_gx_remove_favorite) else stringResource(R.string.iptv_gx_add_favorite), Modifier.focusRequester(first)) {
+                    viewModel.toggleFavorite(channel)
+                    onDismiss()
+                }
+                if (bell != null) MenuItem(bell.label) {
+                    bell.toggle()
+                    onDismiss()
+                }
+                MenuItem(stringResource(R.string.iptv_menu_copy_to_group)) { step = "group" }
+                MenuItem(stringResource(R.string.iptv_menu_rename_channel)) { step = "rename" }
+                MenuItem(stringResource(R.string.iptv_menu_change_channel_number)) { step = "number" }
+                MenuItem(stringResource(R.string.iptv_menu_hide_channel)) {
+                    viewModel.hideChannel(channel)
+                    onDismiss()
                 }
             }
             LaunchedEffect(Unit) { kotlinx.coroutines.delay(60); runCatching { first.requestFocus() } }

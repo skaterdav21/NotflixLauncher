@@ -8,7 +8,7 @@ import org.json.JSONObject
 import java.io.File
 
 /**
- * The launcher's, OneTube's and Music's own settings, carried by Setup Sync as its "Launcher, OneTube and Music" part
+ * The launcher's, OneTube's and Music's own settings, carried by Setup Sync as its "Launcher, nuTube and Music" part
  * (SyncPart.LAUNCHER). They live in plain preferences files that Nuvio's account sync doesn't know about. Only the
  * files and keys listed here travel: choices a person makes. Sign-ins, sources, history, pictures picked from this
  * TV's storage and anything about this TV itself (Home button set-up, volume keys) stay on each TV.
@@ -175,11 +175,13 @@ internal object LauncherSettingsSync {
     private fun reloadStores(context: Context) {
         com.nuvio.tv.core.apps.AppTileShapeStore.reload(context)
         com.nuvio.tv.core.apps.AppsRowSize.reload(context)
+        com.nuvio.tv.core.apps.AppsRowOrientation.reload(context)
         com.nuvio.tv.core.apps.AppNameModeStore.reload(context)
         com.nuvio.tv.core.apps.AppsRowBackdropStore.reload(context)
         com.nuvio.tv.core.apps.AppsRowVisibility.refresh()
         com.nuvio.tv.core.apps.InstalledAppsRepository.settingsRestored.value++
         com.nuvio.tv.ui.screens.home.LauncherClockFormat.reload(context)
+        com.nuvio.tv.ui.screens.home.LauncherClockVisibility.reload(context)
         com.nuvio.tv.launcher.LauncherNowPlayingSettings.reload(context)
         com.nuvio.tv.launcher.LauncherMenuNames.reload(context)
         com.nuvio.tv.ui.screens.home.HomeSportsScores.reload(context)

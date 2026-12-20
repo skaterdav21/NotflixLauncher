@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_vm_watch_from_rec_start">Kaydın başından izle</string>
+    <string name="iptv_vm_rec_uses_connection">\"%1$s\" kaydı bu sağlayıcıya bir bağlantı kullanıyor. Bu kanal oynatılmazsa hesabın aynı anda yalnızca birine izin veriyor olabilir.</string>
+    <string name="iptv_vm_top_favorites">Zaten Favoriler\'in en üstünde.</string>
+    <string name="iptv_vm_bottom_favorites">Zaten Favoriler\'in en altında.</string>
+    <string name="iptv_vm_top_group">Zaten bu grubun en üstünde.</string>
+    <string name="iptv_vm_bottom_group">Zaten bu grubun en altında.</string>
+    <string name="iptv_vm_rec_cancelled">Kayıt iptal edildi</string>
+    <string name="iptv_vm_series_stopped">\"%1$s\" kaydı durduruldu</string>
+    <string name="iptv_vm_rec_stopped">Kayıt durduruldu. Kayıtlar\'da.</string>
+    <string name="iptv_vm_already_recording">Bu kanal zaten kaydediliyor</string>
+    <string name="iptv_vm_rec_is_starting">Bu kayıt başlıyor</string>
+    <string name="iptv_vm_rec_starting">\"%1$s\" kaydı başlatılıyor</string>
+    <string name="iptv_vm_rec_not_started">Kayıt başlatılamadı</string>
+    <string name="iptv_vm_rec_until_low">\"%1$s\" %2$s saatine kadar kaydediliyor. Depolama az, o yüzden erken durabilir.</string>
+    <string name="iptv_vm_rec_until">\"%1$s\" %2$s saatine kadar kaydediliyor</string>
+    <string name="iptv_vm_storage_unavailable">depolama yok</string>
+    <string name="iptv_vm_rec_start_failed">\"%1$s\" kaydı başlatılamadı: %2$s</string>
+</resources>

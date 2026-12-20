@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_bar_poster">Poszter</string>
+    <string name="iptv_bar_channel">Csatornanév és logó</string>
+    <string name="iptv_bar_group">Csoport neve</string>
+    <string name="iptv_bar_group_hint">A sávon és a biztonsági másolatok listáiban</string>
+    <string name="iptv_bar_tags">Címkék</string>
+    <string name="iptv_bar_tags_hint">Élő, minőség, hang, visszajátszás</string>
+    <string name="iptv_bar_description">Leírás</string>
+    <string name="iptv_bar_progress">Folyamatjelző sáv</string>
+    <string name="iptv_bar_progress_hint">Szüneteltetés közben mindig megjelenik</string>
+    <string name="iptv_bar_clock">Óra</string>
+    <string name="iptv_bar_up_next">Következő</string>
+    <string name="iptv_bar_quick_tab">Gyorscsatornák lap</string>
+    <string name="iptv_bar_quick_tab_hint">A sáv alatti lap (a ▼ megnyitja)</string>
+    <string name="iptv_bar_bell">Csengő</string>
+    <string name="iptv_bar_bell_hint">A műsor követése, vagy a film felvétele a Naptárra</string>
+    <string name="iptv_bar_tag_live">● ÉLŐ</string>
+    <string name="iptv_bar_tag_catchup">VISSZAJÁTSZÁS</string>
+    <string name="iptv_bar_tag_paused">SZÜNETELTETETT ÉLŐ</string>
+    <string name="iptv_bar_up_next_heading">KÖVETKEZŐ</string>
+    <string name="iptv_bar_mv_back_all">Vissza: összes ablak</string>
+    <string name="iptv_bar_mv_hold_full">OK lenyomva: teljes képernyő</string>
+    <string name="iptv_bar_mv_pick_game_again">OK: másik meccs választása</string>
+    <string name="iptv_bar_mv_try_next">OK: másik stream kipróbálása · Következő: %1$s</string>
+    <string name="iptv_bar_mv_try_next_more">OK: másik stream kipróbálása · Következő: %1$s · még %2$d</string>
+    <string name="iptv_bar_mv_pick_game">OK: meccs választása</string>
+    <string name="iptv_bar_mv_pick_channel">OK: csatorna választása</string>
+    <string name="iptv_bar_mv_sports">SPORT</string>
+    <string name="iptv_bar_mv_streams">Streamek</string>
+    <string name="iptv_bar_mv_all_panes">Összes ablak</string>
+    <string name="iptv_bar_mv_full_screen">Teljes képernyő</string>
+    <string name="iptv_bar_catchup">Visszanézés</string>
+    <string name="iptv_bar_mv_exit">Kilépés</string>
+    <string name="iptv_bar_tied">holtverseny</string>
+</resources>

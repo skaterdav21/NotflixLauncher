@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_rec_hevc_kept_shared">保留原文件：共享文件夹中的录制不会在本电视上转换</string>
+    <string name="iptv_rec_hevc_couldnt_queue">无法排队进行 HEVC 转换：%1$s</string>
+    <string name="iptv_rec_hevc_storage_unavailable">存储不可用</string>
+    <string name="iptv_rec_hevc_cancelled">转换已取消；保留原文件</string>
+    <string name="iptv_rec_hevc_paused">已暂停：录制优化已关闭</string>
+    <string name="iptv_rec_hevc_waiting">等待播放和录制停止</string>
+    <string name="iptv_rec_hevc_kept_original">保留原文件：%1$s</string>
+    <string name="iptv_rec_hevc_preparing">正在准备 HEVC 转换</string>
+    <string name="iptv_rec_hevc_converting">正在转换为 HEVC</string>
+    <string name="iptv_rec_hevc_saved">已用 HEVC 保存 %1$s</string>
+    <string name="iptv_rec_hevc_couldnt_finish">无法完成 HEVC 转换：%1$s</string>
+    <string name="iptv_rec_hevc_conversion_failed">转换失败</string>
+    <string name="iptv_rec_hevc_temp_files">无法删除临时转换文件；保留原文件</string>
+    <string name="iptv_rec_hevc_why_android">HEVC 优化需要 Android 10 或更高版本。</string>
+    <string name="iptv_rec_hevc_why_no_encoder">本设备没有受支持的硬件 HEVC 编码器。</string>
+    <string name="iptv_rec_hevc_why_bitrate">此录制的视频码率已经很低或无法测量。</string>
+    <string name="iptv_rec_hevc_why_resolution">硬件 HEVC 编码器无法保留此录制的分辨率和帧率。</string>
+    <string name="iptv_rec_hevc_why_space">临时空间不足，无法安全优化此录制。</string>
+    <string name="iptv_rec_hevc_why_verify">无法验证转换后录制的分段 MP4。</string>
+    <string name="iptv_rec_hevc_why_changed">优化期间原始录制发生了变化。</string>
+    <string name="iptv_rec_hevc_why_not_smaller">HEVC 未能让此录制明显变小。</string>
+    <string name="iptv_rec_hevc_why_features">优化此录制会丢失功能，因此无法优化。</string>
+    <string name="iptv_rec_notif_channel">"录像"</string>
+    <string name="iptv_rec_notif_channel_desc">在 Live TV 录制时显示</string>
+    <string name="iptv_rec_notif_recording">正在录制 Live TV</string>
+</resources>

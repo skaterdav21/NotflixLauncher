@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_pl_captions_on">Subtitrai įjungti</string>
+    <string name="iptv_pl_no_captions">Šiame kanale subtitrų nėra</string>
+    <string name="iptv_pl_captions_off">Subtitrai išjungti</string>
+    <string name="iptv_pl_score_pinned">Rezultatas prisegtas kampe</string>
+    <string name="iptv_pl_score_unpinned">Rezultatas atsegtas</string>
+    <string name="iptv_pl_no_channel_shows">Šiuo metu nė vienas jūsų kanalas nerodo %1$s</string>
+    <string name="iptv_pl_recent_cleared">Neseniai žiūrėti išvalyti</string>
+    <string name="iptv_pl_no_backups">Šiam kanalui atsarginių kanalų nėra</string>
+    <string name="iptv_pl_no_previous">Ankstesnio kanalo dar nėra</string>
+    <string name="iptv_pl_nothing_playing">Nieko neleidžiama</string>
+    <string name="iptv_pl_rec_starting">Pradedamas įrašymas…</string>
+    <string name="iptv_pl_rec_play_failed">Nepavyko leisti šio įrašo · paspauskite OK, kad bandytumėte dar kartą</string>
+    <string name="iptv_pl_stream_unavailable">Srautas nepasiekiamas · paspauskite OK, kad bandytumėte dar kartą</string>
+    <string name="iptv_pl_reconnecting_attempt">Jungiamasi iš naujo… (bandymas %1$d)</string>
+    <string name="iptv_pl_stop_watching">Nustoti žiūrėti</string>
+    <string name="iptv_pl_back_to_live">Grįžti į tiesioginę transliaciją</string>
+    <string name="iptv_pl_go_live">Eiti į tiesioginę transliaciją</string>
+    <string name="iptv_pl_sleep_off">Miego laikmatis išjungtas</string>
+    <string name="iptv_pl_sleep_on">Miego laikmatis: %1$d min.</string>
+    <string name="iptv_pl_bell_on_it">Ant jo</string>
+    <string name="iptv_pl_screen_size">Ekrano dydis: %1$s</string>
+    <string name="iptv_pl_si_resolution">Raiška</string>
+    <string name="iptv_pl_si_shape">Forma</string>
+    <string name="iptv_pl_si_frame_rate">Kadrų dažnis</string>
+    <string name="iptv_pl_si_video">Vaizdas</string>
+    <string name="iptv_pl_si_unknown">Nežinoma</string>
+    <string name="iptv_pl_si_video_bitrate">Vaizdo sparta</string>
+    <string name="iptv_pl_si_not_known">Dar nežinoma</string>
+    <string name="iptv_pl_si_audio">Garsas</string>
+    <string name="iptv_pl_si_captions">Subtitrai</string>
+    <string name="iptv_pl_si_buffered">Buferyje</string>
+    <string name="iptv_pl_si_source">Šaltinis</string>
+</resources>

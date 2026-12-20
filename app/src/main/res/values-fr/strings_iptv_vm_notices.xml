@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_vm_watch_from_rec_start">Regarder depuis le début de l\'enregistrement</string>
+    <string name="iptv_vm_rec_uses_connection">L\'enregistrement « %1$s » utilise une connexion à ce fournisseur. Si cette chaîne ne se lit pas, votre compte ne permet peut-être qu\'une seule connexion à la fois.</string>
+    <string name="iptv_vm_top_favorites">Déjà en haut des Favoris.</string>
+    <string name="iptv_vm_bottom_favorites">Déjà en bas des Favoris.</string>
+    <string name="iptv_vm_top_group">Déjà en haut de ce groupe.</string>
+    <string name="iptv_vm_bottom_group">Déjà en bas de ce groupe.</string>
+    <string name="iptv_vm_rec_cancelled">Enregistrement annulé</string>
+    <string name="iptv_vm_series_stopped">Arrêt de l\'enregistrement de « %1$s »</string>
+    <string name="iptv_vm_rec_stopped">Enregistrement arrêté. Il est dans Enregistrements.</string>
+    <string name="iptv_vm_already_recording">Cette chaîne est déjà en cours d\'enregistrement</string>
+    <string name="iptv_vm_rec_is_starting">Cet enregistrement démarre</string>
+    <string name="iptv_vm_rec_starting">Démarrage de l\'enregistrement de « %1$s »</string>
+    <string name="iptv_vm_rec_not_started">L\'enregistrement n\'a pas pu démarrer</string>
+    <string name="iptv_vm_rec_until_low">Enregistrement de « %1$s » jusqu\'à %2$s. Le stockage est faible, il risque donc de s\'arrêter plus tôt.</string>
+    <string name="iptv_vm_rec_until">Enregistrement de « %1$s » jusqu\'à %2$s</string>
+    <string name="iptv_vm_storage_unavailable">stockage indisponible</string>
+    <string name="iptv_vm_rec_start_failed">Impossible de démarrer l\'enregistrement de « %1$s » : %2$s</string>
+</resources>

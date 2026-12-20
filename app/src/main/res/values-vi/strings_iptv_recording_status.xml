@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_rec_hevc_kept_shared">Giữ nguyên bản gốc: các bản ghi trong thư mục dùng chung không được chuyển đổi trên TV này</string>
+    <string name="iptv_rec_hevc_couldnt_queue">Không thể xếp hàng chuyển đổi HEVC: %1$s</string>
+    <string name="iptv_rec_hevc_storage_unavailable">bộ nhớ không khả dụng</string>
+    <string name="iptv_rec_hevc_cancelled">Đã hủy chuyển đổi; giữ nguyên bản gốc</string>
+    <string name="iptv_rec_hevc_paused">Đã tạm dừng: tối ưu hóa ghi hình đang Tắt</string>
+    <string name="iptv_rec_hevc_waiting">Đang chờ phát lại và ghi hình dừng</string>
+    <string name="iptv_rec_hevc_kept_original">Giữ nguyên bản gốc: %1$s</string>
+    <string name="iptv_rec_hevc_preparing">Đang chuẩn bị chuyển đổi HEVC</string>
+    <string name="iptv_rec_hevc_converting">Đang chuyển đổi sang HEVC</string>
+    <string name="iptv_rec_hevc_saved">Đã tiết kiệm %1$s nhờ HEVC</string>
+    <string name="iptv_rec_hevc_couldnt_finish">Không thể hoàn thành chuyển đổi HEVC: %1$s</string>
+    <string name="iptv_rec_hevc_conversion_failed">chuyển đổi thất bại</string>
+    <string name="iptv_rec_hevc_temp_files">Không thể xóa các tệp chuyển đổi tạm thời; giữ nguyên bản gốc</string>
+    <string name="iptv_rec_hevc_why_android">Tối ưu hóa HEVC cần Android 10 trở lên.</string>
+    <string name="iptv_rec_hevc_why_no_encoder">Thiết bị này không có bộ mã hóa phần cứng HEVC được hỗ trợ.</string>
+    <string name="iptv_rec_hevc_why_bitrate">Tốc độ bit video của bản ghi này đã thấp hoặc không đo được.</string>
+    <string name="iptv_rec_hevc_why_resolution">Bộ mã hóa phần cứng HEVC không thể giữ nguyên độ phân giải và tốc độ khung hình của bản ghi này.</string>
+    <string name="iptv_rec_hevc_why_space">Không đủ dung lượng tạm thời để tối ưu hóa bản ghi này an toàn.</string>
+    <string name="iptv_rec_hevc_why_verify">Không thể xác minh tệp MP4 phân mảnh của bản ghi đã chuyển đổi.</string>
+    <string name="iptv_rec_hevc_why_changed">Bản ghi gốc đã thay đổi trong lúc đang tối ưu hóa.</string>
+    <string name="iptv_rec_hevc_why_not_smaller">HEVC không làm bản ghi này nhỏ hơn đáng kể.</string>
+    <string name="iptv_rec_hevc_why_features">Không thể tối ưu hóa bản ghi này mà không mất tính năng.</string>
+    <string name="iptv_rec_notif_channel">"Bản ghi"</string>
+    <string name="iptv_rec_notif_channel_desc">Hiển thị trong lúc Live TV đang ghi</string>
+    <string name="iptv_rec_notif_recording">Đang ghi Live TV</string>
+</resources>

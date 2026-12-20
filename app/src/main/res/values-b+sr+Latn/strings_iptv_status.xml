@@ -60,4 +60,17 @@
     <string name="iptv_status_sync_too_big">\"Vaše Live TV podešavanje je preveliko za čuvanje u oblaku.\"</string>
     <string name="iptv_status_sync_limit">\"Previše čuvanja danas. Sinhronizacija se nastavlja sutra.\"</string>
     <string name="iptv_status_sync_unreachable">\"Nije moguće doći do sinhronizacije. Pokušaće ponovo.\"</string>
+    <string name="iptv_setup_sync_heading">\"Sinhronizacija podešavanja\"</string>
+    <string name="iptv_setup_sync_keep_question">„Zadržati Live TV podešavanje na svim vašim uređajima?“</string>
+    <string name="iptv_setup_sync_save">„Sačuvaj moje podešavanje“</string>
+    <string name="iptv_setup_sync_not_now">„Ne sada“</string>
+    <string name="iptv_setup_sync_saved_title">„Imate sačuvano Live TV podešavanje“</string>
+    <string name="iptv_setup_sync_saved_body">„Ovaj TV takođe ima svoje podešavanje. Kombinovanje zadržava plejliste i vodiče iz oba. Korišćenje sačuvanog podešavanja zamenjuje ono što je na ovom TV-u.“</string>
+    <string name="iptv_setup_sync_combine">„Kombinuj oba“</string>
+    <string name="iptv_setup_sync_use_saved">„Koristi sačuvano podešavanje“</string>
+    <string name="iptv_live_notice_switched_backup">%1$s trenutno ne radi. Prebačeno na %2$s sa %3$s.</string>
+    <string name="iptv_live_notice_not_in_favorites">Taj kanal više nije na vašoj listi Omiljenih, pa ne može da se premesti.</string>
+    <string name="iptv_live_notice_finding_in_nuvio">Tražim „%1$s“ u Notflix-u…</string>
+    <string name="iptv_live_notice_not_in_group">Taj kanal više nije u ovoj grupi, pa ne može da se premesti.</string>
+    <string name="iptv_live_notice_not_restarted">Live TV se zatvorio dok je %1$s prošli put počinjao, pa nije ponovo pokrenut. Izaberite ga da pokušate ponovo.</string>
 </resources>

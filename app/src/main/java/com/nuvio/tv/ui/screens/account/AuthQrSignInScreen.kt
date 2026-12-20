@@ -186,8 +186,6 @@ fun AuthQrSignInScreen(
     BackHandler {
         leaveAuthScreen()
     }
-    // The first-run phone setup offers this sign-in (its link) and Skip on the phone (PhoneSignInBridge).
-    com.nuvio.tv.core.launcher.PhoneSignInBridge.Hook(uiState.qrLoginUrl, isSignedIn, isOnboardingMode) { continueFromAuthScreen() }
 
     DisposableEffect(Unit) {
         onDispose {
@@ -292,7 +290,8 @@ fun AuthQrSignInScreen(
             )
         }
 
-        if (BuildConfig.FEATURE_CUSTOM_SERVER_CONNECTIONS_ENABLED) {
+        // Launcher: no custom-server menu on the first-run sign-in (Settings → Account still has it).
+        if (BuildConfig.FEATURE_CUSTOM_SERVER_CONNECTIONS_ENABLED && !isOnboardingMode) {
             ServerOptionsMenuHost(
                 viewModel = hiltViewModel(),
                 modifier = Modifier

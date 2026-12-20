@@ -3,7 +3,6 @@ package com.nuvio.tv.data.local
 import android.util.Log
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
-import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
@@ -14,6 +13,7 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.core.player.LastPlaybackDiagnostics
+import com.nuvio.tv.core.player.SubtitleFontStore
 import com.nuvio.tv.core.player.SubtitleFonts
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -26,677 +26,31 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.launch
-import kotlin.math.roundToInt
 import javax.inject.Inject
 import javax.inject.Singleton
 import com.nuvio.tv.ui.util.languageCodeToName
 import android.content.Context
 import dagger.hilt.android.qualifiers.ApplicationContext
 import com.nuvio.tv.ui.screens.player.NuvioExoPlayerPerformanceHelper
-import com.nuvio.tv.ui.screens.settings.MemoryBudget
 import java.io.IOException
 
-/**
- * Available subtitle languages
- */
-data class SubtitleLanguage(
-    val code: String,
-    val name: String
-)
-
-val SubtitleLanguage.displayName: String
-    get() = languageCodeToName(code)
-
-const val SUBTITLE_LANGUAGE_FORCED = "forced"
-
-object SubtitleLanguageOption {
-    const val DEVICE = "device"
-}
-
-val AVAILABLE_SUBTITLE_LANGUAGES = listOf(
-    SubtitleLanguage("af", "Afrikaans"),
-    SubtitleLanguage("sq", "Albanian"),
-    SubtitleLanguage("am", "Amharic"),
-    SubtitleLanguage("ar", "Arabic"),
-    SubtitleLanguage("hy", "Armenian"),
-    SubtitleLanguage("az", "Azerbaijani"),
-    SubtitleLanguage("eu", "Basque"),
-    SubtitleLanguage("be", "Belarusian"),
-    SubtitleLanguage("bn", "Bengali"),
-    SubtitleLanguage("bs", "Bosnian"),
-    SubtitleLanguage("bg", "Bulgarian"),
-    SubtitleLanguage("my", "Burmese"),
-    SubtitleLanguage("ca", "Catalan"),
-    SubtitleLanguage("zh", "Chinese"),
-    SubtitleLanguage("zh-CN", "Chinese (Simplified)"),
-    SubtitleLanguage("zh-TW", "Chinese (Traditional)"),
-    SubtitleLanguage("hr", "Croatian"),
-    SubtitleLanguage("cs", "Czech"),
-    SubtitleLanguage("da", "Danish"),
-    SubtitleLanguage("nl", "Dutch"),
-    SubtitleLanguage("en", "English"),
-    SubtitleLanguage("et", "Estonian"),
-    SubtitleLanguage("tl", "Filipino"),
-    SubtitleLanguage("fi", "Finnish"),
-    SubtitleLanguage("fr", "French"),
-    SubtitleLanguage("gl", "Galician"),
-    SubtitleLanguage("ka", "Georgian"),
-    SubtitleLanguage("de", "German"),
-    SubtitleLanguage("el", "Greek"),
-    SubtitleLanguage("gu", "Gujarati"),
-    SubtitleLanguage("he", "Hebrew"),
-    SubtitleLanguage("hi", "Hindi"),
-    SubtitleLanguage("hu", "Hungarian"),
-    SubtitleLanguage("is", "Icelandic"),
-    SubtitleLanguage("id", "Indonesian"),
-    SubtitleLanguage("ga", "Irish"),
-    SubtitleLanguage("it", "Italian"),
-    SubtitleLanguage("ja", "Japanese"),
-    SubtitleLanguage("kn", "Kannada"),
-    SubtitleLanguage("kk", "Kazakh"),
-    SubtitleLanguage("km", "Khmer"),
-    SubtitleLanguage("ko", "Korean"),
-    SubtitleLanguage("lo", "Lao"),
-    SubtitleLanguage("lv", "Latvian"),
-    SubtitleLanguage("lt", "Lithuanian"),
-    SubtitleLanguage("mk", "Macedonian"),
-    SubtitleLanguage("ms", "Malay"),
-    SubtitleLanguage("ml", "Malayalam"),
-    SubtitleLanguage("mt", "Maltese"),
-    SubtitleLanguage("mr", "Marathi"),
-    SubtitleLanguage("mn", "Mongolian"),
-    SubtitleLanguage("ne", "Nepali"),
-    SubtitleLanguage("no", "Norwegian"),
-    SubtitleLanguage("pa", "Punjabi"),
-    SubtitleLanguage("fa", "Persian"),
-    SubtitleLanguage("pl", "Polish"),
-    SubtitleLanguage("pt", "Portuguese (Portugal)"),
-    SubtitleLanguage("pt-br", "Portuguese (Brazil)"),
-    SubtitleLanguage("ro", "Romanian"),
-    SubtitleLanguage("ru", "Russian"),
-    SubtitleLanguage("sr", "Serbian"),
-    SubtitleLanguage("si", "Sinhala"),
-    SubtitleLanguage("sk", "Slovak"),
-    SubtitleLanguage("sl", "Slovenian"),
-    SubtitleLanguage("es", "Spanish"),
-    SubtitleLanguage("es-419", "Spanish (Latin America)"),
-    SubtitleLanguage("sw", "Swahili"),
-    SubtitleLanguage("sv", "Swedish"),
-    SubtitleLanguage("ta", "Tamil"),
-    SubtitleLanguage("te", "Telugu"),
-    SubtitleLanguage("th", "Thai"),
-    SubtitleLanguage("tr", "Turkish"),
-    SubtitleLanguage("uk", "Ukrainian"),
-    SubtitleLanguage("ur", "Urdu"),
-    SubtitleLanguage("uz", "Uzbek"),
-    SubtitleLanguage("vi", "Vietnamese"),
-    SubtitleLanguage("cy", "Welsh"),
-    SubtitleLanguage("zu", "Zulu")
-)
-
-val AVAILABLE_TMDB_LANGUAGES = AVAILABLE_SUBTITLE_LANGUAGES + listOf(
-    SubtitleLanguage("en-AU", "English (Australia)"),
-    SubtitleLanguage("en-CA", "English (Canada)"),
-    SubtitleLanguage("en-GB", "English (United Kingdom)"),
-)
-
-private fun isSubtitleLanguageChoice(language: String?): Boolean {
-    val normalized = language?.trim()?.lowercase()?.takeIf { it.isNotEmpty() } ?: return false
-    return normalized != "none" && normalized != SUBTITLE_LANGUAGE_FORCED
-}
-
-/**
- * Data class representing subtitle style settings
- */
-data class SubtitleStyleSettings(
-    val preferredLanguage: String = "en",
-    val isPreferredLanguageSystemDefault: Boolean = true,
-    val secondaryPreferredLanguage: String? = null,
-    val useForcedSubtitles: Boolean = true,
-    val showOnlyPreferredLanguages: Boolean = false,
-    val stripSdh: Boolean = true,
-    val size: Int = 120, // Percentage (50-200)
-    val verticalOffset: Int = 5, // Percentage from bottom (-20 to 50)
-    val bold: Boolean = false,
-    val textColor: Int = Color.White.toArgb(),
-    val backgroundColor: Int = Color.Transparent.toArgb(),
-    val outlineEnabled: Boolean = true,
-    val outlineColor: Int = Color.Black.toArgb(),
-    val outlineWidth: Int = OUTLINE_WIDTH_DEFAULT, // 1-5
-    val hdrStyleEnabled: Boolean = false,
-    val hdrTextColor: Int = Color.White.toArgb(),
-    val hdrBrightness: Int = HDR_BRIGHTNESS_DEFAULT, // 0-100, see hdrBrightnessFactor
-    val hdrDimPlayerControls: Boolean = false,
-    val fontId: String = SubtitleFonts.DEFAULT,
-    val backgroundRadius: Int = 0,
-    val shadowEnabled: Boolean = false,
-    val shadowOpacity: Int = SHADOW_OPACITY_DEFAULT,
-    val shadowSize: Int = SHADOW_SIZE_DEFAULT,
-    val fileColorBrightness: Float = 1f,
-    val customizeAss: Boolean = false,
-    /** Short rewinds with subtitles off show them until playback is back where it was. */
-    val subtitlesOnRewind: Boolean = false,
-    /** Notflix: a font file imported from Notflix Settings (null = the built-in choice above). */
-    val customFontId: String? = null
-) {
-    val hasPreferredSubtitleLanguage: Boolean
-        get() = isSubtitleLanguageChoice(preferredLanguage) || isSubtitleLanguageChoice(secondaryPreferredLanguage)
-
-    val filtersToPreferredLanguages: Boolean
-        get() = showOnlyPreferredLanguages && hasPreferredSubtitleLanguage
-
-    /**
-     * The style to render with: on HDR/Dolby Vision video with the override enabled, the HDR text
-     * color replaces the text color and every subtitle color is dimmed by the HDR brightness.
-     */
-    fun forVideo(isHdrVideo: Boolean): SubtitleStyleSettings {
-        if (!isHdrVideo || !hdrStyleEnabled) return this
-        val factor = hdrBrightnessFactor(hdrBrightness)
-        return copy(
-            textColor = scaleColorBrightness(hdrTextColor, factor),
-            backgroundColor = scaleColorBrightness(backgroundColor, factor),
-            outlineColor = scaleColorBrightness(outlineColor, factor),
-            fileColorBrightness = factor
-        )
-    }
-
-    /**
-     * Brightness factor for the player controls and menus drawn over the video: the HDR brightness
-     * on HDR/Dolby Vision video when both HDR options are enabled, otherwise full brightness.
-     */
-    fun playerControlsBrightness(isHdrVideo: Boolean): Float {
-        if (!isHdrVideo || !hdrStyleEnabled || !hdrDimPlayerControls) return 1f
-        return hdrBrightnessFactor(hdrBrightness)
-    }
-
-    /** The style the in-player editors show: on HDR video with the override enabled, its text color is the HDR one. */
-    fun editableForVideo(isHdrVideo: Boolean): SubtitleStyleSettings {
-        if (!isHdrVideo || !hdrStyleEnabled) return this
-        return copy(textColor = hdrTextColor)
-    }
-
-    companion object {
-        const val ASS_SIZE_DEFAULT = 100
-        const val HDR_BRIGHTNESS_MIN = 0
-        const val HDR_BRIGHTNESS_MAX = 100
-        const val HDR_BRIGHTNESS_DEFAULT = 40
-        const val BACKGROUND_RADIUS_MAX = 24
-        const val OUTLINE_WIDTH_MIN = 1
-        const val OUTLINE_WIDTH_MAX = 5
-        const val OUTLINE_WIDTH_DEFAULT = 2
-        const val SHADOW_OPACITY_DEFAULT = 75
-        const val SHADOW_SIZE_MIN = 1
-        const val SHADOW_SIZE_MAX = 8
-        const val SHADOW_SIZE_DEFAULT = 2
-
-        /** Maps the 0-100 setting onto 30%-100% of full brightness, so 0 still leaves readable text. */
-        private fun hdrBrightnessFactor(brightness: Int): Float =
-            (0.7f * brightness.coerceIn(HDR_BRIGHTNESS_MIN, HDR_BRIGHTNESS_MAX) + 30f) / 100f
-
-        private fun scaleColorBrightness(color: Int, factor: Float): Int {
-            val alpha = (color ushr 24) and 0xFF
-            val red = (((color shr 16) and 0xFF) * factor).toInt()
-            val green = (((color shr 8) and 0xFF) * factor).toInt()
-            val blue = ((color and 0xFF) * factor).toInt()
-            return (alpha shl 24) or (red shl 16) or (green shl 8) or blue
-        }
-    }
-}
-
-/**
- * Data class representing buffer settings
- */
-data class BufferSettings(
-    val minBufferMs: Int = DEFAULT_MIN_BUFFER_MS,
-    val maxBufferMs: Int = DEFAULT_MAX_BUFFER_MS,
-    val bufferForPlaybackMs: Int = DEFAULT_BUFFER_FOR_PLAYBACK_MS,
-    val bufferForPlaybackAfterRebufferMs: Int = DEFAULT_BUFFER_FOR_PLAYBACK_AFTER_REBUFFER_MS,
-    val targetBufferSizeMb: Int = DEFAULT_TARGET_BUFFER_SIZE_MB,
-    val backBufferDurationMs: Int = DEFAULT_BACK_BUFFER_DURATION_MS,
-    val retainBackBufferFromKeyframe: Boolean = false
-) {
-    companion object {
-        const val DEFAULT_MIN_BUFFER_MS = 15_000
-        const val DEFAULT_MAX_BUFFER_MS = 45_000
-        const val DEFAULT_BUFFER_FOR_PLAYBACK_MS = 5_000
-        const val DEFAULT_BUFFER_FOR_PLAYBACK_AFTER_REBUFFER_MS = 3_000
-        const val DEFAULT_TARGET_BUFFER_SIZE_MB: Int = 50
-        const val DEFAULT_BACK_BUFFER_DURATION_MS = 0
-    }
-}
-
-/**
- * Available audio language options
- */
-object AudioLanguageOption {
-    const val DEFAULT = "default"  // Use media file default
-    const val DEVICE = "device"    // Use device locale
-    const val ORIGINAL = "original"  // Use content's original language (from TMDB)
-}
-
-enum class AudioOutputChannels(
-    val settingValue: String,
-    val displayLabel: String,
-    val channelCount: Int,
-    val ffmpegLayoutName: String
-) {
-    CHANNELS_2_0("2.0", "2.0", 2, "stereo"),
-    CHANNELS_2_1("2.1", "2.1", 3, "2.1"),
-    CHANNELS_3_0("3.0", "3.0", 3, "3.0"),
-    CHANNELS_3_1("3.1", "3.1", 4, "3.1"),
-    CHANNELS_4_0("4.0", "4.0", 4, "4.0"),
-    CHANNELS_4_1("4.1", "4.1", 5, "4.1"),
-    CHANNELS_5_0("5.0", "5.0", 5, "5.0"),
-    CHANNELS_5_1("5.1", "5.1", 6, "5.1"),
-    CHANNELS_7_0("7.0", "7.0", 7, "7.0"),
-    CHANNELS_7_1("7.1", "7.1", 8, "7.1");
-
-    val hasLfe: Boolean get() = settingValue.endsWith(".1")
-
-    companion object {
-        val default = CHANNELS_7_1
-
-        fun fromSettingValue(value: String?): AudioOutputChannels {
-            return entries.firstOrNull { it.settingValue == value } ?: default
-        }
-    }
-}
-
-/** LFE share mixed into the other channels when the downmix layout has no LFE channel. */
-enum class DownmixLfeLevel(val settingValue: String, val level: Float) {
-    OFF("off", 0f),
-    HALF("50", 0.5f),
-    FULL("100", 1f);
-
-    companion object {
-        fun fromSettingValue(value: String?): DownmixLfeLevel {
-            return entries.firstOrNull { it.settingValue == value } ?: OFF
-        }
-    }
-}
-
-enum class NightMode(val settingValue: String) {
-    OFF("off"),
-    LIGHT("light"),
-    MEDIUM("medium"),
-    STRONG("strong");
-
-    companion object {
-        fun fromSettingValue(value: String?): NightMode {
-            return entries.firstOrNull { it.settingValue == value } ?: OFF
-        }
-    }
-}
-
-/**
- * Data class representing player settings
- */
-data class PlayerSettings(
-    val playerPreference: PlayerPreference = PlayerPreference.INTERNAL,
-    val internalPlayerEngine: InternalPlayerEngine = InternalPlayerEngine.EXOPLAYER,
-    val autoSwitchInternalPlayerOnError: Boolean = false,
-    val useLibass: Boolean = true,
-    val libassRenderType: LibassRenderType = LibassRenderType.OVERLAY_OPEN_GL,
-    val libassRenderScale: LibassRenderScale = LibassRenderScale.FULL,
-    val libassRenderMode: LibassRenderMode = LibassRenderMode.DEFAULT,
-    val subtitleStyle: SubtitleStyleSettings = SubtitleStyleSettings(),
-    val assSubtitleStyle: SubtitleStyleSettings = SubtitleStyleSettings(size = SubtitleStyleSettings.ASS_SIZE_DEFAULT),
-    val bufferSettings: BufferSettings = BufferSettings(),
-    // Audio settings
-    val decoderPriority: Int = 1, // EXTENSION_RENDERER_MODE_ON (0=off, 1=on, 2=prefer)
-    val downmixEnabled: Boolean = false,
-    val audioOutputChannels: AudioOutputChannels = AudioOutputChannels.default,
-    val maintainOriginalAudioOnDownmix: Boolean = true,
-    val downmixLfeLevel: DownmixLfeLevel = DownmixLfeLevel.OFF,
-    val tunnelingEnabled: Boolean = false,
-    val forceOpticalPassthrough: Boolean = false,
-    val skipSilence: Boolean = false,
-    val nightMode: NightMode = NightMode.OFF,
-    val audioAmplificationDb: Int = 0,
-    val centerMixLevelDb: Int = 0,
-    val persistAudioAmplification: Boolean = false,
-    val rememberAudioDelayPerDevice: Boolean = true,
-    /** Manual zoom is saved per show/title, so the next episode opens with the same zoom. */
-    val rememberVideoZoom: Boolean = true,
-    val preferredAudioLanguage: String = AudioLanguageOption.DEVICE,
-    val secondaryPreferredAudioLanguage: String? = null,
-    val loadingOverlayEnabled: Boolean = true,
-    val showPlayerLoadingStatus: Boolean = true,
-    val playbackIssueReportsEnabled: Boolean = false,
-    val pauseOverlayEnabled: Boolean = true,
-    val osdClockEnabled: Boolean = true,
-    val skipIntroEnabled: Boolean = true,
-    val parentalGuideEnabled: Boolean = true,
-    val autoSkipSegmentTypes: Set<AutoSkipSegmentType> = emptySet(),
-    // Dolby Vision settings (libdovi conversion). dv7HandlingMode == HDR10_BASE_LAYER
-    // replaces the legacy mapDV7ToHevc boolean (strip DV7, play HEVC base layer).
-    val dv5ToDv81Enabled: Boolean = false,
-    val dv7ToDv81PreserveMappingEnabled: Boolean = false,
-    val dv7HandlingMode: Dv7HandlingMode = Dv7HandlingMode.AUTO,
-    // Experimental libdovi conversion-mode override. -1 = auto (use the
-    // profile-driven auto-pick); 0..4 = force that exact libdovi mode
-    // (0 copy, 1 MEL, 2 8.1 no-op, 3 8.4 static, 4 8.1 preserve-mapping).
-    // Only honored when dv7HandlingMode is OFF or DV81_LIBDOVI.
-    val dv7LibdoviModeOverride: Int = -1,
-    val stripHdr10PlusSei: Boolean = false,
-    /**
-     * Chapters on the progress bar and in the chapters panel, for both engines. ExoPlayer reads
-     * Matroska chapters itself over HTTP; mpv lists them. Chapters still feed skip intro when off.
-     */
-    val exoChaptersEnabled: Boolean = false,
-    /** The current chapter's title above the progress bar, when chapters are shown. */
-    val chapterTitleEnabled: Boolean = true,
-    val mpvHi10pGnextSoftwareFallbackEnabled: Boolean = false,
-    val mpvHardwareDecodeMode: MpvHardwareDecodeMode = MpvHardwareDecodeMode.HARDWARE_DIRECT,
-    // Display settings
-    val frameRateMatchingMode: FrameRateMatchingMode = FrameRateMatchingMode.OFF,
-    val resolutionMatchingEnabled: Boolean = false,
-    // Stream selection settings
-    val streamAutoPlayMode: StreamAutoPlayMode = StreamAutoPlayMode.MANUAL,
-    val streamAutoPlaySource: StreamAutoPlaySource = StreamAutoPlaySource.ALL_SOURCES,
-    val streamAutoPlaySelectedAddons: Set<String> = emptySet(),
-    val streamAutoPlaySelectedPlugins: Set<String> = emptySet(),
-    val streamAutoPlayRegex: String = "",
-    val streamAutoPlayPriorityList: List<StreamAutoPlayPriorityRule> = emptyList(),
-    val streamAutoPlayPriorityConfig: StreamAutoPlayPriorityConfig = StreamAutoPlayPriorityConfig(),
-    // Best quality auto-play and the source list order (Quality rules apply to every source).
-    val streamListSort: StreamListSort = StreamListSort.SOURCE_ORDER,
-    val streamQualityRules: com.nuvio.tv.domain.model.DebridStreamPreferences = com.nuvio.tv.core.player.QualityRules.DEFAULT,
-    val streamLowQualityGroups: com.nuvio.tv.core.player.LowQualityGroups = com.nuvio.tv.core.player.LowQualityGroups.PUSH_DOWN,
-    val postPlayRecommendationsEnabled: Boolean = true,
-    val postPlayMovieThresholdPercent: Int = DEFAULT_POST_PLAY_MOVIE_THRESHOLD_PERCENT,
-    val streamAutoPlayNextEpisodeEnabled: Boolean = true, // Notflix: the next episode starts by itself, as on Netflix.
-    val streamAutoPlayNextEpisodeFallbackEnabled: Boolean = true,
-    val streamAutoPlayFallbackOnFailure: Boolean = false,
-    val streamAutoPlayFallbackMaxSources: Int = DEFAULT_SOURCE_FALLBACK_MAX_SOURCES,
-    val streamAutoPlayFallbackStartupTimeoutSeconds: Int = DEFAULT_SOURCE_STARTUP_TIMEOUT_SECONDS,
-    val streamAutoPlayPreferBingeGroupForNextEpisode: Boolean = true,
-    val streamAutoPlayReuseBingeGroup: Boolean = false,
-    val streamAutoPlayTimeoutSeconds: Int = 10,
-    val preloadNextEpisodeSources: Boolean = true,
-    val searchSourcesBeforePlay: Boolean = true,
-    val stillWatchingEnabled: Boolean = false,
-    val stillWatchingEpisodeThreshold: Int = DEFAULT_STILL_WATCHING_EPISODE_THRESHOLD,
-    val nextEpisodeThresholdMode: NextEpisodeThresholdMode = NextEpisodeThresholdMode.PERCENTAGE,
-    val nextEpisodeThresholdPercent: Float = 99f,
-    val nextEpisodeThresholdMinutesBeforeEnd: Float = 2f,
-    val streamReuseLastLinkEnabled: Boolean = true,
-    val streamReuseLastLinkCacheHours: Int = 168,
-    val externalPlayerForwardSubtitles: Boolean = false,
-    val externalPlayerSendSkipSegments: Boolean = false,
-    val subtitleOrganizationMode: SubtitleOrganizationMode = SubtitleOrganizationMode.NONE,
-
-    // Networking
-    val bufferEngineEnabled: Boolean = false,
-    val adaptiveVodBufferEnabled: Boolean = false,
-    val parallelNetworkEnabled: Boolean = false,
-    /** When true the device memory budget caps the buffer; when false Target Buffer Size drives it. */
-    val bufferBudgetManaged: Boolean = DEFAULT_BUFFER_BUDGET_MANAGED,
-    /** When true, target buffer slider max is raised to 2GB regardless of device memory. */
-    val allowLargeTargetBuffer: Boolean = DEFAULT_ALLOW_LARGE_TARGET_BUFFER,
-    val vodCacheEnabled: Boolean = DEFAULT_VOD_CACHE_ENABLED,
-    val vodCacheSizeMode: VodCacheSizeMode = DEFAULT_VOD_CACHE_SIZE_MODE,
-    val vodCacheSizeMb: Int = DEFAULT_VOD_CACHE_SIZE_MB,
-    val useParallelConnections: Boolean = DEFAULT_USE_PARALLEL_CONNECTIONS,
-    val parallelConnectionCount: Int = DEFAULT_PARALLEL_CONNECTION_COUNT,
-    val parallelChunkSizeKb: Int = DEFAULT_PARALLEL_CHUNK_SIZE_KB,
-    val enableHttp2: Boolean = DEFAULT_ENABLE_HTTP2,
-    val enableBufferLogs: Boolean = false,
-    val resizeMode: Int = 0,
-    // Nuvio ExoPlayer Performance Mode
-    val nuvioPerformanceModeEnabled: Boolean = DEFAULT_NUVIO_PERFORMANCE_MODE_ENABLED,
-    val notflixPlayerButtons: List<String> = com.nuvio.tv.domain.model.NotflixPlayerActions.defaults
-) {
-    /** Prefer FFmpeg/extension audio decoder (EXTENSION_RENDERER_MODE_PREFER). */
-    val isPreferAppDecoder: Boolean
-        get() = decoderPriority == 2
-
-    /**
-     * Falling back to the next matching source applies only while auto source selection picks the
-     * stream and the internal player plays it.
-     */
-    val streamAutoPlayFallbackActive: Boolean
-        get() = streamAutoPlayFallbackOnFailure &&
-            streamAutoPlayMode != StreamAutoPlayMode.MANUAL &&
-            playerPreference != PlayerPreference.EXTERNAL
-
-    /** FFmpeg downmix only runs when the app decoder is preferred. */
-    val effectiveDownmixEnabled: Boolean
-        get() = downmixEnabled && isPreferAppDecoder
-
-    /**
-     * Tunneled playback cannot share the FFmpeg audio path. Prefer-app decoder
-     * (required for downmix) plus tunneling races at startup and playback never begins.
-     */
-    val isTunnelingCompatible: Boolean
-        get() = !isPreferAppDecoder
-
-    val effectiveTunnelingEnabled: Boolean
-        get() = tunnelingEnabled && isTunnelingCompatible
-
-    /** Tunneled playback bypasses the video effects pipeline, so overlay is the only option. */
-    val effectiveLibassRenderMode: LibassRenderMode
-        get() = if (effectiveTunnelingEnabled) LibassRenderMode.OVERLAY else libassRenderMode
-
-    companion object {
-        /** How many further sources falling back may try after the auto-selected one fails. */
-        const val DEFAULT_SOURCE_FALLBACK_MAX_SOURCES = 3
-        const val MIN_SOURCE_FALLBACK_MAX_SOURCES = 1
-        const val MAX_SOURCE_FALLBACK_MAX_SOURCES = 10
-        /** How long a source may take to start before falling back treats it as failed, in seconds. */
-        const val DEFAULT_SOURCE_STARTUP_TIMEOUT_SECONDS = 15
-        const val MIN_SOURCE_STARTUP_TIMEOUT_SECONDS = 5
-        const val MAX_SOURCE_STARTUP_TIMEOUT_SECONDS = 45
-        const val SOURCE_STARTUP_TIMEOUT_SECONDS_STEP = 5
-        const val DEFAULT_STILL_WATCHING_EPISODE_THRESHOLD = 3
-        const val MIN_STILL_WATCHING_EPISODE_THRESHOLD = 2
-        const val MAX_STILL_WATCHING_EPISODE_THRESHOLD = 6
-        const val DEFAULT_POST_PLAY_MOVIE_THRESHOLD_PERCENT = 96
-        const val MIN_POST_PLAY_MOVIE_THRESHOLD_PERCENT = 80
-        const val MAX_POST_PLAY_MOVIE_THRESHOLD_PERCENT = 100
-
-        const val STREAM_AUTOPLAY_TIMEOUT_UNLIMITED = Int.MAX_VALUE
-
-        val STREAM_AUTOPLAY_TIMEOUT_VALUES: List<Int> =
-            listOf(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 20, 25, 30, STREAM_AUTOPLAY_TIMEOUT_UNLIMITED)
-
-        fun applyLegacyTimeoutSentinelMigration(stored: Int?): Int {
-            val raw = stored ?: 3
-            if (raw == 11) return STREAM_AUTOPLAY_TIMEOUT_UNLIMITED
-            if (raw in STREAM_AUTOPLAY_TIMEOUT_VALUES) return raw
-            return STREAM_AUTOPLAY_TIMEOUT_VALUES
-                .filter { it != STREAM_AUTOPLAY_TIMEOUT_UNLIMITED }
-                .minBy { kotlin.math.abs(it.toLong() - raw.toLong()) }
-        }
-
-        fun isBoundedTimeout(timeoutSeconds: Int): Boolean =
-            timeoutSeconds > 0 && timeoutSeconds != STREAM_AUTOPLAY_TIMEOUT_UNLIMITED
-
-        const val DEFAULT_BUFFER_BUDGET_MANAGED = false
-        const val DEFAULT_ALLOW_LARGE_TARGET_BUFFER = false
-        const val LARGE_TARGET_BUFFER_MAX_MB = 2048
-        const val DEFAULT_VOD_CACHE_ENABLED = false
-        const val DEFAULT_VOD_CACHE_SIZE_MB = 500
-        const val MIN_VOD_CACHE_SIZE_MB = 100
-        const val MAX_VOD_CACHE_SIZE_MB = 65_536
-        val DEFAULT_VOD_CACHE_SIZE_MODE: VodCacheSizeMode = VodCacheSizeMode.AUTO
-        const val DEFAULT_USE_PARALLEL_CONNECTIONS = false
-        const val DEFAULT_PARALLEL_CONNECTION_COUNT = 2
-        const val DEFAULT_PARALLEL_CHUNK_SIZE_KB = 16 * 1024
-        const val MIN_PARALLEL_CONNECTION_COUNT = 2
-        const val MAX_PARALLEL_CONNECTION_COUNT = 4
-        const val MIN_PARALLEL_CHUNK_SIZE_KB = 256
-        const val MAX_PARALLEL_CHUNK_SIZE_KB = 128 * 1024
-        const val DEFAULT_ENABLE_HTTP2 = false
-        const val DEFAULT_NUVIO_PERFORMANCE_MODE_ENABLED = false
-    }
-}
-
-enum class StreamAutoPlayMode {
-    MANUAL, FIRST_STREAM, REGEX_MATCH, PRIORITY_LIST, QUALITY_RANK
-}
-
-/** Source list order: as the sources send them, or best quality first (Quality rules). */
-enum class StreamListSort {
-    SOURCE_ORDER, BEST_QUALITY_FIRST
-}
-
-enum class StreamAutoPlaySource {
-    ALL_SOURCES, INSTALLED_ADDONS_ONLY, ENABLED_PLUGINS_ONLY
-}
-
-enum class VodCacheSizeMode {
-    AUTO, MANUAL
-}
-
-enum class FrameRateMatchingMode {
-    OFF, START, START_STOP
-}
-
-enum class NextEpisodeThresholdMode {
-    PERCENTAGE, MINUTES_BEFORE_END
-}
-
-enum class SubtitleOrganizationMode {
-    NONE, BY_LANGUAGE, BY_ADDON
-}
-
-
-enum class MpvHardwareDecodeMode {
-    LEGACY_DIRECT_COPY, AUTO_SAFE, HARDWARE_COPY, HARDWARE_DIRECT, DISABLED
-}
-
-enum class AutoSkipSegmentType(val storedValue: String) {
-    INTRO("intro"),
-    RECAP("recap"),
-    OUTRO("outro"),
-    MOVIE_CREDITS("movie-credits");
-
-    companion object {
-        fun fromStoredValue(value: String): AutoSkipSegmentType? =
-            values().firstOrNull { it.storedValue == value }
-
-        fun fromSkipIntervalType(type: String): AutoSkipSegmentType? = when (type.trim().lowercase()) {
-            "op", "opening", "mixed-op", "intro" -> INTRO
-            "recap" -> RECAP
-            "ed", "ending", "mixed-ed", "outro", "credits" -> OUTRO
-            "movie-credits" -> MOVIE_CREDITS
-            else -> null
-        }
-    }
-}
-
-enum class PlayerPreference {
-    INTERNAL, EXTERNAL, ASK_EVERY_TIME
-}
-
-enum class InternalPlayerEngine {
-    EXOPLAYER,
-    MVP_PLAYER,
-    AUTO
-}
-
-enum class LibassRenderType {
-    // Legacy values kept for backward compatibility with persisted preferences.
-    // The new libass module always uses the SurfaceView atlas pipeline.
-    CUES, EFFECTS_CANVAS, EFFECTS_OPEN_GL, OVERLAY_CANVAS, OVERLAY_OPEN_GL;
-
-    companion object {
-        val DEFAULT = OVERLAY_OPEN_GL
-    }
-}
-
-/**
- * Subtitle render resolution for the libass atlas pipeline. Lowering the scale
- * reduces rasterization cost (proportional to pixel area) at the expense of
- * sharpness - GL upscales the result to the full surface. Useful on weak TV
- * hardware where heavy typesetting exceeds the frame budget at full resolution.
- */
-enum class LibassRenderScale(val scale: Float, val label: String) {
-    FULL(1.0f, "1:1"),
-    THREE_QUARTER(0.75f, "\u00BE"),
-    HALF(0.5f, "\u00BD"),
-    THIRD(0.33f, "\u2153"),
-    QUARTER(0.25f, "\u00BC")
-}
-
-/**
- * How libass subtitles are rendered relative to the video surface.
- *
- * setVideoEffects forces DefaultVideoFrameProcessor into the ExoPlayer pipeline.
- * On devices that support HDR output (e.g. TCL MediaTek API 34), this processor
- * tone-maps HDR to SDR. Skipping setVideoEffects keeps the default video path
- * and preserves HDR passthrough.
- *
- * - VIDEO_EFFECT: subtitles drawn onto each video frame (frame-accurate timing).
- *   HDR content is tone-mapped to SDR because DefaultVideoFrameProcessor is active.
- * - OVERLAY: subtitles rendered on a separate SurfaceView layer. HDR passthrough
- *   is preserved but subtitle timing may not be perfectly accurate on some TVs.
- */
-enum class LibassRenderMode {
-    /** Preserves HDR output; subtitles may have a timing offset on TV hardware. */
-    OVERLAY,
-    /** Frame-accurate subtitles; HDR tone-mapped to SDR. */
-    VIDEO_EFFECT;
-
-    companion object {
-        val DEFAULT = OVERLAY
-
-        fun fromStoredString(value: String?): LibassRenderMode = when (value) {
-            VIDEO_EFFECT.name -> VIDEO_EFFECT
-            OVERLAY.name -> OVERLAY
-            else -> DEFAULT
-        }
-    }
-}
-/**
- * How DV7 streams should be handled at playback time.
- *
- * AUTO is the recommended default; it queries display capabilities and
- * routes via [com.nuvio.tv.core.player.DolbyVisionBaseLayerPolicy].
- *
- * The other three values bypass the policy and apply unconditionally:
- * - HDR10_BASE_LAYER: ignore DV metadata, play HEVC base layer
- * - DV81_LIBDOVI: libdovi DV7 to DV8.1 conversion
- *   STRIP_DV: libdovi DV stripping
- * - OFF: pass DV7 through untouched (may glitch on hardware lacking DV7 support)
- */
-enum class Dv7HandlingMode {
-    AUTO,
-    HDR10_BASE_LAYER,
-    DV81_LIBDOVI,
-    STRIP_DV,
-    OFF;
-
-    companion object {
-        /** Tolerant string parser used by the DataStore. */
-        fun fromStoredString(value: String?): Dv7HandlingMode = when (value) {
-            AUTO.name -> AUTO
-            HDR10_BASE_LAYER.name -> HDR10_BASE_LAYER
-            DV81_LIBDOVI.name -> DV81_LIBDOVI
-            STRIP_DV.name -> STRIP_DV
-            OFF.name -> OFF
-            else -> AUTO
-        }
-    }
-}
 @OptIn(ExperimentalCoroutinesApi::class)
 @Singleton
 class PlayerSettingsDataStore @Inject constructor(
     private val factory: ProfileDataStoreFactory,
     private val profileManager: ProfileManager,
-    @ApplicationContext private val context: Context
+    @ApplicationContext internal val context: Context
 ) {
     companion object {
         private const val FEATURE = "player_settings"
         internal const val DIAGNOSTICS_FEATURE = "playback_diagnostics"
-        private const val AUDIO_AMPLIFICATION_DB_MIN = 0
-        private const val AUDIO_AMPLIFICATION_DB_MAX = 10
-        private const val CENTER_MIX_LEVEL_DB_MIN = -10
-        private const val CENTER_MIX_LEVEL_DB_MAX = 30
+        internal const val AUDIO_AMPLIFICATION_DB_MIN = 0
+        internal const val AUDIO_AMPLIFICATION_DB_MAX = 10
+        internal const val CENTER_MIX_LEVEL_DB_MIN = -10
+        internal const val CENTER_MIX_LEVEL_DB_MAX = 30
     }
 
-    private fun store(profileId: Int = profileManager.activeProfileId.value) =
+    internal fun store(profileId: Int = profileManager.activeProfileId.value) =
         factory.get(profileId, FEATURE)
 
     private fun diagnosticsStore(profileId: Int = profileManager.activeProfileId.value) =
@@ -705,165 +59,168 @@ class PlayerSettingsDataStore @Inject constructor(
     private val ioScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     // Keys
-    private val playerPreferenceKey = stringPreferencesKey("player_preference")
+    internal val playerPreferenceKey = stringPreferencesKey("player_preference")
     private val notflixPlayerButtonsKey = stringPreferencesKey("notflix_player_buttons")
-    private val internalPlayerEngineKey = stringPreferencesKey("internal_player_engine")
+    internal val internalPlayerEngineKey = stringPreferencesKey("internal_player_engine")
     private val autoSwitchInternalPlayerOnErrorKey = booleanPreferencesKey("auto_switch_internal_player_on_error")
     private val useLibassKey = booleanPreferencesKey("use_libass")
-    private val libassRenderTypeKey = stringPreferencesKey("libass_render_type")
-    private val libassRenderScaleKey = stringPreferencesKey("libass_render_scale")
-    private val libassRenderModeKey = stringPreferencesKey("libass_render_mode")
-    private val decoderPriorityKey = intPreferencesKey("decoder_priority")
-    private val downmixEnabledKey = booleanPreferencesKey("downmix_enabled")
-    private val audioOutputChannelsKey = stringPreferencesKey("audio_output_channels")
-    private val maintainOriginalAudioOnDownmixKey =
+    internal val libassRenderTypeKey = stringPreferencesKey("libass_render_type")
+    internal val libassRenderScaleKey = stringPreferencesKey("libass_render_scale")
+    internal val libassRenderModeKey = stringPreferencesKey("libass_render_mode")
+    internal val decoderPriorityKey = intPreferencesKey("decoder_priority")
+    internal val downmixEnabledKey = booleanPreferencesKey("downmix_enabled")
+    internal val audioOutputChannelsKey = stringPreferencesKey("audio_output_channels")
+    internal val maintainOriginalAudioOnDownmixKey =
         booleanPreferencesKey("maintain_original_audio_on_downmix")
-    private val downmixLfeLevelKey = stringPreferencesKey("downmix_lfe_level")
+    internal val downmixLfeLevelKey = stringPreferencesKey("downmix_lfe_level")
     private val downmixNormalizationEnabledLegacyKey =
         booleanPreferencesKey("downmix_normalization_enabled")
-    private val tunnelingEnabledKey = booleanPreferencesKey("tunneling_enabled")
-    private val forceOpticalPassthroughKey = booleanPreferencesKey("force_optical_passthrough")
-    private val skipSilenceKey = booleanPreferencesKey("skip_silence")
-    private val nightModeKey = stringPreferencesKey("night_mode")
-    private val audioAmplificationDbKey = intPreferencesKey("audio_amplification_db")
-    private val centerMixLevelDbKey = intPreferencesKey("center_mix_level_db")
-    private val persistAudioAmplificationKey = booleanPreferencesKey("persist_audio_amplification")
-    private val rememberAudioDelayPerDeviceKey = booleanPreferencesKey("remember_audio_delay_per_device")
-    private val rememberVideoZoomKey = booleanPreferencesKey("remember_video_zoom")
-    private val preferredAudioLanguageKey = stringPreferencesKey("preferred_audio_language")
-    private val secondaryPreferredAudioLanguageKey = stringPreferencesKey("secondary_preferred_audio_language")
-    private val loadingOverlayEnabledKey = booleanPreferencesKey("loading_overlay_enabled")
-    private val showPlayerLoadingStatusKey = booleanPreferencesKey("show_player_loading_status")
-    private val playbackIssueReportsEnabledKey = booleanPreferencesKey("playback_issue_reports_enabled")
-    private val pauseOverlayEnabledKey = booleanPreferencesKey("pause_overlay_enabled")
-    private val osdClockEnabledKey = booleanPreferencesKey("osd_clock_enabled")
-    private val skipIntroEnabledKey = booleanPreferencesKey("skip_intro_enabled")
-    private val parentalGuideEnabledKey = booleanPreferencesKey("parental_guide_enabled")
-    private val autoSkipSegmentTypesKey = stringSetPreferencesKey("auto_skip_segment_types")
+    internal val tunnelingEnabledKey = booleanPreferencesKey("tunneling_enabled")
+    internal val forceOpticalPassthroughKey = booleanPreferencesKey("force_optical_passthrough")
+    internal val skipSilenceKey = booleanPreferencesKey("skip_silence")
+    internal val nightModeKey = stringPreferencesKey("night_mode")
+    internal val audioAmplificationDbKey = intPreferencesKey("audio_amplification_db")
+    internal val centerMixLevelDbKey = intPreferencesKey("center_mix_level_db")
+    internal val persistAudioAmplificationKey = booleanPreferencesKey("persist_audio_amplification")
+    internal val rememberAudioDelayPerDeviceKey = booleanPreferencesKey("remember_audio_delay_per_device")
+    internal val rememberVideoZoomKey = booleanPreferencesKey("remember_video_zoom")
+    internal val preferredAudioLanguageKey = stringPreferencesKey("preferred_audio_language")
+    internal val secondaryPreferredAudioLanguageKey = stringPreferencesKey("secondary_preferred_audio_language")
+    internal val loadingOverlayEnabledKey = booleanPreferencesKey("loading_overlay_enabled")
+    internal val showPlayerLoadingStatusKey = booleanPreferencesKey("show_player_loading_status")
+    internal val playbackIssueReportsEnabledKey = booleanPreferencesKey("playback_issue_reports_enabled")
+    internal val pauseOverlayEnabledKey = booleanPreferencesKey("pause_overlay_enabled")
+    internal val osdClockEnabledKey = booleanPreferencesKey("osd_clock_enabled")
+    internal val skipIntroEnabledKey = booleanPreferencesKey("skip_intro_enabled")
+    internal val parentalGuideEnabledKey = booleanPreferencesKey("parental_guide_enabled")
+    internal val autoSkipSegmentTypesKey = stringSetPreferencesKey("auto_skip_segment_types")
 
     // DV Keys
     // NOTE: pref-key STRINGS retain the legacy `experimental_*` names so users upgrading
     // from older versions don't lose their saved DV5/preserve-mapping toggle state. Only
     // the Kotlin var names here and the PlayerSettings field names were de-experimentalized.
-    private val dv5ToDv81EnabledKey = booleanPreferencesKey("experimental_dv5_to_dv81_enabled")
-    private val dv7ToDv81PreserveMappingEnabledKey = booleanPreferencesKey("experimental_dv7_to_dv81_preserve_mapping_enabled")
-    private val dv7HandlingModeKey = stringPreferencesKey("dv7_handling_mode")
+    internal val dv5ToDv81EnabledKey = booleanPreferencesKey("experimental_dv5_to_dv81_enabled")
+    internal val dv7ToDv81PreserveMappingEnabledKey = booleanPreferencesKey("experimental_dv7_to_dv81_preserve_mapping_enabled")
+    internal val dv7HandlingModeKey = stringPreferencesKey("dv7_handling_mode")
     // Legacy "DV7 - HEVC" boolean, read only to migrate existing users to HDR10_BASE_LAYER.
     private val legacyMapDv7ToHevcKey = booleanPreferencesKey("map_dv7_to_hevc")
-    private val dv7LibdoviModeOverrideKey = intPreferencesKey("dv7_libdovi_mode_override")
-    private val stripHdr10PlusSeiKey = booleanPreferencesKey("strip_hdr10plus_sei")
-    private val exoChaptersEnabledKey = booleanPreferencesKey("exo_chapters_enabled")
-    private val chapterTitleEnabledKey = booleanPreferencesKey("chapter_title_enabled")
-    private val mpvHi10pGnextSoftwareFallbackEnabledKey =
+    internal val dv7LibdoviModeOverrideKey = intPreferencesKey("dv7_libdovi_mode_override")
+    internal val stripHdr10PlusSeiKey = booleanPreferencesKey("strip_hdr10plus_sei")
+    internal val exoChaptersEnabledKey = booleanPreferencesKey("exo_chapters_enabled")
+    internal val chapterTitleEnabledKey = booleanPreferencesKey("chapter_title_enabled")
+    internal val mpvHi10pGnextSoftwareFallbackEnabledKey =
         booleanPreferencesKey("mpv_hi10p_gnext_software_fallback_enabled")
-    private val mpvHardwareDecodeModeKey = stringPreferencesKey("mpv_hardware_decode_mode")
-    private val frameRateMatchingKey = booleanPreferencesKey("frame_rate_matching")
-    private val frameRateMatchingModeKey = stringPreferencesKey("frame_rate_matching_mode")
-    private val resolutionMatchingEnabledKey = booleanPreferencesKey("resolution_matching_enabled")
-    private val streamAutoPlayModeKey = stringPreferencesKey("stream_auto_play_mode")
-    private val streamAutoPlaySourceKey = stringPreferencesKey("stream_auto_play_source")
-    private val streamAutoPlaySelectedAddonsKey = stringSetPreferencesKey("stream_auto_play_selected_addons")
-    private val streamAutoPlaySelectedPluginsKey = stringSetPreferencesKey("stream_auto_play_selected_plugins")
-    private val streamAutoPlayRegexKey = stringPreferencesKey("stream_auto_play_regex")
+    internal val mpvHardwareDecodeModeKey = stringPreferencesKey("mpv_hardware_decode_mode")
+    internal val frameRateMatchingKey = booleanPreferencesKey("frame_rate_matching")
+    internal val frameRateMatchingModeKey = stringPreferencesKey("frame_rate_matching_mode")
+    internal val resolutionMatchingEnabledKey = booleanPreferencesKey("resolution_matching_enabled")
+    internal val streamAutoPlayModeKey = stringPreferencesKey("stream_auto_play_mode")
+    internal val streamAutoPlaySourceKey = stringPreferencesKey("stream_auto_play_source")
+    internal val streamAutoPlaySelectedAddonsKey = stringSetPreferencesKey("stream_auto_play_selected_addons")
+    internal val streamAutoPlaySelectedPluginsKey = stringSetPreferencesKey("stream_auto_play_selected_plugins")
+    internal val streamAutoPlayRegexKey = stringPreferencesKey("stream_auto_play_regex")
     private val streamAutoPlayPriorityListKey = stringPreferencesKey("stream_auto_play_priority_list")
     private val streamAutoPlayPriorityConfigKey = stringPreferencesKey("stream_auto_play_priority_config")
-    private val streamListSortKey = stringPreferencesKey("stream_list_sort")
-    private val streamQualityRulesKey = stringPreferencesKey("stream_quality_rules")
-    private val streamLowQualityGroupsKey = stringPreferencesKey("stream_low_quality_groups")
-    private val postPlayRecommendationsEnabledKey = booleanPreferencesKey("post_play_recommendations_enabled")
-    private val postPlayMovieThresholdPercentKey = intPreferencesKey("post_play_movie_threshold_percent")
-    private val streamAutoPlayNextEpisodeEnabledKey = booleanPreferencesKey("stream_auto_play_next_episode_enabled")
-    private val streamAutoPlayNextEpisodeFallbackEnabledKey = booleanPreferencesKey("stream_auto_play_next_episode_fallback_enabled")
-    private val streamAutoPlayFallbackOnFailureKey = booleanPreferencesKey("stream_auto_play_fallback_on_failure")
-    private val streamAutoPlayFallbackMaxSourcesKey = intPreferencesKey("stream_auto_play_fallback_max_sources")
-    private val streamAutoPlayFallbackStartupTimeoutSecondsKey =
+    internal val streamListSortKey = stringPreferencesKey("stream_list_sort")
+    internal val streamQualityRulesKey = stringPreferencesKey("stream_quality_rules")
+    internal val streamLowQualityGroupsKey = stringPreferencesKey("stream_low_quality_groups")
+    internal val postPlayRecommendationsEnabledKey = booleanPreferencesKey("post_play_recommendations_enabled")
+    internal val postPlayMovieThresholdPercentKey = intPreferencesKey("post_play_movie_threshold_percent")
+    internal val streamAutoPlayNextEpisodeEnabledKey = booleanPreferencesKey("stream_auto_play_next_episode_enabled")
+    internal val streamAutoPlayNextEpisodeFallbackEnabledKey = booleanPreferencesKey("stream_auto_play_next_episode_fallback_enabled")
+    internal val streamAutoPlayFallbackOnFailureKey = booleanPreferencesKey("stream_auto_play_fallback_on_failure")
+    internal val streamAutoPlayFallbackMaxSourcesKey = intPreferencesKey("stream_auto_play_fallback_max_sources")
+    internal val streamAutoPlayFallbackStartupTimeoutSecondsKey =
         intPreferencesKey("stream_auto_play_fallback_startup_timeout_seconds")
-    private val streamAutoPlayPreferBingeGroupForNextEpisodeKey = booleanPreferencesKey("stream_auto_play_prefer_bingegroup_next_episode")
-    private val streamAutoPlayReuseBingeGroupKey = booleanPreferencesKey("stream_auto_play_reuse_binge_group")
-    private val streamAutoPlayTimeoutSecondsKey = intPreferencesKey("stream_auto_play_timeout_seconds")
-    private val preloadNextEpisodeSourcesKey = booleanPreferencesKey("preload_next_episode_sources")
-    private val searchSourcesBeforePlayKey = booleanPreferencesKey("search_sources_before_play")
-    private val stillWatchingEnabledKey = booleanPreferencesKey("still_watching_enabled")
-    private val stillWatchingEpisodeThresholdKey = intPreferencesKey("still_watching_episode_threshold")
-    private val nextEpisodeThresholdModeKey = stringPreferencesKey("next_episode_threshold_mode")
+    internal val streamAutoPlayPreferBingeGroupForNextEpisodeKey = booleanPreferencesKey("stream_auto_play_prefer_bingegroup_next_episode")
+    internal val streamAutoPlayReuseBingeGroupKey = booleanPreferencesKey("stream_auto_play_reuse_binge_group")
+    internal val streamAutoPlayTimeoutSecondsKey = intPreferencesKey("stream_auto_play_timeout_seconds")
+    internal val preloadNextEpisodeSourcesKey = booleanPreferencesKey("preload_next_episode_sources")
+    // Best Match replaced "Search Sources Before Play"; the old key is read so an earlier "off" carries over.
+    internal val bestMatchKey = booleanPreferencesKey("best_match")
+    private val searchSourcesBeforePlayLegacyKey = booleanPreferencesKey("search_sources_before_play")
+    private val migrationAutoPlayBestQualityDefaultDoneKey = booleanPreferencesKey("migration_auto_play_best_quality_default_done")
+    internal val stillWatchingEnabledKey = booleanPreferencesKey("still_watching_enabled")
+    internal val stillWatchingEpisodeThresholdKey = intPreferencesKey("still_watching_episode_threshold")
+    internal val nextEpisodeThresholdModeKey = stringPreferencesKey("next_episode_threshold_mode")
     private val nextEpisodeThresholdPercentLegacyKey = intPreferencesKey("next_episode_threshold_percent")
     private val nextEpisodeThresholdMinutesBeforeEndLegacyKey = intPreferencesKey("next_episode_threshold_minutes_before_end")
-    private val nextEpisodeThresholdPercentKey = floatPreferencesKey("next_episode_threshold_percent_v2")
-    private val nextEpisodeThresholdMinutesBeforeEndKey = floatPreferencesKey("next_episode_threshold_minutes_before_end_v2")
-    private val streamReuseLastLinkEnabledKey = booleanPreferencesKey("stream_reuse_last_link_enabled")
-    private val streamReuseLastLinkCacheHoursKey = intPreferencesKey("stream_reuse_last_link_cache_hours")
-    private val externalPlayerForwardSubtitlesKey = booleanPreferencesKey("external_player_forward_subtitles")
-    private val externalPlayerSendSkipSegmentsKey = booleanPreferencesKey("external_player_send_skip_segments")
-    private val subtitleOrganizationModeKey = stringPreferencesKey("subtitle_organization_mode")
+    internal val nextEpisodeThresholdPercentKey = floatPreferencesKey("next_episode_threshold_percent_v2")
+    internal val nextEpisodeThresholdMinutesBeforeEndKey = floatPreferencesKey("next_episode_threshold_minutes_before_end_v2")
+    internal val streamReuseLastLinkEnabledKey = booleanPreferencesKey("stream_reuse_last_link_enabled")
+    internal val streamReuseLastLinkCacheHoursKey = intPreferencesKey("stream_reuse_last_link_cache_hours")
+    internal val externalPlayerForwardSubtitlesKey = booleanPreferencesKey("external_player_forward_subtitles")
+    internal val externalPlayerSendSkipSegmentsKey = booleanPreferencesKey("external_player_send_skip_segments")
+    internal val subtitleOrganizationModeKey = stringPreferencesKey("subtitle_organization_mode")
 
     // Network Keys
-    private val vodCacheEnabledKey = booleanPreferencesKey("vod_cache_enabled")
-    private val vodCacheSizeModeKey = stringPreferencesKey("vod_cache_size_mode")
-    private val vodCacheSizeMbKey = intPreferencesKey("vod_cache_size_mb")
-    private val useParallelConnectionsKey = booleanPreferencesKey("use_parallel_connections")
-    private val bufferEngineEnabledKey = booleanPreferencesKey("buffer_engine_enabled")
-    private val adaptiveVodBufferEnabledKey = booleanPreferencesKey("adaptive_vod_buffer_enabled")
-    private val parallelNetworkEnabledKey = booleanPreferencesKey("parallel_network_enabled")
-    private val allowLargeTargetBufferKey = booleanPreferencesKey("allow_large_target_buffer")
-    private val bufferBudgetManagedKey = booleanPreferencesKey("buffer_budget_managed")
-    private val parallelConnectionCountKey = intPreferencesKey("parallel_connection_count")
-    private val parallelChunkSizeMbKey = intPreferencesKey("parallel_chunk_size_mb")
-    private val parallelChunkSizeKbKey = intPreferencesKey("parallel_chunk_size_kb")
-    private val enableHttp2Key = booleanPreferencesKey("enable_http2")
+    internal val vodCacheEnabledKey = booleanPreferencesKey("vod_cache_enabled")
+    internal val vodCacheSizeModeKey = stringPreferencesKey("vod_cache_size_mode")
+    internal val vodCacheSizeMbKey = intPreferencesKey("vod_cache_size_mb")
+    internal val useParallelConnectionsKey = booleanPreferencesKey("use_parallel_connections")
+    internal val bufferEngineEnabledKey = booleanPreferencesKey("buffer_engine_enabled")
+    internal val adaptiveVodBufferEnabledKey = booleanPreferencesKey("adaptive_vod_buffer_enabled")
+    internal val parallelNetworkEnabledKey = booleanPreferencesKey("parallel_network_enabled")
+    internal val allowLargeTargetBufferKey = booleanPreferencesKey("allow_large_target_buffer")
+    internal val bufferBudgetManagedKey = booleanPreferencesKey("buffer_budget_managed")
+    internal val parallelConnectionCountKey = intPreferencesKey("parallel_connection_count")
+    internal val parallelChunkSizeMbKey = intPreferencesKey("parallel_chunk_size_mb")
+    internal val parallelChunkSizeKbKey = intPreferencesKey("parallel_chunk_size_kb")
+    internal val enableHttp2Key = booleanPreferencesKey("enable_http2")
     private val lastPlaybackDiagnosticsKey = stringPreferencesKey("last_playback_diagnostics_json")
 
-    private val enableBufferLogsKey = booleanPreferencesKey("enable_buffer_logs")
-    private val resizeModeKey = intPreferencesKey("resize_mode")
+    internal val enableBufferLogsKey = booleanPreferencesKey("enable_buffer_logs")
+    internal val resizeModeKey = intPreferencesKey("resize_mode")
 
     // Subtitle style keys
-    private val subtitlePreferredLanguageKey = stringPreferencesKey("subtitle_preferred_language")
-    private val subtitleSecondaryLanguageKey = stringPreferencesKey("subtitle_secondary_language")
-    private val subtitleUseForcedSubtitlesKey = booleanPreferencesKey("subtitle_use_forced_subtitles")
-    private val subtitleShowOnlyPreferredLanguagesKey = booleanPreferencesKey("subtitle_show_only_preferred_languages")
-    private val subtitleStripSdhKey = booleanPreferencesKey("subtitle_strip_sdh")
+    internal val subtitlePreferredLanguageKey = stringPreferencesKey("subtitle_preferred_language")
+    internal val subtitleSecondaryLanguageKey = stringPreferencesKey("subtitle_secondary_language")
+    internal val subtitleUseForcedSubtitlesKey = booleanPreferencesKey("subtitle_use_forced_subtitles")
+    internal val subtitleShowOnlyPreferredLanguagesKey = booleanPreferencesKey("subtitle_show_only_preferred_languages")
+    internal val subtitleStripSdhKey = booleanPreferencesKey("subtitle_strip_sdh")
     private val subtitlesOnRewindKey = booleanPreferencesKey("subtitles_on_rewind")
-    private val subtitleSizeKey = intPreferencesKey("subtitle_size")
-    private val subtitleVerticalOffsetKey = intPreferencesKey("subtitle_vertical_offset")
-    private val subtitleBoldKey = booleanPreferencesKey("subtitle_bold")
-    private val subtitleTextColorKey = intPreferencesKey("subtitle_text_color")
-    private val subtitleBackgroundColorKey = intPreferencesKey("subtitle_background_color")
-    private val subtitleOutlineEnabledKey = booleanPreferencesKey("subtitle_outline_enabled")
-    private val subtitleOutlineColorKey = intPreferencesKey("subtitle_outline_color")
-    private val subtitleOutlineWidthKey = intPreferencesKey("subtitle_outline_width")
-    private val subtitleHdrStyleEnabledKey = booleanPreferencesKey("subtitle_hdr_style_enabled")
-    private val subtitleHdrTextColorKey = intPreferencesKey("subtitle_hdr_text_color")
-    private val subtitleHdrBrightnessKey = intPreferencesKey("subtitle_hdr_brightness")
-    private val subtitleHdrDimPlayerControlsKey = booleanPreferencesKey("subtitle_hdr_dim_player_controls")
-    private val subtitleFontIdKey = stringPreferencesKey("subtitle_font_id")
-    private val subtitleBackgroundRadiusKey = intPreferencesKey("subtitle_background_radius")
-    private val subtitleShadowEnabledKey = booleanPreferencesKey("subtitle_shadow_enabled")
-    private val subtitleShadowOpacityKey = intPreferencesKey("subtitle_shadow_opacity")
-    private val subtitleShadowSizeKey = intPreferencesKey("subtitle_shadow_size")
-    private val subtitleCustomizeAssKey = booleanPreferencesKey("subtitle_customize_ass")
-    private val assSubtitleSizeKey = intPreferencesKey("ass_subtitle_size")
-    private val assSubtitleVerticalOffsetKey = intPreferencesKey("ass_subtitle_vertical_offset")
-    private val assSubtitleBoldKey = booleanPreferencesKey("ass_subtitle_bold")
-    private val assSubtitleTextColorKey = intPreferencesKey("ass_subtitle_text_color")
-    private val assSubtitleBackgroundColorKey = intPreferencesKey("ass_subtitle_background_color")
-    private val assSubtitleOutlineEnabledKey = booleanPreferencesKey("ass_subtitle_outline_enabled")
-    private val assSubtitleOutlineColorKey = intPreferencesKey("ass_subtitle_outline_color")
-    private val assSubtitleOutlineWidthKey = intPreferencesKey("ass_subtitle_outline_width")
-    private val assSubtitleFontIdKey = stringPreferencesKey("ass_subtitle_font_id")
-    private val assSubtitleBackgroundRadiusKey = intPreferencesKey("ass_subtitle_background_radius")
-    private val assSubtitleShadowEnabledKey = booleanPreferencesKey("ass_subtitle_shadow_enabled")
-    private val assSubtitleShadowOpacityKey = intPreferencesKey("ass_subtitle_shadow_opacity")
-    private val assSubtitleShadowSizeKey = intPreferencesKey("ass_subtitle_shadow_size")
+    internal val subtitleSizeKey = intPreferencesKey("subtitle_size")
+    internal val subtitleVerticalOffsetKey = intPreferencesKey("subtitle_vertical_offset")
+    internal val subtitleBoldKey = booleanPreferencesKey("subtitle_bold")
+    internal val subtitleTextColorKey = intPreferencesKey("subtitle_text_color")
+    internal val subtitleBackgroundColorKey = intPreferencesKey("subtitle_background_color")
+    internal val subtitleOutlineEnabledKey = booleanPreferencesKey("subtitle_outline_enabled")
+    internal val subtitleOutlineColorKey = intPreferencesKey("subtitle_outline_color")
+    internal val subtitleOutlineWidthKey = intPreferencesKey("subtitle_outline_width")
+    internal val subtitleHdrStyleEnabledKey = booleanPreferencesKey("subtitle_hdr_style_enabled")
+    internal val subtitleHdrTextColorKey = intPreferencesKey("subtitle_hdr_text_color")
+    internal val subtitleHdrBrightnessKey = intPreferencesKey("subtitle_hdr_brightness")
+    internal val subtitleHdrDimPlayerControlsKey = booleanPreferencesKey("subtitle_hdr_dim_player_controls")
+    internal val subtitleFontIdKey = stringPreferencesKey("subtitle_font_id")
+    internal val subtitleBackgroundRadiusKey = intPreferencesKey("subtitle_background_radius")
+    internal val subtitleShadowEnabledKey = booleanPreferencesKey("subtitle_shadow_enabled")
+    internal val subtitleShadowOpacityKey = intPreferencesKey("subtitle_shadow_opacity")
+    internal val subtitleShadowSizeKey = intPreferencesKey("subtitle_shadow_size")
+    internal val subtitleCustomizeAssKey = booleanPreferencesKey("subtitle_customize_ass")
+    internal val assSubtitleSizeKey = intPreferencesKey("ass_subtitle_size")
+    internal val assSubtitleVerticalOffsetKey = intPreferencesKey("ass_subtitle_vertical_offset")
+    internal val assSubtitleBoldKey = booleanPreferencesKey("ass_subtitle_bold")
+    internal val assSubtitleTextColorKey = intPreferencesKey("ass_subtitle_text_color")
+    internal val assSubtitleBackgroundColorKey = intPreferencesKey("ass_subtitle_background_color")
+    internal val assSubtitleOutlineEnabledKey = booleanPreferencesKey("ass_subtitle_outline_enabled")
+    internal val assSubtitleOutlineColorKey = intPreferencesKey("ass_subtitle_outline_color")
+    internal val assSubtitleOutlineWidthKey = intPreferencesKey("ass_subtitle_outline_width")
+    internal val assSubtitleFontIdKey = stringPreferencesKey("ass_subtitle_font_id")
+    internal val assSubtitleBackgroundRadiusKey = intPreferencesKey("ass_subtitle_background_radius")
+    internal val assSubtitleShadowEnabledKey = booleanPreferencesKey("ass_subtitle_shadow_enabled")
+    internal val assSubtitleShadowOpacityKey = intPreferencesKey("ass_subtitle_shadow_opacity")
+    internal val assSubtitleShadowSizeKey = intPreferencesKey("ass_subtitle_shadow_size")
     private val subtitleCustomFontIdKey = stringPreferencesKey("subtitle_custom_font_id")
 
     // Buffer settings keys
-    private val minBufferMsKey = intPreferencesKey("min_buffer_ms")
-    private val maxBufferMsKey = intPreferencesKey("max_buffer_ms")
-    private val bufferForPlaybackMsKey = intPreferencesKey("buffer_for_playback_ms")
-    private val bufferForPlaybackAfterRebufferMsKey = intPreferencesKey("buffer_for_playback_after_rebuffer_ms")
-    private val targetBufferSizeMbKey = intPreferencesKey("target_buffer_size_mb")
-    private val backBufferDurationMsKey = intPreferencesKey("back_buffer_duration_ms")
-    private val retainBackBufferFromKeyframeKey = booleanPreferencesKey("retain_back_buffer_from_keyframe")
-    private val nuvioPerformanceModeEnabledKey = booleanPreferencesKey("nuvio_performance_mode_enabled")
+    internal val minBufferMsKey = intPreferencesKey("min_buffer_ms")
+    internal val maxBufferMsKey = intPreferencesKey("max_buffer_ms")
+    internal val bufferForPlaybackMsKey = intPreferencesKey("buffer_for_playback_ms")
+    internal val bufferForPlaybackAfterRebufferMsKey = intPreferencesKey("buffer_for_playback_after_rebuffer_ms")
+    internal val targetBufferSizeMbKey = intPreferencesKey("target_buffer_size_mb")
+    internal val backBufferDurationMsKey = intPreferencesKey("back_buffer_duration_ms")
+    internal val retainBackBufferFromKeyframeKey = booleanPreferencesKey("retain_back_buffer_from_keyframe")
+    internal val nuvioPerformanceModeEnabledKey = booleanPreferencesKey("nuvio_performance_mode_enabled")
 
     private val migrationLoadControlDefaultsAlignedDoneKey = booleanPreferencesKey("migration_load_control_defaults_aligned_done")
     private val migrationLoadControlDefaultsRetunedDoneKey = booleanPreferencesKey("migration_load_control_defaults_retuned_done")
@@ -886,8 +243,22 @@ class PlayerSettingsDataStore @Inject constructor(
         }
     }
 
+    /** True until the app is first updated: only a fresh install has these two times equal. */
+    private fun isFreshInstall(): Boolean = runCatching {
+        val info = context.packageManager.getPackageInfo(context.packageName, 0)
+        info.firstInstallTime == info.lastUpdateTime
+    }.getOrDefault(false)
+
     internal suspend fun migrateProfile(profileId: Int) {
         factory.get(profileId, FEATURE).edit { prefs ->
+                // Best quality auto-play is the default on a new install; anyone updating keeps what they have.
+                if (prefs[migrationAutoPlayBestQualityDefaultDoneKey] != true) {
+                    if (prefs[streamAutoPlayModeKey] == null && isFreshInstall()) {
+                        prefs[streamAutoPlayModeKey] = StreamAutoPlayMode.QUALITY_RANK.name
+                    }
+                    prefs[migrationAutoPlayBestQualityDefaultDoneKey] = true
+                }
+
                 val loadControlMigrated = prefs[migrationLoadControlDefaultsAlignedDoneKey] ?: false
                 if (!loadControlMigrated) {
                     val currentMin = prefs[minBufferMsKey]
@@ -1239,7 +610,7 @@ class PlayerSettingsDataStore @Inject constructor(
                     prefs[streamAutoPlayTimeoutSecondsKey]
                 ),
                 preloadNextEpisodeSources = prefs[preloadNextEpisodeSourcesKey] ?: true,
-                searchSourcesBeforePlay = prefs[searchSourcesBeforePlayKey] ?: true,
+                bestMatch = prefs[bestMatchKey] ?: prefs[searchSourcesBeforePlayLegacyKey] ?: true,
                 stillWatchingEnabled = prefs[stillWatchingEnabledKey] ?: false,
                 stillWatchingEpisodeThreshold = prefs[stillWatchingEpisodeThresholdKey]
                     ?.coerceIn(
@@ -1331,7 +702,7 @@ class PlayerSettingsDataStore @Inject constructor(
                         hdrTextColor = prefs[subtitleHdrTextColorKey] ?: Color.White.toArgb(),
                         hdrBrightness = prefs[subtitleHdrBrightnessKey] ?: SubtitleStyleSettings.HDR_BRIGHTNESS_DEFAULT,
                         hdrDimPlayerControls = prefs[subtitleHdrDimPlayerControlsKey] ?: false,
-                        fontId = prefs[subtitleFontIdKey] ?: SubtitleFonts.DEFAULT,
+                        fontId = SubtitleFontStore.get(context).currentId(prefs[subtitleFontIdKey] ?: SubtitleFonts.DEFAULT),
                         backgroundRadius = (prefs[subtitleBackgroundRadiusKey] ?: 0)
                             .coerceIn(0, SubtitleStyleSettings.BACKGROUND_RADIUS_MAX),
                         shadowEnabled = prefs[subtitleShadowEnabledKey] ?: false,
@@ -1395,18 +766,6 @@ class PlayerSettingsDataStore @Inject constructor(
 
     // Player preference setter
 
-    suspend fun setPlayerPreference(preference: PlayerPreference) {
-        store().edit { prefs ->
-            prefs[playerPreferenceKey] = preference.name
-        }
-    }
-
-    suspend fun setInternalPlayerEngine(engine: InternalPlayerEngine) {
-        store().edit { prefs ->
-            prefs[internalPlayerEngineKey] = engine.name
-        }
-    }
-
     suspend fun setAutoSwitchInternalPlayerOnError(enabled: Boolean) {
         store().edit { prefs ->
             prefs[autoSwitchInternalPlayerOnErrorKey] = enabled
@@ -1415,535 +774,10 @@ class PlayerSettingsDataStore @Inject constructor(
 
     // Audio settings setters
 
-    suspend fun setDecoderPriority(priority: Int) {
-        store().edit { prefs ->
-            prefs[decoderPriorityKey] = priority.coerceIn(0, 2)
-        }
-    }
-
-    suspend fun setDownmixEnabled(enabled: Boolean) {
-        store().edit { prefs ->
-            prefs[downmixEnabledKey] = enabled
-        }
-    }
-
-    suspend fun setAudioOutputChannels(channels: AudioOutputChannels) {
-        store().edit { prefs ->
-            prefs[downmixEnabledKey] = true
-            prefs[audioOutputChannelsKey] = channels.settingValue
-        }
-    }
-
-    suspend fun setMaintainOriginalAudioOnDownmix(enabled: Boolean) {
-        store().edit { prefs ->
-            prefs[downmixEnabledKey] = true
-            prefs[maintainOriginalAudioOnDownmixKey] = enabled
-        }
-    }
-
-    suspend fun setDownmixLfeLevel(level: DownmixLfeLevel) {
-        store().edit { prefs ->
-            prefs[downmixLfeLevelKey] = level.settingValue
-        }
-    }
-
-    suspend fun setTunnelingEnabled(enabled: Boolean) {
-        store().edit { prefs ->
-            prefs[tunnelingEnabledKey] = enabled
-        }
-    }
-
-    suspend fun setForceOpticalPassthrough(enabled: Boolean) {
-        store().edit { prefs ->
-            prefs[forceOpticalPassthroughKey] = enabled
-        }
-    }
-
-    suspend fun setSkipSilence(enabled: Boolean) {
-        store().edit { prefs ->
-            prefs[skipSilenceKey] = enabled
-        }
-    }
-
-    suspend fun setNightMode(mode: NightMode) {
-        store().edit { prefs ->
-            prefs[nightModeKey] = mode.settingValue
-        }
-    }
-
-    suspend fun setAudioAmplificationDb(db: Int) {
-        store().edit { prefs ->
-            prefs[audioAmplificationDbKey] = db.coerceIn(
-                AUDIO_AMPLIFICATION_DB_MIN,
-                AUDIO_AMPLIFICATION_DB_MAX
-            )
-        }
-    }
-
-    suspend fun setCenterMixLevelDb(db: Int) {
-        store().edit { prefs ->
-            prefs[centerMixLevelDbKey] = db.coerceIn(
-                CENTER_MIX_LEVEL_DB_MIN,
-                CENTER_MIX_LEVEL_DB_MAX
-            )
-        }
-    }
-
-    suspend fun setPersistAudioAmplification(
-        enabled: Boolean,
-        dbToPersist: Int? = null,
-        centerMixDbToPersist: Int? = null
-    ) {
-        store().edit { prefs ->
-            prefs[persistAudioAmplificationKey] = enabled
-            if (enabled && dbToPersist != null) {
-                prefs[audioAmplificationDbKey] = dbToPersist.coerceIn(
-                    AUDIO_AMPLIFICATION_DB_MIN,
-                    AUDIO_AMPLIFICATION_DB_MAX
-                )
-            }
-            if (enabled && centerMixDbToPersist != null) {
-                prefs[centerMixLevelDbKey] = centerMixDbToPersist.coerceIn(
-                    CENTER_MIX_LEVEL_DB_MIN,
-                    CENTER_MIX_LEVEL_DB_MAX
-                )
-            }
-        }
-    }
-
-    suspend fun setRememberVideoZoom(enabled: Boolean) {
-        store().edit { prefs ->
-            prefs[rememberVideoZoomKey] = enabled
-        }
-    }
-
-    suspend fun setRememberAudioDelayPerDevice(enabled: Boolean) {
-        store().edit { prefs ->
-            prefs[rememberAudioDelayPerDeviceKey] = enabled
-        }
-    }
-
-    suspend fun setPreferredAudioLanguage(language: String) {
-        store().edit { it[preferredAudioLanguageKey] = normalizeSelectableLanguageCode(language.ifBlank { AudioLanguageOption.DEVICE }) }
-    }
-
-    suspend fun setNotflixPlayerButtons(ids: List<String>, profileId: Int = profileManager.activeProfileId.value) {
-        val normalized = com.nuvio.tv.domain.model.NotflixPlayerActions.normalize(ids)
-        store(profileId).edit { it[notflixPlayerButtonsKey] = normalized.joinToString(",") }
-    }
-
-    fun activeProfileId(): Int = profileManager.activeProfileId.value
-
-    suspend fun setSecondaryPreferredAudioLanguage(language: String?) {
-        store().edit { prefs ->
-            val normalizedLanguage = language?.takeIf { it.isNotBlank() }?.let(::normalizeSecondaryAudioLanguageCode)
-            if (normalizedLanguage != null) prefs[secondaryPreferredAudioLanguageKey] = normalizedLanguage
-            else prefs.remove(secondaryPreferredAudioLanguageKey)
-        }
-    }
-
-    suspend fun setPauseOverlayEnabled(enabled: Boolean) {
-        store().edit { prefs ->
-            prefs[pauseOverlayEnabledKey] = enabled
-        }
-    }
-
-    suspend fun setOsdClockEnabled(enabled: Boolean) {
-        store().edit { prefs ->
-            prefs[osdClockEnabledKey] = enabled
-        }
-    }
-
-    suspend fun setSkipIntroEnabled(enabled: Boolean) {
-        store().edit { prefs ->
-            prefs[skipIntroEnabledKey] = enabled
-        }
-    }
-
-    suspend fun setParentalGuideEnabled(enabled: Boolean) {
-        store().edit { prefs ->
-            prefs[parentalGuideEnabledKey] = enabled
-        }
-    }
-
-    suspend fun setAutoSkipSegmentTypeEnabled(segmentType: AutoSkipSegmentType, enabled: Boolean) {
-        store().edit { prefs ->
-            val current = prefs[autoSkipSegmentTypesKey]
-                ?.mapNotNull(AutoSkipSegmentType::fromStoredValue)
-                ?.toSet()
-                ?: emptySet()
-            val updated = if (enabled) current + segmentType else current - segmentType
-            prefs[autoSkipSegmentTypesKey] = updated.map { it.storedValue }.toSet()
-        }
-    }
-
-    suspend fun setLoadingOverlayEnabled(enabled: Boolean) {
-        store().edit { prefs ->
-            prefs[loadingOverlayEnabledKey] = enabled
-        }
-    }
-
-    suspend fun setShowPlayerLoadingStatus(enabled: Boolean) {
-        store().edit { prefs ->
-            prefs[showPlayerLoadingStatusKey] = enabled
-        }
-    }
-
-    suspend fun setPlaybackIssueReportsEnabled(enabled: Boolean) {
-        store().edit { prefs ->
-            prefs[playbackIssueReportsEnabledKey] = enabled
-        }
-    }
-
-    suspend fun setFrameRateMatchingMode(mode: FrameRateMatchingMode) {
-        store().edit { prefs ->
-            prefs[frameRateMatchingModeKey] = mode.name
-            prefs[frameRateMatchingKey] = mode != FrameRateMatchingMode.OFF
-        }
-    }
-
-    suspend fun setEnableBufferLogs(enabled: Boolean) {
-        store().edit { prefs ->
-            prefs[enableBufferLogsKey] = enabled
-        }
-    }
-
-    suspend fun setResolutionMatchingEnabled(enabled: Boolean) {
-        store().edit { prefs ->
-            prefs[resolutionMatchingEnabledKey] = enabled
-        }
-    }
-
-    suspend fun setFrameRateMatching(enabled: Boolean) {
-        setFrameRateMatchingMode(
-            if (enabled) FrameRateMatchingMode.START_STOP else FrameRateMatchingMode.OFF
-        )
-    }
-
-    suspend fun setStreamAutoPlayMode(mode: StreamAutoPlayMode) {
-        store().edit { prefs ->
-            prefs[streamAutoPlayModeKey] = mode.name
-        }
-    }
-
-    suspend fun setStreamListSort(sort: StreamListSort) {
-        store().edit { prefs -> prefs[streamListSortKey] = sort.name }
-    }
-
-    suspend fun setStreamQualityRules(rules: com.nuvio.tv.domain.model.DebridStreamPreferences) {
-        store().edit { prefs -> prefs[streamQualityRulesKey] = com.nuvio.tv.core.player.QualityRulesJson.encode(rules) }
-    }
-
-    suspend fun setStreamLowQualityGroups(value: com.nuvio.tv.core.player.LowQualityGroups) {
-        store().edit { prefs -> prefs[streamLowQualityGroupsKey] = value.name }
-    }
-
-    /** Back to the recommended Quality rules. */
-    suspend fun resetStreamQualityRules() {
-        store().edit { prefs ->
-            prefs.remove(streamQualityRulesKey)
-            prefs.remove(streamLowQualityGroupsKey)
-        }
-    }
-
-    suspend fun setStreamAutoPlaySource(source: StreamAutoPlaySource) {
-        store().edit { prefs ->
-            prefs[streamAutoPlaySourceKey] = source.name
-        }
-    }
-
-    suspend fun setStreamAutoPlaySelectedAddons(addons: Set<String>) {
-        store().edit { prefs ->
-            prefs[streamAutoPlaySelectedAddonsKey] = addons
-        }
-    }
-
-    suspend fun setStreamAutoPlaySelectedPlugins(plugins: Set<String>) {
-        store().edit { prefs ->
-            prefs[streamAutoPlaySelectedPluginsKey] = plugins
-        }
-    }
-
-    suspend fun setStreamAutoPlayRegex(regex: String) {
-        store().edit { prefs ->
-            prefs[streamAutoPlayRegexKey] = regex.trim()
-        }
-    }
-
-    suspend fun setStreamAutoPlayPriorityConfig(config: StreamAutoPlayPriorityConfig) {
-        store().edit { prefs ->
-            prefs[streamAutoPlayPriorityConfigKey] = encodeStreamAutoPlayPriorityConfig(config)
-        }
-    }
-
-    /** The saved config wins; older installs only have the pair list, which is read exactly as before. */
-    private fun priorityRulesFrom(prefs: androidx.datastore.preferences.core.Preferences): List<StreamAutoPlayPriorityRule> =
-        decodeStreamAutoPlayPriorityConfig(prefs[streamAutoPlayPriorityConfigKey])?.toRules()
-            ?: decodeStreamAutoPlayPriorityList(prefs[streamAutoPlayPriorityListKey])
-
-    private fun priorityConfigFrom(prefs: androidx.datastore.preferences.core.Preferences): StreamAutoPlayPriorityConfig =
-        decodeStreamAutoPlayPriorityConfig(prefs[streamAutoPlayPriorityConfigKey])
-            ?: StreamAutoPlayPriorityConfig.fromRules(decodeStreamAutoPlayPriorityList(prefs[streamAutoPlayPriorityListKey]))
-
-    suspend fun setPostPlayRecommendationsEnabled(enabled: Boolean) {
-        store().edit { prefs ->
-            prefs[postPlayRecommendationsEnabledKey] = enabled
-        }
-    }
-
-    suspend fun setPostPlayMovieThresholdPercent(percent: Int) {
-        store().edit { prefs ->
-            prefs[postPlayMovieThresholdPercentKey] = percent.coerceIn(
-                PlayerSettings.MIN_POST_PLAY_MOVIE_THRESHOLD_PERCENT,
-                PlayerSettings.MAX_POST_PLAY_MOVIE_THRESHOLD_PERCENT
-            )
-        }
-    }
-
-    suspend fun setStreamAutoPlayNextEpisodeEnabled(enabled: Boolean) {
-        store().edit { prefs ->
-            prefs[streamAutoPlayNextEpisodeEnabledKey] = enabled
-        }
-    }
-
-    suspend fun setStreamAutoPlayNextEpisodeFallbackEnabled(enabled: Boolean) {
-        store().edit { prefs ->
-            prefs[streamAutoPlayNextEpisodeFallbackEnabledKey] = enabled
-        }
-    }
-
-    suspend fun setStreamAutoPlayFallbackOnFailure(enabled: Boolean) {
-        store().edit { prefs ->
-            prefs[streamAutoPlayFallbackOnFailureKey] = enabled
-        }
-    }
-
-    suspend fun setStreamAutoPlayFallbackMaxSources(count: Int) {
-        store().edit { prefs ->
-            prefs[streamAutoPlayFallbackMaxSourcesKey] = count.coerceIn(
-                PlayerSettings.MIN_SOURCE_FALLBACK_MAX_SOURCES,
-                PlayerSettings.MAX_SOURCE_FALLBACK_MAX_SOURCES
-            )
-        }
-    }
-
-    suspend fun setStreamAutoPlayFallbackStartupTimeoutSeconds(seconds: Int) {
-        store().edit { prefs ->
-            prefs[streamAutoPlayFallbackStartupTimeoutSecondsKey] = seconds.coerceIn(
-                PlayerSettings.MIN_SOURCE_STARTUP_TIMEOUT_SECONDS,
-                PlayerSettings.MAX_SOURCE_STARTUP_TIMEOUT_SECONDS
-            )
-        }
-    }
-
-    suspend fun setStreamAutoPlayPreferBingeGroupForNextEpisode(enabled: Boolean) {
-        store().edit { prefs ->
-            prefs[streamAutoPlayPreferBingeGroupForNextEpisodeKey] = enabled
-        }
-    }
-
-    suspend fun setStreamAutoPlayReuseBingeGroup(enabled: Boolean) {
-        store().edit { prefs ->
-            prefs[streamAutoPlayReuseBingeGroupKey] = enabled
-        }
-    }
-
-    suspend fun setStreamAutoPlayTimeoutSeconds(seconds: Int) {
-        store().edit { prefs ->
-            prefs[streamAutoPlayTimeoutSecondsKey] = PlayerSettings.applyLegacyTimeoutSentinelMigration(seconds)
-        }
-    }
-
-    suspend fun setPreloadNextEpisodeSources(enabled: Boolean) {
-        store().edit { prefs ->
-            prefs[preloadNextEpisodeSourcesKey] = enabled
-        }
-    }
-
-    suspend fun setSearchSourcesBeforePlay(enabled: Boolean) {
-        store().edit { prefs -> prefs[searchSourcesBeforePlayKey] = enabled }
-    }
-
-    suspend fun setStillWatchingEnabled(enabled: Boolean) {
-        store().edit { prefs ->
-            prefs[stillWatchingEnabledKey] = enabled
-        }
-    }
-
-    suspend fun setStillWatchingEpisodeThreshold(threshold: Int) {
-        store().edit { prefs ->
-            prefs[stillWatchingEpisodeThresholdKey] = threshold.coerceIn(
-                PlayerSettings.MIN_STILL_WATCHING_EPISODE_THRESHOLD,
-                PlayerSettings.MAX_STILL_WATCHING_EPISODE_THRESHOLD
-            )
-        }
-    }
-
-    suspend fun setNextEpisodeThresholdMode(mode: NextEpisodeThresholdMode) {
-        store().edit { prefs ->
-            prefs[nextEpisodeThresholdModeKey] = mode.name
-        }
-    }
-
-    suspend fun setNextEpisodeThresholdPercent(percent: Float) {
-        store().edit { prefs ->
-            prefs[nextEpisodeThresholdPercentKey] = normalizeHalfStep(
-                value = percent,
-                min = 80f,
-                max = 100f
-            )
-        }
-    }
-
-    suspend fun setNextEpisodeThresholdMinutesBeforeEnd(minutes: Float) {
-        store().edit { prefs ->
-            prefs[nextEpisodeThresholdMinutesBeforeEndKey] = normalizeHalfStep(
-                value = minutes,
-                min = 0f,
-                max = 3.5f
-            )
-        }
-    }
-
-    private fun normalizeHalfStep(value: Float, min: Float, max: Float): Float {
-        return (value.coerceIn(min, max) * 2f).roundToInt() / 2f
-    }
-
-    suspend fun setStreamReuseLastLinkEnabled(enabled: Boolean) {
-        store().edit { prefs ->
-            prefs[streamReuseLastLinkEnabledKey] = enabled
-        }
-    }
-
-    suspend fun setStreamReuseLastLinkCacheHours(hours: Int) {
-        store().edit { prefs ->
-            prefs[streamReuseLastLinkCacheHoursKey] = hours.coerceIn(1, 168)
-        }
-    }
-
-    suspend fun setExternalPlayerForwardSubtitles(enabled: Boolean) {
-        store().edit { prefs ->
-            prefs[externalPlayerForwardSubtitlesKey] = enabled
-        }
-    }
-
-    suspend fun setExternalPlayerSendSkipSegments(enabled: Boolean) {
-        store().edit { prefs ->
-            prefs[externalPlayerSendSkipSegmentsKey] = enabled
-        }
-    }
-
-    suspend fun setSubtitleOrganizationMode(mode: SubtitleOrganizationMode) {
-        store().edit { prefs ->
-            prefs[subtitleOrganizationModeKey] = mode.name
-        }
-    }
-    suspend fun setResizeMode(mode: Int) {
-        store().edit { prefs ->
-            prefs[resizeModeKey] = mode.coerceIn(0, 4)
-        }
-    }
-
-    private fun parseSubtitleOrganizationMode(value: String?): SubtitleOrganizationMode {
-        return when (value) { "BY_LANGUAGE" -> SubtitleOrganizationMode.BY_LANGUAGE; "BY_ADDON" -> SubtitleOrganizationMode.BY_ADDON; else -> SubtitleOrganizationMode.NONE }
-    }
-    private fun parseMpvHardwareDecodeMode(value: String?): MpvHardwareDecodeMode {
-        return when (value) { "AUTO_SAFE" -> MpvHardwareDecodeMode.AUTO_SAFE; "HARDWARE_COPY" -> MpvHardwareDecodeMode.HARDWARE_COPY; "DISABLED" -> MpvHardwareDecodeMode.DISABLED; "LEGACY_DIRECT_COPY" -> MpvHardwareDecodeMode.LEGACY_DIRECT_COPY; else -> MpvHardwareDecodeMode.HARDWARE_DIRECT }
-    }
-
-    private fun normalizeSelectableLanguageCode(language: String): String {
-        val code = language.trim().lowercase()
-        return when (code) {
-            "pt-br", "pt_br", "br", "pob" -> "pt-br"
-            "pt-pt", "pt_pt", "por" -> "pt"
-            "forced", "force", "forc" -> SUBTITLE_LANGUAGE_FORCED
-            "iw", "heb", "hbo" -> "he"
-            "zh-cn", "zh_cn" -> "zh-CN"
-            "zh-tw", "zh_tw" -> "zh-TW"
-            "en-au", "en_au" -> "en-AU"
-            "en-ca", "en_ca" -> "en-CA"
-            "en-gb", "en_gb" -> "en-GB"
-            else -> code
-        }
-    }
-
-    private fun normalizeSecondaryAudioLanguageCode(language: String): String? {
-        val normalized = normalizeSelectableLanguageCode(language)
-        return when (normalized) {
-            AudioLanguageOption.DEFAULT,
-            AudioLanguageOption.DEVICE,
-            SUBTITLE_LANGUAGE_FORCED -> null
-            else -> normalized
-        }
-    }
-
-    private data class ResolvedSubtitlePreferredLanguage(
+    internal data class ResolvedSubtitlePreferredLanguage(
         val languageCode: String,
         val isSystemDefault: Boolean
     )
-
-    private fun resolveDeviceSubtitleLanguage(): String {
-        val locale = if (android.os.Build.VERSION.SDK_INT >= 24) {
-            android.content.res.Resources.getSystem().configuration.locales[0]
-        } else {
-            @Suppress("DEPRECATION")
-            android.content.res.Resources.getSystem().configuration.locale
-        }
-        
-        val rawLanguage = locale?.language.orEmpty()
-        val legacyMapped = when (rawLanguage) {
-            "iw" -> "he"
-            "in" -> "id"
-            "ji" -> "yi"
-            else -> rawLanguage
-        }
-        val country = locale?.country.orEmpty()
-
-        if (country.isNotBlank()) {
-            val regionSpecific = normalizeSelectableLanguageCode("$legacyMapped-$country")
-            if (AVAILABLE_SUBTITLE_LANGUAGES.any { it.code == regionSpecific }) {
-                return regionSpecific
-            }
-        }
-
-        val candidate = normalizeSelectableLanguageCode(legacyMapped)
-        val isSupported = candidate.isNotBlank() && AVAILABLE_SUBTITLE_LANGUAGES.any { it.code == candidate }
-        return if (isSupported) candidate else "en"
-    }
-
-    private fun resolveSubtitlePreferredLanguage(
-        preferredLanguage: String?,
-        secondaryLanguage: String?
-    ): ResolvedSubtitlePreferredLanguage {
-        val preferred = preferredLanguage?.let(::normalizeSelectableLanguageCode)
-        if (preferred == null || preferred == SubtitleLanguageOption.DEVICE) {
-            return ResolvedSubtitlePreferredLanguage(resolveDeviceSubtitleLanguage(), isSystemDefault = true)
-        }
-        if (preferred != SUBTITLE_LANGUAGE_FORCED) {
-            return ResolvedSubtitlePreferredLanguage(preferred, isSystemDefault = false)
-        }
-
-        val migratedFromForced = secondaryLanguage
-            ?.let(::normalizeSelectableLanguageCode)
-            ?.takeUnless { it == SUBTITLE_LANGUAGE_FORCED || it == "none" }
-        return if (migratedFromForced != null) {
-            ResolvedSubtitlePreferredLanguage(migratedFromForced, isSystemDefault = false)
-        } else {
-            ResolvedSubtitlePreferredLanguage(resolveDeviceSubtitleLanguage(), isSystemDefault = true)
-        }
-    }
-
-    suspend fun setMpvHardwareDecodeMode(mode: MpvHardwareDecodeMode) {
-        store().edit { prefs ->
-            prefs[mpvHardwareDecodeModeKey] = mode.name
-        }
-    }
-
-    suspend fun setMpvHi10pGnextSoftwareFallbackEnabled(enabled: Boolean) {
-        store().edit { prefs ->
-            prefs[mpvHi10pGnextSoftwareFallbackEnabledKey] = enabled
-        }
-    }
 
     /**
      * Set whether to use libass for ASS/SSA subtitle rendering
@@ -1954,42 +788,6 @@ class PlayerSettingsDataStore @Inject constructor(
         }
     }
 
-    /**
-     * Set the libass render type
-     */
-    suspend fun setLibassRenderType(renderType: LibassRenderType) {
-        store().edit { prefs ->
-            prefs[libassRenderTypeKey] = renderType.name
-        }
-    }
-
-    /**
-     * Set the libass subtitle render scale (resolution reduction for performance).
-     */
-    suspend fun setLibassRenderScale(scale: LibassRenderScale) {
-        store().edit { prefs ->
-            prefs[libassRenderScaleKey] = scale.name
-        }
-    }
-
-    /**
-     * Set the libass subtitle render mode (video effect vs overlay).
-     */
-    suspend fun setLibassRenderMode(mode: LibassRenderMode) {
-        store().edit { prefs ->
-            prefs[libassRenderModeKey] = mode.name
-        }
-    }
-
-    // Dolby Vision setters (libdovi conversion)
-    suspend fun setDv5ToDv81Enabled(enabled: Boolean) { store().edit { it[dv5ToDv81EnabledKey] = enabled } }
-    suspend fun setDv7ToDv81PreserveMappingEnabled(enabled: Boolean) { store().edit { it[dv7ToDv81PreserveMappingEnabledKey] = enabled } }
-    suspend fun setDv7HandlingMode(mode: Dv7HandlingMode) { store().edit { it[dv7HandlingModeKey] = mode.name } }
-    suspend fun setDv7LibdoviModeOverride(mode: Int) { store().edit { it[dv7LibdoviModeOverrideKey] = mode.coerceIn(-1, 4) } }
-    suspend fun setStripHdr10PlusSei(enabled: Boolean) { store().edit { it[stripHdr10PlusSeiKey] = enabled } }
-    suspend fun setExoChaptersEnabled(enabled: Boolean) { store().edit { it[exoChaptersEnabledKey] = enabled } }
-    suspend fun setChapterTitleEnabled(enabled: Boolean) { store().edit { it[chapterTitleEnabledKey] = enabled } }
-
     // Subtitle styles
     suspend fun setSubtitlePreferredLanguage(language: String) {
         store().edit { prefs ->
@@ -1997,138 +795,9 @@ class PlayerSettingsDataStore @Inject constructor(
             clearShowOnlyPreferredWithoutLanguage(prefs)
         }
     }
-    suspend fun setSubtitleSecondaryLanguage(language: String?) {
-        store().edit { prefs ->
-            val normalizedLanguage = language?.takeIf { it.isNotBlank() }?.let(::normalizeSelectableLanguageCode)
-            if (normalizedLanguage != null) prefs[subtitleSecondaryLanguageKey] = normalizedLanguage
-            else prefs.remove(subtitleSecondaryLanguageKey)
-            clearShowOnlyPreferredWithoutLanguage(prefs)
-        }
-    }
-
-    private fun clearShowOnlyPreferredWithoutLanguage(prefs: MutablePreferences) {
-        if (!isSubtitleLanguageChoice(prefs[subtitlePreferredLanguageKey] ?: SubtitleLanguageOption.DEVICE) &&
-            !isSubtitleLanguageChoice(prefs[subtitleSecondaryLanguageKey])
-        ) {
-            prefs[subtitleShowOnlyPreferredLanguagesKey] = false
-        }
-    }
     suspend fun setSubtitleSize(size: Int, ass: Boolean = false) {
         store().edit { it[if (ass) assSubtitleSizeKey else subtitleSizeKey] = size.coerceIn(50, 200) }
     }
-    suspend fun setSubtitleVerticalOffset(offset: Int, ass: Boolean = false) {
-        store().edit { it[if (ass) assSubtitleVerticalOffsetKey else subtitleVerticalOffsetKey] = offset.coerceIn(-20, 50) }
-    }
-    suspend fun setSubtitleBold(bold: Boolean, ass: Boolean = false) {
-        store().edit { it[if (ass) assSubtitleBoldKey else subtitleBoldKey] = bold }
-    }
-    suspend fun setSubtitleTextColor(color: Int, ass: Boolean = false) {
-        store().edit { it[if (ass) assSubtitleTextColorKey else subtitleTextColorKey] = color }
-    }
-    suspend fun setSubtitleBackgroundColor(color: Int, ass: Boolean = false) {
-        store().edit { it[if (ass) assSubtitleBackgroundColorKey else subtitleBackgroundColorKey] = color }
-    }
-    suspend fun setSubtitleOutlineEnabled(enabled: Boolean, ass: Boolean = false) {
-        store().edit { it[if (ass) assSubtitleOutlineEnabledKey else subtitleOutlineEnabledKey] = enabled }
-    }
-    suspend fun setSubtitleOutlineColor(color: Int, ass: Boolean = false) {
-        store().edit { it[if (ass) assSubtitleOutlineColorKey else subtitleOutlineColorKey] = color }
-    }
-    suspend fun setSubtitleOutlineWidth(width: Int, ass: Boolean = false) {
-        store().edit {
-            it[if (ass) assSubtitleOutlineWidthKey else subtitleOutlineWidthKey] = width.coerceIn(
-                SubtitleStyleSettings.OUTLINE_WIDTH_MIN,
-                SubtitleStyleSettings.OUTLINE_WIDTH_MAX
-            )
-        }
-    }
-    suspend fun setSubtitleCustomFontId(fontId: String?) {
-        store().edit { prefs ->
-            val clean = fontId?.trim()?.takeIf { it.isNotEmpty() }
-            if (clean == null) prefs.remove(subtitleCustomFontIdKey)
-            else prefs[subtitleCustomFontIdKey] = clean
-        }
-    }
-    suspend fun setSubtitleHdrStyleEnabled(enabled: Boolean) { store().edit { it[subtitleHdrStyleEnabledKey] = enabled } }
-    suspend fun setSubtitleHdrTextColor(color: Int) { store().edit { it[subtitleHdrTextColorKey] = color } }
-    suspend fun setSubtitleHdrDimPlayerControls(enabled: Boolean) {
-        store().edit { it[subtitleHdrDimPlayerControlsKey] = enabled }
-    }
-    suspend fun setSubtitleHdrBrightness(brightness: Int) {
-        store().edit {
-            it[subtitleHdrBrightnessKey] = brightness.coerceIn(
-                SubtitleStyleSettings.HDR_BRIGHTNESS_MIN,
-                SubtitleStyleSettings.HDR_BRIGHTNESS_MAX
-            )
-        }
-    }
-    suspend fun setSubtitleFontId(fontId: String, ass: Boolean = false) {
-        store().edit { it[if (ass) assSubtitleFontIdKey else subtitleFontIdKey] = fontId }
-    }
-    suspend fun setSubtitleBackgroundRadius(radius: Int, ass: Boolean = false) {
-        store().edit {
-            it[if (ass) assSubtitleBackgroundRadiusKey else subtitleBackgroundRadiusKey] =
-                radius.coerceIn(0, SubtitleStyleSettings.BACKGROUND_RADIUS_MAX)
-        }
-    }
-    suspend fun setSubtitleShadowEnabled(enabled: Boolean, ass: Boolean = false) {
-        store().edit { it[if (ass) assSubtitleShadowEnabledKey else subtitleShadowEnabledKey] = enabled }
-    }
-    suspend fun setSubtitleShadowOpacity(opacity: Int, ass: Boolean = false) {
-        store().edit { it[if (ass) assSubtitleShadowOpacityKey else subtitleShadowOpacityKey] = opacity.coerceIn(0, 100) }
-    }
-    suspend fun setSubtitleShadowSize(size: Int, ass: Boolean = false) {
-        store().edit {
-            it[if (ass) assSubtitleShadowSizeKey else subtitleShadowSizeKey] =
-                size.coerceIn(SubtitleStyleSettings.SHADOW_SIZE_MIN, SubtitleStyleSettings.SHADOW_SIZE_MAX)
-        }
-    }
-    suspend fun setSubtitleCustomizeAss(enabled: Boolean) {
-        store().edit { it[subtitleCustomizeAssKey] = enabled }
-    }
-    suspend fun resetSubtitleAppearance(resetHdrText: Boolean = false) {
-        val defaults = SubtitleStyleSettings()
-        store().edit { prefs ->
-            prefs[subtitleSizeKey] = defaults.size
-            prefs[subtitleVerticalOffsetKey] = defaults.verticalOffset
-            prefs[subtitleBoldKey] = defaults.bold
-            if (resetHdrText) {
-                prefs[subtitleHdrTextColorKey] = defaults.hdrTextColor
-                prefs[subtitleHdrBrightnessKey] = defaults.hdrBrightness
-            } else {
-                prefs[subtitleTextColorKey] = defaults.textColor
-            }
-            prefs[subtitleBackgroundColorKey] = defaults.backgroundColor
-            prefs[subtitleOutlineEnabledKey] = defaults.outlineEnabled
-            prefs[subtitleOutlineColorKey] = defaults.outlineColor
-            prefs[subtitleOutlineWidthKey] = defaults.outlineWidth
-            prefs[subtitleFontIdKey] = defaults.fontId
-            prefs[subtitleBackgroundRadiusKey] = defaults.backgroundRadius
-            prefs[subtitleShadowEnabledKey] = defaults.shadowEnabled
-            prefs[subtitleShadowOpacityKey] = defaults.shadowOpacity
-            prefs[subtitleShadowSizeKey] = defaults.shadowSize
-        }
-    }
-
-    suspend fun resetAssSubtitleAppearance() {
-        store().edit { prefs ->
-            prefs.remove(assSubtitleSizeKey)
-            prefs.remove(assSubtitleVerticalOffsetKey)
-            prefs.remove(assSubtitleBoldKey)
-            prefs.remove(assSubtitleTextColorKey)
-            prefs.remove(assSubtitleBackgroundColorKey)
-            prefs.remove(assSubtitleOutlineEnabledKey)
-            prefs.remove(assSubtitleOutlineColorKey)
-            prefs.remove(assSubtitleOutlineWidthKey)
-            prefs.remove(assSubtitleFontIdKey)
-            prefs.remove(assSubtitleBackgroundRadiusKey)
-            prefs.remove(assSubtitleShadowEnabledKey)
-            prefs.remove(assSubtitleShadowOpacityKey)
-            prefs.remove(assSubtitleShadowSizeKey)
-            prefs.remove(subtitleCustomizeAssKey)
-        }
-    }
-
     private fun PlayerSettings.withAssSubtitleStyle(prefs: Preferences): PlayerSettings {
         val defaults = SubtitleStyleSettings()
         return copy(
@@ -2142,7 +811,7 @@ class PlayerSettingsDataStore @Inject constructor(
                 outlineColor = prefs[assSubtitleOutlineColorKey] ?: defaults.outlineColor,
                 outlineWidth = (prefs[assSubtitleOutlineWidthKey] ?: defaults.outlineWidth)
                     .coerceIn(SubtitleStyleSettings.OUTLINE_WIDTH_MIN, SubtitleStyleSettings.OUTLINE_WIDTH_MAX),
-                fontId = prefs[assSubtitleFontIdKey] ?: defaults.fontId,
+                fontId = SubtitleFontStore.get(context).currentId(prefs[assSubtitleFontIdKey] ?: defaults.fontId),
                 backgroundRadius = (prefs[assSubtitleBackgroundRadiusKey] ?: defaults.backgroundRadius)
                     .coerceIn(0, SubtitleStyleSettings.BACKGROUND_RADIUS_MAX),
                 shadowEnabled = prefs[assSubtitleShadowEnabledKey] ?: defaults.shadowEnabled,
@@ -2154,242 +823,13 @@ class PlayerSettingsDataStore @Inject constructor(
         )
     }
 
-    suspend fun setUseForcedSubtitles(enabled: Boolean) {
-        store().edit { prefs ->
-            prefs[subtitleUseForcedSubtitlesKey] = enabled
-        }
-    }
-
-    suspend fun setSubtitleShowOnlyPreferredLanguages(enabled: Boolean) {
-        store().edit { prefs ->
-            prefs[subtitleShowOnlyPreferredLanguagesKey] = enabled &&
-                (isSubtitleLanguageChoice(prefs[subtitlePreferredLanguageKey] ?: SubtitleLanguageOption.DEVICE) ||
-                    isSubtitleLanguageChoice(prefs[subtitleSecondaryLanguageKey]))
-        }
-    }
-
-    suspend fun setSubtitlesOnRewind(enabled: Boolean) {
-        store().edit { it[subtitlesOnRewindKey] = enabled }
-    }
-
-    suspend fun setSubtitleStripSdh(enabled: Boolean) {
-        store().edit { prefs ->
-            prefs[subtitleStripSdhKey] = enabled
-        }
-    }
-
-    // Buffer settings functions
-
-    suspend fun setBufferMinBufferMs(ms: Int) {
-        store().edit { prefs ->
-            val isNativeMemory = isNativeMemoryActive(prefs)
-            val maxLimit = if (isNativeMemory) 1_200_000 else 120_000
-            val newMin = ms.coerceIn(5_000, maxLimit)
-            prefs[minBufferMsKey] = newMin
-            val currentMax = prefs[maxBufferMsKey] ?: BufferSettings.DEFAULT_MAX_BUFFER_MS
-            if (currentMax < newMin) prefs[maxBufferMsKey] = newMin
-        }
-    }
-    suspend fun setBufferMaxBufferMs(ms: Int) {
-        store().edit { prefs ->
-            val isNativeMemory = isNativeMemoryActive(prefs)
-            val maxLimit = if (isNativeMemory) 1_200_000 else 120_000
-            val currentMin = prefs[minBufferMsKey] ?: BufferSettings.DEFAULT_MIN_BUFFER_MS
-            prefs[maxBufferMsKey] = ms.coerceIn(currentMin, maxLimit)
-        }
-    }
-    suspend fun setBufferForPlaybackMs(ms: Int) { store().edit { it[bufferForPlaybackMsKey] = ms.coerceIn(1_000, 30_000) } }
-    suspend fun setBufferForPlaybackAfterRebufferMs(ms: Int) { store().edit { it[bufferForPlaybackAfterRebufferMsKey] = ms.coerceIn(1_000, 60_000) } }
-    suspend fun setBufferTargetSizeMb(mb: Int) { store().edit { it[targetBufferSizeMbKey] = mb.coerceAtLeast(0) } }
-    suspend fun setBufferBackBufferDurationMs(ms: Int) {
-        store().edit { prefs ->
-            val isNativeMemory = isNativeMemoryActive(prefs)
-            val maxLimit = if (isNativeMemory) 240_000 else 120_000
-            prefs[backBufferDurationMsKey] = ms.coerceIn(0, maxLimit)
-        }
-    }
-    suspend fun setBufferRetainBackBufferFromKeyframe(retain: Boolean) { store().edit { it[retainBackBufferFromKeyframeKey] = retain } }
-
-    suspend fun resetBufferSettingsToDefaults() {
-        store().edit { prefs ->
-            prefs.remove(adaptiveVodBufferEnabledKey)
-            // Native exo installs its own buffer profile when it is turned on, so resetting to the
-            // exo custom values here would leave the mode running on settings it never chose.
-            val nativeEnabled = prefs[nuvioPerformanceModeEnabledKey] ?: false
-            prefs[minBufferMsKey] = BufferSettings.DEFAULT_MIN_BUFFER_MS
-            prefs[maxBufferMsKey] = BufferSettings.DEFAULT_MAX_BUFFER_MS
-            prefs[bufferForPlaybackMsKey] = BufferSettings.DEFAULT_BUFFER_FOR_PLAYBACK_MS
-            prefs[bufferForPlaybackAfterRebufferMsKey] = BufferSettings.DEFAULT_BUFFER_FOR_PLAYBACK_AFTER_REBUFFER_MS
-            if (nativeEnabled) {
-                val safeLimitMb = NuvioExoPlayerPerformanceHelper.getSafeNativeMemoryLimitMb(context)
-                prefs[targetBufferSizeMbKey] =
-                    NuvioExoPlayerPerformanceHelper.DEFAULT_NUVIO_TARGET_BUFFER_MB
-                        .coerceAtMost(safeLimitMb)
-                prefs[backBufferDurationMsKey] =
-                    NuvioExoPlayerPerformanceHelper.DEFAULT_NUVIO_BACK_BUFFER_MS
-                prefs[allowLargeTargetBufferKey] = false
-                prefs[bufferBudgetManagedKey] = false
-            } else {
-                prefs[targetBufferSizeMbKey] = BufferSettings.DEFAULT_TARGET_BUFFER_SIZE_MB
-                prefs[backBufferDurationMsKey] = BufferSettings.DEFAULT_BACK_BUFFER_DURATION_MS
-                prefs[allowLargeTargetBufferKey] = false
-                prefs[bufferBudgetManagedKey] = true
-            }
-            prefs[retainBackBufferFromKeyframeKey] = false
-            // VOD cache is grouped with the playback buffer section in the UI
-            // (both extend seek-back smoothness), so reset its values here too.
-            prefs[vodCacheEnabledKey] = PlayerSettings.DEFAULT_VOD_CACHE_ENABLED
-            prefs[vodCacheSizeModeKey] = PlayerSettings.DEFAULT_VOD_CACHE_SIZE_MODE.name
-            prefs[vodCacheSizeMbKey] = PlayerSettings.DEFAULT_VOD_CACHE_SIZE_MB
-        }
-    }
-
-    suspend fun resetNetworkSettingsToDefaults() {
-        store().edit { prefs ->
-            prefs[useParallelConnectionsKey] = PlayerSettings.DEFAULT_USE_PARALLEL_CONNECTIONS
-            prefs.remove(parallelConnectionCountKey)
-            prefs[parallelChunkSizeKbKey] = PlayerSettings.DEFAULT_PARALLEL_CHUNK_SIZE_KB
-            prefs.remove(parallelChunkSizeMbKey)
-            prefs[enableHttp2Key] = PlayerSettings.DEFAULT_ENABLE_HTTP2
-        }
-    }
-
-    suspend fun setVodCacheEnabled(enabled: Boolean) {
-        store().edit { prefs ->
-            prefs[vodCacheEnabledKey] = enabled
-            if (enabled) prefs[backBufferDurationMsKey] = 0
-        }
-    }
-    suspend fun setVodCacheSizeMode(mode: VodCacheSizeMode) { store().edit { it[vodCacheSizeModeKey] = mode.name } }
-    suspend fun setVodCacheSizeMb(mb: Int) { store().edit { it[vodCacheSizeMbKey] = mb.coerceIn(PlayerSettings.MIN_VOD_CACHE_SIZE_MB, PlayerSettings.MAX_VOD_CACHE_SIZE_MB) } }
-    suspend fun setUseParallelConnections(enabled: Boolean) { store().edit { it[useParallelConnectionsKey] = enabled } }
-    suspend fun setBufferEngineEnabled(enabled: Boolean) {
-        store().edit { it[bufferEngineEnabledKey] = enabled }
-    }
-
-    suspend fun setAdaptiveVodBufferEnabled(enabled: Boolean) {
-        store().edit { it[adaptiveVodBufferEnabledKey] = enabled }
-    }
-
-    suspend fun setParallelNetworkEnabled(enabled: Boolean) {
-        store().edit { it[parallelNetworkEnabledKey] = enabled }
-    }
-
-    @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
-    suspend fun setAllowLargeTargetBuffer(enabled: Boolean) {
-        store().edit { prefs ->
-            prefs[allowLargeTargetBufferKey] = enabled
-            if (!enabled) {
-                val isNativeMemory = isNativeMemoryActive(prefs)
-                val safeLimitMb = if (isNativeMemory) {
-                    NuvioExoPlayerPerformanceHelper.getSafeNativeMemoryLimitMb(context)
-                } else {
-                    val parallelNetworkEnabled = prefs[parallelNetworkEnabledKey] ?: false
-                    val useParallelConnections = prefs[useParallelConnectionsKey] ?: false
-                    val connectionCount = prefs[parallelConnectionCountKey] ?: 2
-                    val chunkSizeKb = prefs[parallelChunkSizeKbKey] ?: ((prefs[parallelChunkSizeMbKey] ?: 16) * 1024)
-                    val chunkSizeMb = Math.ceil(chunkSizeKb / 1024.0).toInt()
-                    val parallelOverheadMb = if (parallelNetworkEnabled && useParallelConnections) {
-                        MemoryBudget.parallelOverheadMb(connectionCount, chunkSizeMb)
-                    } else {
-                        0
-                    }
-                    MemoryBudget.maxBufferMb(parallelOverheadMb)
-                }
-                val currentSize = prefs[targetBufferSizeMbKey] ?: BufferSettings.DEFAULT_TARGET_BUFFER_SIZE_MB
-                if (currentSize > safeLimitMb) {
-                    prefs[targetBufferSizeMbKey] = safeLimitMb
-                }
-            }
-        }
-    }
-    suspend fun setBufferBudgetManaged(enabled: Boolean) {
-        store().edit { it[bufferBudgetManagedKey] = enabled }
-    }
     suspend fun setLastPlaybackDiagnostics(diagnostics: LastPlaybackDiagnostics) {
         diagnosticsStore().edit { it[lastPlaybackDiagnosticsKey] = diagnostics.toJson() }
     }
-    suspend fun setParallelConnectionCount(count: Int) {
-        store().edit { prefs ->
-            val isNativeMemory = isNativeMemoryActive(prefs)
-            val maxCount = if (isNativeMemory) 16 else PlayerSettings.MAX_PARALLEL_CONNECTION_COUNT
-            prefs[parallelConnectionCountKey] = count.coerceIn(PlayerSettings.MIN_PARALLEL_CONNECTION_COUNT, maxCount)
-        }
-    }
-    suspend fun setParallelChunkSizeKb(kb: Int) { store().edit { prefs -> prefs[parallelChunkSizeKbKey] = kb.coerceIn(PlayerSettings.MIN_PARALLEL_CHUNK_SIZE_KB, PlayerSettings.MAX_PARALLEL_CHUNK_SIZE_KB); prefs.remove(parallelChunkSizeMbKey) } }
-
-    suspend fun updateMemorySettings(
-        targetBufferSizeMb: Int? = null,
-        useParallelConnections: Boolean? = null,
-        parallelConnectionCount: Int? = null,
-        parallelChunkSizeKb: Int? = null
-    ) {
-        store().edit { prefs ->
-            targetBufferSizeMb?.let { prefs[targetBufferSizeMbKey] = it.coerceAtLeast(0) }
-            useParallelConnections?.let { prefs[useParallelConnectionsKey] = it }
-            parallelConnectionCount?.let {
-                val isNativeMemory = isNativeMemoryActive(prefs)
-                val maxCount = if (isNativeMemory) 16 else PlayerSettings.MAX_PARALLEL_CONNECTION_COUNT
-                prefs[parallelConnectionCountKey] = it.coerceIn(PlayerSettings.MIN_PARALLEL_CONNECTION_COUNT, maxCount)
-            }
-            parallelChunkSizeKb?.let {
-                prefs[parallelChunkSizeKbKey] = it.coerceIn(PlayerSettings.MIN_PARALLEL_CHUNK_SIZE_KB, PlayerSettings.MAX_PARALLEL_CHUNK_SIZE_KB)
-                prefs.remove(parallelChunkSizeMbKey)
-            }
-        }
-    }
-
-    // Nuvio ExoPlayer Performance Mode
-
     val nuvioPerformanceModeEnabled: Flow<Boolean> = profileManager.activeProfileId.flatMapLatest { pid ->
         factory.get(pid, FEATURE).data.map { prefs ->
             (prefs[nuvioPerformanceModeEnabledKey] ?: PlayerSettings.DEFAULT_NUVIO_PERFORMANCE_MODE_ENABLED) &&
                     android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O
         }
-    }
-
-    suspend fun setNuvioPerformanceModeEnabled(enabled: Boolean) {
-        val actualEnabled = enabled && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O
-        store().edit { prefs ->
-            prefs[nuvioPerformanceModeEnabledKey] = actualEnabled
-            if (actualEnabled) {
-                val safeLimitMb = NuvioExoPlayerPerformanceHelper.getSafeNativeMemoryLimitMb(context)
-                prefs[minBufferMsKey] = BufferSettings.DEFAULT_MIN_BUFFER_MS
-                prefs[maxBufferMsKey] = BufferSettings.DEFAULT_MAX_BUFFER_MS
-                prefs[bufferForPlaybackMsKey] = BufferSettings.DEFAULT_BUFFER_FOR_PLAYBACK_MS
-                prefs[bufferForPlaybackAfterRebufferMsKey] = BufferSettings.DEFAULT_BUFFER_FOR_PLAYBACK_AFTER_REBUFFER_MS
-                // The tier limit is the ceiling, not the value to start at, so seed the native
-                // default and let it be clamped on devices whose tier sits below it.
-                prefs[targetBufferSizeMbKey] =
-                    NuvioExoPlayerPerformanceHelper.DEFAULT_NUVIO_TARGET_BUFFER_MB
-                        .coerceAtMost(safeLimitMb)
-                prefs[backBufferDurationMsKey] =
-                    NuvioExoPlayerPerformanceHelper.DEFAULT_NUVIO_BACK_BUFFER_MS
-                prefs[allowLargeTargetBufferKey] = false
-                prefs[bufferBudgetManagedKey] = false
-                prefs[useParallelConnectionsKey] = PlayerSettings.DEFAULT_USE_PARALLEL_CONNECTIONS
-                prefs[parallelConnectionCountKey] = PlayerSettings.DEFAULT_PARALLEL_CONNECTION_COUNT
-                prefs[parallelChunkSizeKbKey] = PlayerSettings.DEFAULT_PARALLEL_CHUNK_SIZE_KB
-                prefs.remove(parallelChunkSizeMbKey)
-            } else {
-                prefs[minBufferMsKey] = BufferSettings.DEFAULT_MIN_BUFFER_MS
-                prefs[maxBufferMsKey] = BufferSettings.DEFAULT_MAX_BUFFER_MS
-                prefs[bufferForPlaybackMsKey] = BufferSettings.DEFAULT_BUFFER_FOR_PLAYBACK_MS
-                prefs[bufferForPlaybackAfterRebufferMsKey] = BufferSettings.DEFAULT_BUFFER_FOR_PLAYBACK_AFTER_REBUFFER_MS
-                prefs[targetBufferSizeMbKey] = BufferSettings.DEFAULT_TARGET_BUFFER_SIZE_MB
-                prefs[backBufferDurationMsKey] = BufferSettings.DEFAULT_BACK_BUFFER_DURATION_MS
-                prefs[allowLargeTargetBufferKey] = false
-                prefs[useParallelConnectionsKey] = false
-                prefs[parallelConnectionCountKey] = PlayerSettings.DEFAULT_PARALLEL_CONNECTION_COUNT
-                prefs[parallelChunkSizeKbKey] = PlayerSettings.DEFAULT_PARALLEL_CHUNK_SIZE_KB
-                prefs.remove(parallelChunkSizeMbKey)
-                prefs[bufferBudgetManagedKey] = true
-            }
-        }
-    }
-
-    private fun isNativeMemoryActive(prefs: androidx.datastore.preferences.core.Preferences): Boolean {
-        val isEnabled = prefs[nuvioPerformanceModeEnabledKey] ?: PlayerSettings.DEFAULT_NUVIO_PERFORMANCE_MODE_ENABLED
-        return isEnabled && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O
     }
 }

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_mx_view_posters">Postere</string>
+    <string name="iptv_mx_view_list">Listă</string>
+    <string name="iptv_mx_view_cards">Carduri</string>
+    <string name="iptv_mx_view_label">Vizualizare: %1$s</string>
+    <string name="iptv_mx_show_more">Afișează încă %1$d</string>
+    <string name="iptv_mx_ch_line">CANAL: %1$s</string>
+    <string name="iptv_mx_tag_playing">SE REDĂ</string>
+    <string name="iptv_mx_watching">În vizionare</string>
+    <string name="iptv_mx_channels">Canale</string>
+    <string name="iptv_mx_a11y_playing">În redare</string>
+</resources>

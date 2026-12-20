@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_cx_all">\"सभी\"</string>
+    <string name="iptv_cx_ok_sports">OK  स्पोर्ट्स में खोलें</string>
+    <string name="iptv_cx_ok_live">OK  Live TV विकल्प</string>
+    <string name="iptv_cx_ok_show">OK  शो का पेज</string>
+    <string name="iptv_cx_bell_on">घंटी चालू है</string>
+</resources>

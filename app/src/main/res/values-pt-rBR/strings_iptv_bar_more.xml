@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_bar_poster">Pôster</string>
+    <string name="iptv_bar_channel">Nome e logo do canal</string>
+    <string name="iptv_bar_tags">Etiquetas</string>
+    <string name="iptv_bar_description">Descrição</string>
+    <string name="iptv_bar_progress">Barra de progresso</string>
+    <string name="iptv_bar_up_next">A seguir</string>
+    <string name="iptv_bar_mv_streams">Fontes</string>
+    <string name="iptv_bar_mv_full_screen">Tela cheia</string>
+    <string name="iptv_bar_mv_exit">Sair</string>
+</resources>

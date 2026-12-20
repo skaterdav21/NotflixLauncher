@@ -15,4 +15,12 @@
     <string name="iptv_series_backup_switching">A(z) „%1$s” visszanézése sikertelen volt itt: %2$s. Mentés innen: %3$s.</string>
     <string name="iptv_series_backup_no_catchup_notice">Ennél a másolatnál nincs visszanézés, ezért nem használható.</string>
     <string name="iptv_series_backup_close">Bezárás</string>
+    <string name="iptv_recordings_recordings">Felvételek</string>
+    <string name="iptv_recordings_no_recordings_yet">Még nincsenek felvételek</string>
+    <string name="iptv_recordings_in_the_live_tv_guide_hold_ok_on">A Live TV műsorújságban tartsd lenyomva az OK gombot egy műsoron, és válaszd a Felvétel vagy a Sorozatfelvétel lehetőséget. Az + Új felvétel segítségével időpont vagy kulcsszó alapján ütemezhetsz.</string>
+    <string name="iptv_recordings_to_cancel_hold_ok_on_this_recording">A megszakításhoz tartsd lenyomva az OK gombot ezen a felvételen</string>
+    <string name="iptv_recordings_moving_recordings">Felvétel mozgatása</string>
+    <string name="iptv_recordings_watched">Megtekintett</string>
+    <string name="iptv_recordings_new">ÚJ</string>
+    <string name="iptv_recordings_breadcrumb">Felvételek  ›  %1$s</string>
 </resources>

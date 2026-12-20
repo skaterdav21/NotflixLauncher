@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_bar_poster">পোস্টার</string>
+    <string name="iptv_bar_channel">চ্যানেলের নাম ও লোগো</string>
+    <string name="iptv_bar_group">গ্রুপের নাম</string>
+    <string name="iptv_bar_group_hint">বারে ও ব্যাকআপ তালিকায়</string>
+    <string name="iptv_bar_tags">ট্যাগ</string>
+    <string name="iptv_bar_tags_hint">লাইভ, কোয়ালিটি, সাউন্ড, ক্যাচ আপ</string>
+    <string name="iptv_bar_description">বিবরণ</string>
+    <string name="iptv_bar_progress">অগ্রগতি বার</string>
+    <string name="iptv_bar_progress_hint">বিরতি দেওয়ার সময় সবসময় দেখা যায়</string>
+    <string name="iptv_bar_clock">ঘড়ি</string>
+    <string name="iptv_bar_up_next">পরবর্তী পর্ব</string>
+    <string name="iptv_bar_quick_tab">কুইক চ্যানেল ট্যাব</string>
+    <string name="iptv_bar_quick_tab_hint">বারের নিচের ট্যাব (▼ খোলে)</string>
+    <string name="iptv_bar_bell">বেল</string>
+    <string name="iptv_bar_bell_hint">শোটি ফলো করুন, বা মুভিটি আপনার ক্যালেন্ডারে রাখুন</string>
+    <string name="iptv_bar_tag_live">● লাইভ</string>
+    <string name="iptv_bar_tag_catchup">ক্যাচ আপ</string>
+    <string name="iptv_bar_tag_paused">বিরতিতে থাকা লাইভ</string>
+    <string name="iptv_bar_up_next_heading">পরেরটি</string>
+    <string name="iptv_bar_mv_back_all">Back: সব প্যানেল</string>
+    <string name="iptv_bar_mv_hold_full">OK চেপে ধরে রাখুন: ফুল স্ক্রিন</string>
+    <string name="iptv_bar_mv_pick_game_again">OK: আরেকটি খেলা বেছে নিন</string>
+    <string name="iptv_bar_mv_try_next">OK: আরেকটি স্ট্রিম চেষ্টা করুন · পরেরটি: %1$s</string>
+    <string name="iptv_bar_mv_try_next_more">OK: আরেকটি স্ট্রিম চেষ্টা করুন · পরেরটি: %1$s · আরও %2$dটি</string>
+    <string name="iptv_bar_mv_pick_game">খেলা বেছে নিতে OK</string>
+    <string name="iptv_bar_mv_pick_channel">চ্যানেল বেছে নিতে OK</string>
+    <string name="iptv_bar_mv_sports">স্পোর্টস</string>
+    <string name="iptv_bar_mv_streams">স্ট্রিমসমূহ</string>
+    <string name="iptv_bar_mv_all_panes">সব প্যানেল</string>
+    <string name="iptv_bar_mv_full_screen">পূর্ণ পর্দা</string>
+    <string name="iptv_bar_catchup">ক্যাচ আপ</string>
+    <string name="iptv_bar_mv_exit">প্রস্থান</string>
+    <string name="iptv_bar_tied">সমান</string>
+</resources>

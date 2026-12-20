@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_cx_all">"Tất cả"</string>
+    <string name="iptv_cx_ok_sports">OK  Mở trong Thể thao</string>
+    <string name="iptv_cx_ok_live">OK  Tùy chọn Live TV</string>
+    <string name="iptv_cx_ok_show">OK  Trang chương trình</string>
+    <string name="iptv_cx_bell_on">Đã bật chuông</string>
+</resources>

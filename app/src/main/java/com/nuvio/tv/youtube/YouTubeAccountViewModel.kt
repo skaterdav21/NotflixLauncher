@@ -58,7 +58,7 @@ class YouTubeAccountViewModel @Inject constructor(
     /** The list's ids are made from each account's key, since the engine's own account id is the same for every profile. */
     private var keyById: Map<Int, String> = emptyMap()
 
-    /** OneTube and Music each keep their own complete sign-in: their own accounts, profiles and choice. */
+    /** Who is asking: nuTube and Music share one sign-in (YouTubeAccountScopes), so this only labels the caller. */
     private var scope = AccountScope.ONETUBE
 
     /** Set by the screen that shows this account (Music uses its own choice). Call before the first [refresh]. */

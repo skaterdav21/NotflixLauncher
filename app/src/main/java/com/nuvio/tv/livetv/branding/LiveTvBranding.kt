@@ -7,7 +7,6 @@ package com.nuvio.tv.livetv.branding
  */
 object LiveTvBranding {
     const val APP_NAME = "Notflix Launcher"
-    const val TAGLINE = "All your entertainment. One app."
 
     /** The launcher's own wordmark in the theme's colors (the old "Nuvio One" image is no longer shown). */
     fun iptvWordmark(nuvioWordmark: Int): Int = nuvioWordmark

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_crash_no_details">Inga kraschdetaljer sparades.</string>
+    <string name="iptv_crash_freeze_recovered">Filmstartfrysning återställd</string>
+    <string name="iptv_crash_slow_start">Långsam filmstart</string>
+    <string name="iptv_crash_stopped">Notflix Launcher stoppade</string>
+    <string name="iptv_crash_restart">Starta om appen</string>
+    <string name="iptv_crash_close">Stäng</string>
+</resources>

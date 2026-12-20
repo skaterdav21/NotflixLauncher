@@ -24,6 +24,7 @@ object LiveHttp {
         // The DNS setting: Cloudflare/Google always, "System" only after the normal lookup can't find the server.
         var ownLookup = LiveDns.chosen()
         while (true) {
+            com.nuvio.vpn.android.VpnIptvBypass.register(current) // Fork: Live TV outside the VPN (each redirect too)
             val requestHeaders = if (policy == null) headers else StalkerMediaPolicy.withoutPortalHeaders(headers) + policy.headersFor(current, secureContext)
             val c = if (ownLookup) com.nuvio.vpn.android.VpnHttpClient.openConnectionWith(URL(current), LiveDns.client)
                 else com.nuvio.vpn.android.VpnHttpClient.openConnection(URL(current))

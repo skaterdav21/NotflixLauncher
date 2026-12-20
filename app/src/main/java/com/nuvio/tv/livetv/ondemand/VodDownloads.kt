@@ -125,7 +125,7 @@ class VodDownloads @Inject constructor(
     private val activeCalls = ConcurrentHashMap<String, Call>()
     private val visibleLists = ConcurrentHashMap<Int, StateFlow<List<VodDownload>>>()
     private val calls by lazy {
-        VpnHttpClient.wrap(ForkHttp.builder().dns(ForkDns.provider)
+        VpnHttpClient.wrapIptv(ForkHttp.builder().dns(ForkDns.provider) // Fork: IPTV (Live TV outside the VPN)
             .followRedirects(false)
             .connectTimeout(20, TimeUnit.SECONDS).readTimeout(30, TimeUnit.SECONDS).build())
     }

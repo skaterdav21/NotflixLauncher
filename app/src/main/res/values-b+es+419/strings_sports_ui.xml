@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sportsui_age_days">%1$d días</string>
+    <string name="sportsui_all">Todos</string>
+    <string name="sportsui_also_on">También en %1$s</string>
+    <string name="sportsui_auto_switch">Cambio automático</string>
+    <string name="sportsui_auto_switch_on">Cambio automático activado</string>
+    <string name="sportsui_back">Atrás</string>
+    <string name="sportsui_cancel">Cancelar</string>
+    <string name="sportsui_channels">Canales</string>
+    <string name="sportsui_close">Cerrar</string>
+    <string name="sportsui_delay_off">Desactivado</string>
+    <string name="sportsui_dismiss">Cerrar</string>
+    <string name="sportsui_done">Listo</string>
+    <string name="sportsui_edit">Editar</string>
+    <string name="sportsui_edit_league_list">Editar lista de ligas</string>
+    <string name="sportsui_ended">Finalizada</string>
+    <string name="sportsui_extra_time">Tiempo extra</string>
+    <string name="sportsui_following">Siguiendo</string>
+    <string name="sportsui_from_guide">De tu guía</string>
+    <string name="sportsui_from_source">de %1$s</string>
+    <string name="sportsui_goal">Gol</string>
+    <string name="sportsui_hint_row_window">OK: info del partido  ·  Mantén OK: verlo en la ventana  ·  ◀ ▶ por la fila</string>
+    <string name="sportsui_home">Inicio</string>
+    <string name="sportsui_kind_networks">Cadenas</string>
+    <string name="sportsui_lang_es">Español</string>
+    <string name="sportsui_league_table" formatted="true">Tabla de %1$s</string>
+    <string name="sportsui_leagues_on_of" formatted="true">%1$d de %2$d activadas</string>
+    <string name="sportsui_listing_both">Ambos</string>
+    <string name="sportsui_live_word">En vivo</string>
+    <string name="sportsui_multiview">Multivista</string>
+    <string name="sportsui_newest_first">Más recientes primero</string>
+    <string name="sportsui_next_at">Siguiente: %1$s</string>
+    <string name="sportsui_no_matched_channel">Sin canal asociado</string>
+    <string name="sportsui_on_n_channels_hold">En %1$d de tus canales  ·  Mantén OK para verlo aquí</string>
+    <string name="sportsui_origin_calendar">Calendario</string>
+    <string name="sportsui_origin_home">Inicio</string>
+    <string name="sportsui_pin_score">Fijar marcador</string>
+    <string name="sportsui_pinned">Fijado</string>
+    <string name="sportsui_probe_not_checked">Sin marcar</string>
+    <string name="sportsui_probe_playing">Reproduciendo</string>
+    <string name="sportsui_probe_unavailable">No disponible</string>
+    <string name="sportsui_probe_waiting">En espera</string>
+    <string name="sportsui_record">Grabar</string>
+    <string name="sportsui_recording_set">Grabación programada</string>
+    <string name="sportsui_region_english">Inglés</string>
+    <string name="sportsui_region_uk">Reino Unido</string>
+    <string name="sportsui_region_us">Estados Unidos</string>
+    <string name="sportsui_remind_me">Recordarme</string>
+    <string name="sportsui_remove">Eliminar</string>
+    <string name="sportsui_save">Guardar</string>
+    <string name="sportsui_saved">Guardado</string>
+    <string name="sportsui_score_alerts">Alertas de marcador</string>
+    <string name="sportsui_score_alerts_on">Alertas de marcador activadas</string>
+    <string name="sportsui_shows_it_at">Lo pasa a las %1$s</string>
+    <string name="sportsui_sports">Deportes</string>
+    <string name="sportsui_starts">Empieza</string>
+    <string name="sportsui_stats">Estadísticas</string>
+    <string name="sportsui_streams">Fuentes</string>
+    <string name="sportsui_today">Hoy</string>
+    <string name="sportsui_tomorrow">Mañana</string>
+    <string name="sportsui_turn_all_off">Desactivar todas</string>
+    <string name="sportsui_turn_all_on">Activar todas</string>
+    <string name="sportsui_unavailable">No disponible</string>
+    <string name="sportsui_yesterday">Ayer</string>
+    <string name="sportsui_settings_watching">Viendo</string>
+</resources>

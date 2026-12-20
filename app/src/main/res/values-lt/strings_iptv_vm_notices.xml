@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_vm_watch_from_rec_start">Žiūrėti nuo įrašo pradžios</string>
+    <string name="iptv_vm_rec_uses_connection">Įrašant „%1$s“ naudojama jungtis su šiuo teikėju. Jei šis kanalas neveikia, jūsų paskyra gali leisti tik vieną vienu metu.</string>
+    <string name="iptv_vm_top_favorites">Jau mėgstamų viršuje.</string>
+    <string name="iptv_vm_bottom_favorites">Jau mėgstamų apačioje.</string>
+    <string name="iptv_vm_top_group">Jau šios grupės viršuje.</string>
+    <string name="iptv_vm_bottom_group">Jau šios grupės apačioje.</string>
+    <string name="iptv_vm_rec_cancelled">Įrašymas atšauktas</string>
+    <string name="iptv_vm_series_stopped">Sustabdytas „%1$s“ įrašymas</string>
+    <string name="iptv_vm_rec_stopped">Įrašymas sustabdytas. Jis yra Įrašuose.</string>
+    <string name="iptv_vm_already_recording">Šis kanalas jau įrašomas</string>
+    <string name="iptv_vm_rec_is_starting">Šis įrašymas pradedamas</string>
+    <string name="iptv_vm_rec_starting">Pradedamas įrašyti „%1$s“</string>
+    <string name="iptv_vm_rec_not_started">Įrašymo nepavyko pradėti</string>
+    <string name="iptv_vm_rec_until_low">Įrašoma „%1$s“ iki %2$s. Vietos mažai, todėl gali sustoti anksčiau.</string>
+    <string name="iptv_vm_rec_until">Įrašoma „%1$s“ iki %2$s</string>
+    <string name="iptv_vm_storage_unavailable">saugykla nepasiekiama</string>
+    <string name="iptv_vm_rec_start_failed">Nepavyko pradėti įrašyti „%1$s“: %2$s</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_mr_pick_days">Pasirinkti dienas</string>
+    <string name="iptv_mr_every_day">Kasdien</string>
+    <string name="iptv_mr_weekdays">Darbo dienomis</string>
+    <string name="iptv_mr_weekends">Savaitgaliais</string>
+    <string name="iptv_mr_today">Šiandien</string>
+    <string name="iptv_mr_tomorrow">Rytoj</string>
+    <string name="iptv_mr_len_min">%1$d min.</string>
+    <string name="iptv_mr_len_h">%1$d val.</string>
+    <string name="iptv_mr_len_h_min">%1$d val. %2$d min.</string>
+    <string name="iptv_mr_repeat">Kartoti</string>
+    <string name="iptv_mr_day">Diena</string>
+    <string name="iptv_mr_length">Trukmė</string>
+    <string name="iptv_mr_name">Pavadinimas</string>
+    <string name="iptv_mr_ends_at">Baigiasi %1$s. Pridedami jūsų „Pradėti įrašymą anksčiau“ ir „Tęsti įrašymą po“ laikai.</string>
+    <string name="iptv_mr_need_day">Pasirinkite bent vieną dieną kartojimui.</string>
+    <string name="iptv_mr_time_passed">Tas laikas jau praėjo. Pasirinkite vėlesnę dieną ar laiką.</string>
+    <string name="iptv_mr_bad_time">Nepavyko suprasti „%1$s“ kaip laiko. Bandykite 8:30 PM arba 20:30.</string>
+    <string name="iptv_mr_set">Nustatyti</string>
+</resources>

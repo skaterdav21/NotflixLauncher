@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_bar_poster">पोस्टर</string>
+    <string name="iptv_bar_channel">चैनल का नाम और लोगो</string>
+    <string name="iptv_bar_group">ग्रुप का नाम</string>
+    <string name="iptv_bar_group_hint">बार पर और बैकअप सूचियों में</string>
+    <string name="iptv_bar_tags">टैग</string>
+    <string name="iptv_bar_tags_hint">लाइव, गुणवत्ता, आवाज़, कैच-अप</string>
+    <string name="iptv_bar_description">विवरण</string>
+    <string name="iptv_bar_progress">प्रगति बार</string>
+    <string name="iptv_bar_progress_hint">पॉज़ होने पर हमेशा दिखता है</string>
+    <string name="iptv_bar_clock">घड़ी</string>
+    <string name="iptv_bar_up_next">अगला</string>
+    <string name="iptv_bar_quick_tab">क्विक चैनल टैब</string>
+    <string name="iptv_bar_quick_tab_hint">बार के नीचे वाला टैब (▼ से खुलता है)</string>
+    <string name="iptv_bar_bell">घंटी</string>
+    <string name="iptv_bar_bell_hint">शो को फ़ॉलो करें, या फ़िल्म को अपने कैलेंडर पर डालें</string>
+    <string name="iptv_bar_tag_live">● लाइव</string>
+    <string name="iptv_bar_tag_catchup">कैच-अप</string>
+    <string name="iptv_bar_tag_paused">पॉज़ किया लाइव</string>
+    <string name="iptv_bar_up_next_heading">अगला</string>
+    <string name="iptv_bar_mv_back_all">वापस: सभी पैन</string>
+    <string name="iptv_bar_mv_hold_full">OK दबाकर रखें: पूरी स्क्रीन</string>
+    <string name="iptv_bar_mv_pick_game_again">OK: दूसरा गेम चुनें</string>
+    <string name="iptv_bar_mv_try_next">OK: दूसरी स्ट्रीम आज़माएँ · अगला: %1$s</string>
+    <string name="iptv_bar_mv_try_next_more">OK: दूसरी स्ट्रीम आज़माएँ · अगला: %1$s · %2$d और</string>
+    <string name="iptv_bar_mv_pick_game">गेम चुनने के लिए OK</string>
+    <string name="iptv_bar_mv_pick_channel">चैनल चुनने के लिए OK</string>
+    <string name="iptv_bar_mv_sports">स्पोर्ट्स</string>
+    <string name="iptv_bar_mv_streams">स्ट्रीम</string>
+    <string name="iptv_bar_mv_all_panes">सभी पैन</string>
+    <string name="iptv_bar_mv_full_screen">पूरी स्क्रीन</string>
+    <string name="iptv_bar_catchup">कैच-अप</string>
+    <string name="iptv_bar_mv_exit">बाहर निकलें</string>
+    <string name="iptv_bar_tied">बराबर</string>
+</resources>

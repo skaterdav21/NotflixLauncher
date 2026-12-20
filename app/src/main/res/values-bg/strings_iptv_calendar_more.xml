@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_cx_all">\"Всички\"</string>
+    <string name="iptv_cx_ok_sports">OK  Отвори в Спорт</string>
+    <string name="iptv_cx_ok_live">OK  Опции за Live TV</string>
+    <string name="iptv_cx_ok_show">OK  Страница на предаването</string>
+    <string name="iptv_cx_bell_on">Камбанката е включена</string>
+</resources>

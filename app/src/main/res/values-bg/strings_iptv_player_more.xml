@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_pl_captions_on">Субтитрите са включени</string>
+    <string name="iptv_pl_no_captions">Няма субтитри на този канал</string>
+    <string name="iptv_pl_captions_off">Субтитрите са изключени</string>
+    <string name="iptv_pl_score_pinned">Резултатът е закачен в ъгъла</string>
+    <string name="iptv_pl_score_unpinned">Резултатът е откачен</string>
+    <string name="iptv_pl_no_channel_shows">Никой от каналите ви не показва %1$s в момента</string>
+    <string name="iptv_pl_recent_cleared">Наскоро гледаните са изчистени</string>
+    <string name="iptv_pl_no_backups">Няма резервни канали за този канал</string>
+    <string name="iptv_pl_no_previous">Още няма предишен канал</string>
+    <string name="iptv_pl_nothing_playing">Нищо не се възпроизвежда</string>
+    <string name="iptv_pl_rec_starting">Започвам записа…</string>
+    <string name="iptv_pl_rec_play_failed">Този запис не можа да се пусне · натиснете OK, за да опитате отново</string>
+    <string name="iptv_pl_stream_unavailable">Потокът не е наличен · натиснете OK, за да опитате отново</string>
+    <string name="iptv_pl_reconnecting_attempt">Свързване отново… (опит %1$d)</string>
+    <string name="iptv_pl_stop_watching">Спри гледането</string>
+    <string name="iptv_pl_back_to_live">Обратно на живо</string>
+    <string name="iptv_pl_go_live">Към живо</string>
+    <string name="iptv_pl_sleep_off">Таймерът за заспиване е изключен</string>
+    <string name="iptv_pl_sleep_on">Таймер за заспиване: %1$d мин</string>
+    <string name="iptv_pl_bell_on_it">Върху него</string>
+    <string name="iptv_pl_screen_size">Размер на екрана: %1$s</string>
+    <string name="iptv_pl_si_resolution">Разделителна способност</string>
+    <string name="iptv_pl_si_shape">Форма</string>
+    <string name="iptv_pl_si_frame_rate">Кадри в секунда</string>
+    <string name="iptv_pl_si_video">Видео</string>
+    <string name="iptv_pl_si_unknown">Неизвестен</string>
+    <string name="iptv_pl_si_video_bitrate">Видео битрейт</string>
+    <string name="iptv_pl_si_not_known">Още не е известно</string>
+    <string name="iptv_pl_si_audio">Аудио</string>
+    <string name="iptv_pl_si_captions">Субтитри</string>
+    <string name="iptv_pl_si_buffered">Буферирано</string>
+    <string name="iptv_pl_si_source">Източник</string>
+</resources>

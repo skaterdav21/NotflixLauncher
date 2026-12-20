@@ -34,6 +34,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import com.nuvio.tv.livetv.declaredKotlinMethod
 
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 @RunWith(RobolectricTestRunner::class)
@@ -46,6 +47,11 @@ class AdaptiveLiveSourceEligibilityTest {
         directory = Files.createTempDirectory("adaptive-live-source").toFile()
         val context = object : ContextWrapper(RuntimeEnvironment.getApplication()) {
             override fun getCacheDir(): File = directory
+            // Unit tests run without the app's resources; notices only need some text.
+            private val res = io.mockk.spyk(RuntimeEnvironment.getApplication().resources).also {
+                every { it.getString(any<Int>(), *anyVararg()) } returns "notice"
+            }
+            override fun getResources(): android.content.res.Resources = res
         }
         // Construct the real controller without retaining its application-lifetime VPN observer.
         mockkStatic(VpnPlaybackProtection::class)
@@ -172,12 +178,12 @@ class AdaptiveLiveSourceEligibilityTest {
         assertEquals(listOf(other.key), eligible)
     }
 
-    private fun offerBackup(channel: LiveChannel): Boolean = controller.javaClass.getDeclaredMethod(
+    private fun offerBackup(channel: LiveChannel): Boolean = controller.javaClass.declaredKotlinMethod(
         "tryChannelBackup", LiveChannel::class.java, String::class.java, Boolean::class.javaPrimitiveType,
     ).apply { isAccessible = true }.invoke(controller, channel, "fixture", true) as Boolean
 
     private fun eligible(): Boolean = LiveTvPlaybackController::class.java
-        .getDeclaredMethod("isAdaptiveRemoteLiveSource").apply { isAccessible = true }.invoke(controller) as Boolean
+        .declaredKotlinMethod("isAdaptiveRemoteLiveSource").apply { isAccessible = true }.invoke(controller) as Boolean
 
     private fun liveItem(url: String): MediaItem = MediaItem.Builder().setUri(url)
         .setLiveConfiguration(MediaItem.LiveConfiguration.Builder().setTargetOffsetMs(10_000).build()).build()

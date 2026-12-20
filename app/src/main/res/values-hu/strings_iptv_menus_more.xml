@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_mx_view_posters">Poszterek</string>
+    <string name="iptv_mx_view_list">Lista</string>
+    <string name="iptv_mx_view_cards">Kártyák</string>
+    <string name="iptv_mx_view_label">Nézet: %1$s</string>
+    <string name="iptv_mx_show_more">További %1$d megjelenítése</string>
+    <string name="iptv_mx_ch_line">CS: %1$s</string>
+    <string name="iptv_mx_tag_playing">MEGY</string>
+    <string name="iptv_mx_watching">Nézem</string>
+    <string name="iptv_mx_channels">Csatornák</string>
+    <string name="iptv_mx_a11y_playing">Lejátszás folyamatban</string>
+</resources>

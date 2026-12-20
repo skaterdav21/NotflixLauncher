@@ -15,4 +15,12 @@
     <string name="iptv_series_backup_switching">\"%1$s\" का कैच-अप %2$s पर विफल हुआ। इसे %3$s से सेव किया जा रहा है।</string>
     <string name="iptv_series_backup_no_catchup_notice">इस कॉपी में कैच-अप नहीं है, इसलिए इसका इस्तेमाल नहीं हो सकता।</string>
     <string name="iptv_series_backup_close">बंद करें</string>
+    <string name="iptv_recordings_recordings">रिकॉर्डिंग</string>
+    <string name="iptv_recordings_no_recordings_yet">अभी कोई रिकॉर्डिंग नहीं है</string>
+    <string name="iptv_recordings_in_the_live_tv_guide_hold_ok_on">Live TV गाइड में, किसी शो पर OK दबाकर रखें और रिकॉर्ड या रिकॉर्ड सीरीज़ चुनें। समय या कीवर्ड से शेड्यूल करने के लिए + नई रिकॉर्डिंग इस्तेमाल करें।</string>
+    <string name="iptv_recordings_to_cancel_hold_ok_on_this_recording">रद्द करने के लिए इस रिकॉर्डिंग पर OK दबाकर रखें</string>
+    <string name="iptv_recordings_moving_recordings">रिकॉर्डिंग ले जा रहे हैं</string>
+    <string name="iptv_recordings_watched">देखा गया</string>
+    <string name="iptv_recordings_new">नया</string>
+    <string name="iptv_recordings_breadcrumb">रिकॉर्डिंग  ›  %1$s</string>
 </resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_recorder_could_not_start">Gagal mulai merekam \"%1$s\": %2$s</string>
+    <string name="iptv_recorder_no_space">Ruang penyimpanan tidak cukup untuk merekam \"%1$s\"</string>
+    <string name="iptv_recorder_network_nearly_full">Folder jaringan hampir penuh (%1$s tersisa), jadi \"%2$s\" bisa berhenti lebih awal</string>
+    <string name="iptv_recorder_network_unreachable">Folder jaringan tidak bisa dihubungi sekarang (%1$s). \"%2$s\" direkam di perangkat ini dan disalin ke sana begitu tersambung lagi</string>
+    <string name="iptv_recorder_recording_elsewhere_stop">Itu sedang direkam di TV lain: hentikan di sana</string>
+    <string name="iptv_recorder_recording_elsewhere_delete">Itu masih direkam di TV lain: hapus setelah selesai</string>
+    <string name="iptv_recorder_names_not_refreshed">Nama rekaman gagal diperbarui dari folder jaringan. Coba buka Rekaman lagi</string>
+    <string name="iptv_recorder_already_moving">Sedang memindahkan rekaman: tunggu sampai selesai</string>
+    <string name="iptv_recorder_nothing_to_move">Tidak ada yang dipindah: sudah ada di %1$s</string>
+    <string name="iptv_recorder_not_enough_room">Ruang di %1$s tidak cukup: butuh %2$s, tersisa %3$s</string>
+    <string name="iptv_recorder_deleted_oldest">Penyimpanan hampir habis: menghapus rekaman tertua, \"%1$s\"</string>
+    <string name="iptv_recorder_storage_unavailable">penyimpanan tidak tersedia</string>
+</resources>

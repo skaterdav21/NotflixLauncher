@@ -1,5 +1,7 @@
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.ui.theme.NuvioColors
+
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
@@ -200,7 +202,7 @@ internal fun LeagueNetworksPage(
     chooseFrom?.let { list ->
         val first = remember { FocusRequester() }
         SportsDialog(onDismiss = { chooseFrom = null }, width = 460.dp) {
-            LiveText(sportsText(R.string.sportsui_choose_channel_for), size = 18.sp, weight = FontWeight.Bold)
+            LiveText(sportsText(R.string.sportsui_choose_channel_for), size = SportsType.Large, weight = FontWeight.Bold)
             Spacer(Modifier.height(8.dp))
             list.forEachIndexed { i, net ->
                 SportsMenuRow(net.name, if (i == 0) Modifier.focusRequester(first) else Modifier) { chooseFrom = null; pickFor = net }
@@ -293,7 +295,7 @@ internal fun LeagueNetworksPage(
                     Column(Modifier.width(470.dp).fillMaxHeight()) {
                         LiveText(
                             sportsText(R.string.sportsui_networks_help),
-                            color = SportsLook.Dim, size = 12.sp, maxLines = 2, modifier = Modifier.padding(start = 4.dp, bottom = 4.dp)
+                            color = SportsLook.Dim, size = SportsType.Small, maxLines = 2, modifier = Modifier.padding(start = 4.dp, bottom = 4.dp)
                         )
                         list(Modifier.weight(1f))
                     }
@@ -302,10 +304,10 @@ internal fun LeagueNetworksPage(
                         videoSlot(Modifier.fillMaxWidth().aspectRatio(16f / 9f))
                         Spacer(Modifier.height(10.dp))
                         playingTile?.let { t ->
-                            LiveText(t.network.name, color = Color.White, size = 16.sp, weight = FontWeight.ExtraBold, maxLines = 1)
+                            LiveText(t.network.name, color = NuvioColors.TextPrimary, size = SportsType.Title, weight = FontWeight.ExtraBold, maxLines = 1)
                             val key = playingKey
                             val p = key?.let { guide[it]?.first }
-                            if (p != null) LiveText(p.title, color = SportsLook.Dim, size = 12.sp, maxLines = 2, modifier = Modifier.padding(top = 2.dp))
+                            if (p != null) LiveText(p.title, color = SportsLook.Dim, size = SportsType.Small, maxLines = 2, modifier = Modifier.padding(top = 2.dp))
                         }
                     }
                 }
@@ -316,14 +318,14 @@ internal fun LeagueNetworksPage(
                 Spacer(Modifier.height(SportsSpace.RowGap))
                 LiveText(
                     sportsText(R.string.sportsui_networks_help),
-                    color = SportsLook.Dim, size = 12.sp, maxLines = 2, modifier = Modifier.padding(start = 4.dp, bottom = 4.dp)
+                    color = SportsLook.Dim, size = SportsType.Small, maxLines = 2, modifier = Modifier.padding(start = 4.dp, bottom = 4.dp)
                 )
                 list(Modifier.weight(1f))
             }
         }
         LiveText(
-            sportsText(if (videoOn) R.string.sportsui_networks_hint_window else R.string.sportsui_networks_hint),
-            color = NuvioTheme.colors.TextTertiary, size = 10.sp,
+            sportsText(if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) R.string.sportsui_networks_hint_touch else if (videoOn) R.string.sportsui_networks_hint_window else R.string.sportsui_networks_hint),
+            color = NuvioTheme.colors.TextTertiary, size = SportsType.Tiny,
             modifier = Modifier.align(Alignment.BottomStart).padding(start = 60.dp, bottom = 8.dp)
         )
     }
@@ -365,16 +367,16 @@ private fun NetworkCard(
                 ChannelLogo(logo, 40.dp)
             } else {
                 Box(Modifier.size(40.dp).clip(RoundedCornerShape(9.dp)).background(Color(color)), contentAlignment = Alignment.Center) {
-                    LiveText(mark, color = Color.White, size = 12.sp, weight = FontWeight.ExtraBold)
+                    LiveText(mark, color = NuvioColors.TextPrimary, size = SportsType.Small, weight = FontWeight.ExtraBold)
                 }
             }
             Spacer(Modifier.width(11.dp))
             Column(Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    LiveText(name, color = Color.White, size = 14.sp, weight = FontWeight.ExtraBold, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
+                    LiveText(name, color = NuvioColors.TextPrimary, size = SportsType.Body, weight = FontWeight.ExtraBold, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
                     if (others > 0) {
                         Spacer(Modifier.width(8.dp))
-                        LiveText(sportsText(R.string.sportsui_n_more, others), color = SportsLook.Dim, size = 11.sp, maxLines = 1)
+                        LiveText(sportsText(R.string.sportsui_n_more, others), color = SportsLook.Dim, size = SportsType.Small, maxLines = 1)
                     }
                 }
                 Spacer(Modifier.height(3.dp))
@@ -383,7 +385,7 @@ private fun NetworkCard(
                         Box(Modifier.size(7.dp).clip(CircleShape).background(SportsLook.Live))
                         Spacer(Modifier.width(6.dp))
                     }
-                    LiveText(line, color = if (live) Color.White.copy(alpha = 0.85f) else SportsLook.Dim, size = 11.sp, maxLines = 1)
+                    LiveText(line, color = if (live) NuvioColors.TextPrimary.copy(alpha = 0.85f) else SportsLook.Dim, size = SportsType.Small, maxLines = 1)
                 }
             }
         }
@@ -405,8 +407,8 @@ private fun NetworkMenu(
     when (mode) {
         "copies" -> {
             SportsDialog(onDismiss = { mode = "menu" }, width = 560.dp) {
-                LiveText(sportsText(R.string.sportsui_other_copies_of, net.name), size = 18.sp, weight = FontWeight.Bold, maxLines = 2)
-                LiveText(sportsText(R.string.sportsui_ok_uses_copy), color = SportsLook.Dim, size = 12.sp)
+                LiveText(sportsText(R.string.sportsui_other_copies_of, net.name), size = SportsType.Large, weight = FontWeight.Bold, maxLines = 2)
+                LiveText(sportsText(R.string.sportsui_ok_uses_copy), color = SportsLook.Dim, size = SportsType.Small)
                 Spacer(Modifier.height(8.dp))
                 val list = listOf(lead) + tile.others
                 LazyColumn(Modifier.heightIn(max = 330.dp).keepFocusWhileHeld(horizontal = false), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -438,18 +440,19 @@ private fun NetworkMenu(
             onDismiss = { mode = "menu" }
         )
         else -> {
-            SportsDialog(onDismiss = onDismiss, width = 460.dp) {
-                LiveText(net.name, size = 18.sp, weight = FontWeight.Bold, maxLines = 1)
-                LiveText(listOf(lead.name, lead.group).filter { it.isNotBlank() }.joinToString(" · "), color = SportsLook.Dim, size = 12.sp, maxLines = 1)
-                Spacer(Modifier.height(8.dp))
-                SportsMenuRow(sportsText(R.string.sportsui_watch_full_screen), Modifier.focusRequester(first)) { onDismiss(); onWatchFull(lead) }
-                if (tile.others.isNotEmpty()) SportsMenuRow(sportsText(R.string.sportsui_other_copies), detail = "${tile.others.size}") { mode = "copies" }
-                SportsMenuRow(sportsText(R.string.sportsui_pick_different_channel)) { mode = "pick" }
-                if (tile.picked) SportsMenuRow(sportsText(R.string.sportsui_reset_automatic)) {
+            com.nuvio.tv.ui.components.NuvioMenuDialog(
+                title = net.name,
+                subtitle = listOf(lead.name, lead.group).filter { it.isNotBlank() }.joinToString(" · ").ifBlank { null },
+                onDismiss = onDismiss
+            ) {
+                com.nuvio.tv.ui.components.NuvioMenuRow(sportsText(R.string.sportsui_watch_full_screen), modifier = Modifier.focusRequester(first), onClick = { onDismiss(); onWatchFull(lead) })
+                if (tile.others.isNotEmpty()) com.nuvio.tv.ui.components.NuvioMenuRow(sportsText(R.string.sportsui_other_copies), value = "${tile.others.size}", onClick = { mode = "copies" })
+                com.nuvio.tv.ui.components.NuvioMenuRow(sportsText(R.string.sportsui_pick_different_channel), onClick = { mode = "pick" })
+                if (tile.picked) com.nuvio.tv.ui.components.NuvioMenuRow(sportsText(R.string.sportsui_reset_automatic), onClick = {
                     viewModel.repo.resetLeagueNetwork(net.id)
                     LiveTvNotice.show(sportsText(R.string.sportsui_is_automatic, net.name))
                     onDismiss()
-                }
+                })
             }
             LaunchedEffect(Unit) { delay(80); runCatching { first.requestFocus() } }
         }

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_rec_hevc_kept_shared">נשמר המקור: הקלטות מתיקייה משותפת לא מומרות בטלוויזיה הזו</string>
+    <string name="iptv_rec_hevc_couldnt_queue">לא ניתן היה להכניס את המרת HEVC לתור: %1$s</string>
+    <string name="iptv_rec_hevc_storage_unavailable">אחסון לא זמין</string>
+    <string name="iptv_rec_hevc_cancelled">ההמרה בוטלה; המקור נשמר</string>
+    <string name="iptv_rec_hevc_paused">מושהה: אופטימיזציית ההקלטות כבויה</string>
+    <string name="iptv_rec_hevc_waiting">ממתין עד שההפעלה וההקלטה ייעצרו</string>
+    <string name="iptv_rec_hevc_kept_original">נשמר המקור: %1$s</string>
+    <string name="iptv_rec_hevc_preparing">מכין המרה ל-HEVC</string>
+    <string name="iptv_rec_hevc_converting">ממיר ל-HEVC</string>
+    <string name="iptv_rec_hevc_saved">נשמר %1$s עם HEVC</string>
+    <string name="iptv_rec_hevc_couldnt_finish">לא ניתן היה לסיים את המרת HEVC: %1$s</string>
+    <string name="iptv_rec_hevc_conversion_failed">ההמרה נכשלה</string>
+    <string name="iptv_rec_hevc_temp_files">לא ניתן היה להסיר קבצי המרה זמניים; המקור נשמר</string>
+    <string name="iptv_rec_hevc_why_android">אופטימיזציית HEVC דורשת Android 10 ומעלה.</string>
+    <string name="iptv_rec_hevc_why_no_encoder">למכשיר הזה אין מקודד חומרה נתמך ל-HEVC.</string>
+    <string name="iptv_rec_hevc_why_bitrate">קצב הסיביות של הווידאו בהקלטה הזו כבר נמוך או שלא ניתן למדוד אותו.</string>
+    <string name="iptv_rec_hevc_why_resolution">מקודד החומרה ל-HEVC לא יכול לשמור על הרזולוציה וקצב הפריימים של ההקלטה הזו.</string>
+    <string name="iptv_rec_hevc_why_space">אין מספיק מקום זמני כדי לייעל את ההקלטה הזו בבטחה.</string>
+    <string name="iptv_rec_hevc_why_verify">לא ניתן היה לאמת את ה-MP4 המפוצל של ההקלטה המומרת.</string>
+    <string name="iptv_rec_hevc_why_changed">ההקלטה המקורית השתנתה בזמן שהיא יועלה.</string>
+    <string name="iptv_rec_hevc_why_not_smaller">HEVC לא הקטין את ההקלטה הזו באופן משמעותי.</string>
+    <string name="iptv_rec_hevc_why_features">לא ניתן לייעל את ההקלטה בלי לאבד תכונות.</string>
+    <string name="iptv_rec_notif_channel">"הקלטות"</string>
+    <string name="iptv_rec_notif_channel_desc">מוצג בזמן ש-Live TV מקליט</string>
+    <string name="iptv_rec_notif_recording">מקליט Live TV</string>
+</resources>

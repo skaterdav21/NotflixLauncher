@@ -33,6 +33,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.R
+import androidx.compose.ui.text.style.TextOverflow
 
 /**
  * Developer tool: shows every button the remote sends, as the app receives it (name, code,
@@ -113,7 +114,7 @@ fun RemoteButtonTester(onClose: () -> Unit) {
                             color = Color.White,
                             fontSize = 13.sp,
                             fontFamily = FontFamily.Monospace,
-                            maxLines = 1
+                            maxLines = 1, overflow = TextOverflow.Ellipsis
                         )
                     }
                 }

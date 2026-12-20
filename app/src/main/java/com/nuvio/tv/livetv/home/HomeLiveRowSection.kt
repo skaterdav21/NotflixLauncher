@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -52,20 +51,11 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
 import com.nuvio.tv.R
-import com.nuvio.tv.livetv.sports.EventBand
-import com.nuvio.tv.livetv.sports.EventMark
-import com.nuvio.tv.livetv.sports.GameProgress
 import com.nuvio.tv.livetv.sports.GameState
-import com.nuvio.tv.livetv.sports.Sport
-import com.nuvio.tv.livetv.sports.SportsBadge
 import com.nuvio.tv.livetv.sports.SportsCatalog
 import com.nuvio.tv.livetv.sports.SportsWatchGame
 import com.nuvio.tv.livetv.sports.SportsWatchViewModel
-import com.nuvio.tv.livetv.sports.StateBadge
-import com.nuvio.tv.livetv.sports.TeamBand
 import com.nuvio.tv.livetv.sports.cornerStatus
-import com.nuvio.tv.livetv.sports.progressOf
-import com.nuvio.tv.livetv.sports.sportsFrame
 import com.nuvio.tv.livetv.ui.DeadLogos
 import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.livetv.ui.LiveTvViewModel
@@ -135,7 +125,8 @@ fun HomeLiveRowSection(
     when (row.kind) {
         HomeLiveRow.KIND_SPORTS -> SportsRow(row, title, style, landscape, width, height, modifier, viewModel)
         // On Demand, Downloaded and Recordings rows are drawn by Home itself, as poster rows.
-        HomeLiveRow.KIND_VOD, HomeLiveRow.KIND_DOWNLOADS, HomeLiveRow.KIND_RECORDINGS -> Unit
+        HomeLiveRow.KIND_VOD, HomeLiveRow.KIND_DOWNLOADS, HomeLiveRow.KIND_RECORDINGS,
+        HomeLiveRow.KIND_NUTUBE, HomeLiveRow.KIND_MUSIC -> Unit
         else -> ChannelsRow(row, title, style, landscape, width, height, modifier, viewModel)
     }
 }
@@ -677,102 +668,6 @@ internal fun upcomingLabel(startMs: Long, now: Long, use24h: Boolean): String {
             val locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
             val weekday = java.text.SimpleDateFormat("EEE", locale).format(java.util.Date(startMs))
             stringResource(R.string.home_rows_upcoming_day, weekday, clock)
-        }
-    }
-}
-
-/**
- * A Sports card as tall as a poster: the league and the game's state on top, each team on its
- * own band in its colours (logo, name, record, score), then the clock, the channel and how many
- * other streams there are, with the game's progress bar. Built from the Sports page's own parts.
- */
-@OptIn(ExperimentalFoundationApi::class)
-@Composable
-private fun TallGameCard(
-    game: SportsWatchGame,
-    width: Dp,
-    height: Dp,
-    now: Long,
-    use24h: Boolean,
-    hideScores: Boolean,
-    playing: Boolean,
-    onClick: () -> Unit,
-    onLongClick: () -> Unit,
-    /** A game coming up later (not soon): when it starts, shown in place of the clock. */
-    upcoming: String? = null
-) {
-    var focused by remember { mutableStateOf(false) }
-    val ev = game.event
-    val league = SportsCatalog.league(ev.leagueId)
-    val sport = league?.sport ?: Sport.OTHER
-    val sides = ev.ordered(sport)
-    val channel = game.channels.firstOrNull()?.channel
-    val others = game.channels.distinctBy { it.channel.key }.size - 1
-    Column(
-        Modifier
-            .width(width)
-            .height(height)
-            .onFocusChanged { focused = it.isFocused }
-            .sportsFrame(focused, playing, NuvioTheme.colors.Secondary, radius = 12.dp)
-            .combinedClickable(
-                interactionSource = remember { MutableInteractionSource() },
-                indication = null,
-                onClick = onClick,
-                onLongClick = onLongClick
-            )
-    ) {
-        Row(
-            Modifier.fillMaxWidth().height(28.dp).padding(horizontal = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            EventMark(ev, league, 17.dp)
-            LiveText(league?.short ?: sport.label, Modifier.weight(1f), color = Color.White.copy(alpha = 0.78f), size = 10.sp, weight = FontWeight.SemiBold)
-            if (upcoming != null) SportsBadge(upcoming, Color.White.copy(alpha = 0.10f), Color.White)
-            else StateBadge(ev, playing, use24h)
-        }
-        val bandHeight = ((height - 28.dp) * 0.27f).coerceAtLeast(36.dp)
-        if (sides.size == 2) {
-            val showScore = ev.hasScore && !hideScores
-            val lead = if (showScore) sides.maxByOrNull { it.score?.toDoubleOrNull() ?: 0.0 } else null
-            val tied = showScore && sides[0].score == sides[1].score
-            sides.forEach { side ->
-                TeamBand(
-                    eventId = ev.id,
-                    side = side,
-                    showScore = showScore,
-                    dim = showScore && !tied && side != lead,
-                    followed = false,
-                    modifier = Modifier.height(bandHeight),
-                    logo = 26.dp,
-                    name = 12.sp,
-                    score = 19.sp
-                )
-            }
-        } else {
-            EventBand(ev, league, sport, Modifier.fillMaxWidth().height(bandHeight * 2), scroll = focused)
-        }
-        Column(
-            Modifier.fillMaxWidth().weight(1f).padding(horizontal = 9.dp, vertical = 6.dp),
-            verticalArrangement = Arrangement.spacedBy(3.dp)
-        ) {
-            val clock = when {
-                upcoming != null -> ""
-                ev.state == GameState.LIVE -> cornerStatus(ev, use24h, hideScores)
-                ev.state == GameState.PRE -> if (ev.hasTime) formatClock(ev.startMs, use24h) else ""
-                else -> ev.status.orEmpty()
-            }
-            if (clock.isNotBlank()) LiveText(clock, color = Color.White, size = 11.sp, weight = FontWeight.Black)
-            // No channel yet (a game coming up): the TV networks showing it, when known.
-            LiveText(channel?.name ?: ev.broadcasts.take(3).joinToString(" · "), color = NuvioTheme.colors.TextPrimary, size = 11.sp, weight = FontWeight.SemiBold, marquee = focused)
-            if (others > 0) {
-                SportsBadge(
-                    if (others == 1) "+1 stream" else "+$others streams",
-                    Color.White.copy(alpha = 0.12f), NuvioTheme.colors.TextPrimary
-                )
-            }
-            Spacer(Modifier.weight(1f))
-            if (ev.state == GameState.LIVE) GameProgress(progressOf(ev, now))
         }
     }
 }

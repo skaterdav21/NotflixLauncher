@@ -7,4 +7,15 @@
     <string name="iptv_keyword_recording_dialog_duplicate">Deze trefwoordopname bestaat al op deze zender.</string>
     <string name="iptv_keyword_recording_dialog_invalid">Voer een woord of zin in met minstens één letter of cijfer.</string>
     <string name="iptv_keyword_recording_dialog_save_failed">De trefwoordopname kon niet worden opgeslagen. Probeer het opnieuw.</string>
+    <string name="iptv_manual_rec_schedule_a_recording">Opname plannen</string>
+    <string name="iptv_manual_rec_change_the_highlighted_setting">◀ ▶ wijzig de gemarkeerde instelling</string>
+    <string name="iptv_manual_rec_schedule">Programma</string>
+    <string name="iptv_manual_rec_cancel">Annuleren</string>
+    <string name="iptv_manual_rec_start_time">Starttijd</string>
+    <string name="iptv_manual_rec_recording_name">Opnamenaam</string>
+    <string name="iptv_manual_rec_repeat_on">Herhalen op</string>
+    <string name="iptv_manual_rec_ok_ticks_a_day">OK vinkt een dag aan</string>
+    <string name="iptv_manual_rec_new_recording">Nieuwe opname</string>
+    <string name="iptv_manual_rec_your_favorites_and_recent_channels_for_any_other">Je favorieten en recente zenders. Voor elke andere zender: houd hem in de gids lang ingedrukt en kies Opname plannen.</string>
+    <string name="iptv_manual_rec_no_favorites_or_recent_channels_yet">Nog geen favorieten of recente zenders.</string>
 </resources>

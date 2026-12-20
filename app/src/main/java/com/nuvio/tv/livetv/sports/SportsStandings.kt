@@ -165,7 +165,6 @@ data class Standings(
     }
 
     companion object {
-        private const val HOUR = 3_600_000L
 
         /** US college leagues (their tables come one per conference). */
         fun isCollegeLeague(leagueId: String): Boolean = "college" in leagueId || ".ncaa." in leagueId

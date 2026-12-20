@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_crash_no_details">क्रैश का कोई विवरण सहेजा नहीं गया।</string>
+    <string name="iptv_crash_freeze_recovered">फ़िल्म शुरू होने पर फ़्रीज़ ठीक हो गया</string>
+    <string name="iptv_crash_slow_start">फ़िल्म धीरे शुरू हुई</string>
+    <string name="iptv_crash_stopped">Notflix Launcher बंद हो गया</string>
+    <string name="iptv_crash_restart">ऐप फिर से शुरू करें</string>
+    <string name="iptv_crash_close">बंद करें</string>
+</resources>

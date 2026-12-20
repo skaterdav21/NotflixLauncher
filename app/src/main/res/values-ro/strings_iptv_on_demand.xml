@@ -197,4 +197,10 @@
     <string name="iptv_od_moving_stop">Oprește mutarea</string>
     <string name="iptv_od_moving_keep">Continuă</string>
     <string name="iptv_od_not_connected">Neconectat · conectează %1$s</string>
+    <string name="iptv_on_demand_choose_version">Alege o versiune</string>
+    <string name="iptv_on_demand_choose_version_hint">Furnizorul tău are acest titlu de mai multe ori.</string>
+    <string name="iptv_on_demand_search_row">\"On Demand\"</string>
+    <string name="iptv_on_demand_kind_series">Serial</string>
+    <string name="iptv_on_demand_kind_movie">Film</string>
+    <string name="iptv_od_dl_folder_failed">Nu s-a putut deschide dosarul de descărcare.</string>
 </resources>

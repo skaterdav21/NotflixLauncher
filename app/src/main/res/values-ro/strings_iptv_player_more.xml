@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_pl_captions_on">Subtitrări activate</string>
+    <string name="iptv_pl_no_captions">Nicio subtitrare pe acest canal</string>
+    <string name="iptv_pl_captions_off">Subtitrări dezactivate</string>
+    <string name="iptv_pl_score_pinned">Scor fixat în colț</string>
+    <string name="iptv_pl_score_unpinned">Scor defixat</string>
+    <string name="iptv_pl_no_channel_shows">Niciunul dintre canalele tale nu difuzează %1$s acum</string>
+    <string name="iptv_pl_recent_cleared">Vizionatele recent au fost șterse</string>
+    <string name="iptv_pl_no_backups">Niciun canal de rezervă pentru acest canal</string>
+    <string name="iptv_pl_no_previous">Niciun canal anterior încă</string>
+    <string name="iptv_pl_nothing_playing">Nimic nu se redă</string>
+    <string name="iptv_pl_rec_starting">Se pornește înregistrarea…</string>
+    <string name="iptv_pl_rec_play_failed">Nu s-a putut reda această înregistrare · apasă OK pentru a încerca din nou</string>
+    <string name="iptv_pl_stream_unavailable">Flux indisponibil · apasă OK pentru a reîncerca</string>
+    <string name="iptv_pl_reconnecting_attempt">Se reconectează… (încercarea %1$d)</string>
+    <string name="iptv_pl_stop_watching">Oprește vizionarea</string>
+    <string name="iptv_pl_back_to_live">Înapoi la direct</string>
+    <string name="iptv_pl_go_live">La live</string>
+    <string name="iptv_pl_sleep_off">Temporizator de oprire dezactivat</string>
+    <string name="iptv_pl_sleep_on">Temporizator de oprire: %1$d min</string>
+    <string name="iptv_pl_bell_on_it">Pe acesta</string>
+    <string name="iptv_pl_screen_size">Dimensiunea ecranului: %1$s</string>
+    <string name="iptv_pl_si_resolution">Rezoluție</string>
+    <string name="iptv_pl_si_shape">Format</string>
+    <string name="iptv_pl_si_frame_rate">Rata cadrelor</string>
+    <string name="iptv_pl_si_unknown">Necunoscut</string>
+    <string name="iptv_pl_si_video_bitrate">Rata de biți video</string>
+    <string name="iptv_pl_si_not_known">Necunoscut încă</string>
+    <string name="iptv_pl_si_captions">Subtitrări</string>
+    <string name="iptv_pl_si_buffered">În tampon</string>
+    <string name="iptv_pl_si_source">Sursă</string>
+</resources>

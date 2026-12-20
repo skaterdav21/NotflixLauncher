@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_pl_captions_on">Titlovi uključeni</string>
+    <string name="iptv_pl_no_captions">Nema titlova na ovom kanalu</string>
+    <string name="iptv_pl_captions_off">Titlovi isključeni</string>
+    <string name="iptv_pl_score_pinned">Rezultat zakačen u ugao</string>
+    <string name="iptv_pl_score_unpinned">Rezultat otkačen</string>
+    <string name="iptv_pl_no_channel_shows">Nijedan vaš kanal trenutno ne prikazuje %1$s</string>
+    <string name="iptv_pl_recent_cleared">Nedavno gledano obrisano</string>
+    <string name="iptv_pl_no_backups">Nema rezervnih kanala za ovaj kanal</string>
+    <string name="iptv_pl_no_previous">Još nema prethodnog kanala</string>
+    <string name="iptv_pl_nothing_playing">Ništa se ne pušta</string>
+    <string name="iptv_pl_rec_starting">Pokretanje snimanja…</string>
+    <string name="iptv_pl_rec_play_failed">Snimak nije mogao da se pusti · pritisnite OK da pokušate ponovo</string>
+    <string name="iptv_pl_stream_unavailable">Strim nedostupan · pritisnite OK da pokušate ponovo</string>
+    <string name="iptv_pl_reconnecting_attempt">Ponovno povezivanje… (pokušaj %1$d)</string>
+    <string name="iptv_pl_stop_watching">Prekinite gledanje</string>
+    <string name="iptv_pl_back_to_live">Nazad na uživo</string>
+    <string name="iptv_pl_go_live">Idi na uživo</string>
+    <string name="iptv_pl_sleep_off">Tajmer za spavanje isključen</string>
+    <string name="iptv_pl_sleep_on">Tajmer za spavanje: %1$d min</string>
+    <string name="iptv_pl_bell_on_it">Na njemu</string>
+    <string name="iptv_pl_screen_size">Veličina ekrana: %1$s</string>
+    <string name="iptv_pl_si_resolution">Rezolucija</string>
+    <string name="iptv_pl_si_shape">Oblik</string>
+    <string name="iptv_pl_si_frame_rate">Broj frejmova</string>
+    <string name="iptv_pl_si_unknown">Nepoznato</string>
+    <string name="iptv_pl_si_video_bitrate">Video bitrejt</string>
+    <string name="iptv_pl_si_not_known">Još nije poznato</string>
+    <string name="iptv_pl_si_audio">Zvuk</string>
+    <string name="iptv_pl_si_captions">Titlovi</string>
+    <string name="iptv_pl_si_buffered">Baferovano</string>
+    <string name="iptv_pl_si_source">Izvor</string>
+</resources>

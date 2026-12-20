@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_pl_captions_on">Đã bật phụ đề</string>
+    <string name="iptv_pl_no_captions">Kênh này không có phụ đề</string>
+    <string name="iptv_pl_captions_off">Đã tắt phụ đề</string>
+    <string name="iptv_pl_score_pinned">Tỉ số đã ghim ở góc</string>
+    <string name="iptv_pl_score_unpinned">Đã bỏ ghim tỉ số</string>
+    <string name="iptv_pl_no_channel_shows">Không kênh nào của bạn chiếu %1$s lúc này</string>
+    <string name="iptv_pl_recent_cleared">Đã xóa mục đã xem gần đây</string>
+    <string name="iptv_pl_no_backups">Không có kênh dự phòng cho kênh này</string>
+    <string name="iptv_pl_no_previous">Chưa có kênh trước nào</string>
+    <string name="iptv_pl_nothing_playing">Không có gì đang phát</string>
+    <string name="iptv_pl_rec_starting">Đang bắt đầu ghi hình…</string>
+    <string name="iptv_pl_rec_play_failed">Không thể phát bản ghi này · nhấn OK để thử lại</string>
+    <string name="iptv_pl_stream_unavailable">Không có luồng · nhấn OK để thử lại</string>
+    <string name="iptv_pl_reconnecting_attempt">Đang kết nối lại… (lần thử %1$d)</string>
+    <string name="iptv_pl_stop_watching">Dừng xem</string>
+    <string name="iptv_pl_back_to_live">Quay lại trực tiếp</string>
+    <string name="iptv_pl_go_live">Về trực tiếp</string>
+    <string name="iptv_pl_sleep_off">Đã tắt hẹn giờ tắt</string>
+    <string name="iptv_pl_sleep_on">Hẹn giờ tắt: %1$d phút</string>
+    <string name="iptv_pl_bell_on_it">Đã bật chuông</string>
+    <string name="iptv_pl_screen_size">Kích cỡ màn hình: %1$s</string>
+    <string name="iptv_pl_si_resolution">Độ phân giải</string>
+    <string name="iptv_pl_si_shape">Tỉ lệ hình</string>
+    <string name="iptv_pl_si_frame_rate">Tốc độ khung hình</string>
+    <string name="iptv_pl_si_unknown">Không xác định</string>
+    <string name="iptv_pl_si_video_bitrate">Tốc độ bit video</string>
+    <string name="iptv_pl_si_not_known">Chưa biết</string>
+    <string name="iptv_pl_si_audio">Âm thanh</string>
+    <string name="iptv_pl_si_captions">Phụ đề</string>
+    <string name="iptv_pl_si_buffered">Đã đệm</string>
+    <string name="iptv_pl_si_source">Nguồn</string>
+</resources>

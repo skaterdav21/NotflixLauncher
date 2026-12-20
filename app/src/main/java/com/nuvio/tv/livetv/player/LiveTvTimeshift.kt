@@ -587,9 +587,6 @@ class LiveTvTimeshift(private val context: Context) {
         }
     }
 
-    private fun fetchText(url: String, headers: Map<String, String>): String =
-        open(url, headers).inputStream.use { it.readBytes().toString(Charsets.UTF_8) }
-
     /**
      * Plays a file that's still being written (the TS recording): at the end of what's written
      * so far it waits for more, instead of ending, while recording carries on.

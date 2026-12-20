@@ -1,6 +1,9 @@
 package com.nuvio.tv.livetv.multiview
 
 import androidx.compose.foundation.background
+import com.nuvio.tv.R
+import androidx.compose.ui.res.stringResource
+import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
@@ -213,6 +216,11 @@ internal fun MultiviewChannelPicker(
         buildMap { state.panes.forEach { pane -> pane.channelKey?.let { k -> if (k !in this) put(k, pane.id) } } }
     }
     val paneKeys = remember(state.panes) { state.panes.map { it.channelKey } }
+    val allChannelsLabel = stringResource(R.string.iptv_multiview_all_channels)
+    val playlistLabel = stringResource(R.string.iptv_multiview_playlist)
+    val noMatchedChannel = stringResource(R.string.iptv_multiview_no_matched_channel)
+    val noAvailableStream = stringResource(R.string.iptv_multiview_no_available_stream)
+    val noOtherStreams = stringResource(R.string.iptv_multiview_no_other_streams)
 
     // The tree: All channels, your own groups, then each playlist with its groups; the open group's channels under it.
     val tree = remember(groups, collapsed, openId, openChannels, optionsSource.size) {
@@ -223,13 +231,13 @@ internal fun MultiviewChannelPicker(
                 add(TreeItem.Group(id, title, count, nowOpen))
                 if (nowOpen) loaded.forEach { add(TreeItem.Channel(it)) }
             }
-            addGroup(ALL_GROUP, "All channels", optionsSource.size)
+            addGroup(ALL_GROUP, allChannelsLabel, optionsSource.size)
             groups.filter { it.sourceId == null }.forEach { addGroup(it.id, it.title, it.count) }
             val byList = LinkedHashMap<String, MutableList<MultiviewGroup>>()
             groups.filter { it.sourceId != null }.forEach { byList.getOrPut(it.sourceId!!) { ArrayList() }.add(it) }
             byList.forEach { (sourceId, list) ->
                 val folded = sourceId in collapsed
-                add(TreeItem.Head(sourceId, list.first().sourceName ?: "Playlist", list.size, folded))
+                add(TreeItem.Head(sourceId, list.first().sourceName ?: playlistLabel, list.size, folded))
                 if (!folded) list.forEach { addGroup(it.id, it.title, it.count) }
             }
         }
@@ -414,13 +422,11 @@ internal fun MultiviewChannelPicker(
     }
     fun playGame(game: SportsWatchGame) {
         if (game.channels.isEmpty()) {
-            com.nuvio.tv.livetv.record.LiveTvNotice.show(
-                "No matched channel for this game. Choose a broadcast on the Sports page first.")
+            com.nuvio.tv.livetv.record.LiveTvNotice.show(noMatchedChannel)
         } else {
             val already = game.event.id == selectedEventId
             if (onPlayGame(game)) { if (!keepOpen || already) onClose() }
-            else com.nuvio.tv.livetv.record.LiveTvNotice.show(
-                "No available stream for this game right now. Choose another game or check its broadcasts on the Sports page.")
+            else com.nuvio.tv.livetv.record.LiveTvNotice.show(noAvailableStream)
         }
     }
     fun openStreams(game: SportsWatchGame) {
@@ -428,7 +434,7 @@ internal fun MultiviewChannelPicker(
             streamOpenGame = game
             streamIndex = game.channels.distinctBy { it.channel.key }
                 .indexOfFirst { it.channel.key == selectedPane?.channelKey }.coerceAtLeast(0)
-        } else com.nuvio.tv.livetv.record.LiveTvNotice.show("No other streams for this game right now.")
+        } else com.nuvio.tv.livetv.record.LiveTvNotice.show(noOtherStreams)
     }
     fun back() {
         when {
@@ -440,10 +446,10 @@ internal fun MultiviewChannelPicker(
     }
 
     val title = when {
-        searching -> "Search"
-        sportsMode && optionsGame != null -> optionsGame?.event?.title ?: "Game"
-        sportsMode -> streamsGame?.event?.title?.let { "Other streams" } ?: "Games"
-        else -> "Channels"
+        searching -> stringResource(R.string.iptv_multiview_title_search)
+        sportsMode && optionsGame != null -> optionsGame?.event?.title ?: stringResource(R.string.iptv_multiview_title_game)
+        sportsMode -> if (streamsGame?.event?.title != null) stringResource(R.string.iptv_multiview_title_other_streams) else stringResource(R.string.iptv_multiview_title_games)
+        else -> stringResource(R.string.iptv_multiview_title_channels)
     }
     val hint = when {
         searching -> "OK: play in P${paneId + 1} · Back: close search"
@@ -463,7 +469,7 @@ internal fun MultiviewChannelPicker(
                     .fillMaxHeight().padding(10.dp).width(PickerWidth).multiviewPanel(panelBackground)
             ) {
                 Column(Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 12.dp, bottom = 4.dp)) {
-                    LiveText("Pane ${paneId + 1}", size = 10.sp, color = NuvioTheme.colors.TextSecondary)
+                    LiveText(stringResource(R.string.iptv_multiview_pane, paneId + 1), size = 10.sp, color = NuvioTheme.colors.TextSecondary)
                     LiveText(title, size = 17.sp, weight = FontWeight.SemiBold)
                 }
                 Column(
@@ -482,7 +488,7 @@ internal fun MultiviewChannelPicker(
                                             filtersShown -> filterFocus
                                             else -> listFocus
                                         }
-                                        if (!runCatching { target.requestFocus() }.isSuccess) runCatching { listFocus.requestFocus() }
+                                        if (!target.tryRequestFocus()) runCatching { listFocus.requestFocus() }
                                     }
                                     true
                                 } else false
@@ -490,7 +496,7 @@ internal fun MultiviewChannelPicker(
                         horizontalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
                         MultiviewChip(
-                            "Channels",
+                            stringResource(R.string.iptv_multiview_title_channels),
                             Modifier.weight(1f).then(if (!sportsMode) Modifier.focusRequester(tabFocus) else Modifier),
                             selected = !sportsMode, center = true
                         ) {
@@ -498,7 +504,7 @@ internal fun MultiviewChannelPicker(
                             onSportsMode(false)
                         }
                         MultiviewChip(
-                            "Sports",
+                            stringResource(R.string.iptv_multiview_tab_sports),
                             Modifier.weight(1f).then(if (sportsMode) Modifier.focusRequester(tabFocus) else Modifier),
                             selected = sportsMode, icon = Icons.Default.SportsSoccer, center = true
                         ) {
@@ -519,12 +525,12 @@ internal fun MultiviewChannelPicker(
                         ) {
                             Box(Modifier.weight(1f)) {
                                 LiveTextField(
-                                    value = query, onValueChange = { query = it }, hint = "Search channels",
+                                    value = query, onValueChange = { query = it }, hint = stringResource(R.string.iptv_multiview_search_channels),
                                     focusRequester = fieldFocus,
                                     onDone = { if (results.isNotEmpty()) runCatching { listFocus.requestFocus() } }
                                 )
                             }
-                            MultiviewChip("Done", onClick = ::closeSearch)
+                            MultiviewChip(stringResource(R.string.iptv_multiview_done), onClick = ::closeSearch)
                         }
                         LaunchedEffect(Unit) { runCatching { fieldFocus.requestFocus() } }
                     } else if (showActions) {
@@ -542,19 +548,19 @@ internal fun MultiviewChannelPicker(
                         ) {
                             if (!sportsMode) {
                                 MultiviewChip(
-                                    "Search",
+                                    stringResource(R.string.iptv_multiview_title_search),
                                     Modifier.weight(1f).focusRequester(actionFocus),
                                     icon = Icons.Default.Search, center = true, onClick = ::openSearch
                                 )
                             }
                             if (hasChannel || failed) {
                                 MultiviewChip(
-                                    "Clear",
+                                    stringResource(R.string.iptv_multiview_clear),
                                     if (sportsMode) Modifier.focusRequester(actionFocus) else Modifier,
                                     icon = Icons.Default.Close, onClick = onClear
                                 )
                             }
-                            if (failed) MultiviewChip("Retry", icon = Icons.Default.Refresh, onClick = onRetry)
+                            if (failed) MultiviewChip(stringResource(R.string.iptv_multiview_retry), icon = Icons.Default.Refresh, onClick = onRetry)
                         }
                     }
                     if (filtersShown) {
@@ -700,16 +706,16 @@ internal fun MultiviewChannelPicker(
                 ) {
                     when {
                         sportsMode && optionsGame != null -> Column(Modifier.fillMaxSize().padding(vertical = 4.dp)) {
-                            PickerOptionRow("Change stream", "Pick another broadcast of this game", optionIndex == 0, hasFocus) {
+                            PickerOptionRow(stringResource(R.string.iptv_multiview_change_stream), stringResource(R.string.iptv_multiview_change_stream_hint), optionIndex == 0, hasFocus) {
                                 optionsGame?.let { g -> optionsGame = null; openStreams(g) }
                             }
-                            PickerOptionRow("View in Sports hub", "Open the game's page; Back returns here", optionIndex == 1, hasFocus) {
+                            PickerOptionRow(stringResource(R.string.iptv_multiview_view_in_sports_hub), stringResource(R.string.iptv_multiview_view_in_sports_hub_hint), optionIndex == 1, hasFocus) {
                                 optionsGame?.let(onGameInfo)
                             }
                         }
                         sportsMode && streamsGame != null -> {
                             if (streams.isEmpty()) {
-                                LiveText("No streams available for this game.", Modifier.padding(18.dp),
+                                LiveText(stringResource(R.string.iptv_multiview_no_streams_available_for_this_game), Modifier.padding(18.dp),
                                     color = NuvioTheme.colors.TextSecondary, maxLines = 3)
                             } else LazyColumn(state = streamState, modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(vertical = 4.dp)) {
                                 itemsIndexed(streams, key = { _, m -> m.channel.key }) { i, match ->
@@ -728,12 +734,12 @@ internal fun MultiviewChannelPicker(
                             if (gameAt.isEmpty()) {
                                 Column(Modifier.padding(18.dp)) {
                                     if (loadingGames) {
-                                        LiveText("Loading games…", size = 15.sp, weight = FontWeight.SemiBold)
-                                        LiveText("Fetching today's games and finding their channels. The first time can take a moment.",
+                                        LiveText(stringResource(R.string.iptv_multiview_loading_games), size = 15.sp, weight = FontWeight.SemiBold)
+                                        LiveText(stringResource(R.string.iptv_multiview_fetching_today_s_games_and_finding_their_channels),
                                             size = 12.sp, color = NuvioTheme.colors.TextSecondary, maxLines = 4)
                                     } else {
-                                        LiveText("No live games available", size = 15.sp, weight = FontWeight.SemiBold)
-                                        LiveText("Your Sports games appear here when they are live or about to start.",
+                                        LiveText(stringResource(R.string.iptv_multiview_no_live_games_available), size = 15.sp, weight = FontWeight.SemiBold)
+                                        LiveText(stringResource(R.string.iptv_multiview_your_sports_games_appear_here_when_they_are),
                                             size = 12.sp, color = NuvioTheme.colors.TextSecondary, maxLines = 3)
                                     }
                                 }
@@ -765,7 +771,7 @@ internal fun MultiviewChannelPicker(
                         }
                         searching -> {
                             if (results.isEmpty()) LiveText(
-                                if (optionsSource.isEmpty()) "No available channels. Add a playlist in Live TV settings." else "No matching channels.",
+                                if (optionsSource.isEmpty()) stringResource(R.string.iptv_multiview_no_available_channels_add_a_playlist_in_live) else stringResource(R.string.iptv_multiview_no_matching_channels),
                                 Modifier.padding(18.dp), color = NuvioTheme.colors.TextSecondary, maxLines = 3
                             ) else LazyColumn(state = searchState, modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(vertical = 4.dp)) {
                                 itemsIndexed(results, key = { _, option -> option.key }) { i, option ->
@@ -784,7 +790,7 @@ internal fun MultiviewChannelPicker(
                             }
                         }
                         optionsSource.isEmpty() -> LiveText(
-                            "No available channels. Add a playlist in Live TV settings.",
+                            stringResource(R.string.iptv_multiview_no_available_channels_add_a_playlist_in_live),
                             Modifier.padding(18.dp), color = NuvioTheme.colors.TextSecondary, maxLines = 3
                         )
                         else -> LazyColumn(state = treeState, modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(vertical = 4.dp)) {
@@ -830,7 +836,7 @@ private fun PickerHeadRow(name: String, count: Int, collapsed: Boolean, selected
     ) {
         Icon(
             if (collapsed) Icons.AutoMirrored.Filled.KeyboardArrowRight else Icons.Default.KeyboardArrowDown,
-            contentDescription = if (collapsed) "Folded" else "Open",
+            contentDescription = stringResource(if (collapsed) R.string.iptv_multiview_folded else R.string.iptv_multiview_open),
             tint = NuvioTheme.colors.TextSecondary, modifier = Modifier.size(18.dp)
         )
         LiveText(name, Modifier.weight(1f), color = NuvioTheme.colors.TextSecondary, size = 12.sp,
@@ -880,8 +886,8 @@ private fun PickerStreamRow(
                 color = NuvioTheme.colors.TextSecondary, size = 11.sp
             )
         }
-        if (playing) com.nuvio.tv.livetv.sports.PlayingBadge(text = "PLAYING")
-        else if (best) SportsBadge("BEST MATCH", MultiviewNeutralTag, NuvioTheme.colors.TextPrimary)
+        if (playing) com.nuvio.tv.livetv.sports.PlayingBadge(text = stringResource(R.string.iptv_mx_tag_playing))
+        else if (best) SportsBadge(stringResource(R.string.sportsui_best_match), MultiviewNeutralTag, NuvioTheme.colors.TextPrimary)
     }
 }
 
@@ -916,14 +922,14 @@ private fun PickerChannelRow(
         Column(Modifier.weight(1f)) {
             LiveText(option.title, color = colors.text, size = 15.sp, marquee = selected && active)
             LiveText(
-                show?.title ?: "No program information",
+                show?.title ?: stringResource(R.string.iptv_multiview_no_program_info),
                 color = if (show == null) NuvioTheme.colors.TextTertiary else accent,
                 size = 12.sp, marquee = selected && active
             )
             if (show != null) MultiviewProgress(show.progress(now), Modifier.padding(top = 3.dp))
         }
         when {
-            playingHere -> Icon(Icons.Default.PlayArrow, contentDescription = "Playing here", tint = accent, modifier = Modifier.size(20.dp))
+            playingHere -> Icon(Icons.Default.PlayArrow, contentDescription = stringResource(R.string.iptv_multiview_playing_here), tint = accent, modifier = Modifier.size(20.dp))
             otherPane != null -> SportsBadge("P${otherPane + 1}", MultiviewNeutralTag, NuvioTheme.colors.TextPrimary)
         }
     }
@@ -951,22 +957,23 @@ private fun PickerGroupRow(title: String, count: Int, isOpen: Boolean, selected:
 
 // ------------------------------------------------------------------ layouts
 
-internal class MultiviewLayoutChoice(val layout: MultiviewLayout, val title: String, val subtitle: String)
+internal class MultiviewLayoutChoice(val layout: MultiviewLayout, @androidx.annotation.StringRes val title: Int, @androidx.annotation.StringRes val subtitle: Int)
 
 /** The layouts in the order the picker lists them (with the little pictures). */
 internal val MULTIVIEW_LAYOUT_CHOICES = listOf(
-    MultiviewLayoutChoice(MultiviewLayout.ONE, "1 screen", "Full screen"),
-    MultiviewLayoutChoice(MultiviewLayout.TWO, "2 screens", "Side by side"),
-    MultiviewLayoutChoice(MultiviewLayout.TWO_STACKED, "2 screens", "Stacked"),
-    MultiviewLayoutChoice(MultiviewLayout.THREE, "3 screens", "2 on top, 1 wide below"),
-    MultiviewLayoutChoice(MultiviewLayout.THREE_WIDE_TOP, "3 screens", "1 wide on top, 2 below"),
-    MultiviewLayoutChoice(MultiviewLayout.THREE_BIG_LEFT, "3 screens", "1 big on the left, 2 right"),
-    MultiviewLayoutChoice(MultiviewLayout.FOUR, "4 screens", "2 × 2"),
-    MultiviewLayoutChoice(MultiviewLayout.FOUR_WIDE_TOP, "4 screens", "1 wide on top, 3 below"),
+    MultiviewLayoutChoice(MultiviewLayout.ONE, R.string.iptv_multiview_layout_1_screen, R.string.iptv_multiview_layout_one_hint),
+    MultiviewLayoutChoice(MultiviewLayout.TWO, R.string.iptv_multiview_layout_2_screens, R.string.iptv_multiview_layout_two_hint),
+    MultiviewLayoutChoice(MultiviewLayout.TWO_STACKED, R.string.iptv_multiview_layout_2_screens, R.string.iptv_multiview_layout_two_stacked_hint),
+    MultiviewLayoutChoice(MultiviewLayout.THREE, R.string.iptv_multiview_layout_3_screens, R.string.iptv_multiview_layout_three_hint),
+    MultiviewLayoutChoice(MultiviewLayout.THREE_WIDE_TOP, R.string.iptv_multiview_layout_3_screens, R.string.iptv_multiview_layout_three_wide_top_hint),
+    MultiviewLayoutChoice(MultiviewLayout.THREE_BIG_LEFT, R.string.iptv_multiview_layout_3_screens, R.string.iptv_multiview_layout_three_big_left_hint),
+    MultiviewLayoutChoice(MultiviewLayout.FOUR, R.string.iptv_multiview_layout_4_screens, R.string.iptv_multiview_layout_four_hint),
+    MultiviewLayoutChoice(MultiviewLayout.FOUR_WIDE_TOP, R.string.iptv_multiview_layout_4_screens, R.string.iptv_multiview_layout_four_wide_top_hint),
 )
 
+@Composable
 internal fun multiviewLayoutTitle(layout: MultiviewLayout): String =
-    MULTIVIEW_LAYOUT_CHOICES.firstOrNull { it.layout == layout }?.title ?: "Layout"
+    stringResource(MULTIVIEW_LAYOUT_CHOICES.firstOrNull { it.layout == layout }?.title ?: R.string.iptv_multiview_layout)
 
 /** Picks the screen layout: a list with a picture of each, OK applies it. */
 @Composable
@@ -992,8 +999,8 @@ internal fun MultiviewLayoutPicker(
                     .multiviewPanel(panelBackground)
             ) {
                 Column(Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 12.dp, bottom = 6.dp)) {
-                    LiveText("MULTIVIEW", size = 10.sp, color = NuvioTheme.colors.TextSecondary)
-                    LiveText("Layout", size = 17.sp, weight = FontWeight.SemiBold)
+                    LiveText(stringResource(R.string.iptv_multiview_multiview), size = 10.sp, color = NuvioTheme.colors.TextSecondary)
+                    LiveText(stringResource(R.string.iptv_multiview_layout), size = 17.sp, weight = FontWeight.SemiBold)
                 }
                 Box(
                     Modifier.weight(1f).fillMaxWidth()
@@ -1032,16 +1039,16 @@ internal fun MultiviewLayoutPicker(
                             ) {
                                 MultiviewLayoutIcon(choice.layout, Modifier.width(48.dp).height(28.dp), color = colors.text.copy(alpha = 0.85f))
                                 Column(Modifier.weight(1f)) {
-                                    LiveText(choice.title, color = colors.text, size = 15.sp, weight = FontWeight.SemiBold)
-                                    LiveText(choice.subtitle, color = NuvioTheme.colors.TextSecondary, size = 11.sp)
+                                    LiveText(stringResource(choice.title), color = colors.text, size = 15.sp, weight = FontWeight.SemiBold)
+                                    LiveText(stringResource(choice.subtitle), color = NuvioTheme.colors.TextSecondary, size = 11.sp)
                                 }
-                                if (choice.layout == current) SportsBadge("CURRENT", MultiviewNeutralTag, NuvioTheme.colors.TextPrimary)
+                                if (choice.layout == current) SportsBadge(stringResource(R.string.iptv_multiview_current), MultiviewNeutralTag, NuvioTheme.colors.TextPrimary)
                             }
                         }
                     }
                 }
                 Box(Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 10.dp)) {
-                    LiveText("OK: apply · Back: close", size = 10.sp, color = NuvioTheme.colors.TextSecondary)
+                    LiveText(stringResource(R.string.iptv_multiview_ok_apply_back_close), size = 10.sp, color = NuvioTheme.colors.TextSecondary)
                 }
             }
         }

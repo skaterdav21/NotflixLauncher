@@ -45,9 +45,9 @@ class StreamBestPickViewModel @Inject constructor(playerSettingsDataStore: Playe
 }
 
 /**
- * Nuvio One's Play best box, on Best quality: at the top of the source list, the link Best quality picks for
+ * Nuvio One's Play best box, on Best Match: at the top of the source list, the link Best quality picks for
  * this TV (the same pick auto-play makes), what it is, and why: what this TV can show and how fast its internet
- * is. Select it to play that link. Nothing when auto-play is set to anything other than Best quality.
+ * is. Select it to play that link. Nothing when Best Match is off. Shown whatever the auto-play mode is.
  */
 @Composable
 internal fun StreamBestPickCard(
@@ -59,7 +59,7 @@ internal fun StreamBestPickCard(
 ) {
     val viewModel: StreamBestPickViewModel = hiltViewModel()
     val settings by viewModel.settings.collectAsState(initial = null)
-    val current = settings?.takeIf { it.streamAutoPlayMode == StreamAutoPlayMode.QUALITY_RANK } ?: return
+    val current = settings?.takeIf { it.bestMatch } ?: return
     // Ranking a long list is heavy: off the main thread.
     val pick by produceState<Stream?>(null, streams, current) {
         value = withContext(Dispatchers.Default) { bestPick(streams, current) }
@@ -94,7 +94,7 @@ internal fun StreamBestPickCard(
 
 private fun bestPick(streams: List<Stream>, settings: PlayerSettings): Stream? = StreamAutoPlaySelector.selectAutoPlayStream(
     streams = streams,
-    mode = settings.streamAutoPlayMode,
+    mode = StreamAutoPlayMode.QUALITY_RANK,
     regexPattern = settings.streamAutoPlayRegex,
     source = settings.streamAutoPlaySource,
     installedAddonNames = streams.map { it.addonName }.toSet(),

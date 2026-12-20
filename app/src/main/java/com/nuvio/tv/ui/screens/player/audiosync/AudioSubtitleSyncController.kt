@@ -15,7 +15,6 @@ import androidx.media3.extractor.ExtractorsFactory
 import androidx.media3.extractor.text.CuesWithTiming
 import com.nuvio.tv.R
 import com.nuvio.tv.core.player.SubtitleEpisode
-import com.nuvio.tv.ui.screens.player.audiosync.SubtitleSyncStatus
 import com.nuvio.tv.ui.screens.player.autosync.AutomaticSubtitleSync
 import com.nuvio.tv.ui.screens.player.parseSidecarTimedCuesRobust
 import com.nuvio.tv.ui.screens.player.audiosync.asr.AsrLock
@@ -796,7 +795,7 @@ internal class AudioSubtitleSyncController(
             estimated = false
             lockedAtElapsedMs = SystemClock.elapsedRealtime()
             remember(current.key, winner.model)
-            SyncLog.i("LOCK of the chosen subtitle through the recognised reference: ${winner.model}")
+            SyncLog.i("LOCK of the chosen subtitle via ${winner.method}: ${winner.model}")
             notify(
                 AudioSyncStatus.Synced(
                     offsetMs = winner.model.delayUsAt(playbackPositionMs * 1_000L) / 1_000L,
@@ -1363,7 +1362,6 @@ internal class AudioSubtitleSyncController(
         private const val ALIGN_INTERVAL_MS = 8_000L
         private const val SEARCH_INTERVAL_MS = 3_000L
         private const val RECOGNIZER_REFRESH_MS = 1_000L
-        private const val DIAGNOSTICS_HEARTBEAT_MS = 15_000L
         private const val PREFERENCES = "nuvio_audio_sync"
         private const val REMEMBER_PREFIX = "v3:"
         private const val MAX_REMEMBERED = 200
@@ -1451,7 +1449,6 @@ internal class AudioSubtitleSyncController(
         }
 
         private val periodPrefix = Regex("^(\\d+:)+")
-        private val changingPanelFields = Regex(" ahead=\\d+s words=\\d+")
 
         /**
          * Same audio track, tolerating the Format differences between the extractor output and the

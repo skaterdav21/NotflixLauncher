@@ -21,21 +21,14 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.layout.ContentScale
 import com.nuvio.tv.core.apps.AppBackgroundStore
 import com.nuvio.tv.core.apps.AppsRowBackdropStore
 import com.nuvio.tv.core.apps.InstalledApp
-import com.nuvio.tv.livetv.ui.drawGuideBackdrop
-import androidx.compose.ui.draw.drawWithCache
+import com.nuvio.tv.ui.components.dimGlow
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Canvas
-import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
-import androidx.compose.ui.unit.IntSize
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -143,12 +136,9 @@ private fun AppsRowBackdropLayer(coverHero: Boolean) {
     val ownName = current?.app?.packageName?.let { ownBackgrounds[it] }
     if (ownName == null && !showIcon && wallpaperName == null) {
         // Neither the app's artwork nor a picture: a dim version of the Live TV guide's glow in the theme's colours,
-        // instead of leaving the last show's picture behind the apps. Painted once into a half-size picture (as the
-        // guide does), then only copied: drawn straight from its six full-screen gradients every frame, it took about
-        // 100 ms a frame on the Onn (gfxinfo). Faded per draw so the fade needs no full-screen buffer.
-        // Built here, not with the guide's resolveBackdrop: that turns plain black on black themes.
+        // instead of leaving the last show's picture behind the apps. Faded per draw so the fade needs no
+        // full-screen buffer. Built here, not with the guide's resolveBackdrop: that turns plain black on black themes.
         val colors = com.nuvio.tv.ui.theme.NuvioTheme.colors
-        val style = remember(colors.Secondary, colors.SecondaryVariant) { glowStyle(colors.Secondary, colors.SecondaryVariant) }
         ReportCovering(alpha) // The glow's base colour is opaque
         Box(
             Modifier
@@ -157,18 +147,7 @@ private fun AppsRowBackdropLayer(coverHero: Boolean) {
                     this.alpha = alpha.value
                     compositingStrategy = CompositingStrategy.ModulateAlpha
                 }
-                .drawWithCache {
-                    val w = size.width.toInt().coerceAtLeast(1)
-                    val h = size.height.toInt().coerceAtLeast(1)
-                    val bw = (w / 2).coerceAtLeast(1)
-                    val bh = (h / 2).coerceAtLeast(1)
-                    val glow = ImageBitmap(bw, bh)
-                    CanvasDrawScope().draw(this, layoutDirection, Canvas(glow), Size(bw.toFloat(), bh.toFloat())) {
-                        drawGuideBackdrop(style, bw.toFloat(), bh.toFloat())
-                        drawRect(Color.Black.copy(alpha = GLOW_DIM))
-                    }
-                    onDrawBehind { drawImage(glow, dstSize = IntSize(w, h)) }
-                }
+                .dimGlow(colors.Secondary, colors.SecondaryVariant)
         )
         return
     }
@@ -212,12 +191,3 @@ private fun AppsRowBackdropLayer(coverHero: Boolean) {
         )
     }
 }
-
-/** The guide's "auto" backdrop key for these theme colours (as in 1.2.5 beta 8). */
-private fun glowStyle(a: Color, b: Color): String {
-    fun key(c: Color) = androidx.compose.ui.graphics.lerp(c, Color.Black, 0.25f).toArgb().toLong() and 0xFFFFFFFFL
-    return "auto:${key(a)}:${key(b)}"
-}
-
-/** How much the glow is darkened toward black: the guide's own glow is brighter than Nuvio's black pages. */
-private const val GLOW_DIM = 0.5f

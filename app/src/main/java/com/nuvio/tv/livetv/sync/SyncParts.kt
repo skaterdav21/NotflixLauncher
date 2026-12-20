@@ -14,7 +14,7 @@ enum class SyncPart(val label: String, val description: String, val defaultOn: B
     CALENDAR("Calendar", "Followed and hidden shows.", true),
     BEHAVIOR("Behavior and options", "Playback and seek preview settings, guide refresh, recording, sorting, search and Calendar. Compatible options are shared with your phone.", true),
     LOOK("Look and layout", "Themes, menu, card styles and other visual options, kept the same on your TVs. Turn off to keep each TV its own.", true),
-    LAUNCHER("Launcher, OneTube and Music", "App tiles and their order, hidden and renamed apps, the clock, side menu and Home cards, and OneTube's and Music's settings. Sign-ins stay on each TV.", true)
+    LAUNCHER("Launcher, nuTube and Music", "App tiles and their order, hidden and renamed apps, the clock, side menu and Home cards, and nuTube's and Music's settings. Sign-ins stay on each TV.", true)
 }
 
 /**
@@ -65,8 +65,6 @@ internal class SyncParts(private val store: SharedPreferences) {
         store.edit().putBoolean(KEY + part.name, on).putBoolean(FRESH + part.name, on).apply()
     }
 
-    private fun allOn() = SyncPart.values().all { isOn(it) }
-
     private fun keyIsOn(key: String): Boolean =
         !DeviceSettingsBackup.isRecordingOptimization(key) &&
             !key.startsWith(TvSharedSettingsSync.OTHER_PLATFORM) && (partOf(key)?.let { isOn(it) } ?: true)
@@ -76,23 +74,6 @@ internal class SyncParts(private val store: SharedPreferences) {
     fun strip(data:JSONObject)=JSONObject(com.nuvio.tv.settings.sharing.SharingTransfer.live(json(data),legacy=::keyIsOn,strip=true).toString())
     fun keep(view:JSONObject,from:JSONObject)=JSONObject(com.nuvio.tv.settings.sharing.SharingTransfer.live(json(view),json(from),::keyIsOn).toString())
     fun freshen(local:JSONObject,remote:JSONObject)=keep(freshenLegacy(local,remote),local)
-
-    private fun stripLegacy(data: JSONObject): JSONObject {
-        if (allOn() && data.keys().asSequence().all(::keyIsOn)) return data
-        val out = JSONObject()
-        data.keys().forEach { k -> if (keyIsOn(k)) out.put(k, data.get(k)) }
-        return out
-    }
-
-    /** [view] plus the entries of the parts that are off, taken from [from]. */
-    private fun keepLegacy(view: JSONObject, from: JSONObject): JSONObject {
-        if (allOn() && from.keys().asSequence().all(::keyIsOn) &&
-            view.keys().asSequence().none(DeviceSettingsBackup::isRecordingOptimization)) return view
-        val out = JSONObject()
-        view.keys().forEach { k -> if (!DeviceSettingsBackup.isRecordingOptimization(k)) out.put(k, view.get(k)) }
-        from.keys().forEach { k -> if (!DeviceSettingsBackup.isRecordingOptimization(k) && !keyIsOn(k)) out.put(k, from.get(k)) }
-        return out
-    }
 
     /**
      * [local] where the saved copy's value wins for parts switched on since the last sync (the

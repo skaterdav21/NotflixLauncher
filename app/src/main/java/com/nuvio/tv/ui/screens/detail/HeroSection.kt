@@ -1,14 +1,20 @@
 package com.nuvio.tv.ui.screens.detail
 
+import androidx.compose.material.icons.filled.Check
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.core.util.formatRuntimeMinutes
 import com.nuvio.tv.ui.theme.NuvioMotion
 
 import android.view.KeyEvent as AndroidKeyEvent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterExitState
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -40,6 +46,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
@@ -86,7 +94,6 @@ import androidx.compose.material.icons.filled.NotificationsNone
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.GetApp
 import androidx.compose.material.icons.filled.Bookmark
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Shuffle
 import androidx.compose.material.icons.filled.Stop
@@ -169,8 +176,7 @@ fun HeroContentSection(
     var logoLoadFailed by remember(meta.logo) { mutableStateOf(false) }
     val shouldShowLogo =
         !meta.logo.isNullOrBlank() &&
-            !logoLoadFailed &&
-            !(isTrailerPlaying && hideLogoDuringTrailer)
+            !logoLoadFailed
     val libraryAddPainter = rememberRawSvgPainter(rawIconRes = com.nuvio.tv.R.raw.library_add_plus)
     val trailerPainter = rememberRawSvgPainter(rawIconRes = com.nuvio.tv.R.raw.trailer_play_button)
     val strCreator = stringResource(R.string.hero_creator)
@@ -385,19 +391,32 @@ fun HeroContentSection(
         return
     }
 
+    // When the logo is hidden for the trailer it stays in layout (so nothing jumps) and the
+    // whole block slides down and fades together. Leaving the trailer snaps back instantly.
+    val hideForTrailer = isTrailerPlaying && hideLogoDuringTrailer
+    val hideSlideOffset by animateDpAsState(
+        targetValue = if (hideForTrailer) 140.dp else 0.dp,
+        animationSpec = if (hideForTrailer) tween(600) else snap(),
+        label = "heroHideSlide" // theme-check: ok: animation debug label
+    )
+    val logoHideAlpha by animateFloatAsState(
+        targetValue = if (hideForTrailer) 0f else 1f,
+        animationSpec = if (hideForTrailer) tween(NuvioMotion.tokens.durations.overlay) else snap(),
+        label = "logoHideAlpha" // theme-check: ok: animation debug label
+    )
     // Animate logo properties for trailer mode
     val logoHeight by animateDpAsState(
-        targetValue = if (isTrailerPlaying) 60.dp else 100.dp,
+        targetValue = if (isTrailerPlaying && !hideLogoDuringTrailer) 60.dp else 100.dp,
         animationSpec = tween(600),
         label = "logoHeight"
     )
     val logoBottomPadding by animateDpAsState(
-        targetValue = if (isTrailerPlaying) NuvioTheme.spacing.xl else NuvioTheme.spacing.lg,
+        targetValue = if (isTrailerPlaying && !hideLogoDuringTrailer) NuvioTheme.spacing.xl else NuvioTheme.spacing.lg,
         animationSpec = tween(600),
         label = "logoPadding"
     )
     val logoMaxWidth by animateFloatAsState(
-        targetValue = if (isTrailerPlaying) 0.25f else 0.4f,
+        targetValue = if (isTrailerPlaying && !hideLogoDuringTrailer) 0.25f else 0.4f,
         animationSpec = tween(600),
         label = "logoWidth"
     )
@@ -419,6 +438,7 @@ fun HeroContentSection(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .graphicsLayer { translationY = hideSlideOffset.toPx() }
                 .animateContentSize(
                     animationSpec = tween(600)
                 )
@@ -435,7 +455,8 @@ fun HeroContentSection(
                     modifier = Modifier
                         .height(logoHeight)
                         .fillMaxWidth(if (mobileHero) 0.7f else logoMaxWidth)
-                        .padding(bottom = logoBottomPadding),
+                        .padding(bottom = logoBottomPadding)
+                        .graphicsLayer { alpha = logoHideAlpha },
                     contentScale = ContentScale.Fit,
                     alignment = if (mobileHero) Alignment.Center else Alignment.CenterStart
                 )
@@ -473,10 +494,19 @@ fun HeroContentSection(
             // Everything below the logo fades out during trailer
             AnimatedVisibility(
                 visible = !isTrailerPlaying,
-                enter = fadeIn(tween(NuvioMotion.tokens.durations.overlay)),
-                exit = fadeOut(tween(NuvioMotion.tokens.durations.overlay))
+                enter = EnterTransition.None,
+                exit = ExitTransition.None
             ) {
-                Column {
+                val actionsAlpha by transition.animateFloat(
+                    transitionSpec = { tween(NuvioMotion.tokens.durations.overlay) },
+                    label = "heroActionsAlpha" // theme-check: ok: animation debug label
+                ) { state -> if (state == EnterExitState.Visible) 1f else 0f }
+                Column(
+                    modifier = Modifier.graphicsLayer {
+                        alpha = actionsAlpha
+                        compositingStrategy = CompositingStrategy.ModulateAlpha
+                    }
+                ) {
                     actions()
 
                     Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))

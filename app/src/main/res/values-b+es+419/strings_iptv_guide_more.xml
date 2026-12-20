@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gx_rec_stop">Detener grabación</string>
+    <string name="iptv_gx_rec_record">Grabar</string>
+    <string name="iptv_gx_loading">Cargando…</string>
+    <string name="iptv_gx_selected_count">%1$d seleccionados</string>
+    <string name="iptv_gx_save">Guardar</string>
+    <string name="iptv_gx_unlock">Desbloquear</string>
+    <string name="iptv_gx_cancel">Cancelar</string>
+    <string name="iptv_gx_move_up">Mover arriba</string>
+    <string name="iptv_gx_move_down">Mover abajo</string>
+    <string name="iptv_gx_a11y_shown">Mostrados</string>
+    <string name="iptv_gx_a11y_hidden">Ocultos</string>
+    <string name="iptv_gx_remind_me">Recordarme</string>
+    <string name="iptv_gx_h_record">Grabar</string>
+    <string name="iptv_gx_automatic">Automático</string>
+    <string name="iptv_gx_search">Búsqueda</string>
+    <string name="iptv_gx_logo_sources">Fuentes</string>
+    <string name="iptv_gx_on">Activado</string>
+    <string name="iptv_gx_off">Desactivado</string>
+</resources>

@@ -1,20 +1,16 @@
 package com.nuvio.tv.livetv.ui
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import com.nuvio.tv.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.livetv.model.LiveChannel
@@ -50,34 +46,34 @@ internal fun BackupChannelMenu(
     val now by viewModel.now.collectAsStateWithLifecycle()
     when (step) {
         "rename" -> TextInputDialog(
-            title = "Rename channel",
+            title = stringResource(R.string.iptv_channel_edit_rename_channel),
             initial = channel.name,
-            hint = "Leave empty to use the playlist name",
-            confirmLabel = "Save",
+            hint = stringResource(R.string.iptv_channel_edit_leave_empty_to_use_the_playlist_name),
+            confirmLabel = stringResource(R.string.iptv_gx_save),
             onDismiss = onDismiss,
             onConfirm = { viewModel.renameChannel(channel, it); onDismiss() }
         )
         "number" -> TextInputDialog(
-            title = "Channel number",
+            title = stringResource(R.string.iptv_channel_edit_channel_number),
             initial = channel.number.toString(),
-            hint = "Leave empty to use the playlist number",
-            confirmLabel = "Save",
+            hint = stringResource(R.string.iptv_channel_edit_leave_empty_to_use_the_playlist_number),
+            confirmLabel = stringResource(R.string.iptv_gx_save),
             numeric = true,
             onDismiss = onDismiss,
             onConfirm = { viewModel.setChannelNumber(channel, it.trim().toIntOrNull()); onDismiss() }
         )
         "newgroup" -> TextInputDialog(
-            title = "New group",
+            title = stringResource(R.string.iptv_channel_edit_new_group),
             initial = "",
-            hint = "Group name",
-            confirmLabel = "Save",
+            hint = stringResource(R.string.iptv_channel_edit_group_name),
+            confirmLabel = stringResource(R.string.iptv_gx_save),
             onDismiss = onDismiss,
             onConfirm = { name -> viewModel.createGroupWith(name, channel); onDismiss() }
         )
         "copy" -> GroupPickerDialog(
             channel = channel,
             groups = viewModel.copyTargets(channel),
-            title = "Copy \"${channel.name}\" to…",
+            title = stringResource(R.string.iptv_gx_copy_to, channel.name),
             onDismiss = onDismiss,
             onPick = { g -> viewModel.copyToGroup(g.id, channel); onDismiss() },
             onNewGroup = { step = "newgroup" }
@@ -98,81 +94,78 @@ internal fun BackupChannelMenu(
             val recordingNow = recordings.any { it.channelKey == channel.key && it.isRecording }
             val scheduled = program != null && schedules.any { it.channel.key == channel.key && it.startMs == program.startMs }
             val recordLabel = when {
-                recordingNow -> "Stop recording"
-                scheduled -> "Cancel recording"
-                else -> "Record"
+                recordingNow -> stringResource(R.string.iptv_gx_rec_stop)
+                scheduled -> stringResource(R.string.iptv_gx_rec_cancel)
+                else -> stringResource(R.string.iptv_gx_rec_record)
             }
             val seriesLabel = program?.let { p ->
                 val n = com.nuvio.tv.livetv.data.LiveTvRepository.normalize(titleMarks(p.title).title)
-                if (series.any { !it.matchKeyword && it.channel.key == channel.key && it.norm == n }) "Stop recording series" else "Record series"
+                if (series.any { !it.matchKeyword && it.channel.key == channel.key && it.norm == n }) stringResource(R.string.iptv_gx_rec_series_stop) else stringResource(R.string.iptv_gx_rec_series)
             }
+            val recordSeriesText = stringResource(R.string.iptv_gx_rec_series)
             val canRestart = viewModel.canWatchFromStart(channel)
             val bell = com.nuvio.tv.livetv.calendar.rememberLiveBell(program, channel)
             val from = playlistNames[channel.sourceId] ?: channel.sourceName
-            LiveDialog(onDismiss = onDismiss, width = 460.dp) {
-                LiveText("${channel.number}  ${channel.name}", size = 20.sp, weight = FontWeight.Bold)
-                LiveText(
-                    listOfNotNull(from.takeIf { it.isNotBlank() }, channel.group.takeIf { it.isNotBlank() }, if (playing) "Watching" else null)
-                        .joinToString(" · "),
-                    color = NuvioTheme.colors.TextSecondary, size = 13.sp
-                )
-                program?.let { LiveText("Now: ${titleMarks(it.title).title}", color = NuvioTheme.colors.TextSecondary, size = 13.sp, maxLines = 1) }
-                Spacer(Modifier.height(14.dp))
-                LazyColumn(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    if (!playing || canRestart) item { MenuHeader("Watch", first = true) }
-                    if (!playing) item { MenuItem("Switch to this copy", Modifier.focusRequester(first), onSwitch) }
-                    if (canRestart) item {
-                        MenuItem(viewModel.restartLabel(channel), if (playing) Modifier.focusRequester(first) else Modifier) {
-                            if (viewModel.watchFromStart(channel)) onRestarted() else onDismiss()
-                        }
+            com.nuvio.tv.ui.components.NuvioMenuDialog(
+                title = "${channel.number}  ${channel.name}",
+                onDismiss = onDismiss,
+                details = {
+                    LiveText(
+                        listOfNotNull(from.takeIf { it.isNotBlank() }, channel.group.takeIf { it.isNotBlank() }, if (playing) stringResource(R.string.iptv_mx_watching) else null)
+                            .joinToString(" · "),
+                        color = NuvioTheme.colors.TextSecondary, size = 13.sp
+                    )
+                    program?.let { LiveText(stringResource(R.string.iptv_backup_menu_now, titleMarks(it.title).title), color = NuvioTheme.colors.TextSecondary, size = 13.sp, maxLines = 1) }
+                }
+            ) {
+                if (!playing || canRestart) MenuHeader(stringResource(R.string.iptv_gx_h_watch), first = true)
+                if (!playing) MenuItem(stringResource(R.string.iptv_menu_switch_to_this_copy), Modifier.focusRequester(first), onClick = onSwitch)
+                if (canRestart) {
+                    MenuItem(viewModel.restartLabel(channel), if (playing) Modifier.focusRequester(first) else Modifier) {
+                        if (viewModel.watchFromStart(channel)) onRestarted() else onDismiss()
                     }
-                    if (bell != null) {
-                        item { MenuHeader("This show") }
-                        item { MenuItem(bell.label, onClick = { bell.toggle(); onDismiss() }) }
+                }
+                if (bell != null) {
+                    MenuHeader(stringResource(R.string.iptv_gx_h_this_show))
+                    MenuItem(bell.label, onClick = { bell.toggle(); onDismiss() })
+                }
+                MenuHeader(stringResource(R.string.iptv_gx_h_record), first = playing && !canRestart)
+                MenuItem(recordLabel, if (playing && !canRestart) Modifier.focusRequester(first) else Modifier) {
+                    when {
+                        recordingNow -> viewModel.toggleRecording(channel)
+                        program != null -> viewModel.toggleScheduled(channel, program)
+                        // No listings: record from now (an hour, as the play bar's Record does).
+                        else -> viewModel.toggleRecording(channel)
                     }
-                    item { MenuHeader("Record", first = playing && !canRestart) }
-                    item {
-                        MenuItem(recordLabel, if (playing && !canRestart) Modifier.focusRequester(first) else Modifier) {
-                            when {
-                                recordingNow -> viewModel.toggleRecording(channel)
-                                program != null -> viewModel.toggleScheduled(channel, program)
-                                // No listings: record from now (an hour, as the play bar's Record does).
-                                else -> viewModel.toggleRecording(channel)
-                            }
-                            onDismiss()
-                        }
+                    onDismiss()
+                }
+                if (program != null && seriesLabel != null) {
+                    MenuItem(seriesLabel) {
+                        LiveTvNotice.show(viewModel.toggleSeries(channel, program))
+                        onDismiss()
                     }
-                    if (program != null && seriesLabel != null) item {
-                        MenuItem(seriesLabel) {
-                            LiveTvNotice.show(viewModel.toggleSeries(channel, program))
-                            onDismiss()
-                        }
+                }
+                if (program != null && seriesLabel == recordSeriesText) {
+                    MenuItem(stringResource(R.string.iptv_menu_record_new_episodes_only)) {
+                        LiveTvNotice.show(viewModel.toggleSeries(channel, program, newOnly = true))
+                        onDismiss()
                     }
-                    if (program != null && seriesLabel == "Record series") item {
-                        MenuItem("Record new episodes only") {
-                            LiveTvNotice.show(viewModel.toggleSeries(channel, program, newOnly = true))
-                            onDismiss()
-                        }
-                    }
-                    item { MenuItem("Schedule a recording…", onClick = { step = "manual" }) }
-                    item { MenuHeader("Favorites & groups") }
-                    item {
-                        MenuItem(if (isFavorite) "Remove from favorites" else "Add to favorites") {
-                            viewModel.toggleFavorite(channel)
-                            onDismiss()
-                        }
-                    }
-                    item { MenuItem("Copy to group…", onClick = { step = "copy" }) }
-                    item { MenuHeader("Edit channel") }
-                    item { MenuItem("Rename channel…", onClick = { step = "rename" }) }
-                    item { MenuItem("Change channel number…", onClick = { step = "number" }) }
-                    item {
-                        MenuItem("Hide channel") {
-                            viewModel.hideChannel(channel)
-                            LiveTvNotice.show("${channel.name} hidden. It still shows in Backups.")
-                            onDismiss()
-                        }
-                    }
+                }
+                MenuItem(stringResource(R.string.iptv_menu_schedule_a_recording), onClick = { step = "manual" })
+                MenuHeader(stringResource(R.string.iptv_gx_h_favorites_groups))
+                MenuItem(if (isFavorite) stringResource(R.string.iptv_gx_remove_favorite) else stringResource(R.string.iptv_gx_add_favorite)) {
+                    viewModel.toggleFavorite(channel)
+                    onDismiss()
+                }
+                MenuItem(stringResource(R.string.iptv_menu_copy_to_group), onClick = { step = "copy" })
+                MenuHeader(stringResource(R.string.iptv_gx_h_edit_channel))
+                MenuItem(stringResource(R.string.iptv_menu_rename_channel), onClick = { step = "rename" })
+                MenuItem(stringResource(R.string.iptv_menu_change_channel_number), onClick = { step = "number" })
+                val hiddenNotice = stringResource(R.string.iptv_backup_menu_hidden, channel.name)
+                MenuItem(stringResource(R.string.iptv_menu_hide_channel)) {
+                    viewModel.hideChannel(channel)
+                    LiveTvNotice.show(hiddenNotice)
+                    onDismiss()
                 }
             }
             LaunchedEffect(Unit) { delay(60); runCatching { first.requestFocus() } }

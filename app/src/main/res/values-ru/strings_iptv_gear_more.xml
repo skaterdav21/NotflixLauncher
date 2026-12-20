@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gp_record_until">Записывать до</string>
+    <string name="iptv_gp_sleep_hint">Останавливает воспроизведение через</string>
+    <string name="iptv_gp_audio_hint">Действует для этого канала</string>
+    <string name="iptv_gp_record_hint">Удерживайте «Запись», чтобы пропустить</string>
+    <string name="iptv_gp_record_time_hint">◀ ▶ изменить время</string>
+    <string name="iptv_gp_more_captions">Больше дорожек субтитров</string>
+    <string name="iptv_gp_until_i_stop">Пока я не остановлю</string>
+    <string name="iptv_gp_my_groups">"Мои группы"</string>
+    <string name="iptv_gp_first_list">"Первый список"</string>
+    <string name="iptv_gp_last_used">"Последний использованный"</string>
+    <string name="iptv_gp_playlist_group">"%1$s · группа плейлиста"</string>
+    <string name="iptv_gp_your_group">"Ваша группа"</string>
+    <string name="iptv_gp_group_not_found">"Группа не найдена"</string>
+    <string name="iptv_gp_not_in_playlists">"Сейчас её нет в ваших плейлистах"</string>
+</resources>

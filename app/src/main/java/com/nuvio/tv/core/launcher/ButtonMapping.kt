@@ -200,6 +200,32 @@ sealed interface ButtonAction {
         override val category: ButtonActionCategory = ButtonActionCategory.ANDROID
     }
 
+    // Pages, the gear menu and background audio (ButtonMapperExtraActions.kt)
+    data class OpenPage(val page: MappablePage) : ButtonAction {
+        override val storageKey: String = ButtonMapperExtraActions.OPEN_PAGE_PREFIX + page.id
+        override val category: ButtonActionCategory = ButtonActionCategory.NUVIO_NAVIGATION
+    }
+
+    data object OpenQuickSettings : ButtonAction {
+        override val storageKey: String = "OPEN_QUICK_SETTINGS"
+        override val category: ButtonActionCategory = ButtonActionCategory.LAUNCHER
+    }
+
+    data object OpenGoogleHome : ButtonAction {
+        override val storageKey: String = "OPEN_GOOGLE_HOME"
+        override val category: ButtonActionCategory = ButtonActionCategory.LAUNCHER
+    }
+
+    data object OpenNowPlaying : ButtonAction {
+        override val storageKey: String = "OPEN_NOW_PLAYING"
+        override val category: ButtonActionCategory = ButtonActionCategory.MEDIA
+    }
+
+    data object BackgroundAudioPlayPause : ButtonAction {
+        override val storageKey: String = "BACKGROUND_AUDIO_PLAY_PAUSE"
+        override val category: ButtonActionCategory = ButtonActionCategory.MEDIA
+    }
+
     companion object {
         private const val LAUNCH_APP_PREFIX = "LAUNCH_APP:"
 
@@ -213,6 +239,7 @@ sealed interface ButtonAction {
                 val label = if (sepIndex >= 0) payload.substring(sepIndex + 1).trim() else ""
                 return if (pkg.isNotEmpty()) LaunchApp(packageName = pkg, appLabel = label) else None
             }
+            ButtonMapperExtraActions.fromStorageKey(value)?.let { return it }
             return when (value) {
                 RestoreDefault.storageKey -> RestoreDefault
                 GoToTopOfHome.storageKey -> GoToTopOfHome

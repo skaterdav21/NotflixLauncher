@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_bar_poster">Постер</string>
+    <string name="iptv_bar_channel">Назва каналу та логотип</string>
+    <string name="iptv_bar_group">Назва групи</string>
+    <string name="iptv_bar_group_hint">На панелі та в списках резервних копій</string>
+    <string name="iptv_bar_tags">Теги</string>
+    <string name="iptv_bar_tags_hint">Наживо, якість, звук, catch-up</string>
+    <string name="iptv_bar_description">Опис</string>
+    <string name="iptv_bar_progress">Смуга прогресу</string>
+    <string name="iptv_bar_progress_hint">Завжди показується під час паузи</string>
+    <string name="iptv_bar_clock">Годинник</string>
+    <string name="iptv_bar_up_next">Далі</string>
+    <string name="iptv_bar_quick_tab">Вкладка швидких каналів</string>
+    <string name="iptv_bar_quick_tab_hint">Вкладка під панеллю (▼ відкриває її)</string>
+    <string name="iptv_bar_bell">Дзвоник</string>
+    <string name="iptv_bar_bell_hint">Стежити за шоу або додати фільм до Календаря</string>
+    <string name="iptv_bar_tag_live">● НАЖИВО</string>
+    <string name="iptv_bar_tag_paused">ПРИЗУПИНЕНО НАЖИВО</string>
+    <string name="iptv_bar_up_next_heading">ДАЛІ</string>
+    <string name="iptv_bar_mv_back_all">«Назад»: усі панелі</string>
+    <string name="iptv_bar_mv_hold_full">Утримуйте OK: на весь екран</string>
+    <string name="iptv_bar_mv_pick_game_again">OK: вибрати іншу гру</string>
+    <string name="iptv_bar_mv_try_next">OK: спробувати інший потік · Далі: %1$s</string>
+    <string name="iptv_bar_mv_try_next_more">OK: спробувати інший потік · Далі: %1$s · ще %2$d</string>
+    <string name="iptv_bar_mv_pick_game">OK, щоб вибрати гру</string>
+    <string name="iptv_bar_mv_pick_channel">OK, щоб вибрати канал</string>
+    <string name="iptv_bar_mv_sports">СПОРТ</string>
+    <string name="iptv_bar_mv_streams">Потоки</string>
+    <string name="iptv_bar_mv_all_panes">Усі панелі</string>
+    <string name="iptv_bar_mv_full_screen">На весь екран</string>
+    <string name="iptv_bar_catchup">Архів</string>
+    <string name="iptv_bar_mv_exit">Вийти</string>
+    <string name="iptv_bar_tied">нічия</string>
+</resources>

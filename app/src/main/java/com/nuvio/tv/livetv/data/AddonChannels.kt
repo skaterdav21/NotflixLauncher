@@ -119,9 +119,11 @@ object AddonChannels {
 
     /** "Clown IPTV (tv)" → "Clown IPTV"; emoji and symbols at the start dropped ("⚡SportzX…"). */
     fun cleanName(name: String): String = name
-        .replace(Regex("\\s*\\((tv|channel|channels|live)\\)\\s*$", RegexOption.IGNORE_CASE), "")
-        .replace(Regex("^[^\\p{L}\\p{N}]+"), "")
+        .replace(NAME_SUFFIX, "")
+        .replace(NAME_LEADING_SYMBOLS, "")
         .trim()
+    private val NAME_SUFFIX = Regex("\\s*\\((tv|channel|channels|live)\\)\\s*$", RegexOption.IGNORE_CASE)
+    private val NAME_LEADING_SYMBOLS = Regex("^[^\\p{L}\\p{N}]+")
 
     // ------------------------------------------------------------------ finding a list again
 

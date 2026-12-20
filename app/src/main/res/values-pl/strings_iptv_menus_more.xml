@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_mx_view_posters">Plakaty</string>
+    <string name="iptv_mx_view_list">Lista</string>
+    <string name="iptv_mx_view_cards">Karty</string>
+    <string name="iptv_mx_view_label">Widok: %1$s</string>
+    <string name="iptv_mx_show_more">Pokaż jeszcze %1$d</string>
+    <string name="iptv_mx_ch_line">KAN: %1$s</string>
+    <string name="iptv_mx_tag_playing">ODTWARZANE</string>
+    <string name="iptv_mx_watching">Oglądane</string>
+    <string name="iptv_mx_channels">"Kanały"</string>
+    <string name="iptv_mx_a11y_playing">Odtwarzane</string>
+</resources>

@@ -133,22 +133,14 @@ class LauncherSetupCommandsTest {
     }
 
     @Test
-    fun pageHasARunButtonPerActionAndEscapesHtml() {
+    fun pageEscapesHtmlAndLeavesTheToolsToTheTv() {
         val sections = listOf(SetupSection("T <x>", "i", listOf(SetupCommand("a", "n", "echo \"<b>\" & ok"))))
         val html = LauncherSetupPage.html("App", sections)
-        // What the setup itself does (Home app and override, notifications, background, speed-up) is not a button:
-        // "Run setup again" repeats it all.
-        val automatic = setOf(
-            DeviceAction.MAKE_HOME, DeviceAction.OPTIMIZE_SPEED, DeviceAction.ENABLE_OVERRIDE,
-            DeviceAction.ENABLE_NOTIFICATIONS, DeviceAction.KEEP_RUNNING
-        )
-        DeviceAction.entries.filter { it !in automatic }.forEach { assertTrue(it.id, "data-action=\"${it.id}\"" in html) }
         assertTrue("T &lt;x&gt;" in html)
         assertTrue("echo &quot;&lt;b&gt;&quot; &amp; ok" in html)
         assertFalse("<b>\"" in html)
-        // The stock-launcher button is there, behind a confirm and a warning.
-        assertTrue(Regex("data-action=\"disable-stock\" data-confirm=").containsMatchIn(html))
-        assertTrue(Regex("data-action=\"uninstall-stock\" data-confirm=").containsMatchIn(html))
+        // The launcher tools are in the TV's Settings → Launcher → Troubleshooting, not on the page.
+        assertFalse("data-action=" in html)
         assertFalse("%%" in html)
     }
 }

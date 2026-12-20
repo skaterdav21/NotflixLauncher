@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_cx_all">\"Të gjitha\"</string>
+    <string name="iptv_cx_ok_sports">OK  Hap te Sportet</string>
+    <string name="iptv_cx_ok_live">OK  Opsionet e Live TV</string>
+    <string name="iptv_cx_ok_show">OK  Faqja e emisionit</string>
+    <string name="iptv_cx_bell_on">Zilja ndezur</string>
+</resources>

@@ -59,6 +59,7 @@ import java.io.IOException
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.TimeUnit
 import java.util.zip.GZIPInputStream
+import com.nuvio.tv.livetv.declaredKotlinMethod
 
 @UnstableApi
 @RunWith(RobolectricTestRunner::class)
@@ -212,7 +213,7 @@ class ContinuousTsMediaSourceTest {
         val controller = LiveTvPlaybackController(context, mockk(relaxed = true))
         try {
             val url = server.url("/live/synthetic.ts").toString()
-            val build = controller.javaClass.getDeclaredMethod("buildMediaSource", String::class.java, Map::class.java, Boolean::class.javaPrimitiveType).apply { isAccessible = true }
+            val build = controller.javaClass.declaredKotlinMethod("buildMediaSource", String::class.java, Map::class.java, Boolean::class.javaPrimitiveType).apply { isAccessible = true }
             for (sourceId in listOf("synthetic-xtream", SportsAddonSource.SOURCE_ID, SportsVideos.SOURCE_ID)) {
                 val channel = LiveChannel("synthetic", sourceId, "Synthetic", "Synthetic", null, null, null, "group", "Group", 1, url)
                 controller.javaClass.getDeclaredField("currentChannel").apply { isAccessible = true }.set(controller, channel)

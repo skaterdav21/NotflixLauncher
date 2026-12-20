@@ -113,12 +113,14 @@ class HomeLibraryPremieresTest {
     fun `the next change is the nearest lead start, release or window end`() {
         val lead = 7 * 24 * 3_600_000L
         val window = 7 * 24 * 3_600_000L
-        val soon = Instant.parse("2026-12-06T00:00:00Z").toEpochMilli()
-        val far = Instant.parse("2026-12-20T00:00:00Z").toEpochMilli()
+        // Plain dates start at the viewer's local midnight.
+        fun day(date: String) = java.time.LocalDate.parse(date).atStartOfDay(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()
+        val soon = day("2026-12-06")
+        val far = day("2026-12-20")
 
         assertEquals(soon, nextLibraryPremiereChangeMs(listOf(series("tt-soon", "2026-12-06")), now))
         assertEquals(far - lead, nextLibraryPremiereChangeMs(listOf(series("tt-far", "2026-12-20")), now))
-        val aired = Instant.parse("2026-11-28T00:00:00Z").toEpochMilli()
+        val aired = day("2026-11-28")
         assertEquals(aired + window, nextLibraryPremiereChangeMs(listOf(series("tt-aired", "2026-11-28")), now))
         assertEquals(null, nextLibraryPremiereChangeMs(listOf(series("tt-old", "2026-11-20")), now))
     }

@@ -361,11 +361,14 @@ internal fun PlaylistDownloadsScreen(
                     })
                 }
             } else {
-                NuvioDialog(onDismiss = dismiss, title = entry.title,
-                    subtitle = if (unavailable) stringResource(R.string.iptv_od_reconnect_check, entry.folderLabel)
-                        else entry.downloadStatusLabel()) {
+                com.nuvio.tv.ui.components.NuvioMenuDialog(title = entry.title, onDismiss = dismiss, details = {
+                    androidx.tv.material3.Text(
+                        if (unavailable) stringResource(R.string.iptv_od_reconnect_check, entry.folderLabel) else entry.downloadStatusLabel(),
+                        color = NuvioTheme.colors.TextSecondary, style = androidx.tv.material3.MaterialTheme.typography.bodySmall
+                    )
+                }) {
                     if (complete) {
-                        SettingsActionRow(stringResource(R.string.iptv_od_play_saved), subtitle = null, onClick = {
+                        com.nuvio.tv.ui.components.NuvioMenuRow(stringResource(R.string.iptv_od_play_saved), onClick = {
                             scope.launch {
                                 val play = downloads.playback(profile, entry.id)
                                 if (play == null) unavailable = true
@@ -374,20 +377,19 @@ internal fun PlaylistDownloadsScreen(
                         })
                     }
                     if (complete) {
-                        SettingsActionRow(stringResource(R.string.iptv_od_move_to), subtitle = null, onClick = {
+                        com.nuvio.tv.ui.components.NuvioMenuRow(stringResource(R.string.iptv_od_move_to), onClick = {
                             dismiss(); moveOrStop(listOf(entry.id))
                         })
                     }
                     if (entry.status == VodDownloadStatus.FAILED) {
-                        SettingsActionRow(stringResource(R.string.iptv_od_retry_download), subtitle = null, onClick = {
+                        com.nuvio.tv.ui.components.NuvioMenuRow(stringResource(R.string.iptv_od_retry_download), onClick = {
                             scope.launch {
                                 val problem = downloads.retry(profile, entry.id)
                                 if (problem == null) dismiss() else notify(problem)
                             }
                         })
                     }
-                    SettingsActionRow(stringResource(if (active) R.string.iptv_od_cancel_download else R.string.iptv_od_remove_download),
-                        subtitle = null, onClick = { confirmRemoval = true })
+                    com.nuvio.tv.ui.components.NuvioMenuRow(stringResource(if (active) R.string.iptv_od_cancel_download else R.string.iptv_od_remove_download), onClick = { confirmRemoval = true })
                 }
             }
         }

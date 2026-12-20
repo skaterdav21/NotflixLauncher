@@ -2,12 +2,17 @@ package com.nuvio.tv.ui.screens.setup
 
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.platform.LocalContext
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.nuvio.tv.core.launcher.LauncherHost
@@ -21,14 +26,15 @@ import com.nuvio.tv.ui.screens.home.HomeViewModel
  */
 
 /**
- * The first-run setup (Home app, Home button, notifications) comes before sign-in. An update can quietly
+ * The first-run setup (Home app, Home button, notifications), with Nuvio sign-in at its start when [needsSignIn]
+ * ([onSignInFinished]: the caller's sign-in follow-up, which starts the account sync). An update can quietly
  * switch the Home button override off: if it was on and is off now, the setup reopens at the checklist with
  * a notice instead of leaving Home on the stock launcher.
  *
  * Draws the wizard while it is needed and returns true; the caller shows nothing else then.
  */
 @Composable
-fun LauncherSetupGate(activity: ComponentActivity): Boolean {
+fun LauncherSetupGate(activity: ComponentActivity, needsSignIn: Boolean, onSignInFinished: () -> Unit): Boolean {
     if (com.nuvio.tv.mobile.rememberIsMobileView()) {
         // The mobile view has no launcher setup (no Home button to take over). Mark it done, so turning
         // the phone sideways later does not bring the wizard up either.
@@ -39,8 +45,15 @@ fun LauncherSetupGate(activity: ComponentActivity): Boolean {
         LauncherSetup.checkOverrideLost(activity)
         mutableStateOf(!LauncherSetupWizardPrefs.isDone(activity))
     }
+    // Settings → Launcher → Home Button opens the whole setup again (LauncherSetupWizardPrefs.openFromStart).
+    // Only requests made after this point: an activity restart must not replay an old one.
+    val handledRequests = remember { LauncherSetupWizardPrefs.openRequests.value }
+    val openRequest by LauncherSetupWizardPrefs.openRequests.collectAsState()
+    LaunchedEffect(openRequest) { if (openRequest > handledRequests) showLauncherSetup = true }
     if (showLauncherSetup) {
         LauncherSetupWizard(
+            needsSignIn = needsSignIn,
+            onSignInFinished = onSignInFinished,
             onFinished = {
                 LauncherSetupWizardPrefs.markDone(activity)
                 showLauncherSetup = false
@@ -61,16 +74,29 @@ fun LauncherNavigationEffects(
     navController: NavHostController,
     layoutChosen: Boolean?,
     actualRoute: String?,
+    /** Fork: the profile in use's "Open the App On" page (or Home), for a wake-up (StartPageReturn). */
+    startRoute: () -> String = { Screen.Home.route },
 ) {
+    SideEffect { com.nuvio.tv.core.launcher.NavigationSounds.route = actualRoute }
+    LauncherWakeFocusRescue(navController, layoutChosen)
     val homeRequestNonce by host.pendingHomeRequestNonce.collectAsStateWithLifecycle()
     var pendingHomeScrollReset by remember { mutableStateOf(false) }
     // Notflix Launcher: this effect also re-runs when layoutChosen changes, which replayed the last Home press
     // at random moments (Home jumped back to the top mid-browse). Each press is handled once.
-    var handledHomeNonce by remember { mutableStateOf(homeRequestNonce) }
     LaunchedEffect(homeRequestNonce, layoutChosen) {
         if (homeRequestNonce == 0 || layoutChosen != true) return@LaunchedEffect
-        if (homeRequestNonce == handledHomeNonce) return@LaunchedEffect
-        handledHomeNonce = homeRequestNonce
+        // Fork: a request already acted on isn't repeated when the screens are rebuilt. After a profile
+        // switch they open on that profile's own page, which this used to replace with Home.
+        if (homeRequestNonce == host.handledHomeRequestNonce) return@LaunchedEffect
+        host.handledHomeRequestNonce = homeRequestNonce
+        // Fork: the Home the TV sends as it wakes opens the start page instead (StartPageReturn).
+        if (com.nuvio.tv.core.launcher.StartPageReturn.takeWake() || com.nuvio.tv.core.launcher.StartPageReturn.partOfWake()) {
+            val target = startRoute()
+            if (target != Screen.Home.route) {
+                com.nuvio.tv.core.launcher.StartPageReturn.open(navController, target)
+                return@LaunchedEffect
+            }
+        }
         if (navController.currentDestination?.route == Screen.Home.route) {
             requestHomeScrollToTop(navController)
             return@LaunchedEffect
@@ -86,6 +112,17 @@ fun LauncherNavigationEffects(
                 restoreState = true
             }
         }
+    }
+    // Fork: woken with no Home from the TV: open the start page once the screen is on and the launcher shows.
+    val wakePending by com.nuvio.tv.core.launcher.StartPageReturn.pending.collectAsStateWithLifecycle()
+    val screenOn by com.nuvio.tv.core.launcher.StartPageReturn.screenOn.collectAsStateWithLifecycle()
+    LaunchedEffect(wakePending, screenOn, layoutChosen) {
+        if (!wakePending || !screenOn || layoutChosen != true) return@LaunchedEffect
+        if (!com.nuvio.tv.core.launcher.StartPageReturn.takeWake()) return@LaunchedEffect
+        val target = startRoute()
+        // Home as the start page: the usual Home request (top of Home), which sees it's part of the wake.
+        if (target == Screen.Home.route) host.pendingHomeRequestNonce.value += 1
+        else com.nuvio.tv.core.launcher.StartPageReturn.open(navController, target)
     }
     val openAppsNonce by host.pendingOpenAppsNonce.collectAsStateWithLifecycle()
     LaunchedEffect(openAppsNonce, layoutChosen) {
@@ -179,4 +216,28 @@ private fun requestHomeScrollToTop(navController: NavHostController) {
         factory,
         homeEntry.defaultViewModelCreationExtras,
     )[HomeViewModel::class.java].requestScrollToTop()
+}
+
+/**
+ * Puts focus back on Home when the TV has woken (or the window has regained focus) and Home is resumed with nothing
+ * focused, so the remote works without a second Home press. It looks only after a wake, a window regaining focus or
+ * a first remote key, and acts only when Home is showing, the window has focus and nothing at all is focused: a
+ * focused item, a dialog or another page is left alone ([com.nuvio.tv.core.launcher.WakeFocusRescue]).
+ */
+@Composable
+private fun LauncherWakeFocusRescue(navController: NavHostController, layoutChosen: Boolean?) {
+    val context = LocalContext.current
+    LaunchedEffect(layoutChosen) {
+        if (layoutChosen != true) return@LaunchedEffect
+        val activity = generateSequence(context) { (it as? android.content.ContextWrapper)?.baseContext }
+            .firstNotNullOfOrNull { it as? ComponentActivity } ?: return@LaunchedEffect
+        com.nuvio.tv.core.launcher.WakeFocusRescue.checks.collectLatest { afterMs ->
+            delay(afterMs)
+            if (com.nuvio.tv.core.launcher.WakeFocusRescue.anyFocused) return@collectLatest
+            if (navController.currentDestination?.route != Screen.Home.route) return@collectLatest
+            if (!activity.hasWindowFocus()) return@collectLatest
+            if (!activity.lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) return@collectLatest
+            requestHomeScrollToTop(navController)
+        }
+    }
 }

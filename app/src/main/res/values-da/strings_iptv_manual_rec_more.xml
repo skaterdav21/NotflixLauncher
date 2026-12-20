@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_mr_pick_days">Vælg dage</string>
+    <string name="iptv_mr_every_day">Hver dag</string>
+    <string name="iptv_mr_weekdays">Hverdage</string>
+    <string name="iptv_mr_weekends">Weekender</string>
+    <string name="iptv_mr_today">I dag</string>
+    <string name="iptv_mr_tomorrow">I morgen</string>
+    <string name="iptv_mr_len_h">%1$d t</string>
+    <string name="iptv_mr_len_h_min">%1$d t %2$d min</string>
+    <string name="iptv_mr_repeat">Gentag</string>
+    <string name="iptv_mr_day">Dag</string>
+    <string name="iptv_mr_length">Længde</string>
+    <string name="iptv_mr_name">Navn</string>
+    <string name="iptv_mr_ends_at">Slutter kl. %1$s. Dine Start tidligt- og Fortsæt optagelse efter-tider lægges til.</string>
+    <string name="iptv_mr_need_day">Vælg mindst én dag at gentage på.</string>
+    <string name="iptv_mr_time_passed">Det tidspunkt er allerede passeret. Vælg en senere dag eller et senere tidspunkt.</string>
+    <string name="iptv_mr_bad_time">Kunne ikke læse \"%1$s\" som et tidspunkt. Prøv 8:30 PM eller 20:30.</string>
+    <string name="iptv_mr_set">Indstil</string>
+</resources>

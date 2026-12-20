@@ -30,6 +30,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import com.nuvio.tv.livetv.model.EpgProgram
 import com.nuvio.tv.livetv.sports.SportsEvent
+import com.nuvio.tv.livetv.data.range
 
 /**
  * Rows on the launcher's home screen (Google TV, Projectivy, Monet…): Live now in Sports,

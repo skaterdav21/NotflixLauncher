@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The Calendar's All pills, OK hints and bell label, and the On Demand grid header. -->
+    <string name="iptv_cx_all">All</string>
+    <string name="iptv_cx_ok_sports">"OK  Open in Sports"</string>
+    <string name="iptv_cx_ok_live">"OK  Live TV options"</string>
+    <string name="iptv_cx_ok_show">"OK  Show page"</string>
+    <string name="iptv_cx_bell_on">Bell on</string>
+    <string name="iptv_cx_on_demand_playlist">On Demand - %1$s</string>
+</resources>

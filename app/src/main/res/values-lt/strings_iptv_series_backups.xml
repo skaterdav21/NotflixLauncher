@@ -15,4 +15,12 @@
     <string name="iptv_series_backup_switching">„%1$s“ archyvas %2$s nepavyko. Išsaugoma iš %3$s.</string>
     <string name="iptv_series_backup_no_catchup_notice">Ši kopija neturi archyvo, todėl jos naudoti negalima.</string>
     <string name="iptv_series_backup_close">Uždaryti</string>
+    <string name="iptv_recordings_recordings">Įrašai</string>
+    <string name="iptv_recordings_no_recordings_yet">Įrašų dar nėra</string>
+    <string name="iptv_recordings_in_the_live_tv_guide_hold_ok_on">Live TV programoje laikykite OK ant laidos ir pasirinkite „Įrašyti“ arba „Įrašyti serialą“. Naudokite „+ Naujas įrašymas“, kad suplanuotumėte pagal laiką ar raktinį žodį.</string>
+    <string name="iptv_recordings_to_cancel_hold_ok_on_this_recording">Norėdami atšaukti, laikykite OK ant šio įrašo</string>
+    <string name="iptv_recordings_moving_recordings">Įrašai perkeliami</string>
+    <string name="iptv_recordings_watched">Žiūrėta</string>
+    <string name="iptv_recordings_new">NAUJA</string>
+    <string name="iptv_recordings_breadcrumb">Įrašai  ›  %1$s</string>
 </resources>

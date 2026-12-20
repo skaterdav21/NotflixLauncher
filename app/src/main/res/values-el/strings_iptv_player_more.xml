@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_pl_captions_on">Υπότιτλοι ενεργοί</string>
+    <string name="iptv_pl_no_captions">Δεν υπάρχουν υπότιτλοι σε αυτό το κανάλι</string>
+    <string name="iptv_pl_captions_off">Υπότιτλοι απενεργοποιημένοι</string>
+    <string name="iptv_pl_score_pinned">Το σκορ καρφιτσώθηκε στη γωνία</string>
+    <string name="iptv_pl_score_unpinned">Το σκορ ξεκαρφιτσώθηκε</string>
+    <string name="iptv_pl_no_channel_shows">Κανένα από τα κανάλια σας δεν δείχνει το %1$s αυτή τη στιγμή</string>
+    <string name="iptv_pl_recent_cleared">Τα πρόσφατα προβληθέντα διαγράφηκαν</string>
+    <string name="iptv_pl_no_backups">Δεν υπάρχουν εφεδρικά κανάλια για αυτό το κανάλι</string>
+    <string name="iptv_pl_no_previous">Δεν υπάρχει προηγούμενο κανάλι ακόμα</string>
+    <string name="iptv_pl_nothing_playing">Δεν παίζει τίποτα</string>
+    <string name="iptv_pl_rec_starting">Έναρξη της εγγραφής…</string>
+    <string name="iptv_pl_rec_play_failed">Δεν ήταν δυνατή η αναπαραγωγή αυτής της εγγραφής · πατήστε OK για να δοκιμάσετε ξανά</string>
+    <string name="iptv_pl_stream_unavailable">Η ροή δεν είναι διαθέσιμη · πατήστε OK για επανάληψη</string>
+    <string name="iptv_pl_reconnecting_attempt">Επανασύνδεση… (προσπάθεια %1$d)</string>
+    <string name="iptv_pl_stop_watching">Διακοπή παρακολούθησης</string>
+    <string name="iptv_pl_back_to_live">Επιστροφή στο ζωντανό</string>
+    <string name="iptv_pl_go_live">Στο ζωντανό</string>
+    <string name="iptv_pl_sleep_off">Χρονοδιακόπτης ύπνου απενεργοποιημένος</string>
+    <string name="iptv_pl_sleep_on">Χρονοδιακόπτης ύπνου: %1$d λεπτά</string>
+    <string name="iptv_pl_bell_on_it">Ενεργό</string>
+    <string name="iptv_pl_screen_size">Μέγεθος οθόνης: %1$s</string>
+    <string name="iptv_pl_si_resolution">Ανάλυση</string>
+    <string name="iptv_pl_si_shape">Σχήμα</string>
+    <string name="iptv_pl_si_frame_rate">Ρυθμός καρέ</string>
+    <string name="iptv_pl_si_video">Βίντεο</string>
+    <string name="iptv_pl_si_unknown">Άγνωστο</string>
+    <string name="iptv_pl_si_video_bitrate">Ρυθμός bit βίντεο</string>
+    <string name="iptv_pl_si_not_known">Δεν είναι γνωστό ακόμα</string>
+    <string name="iptv_pl_si_audio">Ήχος</string>
+    <string name="iptv_pl_si_captions">Υπότιτλοι</string>
+    <string name="iptv_pl_si_buffered">Στην προσωρινή μνήμη</string>
+    <string name="iptv_pl_si_source">Πηγή</string>
+</resources>

@@ -2,11 +2,6 @@
 
 package com.nuvio.tv.ui.components
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Android
-import androidx.compose.material.icons.filled.DoneAll
-import androidx.compose.material.icons.filled.Image
-import androidx.compose.material.icons.filled.Palette
 import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
@@ -72,11 +67,15 @@ fun AppIconChoiceDialog(app: InstalledApp, chooser: AppIconChooser, onDismiss: (
     var showPictures by remember { mutableStateOf(false) }
     val chooseImage = { showPictures = true }
 
-    // The app's own dialog look, like the app's menu this was opened from.
+    // Nuvio's dialog and buttons (docs/THEME.md), like the app's menu this was opened from.
     // Back from a pack's icons returns to the list of packs; from the list it closes the dialog.
-    NuvioDialog(onDismiss = { if (openPack != null) openPack = null else onDismiss() }, title = "", width = 560.dp) {
-        LauncherPanelHeader(title = openPack?.name ?: app.label, overline = stringResource(if (openPack != null) R.string.appearance_icon_pack_row_title else R.string.app_action_change_icon))
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    NuvioDialog(
+        onDismiss = { if (openPack != null) openPack = null else onDismiss() },
+        title = openPack?.name ?: app.label,
+        subtitle = stringResource(if (openPack != null) R.string.appearance_icon_pack_row_title else R.string.app_action_change_icon),
+        width = 560.dp
+    ) {
+        Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
             val pack = openPack
             if (pack == null) {
                 PackList(
@@ -122,10 +121,10 @@ private fun ColumnScope.PackList(
 ) {
     val first = remember { FocusRequester() }
     LaunchedEffect(Unit) { runCatching { first.requestFocus() } }
-    LauncherRow(stringResource(R.string.app_menu_icon_default), icon = Icons.Default.Palette, onClick = onFollowPack, modifier = Modifier.focusRequester(first))
-    LauncherRow(stringResource(R.string.app_menu_icon_system), icon = Icons.Default.Android, onClick = onSystemIcon)
-    LauncherRow(stringResource(R.string.app_menu_icon_custom), icon = Icons.Default.Image, chevron = true, onClick = onChooseImage)
-    LauncherSectionLabel(stringResource(R.string.app_menu_icon_packs))
+    NuvioMenuRow(stringResource(R.string.app_menu_icon_default), onClick = onFollowPack, modifier = Modifier.focusRequester(first))
+    NuvioMenuRow(stringResource(R.string.app_menu_icon_system), onClick = onSystemIcon)
+    NuvioMenuRow(stringResource(R.string.app_menu_icon_custom), onClick = onChooseImage)
+    NuvioMenuHeading(stringResource(R.string.app_menu_icon_packs))
     when {
         packs == null -> LoadingIndicator()
         packs.isEmpty() -> Text(
@@ -136,10 +135,12 @@ private fun ColumnScope.PackList(
         // Shrinks to the room left, so the dialog never runs past the screen.
         else -> LazyColumn(
             modifier = Modifier.fillMaxWidth().weight(1f, fill = false),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
+            // Room for the focused button, which grows a little.
+            contentPadding = PaddingValues(vertical = NuvioTheme.spacing.sm)
         ) {
             items(packs, key = { it.packageName }) { pack ->
-                LauncherRow(pack.name, chevron = true, onClick = { onOpenPack(pack) })
+                NuvioMenuRow(pack.name, onClick = { onOpenPack(pack) })
             }
         }
     }
@@ -159,7 +160,7 @@ private fun ColumnScope.PackIcons(
     var icons by remember(pack.packageName) { mutableStateOf<List<IconPackEntry>?>(null) }
     LaunchedEffect(pack.packageName) { icons = runCatching { chooser.loadIcons(pack.packageName) }.getOrDefault(emptyList()) }
     // Above the grid, so it is one press of Up away instead of past every icon.
-    LauncherRow(stringResource(R.string.app_menu_apply_pack_to_all_short), icon = Icons.Default.DoneAll, onClick = onUseForAll)
+    NuvioMenuRow(stringResource(R.string.app_menu_apply_pack_to_all_short), onClick = onUseForAll)
     val loaded = icons
     val firstIcon = remember(pack.packageName) { FocusRequester() }
     when {
@@ -183,14 +184,15 @@ private fun ColumnScope.PackIcons(
                     val entry = loaded[index]
                     Surface(
                         onClick = { onPick(entry.drawableName) },
-                        shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(10.dp)),
+                        // Nuvio's card look: card colour, the theme's focus ring.
+                        shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
                         colors = ClickableSurfaceDefaults.colors(
-                            containerColor = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.06f),
-                            focusedContainerColor = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.25f)
+                            containerColor = NuvioTheme.colors.BackgroundCard,
+                            focusedContainerColor = NuvioTheme.colors.FocusBackground
                         ),
                         scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
                         border = ClickableSurfaceDefaults.border(
-                            focusedBorder = Border(BorderStroke(3.dp, NuvioTheme.colors.FocusRing), shape = RoundedCornerShape(10.dp))
+                            focusedBorder = Border(NuvioTheme.focusRing.border(2.dp), shape = RoundedCornerShape(NuvioTheme.radii.md))
                         ),
                         modifier = Modifier.fillMaxWidth().height(72.dp)
                             .then(if (index == 0) Modifier.focusRequester(firstIcon) else Modifier)

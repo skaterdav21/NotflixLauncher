@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_bar_poster">Αφίσα</string>
+    <string name="iptv_bar_channel">Όνομα &amp; λογότυπο καναλιού</string>
+    <string name="iptv_bar_group">Όνομα ομάδας</string>
+    <string name="iptv_bar_group_hint">Στη μπάρα και στις λίστες αντιγράφων ασφαλείας</string>
+    <string name="iptv_bar_tags">Ετικέτες</string>
+    <string name="iptv_bar_tags_hint">Ζωντανά, ποιότητα, ήχος, catch-up</string>
+    <string name="iptv_bar_description">Περιγραφή</string>
+    <string name="iptv_bar_progress">Μπάρα προόδου</string>
+    <string name="iptv_bar_progress_hint">Πάντα εμφανίζεται κατά την παύση</string>
+    <string name="iptv_bar_clock">Ρολόι</string>
+    <string name="iptv_bar_up_next">Επόμενο</string>
+    <string name="iptv_bar_quick_tab">Καρτέλα γρήγορων καναλιών</string>
+    <string name="iptv_bar_quick_tab_hint">Η καρτέλα κάτω από τη μπάρα (το ▼ την ανοίγει)</string>
+    <string name="iptv_bar_bell">Καμπανάκι</string>
+    <string name="iptv_bar_bell_hint">Ακολουθήστε τη σειρά ή βάλτε την ταινία στο Ημερολόγιο</string>
+    <string name="iptv_bar_tag_live">● ΖΩΝΤΑΝΑ</string>
+    <string name="iptv_bar_tag_paused">ΠΑΥΣΗ ΖΩΝΤΑΝΟΥ</string>
+    <string name="iptv_bar_up_next_heading">ΕΠΟΜΕΝΟ</string>
+    <string name="iptv_bar_mv_back_all">Back: όλα τα παράθυρα</string>
+    <string name="iptv_bar_mv_hold_full">Κρατήστε πατημένο το OK: πλήρης οθόνη</string>
+    <string name="iptv_bar_mv_pick_game_again">OK: επιλογή άλλου αγώνα</string>
+    <string name="iptv_bar_mv_try_next">OK: δοκιμή άλλης ροής · Επόμενη: %1$s</string>
+    <string name="iptv_bar_mv_try_next_more">OK: δοκιμή άλλης ροής · Επόμενη: %1$s · %2$d ακόμα</string>
+    <string name="iptv_bar_mv_pick_game">OK για επιλογή αγώνα</string>
+    <string name="iptv_bar_mv_pick_channel">OK για επιλογή καναλιού</string>
+    <string name="iptv_bar_mv_sports">ΣΠΟΡ</string>
+    <string name="iptv_bar_mv_streams">Ροές</string>
+    <string name="iptv_bar_mv_all_panes">Όλα τα παράθυρα</string>
+    <string name="iptv_bar_mv_full_screen">Πλήρης οθόνη</string>
+    <string name="iptv_bar_mv_exit">Έξοδος</string>
+    <string name="iptv_bar_tied">ισοπαλία</string>
+</resources>

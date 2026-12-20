@@ -7,4 +7,15 @@
     <string name="iptv_keyword_recording_dialog_duplicate">Den här nyckelordsinspelningen finns redan på den här kanalen.</string>
     <string name="iptv_keyword_recording_dialog_invalid">Ange ett ord eller en fras med minst en bokstav eller siffra.</string>
     <string name="iptv_keyword_recording_dialog_save_failed">Kunde inte spara nyckelordsinspelningen. Försök igen.</string>
+    <string name="iptv_manual_rec_schedule_a_recording">Schemalägg en inspelning</string>
+    <string name="iptv_manual_rec_change_the_highlighted_setting">◀ ▶ ändra den markerade inställningen</string>
+    <string name="iptv_manual_rec_schedule">Schema</string>
+    <string name="iptv_manual_rec_cancel">Avbryt</string>
+    <string name="iptv_manual_rec_start_time">Starttid</string>
+    <string name="iptv_manual_rec_recording_name">Inspelningsnamn</string>
+    <string name="iptv_manual_rec_repeat_on">Upprepa på</string>
+    <string name="iptv_manual_rec_ok_ticks_a_day">OK kryssar i en dag</string>
+    <string name="iptv_manual_rec_new_recording">Ny inspelning</string>
+    <string name="iptv_manual_rec_your_favorites_and_recent_channels_for_any_other">Dina favoriter och senaste kanaler. För någon annan kanal, tryck länge på den i guiden och välj Schemalägg en inspelning.</string>
+    <string name="iptv_manual_rec_no_favorites_or_recent_channels_yet">Inga favoriter eller senaste kanaler än.</string>
 </resources>

@@ -7,4 +7,15 @@
     <string name="iptv_keyword_recording_dialog_duplicate">Toto nahrávanie podľa kľúčového slova už na tomto kanáli existuje.</string>
     <string name="iptv_keyword_recording_dialog_invalid">Zadajte slovo alebo frázu aspoň s jedným písmenom alebo číslom.</string>
     <string name="iptv_keyword_recording_dialog_save_failed">Nahrávanie podľa kľúčového slova sa nepodarilo uložiť. Skúste to znova.</string>
+    <string name="iptv_manual_rec_schedule_a_recording">Naplánovať nahrávanie</string>
+    <string name="iptv_manual_rec_change_the_highlighted_setting">◀ ▶ zmeniť zvýraznené nastavenie</string>
+    <string name="iptv_manual_rec_schedule">Rozpis</string>
+    <string name="iptv_manual_rec_cancel">Zrušiť</string>
+    <string name="iptv_manual_rec_start_time">Čas začiatku</string>
+    <string name="iptv_manual_rec_recording_name">Názov nahrávky</string>
+    <string name="iptv_manual_rec_repeat_on">Opakovať v</string>
+    <string name="iptv_manual_rec_ok_ticks_a_day">OK zaškrtne deň</string>
+    <string name="iptv_manual_rec_new_recording">Nové nahrávanie</string>
+    <string name="iptv_manual_rec_your_favorites_and_recent_channels_for_any_other">Vaše obľúbené a nedávne kanály. Pre akýkoľvek iný kanál ho dlho stlačte v sprievodcovi a vyberte Naplánovať nahrávanie.</string>
+    <string name="iptv_manual_rec_no_favorites_or_recent_channels_yet">Zatiaľ žiadne obľúbené ani nedávne kanály.</string>
 </resources>

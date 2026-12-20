@@ -1,6 +1,8 @@
 package com.nuvio.tv.music
 
 import androidx.compose.foundation.background
+import androidx.compose.ui.res.stringResource
+import com.nuvio.tv.R
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -61,7 +63,7 @@ internal fun EmbyMusicSetupDialog(
             }
             busy = false
             result.onSuccess { onDismiss() }
-                .onFailure { error = it.message ?: "Couldn't connect." }
+                .onFailure { error = it.message ?: context.getString(R.string.music_mx_emby_couldnt_connect) }
         }
     }
 
@@ -73,16 +75,15 @@ internal fun EmbyMusicSetupDialog(
                 .padding(22.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Text("Emby / Jellyfin music", color = MusicPalette.text, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.music_mx_emby_title), color = MusicPalette.text, fontSize = 22.sp, fontWeight = FontWeight.Bold)
             Text(
-                "Signs in to your server and lists its music albums in the Library. " +
-                    "Your password is used once and is not saved; only the access token is kept.",
+                stringResource(R.string.music_mx_emby_intro),
                 color = MusicPalette.textMuted,
                 fontSize = 12.sp
             )
 
             MusicTextField(
-                label = "Server",
+                label = stringResource(R.string.music_mx_emby_server),
                 value = server,
                 placeholder = "192.168.1.20:8096",
                 onValueChange = { server = it },
@@ -98,7 +99,7 @@ internal fun EmbyMusicSetupDialog(
             }
 
             MusicTextField(
-                label = "Username",
+                label = stringResource(R.string.music_mx_emby_username),
                 value = username,
                 placeholder = "",
                 onValueChange = { username = it },
@@ -106,7 +107,7 @@ internal fun EmbyMusicSetupDialog(
                 onDone = { connect() },
             )
             MusicTextField(
-                label = "Password",
+                label = stringResource(R.string.music_mx_emby_password),
                 value = password,
                 placeholder = "",
                 onValueChange = { password = it },
@@ -122,14 +123,14 @@ internal fun EmbyMusicSetupDialog(
             Spacer(Modifier.height(4.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 MusicChoicePill(
-                    label = if (busy) "Connecting…" else "Connect",
+                    label = if (busy) stringResource(R.string.music_mx_connecting) else stringResource(R.string.music_mx_connect),
                     selected = true,
                     onClick = { connect() },
                 )
-                MusicChoicePill(label = "Cancel", selected = false, onClick = onDismiss)
+                MusicChoicePill(label = stringResource(R.string.music_mx_cancel), selected = false, onClick = onDismiss)
                 if (initial.configured) {
                     MusicChoicePill(
-                        label = "Disconnect",
+                        label = stringResource(R.string.music_mx_disconnect),
                         selected = false,
                         onClick = {
                             MusicEmby.disconnect(context)

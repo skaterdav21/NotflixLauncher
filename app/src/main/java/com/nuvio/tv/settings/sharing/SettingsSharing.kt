@@ -1,7 +1,5 @@
 package com.nuvio.tv.settings.sharing
 
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.json.*
 
 /** User-facing categories, shared by the copy and automatic-sharing screens. */

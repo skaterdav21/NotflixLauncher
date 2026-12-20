@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_recorder_could_not_start">Snemanja »%1$s« ni bilo mogoče začeti: %2$s</string>
+    <string name="iptv_recorder_no_space">Ni dovolj prostora za shranjevanje za snemanje »%1$s«</string>
+    <string name="iptv_recorder_network_nearly_full">Omrežna mapa je skoraj polna (prosto %1$s), zato se »%2$s« lahko ustavi predčasno</string>
+    <string name="iptv_recorder_network_unreachable">Omrežne mape trenutno ni mogoče doseči (%1$s). »%2$s« se snema na tej napravi in se kopira, ko je spet dosegljiva</string>
+    <string name="iptv_recorder_recording_elsewhere_stop">To se snema na drugem televizorju: ustavite ga tam</string>
+    <string name="iptv_recorder_recording_elsewhere_delete">To se še vedno snema na drugem televizorju: izbrišite ga, ko konča</string>
+    <string name="iptv_recorder_names_not_refreshed">Imen posnetkov iz omrežne mape ni bilo mogoče osvežiti. Poskusite znova odpreti Posnetke</string>
+    <string name="iptv_recorder_already_moving">Premikanje posnetkov že poteka: počakajte, da konča</string>
+    <string name="iptv_recorder_nothing_to_move">Nič za premakniti: že je na %1$s</string>
+    <string name="iptv_recorder_not_enough_room">Na %1$s ni dovolj prostora: potrebuje %2$s, prosto je %3$s</string>
+    <string name="iptv_recorder_title_problem">»%1$s«: %2$s</string>
+    <string name="iptv_recorder_deleted_oldest">Prostora je malo: izbrisan je bil najstarejši posnetek »%1$s«</string>
+    <string name="iptv_recorder_storage_unavailable">pomnilnik ni na voljo</string>
+</resources>

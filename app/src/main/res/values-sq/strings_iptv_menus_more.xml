@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_mx_view_posters">Posterët</string>
+    <string name="iptv_mx_view_list">Lista</string>
+    <string name="iptv_mx_view_cards">Kartat</string>
+    <string name="iptv_mx_view_label">Pamja: %1$s</string>
+    <string name="iptv_mx_show_more">Shfaq %1$d të tjera</string>
+    <string name="iptv_mx_ch_line">KAN: %1$s</string>
+    <string name="iptv_mx_tag_playing">PO LUHET</string>
+    <string name="iptv_mx_watching">Duke shikuar</string>
+    <string name="iptv_mx_channels">Kanalet</string>
+    <string name="iptv_mx_a11y_playing">Duke luajtur</string>
+</resources>

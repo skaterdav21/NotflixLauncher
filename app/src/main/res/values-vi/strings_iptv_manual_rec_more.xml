@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_mr_pick_days">Chọn ngày</string>
+    <string name="iptv_mr_every_day">Mỗi ngày</string>
+    <string name="iptv_mr_weekdays">Ngày trong tuần</string>
+    <string name="iptv_mr_weekends">Cuối tuần</string>
+    <string name="iptv_mr_today">Hôm nay</string>
+    <string name="iptv_mr_tomorrow">Ngày mai</string>
+    <string name="iptv_mr_len_min">%1$d phút</string>
+    <string name="iptv_mr_len_h">%1$d giờ</string>
+    <string name="iptv_mr_len_h_min">%1$d giờ %2$d phút</string>
+    <string name="iptv_mr_repeat">Lặp lại</string>
+    <string name="iptv_mr_day">Ngày</string>
+    <string name="iptv_mr_length">Thời lượng</string>
+    <string name="iptv_mr_name">Tên</string>
+    <string name="iptv_mr_ends_at">Kết thúc lúc %1$s. Thời gian Bắt đầu sớm và Ghi thêm sau của bạn được cộng thêm.</string>
+    <string name="iptv_mr_need_day">Chọn ít nhất một ngày để lặp lại.</string>
+    <string name="iptv_mr_time_passed">Giờ đó đã qua. Hãy chọn ngày hoặc giờ muộn hơn.</string>
+    <string name="iptv_mr_bad_time">Không đọc được \"%1$s\" dưới dạng giờ. Hãy thử 8:30 PM hoặc 20:30.</string>
+    <string name="iptv_mr_set">Đặt</string>
+</resources>

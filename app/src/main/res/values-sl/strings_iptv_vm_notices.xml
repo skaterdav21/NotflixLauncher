@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_vm_watch_from_rec_start">Glej od začetka posnetka</string>
+    <string name="iptv_vm_rec_uses_connection">Snemanje »%1$s« uporablja povezavo s tem ponudnikom. Če se ta kanal ne predvaja, vaš račun morda dovoljuje samo eno naenkrat.</string>
+    <string name="iptv_vm_top_favorites">Že na vrhu Priljubljenih.</string>
+    <string name="iptv_vm_bottom_favorites">Že na dnu Priljubljenih.</string>
+    <string name="iptv_vm_top_group">Že na vrhu te skupine.</string>
+    <string name="iptv_vm_bottom_group">Že na dnu te skupine.</string>
+    <string name="iptv_vm_rec_cancelled">Snemanje preklicano</string>
+    <string name="iptv_vm_series_stopped">Snemanje »%1$s« ustavljeno</string>
+    <string name="iptv_vm_rec_stopped">Snemanje ustavljeno. Je v Posnetkih.</string>
+    <string name="iptv_vm_already_recording">Ta kanal se že snema</string>
+    <string name="iptv_vm_rec_is_starting">To snemanje se začenja</string>
+    <string name="iptv_vm_rec_starting">Začenjam snemanje »%1$s«</string>
+    <string name="iptv_vm_rec_not_started">Snemanja ni bilo mogoče začeti</string>
+    <string name="iptv_vm_rec_until_low">Snemanje »%1$s« do %2$s. Prostora je malo, zato se lahko ustavi predčasno.</string>
+    <string name="iptv_vm_rec_until">Snemanje »%1$s« do %2$s</string>
+    <string name="iptv_vm_storage_unavailable">pomnilnik ni na voljo</string>
+    <string name="iptv_vm_rec_start_failed">Snemanja »%1$s« ni bilo mogoče začeti: %2$s</string>
+</resources>

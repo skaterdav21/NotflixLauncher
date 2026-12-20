@@ -7,4 +7,15 @@
     <string name="iptv_keyword_recording_dialog_duplicate">Αυτή η εγγραφή λέξης-κλειδιού υπάρχει ήδη σε αυτό το κανάλι.</string>
     <string name="iptv_keyword_recording_dialog_invalid">Εισάγετε μια λέξη ή φράση με τουλάχιστον ένα γράμμα ή αριθμό.</string>
     <string name="iptv_keyword_recording_dialog_save_failed">Δεν ήταν δυνατή η αποθήκευση της εγγραφής με λέξη-κλειδί. Δοκιμάστε ξανά.</string>
+    <string name="iptv_manual_rec_schedule_a_recording">Προγραμματισμός εγγραφής</string>
+    <string name="iptv_manual_rec_change_the_highlighted_setting">◀ ▶ αλλαγή της επισημασμένης ρύθμισης</string>
+    <string name="iptv_manual_rec_schedule">Πρόγραμμα</string>
+    <string name="iptv_manual_rec_cancel">Ακύρωση</string>
+    <string name="iptv_manual_rec_start_time">Ώρα έναρξης</string>
+    <string name="iptv_manual_rec_recording_name">Όνομα εγγραφής</string>
+    <string name="iptv_manual_rec_repeat_on">Επανάληψη τις</string>
+    <string name="iptv_manual_rec_ok_ticks_a_day">Το OK τικάρει μια ημέρα</string>
+    <string name="iptv_manual_rec_new_recording">Νέα εγγραφή</string>
+    <string name="iptv_manual_rec_your_favorites_and_recent_channels_for_any_other">Τα αγαπημένα και τα πρόσφατα κανάλια σας. Για οποιοδήποτε άλλο κανάλι, πατήστε το παρατεταμένα στον οδηγό και επιλέξτε Προγραμματισμός εγγραφής.</string>
+    <string name="iptv_manual_rec_no_favorites_or_recent_channels_yet">Δεν υπάρχουν ακόμα αγαπημένα ή πρόσφατα κανάλια.</string>
 </resources>

@@ -1,6 +1,7 @@
 package com.nuvio.tv.livetv.multiview
 
 import kotlinx.coroutines.delay
+import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -271,7 +272,7 @@ internal fun MultiviewPane(
         }
         if (showReconnecting && pane.isReconnecting) {
             LiveText(
-                "Reconnecting…",
+                stringResource(R.string.iptv_multiview_reconnecting),
                 Modifier.align(Alignment.BottomEnd).padding(9.dp).clip(RoundedCornerShape(6.dp))
                     .background(LabelChip).padding(horizontal = 7.dp, vertical = 2.dp),
                 color = NuvioTheme.colors.TextSecondary, size = 9.sp, weight = FontWeight.SemiBold
@@ -295,7 +296,7 @@ internal fun MultiviewPane(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(Icons.Default.VolumeUp, contentDescription = null, tint = NuvioTheme.colors.OnSecondary, modifier = Modifier.size(11.dp))
-                LiveText("SOUND", color = NuvioTheme.colors.OnSecondary, size = 9.sp, weight = FontWeight.Black)
+                LiveText(stringResource(R.string.iptv_multiview_sound), color = NuvioTheme.colors.OnSecondary, size = 9.sp, weight = FontWeight.Black)
             }
         }
         if (overlayVisible && pane.channelKey != null) {
@@ -307,9 +308,12 @@ internal fun MultiviewPane(
             ) {
                 SportsBadge("P${pane.id + 1}", MultiviewNeutralTag, NuvioTheme.colors.TextPrimary)
                 if (logo != null) ChannelLogo(logo, 16.dp)
-                Column {
+                Column(Modifier.width(androidx.compose.foundation.layout.IntrinsicSize.Max)) {
                     LiveText(pane.channelName ?: "Channel", size = 11.sp, weight = FontWeight.ExtraBold)
-                    show?.let { LiveText(it.title, size = 9.sp, color = NuvioTheme.colors.TextSecondary) }
+                    show?.let {
+                        LiveText(it.title + " · " + multiviewShowTimes(it, use24h), size = 9.sp, color = NuvioTheme.colors.TextSecondary)
+                        if (now > 0L) MultiviewProgress(it.progress(now), Modifier.padding(top = 3.dp))
+                    }
                     if (focused && hint != null) LiveText(hint, size = 9.sp, color = NuvioTheme.colors.TextSecondary)
                 }
             }

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_cx_all">"הכול"</string>
+    <string name="iptv_cx_ok_sports">OK  פתיחה בספורט</string>
+    <string name="iptv_cx_ok_live">OK  אפשרויות Live TV</string>
+    <string name="iptv_cx_ok_show">OK  דף התוכנית</string>
+    <string name="iptv_cx_bell_on">הפעמון דולק</string>
+</resources>

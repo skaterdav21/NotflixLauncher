@@ -1,0 +1,14 @@
+# Files already over 1500 lines (the Exceptions in docs/CLEANUP_PLAN.md), with their size when recorded.
+# gen_map.py --check fails if one grows past it, or another file passes 1500. After a split, run
+# gen_map.py --sizes-update.
+4374 app/src/main/java/com/nuvio/tv/core/player/dvmkv/MatroskaExtractor.java
+3481 app/src/main/java/com/nuvio/tv/core/server/AddonWebPage.kt
+2977 app/src/main/java/com/nuvio/tv/livetv/ui/LiveTvGuideScreen.kt
+2582 app/src/main/java/com/nuvio/tv/ui/screens/settings/LiveTvSettingsContent.kt
+2357 app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerScreen.kt
+2335 app/src/main/java/com/nuvio/tv/ui/screens/detail/MetaDetailsContent.kt
+2305 app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerRuntimeControllerInitialization.kt
+2278 app/src/main/java/com/nuvio/tv/ui/screens/player/iec/IecPassthroughAudioSink.kt
+2106 app/src/main/java/com/nuvio/tv/livetv/ui/LiveTvPlayerScreen.kt
+1839 app/src/main/java/com/music/bitchord/data/innertube/InnertubeParser.kt
+1783 app/src/main/java/com/nuvio/tv/MainActivity.kt

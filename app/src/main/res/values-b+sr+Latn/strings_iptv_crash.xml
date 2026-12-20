@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_crash_no_details">Nijedan detalj o padu nije sačuvan.</string>
+    <string name="iptv_crash_freeze_recovered">Zamrzavanje pri pokretanju filma oporavljeno</string>
+    <string name="iptv_crash_slow_start">Sporo pokretanje filma</string>
+    <string name="iptv_crash_stopped">Notflix Launcher je stao</string>
+    <string name="iptv_crash_restart">Ponovo pokreni aplikaciju</string>
+    <string name="iptv_crash_close">Zatvori</string>
+</resources>

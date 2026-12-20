@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gear_add_multiview">Shto te Multiview</string>
+    <string name="iptv_gear_hide_channel">Fshih kanalin</string>
+    <string name="iptv_gear_previous_channel">Kanali i mëparshëm</string>
+    <string name="iptv_gear_reload_stream">Ringarko transmetimin</string>
+    <string name="iptv_gear_screen_size">Madhësia e ekranit</string>
+    <string name="iptv_gear_sleep_timer">Kohëmatësi i gjumit</string>
+    <string name="iptv_gear_stream_info">Informacioni i transmetimit</string>
+    <string name="iptv_player_ok_to_play_now_back_to_stop">OK për të luajtur tani · Prapa për të ndalur</string>
+    <string name="iptv_player_rec">● REGJ</string>
+    <string name="iptv_player_subtitles">Titrat</string>
+    <string name="iptv_player_no_tracks_available">Nuk ka pista të disponueshme</string>
+    <string name="iptv_player_off">Joaktiv</string>
+    <string name="iptv_player_backups">Kopjet rezervë</string>
+    <string name="iptv_player_watching">Duke shikuar</string>
+    <string name="iptv_player_stops_playback_after">Ndalon luajtjen pas</string>
+    <string name="iptv_player_tv_guide">Udhëzuesi i programeve</string>
+    <string name="iptv_player_no_channels_here_yet">Ende nuk ka kanale këtu</string>
+    <string name="iptv_player_watching_caps">PO SHIKON</string>
+    <string name="iptv_player_clear">Pastro</string>
+    <string name="iptv_player_close">Mbyll</string>
+    <string name="iptv_player_no_program_information">Nuk ka informacion programi</string>
+    <string name="iptv_player_no_program_information_for_this_channel">Nuk ka informacion programi për këtë kanal</string>
+    <string name="iptv_player_up_next_in">Tjetra pas %1$d</string>
+    <string name="iptv_player_notice_pause_failed">Ky kanal nuk u regjistrua dot për ta ndalur, ndaj u kthye te transmetimi direkt</string>
+    <string name="iptv_player_notice_switched_same_game">%1$s nuk po funksionon tani. U kalua te %2$s, që tregon të njëjtën ndeshje.</string>
+    <string name="iptv_player_notice_thumbs_paused">Miniaturat e kërkimit u ndalën për ta mbajtur luajtjen të qetë (memorie e ulët)</string>
+    <string name="iptv_player_a11y_play">Luaj</string>
+    <string name="iptv_player_a11y_pause">Pauzë</string>
+    <string name="iptv_player_game">Ndeshja</string>
+    <string name="iptv_player_a11y_sources">Burimet</string>
+    <string name="iptv_player_a11y_pinned">Fiksuar</string>
+    <string name="iptv_player_a11y_bell">Bjer zilen</string>
+    <string name="iptv_player_a11y_bell_on">Zilja ndezur</string>
+    <string name="iptv_player_a11y_back">Kthehu</string>
+</resources>

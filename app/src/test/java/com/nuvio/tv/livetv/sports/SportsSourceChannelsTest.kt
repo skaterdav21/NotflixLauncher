@@ -31,6 +31,7 @@ class SportsSourceChannelsTest {
 
     @Before fun createGuide() {
         val context = RuntimeEnvironment.getApplication()
+        SportsStrings.init(context) // match reasons ("Guide: …") come from the app's strings
         context.deleteDatabase("livetv_guide2.db")
         database = EpgDatabase(context)
     }

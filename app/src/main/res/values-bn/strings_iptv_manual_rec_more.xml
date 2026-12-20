@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_mr_pick_days">দিন বেছে নিন</string>
+    <string name="iptv_mr_every_day">প্রতিদিন</string>
+    <string name="iptv_mr_weekdays">সপ্তাহের দিন</string>
+    <string name="iptv_mr_weekends">সাপ্তাহিক ছুটি</string>
+    <string name="iptv_mr_today">আজ</string>
+    <string name="iptv_mr_tomorrow">আগামীকাল</string>
+    <string name="iptv_mr_len_min">%1$d মি</string>
+    <string name="iptv_mr_len_h">%1$d ঘণ্টা</string>
+    <string name="iptv_mr_len_h_min">%1$d ঘ %2$d মি</string>
+    <string name="iptv_mr_repeat">পুনরাবৃত্তি</string>
+    <string name="iptv_mr_day">দিন</string>
+    <string name="iptv_mr_length">দৈর্ঘ্য</string>
+    <string name="iptv_mr_name">নাম</string>
+    <string name="iptv_mr_ends_at">%1$s-এ শেষ হবে। আপনার আগে শুরু ও পরে রেকর্ড চালিয়ে যাওয়ার সময় যোগ করা হয়।</string>
+    <string name="iptv_mr_need_day">পুনরাবৃত্তির জন্য অন্তত একটি দিন বেছে নিন।</string>
+    <string name="iptv_mr_time_passed">সেই সময় ইতিমধ্যে পেরিয়ে গেছে। পরের দিন বা সময় বেছে নিন।</string>
+    <string name="iptv_mr_bad_time">\"%1$s\" সময় হিসেবে পড়া যায়নি। 8:30 PM বা 20:30 চেষ্টা করুন।</string>
+    <string name="iptv_mr_set">সেট করুন</string>
+</resources>

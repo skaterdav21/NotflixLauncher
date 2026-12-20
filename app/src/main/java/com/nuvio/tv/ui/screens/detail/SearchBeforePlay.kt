@@ -48,7 +48,7 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 
 /**
- * Search before Play (from Nuvio Arc): the details page starts the source search for what Play would play, so
+ * Best Match (Search before Play from Nuvio Arc, merged with Play Best): the details page starts the source search for what Play would play, so
  * the sources (and Best quality's pick) are ready when Play is pressed. The search is the shared one the stream
  * screen joins, so nothing is searched twice. Off in settings for addons that grab content when searched.
  * Returns Arc's source line for the page: the source auto-play will pick, shown under the title.
@@ -103,20 +103,20 @@ class SearchBeforePlayViewModel @Inject constructor(
         _line.value = null
         job = viewModelScope.launch {
             val settings = playerSettingsDataStore.playerSettings.first()
-            if (!settings.searchSourcesBeforePlay) return@launch
-            // The line shows auto-play's pick, so only when auto-play makes one.
-            val showLine = settings.streamAutoPlayMode != StreamAutoPlayMode.MANUAL
-            if (showLine) _line.value = SourceLine(searching = true)
+            if (!settings.bestMatch) return@launch
+            // The line shows the pick auto-play makes; with manual selection it is the Best quality pick (Play Best).
+            val pickMode = if (settings.streamAutoPlayMode == StreamAutoPlayMode.MANUAL) StreamAutoPlayMode.QUALITY_RANK else settings.streamAutoPlayMode
+            _line.value = SourceLine(searching = true)
             var pick: Stream? = null
             // Collecting starts the shared search; it keeps running after this page closes, so Play joins it.
             runCatching {
                 streamRepository.getStreamsFromAllAddons(type = type, videoId = videoId, season = season, episode = episode)
                     .collect { result ->
-                        if (!showLine || result !is NetworkResult.Success) return@collect
+                        if (result !is NetworkResult.Success) return@collect
                         val groups = result.data
                         pick = StreamAutoPlaySelector.selectAutoPlayStream(
                             streams = groups.flatMap { it.streams },
-                            mode = settings.streamAutoPlayMode,
+                            mode = pickMode,
                             regexPattern = settings.streamAutoPlayRegex,
                             source = settings.streamAutoPlaySource,
                             installedAddonNames = groups.map { it.addonName }.toSet(),
@@ -127,7 +127,7 @@ class SearchBeforePlayViewModel @Inject constructor(
                         )
                     }
             }
-            if (showLine) _line.value = pick?.let { SourceLine(searching = false, text = describeSource(it, settings.streamQualityRules)) }
+            _line.value = pick?.let { SourceLine(searching = false, text = describeSource(it, settings.streamQualityRules)) }
             pick?.let { warm(it, season, episode) }
         }
     }

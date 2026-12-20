@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_mr_pick_days">Scegli i giorni</string>
+    <string name="iptv_mr_every_day">Ogni giorno</string>
+    <string name="iptv_mr_weekdays">Giorni feriali</string>
+    <string name="iptv_mr_weekends">Fine settimana</string>
+    <string name="iptv_mr_today">Oggi</string>
+    <string name="iptv_mr_tomorrow">Domani</string>
+    <string name="iptv_mr_repeat">Ripeti</string>
+    <string name="iptv_mr_day">Giorno</string>
+    <string name="iptv_mr_length">Durata</string>
+    <string name="iptv_mr_name">Nome</string>
+    <string name="iptv_mr_ends_at">Finisce alle %1$s. Vengono aggiunti i tuoi tempi di Inizia in anticipo e Continua a registrare dopo.</string>
+    <string name="iptv_mr_need_day">Scegli almeno un giorno su cui ripetere.</string>
+    <string name="iptv_mr_time_passed">Quell\'ora è già passata. Scegli un giorno o un\'ora più tardi.</string>
+    <string name="iptv_mr_bad_time">Non è stato possibile leggere \"%1$s\" come ora. Prova 8:30 PM o 20:30.</string>
+    <string name="iptv_mr_set">Impostato</string>
+</resources>

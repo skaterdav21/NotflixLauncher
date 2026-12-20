@@ -7,4 +7,15 @@
     <string name="iptv_keyword_recording_dialog_duplicate">Diese Schlüsselwort-Aufnahme gibt es auf diesem Sender bereits.</string>
     <string name="iptv_keyword_recording_dialog_invalid">Gib ein Wort oder einen Ausdruck mit mindestens einem Buchstaben oder einer Zahl ein.</string>
     <string name="iptv_keyword_recording_dialog_save_failed">Die Schlüsselwort-Aufnahme konnte nicht gespeichert werden. Versuch es erneut.</string>
+    <string name="iptv_manual_rec_schedule_a_recording">Aufnahme planen</string>
+    <string name="iptv_manual_rec_change_the_highlighted_setting">◀ ▶ ändert die markierte Einstellung</string>
+    <string name="iptv_manual_rec_schedule">Zeitplan</string>
+    <string name="iptv_manual_rec_cancel">Abbrechen</string>
+    <string name="iptv_manual_rec_start_time">Startzeit</string>
+    <string name="iptv_manual_rec_recording_name">Aufnahmename</string>
+    <string name="iptv_manual_rec_repeat_on">Wiederholen am</string>
+    <string name="iptv_manual_rec_ok_ticks_a_day">OK hakt einen Tag an</string>
+    <string name="iptv_manual_rec_new_recording">Neue Aufnahme</string>
+    <string name="iptv_manual_rec_your_favorites_and_recent_channels_for_any_other">Deine Favoriten und letzten Sender. Für jeden anderen Sender halte ihn im Guide lange gedrückt und wähle „Aufnahme planen“.</string>
+    <string name="iptv_manual_rec_no_favorites_or_recent_channels_yet">Noch keine Favoriten oder letzten Sender.</string>
 </resources>

@@ -37,7 +37,6 @@ import androidx.tv.material3.Surface
 import androidx.tv.material3.SurfaceDefaults
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
-import com.nuvio.tv.core.player.DolbyVisionCodecFallback
 import com.nuvio.tv.core.player.DolbyVisionMetadataFormatter
 import com.nuvio.tv.core.player.LastPlaybackDiagnostics
 import java.text.SimpleDateFormat

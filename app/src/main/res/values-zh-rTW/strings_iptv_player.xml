@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gear_add_multiview">新增到多畫面</string>
+    <string name="iptv_gear_hide_channel">隱藏頻道</string>
+    <string name="iptv_gear_previous_channel">上一個頻道</string>
+    <string name="iptv_gear_reload_stream">重新載入訊號源</string>
+    <string name="iptv_gear_screen_size">畫面尺寸</string>
+    <string name="iptv_gear_sleep_timer">睡眠定時</string>
+    <string name="iptv_gear_stream_info">串流資訊</string>
+    <string name="iptv_player_ok_to_play_now_back_to_stop">按 OK 立即播放 · 按返回停止</string>
+    <string name="iptv_player_rec">● 錄製中</string>
+    <string name="iptv_player_audio">音訊</string>
+    <string name="iptv_player_subtitles">字幕</string>
+    <string name="iptv_player_no_tracks_available">沒有可用的音軌</string>
+    <string name="iptv_player_off">關閉</string>
+    <string name="iptv_player_backups">備份</string>
+    <string name="iptv_player_watching">觀看中</string>
+    <string name="iptv_player_stops_playback_after">之後停止播放</string>
+    <string name="iptv_player_tv_guide">\"節目指南\"</string>
+    <string name="iptv_player_no_channels_here_yet">這裡還沒有頻道</string>
+    <string name="iptv_player_watching_caps">正在觀看</string>
+    <string name="iptv_player_clear">清除</string>
+    <string name="iptv_player_close">關閉</string>
+    <string name="iptv_player_no_program_information">沒有節目資訊</string>
+    <string name="iptv_player_live">"直播"</string>
+    <string name="iptv_player_no_program_information_for_this_channel">本頻道沒有節目資訊</string>
+    <string name="iptv_player_up_next_in">%1$d 後播出</string>
+    <string name="iptv_player_notice_pause_failed">該頻道無法錄製以暫停，因此已回到直播</string>
+    <string name="iptv_player_notice_switched_same_game">%1$s 目前無法使用。已切換到 %2$s，播出同一場比賽。</string>
+    <string name="iptv_player_notice_thumbs_paused">為保持播放流暢已暫停進度縮圖（記憶體不足）</string>
+    <string name="iptv_player_a11y_play">播放</string>
+    <string name="iptv_player_a11y_pause">暫停</string>
+    <string name="iptv_player_game">比賽</string>
+    <string name="iptv_player_a11y_sources">來源</string>
+    <string name="iptv_player_a11y_pinned">已釘選</string>
+    <string name="iptv_player_a11y_bell">開啟提醒</string>
+    <string name="iptv_player_a11y_bell_on">提醒已開</string>
+    <string name="iptv_player_a11y_now">%1$s，%2$s</string>
+    <string name="iptv_player_a11y_back">"返回"</string>
+</resources>

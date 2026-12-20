@@ -1,5 +1,7 @@
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.ui.theme.NuvioColors
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -49,13 +51,13 @@ internal fun preGameTeams(ev: SportsEvent, sides: List<Side>, table: Standings?,
 private fun FormSquare(r: Char, size: androidx.compose.ui.unit.Dp) {
     Box(
         Modifier.padding(end = 3.dp).size(size).clip(RoundedCornerShape(3.dp)).background(
-            when (r) { 'W' -> Color(0xFF2E9E5B); 'L' -> Color(0xFFC0392B); else -> Color(0xFF5A5F6E) }
+            when (r) { 'W' -> SportsLook.Win; 'L' -> SportsLook.Loss; else -> SportsLook.Draw }
         )
     )
 }
 
 @Composable
-private fun PreLabel(text: String) = LiveText(text, color = Color.White.copy(alpha = 0.55f), size = 8.sp, weight = FontWeight.Bold)
+private fun PreLabel(text: String) = LiveText(text, color = NuvioColors.TextPrimary.copy(alpha = 0.55f), size = SportsType.Tiny, weight = FontWeight.Bold)
 
 /**
  * In a team's band, where the score goes once it starts. [wide]: with labels, side by side
@@ -66,16 +68,16 @@ internal fun PreGameTeamStats(t: PreGameTeam, wide: Boolean) {
     if (t.isEmpty) return
     if (wide) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp), modifier = Modifier.padding(end = 10.dp)) {
-            t.place?.let { Column { PreLabel(sportsText(R.string.sportsui_table_caps)); LiveText(Standings.ordinal(it), color = Color.White, size = 17.sp, weight = FontWeight.Black) } }
+            t.place?.let { Column { PreLabel(sportsText(R.string.sportsui_table_caps)); LiveText(Standings.ordinal(it), color = NuvioColors.TextPrimary, size = SportsType.Title, weight = FontWeight.Black) } }
             t.form?.takeIf { it.isNotEmpty() }?.let { f ->
                 Column { PreLabel(sportsText(R.string.sportsui_form_caps)); Spacer(Modifier.height(3.dp)); Row { f.forEach { FormSquare(it, 13.dp) } } }
             }
-            t.win?.let { Column(horizontalAlignment = Alignment.End) { PreLabel(sportsText(R.string.sportsui_win_caps)); LiveText("${Math.round(it)}%", color = Color.White, size = 17.sp, weight = FontWeight.Black) } }
+            t.win?.let { Column(horizontalAlignment = Alignment.End) { PreLabel(sportsText(R.string.sportsui_win_caps)); LiveText("${Math.round(it)}%", color = NuvioColors.TextPrimary, size = SportsType.Title, weight = FontWeight.Black) } }
         }
     } else {
         Column(horizontalAlignment = Alignment.End, modifier = Modifier.padding(end = 6.dp)) {
             val top = listOfNotNull(t.place?.let { Standings.ordinal(it) }, t.win?.let { sportsText(R.string.sportsui_pct_win, Math.round(it).toInt()) }).joinToString("  ·  ")
-            if (top.isNotEmpty()) LiveText(top, color = Color.White, size = 11.sp, weight = FontWeight.ExtraBold, maxLines = 1)
+            if (top.isNotEmpty()) LiveText(top, color = NuvioColors.TextPrimary, size = SportsType.Small, weight = FontWeight.ExtraBold, maxLines = 1)
             t.form?.takeIf { it.isNotEmpty() }?.let { f ->
                 Spacer(Modifier.height(3.dp))
                 Row { f.forEach { FormSquare(it, 9.dp) } }
@@ -111,17 +113,17 @@ internal fun PreGameTimeColumn(ev: SportsEvent, sides: List<Side>, x: GameExtras
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         if (ev.hasTime) {
-            LiveText(synchronized(dayFmt) { dayFmt.format(Date(ev.startMs)) }.uppercase(), color = SportsLook.Dim, size = 9.sp, weight = FontWeight.Bold)
-            LiveText(formatClock(ev.startMs, use24h), color = Color.White, size = 22.sp, weight = FontWeight.Black, maxLines = 1)
-            LiveText(countdownLabel(ev.startMs, now), color = SportsLook.Dim, size = 11.sp)
+            LiveText(synchronized(dayFmt) { dayFmt.format(Date(ev.startMs)) }.uppercase(), color = SportsLook.Dim, size = SportsType.Tiny, weight = FontWeight.Bold)
+            LiveText(formatClock(ev.startMs, use24h), color = NuvioColors.TextPrimary, size = SportsType.Headline, weight = FontWeight.Black, maxLines = 1)
+            LiveText(countdownLabel(ev.startMs, now), color = SportsLook.Dim, size = SportsType.Small)
         } else {
-            LiveText(startLabel(ev, use24h), color = Color.White, size = 18.sp, weight = FontWeight.Black)
-            ev.note?.let { LiveText(it, color = SportsLook.Dim, size = 11.sp, maxLines = 1) }
+            LiveText(startLabel(ev, use24h), color = NuvioColors.TextPrimary, size = SportsType.Large, weight = FontWeight.Black)
+            ev.note?.let { LiveText(it, color = SportsLook.Dim, size = SportsType.Small, maxLines = 1) }
         }
         (channel?.takeIf { it.isNotBlank() } ?: ev.broadcasts.firstOrNull())?.let { b ->
             Spacer(Modifier.height(5.dp))
-            Box(Modifier.clip(RoundedCornerShape(50)).background(Color.White.copy(alpha = 0.09f)).padding(horizontal = 9.dp, vertical = 2.dp)) {
-                LiveText(b, color = Color.White, size = 10.sp, weight = FontWeight.SemiBold, maxLines = 1)
+            Box(Modifier.clip(RoundedCornerShape(50)).background(NuvioColors.TextPrimary.copy(alpha = 0.09f)).padding(horizontal = 9.dp, vertical = 2.dp)) {
+                LiveText(b, color = NuvioColors.TextPrimary, size = SportsType.Tiny, weight = FontWeight.SemiBold, maxLines = 1)
             }
         }
         x?.meetings?.firstOrNull()?.let { m ->
@@ -129,7 +131,7 @@ internal fun PreGameTimeColumn(ev: SportsEvent, sides: List<Side>, x: GameExtras
             sides.forEach { s -> if (s.team.abbr.isNotBlank()) text = text.replace(s.team.name, s.team.abbr) }
             val month = m.dateMs?.let { synchronized(monthFmt) { monthFmt.format(Date(it)) } }
             Spacer(Modifier.height(4.dp))
-            LiveText(sportsText(R.string.sportsui_last_met) + " " + text + (month?.let { " · $it" } ?: ""), color = SportsLook.Dim, size = 9.sp, maxLines = 1, align = TextAlign.Center)
+            LiveText(sportsText(R.string.sportsui_last_met) + " " + text + (month?.let { " · $it" } ?: ""), color = SportsLook.Dim, size = SportsType.Tiny, maxLines = 1, align = TextAlign.Center)
         }
     }
 }

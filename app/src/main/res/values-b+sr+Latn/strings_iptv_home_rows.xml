@@ -119,4 +119,6 @@
     <string name="home_rows_recordings_title">Snimci</string>
     <string name="home_rows_pick_recordings_hint">Emisije koje ste snimili sa Live TV-a, najnovije prvo</string>
     <string name="home_rows_options_saved_subtitle">Sačuvani red</string>
+    <string name="iptv_home_row_live_tv">\"Live TV\"</string>
+    <string name="iptv_home_row_next">Sledeće: %1$s %2$s</string>
 </resources>

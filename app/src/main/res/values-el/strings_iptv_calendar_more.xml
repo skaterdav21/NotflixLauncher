@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_cx_all">\"Όλα\"</string>
+    <string name="iptv_cx_ok_sports">OK  Άνοιγμα στα Σπορ</string>
+    <string name="iptv_cx_ok_live">OK  Επιλογές Live TV</string>
+    <string name="iptv_cx_ok_show">OK  Σελίδα σειράς</string>
+    <string name="iptv_cx_bell_on">Καμπανάκι ενεργό</string>
+</resources>

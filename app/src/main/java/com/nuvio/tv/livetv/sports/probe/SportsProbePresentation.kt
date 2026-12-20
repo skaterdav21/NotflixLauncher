@@ -1,5 +1,9 @@
 package com.nuvio.tv.livetv.sports.probe
 
+import com.nuvio.tv.livetv.sports.SportsType
+
+import com.nuvio.tv.ui.theme.NuvioColors
+
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -14,9 +18,9 @@ import com.nuvio.tv.livetv.sports.sportsText
 @Composable
 internal fun SportsProbeStatusLine(result: SportsProbeResult?, now: Long, modifier: Modifier = Modifier) {
     val color = when (result?.status) {
-        SportsProbeStatus.WORKING -> Color(0xFF5FD38D)
-        SportsProbeStatus.UNAVAILABLE -> Color(0xFFFF9B95)
-        SportsProbeStatus.UNVERIFIED, SportsProbeStatus.PROTECTED -> Color(0xFFF0C36A)
+        SportsProbeStatus.WORKING -> com.nuvio.tv.livetv.sports.SportsLook.Good
+        SportsProbeStatus.UNAVAILABLE -> com.nuvio.tv.livetv.sports.SportsLook.Bad
+        SportsProbeStatus.UNVERIFIED, SportsProbeStatus.PROTECTED -> NuvioColors.Warning
         else -> SportsLook.Dim
     }
     val status = when (result?.status) {
@@ -42,7 +46,7 @@ internal fun SportsProbeStatusLine(result: SportsProbeResult?, now: Long, modifi
     }
     LiveText(
         listOfNotNull(status, unknownSize, detail, age).joinToString(" · "),
-        modifier = modifier, color = color, size = 10.sp, weight = FontWeight.Medium, maxLines = 1,
+        modifier = modifier, color = color, size = SportsType.Tiny, weight = FontWeight.Medium, maxLines = 1,
     )
 }
 
@@ -79,7 +83,7 @@ internal fun checkSummary(results: List<SportsProbeResult?>, now: Long): Pair<St
         seconds < 3_600 -> sportsText(R.string.sportsui_checked_min_ago, seconds / 60)
         else -> sportsText(R.string.sportsui_checked_h_ago, seconds / 3_600)
     }
-    val color = if (broken == 0) Color(0xFF5FD38D) else Color(0xFFF0C36A)
+    val color = if (broken == 0) com.nuvio.tv.livetv.sports.SportsLook.Good else NuvioColors.Warning
     val parts = listOfNotNull(count, unchecked, age)
     return if (count == null && unchecked == null) null else parts.joinToString(" · ") to color
 }

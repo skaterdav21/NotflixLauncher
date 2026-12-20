@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_cx_all">"Tümü"</string>
+    <string name="iptv_cx_ok_sports">OK  Spor\'da aç</string>
+    <string name="iptv_cx_ok_live">OK  Live TV seçenekleri</string>
+    <string name="iptv_cx_ok_show">OK  Program sayfası</string>
+    <string name="iptv_cx_bell_on">Zil açık</string>
+</resources>

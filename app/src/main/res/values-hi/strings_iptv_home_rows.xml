@@ -118,4 +118,6 @@
     <string name="home_rows_recordings_title">रिकॉर्डिंग</string>
     <string name="home_rows_pick_recordings_hint">Live TV से आपने जो रिकॉर्ड किया है, सबसे नया पहले</string>
     <string name="home_rows_options_saved_subtitle">सहेजी गई रो</string>
+    <string name="iptv_home_row_live_tv">\"Live TV\"</string>
+    <string name="iptv_home_row_next">अगला: %1$s %2$s</string>
 </resources>

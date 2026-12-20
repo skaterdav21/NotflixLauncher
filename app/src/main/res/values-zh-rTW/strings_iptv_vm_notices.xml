@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_vm_watch_from_rec_start">從錄製開頭觀看</string>
+    <string name="iptv_vm_rec_uses_connection">錄製“%1$s”正在佔用一個到該提供方的連線。如果該頻道無法播放，你的賬號一次可能只允許一個連線。</string>
+    <string name="iptv_vm_top_favorites">已在收藏的最上方。</string>
+    <string name="iptv_vm_bottom_favorites">已在收藏的最下方。</string>
+    <string name="iptv_vm_top_group">已在此分組的最上方。</string>
+    <string name="iptv_vm_bottom_group">已在此分組的最下方。</string>
+    <string name="iptv_vm_rec_cancelled">錄製已取消</string>
+    <string name="iptv_vm_series_stopped">已停止錄製“%1$s”</string>
+    <string name="iptv_vm_rec_stopped">錄製已停止。它在“錄製”中。</string>
+    <string name="iptv_vm_already_recording">該頻道已在錄製中</string>
+    <string name="iptv_vm_rec_is_starting">此錄製正在開始</string>
+    <string name="iptv_vm_rec_starting">正在開始錄製“%1$s”</string>
+    <string name="iptv_vm_rec_not_started">無法開始錄製</string>
+    <string name="iptv_vm_rec_until_low">正在錄製“%1$s”，直到 %2$s。儲存空間不足，可能會提前停止。</string>
+    <string name="iptv_vm_rec_until">正在錄製“%1$s”，直到 %2$s</string>
+    <string name="iptv_vm_storage_unavailable">儲存不可用</string>
+    <string name="iptv_vm_rec_start_failed">無法開始錄製“%1$s”：%2$s</string>
+</resources>

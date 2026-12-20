@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_mx_view_posters">الملصقات</string>
+    <string name="iptv_mx_view_list">القائمة</string>
+    <string name="iptv_mx_view_cards">بطاقات</string>
+    <string name="iptv_mx_view_label">العرض: %1$s</string>
+    <string name="iptv_mx_show_more">عرض %1$d إضافية</string>
+    <string name="iptv_mx_ch_line">قناة: %1$s</string>
+    <string name="iptv_mx_tag_playing">يُشغَّل</string>
+    <string name="iptv_mx_watching">أشاهده الآن</string>
+    <string name="iptv_mx_channels">"القنوات"</string>
+    <string name="iptv_mx_a11y_playing">قيد التشغيل</string>
+</resources>

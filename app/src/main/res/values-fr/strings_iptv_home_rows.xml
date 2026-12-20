@@ -119,4 +119,6 @@
     <string name="home_rows_recordings_title">"Enregistrements"</string>
     <string name="home_rows_pick_recordings_hint">"Émissions enregistrées depuis Live TV, les plus récentes d\'abord"</string>
     <string name="home_rows_options_saved_subtitle">"Ligne de contenus sauvegardés"</string>
+    <string name="iptv_home_row_live_tv">"TV en direct"</string>
+    <string name="iptv_home_row_next">"Ensuite : %1$s %2$s"</string>
 </resources>

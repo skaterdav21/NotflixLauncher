@@ -15,4 +15,12 @@
     <string name="iptv_series_backup_switching">Catch-up för \"%1$s\" misslyckades på %2$s. Sparar från %3$s i stället.</string>
     <string name="iptv_series_backup_no_catchup_notice">Den här kopian har ingen catch-up, så den kan inte användas.</string>
     <string name="iptv_series_backup_close">Stäng</string>
+    <string name="iptv_recordings_recordings">Inspelningar</string>
+    <string name="iptv_recordings_no_recordings_yet">Inga inspelningar än</string>
+    <string name="iptv_recordings_in_the_live_tv_guide_hold_ok_on">I Live TV-guiden håller du in OK på ett program och väljer Spela in eller Spela in serie. Använd + Ny inspelning för att schemalägga efter tid eller nyckelord.</string>
+    <string name="iptv_recordings_to_cancel_hold_ok_on_this_recording">Avbryt genom att hålla in OK på den här inspelningen</string>
+    <string name="iptv_recordings_moving_recordings">Flyttar inspelningar</string>
+    <string name="iptv_recordings_watched">Sett</string>
+    <string name="iptv_recordings_new">NY</string>
+    <string name="iptv_recordings_breadcrumb">Inspelningar  ›  %1$s</string>
 </resources>

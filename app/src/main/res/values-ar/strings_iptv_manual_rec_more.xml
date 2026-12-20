@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_mr_pick_days">اختر الأيام</string>
+    <string name="iptv_mr_every_day">كل يوم</string>
+    <string name="iptv_mr_weekdays">أيام الأسبوع</string>
+    <string name="iptv_mr_weekends">عطلات نهاية الأسبوع</string>
+    <string name="iptv_mr_today">اليوم</string>
+    <string name="iptv_mr_tomorrow">غدًا</string>
+    <string name="iptv_mr_len_min">%1$d د</string>
+    <string name="iptv_mr_len_h">%1$d ساعة</string>
+    <string name="iptv_mr_len_h_min">%1$d س %2$d د</string>
+    <string name="iptv_mr_repeat">التكرار</string>
+    <string name="iptv_mr_day">اليوم</string>
+    <string name="iptv_mr_length">المدة</string>
+    <string name="iptv_mr_name">الاسم</string>
+    <string name="iptv_mr_ends_at">ينتهي في %1$s. تُضاف أوقات «بدء مبكرًا» و«مواصلة التسجيل بعد».</string>
+    <string name="iptv_mr_need_day">اختر يومًا واحدًا على الأقل للتكرار فيه.</string>
+    <string name="iptv_mr_time_passed">لقد مرّ ذلك الوقت. اختر يومًا أو وقتًا لاحقًا.</string>
+    <string name="iptv_mr_bad_time">تعذّرت قراءة \"%1$s\" كوقت. جرّب 8:30 PM أو 20:30.</string>
+    <string name="iptv_mr_set">تعيين</string>
+</resources>

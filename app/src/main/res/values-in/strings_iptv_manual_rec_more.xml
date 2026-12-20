@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_mr_pick_days">Pilih hari</string>
+    <string name="iptv_mr_every_day">Setiap hari</string>
+    <string name="iptv_mr_weekdays">Hari kerja</string>
+    <string name="iptv_mr_weekends">Akhir pekan</string>
+    <string name="iptv_mr_today">Hari ini</string>
+    <string name="iptv_mr_tomorrow">Besok</string>
+    <string name="iptv_mr_len_min">%1$d mnt</string>
+    <string name="iptv_mr_len_h">%1$d jam</string>
+    <string name="iptv_mr_len_h_min">%1$d j %2$d mnt</string>
+    <string name="iptv_mr_repeat">Ulangi</string>
+    <string name="iptv_mr_day">Hari</string>
+    <string name="iptv_mr_length">Durasi</string>
+    <string name="iptv_mr_name">Nama</string>
+    <string name="iptv_mr_ends_at">Berakhir pukul %1$s. Waktu Mulai Lebih Awal dan Terus Merekam Setelahnya ditambahkan.</string>
+    <string name="iptv_mr_need_day">Pilih setidaknya satu hari untuk pengulangan.</string>
+    <string name="iptv_mr_time_passed">Waktu itu sudah lewat. Pilih hari atau waktu yang lebih lambat.</string>
+    <string name="iptv_mr_bad_time">Tidak bisa membaca \"%1$s\" sebagai waktu. Coba 8:30 PM atau 20:30.</string>
+    <string name="iptv_mr_set">Atur</string>
+</resources>

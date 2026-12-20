@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gp_record_until">Înregistrează până la</string>
+    <string name="iptv_gp_sleep_hint">Oprește redarea după</string>
+    <string name="iptv_gp_audio_hint">Se aplică acestui canal</string>
+    <string name="iptv_gp_record_hint">Ține apăsat Înregistrare pentru a sări peste acesta</string>
+    <string name="iptv_gp_record_time_hint">◀ ▶ schimbă ora</string>
+    <string name="iptv_gp_more_captions">Mai multe piste de subtitrare</string>
+    <string name="iptv_gp_until_i_stop">Până opresc eu</string>
+    <string name="iptv_gp_my_groups">\"Grupurile mele\"</string>
+    <string name="iptv_gp_first_list">Prima listă</string>
+    <string name="iptv_gp_last_used">Ultima folosită</string>
+    <string name="iptv_gp_playlist_group">%1$s · grup de playlist</string>
+    <string name="iptv_gp_your_group">Grupul tău</string>
+    <string name="iptv_gp_group_not_found">Grup negăsit</string>
+    <string name="iptv_gp_not_in_playlists">Nu e acum în playlisturile tale</string>
+</resources>

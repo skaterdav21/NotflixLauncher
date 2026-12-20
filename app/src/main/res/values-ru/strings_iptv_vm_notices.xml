@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_vm_watch_from_rec_start">Смотреть с начала записи</string>
+    <string name="iptv_vm_rec_uses_connection">Запись «%1$s» использует подключение к этому провайдеру. Если этот канал не играет, ваша учётная запись может разрешать только одно подключение.</string>
+    <string name="iptv_vm_top_favorites">Уже наверху избранного.</string>
+    <string name="iptv_vm_bottom_favorites">Уже внизу избранного.</string>
+    <string name="iptv_vm_top_group">Уже наверху этой группы.</string>
+    <string name="iptv_vm_bottom_group">Уже внизу этой группы.</string>
+    <string name="iptv_vm_rec_cancelled">Запись отменена</string>
+    <string name="iptv_vm_series_stopped">Запись «%1$s» остановлена</string>
+    <string name="iptv_vm_rec_stopped">Запись остановлена. Она в «Записях».</string>
+    <string name="iptv_vm_already_recording">Этот канал уже записывается</string>
+    <string name="iptv_vm_rec_is_starting">Эта запись начинается</string>
+    <string name="iptv_vm_rec_starting">Начинаю запись «%1$s»</string>
+    <string name="iptv_vm_rec_not_started">Не удалось начать запись</string>
+    <string name="iptv_vm_rec_until_low">Запись «%1$s» до %2$s. Мало места, поэтому может остановиться раньше.</string>
+    <string name="iptv_vm_rec_until">Запись «%1$s» до %2$s</string>
+    <string name="iptv_vm_storage_unavailable">хранилище недоступно</string>
+    <string name="iptv_vm_rec_start_failed">Не удалось начать запись «%1$s»: %2$s</string>
+</resources>

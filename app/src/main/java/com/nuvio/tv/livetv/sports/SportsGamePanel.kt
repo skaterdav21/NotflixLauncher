@@ -1,5 +1,7 @@
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.ui.theme.NuvioColors
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -241,8 +243,8 @@ internal fun LiveGamePanel(
                     when {
                         rows != null -> rows()
                         shown != null -> item(key = "tab:" + shown.key) { Column(Modifier.fillMaxWidth()) { shown.content() } }
-                        extras == null && tabs.isEmpty() -> item(key = "loading") { LiveText(sportsText(R.string.sportsui_loading_details), color = SportsLook.Dim, size = 13.sp) }
-                        else -> item(key = "nothing") { LiveText(sportsText(R.string.sportsui_nothing_more), color = SportsLook.Dim, size = 13.sp) }
+                        extras == null && tabs.isEmpty() -> item(key = "loading") { LiveText(sportsText(R.string.sportsui_loading_details), color = SportsLook.Dim, size = SportsType.Body) }
+                        else -> item(key = "nothing") { LiveText(sportsText(R.string.sportsui_nothing_more), color = SportsLook.Dim, size = SportsType.Body) }
                     }
                 }
             }
@@ -252,13 +254,13 @@ internal fun LiveGamePanel(
                 LiveText(
                     sportsText(R.string.sportsui_open_full_page),
                     modifier = Modifier.clip(shape)
-                        .background(if (zone == 2) Color.White else SportsLook.Card)
+                        .background(if (zone == 2) NuvioColors.TextPrimary else SportsLook.Card)
                         .border(if (zone == 2) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, SportsLook.Border), shape)
                         .padding(horizontal = 16.dp, vertical = 8.dp),
-                    color = if (zone == 2) SportsLook.Ink else Color.White, size = 12.sp, weight = FontWeight.ExtraBold
+                    color = if (zone == 2) SportsLook.Ink else NuvioColors.TextPrimary, size = SportsType.Small, weight = FontWeight.ExtraBold
                 )
                 Spacer(Modifier.weight(1f))
-                LiveText(sportsText(R.string.sportsui_tabs_hint), color = SportsLook.Dim, size = 11.sp)
+                if (com.nuvio.tv.mobile.keyHintsShown) LiveText(sportsText(R.string.sportsui_tabs_hint), color = SportsLook.Dim, size = SportsType.Small)
             }
         }
     }
@@ -274,8 +276,8 @@ private fun PanelTabChip(text: String, selected: Boolean, focused: Boolean) {
             .background(if (selected) NuvioTheme.colors.Secondary else SportsLook.Card)
             .border(if (focused) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, SportsLook.Border), shape)
             .padding(horizontal = 12.dp, vertical = 6.dp),
-        color = if (selected) NuvioTheme.colors.OnSecondary else Color.White,
-        size = 12.sp, weight = FontWeight.ExtraBold
+        color = if (selected) NuvioTheme.colors.OnSecondary else NuvioColors.TextPrimary,
+        size = SportsType.Small, weight = FontWeight.ExtraBold
     )
 }
 
@@ -287,17 +289,17 @@ private fun PanelHeader(game: SportsEvent, sport: Sport?, hideScores: Boolean) {
         sides.forEachIndexed { i, s ->
             if (i == 1) {
                 val score = if (!hideScores && game.hasScore) "${sides[0].score} – ${sides[1].score}" else "v"
-                LiveText(score, color = Color.White, size = 20.sp, weight = FontWeight.Black,
+                LiveText(score, color = NuvioColors.TextPrimary, size = SportsType.Large, weight = FontWeight.Black,
                     modifier = Modifier.padding(horizontal = 10.dp))
             }
             if (i == 0) { TeamLogo(s.team, 30.dp); Spacer(Modifier.width(8.dp)) }
-            LiveText(s.team.name, color = Color.White, size = 16.sp, weight = FontWeight.ExtraBold,
+            LiveText(s.team.name, color = NuvioColors.TextPrimary, size = SportsType.Title, weight = FontWeight.ExtraBold,
                 modifier = Modifier.widthIn(max = 150.dp))
             if (i == 1) { Spacer(Modifier.width(8.dp)); TeamLogo(s.team, 30.dp) }
         }
         Spacer(Modifier.weight(1f))
         if (game.state == GameState.LIVE) {
-            SportsBadge(listOfNotNull(sportsText(R.string.sportsui_live), game.status?.takeIf { !hideScores }).joinToString(" · "), SportsLook.Live, Color.White)
+            SportsBadge(listOfNotNull(sportsText(R.string.sportsui_live), game.status?.takeIf { !hideScores }).joinToString(" · "), SportsLook.Live, NuvioColors.TextPrimary)
         }
     }
 }
@@ -309,50 +311,50 @@ private fun LiveTableView(t: LiveTable, leagueId: String) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 6.dp)) {
         LiveText(
             if (t.liveGames > 0) sportsText(R.string.sportsui_if_ended_now, t.title) else t.title,
-            color = SportsLook.Dim, size = 11.sp, weight = FontWeight.Bold, modifier = Modifier.weight(1f)
+            color = SportsLook.Dim, size = SportsType.Small, weight = FontWeight.Bold, modifier = Modifier.weight(1f)
         )
-        if (t.liveGames > 0) LiveText(sportsText(R.string.sportsui_places_moved), color = SportsLook.Dim, size = 11.sp)
+        if (t.liveGames > 0) LiveText(sportsText(R.string.sportsui_places_moved), color = SportsLook.Dim, size = SportsType.Small)
     }
     Spacer(Modifier.height(6.dp))
     Row(Modifier.fillMaxWidth().padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-        LiveText("#", color = SportsLook.Dim, size = 10.sp, weight = FontWeight.Black, modifier = Modifier.width(24.dp))
+        LiveText("#", color = SportsLook.Dim, size = SportsType.Tiny, weight = FontWeight.Black, modifier = Modifier.width(24.dp))
         Spacer(Modifier.width(18.dp))
-        LiveText(sportsText(R.string.sportsui_col_team), color = SportsLook.Dim, size = 10.sp, weight = FontWeight.Black, modifier = Modifier.weight(1f))
+        LiveText(sportsText(R.string.sportsui_col_team), color = SportsLook.Dim, size = SportsType.Tiny, weight = FontWeight.Black, modifier = Modifier.weight(1f))
         listOf("P", "GD", "PTS").forEach {
-            LiveText(it, color = SportsLook.Dim, size = 10.sp, weight = FontWeight.Black, modifier = Modifier.width(38.dp), align = TextAlign.End)
+            LiveText(it, color = SportsLook.Dim, size = SportsType.Tiny, weight = FontWeight.Black, modifier = Modifier.width(38.dp), align = TextAlign.End)
         }
     }
     Spacer(Modifier.height(2.dp))
     t.rows.forEach { r ->
         Row(
             Modifier.fillMaxWidth().height(32.dp).clip(RoundedCornerShape(6.dp))
-                .background(if (r.mine) Color.White.copy(alpha = 0.12f) else Color.Transparent),
+                .background(if (r.mine) NuvioColors.TextPrimary.copy(alpha = 0.12f) else Color.Transparent),
             verticalAlignment = Alignment.CenterVertically
         ) {
             // The place's zone (Champions League, relegation…) as a thin edge.
             Box(Modifier.width(3.dp).fillMaxHeight().background(r.zone?.let { Color(it.color) } ?: Color.Transparent))
             Spacer(Modifier.width(3.dp))
-            LiveText(r.pos.toString(), color = Color.White, size = 12.sp, weight = FontWeight.Bold, modifier = Modifier.width(24.dp))
+            LiveText(r.pos.toString(), color = NuvioColors.TextPrimary, size = SportsType.Small, weight = FontWeight.Bold, modifier = Modifier.width(24.dp))
             val (arrow, ink) = when {
-                r.move > 0 -> "▲" to Color(0xFF7FD99A)
-                r.move < 0 -> "▼" to Color(0xFFF08A6A)
+                r.move > 0 -> "▲" to SportsLook.Score
+                r.move < 0 -> "▼" to SportsLook.Bad
                 else -> "–" to SportsLook.Faint
             }
-            LiveText(arrow, color = ink, size = 10.sp, weight = FontWeight.Black, modifier = Modifier.width(18.dp))
+            LiveText(arrow, color = ink, size = SportsType.Tiny, weight = FontWeight.Black, modifier = Modifier.width(18.dp))
             TeamLogo(TeamInfo(leagueId, r.id, r.name, r.name, r.abbr, null, r.color, null, r.logo), 20.dp)
             Spacer(Modifier.width(8.dp))
             Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
-                LiveText(r.name, color = Color.White, size = 12.sp, weight = if (r.mine) FontWeight.ExtraBold else FontWeight.Medium,
+                LiveText(r.name, color = NuvioColors.TextPrimary, size = SportsType.Small, weight = if (r.mine) FontWeight.ExtraBold else FontWeight.Medium,
                     modifier = Modifier.weight(1f, fill = false))
                 r.liveScore?.let { sc ->
                     Spacer(Modifier.width(6.dp))
-                    SportsBadge(sc, Color(0xFF7FD99A), SportsLook.Ink)
+                    SportsBadge(sc, SportsLook.Score, SportsLook.Ink)
                 }
             }
-            LiveText(r.played.toString(), color = Color(0xFFC9CCD6), size = 12.sp, modifier = Modifier.width(38.dp), align = TextAlign.End)
-            LiveText(if (r.goalDiff > 0) "+${r.goalDiff}" else r.goalDiff.toString(), color = Color(0xFFC9CCD6), size = 12.sp,
+            LiveText(r.played.toString(), color = SportsLook.Soft, size = SportsType.Small, modifier = Modifier.width(38.dp), align = TextAlign.End)
+            LiveText(if (r.goalDiff > 0) "+${r.goalDiff}" else r.goalDiff.toString(), color = SportsLook.Soft, size = SportsType.Small,
                 modifier = Modifier.width(38.dp), align = TextAlign.End)
-            LiveText(r.points.toString(), color = Color.White, size = 12.sp, weight = FontWeight.Black,
+            LiveText(r.points.toString(), color = NuvioColors.TextPrimary, size = SportsType.Small, weight = FontWeight.Black,
                 modifier = Modifier.width(38.dp).padding(end = 4.dp), align = TextAlign.End)
         }
     }
@@ -407,18 +409,18 @@ private fun teamOf(i: MatchIncident, home: TeamInfo?, away: TeamInfo?): TeamInfo
 
 @Composable
 private fun EventsHeading(text: String) {
-    LiveText(text, color = SportsLook.Dim, size = 11.sp, weight = FontWeight.Bold, modifier = Modifier.padding(start = 6.dp, end = 6.dp, bottom = 4.dp))
+    LiveText(text, color = SportsLook.Dim, size = SportsType.Small, weight = FontWeight.Bold, modifier = Modifier.padding(start = 6.dp, end = 6.dp, bottom = 4.dp))
 }
 
 @Composable
 private fun PlayRow(p: ScoringPlay) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 5.dp), verticalAlignment = Alignment.CenterVertically) {
-        LiveText(p.clock, color = Color(0xFFC9CCD6), size = 11.sp, weight = FontWeight.Bold, modifier = Modifier.width(74.dp))
-        LiveText(p.teamAbbr.orEmpty(), color = Color.White, size = 11.sp, weight = FontWeight.Black, modifier = Modifier.width(44.dp))
-        LiveText(p.text, color = Color.White, size = 12.sp, maxLines = 2, modifier = Modifier.weight(1f))
+        LiveText(p.clock, color = SportsLook.Soft, size = SportsType.Small, weight = FontWeight.Bold, modifier = Modifier.width(74.dp))
+        LiveText(p.teamAbbr.orEmpty(), color = NuvioColors.TextPrimary, size = SportsType.Small, weight = FontWeight.Black, modifier = Modifier.width(44.dp))
+        LiveText(p.text, color = NuvioColors.TextPrimary, size = SportsType.Small, maxLines = 2, modifier = Modifier.weight(1f))
         if (p.awayScore != null && p.homeScore != null) {
             Spacer(Modifier.width(6.dp))
-            LiveText("${p.awayScore}–${p.homeScore}", color = Color.White, size = 12.sp, weight = FontWeight.Black)
+            LiveText("${p.awayScore}–${p.homeScore}", color = NuvioColors.TextPrimary, size = SportsType.Small, weight = FontWeight.Black)
         }
     }
 }
@@ -428,7 +430,7 @@ private fun PlayRow(p: ScoringPlay) {
 private fun CatchingUp() {
     LiveText(
         sportsText(R.string.sportsui_catching_up),
-        color = SportsLook.Dim, size = 13.sp, modifier = Modifier.padding(6.dp)
+        color = SportsLook.Dim, size = SportsType.Body, modifier = Modifier.padding(6.dp)
     )
 }
 
@@ -436,33 +438,33 @@ private fun CatchingUp() {
 private fun MomentRow(m: GameMoment, team: TeamInfo?) {
     if (m.kind == MomentKind.BREAK) {
         LiveText(
-            m.title.uppercase(), color = SportsLook.Dim, size = 10.sp, weight = FontWeight.Black,
+            m.title.uppercase(), color = SportsLook.Dim, size = SportsType.Tiny, weight = FontWeight.Black,
             modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp), align = TextAlign.Center
         )
         return
     }
     Row(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp))
-            .background(if (m.kind == MomentKind.GOAL) Color(0xFF7FD99A).copy(alpha = 0.10f) else Color.Transparent)
+            .background(if (m.kind == MomentKind.GOAL) SportsLook.Score.copy(alpha = 0.10f) else Color.Transparent)
             .padding(horizontal = 6.dp, vertical = 5.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        LiveText(m.clock, color = Color(0xFFC9CCD6), size = 12.sp, weight = FontWeight.Bold, modifier = Modifier.width(52.dp))
+        LiveText(m.clock, color = SportsLook.Soft, size = SportsType.Small, weight = FontWeight.Bold, modifier = Modifier.width(52.dp))
         Box(Modifier.width(46.dp), contentAlignment = Alignment.CenterStart) {
             when (m.kind) {
-                MomentKind.GOAL -> SportsBadge(sportsText(R.string.sportsui_badge_goal), Color(0xFF7FD99A), SportsLook.Ink)
-                MomentKind.SUB -> SportsBadge(sportsText(R.string.sportsui_badge_sub), Color(0xFF2A3448), Color(0xFFC9D0DC))
-                MomentKind.YELLOW -> Box(Modifier.padding(start = 12.dp).size(width = 13.dp, height = 18.dp).clip(RoundedCornerShape(2.dp)).background(Color(0xFFF2C230)))
-                MomentKind.RED -> Box(Modifier.padding(start = 12.dp).size(width = 13.dp, height = 18.dp).clip(RoundedCornerShape(2.dp)).background(Color(0xFFE5483C)))
-                MomentKind.INJURY -> SportsBadge(sportsText(R.string.sportsui_badge_inj), Color(0xFF4A2A2E), Color(0xFFF0B8B8))
-                MomentKind.TACTIC -> SportsBadge(sportsText(R.string.sportsui_badge_tac), Color(0xFF2A3448), Color(0xFFC9D0DC))
+                MomentKind.GOAL -> SportsBadge(sportsText(R.string.sportsui_badge_goal), SportsLook.Score, SportsLook.Ink)
+                MomentKind.SUB -> SportsBadge(sportsText(R.string.sportsui_badge_sub), SportsLook.QuietBadge, SportsLook.QuietBadgeInk)
+                MomentKind.YELLOW -> Box(Modifier.padding(start = 12.dp).size(width = 13.dp, height = 18.dp).clip(RoundedCornerShape(2.dp)).background(SportsLook.YellowCard))
+                MomentKind.RED -> Box(Modifier.padding(start = 12.dp).size(width = 13.dp, height = 18.dp).clip(RoundedCornerShape(2.dp)).background(SportsLook.RedCard))
+                MomentKind.INJURY -> SportsBadge(sportsText(R.string.sportsui_badge_inj), SportsLook.InjuryBadge, SportsLook.InjuryBadgeInk)
+                MomentKind.TACTIC -> SportsBadge(sportsText(R.string.sportsui_badge_tac), SportsLook.QuietBadge, SportsLook.QuietBadgeInk)
                 MomentKind.BREAK -> Unit
             }
         }
         if (team != null) { TeamLogo(team, 20.dp); Spacer(Modifier.width(8.dp)) }
         Column(Modifier.weight(1f)) {
-            LiveText(m.title, color = Color.White, size = 13.sp, weight = if (m.kind == MomentKind.GOAL) FontWeight.ExtraBold else FontWeight.SemiBold)
-            m.detail?.let { LiveText(it, color = SportsLook.Dim, size = 11.sp) }
+            LiveText(m.title, color = NuvioColors.TextPrimary, size = SportsType.Body, weight = if (m.kind == MomentKind.GOAL) FontWeight.ExtraBold else FontWeight.SemiBold)
+            m.detail?.let { LiveText(it, color = SportsLook.Dim, size = SportsType.Small) }
         }
     }
 }
@@ -504,28 +506,28 @@ private fun IncidentRow(i: MatchIncident, team: TeamInfo?) {
     val scored = i.kind == MatchIncidentKind.SCORE
     Row(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp))
-            .background(if (scored) Color(0xFF7FD99A).copy(alpha = 0.10f) else Color.Transparent)
+            .background(if (scored) SportsLook.Score.copy(alpha = 0.10f) else Color.Transparent)
             .padding(horizontal = 6.dp, vertical = 5.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        LiveText(i.clock, color = Color(0xFFC9CCD6), size = 11.sp, weight = FontWeight.Bold, maxLines = 1, modifier = Modifier.width(64.dp))
+        LiveText(i.clock, color = SportsLook.Soft, size = SportsType.Small, weight = FontWeight.Bold, maxLines = 1, modifier = Modifier.width(64.dp))
         Box(Modifier.width(46.dp), contentAlignment = Alignment.CenterStart) {
             when (i.kind) {
-                MatchIncidentKind.SCORE -> SportsBadge(sportsText(R.string.sportsui_badge_score), Color(0xFF7FD99A), SportsLook.Ink)
-                MatchIncidentKind.SUBSTITUTION -> SportsBadge(sportsText(R.string.sportsui_badge_sub), Color(0xFF2A3448), Color(0xFFC9D0DC))
-                MatchIncidentKind.INJURY -> SportsBadge(sportsText(R.string.sportsui_badge_inj), Color(0xFF4A2A2E), Color(0xFFF0B8B8))
-                MatchIncidentKind.TACTICAL_CHANGE -> SportsBadge(sportsText(R.string.sportsui_badge_tac), Color(0xFF2A3448), Color(0xFFC9D0DC))
-                MatchIncidentKind.YELLOW_CARD -> Box(Modifier.padding(start = 12.dp).size(width = 13.dp, height = 18.dp).clip(RoundedCornerShape(2.dp)).background(Color(0xFFF2C230)))
-                MatchIncidentKind.RED_CARD -> Box(Modifier.padding(start = 12.dp).size(width = 13.dp, height = 18.dp).clip(RoundedCornerShape(2.dp)).background(Color(0xFFE5483C)))
-                MatchIncidentKind.CARD -> Box(Modifier.padding(start = 12.dp).size(width = 13.dp, height = 18.dp).clip(RoundedCornerShape(2.dp)).background(Color(0xFF9AA3B2)))
+                MatchIncidentKind.SCORE -> SportsBadge(sportsText(R.string.sportsui_badge_score), SportsLook.Score, SportsLook.Ink)
+                MatchIncidentKind.SUBSTITUTION -> SportsBadge(sportsText(R.string.sportsui_badge_sub), SportsLook.QuietBadge, SportsLook.QuietBadgeInk)
+                MatchIncidentKind.INJURY -> SportsBadge(sportsText(R.string.sportsui_badge_inj), SportsLook.InjuryBadge, SportsLook.InjuryBadgeInk)
+                MatchIncidentKind.TACTICAL_CHANGE -> SportsBadge(sportsText(R.string.sportsui_badge_tac), SportsLook.QuietBadge, SportsLook.QuietBadgeInk)
+                MatchIncidentKind.YELLOW_CARD -> Box(Modifier.padding(start = 12.dp).size(width = 13.dp, height = 18.dp).clip(RoundedCornerShape(2.dp)).background(SportsLook.YellowCard))
+                MatchIncidentKind.RED_CARD -> Box(Modifier.padding(start = 12.dp).size(width = 13.dp, height = 18.dp).clip(RoundedCornerShape(2.dp)).background(SportsLook.RedCard))
+                MatchIncidentKind.CARD -> Box(Modifier.padding(start = 12.dp).size(width = 13.dp, height = 18.dp).clip(RoundedCornerShape(2.dp)).background(SportsLook.OtherCard))
             }
         }
         if (team != null) { TeamLogo(team, 20.dp); Spacer(Modifier.width(8.dp)) }
-        else if (i.teamAbbr != null) LiveText(i.teamAbbr, color = Color.White, size = 11.sp, weight = FontWeight.Black, modifier = Modifier.width(44.dp))
-        LiveText(i.text, color = Color.White, size = 12.sp, weight = if (scored) FontWeight.ExtraBold else FontWeight.SemiBold, maxLines = 2, modifier = Modifier.weight(1f))
+        else if (i.teamAbbr != null) LiveText(i.teamAbbr, color = NuvioColors.TextPrimary, size = SportsType.Small, weight = FontWeight.Black, modifier = Modifier.width(44.dp))
+        LiveText(i.text, color = NuvioColors.TextPrimary, size = SportsType.Small, weight = if (scored) FontWeight.ExtraBold else FontWeight.SemiBold, maxLines = 2, modifier = Modifier.weight(1f))
         if (i.awayScore != null && i.homeScore != null) {
             Spacer(Modifier.width(6.dp))
-            LiveText("${i.awayScore}–${i.homeScore}", color = Color.White, size = 12.sp, weight = FontWeight.Black)
+            LiveText("${i.awayScore}–${i.homeScore}", color = NuvioColors.TextPrimary, size = SportsType.Small, weight = FontWeight.Black)
         }
     }
 }
@@ -549,13 +551,13 @@ internal fun GoalPopup(ev: SportsEvent, team: TeamInfo, table: LiveTable?, modif
             val goal = sport == Sport.FOOTBALL || sport == Sport.HOCKEY || sport == Sport.HANDBALL
             SportsBadge(if (goal) sportsText(R.string.sportsui_flash_goal, team.name.uppercase()) else sportsText(R.string.sportsui_flash_score, team.name.uppercase()), SportsLook.Flash, SportsLook.Ink)
             Spacer(Modifier.weight(1f))
-            ev.status?.let { LiveText(it, color = Color.White, size = 11.sp, weight = FontWeight.Black) }
+            ev.status?.let { LiveText(it, color = NuvioColors.TextPrimary, size = SportsType.Small, weight = FontWeight.Black) }
         }
         if (sides.size == 2) {
             val lead = sides.maxByOrNull { it.score?.toDoubleOrNull() ?: 0.0 }
             val tied = sides[0].score == sides[1].score
             sides.forEach { s ->
-                TeamBand(ev.id, s, showScore = true, dim = !tied && s != lead, followed = false, modifier = Modifier.height(40.dp), logo = 28.dp, name = 13.sp, score = 20.sp)
+                TeamBand(ev.id, s, showScore = true, dim = !tied && s != lead, followed = false, modifier = Modifier.height(40.dp), logo = 28.dp, name = SportsType.Body, score = SportsType.Large)
             }
         }
         val row = table?.rows?.firstOrNull { it.mine && (it.id == team.id || it.name.equals(team.name, true)) }
@@ -566,10 +568,10 @@ internal fun GoalPopup(ev: SportsEvent, team: TeamInfo, table: LiveTable?, modif
                     row.move < 0 -> " ▼ " + sportsText(R.string.sportsui_down_to, ordinal(row.pos))
                     else -> " " + sportsText(R.string.sportsui_stays, ordinal(row.pos))
                 }
-                LiveText(sportsText(R.string.sportsui_live_table_row, row.name) + move, color = Color.White, size = 12.sp, weight = FontWeight.Bold)
+                LiveText(sportsText(R.string.sportsui_live_table_row, row.name) + move, color = NuvioColors.TextPrimary, size = SportsType.Small, weight = FontWeight.Bold)
                 Spacer(Modifier.height(4.dp))
             }
-            LiveText(if (table != null) "OK · " + sportsText(R.string.sportsui_live_table) else "OK · " + sportsText(R.string.sportsui_game_info), color = NuvioTheme.colors.Secondary, size = 11.sp, weight = FontWeight.Black)
+            LiveText(if (table != null) "OK · " + sportsText(R.string.sportsui_live_table) else "OK · " + sportsText(R.string.sportsui_game_info), color = NuvioTheme.colors.Secondary, size = SportsType.Small, weight = FontWeight.Black)
         }
     }
 }

@@ -36,6 +36,23 @@
             android:exported="false"
             android:initOrder="1000" />
 
+        <!-- Fire TV setup: routes the setup's own debugging connection so Fire OS doesn't refuse it
+             (AdbTunnelVpnService). Up only while the setup works. -->
+        <service
+            android:name="com.nuvio.tv.core.launcher.AdbTunnelVpnService"
+            android:exported="false"
+            android:permission="android.permission.BIND_VPN_SERVICE">
+            <intent-filter>
+                <action android:name="android.net.VpnService" />
+            </intent-filter>
+        </service>
+
+        <activity
+            android:name="com.nuvio.tv.core.launcher.AdbTunnelConsentActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
         <activity
             android:name="com.nuvio.tv.livetv.crash.CrashReportActivity"
             android:exported="false"

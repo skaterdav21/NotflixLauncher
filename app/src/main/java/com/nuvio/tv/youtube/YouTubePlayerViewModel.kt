@@ -48,6 +48,8 @@ data class YtVideoInfo(
     val liveChatKey: String?,
     /** The video's chapters, as (title, start in ms). */
     val chapters: List<Pair<String, Long>>,
+    /** Each chapter's picture, by its start in ms. */
+    val chapterThumbnails: Map<Long, String> = emptyMap(),
     /** A live broadcast. */
     val isLive: Boolean = false
 )
@@ -185,26 +187,29 @@ class YouTubePlayerViewModel @Inject constructor(
         }
     }
 
-    private fun toInfo(id: String, m: MediaItemMetadata) = YtVideoInfo(
-        videoId = id,
-        title = m.title.orEmpty(),
-        author = m.author.orEmpty(),
-        channelId = m.channelId,
-        authorImage = m.authorImageUrl?.takeIf { it.isNotBlank() },
-        subscribers = m.subscriberCount,
-        likeCount = m.likeCount,
-        dislikeCount = m.dislikeCount?.takeIf { it.isNotBlank() },
-        viewCount = m.viewCount?.takeIf { it.isNotBlank() },
-        publishedDate = m.publishedDate?.takeIf { it.isNotBlank() },
-        liked = m.likeStatus == MediaItemMetadata.LIKE_STATUS_LIKE,
-        disliked = m.likeStatus == MediaItemMetadata.LIKE_STATUS_DISLIKE,
-        subscribed = m.isSubscribed,
-        commentsKey = m.commentsKey,
-        newestCommentsKey = m.newestCommentsKey,
-        liveChatKey = m.liveChatKey?.takeIf { it.isNotBlank() },
-        chapters = m.chapters.orEmpty().mapNotNull { c -> c.title?.takeIf { it.isNotBlank() }?.let { it to c.startTimeMs } },
-        isLive = m.isLive
-    )
+    private fun toInfo(id: String, m: MediaItemMetadata): YtVideoInfo {
+        return YtVideoInfo(
+            videoId = id,
+            title = m.title.orEmpty(),
+            author = m.author.orEmpty(),
+            channelId = m.channelId,
+            authorImage = m.authorImageUrl?.takeIf { it.isNotBlank() },
+            subscribers = m.subscriberCount,
+            likeCount = m.likeCount,
+            dislikeCount = m.dislikeCount?.takeIf { it.isNotBlank() },
+            viewCount = m.viewCount?.takeIf { it.isNotBlank() },
+            publishedDate = m.publishedDate?.takeIf { it.isNotBlank() },
+            liked = m.likeStatus == MediaItemMetadata.LIKE_STATUS_LIKE,
+            disliked = m.likeStatus == MediaItemMetadata.LIKE_STATUS_DISLIKE,
+            subscribed = m.isSubscribed,
+            commentsKey = m.commentsKey,
+            newestCommentsKey = m.newestCommentsKey,
+            liveChatKey = m.liveChatKey?.takeIf { it.isNotBlank() },
+            chapters = m.chapters.orEmpty().mapNotNull { c -> c.title?.takeIf { it.isNotBlank() }?.let { it to c.startTimeMs } },
+            chapterThumbnails = m.chapters.orEmpty().mapNotNull { c -> c.cardImageUrl?.takeIf { it.isNotBlank() }?.let { c.startTimeMs to it } }.toMap(),
+            isLive = m.isLive
+        )
+    }
 
     private fun item(info: YtVideoInfo) = YouTubeMediaItem.fromIds(info.videoId, info.channelId)
 

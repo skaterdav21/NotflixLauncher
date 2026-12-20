@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_vm_watch_from_rec_start">Titta från början av inspelningen</string>
+    <string name="iptv_vm_rec_uses_connection">Inspelningen av \"%1$s\" använder en anslutning till den här leverantören. Om den här kanalen inte spelas tillåter ditt konto kanske bara en i taget.</string>
+    <string name="iptv_vm_top_favorites">Redan överst i Favoriter.</string>
+    <string name="iptv_vm_bottom_favorites">Redan nederst i Favoriter.</string>
+    <string name="iptv_vm_top_group">Redan överst i den här gruppen.</string>
+    <string name="iptv_vm_bottom_group">Redan nederst i den här gruppen.</string>
+    <string name="iptv_vm_rec_cancelled">Inspelning avbruten</string>
+    <string name="iptv_vm_series_stopped">Stoppade inspelningen av \"%1$s\"</string>
+    <string name="iptv_vm_rec_stopped">Inspelningen stoppad. Den finns i Inspelningar.</string>
+    <string name="iptv_vm_already_recording">Den här kanalen spelar redan in</string>
+    <string name="iptv_vm_rec_is_starting">Den här inspelningen startar</string>
+    <string name="iptv_vm_rec_starting">Startar inspelningen av \"%1$s\"</string>
+    <string name="iptv_vm_rec_not_started">Inspelningen kunde inte starta</string>
+    <string name="iptv_vm_rec_until_low">Spelar in \"%1$s\" till %2$s. Lagringen är låg, så den kan sluta tidigt.</string>
+    <string name="iptv_vm_rec_until">Spelar in \"%1$s\" till %2$s</string>
+    <string name="iptv_vm_storage_unavailable">lagring inte tillgänglig</string>
+    <string name="iptv_vm_rec_start_failed">Kunde inte börja spela in \"%1$s\": %2$s</string>
+</resources>

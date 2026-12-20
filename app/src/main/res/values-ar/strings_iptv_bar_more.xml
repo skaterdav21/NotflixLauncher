@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_bar_poster">ملصق</string>
+    <string name="iptv_bar_channel">اسم القناة وشعارها</string>
+    <string name="iptv_bar_group">اسم المجموعة</string>
+    <string name="iptv_bar_group_hint">على الشريط وفي قوائم النسخ الاحتياطية</string>
+    <string name="iptv_bar_tags">وسوم</string>
+    <string name="iptv_bar_tags_hint">مباشر، جودة، صوت، إعادة مشاهدة</string>
+    <string name="iptv_bar_description">الوصف</string>
+    <string name="iptv_bar_progress">شريط التقدم</string>
+    <string name="iptv_bar_progress_hint">يظهر دائمًا أثناء الإيقاف المؤقت</string>
+    <string name="iptv_bar_clock">الساعة</string>
+    <string name="iptv_bar_up_next">التالي</string>
+    <string name="iptv_bar_quick_tab">تبويب القنوات السريعة</string>
+    <string name="iptv_bar_quick_tab_hint">التبويب أسفل الشريط (▼ يفتحه)</string>
+    <string name="iptv_bar_bell">الجرس</string>
+    <string name="iptv_bar_bell_hint">تابع العرض، أو ضع الفيلم في تقويمك</string>
+    <string name="iptv_bar_tag_live">● مباشر</string>
+    <string name="iptv_bar_tag_catchup">إعادة المشاهدة</string>
+    <string name="iptv_bar_tag_paused">مباشر متوقف مؤقتًا</string>
+    <string name="iptv_bar_up_next_heading">التالي</string>
+    <string name="iptv_bar_mv_back_all">رجوع: كل الأجزاء</string>
+    <string name="iptv_bar_mv_hold_full">اضغط مطولًا على OK: ملء الشاشة</string>
+    <string name="iptv_bar_mv_pick_game_again">OK: اختيار مباراة أخرى</string>
+    <string name="iptv_bar_mv_try_next">OK: تجربة بث آخر · التالي: %1$s</string>
+    <string name="iptv_bar_mv_try_next_more">OK: تجربة بث آخر · التالي: %1$s · %2$d أخرى</string>
+    <string name="iptv_bar_mv_pick_game">OK لاختيار مباراة</string>
+    <string name="iptv_bar_mv_pick_channel">OK لاختيار قناة</string>
+    <string name="iptv_bar_mv_sports">الرياضة</string>
+    <string name="iptv_bar_mv_streams">المصادر</string>
+    <string name="iptv_bar_mv_all_panes">كل الأجزاء</string>
+    <string name="iptv_bar_mv_full_screen">ملء الشاشة</string>
+    <string name="iptv_bar_catchup">المشاهدة اللاحقة</string>
+    <string name="iptv_bar_mv_exit">خروج</string>
+    <string name="iptv_bar_tied">متعادل</string>
+</resources>

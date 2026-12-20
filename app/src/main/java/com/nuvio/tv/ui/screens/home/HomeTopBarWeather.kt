@@ -149,9 +149,9 @@ internal object HomeWeather {
     private val FAHRENHEIT_COUNTRIES = setOf("US", "LR", "MM", "BS", "BZ", "KY", "PW", "FM", "MH")
 }
 
-/** The weather beside the clock: an icon and the temperature in medium weight, a touch greyer than the clock so the two read apart, shadowed like the clock so it reads on bright art. */
+/** Keeps [HomeWeather] fresh while Home's top bar is up. Composed only while a weather reading is switched on (Home's or Ambient Mode's), so with both off nothing is fetched. */
 @Composable
-internal fun HomeTopBarWeather() {
+internal fun HomeWeatherRefresher() {
     val context = LocalContext.current
     LaunchedEffect(Unit) {
         while (true) {
@@ -160,6 +160,11 @@ internal fun HomeTopBarWeather() {
             delay(5 * 60_000L)
         }
     }
+}
+
+/** The weather beside the clock: an icon and the temperature in medium weight, a touch greyer than the clock so the two read apart, shadowed like the clock so it reads on bright art. */
+@Composable
+internal fun HomeTopBarWeather() {
     val now by HomeWeather.now.collectAsState()
     val weather = now ?: return
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {

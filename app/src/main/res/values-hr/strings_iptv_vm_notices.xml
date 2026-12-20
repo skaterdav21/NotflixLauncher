@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_vm_watch_from_rec_start">Gledaj od početka snimke</string>
+    <string name="iptv_vm_rec_uses_connection">Snimanje „%1$s“ koristi vezu s ovim pružateljem. Ako se ovaj kanal ne reproducira, tvoj račun možda dopušta samo jednu vezu odjednom.</string>
+    <string name="iptv_vm_top_favorites">Već na vrhu Omiljenog.</string>
+    <string name="iptv_vm_bottom_favorites">Već na dnu Omiljenog.</string>
+    <string name="iptv_vm_top_group">Već na vrhu ove grupe.</string>
+    <string name="iptv_vm_bottom_group">Već na dnu ove grupe.</string>
+    <string name="iptv_vm_rec_cancelled">Snimanje otkazano</string>
+    <string name="iptv_vm_series_stopped">Zaustavljeno snimanje „%1$s“</string>
+    <string name="iptv_vm_rec_stopped">Snimanje zaustavljeno. Nalazi se u Snimkama.</string>
+    <string name="iptv_vm_already_recording">Ovaj kanal već snima</string>
+    <string name="iptv_vm_rec_is_starting">Ova snimka počinje</string>
+    <string name="iptv_vm_rec_starting">Pokretanje snimanja „%1$s“</string>
+    <string name="iptv_vm_rec_not_started">Snimanje nije moglo započeti</string>
+    <string name="iptv_vm_rec_until_low">Snimanje „%1$s“ do %2$s. Prostora je malo, pa može završiti ranije.</string>
+    <string name="iptv_vm_rec_until">Snimanje „%1$s“ do %2$s</string>
+    <string name="iptv_vm_storage_unavailable">pohrana nedostupna</string>
+    <string name="iptv_vm_rec_start_failed">Snimanje „%1$s“ nije se moglo započeti: %2$s</string>
+</resources>

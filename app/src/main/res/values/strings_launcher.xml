@@ -85,9 +85,9 @@
     
 <string name="button_mapper_delete_confirm_title">Delete Button Mapping?</string>
     
-<string name="button_mapper_global_status_active">Global button interception active (Accessibility)</string>
+<string name="button_mapper_global_status_active">Works everywhere (Accessibility on)</string>
     
-<string name="button_mapper_global_status_inactive">Foreground only — enable Accessibility Service for global button remapping</string>
+<string name="button_mapper_global_status_inactive">Works inside Notflix only</string>
     
 <string name="button_mapper_home_customization_subtitle">When disabled, Home uses factory defaults (Single: Go to Top of Home, Double: Profile Switcher).</string>
     
@@ -133,18 +133,17 @@
     
     
 <string name="self_setup_no_camera">Can\'t scan? Type this into a browser on any phone or computer on the same Wi-Fi:</string>
-<string name="self_setup_or_browser">No camera? Open %1$s in a browser on the same Wi-Fi.</string>
 <string name="self_setup_waiting">Waiting for your phone</string>
 <string name="self_setup_step_connect">Connecting to the TV…</string>
+<string name="self_setup_step_tunnel">On the TV, press Down, then OK to allow the connection request.</string>
 <string name="self_setup_step_allow">On the TV, tick Always allow, then choose Allow.</string>
 <string name="self_setup_step_home">Taking over the Home button…</string>
 <string name="self_setup_step_notifications">Allowing notifications…</string>
 <string name="self_setup_step_checks">Checking what this TV can play and your internet speed…</string>
+<string name="self_setup_step_signin">Sign in to Nuvio on your phone, or skip it there.</string>
 <string name="self_setup_needs_code">Enter the pairing code on your phone.</string>
 <string name="self_setup_done">Done. Press Home to try it.</string>
-<string name="self_setup_run_again">Run Setup Again</string>
     
-<string name="self_setup_dialog_title">Set Up with Your Phone</string>
     
 <string name="self_setup_failed">Setup failed: %1$s</string>
     
@@ -182,26 +181,43 @@
     
     
     
-<string name="setup_done_body">Press Home any time to open Notflix.</string>
-    
-<string name="setup_done_title">You\'re all set</string>
-    
 <string name="setup_flow_step_of">Step %1$d of %2$d</string>
     
-<string name="setup_flow_title">Make Notflix your Home screen</string>
+<string name="setup_flow_title">Make Notflix Your Home Screen</string>
     
 <string name="setup_flow_welcome_body">A few quick steps make the Home button open Notflix and show your TV\'s notifications. Each one takes a moment, and you can do any of it later in Settings → Launcher.</string>
-<string name="setup_phone_first_heading">Set up with your phone</string>
-<string name="setup_phone_first_body">Scan the code. Your phone walks you through it, the TV does the rest, and you can sign in to Nuvio right there too.</string>
-<string name="setup_phone_first_tv_instead">Set up on this TV instead</string>
-<string name="setup_phone_signin_heading">Finish on your phone</string>
-<string name="setup_phone_signin_body">Your phone has the sign-in open. This TV goes to Home by itself when you\'re done there.</string>
-<string name="setup_phone_signin_title">Almost done</string>
-<string name="setup_phone_signin_points">Sign in to Nuvio to bring your add-ons, library and watch progress with you.\n\nIt\'s optional: skip it now and sign in any time later from Settings.</string>
-<string name="setup_phone_signin_waiting">Waiting for your phone…</string>
-<string name="setup_phone_signin_skip">Skip sign-in</string>
-<string name="setup_phone_signin_tv_instead">Sign in on this TV instead</string>
-    
+<string name="setup_compile_title">Getting things set up for you…</string>
+<string name="setup_compile_body">This should only take a minute.</string>
+<string name="preflight_button">Pre-Flight Checklist</string>
+<string name="preflight_button_hint">New to this? A couple of Android developer settings need turning on before you start.</string>
+<string name="preflight_title">Pre-Flight Checklist</string>
+<string name="preflight_item_dev">Developer Options</string>
+<string name="preflight_place_fire">Settings → My Fire TV</string>
+<string name="preflight_place_google">Settings → System</string>
+<string name="preflight_place_android">Settings → Device Preferences</string>
+<string name="preflight_build_fire">your device\'s name (for example Fire TV Stick 4K)</string>
+<string name="preflight_build_google">Android TV OS build</string>
+<string name="preflight_build_android">Build</string>
+<string name="preflight_debug_wireless">Wireless Debugging</string>
+<string name="preflight_debug_adb">ADB Debugging</string>
+<string name="preflight_debug_network">Network Debugging</string>
+<string name="preflight_dev_title">Turn On Developer Options</string>
+<string name="preflight_dev_body">Go to %1$s → About. Highlight %2$s and press OK 7 times, until the TV says you\'re a developer. Then come back here.</string>
+<string name="preflight_open_about">Open About</string>
+<string name="preflight_debug_title">Turn On %1$s</string>
+<string name="preflight_debug_body">Go to %1$s → Developer options and switch %2$s on. Then come back here.</string>
+<string name="preflight_debug_fire_note">During setup the TV asks twice: a connection request, then Allow debugging. On both, press Down, then OK.</string>
+<string name="preflight_open_developer">Open Developer Options</string>
+<string name="preflight_already_on">It\'s Already On</string>
+<string name="preflight_auto_hint">This page moves on by itself once the switch is on.</string>
+<string name="preflight_ready_title">Ready for Launch</string>
+<string name="preflight_not_ready_title">Almost There</string>
+<string name="preflight_ready_body">Scan the code with your phone and it does the rest.</string>
+<string name="preflight_ready_body_fire">Scan the code with your phone. When the TV shows a connection request and then Allow debugging, press Down, then OK on each.</string>
+<string name="preflight_back_to_code">Back to the Code</string>
+<string name="setup_phone_first_heading">Set Up with Your Phone</string>
+<string name="setup_phone_first_body">Scan the code. Your phone signs you in to Nuvio first, then walks you through the rest while the TV does the work.</string>
+<string name="setup_phone_first_tv_instead">Set Up on This TV Instead</string>
 <string name="setup_flow_welcome_heading">Let\'s set it up</string>
     
 <string name="setup_home_body">Android will ask you to choose a Home app. Pick Notflix Launcher, then Set as default.</string>
@@ -212,45 +228,68 @@
     
 <string name="setup_notifications_hint">In the list that opens, switch on Notflix Launcher, then press Back.</string>
     
-<string name="setup_notifications_phone_hint">Some TVs do not let the remote use the Android notification page. Setting up from your phone works on every TV.</string>
-    
 <string name="setup_notifications_title">Show your TV\'s notifications</string>
     
-<string name="setup_open_notifications">Open notification settings</string>
+<string name="setup_open_notifications">Open Notification Settings</string>
     
-<string name="setup_override_blocked">Android blocks this switch for apps that were not installed from the Play Store, and Android TV has no menu to allow it. Setting up from your phone allows it for you.</string>
+<string name="setup_override_blocked">Android blocks this switch for apps that weren\'t installed from the Play Store, and this TV has no menu to allow it.</string>
     
 <string name="setup_override_body">Google TV opens its own home screen first. The Home button override lets Notflix take over from it.</string>
     
 <string name="setup_override_note">Android will warn that Notflix can see what you type. Notflix only uses this to open itself when you press Home.</string>
     
-<string name="setup_override_phone_hint">Works even if Android blocks the switch on this TV.</string>
-    
 <string name="setup_override_title">Make the Home button open Notflix</string>
     
-<string name="setup_partial_body">You can finish the skipped steps later in Settings → Launcher. Home may still open the TV\'s own launcher until then.</string>
+<string name="setup_skip">Skip This Step</string>
     
-<string name="setup_partial_title">Almost there</string>
-    
-<string name="setup_skip">Skip this step</string>
-    
-<string name="setup_try_on_tv">Try on this TV anyway</string>
-    
+<string name="setup_notifications_unavailable">This TV doesn\'t let apps open its notification access page.</string>
+<string name="setup_home_unavailable">This TV didn\'t open a Home app chooser.</string>
+<string name="setup_step_failed_hint">You can do this from a computer with ADB instead, or carry on without it.</string>
+<string name="setup_show_computer_steps">Show Computer Steps</string>
+<string name="setup_continue">Continue</string>
+<string name="setup_next">Next</string>
+<string name="setup_back">Back</string>
+<string name="setup_step_done">This step is already done.</string>
+<string name="preflight_start_over">Start Over</string>
+<string name="setup_computer_title">Set Up from a Computer</string>
+<string name="setup_computer_intro">On a computer on the same Wi-Fi with ADB installed, connect to this TV, then run the command below.</string>
+<string name="setup_finish_title">Getting Everything Ready</string>
+<string name="setup_finish_body">Optimizing the app takes about a minute and makes Notflix run smoother, with steady playback from the very start. Your sign-in and library finish loading in the meantime.</string>
+<string name="setup_finish_optimize">Optimize Now (About a Minute)</string>
+<string name="setup_finish_skip">Skip, Do It Later</string>
+<string name="setup_finish_skip_hint">That is fine. It happens by itself the first time this TV goes to standby.</string>
+<string name="setup_finish_working">Optimizing… This Takes About a Minute</string>
+<string name="setup_suggest_title">Suggested Settings for This TV</string>
+<string name="setup_suggest_body">Notflix checked what this TV can play. These changes should make playback smoother. You can undo them any time in Settings → Playback → Set up for this TV.</string>
+<string name="setup_suggest_apply">Apply Suggestions</string>
+<string name="setup_suggest_keep">Keep My Settings</string>
+<string name="launcher_tool_check_home">Check the Home Button</string>
+<string name="launcher_tool_check_home_desc">Shows which launcher opens when you press Home.</string>
+<string name="launcher_tool_restore">Go Back to the TV\'s Own Launcher</string>
+<string name="launcher_tool_restore_desc">Home opens the launcher your TV came with again. Do this before uninstalling Notflix.</string>
+<string name="launcher_tool_disable_stock">Turn Off the TV\'s Own Launcher</string>
+<string name="launcher_tool_disable_stock_desc">Home then has only Notflix to open. If Home ever shows a black screen, turn it back on here.</string>
+<string name="launcher_tool_disable_stock_confirm">Turn off the TV\'s own launcher? If Home ever shows a black screen, turn it back on from Settings → Launcher → Troubleshooting.</string>
+<string name="launcher_tool_uninstall_stock">Remove the TV\'s Own Launcher</string>
+<string name="launcher_tool_uninstall_stock_desc">Like turning it off, but it stays off after a restart (a Chromecast turns it back on). Riskier for the same reason.</string>
+<string name="launcher_tool_uninstall_stock_confirm">Remove the TV\'s own launcher for this user? If Home ever shows a black screen, turn it back on from Settings → Launcher → Troubleshooting.</string>
+<string name="launcher_tool_enable_stock">Turn the TV\'s Own Launcher Back On</string>
+<string name="launcher_tool_enable_stock_desc">Undoes both of the above. Use this if Home shows a black screen.</string>
+<string name="launcher_tool_working">Working…</string>
+<string name="launcher_tool_needs_pairing">These tools need the phone setup to have run once on this TV. Select Home Button above, set up with your phone, then try again.</string>
+<string name="launcher_tool_confirm">Yes, Do It</string>
+<string name="launcher_tool_cancel">Cancel</string>
 <string name="top_bar_notifications">Notifications</string>
     
 <string name="top_bar_settings">Settings</string>
     
-<string name="wizard_continue">Continue to sign in</string>
-    
 <string name="wizard_later">You can do any of this later in Settings → Launcher.</string>
     
-<string name="wizard_make_home">Make this the Home app</string>
+<string name="wizard_make_home">Make This the Home App</string>
     
 <string name="wizard_override_lost">An update turned off the Home button override, so Home may open the TV\'s own launcher again. Turn it back on below.</string>
     
-<string name="wizard_phone_setup">Set up from your phone</string>
-    
-<string name="wizard_skip">Skip for now</string>
+<string name="wizard_skip">Not Now, Just Use the App</string>
     
 <string name="wizard_start">Start</string>
     
@@ -260,7 +299,7 @@
     
 <string name="wizard_status_override">Home button override</string>
     
-<string name="wizard_turn_on_override">Turn on Home button override</string>
+<string name="wizard_turn_on_override">Turn On Home Button Override</string>
     
 <string name="wizard_welcome_points">• Home opens the launcher\'s home page\n• Double-tap Home to switch profile\n• Back never drops you out of the launcher</string>
     
@@ -288,6 +327,15 @@
     <string name="launcher_settings_clock_auto">Automatic</string>
     <string name="launcher_settings_clock_12">12-Hour</string>
     <string name="launcher_settings_clock_24">24-Hour</string>
+    <string name="launcher_settings_show_home_clock">Show Clock on Home</string>
+    <string name="launcher_settings_show_home_clock_desc">The time at the top right of Home.</string>
+    <string name="launcher_settings_show_home_weather">Show Weather on Home</string>
+    <string name="launcher_settings_show_home_weather_desc">The temperature beside the clock on Home, and in the gear panel.</string>
+    <string name="launcher_settings_show_ambient_clock">Show Clock in Ambient Mode</string>
+    <string name="launcher_settings_show_ambient_clock_desc">The time and date at the top right of the screensaver.</string>
+    <string name="launcher_settings_show_ambient_weather">Show Weather in Ambient Mode</string>
+    <string name="launcher_settings_show_ambient_weather_desc">The temperature under the time on the screensaver.</string>
+    <string name="notifications_dismiss">Dismiss</string>
     <string name="launcher_settings_weather_units">Weather Units</string>
     <string name="launcher_settings_weather_units_desc">Automatic uses the country the weather is for.</string>
     <string name="launcher_settings_weather_celsius">°C</string>
@@ -300,7 +348,9 @@
     <string name="update_notes_dismiss">Dismiss</string>
     <string name="update_banner_updated_to">Updated to %1$s</string>
     <string name="update_banner_see_notes">Open Release notes to see what\'s new.</string>
-    <string name="licenses_attributions_nuvio_one_body">This app is a fork of Nuvio One by zoga2o3 (GPL-3.0): OneTube, Music, the Live TV guide, Sports hub and the sync and sports data services all come from it. Not affiliated with or endorsed by Nuvio One.</string>
+    <string name="licenses_attributions_nuvio_one_body">Music comes from Nuvio One by zoga2o3 (GPL-3.0). Not affiliated with or endorsed by Nuvio One.</string>
+    <string name="licenses_attributions_nuvio_plus_iptv_title">Nuvio + IPTV</string>
+    <string name="licenses_attributions_nuvio_plus_iptv_body">This app is a fork of Nuvio + IPTV by homelessbrian (GPL-3.0): the Live TV guide, Sports hub and the sync and sports data services all come from it. Not affiliated with or endorsed by Nuvio + IPTV.</string>
     <string name="apps_row_wallpaper_title">Apps Row Background</string>
     <string name="picture_browser_subtitle">Pictures on this device and any USB drive. Pick one with the remote</string>
     <string name="picture_browser_asking">Allow Notflix to read your pictures to choose one…</string>
@@ -340,15 +390,18 @@
 <string name="launcher_settings_wallpaper">Custom Picture</string>
 <string name="launcher_settings_change">Change</string>
 <string name="launcher_settings_none">None</string>
-<string name="launcher_settings_home_desc_works">Home on your remote opens Notflix. Select to run the phone setup again.</string>
-<string name="launcher_settings_home_desc_setup">Makes Home on your remote open Notflix. Select to set it up with your phone, about two minutes.</string>
-<string name="launcher_settings_home_desc_plain">Makes Home on your remote open Notflix.</string>
+<string name="launcher_settings_home_desc_works">Home on your remote opens Notflix. Select to run the setup again.</string>
+<string name="launcher_settings_home_desc_setup">Makes Home on your remote open Notflix. Select to run the setup, about two minutes.</string>
 <string name="launcher_settings_apps_row_shown_desc">The row of your apps on Home, for this profile.</string>
 <string name="launcher_settings_tile_style_desc">How apps look on Home\'s Apps row.</string>
 <string name="launcher_settings_menu_tile_style">Apps Menu Style</string>
 <string name="launcher_settings_menu_tile_style_desc">How apps look on the Apps page and in the gear panel.</string>
 <string name="launcher_settings_app_names_desc">When names show under the apps on Home.</string>
 <string name="launcher_settings_row_size">Apps Row Card Size</string>
+<string name="launcher_settings_row_orientation">Apps Row Orientation</string>
+<string name="launcher_settings_row_orientation_desc">Landscape or portrait app tiles on Home\'s Apps row and the Apps page, whatever the poster cards use.</string>
+<string name="launcher_settings_row_orientation_landscape">Landscape</string>
+<string name="launcher_settings_row_orientation_portrait">Portrait</string>
 <string name="launcher_settings_row_size_desc">How big the apps on Home\'s Apps row are, at the poster cards\' sizes.</string>
 <string name="launcher_settings_background_custom">Custom</string>
 <string name="launcher_settings_background_glow_desc">Behind Home while an app is highlighted: a dim glow in your theme\'s colours.</string>
@@ -358,7 +411,7 @@
 <string name="launcher_settings_choose">Choose</string>
 <string name="launcher_settings_icon_pack_desc">Icons from an icon pack app, for every app. Hold OK on an app to change just its icon.</string>
 <string name="launcher_settings_now_playing_card_desc">What\'s playing, with play/pause and next, in Home\'s top bar beside Notifications.</string>
-<string name="launcher_settings_playing_dots_desc">A small dot in the side menu on whatever is playing: an app, Music or OneTube.</string>
+<string name="launcher_settings_playing_dots_desc">A small dot in the side menu on whatever is playing: an app, Music or nuTube.</string>
 <string name="launcher_settings_playing_in_menu_desc">If an app is playing audio in the background, it appears in the side menu and disappears when it isn\'t active.</string>
 <string name="launcher_settings_troubleshooting_desc">For when Home stops opening Notflix.</string>
 <string name="launcher_settings_home_choice_desc">The app Android calls when Home is pressed.</string>
@@ -367,6 +420,8 @@
 <string name="launcher_settings_keep_override_desc">Turns the override back on if Android switches it off.</string>
 <string name="launcher_settings_smooth_volume">Smooth Volume Buttons</string>
 <string name="launcher_settings_smooth_volume_desc">Holding volume changes it smoothly while the override is on. Leave off with a soundbar or receiver: it changes the box\'s own volume too.</string>
+<string name="launcher_settings_navigation_sounds">Navigation Sounds</string>
+<string name="launcher_settings_navigation_sounds_desc">A soft click each time the highlight moves. Silent while something is playing.</string>
 <string name="launcher_settings_section_now_playing">Now Playing</string>
 <string name="launcher_settings_now_playing_card">Now Playing on Home</string>
 <string name="launcher_settings_sports_scores">Sports Scores on Home</string>
@@ -394,6 +449,97 @@
 <string name="launcher_settings_on">On</string>
 <string name="launcher_settings_off">Off</string>
 <string name="launcher_settings_starting">Starting</string>
-    <string name="launcher_settings_sync_part">Launcher, OneTube and Music</string>
-    <string name="launcher_settings_sync_part_description">App tiles and their order, hidden and renamed apps, the clock, side menu and Home cards, and OneTube\'s and Music\'s settings. Sign-ins stay on each TV.</string>
+    <string name="launcher_settings_sync_part">Launcher, nuTube and Music</string>
+    <string name="launcher_settings_sync_part_description">App tiles and their order, hidden and renamed apps, the clock, side menu and Home cards, and nuTube\'s and Music\'s settings. Sign-ins stay on each TV.</string>
+    <string name="button_mapper_configured_remote_buttons">"Configured Remote Buttons"</string>
+    <string name="button_mapper_home_default_active">"Home (Default Active)"</string>
+    <string name="button_mapper_maintenance">"Maintenance"</string>
+    <string name="button_mapper_reset_home_to_single_go_to_top_of">"Reset Home to Single: Go to Top of Home, Double: Profile Switcher, Long: Not Assigned."</string>
+    <string name="button_mapper_single_click">"Single Click"</string>
+    <string name="button_mapper_clear_single_click_assignment">"Clear Single Click Assignment"</string>
+    <string name="button_mapper_set_single_click_to_not_assigned">"Set Single Click to Not Assigned"</string>
+    <string name="button_mapper_double_click">"Double Click"</string>
+    <string name="button_mapper_clear_double_click_assignment">"Clear Double Click Assignment"</string>
+    <string name="button_mapper_set_double_click_to_not_assigned">"Set Double Click to Not Assigned"</string>
+    <string name="button_mapper_long_press">"Long Press"</string>
+    <string name="button_mapper_clear_long_press_assignment">"Clear Long Press Assignment"</string>
+    <string name="button_mapper_set_long_press_to_not_assigned">"Set Long Press to Not Assigned"</string>
+    <string name="button_mapper_active_scope">"Active Scope"</string>
+    <string name="button_mapper_delete_mapping">"Delete Mapping"</string>
+    <string name="button_mapper_done">"Done"</string>
+    <string name="button_mapper_return_to_button_mapper">"Return to Button Mapper"</string>
+    <string name="button_mapper_press_the_physical_remote_button_you_want_to">"Press the physical remote button you want to configure."</string>
+    <string name="button_mapper_d_pad_ok_and_back_navigate_this_dialog">"D-pad, OK, and Back navigate this dialog. Press any other remote button to detect it, or choose from known buttons below."</string>
+    <string name="button_mapper_choose_from_known_remote_buttons">"Choose from Known Remote Buttons"</string>
+    <string name="button_mapper_select_home_back_menu_media_netflix_youtube_guide">"Select Home, Back, Menu, Media, Netflix, YouTube, Guide, Colored, or App buttons manually"</string>
+    <string name="button_mapper_cancel">"Cancel"</string>
+    <string name="button_mapper_close_without_adding_a_button_mapping">"Close without adding a button mapping"</string>
+    <string name="button_mapper_no_button_detected">"No Button Detected"</string>
+    <string name="button_mapper_no_key_event_was_received_before_the_capture">"No key event was received before the capture timeout expired."</string>
+    <string name="button_mapper_if_you_pressed_a_branded_shortcut_button_your">"If you pressed a branded shortcut button, your TV or remote firmware may reserve that key at the system level and not expose it to Android apps. Enabling Notflix's Accessibility Service allows global key filtering for buttons that Android exposes."</string>
+    <string name="button_mapper_try_detecting_again">"Try Detecting Again"</string>
+    <string name="button_mapper_start_another_10_second_button_capture_window">"Start another 10-second button capture window"</string>
+    <string name="button_mapper_pick_a_standard_android_tv_remote_button_from">"Pick a standard Android TV remote button from the catalog"</string>
+    <string name="button_mapper_volume_power_and_d_pad_navigation_keys_remain">"Volume, Power, and D-pad navigation keys remain system-controlled by default so normal TV operation and remote navigation are never disrupted."</string>
+    <string name="button_mapper_detect_another_button">"Detect Another Button"</string>
+    <string name="button_mapper_press_a_different_remote_button">"Press a different remote button"</string>
+    <string name="button_mapper_close_without_saving">"Close without saving"</string>
+    <string name="button_mapper_save_mapping">"Save Mapping"</string>
+    <string name="button_mapper_listen_for_a_different_physical_button_press">"Listen for a different physical button press"</string>
+    <string name="button_mapper_discard_changes_and_close">"Discard changes and close"</string>
+    <string name="button_mapper_select_remote_button">"Select Remote Button"</string>
+    <string name="button_mapper_choose_a_supported_remote_button_category">"Choose a supported remote button category."</string>
+    <string name="button_mapper_select_an_action_for_this_button_gesture">"Select an action for this button gesture."</string>
+    <string name="button_mapper_do_nothing_not_assigned">"Do Nothing (Not Assigned)"</string>
+    <string name="button_mapper_leave_this_press_type_unassigned">"Leave this press type unassigned"</string>
+    <string name="button_mapper_restore_default">"Restore Default"</string>
+    <string name="button_mapper_go_to_top_of_home">"Go to Top of Home"</string>
+    <string name="button_mapper_navigate_to_the_nuvio_home_screen_and_scroll">"Navigate to the Notflix Home screen and scroll to the very top"</string>
+    <string name="button_mapper_open_home">"Open Home"</string>
+    <string name="button_mapper_open_the_nuvio_home_screen">"Open the Notflix Home screen"</string>
+    <string name="button_mapper_search">"Search"</string>
+    <string name="button_mapper_open_nuvio_search">"Open Notflix Search"</string>
+    <string name="button_mapper_open_nuvio_library">"Open Notflix Library"</string>
+    <string name="button_mapper_open_nuvio_settings">"Open Notflix Settings"</string>
+    <string name="button_mapper_open_profile_switcher">"Open Profile Switcher"</string>
+    <string name="button_mapper_switch_between_nuvio_user_profiles">"Switch between Notflix user profiles"</string>
+    <string name="button_mapper_go_to_apps_row">"Go to Apps Row"</string>
+    <string name="button_mapper_go_to_the_apps_row_on_the_home">"Go to the Apps row on the Home page"</string>
+    <string name="button_mapper_open_app_drawer">"Open App Drawer"</string>
+    <string name="button_mapper_open_the_apps_page_from_the_side_menu">"Open the Apps page from the side menu"</string>
+    <string name="button_mapper_open_live_tv">"Open Live TV"</string>
+    <string name="button_mapper_open_nuvio_live_tv_channels">"Open Notflix Live TV channels"</string>
+    <string name="button_mapper_open_tv_guide">"Open TV Guide"</string>
+    <string name="button_mapper_open_the_nuvio_live_tv_epg_guide">"Open the Notflix Live TV EPG Guide"</string>
+    <string name="button_mapper_launch_installed_application">"Launch Installed Application…"</string>
+    <string name="button_mapper_play_pause">"Play / Pause"</string>
+    <string name="button_mapper_send_play_pause_to_the_active_media_session">"Send Play/Pause to the active media session"</string>
+    <string name="button_mapper_rewind">"Rewind"</string>
+    <string name="button_mapper_send_rewind_to_the_active_media_session">"Send Rewind to the active media session"</string>
+    <string name="button_mapper_fast_forward">"Fast Forward"</string>
+    <string name="button_mapper_send_fast_forward_to_the_active_media_session">"Send Fast Forward to the active media session"</string>
+    <string name="button_mapper_previous">"Previous"</string>
+    <string name="button_mapper_send_previous_track_to_the_active_media_session">"Send Previous Track to the active media session"</string>
+    <string name="button_mapper_send_next_track_to_the_active_media_session">"Send Next Track to the active media session"</string>
+    <string name="button_mapper_stop">"Stop"</string>
+    <string name="button_mapper_send_stop_to_the_active_media_session">"Send Stop to the active media session"</string>
+    <string name="button_mapper_open_android_settings">"Open Android Settings"</string>
+    <string name="button_mapper_open_the_device_s_system_settings_menu">"Open the device's system Settings menu"</string>
+    <string name="button_mapper_open_display_settings">"Open Display Settings"</string>
+    <string name="button_mapper_open_android_display_sound_settings">"Open Android Display &amp; Sound settings"</string>
+    <string name="button_mapper_select_application">"Select Application"</string>
+    <string name="button_mapper_choose_an_installed_application_to_launch_when_this">"Choose an installed application to launch when this button is pressed."</string>
+    <string name="button_mapper_search_apps_by_name_or_package">"Search apps by name or package…"</string>
+    <string name="button_mapper_refresh">"Refresh"</string>
+    <string name="button_mapper_confirm_this_operation">"Confirm this operation"</string>
+    <string name="button_mapper_keep_current_configuration">"Keep current configuration"</string>
+    <string name="button_mapper_global_status_active_hint">"Configured global button mappings work both inside Notflix and while other apps are open when Android exposes the key."</string>
+    <string name="button_mapper_global_status_inactive_hint">"While Accessibility Service is off, button mappings work inside Notflix. Select to open Android Accessibility Settings for global support."</string>
+    <string name="button_mapper_global_status_active_value">"Active"</string>
+    <string name="button_mapper_global_status_inactive_value">"Configure"</string>
+    <string name="layout_hero_landing">Full Hero Carousel</string>
+    <string name="layout_hero_landing_sub">Home opens on a full-screen hero carousel with your rows peeking in below. Up from your rows returns to it.</string>
+    <string name="hero_landing_page_indicator">%1$d of %2$d</string>
+    <string name="launcher_settings_notifications_in_gear">Notifications in Gear Panel</string>
+    <string name="launcher_settings_notifications_in_gear_desc">Hides the Notifications button on Home and lists your notifications in the gear panel instead.</string>
 </resources>

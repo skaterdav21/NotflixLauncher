@@ -7,4 +7,15 @@
     <string name="iptv_keyword_recording_dialog_duplicate">To snemanje po ključni besedi na tem kanalu že obstaja.</string>
     <string name="iptv_keyword_recording_dialog_invalid">Vnesite besedo ali frazo z vsaj eno črko ali številko.</string>
     <string name="iptv_keyword_recording_dialog_save_failed">Snemanja po ključni besedi ni bilo mogoče shraniti. Poskusite znova.</string>
+    <string name="iptv_manual_rec_schedule_a_recording">Načrtuj snemanje</string>
+    <string name="iptv_manual_rec_change_the_highlighted_setting">◀ ▶ spremenita označeno nastavitev</string>
+    <string name="iptv_manual_rec_schedule">Razpored</string>
+    <string name="iptv_manual_rec_cancel">Prekliči</string>
+    <string name="iptv_manual_rec_start_time">Začetni čas</string>
+    <string name="iptv_manual_rec_recording_name">Ime posnetka</string>
+    <string name="iptv_manual_rec_repeat_on">Ponavljaj ob</string>
+    <string name="iptv_manual_rec_ok_ticks_a_day">OK označi dan</string>
+    <string name="iptv_manual_rec_new_recording">Novo snemanje</string>
+    <string name="iptv_manual_rec_your_favorites_and_recent_channels_for_any_other">Vaši priljubljeni in nedavni kanali. Za kateri koli drug kanal ga v vodniku dolgo pritisnite in izberite Načrtuj snemanje.</string>
+    <string name="iptv_manual_rec_no_favorites_or_recent_channels_yet">Ni še priljubljenih ali nedavnih kanalov.</string>
 </resources>

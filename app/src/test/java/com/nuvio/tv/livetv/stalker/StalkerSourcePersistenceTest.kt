@@ -32,6 +32,7 @@ class StalkerSourcePersistenceTest {
         val context = mockk<Context>(relaxed = true) {
             every { applicationContext } returns this
             every { filesDir } returns directory
+            every { getExternalFilesDir(any()) } returns null
         }
         val profileManager = mockk<ProfileManager> {
             every { activeProfileId } returns MutableStateFlow(1)
@@ -44,7 +45,10 @@ class StalkerSourcePersistenceTest {
         every { VpnBackup.restoreSetup(any<Context>(), any<String>()) } just Runs
     }
 
-    @After fun tearDown() { unmockkStatic(VpnBackup::class); directory.deleteRecursively() }
+    @After fun tearDown() {
+        kotlinx.coroutines.runBlocking { preferences.close() } // Stop its stores and jobs before the folder goes
+        unmockkStatic(VpnBackup::class); directory.deleteRecursively()
+    }
 
     @Test fun `provider identity and import choices survive backup and restore`() = runTest {
         val original = PlaylistSource("portal", "Portal", "", sourceType = "stalker", stalkerConfig = config,

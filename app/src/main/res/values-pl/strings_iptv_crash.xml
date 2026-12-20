@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_crash_no_details">Nie zapisano szczegółów awarii.</string>
+    <string name="iptv_crash_freeze_recovered">Zawieszenie startu filmu naprawione</string>
+    <string name="iptv_crash_slow_start">Wolny start filmu</string>
+    <string name="iptv_crash_stopped">Notflix Launcher zatrzymało się</string>
+    <string name="iptv_crash_restart">Uruchom aplikację ponownie</string>
+    <string name="iptv_crash_close">Zamknij</string>
+</resources>

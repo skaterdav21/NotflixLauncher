@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_rows_edit">Editar</string>
+    <string name="home_rows_type_sports">Esportes</string>
+    <string name="home_rows_section_sports">Esportes</string>
+    <string name="home_rows_sports_heading">Esportes</string>
+    <string name="home_rows_vod_movies">Filmes</string>
+    <string name="home_rows_vod_series">Série</string>
+    <string name="home_rows_channels_title">Canais</string>
+    <string name="home_rows_add_position">%1$d de %2$d</string>
+    <string name="home_rows_web_back">Voltar</string>
+    <string name="home_rows_web_done">Concluído</string>
+    <string name="home_hero_min_left" formatted="true">Faltam %1$d min</string>
+    <string name="home_rows_section_saved">Salvos</string>
+</resources>

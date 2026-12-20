@@ -26,6 +26,7 @@ class DeviceLocalPlayerPreferencesTest {
         context = mockk<Context>(relaxed = true) {
             every { applicationContext } returns this
             every { filesDir } returns tempDir
+            every { getExternalFilesDir(any()) } returns null
         }
         preferences = DeviceLocalPlayerPreferences(context)
     }

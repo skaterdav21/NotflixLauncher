@@ -60,4 +60,17 @@
     <string name="iptv_status_sync_too_big">\"Tvoje postavke za Live TV prevelike su za spremanje u oblak.\"</string>
     <string name="iptv_status_sync_limit">\"Previše spremanja danas. Sinkronizacija se nastavlja sutra.\"</string>
     <string name="iptv_status_sync_unreachable">\"Nije moguće dosegnuti sinkronizaciju. Pokušat će ponovno.\"</string>
+    <string name="iptv_setup_sync_heading">\"Sinkronizacija postavki\"</string>
+    <string name="iptv_setup_sync_keep_question">\"Zadržati postavke Live TV-a na svim svojim uređajima?\"</string>
+    <string name="iptv_setup_sync_save">\"Spremi moje postavke\"</string>
+    <string name="iptv_setup_sync_not_now">\"Ne sada\"</string>
+    <string name="iptv_setup_sync_saved_title">\"Imaš spremljene postavke Live TV-a\"</string>
+    <string name="iptv_setup_sync_saved_body">\"Ovaj TV također ima vlastite postavke. Spajanje zadržava popise i vodiče s oba. Korištenje spremljenih postavki zamjenjuje ono što je na ovom TV-u.\"</string>
+    <string name="iptv_setup_sync_combine">\"Spoji oboje\"</string>
+    <string name="iptv_setup_sync_use_saved">\"Koristi spremljene postavke\"</string>
+    <string name="iptv_live_notice_switched_backup">%1$s trenutačno ne radi. Prebačeno na %2$s s %3$s.</string>
+    <string name="iptv_live_notice_not_in_favorites">Taj kanal više nije na tvom popisu Omiljeno, pa se ne može premjestiti.</string>
+    <string name="iptv_live_notice_finding_in_nuvio">Tražim „%1$s“ u Nuviju…</string>
+    <string name="iptv_live_notice_not_in_group">Taj kanal više nije u ovoj grupi, pa se ne može premjestiti.</string>
+    <string name="iptv_live_notice_not_restarted">Live TV se zatvorio dok je %1$s prošli put počinjao, pa nije ponovno pokrenut. Odaberi ga za ponovni pokušaj.</string>
 </resources>

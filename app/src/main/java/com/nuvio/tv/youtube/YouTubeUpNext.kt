@@ -68,7 +68,7 @@ fun BoxScope.YouTubeUpNext(
             .padding(end = 28.dp, bottom = 100.dp)
             .width(140.dp)
             .clip(RoundedCornerShape(8.dp))
-            .background(Color(0xE6111114))
+            .background(com.nuvio.tv.ui.theme.NuvioTheme.colors.BackgroundElevated)
     ) {
         Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f)) {
             AsyncImage(
@@ -79,10 +79,10 @@ fun BoxScope.YouTubeUpNext(
             )
         }
         Column(Modifier.padding(horizontal = 7.dp, vertical = 5.dp)) {
-            Text(stringResource(R.string.onetube_up_next_seconds, seconds), color = Color(0xFFBBBBBB), fontSize = 9.sp, fontWeight = FontWeight.SemiBold)
+            Text(stringResource(R.string.onetube_up_next_seconds, seconds), color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextSecondary, fontSize = 9.sp, fontWeight = FontWeight.SemiBold)
             Text(
                 item.title,
-                color = Color.White,
+                color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextPrimary,
                 fontSize = 10.sp,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis

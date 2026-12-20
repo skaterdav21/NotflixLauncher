@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_vm_watch_from_rec_start">録画の最初から観る</string>
+    <string name="iptv_vm_rec_uses_connection">「%1$s」の録画はこのプロバイダーへの接続を使用しています。このチャンネルが再生できない場合、アカウントでは一度に1つの接続しか許可されていない可能性があります。</string>
+    <string name="iptv_vm_top_favorites">すでにお気に入りの先頭です。</string>
+    <string name="iptv_vm_bottom_favorites">すでにお気に入りの末尾です。</string>
+    <string name="iptv_vm_top_group">すでにこのグループの先頭です。</string>
+    <string name="iptv_vm_bottom_group">すでにこのグループの末尾です。</string>
+    <string name="iptv_vm_rec_cancelled">録画をキャンセルしました</string>
+    <string name="iptv_vm_series_stopped">「%1$s」の録画を停止しました</string>
+    <string name="iptv_vm_rec_stopped">録画を停止しました。録画にあります。</string>
+    <string name="iptv_vm_already_recording">このチャンネルはすでに録画中です</string>
+    <string name="iptv_vm_rec_is_starting">この録画は開始中です</string>
+    <string name="iptv_vm_rec_starting">「%1$s」の録画を開始しています</string>
+    <string name="iptv_vm_rec_not_started">録画を開始できませんでした</string>
+    <string name="iptv_vm_rec_until_low">「%1$s」を%2$sまで録画しています。空き容量が少ないため、途中で止まる可能性があります。</string>
+    <string name="iptv_vm_rec_until">「%1$s」を%2$sまで録画しています</string>
+    <string name="iptv_vm_storage_unavailable">ストレージを利用できません</string>
+    <string name="iptv_vm_rec_start_failed">「%1$s」の録画を開始できませんでした：%2$s</string>
+</resources>

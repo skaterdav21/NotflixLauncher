@@ -7,4 +7,15 @@
     <string name="iptv_keyword_recording_dialog_duplicate">இந்த முக்கியச் சொல் பதிவு இந்த சேனலில் ஏற்கனவே உள்ளது.</string>
     <string name="iptv_keyword_recording_dialog_invalid">குறைந்தது ஒரு எழுத்து அல்லது எண்ணுடன் ஒரு சொல் அல்லது சொற்றொடரை உள்ளிடவும்.</string>
     <string name="iptv_keyword_recording_dialog_save_failed">முக்கியச் சொல் பதிவைச் சேமிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="iptv_manual_rec_schedule_a_recording">பதிவைத் திட்டமிடவும்</string>
+    <string name="iptv_manual_rec_change_the_highlighted_setting">◀ ▶ தேர்ந்தெடுக்கப்பட்ட அமைப்பை மாற்றவும்</string>
+    <string name="iptv_manual_rec_schedule">அட்டவணை</string>
+    <string name="iptv_manual_rec_cancel">ரத்து செய்</string>
+    <string name="iptv_manual_rec_start_time">தொடக்க நேரம்</string>
+    <string name="iptv_manual_rec_recording_name">பதிவின் பெயர்</string>
+    <string name="iptv_manual_rec_repeat_on">மீண்டும் செய்யும் நாட்கள்</string>
+    <string name="iptv_manual_rec_ok_ticks_a_day">OK ஒரு நாளை டிக் செய்யும்</string>
+    <string name="iptv_manual_rec_new_recording">புதிய பதிவு</string>
+    <string name="iptv_manual_rec_your_favorites_and_recent_channels_for_any_other">உங்கள் பிடித்தவைகள் மற்றும் சமீபத்திய சேனல்கள். வேறு எந்தச் சேனலுக்கும், வழிகாட்டியில் அதை நீண்ட நேரம் அழுத்தி, பதிவைத் திட்டமிடவும் என்பதைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="iptv_manual_rec_no_favorites_or_recent_channels_yet">இன்னும் பிடித்தவைகள் அல்லது சமீபத்திய சேனல்கள் எதுவும் இல்லை.</string>
 </resources>

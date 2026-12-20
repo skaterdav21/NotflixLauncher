@@ -47,6 +47,12 @@ fun AmbientModeHost(
     val timeoutMs = settings.timeoutMinutes * 60_000L
     androidx.compose.runtime.SideEffect { controller.enabled = settings.enabled }
 
+    // While music blocks the screensaver, the idle wait starts over when it stops. Not when music is
+    // allowed: the gap between songs would keep restarting the wait.
+    LaunchedEffect(musicActive) {
+        if (!musicActive && !settings.showDuringMusic) controller.onInteraction()
+    }
+
     LaunchedEffect(active, timeoutMs) {
         if (!active) {
             if (controller.isShowing.value) controller.dismiss()

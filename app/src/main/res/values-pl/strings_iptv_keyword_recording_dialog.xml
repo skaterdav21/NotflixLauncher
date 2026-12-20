@@ -7,4 +7,15 @@
     <string name="iptv_keyword_recording_dialog_duplicate">To nagrywanie wg słowa kluczowego już istnieje na tym kanale.</string>
     <string name="iptv_keyword_recording_dialog_invalid">Wpisz słowo lub frazę z co najmniej jedną literą lub cyfrą.</string>
     <string name="iptv_keyword_recording_dialog_save_failed">Nie udało się zapisać nagrywania wg słowa kluczowego. Spróbuj ponownie.</string>
+    <string name="iptv_manual_rec_schedule_a_recording">Zaplanuj nagranie</string>
+    <string name="iptv_manual_rec_change_the_highlighted_setting">◀ ▶ zmień podświetlone ustawienie</string>
+    <string name="iptv_manual_rec_schedule">Terminarz</string>
+    <string name="iptv_manual_rec_cancel">Anuluj</string>
+    <string name="iptv_manual_rec_start_time">Godzina startu</string>
+    <string name="iptv_manual_rec_recording_name">Nazwa nagrania</string>
+    <string name="iptv_manual_rec_repeat_on">Powtarzaj w</string>
+    <string name="iptv_manual_rec_ok_ticks_a_day">OK zaznacza dzień</string>
+    <string name="iptv_manual_rec_new_recording">Nowe nagranie</string>
+    <string name="iptv_manual_rec_your_favorites_and_recent_channels_for_any_other">Twoje ulubione i ostatnie kanały. Dla każdego innego kanału przytrzymaj go w przewodniku i wybierz Zaplanuj nagranie.</string>
+    <string name="iptv_manual_rec_no_favorites_or_recent_channels_yet">Brak jeszcze ulubionych ani ostatnich kanałów.</string>
 </resources>

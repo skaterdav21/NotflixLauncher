@@ -1,5 +1,7 @@
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.ui.theme.NuvioColors
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -131,7 +133,7 @@ internal fun TopPlayersPanel(
                 // Whose side is whose.
                 Row(Modifier.fillMaxWidth().padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                     sides.getOrNull(0)?.let { TeamKey(it, colorOf(it.team.id), Modifier.weight(1f), end = false) } ?: Spacer(Modifier.weight(1f))
-                    LiveText(sportsText(R.string.sportsui_leaders), color = SportsLook.Dim, size = 9.sp, weight = FontWeight.Black)
+                    LiveText(sportsText(R.string.sportsui_leaders), color = SportsLook.Dim, size = SportsType.Tiny, weight = FontWeight.Black)
                     sides.getOrNull(1)?.let { TeamKey(it, colorOf(it.team.id), Modifier.weight(1f), end = true) } ?: Spacer(Modifier.weight(1f))
                 }
                 cats.forEach { cat ->
@@ -144,7 +146,7 @@ internal fun TopPlayersPanel(
                     Row(Modifier.fillMaxWidth().height(54.dp), verticalAlignment = Alignment.CenterVertically) {
                         LeaderSide(l, leftId, false, lBright, colorOf(l?.teamId ?: leftId), l?.let { photoOf(it.teamId, it.name, it.photo) }, Modifier.weight(1f)) { l?.let { pick(it) } }
                         Column(Modifier.width(84.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                            LiveText(cat, color = SportsLook.Dim, size = 9.sp, weight = FontWeight.Black, maxLines = 1, align = TextAlign.Center)
+                            LiveText(cat, color = SportsLook.Dim, size = SportsType.Tiny, weight = FontWeight.Black, maxLines = 1, align = TextAlign.Center)
                             Spacer(Modifier.height(4.dp))
                             val total = (lv ?: 0.0) + (rv ?: 0.0)
                             val lw = if (total > 0) ((lv ?: 0.0) / total).toFloat().coerceIn(0.05f, 0.95f) else 0.5f
@@ -152,14 +154,14 @@ internal fun TopPlayersPanel(
                                 Box(Modifier.weight(lw).fillMaxHeight().clip(RoundedCornerShape(2.dp)).background(colorOf(leftId).copy(alpha = if (lBright) 1f else 0.45f)))
                                 Box(Modifier.weight(1f - lw).fillMaxHeight().clip(RoundedCornerShape(2.dp)).background(colorOf(rightId).copy(alpha = if (rBright) 1f else 0.45f)))
                             }
-                            if (lv != null && rv != null && lv == rv) LiveText("tied", color = SportsLook.Dim, size = 8.sp, modifier = Modifier.padding(top = 2.dp))
+                            if (lv != null && rv != null && lv == rv) LiveText(sportsText(R.string.iptv_bar_tied), color = SportsLook.Dim, size = SportsType.Tiny, modifier = Modifier.padding(top = 2.dp))
                         }
                         LeaderSide(r, rightId, true, rBright, colorOf(r?.teamId ?: rightId), r?.let { photoOf(it.teamId, it.name, it.photo) }, Modifier.weight(1f)) { r?.let { pick(it) } }
                     }
                 }
                 if (standouts.isNotEmpty()) {
                     Spacer(Modifier.height(2.dp))
-                    LiveText(sportsText(R.string.sportsui_also_stood_out), color = SportsLook.Dim, size = 9.sp, weight = FontWeight.Black, modifier = Modifier.padding(start = 6.dp))
+                    LiveText(sportsText(R.string.sportsui_also_stood_out), color = SportsLook.Dim, size = SportsType.Tiny, weight = FontWeight.Black, modifier = Modifier.padding(start = 6.dp))
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         standouts.forEach { s ->
                             Tile(Modifier.weight(1f), onClick = { pickStandout(s) }) {
@@ -167,8 +169,8 @@ internal fun TopPlayersPanel(
                                     PlayerPhoto(photoOf(s.teamId, s.name, s.photo), s.name, colorOf(s.teamId), 32.dp)
                                     Spacer(Modifier.width(8.dp))
                                     Column(Modifier.weight(1f)) {
-                                        LiveText(s.name, color = Color.White, size = 11.sp, weight = FontWeight.ExtraBold, maxLines = 1)
-                                        LiveText(s.line, color = Color(0xFFC9CCD6), size = 9.sp, maxLines = 1)
+                                        LiveText(s.name, color = NuvioColors.TextPrimary, size = SportsType.Small, weight = FontWeight.ExtraBold, maxLines = 1)
+                                        LiveText(s.line, color = SportsLook.Soft, size = SportsType.Tiny, maxLines = 1)
                                     }
                                 }
                             }
@@ -199,7 +201,7 @@ internal fun TopPlayersPanel(
                 ) {
                     TeamLogo(team, 34.dp)
                     Spacer(Modifier.width(10.dp))
-                    LiveText(team.fullName.ifBlank { team.name }, size = 16.sp, weight = FontWeight.Black)
+                    LiveText(team.fullName.ifBlank { team.name }, size = SportsType.Title, weight = FontWeight.Black)
                 }
             }
         ) {
@@ -210,8 +212,8 @@ internal fun TopPlayersPanel(
             )
             if (who.thisGame.isNotBlank()) {
                 Spacer(Modifier.height(10.dp))
-                LiveText(sportsText(R.string.sportsui_this_game), color = SportsLook.Dim, size = 9.sp, weight = FontWeight.Black)
-                LiveText(who.thisGame, color = Color.White, size = 14.sp, weight = FontWeight.ExtraBold, maxLines = 2)
+                LiveText(sportsText(R.string.sportsui_this_game), color = SportsLook.Dim, size = SportsType.Tiny, weight = FontWeight.Black)
+                LiveText(who.thisGame, color = NuvioColors.TextPrimary, size = SportsType.Body, weight = FontWeight.ExtraBold, maxLines = 2)
             }
             Spacer(Modifier.height(10.dp))
             SportsAction("‹  " + sportsText(R.string.sportsui_back), modifier = Modifier.focusRequester(back), onClick = { picked = null })
@@ -225,21 +227,21 @@ private fun HeroCard(
     p: Performer, all: List<Performer>, ev: SportsEvent, color: Color, team: String, photo: String?,
     modifier: Modifier, onClick: () -> Unit
 ) {
-    Tile(modifier, background = Brush.verticalGradient(0f to color.copy(alpha = 0.6f), 0.6f to color.copy(alpha = 0.14f), 1f to Color.White.copy(alpha = 0.03f)), onClick = onClick) {
+    Tile(modifier, background = Brush.verticalGradient(0f to color.copy(alpha = 0.6f), 0.6f to color.copy(alpha = 0.14f), 1f to NuvioColors.TextPrimary.copy(alpha = 0.03f)), onClick = onClick) {
         BoxWithConstraints(Modifier.fillMaxSize()) {
             val photoSize = (maxHeight * 0.42f).coerceIn(56.dp, 96.dp)
             Column(Modifier.fillMaxSize().padding(horizontal = 12.dp, vertical = 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 LiveText(
                     if (ev.state == GameState.LIVE) sportsText(R.string.sportsui_top_player_so_far) else sportsText(R.string.sportsui_player_of_game),
-                    color = Color.White.copy(alpha = 0.85f), size = 9.sp, weight = FontWeight.Black, modifier = Modifier.fillMaxWidth()
+                    color = NuvioColors.TextPrimary.copy(alpha = 0.85f), size = SportsType.Tiny, weight = FontWeight.Black, modifier = Modifier.fillMaxWidth()
                 )
                 Spacer(Modifier.weight(1f))
                 PlayerPhoto(photo, p.name, color, photoSize, ring = 3.dp)
                 Spacer(Modifier.height(6.dp))
-                LiveText(p.name, color = Color.White, size = 15.sp, weight = FontWeight.Black, maxLines = 1, align = TextAlign.Center)
+                LiveText(p.name, color = NuvioColors.TextPrimary, size = SportsType.Title, weight = FontWeight.Black, maxLines = 1, align = TextAlign.Center)
                 LiveText(
                     listOfNotNull(team.ifBlank { null }, p.position, p.jersey?.let { "#$it" }).joinToString(" · "),
-                    color = Color(0xFFC9CCD6), size = 10.sp, maxLines = 1, align = TextAlign.Center
+                    color = SportsLook.Soft, size = SportsType.Tiny, maxLines = 1, align = TextAlign.Center
                 )
                 Spacer(Modifier.weight(1f))
                 val numbers = all.filter { isNumber(it.line) }.take(3)
@@ -247,13 +249,13 @@ private fun HeroCard(
                     Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                         numbers.forEach { q ->
                             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                LiveText(q.line, color = Color.White, size = 22.sp, weight = FontWeight.Black)
-                                LiveText(shortLabel(q.category), color = Color(0xFFC9CCD6), size = 9.sp, weight = FontWeight.Black)
+                                LiveText(q.line, color = NuvioColors.TextPrimary, size = SportsType.Headline, weight = FontWeight.Black)
+                                LiveText(shortLabel(q.category), color = SportsLook.Soft, size = SportsType.Tiny, weight = FontWeight.Black)
                             }
                         }
                     }
                 } else {
-                    LiveText(all.joinToString(" · ") { it.line }, color = Color.White, size = 12.sp, weight = FontWeight.ExtraBold, maxLines = 3, align = TextAlign.Center)
+                    LiveText(all.joinToString(" · ") { it.line }, color = NuvioColors.TextPrimary, size = SportsType.Small, weight = FontWeight.ExtraBold, maxLines = 3, align = TextAlign.Center)
                 }
                 Spacer(Modifier.weight(1f))
             }
@@ -269,7 +271,7 @@ private fun LeaderSide(
 ) {
     if (p == null) {
         Box(modifier.fillMaxHeight(), contentAlignment = if (mirrored) Alignment.CenterEnd else Alignment.CenterStart) {
-            LiveText("–", color = SportsLook.Dim, size = 18.sp, weight = FontWeight.Black, modifier = Modifier.padding(horizontal = 14.dp))
+            LiveText("–", color = SportsLook.Dim, size = SportsType.Large, weight = FontWeight.Black, modifier = Modifier.padding(horizontal = 14.dp))
         }
         return
     }
@@ -284,12 +286,12 @@ private fun LeaderSide(
         ) {
             val text: @Composable (Modifier) -> Unit = { m ->
                 Column(m, horizontalAlignment = if (mirrored) Alignment.End else Alignment.Start) {
-                    LiveText(p.name, color = Color.White, size = 12.sp, weight = FontWeight.ExtraBold, maxLines = 1)
-                    if (sub.isNotBlank()) LiveText(sub, color = Color(0xFFC9CCD6), size = 9.sp, maxLines = 1)
+                    LiveText(p.name, color = NuvioColors.TextPrimary, size = SportsType.Small, weight = FontWeight.ExtraBold, maxLines = 1)
+                    if (sub.isNotBlank()) LiveText(sub, color = SportsLook.Soft, size = SportsType.Tiny, maxLines = 1)
                 }
             }
             val num: @Composable () -> Unit = {
-                LiveText(big, color = if (bright) Color.White else Color.White.copy(alpha = 0.5f), size = 20.sp, weight = FontWeight.Black)
+                LiveText(big, color = if (bright) NuvioColors.TextPrimary else NuvioColors.TextPrimary.copy(alpha = 0.5f), size = SportsType.Large, weight = FontWeight.Black)
             }
             if (!mirrored) {
                 PlayerPhoto(photo, p.name, color, 38.dp, dim = !bright)
@@ -311,9 +313,9 @@ private fun TeamKey(side: Side, color: Color, modifier: Modifier, end: Boolean) 
         val dot: @Composable () -> Unit = { Box(Modifier.size(8.dp).clip(CircleShape).background(color)) }
         val rec = side.record ?: side.team.record
         if (!end) { dot(); Spacer(Modifier.width(6.dp)) }
-        if (end && rec != null) { LiveText(rec, color = SportsLook.Dim, size = 9.sp); Spacer(Modifier.width(6.dp)) }
-        LiveText(side.team.name, color = Color.White, size = 11.sp, weight = FontWeight.ExtraBold, maxLines = 1)
-        if (!end && rec != null) { Spacer(Modifier.width(6.dp)); LiveText(rec, color = SportsLook.Dim, size = 9.sp) }
+        if (end && rec != null) { LiveText(rec, color = SportsLook.Dim, size = SportsType.Tiny); Spacer(Modifier.width(6.dp)) }
+        LiveText(side.team.name, color = NuvioColors.TextPrimary, size = SportsType.Small, weight = FontWeight.ExtraBold, maxLines = 1)
+        if (!end && rec != null) { Spacer(Modifier.width(6.dp)); LiveText(rec, color = SportsLook.Dim, size = SportsType.Tiny) }
         if (end) { Spacer(Modifier.width(6.dp)); dot() }
     }
 }
@@ -324,10 +326,10 @@ private fun PlayerPhoto(url: String?, name: String, color: Color, size: Dp, ring
     Box(
         Modifier.size(size).clip(CircleShape)
             .background(Brush.verticalGradient(listOf(color.copy(alpha = 0.95f), color.copy(alpha = 0.55f))))
-            .border(ring, Color.White.copy(alpha = if (dim) 0.18f else 0.35f), CircleShape),
+            .border(ring, NuvioColors.TextPrimary.copy(alpha = if (dim) 0.18f else 0.35f), CircleShape),
         contentAlignment = Alignment.Center
     ) {
-        LiveText(initials(name), color = Color.White.copy(alpha = 0.9f), size = (size.value * 0.32f).sp, weight = FontWeight.Black)
+        LiveText(initials(name), color = NuvioColors.TextPrimary.copy(alpha = 0.9f), size = (size.value * 0.32f).sp, weight = FontWeight.Black)
         if (url != null) AsyncImage(
             model = url, contentDescription = null, contentScale = ContentScale.Crop, alignment = Alignment.TopCenter,
             alpha = if (dim) 0.7f else 1f, modifier = Modifier.size(size).clip(CircleShape)
@@ -341,7 +343,7 @@ private fun Tile(modifier: Modifier, background: Brush? = null, onClick: () -> U
     var focused by remember { mutableStateOf(false) }
     Box(
         modifier
-            .sportsFrame(focused, accent = NuvioTheme.colors.Secondary, radius = 10.dp, background = Color.White.copy(alpha = 0.04f))
+            .sportsFrame(focused, accent = NuvioTheme.colors.Secondary, radius = 10.dp, background = NuvioColors.TextPrimary.copy(alpha = 0.04f))
             .then(if (background != null) Modifier.background(background) else Modifier)
             .onFocusChanged { focused = it.isFocused }
             .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)

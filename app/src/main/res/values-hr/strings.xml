@@ -7,6 +7,7 @@
     <string name="type_series">Serija</string>
     <string name="type_series_plural">Serije</string>
     <string name="type_unknown">Nepoznato</string>
+
     <string name="web_manage_addons_title">Upravljanje dodacima</string>
     <string name="web_manage_addons_subtitle">Upravljaj dodacima, katalozima i kolekcijama</string>
     <string name="web_manage_addons_only_subtitle">Instaliraj ili ukloni dodatke</string>
@@ -95,18 +96,20 @@
     <string name="web_import_error_source_missing_trakt_id">Kolekcija \"{collection}\", mapa \"{folder}\", izvor {index}: nedostaje ID Trakt popisa</string>
     <string name="web_import_success">Uvezeno kolekcija: {count}. Pregledaj ih i pritisni Spremi promjene za primjenu.</string>
     <string name="web_import_invalid_json">Neispravan JSON</string>
+
     <string name="home_no_addons">Nema instaliranih dodataka. Dodaj jedan za početak.</string>
     <string name="home_no_catalog_addons">Nema instaliranih dodataka s katalozima. Instaliraj dodatak s katalogom za prikaz sadržaja.</string>
     <string name="auth_notice_nuvio_logged_out">Sesija u Nuviju je završila. Prijavi se ponovno.</string>
     <string name="auth_notice_trakt_logged_out">Veza s Traktom je prekinuta. Ponovno se poveži.</string>
     <string name="error_generic">Došlo je do pogreške</string>
+
     <string name="action_retry">Pokušaj ponovno</string>
     <string name="error_state_generic_issue">Nešto je pošlo po zlu.</string>
     <string name="error_state_possible_fix">Moguće rješenje: %1$s</string>
     <string name="error_state_fix_retry_soon">pokušaj ponovno za trenutak.</string>
     <string name="error_state_issue_no_metadata_any_addon">Za ovaj ID nije moguće učitati detalje jer nijedan instalirani dodatak nije vratio metapodatke.</string>
     <string name="error_state_fix_no_metadata_any_addon">pokušaj s drugim dodatkom, isključi \"Preferiraj metapodatke vanjskog dodatka\" u postavkama izgleda ili provjeri podržava li instalirani dodatak ovaj ID.</string>
-    <string name="error_state_prefix_no_supported_metadata">Nijedan instalirani dodatak ne podržava metapodatke za </string>
+    <string name="error_state_prefix_no_supported_metadata">"Nijedan instalirani dodatak ne podržava metapodatke za "</string>
     <string name="error_state_prefix_no_addon_for_id">Nijedan instalirani dodatak nije mogao dati metapodatke za id=</string>
     <string name="error_state_fix_no_supported_metadata">instaliraj ili ažuriraj dodatak koji podržava ovu vrstu sadržaja, zatim pokušaj ponovno.</string>
     <string name="error_state_prefix_tried_meta_addons">Isprobani dodaci za metapodatke:</string>
@@ -133,6 +136,7 @@
     <string name="error_stream_tried_none">Isprobani dodaci za streamove: %1$s. Nijedan nije vratio streamove za id=%2$s (vrsta=%3$s).</string>
     <string name="error_stream_tried_generic">Isprobani dodaci za streamove: %1$s. Streamovi se nisu mogli učitati za id=%2$s (vrsta=%3$s).</string>
     <string name="error_stream_tried_issues">Isprobani dodaci za streamove: %1$s. Streamovi se nisu mogli učitati za id=%2$s (vrsta=%3$s). Problemi: %4$s.</string>
+
     <string name="continue_watching">Nastavi gledati</string>
     <string name="cw_upcoming">Uskoro</string>
     <string name="cw_next_up">Sljedeće</string>
@@ -177,6 +181,7 @@
     <string name="catalog_from_addon">iz %1$s</string>
     <string name="action_see_all">Prikaži sve</string>
     <string name="action_load_more">Učitaj više</string>
+
     <string name="hero_creator">Autor: %1$s</string>
     <string name="hero_director">Redatelj: %1$s</string>
     <string name="hero_writer">Scenarist: %1$s</string>
@@ -226,6 +231,7 @@
     <string name="detail_marked_episodes_watched">Epizoda označenih kao pogledane: %1$d</string>
     <string name="detail_marked_episodes_unwatched">Epizoda označenih kao nepogledane: %1$d</string>
     <string name="detail_marked_previous_watched">Prethodnih epizoda označenih kao pogledane: %1$d</string>
+
     <string name="playback_unavailable">Reprodukcija nije dostupna</string>
     <string name="playback_unavailable_message">Nijedan dodatak izvora ne može reproducirati ovaj naslov. Instalirajte jedan u Postavke › Dodaci (vodiči na r/NotflixTV).</string>
     <string name="detail_btn_play">Reproduciraj</string>
@@ -317,14 +323,17 @@
     <string name="detail_lists_subtitle">Odaberi koji popisi trebaju sadržavati ovaj naslov.</string>
     <string name="action_save">Spremi</string>
     <string name="action_saving">Spremanje…</string>
+
     <string name="appearance_language">Jezik aplikacije</string>
     <string name="appearance_language_subtitle">Zanemari jezik sustava</string>
     <string name="appearance_language_system">Zadano sustavom</string>
     <string name="appearance_language_dialog_title">Odaberi jezik</string>
     <string name="appearance_language_restart_hint">Ponovno pokreni aplikaciju za primjenu promjene jezika.</string>
+
     <string name="appearance_font">Font aplikacije</string>
     <string name="appearance_font_subtitle">Odaberi željeni font</string>
     <string name="appearance_font_dialog_title">Odaberi font</string>
+
     <string name="appearance_title">Izgled</string>
     <string name="appearance_subtitle">Odaberi temu boja, font i jezik</string>
     <string name="appearance_color_theme">Tema boja</string>
@@ -409,6 +418,7 @@
     <string name="appearance_font_and_language">Font i jezik</string>
     <string name="appearance_font_and_language_subtitle">Odaberi pismo i jezik koji se koriste u aplikaciji</string>
     <string name="cd_selected">Odabrano</string>
+
     <string name="about_title">O aplikaciji</string>
     <string name="about_subtitle">Informacije o aplikaciji, ažuriranja i pravne poveznice</string>
     <string name="about_made_with_love">Izrađeno s ❤️ – Tapframe i prijatelji</string>
@@ -466,6 +476,7 @@
     <string name="licenses_attributions_exoplayer_body">Koristi se kao Android pogon za reprodukciju. Licencirano pod Apache licencom, verzija 2.0.</string>
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
     <string name="licenses_attributions_libmpv_body">Koristi se kao Android pogon za reprodukciju. Omotač libmpv-android licenciran je pod MIT licencom; mpv/libmpv i uključene nativne komponente zadržavaju izvorne uvjete licence.</string>
+
     <!-- SettingsScreen kategorije -->
     <string name="settings_experience">Iskustvo</string>
     <string name="settings_account">Račun</string>
@@ -473,7 +484,6 @@
     <string name="settings_layout">Izgled</string>
     <string name="settings_content_discovery">Sadržaj i otkrivanje</string>
     <string name="settings_content_discovery_subtitle">Dodaci, pluginovi, katalozi i izvori za otkrivanje</string>
-    <string name="settings_content_discovery_addons_subtitle">Upravljaj dodacima, redoslijedom kataloga i kolekcijama</string>
     <string name="settings_content_discovery_plugins_subtitle">Upravljaj repozitorijima i pružateljima streamova</string>
     <string name="settings_integration">Integracije</string>
     <string name="settings_playback">Reprodukcija</string>
@@ -717,6 +727,7 @@
     <string name="contributors_show_kofi_qr">Prikaži Ko-fi QR</string>
     <string name="contributors_hide_kofi_qr">Sakrij Ko-fi QR</string>
     <string name="contributors_profile_unavailable">Poveznica na GitHub profil nije dostupna.</string>
+
     <string name="playback_section_player_title">Player</string>
     <string name="playback_section_player_title_desc">Zadani player, interni pogon i rezervna opcija pri pogrešci.</string>
     <string name="playback_section_stream_selection">Odabir streama</string>
@@ -809,6 +820,7 @@
     <string name="playback_player_auto_desc">ExoPlayer za filmove i serije · MPV za anime</string>
     <string name="playback_engine_exoplayer_desc">Najbolja kompatibilnost s trenutnim Notflix značajkama.</string>
     <string name="playback_engine_mvplayer_desc">Koristi libmpv s Notflix OSD kontrolama. Eksperimentalno.</string>
+
     <string name="video_section">Video</string>
     <string name="playback_true_black_letterbox">Prave crne trake</string>
     <string name="playback_true_black_letterbox_sub">Ne iscrtavaj trake oko slike kako bi HDR ostao pravo crn. Ostavi isključeno ako se na trakama pojavi svijetla linija.</string>
@@ -1015,6 +1027,7 @@
     <string name="autoplay_regex_matches">Podudara se s nazivom/naslovom/opisom/dodatkom/URL-om streama. Primjer: 4K|2160p|Remux</string>
     <string name="autoplay_regex_presets">Predlošci</string>
     <string name="autoplay_invalid_regex">Neispravan regex uzorak</string>
+
     <string name="layout_title">Postavke izgleda</string>
     <string name="layout_subtitle">Podesi izgled početnog zaslona, vidljivost sadržaja i ponašanje postera</string>
     <string name="layout_classic">Klasični prikaz</string>
@@ -1209,6 +1222,7 @@
     <string name="layout_card_radius">Zaobljenost kutova</string>
     <string name="layout_reset_default">Vrati na zadano</string>
     <string name="layout_custom">Prilagođeno</string>
+
     <!-- Prilagođeni URL postera -->
     <string name="layout_custom_poster_title">Prilagođeni izvor postera</string>
     <string name="layout_custom_poster_description">Unesi uzorak URL-a postera iz vanjske usluge. Ako rezervirano mjesto nema vrijednost za određeni naslov, koristi se izvorni poster.</string>
@@ -1216,6 +1230,7 @@
     <string name="layout_custom_poster_active">✓ Prilagođeni izvor postera je aktivan</string>
     <string name="layout_custom_poster_qr">Konfiguriraj putem mobitela</string>
     <string name="custom_poster_qr_instruction">Skeniraj QR kôd mobitelom i zalijepi uzorak URL-a postera</string>
+
     <!-- Prilagođeni URL postera - prekidači zaslona -->
     <string name="layout_custom_poster_screen_home">Početna</string>
     <string name="layout_custom_poster_screen_continue_watching">Nastavi gledati</string>
@@ -1379,6 +1394,7 @@
     <string name="debrid_stream_release_groups_required">Obavezne release grupe</string>
     <string name="debrid_stream_release_groups_excluded">Isključene release grupe</string>
     <string name="debrid_stream_release_groups_input_subtitle">Unesi jednu grupu po retku.</string>
+
     <string name="debrid_formatter_title">Web uređivač</string>
     <string name="debrid_formatter_subtitle">Konfiguriraj prikaz izvora, filtre i sortiranje s drugog uređaja.</string>
     <string name="debrid_formatter_configure">Otvori web uređivač</string>
@@ -1422,6 +1438,7 @@
     <string name="streams_size">VELIČINA %1$s</string>
     <string name="action_import">Uvezi</string>
     <string name="action_delete">Izbriši</string>
+
     <!-- Anime-Skip -->
     <string name="animeskip_title">Anime Skip</string>
     <string name="animeskip_subtitle">Konfiguriraj Anime Skip Client ID za preskakanje uvoda/odjave animea</string>
@@ -1434,6 +1451,7 @@
     <string name="animeskip_dialog_placeholder">Unesi Client ID</string>
     <string name="animeskip_invalid_client_id">Neispravan Client ID</string>
     <string name="action_clear">Očisti</string>
+
     <string name="tmdb_title">TMDB obogaćivanje</string>
     <string name="tmdb_subtitle">Odaberi koja polja metapodataka dolaze s TMDB-a</string>
     <string name="tmdb_enable_title">Omogući TMDB obogaćivanje</string>
@@ -1466,7 +1484,9 @@
     <string name="tmdb_more_like_this_subtitle">Pozadine TMDB preporuka na zaslonima detalja i nakon gledanja</string>
     <string name="tmdb_collections_title">Kolekcije</string>
     <string name="tmdb_collections_subtitle">TMDB kolekcije filmova redoslijedom izlaska</string>
+
     <string name="tmdb_language_dialog_title">TMDB jezik</string>
+
     <string name="trakt_description">Sinkroniziraj popis za gledanje, napredak gledanja, Nastavi gledati, scrobblove i osobne popise s Traktom.</string>
     <string name="trakt_connected_as">Povezano kao %1$s</string>
     <string name="trakt_awaiting_instruction">Idi na trakt.tv/activate i unesi ovaj kôd:</string>
@@ -1517,6 +1537,7 @@
     <string name="trakt_cw_window_subtitle">Odaberi koliko Trakt aktivnosti treba prikazivati u Nastavi gledati.</string>
     <string name="trakt_all_history">Sva povijest</string>
     <string name="trakt_days_format">Dana: %1$d</string>
+
     <string name="debug_title">Otklanjanje grešaka</string>
     <string name="debug_subtitle">Alati za razvojne programere i zastavice značajki (samo debug buildovi)</string>
     <string name="debug_section_popup">Testiranje skočnih prozora / dijaloga</string>
@@ -1556,6 +1577,7 @@
     <string name="debug_generate_library_placeholder">Broj stavki</string>
     <string name="debug_generate_library_button">Generiraj</string>
     <string name="debug_generating_library">Generiranje\u2026</string>
+
     <string name="profile_title">Profili</string>
     <string name="profile_subtitle">Upravljaj korisničkim profilima za ovaj račun</string>
     <string name="profile_manage_button">Upravljaj profilima</string>
@@ -1631,6 +1653,8 @@
     <string name="profile_pin_overlay_mismatch">PIN-ovi se nisu podudarali. Ponovno unesi novi PIN.</string>
     <string name="profile_pin_overlay_forgot_hint">Zaboravljen PIN? Poništi ga putem svog Notflix računa na Notflix web stranici.</string>
     <string name="profile_pin_overlay_back_hint">Pritisni natrag za odustajanje</string>
+
+
     <!-- Čarobnjak za osnovno postavljanje dodataka -->
     <string name="essential_addon_setup_title">Postavi dodatke</string>
     <string name="essential_addon_setup_subtitle">Instaliraj jedan dodatak za početak streamanja. Više ih možeš dodati kasnije u Dodacima.</string>
@@ -1691,6 +1715,7 @@
     <string name="addon_confirm_total_addons">Ukupno dodataka: %1$d</string>
     <string name="addon_confirm_total_catalogs">Ukupno kataloga: %1$d</string>
     <string name="addon_catalogs_types">Katalozi: %1$d - Vrste: %2$s</string>
+
     <string name="catalog_order_title">Promijeni redoslijed kataloga na početnom zaslonu</string>
     <string name="catalog_order_subtitle">Ovo određuje redoslijed redova kataloga na početnom zaslonu (Klasični + Moderni + Mrežni).</string>
     <string name="catalog_order_follow_addons">Prati redoslijed dodataka</string>
@@ -1750,6 +1775,7 @@
     <string name="stream_player_external">Vanjski</string>
     <string name="stream_filter_all">Sve</string>
     <string name="stream_episode_label">S%1$d E%2$d</string>
+
     <string name="player_no_external_player">Nije pronađen vanjski player</string>
     <string name="player_loading_preparing">Priprema streama…</string>
     <string name="player_loading_detecting_format">Otkrivanje formata streama…</string>
@@ -1778,6 +1804,7 @@
     <string name="subtitle_timing_press_back_cancel">Pritisni natrag za odustajanje</string>
     <string name="subtitle_timing_captured_at">Zabilježeno u %1$s</string>
     <string name="subtitle_timing_capturing">Bilježenje…</string>
+
     <!-- ParentalGuideOverlay -->
     <string name="parental_nudity">Golotinja</string>
     <string name="parental_violence">Nasilje</string>
@@ -1813,6 +1840,8 @@
     <string name="player_more_aspect_ratio">Omjer slike</string>
     <string name="player_more_open_external">Otvori u vanjskom playeru</string>
     <string name="player_error_no_stream_url">Nije naveden URL streama</string>
+
+
     <string name="stream_info_section_source">IZVOR</string>
     <string name="stream_info_section_file">DATOTEKA</string>
     <string name="stream_info_section_video">VIDEO</string>
@@ -1834,10 +1863,12 @@
     <string name="stream_info_subtitle_source_addon">Dodatak</string>
     <string name="stream_info_subtitle_source_embedded">Ugrađeno</string>
     <string name="stream_info_player_engine">Pogon playera</string>
+
     <string name="sources_title">Izvori</string>
     <string name="sources_close">Zatvori</string>
     <string name="sources_playing">Reproducira se</string>
     <string name="sources_no_streams">Nisu pronađeni streamovi</string>
+
     <string name="episodes_panel_close">Zatvori</string>
     <string name="episodes_panel_back">Natrag</string>
     <string name="episodes_panel_no_streams">Nisu pronađeni streamovi</string>
@@ -1853,6 +1884,7 @@
     <string name="player_aspect_tunneling_unavailable">Nedostupno tijekom tunelirane reprodukcije</string>
     <string name="player_aspect_mode_slight_zoom">Blago povećanje</string>
     <string name="player_aspect_mode_cinema_zoom">Kino povećanje</string>
+
     <string name="audio_dialog_title">Zvuk</string>
     <string name="audio_delay_label">Kašnjenje zvuka</string>
     <string name="audio_delay_range">Raspon: od %1$.2fs do %2$.2fs</string>
@@ -1910,6 +1942,7 @@
     <string name="pause_cast_label">Glumci</string>
     <string name="pause_back_to_details">Natrag na detalje</string>
     <string name="pause_as_character">kao %1$s</string>
+
     <!-- PostPlayOverlay -->
     <string name="next_episode_label">Sljedeća epizoda</string>
     <string name="next_episode_finding_source">Traženje izvora…</string>
@@ -2104,9 +2137,11 @@
     <string name="cloud_library_type_usenet">Usenet</string>
     <string name="cloud_library_type_web">Web</string>
     <string name="cloud_library_type_files">Datoteke</string>
+
     <!-- Pogreške repozitorija biblioteke u oblaku -->
     <string name="cloud_library_error_provider_unavailable">Biblioteka u oblaku nije dostupna za %1$s.</string>
     <string name="cloud_library_error_disabled">Biblioteka u oblaku je onemogućena.</string>
+
     <!-- AccountSettingsContent -->
     <string name="account_loading">Učitavanje\u2026</string>
     <string name="account_sync_description">Sinkroniziraj biblioteku, napredak gledanja, dodatke i pluginove na svim uređajima.</string>
@@ -2129,6 +2164,7 @@
     <string name="account_signed_in_as">Prijava kao</string>
     <string name="account_generate_sync_signed_in_desc">Stvori kôd kako bi se drugi uređaji mogli sinkronizirati s ovim računom.</string>
     <string name="account_unknown_device">Nepoznati uređaj</string>
+
     <string name="auth_signin_title">Prijava</string>
     <string name="auth_signin_tv_disabled">Unos e-maila/lozinke na TV-u je onemogućen. Nastavi s QR prijavom.</string>
     <string name="auth_signin_qr_btn">Nastavi s QR-om</string>
@@ -2195,6 +2231,7 @@
     <string name="auth_qr_back">Natrag</string>
     <string name="auth_qr_terms_prefix">Registracijom / prijavom prihvaćam</string>
     <string name="auth_qr_terms_link">Uvjete</string>
+
     <string name="sync_generate_title">Generiraj kôd za sinkronizaciju</string>
     <string name="sync_generate_subtitle">Stvori PIN za zaštitu koda za sinkronizaciju. Podijeli kôd sa svojim drugim uređajima.</string>
     <string name="sync_generate_code_label">Tvoj kôd za sinkronizaciju</string>
@@ -2204,6 +2241,7 @@
     <string name="sync_generate_pin_placeholder">Unesi PIN</string>
     <string name="sync_generate_generating">Generiranje\u2026</string>
     <string name="sync_generate_code_btn">Generiraj kôd</string>
+
     <string name="sync_claim_title">Poveži uređaj</string>
     <string name="sync_claim_subtitle">Za povezivanje ovog uređaja unesi kôd za sinkronizaciju i PIN s drugog uređaja.</string>
     <string name="sync_claim_success">Uređaj je uspješno povezan! Tvoji dodaci i pluginovi sada će se sinkronizirati.</string>
@@ -2213,6 +2251,7 @@
     <string name="sync_claim_pin_label">PIN</string>
     <string name="sync_claim_pin_placeholder">Unesi PIN</string>
     <string name="sync_claim_linking">Povezivanje\u2026</string>
+
     <string name="plugin_readonly_notice">Koriste se pluginovi primarnog profila i ne mogu se mijenjati</string>
     <string name="plugin_repositories_section">Repozitoriji (%1$d)</string>
     <string name="plugin_providers_section">Pružatelji (%1$d)</string>
@@ -2255,6 +2294,7 @@
     <string name="plugin_test_no_results">Nema pronađenih rezultata</string>
     <string name="plugin_test_found_streams">Pronađeno streamova: %1$d</string>
     <string name="plugin_version">Verzija %1$s</string>
+
     <string name="profile_selection_title">Tko gleda?</string>
     <string name="profile_selection_subtitle">Odaberi profil za nastavak</string>
     <string name="profile_selection_hint">Drži za upravljanje profilom</string>
@@ -2265,6 +2305,7 @@
     <string name="profile_delete_confirm_subtitle">Ovo će trajno izbrisati ovaj profil i sve njegove podatke, uključujući biblioteku, povijest gledanja i postavke dodataka. Ovo se ne može poništiti.</string>
     <string name="profile_delete_btn">Izbriši profil</string>
     <string name="profile_saving">Spremanje\u2026</string>
+
     <string name="cast_detail_error">Nešto je pošlo po zlu</string>
     <string name="cast_detail_retry">Pokušaj ponovno</string>
     <string name="cast_detail_filmography">Filmografija</string>
@@ -2272,12 +2313,15 @@
     <string name="cast_detail_born">Datum rođenja: %1$s</string>
     <string name="cast_detail_born_died">Datum rođenja: %1$s — †%2$s</string>
     <string name="cast_detail_age">dob %1$d</string>
+
     <string name="catalog_see_all_from">iz %1$s</string>
     <string name="catalog_see_all_empty_title">Nema dostupnih stavki</string>
     <string name="catalog_see_all_empty_subtitle">Isprobaj drugi katalog ili provjeri kasnije</string>
+
     <string name="layout_selection_welcome">Dobrodošli u Notflix</string>
     <string name="layout_selection_subtitle">Odaberi izgled početnog zaslona</string>
     <string name="layout_selection_continue">Nastavi</string>
+
     <string name="update_title">Ažuriranje aplikacije</string>
     <string name="update_available">Dostupno ažuriranje</string>
     <string name="update_download">Preuzmi</string>
@@ -2296,11 +2340,13 @@
     <string name="account_linked_devices">Povezani uređaji (%1$d)</string>
     <string name="account_no_linked_devices">Nema povezanih uređaja</string>
     <string name="account_unlink">Odspoji</string>
+
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Učitavanje ocjena epizoda...</string>
     <string name="ratings_unavailable">Ocjene epizoda nisu dostupne.</string>
     <string name="ratings_load_error">Nije moguće učitati ocjene epizoda.</string>
     <string name="ratings_season_summary">Sezona %1$d - epizoda: %2$d</string>
+
     <!-- SearchDiscoverSection -->
     <string name="discover_title">Otkrij</string>
     <string name="discover_load_more">Učitaj više</string>
@@ -2314,6 +2360,7 @@
     <string name="discover_empty_no_catalog_subtitle">Odaberi katalog za otkrivanje i pregledavanje</string>
     <string name="discover_empty_no_content_title">Nije pronađen sadržaj</string>
     <string name="discover_empty_no_content_subtitle">Isprobaj drugi žanr ili katalog</string>
+
     <!-- ProfileSettingsContent -->
 
     <!-- PlaybackAudioSettings -->
@@ -2345,10 +2392,12 @@
     <string name="update_optimized_install_message_reopens">Uz uključene optimizirane instalacije, aplikacija se zatvara dok Android instalira i optimizira ažuriranje te se ne može otvoriti dok to ne završi. To može potrajati otprilike minutu. To je normalno: aplikacija se sama ponovno otvara kada završi.</string>
     <string name="update_use_system_installer">Koristi Android instalacijski program bez optimizacije</string>
     <string name="update_ignore">Zanemari</string>
+
     <!-- Pogreške ažuriranja -->
     <string name="update_error_check_failed">Provjera ažuriranja nije uspjela</string>
     <string name="update_error_download_failed">Preuzimanje nije uspjelo</string>
     <string name="update_error_apk_missing">Preuzeta datoteka nedostaje</string>
+
     <!-- Pogreške PIN-a profila -->
     <string name="profile_pin_save_error">Nije moguće spremiti PIN. Pokušaj ponovno.</string>
     <string name="profile_pin_locked">Profil je zaključan. Pokušaj ponovno za %1$ds.</string>
@@ -2356,12 +2405,15 @@
     <string name="profile_pin_verify_error">Nije moguće provjeriti PIN. Pokušaj ponovno.</string>
     <string name="profile_pin_incorrect">Trenutni PIN je netočan.</string>
     <string name="profile_pin_current_required">Ovaj profil već ima PIN. Za promjenu unesi trenutni PIN.</string>
+
     <!-- Pretraživanje -->
     <string name="discover_disabled_title">Otkrij je onemogućen</string>
     <string name="discover_disabled_subtitle">Omogući Otkrij u postavkama izgleda</string>
+
     <!-- Zajedničke poruke o pogreškama -->
     <string name="error_network_required">Poveži se na Wi-Fi ili Ethernet za korištenje ove značajke</string>
     <string name="error_server_ports_unavailable">Nije moguće pokrenuti poslužitelj. Svi portovi su zauzeti.</string>
+
     <!-- Pogreške pluginova -->
     <string name="plugin_repo_added_with_providers">Dodano: %1$s (pružatelja: %2$d)</string>
     <string name="plugin_repo_removed">Repozitorij uklonjen</string>
@@ -2394,16 +2446,22 @@
     <string name="trakt_status_rate_limited_slowing_polling">Ograničenje zahtjeva, usporavanje provjera...</string>
     <string name="trakt_user_fallback">Trakt korisnik</string>
     <string name="trakt_error_failed_start">Pokretanje Trakt autentifikacije nije uspjelo</string>
+
     <!-- Opće pogreške -->
     <string name="error_unknown">Nepoznata pogreška</string>
     <string name="addon_error_not_found">Dodatak nije pronađen</string>
+
     <!-- Pogreške početnog zaslona -->
     <string name="home_error_no_catalog_addons">Nema instaliranih dodataka s katalozima</string>
+
     <!-- Pogreške playera -->
     <string name="player_error_failed_start_torrent">Pokretanje torrenta nije uspjelo: %1$s</string>
+
     <!-- Postavke titlova za reprodukciju -->
+
     <string name="ratings_season_label">S%1$d</string>
     <string name="ratings_episode_label">E%1$d</string>
+
     <string name="cd_play">Reproduciraj</string>
     <string name="cd_pause">Pauziraj</string>
     <string name="cd_subtitles">Titlovi</string>
@@ -2455,10 +2513,12 @@
     <string name="cd_collapse">Sažmi %1$s</string>
     <string name="cd_qr_login">QR kôd za prijavu</string>
     <string name="cd_nuvio">Notflix</string>
+
     <string name="debug_signin_success">Prijava uspješna</string>
     <string name="debug_generate_description">Debug-generirana stavka %1$s #%2$d</string>
     <string name="debug_generate_result_failed">Neuspjelo: %1$s</string>
     <string name="debug_generate_library_result_added">U biblioteku dodano stavki: %1$d</string>
+
     <!-- Upravljanje kolekcijama -->
     <string name="collections_header">Kolekcije</string>
     <string name="collections_delete_confirm_title">Izbrisati kolekciju?</string>
@@ -2739,8 +2799,10 @@
     <string name="cast_error_load_details_for">Nije moguće učitati detalje za %1$s</string>
     <string name="tmdb_entity_error_load_named">Nije moguće učitati %1$s</string>
     <string name="tmdb_entity_error_load">Nije moguće učitati TMDB entitet</string>
+
     <!-- Zamjenski naslov kataloga -->
     <string name="catalog_see_all_title_fallback">Katalog</string>
+
     <!-- Uređivač kolekcija: kategorije emojija -->
     <string name="collections_editor_emoji_category_streaming">Streaming</string>
     <string name="collections_editor_emoji_category_genres">Žanrovi</string>
@@ -2781,8 +2843,10 @@
     <string name="autoplay_regex_preset_english">Engleski</string>
     <string name="autoplay_regex_preset_no_cam_ts">Bez CAM/TS</string>
     <string name="autoplay_regex_preset_no_remux_hdr">Bez REMUX/HDR</string>
+
     <!-- Odjeljci postavki reprodukcije -->
     <string name="playback_player_internal_desc">Koristi ugrađeni player Notflix TV-a</string>
+
     <!-- Player: torrent sloj + zapisi -->
     <string name="player_torrent_peer_info">%1$d seedova · %2$d peerova</string>
     <string name="player_torrent_buffered_status">%1$s u međuspremniku · %2$s · %3$s</string>
@@ -2795,6 +2859,7 @@
     <string name="player_torrent_loading_status">%1$s preuzeto · %2$s · %3$s</string>
     <string name="player_track_audio_fallback">Zvuk %1$d</string>
     <string name="player_track_subtitle_fallback">Titlovi %1$d</string>
+
     <!-- Player: oporavak od pogreške -->
     <string name="player_error_stream_blocked">\n\nIzvor streama je blokiran ili ograničen. Isprobaj drugi izvor.</string>
     <string name="player_error_stream_removed">\n\nPoveznica streama je istekla ili je uklonjena. Isprobaj drugi izvor.</string>
@@ -2813,6 +2878,7 @@
     <string name="subtitle_timing_load_lines_failed">Učitavanje redaka titlova nije uspjelo.</string>
     <string name="subtitle_download_failed_http">Preuzimanje titlova nije uspjelo (HTTP %1$d)</string>
     <string name="subtitle_download_empty_content">Preuzimanje titlova vratilo je prazan sadržaj.</string>
+
     <!-- Pogreške uvoza kolekcija -->
     <string name="collections_import_error_empty_input">Prazan unos</string>
     <string name="collections_import_error_expected_array">Neispravan format: očekivan je niz</string>
@@ -2830,6 +2896,7 @@
     <string name="collections_import_error_missing_tmdb_type">Kolekcija \"%1$s\", mapa \"%2$s\", izvor %3$d: nedostaje vrsta TMDB izvora</string>
     <string name="collections_import_error_missing_trakt_list_id">Kolekcija \"%1$s\", mapa \"%2$s\", izvor %3$d: nedostaje ID Trakt popisa</string>
     <string name="collections_import_error_json_parse">Pogreška parsiranja JSON-a: %1$s</string>
+
     <!-- Poruke biblioteke -->
     <string name="library_synced">Biblioteka sinkronizirana</string>
     <string name="library_error_refresh_failed">Osvježavanje biblioteke nije uspjelo</string>
@@ -2896,6 +2963,7 @@
     <string name="cd_simkl_qr">QR za aktivaciju Simkla</string>
     <string name="cd_simkl_logo">Simkl logo</string>
     <string name="trakt_error_mark_watched_failed">Označavanje kao pogledano na Traktu nije uspjelo (%1$d)</string>
+
     <!-- Pogreške detalja / opcija postera -->
     <string name="detail_error_update_library_failed">Ažuriranje biblioteke nije uspjelo</string>
     <string name="detail_error_load_lists_failed">Učitavanje popisa nije uspjelo</string>
@@ -2904,9 +2972,11 @@
     <string name="detail_error_update_episode_watched_failed">Ažuriranje statusa gledanja epizode nije uspjelo</string>
     <string name="poster_options_error_load_lists_failed">Učitavanje popisa nije uspjelo</string>
     <string name="poster_options_error_update_lists_failed">Ažuriranje popisa nije uspjelo</string>
+
     <!-- Pogreške pretraživanja -->
     <string name="search_error_load_addons_failed">Učitavanje dodataka nije uspjelo</string>
     <string name="search_error_failed">Pretraživanje nije uspjelo</string>
+
     <!-- Zamjenske vrijednosti za stream / TMDB / dodatke -->
     <string name="stream_unknown">Nepoznati stream</string>
     <string name="stream_embedded_group">Ugrađeni streamovi</string>
@@ -2915,6 +2985,7 @@
     <string name="web_tmdb_company_fallback">TMDB tvrtka %1$d</string>
     <string name="web_tmdb_collection_fallback">TMDB kolekcija %1$d</string>
     <string name="web_error_invalid_request_body">Neispravno tijelo zahtjeva</string>
+
     <!-- Zamjenski preferirani jezik titlova -->
 
     <!-- Pogreške podupiratelja / suradnika / sponzora -->
@@ -2928,20 +2999,25 @@
     <!-- Oznake uloga suradnika -->
     <string name="contributor_role_translator">Prevoditelj</string>
     <string name="contributor_role_maintainer">Održavatelj</string>
+
     <!-- Mrežne / API pogreške -->
     <string name="network_error_empty_response_body">Prazno tijelo odgovora</string>
     <string name="network_error_unknown">Došlo je do nepoznate pogreške</string>
+
     <!-- Mrežne postavke: fast.com pogreške -->
     <string name="network_fast_error_script_path_missing">fast.com: putanja skripte nije pronađena</string>
     <string name="network_fast_error_token_missing">fast.com: token nije pronađen u paketu</string>
+
     <!-- Pogreške torrent usluge -->
     <string name="torrent_error_start_timeout">Torrent stream nije pokrenut unutar %1$ds</string>
+
     <!-- Player: pogreške streama / vanjskih poveznica -->
     <string name="player_torrent_starting_engine">Pokretanje P2P pogona…</string>
     <string name="player_stream_error_invalid_external_url">Neispravan vanjski URL</string>
     <string name="player_stream_error_open_external_link_failed">Nije moguće otvoriti vanjsku poveznicu</string>
     <string name="player_stream_error_invalid_url">Neispravan URL streama</string>
     <string name="player_stream_error_missing_content_type">Nedostaje vrsta sadržaja</string>
+
     <!-- Repozitorij metapodataka: dijelovi poruka o pogreškama dodataka -->
     <string name="meta_error_detail_no_metadata_for_id">nije vratio metapodatke za ovaj ID</string>
 
@@ -2953,14 +3029,18 @@
     <string name="stream_error_detail_addon_cleartext_blocked">dodatak koristi nesigurnu HTTP vezu koju je Android blokirao</string>
     <string name="stream_error_detail_addon_request_failed">zahtjev prema dodatku nije uspio</string>
     <string name="stream_error_fetch_failed">Dohvaćanje streamova nije uspjelo</string>
+
     <!-- Trakt: dohvaćanje po stranicama + komentari -->
     <string name="trakt_library_error_paginated_fetch_failed">Trakt dohvaćanje po stranicama nije uspjelo (%1$d)</string>
+
     <!-- Početna: pogreške odabira popisa pri dugom pritisku postera -->
     <string name="home_poster_lists_error_load_failed">Učitavanje popisa nije uspjelo</string>
     <string name="home_poster_lists_error_update_failed">Ažuriranje popisa nije uspjelo</string>
+
     <!-- Odabir profila: poruke PIN sloja -->
     <string name="profile_pin_saved_for_profile">PIN spremljen za %1$s.</string>
     <string name="profile_pin_lock_removed_for_profile">PIN zaključavanje uklonjeno za %1$s.</string>
+
     <!-- Trakt: zamjenske poruke za povezano / komentare / stavke popisa -->
     <string name="trakt_related_error_request_failed">Trakt zahtjev za povezani sadržaj nije uspio</string>
     <string name="trakt_comments_error_request_failed">Trakt zahtjev za komentare nije uspio</string>
@@ -3014,6 +3094,7 @@
     <string name="debrid_picker_required_release_groups_subtitle">Prikaži samo odabrane release grupe.</string>
     <string name="debrid_picker_excluded_release_groups_title">Isključene release grupe</string>
     <string name="debrid_picker_excluded_release_groups_subtitle">Sakrij odabrane release grupe.</string>
+
     <!-- Debrid: broj odabranih + oznake raspona veličine -->
     <string name="debrid_selection_count_any">Bilo koji</string>
     <plurals name="debrid_selection_count_value">
@@ -3025,11 +3106,14 @@
     <string name="debrid_size_range_up_to">Do %1$dGB</string>
     <string name="debrid_size_range_min_plus">%1$dGB+</string>
     <string name="debrid_size_range_min_max">%1$d-%2$dGB</string>
+
     <!-- Odabir titlova: zamjenska vrijednost za nepoznati jezik -->
     <string name="subtitle_language_unknown">Nepoznato</string>
+
     <!-- Usluga održavanja aktivnosti tijekom vanjske reprodukcije -->
     <string name="external_playback_notification_text">Reprodukcija u vanjskom playeru</string>
     <string name="external_playback_channel_description">Održava aplikaciju aktivnom tijekom reprodukcije u vanjskom playeru</string>
+
     <!-- Web stranica konfiguracije: Direct Debrid formatiranje -->
     <string name="web_debrid_title">Postavke Direct Debrida</string>
     <string name="web_debrid_intro_title">Prilagodi Debrid streamove</string>
@@ -3049,10 +3133,12 @@
     <string name="web_debrid_preset_detailed">Detaljni predložak</string>
     <string name="web_debrid_save_settings">Spremi postavke</string>
     <string name="web_debrid_status_load_error">Nije moguće učitati Debrid postavke</string>
+
     <!-- Web stranice konfiguracije: zajednički status spremanja -->
     <string name="web_status_saving">Spremanje…</string>
     <string name="web_status_saved_streams">Spremljeno. Novi streamovi koristit će ove postavke.</string>
     <string name="web_status_could_not_save">Nije moguće spremiti</string>
+
     <!-- Web stranica konfiguracije: status uvoza oznaka streamova -->
     <string name="web_stream_badge_importing">Uvoz…</string>
     <string name="web_stream_badge_imported">URL oznaka uvezen.</string>
@@ -3062,6 +3148,7 @@
     <string name="web_stream_badge_error_url_required">Unesi JSON URL oznaka.</string>
     <string name="web_stream_badge_error_url_scheme">URL oznaka mora počinjati s http:// ili https://.</string>
     <string name="web_stream_badge_error_import_limit">Možeš uvesti najviše %1$d URL-ova oznaka.</string>
+
     <!-- Reprodukcija — postavke međuspremnika i mreže -->
     <string name="playback_section_buffer_network">Međuspremnik i mreža</string>
     <string name="playback_section_buffer_network_desc">Koliko sadržaja držati u memoriji i kako dohvaćati streamove.</string>
@@ -3116,6 +3203,7 @@
     <string name="playback_net_connection_count_sub">Broj paralelnih TCP veza. Više vrijednosti povećavaju potrošnju memorije i propusnost, ali uz sve manju korist.</string>
     <string name="playback_net_chunk_size">Veličina bloka</string>
     <string name="playback_net_chunk_size_sub">Veličina svakog bloka preuzimanja po vezi. Veći blokovi smanjuju režijske troškove, ali troše više memorije.</string>
+
     <!-- Kartica dijagnostike reprodukcije -->
     <string name="diag_last_playback_title">Dijagnostika zadnje reprodukcije</string>
     <string name="diag_no_data">Još nema podataka o reprodukciji. Reproduciraj stream i vrati se ovdje za prikaz detalja DV odluke za tu reprodukciju.</string>
@@ -3161,8 +3249,10 @@
     <string name="diag_value_off">Isključeno</string>
     <string name="diag_value_conversions_fmt">%1$d od %2$d uspješno</string>
     <string name="diag_value_never_rendered">Nikad iscrtano</string>
+
     <!-- Pogreške playera -->
     <string name="player_error_play_stream_failed">Reprodukcija odabranog streama nije uspjela</string>
+
     <!-- Jedinice veličine i brzine -->
     <string name="unit_size_b">%1$d B</string>
     <string name="unit_size_kb">%1$s KB</string>
@@ -3171,11 +3261,13 @@
     <string name="unit_speed_b_s">%1$d B/s</string>
     <string name="unit_speed_kb_s">%1$s KB/s</string>
     <string name="unit_speed_mb_s">%1$s MB/s</string>
+
     <!-- Razne zamjenske vrijednosti -->
     <string name="playback_estimated_memory_usage">Procijenjena potrošnja memorije: %1$d / %2$d MB</string>
     <string name="profile_default_name">Profil %1$d</string>
     <string name="detail_tmdb_fallback_title">TMDB %1$d</string>
     <string name="collections_editor_tmdb_collection_fallback">TMDB kolekcija %1$d</string>
+
     <!-- Dijagnostički test propusnosti streama i blokova -->
     <string name="stream_test_section_header">Dijagnostika propusnosti streama</string>
     <string name="stream_test_card_title">Pokreni test brzine zadnjeg reproduciranog streama</string>
@@ -3224,6 +3316,36 @@
     <string name="shuffle_save_failed">Nije moguće ažurirati nasumičnu reprodukciju. Pokušaj ponovno.</string>
     <string name="shuffle_change_selection">Odaberi epizode</string>
     <string name="shuffle_badge">Nasumična reprodukcija epizoda uključena</string>
+    <string name="settings_home_screen_rows">Retci početnog zaslona</string>
+    <string name="settings_home_screen_rows_subtitle">Odaberite redoslijed redaka na početnom zaslonu</string>
+    <string name="autosync_setting_title">Automatska sinkronizacija titlova</string>
+    <string name="autosync_setting_description">Uskladi vrijeme odabranih titlova iz dodatka s titlovima ugrađenima u video.</string>
+    <string name="autosync_tolerance_title">Tolerancija automatske sinkronizacije</string>
+    <string name="autosync_tolerance_description">Zadrži izvorno vrijeme kada je potrebna korekcija ovoliko mala ili manja.</string>
+    <string name="autosync_tolerance_off">Isključeno</string>
+    <string name="autosync_tolerance_value">%1$d ms</string>
+    <string name="autosync_thorough_title">Temeljito traženje za automatsku sinkronizaciju</string>
+    <string name="autosync_thorough_description">Nastavi uspoređivati druge titlove i ugrađene zapise radi boljeg podudaranja prije sinkronizacije. Kada je isključeno, ranije se koristi prvo snažno podudaranje. Primjenjuju se samo pouzdana podudaranja.</string>
+    <string name="autosync_label_synced">Automatski sinkronizirano</string>
+    <string name="autosync_status_title">Stanje automatske sinkronizacije</string>
+    <string name="autosync_status_synced">Sinkronizirano</string>
+    <string name="autosync_status_not_needed">Nije potrebno</string>
+    <string name="autosync_status_in_progress">U tijeku</string>
+    <string name="autosync_status_no_fit">Možda se ne podudara</string>
+    <string name="autosync_status_no_reference">Nema ugrađenih titlova</string>
+    <string name="autosync_status_failed">Nije uspjelo</string>
+    <string name="stream_resume_from_time">Nastavi od %1$s</string>
+    <string name="stream_resume_from_percent">Nastavi od %1$d%%</string>
+    <string name="player_disc_titles">Naslovi na disku</string>
+    <string name="player_disc_title_feature">Glavni film · %1$d min</string>
+    <string name="player_disc_title_extra">Dodatak · %1$d min</string>
+    <string name="player_disc_title_subtitles">Titlovi %1$s</string>
+    <string name="player_disc_title_failed">Ovaj naslov nije moguće reproducirati</string>
+    <plurals name="player_disc_title_clips">
+        <item quantity="one">%d isječak</item>
+        <item quantity="few">%d isječka</item>
+        <item quantity="other">%d isječaka</item>
+    </plurals>
     <string name="autoplay_priority_audio_languages_title">Jezici zvuka</string>
     <string name="autoplay_priority_audio_languages_desc">Odaberite jedan ili više jezika. Ako nijedan nije odabran, prihvaća se bilo koji jezik.</string>
     <string name="autoplay_priority_audio_languages_any">Bilo koji</string>
@@ -3299,36 +3421,6 @@
     <string name="notflix_billboard_play_description">Reproduciraj %1$s</string>
     <string name="notflix_billboard_info_description">Više informacija: %1$s</string>
     <string name="notflix_billboard_select">Odaberi naslov %1$d od %2$d</string>
-    <string name="settings_home_screen_rows">Retci početnog zaslona</string>
-    <string name="settings_home_screen_rows_subtitle">Odaberite redoslijed redaka na početnom zaslonu</string>
-    <string name="autosync_setting_title">Automatska sinkronizacija titlova</string>
-    <string name="autosync_setting_description">Uskladi vrijeme odabranih titlova iz dodatka s titlovima ugrađenima u video.</string>
-    <string name="autosync_tolerance_title">Tolerancija automatske sinkronizacije</string>
-    <string name="autosync_tolerance_description">Zadrži izvorno vrijeme kada je potrebna korekcija ovoliko mala ili manja.</string>
-    <string name="autosync_tolerance_off">Isključeno</string>
-    <string name="autosync_tolerance_value">%1$d ms</string>
-    <string name="autosync_thorough_title">Temeljito traženje za automatsku sinkronizaciju</string>
-    <string name="autosync_thorough_description">Nastavi uspoređivati druge titlove i ugrađene zapise radi boljeg podudaranja prije sinkronizacije. Kada je isključeno, ranije se koristi prvo snažno podudaranje. Primjenjuju se samo pouzdana podudaranja.</string>
-    <string name="autosync_label_synced">Automatski sinkronizirano</string>
-    <string name="autosync_status_title">Stanje automatske sinkronizacije</string>
-    <string name="autosync_status_synced">Sinkronizirano</string>
-    <string name="autosync_status_not_needed">Nije potrebno</string>
-    <string name="autosync_status_in_progress">U tijeku</string>
-    <string name="autosync_status_no_fit">Možda se ne podudara</string>
-    <string name="autosync_status_no_reference">Nema ugrađenih titlova</string>
-    <string name="autosync_status_failed">Nije uspjelo</string>
-    <string name="stream_resume_from_time">Nastavi od %1$s</string>
-    <string name="stream_resume_from_percent">Nastavi od %1$d%%</string>
-    <string name="player_disc_titles">Naslovi na disku</string>
-    <string name="player_disc_title_feature">Glavni film · %1$d min</string>
-    <string name="player_disc_title_extra">Dodatak · %1$d min</string>
-    <string name="player_disc_title_subtitles">Titlovi %1$s</string>
-    <string name="player_disc_title_failed">Ovaj naslov nije moguće reproducirati</string>
-    <plurals name="player_disc_title_clips">
-        <item quantity="one">%d isječak</item>
-        <item quantity="few">%d isječka</item>
-        <item quantity="other">%d isječaka</item>
-    </plurals>
     <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
     <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
     <string name="sub_on_rewind">Titlovi pri vraćanju</string>

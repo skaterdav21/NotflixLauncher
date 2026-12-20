@@ -6,6 +6,7 @@
     <string name="type_series">Loạt phim</string>
     <string name="type_series_plural">Loạt phim</string>
     <string name="type_unknown">Không xác định</string>
+
     <string name="web_manage_addons_title">Quản lý tiện ích</string>
     <string name="web_manage_addons_subtitle">Quản lý tiện ích, danh mục và bộ sưu tập</string>
     <string name="web_manage_addons_only_subtitle">Cài đặt hoặc gỡ bỏ tiện ích</string>
@@ -94,18 +95,20 @@
     <string name="web_import_error_source_missing_trakt_id">Bộ sưu tập \"{collection}\", thư mục \"{folder}\", nguồn {index}: thiếu ID danh sách Trakt</string>
     <string name="web_import_success">Đã nhập {count} bộ sưu tập. Đánh giá và nhấn Lưu thay đổi để áp dụng..</string>
     <string name="web_import_invalid_json">JSON không hợp lệ</string>
+
     <string name="home_no_addons">Chưa cài đặt tiện ích nào. Thêm một tiện ích để bắt đầu.</string>
     <string name="home_no_catalog_addons">Chưa cài đặt tiện ích danh mục nào. Cài đặt tiện ích danh mục để xem nội dung.</string>
     <string name="auth_notice_nuvio_logged_out">Bạn đã đăng xuất khỏi Notflix. Vui lòng đăng nhập lại.</string>
     <string name="auth_notice_trakt_logged_out">Bạn đã đăng xuất khỏi Trakt. Vui lòng kết nối lại.</string>
     <string name="error_generic">Đã xảy ra lỗi</string>
+
     <string name="action_retry">Thử lại</string>
     <string name="error_state_generic_issue">Đã xảy ra lỗi.</string>
     <string name="error_state_possible_fix">Gợi ý sửa lỗi: %1$s</string>
     <string name="error_state_fix_retry_soon">thử lại sau.</string>
     <string name="error_state_issue_no_metadata_any_addon">Không thể tải thông tin chi tiết cho ID này vì không có tiện ích nào đã cài đặt trả về siêu dữ liệu.</string>
     <string name="error_state_fix_no_metadata_any_addon">thử tiện ích khác, tắt \"Ưu tiên tiện ích siêu dữ liệu bên ngoài\" trong cài đặt Bố cục hoặc xác nhận rằng tiện ích đã cài đặt hỗ trợ id này.</string>
-    <string name="error_state_prefix_no_supported_metadata">Không có tiện ích đã cài đặt nào hỗ trợ siêu dữ liệu cho </string>
+    <string name="error_state_prefix_no_supported_metadata">"Không có tiện ích đã cài đặt nào hỗ trợ siêu dữ liệu cho "</string>
     <string name="error_state_prefix_no_addon_for_id">Không có tiện ích đã cài đặt nào có thể cung cấp siêu dữ liệu cho id=</string>
     <string name="error_state_fix_no_supported_metadata">cài đặt hoặc cập nhật tiện ích hỗ trợ kiểu nội dung này, rồi thử lại.</string>
     <string name="error_state_prefix_tried_meta_addons">Đã thử các tiện ích siêu dữ liệu:</string>
@@ -132,6 +135,7 @@
     <string name="error_stream_tried_none">Đã thử các tiện ích phát trực tuyến: %1$s. Không có tiện ích nào tìm thấy luồng phát cho id=%2$s (type=%3$s).</string>
     <string name="error_stream_tried_generic">Đã thử các tiện ích phát trực tuyến: %1$s. Không thể tải luồng phát cho id=%2$s (type=%3$s).</string>
     <string name="error_stream_tried_issues">Đã thử các tiện ích phát trực tuyến: %1$s. Không thể tải luồng phát cho id=%2$s (type=%3$s). Lỗi: %4$s.</string>
+
     <string name="continue_watching">Tiếp tục xem</string>
     <string name="cw_upcoming">Sắp phát sóng</string>
     <string name="cw_next_up">Tiếp theo</string>
@@ -173,6 +177,7 @@
     <string name="catalog_from_addon">từ %1$s</string>
     <string name="action_see_all">Xem tất cả</string>
     <string name="action_load_more">Tải thêm</string>
+
     <string name="hero_creator">Nhà sáng tạo: %1$s</string>
     <string name="hero_director">Đạo diễn: %1$s</string>
     <string name="hero_writer">Biên kịch: %1$s</string>
@@ -205,7 +210,9 @@
     <string name="play_manually">Chọn nguồn phát</string>
 
     <string name="detail_added_to_library">Đã thêm vào thư viện</string>
+    <string name="cd_in_library">Trong thư viện</string>
     <string name="detail_removed_from_library">Đã xóa khỏi thư viện</string>
+    <string name="library_added_to_status">Đã thêm vào %1$s</string>
     <string name="detail_episode_marked_watched">Đã đánh dấu đã xem tập này</string>
     <string name="detail_episode_marked_unwatched">Đã đánh dấu chưa xem tập này</string>
     <string name="detail_episode_marked_rewatched">Đã đánh dấu tập phim đã xem lại</string>
@@ -222,6 +229,7 @@
     <string name="detail_marked_episodes_watched">Đã đánh dấu %1$d tập đã xem</string>
     <string name="detail_marked_episodes_unwatched">Đã đánh dấu %1$d tập chưa xem</string>
     <string name="detail_marked_previous_watched">Đã đánh dấu %1$d tập trước đã xem</string>
+
     <string name="playback_unavailable">Không thể phát nội dung</string>
     <string name="playback_unavailable_message">Không có tiện ích nguồn nào phát được nội dung này. Hãy cài đặt trong Cài đặt › Tiện ích (hướng dẫn tại r/NotflixTV).</string>
     <string name="detail_btn_play">Phát</string>
@@ -313,14 +321,17 @@
     <string name="detail_lists_subtitle">Chọn danh sách để thêm nội dung này.</string>
     <string name="action_save">Lưu</string>
     <string name="action_saving">Đang lưu…</string>
+
     <string name="appearance_language">Ngôn ngữ</string>
     <string name="appearance_language_subtitle">Dùng ngôn ngữ khác với hệ thống</string>
     <string name="appearance_language_system">Ngôn ngữ hệ thống</string>
     <string name="appearance_language_dialog_title">Chọn ngôn ngữ</string>
     <string name="appearance_language_restart_hint">Khởi động lại ứng dụng để áp dụng ngôn ngữ mới.</string>
+
     <string name="appearance_font">Phông chữ</string>
     <string name="appearance_font_subtitle">Chọn phông chữ ưu tiên</string>
     <string name="appearance_font_dialog_title">Chọn phông chữ</string>
+
     <string name="appearance_title">Giao diện</string>
     <string name="appearance_subtitle">Chọn màu chủ đề, phông chữ và ngôn ngữ</string>
     <string name="appearance_color_theme">Màu chủ đề</string>
@@ -404,6 +415,7 @@
     <string name="appearance_font_and_language">Phông chữ và ngôn ngữ</string>
     <string name="appearance_font_and_language_subtitle">Chọn phông chữ và ngôn ngữ cho toàn bộ ứng dụng</string>
     <string name="cd_selected">Đã chọn</string>
+
     <string name="about_title">Giới thiệu</string>
     <string name="about_subtitle">Thông tin ứng dụng, cập nhật và liên kết pháp lý</string>
     <string name="about_made_with_love">Được tạo bằng ❤️ bởi Tapframe và bạn bè</string>
@@ -461,6 +473,7 @@
     <string name="licenses_attributions_exoplayer_body">Được dùng làm lõi trình phát lại trên Android. Được cấp phép theo Giấy phép Apache, Phiên bản 2.0.</string>
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
     <string name="licenses_attributions_libmpv_body">Được dùng làm lõi trình phát Android. Phần mã cầu nối libmpv-android được cấp phép theo Giấy phép MIT; mpv/libmpv và các thành phần gốc đi kèm vẫn tuân theo các điều khoản cấp phép ban đầu.</string>
+
     <!-- SettingsScreen categories -->
     <string name="settings_experience">Trải nghiệm</string>
     <string name="settings_account">Tài khoản</string>
@@ -468,7 +481,9 @@
     <string name="settings_layout">Bố cục</string>
     <string name="settings_content_discovery">Nội dung &amp; Khám phá</string>
     <string name="settings_content_discovery_subtitle">Tiện ích, trình mở rộng, danh mục và nguồn khám phá</string>
-    <string name="settings_content_discovery_addons_subtitle">Quản lý tiện ích, thứ tự danh mục và bộ sưu tập</string>
+    <string name="settings_content_discovery_addons_list_subtitle">Cài đặt, xóa và sắp xếp các tiện ích</string>
+    <string name="settings_content_discovery_section_sources">Nguồn</string>
+    <string name="settings_content_discovery_section_home">Trang chủ</string>
     <string name="settings_content_discovery_plugins_subtitle">Quản lý kho lưu trữ và nhà cung cấp luồng phát</string>
     <string name="settings_integration">Tích hợp</string>
     <string name="settings_playback">Phát lại</string>
@@ -489,7 +504,7 @@
     <string name="tracking_simkl_anime_id_kitsu">Ưu tiên Kitsu</string>
     <string name="tracking_simkl_anime_id_tvdb">Ưu tiên TVDB</string>
     <string name="settings_tracking_completion_title">Ngưỡng đã xem</string>
-    <string name="settings_tracking_completion_subtitle">Phần trăm phát lại cần thiết để đánh dấu đã xem một nội dung. Ưu tiên điểm đánh dấu danh đề kết thúc khi có sẵn.</string>
+    <string name="settings_tracking_completion_subtitle">Phần trăm phát lại cần thiết để đánh dấu đã xem một nội dung. Ưu tiên mốc đánh dấu danh đề kết thúc khi có sẵn.</string>
     <string name="settings_tracking_completion_value">%1$s%%</string>
     <string name="settings_tracking_rewatch_title">Theo dõi xem lại</string>
     <string name="settings_tracking_rewatch_subtitle">Ghi nhận các lần xem lại nội dung đã xong hơn 2 ngày trước thành các phiên xem lại riêng biệt trên Simkl, và theo dõi các lần xem đang diễn ra trong Tiếp tục xem.</string>
@@ -636,7 +651,7 @@
     <string name="advanced_compose_highlighter">Bộ tô sáng Compose</string>
     <string name="advanced_compose_highlighter_subtitle">Nhấp nháy viền quanh các thành phần giao diện đang được tái cấu trúc để gỡ lỗi hiệu năng.</string>
     <string name="advanced_clear_cw_cache">Xóa bộ nhớ đệm Tiếp tục xem</string>
-    <string name="advanced_clear_cw_cache_subtitle">Xóa ảnh thu nhỏ, tiêu đề và dữ liệu bổ sung đã lưu trong bộ nhớ đệm của mục Tiếp tục xem.</string>
+    <string name="advanced_clear_cw_cache_subtitle">Xóa ảnh thu nhỏ, tiêu đề và dữ liệu bổ sung đã lưu trong bộ nhớ đệm của mục Tiếp tục xem và kiểm tra lại lịch phát sóng.</string>
     <string name="advanced_clear_cw_cache_done">Đã xóa bộ nhớ đệm</string>
     <string name="advanced_remember_last_profile">Nhớ hồ sơ gần nhất</string>
     <string name="advanced_remember_last_profile_subtitle">Nhớ hồ sơ được chọn lần cuối khi khởi động</string>
@@ -654,6 +669,8 @@
     <string name="settings_mdblist_subtitle">Nhà cung cấp điểm đánh giá bên ngoài</string>
     <string name="settings_animeskip_subtitle">Mốc thời gian bỏ qua phần mở đầu/kết thúc anime</string>
     <string name="settings_debrid_subtitle">Nguồn tài khoản đám mây thử nghiệm</string>
+    <string name="settings_usenet_subtitle">Nhà cung cấp, trình chỉ mục, phát lại và chẩn đoán</string>
+
     <string name="playback_title">Cài đặt phát lại</string>
     <string name="playback_subtitle">Cấu hình phát lại video và tùy chọn phụ đề</string>
     <string name="cd_decrease">Giảm</string>
@@ -711,6 +728,7 @@
     <string name="contributors_show_kofi_qr">Hiển thị mã QR Ko-fi</string>
     <string name="contributors_hide_kofi_qr">Ẩn mã QR Ko-fi</string>
     <string name="contributors_profile_unavailable">Liên kết hồ sơ GitHub không có sẵn.</string>
+
     <string name="playback_section_player_title">Trình phát</string>
     <string name="playback_section_player_title_desc">Trình phát mặc định, lõi bên trong và xử lý khi có lỗi.</string>
     <string name="playback_section_stream_selection">Lựa chọn luồng</string>
@@ -803,6 +821,7 @@
     <string name="playback_player_auto_desc">ExoPlayer cho Phim &amp; Chương trình TV · MPV cho Anime</string>
     <string name="playback_engine_exoplayer_desc">Tương thích tốt nhất với các tính năng hiện có của Notflix.</string>
     <string name="playback_engine_mvplayer_desc">Sử dụng libmpv với các điều khiển hiển thị trên màn hình của Notflix. Tính năng thử nghiệm.</string>
+
     <string name="video_section">Video</string>
     <string name="playback_true_black_letterbox">Viền đen tuyệt đối</string>
     <string name="playback_true_black_letterbox_sub">Không phủ màu các viền đen xung quanh hình ảnh để hiển thị HDR đen tuyệt đối. Vui lòng tắt tính năng này nếu xuất hiện vệt sáng trên các viền đen.</string>
@@ -967,6 +986,7 @@
 
     <string name="autoplay_preload_next_episode">Tải trước nguồn tập tiếp theo</string>
     <string name="autoplay_preload_next_episode_sub">Bắt đầu tìm kiếm nguồn phát trong nền trước khi nút tập tiếp theo xuất hiện.</string>
+
     <string name="autoplay_reuse_last_link">Dùng lại liên kết cuối</string>
     <string name="autoplay_reuse_last_link_sub">Tự động phát luồng hoạt động gần nhất cho cùng một phim điện ảnh/tập phim khi bộ nhớ đệm vẫn còn hiệu lực.</string>
     <string name="autoplay_last_link_cache">Thời gian lưu bộ nhớ đệm liên kết cuối</string>
@@ -1023,6 +1043,7 @@
     <string name="autoplay_regex_matches">Khớp với tên/tiêu đề/mô tả/tiện ích/url luồng. Ví dụ: 4K|2160p|Remux</string>
     <string name="autoplay_regex_presets">Mẫu có sẵn</string>
     <string name="autoplay_invalid_regex">Mẫu biểu thức chính quy không hợp lệ</string>
+
     <string name="layout_title">Cài đặt bố cục</string>
     <string name="layout_subtitle">Điều chỉnh bố cục trang chủ, nội dung hiển thị và cách hiển thị poster.</string>
     <string name="layout_classic">Giao diện cổ điển</string>
@@ -1223,6 +1244,7 @@
     <string name="layout_card_radius">Bo tròn góc</string>
     <string name="layout_reset_default">Đặt lại mặc định</string>
     <string name="layout_custom">Tùy chỉnh</string>
+
     <!-- Custom Poster URL -->
     <string name="layout_custom_poster_title">Nguồn poster tùy chỉnh</string>
     <string name="layout_custom_poster_description">Cung cấp mẫu URL poster từ một dịch vụ bên ngoài. Nếu một biến giữ chỗ không có giá trị cho tiêu đề cụ thể, poster gốc sẽ được sử dụng thay thế.</string>
@@ -1230,6 +1252,7 @@
     <string name="layout_custom_poster_active">✓ Nguồn poster tùy chỉnh đang hoạt động</string>
     <string name="layout_custom_poster_qr">Thiết lập qua điện thoại</string>
     <string name="custom_poster_qr_instruction">Quét mã QR bằng điện thoại để dán mẫu URL poster</string>
+
     <!-- Custom Poster URL - Screen Toggles -->
     <string name="layout_custom_poster_screen_home">Trang chủ</string>
     <string name="layout_custom_poster_screen_continue_watching">Tiếp tục xem</string>
@@ -1238,9 +1261,12 @@
     <string name="layout_custom_poster_screen_search">Tìm kiếm</string>
     <string name="layout_custom_poster_screen_details">Màn hình chi tiết</string>
     <string name="layout_custom_poster_screen_tv_recommendations">Đề xuất TV</string>
+
     <!-- Custom Poster Web Page -->
     <string name="layout_always_show_landscape_clearlogo">Luôn dùng phông nền kèm logo cho poster ngang</string>
     <string name="layout_always_show_landscape_clearlogo_sub">Bỏ qua poster ngang từ tiện ích và thay thế bằng phông nền có chèn lớp phủ logo trong suốt.</string>
+    <string name="layout_show_library_badge">Hiển thị nhãn \"Trong thư viện\"</string>
+    <string name="layout_show_library_badge_sub">Đánh dấu poster các nội dung trong thư viện của bạn bằng biểu tượng dấu trang.</string>
     <string name="layout_hero_description_auto_scroll">Tự động cuộn phần mô tả</string>
     <string name="layout_hero_description_auto_scroll_sub">Cuộn chậm các phần mô tả dài trên Trang chủ thay vì cắt ngắn.</string>
     <string name="web_custom_poster_title">Nguồn poster tùy chỉnh</string>
@@ -1266,6 +1292,8 @@
     <string name="web_subtitle_font_added">Đã thêm vào TV</string>
     <string name="web_subtitle_font_error">Không thể nhập phông chữ này. Chọn tệp .ttf hoặc .otf hợp lệ có dung lượng dưới 10 MB.</string>
     <string name="web_subtitle_font_connection_error">Lỗi kết nối</string>
+
+
     <string name="mdblist_name">MDBList</string>
     <string name="mdblist_tracking_description">Đồng bộ lịch sử đã xem và tiến trình phát lại trên các thiết bị</string>
     <string name="mdblist_connected_as">Đã kết nối với %1$s</string>
@@ -1287,6 +1315,7 @@
     <string name="mdblist_rate_limited">Đã đạt giới hạn yêu cầu của MDBList. Quá trình đồng bộ sẽ tiếp tục sau khi giới hạn được đặt lại.</string>
     <string name="mdblist_revoke_failed">Đã ngắt kết nối trên thiết bị này. Vui lòng xóa ứng dụng trong phần cài đặt tài khoản MDBList để thu hồi quyền truy cập.</string>
     <string name="mdblist_title">Điểm đánh giá MDBList</string>
+    <string name="mdblist_subtitle">Cấu hình điểm đánh giá bên ngoài hiển thị ở khu vực nổi bật</string>
     <string name="mdblist_enable_title">Bật điểm đánh giá MDBList</string>
     <string name="mdblist_enable_subtitle">Lấy điểm đánh giá từ các nhà cung cấp bên ngoài trên màn hình chi tiết siêu dữ liệu</string>
     <string name="mdblist_api_key_title">Mã khóa API</string>
@@ -1306,6 +1335,7 @@
     <string name="mdblist_library_lists_summary">%1$d trong số %2$d được hiển thị</string>
     <string name="tracking_mdblist_features_title">Tính năng MDBList</string>
     <string name="tracking_mdblist_features_subtitle">Cài đặt riêng cho MDBList</string>
+
     <string name="debrid_title">Dịch vụ liên kết</string>
     <string name="debrid_subtitle">Kết nối tài khoản để truy cập liên kết và thư viện nội dung</string>
     <string name="debrid_experimental_notice">Các tích hợp này đang thử nghiệm và có thể được giữ lại, thay đổi hoặc gỡ bỏ sau này.</string>
@@ -1388,6 +1418,7 @@
     <string name="debrid_stream_release_groups_required">Nhóm phát hành bắt buộc</string>
     <string name="debrid_stream_release_groups_excluded">Nhóm phát hành loại trừ</string>
     <string name="debrid_stream_release_groups_input_subtitle">Nhập mỗi nhóm trên một dòng</string>
+
     <string name="debrid_formatter_title">Trình chỉnh sửa web</string>
     <string name="debrid_formatter_subtitle">Cấu hình cách hiển thị nguồn, bộ lọc và sắp xếp trên thiết bị khác.</string>
     <string name="debrid_formatter_configure">Mở trình chỉnh sửa web</string>
@@ -1431,6 +1462,7 @@
     <string name="streams_size">DUNG LƯỢNG %1$s</string>
     <string name="action_import">Nhập</string>
     <string name="action_delete">Xóa</string>
+
     <!-- Anime-Skip -->
     <string name="animeskip_title">Anime Skip</string>
     <string name="animeskip_subtitle">Cấu hình ID máy khách Anime Skip để bỏ qua phần mở đầu/đoạn kết anime</string>
@@ -1443,6 +1475,7 @@
     <string name="animeskip_dialog_placeholder">Nhập ID máy khách</string>
     <string name="animeskip_invalid_client_id">ID máy khách không hợp lệ</string>
     <string name="action_clear">Xóa</string>
+
     <string name="tmdb_title">Bổ sung dữ liệu TMDB</string>
     <string name="tmdb_subtitle">Chọn trường dữ liệu nào sẽ lấy từ TMDB</string>
     <string name="tmdb_enable_title">Bật bổ sung dữ liệu TMDB</string>
@@ -1475,7 +1508,9 @@
     <string name="tmdb_more_like_this_subtitle">Phông nền phim đề xuất từ TMDB trên trang chi tiết</string>
     <string name="tmdb_collections_title">Bộ sưu tập</string>
     <string name="tmdb_collections_subtitle">Bộ sưu tập phim TMDB theo thứ tự phát hành</string>
+
     <string name="tmdb_language_dialog_title">Ngôn ngữ TMDB</string>
+
     <string name="trakt_description">Đồng bộ danh sách muốn xem, tiến độ xem, tiếp tục xem, nhật ký phát lại và danh sách cá nhân với Trakt.</string>
     <string name="trakt_connected_as">Đã kết nối với %1$s</string>
     <string name="trakt_awaiting_instruction">Vào trakt.tv/activate và nhập mã này:</string>
@@ -1526,6 +1561,7 @@
     <string name="trakt_cw_window_subtitle">Chọn mức độ hoạt động Trakt hiển thị trong Tiếp tục Xem.</string>
     <string name="trakt_all_history">Toàn bộ lịch sử</string>
     <string name="trakt_days_format">%1$d ngày</string>
+
     <string name="debug_title">Gỡ lỗi</string>
     <string name="debug_subtitle">Công cụ dành cho nhà phát triển và cờ tính năng (chỉ dành cho bản gỡ lỗi)</string>
     <string name="debug_section_popup">Cửa sổ bật lên/ Hộp thoại kiểm tra</string>
@@ -1565,6 +1601,7 @@
     <string name="debug_generate_library_placeholder">Số lượng mục</string>
     <string name="debug_generate_library_button">Tạo</string>
     <string name="debug_generating_library">Đang tạo\u2026</string>
+
     <string name="profile_title">Hồ sơ</string>
     <string name="profile_subtitle">Quản lý hồ sơ người dùng cho tài khoản này</string>
     <string name="profile_manage_button">Quản lý hồ sơ</string>
@@ -1640,6 +1677,8 @@
     <string name="profile_pin_overlay_mismatch">Mã PIN không khớp. Nhập lại mã PIN mới.</string>
     <string name="profile_pin_overlay_forgot_hint">Quên mã PIN? Vui lòng đặt lại mã PIN từ tài khoản Notflix trên trang web Notflix.</string>
     <string name="profile_pin_overlay_back_hint">Nhấn quay lại để hủy</string>
+
+
     <!-- Essential addon setup wizard -->
     <string name="essential_addon_setup_title">Thiết lập tiện ích</string>
     <string name="essential_addon_setup_subtitle">Cài đặt một tiện ích để bắt đầu phát luồng. Bạn có thể thêm các tiện ích khác sau trong mục Tiện ích.</string>
@@ -1700,6 +1739,7 @@
     <string name="addon_confirm_total_addons">Tổng tiện ích: %1$d</string>
     <string name="addon_confirm_total_catalogs">Tổng danh mục: %1$d</string>
     <string name="addon_catalogs_types">Danh mục: %1$d - Loại: %2$s</string>
+
     <string name="catalog_order_title">Sắp xếp lại danh mục Trang chủ</string>
     <string name="catalog_order_subtitle">Kiểm soát thứ tự hàng danh mục trên Trang chủ (Cổ điển + Hiện đại + Lưới).</string>
     <string name="catalog_order_follow_addons">Theo thứ tự các tiện ích</string>
@@ -1708,6 +1748,11 @@
     <string name="catalog_order_disabled_on_home">Đã tắt trên Trang chủ</string>
     <string name="catalog_order_enable">Bật</string>
     <string name="catalog_order_disable">Tắt</string>
+    <string name="catalog_order_pinned">Đã ghim</string>
+    <string name="catalog_order_pinned_to_top">Đã ghim lên đầu</string>
+    <string name="catalog_order_pin_to_move_toast">Bỏ ghim lên đầu khỏi bộ sưu tập để di chuyển</string>
+
+
     <string name="stream_retry">Thử lại</string>
     <string name="stream_no_streams">Không tìm thấy luồng</string>
     <string name="stream_no_streams_hint">Thử cài đặt thêm tiện ích để tìm luồng phát</string>
@@ -1754,6 +1799,7 @@
     <string name="stream_player_external">Bên ngoài</string>
     <string name="stream_filter_all">Tất cả</string>
     <string name="stream_episode_label">M%1$d T%2$d</string>
+
     <string name="player_no_external_player">Không tìm thấy trình phát bên ngoài</string>
     <string name="player_loading_preparing">Đang chuẩn bị luồng…</string>
     <string name="player_loading_detecting_format">Đang nhận diện định dạng luồng…</string>
@@ -1782,6 +1828,7 @@
     <string name="subtitle_timing_press_back_cancel">Nhấn Quay lại để hủy</string>
     <string name="subtitle_timing_captured_at">Ghi nhận lúc %1$s</string>
     <string name="subtitle_timing_capturing">Đang ghi nhận…</string>
+
     <!-- ParentalGuideOverlay -->
     <string name="parental_nudity">Cảnh khỏa thân</string>
     <string name="parental_violence">Bạo lực</string>
@@ -1799,6 +1846,8 @@
     <string name="player_error_title">Lỗi phát lại</string>
     <string name="player_go_back">Quay lại</string>
     <string name="player_switch_to_mpv">Chuyển sang trình phát MPV</string>
+    <string name="player_play_without_audio">Phát không có âm thanh</string>
+    <string name="player_audio_unavailable_hint">Không thể giải mã bản âm thanh của luồng này vì thiếu khóa DRM. Bạn vẫn có thể xem video không có âm thanh.</string>
     <string name="player_report_issue">Báo cáo lỗi</string>
     <string name="player_report_issue_sending">Đang gửi báo cáo phát lại...</string>
     <string name="player_report_issue_sending_button">Đang gửi...</string>
@@ -1816,6 +1865,8 @@
     <string name="player_more_aspect_ratio">Tỉ lệ khung hình</string>
     <string name="player_more_open_external">Mở bằng trình phát bên ngoài</string>
     <string name="player_error_no_stream_url">Chưa cung cấp URL luồng phát</string>
+
+
     <string name="stream_info_section_source">NGUỒN</string>
     <string name="stream_info_section_file">TỆP</string>
     <string name="stream_info_section_video">VIDEO</string>
@@ -1824,6 +1875,7 @@
     <string name="stream_info_filename">Tên tệp</string>
     <string name="stream_info_size">Dung lượng</string>
     <string name="stream_info_codec">Codec</string>
+    <string name="stream_info_dolby_vision">Dolby Vision</string>
     <string name="stream_info_resolution">Độ phân giải</string>
     <string name="stream_info_frame_rate">Tốc độ khung hình</string>
     <string name="stream_info_bitrate">Bitrate</string>
@@ -1837,10 +1889,12 @@
     <string name="stream_info_subtitle_source_addon">Tiện ích</string>
     <string name="stream_info_subtitle_source_embedded">Nhúng</string>
     <string name="stream_info_player_engine">Lõi trình phát</string>
+
     <string name="sources_title">Nguồn</string>
     <string name="sources_close">Đóng</string>
     <string name="sources_playing">Đang phát</string>
     <string name="sources_no_streams">Không tìm thấy luồng</string>
+
     <string name="episodes_panel_close">Đóng</string>
     <string name="episodes_panel_back">Quay lại</string>
     <string name="episodes_panel_no_streams">Không tìm thấy luồng</string>
@@ -1856,6 +1910,7 @@
     <string name="player_aspect_tunneling_unavailable">Không khả dụng khi phát lại qua đường hầm</string>
     <string name="player_aspect_mode_slight_zoom">Thu phóng nhẹ</string>
     <string name="player_aspect_mode_cinema_zoom">Thu phóng điện ảnh</string>
+
     <string name="audio_dialog_title">Âm thanh</string>
     <string name="audio_delay_label">Độ trễ âm thanh</string>
     <string name="audio_delay_range">Khoảng: %1$.2fs đến %2$.2fs</string>
@@ -1878,6 +1933,7 @@
     <string name="audio_downmix_lfe_level_off">Tắt</string>
     <string name="audio_downmix_lfe_level_half">50%</string>
     <string name="audio_downmix_lfe_level_full">100%</string>
+
     <string name="subtitle_dialog_title">Phụ đề</string>
     <string name="subtitle_loading_addon">Đang tải phụ đề từ tiện ích\u2026</string>
     <string name="subtitle_no_subtitles_found">Không tìm thấy phụ đề</string>
@@ -1912,6 +1968,7 @@
     <string name="pause_cast_label">Diễn viên</string>
     <string name="pause_back_to_details">Quay lại chi tiết</string>
     <string name="pause_as_character">vai %1$s</string>
+
     <!-- PostPlayOverlay -->
     <string name="next_episode_label">Tập tiếp theo</string>
     <string name="next_episode_finding_source">Đang tìm nguồn…</string>
@@ -2105,9 +2162,11 @@
     <string name="cloud_library_type_usenet">Usenet</string>
     <string name="cloud_library_type_web">Web</string>
     <string name="cloud_library_type_files">Tệp</string>
+
     <!-- Cloud library repository errors -->
     <string name="cloud_library_error_provider_unavailable">Thư viện đám mây không khả dụng với %1$s</string>
     <string name="cloud_library_error_disabled">Thư viện đám mây đang tắt</string>
+
     <!-- AccountSettingsContent -->
     <string name="account_loading">Đang tải\u2026</string>
     <string name="account_sync_description">Đồng bộ thư viện, tiến độ xem, tiện ích và trình mở rộng trên nhiều thiết bị.</string>
@@ -2130,6 +2189,7 @@
     <string name="account_signed_in_as">Đã đăng nhập bằng</string>
     <string name="account_generate_sync_signed_in_desc">Tạo một mã để các thiết bị khác có thể đồng bộ với tài khoản này.</string>
     <string name="account_unknown_device">Thiết bị không rõ</string>
+
     <string name="auth_signin_title">Đăng nhập</string>
     <string name="auth_signin_tv_disabled">Tính năng nhập email/mật khẩu trên TV đã bị tắt. Tiếp tục bằng cách đăng nhập qua mã QR.</string>
     <string name="auth_signin_qr_btn">Tiếp tục bằng mã QR</string>
@@ -2196,6 +2256,7 @@
     <string name="auth_qr_back">Quay lại</string>
     <string name="auth_qr_terms_prefix">Bằng việc đăng ký / đăng nhập, tôi đồng ý với</string>
     <string name="auth_qr_terms_link">Điều khoản sử dụng</string>
+
     <string name="sync_generate_title">Tạo mã đồng bộ</string>
     <string name="sync_generate_subtitle">Tạo mã PIN để bảo vệ mã đồng bộ. Chia sẻ mã với các thiết bị khác.</string>
     <string name="sync_generate_code_label">Mã đồng bộ của bạn</string>
@@ -2205,6 +2266,7 @@
     <string name="sync_generate_pin_placeholder">Nhập mã PIN</string>
     <string name="sync_generate_generating">Đang tạo\u2026</string>
     <string name="sync_generate_code_btn">Tạo mã</string>
+
     <string name="sync_claim_title">Liên kết thiết bị</string>
     <string name="sync_claim_subtitle">Nhập mã đồng bộ và mã PIN từ thiết bị khác của bạn để liên kết thiết bị này.</string>
     <string name="sync_claim_success">Liên kết thiết bị thành công! Tiện ích và trình mở rộng của bạn sẽ đồng bộ ngay bây giờ.</string>
@@ -2214,6 +2276,7 @@
     <string name="sync_claim_pin_label">Mã PIN</string>
     <string name="sync_claim_pin_placeholder">Nhập mã PIN</string>
     <string name="sync_claim_linking">Đang liên kết\u2026</string>
+
     <string name="plugin_readonly_notice">Đang dùng trình mở rộng của hồ sơ chính và không thể thay đổi</string>
     <string name="plugin_repositories_section">Kho lưu trữ (%1$d)</string>
     <string name="plugin_providers_section">Nhà cung cấp (%1$d)</string>
@@ -2256,6 +2319,7 @@
     <string name="plugin_test_no_results">Không tìm thấy kết quả nào</string>
     <string name="plugin_test_found_streams">Đã tìm thấy %1$d luồng</string>
     <string name="plugin_version">Phiên bản %1$s</string>
+
     <string name="profile_selection_title">Ai đang xem?</string>
     <string name="profile_selection_subtitle">Chọn hồ sơ để tiếp tục</string>
     <string name="profile_selection_hint">Sử dụng phím điều hướng để chọn hồ sơ</string>
@@ -2266,18 +2330,23 @@
     <string name="profile_delete_confirm_subtitle">Thao tác này sẽ xóa vĩnh viễn hồ sơ và toàn bộ dữ liệu của hồ sơ, bao gồm thư viện, lịch sử xem và cài đặt tiện ích. Không thể hoàn tác.</string>
     <string name="profile_delete_btn">Xóa hồ sơ</string>
     <string name="profile_saving">Đang lưu…</string>
+
     <string name="cast_detail_error">Đã xảy ra lỗi</string>
     <string name="cast_detail_retry">Thử lại</string>
     <string name="cast_detail_filmography">Sự nghiệp</string>
+    <string name="cast_detail_filter_all">Tất cả</string>
     <string name="cast_detail_born">Sinh: %1$s</string>
     <string name="cast_detail_born_died">Sinh: %1$s — †%2$s</string>
     <string name="cast_detail_age">%1$d tuổi</string>
+
     <string name="catalog_see_all_from">từ %1$s</string>
     <string name="catalog_see_all_empty_title">Không có mục nào</string>
     <string name="catalog_see_all_empty_subtitle">Thử danh mục khác hoặc quay lại sau</string>
+
     <string name="layout_selection_welcome">Chào mừng đến Notflix</string>
     <string name="layout_selection_subtitle">Chọn bố cục màn hình chính</string>
     <string name="layout_selection_continue">Tiếp tục</string>
+
     <string name="update_title">Cập nhật ứng dụng</string>
     <string name="update_available">Có bản cập nhật mới</string>
     <string name="update_download">Tải xuống</string>
@@ -2296,11 +2365,13 @@
     <string name="account_linked_devices">Thiết bị đã liên kết (%1$d)</string>
     <string name="account_no_linked_devices">Không có thiết bị đã liên kết</string>
     <string name="account_unlink">Hủy liên kết</string>
+
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Đang tải điểm đánh giá các tập phim...</string>
     <string name="ratings_unavailable">Điểm đánh giá tập phim không có sẵn.</string>
     <string name="ratings_load_error">Không thể tải điểm đánh giá các tập phim.</string>
     <string name="ratings_season_summary">Mùa %1$d - %2$d tập</string>
+
     <!-- SearchDiscoverSection -->
     <string name="discover_title">Khám phá</string>
     <string name="discover_load_more">Tải thêm</string>
@@ -2314,8 +2385,11 @@
     <string name="discover_empty_no_catalog_subtitle">Chọn danh mục khám phá để duyệt</string>
     <string name="discover_empty_no_content_title">Không tìm thấy nội dung</string>
     <string name="discover_empty_no_content_subtitle">Thử thể loại hoặc danh mục khác</string>
+
     <!-- AddonManagerScreen -->
+
     <!-- PluginScreen -->
+
     <!-- ProfileSettingsContent -->
 
     <!-- PlaybackAudioSettings -->
@@ -2347,10 +2421,12 @@
     <string name="update_optimized_install_message_reopens">Khi bật cài đặt tối ưu hóa, ứng dụng sẽ đóng trong khi Android cài đặt và tối ưu hóa bản cập nhật, và không thể mở cho đến khi hoàn tất. Quá trình này có thể mất khoảng một phút. Đây là bình thường: ứng dụng sẽ tự mở lại khi hoàn tất.</string>
     <string name="update_use_system_installer">Sử dụng trình cài đặt Android không tối ưu hóa</string>
     <string name="update_ignore">Bỏ qua</string>
+
     <!-- Update flow errors -->
     <string name="update_error_check_failed">Không thể kiểm tra cập nhật</string>
     <string name="update_error_download_failed">Tải xuống thất bại</string>
     <string name="update_error_apk_missing">Không tìm thấy tệp đã tải xuống</string>
+
     <!-- Profile PIN errors -->
     <string name="profile_pin_save_error">Không thể lưu mã PIN. Vui lòng thử lại.</string>
     <string name="profile_pin_locked">Hồ sơ đã bị khóa. Vui lòng thử lại sau %1$ds.</string>
@@ -2358,20 +2434,32 @@
     <string name="profile_pin_verify_error">Không thể xác thực mã PIN. Vui lòng thử lại.</string>
     <string name="profile_pin_incorrect">Mã PIN hiện tại không đúng.</string>
     <string name="profile_pin_current_required">Hồ sơ này đã có mã PIN. Nhập mã PIN hiện tại để thay đổi.</string>
+
     <!-- Account Screen -->
+
     <!-- Sync screens -->
+
     <!-- Search -->
     <string name="discover_disabled_title">Khám phá đã bị tắt</string>
     <string name="discover_disabled_subtitle">Bật Khám phá trong phần cài đặt Bố cục</string>
+
     <!-- Library -->
+
     <!-- Error messages (shared) -->
     <string name="error_network_required">Kết nối với Wi-Fi hoặc mạng có dây để sử dụng tính năng này</string>
     <string name="error_server_ports_unavailable">Không thể khởi động máy chủ. Tất cả các cổng đều đang được sử dụng.</string>
+
     <!-- Plugin errors -->
     <string name="plugin_repo_added_with_providers">Đã thêm %1$s với %2$d nhà cung cấp</string>
     <string name="plugin_repo_removed">Kho lưu trữ đã bị xóa</string>
     <string name="plugin_repo_refreshed">Kho lưu trữ đã làm mới</string>
+    <string name="plugin_repo_delete_confirm_title">Xóa kho lưu trữ?</string>
+    <string name="plugin_repo_delete_confirm_message">Bạn có chắc chắn muốn xóa không?</string>
+    <string name="plugin_repo_delete_no">Không</string>
+    <string name="plugin_repo_delete_yes">Có</string>
+
     <!-- Trakt errors -->
+
     <string name="trakt_error_code_expired">Mã thiết bị đã hết hạn. Vui lòng bắt đầu lại.</string>
     <string name="trakt_error_code_used">Mã thiết bị đã được sử dụng. Vui lòng bắt đầu lại.</string>
     <string name="trakt_error_denied">Đã từ chối cấp quyền trên Trakt.</string>
@@ -2394,18 +2482,26 @@
     <string name="trakt_status_rate_limited_slowing_polling">Bị giới hạn tần suất, đang giảm tốc độ vấn tin...</string>
     <string name="trakt_user_fallback">Người dùng Trakt</string>
     <string name="trakt_error_failed_start">Không thể bắt đầu xác thực Trakt</string>
+
     <!-- General errors -->
     <string name="error_unknown">Lỗi không xác định</string>
     <string name="addon_error_not_found">Không tìm thấy tiện ích</string>
+
     <!-- Account errors -->
+
     <!-- Search errors -->
+
     <!-- Home errors -->
     <string name="home_error_no_catalog_addons">Không có tiện ích danh mục đã cài đặt</string>
+
     <!-- Player errors -->
     <string name="player_error_failed_start_torrent">Không thể khởi động torrent: %1$s</string>
+
     <!-- Playback subtitle settings -->
+
     <string name="ratings_season_label">M%1$d</string>
     <string name="ratings_episode_label">T%1$d</string>
+
     <string name="cd_play">Phát</string>
     <string name="cd_pause">Tạm dừng</string>
     <string name="cd_subtitles">Phụ đề</string>
@@ -2429,6 +2525,7 @@
     <string name="cd_loading_logo">Logo đang tải</string>
     <string name="cd_move_up">Chuyển lên</string>
     <string name="cd_move_down">Chuyển xuống</string>
+    <string name="cd_reorder">Sắp xếp lại</string>
     <string name="cd_edit">Sửa</string>
     <string name="cd_delete">Xóa</string>
     <string name="cd_qr_code">Mã QR</string>
@@ -2456,10 +2553,12 @@
     <string name="cd_collapse">Thu gọn %1$s</string>
     <string name="cd_qr_login">Mã QR đăng nhập</string>
     <string name="cd_nuvio">Notflix</string>
+
     <string name="debug_signin_success">Đăng nhập thành công</string>
     <string name="debug_generate_description">Mục %1$s được tạo để gỡ lỗi #%2$d</string>
     <string name="debug_generate_result_failed">Thất bại: %1$s</string>
     <string name="debug_generate_library_result_added">Đã thêm %1$d mục vào thư viện</string>
+
     <!-- Collection Management -->
     <string name="collections_header">Bộ sưu tập</string>
     <string name="collections_delete_confirm_title">Xóa Bộ sưu tập?</string>
@@ -2497,9 +2596,21 @@
     <string name="collections_valid_summary">%1$d bộ sưu tập, %2$d thư mục</string>
     <string name="collections_confirm_import">Xác nhận nhập</string>
     <string name="collections_folder_count">%1$d thư mục</string>
+    <string name="collections_pinned">Đã ghim</string>
+
     <!-- Collection Editor -->
     <string name="collections_editor_row_title">Tiêu đề hàng</string>
     <string name="collections_editor_save">Lưu</string>
+    <string name="collections_editor_unsaved_title">Lưu thay đổi?</string>
+    <string name="collections_editor_unsaved_subtitle">Bạn có thay đổi chưa được lưu trong bộ sưu tập này.</string>
+    <string name="collections_editor_unsaved_incomplete_title">Thay đổi chưa lưu</string>
+    <string name="collections_editor_unsaved_missing_title_and_folder">Nhập tiêu đề và thêm ít nhất một thư mục để lưu bộ sưu tập này.</string>
+    <string name="collections_editor_unsaved_missing_title">Nhập tiêu đề bộ sưu tập để lưu thay đổi của bạn.</string>
+    <string name="collections_editor_unsaved_missing_folder">Thêm ít nhất một thư mục để lưu bộ sưu tập này.</string>
+    <string name="collections_editor_folder_unsaved_title">Lưu thay đổi thư mục?</string>
+    <string name="collections_editor_folder_unsaved_subtitle">Bạn có thay đổi chưa được lưu trong thư mục này.</string>
+    <string name="collections_editor_folder_unsaved_incomplete_title">Thay đổi thư mục chưa lưu</string>
+    <string name="collections_editor_folder_unsaved_missing_source">Thêm ít nhất một nguồn để lưu thư mục này.</string>
     <string name="collections_editor_backdrop">Ảnh phông nền</string>
     <string name="collections_editor_pin_above">Ghim phía trên các danh mục</string>
     <string name="collections_editor_pin_above_desc">Hiển thị bộ sưu tập này phía trên tất cả danh mục trang chủ thông thường. Các bộ sưu tập được ghim sẽ theo thứ tự tạo bộ sưu tập.</string>
@@ -2728,8 +2839,10 @@
     <string name="cast_error_load_details_for">Không thể tải chi tiết của %1$s</string>
     <string name="tmdb_entity_error_load_named">Không thể tải %1$s</string>
     <string name="tmdb_entity_error_load">Không thể tải dữ liệu TMDB.</string>
+
     <!-- Catalog see-all fallback -->
     <string name="catalog_see_all_title_fallback">Danh mục</string>
+
     <!-- Collection editor: emoji categories -->
     <string name="collections_editor_emoji_category_streaming">Phát trực tuyến</string>
     <string name="collections_editor_emoji_category_genres">Thể loại</string>
@@ -2770,8 +2883,10 @@
     <string name="autoplay_regex_preset_english">Tiếng Anh</string>
     <string name="autoplay_regex_preset_no_cam_ts">Loại bỏ CAM/TS</string>
     <string name="autoplay_regex_preset_no_remux_hdr">Loại bỏ REMUX/HDR</string>
+
     <!-- Playback settings sections -->
     <string name="playback_player_internal_desc">Sử dụng trình phát tích hợp của Notflix TV</string>
+
     <!-- Player runtime: torrent overlay + tracks -->
     <string name="player_torrent_peer_info">%1$d seed · %2$d peer</string>
     <string name="player_torrent_buffered_status">Đã đệm %1$s · %2$s · %3$s</string>
@@ -2784,6 +2899,7 @@
     <string name="player_torrent_loading_status">%1$s đã tải xuống · %2$s · %3$s</string>
     <string name="player_track_audio_fallback">Âm thanh %1$d</string>
     <string name="player_track_subtitle_fallback">Phụ đề %1$d</string>
+
     <!-- Player runtime: error recovery -->
     <string name="player_error_stream_blocked">\n\nNguồn phát bị chặn hoặc bị hạn chế. Vui lòng thử một nguồn khác.</string>
     <string name="player_error_stream_removed">\n\nLiên kết luồng đã hết hạn hoặc bị xóa. Vui lòng thử một nguồn khác.</string>
@@ -2802,6 +2918,7 @@
     <string name="subtitle_timing_load_lines_failed">Không thể tải các dòng phụ đề.</string>
     <string name="subtitle_download_failed_http">Tải phụ đề thất bại (HTTP %1$d)</string>
     <string name="subtitle_download_empty_content">Nội dung tải xuống của phụ đề trống.</string>
+
     <!-- Collection import errors -->
     <string name="collections_import_error_empty_input">Dữ liệu đầu vào trống</string>
     <string name="collections_import_error_expected_array">Định dạng không hợp lệ: yêu cầu một mảng</string>
@@ -2819,6 +2936,7 @@
     <string name="collections_import_error_missing_tmdb_type">Bộ sưu tập \"%1$s\", thư mục \"%2$s\", nguồn %3$d: thiếu loại nguồn TMDB</string>
     <string name="collections_import_error_missing_trakt_list_id">Bộ sưu tập \"%1$s\", thư mục \"%2$s\", nguồn %3$d: thiếu ID danh sách Trakt</string>
     <string name="collections_import_error_json_parse">Lỗi phân tích cú pháp JSON: %1$s</string>
+
     <!-- Library messages -->
     <string name="library_synced">Thư viện đã được đồng bộ</string>
     <string name="library_error_refresh_failed">Không thể làm mới thư viện</string>
@@ -2885,6 +3003,7 @@
     <string name="cd_simkl_qr">Mã QR kích hoạt Simkl</string>
     <string name="cd_simkl_logo">Logo Simkl</string>
     <string name="trakt_error_mark_watched_failed">Không thể đánh dấu đã xem trên Trakt (%1$d)</string>
+
     <!-- Detail / poster options errors -->
     <string name="detail_error_update_library_failed">Không thể cập nhật thư viện</string>
     <string name="detail_error_load_lists_failed">Không thể tải danh sách</string>
@@ -2893,9 +3012,11 @@
     <string name="detail_error_update_episode_watched_failed">Không thể cập nhật trạng thái đã xem của tập phim</string>
     <string name="poster_options_error_load_lists_failed">Không thể tải danh sách</string>
     <string name="poster_options_error_update_lists_failed">Không thể cập nhật danh sách</string>
+
     <!-- Search errors -->
     <string name="search_error_load_addons_failed">Không thể tải các tiện ích</string>
     <string name="search_error_failed">Không thể tải danh sách</string>
+
     <!-- Stream / TMDB / addons fallbacks -->
     <string name="stream_unknown">Luồng không xác định</string>
     <string name="stream_embedded_group">Luồng nhúng</string>
@@ -2904,6 +3025,7 @@
     <string name="web_tmdb_company_fallback">Hãng sản xuất TMDB %1$d</string>
     <string name="web_tmdb_collection_fallback">Bộ sưu tập TMDB %1$d</string>
     <string name="web_error_invalid_request_body">Phần chứa dữ liệu yêu cầu không hợp lệ</string>
+
     <!-- Subtitle preferred language fallback -->
 
     <!-- Supporters / contributors / sponsors errors -->
@@ -2917,20 +3039,25 @@
     <!-- Contributor role badges -->
     <string name="contributor_role_translator">Người dịch</string>
     <string name="contributor_role_maintainer">Người bảo trì</string>
+
     <!-- Network / safe API errors -->
     <string name="network_error_empty_response_body">Nội dung phản hồi trống</string>
     <string name="network_error_unknown">Đã xảy ra lỗi không xác định</string>
+
     <!-- Network settings: fast.com errors -->
     <string name="network_fast_error_script_path_missing">fast.com: Không tìm thấy đường dẫn tệp lệnh</string>
     <string name="network_fast_error_token_missing">fast.com: Không tìm thấy token trong gói</string>
+
     <!-- Torrent service / TorrServer binary errors -->
     <string name="torrent_error_start_timeout">Luồng torrent đã không khởi chạy trong vòng %1$ds</string>
+
     <!-- Player runtime: stream / external link errors -->
     <string name="player_torrent_starting_engine">Đang khởi động lõi P2P…</string>
     <string name="player_stream_error_invalid_external_url">URL bên ngoài không hợp lệ</string>
     <string name="player_stream_error_open_external_link_failed">Không thể mở liên kết bên ngoài</string>
     <string name="player_stream_error_invalid_url">URL luồng phát không hợp lệ</string>
     <string name="player_stream_error_missing_content_type">Thiếu loại nội dung</string>
+
     <!-- Meta repository: addon detail error fragments -->
     <string name="meta_error_detail_no_metadata_for_id">không có siêu dữ liệu nào được trả về cho ID này</string>
 
@@ -2942,14 +3069,18 @@
     <string name="stream_error_detail_addon_cleartext_blocked">tiện ích sử dụng kết nối HTTP không an toàn đã bị chặn bởi Android</string>
     <string name="stream_error_detail_addon_request_failed">yêu cầu của tiện ích đã thất bại</string>
     <string name="stream_error_fetch_failed">Không thể tải các luồng phát</string>
+
     <!-- Trakt: paginated fetch + comments -->
     <string name="trakt_library_error_paginated_fetch_failed">Tải dữ liệu phân trang từ Trakt đã thất bại (%1$d)</string>
+
     <!-- Home: poster long-press list picker errors -->
     <string name="home_poster_lists_error_load_failed">Không thể tải danh sách</string>
     <string name="home_poster_lists_error_update_failed">Không thể cập nhật danh sách</string>
+
     <!-- Profile selection: PIN overlay messages -->
     <string name="profile_pin_saved_for_profile">Đã lưu mã PIN cho %1$s.</string>
     <string name="profile_pin_lock_removed_for_profile">Đã gỡ khóa mã PIN cho %1$s. %1$s.</string>
+
     <!-- Trakt: Related / comments / list items error fallbacks -->
     <string name="trakt_related_error_request_failed">Yêu cầu liên quan đến Trakt đã thất bại</string>
     <string name="trakt_comments_error_request_failed">Yêu cầu bình luận trên Trakt đã thất bại</string>
@@ -3003,6 +3134,7 @@
     <string name="debrid_picker_required_release_groups_subtitle">Chỉ hiển thị các nhóm phát hành đã chọn</string>
     <string name="debrid_picker_excluded_release_groups_title">Nhóm phát hành loại trừ</string>
     <string name="debrid_picker_excluded_release_groups_subtitle">Ẩn các nhóm phát hành đã chọn</string>
+
     <!-- Debrid: selection count + size range labels -->
     <string name="debrid_selection_count_any">Tất cả</string>
     <plurals name="debrid_selection_count_value">
@@ -3013,11 +3145,14 @@
     <string name="debrid_size_range_up_to">Đến %1$d GB</string>
     <string name="debrid_size_range_min_plus">Từ %1$d GB</string>
     <string name="debrid_size_range_min_max">%1$d–%2$d GB</string>
+
     <!-- Subtitle selection: unknown language fallback -->
     <string name="subtitle_language_unknown">Không xác định</string>
+
     <!-- External playback keep-alive service -->
     <string name="external_playback_notification_text">Đang phát bằng trình phát bên ngoài</string>
     <string name="external_playback_channel_description">Giữ ứng dụng hoạt động trong khi phát bằng trình phát bên ngoài</string>
+
     <!-- Web config page: Direct Debrid formatter -->
     <string name="web_debrid_title">Cài đặt Direct Debrid</string>
     <string name="web_debrid_intro_title">Tùy chỉnh các luồng Debrid</string>
@@ -3037,10 +3172,12 @@
     <string name="web_debrid_preset_detailed">Mẫu chi tiết</string>
     <string name="web_debrid_save_settings">Lưu cài đặt</string>
     <string name="web_debrid_status_load_error">Không thể tải cài đặt Debrid</string>
+
     <!-- Web config pages: shared save status -->
     <string name="web_status_saving">Đang lưu…</string>
     <string name="web_status_saved_streams">Đã lưu. Các luồng mới sẽ sử dụng những cài đặt này.</string>
     <string name="web_status_could_not_save">Không thể lưu</string>
+
     <!-- Web config page: stream badge import status -->
     <string name="web_stream_badge_importing">Đang nhập…</string>
     <string name="web_stream_badge_imported">Đã nhập URL nhãn.</string>
@@ -3050,6 +3187,7 @@
     <string name="web_stream_badge_error_url_required">Nhập URL chuỗi JSON của nhãn</string>
     <string name="web_stream_badge_error_url_scheme">URL nhãn phải bắt đầu bằng http:// hoặc https://.</string>
     <string name="web_stream_badge_error_import_limit">Có thể thêm tối đa %1$d URL nhãn</string>
+
     <!-- Playback — Buffer & Network settings -->
     <string name="playback_section_buffer_network">Bộ đệm &amp; Mạng</string>
     <string name="playback_section_buffer_network_desc">Lượng nội dung cần giữ trong bộ nhớ và cách tải luồng phát.</string>
@@ -3104,6 +3242,7 @@
     <string name="playback_net_connection_count_sub">Số lượng kết nối TCP đồng thời. Giá trị cao hơn làm tăng mức sử dụng bộ nhớ và băng thông đầu ra nhưng hiệu quả sẽ giảm dần.</string>
     <string name="playback_net_chunk_size">Dung lượng phân đoạn</string>
     <string name="playback_net_chunk_size_sub">Dung lượng của từng phân đoạn tải xuống trên mỗi kết nối. Các phân đoạn lớn hơn giúp giảm chi phí quản lý dữ liệu nhưng sẽ sử dụng nhiều bộ nhớ hơn</string>
+
     <!-- Playback diagnostics card -->
     <string name="diag_last_playback_title">Chẩn đoán phát lại gần nhất</string>
     <string name="diag_no_data">Chưa có dữ liệu phát lại. Vui lòng phát một luồng rồi quay lại đây để xem chi tiết quyết định DV cho lần phát lại đó.</string>
@@ -3149,8 +3288,10 @@
     <string name="diag_value_off">Tắt</string>
     <string name="diag_value_conversions_fmt">%1$d trên tổng số %2$d lần thành công</string>
     <string name="diag_value_never_rendered">Chưa từng kết xuất</string>
+
     <!-- Player errors -->
     <string name="player_error_play_stream_failed">Không thể phát luồng đã chọn</string>
+
     <!-- Size and speed units -->
     <string name="unit_size_b">%1$d B</string>
     <string name="unit_size_kb">%1$s KB</string>
@@ -3159,11 +3300,13 @@
     <string name="unit_speed_b_s">%1$d B/s</string>
     <string name="unit_speed_kb_s">%1$s KB/s</string>
     <string name="unit_speed_mb_s">%1$s MB/s</string>
+
     <!-- Misc fallbacks -->
     <string name="playback_estimated_memory_usage">Mức sử dụng bộ nhớ ước tính: %1$d / %2$d MB</string>
     <string name="profile_default_name">Hồ sơ %1$d</string>
     <string name="detail_tmdb_fallback_title">TMDB %1$d</string>
     <string name="collections_editor_tmdb_collection_fallback">Bộ sưu tập TMDB %1$d</string>
+
     <!-- Stream Throughput Speed & Chunk Diagnostic Test -->
     <string name="stream_test_section_header">Chẩn đoán thông lượng luồng</string>
     <string name="stream_test_card_title">Chạy kiểm tra tốc độ luồng đã phát gần nhất</string>
@@ -3183,6 +3326,15 @@
     <string name="stream_test_error_prefix">Lỗi: %1$s</string>
     <string name="stream_test_video_bitrate">Bitrate video trung bình: %1$s</string>
     <string name="stream_test_error_connection">Kết nối không thành công. Liên kết luồng đã phát gần nhất có thể đã hết hạn hoặc không thể truy cập. Vui lòng phát lại video rồi thử lại.</string>
+
+    <string name="player_finding_next_stream">Đang tìm luồng tiếp theo…</string>
+    <string name="player_trying_next_stream">Đang thử luồng tiếp theo (lần thử %1$d)…</string>
+    <string name="player_stream_fallback_exhausted">Không còn luồng hoạt động. Vui lòng chọn nguồn khác hoặc thử lại.</string>
+    <string name="usenet_builtin_addon_title">Usenet tích hợp sẵn</string>
+    <string name="usenet_builtin_addon_desc">Kết quả từ các nhà cung cấp NNTP và trình chỉ mục Newznab của riêng bạn. Di chuyển mục này để chọn vị trí hiển thị trong danh sách.</string>
+    <string name="usenet_fallback">Tự động dự phòng Usenet</string>
+    <string name="usenet_fallback_description">Nếu một luồng Usenet gặp lỗi, tự động thử các nguồn Usenet tiếp theo trong giới hạn số lần đã thiết lập. Các luồng Torrent và nguồn khác sẽ không bao giờ tự động chuyển.</string>
+
     <string name="random_episode_title">Phát ngẫu nhiên</string>
     <string name="layout_random_episode_sub">Phát ngẫu nhiên các tập từ bất kỳ loạt phim nào. Tắt tùy chọn này sẽ tạm dừng phát ngẫu nhiên.</string>
     <string name="random_episode_unwatched">Tập chưa xem</string>
@@ -3204,6 +3356,7 @@
     <string name="shuffle_save_failed">Không thể cập nhật phát ngẫu nhiên. Vui lòng thử lại.</string>
     <string name="shuffle_change_selection">Chọn các tập phim</string>
     <string name="shuffle_badge">Đã bật phát ngẫu nhiên tập phim</string>
+
     <!-- Subtitle AutoSync -->
     <string name="autosync_setting_title">Tự động đồng bộ phụ đề</string>
     <string name="autosync_setting_description">Khớp phụ đề từ tiện ích đã chọn với thời gian của phụ đề nhúng sẵn trong video.</string>
@@ -3214,8 +3367,48 @@
     <string name="autosync_thorough_title">Tìm kiếm tự động đồng bộ chính xác</string>
     <string name="autosync_thorough_description">Tiếp tục so sánh các phụ đề khác với bản nhúng sẵn để tìm bản khớp hơn trước khi đồng bộ. Khi tắt, bản khớp đầu tiên sẽ được dùng ngay. Chỉ bản khớp có độ tin cậy cao mới được áp dụng</string>
     <string name="autosync_label_synced">Đã tự động đồng bộ</string>
+    <string name="autosync_status_title">Trạng thái tự động đồng bộ</string>
+    <string name="autosync_status_synced">Đã đồng bộ</string>
+    <string name="autosync_status_partial">Đã đồng bộ một phần</string>
+    <string name="autosync_status_not_needed">Không cần thiết</string>
+    <string name="autosync_status_in_progress">Đang tiến hành</string>
+    <string name="autosync_status_no_fit">Có thể không khớp</string>
+    <string name="autosync_status_no_reference">Không có phụ đề nhúng</string>
+    <string name="autosync_status_failed">Không thành công</string>
+    <string name="autosync_status_disabled">Đã tắt</string>
+    <string name="subtitle_sync_panel_title">Đồng bộ phụ đề</string>
+    <string name="subtitle_sync_force_audio">Đồng bộ theo âm thanh</string>
+    <string name="subtitle_sync_force_audio_desc">Bỏ qua phụ đề nhúng và khớp phụ đề này với lời thoại</string>
+    <string name="subtitle_sync_use_embedded">Đồng bộ theo phụ đề nhúng</string>
+    <string name="subtitle_sync_use_embedded_desc">Quay lại mốc thời gian đã khớp với phụ đề trong video</string>
+    <string name="subtitle_sync_disable">Tắt tự động đồng bộ</string>
+    <string name="subtitle_sync_disable_desc">Hiển thị phụ đề theo thời gian gốc</string>
+    <string name="subtitle_sync_enable">Bật tự động đồng bộ</string>
+    <string name="subtitle_sync_enable_desc">Đồng bộ lại phụ đề này</string>
+    <string name="subtitle_sync_stat_source">Đã đồng bộ theo</string>
+    <string name="subtitle_sync_source_embedded">Phụ đề nhúng</string>
+    <string name="subtitle_sync_source_audio">Âm thanh</string>
+    <string name="subtitle_sync_stat_offset">Độ lệch hiện tại</string>
+    <string name="subtitle_sync_stat_offset_kept">Độ lệch đo được (chưa áp dụng)</string>
+    <string name="subtitle_sync_stat_speed">Hiệu chỉnh tốc độ</string>
+    <string name="subtitle_sync_stat_segments">Các phần có độ lệch khác nhau</string>
+    <string name="subtitle_sync_stat_coverage">Số dòng đã khớp</string>
+    <string name="subtitle_sync_stat_user_delay">Độ trễ của bạn</string>
+    <string name="player_subtitles_turned_on">Đã bật phụ đề</string>
+    <string name="player_subtitles_turned_off">Đã tắt phụ đề</string>
     <string name="stream_resume_from_time">Xem tiếp từ %1$s</string>
     <string name="stream_resume_from_percent">Xem tiếp từ %1$d%%</string>
+    <string name="settings_home_screen_rows">Hàng trên màn hình chính</string>
+    <string name="settings_home_screen_rows_subtitle">Chọn thứ tự các hàng trên màn hình chính</string>
+    <string name="player_disc_titles">Nội dung đĩa</string>
+    <string name="player_disc_title_feature">Nội dung chính · %1$d phút</string>
+    <string name="player_disc_title_extra">Nội dung bổ sung · %1$d phút</string>
+    <string name="player_disc_title_subtitles">Phụ đề %1$s</string>
+    <string name="player_disc_title_failed">Không thể phát nội dung này</string>
+    <plurals name="player_disc_title_clips">
+        <item quantity="one">%d clip</item>
+        <item quantity="other">%d clip</item>
+    </plurals>
     <string name="autoplay_priority_audio_languages_title">Ngôn ngữ âm thanh</string>
     <string name="autoplay_priority_audio_languages_desc">Chọn một hoặc nhiều ngôn ngữ. Nếu không chọn, mọi ngôn ngữ đều được chấp nhận.</string>
     <string name="autoplay_priority_audio_languages_any">Bất kỳ</string>
@@ -3291,57 +3484,8 @@
     <string name="notflix_billboard_play_description">Phát %1$s</string>
     <string name="notflix_billboard_info_description">Thông tin thêm: %1$s</string>
     <string name="notflix_billboard_select">Chọn tiêu đề %1$d / %2$d</string>
-    <string name="settings_usenet_subtitle">Nhà cung cấp, trình chỉ mục, phát lại và chẩn đoán</string>
-    <string name="mdblist_subtitle">Cấu hình điểm đánh giá bên ngoài hiển thị ở khu vực nổi bật</string>
-    <string name="catalog_order_pinned">Đã ghim</string>
-    <string name="catalog_order_pinned_to_top">Đã ghim lên đầu</string>
-    <string name="catalog_order_pin_to_move_toast">Bỏ ghim lên đầu khỏi bộ sưu tập để di chuyển</string>
-    <string name="cast_detail_filter_all">Tất cả</string>
-    <string name="plugin_repo_delete_confirm_title">Xóa kho lưu trữ?</string>
-    <string name="plugin_repo_delete_confirm_message">Bạn có chắc chắn muốn xóa không?</string>
-    <string name="plugin_repo_delete_no">Không</string>
-    <string name="plugin_repo_delete_yes">Có</string>
-    <string name="cd_reorder">Sắp xếp lại</string>
-    <string name="collections_pinned">Đã ghim</string>
-    <string name="collections_editor_unsaved_title">Lưu thay đổi?</string>
-    <string name="collections_editor_unsaved_subtitle">Bạn có thay đổi chưa được lưu trong bộ sưu tập này.</string>
-    <string name="collections_editor_unsaved_incomplete_title">Thay đổi chưa lưu</string>
-    <string name="collections_editor_unsaved_missing_title_and_folder">Nhập tiêu đề và thêm ít nhất một thư mục để lưu bộ sưu tập này.</string>
-    <string name="collections_editor_unsaved_missing_title">Nhập tiêu đề bộ sưu tập để lưu thay đổi của bạn.</string>
-    <string name="collections_editor_unsaved_missing_folder">Thêm ít nhất một thư mục để lưu bộ sưu tập này.</string>
-    <string name="collections_editor_folder_unsaved_title">Lưu thay đổi thư mục?</string>
-    <string name="collections_editor_folder_unsaved_subtitle">Bạn có thay đổi chưa được lưu trong thư mục này.</string>
-    <string name="collections_editor_folder_unsaved_incomplete_title">Thay đổi thư mục chưa lưu</string>
-    <string name="collections_editor_folder_unsaved_missing_source">Thêm ít nhất một nguồn để lưu thư mục này.</string>
-    <string name="player_finding_next_stream">Đang tìm luồng tiếp theo…</string>
-    <string name="player_trying_next_stream">Đang thử luồng tiếp theo (lần thử %1$d)…</string>
-    <string name="player_stream_fallback_exhausted">Không còn luồng hoạt động. Vui lòng chọn nguồn khác hoặc thử lại.</string>
-    <string name="usenet_builtin_addon_title">Usenet tích hợp sẵn</string>
-    <string name="usenet_builtin_addon_desc">Kết quả từ các nhà cung cấp NNTP và trình chỉ mục Newznab của riêng bạn. Di chuyển mục này để chọn vị trí hiển thị trong danh sách.</string>
-    <string name="usenet_fallback">Tự động dự phòng Usenet</string>
-    <string name="usenet_fallback_description">Nếu một luồng Usenet gặp lỗi, tự động thử các nguồn Usenet tiếp theo trong giới hạn số lần đã thiết lập. Các luồng Torrent và nguồn khác sẽ không bao giờ tự động chuyển.</string>
-    <string name="autosync_status_title">Trạng thái tự động đồng bộ</string>
-    <string name="autosync_status_synced">Đã đồng bộ</string>
-    <string name="autosync_status_not_needed">Không cần thiết</string>
-    <string name="autosync_status_in_progress">Đang tiến hành</string>
-    <string name="autosync_status_no_fit">Có thể không khớp</string>
-    <string name="autosync_status_no_reference">Không có phụ đề nhúng</string>
-    <string name="autosync_status_failed">Không thành công</string>
-    <string name="settings_home_screen_rows">Hàng trên màn hình chính</string>
-    <string name="settings_home_screen_rows_subtitle">Chọn thứ tự các hàng trên màn hình chính</string>
-    <string name="player_disc_titles">Nội dung đĩa</string>
-    <string name="player_disc_title_feature">Nội dung chính · %1$d phút</string>
-    <string name="player_disc_title_extra">Nội dung bổ sung · %1$d phút</string>
-    <string name="player_disc_title_subtitles">Phụ đề %1$s</string>
-    <string name="player_disc_title_failed">Không thể phát nội dung này</string>
-    <plurals name="player_disc_title_clips">
-        <item quantity="one">%d clip</item>
-        <item quantity="other">%d clip</item>
-    </plurals>
     <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
     <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
     <string name="sub_on_rewind">Phụ đề khi tua lại</string>
     <string name="sub_on_rewind_desc">Khi tắt phụ đề, tua lại tối đa một phút sẽ hiện phụ đề cho đến khi bạn quay về chỗ cũ</string>
-    <string name="player_play_without_audio">Phát không có âm thanh</string>
-    <string name="player_audio_unavailable_hint">Không thể giải mã bản âm thanh của luồng này vì thiếu khóa DRM. Bạn vẫn có thể xem video không có âm thanh.</string>
 </resources>

@@ -12,10 +12,10 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 
 /**
- * The speed-up compile (after the phone setup, and again after each update) waits until the TV goes to
- * standby. Run straight away it took every core for about a minute just when the user was starting to use the
- * launcher, making those first minutes laggy. Remembered across restarts ([arm] at app start); retried at the next
- * standby if it fails. A partial wake lock keeps the TV awake for the few minutes it takes.
+ * The speed-up compile. The setup's last screen can run it at once ([runNow]) and waits for it; Home is covered by
+ * "Getting things set up" ([running]) if it's still going there: run while the launcher was in use, it took
+ * every core for about a minute. After an update it waits until the TV goes to standby. Remembered across restarts
+ * ([arm] at app start); retried at the next standby if it fails. A partial wake lock keeps the TV awake meanwhile.
  */
 object LauncherIdleCompile {
     private const val TAG = "LauncherIdleCompile"
@@ -23,6 +23,17 @@ object LauncherIdleCompile {
     private const val KEY_PENDING = "pending"
 
     @Volatile private var receiver: BroadcastReceiver? = null
+    private val runningState = kotlinx.coroutines.flow.MutableStateFlow(false)
+    /** The compile is going: Home shows "Getting things set up" over everything. */
+    val running: kotlinx.coroutines.flow.StateFlow<Boolean> = runningState
+
+    /** Compiles now instead of at standby (the setup's last screen, after [request]). */
+    fun runNow(context: Context) {
+        val app = context.applicationContext
+        if (!app.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_PENDING, false)) return
+        disarm(app)
+        run(app)
+    }
 
     /** Asks for the compile at the next standby. */
     fun request(context: Context) {
@@ -52,7 +63,8 @@ object LauncherIdleCompile {
     }
 
     private fun run(app: Context) {
-        val setup = runCatching { LocalAdbSetupFactory.create(app) }.getOrNull() ?: return
+        val setup = runCatching { LocalAdbSetupFactory.create(app) }.getOrNull() ?: run { arm(app); return } // retry at standby
+        if (!runningState.compareAndSet(false, true)) return
         val power = app.getSystemService(PowerManager::class.java)
         val wake = power?.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "nuvio:idle-compile")?.apply { acquire(6 * 60_000L) }
         CoroutineScope(Dispatchers.Default).launch {
@@ -65,6 +77,7 @@ object LauncherIdleCompile {
                     arm(app) // try again at the next standby
                 }
             } finally {
+                runningState.value = false
                 runCatching { if (wake?.isHeld == true) wake.release() }
             }
         }

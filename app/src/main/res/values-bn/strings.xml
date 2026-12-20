@@ -379,7 +379,7 @@
     <string name="update_channel_beta_description">প্রারম্ভিক আপডেটে বাগ থাকতে পারে, ফিচারগুলি ভাঙতে পারে বা অপ্রত্যাশিতভাবে আচরণ করতে পারে।</string>
     <string name="about_privacy_policy">গোপনীয়তা নীতি</string>
     <string name="about_privacy_policy_subtitle">আমাদের প্রাইভেসি পলিসি দেখুন</string>
-    <string name="support_nuvio_name">Nuvio-কে সাপোর্ট করুন</string>
+    <string name="support_nuvio_name">Notflix-কে সাপোর্ট করুন</string>
     <string name="about_supporters_contributors_subtitle">উন্মুক্ত স্বীকৃতি এবং প্রকল্প ক্রেডিট</string>
     <string name="about_licenses_attributions">লাইসেন্স এবং অ্যাট্রিবিউশন</string>
     <string name="about_licenses_attributions_subtitle">ডেটা সোর্স, স্বীকৃতি, এবং প্ল্যাটফর্ম লাইসেন্স</string>
@@ -419,7 +419,6 @@
     <string name="settings_layout">লেআউট</string>
     <string name="settings_content_discovery">কন্টেন্ট ও ডিসকভারি</string>
     <string name="settings_content_discovery_subtitle">অ্যাডন, প্লাগইন, ক্যাটালগ এবং ডিসকভারি সোর্স</string>
-    <string name="settings_content_discovery_addons_subtitle">অ্যাডন, ক্যাটালগ অর্ডার এবং কালেকশন ম্যানেজ করুন</string>
     <string name="settings_content_discovery_plugins_subtitle">রিপোজিটরি এবং স্ট্রিম প্রোভাইডার ম্যানেজ করুন</string>
     <string name="settings_integration">ইন্টিগ্রেশন</string>
     <string name="settings_playback">প্লেব্যাক</string>
@@ -557,7 +556,7 @@
     <string name="advanced_fast_horizontal_navigation">ফাস্ট হরাইজন্টাল নেভিগেশন</string>
     <string name="advanced_fast_horizontal_navigation_subtitle">রিপিট থ্রটলিং চালু রেখে রো-তে D-pad রিপিট স্পিড বাড়ান।</string>
     <string name="advanced_nuvio_focus_scroll">Notflix ফোকাস স্ক্রোলিং</string>
-    <string name="advanced_nuvio_focus_scroll_subtitle">Nuvio-এর কাস্টম গ্লোবাল ফোকাস স্ক্রোল অ্যানিমেশন এবং পজিশনিং ব্যবহার করুন।</string>
+    <string name="advanced_nuvio_focus_scroll_subtitle">Notflix-এর কাস্টম গ্লোবাল ফোকাস স্ক্রোল অ্যানিমেশন এবং পজিশনিং ব্যবহার করুন।</string>
     <string name="advanced_rgb565">RGB565 ইমেজ ডিকোডিং</string>
     <string name="advanced_rgb565_subtitle">উপযুক্ত ওপেক ইমেজের জন্য লোয়ার-মেমোরি ১৬-বিট কালার ব্যবহার করুন। এটি পরিবর্তন করলে অ্যাপটি রিস্টার্ট হবে।</string>
     <string name="advanced_compose_highlighter">কম্পোজ হাইলাইটার</string>
@@ -1129,7 +1128,7 @@
     <string name="debrid_disconnect">সংযোগ বিচ্ছিন্ন করুন</string>
     <string name="debrid_device_auth_connected">%1$s এই ডিভাইসে সংযুক্ত আছে।</string>
     <string name="debrid_device_auth_starting">নিরাপদ সাইন ইন শুরু হচ্ছে…</string>
-    <string name="debrid_device_auth_instructions">Nuvio-কে অনুমোদন দিতে কিউআর স্ক্যান করুন এবং এই কোডটি লিখুন।</string>
+    <string name="debrid_device_auth_instructions">Notflix-কে অনুমোদন দিতে কিউআর স্ক্যান করুন এবং এই কোডটি লিখুন।</string>
     <string name="debrid_device_auth_waiting">অনুমোদনের অপেক্ষায়…</string>
     <string name="debrid_device_auth_failed">সাইন ইন শুরু করা যায়নি।</string>
     <string name="debrid_device_auth_missing_configuration">এই সাইন ইন পদ্ধতিটি এই বিল্ডে কনফিগার করা নেই।</string>
@@ -2832,7 +2831,7 @@
     <string name="shuffle_save_failed">শাফেল আপডেট করা যায়নি। আবার চেষ্টা করুন।</string>
     <string name="shuffle_change_selection">পর্ব বাছুন</string>
     <string name="shuffle_badge">পর্ব শাফেল চালু করা হয়েছে</string>
-    <plurals name="cw_airs_in_days">
+<plurals name="cw_airs_in_days">
         <item quantity="one">%d দিনে সম্প্রচার হবে</item>
         <item quantity="other">%d দিনে সম্প্রচার হবে</item>
     </plurals>
@@ -2848,6 +2847,7 @@
         <item quantity="one">%dটি নির্বাচিত</item>
         <item quantity="other">%dটি নির্বাচিত</item>
     </plurals>
+
     <!-- NuvioTV Added Translations -->
     <string name="ambient_mode_title">অ্যাম্বিয়েন্ট মোড</string>
     <string name="ambient_mode_subtitle">টিভি নিষ্ক্রিয় অবস্থায় থাকলে ক্যাটালগ থেকে আর্টওয়ার্ক প্রদর্শন করুন</string>
@@ -2955,6 +2955,8 @@
         <item quantity="one">%1$d মিনিট</item>
         <item quantity="other">%1$d মিনিট</item>
     </plurals>
+    <string name="settings_home_screen_rows">হোম স্ক্রিনের সারি</string>
+    <string name="settings_home_screen_rows_subtitle">আপনার হোম স্ক্রিনে সারিগুলোর ক্রম বেছে নিন</string>
     <string name="autoplay_priority_audio_languages_title">অডিওর ভাষা</string>
     <string name="autoplay_priority_audio_languages_desc">এক বা একাধিক ভাষা বেছে নিন। কিছু না বাছলে যেকোনো ভাষা গ্রহণ করা হবে।</string>
     <string name="autoplay_priority_audio_languages_any">যেকোনো</string>
@@ -3030,8 +3032,6 @@
     <string name="notflix_billboard_play_description">%1$s চালান</string>
     <string name="notflix_billboard_info_description">আরও তথ্য: %1$s</string>
     <string name="notflix_billboard_select">শিরোনাম %1$d / %2$d বাছুন</string>
-    <string name="settings_home_screen_rows">হোম স্ক্রিনের সারি</string>
-    <string name="settings_home_screen_rows_subtitle">আপনার হোম স্ক্রিনে সারিগুলোর ক্রম বেছে নিন</string>
     <string name="settings_p2p_cache_memory_only">শুধু মেমরি</string>
     <string name="settings_p2p_cache_memory_only_description">টরেন্টের ডেটা RAM-এ থাকে এবং কখনো স্টোরেজে লেখা হয় না। পিছিয়ে গেলে আবার ডাউনলোড হয়।</string>
     <string name="subtitle_style_customize_ass">ASS/SSA স্টাইল কাস্টমাইজ করুন</string>

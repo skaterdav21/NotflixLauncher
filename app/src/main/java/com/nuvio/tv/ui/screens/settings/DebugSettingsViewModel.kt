@@ -24,6 +24,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 import kotlin.random.Random
+import com.nuvio.tv.data.local.setEnableBufferLogs
 
 @HiltViewModel
 class DebugSettingsViewModel @Inject constructor(

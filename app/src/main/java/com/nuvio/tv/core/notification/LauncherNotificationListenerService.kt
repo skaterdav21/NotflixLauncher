@@ -96,9 +96,12 @@ class LauncherNotificationListenerService : NotificationListenerService() {
             return isAccessGranted(context)
         }
 
-        /** Straight to this app's own toggle (Android 11+), otherwise the Notification access list. */
-        fun openAccessSettings(context: Context) {
-            if (enableDirectly(context)) return
+        /**
+         * Straight to this app's own toggle (Android 11+), otherwise the Notification access list. False when neither
+         * page exists on this TV (the Shield and some Android TVs have none), so the caller can say so.
+         */
+        fun openAccessSettings(context: Context): Boolean {
+            if (enableDirectly(context)) return true
             com.nuvio.tv.core.launcher.LauncherSetup.markAwaitingSettings(context)
             val listener = android.content.ComponentName(context, LauncherNotificationListenerService::class.java)
             val opened = android.os.Build.VERSION.SDK_INT >= 30 && runCatching {
@@ -112,12 +115,12 @@ class LauncherNotificationListenerService : NotificationListenerService() {
             // options) sent Back to that page, and MULTIPLE_TASK fixed Back but left the remote dead on the
             // Notification access page (no focus, Down/OK do nothing). Tested on Chromecast with Google TV:
             // with CLEAR_TASK the remote works there and one Back returns to this app.
-            if (!opened) runCatching {
+            return opened || runCatching {
                 context.startActivity(
                     Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
                 )
-            }
+            }.isSuccess
         }
     }
 

@@ -5,7 +5,6 @@ import android.content.Context
 import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
-import com.nuvio.tv.livetv.model.EpgAssignment
 import com.nuvio.tv.livetv.model.EpgProgram
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
@@ -39,7 +38,7 @@ class EpgDatabase @Inject constructor(@ApplicationContext context: Context) :
     private val _writeEvents = MutableStateFlow(1L)
     internal val writeEvents = _writeEvents.asStateFlow()
     @Volatile var changes: Long = 1L
-        private set(value) { synchronized(_writeEvents) {
+        internal set(value) { synchronized(_writeEvents) {
             field = maxOf(field + 1, value)
             _writeEvents.value = field
         } }
@@ -105,443 +104,26 @@ class EpgDatabase @Inject constructor(@ApplicationContext context: Context) :
         }
     }
 
-    private fun addColumnIfMissing(db: SQLiteDatabase, table: String, column: String, definition: String) {
-        val present = db.rawQuery("PRAGMA table_info($table)", null).use { c ->
-            val nameIdx = c.getColumnIndexOrThrow("name")
-            generateSequence { if (c.moveToNext()) c.getString(nameIdx) else null }.any { it == column }
-        }
-        if (!present) db.execSQL("ALTER TABLE $table ADD COLUMN $column $definition")
-    }
-
     /** A playlist channel's guide: a guide file ([sourceId]), a channel in it, and how far its times are moved. */
     class GuideLink(val sourceId: String, val xmltvId: String, val shiftMs: Long = 0L)
 
     // ------------------------------------------------------------ fingerprint, revision
 
-    /** Stores the fingerprint, and its parts (or clears stale parts), inside the caller's transaction. */
-    private fun putFingerprint(db: SQLiteDatabase, fingerprint: String, parts: String?) {
-        putRevision(db)
-        db.insertWithOnConflict("meta", null, ContentValues().apply { put("k", "fingerprint"); put("v", fingerprint) },
-            SQLiteDatabase.CONFLICT_REPLACE)
-        if (parts != null) {
-            db.insertWithOnConflict("meta", null, ContentValues().apply { put("k", "parts"); put("v", parts) },
-                SQLiteDatabase.CONFLICT_REPLACE)
-        } else {
-            db.delete("meta", "k = ?", arrayOf("parts"))
-        }
-    }
-
-    /** What the stored guide was built from, in parts, or null. */
-    fun parts(): String? =
-        readableDatabase.rawQuery("SELECT v FROM meta WHERE k = 'parts'", null).use { c ->
-            if (c.moveToFirst()) c.getString(0) else null
-        }
-
-    /**
-     * A stamp for the stored listings that changes with every write and, unlike [changes], is kept
-     * in the database: what Sports works out from the guide can be saved and used again after a
-     * restart, as long as the guide is the same.
-     */
-    fun revision(): Long {
-        val at = changes
-        revCache?.let { (c, r) -> if (c == at) return r }
-        fun read(): Long? = readableDatabase.rawQuery("SELECT v FROM meta WHERE k = 'rev'", null).use { c ->
-            if (c.moveToFirst()) c.getString(0)?.toLongOrNull() else null
-        }
-        val r = read() ?: run {
-            writableDatabase.insertWithOnConflict("meta", null, ContentValues().apply {
-                put("k", "rev"); put("v", newRevision().toString())
-            }, SQLiteDatabase.CONFLICT_IGNORE)
-            read() ?: 0L
-        }
-        if (changes == at) revCache = at to r
-        return r
-    }
-
-    @Volatile private var revCache: Pair<Long, Long>? = null
-
-    /** A new [revision], inside the caller's transaction. */
-    private fun putRevision(db: SQLiteDatabase) {
-        db.insertWithOnConflict("meta", null, ContentValues().apply { put("k", "rev"); put("v", newRevision().toString()) },
-            SQLiteDatabase.CONFLICT_REPLACE)
-    }
-
-    private fun newRevision(): Long = kotlin.random.Random.nextLong().let { if (it == 0L) 1L else it }
-
-    fun fingerprint(): String? =
-        readableDatabase.rawQuery("SELECT v FROM meta WHERE k = 'fingerprint'", null).use { c ->
-            if (c.moveToFirst()) c.getString(0) else null
-        }
-
-    fun hasPendingTitleMigration(): Boolean = readableDatabase.rawQuery(
-        "SELECT 1 FROM guide_src WHERE stamp = '' LIMIT 1", null
-    ).use { it.moveToFirst() }
-
-    // ------------------------------------------------------------ reading
+    @Volatile internal var revCache: Pair<Long, Long>? = null
 
     /** A playlist channel and the guide channel it points at. */
-    private class Link(val ch: String, val gid: Long, val sh: Long)
-
-    /**
-     * Which guide channel each of these playlist channels points at ([keys] null: every channel).
-     *
-     * Read in pages small enough to come back in one go: a big playlist's channel list read in one
-     * query is fetched in several pieces, and a guide update rewriting the list between pieces made
-     * the next piece fail ("Couldn't read row … from CursorWindow"), closing the app. If the list
-     * changed while it was being read (or a read still failed), it's read again.
-     */
-    private fun links(keys: Collection<String>?): List<Link> =
-        readStableLinks(emptyList()) { readLinks(keys) }
-
-    private inline fun <T : Any> readStableLinks(fallback: T, read: () -> T): T {
-        repeat(LINK_READ_TRIES) { attempt ->
-            val at = changes
-            val got = try {
-                read()
-            } catch (e: IllegalStateException) {
-                null
-            } catch (e: android.database.sqlite.SQLiteException) {
-                null
-            }
-            if (got != null && changes == at) return got
-            if (attempt < LINK_READ_TRIES - 1) Thread.sleep(LINK_READ_RETRY_MS)
-        }
-        // Still changing: the last complete read (or nothing this time) rather than closing the app.
-        return runCatching { read() }.getOrDefault(fallback)
-    }
-
-    private inline fun forEachLinkRow(columns: String, consume: (Cursor) -> Unit) {
-        val db = readableDatabase
-        var after = 0L
-        while (true) {
-            var read = 0
-            db.rawQuery(
-                "SELECT rowid, $columns FROM chan WHERE rowid > ? ORDER BY rowid LIMIT $LINK_PAGE",
-                arrayOf(after.toString())
-            ).use { c ->
-                while (c.moveToNext()) {
-                    after = c.getLong(0)
-                    consume(c)
-                    read++
-                }
-            }
-            if (read < LINK_PAGE) break
-        }
-    }
-
-    private fun readLinks(keys: Collection<String>?): List<Link> {
-        val out = ArrayList<Link>()
-        if (keys == null) {
-            forEachLinkRow("ch, gid, sh") { c -> out += Link(c.getString(1), c.getLong(2), c.getLong(3)) }
-        } else {
-            val db = readableDatabase
-            keys.distinct().chunked(400).forEach { part ->
-                db.rawQuery("SELECT ch, gid, sh FROM chan WHERE ch IN (" + part.joinToString(",") { "?" } + ")", part.toTypedArray()).use { c ->
-                    while (c.moveToNext()) out += Link(c.getString(0), c.getLong(1), c.getLong(2))
-                }
-            }
-        }
-        return out
-    }
+    internal class Link(val ch: String, val gid: Long, val sh: Long)
 
     /**
      * Channels that share a time shift, by guide channel: each guide channel is read once and its
      * listings handed to every channel pointing at it.
      */
-    private class Group(val shiftMs: Long, val byGid: Map<Long, List<String>>)
+    internal class Group(val shiftMs: Long, val byGid: Map<Long, List<String>>)
 
-    private fun groups(links: List<Link>): List<Group> =
-        links.groupBy { it.sh }.map { (sh, list) ->
-            val byGid = HashMap<Long, MutableList<String>>()
-            list.forEach { byGid.getOrPut(it.gid) { ArrayList(1) } += it.ch }
-            Group(sh, byGid)
-        }
-
-    /**
-     * Every channel's guide channel, grouped. Searches across the whole guide (Sports, Calendar)
-     * come in bursts of many small ones, so the last answer is kept for as long as nothing has
-     * been written, and only as long as memory allows (it's let go when memory runs short).
-     */
-    private fun allGroups(): List<Group> {
-        val at = changes
-        allGroupsCache?.let { (stamp, ref) -> if (stamp == at) ref.get()?.let { return it } }
-        val built = readStableLinks(emptyList()) { readAllGroups() }
-        if (changes == at) allGroupsCache = at to java.lang.ref.SoftReference(built)
-        return built
-    }
-
-    /**
-     * Every channel's guide channel, grouped as it's read a page at a time: no list of every
-     * link is built first (on huge playlists that list and the groups made from it were both in
-     * memory at once, right after a guide update).
-     */
-    private fun readAllGroups(): List<Group> {
-        val byShift = LinkedHashMap<Long, HashMap<Long, MutableList<String>>>()
-        forEachLinkRow("ch, gid, sh") { c ->
-            byShift.getOrPut(c.getLong(3)) { HashMap() }.getOrPut(c.getLong(2)) { ArrayList(1) } += c.getString(1)
-        }
-        return byShift.map { (sh, byGid) -> Group(sh, byGid) }
-    }
-
-    /** Read just the mapped playlist keys so startup does not build the guide search groups. */
-    fun mappedChannels(): Set<String> = readStableLinks(emptySet()) {
-        buildSet { forEachLinkRow("ch") { add(it.getString(1)) } }
-    }
-
-    @Volatile private var allGroupsCache: Pair<Long, java.lang.ref.SoftReference<List<Group>>>? = null
-
-    /**
-     * Listings in [fromMs, toMs), by channel, in time order.
-     *  - [light]: just the parts the guide grid needs (title, times, episode, image), without
-     *    descriptions and cast. Several times quicker to read and much smaller in memory;
-     *    details are fetched for the show you're looking at ([program]).
-     *  - [channels]: only these channels (the group on screen first, the rest afterwards).
-     * Channels that share a guide channel (and time shift) get the very same list.
-     */
-    fun range(
-        fromMs: Long,
-        toMs: Long,
-        onlyChannel: String? = null,
-        light: Boolean = false,
-        channels: Collection<String>? = null,
-        checkpoint: (() -> Unit)? = null
-    ): Map<String, List<EpgProgram>> {
-        // A guide file swapped in while this was reading (channels moved to new guide channel
-        // rows, the old listings being deleted): read again, so nothing comes back half there.
-        repeat(2) {
-            val at = changes
-            val got = rangeOnce(fromMs, toMs, onlyChannel, light, channels, checkpoint)
-            if (changes == at) return got
-        }
-        return rangeOnce(fromMs, toMs, onlyChannel, light, channels, checkpoint)
-    }
-
-    /** At most two rows per guide identity/shift, shared by every alias. */
-    fun nowNext(
-        atMs: Long,
-        channels: Collection<String>? = null,
-        reusableChannels: Collection<String> = emptyList(),
-        reuse: Map<String, List<EpgProgram>> = emptyMap(),
-        reuseRevision: Long = -1,
-        checkpoint: (() -> Unit)? = null
-    ): Map<String, List<EpgProgram>> {
-        repeat(3) { attempt ->
-            val revision = changes
-            val known = if (revision == reuseRevision) reusableChannels.toHashSet() else emptySet()
-            val out = HashMap<String, List<EpgProgram>>()
-            val identities = ProgrammeIdentityPool()
-            val wanted = if (channels == null) allGroups() else groups(links(channels))
-            wanted.forEach { group ->
-                val unread = ArrayList<Long>()
-                group.byGid.forEach { (gid, aliases) ->
-                    val reused = aliases.firstOrNull { it in known }
-                    if (reused == null) unread += gid
-                    else reuse[reused]?.takeIf { it.isNotEmpty() }?.let { rows -> aliases.forEach { out[it] = rows } }
-                }
-                val from = atMs - group.shiftMs
-                // Bounded compound queries avoid one JNI/CursorWindow round-trip per identity.
-                // Nested ordered LIMIT works on API24 SQLite; no window functions are needed.
-                for (part in unread.chunked(60)) {
-                    checkpoint?.invoke()
-                    val query = part.joinToString(" UNION ALL ") {
-                        "SELECT * FROM (SELECT $LIGHT_COLUMNS FROM listings WHERE gid = ? AND start >= ? AND stop > ? ORDER BY start LIMIT 2)"
-                    }
-                    val args = part.flatMap { listOf(it.toString(), (from - MAX_SHOW_MS - 3 * HOUR_MS).toString(), from.toString()) }.toTypedArray()
-                    val lists = HashMap<Long, ArrayList<EpgProgram>>()
-                    readableDatabase.rawQuery(query, args).use { c ->
-                        while (c.moveToNext()) lists.getOrPut(c.getLong(0)) { ArrayList(2) } += lightProgram(c, group.shiftMs, identities)
-                    }
-                    for (gid in part) {
-                        val first = lists[gid].orEmpty()
-                        // Preserve Home's next = first start >= current.stop rule even for a
-                        // provider archive containing overlapping rows.
-                        val rows = if (first.size == 2 && first[1].startMs < first[0].stopMs) {
-                            val next = readableDatabase.rawQuery(
-                                "SELECT $LIGHT_COLUMNS FROM listings WHERE gid = ? AND start >= ? AND stop > ? ORDER BY start LIMIT 1",
-                                arrayOf(gid.toString(), (first[0].stopMs - group.shiftMs).toString(), from.toString())
-                            ).use { c -> if (c.moveToFirst()) lightProgram(c, group.shiftMs, identities) else null }
-                            listOfNotNull(first[0], next)
-                        } else first
-                        if (rows.isNotEmpty()) group.byGid.getValue(gid).forEach { out[it] = rows }
-                    }
-                }
-            }
-            if (changes == revision || attempt == 2) return out
-        }
-        error("Unreachable")
-    }
-
-    /**
-     * Search keeps its complete six-hour semantics without retaining that window globally.
-     * Check titles before constructing programme models; SQLite NOCASE would lose Unicode
-     * matches compared with the UI's existing String.contains(ignoreCase = true).
-     */
-    fun titleMatches(
-        fromMs: Long,
-        toMs: Long,
-        query: String,
-        channels: Collection<String>,
-        checkpoint: (() -> Unit)? = null
-    ): Map<String, EpgProgram> {
-        repeat(3) { attempt ->
-            val revision = changes
-            val out = HashMap<String, EpgProgram>()
-            val identities = ProgrammeIdentityPool()
-            for (group in groups(links(channels))) {
-                val found = HashSet<Long>()
-                val from = fromMs - group.shiftMs
-                for (part in group.byGid.keys.chunked(GID_CHUNK)) {
-                    checkpoint?.invoke()
-                    readableDatabase.rawQuery(
-                        "SELECT $LIGHT_COLUMNS FROM listings WHERE gid IN (${part.joinToString(",")}) AND start >= ? AND start < ? AND stop > ? ORDER BY gid, start",
-                        arrayOf((from - MAX_SHOW_MS - 3 * HOUR_MS).toString(), (toMs - group.shiftMs).toString(), from.toString())
-                    ).use { c ->
-                        var read = 0
-                        while (c.moveToNext()) {
-                            if (read++ % 256 == 0) checkpoint?.invoke()
-                            val gid = c.getLong(0)
-                            if (gid in found || !c.getString(3).contains(query, ignoreCase = true)) continue
-                            found += gid
-                            val p = lightProgram(c, group.shiftMs, identities)
-                            group.byGid[gid]?.forEach { out[it] = p }
-                        }
-                    }
-                }
-            }
-            if (changes == revision || attempt == 2) return out
-        }
-        error("Unreachable")
-    }
-
-    /**
-     * Every airing of a show whose title contains [query] between [fromMs] and [toMs], on
-     * [channels], soonest first (at most [limit]): (channel key, show). A guide channel several
-     * playlist channels share is listed once, under the first of them in [channels].
-     */
-    fun titleAirings(
-        fromMs: Long,
-        toMs: Long,
-        query: String,
-        channels: List<String>,
-        limit: Int,
-        checkpoint: (() -> Unit)? = null
-    ): List<Pair<String, EpgProgram>> {
-        val order = HashMap<String, Int>(channels.size * 2)
-        channels.forEachIndexed { i, k -> order.putIfAbsent(k, i) }
-        val out = ArrayList<Pair<String, EpgProgram>>()
-        val identities = ProgrammeIdentityPool()
-        // LIKE narrows it down inside SQLite (letters A-Z without case); contains() decides.
-        val like = "%" + query.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
-        for (group in groups(links(channels))) {
-            val from = fromMs - group.shiftMs
-            for (part in group.byGid.keys.chunked(GID_CHUNK)) {
-                checkpoint?.invoke()
-                readableDatabase.rawQuery(
-                    "SELECT $LIGHT_COLUMNS FROM listings WHERE gid IN (${part.joinToString(",")}) AND start < ? AND stop > ? AND title LIKE ? ESCAPE '\\'",
-                    arrayOf((toMs - group.shiftMs).toString(), from.toString(), like)
-                ).use { c ->
-                    var read = 0
-                    while (c.moveToNext()) {
-                        if (read++ % 256 == 0) checkpoint?.invoke()
-                        if (!c.getString(3).contains(query, ignoreCase = true)) continue
-                        val key = group.byGid[c.getLong(0)]?.minByOrNull { order[it] ?: Int.MAX_VALUE } ?: continue
-                        out += key to lightProgram(c, group.shiftMs, identities)
-                    }
-                }
-            }
-        }
-        out.sortWith(compareBy<Pair<String, EpgProgram>> { it.second.startMs }.thenBy { order[it.first] ?: Int.MAX_VALUE })
-        return if (out.size > limit) out.subList(0, limit).toList() else out
-    }
-
-    private fun lightProgram(c: Cursor, shift: Long, identities: ProgrammeIdentityPool) = EpgProgram(
-        startMs = c.getLong(1) + shift,
-        stopMs = c.getLong(2) + shift,
-        title = c.getString(3),
-        episode = if (c.isNull(4)) null else XmltvParser.cleanEpisode(c.getString(4)),
-        icon = if (c.isNull(5)) null else c.getString(5),
-        providerProgramId = if (c.isNull(6)) null else c.getString(6),
-        providerSourceIdentity = if (c.isNull(7)) null else identities.share(c.getString(7)),
-        englishTitle = c.englishTitle(8),
-        onlyNonEnglishTitles = c.getInt(9) != 0
-    )
+    @Volatile internal var allGroupsCache: Pair<Long, java.lang.ref.SoftReference<List<Group>>>? = null
 
     // The empty string reuses the primary title (column 3) when it was explicitly tagged English.
-    private fun Cursor.englishTitle(index: Int): String? = getString(index)?.ifEmpty { getString(3) }
-
-    private fun rangeOnce(
-        fromMs: Long,
-        toMs: Long,
-        onlyChannel: String?,
-        light: Boolean,
-        channels: Collection<String>?,
-        checkpoint: (() -> Unit)?
-    ): Map<String, List<EpgProgram>> {
-        checkpoint?.invoke()
-        val out = HashMap<String, List<EpgProgram>>()
-        val providerIdentities = ProgrammeIdentityPool()
-        val columns = if (light) LIGHT_COLUMNS else FULL_COLUMNS
-        val wanted = when {
-            onlyChannel != null -> groups(links(listOf(onlyChannel)))
-            channels != null -> groups(links(channels))
-            else -> allGroups()
-        }
-        for (group in wanted) {
-            checkpoint?.invoke()
-            val sh = group.shiftMs
-            val lists = HashMap<Long, ArrayList<EpgProgram>>()
-            // Read by start time: shows starting in the window, plus ones that started up to
-            // [MAX_SHOW_MS] earlier and are still on.
-            val timeArgs = arrayOf((fromMs - sh - MAX_SHOW_MS).toString(), (toMs - sh).toString(), (fromMs - sh).toString())
-            group.byGid.keys.chunked(GID_CHUNK).forEach { part ->
-                checkpoint?.invoke()
-                val sql = "SELECT $columns FROM listings WHERE gid IN (${part.joinToString(",")}) AND start >= ? AND start < ? AND stop > ?"
-                readableDatabase.rawQuery(sql, timeArgs).use { c ->
-                    var rows = 0
-                    while (c.moveToNext()) {
-                        if (rows++ % 256 == 0) checkpoint?.invoke()
-                        val p = if (light) lightProgram(c, sh, providerIdentities) else EpgProgram(
-                            startMs = c.getLong(1) + sh,
-                            stopMs = c.getLong(2) + sh,
-                            title = c.getString(3),
-                            description = if (c.isNull(4)) null else c.getString(4),
-                            category = if (c.isNull(5)) null else c.getString(5),
-                            episode = if (c.isNull(6)) null else XmltvParser.cleanEpisode(c.getString(6)),
-                            icon = if (c.isNull(7)) null else c.getString(7),
-                            year = if (c.isNull(8)) null else c.getInt(8),
-                            people = if (c.isNull(9)) emptyList() else c.getString(9).split('\u001F'),
-                            providerProgramId = if (c.isNull(10)) null else c.getString(10),
-                            providerSourceIdentity = if (c.isNull(11)) null else providerIdentities.share(c.getString(11)),
-                            englishTitle = c.englishTitle(12),
-                            onlyNonEnglishTitles = c.getInt(13) != 0
-                        )
-                        lists.getOrPut(c.getLong(0)) { ArrayList() } += p
-                    }
-                }
-            }
-            lists.forEach { (gid, list) ->
-                checkpoint?.invoke()
-                list.sortBy { it.startMs }
-                list.trimToSize()
-                group.byGid[gid]?.forEach { ch -> out[ch] = list }
-            }
-        }
-        return out
-    }
-
-    /**
-     * Sports: every listing starting in [fromMs, toMs) and still on after [minStopMs], one at a
-     * time, read in a single pass (the caller picks out what it wants as the rows go by). A show
-     * on a guide channel several playlist channels use is handed over once for each of them.
-     */
-    fun scanListings(
-        fromMs: Long,
-        toMs: Long,
-        minStopMs: Long,
-        onRow: (ch: String, start: Long, stop: Long, title: String, descr: String?, cat: String?) -> Unit
-    ) = scanListingsGrouped(fromMs, toMs, minStopMs) { channels, start, stop, title, descr, cat ->
-        for (ch in channels) onRow(ch, start, stop, title, descr, cat)
-    }
+    internal fun Cursor.englishTitle(index: Int): String? = getString(index)?.ifEmpty { getString(3) }
 
     /** A guide show is read once even when many playlist channels share it. */
     fun scanListingsGrouped(
@@ -569,135 +151,6 @@ class EpgDatabase @Inject constructor(@ApplicationContext context: Context) :
             }
         }
     }
-
-    /** Stream provider titles and a show-details flag, without retrieving descriptions. */
-    internal fun scanCoverage(
-        fromMs: Long,
-        toMs: Long,
-        checkpoint: () -> Unit,
-        onRow: (channels: List<String>, title: String, hasShowDetails: Boolean) -> Unit
-    ) {
-        for (group in allGroups()) {
-            val shift = group.shiftMs
-            val args = arrayOf((toMs - shift).toString(), (fromMs - shift).toString())
-            group.byGid.keys.chunked(GID_CHUNK).forEach { part ->
-                checkpoint()
-                val sql = """SELECT gid, title,
-                    (COALESCE(TRIM(descr), '') COLLATE NOCASE NOT IN ('', TRIM(title)) OR COALESCE(TRIM(ep), '') <> '')
-                    FROM listings WHERE gid IN (${part.joinToString(",")})
-                    AND start < ? AND stop > ? AND stop > start"""
-                readableDatabase.rawQuery(sql, args).use { c ->
-                    while (c.moveToNext()) {
-                        if (c.position % 128 == 0) checkpoint()
-                        val keys = group.byGid[c.getLong(0)] ?: continue
-                        onRow(keys, c.getString(1), c.getInt(2) != 0)
-                    }
-                }
-            }
-        }
-    }
-
-    /**
-     * Sports: listings starting in [fromMs, toMs) and still on at [minStopMs] whose title (or, with
-     * [inDescription], description) contains any of [words], ignoring case. Channel key -> show.
-     * Asked in parts so a busy day's team names never go over SQLite's limit on placeholders.
-     */
-    fun findByWords(
-        fromMs: Long,
-        toMs: Long,
-        minStopMs: Long,
-        words: Collection<String>,
-        inDescription: Boolean = true,
-        limit: Int = 4_000
-    ): List<Pair<String, EpgProgram>> {
-        val clean = words.map { it.trim() }.filter { it.length >= 3 }.distinct()
-        if (clean.isEmpty()) return emptyList()
-        // Read again if a guide file was swapped in meanwhile (see [range]).
-        repeat(2) {
-            val at = changes
-            val got = findByWordsOnce(fromMs, toMs, minStopMs, clean, inDescription, limit)
-            if (changes == at) return got
-        }
-        return findByWordsOnce(fromMs, toMs, minStopMs, clean, inDescription, limit)
-    }
-
-    private fun findByWordsOnce(
-        fromMs: Long,
-        toMs: Long,
-        minStopMs: Long,
-        clean: List<String>,
-        inDescription: Boolean,
-        limit: Int
-    ): List<Pair<String, EpgProgram>> {
-        val out = ArrayList<Pair<String, EpgProgram>>()
-        val seen = HashSet<String>()
-        fun like(w: String) = "%" + w.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
-        val all = allGroups()
-        clean.chunked(if (inDescription) 180 else 360).forEach { part ->
-            val conds = part.flatMap { w ->
-                if (inDescription) listOf("title LIKE ? ESCAPE '\\'", "descr LIKE ? ESCAPE '\\'") else listOf("title LIKE ? ESCAPE '\\'")
-            }.joinToString(" OR ")
-            val wordArgs = part.flatMap { w -> if (inDescription) listOf(like(w), like(w)) else listOf(like(w)) }
-            for (group in all) {
-                val sh = group.shiftMs
-                val args = (listOf((fromMs - sh).toString(), (toMs - sh).toString(), (minStopMs - sh).toString()) + wordArgs).toTypedArray()
-                for (gids in group.byGid.keys.chunked(GID_CHUNK)) {
-                    if (out.size >= limit) return out
-                    val sql = "SELECT gid, start, stop, title, descr, cat FROM listings WHERE gid IN (${gids.joinToString(",")}) " +
-                        "AND start >= ? AND start < ? AND stop > ? AND ($conds)"
-                    readableDatabase.rawQuery(sql, args).use { c ->
-                        while (c.moveToNext() && out.size < limit) {
-                            val chans = group.byGid[c.getLong(0)] ?: continue
-                            val start = c.getLong(1) + sh
-                            var program: EpgProgram? = null
-                            for (ch in chans) {
-                                if (out.size >= limit) break
-                                if (!seen.add("$ch|$start")) continue
-                                val p = program ?: EpgProgram(
-                                    startMs = start,
-                                    stopMs = c.getLong(2) + sh,
-                                    title = c.getString(3),
-                                    description = if (c.isNull(4)) null else c.getString(4),
-                                    category = if (c.isNull(5)) null else c.getString(5)
-                                ).also { program = it }
-                                out += ch to p
-                            }
-                        }
-                    }
-                }
-            }
-        }
-        return out
-    }
-
-    /** One show's full details (description, cast…), for the show you're looking at. */
-    fun program(ch: String, startMs: Long): EpgProgram? =
-        range(startMs, startMs + 1, onlyChannel = ch)[ch]?.firstOrNull { it.startMs == startMs }
-
-    /** One channel's listings across [fromMs, toMs) (overlay mode's full schedule, catch-up). */
-    fun channelRange(ch: String, fromMs: Long, toMs: Long): List<EpgProgram> =
-        range(fromMs, toMs, ch)[ch].orEmpty()
-
-    /** Archive extensions compare against the complete stored guide, not a UI cache window. */
-    fun channelEnd(ch: String): Long? = readableDatabase.rawQuery(
-        "SELECT MAX(l.stop + c.sh) FROM chan c JOIN listings l ON l.gid = c.gid WHERE c.ch = ?", arrayOf(ch)
-    ).use { c -> if (c.moveToFirst() && !c.isNull(0)) c.getLong(0) else null }
-
-    fun autoMatches(): Map<String, EpgAssignment> {
-        val out = HashMap<String, EpgAssignment>()
-        readableDatabase.rawQuery("SELECT ch, source, xmltv FROM auto", null).use { c ->
-            while (c.moveToNext()) out[c.getString(0)] = EpgAssignment(c.getString(1), c.getString(2))
-        }
-        return out
-    }
-
-    // ------------------------------------------------------------ guide files as they're read
-    //
-    // A guide file's listings (for the guide channels a playlist channel could use) are written
-    // here while the file is read, a guide channel at a time, instead of being held in memory.
-    // They're written under new guide channel rows nobody points at yet, so the guide on screen
-    // stays as it was until the whole file is in; then the playlist channels are moved over to
-    // the new rows in one short step and the old listings are deleted a batch at a time.
 
     /**
      * What's known about one guide channel: how many listings it had, how far ahead they go and
@@ -1022,419 +475,11 @@ class EpgDatabase @Inject constructor(@ApplicationContext context: Context) :
         }
     }
 
-    fun startSource(src: String): SourceWriter = SourceWriter(src)
-
-    /** Guide channel rows a read of [src] wrote but never finished: marked for deleting. */
-    private fun markUnfinishedDead(db: SQLiteDatabase, src: String) {
-        db.execSQL("UPDATE guide_ch SET state = $DEAD WHERE src = ? AND state = $PENDING", arrayOf<Any>(src))
-    }
-
-    /** A guide file as it was last read in, or null when it never was (or its read never finished). */
-    fun sourceState(src: String): SourceState? {
-        val info = readableDatabase.rawQuery("SELECT stamp, made, listed FROM guide_src WHERE src = ?", arrayOf(src)).use { c ->
-            if (c.moveToFirst()) Triple(c.getString(0), c.getLong(1), c.getInt(2)) else null
-        } ?: return null
-        val meta = HashMap<String, StagedMeta>()
-        readableDatabase.rawQuery(
-            "SELECT xid, cnt, last_stop, placeholders, state FROM guide_ch WHERE src = ? AND state IN ($LIVE, $EMPTIED)", arrayOf(src)
-        ).use { c ->
-            while (c.moveToNext()) meta[c.getString(0)] = StagedMeta(c.getInt(1), c.getLong(2), c.getInt(3), hasRows = c.getInt(4) == LIVE)
-        }
-        return SourceState(info.first, info.second, meta, info.third)
-    }
-
-    /** Channel ids a read-in guide's shows mention that aren't in its channel list. */
-    fun sourceExtraIds(src: String): List<String> {
-        val out = ArrayList<String>()
-        readableDatabase.rawQuery("SELECT xid FROM guide_src_channels WHERE src = ? AND extra = 1", arrayOf(src)).use { c ->
-            while (c.moveToNext()) out += c.getString(0)
-        }
-        return out
-    }
-
-    /** A read-in guide's own channel list, in the file's order: id, display names, logo. */
-    fun sourceChannels(src: String): List<Triple<String, List<String>, String?>> {
-        val out = ArrayList<Triple<String, List<String>, String?>>()
-        readableDatabase.rawQuery("SELECT xid, names, icon FROM guide_src_channels WHERE src = ? AND extra = 0 ORDER BY rowid", arrayOf(src)).use { c ->
-            while (c.moveToNext()) out += Triple(
-                c.getString(0),
-                if (c.isNull(1)) emptyList() else c.getString(1).split('\u001F'),
-                if (c.isNull(2)) null else c.getString(2)
-            )
-        }
-        return out
-    }
-
-    // ------------------------------------------------------------ which guide each channel uses
-
-    /** Every guide channel that can be pointed at, as "guide file + NUL + channel id" -> its row and whether its listings are kept. */
-    private fun guideChannels(db: SQLiteDatabase): HashMap<String, Pair<Long, Boolean>> {
-        val out = HashMap<String, Pair<Long, Boolean>>()
-        db.rawQuery("SELECT gid, src, xid, state FROM guide_ch WHERE state IN ($LIVE, $EMPTIED)", null).use { c ->
-            while (c.moveToNext()) out[c.getString(1) + "\u0000" + c.getString(2)] = c.getLong(0) to (c.getInt(3) == LIVE)
-        }
-        return out
-    }
-
-    /**
-     * Guide channels nobody points at any more: their listings aren't kept (only what's known
-     * about them, so they can still be compared with other guides). Inside the caller's
-     * transaction; [emptyOut] deletes the listings afterwards.
-     */
-    private fun releaseUnused(db: SQLiteDatabase) {
-        db.execSQL("UPDATE guide_ch SET state = $DEAD WHERE state = $LIVE AND src = ? AND gid NOT IN (SELECT gid FROM chan)", arrayOf<Any>(OWN_SOURCE))
-        db.execSQL("UPDATE guide_ch SET state = $EMPTIED WHERE state = $LIVE AND gid NOT IN (SELECT gid FROM chan)")
-    }
-
-    /**
-     * The guide after an update: every playlist channel in [links] points at its guide channel
-     * (the listings themselves are already here, see [SourceWriter]); channels not in it have no
-     * guide. Guide files not in [sources] are forgotten. Nothing is copied.
-     */
-    fun applyGuide(
-        fingerprint: String,
-        links: Map<String, GuideLink>,
-        auto: Map<String, EpgAssignment>,
-        parts: String?,
-        sources: Collection<String>
-    ) {
-        changes++
-        try {
-            val db = writableDatabase
-            db.beginTransaction()
-            try {
-                val gone = HashSet<String>()
-                db.rawQuery("SELECT src FROM guide_src", null).use { c -> while (c.moveToNext()) gone += c.getString(0) }
-                db.rawQuery("SELECT DISTINCT src FROM guide_ch WHERE state IN ($LIVE, $EMPTIED)", null).use { c -> while (c.moveToNext()) gone += c.getString(0) }
-                gone -= sources.toSet()
-                gone -= OWN_SOURCE
-                gone.forEach { src -> forgetSource(db, src) }
-                val known = guideChannels(db)
-                db.delete("chan", null, null)
-                db.delete("auto", null, null)
-                val ins = db.compileStatement("INSERT OR REPLACE INTO chan (ch, gid, sh) VALUES (?,?,?)")
-                links.forEach { (ch, link) ->
-                    val gid = known[link.sourceId + "\u0000" + link.xmltvId]?.first ?: return@forEach
-                    ins.clearBindings(); ins.bindString(1, ch); ins.bindLong(2, gid); ins.bindLong(3, link.shiftMs)
-                    ins.executeInsert()
-                }
-                ins.close()
-                putAuto(db, auto)
-                releaseUnused(db)
-                putFingerprint(db, fingerprint, parts)
-                db.setTransactionSuccessful()
-            } finally {
-                db.endTransaction()
-            }
-        } finally {
-            changes++
-        }
-        clearUpLater()
-    }
-
-    private fun putAuto(db: SQLiteDatabase, auto: Map<String, EpgAssignment>) {
-        if (auto.isEmpty()) return
-        val stmt = db.compileStatement("INSERT OR REPLACE INTO auto (ch, source, xmltv) VALUES (?,?,?)")
-        auto.forEach { (ch, a) ->
-            stmt.clearBindings(); stmt.bindString(1, ch); stmt.bindString(2, a.sourceId); stmt.bindString(3, a.xmltvId)
-            stmt.executeInsert()
-        }
-        stmt.close()
-    }
-
-    /** A guide file that's no longer used: everything read from it goes (inside the caller's transaction). */
-    private fun forgetSource(db: SQLiteDatabase, src: String) {
-        db.execSQL("DELETE FROM chan WHERE gid IN (SELECT gid FROM guide_ch WHERE src = ?)", arrayOf<Any>(src))
-        db.execSQL("UPDATE guide_ch SET state = $DEAD WHERE src = ?", arrayOf<Any>(src))
-        db.delete("guide_src", "src = ?", arrayOf(src))
-        db.delete("guide_src_channels", "src = ?", arrayOf(src))
-    }
-
-    /**
-     * Changes just these channels' guides (Assign EPG: unassigned, given another guide channel,
-     * or back to automatic), drops their automatic matches, and stores the new fingerprint, in
-     * one go. Channels in [channels] but not in [links] end up with no guide. [listings]: the
-     * shows of guide channels that may not be stored yet ("guide file + NUL + channel id" ->
-     * shows, in the guide's own times); ones already stored are left as they are.
-     */
-    fun setChannels(
-        fingerprint: String,
-        channels: Set<String>,
-        links: Map<String, GuideLink>,
-        listings: Map<String, List<EpgProgram>>,
-        isPlaceholder: (String) -> Boolean,
-        /** Automatic matches found for these channels (kept for next time). */
-        auto: Map<String, EpgAssignment> = emptyMap(),
-        parts: String? = null
-    ) {
-        changes++
-        try {
-            val db = writableDatabase
-            db.beginTransaction()
-            try {
-                channels.forEach { ch ->
-                    db.delete("chan", "ch = ?", arrayOf(ch))
-                    db.delete("auto", "ch = ?", arrayOf(ch))
-                }
-                val ins = db.compileStatement("INSERT OR REPLACE INTO chan (ch, gid, sh) VALUES (?,?,?)")
-                links.forEach { (ch, link) ->
-                    val gid = ensureGuideChannel(db, link.sourceId, link.xmltvId, listings[link.sourceId + "\u0000" + link.xmltvId], isPlaceholder)
-                        ?: return@forEach
-                    ins.clearBindings(); ins.bindString(1, ch); ins.bindLong(2, gid); ins.bindLong(3, link.shiftMs)
-                    ins.executeInsert()
-                }
-                ins.close()
-                putAuto(db, auto)
-                releaseUnused(db)
-                putFingerprint(db, fingerprint, parts)
-                db.setTransactionSuccessful()
-            } finally {
-                db.endTransaction()
-            }
-        } finally {
-            changes++
-        }
-        clearUpLater()
-    }
-
-    /**
-     * The row of guide channel [xid] of guide file [src] with its listings stored: as it is when
-     * they already are, otherwise filled from [programs] (null and not stored: no row, null).
-     * Inside the caller's transaction.
-     */
-    private fun ensureGuideChannel(
-        db: SQLiteDatabase,
-        src: String,
-        xid: String,
-        programs: List<EpgProgram>?,
-        isPlaceholder: (String) -> Boolean
-    ): Long? {
-        var gid: Long? = null
-        var state = -1
-        db.rawQuery("SELECT gid, state FROM guide_ch WHERE src = ? AND xid = ? AND state IN ($LIVE, $EMPTIED) LIMIT 1", arrayOf(src, xid)).use { c ->
-            if (c.moveToFirst()) { gid = c.getLong(0); state = c.getInt(1) }
-        }
-        if (gid != null && state == LIVE) return gid
-        if (programs == null) return null
-        val id = gid ?: db.insertOrThrow("guide_ch", null, ContentValues().apply { put("src", src); put("xid", xid); put("state", LIVE) })
-        // Emptied before: whatever a cleanup hadn't got to yet goes, so nothing is stored twice.
-        db.delete("listings", "gid = ?", arrayOf(id.toString()))
-        val stmt = db.compileStatement(
-            "INSERT INTO listings ($FULL_COLUMNS) VALUES $LISTING_VALUES"
-        )
-        var lastStop = 0L
-        var placeholders = 0L
-        programs.forEach { p ->
-            if (!isEmptyListing(p)) {
-                bindListing(stmt, id, p, 0L)
-                stmt.executeInsert()
-            }
-            if (p.stopMs > lastStop) lastStop = p.stopMs
-            if (isPlaceholder(p.title)) placeholders++
-        }
-        stmt.close()
-        db.execSQL(
-            "UPDATE guide_ch SET cnt = ?, last_stop = ?, placeholders = ?, state = $LIVE WHERE gid = ?",
-            arrayOf<Any>(programs.size.toLong(), lastStop, placeholders, id)
-        )
-        return id
-    }
-
-    /**
-     * A playlist turned off or removed: its channels no longer point at a guide (every channel
-     * key starts with its playlist's id and "|"), nor do [channels]; guide files in [sources]
-     * went with it. Stores the new fingerprint, in one go. Nothing else in the guide changes, so
-     * no guide has to be read again.
-     */
-    fun dropPlaylists(
-        playlistIds: Collection<String>,
-        channels: Collection<String>,
-        fingerprint: String,
-        parts: String,
-        sources: Collection<String> = emptyList()
-    ) {
-        changes++
-        try {
-            val db = writableDatabase
-            db.beginTransaction()
-            try {
-                playlistIds.forEach { id ->
-                    val prefix = "$id|"
-                    val args = arrayOf(prefix.length.toString(), prefix)
-                    db.delete("chan", "substr(ch, 1, ?) = ?", args)
-                    db.delete("auto", "substr(ch, 1, ?) = ?", args)
-                }
-                channels.forEach { ch ->
-                    db.delete("chan", "ch = ?", arrayOf(ch))
-                    db.delete("auto", "ch = ?", arrayOf(ch))
-                }
-                sources.forEach { src -> forgetSource(db, src) }
-                releaseUnused(db)
-                putFingerprint(db, fingerprint, parts)
-                db.setTransactionSuccessful()
-            } finally {
-                db.endTransaction()
-            }
-        } finally {
-            changes++
-        }
-        clearUpLater()
-    }
-
-    /**
-     * Adds a channel's listings for a time span (Xtream catch-up archive), replacing what's
-     * stored for it at the times they cover. They go to the guide channel it points at (so channels sharing
-     * that guide channel get them too); a channel with no guide gets a guide channel of its own.
-     */
-    fun putChannelRange(ch: String, fromMs: Long, toMs: Long, all: List<EpgProgram>) {
-        // An empty entry from a catch-up list mustn't take a real show's place either.
-        val programs = all.filterNot { isEmptyListing(it) }
-        if (programs.isEmpty()) return
-        changes++
-        try {
-            val db = writableDatabase
-            db.beginTransaction()
-            try {
-                var gid: Long? = null
-                var sh = 0L
-                db.rawQuery("SELECT gid, sh FROM chan WHERE ch = ?", arrayOf(ch)).use { c ->
-                    if (c.moveToFirst()) { gid = c.getLong(0); sh = c.getLong(1) }
-                }
-                val id = gid ?: run {
-                    var own: Long? = null
-                    db.rawQuery("SELECT gid FROM guide_ch WHERE src = ? AND xid = ? AND state = $LIVE LIMIT 1", arrayOf(OWN_SOURCE, ch)).use { c ->
-                        if (c.moveToFirst()) own = c.getLong(0)
-                    }
-                    val made = own ?: db.insertOrThrow("guide_ch", null, ContentValues().apply {
-                        put("src", OWN_SOURCE); put("xid", ch); put("state", LIVE)
-                    })
-                    db.insertWithOnConflict("chan", null, ContentValues().apply { put("ch", ch); put("gid", made); put("sh", 0L) },
-                        SQLiteDatabase.CONFLICT_REPLACE)
-                    made
-                }
-                // Only what these shows cover is replaced: a catch-up list with gaps (some
-                // providers leave hours out) keeps the shows already stored in between.
-                db.compileStatement("DELETE FROM listings WHERE gid = ? AND start < ? AND stop > ?").use { remove ->
-                    programs.forEach { p ->
-                        remove.clearBindings()
-                        remove.bindLong(1, id); remove.bindLong(2, p.stopMs - sh); remove.bindLong(3, p.startMs - sh)
-                        remove.executeUpdateDelete()
-                    }
-                }
-                val stmt = db.compileStatement(
-                    "INSERT INTO listings ($FULL_COLUMNS) VALUES $LISTING_VALUES"
-                )
-                programs.forEach { p ->
-                    bindListing(stmt, id, p, sh)
-                    stmt.executeInsert()
-                }
-                stmt.close()
-                putRevision(db)
-                db.setTransactionSuccessful()
-            } finally {
-                db.endTransaction()
-            }
-        } finally {
-            changes++
-        }
-    }
-
-    /** These channels no longer have a guide (channels hidden in every profile). */
-    fun deleteChannels(channels: Collection<String>) {
-        changes++
-        try {
-            if (channels.isEmpty()) return
-            val db = writableDatabase
-            db.beginTransaction()
-            try {
-                channels.forEach { ch -> db.delete("chan", "ch = ?", arrayOf(ch)) }
-                releaseUnused(db)
-                putRevision(db)
-                db.setTransactionSuccessful()
-            } finally {
-                db.endTransaction()
-            }
-        } finally {
-            changes++
-        }
-        clearUpLater()
-    }
-
-    // ------------------------------------------------------------ clearing up
-
-    /**
-     * Deletes guide channel rows marked for deleting and their listings, a small batch at a time
-     * with a short break after each, at low priority: on a slower box a big clear-up (an update
-     * cut short by the app closing or updating) otherwise kept the processor busy at full speed
-     * for a long while, right when the app was opening.
-     */
-    private fun purgeDead() {
-        gently { purgeDeadNow() }
-    }
-
-    private fun purgeDeadNow() {
-        val db = writableDatabase
-        while (true) {
-            val gids = ArrayList<Long>()
-            db.rawQuery("SELECT gid FROM guide_ch WHERE state = $DEAD LIMIT $PURGE_BATCH", null).use { c -> while (c.moveToNext()) gids += c.getLong(0) }
-            if (gids.isEmpty()) return
-            val list = gids.joinToString(",")
-            db.beginTransaction()
-            try {
-                db.execSQL("DELETE FROM listings WHERE gid IN ($list)")
-                db.execSQL("DELETE FROM guide_ch WHERE gid IN ($list)")
-                db.setTransactionSuccessful()
-            } finally {
-                db.endTransaction()
-            }
-            if (gids.size == PURGE_BATCH) Thread.sleep(PURGE_PAUSE_MS)
-        }
-    }
-
-    /** Deletes the listings of guide channels nobody points at any more ([releaseUnused]), a batch at a time. */
-    private fun emptyOut() {
-        gently { emptyOutNow() }
-    }
-
-    private fun emptyOutNow() {
-        val db = writableDatabase
-        val gids = ArrayList<Long>()
-        db.rawQuery(
-            "SELECT gid FROM guide_ch WHERE state = $EMPTIED AND EXISTS (SELECT 1 FROM listings WHERE listings.gid = guide_ch.gid)", null
-        ).use { c -> while (c.moveToNext()) gids += c.getLong(0) }
-        gids.chunked(PURGE_BATCH).forEachIndexed { i, part ->
-            if (i > 0) Thread.sleep(PURGE_PAUSE_MS)
-            db.beginTransaction()
-            try {
-                db.execSQL("DELETE FROM listings WHERE gid IN (${part.joinToString(",")})")
-                db.setTransactionSuccessful()
-            } finally {
-                db.endTransaction()
-            }
-        }
-    }
-
-    /** Runs [block] with this thread at low priority, then puts its priority back. */
-    private inline fun gently(block: () -> Unit) {
-        val tid = android.os.Process.myTid()
-        val before = runCatching { android.os.Process.getThreadPriority(tid) }.getOrNull()
-        if (before != null && before < android.os.Process.THREAD_PRIORITY_BACKGROUND) {
-            runCatching { android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_BACKGROUND) }
-        }
-        try {
-            block()
-        } finally {
-            if (before != null && before < android.os.Process.THREAD_PRIORITY_BACKGROUND) {
-                runCatching { android.os.Process.setThreadPriority(before) }
-            }
-        }
-    }
-
     /** A clear-up is waiting to run or running, so asking again doesn't queue another. */
-    private val clearUpQueued = java.util.concurrent.atomic.AtomicBoolean(false)
+    internal val clearUpQueued = java.util.concurrent.atomic.AtomicBoolean(false)
 
     /** One low-priority thread of its own, so a clear-up never takes a thread guide updates need. */
-    private val clearUpThread by lazy {
+    internal val clearUpThread by lazy {
         java.util.concurrent.Executors.newSingleThreadExecutor { r ->
             Thread({
                 android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_BACKGROUND)
@@ -1443,98 +488,11 @@ class EpgDatabase @Inject constructor(@ApplicationContext context: Context) :
         }
     }
 
-    /**
-     * Clears up what's marked for deleting in the background, after a short wait, instead of
-     * making whoever stored the guide wait for it (the new guide goes on screen first).
-     */
-    private fun clearUpLater() {
-        if (!clearUpQueued.compareAndSet(false, true)) return
-        runCatching {
-            clearUpThread.execute {
-                try {
-                    Thread.sleep(CLEAR_UP_DELAY_MS)
-                    clearUpQueued.set(false)
-                    runCatching { purgeDead(); emptyOut() }
-                } catch (_: InterruptedException) {
-                    clearUpQueued.set(false)
-                }
-            }
-        }.onFailure { clearUpQueued.set(false) }
-    }
-
-    /**
-     * Finishes any clearing up an earlier run was interrupted in. Only the quick part (marking
-     * what an abandoned read left) happens now; the deleting happens in the background.
-     */
-    fun tidy() {
-        runCatching {
-            // Only called when no guide file is being read in: anything still unfinished was abandoned.
-            writableDatabase.execSQL("UPDATE guide_ch SET state = $DEAD WHERE state = $PENDING")
-        }
-        clearUpLater()
-    }
-
-    private fun bindListing(stmt: android.database.sqlite.SQLiteStatement, gid: Long, p: EpgProgram, shiftMs: Long) {
-        stmt.clearBindings()
-        bindListingValues(stmt, 0, gid, p, shiftMs)
-    }
-
-    private fun bindListingValues(stmt: android.database.sqlite.SQLiteStatement, offset: Int, gid: Long, p: EpgProgram, shiftMs: Long) {
-        stmt.bindLong(offset + 1, gid)
-        stmt.bindLong(offset + 2, p.startMs - shiftMs); stmt.bindLong(offset + 3, p.stopMs - shiftMs); stmt.bindString(offset + 4, p.title)
-        p.description?.let { stmt.bindString(offset + 5, it) } ?: stmt.bindNull(offset + 5)
-        p.category?.let { stmt.bindString(offset + 6, it) } ?: stmt.bindNull(offset + 6)
-        p.episode?.let { stmt.bindString(offset + 7, it) } ?: stmt.bindNull(offset + 7)
-        p.icon?.let { stmt.bindString(offset + 8, it) } ?: stmt.bindNull(offset + 8)
-        p.year?.let { stmt.bindLong(offset + 9, it.toLong()) } ?: stmt.bindNull(offset + 9)
-        if (p.people.isEmpty()) stmt.bindNull(offset + 10) else stmt.bindString(offset + 10, p.people.joinToString("\u001F"))
-        p.providerProgramId?.let { stmt.bindString(offset + 11, it) } ?: stmt.bindNull(offset + 11)
-        p.providerSourceIdentity?.let { stmt.bindString(offset + 12, it) } ?: stmt.bindNull(offset + 12)
-        p.englishTitle?.let { stmt.bindString(offset + 13, if (it == p.title) "" else it) } ?: stmt.bindNull(offset + 13)
-        stmt.bindLong(offset + 14, if (p.onlyNonEnglishTitles) 1L else 0L)
-    }
-
-    // ------------------------------------------------------------ sports shows
-    //
-    // The guide's shows that name a sport, a competition or a team (with their text
-    // already cleaned up for matching), so Sports' channel search reads a few thousand rows instead
-    // of the whole guide. Built by SportsMatcher from one read of the guide, and only good for the
-    // guide [revision] it was built from. Its tables are made the first time they're used.
-
     /** What the sports-shows table holds: the guide it came from, the time span read, how many shows. */
     class SportsRowsInfo(
         val stamp: String, val rev: Long, val fromMs: Long, val toMs: Long, val rows: Int,
         val formatVersion: Int, val textBytes: Long, val wordCount: Int, val wordTextBytes: Long
     )
-
-    private fun ensureSportsTables(db: SQLiteDatabase) {
-        db.execSQL(
-            """CREATE TABLE IF NOT EXISTS sports_rows (
-                ch TEXT NOT NULL, start INTEGER NOT NULL, stop INTEGER NOT NULL, title TEXT NOT NULL,
-                descr TEXT, cat TEXT, nt TEXT NOT NULL, nd TEXT NOT NULL)"""
-        )
-        db.execSQL("CREATE INDEX IF NOT EXISTS sports_rows_start ON sports_rows(start)")
-        db.execSQL("CREATE TABLE IF NOT EXISTS sports_words (w TEXT PRIMARY KEY)")
-    }
-
-    /** The sports-shows table's details, or null when there's none (never built, or being rebuilt). */
-    fun sportsRowsInfo(): SportsRowsInfo? = runCatching {
-        readableDatabase.rawQuery("SELECT v FROM meta WHERE k = 'sports_rows'", null).use { c ->
-            if (!c.moveToFirst()) return@use null
-            val stamp = c.getString(0) ?: return@use null
-            val f = stamp.split('|')
-            if (f.size < 4) null else SportsRowsInfo(stamp, f[0].toLong(), f[1].toLong(), f[2].toLong(), f[3].toInt(),
-                f.getOrNull(5)?.toIntOrNull() ?: 0, f.getOrNull(6)?.toLongOrNull() ?: Long.MAX_VALUE,
-                f.getOrNull(7)?.toIntOrNull() ?: Int.MAX_VALUE, f.getOrNull(8)?.toLongOrNull() ?: Long.MAX_VALUE)
-        }
-    }.getOrNull()
-
-    /** The words the sports-shows table was built for (every show naming one of them is in it). */
-    fun sportsRowsWords(): Set<String> = runCatching {
-        val out = HashSet<String>()
-        readableDatabase.rawQuery("SELECT w FROM sports_words", null).use { c -> while (c.moveToNext()) out += c.getString(0) }
-        out
-    }.getOrDefault(emptySet())
 
     /**
      * Rebuilds the sports-shows table: [add] each show, then [finish] (or [abort]). Shows are written
@@ -1626,8 +584,6 @@ class EpgDatabase @Inject constructor(@ApplicationContext context: Context) :
         }
     }
 
-    fun startSportsRows(): SportsRowsWriter = SportsRowsWriter()
-
     /** [scanListings] over the sports-shows table, with each show's cleaned-up title and description. */
     fun scanSportsRows(
         fromMs: Long,
@@ -1647,34 +603,6 @@ class EpgDatabase @Inject constructor(@ApplicationContext context: Context) :
                     c.getString(6), c.getString(7)
                 )
             }
-        }
-    }
-
-    /**
-     * Gives back space left empty by deleted listings (see [SqliteCompact]), but only when most
-     * of the file is empty (a guide removed, far fewer days kept). The space an updated guide's
-     * old listings leave is used again by its next update, so the file isn't rewritten for that.
-     */
-    fun compact(): Long {
-        // Anything still waiting to be cleared up goes first, so its space is given back too.
-        runCatching { purgeDead(); emptyOut() }
-        return SqliteCompact.compactIfWasteful(writableDatabase, "guide", emptyShare = 0.6)
-    }
-
-    fun clear() {
-        changes++
-        try {
-            val db = writableDatabase
-            db.delete("listings", null, null)
-            db.delete("guide_ch", null, null)
-            db.delete("guide_src", null, null)
-            db.delete("guide_src_channels", null, null)
-            db.delete("chan", null, null)
-            db.delete("auto", null, null)
-            db.delete("meta", null, null)
-            runCatching { db.delete("sports_rows", null, null); db.delete("sports_words", null, null) }
-        } finally {
-            changes++
         }
     }
 
@@ -1700,40 +628,40 @@ class EpgDatabase @Inject constructor(@ApplicationContext context: Context) :
 
         // A guide channel row's state.
         /** Being written by a read that hasn't finished: nothing points at it yet. */
-        private const val PENDING = 0
+        internal const val PENDING = 0
         /** In use, with its listings stored. */
-        private const val LIVE = 1
+        internal const val LIVE = 1
         /** Read, but no playlist channel uses it: its listings aren't kept. */
-        private const val EMPTIED = 2
+        internal const val EMPTIED = 2
         /** To be deleted with its listings (replaced by a newer read, or its guide file is gone). */
-        private const val DEAD = 3
+        internal const val DEAD = 3
     }
 }
 
 /** Longest single listing assumed when reading a time window (longer ones are very rare). */
-private const val HOUR_MS = 60L * 60 * 1000
-private const val MAX_SHOW_MS = 6 * HOUR_MS
-private const val LIGHT_COLUMNS = "gid, start, stop, title, ep, icon, provider_id, provider_source, english_title, only_non_english"
-private const val FULL_COLUMNS = "gid, start, stop, title, descr, cat, ep, icon, year, people, provider_id, provider_source, english_title, only_non_english"
+internal const val HOUR_MS = 60L * 60 * 1000
+internal const val MAX_SHOW_MS = 6 * HOUR_MS
+internal const val LIGHT_COLUMNS = "gid, start, stop, title, ep, icon, provider_id, provider_source, english_title, only_non_english"
+internal const val FULL_COLUMNS = "gid, start, stop, title, descr, cat, ep, icon, year, people, provider_id, provider_source, english_title, only_non_english"
 
 /** Sports shows written to their table at a time (see [EpgDatabase.SportsRowsWriter]). */
 private const val BATCH = 2_000
 
 private const val LISTING_COLUMNS = 14
-private const val LISTING_VALUES = "(?,?,?,?,?,?,?,?,?,?,?,?,?,?)"
+internal const val LISTING_VALUES = "(?,?,?,?,?,?,?,?,?,?,?,?,?,?)"
 /** Keep each batch below the 999-variable limit on older Android SQLite builds. */
 private const val SOURCE_INSERT_ROWS = 999 / LISTING_COLUMNS
 
 /** Guide channels asked for in one query. */
-private const val GID_CHUNK = 400
+internal const val GID_CHUNK = 400
 
 /** Guide channels whose listings are deleted in one step. */
-private const val PURGE_BATCH = 40
+internal const val PURGE_BATCH = 40
 /** Channel links read per query: well inside one read's worth, however long the channel names. */
-private const val LINK_PAGE = 1000
-private const val LINK_READ_TRIES = 3
-private const val LINK_READ_RETRY_MS = 150L
+internal const val LINK_PAGE = 1000
+internal const val LINK_READ_TRIES = 3
+internal const val LINK_READ_RETRY_MS = 150L
 /** Break between clear-up steps, so the screen and guide reads get the processor and the database. */
-private const val PURGE_PAUSE_MS = 30L
+internal const val PURGE_PAUSE_MS = 30L
 /** How long a background clear-up waits first, so it doesn't land while the app is opening. */
-private const val CLEAR_UP_DELAY_MS = 20_000L
+internal const val CLEAR_UP_DELAY_MS = 20_000L

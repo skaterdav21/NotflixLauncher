@@ -59,6 +59,6 @@ class OneTubeStreamRefreshTest {
     @Test fun `the error line names the client the links came from`() {
         assertNull(OneTubeStreamRefresh.errorDetail("v"))
         OneTubeStreamRefresh.noteClient("v", "VISIONOS")
-        assertEquals("OneTube client: VISIONOS", OneTubeStreamRefresh.errorDetail("v"))
+        assertEquals("nuTube client: VISIONOS", OneTubeStreamRefresh.errorDetail("v"))
     }
 }

@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.player
 
+import com.nuvio.tv.ui.util.tryRequestFocus
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioTheme
 
@@ -88,7 +89,7 @@ fun StreamInfoOverlay(
                 else -> false
             }
             if (!isDirection || hudFocused || !hudButtonShown) return@onPreviewKeyEvent false
-            runCatching { hudFocusRequester.requestFocus() }.isSuccess
+            hudFocusRequester.tryRequestFocus()
         },
         dismissOnCenter = !hudButtonShown,
         contentPadding = PaddingValues(start = NuvioTheme.spacing.xxxl, end = NuvioTheme.spacing.xxxl, top = 36.dp, bottom = 36.dp)

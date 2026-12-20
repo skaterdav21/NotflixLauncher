@@ -60,4 +60,18 @@
     <string name="iptv_status_sync_too_big">"Your Live TV setup is too big to save to the cloud."</string>
     <string name="iptv_status_sync_limit">"Too many saves today. Syncing continues tomorrow."</string>
     <string name="iptv_status_sync_unreachable">"Couldn\'t reach sync. Will try again."</string>
+    <string name="iptv_setup_sync_heading">"Setup Sync"</string>
+    <string name="iptv_setup_sync_keep_question">"Keep your Live TV setup on all your devices?"</string>
+    <string name="iptv_setup_sync_keep_body">"Your playlists (including their logins), guides, favorites, Sports and Calendar choices and Live TV settings are saved, so every TV you sign in on has the same setup. A phone keeps its own look and layout. You can change what's included, or turn it off, any time in Settings → Live TV → Setup Sync."</string>
+    <string name="iptv_setup_sync_save">"Save My Setup"</string>
+    <string name="iptv_setup_sync_not_now">"Not Now"</string>
+    <string name="iptv_setup_sync_saved_title">"You have a saved Live TV setup"</string>
+    <string name="iptv_setup_sync_saved_body">"This TV has its own setup too. Combine keeps the playlists and guides from both. Use the saved setup replaces what is on this TV."</string>
+    <string name="iptv_setup_sync_combine">"Combine Both"</string>
+    <string name="iptv_setup_sync_use_saved">"Use the Saved Setup"</string>
+    <string name="iptv_live_notice_switched_backup">"%1$s isn\'t working right now. Switched to %2$s from %3$s."</string>
+    <string name="iptv_live_notice_not_in_favorites">"That channel isn\'t in your Favorites list anymore, so it can\'t be moved."</string>
+    <string name="iptv_live_notice_finding_in_nuvio">"Finding \"%1$s\" in Notflix…"</string>
+    <string name="iptv_live_notice_not_in_group">"That channel isn\'t in this group anymore, so it can\'t be moved."</string>
+    <string name="iptv_live_notice_not_restarted">"Live TV closed while %1$s was starting last time, so it wasn\'t started again. Pick it to try again."</string>
 </resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gp_record_until">Įrašyti iki</string>
+    <string name="iptv_gp_sleep_hint">Sustabdo atkūrimą po</string>
+    <string name="iptv_gp_audio_hint">Taikoma šiam kanalui</string>
+    <string name="iptv_gp_record_hint">Laikykite „Įrašyti“, kad praleistumėte</string>
+    <string name="iptv_gp_record_time_hint">◀ ▶ keisti laiką</string>
+    <string name="iptv_gp_more_captions">Daugiau subtitrų takelių</string>
+    <string name="iptv_gp_until_i_stop">Kol sustabdysiu</string>
+    <string name="iptv_gp_my_groups">\"Mano grupės\"</string>
+    <string name="iptv_gp_first_list">Pirmas sąrašas</string>
+    <string name="iptv_gp_last_used">Paskutinis naudotas</string>
+    <string name="iptv_gp_playlist_group">%1$s · grojaraščio grupė</string>
+    <string name="iptv_gp_your_group">Jūsų grupė</string>
+    <string name="iptv_gp_group_not_found">Grupės nerasta</string>
+    <string name="iptv_gp_not_in_playlists">Šiuo metu nėra jūsų grojaraščiuose</string>
+</resources>

@@ -66,6 +66,19 @@ object DeviceCommands {
      * start from about 2.1 s to 1.1 s. `speed-profile` was faster than `speed` there, and smaller. An update undoes it.
      */
     fun optimizeSpeed(pkg: String) = "cmd package compile -m speed-profile -f $pkg"
+    /**
+     * Fire TV: alarms fire with no minimum delay, so [FireTvHomeCover] can start the launcher from an alarm the moment
+     * Home is pressed (Android holds every other launch for 5 seconds). Android 11 and older read the global setting,
+     * 12 and later device_config. [fireAlarmDefault] undoes it.
+     */
+    val fireAlarmNow = listOf(
+        "settings put global alarm_manager_constants min_futurity=0",
+        "device_config put alarm_manager min_futurity 0"
+    )
+    val fireAlarmDefault = listOf(
+        "settings delete global alarm_manager_constants",
+        "device_config delete alarm_manager min_futurity"
+    )
     /** The command that lists the Doze-exempt apps, to check [keepRunning] took. */
     val listDozeWhitelist = "dumpsys deviceidle whitelist"
     val resolveHome = "cmd package resolve-activity $HOME_QUERY"

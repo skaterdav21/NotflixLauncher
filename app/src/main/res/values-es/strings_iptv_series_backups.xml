@@ -15,4 +15,12 @@
     <string name="iptv_series_backup_switching">El catch-up de \"%1$s\" falló en %2$s. Se guardará desde %3$s.</string>
     <string name="iptv_series_backup_no_catchup_notice">Esta copia no tiene catch-up, así que no se puede usar.</string>
     <string name="iptv_series_backup_close">Cerrar</string>
+    <string name="iptv_recordings_recordings">"Grabaciones"</string>
+    <string name="iptv_recordings_no_recordings_yet">Aún no hay grabaciones</string>
+    <string name="iptv_recordings_in_the_live_tv_guide_hold_ok_on">En la guía de Live TV, mantén OK en un programa y elige Grabar o Grabar serie. Usa + Nueva grabación para programar por hora o palabra clave.</string>
+    <string name="iptv_recordings_to_cancel_hold_ok_on_this_recording">Para cancelar, mantén OK en esta grabación</string>
+    <string name="iptv_recordings_moving_recordings">Moviendo grabaciones</string>
+    <string name="iptv_recordings_watched">Visto</string>
+    <string name="iptv_recordings_new">NUEVO</string>
+    <string name="iptv_recordings_breadcrumb">Grabaciones › %1$s</string>
 </resources>

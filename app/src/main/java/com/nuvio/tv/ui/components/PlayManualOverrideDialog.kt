@@ -1,9 +1,6 @@
 package com.nuvio.tv.ui.components
 
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Replay
-import androidx.compose.material.icons.filled.Tune
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -26,13 +23,13 @@ fun PlayManualOverrideDialog(
 ) {
     val first = remember { FocusRequester() }
     LaunchedEffect(Unit) { runCatching { first.requestFocus() } }
-    LauncherMenuDialog(title = title, subtitle = subtitle, onDismiss = onDismiss) {
+    NuvioMenuDialog(title = title, subtitle = subtitle, onDismiss = onDismiss) {
         if (showPlayManually) {
-            LauncherRow(stringResource(R.string.play_manually), icon = Icons.Default.Tune, onClick = onPlayManually, modifier = Modifier.focusRequester(first))
+            NuvioMenuRow(stringResource(R.string.play_manually), onClick = onPlayManually, modifier = Modifier.focusRequester(first))
         }
         if (showStartFromBeginning) {
-            LauncherRow(
-                stringResource(R.string.cw_action_start_from_beginning), icon = Icons.Default.Replay, onClick = onStartFromBeginning,
+            NuvioMenuRow(
+                stringResource(R.string.cw_action_start_from_beginning), onClick = onStartFromBeginning,
                 modifier = if (!showPlayManually) Modifier.focusRequester(first) else Modifier
             )
         }

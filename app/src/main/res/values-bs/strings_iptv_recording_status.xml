@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_rec_hevc_kept_shared">Zadržan original: snimci iz zajedničke mape se ne konvertuju na ovom TV-u</string>
+    <string name="iptv_rec_hevc_couldnt_queue">HEVC konverzija se nije mogla staviti u red: %1$s</string>
+    <string name="iptv_rec_hevc_storage_unavailable">prostor nedostupan</string>
+    <string name="iptv_rec_hevc_cancelled">Konverzija otkazana; original zadržan</string>
+    <string name="iptv_rec_hevc_paused">Pauzirano: optimizacija snimaka je isključena</string>
+    <string name="iptv_rec_hevc_waiting">Čekanje dok se reprodukcija i snimanje ne zaustave</string>
+    <string name="iptv_rec_hevc_kept_original">Zadržan original: %1$s</string>
+    <string name="iptv_rec_hevc_preparing">Priprema HEVC konverzije</string>
+    <string name="iptv_rec_hevc_converting">Konvertovanje u HEVC</string>
+    <string name="iptv_rec_hevc_saved">Spremljeno %1$s s HEVC-om</string>
+    <string name="iptv_rec_hevc_couldnt_finish">HEVC konverzija se nije mogla završiti: %1$s</string>
+    <string name="iptv_rec_hevc_conversion_failed">konverzija nije uspjela</string>
+    <string name="iptv_rec_hevc_temp_files">Privremene datoteke konverzije se nisu mogle ukloniti; original zadržan</string>
+    <string name="iptv_rec_hevc_why_android">HEVC optimizacija zahtijeva Android 10 ili noviji.</string>
+    <string name="iptv_rec_hevc_why_no_encoder">Ovaj uređaj nema podržani hardverski HEVC enkoder.</string>
+    <string name="iptv_rec_hevc_why_bitrate">Video bitrate ovog snimka je već nizak ili se ne može izmjeriti.</string>
+    <string name="iptv_rec_hevc_why_resolution">Hardverski HEVC enkoder ne može sačuvati rezoluciju i broj sličica ovog snimka.</string>
+    <string name="iptv_rec_hevc_why_space">Nema dovoljno privremenog prostora za sigurnu optimizaciju ovog snimka.</string>
+    <string name="iptv_rec_hevc_why_verify">Fragmentirani MP4 konvertovanog snimka se nije mogao provjeriti.</string>
+    <string name="iptv_rec_hevc_why_changed">Originalni snimak se promijenio dok je optimizovan.</string>
+    <string name="iptv_rec_hevc_why_not_smaller">HEVC nije učinio ovaj snimak značajno manjim.</string>
+    <string name="iptv_rec_hevc_why_features">Snimak se ne može optimizovati bez gubitka funkcija.</string>
+    <string name="iptv_rec_notif_channel">Snimci</string>
+    <string name="iptv_rec_notif_channel_desc">Prikazuje se dok Live TV snima</string>
+    <string name="iptv_rec_notif_recording">Snimanje Live TV-a</string>
+</resources>

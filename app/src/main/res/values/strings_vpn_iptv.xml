@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fork: VPN profiles › "Live TV outside the VPN" (VpnIptvBypass). -->
+    <string name="vpn_iptv_outside">Live TV outside the VPN</string>
+    <string name="vpn_iptv_outside_detail">Your IPTV provider\'s channels, guide, catch-up and On Demand connect directly, for providers that block VPN addresses. Everything else still goes through the VPN.</string>
+    <string name="vpn_iptv_outside_failed">Could not save the Live TV setting. Try again.</string>
+</resources>

@@ -58,6 +58,7 @@ class LiveTvSetupChangesTest {
         val context = mockk<Context>(relaxed = true) {
             every { applicationContext } returns this
             every { filesDir } returns directory
+            every { getExternalFilesDir(any()) } returns null
         }
         val profileManager = mockk<ProfileManager> {
             every { activeProfileId } returns MutableStateFlow(1)
@@ -82,14 +83,29 @@ class LiveTvSetupChangesTest {
         val deviceField = LiveTvPreferences::class.java.getDeclaredField("deviceStore").apply { isAccessible = true }
         @Suppress("UNCHECKED_CAST")
         val deviceStore = deviceField.get(preferences) as DataStore<Preferences>
-        // Finish the constructor's one-time migration before assertions start observing changes.
-        withTimeout(5_000) { deviceStore.data.first { it[booleanPreferencesKey("group_playlist_turned_on_once")] == true } }
+        // Finish the constructor's one-time migration before assertions start observing changes. Run it here rather
+        // than wait for the background copy: that one sometimes missed a 5 s wait on a busy machine. It is safe twice
+        // (it stops once the flag is set, and the same values written again change nothing).
+        preferences.turnOnPlaylistGroupsOnce()
+        assertEquals(true, deviceStore.data.first()[booleanPreferencesKey("group_playlist_turned_on_once")])
         Unit
     }
 
     @After fun tearDown() {
+        runBlocking { preferences.close() } // Its stores and background jobs, before the folder goes
         unmockkStatic(VpnBackup::class, VpnPlaybackProtection::class)
         directory.deleteRecursively()
+    }
+
+    /**
+     * As sync does: an export asked for while a restore or copy holds its transaction is refused
+     * ("Sync will retry"), so try again once it has finished.
+     */
+    private suspend fun exportWhenSettled(): JSONObject {
+        repeat(500) {
+            try { return preferences.exportForSync() } catch (e: IllegalStateException) { delay(10) }
+        }
+        return preferences.exportForSync()
     }
 
     private suspend fun CoroutineScope.observe(block: suspend (Channel<JSONObject>) -> Unit) {
@@ -99,7 +115,7 @@ class LiveTvSetupChangesTest {
             var initial = true
             preferences.changes.collect {
                 if (initial) { initial = false; ready.complete(Unit) }
-                else snapshots.send(preferences.exportForSync())
+                else snapshots.send(exportWhenSettled())
             }
         }
         try {

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_recorder_could_not_start">Snimanje \"%1$s\" se nije moglo pokrenuti: %2$s</string>
+    <string name="iptv_recorder_no_space">Nema dovoljno prostora za snimanje \"%1$s\"</string>
+    <string name="iptv_recorder_network_nearly_full">Mrežna mapa je skoro puna (%1$s slobodno), pa \"%2$s\" može stati ranije</string>
+    <string name="iptv_recorder_network_unreachable">Trenutno se ne može doći do mrežne mape (%1$s). \"%2$s\" se snima na ovom uređaju i kopira se kad se vrati</string>
+    <string name="iptv_recorder_recording_elsewhere_stop">To se snima na drugom TV-u: zaustavite to tamo</string>
+    <string name="iptv_recorder_recording_elsewhere_delete">To se još uvijek snima na drugom TV-u: izbrišite kad završi</string>
+    <string name="iptv_recorder_names_not_refreshed">Nazivi snimaka se nisu mogli osvježiti iz mrežne mape. Pokušajte ponovo otvoriti Snimke</string>
+    <string name="iptv_recorder_already_moving">Snimci se već premještaju: sačekajte da završi</string>
+    <string name="iptv_recorder_nothing_to_move">Ništa za premjestiti: već je na %1$s</string>
+    <string name="iptv_recorder_not_enough_room">Nema dovoljno mjesta na %1$s: treba %2$s, ima %3$s slobodno</string>
+    <string name="iptv_recorder_deleted_oldest">Malo prostora: izbrisan najstariji snimak, \"%1$s\"</string>
+    <string name="iptv_recorder_storage_unavailable">prostor nedostupan</string>
+</resources>

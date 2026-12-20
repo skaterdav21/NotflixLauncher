@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_recorder_could_not_start">Nepodarilo sa začať nahrávanie „%1$s“: %2$s</string>
+    <string name="iptv_recorder_no_space">Nedostatok úložného priestoru na nahranie „%1$s“</string>
+    <string name="iptv_recorder_network_nearly_full">Sieťový priečinok je takmer plný (voľných %1$s), takže „%2$s“ sa môže zastaviť skôr</string>
+    <string name="iptv_recorder_network_unreachable">Práve teraz sa nedá dostať k sieťovému priečinku (%1$s). „%2$s“ sa nahráva v tomto zariadení a skopíruje sa, keď bude znova dostupný</string>
+    <string name="iptv_recorder_recording_elsewhere_stop">Toto sa nahráva na inom televízore: zastavte to tam</string>
+    <string name="iptv_recorder_recording_elsewhere_delete">Toto sa stále nahráva na inom televízore: vymažte to, keď sa dokončí</string>
+    <string name="iptv_recorder_names_not_refreshed">Názvy nahrávok sa nepodarilo obnoviť zo sieťového priečinka. Skúste znova otvoriť Nahrávky</string>
+    <string name="iptv_recorder_already_moving">Nahrávky sa už presúvajú: počkajte, kým sa to dokončí</string>
+    <string name="iptv_recorder_nothing_to_move">Nie je čo presúvať: už je na %1$s</string>
+    <string name="iptv_recorder_not_enough_room">Nedostatok miesta na %1$s: potrebuje %2$s, voľných je %3$s</string>
+    <string name="iptv_recorder_title_problem">„%1$s“: %2$s</string>
+    <string name="iptv_recorder_deleted_oldest">Úložisko je takmer plné: odstránila sa najstaršia nahrávka „%1$s“</string>
+    <string name="iptv_recorder_storage_unavailable">úložisko nie je k dispozícii</string>
+</resources>

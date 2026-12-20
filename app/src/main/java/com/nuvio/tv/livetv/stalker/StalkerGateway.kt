@@ -314,7 +314,7 @@ class StalkerGateway @Inject constructor(
             coroutineContext.ensureActive()
             checkRouting(routing)
             val request = Request.Builder().url(address).apply { headers.forEach { (name, value) -> header(name, value) } }.build()
-            val call = VpnHttpClient.wrap(http).newCall(request)
+            val call = VpnHttpClient.wrapIptv(http).newCall(request) // Fork: IPTV (Live TV outside the VPN)
             // Completion-only handlers are too late for a blocking body read. The
             // cancelling phase must close its socket while the IO job is still running.
             val cancellation = coroutineContext[Job]?.invokeOnCompletion(onCancelling = true, invokeImmediately = true) {
@@ -426,6 +426,9 @@ class StalkerGateway @Inject constructor(
             routing: String, portalUrl: String, mediaUrl: String,
             route: (URI, ProtectionMode) -> StreamRoutePolicy.Route = VpnPlaybackProtection::playbackRoute,
         ): Boolean = runCatching {
+            // Fork: both are the provider's, so with "Live TV outside the VPN" on both go direct (same route).
+            com.nuvio.vpn.android.VpnIptvBypass.register(portalUrl)
+            com.nuvio.vpn.android.VpnIptvBypass.register(mediaUrl)
             val mode = ProtectionMode.valueOf(routing.substringBefore(':'))
             val portal = route(URI(portalUrl), mode)
             val media = route(URI(mediaUrl), mode)

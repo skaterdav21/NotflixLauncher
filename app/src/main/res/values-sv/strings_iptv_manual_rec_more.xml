@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_mr_pick_days">Välj dagar</string>
+    <string name="iptv_mr_every_day">Varje dag</string>
+    <string name="iptv_mr_weekdays">Vardagar</string>
+    <string name="iptv_mr_weekends">Helger</string>
+    <string name="iptv_mr_today">Idag</string>
+    <string name="iptv_mr_tomorrow">Imorgon</string>
+    <string name="iptv_mr_len_h">%1$d tim</string>
+    <string name="iptv_mr_repeat">Upprepa</string>
+    <string name="iptv_mr_day">Dag</string>
+    <string name="iptv_mr_length">Längd</string>
+    <string name="iptv_mr_name">Namn</string>
+    <string name="iptv_mr_ends_at">Slutar kl. %1$s. Dina tider för Börja spela in tidigt och Fortsätt spela in efter läggs till.</string>
+    <string name="iptv_mr_need_day">Välj minst en dag att upprepa på.</string>
+    <string name="iptv_mr_time_passed">Den tiden har redan passerat. Välj en senare dag eller tid.</string>
+    <string name="iptv_mr_bad_time">Kunde inte läsa \"%1$s\" som en tid. Prova 20:30 eller 8:30 PM.</string>
+    <string name="iptv_mr_set">Ange</string>
+</resources>

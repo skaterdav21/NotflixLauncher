@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gp_record_until">Εγγραφή έως</string>
+    <string name="iptv_gp_sleep_hint">Διακόπτει την αναπαραγωγή μετά από</string>
+    <string name="iptv_gp_audio_hint">Ισχύει για αυτό το κανάλι</string>
+    <string name="iptv_gp_record_hint">Κρατήστε πατημένο το Record για να παραλείψετε αυτό</string>
+    <string name="iptv_gp_record_time_hint">◀ ▶ αλλαγή της ώρας</string>
+    <string name="iptv_gp_more_captions">Περισσότερα κομμάτια υποτίτλων</string>
+    <string name="iptv_gp_until_i_stop">Μέχρι να το σταματήσω</string>
+    <string name="iptv_gp_my_groups">\"Οι ομάδες μου\"</string>
+    <string name="iptv_gp_first_list">Πρώτη λίστα</string>
+    <string name="iptv_gp_last_used">Τελευταίο που χρησιμοποιήθηκε</string>
+    <string name="iptv_gp_playlist_group">%1$s · ομάδα λίστας αναπαραγωγής</string>
+    <string name="iptv_gp_your_group">Η ομάδα σας</string>
+    <string name="iptv_gp_group_not_found">Η ομάδα δεν βρέθηκε</string>
+    <string name="iptv_gp_not_in_playlists">Δεν βρίσκεται στις λίστες αναπαραγωγής σας αυτή τη στιγμή</string>
+</resources>

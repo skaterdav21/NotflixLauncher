@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_bar_poster">Omslagsbild</string>
+    <string name="iptv_bar_channel">Kanalnamn &amp; logotyp</string>
+    <string name="iptv_bar_group">Gruppnamn</string>
+    <string name="iptv_bar_group_hint">På fältet och i listorna för säkerhetskopior</string>
+    <string name="iptv_bar_tags">Taggar</string>
+    <string name="iptv_bar_tags_hint">Live, kvalitet, ljud, catch-up</string>
+    <string name="iptv_bar_description">Beskrivning</string>
+    <string name="iptv_bar_progress">Förloppsfält</string>
+    <string name="iptv_bar_progress_hint">Visas alltid vid paus</string>
+    <string name="iptv_bar_clock">Klocka</string>
+    <string name="iptv_bar_up_next">Nästa</string>
+    <string name="iptv_bar_quick_tab">Fliken Snabbkanaler</string>
+    <string name="iptv_bar_quick_tab_hint">Fliken under fältet (▼ öppnar den)</string>
+    <string name="iptv_bar_bell">Klocka</string>
+    <string name="iptv_bar_bell_hint">Följ programmet, eller lägg filmen i din Kalender</string>
+    <string name="iptv_bar_tag_paused">PAUSAD LIVE</string>
+    <string name="iptv_bar_up_next_heading">NÄSTA</string>
+    <string name="iptv_bar_mv_back_all">Tillbaka: alla rutor</string>
+    <string name="iptv_bar_mv_hold_full">Håll in OK: fullskärm</string>
+    <string name="iptv_bar_mv_pick_game_again">OK: välj en annan match</string>
+    <string name="iptv_bar_mv_try_next">OK: prova en annan ström · Nästa: %1$s</string>
+    <string name="iptv_bar_mv_try_next_more">OK: prova en annan ström · Nästa: %1$s · %2$d till</string>
+    <string name="iptv_bar_mv_pick_game">OK för att välja en match</string>
+    <string name="iptv_bar_mv_pick_channel">OK för att välja en kanal</string>
+    <string name="iptv_bar_mv_sports">SPORT</string>
+    <string name="iptv_bar_mv_streams">Strömmar</string>
+    <string name="iptv_bar_mv_all_panes">Alla rutor</string>
+    <string name="iptv_bar_mv_full_screen">Fullskärm</string>
+    <string name="iptv_bar_mv_exit">Avsluta</string>
+    <string name="iptv_bar_tied">lika</string>
+</resources>

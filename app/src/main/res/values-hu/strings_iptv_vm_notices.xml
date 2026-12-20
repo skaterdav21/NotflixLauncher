@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_vm_watch_from_rec_start">Nézés a felvétel elejétől</string>
+    <string name="iptv_vm_rec_uses_connection">A(z) „%1$s” felvétele egy kapcsolatot használ ennél a szolgáltatónál. Ha ez a csatorna nem megy, a fiókod egyszerre csak egyet engedélyezhet.</string>
+    <string name="iptv_vm_top_favorites">Már a Kedvencek tetején van.</string>
+    <string name="iptv_vm_bottom_favorites">Már a Kedvencek alján van.</string>
+    <string name="iptv_vm_top_group">Már ennek a csoportnak a tetején van.</string>
+    <string name="iptv_vm_bottom_group">Már ennek a csoportnak az alján van.</string>
+    <string name="iptv_vm_rec_cancelled">Felvétel törölve</string>
+    <string name="iptv_vm_series_stopped">A(z) „%1$s” felvétele leállítva</string>
+    <string name="iptv_vm_rec_stopped">A felvétel leállt. A Felvételek között van.</string>
+    <string name="iptv_vm_already_recording">Ez a csatorna már veszi</string>
+    <string name="iptv_vm_rec_is_starting">Ez a felvétel indul</string>
+    <string name="iptv_vm_rec_starting">A(z) „%1$s” felvételének indítása</string>
+    <string name="iptv_vm_rec_not_started">A felvétel nem indulhatott el</string>
+    <string name="iptv_vm_rec_until_low">„%1$s” felvétele %2$s-ig. Kevés a tárhely, ezért idő előtt leállhat.</string>
+    <string name="iptv_vm_rec_until">„%1$s” felvétele %2$s-ig</string>
+    <string name="iptv_vm_storage_unavailable">a tárhely nem elérhető</string>
+    <string name="iptv_vm_rec_start_failed">Nem sikerült elindítani a(z) „%1$s” felvételét: %2$s</string>
+</resources>

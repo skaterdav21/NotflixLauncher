@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_rec_hevc_kept_shared">Beholdt originalen: opptak i delte mapper konverteres ikke på denne TV-en</string>
+    <string name="iptv_rec_hevc_couldnt_queue">Kunne ikke sette HEVC-konvertering i kø: %1$s</string>
+    <string name="iptv_rec_hevc_storage_unavailable">lagring utilgjengelig</string>
+    <string name="iptv_rec_hevc_cancelled">Konvertering avbrutt; originalen beholdes</string>
+    <string name="iptv_rec_hevc_paused">Pauset: opptaksoptimalisering er av</string>
+    <string name="iptv_rec_hevc_waiting">Venter til avspilling og opptak stopper</string>
+    <string name="iptv_rec_hevc_kept_original">Beholdt originalen: %1$s</string>
+    <string name="iptv_rec_hevc_preparing">Forbereder HEVC-konvertering</string>
+    <string name="iptv_rec_hevc_converting">Konverterer til HEVC</string>
+    <string name="iptv_rec_hevc_saved">Sparte %1$s med HEVC</string>
+    <string name="iptv_rec_hevc_couldnt_finish">Kunne ikke fullføre HEVC-konvertering: %1$s</string>
+    <string name="iptv_rec_hevc_conversion_failed">konvertering mislyktes</string>
+    <string name="iptv_rec_hevc_temp_files">Midlertidige konverteringsfiler kunne ikke fjernes; originalen beholdes</string>
+    <string name="iptv_rec_hevc_why_android">HEVC-optimalisering krever Android 10 eller nyere.</string>
+    <string name="iptv_rec_hevc_why_no_encoder">Denne enheten har ingen støttet HEVC-koderer i maskinvare.</string>
+    <string name="iptv_rec_hevc_why_bitrate">Dette opptakets videobithastighet er allerede lav eller kan ikke måles.</string>
+    <string name="iptv_rec_hevc_why_resolution">HEVC-koderen i maskinvare kan ikke bevare dette opptakets oppløsning og bilder per sekund.</string>
+    <string name="iptv_rec_hevc_why_space">Ikke nok midlertidig plass til å optimalisere dette opptaket trygt.</string>
+    <string name="iptv_rec_hevc_why_verify">Det konverterte opptakets fragmenterte MP4 kunne ikke bekreftes.</string>
+    <string name="iptv_rec_hevc_why_changed">Det opprinnelige opptaket endret seg mens det ble optimalisert.</string>
+    <string name="iptv_rec_hevc_why_not_smaller">HEVC gjorde ikke dette opptaket merkbart mindre.</string>
+    <string name="iptv_rec_hevc_why_features">Opptaket kan ikke optimaliseres uten å miste funksjoner.</string>
+    <string name="iptv_rec_notif_channel">Opptak</string>
+    <string name="iptv_rec_notif_channel_desc">Vises mens Live TV tar opp</string>
+    <string name="iptv_rec_notif_recording">Tar opp Live TV</string>
+</resources>

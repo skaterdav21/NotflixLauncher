@@ -197,4 +197,10 @@
     <string name="iptv_od_moving_stop">Zastavit přesun</string>
     <string name="iptv_od_moving_keep">Pokračovat</string>
     <string name="iptv_od_not_connected">Není připojeno · připojte %1$s</string>
+    <string name="iptv_on_demand_choose_version">Vyberte verzi</string>
+    <string name="iptv_on_demand_choose_version_hint">Váš poskytovatel má tento titul více než jednou.</string>
+    <string name="iptv_on_demand_search_row">\"On Demand\"</string>
+    <string name="iptv_on_demand_kind_series">"Seriály"</string>
+    <string name="iptv_on_demand_kind_movie">Film</string>
+    <string name="iptv_od_dl_folder_failed">Složku stahování se nepodařilo otevřít.</string>
 </resources>

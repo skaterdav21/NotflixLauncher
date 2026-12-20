@@ -12,6 +12,10 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.SQLiteMode
+import com.nuvio.tv.livetv.data.putChannelRange
+import com.nuvio.tv.livetv.data.revision
+import com.nuvio.tv.livetv.data.sportsRowsInfo
+import com.nuvio.tv.livetv.data.startSportsRows
 
 /** Real SQLite index/reference parity; all channels, programmes and events are synthetic. */
 @RunWith(RobolectricTestRunner::class)
@@ -30,6 +34,7 @@ class SportsChannelIndexTest {
 
     @Before fun setup() {
         val context = RuntimeEnvironment.getApplication()
+        SportsStrings.init(context) // match reasons ("Guide: …") come from the app's strings
         context.deleteDatabase("livetv_guide2.db")
         database = EpgDatabase(context)
         channels = (1..24).flatMap { gid -> (0..2).map { alias -> channel("$gid-$alias", "Station $gid-$alias") } }

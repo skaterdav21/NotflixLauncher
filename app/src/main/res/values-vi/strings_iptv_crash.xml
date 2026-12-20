@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_crash_no_details">Không lưu chi tiết sự cố nào.</string>
+    <string name="iptv_crash_freeze_recovered">Đã khôi phục sau khi phim bị treo lúc khởi động</string>
+    <string name="iptv_crash_slow_start">Phim khởi động chậm</string>
+    <string name="iptv_crash_stopped">Notflix Launcher đã dừng</string>
+    <string name="iptv_crash_restart">Khởi động lại ứng dụng</string>
+    <string name="iptv_crash_close">Đóng</string>
+</resources>

@@ -7,21 +7,15 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.R
 import com.nuvio.tv.core.debrid.DebridStreamPresentation
-import com.nuvio.tv.core.debrid.DirectDebridResolveResult
 import com.nuvio.tv.core.debrid.DirectDebridResolver
 import com.nuvio.tv.core.debrid.DirectDebridStreamPreparer
 import com.nuvio.tv.core.plugin.PluginManager
 import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.core.torrent.TorrentSettings
 import com.nuvio.tv.core.torrent.TorrentService
-import com.nuvio.tv.core.torrent.TorrentState
 import com.nuvio.tv.core.player.StreamAutoPlayPolicy
 import com.nuvio.tv.core.player.StreamAutoPlaySelector
-import com.nuvio.tv.core.tracking.TrackingMediaKind
-import com.nuvio.tv.core.tracking.TrackingMediaReference
 import com.nuvio.tv.core.tracking.TrackingScrobbleCoordinator
-import com.nuvio.tv.core.tracking.buildTrackingMediaReference
-import com.nuvio.tv.core.util.parseRuntimeMinutes
 import com.nuvio.tv.core.streams.StreamBadgePresentation
 import com.nuvio.tv.core.streams.supportsStreamResource
 import com.nuvio.tv.core.streams.YouTubeStreamResolver
@@ -33,11 +27,8 @@ import com.nuvio.tv.data.local.StreamBadgeSettingsDataStore
 import com.nuvio.tv.data.local.StreamLinkCacheDataStore
 import com.nuvio.tv.data.local.BingeGroupCacheDataStore
 import com.nuvio.tv.data.mediaserver.ServerPlayback
-import com.nuvio.tv.data.mediaserver.ServerPlaybackTarget
 import com.nuvio.tv.data.mediaserver.ServerStreams
-import com.nuvio.tv.data.mediaserver.serverPlaybackMessageRes
 import com.nuvio.tv.domain.model.AddonStreams
-import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.Stream
 import com.nuvio.tv.domain.model.Video
 import com.nuvio.tv.domain.model.StreamDebridCacheState
@@ -51,14 +42,6 @@ import com.nuvio.tv.livetv.ondemand.CatalogDownloadPick
 import com.nuvio.tv.livetv.ondemand.OnDemandStreams
 import com.nuvio.tv.livetv.ondemand.canDownloadCatalogStream
 import com.nuvio.tv.livetv.ondemand.PlaylistDownloadPick
-import com.nuvio.tv.ui.components.SourceChipItem
-import com.nuvio.tv.ui.components.SourceChipStatus
-import com.nuvio.tv.ui.screens.player.AutoPlayResolveAttempt
-import com.nuvio.tv.ui.screens.player.SourceFallbackHandoff
-import com.nuvio.tv.ui.screens.player.StreamSidecarSubtitles
-import com.nuvio.tv.ui.screens.player.nextSourceFallbackCandidate
-import com.nuvio.tv.ui.screens.player.resolveWithSourceFallback
-import com.nuvio.tv.ui.util.localizedGenreLabel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
@@ -87,106 +70,108 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
+import com.nuvio.tv.core.player.releaseAutoNextOverlay
+import com.nuvio.tv.core.player.updateAutoNextOverlayStatus
 
-private const val TAG = "StreamScreenViewModel"
+internal const val TAG = "StreamScreenViewModel"
 private const val DIRECT_AUTOPLAY_HARD_TIMEOUT_MS = 60_000L
-private const val STREAM_FILTER_PAGE_SIZE = 100
+internal const val STREAM_FILTER_PAGE_SIZE = 100
 
 @HiltViewModel
 class StreamScreenViewModel @Inject constructor(
-    @ApplicationContext private val context: Context,
-    private val streamRepository: StreamRepository,
+    @ApplicationContext internal val context: Context,
+    internal val streamRepository: StreamRepository,
     private val addonRepository: AddonRepository,
-    private val pluginManager: PluginManager,
-    private val metaRepository: MetaRepository,
-    private val playerSettingsDataStore: PlayerSettingsDataStore,
-    private val streamLinkCacheDataStore: StreamLinkCacheDataStore,
-    private val streamBadgePresentation: StreamBadgePresentation,
+    internal val pluginManager: PluginManager,
+    internal val metaRepository: MetaRepository,
+    internal val playerSettingsDataStore: PlayerSettingsDataStore,
+    internal val streamLinkCacheDataStore: StreamLinkCacheDataStore,
+    internal val streamBadgePresentation: StreamBadgePresentation,
     streamBadgeSettingsDataStore: StreamBadgeSettingsDataStore,
-    private val bingeGroupCacheDataStore: BingeGroupCacheDataStore,
-    private val torrentSettings: TorrentSettings,
-    private val watchProgressRepository: WatchProgressRepository,
-    private val trackingScrobbleCoordinator: TrackingScrobbleCoordinator,
-    private val directDebridResolver: DirectDebridResolver,
+    internal val bingeGroupCacheDataStore: BingeGroupCacheDataStore,
+    internal val torrentSettings: TorrentSettings,
+    internal val watchProgressRepository: WatchProgressRepository,
+    internal val trackingScrobbleCoordinator: TrackingScrobbleCoordinator,
+    internal val directDebridResolver: DirectDebridResolver,
     private val directDebridStreamPreparer: DirectDebridStreamPreparer,
     private val debridStreamPresentation: DebridStreamPresentation,
-    private val youTubeStreamResolver: YouTubeStreamResolver,
-    private val externalPlaybackTracker: com.nuvio.tv.core.player.ExternalPlaybackTracker,
+    internal val youTubeStreamResolver: YouTubeStreamResolver,
+    internal val externalPlaybackTracker: com.nuvio.tv.core.player.ExternalPlaybackTracker,
     val rewatchConsentRepository: com.nuvio.tv.data.simkl.SimklRewatchConsentRepository,
-    private val subtitleRepository: com.nuvio.tv.domain.repository.SubtitleRepository,
-    private val subtitleFileCache: com.nuvio.tv.core.player.SubtitleFileCache,
-    private val torrentService: TorrentService,
-    private val usenetSourceSettings: com.nuvio.tv.core.usenet.UsenetSourceSettings,
-    private val serverStreams: ServerStreams,
-    private val serverPlayback: ServerPlayback,
+    internal val subtitleRepository: com.nuvio.tv.domain.repository.SubtitleRepository,
+    internal val subtitleFileCache: com.nuvio.tv.core.player.SubtitleFileCache,
+    internal val torrentService: TorrentService,
+    internal val usenetSourceSettings: com.nuvio.tv.core.usenet.UsenetSourceSettings,
+    internal val serverStreams: ServerStreams,
+    internal val serverPlayback: ServerPlayback,
     party: com.nuvio.tv.core.party.PartyRepository,
     profileManager: com.nuvio.tv.core.profile.ProfileManager,
     savedStateHandle: SavedStateHandle
 ) : ViewModel() {
     private var autoPlayHandledForSession = false
     private var directAutoPlayModeInitializedForSession = false
-    private var directAutoPlayFlowEnabledForSession = false
+    internal var directAutoPlayFlowEnabledForSession = false
 
     /** The add-ons the auto source selection picked from, so its fallback picks by the same rules. */
-    private var autoPlayInstalledAddonNames: Set<String> = emptySet()
-    private var isTorrentStreamStarted = false
+    internal var autoPlayInstalledAddonNames: Set<String> = emptySet()
+    internal var isTorrentStreamStarted = false
     private var streamLoadJob: Job? = null
     private var sourceCollectionCompleted: CompletableDeferred<Unit>? = null
     private var streamLoadScope: kotlinx.coroutines.CoroutineScope? = null
     private var streamLoadCompleted = false
-    private var streamLoadRequestId = 0L
+    internal var streamLoadRequestId = 0L
     private var sourceRecoveryJob: Job? = null
     // Add-ons failed and only On Demand copies came back: one automatic retry per open.
-    private var onDemandOnlyRetryJob: Job? = null
-    private var onDemandOnlyRetried = false
+    internal var onDemandOnlyRetryJob: Job? = null
+    internal var onDemandOnlyRetried = false
     private var currentSearchPriorityBingeGroup: String? = null
-    private val usenetPrefetchOwner = Any()
-    private var usenetSelectionStarted = false
-    private var sourceChipErrorDismissJob: Job? = null
-    private var pendingCacheSaveJob: Job? = null
-    private var streamBadgePresentationJob: Job? = null
-    private var streamFilterExpandJob: Job? = null
-    private var streamFilterFullList: List<Stream> = emptyList()
+    internal val usenetPrefetchOwner = Any()
+    internal var usenetSelectionStarted = false
+    internal var sourceChipErrorDismissJob: Job? = null
+    internal var pendingCacheSaveJob: Job? = null
+    internal var streamBadgePresentationJob: Job? = null
+    internal var streamFilterExpandJob: Job? = null
+    internal var streamFilterFullList: List<Stream> = emptyList()
     // Best quality first (Settings > Playback > Stream Selection > Sort sources).
-    @Volatile private var listSortBestFirst = false
-    @Volatile private var listQualityRules: com.nuvio.tv.domain.model.DebridStreamPreferences? = null
-    @Volatile private var listLowQuality = com.nuvio.tv.core.player.LowQualityGroups.PUSH_DOWN
-    @Volatile private var listOrder: com.nuvio.tv.core.player.StreamListOrder? = null
-    private var listOrderJob: Job? = null
-    private val listOrderLock = Any()
+    @Volatile internal var listSortBestFirst = false
+    @Volatile internal var listQualityRules: com.nuvio.tv.domain.model.DebridStreamPreferences? = null
+    @Volatile internal var listLowQuality = com.nuvio.tv.core.player.LowQualityGroups.PUSH_DOWN
+    @Volatile internal var listOrder: com.nuvio.tv.core.player.StreamListOrder? = null
+    internal var listOrderJob: Job? = null
+    internal val listOrderLock = Any()
     private var streamBadgePresentationRequestId = 0L
-    private var badgedAddonNames: Set<String> = emptySet()
-    private var playbackMetaVideos: List<Video>? = null
+    internal var badgedAddonNames: Set<String> = emptySet()
+    internal var playbackMetaVideos: List<Video>? = null
 
-    private val embeddedStreamGroupName: String by lazy {
+    internal val embeddedStreamGroupName: String by lazy {
         context.getString(R.string.stream_embedded_group)
     }
-    private val embeddedStreamFallbackName: String by lazy {
+    internal val embeddedStreamFallbackName: String by lazy {
         context.getString(R.string.stream_embedded_fallback_name)
     }
 
-    private val videoId: String = savedStateHandle["videoId"] ?: ""
-    private val contentType: String = savedStateHandle["contentType"] ?: ""
-    private val title: String = savedStateHandle["title"] ?: ""
-    private val poster: String? = savedStateHandle.getOptionalString("poster")
-    private val backdrop: String? = savedStateHandle.getOptionalString("backdrop")
-    private val logo: String? = savedStateHandle.getOptionalString("logo")
-    private val season: Int? = savedStateHandle.get<String>("season")?.toIntOrNull()
-    private val episode: Int? = savedStateHandle.get<String>("episode")?.toIntOrNull()
-    private val episodeName: String? = savedStateHandle.getOptionalString("episodeName")
-    private val runtime: Int? = savedStateHandle.get<String>("runtime")?.toIntOrNull()
-    private val genres: String? = savedStateHandle.getOptionalString("genres")
-    private val year: String? = savedStateHandle.getOptionalString("year")
-    private val contentId: String? = savedStateHandle.getOptionalString("contentId")
-    private val contentName: String? = savedStateHandle.getOptionalString("contentName")
-    private val contentLanguage: String? = savedStateHandle.getOptionalString("contentLanguage")
-    private val playbackProfileId: Int = savedStateHandle.get<String>("profileId")?.toIntOrNull()
+    internal val videoId: String = savedStateHandle["videoId"] ?: ""
+    internal val contentType: String = savedStateHandle["contentType"] ?: ""
+    internal val title: String = savedStateHandle["title"] ?: ""
+    internal val poster: String? = savedStateHandle.getOptionalString("poster")
+    internal val backdrop: String? = savedStateHandle.getOptionalString("backdrop")
+    internal val logo: String? = savedStateHandle.getOptionalString("logo")
+    internal val season: Int? = savedStateHandle.get<String>("season")?.toIntOrNull()
+    internal val episode: Int? = savedStateHandle.get<String>("episode")?.toIntOrNull()
+    internal val episodeName: String? = savedStateHandle.getOptionalString("episodeName")
+    internal val runtime: Int? = savedStateHandle.get<String>("runtime")?.toIntOrNull()
+    internal val genres: String? = savedStateHandle.getOptionalString("genres")
+    internal val year: String? = savedStateHandle.getOptionalString("year")
+    internal val contentId: String? = savedStateHandle.getOptionalString("contentId")
+    internal val contentName: String? = savedStateHandle.getOptionalString("contentName")
+    internal val contentLanguage: String? = savedStateHandle.getOptionalString("contentLanguage")
+    internal val playbackProfileId: Int = savedStateHandle.get<String>("profileId")?.toIntOrNull()
         ?: profileManager.activeProfileId.value
     private val currentProfileId = profileManager.activeProfileId
     val downloadMode: Boolean = savedStateHandle.get<String>("downloadMode") == "true"
     private val manualSelection: Boolean = downloadMode ||
         savedStateHandle.get<String>("manualSelection") == "true"
-    private val streamCacheKey: String = "${contentType.lowercase()}|$videoId"
+    internal val streamCacheKey: String = "${contentType.lowercase()}|$videoId"
     private val partyKey: String = com.nuvio.tv.core.party.partyMediaKey(
         metaType = contentType,
         metaId = contentId ?: videoId.substringBefore(":"),
@@ -213,7 +198,7 @@ class StreamScreenViewModel @Inject constructor(
         .distinctUntilChanged()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
-    private val _uiState = MutableStateFlow(
+    internal val _uiState = MutableStateFlow(
         StreamScreenUiState(
             videoId = videoId,
             contentType = contentType,
@@ -250,74 +235,6 @@ class StreamScreenViewModel @Inject constructor(
         .distinctUntilChanged()
 
     fun enableP2p() = torrentSettings.setP2pEnabled(true)
-
-    private inline fun updateUiStateIfChanged(
-        transform: (StreamScreenUiState) -> StreamScreenUiState
-    ) {
-        _uiState.update { state ->
-            val next = transform(state)
-            if (next == state) state else next
-        }
-    }
-
-    private fun scheduleStreamBadgePresentation(groups: List<AddonStreams>) {
-        // Only process addon groups that haven't been badged yet
-        val newGroups = groups.filter { it.addonName !in badgedAddonNames }
-        if (newGroups.isEmpty()) return
-
-        // Don't cancel a running job — let it finish its current addons.
-        // After it completes, it will check for any new addons that arrived.
-        if (streamBadgePresentationJob?.isActive == true) return
-
-        streamBadgePresentationJob = viewModelScope.launch(kotlinx.coroutines.Dispatchers.Default) {
-            // Nothing can match without active filters, so skip rebuilding the
-            // stream lists for every chunk.
-            if (!streamBadgePresentation.hasActiveFilters()) {
-                badgedAddonNames = badgedAddonNames + newGroups.map { it.addonName }.toSet()
-                return@launch
-            }
-            var pending = newGroups
-            while (pending.isNotEmpty()) {
-                val allNewStreams = pending.flatMap { it.streams }
-                val chunks = allNewStreams.chunked(5)
-                for (chunk in chunks) {
-                    ensureActive()
-                    val chunkGroup = AddonStreams(addonName = "", addonLogo = null, streams = chunk)
-                    val badgedChunk = streamBadgePresentation.apply(listOf(chunkGroup))
-                        .firstOrNull()?.streams ?: chunk
-                    ensureActive()
-                    val badgedByKey = badgedChunk.associateBy { it.badgeMergeKey() }
-                    updateUiStateIfChanged { state ->
-                        val updatedAddonStreams = state.addonStreams.map { group ->
-                            group.copy(
-                                streams = group.streams.map { stream ->
-                                    badgedByKey[stream.badgeMergeKey()] ?: stream
-                                }
-                            )
-                        }
-                        val updatedAllStreams = updatedAddonStreams.flattenInSearchOrder()
-                        val currentFilter = state.selectedAddonFilter
-                        val fullFiltered = viewOf(updatedAllStreams, currentFilter)
-                        streamFilterFullList = fullFiltered
-                        val pageEnd = state.filteredStreams.size
-                            .coerceAtLeast(STREAM_FILTER_PAGE_SIZE.coerceAtMost(fullFiltered.size))
-                            .coerceAtMost(fullFiltered.size)
-                        state.copy(
-                            addonStreams = updatedAddonStreams,
-                            allStreams = updatedAllStreams,
-                            filteredStreams = if (pageEnd >= fullFiltered.size) fullFiltered
-                                else fullFiltered.subList(0, pageEnd)
-                        )
-                    }
-                }
-                // Mark processed addons as done
-                badgedAddonNames = badgedAddonNames + pending.map { it.addonName }.toSet()
-                // Check if new addons arrived while we were processing
-                val currentAddons = _uiState.value.addonStreams
-                pending = currentAddons.filter { it.addonName !in badgedAddonNames }
-            }
-        }
-    }
 
     init {
         if (!downloadMode) {
@@ -502,7 +419,7 @@ class StreamScreenViewModel @Inject constructor(
         }
     }
 
-    private fun loadStreams(forceRefresh: Boolean = false, recovering: Boolean = false) {
+    internal fun loadStreams(forceRefresh: Boolean = false, recovering: Boolean = false) {
         if (!recovering) sourceRecoveryJob?.cancel()
         onDemandOnlyRetryJob?.cancel()
         onDemandOnlyRetryJob = null
@@ -1275,171 +1192,7 @@ class StreamScreenViewModel @Inject constructor(
         }
     }
 
-    private fun shouldAttemptEmbeddedMetaStreamLookup(): Boolean {
-        if (serverStreams.isNativeRequest(videoId)) return false
-        val metaId = contentId?.takeIf { it.isNotBlank() } ?: return false
-        if (contentType.isBlank()) return false
-        if (metaRepository.getCachedMeta(contentType, metaId)?.videos?.any {
-                it.id == videoId && it.streams.isNotEmpty()
-            } == true) return true
-        if (contentType.equals("other", ignoreCase = true)) return true
-
-        val canonicalVideoMetaId = videoId.substringBefore(":")
-        return !metaId.equals(canonicalVideoMetaId, ignoreCase = true)
-    }
-
-    private suspend fun updateSourceChipsForFetchStart(
-        installedAddons: List<com.nuvio.tv.domain.model.Addon>,
-        directDebridSourceNames: List<String>,
-        serverSourceNames: List<String>,
-        includePlugins: Boolean,
-        alreadySucceededNames: Set<String> = emptySet()
-    ) {
-        val addonNames = installedAddons
-            .filter { it.supportsStreamResourceForChip(contentType) }
-            .map { it.displayName }
-
-        val pluginNames = try {
-            if (includePlugins && pluginManager.pluginsEnabled.first()) {
-                val groupByRepository = pluginManager.groupStreamsByRepository.first()
-                val scrapers = pluginManager.enabledScrapers.first()
-                    .filter { it.supportsType(contentType) }
-                if (groupByRepository) {
-                    val repositoriesById = pluginManager.repositories.first().associateBy { it.id }
-                    scrapers
-                        .map { scraper ->
-                            repositoriesById[scraper.repositoryId]?.name?.takeIf { it.isNotBlank() } ?: scraper.name
-                        }
-                        .distinct()
-                } else {
-                    scrapers
-                        .map { it.name }
-                        .distinct()
-                }
-            } else {
-                emptyList()
-            }
-        } catch (_: Exception) {
-            emptyList()
-        }
-
-        val orderedNames = (directDebridSourceNames + serverSourceNames + addonNames + pluginNames).distinct()
-        if (orderedNames.isEmpty()) {
-            updateUiStateIfChanged { it.copy(sourceChips = emptyList()) }
-            return
-        }
-
-        updateUiStateIfChanged { state ->
-            state.copy(
-                sourceChips = orderedNames.map { name ->
-                    if (name in alreadySucceededNames) {
-                        SourceChipItem(name = name, status = SourceChipStatus.SUCCESS)
-                    } else {
-                        SourceChipItem(name = name, status = SourceChipStatus.LOADING)
-                    }
-                }
-            )
-        }
-    }
-
-    private fun updateSourceChipsForEmbedded(name: String) {
-        updateUiStateIfChanged { state ->
-            val chips = if (state.sourceChips.any { it.name == name }) {
-                state.sourceChips.map { chip ->
-                    if (chip.name == name) chip.copy(status = SourceChipStatus.SUCCESS) else chip
-                }
-            } else {
-                listOf(SourceChipItem(name = name, status = SourceChipStatus.SUCCESS))
-            }
-            state.copy(sourceChips = chips)
-        }
-    }
-
-    private fun mergeSourceChipStatuses(
-        existing: List<SourceChipItem>,
-        succeededNames: List<String>
-    ): List<SourceChipItem> {
-        if (existing.isEmpty()) {
-            return succeededNames.distinct().map { name ->
-                SourceChipItem(name = name, status = SourceChipStatus.SUCCESS)
-            }
-        }
-
-        val successSet = succeededNames.toSet()
-        val updated = existing.filter { it.status != SourceChipStatus.SUCCESS || it.name in successSet }
-            .map { chip -> if (chip.name in successSet) chip.copy(status = SourceChipStatus.SUCCESS) else chip }
-            .toMutableList()
-
-        val knownNames = updated.map { it.name }.toSet()
-        succeededNames.forEach { name ->
-            if (name !in knownNames) {
-                updated += SourceChipItem(name = name, status = SourceChipStatus.SUCCESS)
-            }
-        }
-        return updated
-    }
-
-    /**
-     * Your add-ons didn't answer (often a VPN address they refuse or limit for a moment), so the list
-     * holds only On Demand copies. Say so instead of looking like a normal result, try the add-ons
-     * once more after a short pause, and leave Refresh for later tries.
-     */
-    private fun noteOnDemandOnly(data: List<AddonStreams>?) {
-        val onlyOnDemand = !data.isNullOrEmpty() && data.all { it.addonName == OnDemandStreams.GROUP_NAME }
-        val sourcesFailed = _uiState.value.sourceChips.any {
-            it.status == SourceChipStatus.ERROR && it.name != OnDemandStreams.GROUP_NAME
-        }
-        if (!onlyOnDemand || !sourcesFailed) {
-            updateUiStateIfChanged { if (it.sourceNotice == null) it else it.copy(sourceNotice = null) }
-            return
-        }
-        if (onDemandOnlyRetried) {
-            updateUiStateIfChanged { it.copy(sourceNotice = R.string.stream_notice_addons_failed) }
-            return
-        }
-        onDemandOnlyRetried = true
-        updateUiStateIfChanged { it.copy(sourceNotice = R.string.stream_notice_addons_retrying) }
-        val request = streamLoadRequestId
-        onDemandOnlyRetryJob = viewModelScope.launch {
-            delay(3_000L)
-            // Only the add-ons that failed are asked again; what's listed stays, nothing auto-plays.
-            if (request == streamLoadRequestId && hostInForeground.value) loadStreams(recovering = true)
-        }
-    }
-
-    private fun markRemainingSourceChipsAsError() {
-        var markedAnyError = false
-        updateUiStateIfChanged { state ->
-            val hasPending = state.sourceChips.any { it.status == SourceChipStatus.LOADING }
-            if (!hasPending) return@updateUiStateIfChanged state
-            markedAnyError = true
-            state.copy(
-                sourceChips = state.sourceChips.map { chip ->
-                    if (chip.status == SourceChipStatus.LOADING) {
-                        chip.copy(status = SourceChipStatus.ERROR)
-                    } else {
-                        chip
-                    }
-                }
-            )
-        }
-        if (markedAnyError) {
-            scheduleErrorChipRemoval()
-        }
-    }
-
-    private fun scheduleErrorChipRemoval() {
-        sourceChipErrorDismissJob?.cancel()
-        sourceChipErrorDismissJob = viewModelScope.launch {
-            delay(1600L)
-            updateUiStateIfChanged { state ->
-                val remaining = state.sourceChips.filterNot { it.status == SourceChipStatus.ERROR }
-                if (remaining.size == state.sourceChips.size) state else state.copy(sourceChips = remaining)
-            }
-        }
-    }
-
-    private fun com.nuvio.tv.domain.model.Addon.supportsStreamResourceForChip(type: String): Boolean {
+    internal fun com.nuvio.tv.domain.model.Addon.supportsStreamResourceForChip(type: String): Boolean {
         return resources.any { resource ->
             resource.name == "stream" &&
                 (resource.types.isEmpty() || resource.types.any { it.equals(type, ignoreCase = true) }) &&
@@ -1451,802 +1204,22 @@ class StreamScreenViewModel @Inject constructor(
         }
     }
 
-    private suspend fun getEmbeddedStreamsFromMeta(): AddonStreams? {
-        val metaId = contentId?.takeIf { it.isNotBlank() } ?: return null
-        val cached = metaRepository.getCachedMeta(contentType, metaId)
-            ?.takeIf { meta -> meta.videos.any { it.id == videoId && it.streams.isNotEmpty() } }
-        val meta = cached ?: run {
-            val result = metaRepository.getMetaFromAllAddons(type = contentType, id = metaId)
-                .first { it !is NetworkResult.Loading }
-            (result as? NetworkResult.Success)?.data
-        } ?: return null
-        val video = meta.videos.firstOrNull { it.id == videoId } ?: return null
-        if (video.streams.isEmpty()) return null
-
-        val streams = video.streams.map { stream ->
-            stream.copy(
-                name = stream.name ?: stream.title ?: stream.description ?: embeddedStreamFallbackName,
-                addonName = embeddedStreamGroupName,
-                addonLogo = null
-            )
-        }
-
-        return AddonStreams(
-            addonName = embeddedStreamGroupName,
-            addonLogo = null,
-            streams = streams
-        )
-    }
-
-    private fun loadMissingMetaDetailsIfNeeded() {
-        val requiresMetadataLookup = genres.isNullOrBlank() || year.isNullOrBlank() || runtime == null
-        val metaId = contentId ?: videoId.substringBefore(":")
-        if (metaId.isBlank() || contentType.isBlank()) return
-
-        viewModelScope.launch {
-            val result = metaRepository.getMetaFromAllAddons(type = contentType, id = metaId)
-                .first { it !is NetworkResult.Loading }
-
-            if (result !is NetworkResult.Success) return@launch
-
-            val meta = result.data
-            playbackMetaVideos = meta.videos
-            if (!requiresMetadataLookup) return@launch
-            val metaGenres = meta.genres.takeIf { it.isNotEmpty() }
-                ?.joinToString(" • ") { localizedGenreLabel(context, it) }
-            val metaYear = meta.releaseInfo
-                ?.substringBefore("-")
-                ?.takeIf { it.isNotBlank() }
-            val metaRuntime = extractRuntimeMinutes(meta)
-
-            _uiState.update { state ->
-                val posterValue = state.poster ?: meta.poster
-                val backdropValue = state.backdrop ?: meta.backdropUrl
-                val logoValue = state.logo ?: meta.logo
-                val genresValue = state.genres?.takeIf { it.isNotBlank() } ?: metaGenres
-                val yearValue = state.year?.takeIf { it.isNotBlank() } ?: metaYear
-                val runtimeValue = state.runtime ?: metaRuntime
-                if (state.poster == posterValue &&
-                    state.backdrop == backdropValue &&
-                    state.logo == logoValue &&
-                    state.genres == genresValue &&
-                    state.year == yearValue &&
-                    state.runtime == runtimeValue
-                ) {
-                    state
-                } else {
-                    state.copy(
-                        poster = posterValue,
-                        backdrop = backdropValue,
-                        logo = logoValue,
-                        genres = genresValue,
-                        year = yearValue,
-                        runtime = runtimeValue
-                    )
-                }
-            }
-        }
-    }
-
-    private fun extractRuntimeMinutes(meta: Meta): Int? {
-        if (season != null && episode != null) {
-            return meta.videos.firstOrNull { it.season == season && it.episode == episode }?.runtime
-        }
-        return parseRuntimeMinutes(meta.runtime)
-    }
-
-    private fun arrangeUsenetOutcomes(unplayable: com.nuvio.tv.core.usenet.UnplayableReleases) {
-        val availableFirst = usenetSourceSettings.read().availableFirst
-        updateUiStateIfChanged { state ->
-            val groups = com.nuvio.tv.core.usenet.BuiltInUsenetService.arrangeOutcomes(state.addonStreams, unplayable::contains,
-                unplayable::played, availableFirst, unplayable::sibling)
-            if (groups == state.addonStreams) return@updateUiStateIfChanged state
-            val allStreams = groups.flattenInSearchOrder()
-            val fullFiltered = state.selectedAddonFilter?.let { filter -> allStreams.filter { it.addonGroupName == filter } } ?: allStreams
-            streamFilterFullList = fullFiltered
-            val pageEnd = state.filteredStreams.size.coerceAtLeast(STREAM_FILTER_PAGE_SIZE.coerceAtMost(fullFiltered.size))
-                .coerceAtMost(fullFiltered.size)
-            state.copy(addonStreams = groups, allStreams = allStreams,
-                filteredStreams = if (pageEnd >= fullFiltered.size) fullFiltered else fullFiltered.subList(0, pageEnd))
-        }
-    }
-
-    private fun filterByAddon(addonName: String?) {
-        streamFilterExpandJob?.cancel()
-        updateUiStateIfChanged { state ->
-            if (state.selectedAddonFilter == addonName) {
-                return@updateUiStateIfChanged state
-            }
-            val fullFiltered = viewOf(state.allStreams, addonName)
-            streamFilterFullList = fullFiltered
-            val paginatedStreams = if (fullFiltered.size > STREAM_FILTER_PAGE_SIZE) {
-                fullFiltered.subList(0, STREAM_FILTER_PAGE_SIZE)
-            } else {
-                fullFiltered
-            }
-            state.copy(
-                selectedAddonFilter = addonName,
-                filteredStreams = paginatedStreams
-            )
-        }
-    }
-
-    /**
-     * The links of one view (All, or one source). With Best quality first they're ranked by the order worked
-     * out for every link; while that order is being worked out (off the main thread), links keep their source order.
-     */
-    private fun viewOf(all: List<Stream>, addonName: String?): List<Stream> {
-        val chosen = (if (addonName == null) all else all.filter { it.addonGroupName == addonName })
-            .filterNot { com.nuvio.tv.data.local.BadStreamLinks.isBad(it) }
-        if (!listSortBestFirst || all.isEmpty()) return groupStreamsByProvider(chosen)
-        val order = listOrder
-        if (order == null || !order.covers(all)) scheduleListOrder(all)
-        return order?.takeIf { it.covers(chosen) }?.apply(chosen) ?: groupStreamsByProvider(chosen)
-    }
-
-    private fun scheduleListOrder(all: List<Stream>) {
-        synchronized(listOrderLock) {
-            listOrderJob?.cancel()
-            listOrderJob = viewModelScope.launch(kotlinx.coroutines.Dispatchers.Default) {
-                delay(150) // links arrive in bursts: rank once they settle
-                val order = com.nuvio.tv.core.player.StreamListOrder.of(all, listQualityRules, listLowQuality) { it.badgeMergeKey() }
-                ensureActive()
-                listOrder = order
-                updateUiStateIfChanged { state ->
-                    if (!order.covers(state.allStreams)) return@updateUiStateIfChanged state
-                    val full = order.apply(
-                        (state.selectedAddonFilter?.let { name -> state.allStreams.filter { it.addonGroupName == name } }
-                            ?: state.allStreams).filterNot { com.nuvio.tv.data.local.BadStreamLinks.isBad(it) }
-                    )
-                    streamFilterFullList = full
-                    val pageEnd = state.filteredStreams.size
-                        .coerceAtLeast(STREAM_FILTER_PAGE_SIZE.coerceAtMost(full.size))
-                        .coerceAtMost(full.size)
-                    state.copy(filteredStreams = if (pageEnd >= full.size) full else full.subList(0, pageEnd))
-                }
-            }
-        }
-    }
-
-    fun expandFilteredStreamsIfNeeded() {
-        val current = _uiState.value.filteredStreams
-        val full = streamFilterFullList
-        if (current.size >= full.size) return
-        val nextEnd = (current.size + STREAM_FILTER_PAGE_SIZE).coerceAtMost(full.size)
-        updateUiStateIfChanged {
-            it.copy(filteredStreams = full.subList(0, nextEnd))
-        }
-    }
-
-    private var streamResolutionJob: Job? = null
-    private var usenetPlayerLaunchJob: Job? = null
-    private val pendingUsenetPlayback = com.nuvio.tv.core.usenet.PendingUsenetPlayback { url ->
+    internal var streamResolutionJob: Job? = null
+    internal var usenetPlayerLaunchJob: Job? = null
+    internal val pendingUsenetPlayback = com.nuvio.tv.core.usenet.PendingUsenetPlayback { url ->
         com.nuvio.tv.core.player.StreamFallbackHandoff.take(streamCacheKey, playbackProfileId, url)
         com.nuvio.tv.core.usenet.UsenetSidecar.peek()?.release(url)
     }
 
-    fun abandonPendingUsenetPlayback() = pendingUsenetPlayback.release()
-
-    suspend fun resolveStreamForPlayback(
-        stream: Stream,
-        saveLastLink: Boolean = true,
-        progressPercent: Double = 0.0
-    ): StreamPlaybackInfo? {
-        usenetPlayerLaunchJob?.cancel()
-        usenetPlayerLaunchJob = null
-        abandonPendingUsenetPlayback()
-        com.nuvio.tv.core.player.PlaybackLinkCheck.armKeys(
-            com.nuvio.tv.data.local.BadStreamLinks.identityKeys(stream),
-            runtime
-        )
-        // The question is part of choosing a source, not of resolving it. Ask for every source
-        // that will play in Nuvio, before the resolver can put a loading overlay on screen.
-        if (!stream.isExternal()) {
-            preparePlaybackForStream(progressPercent)
-        }
-        if (!stream.isUsenet()) {
-            // Normal HTTP/debrid/torrent selections never enter the Usenet fallback queue.
-            streamResolutionJob?.cancel()
-            streamResolutionJob = null
-            return resolveForPlayback(stream, saveLastLink) { failure ->
-                showDirectDebridPlaybackError(failure.message, failure.refreshStreams)
-            }
-        }
-        val selectionJob = kotlinx.coroutines.currentCoroutineContext()[Job]
-        if (streamResolutionJob !== selectionJob) streamResolutionJob?.cancel()
-        streamResolutionJob = selectionJob
-        val session = com.nuvio.tv.core.player.StreamFallbackSession(
-            stream, _uiState.value.filteredStreams.ifEmpty { _uiState.value.allStreams },
-            maxAttempts = com.nuvio.tv.core.usenet.UsenetSettings.read(context).fallbackMaxAttempts,
-            isEnabled = { com.nuvio.tv.core.usenet.UsenetSettings.read(context).fallbackEnabled },
-            isUnplayable = { com.nuvio.tv.core.usenet.UnplayableReleases.get(context).contains(it) },
-            messages = com.nuvio.tv.core.player.streamFallbackMessages(context)
-        )
-        var candidate: Stream? = stream
-        var pendingResolutionError: String? = null
-        try {
-            while (candidate != null) {
-                val selectedCandidate = candidate
-                kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                if (session.attempts > 0) {
-                    updateUiStateIfChanged {
-                        it.copy(
-                            showDirectAutoPlayOverlay = true,
-                            directAutoPlayMessage = com.nuvio.tv.core.player.nextStreamMessage(
-                                context, session.attempts, session.lastFailureReason
-                            ),
-                            playbackErrorMessage = null
-                        )
-                    }
-                }
-                val result = try {
-                    session.prepareCandidate(selectedCandidate) {
-                        resolveForPlayback(
-                            selectedCandidate, saveLastLink, session.attempts, session.lastFailureReason,
-                            onUsenetFailure = { pendingResolutionError = it }
-                        ) { failure -> showDirectDebridPlaybackError(failure.message, failure.refreshStreams) }
-                    }
-                } catch (cancelled: CancellationException) {
-                    throw cancelled
-                } catch (error: Exception) {
-                    pendingResolutionError = error.message
-                    null
-                }
-                if (result != null) {
-                    kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                    if (session.attempts > 0 && !session.enabled) break
-                    session.resolved(selectedCandidate.copy(url = result.url, nzbUrl = null, servers = null))
-                    com.nuvio.tv.core.player.StreamFallbackHandoff.put(
-                        streamCacheKey, playbackProfileId, playbackUrlFor(result), session
-                    )
-                    // Auto-play keeps its cover until the player opens: the list must not flash
-                    // while the link is saved.
-                    releaseResolveOverlay()
-                    return result
-                }
-                candidate = session.next()
-            }
-        } finally {
-            if (streamResolutionJob === selectionJob) streamResolutionJob = null
-        }
-        showDirectDebridPlaybackError(
-            session.failureMessage ?: pendingResolutionError ?: context.getString(R.string.player_stream_fallback_exhausted),
-            refreshStreams = false
-        )
-        return null
-    }
-
-    /**
-     * Resolves [stream] for playback. A debrid result that cannot be played goes to [onDebridFailure]
-     * instead of being shown, so the auto-play fallback can try another source before showing it.
-     * A Usenet stream is opened by the engine; its failure goes to [onUsenetFailure] and is thrown.
-     */
-    private suspend fun resolveForPlayback(
-        stream: Stream,
-        saveLastLink: Boolean,
-        fallbackAttempt: Int = 0,
-        fallbackReason: String? = null,
-        onUsenetFailure: (String) -> Unit = {},
-        onDebridFailure: (DebridResolveFailure) -> Unit
-    ): StreamPlaybackInfo? {
-        usenetSelectionStarted = true
-        if (!stream.isUsenet()) com.nuvio.tv.core.usenet.UsenetSidecar.peek()?.cancelPrefetch(usenetPrefetchOwner)
-        if (stream.isUsenet()) {
-            val showLoadingStatus = playerSettingsDataStore.playerSettings.first().showPlayerLoadingStatus
-            updateUiStateIfChanged {
-                it.copy(
-                    showDirectAutoPlayOverlay = true,
-                    directAutoPlayMessage = when {
-                        fallbackAttempt > 0 -> com.nuvio.tv.core.player.nextStreamMessage(context, fallbackAttempt, fallbackReason)
-                        showLoadingStatus -> context.getString(R.string.usenet_opening)
-                        else -> null
-                    },
-                    playbackErrorMessage = null
-                )
-            }
-            return try {
-                val resolved = com.nuvio.tv.core.usenet.UsenetSidecar.get(context).resolve(stream, season, episode, playbackProfileId)
-                pendingUsenetPlayback.replace(requireNotNull(resolved.url))
-                releaseResolveOverlay()
-                // The session link ends with its session: the release itself is kept for reuse.
-                getStreamForPlayback(resolved, saveLastLink = false).also { if (saveLastLink) saveUsenetLastLink(stream) }
-            } catch (e: kotlinx.coroutines.CancellationException) { throw e
-            } catch (e: Exception) {
-                usenetSelectionStarted = false
-                onUsenetFailure(e.message ?: context.getString(R.string.usenet_failed))
-                throw e
-            }
-        }
-        stream.serverTarget?.let { target -> return prepareServerStream(stream, target) }
-        if (stream.youTubeIdToResolve() != null) {
-            return resolveYouTubeStreamForPlayback(stream)
-        }
-        if (!directDebridResolver.shouldResolveToPlayableStream(stream)) {
-            Log.d(TAG, "resolveStreamForPlayback: no debrid resolve needed, using direct URL")
-            return getStreamForPlayback(stream, saveLastLink)
-        }
-
-        Log.d(TAG, "resolveStreamForPlayback: starting debrid resolve for stream=${stream.name} addon=${stream.addonName}")
-        val resolveStartMs = System.currentTimeMillis()
-
-        val showLoadingStatus = playerSettingsDataStore.playerSettings.first().showPlayerLoadingStatus
-        updateUiStateIfChanged {
-            it.copy(
-                showDirectAutoPlayOverlay = true,
-                directAutoPlayMessage = if (showLoadingStatus) {
-                    context.getString(R.string.debrid_resolving_stream)
-                } else {
-                    null
-                },
-                playbackErrorMessage = null
-            )
-        }
-
-        val basePlaybackInfo = getStreamForPlayback(stream)
-        val result = directDebridResolver.resolve(stream, season, episode)
-        val resolveMs = System.currentTimeMillis() - resolveStartMs
-        Log.d(TAG, "resolveStreamForPlayback: debrid resolve completed in ${resolveMs}ms result=${result::class.simpleName}")
-
-        return when (result) {
-            is DirectDebridResolveResult.Success -> {
-                releaseResolveOverlay()
-                cancelStreamsLoad()
-                val resolved = basePlaybackInfo.copy(
-                    url = result.url,
-                    isExternal = false,
-                    isTorrent = false,
-                    headers = null,
-                    filename = result.filename ?: basePlaybackInfo.filename,
-                    videoSize = result.videoSize ?: basePlaybackInfo.videoSize
-                )
-                StreamSidecarSubtitles.set(result.url, stream.subtitles)
-                // Save resolved URL to cache for reuse last link
-                if (!result.url.isNullOrBlank()) {
-                    pendingCacheSaveJob = viewModelScope.launch {
-                        streamLinkCacheDataStore.save(
-                            contentKey = streamCacheKey,
-                            url = result.url,
-                            streamName = resolved.streamName,
-                            headers = null,
-                            filename = resolved.filename,
-                            videoHash = resolved.videoHash,
-                            videoSize = resolved.videoSize,
-                            infoHash = resolved.infoHash,
-                            fileIdx = resolved.fileIdx,
-                            bingeGroup = resolved.bingeGroup,
-                            contentLanguage = contentLanguage,
-                            year = year,
-                            addonName = resolved.addonName,
-                            addonLogo = resolved.addonLogo,
-                            streamDescription = resolved.streamDescription
-                        )
-                    }
-                }
-                resolved
-            }
-            DirectDebridResolveResult.MissingApiKey -> {
-                onDebridFailure(DebridResolveFailure(context.getString(R.string.debrid_missing_api_key), refreshStreams = false))
-                null
-            }
-            DirectDebridResolveResult.NotCached -> {
-                onDebridFailure(DebridResolveFailure(context.getString(R.string.debrid_not_cached), refreshStreams = false))
-                null
-            }
-            DirectDebridResolveResult.Stale -> {
-                onDebridFailure(DebridResolveFailure(context.getString(R.string.debrid_stale_stream), refreshStreams = true))
-                null
-            }
-            DirectDebridResolveResult.Error -> {
-                onDebridFailure(DebridResolveFailure(context.getString(R.string.debrid_resolution_failed), refreshStreams = false))
-                null
-            }
-        }
-    }
-
-    /**
-     * Resolves the stream auto source selection picked, falling back past a debrid result that
-     * cannot be played.
-     *
-     * An expired result, one no longer cached or a failed resolve used to end the auto-play here and
-     * show the list. With falling back to the next matching source on, the next stream the selection
-     * would pick is resolved instead, up to the configured number of further sources, the way the
-     * player falls back when a source fails to start. Only the last failure is shown. The sources
-     * tried here are handed to the player, so its own fallback skips them and the count covers both.
-     */
-    suspend fun resolveAutoPlayStreamForPlayback(stream: Stream, progressPercent: Double = 0.0): StreamPlaybackInfo? {
-        val settings = playerSettingsDataStore.playerSettings.first()
-        // Usenet keeps its own fallback to the next Usenet results.
-        if (!settings.streamAutoPlayFallbackActive || stream.isUsenet()) {
-            return resolveStreamForPlayback(stream, progressPercent = progressPercent)
-        }
-        if (!stream.isExternal()) {
-            preparePlaybackForStream(progressPercent)
-        }
-        val run = resolveWithSourceFallback<StreamPlaybackInfo, DebridResolveFailure>(
-            first = stream,
-            maxSources = settings.streamAutoPlayFallbackMaxSources,
-            resolve = { candidate ->
-                var failure: DebridResolveFailure? = null
-                // A Usenet source goes through the Usenet fallback, which shows its own failure.
-                val playbackInfo = if (candidate.isUsenet()) {
-                    resolveStreamForPlayback(candidate, progressPercent = progressPercent)
-                } else {
-                    resolveForPlayback(candidate, saveLastLink = true) { failure = it }
-                }
-                when {
-                    playbackInfo != null -> AutoPlayResolveAttempt.Resolved(playbackInfo)
-                    // A failure other than a debrid one was already shown where it happened.
-                    else -> failure?.let { AutoPlayResolveAttempt.Failed(it) } ?: AutoPlayResolveAttempt.Ended
-                }
-            },
-            nextCandidate = { failed, triedKeys ->
-                nextSourceFallbackCandidate(
-                    streams = _uiState.value.allStreams,
-                    settings = settings,
-                    installedAddonNames = autoPlayInstalledAddonNames,
-                    triedKeys = triedKeys,
-                    failedAddonName = failed.addonName,
-                    failedInfoHash = failed.getEffectiveInfoHash()
-                )?.also { next ->
-                    Log.i(
-                        TAG,
-                        "Auto-selected source from ${failed.addonName} could not be resolved, " +
-                            "falling back to ${next.name ?: next.addonName} from ${next.addonName}"
-                    )
-                }
-            }
-        )
-        val playbackInfo = run.resolved
-        if (playbackInfo == null) {
-            run.failure?.let { failure -> showDirectDebridPlaybackError(failure.message, failure.refreshStreams) }
-            return null
-        }
-        // A source that needs no debrid resolve does not take down what a failed one showed.
-        if (run.attempts > 0) releaseResolveOverlay()
-        SourceFallbackHandoff.set(
-            url = playbackUrlFor(playbackInfo),
-            triedSources = SourceFallbackHandoff.TriedSources(keys = run.triedKeys, attempts = run.attempts)
-        )
-        return playbackInfo
-    }
-
-    private suspend fun prepareServerStream(stream: Stream, target: ServerPlaybackTarget): StreamPlaybackInfo? {
-        val session = try {
-            serverPlayback.prepare(target)
-        } catch (error: CancellationException) {
-            throw error
-        } catch (error: Exception) {
-            updateUiStateIfChanged {
-                it.copy(
-                    showDirectAutoPlayOverlay = false,
-                    directAutoPlayMessage = null,
-                    playbackErrorMessage = context.getString(error.serverPlaybackMessageRes())
-                )
-            }
-            return null
-        }
-        val playbackInfo = getStreamForPlayback(stream).copy(
-            url = session.url,
-            headers = session.headers.takeIf { it.isNotEmpty() },
-            isServerStream = true
-        )
-        StreamSidecarSubtitles.set(session.url, session.subtitles + stream.subtitles)
-        return playbackInfo
-    }
-
-    private suspend fun resolveYouTubeStreamForPlayback(stream: Stream): StreamPlaybackInfo? {
-        Log.d(TAG, "resolveStreamForPlayback: resolving YouTube stream=${stream.name} addon=${stream.addonName}")
-        val showLoadingStatus = playerSettingsDataStore.playerSettings.first().showPlayerLoadingStatus
-        updateUiStateIfChanged {
-            it.copy(
-                showDirectAutoPlayOverlay = true,
-                directAutoPlayMessage = if (showLoadingStatus) {
-                    context.getString(R.string.youtube_resolving_stream)
-                } else {
-                    null
-                },
-                playbackErrorMessage = null
-            )
-        }
-
-        val resolved = youTubeStreamResolver.resolve(stream)
-        if (resolved == null) {
-            showDirectDebridPlaybackError(context.getString(R.string.youtube_resolution_failed), refreshStreams = false)
-            return null
-        }
-        if (!_uiState.value.isDirectAutoPlayFlow) {
-            updateUiStateIfChanged {
-                it.copy(
-                    showDirectAutoPlayOverlay = false,
-                    directAutoPlayMessage = null
-                )
-            }
-        } else {
-            updateUiStateIfChanged {
-                it.copy(directAutoPlayMessage = null)
-            }
-        }
-        // The resolved URL stops working after a few hours, so it isn't kept for reusing the last link.
-        return getStreamForPlayback(resolved, saveLastLink = false)
-    }
-
-    fun onPlaybackErrorShown() {
-        updateUiStateIfChanged { it.copy(playbackErrorMessage = null) }
-    }
-
-    /**
-     * Lets a tracker ask its pre-play question while the source is still on screen. This is a read
-     * only preparation; the player owns the actual start and the answer is kept for its stop.
-     */
-    suspend fun preparePlayback(playbackInfo: StreamPlaybackInfo, progressPercent: Double) {
-        val item = buildScrobbleItem(playbackInfo) ?: return
-        trackingScrobbleCoordinator.preparePlayback(item, progressPercent)
-    }
-
-    /**
-     * Asks the pre-play question before a debrid resolve can put a resolving overlay on screen.
-     * The source metadata is already in the screen's saved state; the resolved URL is irrelevant
-     * to whether a rewatch should be offered, and building the item must not cancel stream loads.
-     */
-    suspend fun preparePlaybackForStream(progressPercent: Double) {
-        val item = buildCurrentMediaScrobbleItem() ?: return
-        trackingScrobbleCoordinator.preparePlayback(item, progressPercent)
-    }
-
-    fun rememberPlayedPlugin(bingeGroup: String?) {
-        pluginManager.recordPluginProviderPlay(bingeGroup)
-    }
-
-    fun onInternalPlayerLaunching(playbackInfo: StreamPlaybackInfo) {
-        pendingUsenetPlayback.handoff(playbackInfo.url)
-        usenetSelectionStarted = true
-        com.nuvio.tv.core.usenet.UsenetSidecar.peek()?.cancelPrefetch(usenetPrefetchOwner)
-        streamRepository.setLocalPluginSearchPaused(true)
-        updateUiStateIfChanged {
-            it.copy(showDirectAutoPlayOverlay = false, directAutoPlayMessage = null)
-        }
-    }
-
-    /**
-     * Returns true if an external player is currently active (launched but not yet returned).
-     * Used to keep the overlay visible while external player is on screen.
-     */
-    fun isExternalPlayerActive(): Boolean = externalPlaybackTracker.isTracking
-
-    fun isExternalPlayerAutoLaunch(): Boolean = externalPlaybackTracker.isAutoLaunch
-
-    /** True when this screen was reached by an auto-next that the user has since aborted, so its
-     *  pending auto-launch should be skipped (fall back to the source list). */
-    fun isAutoNextContinuationAborted(): Boolean = externalPlaybackTracker.isAutoNextContinuationAborted()
-
-    fun consumeAbortedAutoNextContinuation() = externalPlaybackTracker.consumeAbortedAutoNextContinuation()
-
-    /** Release the MainActivity auto-next loader once this Stream screen has settled. Hides the
-     *  overlay only; it must not abort the chain, or a fast settle would suppress the next advance. */
-    fun dismissExternalAutoNextOverlay(forceRelease: Boolean = false) {
-        externalPlaybackTracker.releaseAutoNextOverlay(forceRelease = forceRelease)
-    }
-
     /** Set to true when external player is launched, reset on stop. */
-    private var externalPlayerLaunched = false
-    private var externalPlayerLaunchTimeMs = 0L
+    internal var externalPlayerLaunched = false
+    internal var externalPlayerLaunchTimeMs = 0L
 
     // Foreground gate for the stuck-loader timeout; healthy external playback
     // backgrounds us (ON_STOP). True at init since the screen starts visible.
-    private val hostInForeground = MutableStateFlow(true)
+    internal val hostInForeground = MutableStateFlow(true)
 
-    fun onHostStopped() {
-        usenetPlayerLaunchJob?.cancel()
-        usenetPlayerLaunchJob = null
-        abandonPendingUsenetPlayback()
-        if (streamResolutionJob?.isActive == true) {
-            streamResolutionJob?.cancel()
-            streamResolutionJob = null
-            updateUiStateIfChanged { it.copy(showDirectAutoPlayOverlay = false, directAutoPlayMessage = null) }
-        }
-        hostInForeground.value = false
-        com.nuvio.tv.core.usenet.UsenetSidecar.peek()?.cancelPrefetch(usenetPrefetchOwner)
-    }
-
-    private fun prefetchTopUsenet(streams: List<Stream> = _uiState.value.allStreams) {
-        if (downloadMode || usenetSelectionStarted || !hostInForeground.value) return
-        streams.firstOrNull { it.isUsenet() }?.let {
-            val sidecar = com.nuvio.tv.core.usenet.UsenetSidecar.get(context)
-            sidecar.prewarmForSources()
-            sidecar.prefetch(usenetPrefetchOwner, it, season, episode, playbackProfileId)
-        }
-    }
-    private var externalOverlayHideJob: kotlinx.coroutines.Job? = null
-
-    fun stopExternalPlayerTracking() {
-        if (!externalPlayerLaunched) return
-        // Ignore if called during subtitle fetch (MAX_VALUE) or within 500ms of
-        // actual player launch — this is a spurious ON_RESUME from DisposableEffect
-        // registration, not a real return from external player.
-        if (externalPlayerLaunchTimeMs == Long.MAX_VALUE) return
-        if (System.currentTimeMillis() - externalPlayerLaunchTimeMs < 500L) return
-        externalPlayerLaunched = false
-        externalPlayerLaunchTimeMs = 0L
-        if (isTorrentStreamStarted) {
-            torrentService.stopStream()
-            isTorrentStreamStarted = false
-        }
-        // Like the torrent above: otherwise the engine keeps the session's memory and connections.
-        pendingUsenetPlayback.externalPlayerReturned()
-        if (com.nuvio.tv.core.player.ZidooPlayerMonitor.isZidooDevice()) {
-            externalPlaybackTracker.dismissOverlayOnly()
-        } else {
-            externalPlaybackTracker.stopTracking()
-        }
-        streamRepository.setLocalPluginSearchPaused(false)
-        updateUiStateIfChanged {
-            it.copy(
-                showDirectAutoPlayOverlay = false,
-                directAutoPlayMessage = null,
-                directAutoPlayProgress = null
-            )
-        }
-        // Secondary cover. The primary flash fix is the tracker's auto-next loader (raised in
-        // MainActivity.onStart on return); this just keeps the stream-screen loader up ~0.7s so
-        // the episode list can't paint underneath during the handoff. On auto-next, navigation
-        // replaces this screen first; on a plain exit the cover lingers ~0.7s then the list shows.
-        externalOverlayHideJob?.cancel()
-        externalOverlayHideJob = viewModelScope.launch {
-            kotlinx.coroutines.delay(700L)
-            updateUiStateIfChanged { it.copy(externalPlayerOverlayVisible = false) }
-        }
-    }
-
-    /** Takes down what a debrid or Usenet resolve put on screen, keeping the direct auto-play cover itself. */
-    private fun releaseResolveOverlay() {
-        if (!_uiState.value.isDirectAutoPlayFlow) {
-            updateUiStateIfChanged {
-                it.copy(
-                    showDirectAutoPlayOverlay = false,
-                    directAutoPlayMessage = null
-                )
-            }
-        } else {
-            updateUiStateIfChanged {
-                it.copy(directAutoPlayMessage = null)
-            }
-        }
-    }
-
-    private fun showDirectDebridPlaybackError(message: String, refreshStreams: Boolean) {
-        abandonPendingUsenetPlayback()
-        directAutoPlayFlowEnabledForSession = false
-        updateUiStateIfChanged {
-            it.copy(
-                isDirectAutoPlayFlow = false,
-                showDirectAutoPlayOverlay = false,
-                directAutoPlayMessage = null,
-                autoPlayStream = null,
-                playbackErrorMessage = message
-            )
-        }
-        if (refreshStreams) {
-            loadStreams(forceRefresh = true)
-        }
-    }
-
-    /**
-     * Gets the selected stream for playback
-     */
-    fun getStreamForPlayback(stream: Stream, saveLastLink: Boolean = true): StreamPlaybackInfo {
-        cancelStreamsLoad()
-        val playbackInfo = StreamPlaybackInfo(
-            url = stream.getStreamUrl(),
-            title = _uiState.value.title,
-            streamName = stream.name ?: stream.addonName,
-            year = year,
-            isExternal = stream.isExternal(),
-            isTorrent = stream.isTorrent(),
-            infoHash = stream.getEffectiveInfoHash(),
-            ytId = stream.ytId,
-            headers = stream.behaviorHints?.proxyHeaders?.request,
-            contentId = contentId ?: videoId.substringBefore(":"),  // Use explicit contentId or extract from videoId
-            contentType = contentType,
-            contentName = contentName ?: title,
-            poster = poster,
-            backdrop = backdrop,
-            logo = logo,
-            videoId = videoId,
-            season = season,
-            episode = episode,
-            episodeTitle = episodeName,
-            bingeGroup = stream.behaviorHints?.bingeGroup,
-            profileId = playbackProfileId,
-            filename = stream.behaviorHints?.filename,
-            videoHash = stream.behaviorHints?.videoHash,
-            videoSize = stream.behaviorHints?.videoSize,
-            addonName = stream.addonName,
-            addonLogo = stream.addonLogo,
-            streamDescription = stream.description,
-            fileIdx = stream.getEffectiveFileIdx(),
-            sources = stream.sources,
-            contentLanguage = contentLanguage,
-            audioDelayMs = stream.behaviorHints?.audioDelayMs,
-            audioDelayLanguage = stream.behaviorHints?.audioDelayLanguage,
-            clearKeys = stream.behaviorHints?.clearKeys,
-            streamType = stream.declaredType,
-            autoPlayAudioLanguage = stream.autoPlayAudioLanguage
-        )
-        StreamSidecarSubtitles.set(playbackUrlFor(playbackInfo), stream.subtitles)
-
-        val url = playbackInfo.url
-        if (saveLastLink && !url.isNullOrBlank() && !playbackInfo.isExternal) {
-            pendingCacheSaveJob = viewModelScope.launch {
-                streamLinkCacheDataStore.save(
-                    contentKey = streamCacheKey,
-                    url = url,
-                    streamName = playbackInfo.streamName,
-                    headers = playbackInfo.headers,
-                    filename = playbackInfo.filename,
-                    videoHash = playbackInfo.videoHash,
-                    videoSize = playbackInfo.videoSize,
-                    infoHash = playbackInfo.infoHash,
-                    fileIdx = playbackInfo.fileIdx,
-                    bingeGroup = playbackInfo.bingeGroup,
-                    contentLanguage = contentLanguage,
-                    year = year,
-                    audioDelayMs = playbackInfo.audioDelayMs,
-                    audioDelayLanguage = playbackInfo.audioDelayLanguage,
-                    clearKeys = playbackInfo.clearKeys,
-                    addonName = playbackInfo.addonName,
-                    addonLogo = playbackInfo.addonLogo,
-                    streamDescription = playbackInfo.streamDescription
-                )
-            }
-        }
-        return playbackInfo
-    }
-
-    /** Only built-in releases: their providers are rebuilt from today's settings when reused. */
-    private fun saveUsenetLastLink(stream: Stream) {
-        val nzbUrl = stream.nzbUrl ?: return
-        if (stream.builtInUsenetRank == null) return
-        pendingCacheSaveJob = viewModelScope.launch {
-            // The link cache is not encrypted: the link is kept without its indexer's API key.
-            // Without the sources to find the key in it, the link is not kept at all.
-            val sources = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-                runCatching { usenetSourceSettings.read() }.getOrNull()
-            } ?: return@launch
-            streamLinkCacheDataStore.save(
-                contentKey = streamCacheKey,
-                url = "",
-                streamName = stream.name ?: stream.addonName,
-                headers = null,
-                videoSize = stream.behaviorHints?.videoSize,
-                contentLanguage = contentLanguage,
-                year = year,
-                nzbUrl = com.nuvio.tv.core.usenet.BuiltInUsenetService.withoutApiKeys(nzbUrl, sources),
-                releaseTitle = stream.title,
-                publishedAt = stream.publishedAt,
-                usenetSeason = stream.usenetSeason,
-                usenetEpisode = stream.usenetEpisode
-            )
-        }
-    }
-
-    suspend fun awaitStreamLinkCacheSave() {
-        pendingCacheSaveJob?.join()
-    }
-
-    private suspend fun persistBingeGroupForPlayback(playbackInfo: StreamPlaybackInfo) {
-        val cid = playbackInfo.contentId?.takeIf { it.isNotBlank() } ?: return
-        bingeGroupCacheDataStore.replace(cid, playbackInfo.bingeGroup, playbackInfo.filename, playbackInfo.infoHash)
-    }
-
-    fun persistBingeGroupForStream(stream: Stream) {
-        val cid = contentId?.takeIf { it.isNotBlank() } ?: return
-        val bg = stream.behaviorHints?.bingeGroup
-        val fn = stream.behaviorHints?.filename
-        val ih = stream.infoHash
-        viewModelScope.launch {
-            bingeGroupCacheDataStore.replace(cid, bg, fn, ih)
-        }
-    }
+    internal var externalOverlayHideJob: kotlinx.coroutines.Job? = null
 
     override fun onCleared() {
         usenetPlayerLaunchJob?.cancel()
@@ -2265,479 +1238,9 @@ class StreamScreenViewModel @Inject constructor(
         streamLoadJob = null
         sourceChipErrorDismissJob?.cancel()
     }
-
-    /**
-     * Get the resume position (in ms) for the given playback info.
-     * Returns 0 if no progress is saved.
-     */
-    suspend fun getResumePositionMs(playbackInfo: StreamPlaybackInfo): Long {
-        val contentId = playbackInfo.contentId ?: return 0L
-        val progress = if (playbackInfo.season != null && playbackInfo.episode != null) {
-            watchProgressRepository.getEpisodeProgress(
-                contentId,
-                playbackInfo.season,
-                playbackInfo.episode,
-                playbackInfo.profileId
-            )
-        } else {
-            watchProgressRepository.getProgress(contentId, playbackInfo.profileId)
-        }
-        val wp = progress.first() ?: return 0L
-        // Don't resume if completed
-        if (wp.isCompleted()) return 0L
-        return wp.position
-    }
-
-    /**
-     * Launch external player via the centralized [ExternalPlaybackTracker].
-     * Handles metadata, keep-alive service, Zidoo polling, and ActivityResult - all
-     * independently of composable lifecycle.
-     *
-     * If "Forward subtitles to external player" is enabled, fetches subtitles in
-     * preferred language before launching (with overlay feedback).
-     */
-    suspend fun launchExternalPlayer(
-        playbackInfo: StreamPlaybackInfo,
-        url: String,
-        resumePositionMs: Long = 0L,
-        startFromBeginning: Boolean = false,
-        autoLaunch: Boolean = false,
-        context: android.content.Context
-    ) {
-        val usenet = com.nuvio.tv.core.usenet.UsenetSidecar.isSessionUrl(url)
-        val launchJob = kotlinx.coroutines.currentCoroutineContext()[Job]
-        if (usenet) usenetPlayerLaunchJob = launchJob
-        try {
-            launchExternalPlayerPrepared(playbackInfo, url, resumePositionMs, startFromBeginning, autoLaunch, context)
-        } finally {
-            if (usenet && usenetPlayerLaunchJob === launchJob) usenetPlayerLaunchJob = null
-            // After a successful launch handoff this is a no-op. Otherwise an
-            // exception/cancellation during subtitle or resume preparation must
-            // release the session that never reached a player.
-            if (usenet) pendingUsenetPlayback.release(url)
-        }
-    }
-
-    private suspend fun launchExternalPlayerPrepared(
-        playbackInfo: StreamPlaybackInfo,
-        url: String,
-        resumePositionMs: Long,
-        startFromBeginning: Boolean,
-        autoLaunch: Boolean,
-        context: android.content.Context
-    ) {
-        /*
-         * The question is asked from the selected source before resolve; this path only launches
-         * the player after that answer. Do not ask again here.
-         */
-        streamRepository.setLocalPluginSearchPaused(true)
-        externalOverlayHideJob?.cancel()
-        // Preserve the current message; blanking it made the card's Crossfade flash
-        // empty before the subtitle/skip fetch set the next one.
-        updateUiStateIfChanged {
-            it.copy(
-                showDirectAutoPlayOverlay = true,
-                externalPlayerOverlayVisible = true
-            )
-        }
-
-        // Persist only the stream that actually launches. A missing group clears stale reuse state.
-        persistBingeGroupForPlayback(playbackInfo)
-
-        var playUrl = url
-        if (playbackInfo.isTorrent || url.startsWith("torrent:")) {
-            val torrentSettingsData = torrentSettings.settings.first()
-            val statsHidden = torrentSettingsData.hideTorrentStats
-
-            updateUiStateIfChanged {
-                it.copy(
-                    directAutoPlayMessage = context.getString(R.string.player_torrent_starting_engine),
-                    directAutoPlayProgress = null
-                )
-            }
-            
-            val fileLimit = playbackInfo.videoSize ?: Long.MAX_VALUE
-            val preloadTarget = minOf(5_242_880L, fileLimit)
-
-            val preloadCompleted = kotlinx.coroutines.CompletableDeferred<Unit>()
-            val statsJob = viewModelScope.launch {
-                torrentService.state.collectLatest { torrentState ->
-                    when (torrentState) {
-                        is TorrentState.Idle -> { /* No-op */ }
-                        is TorrentState.Connecting -> {
-                            updateUiStateIfChanged {
-                                it.copy(
-                                    directAutoPlayMessage = context.getString(R.string.player_torrent_connecting_peers),
-                                    directAutoPlayProgress = null
-                                )
-                            }
-                        }
-                        is TorrentState.Streaming -> {
-                            val message = if (statsHidden) {
-                                null
-                            } else {
-                                val speed = formatSpeed(context, torrentState.downloadSpeed)
-                                val peerInfo = context.getString(R.string.player_torrent_peer_info, torrentState.seeds, torrentState.peers)
-                                val mbLoaded = formatMB(context, torrentState.loadedBytes)
-                                context.getString(R.string.player_torrent_loading_status, mbLoaded, peerInfo, speed)
-                            }
-
-                            val progress = (torrentState.deliveredBytes.toFloat() / preloadTarget).coerceIn(0f, 1f)
-
-                            updateUiStateIfChanged {
-                                it.copy(
-                                    directAutoPlayMessage = message,
-                                    directAutoPlayProgress = progress
-                                )
-                            }
-
-                            if (torrentState.deliveredBytes >= preloadTarget) {
-                                preloadCompleted.complete(Unit)
-                            }
-                        }
-                        is TorrentState.Error -> {
-                            preloadCompleted.completeExceptionally(Exception(torrentState.message))
-                        }
-                    }
-                }
-            }
-
-            var call: okhttp3.Call? = null
-            var fetchJob: kotlinx.coroutines.Job? = null
-            var keepStreamForPlayer = false
-            try {
-                val trackers = playbackInfo.sources
-                    ?.filter { it.startsWith("tracker:") }
-                    ?.map { it.removePrefix("tracker:") }
-                    ?: emptyList()
-                val localUrl = torrentService.startStream(
-                    infoHash = playbackInfo.infoHash ?: "",
-                    fileIdx = playbackInfo.fileIdx,
-                    filename = playbackInfo.filename,
-                    trackers = trackers
-                )
-                playUrl = localUrl
-                isTorrentStreamStarted = true
-
-                val client = okhttp3.OkHttpClient.Builder()
-                    .dns(com.nuvio.tv.core.network.IPv4FirstDns())
-                    .socketFactory(com.nuvio.tv.core.network.NoDelaySocketFactory)
-                    .connectTimeout(15, java.util.concurrent.TimeUnit.SECONDS)
-                    .readTimeout(60, java.util.concurrent.TimeUnit.SECONDS)
-                    .build()
-                val request = okhttp3.Request.Builder()
-                    .url(localUrl)
-                    .build()
-                val activeCall = client.newCall(request)
-                call = activeCall
-
-                fetchJob = viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
-                    try {
-                        activeCall.execute().use { response ->
-                            if (response.isSuccessful) {
-                                val byteStream = response.body?.byteStream()
-                                val buffer = ByteArray(16384)
-                                while (this@launch.isActive) {
-                                    val read = byteStream?.read(buffer) ?: -1
-                                    if (read == -1) break
-                                }
-                            }
-                        }
-                    } catch (e: Exception) {
-                        Log.d(TAG, "Preload background HTTP request cancelled or failed: ${e.message}")
-                    }
-                }
-
-                val preloaded = kotlinx.coroutines.withTimeoutOrNull(60_000L) {
-                    preloadCompleted.await()
-                    true
-                } ?: false
-
-                if (!preloaded) {
-                    throw Exception(context.getString(R.string.torrent_error_start_timeout, 60))
-                }
-                keepStreamForPlayer = true
-            } catch (e: Exception) {
-                Log.e(TAG, "Failed to start torrent stream for external player", e)
-                updateUiStateIfChanged {
-                    it.copy(
-                        showDirectAutoPlayOverlay = false,
-                        externalPlayerOverlayVisible = false,
-                        directAutoPlayMessage = null,
-                        directAutoPlayProgress = null,
-                        playbackErrorMessage = context.getString(
-                            R.string.player_error_failed_start_torrent,
-                            e.message ?: context.getString(R.string.error_unknown)
-                        )
-                    )
-                }
-                externalPlaybackTracker.releaseAutoNextOverlay(forceRelease = true)
-                streamRepository.setLocalPluginSearchPaused(false)
-                return
-            } finally {
-                call?.cancel()
-                fetchJob?.cancel()
-                statsJob.cancel()
-                if (!keepStreamForPlayer && isTorrentStreamStarted) {
-                    torrentService.stopStream()
-                    isTorrentStreamStarted = false
-                }
-            }
-        }
-
-        externalPlayerLaunched = true
-        // Block stopExternalPlayerTracking during subtitle fetch and player launch.
-        // Will be set to real timestamp right before the player intent is sent.
-        externalPlayerLaunchTimeMs = Long.MAX_VALUE
-
-        val contentId = playbackInfo.contentId ?: videoId.substringBefore(":")
-        val metadata = com.nuvio.tv.core.player.ExternalPlaybackMetadata(
-            contentId = contentId,
-            contentType = playbackInfo.contentType ?: "movie",
-            contentName = playbackInfo.contentName ?: playbackInfo.title,
-            poster = playbackInfo.poster,
-            backdrop = playbackInfo.backdrop,
-            logo = playbackInfo.logo,
-            videoId = playbackInfo.videoId ?: contentId,
-            season = playbackInfo.season,
-            episode = playbackInfo.episode,
-            episodeTitle = playbackInfo.episodeTitle,
-            year = playbackInfo.year,
-            profileId = playbackInfo.profileId
-        )
-
-        var launched = false
-        try {
-            val settings = playerSettingsDataStore.playerSettings.first()
-            val subtitleInputs = if (settings.externalPlayerForwardSubtitles) {
-                fetchSubtitlesForExternalPlayer(metadata, playbackInfo, settings)
-            } else {
-                null
-            }
-            if (settings.externalPlayerSendSkipSegments) {
-                updateUiStateIfChanged {
-                    it.copy(
-                        directAutoPlayMessage = if (settings.showPlayerLoadingStatus) {
-                            context.getString(R.string.external_player_loading_skip_segments)
-                        } else {
-                            null
-                        },
-                        directAutoPlayProgress = null
-                    )
-                }
-            }
-
-            // Set timestamp right before actual launch so the 500ms guard
-            // protects against spurious ON_RESUME after the player intent is sent.
-            externalPlayerLaunchTimeMs = System.currentTimeMillis()
-
-            launched = externalPlaybackTracker.launchPlayer(
-                metadata = metadata,
-                url = playUrl,
-                title = metadata.buildPlayerTitle(),
-                headers = playbackInfo.headers,
-                resumePositionMs = resumePositionMs,
-                startFromBeginning = startFromBeginning,
-                subtitles = subtitleInputs,
-                autoLaunch = autoLaunch,
-                nextEpisodeSnapshot = playbackMetaVideos?.let { videos ->
-                    externalPlaybackTracker.resolveNextEpisodeSnapshot(metadata, videos)
-                },
-                ownsTorrentStream = isTorrentStreamStarted,
-                context = context
-            )
-            if (launched) {
-                rememberPlayedPlugin(playbackInfo.bingeGroup)
-                // The external player cannot close the Usenet session; stopExternalPlayerTracking does.
-                pendingUsenetPlayback.handoffExternal(playbackInfo.url)
-            }
-            if (launched && playbackInfo.isServerStream) com.nuvio.tv.data.mediaserver.ServerExternalPlayback.get(context).launched(playUrl) // Media-server item in an external player
-        } finally {
-            if (!launched) {
-                pendingUsenetPlayback.release(playbackInfo.url)
-                abortExternalHandoff()
-            }
-        }
-    }
-
-    private fun abortExternalHandoff() {
-        if (externalPlaybackTracker.isOwningTorrentStream) return
-        streamRepository.setLocalPluginSearchPaused(false)
-        externalPlayerLaunched = false
-        externalPlayerLaunchTimeMs = 0L
-        if (isTorrentStreamStarted) {
-            torrentService.stopStream()
-            isTorrentStreamStarted = false
-        }
-        updateUiStateIfChanged {
-            it.copy(
-                showDirectAutoPlayOverlay = false,
-                externalPlayerOverlayVisible = false,
-                directAutoPlayMessage = null,
-                directAutoPlayProgress = null
-            )
-        }
-    }
-
-    /**
-     * Fetch subtitles in preferred language for external player.
-     * Shows "Loading subtitles..." on overlay during fetch.
-     * Returns null on failure (player launches without subtitles).
-     */
-    private suspend fun fetchSubtitlesForExternalPlayer(
-        metadata: com.nuvio.tv.core.player.ExternalPlaybackMetadata,
-        playbackInfo: StreamPlaybackInfo,
-        settings: PlayerSettings
-    ): List<com.nuvio.tv.core.player.SubtitleInput>? {
-        val preferred = settings.subtitleStyle.preferredLanguage.trim().lowercase()
-        if (preferred == "none") return null
-
-        val preferredLanguages = listOfNotNull(
-            preferred,
-            settings.subtitleStyle.secondaryPreferredLanguage?.trim()?.lowercase()
-                ?.takeIf { it != "none" && it.isNotBlank() }
-        ).distinct()
-
-        if (preferredLanguages.isEmpty()) return null
-
-        val showLoadingStatus = settings.showPlayerLoadingStatus
-        updateUiStateIfChanged {
-            it.copy(
-                directAutoPlayMessage = if (showLoadingStatus) {
-                    context.getString(R.string.subtitle_loading_addon)
-                } else {
-                    null
-                }
-            )
-        }
-
-        return try {
-            val addonSubtitles = subtitleRepository.getSubtitles(
-                type = metadata.contentType,
-                id = metadata.contentId,
-                videoId = metadata.videoId,
-                videoHash = playbackInfo.videoHash,
-                videoSize = playbackInfo.videoSize,
-                filename = playbackInfo.filename,
-                onProgress = { completed, total, addonName ->
-                    val msg = if (completed == 0) {
-                        context.getString(R.string.player_loading_subtitles_from, total)
-                    } else if (addonName != null) {
-                        context.getString(R.string.player_loading_subtitles_addon, addonName, completed, total)
-                    } else {
-                        context.getString(R.string.player_loading_subtitles_progress, completed, total)
-                    }
-                    if (showLoadingStatus) {
-                        updateUiStateIfChanged { it.copy(directAutoPlayMessage = msg) }
-                    }
-                }
-            )
-            val allSubtitles = (
-                StreamSidecarSubtitles.forUrl(playbackUrlFor(playbackInfo).orEmpty()) + addonSubtitles
-            ).distinctBy { "${it.id}|${it.url}" }
-
-            // Filter to preferred languages only
-            val filtered = allSubtitles.filter { subtitle ->
-                preferredLanguages.any { lang ->
-                    com.nuvio.tv.ui.screens.player.PlayerSubtitleUtils.matchesLanguageCode(
-                        subtitle.lang, lang
-                    )
-                }
-            }
-
-            if (filtered.isEmpty()) {
-                Log.d(TAG, "No subtitles found for preferred languages: $preferredLanguages")
-                null
-            } else {
-                Log.d(TAG, "Found ${filtered.size} subtitles for external player, downloading to cache...")
-                val inputs = filtered.map { subtitle ->
-                    com.nuvio.tv.core.player.SubtitleInput(
-                        url = subtitle.url,
-                        name = "${subtitle.getDisplayLanguage()} - ${subtitle.addonName}",
-                        lang = subtitle.lang
-                    )
-                }
-                // Download subtitle files to local cache and convert to content:// URIs
-                subtitleFileCache.cacheSubtitles(
-                    inputs,
-                    episode?.let { com.nuvio.tv.core.player.SubtitleEpisode(season = season, episode = it) },
-                )
-            }
-        } catch (cancellation: CancellationException) {
-            throw cancellation
-        } catch (e: Exception) {
-            Log.w(TAG, "Failed to fetch subtitles for external player", e)
-            null
-        }
-    }
-
-    private fun buildScrobbleItem(playbackInfo: StreamPlaybackInfo): TrackingMediaReference? =
-        buildScrobbleItem(
-            contentId = playbackInfo.contentId,
-            contentType = playbackInfo.contentType,
-            videoId = playbackInfo.videoId,
-            title = playbackInfo.contentName ?: playbackInfo.title,
-            releaseInfo = playbackInfo.year,
-            seasonNumber = playbackInfo.season,
-            episodeNumber = playbackInfo.episode,
-            episodeTitle = playbackInfo.episodeTitle
-        )
-
-    /**
-     * Builds the tracking item from the screen's own metadata, without touching the stream loader.
-     *
-     * The selected source does not change the item: the player already resolved the same fields
-     * from the saved state when it built its own scrobble. The question only needs that item, so it
-     * must not call `getStreamForPlayback`, which cancels the current stream and badge loads.
-     */
-    private fun buildCurrentMediaScrobbleItem(): TrackingMediaReference? =
-        buildScrobbleItem(
-            contentId = contentId ?: videoId.substringBefore(":"),
-            contentType = contentType,
-            videoId = videoId,
-            title = contentName ?: title,
-            releaseInfo = year,
-            seasonNumber = season,
-            episodeNumber = episode,
-            episodeTitle = episodeName
-        )
-
-    /**
-     * The single item builder shared by the pre-play question and the player paths, so the two
-     * cannot disagree about the series, episode, or external ids the grant is keyed by.
-     */
-    private fun buildScrobbleItem(
-        contentId: String?,
-        contentType: String?,
-        videoId: String?,
-        title: String?,
-        releaseInfo: String?,
-        seasonNumber: Int?,
-        episodeNumber: Int?,
-        episodeTitle: String?
-    ): TrackingMediaReference? {
-        val rawContentId = contentId ?: return null
-        val reference = buildTrackingMediaReference(
-            contentType = contentType ?: "movie",
-            parentMetaId = rawContentId,
-            videoId = videoId,
-            title = title,
-            releaseInfo = releaseInfo,
-            seasonNumber = seasonNumber,
-            episodeNumber = episodeNumber,
-            episodeTitle = episodeTitle
-        )
-        return reference.takeIf { media ->
-            media.hasResolvableIdentity &&
-                (media.kind == TrackingMediaKind.MOVIE ||
-                    media.kind == TrackingMediaKind.ANIME ||
-                    media.episode != null)
-        }
-    }
-
 }
 
-private fun Stream.badgeMergeKey(): String {
+internal fun Stream.badgeMergeKey(): String {
     infoHash?.lowercase()?.let { hash -> return "$addonName|$hash:${fileIdx ?: ""}" }
     // Use the playable URL as primary key - but for streams without a playable URL
     // (e.g. statistic/informational entries that only have externalUrl), fall back
@@ -2799,9 +1302,9 @@ data class StreamPlaybackInfo(
 }
 
 /** A debrid result that could not be played: what to show, and whether the results are stale. */
-private data class DebridResolveFailure(val message: String, val refreshStreams: Boolean)
+internal data class DebridResolveFailure(val message: String, val refreshStreams: Boolean)
 
-private fun playbackUrlFor(playbackInfo: StreamPlaybackInfo): String? =
+internal fun playbackUrlFor(playbackInfo: StreamPlaybackInfo): String? =
     playbackInfo.url?.takeIf { it.isNotBlank() }
         ?: if (playbackInfo.isTorrent) playbackInfo.infoHash?.let { "torrent://$it" } else null
 
@@ -2809,7 +1312,7 @@ private fun Stream.isReadyForDebridPreparation(): Boolean =
     getStreamUrl() == null &&
         (isDirectDebrid() || (needsLocalDebridResolve() && debridCacheStatus?.state == StreamDebridCacheState.CACHED))
 
-private fun formatSpeed(context: android.content.Context, bytesPerSec: Long): String {
+internal fun formatSpeed(context: android.content.Context, bytesPerSec: Long): String {
     return when {
         bytesPerSec >= 1_048_576 -> context.getString(R.string.unit_speed_mb_s, String.format("%.1f", bytesPerSec / 1_048_576.0))
         bytesPerSec >= 1_024 -> context.getString(R.string.unit_speed_kb_s, String.format("%.0f", bytesPerSec / 1_024.0))
@@ -2817,5 +1320,5 @@ private fun formatSpeed(context: android.content.Context, bytesPerSec: Long): St
     }
 }
 
-private fun formatMB(context: android.content.Context, bytes: Long): String =
+internal fun formatMB(context: android.content.Context, bytes: Long): String =
     context.getString(R.string.unit_size_mb, String.format("%.1f", bytes / 1_048_576.0))

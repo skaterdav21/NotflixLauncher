@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_vm_watch_from_rec_start">Sledovať od začiatku nahrávky</string>
+    <string name="iptv_vm_rec_uses_connection">Nahrávka „%1$s“ používa pripojenie k tomuto poskytovateľovi. Ak sa tento kanál neprehráva, váš účet môže povoliť iba jedno naraz.</string>
+    <string name="iptv_vm_top_favorites">Už je na začiatku Obľúbených.</string>
+    <string name="iptv_vm_bottom_favorites">Už je na konci Obľúbených.</string>
+    <string name="iptv_vm_top_group">Už je na začiatku tejto skupiny.</string>
+    <string name="iptv_vm_bottom_group">Už je na konci tejto skupiny.</string>
+    <string name="iptv_vm_rec_cancelled">Nahrávanie zrušené</string>
+    <string name="iptv_vm_series_stopped">Zastavené nahrávanie „%1$s“</string>
+    <string name="iptv_vm_rec_stopped">Nahrávanie zastavené. Je v Nahrávkach.</string>
+    <string name="iptv_vm_already_recording">Tento kanál sa už nahráva</string>
+    <string name="iptv_vm_rec_is_starting">Toto nahrávanie sa spúšťa</string>
+    <string name="iptv_vm_rec_starting">Spúšťam nahrávanie „%1$s“</string>
+    <string name="iptv_vm_rec_not_started">Nahrávanie sa nepodarilo spustiť</string>
+    <string name="iptv_vm_rec_until_low">Nahrávanie „%1$s“ do %2$s. Úložisko je takmer plné, takže sa to môže zastaviť skôr.</string>
+    <string name="iptv_vm_rec_until">Nahrávanie „%1$s“ do %2$s</string>
+    <string name="iptv_vm_storage_unavailable">úložisko nie je k dispozícii</string>
+    <string name="iptv_vm_rec_start_failed">Nepodarilo sa začať nahrávanie „%1$s“: %2$s</string>
+</resources>

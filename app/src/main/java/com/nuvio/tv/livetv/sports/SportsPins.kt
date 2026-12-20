@@ -1,5 +1,7 @@
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.ui.theme.NuvioColors
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -117,7 +119,7 @@ private fun PinStrip(ev: SportsEvent) {
             .width(138.dp)
             .clip(shape)
             .background(SportsLook.Card)
-            .border(1.dp, Color.White.copy(alpha = 0.14f), shape)
+            .border(1.dp, NuvioColors.TextPrimary.copy(alpha = 0.14f), shape)
     ) {
         Row(Modifier.fillMaxWidth()) {
             sides.forEach { s ->
@@ -130,11 +132,11 @@ private fun PinStrip(ev: SportsEvent) {
                 ) {
                     LiveText(
                         s.team.abbr.ifBlank { s.team.name },
-                        color = Color.White, size = 11.sp, weight = FontWeight.Black, maxLines = 1,
+                        color = NuvioColors.TextPrimary, size = SportsType.Small, weight = FontWeight.Black, maxLines = 1,
                         modifier = Modifier.weight(1f, fill = false)
                     )
                     Spacer(Modifier.width(4.dp))
-                    ScoreLabel(ev.id, s.score.orEmpty(), dim = false, size = 12.sp, teamId = s.team.id)
+                    ScoreLabel(ev.id, s.score.orEmpty(), dim = false, size = SportsType.Small, teamId = s.team.id)
                 }
             }
         }
@@ -142,7 +144,7 @@ private fun PinStrip(ev: SportsEvent) {
         if (!status.isNullOrBlank()) {
             LiveText(
                 status,
-                color = Color.White, size = 10.sp, weight = FontWeight.Bold, maxLines = 1,
+                color = NuvioColors.TextPrimary, size = SportsType.Tiny, weight = FontWeight.Bold, maxLines = 1,
                 modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp)
             )
         }

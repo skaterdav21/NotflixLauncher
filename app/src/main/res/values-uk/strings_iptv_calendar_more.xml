@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_cx_all">"Усі"</string>
+    <string name="iptv_cx_ok_sports">OK  Відкрити в Спорт</string>
+    <string name="iptv_cx_ok_live">OK  Параметри Live TV</string>
+    <string name="iptv_cx_ok_show">OK  Сторінка шоу</string>
+    <string name="iptv_cx_bell_on">Дзвоник увімкнено</string>
+</resources>

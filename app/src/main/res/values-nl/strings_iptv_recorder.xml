@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_recorder_could_not_start">Opname van \"%1$s\" kon niet worden gestart: %2$s</string>
+    <string name="iptv_recorder_no_space">Niet genoeg opslagruimte om \"%1$s\" op te nemen</string>
+    <string name="iptv_recorder_network_nearly_full">De netwerkmap is bijna vol (%1$s vrij), dus \"%2$s\" stopt mogelijk eerder</string>
+    <string name="iptv_recorder_network_unreachable">De netwerkmap is nu niet bereikbaar (%1$s). \"%2$s\" wordt op dit apparaat opgenomen en overgekopieerd zodra de map weer bereikbaar is</string>
+    <string name="iptv_recorder_recording_elsewhere_stop">Dat wordt op een andere tv opgenomen: stop het daar</string>
+    <string name="iptv_recorder_recording_elsewhere_delete">Dat wordt nog steeds op een andere tv opgenomen: verwijder het zodra het klaar is</string>
+    <string name="iptv_recorder_names_not_refreshed">Opnamenamen konden niet worden vernieuwd vanuit de netwerkmap. Probeer Opnames opnieuw te openen</string>
+    <string name="iptv_recorder_already_moving">Er worden al opnames verplaatst: wacht tot het klaar is</string>
+    <string name="iptv_recorder_nothing_to_move">Niets te verplaatsen: staat al op %1$s</string>
+    <string name="iptv_recorder_not_enough_room">Niet genoeg ruimte op %1$s: nodig is %2$s, vrij is %3$s</string>
+    <string name="iptv_recorder_deleted_oldest">Opslag is bijna vol: oudste opname verwijderd, \"%1$s\"</string>
+    <string name="iptv_recorder_storage_unavailable">opslag niet beschikbaar</string>
+</resources>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_pl_captions_on">כתוביות דולקות</string>
+    <string name="iptv_pl_no_captions">אין כתוביות בערוץ הזה</string>
+    <string name="iptv_pl_captions_off">כתוביות כבויות</string>
+    <string name="iptv_pl_score_pinned">התוצאה מוצמדת לפינה</string>
+    <string name="iptv_pl_score_unpinned">התוצאה הוסרה מההצמדה</string>
+    <string name="iptv_pl_no_channel_shows">אף אחד מהערוצים שלכם לא מציג את %1$s כרגע</string>
+    <string name="iptv_pl_recent_cleared">נצפים לאחרונה נוקו</string>
+    <string name="iptv_pl_no_backups">אין ערוצי גיבוי לערוץ הזה</string>
+    <string name="iptv_pl_no_previous">עדיין אין ערוץ קודם</string>
+    <string name="iptv_pl_nothing_playing">שום דבר לא מתנגן</string>
+    <string name="iptv_pl_rec_starting">מתחיל את ההקלטה…</string>
+    <string name="iptv_pl_rec_play_failed">לא ניתן להפעיל את ההקלטה הזו · לחצו OK כדי לנסות שוב</string>
+    <string name="iptv_pl_stream_unavailable">הזרם לא זמין · לחצו OK כדי לנסות שוב</string>
+    <string name="iptv_pl_reconnecting_attempt">מתחבר מחדש… (ניסיון %1$d)</string>
+    <string name="iptv_pl_stop_watching">הפסקת הצפייה</string>
+    <string name="iptv_pl_back_to_live">חזרה לשידור החי</string>
+    <string name="iptv_pl_go_live">לשידור החי</string>
+    <string name="iptv_pl_sleep_off">טיימר שינה כבוי</string>
+    <string name="iptv_pl_sleep_on">טיימר שינה: %1$d דקות</string>
+    <string name="iptv_pl_bell_on_it">על זה</string>
+    <string name="iptv_pl_screen_size">גודל מסך: %1$s</string>
+    <string name="iptv_pl_si_resolution">רזולוציה</string>
+    <string name="iptv_pl_si_shape">צורה</string>
+    <string name="iptv_pl_si_frame_rate">קצב פריימים</string>
+    <string name="iptv_pl_si_video">וידאו</string>
+    <string name="iptv_pl_si_unknown">לא ידוע</string>
+    <string name="iptv_pl_si_video_bitrate">קצב סיביות וידאו</string>
+    <string name="iptv_pl_si_not_known">עדיין לא ידוע</string>
+    <string name="iptv_pl_si_audio">שמע</string>
+    <string name="iptv_pl_si_captions">כתוביות</string>
+    <string name="iptv_pl_si_buffered">במאגר</string>
+    <string name="iptv_pl_si_source">מקור</string>
+</resources>

@@ -26,7 +26,7 @@ object PlaybackLinkCheck {
         this.runtimeMinutes = runtimeMinutes
         armedKeys = keys
         lastKeys = keys
-        android.util.Log.i("BadStreamLinks", "armed keys=${keys.size} first=${keys.firstOrNull()?.take(12)}") // No stack trace per playback
+        android.util.Log.d("BadStreamLinks", "armed keys=${keys.size}") // No stack trace per playback
     }
 
     /** The key of the link most recently started from the list or the sources panel, or null before any. */
@@ -47,7 +47,7 @@ object PlaybackLinkCheck {
         val placeholder = durationMs < PLACEHOLDER_LINK_MS ||
             (runtime != null && runtime >= MIN_RUNTIME_MINUTES &&
                 durationMs < runtime * 60_000L * SHORT_FRACTION)
-        android.util.Log.i("BadStreamLinks", "first length=${durationMs}ms runtime=${runtime}m placeholder=$placeholder")
+        android.util.Log.d("BadStreamLinks", "first length=${durationMs}ms runtime=${runtime}m placeholder=$placeholder")
         if (placeholder) BadStreamLinks.markKeys(keys)
         return placeholder
     }

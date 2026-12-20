@@ -15,4 +15,12 @@
     <string name="iptv_series_backup_switching">Архив для «%1$s» на %2$s не сработал. Сохраняется с %3$s.</string>
     <string name="iptv_series_backup_no_catchup_notice">У этой копии нет архива, поэтому её нельзя использовать.</string>
     <string name="iptv_series_backup_close">Закрыть</string>
+    <string name="iptv_recordings_recordings">"Записи"</string>
+    <string name="iptv_recordings_no_recordings_yet">Пока нет записей</string>
+    <string name="iptv_recordings_in_the_live_tv_guide_hold_ok_on">В гиде Live TV удерживайте OK на шоу и выберите «Запись» или «Запись сериала». Чтобы запланировать по времени или ключевому слову, используйте «+ Новая запись».</string>
+    <string name="iptv_recordings_to_cancel_hold_ok_on_this_recording">Чтобы отменить, удерживайте OK на этой записи</string>
+    <string name="iptv_recordings_moving_recordings">Перемещение записей</string>
+    <string name="iptv_recordings_watched">Просмотрено</string>
+    <string name="iptv_recordings_new">НОВОЕ</string>
+    <string name="iptv_recordings_breadcrumb">Записи  ›  %1$s</string>
 </resources>

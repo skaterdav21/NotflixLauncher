@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Button Mapper: side menu pages, the gear menu and background audio (ButtonMapperExtraActions.kt). -->
+    <string name="button_mapper_x_sec_pages">Pages</string>
+    <string name="button_mapper_page_discover">Discover</string>
+    <string name="button_mapper_page_onetube">OneTube</string>
+    <string name="button_mapper_page_music">Music</string>
+    <string name="button_mapper_page_apps">Apps Page</string>
+    <string name="button_mapper_page_calendar">Calendar</string>
+    <string name="button_mapper_page_sports">Sports</string>
+    <string name="button_mapper_page_on_demand">On Demand</string>
+    <string name="button_mapper_page_recordings">Recordings</string>
+    <string name="button_mapper_page_downloads">Downloads</string>
+    <string name="button_mapper_page_collections">Collections</string>
+    <string name="button_mapper_open_page">Open %1$s</string>
+    <string name="button_mapper_open_page_subtitle">Open the %1$s page</string>
+    <string name="button_mapper_open_quick_settings">Open Gear Menu</string>
+    <string name="button_mapper_open_quick_settings_subtitle">Open the gear menu at the top of Home</string>
+    <string name="button_mapper_open_google_home">Open Google Home</string>
+    <string name="button_mapper_open_google_home_subtitle">Open the gear menu\'s Google Home panel (Google TV only)</string>
+    <string name="button_mapper_open_now_playing">Jump to Now Playing</string>
+    <string name="button_mapper_open_now_playing_subtitle">Open what is playing: Music, a OneTube video or the app that is playing</string>
+    <string name="button_mapper_background_audio_play_pause">Play/Pause Background Audio</string>
+    <string name="button_mapper_background_audio_play_pause_subtitle">Pause or resume what Home\'s Now Playing card shows, even under a video</string>
+</resources>

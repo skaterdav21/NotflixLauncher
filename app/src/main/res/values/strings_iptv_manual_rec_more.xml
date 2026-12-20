@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The New Recording dialog: its rows, repeat choices, lengths and problems. -->
+    <string name="iptv_mr_pick_days">Pick days</string>
+    <string name="iptv_mr_every_day">Every day</string>
+    <string name="iptv_mr_weekdays">Weekdays</string>
+    <string name="iptv_mr_weekends">Weekends</string>
+    <string name="iptv_mr_today">Today</string>
+    <string name="iptv_mr_tomorrow">Tomorrow</string>
+    <string name="iptv_mr_len_min">%1$d min</string>
+    <string name="iptv_mr_len_h">%1$d h</string>
+    <string name="iptv_mr_len_h_min">%1$d h %2$d min</string>
+    <string name="iptv_mr_repeat">Repeat</string>
+    <string name="iptv_mr_day">Day</string>
+    <string name="iptv_mr_length">Length</string>
+    <string name="iptv_mr_name">Name</string>
+    <string name="iptv_mr_ends_at">Ends at %1$s. Your Start Early and Keep Recording After times are added.</string>
+    <string name="iptv_mr_repeat_note">Records every week on these days until you stop it in Recordings.</string>
+    <string name="iptv_mr_need_day">Pick at least one day to repeat on.</string>
+    <string name="iptv_mr_time_passed">That time has already passed. Pick a later day or time.</string>
+    <string name="iptv_mr_bad_time">Couldn\'t read \"%1$s\" as a time. Try 8:30 PM or 20:30.</string>
+    <string name="iptv_mr_set">Set</string>
+</resources>

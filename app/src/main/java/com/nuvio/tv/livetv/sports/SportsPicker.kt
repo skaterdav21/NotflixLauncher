@@ -1,6 +1,11 @@
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.ui.theme.NuvioPrimitives
+
+import com.nuvio.tv.ui.theme.NuvioColors
+
 import androidx.activity.compose.BackHandler
+import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -163,7 +168,7 @@ fun SportsPicker(viewModel: SportsViewModel, onClose: () -> Unit) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     SportsAction("‹", onClick = onClose)
                     Spacer(Modifier.width(8.dp))
-                    LiveText(sportsText(R.string.sportsui_follow_teams_leagues), size = 20.sp, weight = FontWeight.Black, maxLines = 2, modifier = Modifier.weight(1f))
+                    LiveText(sportsText(R.string.sportsui_follow_teams_leagues), size = SportsType.Large, weight = FontWeight.Black, maxLines = 2, modifier = Modifier.weight(1f))
                     SportsAction("↕", onClick = { arrange = true })
                     Spacer(Modifier.width(6.dp))
                     SportsAction("✓  " + sportsText(R.string.sportsui_done), selected = true, onClick = onClose)
@@ -176,10 +181,11 @@ fun SportsPicker(viewModel: SportsViewModel, onClose: () -> Unit) {
                 SportsAction("‹  " + sportsText(R.string.sportsui_sports), onClick = onClose)
                 Spacer(Modifier.width(14.dp))
                 Column(Modifier.weight(1f)) {
-                    LiveText(sportsText(R.string.sportsui_follow_teams_leagues), size = 24.sp, weight = FontWeight.Black)
+                    // Nuvio's page title size, and its small print for the line under it.
+                    LiveText(sportsText(R.string.sportsui_follow_teams_leagues), size = SportsType.Headline, weight = FontWeight.Black)
                     LiveText(
                         sportsText(R.string.sportsui_teams_leagues_help),
-                        color = colors.TextSecondary, size = 13.sp, maxLines = 2
+                        color = colors.TextSecondary, size = SportsType.Small, maxLines = 2
                     )
                 }
                 // Narrower search so the title is not cut off beside the side menu on a 1080p TV.
@@ -201,7 +207,7 @@ fun SportsPicker(viewModel: SportsViewModel, onClose: () -> Unit) {
                         if (leagueResults.isNotEmpty()) {
                             LiveText(
                                 sportsText(R.string.sportsui_leagues_match, query.trim(), leagueResults.size),
-                                color = colors.TextSecondary, size = 12.sp, weight = FontWeight.Bold
+                                color = colors.TextSecondary, size = SportsType.Small, weight = FontWeight.Bold
                             )
                             Spacer(Modifier.height(4.dp))
                             val resultRow = androidx.compose.foundation.lazy.rememberLazyListState()
@@ -227,7 +233,7 @@ fun SportsPicker(viewModel: SportsViewModel, onClose: () -> Unit) {
                         }
                         LiveText(
                             if (results == null) sportsText(R.string.sportsui_searching_teams) else sportsText(R.string.sportsui_teams_match, query.trim(), results.size),
-                            color = colors.TextSecondary, size = 12.sp, weight = FontWeight.Bold
+                            color = colors.TextSecondary, size = SportsType.Small, weight = FontWeight.Bold
                         )
                         Spacer(Modifier.height(8.dp))
                         if (results != null && results.isEmpty() && leagueResults.isEmpty()) {
@@ -237,7 +243,7 @@ fun SportsPicker(viewModel: SportsViewModel, onClose: () -> Unit) {
                             val already = follows.words.any { it.equals(q, ignoreCase = true) }
                             LiveText(
                                 sportsText(R.string.sportsui_not_in_leagues, q),
-                                color = colors.TextSecondary, size = 13.sp, maxLines = 3
+                                color = colors.TextSecondary, size = SportsType.Body, maxLines = 3
                             )
                             Spacer(Modifier.height(12.dp))
                             SportsPill(if (already) sportsText(R.string.sportsui_following_name, q) else sportsText(R.string.sportsui_follow_as_name, q), selected = already) {
@@ -319,19 +325,19 @@ fun SportsPicker(viewModel: SportsViewModel, onClose: () -> Unit) {
                             listingChoice && league.guideOnly -> Unit
                             league.guideOnly -> LiveText(
                                 sportsText(R.string.sportsui_guide_league_help, league.name, league.guideWords.first()),
-                                color = colors.TextSecondary, size = 13.sp, maxLines = 4
+                                color = colors.TextSecondary, size = SportsType.Body, maxLines = 4
                             )
                             league.kind == LeagueKind.EVENT -> LiveText(
                                 sportsText(R.string.sportsui_event_league_help, league.name),
-                                color = colors.TextSecondary, size = 13.sp, maxLines = 4
+                                color = colors.TextSecondary, size = SportsType.Body, maxLines = 4
                             )
-                            teams == null -> LiveText(sportsText(R.string.sportsui_getting_teams), color = colors.TextSecondary, size = 13.sp)
+                            teams == null -> LiveText(sportsText(R.string.sportsui_getting_teams), color = colors.TextSecondary, size = SportsType.Body)
                             league.national && teams.orEmpty().isNotEmpty() -> Column(Modifier.weight(1f)) {
                                 LiveText(
                                     if (league.women) sportsText(R.string.sportsui_countries_women)
                                     else if (league.sport == Sport.RUGBY) sportsText(R.string.sportsui_countries_rugby)
                                     else sportsText(R.string.sportsui_countries_football),
-                                    color = colors.TextSecondary, size = 12.sp, maxLines = 2
+                                    color = colors.TextSecondary, size = SportsType.Small, maxLines = 2
                                 )
                                 Spacer(Modifier.height(8.dp))
                                 TeamGrid(teams.orEmpty(), follows, viewModel, showLeague = false, modifier = Modifier.weight(1f))
@@ -339,12 +345,12 @@ fun SportsPicker(viewModel: SportsViewModel, onClose: () -> Unit) {
                             league.id.startsWith("tsdb/") && teams.orEmpty().isNotEmpty() -> Column(Modifier.weight(1f)) {
                                 LiveText(
                                     sportsText(R.string.sportsui_tsdb_help),
-                                    color = colors.TextSecondary, size = 12.sp, maxLines = 2
+                                    color = colors.TextSecondary, size = SportsType.Small, maxLines = 2
                                 )
                                 Spacer(Modifier.height(8.dp))
                                 TeamGrid(teams.orEmpty(), follows, viewModel, showLeague = false, modifier = Modifier.weight(1f))
                             }
-                            teams.orEmpty().isEmpty() -> LiveText(sportsText(R.string.sportsui_teams_failed), color = colors.TextSecondary, size = 13.sp)
+                            teams.orEmpty().isEmpty() -> LiveText(sportsText(R.string.sportsui_teams_failed), color = colors.TextSecondary, size = SportsType.Body)
                             else -> TeamGrid(teams.orEmpty(), follows, viewModel, showLeague = false, modifier = Modifier.weight(1f))
                         }
                     }
@@ -435,15 +441,15 @@ internal fun ExcludedGuideTitlesDialog(
             }
         )
         title != null -> SportsDialog(onDismiss = { selected = null }) {
-            LiveText(title, size = 18.sp, weight = FontWeight.Bold, maxLines = 2)
+            LiveText(title, size = SportsType.Large, weight = FontWeight.Bold, maxLines = 2)
             SportsMenuRow(sportsText(R.string.sportsui_edit), Modifier.focusRequester(first)) { editing = true }
             SportsMenuRow(sportsText(R.string.sportsui_remove)) { onRemove(title); selected = null }
             LaunchedEffect(Unit) { first.requestFocus() }
         }
         else -> SportsDialog(onDismiss = onDismiss) {
-            LiveText(sportsText(R.string.sportsui_excluded_titles), size = 18.sp, weight = FontWeight.Bold)
+            LiveText(sportsText(R.string.sportsui_excluded_titles), size = SportsType.Large, weight = FontWeight.Bold)
             LiveText(sportsText(R.string.sportsui_excluded_help),
-                color = SportsLook.Dim, size = 13.sp, maxLines = 2)
+                color = SportsLook.Dim, size = SportsType.Body, maxLines = 2)
             Spacer(Modifier.height(8.dp))
             SportsMenuRow(sportsText(R.string.sportsui_add_a_title), Modifier.focusRequester(first)) { editing = true }
             LazyColumn(Modifier.heightIn(max = 300.dp)) {
@@ -462,7 +468,7 @@ internal fun SportsListingSourceChoices(
     onSelect: (SportsListingSource) -> Unit
 ) {
     Column(modifier) {
-        LiveText(sportsText(R.string.sportsui_event_listings), color = NuvioTheme.colors.TextSecondary, size = 12.sp, weight = FontWeight.Bold)
+        LiveText(sportsText(R.string.sportsui_event_listings), color = NuvioTheme.colors.TextSecondary, size = SportsType.Small, weight = FontWeight.Bold)
         Spacer(Modifier.height(5.dp))
         Row(Modifier.selectableGroup(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf(
@@ -479,7 +485,7 @@ internal fun SportsListingSourceChoices(
         Spacer(Modifier.height(8.dp))
         LiveText(
             sportsText(R.string.sportsui_listing_help),
-            color = NuvioTheme.colors.TextSecondary, size = 13.sp, maxLines = 4
+            color = NuvioTheme.colors.TextSecondary, size = SportsType.Body, maxLines = 4
         )
     }
 }
@@ -510,7 +516,7 @@ private fun FollowingBar(follows: SportsFollows, viewModel: SportsViewModel, fir
         val at = refocus ?: return@LaunchedEffect
         delay(60)
         val target = entries.getOrNull(at) ?: entries.getOrNull(at - 1)
-        val ok = target != null && runCatching { req(target.key).requestFocus() }.isSuccess
+        val ok = target != null && req(target.key).tryRequestFocus()
         if (!ok) runCatching { fallback.requestFocus() }
         refocus = null
     }
@@ -522,10 +528,10 @@ private fun FollowingBar(follows: SportsFollows, viewModel: SportsViewModel, fir
                 .padding(horizontal = 12.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            LiveText(sportsText(R.string.sportsui_following_count, entries.size), color = colors.TextTertiary, size = 10.sp, weight = FontWeight.ExtraBold)
+            LiveText(sportsText(R.string.sportsui_following_count, entries.size), color = colors.TextTertiary, size = SportsType.Tiny, weight = FontWeight.ExtraBold)
             Spacer(Modifier.width(10.dp))
             if (entries.isEmpty()) {
-                LiveText(sportsText(R.string.sportsui_nothing_yet), color = colors.TextSecondary, size = 12.sp)
+                LiveText(sportsText(R.string.sportsui_nothing_yet), color = colors.TextSecondary, size = SportsType.Small)
             } else {
                 LazyRow(Modifier.weight(1f).keepFocusWhileHeld(vertical = false), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     items(entries.size, key = { entries[it].key }) { i ->
@@ -541,7 +547,7 @@ private fun FollowingBar(follows: SportsFollows, viewModel: SportsViewModel, fir
             }
         }
         if (entries.isNotEmpty()) {
-            LiveText(sportsText(R.string.sportsui_ok_stop_following), color = colors.TextTertiary, size = 10.sp, modifier = Modifier.padding(start = 12.dp, top = 3.dp))
+            LiveText(sportsText(com.nuvio.tv.mobile.touchHint(R.string.sportsui_ok_stop_following, R.string.sportsui_ok_stop_following_touch)), color = colors.TextTertiary, size = SportsType.Tiny, modifier = Modifier.padding(start = 12.dp, top = 3.dp))
         }
     }
 }
@@ -560,7 +566,7 @@ private fun FollowPill(label: String, badge: (@Composable () -> Unit)?, modifier
         verticalAlignment = Alignment.CenterVertically
     ) {
         badge?.let { it(); Spacer(Modifier.width(6.dp)) }
-        LiveText(if (focused) "$label  ✕" else label, color = Color.White, size = 12.sp, weight = FontWeight.Bold)
+        LiveText(if (focused) "$label  ✕" else label, color = NuvioColors.TextPrimary, size = SportsType.Small, weight = FontWeight.Bold)
     }
 }
 
@@ -594,9 +600,9 @@ private fun SportRow(sport: Sport, selected: Boolean, count: Int, modifier: Modi
             Modifier.size(28.dp).clip(CircleShape).background(SportsLook.Card)
                 .border(if (focused) NuvioTheme.focusRing.border(1.5.dp) else androidx.compose.foundation.BorderStroke(1.dp, SportsLook.Border), CircleShape),
             contentAlignment = Alignment.Center
-        ) { LiveText(sport.icon, size = 14.sp) }
+        ) { LiveText(sport.icon, size = SportsType.Body) }
         Spacer(Modifier.width(10.dp))
-        LiveText(sport.label, color = if (selected) NuvioTheme.colors.OnSecondary else Color.White, size = 13.sp, weight = FontWeight.Bold, modifier = Modifier.weight(1f))
+        LiveText(sport.label, color = if (selected) NuvioTheme.colors.OnSecondary else NuvioColors.TextPrimary, size = SportsType.Body, weight = FontWeight.Bold, modifier = Modifier.weight(1f))
         if (count > 0) SportsBadge("$count", if (selected) NuvioTheme.colors.OnSecondary else accent, if (selected) accent else NuvioTheme.colors.OnSecondary)
     }
 }
@@ -629,7 +635,7 @@ private fun LeagueCard(
         LeagueMark(league, 30.dp)
         Spacer(Modifier.width(10.dp))
         Column {
-            LiveText(league.name + if (followed) " ★" else "", color = Color.White, size = 13.sp, weight = FontWeight.ExtraBold)
+            LiveText(league.name + if (followed) " ★" else "", color = NuvioColors.TextPrimary, size = SportsType.Body, weight = FontWeight.ExtraBold)
             LiveText(
                 listOfNotNull(
                     if (teamsFollowed > 0) sportsText(R.string.sportsui_teams_followed, teamsFollowed) else null,
@@ -640,7 +646,7 @@ private fun LeagueCard(
                     // every league regardless of this.
                     if (!inRegion) sportsText(R.string.sportsui_not_on_hub) else null
                 ).joinToString(" · ").ifBlank { if (league.kind == LeagueKind.EVENT) sportsText(R.string.sportsui_events) else sportsText(R.string.sportsui_teams) },
-                color = SportsLook.Dim, size = 10.sp
+                color = SportsLook.Dim, size = SportsType.Tiny
             )
         }
     }
@@ -668,7 +674,7 @@ private fun TeamGrid(
     ) {
         groups.forEach { (letter, list) ->
             if (teams.size > 24) item(key = "h$letter", span = { GridItemSpan(maxLineSpan) }) {
-                LiveText(letter.toString(), color = NuvioTheme.colors.TextTertiary, size = 11.sp, weight = FontWeight.ExtraBold, modifier = Modifier.padding(top = 4.dp))
+                LiveText(letter.toString(), color = NuvioTheme.colors.TextTertiary, size = SportsType.Small, weight = FontWeight.ExtraBold, modifier = Modifier.padding(top = 4.dp))
             }
             items(list, key = { it.key }) { t ->
                 TeamTile(t, follows.followsTeam(t.leagueId, t.id), showLeague, Modifier.focusUp(if (t.key in topRow) upTarget else null)) {
@@ -697,27 +703,27 @@ private fun TeamTile(team: TeamInfo, followed: Boolean, showLeague: Boolean, mod
             TeamLogo(team, 36.dp)
             Spacer(Modifier.width(10.dp))
             Column(Modifier.weight(1f)) {
-                LiveText(team.name, color = Color.White, size = 13.sp, weight = FontWeight.ExtraBold)
+                LiveText(team.name, color = NuvioColors.TextPrimary, size = SportsType.Body, weight = FontWeight.ExtraBold)
                 LiveText(
                     listOfNotNull(
                         if (showLeague) SportsCatalog.league(team.leagueId)?.short else null,
                         team.location?.takeIf { !team.name.lowercase(Locale.ROOT).contains(it.lowercase(Locale.ROOT)) },
                         team.record
                     ).joinToString(" · "),
-                    color = Color.White.copy(alpha = 0.6f), size = 10.sp
+                    color = NuvioColors.TextPrimary.copy(alpha = 0.6f), size = SportsType.Tiny
                 )
             }
             if (followed) {
-                Box(Modifier.size(18.dp).clip(CircleShape).background(Color(0xFFF5C400)), contentAlignment = Alignment.Center) {
-                    LiveText("★", color = Color.Black, size = 10.sp, weight = FontWeight.Black)
+                Box(Modifier.size(18.dp).clip(CircleShape).background(SportsLook.Star), contentAlignment = Alignment.Center) {
+                    LiveText("★", color = NuvioPrimitives.black, size = SportsType.Tiny, weight = FontWeight.Black)
                 }
             }
         }
         if (focused) {
             LiveText(
                 if (followed) sportsText(R.string.sportsui_ok_unfollow) else sportsText(R.string.sportsui_ok_follow),
-                modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().background(Color.White).padding(vertical = 1.dp),
-                color = SportsLook.Ink, size = 8.sp, weight = FontWeight.Black,
+                modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().background(NuvioColors.TextPrimary).padding(vertical = 1.dp),
+                color = SportsLook.Ink, size = SportsType.Tiny, weight = FontWeight.Black,
                 align = androidx.compose.ui.text.style.TextAlign.Center
             )
         }
@@ -752,14 +758,14 @@ private fun ArrangeDialog(follows: SportsFollows, viewModel: SportsViewModel, on
     }
     LaunchedEffect(Unit) { delay(90); keys.firstOrNull()?.let { runCatching { req("down#$it").requestFocus() } } }
     SportsDialog(onDismiss = onDismiss, width = 620.dp) {
-        LiveText(sportsText(R.string.sportsui_arrange_my_sports), size = 18.sp, weight = FontWeight.Bold)
+        LiveText(sportsText(R.string.sportsui_arrange_my_sports), size = SportsType.Large, weight = FontWeight.Bold)
         LiveText(
             sportsText(R.string.sportsui_arrange_help),
-            color = SportsLook.Dim, size = 12.sp, maxLines = 2
+            color = SportsLook.Dim, size = SportsType.Small, maxLines = 2
         )
         Spacer(Modifier.height(10.dp))
         if (keys.isEmpty()) {
-            LiveText(sportsText(R.string.sportsui_follow_some_first), color = SportsLook.Dim, size = 13.sp)
+            LiveText(sportsText(R.string.sportsui_follow_some_first), color = SportsLook.Dim, size = SportsType.Body)
         }
         LazyColumn(state = listState, modifier = Modifier.heightIn(max = 340.dp).keepFocusWhileHeld(horizontal = false), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             items(keys.size, key = { keys[it] }) { i ->
@@ -770,10 +776,10 @@ private fun ArrangeDialog(follows: SportsFollows, viewModel: SportsViewModel, on
                         .padding(horizontal = 10.dp, vertical = 6.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    LiveText("${i + 1}", color = SportsLook.Dim, size = 12.sp, weight = FontWeight.Black, modifier = Modifier.width(26.dp))
+                    LiveText("${i + 1}", color = SportsLook.Dim, size = SportsType.Small, weight = FontWeight.Black, modifier = Modifier.width(26.dp))
                     ArrangeMark(k, follows)
                     Spacer(Modifier.width(10.dp))
-                    LiveText(arrangeName(k, follows), size = 14.sp, weight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                    LiveText(arrangeName(k, follows), size = SportsType.Body, weight = FontWeight.Bold, modifier = Modifier.weight(1f))
                     SportsAction(
                         "▲", modifier = Modifier.focusRequester(req("up#$k")),
                         onClick = { if (i > 0) { refocus = "up#$k"; viewModel.repo.moveRow(k, -1) } }
@@ -799,7 +805,7 @@ private fun ArrangeMark(key: String, follows: SportsFollows) {
             TeamLogo(TeamInfo(t.leagueId, t.teamId, t.name, t.name, t.abbr, null, t.color, null, t.logo), 24.dp)
         }
         key.startsWith("l:") -> LeagueMark(SportsCatalog.league(key.removePrefix("l:")), 22.dp)
-        else -> LiveText("★", color = Color(0xFFF5C400), size = 14.sp)
+        else -> LiveText("★", color = SportsLook.Star, size = SportsType.Body)
     }
 }
 

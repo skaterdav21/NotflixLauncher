@@ -41,7 +41,12 @@ class RecordingHevcQueueTest {
 
     @Before fun setup() {
         root = Files.createTempDirectory("recording-hevc-queue").toFile()
-        context = mockk(relaxed = true) { every { applicationContext } returns this }
+        context = mockk(relaxed = true) {
+            every { applicationContext } returns this
+            // No app resources in unit tests: the two panel lines these tests wait for.
+            every { getString(com.nuvio.tv.R.string.iptv_rec_hevc_waiting) } returns "Waiting until playback and recording stop"
+            every { getString(com.nuvio.tv.R.string.iptv_rec_hevc_paused) } returns "Paused: recording optimization is Off"
+        }
         engine = mockk { every { unavailableReason() } returns null }
         BackgroundWork.nuvioPlaying.value = false
         BackgroundWork.liveHold.value = false

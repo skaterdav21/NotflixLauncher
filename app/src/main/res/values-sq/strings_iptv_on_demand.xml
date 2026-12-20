@@ -197,4 +197,10 @@
     <string name="iptv_od_moving_stop">Ndalo zhvendosjen</string>
     <string name="iptv_od_moving_keep">Vazhdo</string>
     <string name="iptv_od_not_connected">E palidhur · fut %1$s</string>
+    <string name="iptv_on_demand_choose_version">Zgjidh një version</string>
+    <string name="iptv_on_demand_choose_version_hint">Ofruesi juaj e ka këtë titull më shumë se një herë.</string>
+    <string name="iptv_on_demand_search_row">\"On Demand\"</string>
+    <string name="iptv_on_demand_kind_series">Serial</string>
+    <string name="iptv_on_demand_kind_movie">Film</string>
+    <string name="iptv_od_dl_folder_failed">Dosja e shkarkimeve nuk u hap dot.</string>
 </resources>

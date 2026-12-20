@@ -30,7 +30,6 @@ import com.nuvio.tv.R
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
@@ -46,6 +45,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.zIndex
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.graphics.asImageBitmap
@@ -96,7 +96,12 @@ fun InstalledAppCard(
     /** Width over height for a banner tile, when the row should be as tall as the poster cards (null: 16:9). */
     bannerAspect: Float? = null,
     /** A pill this tall, however wide (the Apps page sizes pills to the longest name); null: the pill's own shape. */
-    pillHeight: Dp? = null
+    pillHeight: Dp? = null,
+    /**
+     * Shown faded (the Apps page: hidden from the Home row). Only the picture and name fade: fading the whole tile
+     * cut off its focus ring and zoom at the tile's edges.
+     */
+    dimmed: Boolean = false
 ) {
     val tileShape = com.nuvio.tv.core.apps.rememberAppTileShape(menu)
     val nameMode = com.nuvio.tv.core.apps.rememberAppNameMode()
@@ -105,6 +110,7 @@ fun InstalledAppCard(
     }
     var focused by remember { mutableStateOf(false) }
     val isPill = tileShape == com.nuvio.tv.core.apps.AppTileShape.PILL
+    val isCircle = tileShape == com.nuvio.tv.core.apps.AppTileShape.CIRCLE
     // The tile shape setting. Banners keep the original tile; pills are a capsule as wide as a banner; the
     // other shapes are as tall as the banner.
     val cardShape: androidx.compose.ui.graphics.Shape = when (tileShape) {
@@ -120,10 +126,12 @@ fun InstalledAppCard(
     val nameUnder = !isPill && (showLabel || (tileShape.usesIcon && nameMode != com.nuvio.tv.core.apps.AppNameMode.OFF))
     val nameShown = showLabel || nameMode == com.nuvio.tv.core.apps.AppNameMode.ALWAYS || focused
     Column(
-        modifier = rootModifier.width(com.nuvio.tv.core.apps.AppTileShapeStore.widthFor(width, tileShape)),
+        modifier = rootModifier
+            // The highlighted or carried tile is drawn over its neighbours: grown, its ring went under the next tile.
+            .zIndex(if (moving) 2f else if (focused) 1f else 0f)
+            .width(com.nuvio.tv.core.apps.AppTileShapeStore.widthFor(width, tileShape)),
         horizontalAlignment = if (tileShape.usesIcon) Alignment.CenterHorizontally else Alignment.Start
     ) {
-        // A pill's rounded end would cut its hidden badges off: they sit over its corner instead, outside the tile.
         Box(Modifier.fillMaxWidth()) {
         Card(
             onClick = onClick,
@@ -160,7 +168,7 @@ fun InstalledAppCard(
             ),
             scale = CardDefaults.scale(focusedScale = if (quietFocus) 1f else if (moving) 1.14f else focusedScale)
         ) {
-            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            Box(Modifier.fillMaxSize().alpha(if (dimmed) DIMMED_ALPHA else 1f), contentAlignment = Alignment.Center) {
                 if (isPill) {
                     Row(
                         modifier = Modifier.fillMaxSize().padding(6.dp),
@@ -178,8 +186,10 @@ fun InstalledAppCard(
                             color = NuvioTheme.colors.TextPrimary,
                             maxLines = 2, // A long name wraps onto a second line (the settings panel's small pills) before it is cut
                             overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.weight(1f).padding(end = 10.dp)
+                            modifier = Modifier.weight(1f).padding(end = if (showHiddenBadges) 0.dp else 10.dp)
                         )
+                        // Inside the pill, after the name: over its corner they sat on the focus ring.
+                        HiddenBadges(app, showHiddenBadges, Modifier.padding(end = 10.dp))
                     }
                 } else {
                     image?.let {
@@ -192,10 +202,13 @@ fun InstalledAppCard(
                         )
                     }
                 }
-                if (!isPill) HiddenBadges(app, showHiddenBadges, Modifier.align(Alignment.BottomEnd).padding(6.dp))
+                // Shapes with a corner: inside it. A circle has none (it trimmed one badge and hid the other).
+                if (!isPill && !isCircle) HiddenBadges(app, showHiddenBadges, Modifier.align(Alignment.BottomEnd).padding(6.dp))
             }
         }
-        if (isPill) HiddenBadges(app, showHiddenBadges, Modifier.align(Alignment.BottomEnd).offset(x = 4.dp, y = 4.dp))
+        // A circle's badges sit in the corner of its square, outside the circle, where nothing trims them; above the
+        // card, which raises itself over its neighbours while highlighted and grew over the first badge.
+        if (isCircle) HiddenBadges(app, showHiddenBadges, Modifier.align(Alignment.BottomEnd).zIndex(2f))
         }
         // On Home, a name shown only for the highlighted icon tile may be wider than the tile (only one shows
         // at a time), so it isn't cut down to a few letters; names always shown stay within their tile, on two lines.
@@ -214,6 +227,8 @@ fun InstalledAppCard(
         )
     }
 }
+
+private const val DIMMED_ALPHA = 0.45f
 
 /** Where the app is hidden (Home row, Apps page), when the screen shows it. */
 @Composable

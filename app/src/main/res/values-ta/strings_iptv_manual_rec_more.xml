@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_mr_pick_days">நாட்களைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="iptv_mr_every_day">ஒவ்வொரு நாளும்</string>
+    <string name="iptv_mr_weekdays">வார நாட்கள்</string>
+    <string name="iptv_mr_weekends">வார இறுதி நாட்கள்</string>
+    <string name="iptv_mr_today">இன்று</string>
+    <string name="iptv_mr_tomorrow">நாளை</string>
+    <string name="iptv_mr_len_min">%1$d நி</string>
+    <string name="iptv_mr_len_h">%1$d ம</string>
+    <string name="iptv_mr_len_h_min">%1$d ம %2$d நி</string>
+    <string name="iptv_mr_repeat">மீண்டும்</string>
+    <string name="iptv_mr_day">நாள்</string>
+    <string name="iptv_mr_length">நீளம்</string>
+    <string name="iptv_mr_name">பெயர்</string>
+    <string name="iptv_mr_ends_at">%1$s-இல் முடிகிறது. உங்கள் முன்கூட்டியே தொடங்கு மற்றும் பிறகும் பதிவு செய் நேரங்கள் சேர்க்கப்படும்.</string>
+    <string name="iptv_mr_need_day">மீண்டும் செய்ய குறைந்தது ஒரு நாளையாவது தேர்ந்தெடுக்கவும்.</string>
+    <string name="iptv_mr_time_passed">அந்த நேரம் ஏற்கனவே கடந்துவிட்டது. பிற்கால நாள் அல்லது நேரத்தைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="iptv_mr_bad_time">\"%1$s\"-ஐ நேரமாகப் படிக்க முடியவில்லை. 8:30 PM அல்லது 20:30 என முயற்சிக்கவும்.</string>
+    <string name="iptv_mr_set">அமைக்கப்பட்டது</string>
+</resources>

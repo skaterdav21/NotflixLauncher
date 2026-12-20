@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_crash_no_details">"No crash details were saved."</string>
+    <string name="iptv_crash_freeze_recovered">"Movie startup freeze recovered"</string>
+    <string name="iptv_crash_slow_start">"Slow movie startup"</string>
+    <string name="iptv_crash_stopped">"Notflix Launcher stopped"</string>
+    <string name="iptv_crash_how_to_send">"To send this report: put your phone on the same Wi-Fi as this TV, scan the code with your phone's camera, tap Copy short report and paste it in your message. No Wi-Fi? Take a photo of this screen instead. Use up/down to scroll."</string>
+    <string name="iptv_crash_restart">"Restart app"</string>
+    <string name="iptv_crash_close">"Close"</string>
+</resources>

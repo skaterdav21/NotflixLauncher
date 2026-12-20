@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="livetv_backups_also_showing">"Δείχνουν επίσης %1$s"</string>
+    <string name="iptv_backup_menu_now">Τώρα: %1$s</string>
+    <string name="iptv_backup_menu_hidden">Το %1$s αποκρύφτηκε. Εξακολουθεί να εμφανίζεται στα Αντίγραφα ασφαλείας.</string>
 </resources>

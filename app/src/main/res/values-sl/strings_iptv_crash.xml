@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_crash_no_details">Podrobnosti o zrušitvi niso bile shranjene.</string>
+    <string name="iptv_crash_freeze_recovered">Zamrznitev ob zagonu filma odpravljena</string>
+    <string name="iptv_crash_slow_start">Počasen zagon filma</string>
+    <string name="iptv_crash_stopped">Notflix Launcher se je ustavil</string>
+    <string name="iptv_crash_restart">Znova zaženi aplikacijo</string>
+    <string name="iptv_crash_close">Zapri</string>
+</resources>

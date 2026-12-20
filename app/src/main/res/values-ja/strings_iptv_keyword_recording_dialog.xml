@@ -7,4 +7,15 @@
     <string name="iptv_keyword_recording_dialog_duplicate">このキーワード録画はこのチャンネルに既にあります。</string>
     <string name="iptv_keyword_recording_dialog_invalid">文字または数字を1つ以上含む単語やフレーズを入力してください。</string>
     <string name="iptv_keyword_recording_dialog_save_failed">キーワード録画を保存できませんでした。もう一度お試しください。</string>
+    <string name="iptv_manual_rec_schedule_a_recording">録画を予約</string>
+    <string name="iptv_manual_rec_change_the_highlighted_setting">◀ ▶ でハイライトされた設定を変更</string>
+    <string name="iptv_manual_rec_schedule">日程</string>
+    <string name="iptv_manual_rec_cancel">キャンセル</string>
+    <string name="iptv_manual_rec_start_time">開始時刻</string>
+    <string name="iptv_manual_rec_recording_name">録画名</string>
+    <string name="iptv_manual_rec_repeat_on">繰り返す曜日</string>
+    <string name="iptv_manual_rec_ok_ticks_a_day">OKで曜日にチェック</string>
+    <string name="iptv_manual_rec_new_recording">新しい録画</string>
+    <string name="iptv_manual_rec_your_favorites_and_recent_channels_for_any_other">お気に入りと最近のチャンネル。その他のチャンネルは、番組表で長押しし、「録画を予約」を選んでください。</string>
+    <string name="iptv_manual_rec_no_favorites_or_recent_channels_yet">お気に入りや最近のチャンネルはまだありません。</string>
 </resources>

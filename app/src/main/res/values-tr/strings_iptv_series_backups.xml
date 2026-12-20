@@ -15,4 +15,12 @@
     <string name="iptv_series_backup_switching">\"%1$s\" için catch-up %2$s üzerinde başarısız oldu. %3$s üzerinden kaydediliyor.</string>
     <string name="iptv_series_backup_no_catchup_notice">Bu kopyada catch-up yok, bu yüzden kullanılamaz.</string>
     <string name="iptv_series_backup_close">Kapat</string>
+    <string name="iptv_recordings_recordings">"Kayıtlar"</string>
+    <string name="iptv_recordings_no_recordings_yet">Henüz kayıt yok</string>
+    <string name="iptv_recordings_in_the_live_tv_guide_hold_ok_on">Live TV rehberinde bir programda OK\'e basılı tut ve Kaydet veya Dizi Kaydet\'i seç. Saate veya anahtar kelimeye göre zamanlamak için + Yeni Kayıt\'ı kullan.</string>
+    <string name="iptv_recordings_to_cancel_hold_ok_on_this_recording">İptal etmek için bu kayıtta OK\'e basılı tut</string>
+    <string name="iptv_recordings_moving_recordings">Kayıtlar taşınıyor</string>
+    <string name="iptv_recordings_watched">İzlendi</string>
+    <string name="iptv_recordings_new">YENİ</string>
+    <string name="iptv_recordings_breadcrumb">Kayıtlar  ›  %1$s</string>
 </resources>

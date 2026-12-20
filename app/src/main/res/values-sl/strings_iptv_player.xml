@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gear_add_multiview">Dodaj v Multiview</string>
+    <string name="iptv_gear_hide_channel">Skrij kanal</string>
+    <string name="iptv_gear_previous_channel">Prejšnji kanal</string>
+    <string name="iptv_gear_reload_stream">Znova naloži tok</string>
+    <string name="iptv_gear_screen_size">Velikost zaslona</string>
+    <string name="iptv_gear_sleep_timer">Časovnik za spanje</string>
+    <string name="iptv_gear_stream_info">Informacije o viru</string>
+    <string name="iptv_player_ok_to_play_now_back_to_stop">OK za predvajanje zdaj · Nazaj za ustavitev</string>
+    <string name="iptv_player_rec">● SNEMANJE</string>
+    <string name="iptv_player_audio">Zvok</string>
+    <string name="iptv_player_subtitles">Podnapisi</string>
+    <string name="iptv_player_no_tracks_available">Ni razpoložljivih stez</string>
+    <string name="iptv_player_off">Izklopljeno</string>
+    <string name="iptv_player_backups">Varnostne kopije</string>
+    <string name="iptv_player_watching">Gledanje</string>
+    <string name="iptv_player_stops_playback_after">Predvajanje ustavi po</string>
+    <string name="iptv_player_tv_guide">TV spored</string>
+    <string name="iptv_player_no_channels_here_yet">Tukaj še ni kanalov</string>
+    <string name="iptv_player_watching_caps">GLEDANJE</string>
+    <string name="iptv_player_clear">Počisti</string>
+    <string name="iptv_player_close">Zapri</string>
+    <string name="iptv_player_no_program_information">Ni podatkov o programu</string>
+    <string name="iptv_player_live">V ŽIVO</string>
+    <string name="iptv_player_no_program_information_for_this_channel">Ni podatkov o programu za ta kanal</string>
+    <string name="iptv_player_up_next_in">Naprej čez %1$d</string>
+    <string name="iptv_player_notice_pause_failed">Tega kanala ni bilo mogoče posneti za premor, zato je spet v živo</string>
+    <string name="iptv_player_notice_switched_same_game">%1$s trenutno ne deluje pravilno. Preklopljeno na %2$s, prikazuje isto tekmo.</string>
+    <string name="iptv_player_notice_thumbs_paused">Sličice za previjanje zaustavljene za nemoteno predvajanje (malo pomnilnika)</string>
+    <string name="iptv_player_a11y_play">Predvajaj</string>
+    <string name="iptv_player_a11y_pause">Premor</string>
+    <string name="iptv_player_game">Tekma</string>
+    <string name="iptv_player_a11y_sources">Viri</string>
+    <string name="iptv_player_a11y_pinned">Pripeto</string>
+    <string name="iptv_player_a11y_bell">Vklopi zvonček</string>
+    <string name="iptv_player_a11y_bell_on">Zvonček vklopljen</string>
+    <string name="iptv_player_a11y_back">Nazaj</string>
+</resources>

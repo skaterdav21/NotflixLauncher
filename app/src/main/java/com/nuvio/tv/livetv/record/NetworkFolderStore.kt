@@ -44,12 +44,16 @@ object NetworkFolderStore {
     internal fun appContext(): Context? = appContext
 
     fun init(context: Context) {
-        if (appContext == null) {
-            appContext = context.applicationContext
-            // A Full app VPN lets the network folder through (in case it was set up before that existed).
-            runCatching { tellVpn(context, config(context)) }
+        if (appContext != null) return
+        val app = context.applicationContext
+        appContext = app
+        // Off the main thread (the recorder is created there): the folder's saved details and the
+        // recordings folder are disk reads. A Full app VPN lets the network folder through (in case
+        // it was set up before that existed).
+        kotlin.concurrent.thread(name = "NetworkFolderInit", isDaemon = true) {
+            runCatching { tellVpn(app, config(app)) }
+            runCatching { root(app) }
         }
-        root(context)
     }
 
     /** Back to the saved folder's address for the VPN (a Test of another address was left unsaved). */

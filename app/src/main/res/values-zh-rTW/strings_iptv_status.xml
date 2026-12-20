@@ -60,4 +60,17 @@
     <string name="iptv_status_sync_too_big">"你的 Live TV 設定太大，無法儲存到雲端。"</string>
     <string name="iptv_status_sync_limit">"今天儲存次數過多。明天繼續同步。"</string>
     <string name="iptv_status_sync_unreachable">"無法連線同步服務。將會重試。"</string>
+    <string name="iptv_setup_sync_heading">"設定同步"</string>
+    <string name="iptv_setup_sync_keep_question">要在所有裝置上保留你的 Live TV 設定嗎？</string>
+    <string name="iptv_setup_sync_save">儲存我的設定</string>
+    <string name="iptv_setup_sync_not_now">暫不</string>
+    <string name="iptv_setup_sync_saved_title">你有一個已儲存的 Live TV 設定</string>
+    <string name="iptv_setup_sync_saved_body">本電視也有自己的設定。“合併”會保留兩邊的播放清單和節目單。“使用已儲存的設定”會替換本電視上的設定。</string>
+    <string name="iptv_setup_sync_combine">合併兩者</string>
+    <string name="iptv_setup_sync_use_saved">使用已儲存的設定</string>
+    <string name="iptv_live_notice_switched_backup">%1$s 目前無法使用。已從 %3$s 切換到 %2$s。</string>
+    <string name="iptv_live_notice_not_in_favorites">該頻道已不在你的收藏清單中，因此無法移動。</string>
+    <string name="iptv_live_notice_finding_in_nuvio">正在 Notflix 中查詢“%1$s”…</string>
+    <string name="iptv_live_notice_not_in_group">該頻道已不在此分組中，因此無法移動。</string>
+    <string name="iptv_live_notice_not_restarted">上次 %1$s 啟動時 Live TV 已關閉，因此沒有再次啟動。請選擇它重試。</string>
 </resources>

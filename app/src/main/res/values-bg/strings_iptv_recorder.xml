@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_recorder_could_not_start">Записът на \"%1$s\" не можа да започне: %2$s</string>
+    <string name="iptv_recorder_no_space">Няма достатъчно място за запис на \"%1$s\"</string>
+    <string name="iptv_recorder_network_nearly_full">Мрежовата папка е почти пълна (%1$s свободни), затова \"%2$s\" може да спре по-рано</string>
+    <string name="iptv_recorder_network_unreachable">Мрежовата папка не може да се достигне в момента (%1$s). \"%2$s\" се записва на това устройство и се копира, когато папката се върне</string>
+    <string name="iptv_recorder_recording_elsewhere_stop">Това се записва на друг телевизор: спрете го оттам</string>
+    <string name="iptv_recorder_recording_elsewhere_delete">Това още се записва на друг телевизор: изтрийте го, след като свърши</string>
+    <string name="iptv_recorder_names_not_refreshed">Имената на записите не можаха да се обновят от мрежовата папка. Опитайте да отворите Записи отново</string>
+    <string name="iptv_recorder_already_moving">Записите вече се местят: изчакайте да свърши</string>
+    <string name="iptv_recorder_nothing_to_move">Няма какво да се мести: вече е на %1$s</string>
+    <string name="iptv_recorder_not_enough_room">Няма достатъчно място на %1$s: трябват %2$s, а има %3$s свободни</string>
+    <string name="iptv_recorder_deleted_oldest">Паметта е малко: изтрит е най-старият запис, \"%1$s\"</string>
+    <string name="iptv_recorder_storage_unavailable">паметта не е налична</string>
+</resources>

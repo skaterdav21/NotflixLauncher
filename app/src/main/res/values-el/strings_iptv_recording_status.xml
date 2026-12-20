@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_rec_hevc_kept_shared">Διατηρήθηκε το πρωτότυπο: οι εγγραφές κοινόχρηστου φακέλου δεν μετατρέπονται σε αυτή την τηλεόραση</string>
+    <string name="iptv_rec_hevc_couldnt_queue">Δεν ήταν δυνατή η ουρά μετατροπής HEVC: %1$s</string>
+    <string name="iptv_rec_hevc_storage_unavailable">ο αποθηκευτικός χώρος δεν είναι διαθέσιμος</string>
+    <string name="iptv_rec_hevc_cancelled">Η μετατροπή ακυρώθηκε· το πρωτότυπο διατηρήθηκε</string>
+    <string name="iptv_rec_hevc_paused">Σε παύση: η βελτιστοποίηση εγγραφών είναι απενεργοποιημένη</string>
+    <string name="iptv_rec_hevc_waiting">Αναμονή μέχρι να σταματήσουν η αναπαραγωγή και η εγγραφή</string>
+    <string name="iptv_rec_hevc_kept_original">Διατηρήθηκε το πρωτότυπο: %1$s</string>
+    <string name="iptv_rec_hevc_preparing">Προετοιμασία μετατροπής HEVC</string>
+    <string name="iptv_rec_hevc_converting">Μετατροπή σε HEVC</string>
+    <string name="iptv_rec_hevc_saved">Αποθηκεύτηκε %1$s με HEVC</string>
+    <string name="iptv_rec_hevc_couldnt_finish">Δεν ήταν δυνατή η ολοκλήρωση της μετατροπής HEVC: %1$s</string>
+    <string name="iptv_rec_hevc_conversion_failed">η μετατροπή απέτυχε</string>
+    <string name="iptv_rec_hevc_temp_files">Δεν ήταν δυνατή η αφαίρεση των προσωρινών αρχείων μετατροπής· το πρωτότυπο διατηρήθηκε</string>
+    <string name="iptv_rec_hevc_why_android">Η βελτιστοποίηση HEVC απαιτεί Android 10 ή νεότερο.</string>
+    <string name="iptv_rec_hevc_why_no_encoder">Αυτή η συσκευή δεν διαθέτει υποστηριζόμενο κωδικοποιητή HEVC υλικού.</string>
+    <string name="iptv_rec_hevc_why_bitrate">Ο ρυθμός bit βίντεο αυτής της εγγραφής είναι ήδη χαμηλός ή δεν μπορεί να μετρηθεί.</string>
+    <string name="iptv_rec_hevc_why_resolution">Ο κωδικοποιητής HEVC υλικού δεν μπορεί να διατηρήσει την ανάλυση και τον ρυθμό καρέ αυτής της εγγραφής.</string>
+    <string name="iptv_rec_hevc_why_space">Δεν υπάρχει αρκετός προσωρινός χώρος για ασφαλή βελτιστοποίηση αυτής της εγγραφής.</string>
+    <string name="iptv_rec_hevc_why_verify">Δεν ήταν δυνατή η επαλήθευση του κατακερματισμένου MP4 της μετατρεπόμενης εγγραφής.</string>
+    <string name="iptv_rec_hevc_why_changed">Η αρχική εγγραφή άλλαξε ενώ βελτιστοποιούνταν.</string>
+    <string name="iptv_rec_hevc_why_not_smaller">Το HEVC δεν έκανε αυτή την εγγραφή σημαντικά μικρότερη.</string>
+    <string name="iptv_rec_hevc_why_features">Η εγγραφή δεν μπορεί να βελτιστοποιηθεί χωρίς απώλεια λειτουργιών.</string>
+    <string name="iptv_rec_notif_channel">Εγγραφές</string>
+    <string name="iptv_rec_notif_channel_desc">Εμφανίζεται ενώ το Live TV εγγράφει</string>
+    <string name="iptv_rec_notif_recording">Εγγραφή Live TV</string>
+</resources>

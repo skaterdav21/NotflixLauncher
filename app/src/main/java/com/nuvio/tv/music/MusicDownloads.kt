@@ -105,7 +105,6 @@ data class MusicDownloadsState(
  */
 @UnstableApi
 object MusicDownloads {
-    private const val CHANNEL_ID = "music_downloads"
     private const val CACHE_FOLDER = "NuvioDownloads"
     private const val STREAM_CACHE_BYTES = 512L * 1024 * 1024
     private const val DEFAULT_USER_AGENT =

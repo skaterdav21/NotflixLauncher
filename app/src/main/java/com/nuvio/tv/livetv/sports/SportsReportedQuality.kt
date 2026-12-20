@@ -44,7 +44,7 @@ internal fun reportedSportsQuality(name: String): SportsReportedQuality? {
     }
     val broad = classTag.findAll(name).map { broadQuality(it.value) }.maxByOrNull { it.height } ?: return null
     val rate = rateTag.find(name)?.rate(1) ?: return broad
-    return if (rate > 0f) broad.copy(frameRate = rate, label = "${broad.label} ${rateLabel(rate)}fps") else broad
+    return if (rate > 0f) broad.copy(frameRate = rate, label = "${broad.label} ${rateLabel(rate)}fps") else broad // theme-check: ok: "fps" is a unit, as on the badges
 }
 
 internal fun withoutSportsQualityTags(name: String): String =

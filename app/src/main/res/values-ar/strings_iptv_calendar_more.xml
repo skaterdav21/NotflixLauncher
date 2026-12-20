@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_cx_all">"الكل"</string>
+    <string name="iptv_cx_ok_sports">OK  فتح في الرياضة</string>
+    <string name="iptv_cx_ok_live">OK  خيارات Live TV</string>
+    <string name="iptv_cx_ok_show">OK  صفحة العرض</string>
+    <string name="iptv_cx_bell_on">الجرس مفعّل</string>
+</resources>

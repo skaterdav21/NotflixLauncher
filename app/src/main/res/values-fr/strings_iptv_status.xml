@@ -60,4 +60,17 @@
     <string name="iptv_status_sync_too_big">"Votre configuration TV en direct est trop volumineuse pour être enregistrée dans le cloud."</string>
     <string name="iptv_status_sync_limit">"Trop d’enregistrements aujourd’hui. La synchronisation reprend demain."</string>
     <string name="iptv_status_sync_unreachable">"Synchronisation injoignable. Nouvel essai prévu."</string>
+    <string name="iptv_setup_sync_heading">"Synchronisation de la configuration"</string>
+    <string name="iptv_setup_sync_keep_question">\"Garder votre configuration Live TV sur tous vos appareils ?\"</string>
+    <string name="iptv_setup_sync_save">\"Enregistrer ma configuration\"</string>
+    <string name="iptv_setup_sync_not_now">\"Pas maintenant\"</string>
+    <string name="iptv_setup_sync_saved_title">\"Vous avez une configuration Live TV enregistrée\"</string>
+    <string name="iptv_setup_sync_saved_body">\"Ce téléviseur a aussi sa propre configuration. Combiner garde les playlists et les guides des deux. Utiliser la configuration enregistrée remplace ce qui est sur ce téléviseur.\"</string>
+    <string name="iptv_setup_sync_combine">\"Combiner les deux\"</string>
+    <string name="iptv_setup_sync_use_saved">\"Utiliser la configuration enregistrée\"</string>
+    <string name="iptv_live_notice_switched_backup">%1$s ne fonctionne pas pour le moment. Bascule vers %2$s depuis %3$s.</string>
+    <string name="iptv_live_notice_not_in_favorites">Cette chaîne n\'est plus dans votre liste Favoris, elle ne peut donc pas être déplacée.</string>
+    <string name="iptv_live_notice_finding_in_nuvio">Recherche de « %1$s » dans Notflix…</string>
+    <string name="iptv_live_notice_not_in_group">Cette chaîne n\'est plus dans ce groupe, elle ne peut donc pas être déplacée.</string>
+    <string name="iptv_live_notice_not_restarted">Live TV s\'est fermé pendant le démarrage de %1$s la dernière fois, il n\'a donc pas été redémarré. Choisissez-le pour réessayer.</string>
 </resources>

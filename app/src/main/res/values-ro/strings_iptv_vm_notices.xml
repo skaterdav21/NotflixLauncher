@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_vm_watch_from_rec_start">Urmărește de la începutul înregistrării</string>
+    <string name="iptv_vm_rec_uses_connection">Înregistrarea „%1$s” folosește o conexiune către acest furnizor. Dacă acest canal nu se redă, contul tău poate permite doar una odată.</string>
+    <string name="iptv_vm_top_favorites">Deja în vârful listei Favorite.</string>
+    <string name="iptv_vm_bottom_favorites">Deja la sfârșitul listei Favorite.</string>
+    <string name="iptv_vm_top_group">Deja în vârful acestui grup.</string>
+    <string name="iptv_vm_bottom_group">Deja la sfârșitul acestui grup.</string>
+    <string name="iptv_vm_rec_cancelled">Înregistrare anulată</string>
+    <string name="iptv_vm_series_stopped">S-a oprit înregistrarea „%1$s”</string>
+    <string name="iptv_vm_rec_stopped">Înregistrarea s-a oprit. Este în Înregistrări.</string>
+    <string name="iptv_vm_already_recording">Acest canal înregistrează deja</string>
+    <string name="iptv_vm_rec_is_starting">Această înregistrare pornește</string>
+    <string name="iptv_vm_rec_starting">Se pornește înregistrarea „%1$s”</string>
+    <string name="iptv_vm_rec_not_started">Înregistrarea nu a putut porni</string>
+    <string name="iptv_vm_rec_until_low">Se înregistrează „%1$s” până la %2$s. Spațiul de stocare este redus, așa că s-ar putea opri mai devreme.</string>
+    <string name="iptv_vm_rec_until">Se înregistrează „%1$s” până la %2$s</string>
+    <string name="iptv_vm_storage_unavailable">stocare indisponibilă</string>
+    <string name="iptv_vm_rec_start_failed">Nu s-a putut porni înregistrarea „%1$s”: %2$s</string>
+</resources>

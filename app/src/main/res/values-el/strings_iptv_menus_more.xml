@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_mx_view_posters">Αφίσες</string>
+    <string name="iptv_mx_view_list">Λίστα</string>
+    <string name="iptv_mx_view_cards">Κάρτες</string>
+    <string name="iptv_mx_view_label">Προβολή: %1$s</string>
+    <string name="iptv_mx_show_more">Εμφάνιση %1$d ακόμα</string>
+    <string name="iptv_mx_ch_line">ΚΑΝ: %1$s</string>
+    <string name="iptv_mx_tag_playing">ΠΑΙΖΕΙ</string>
+    <string name="iptv_mx_watching">Παρακολουθώ</string>
+    <string name="iptv_mx_channels">Κανάλια</string>
+    <string name="iptv_mx_a11y_playing">Παίζει</string>
+</resources>

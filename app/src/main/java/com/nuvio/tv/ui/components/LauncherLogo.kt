@@ -1,0 +1,31 @@
+package com.nuvio.tv.ui.components
+
+import androidx.compose.foundation.Image
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import com.nuvio.tv.R
+import com.nuvio.tv.domain.model.AppIconOption
+
+/** Width of the logo as a share of the start-up animation's width (for a box cropped like the animation). */
+const val LAUNCHER_LOGO_WIDTH_FRACTION = 1096f / 1536f
+
+/**
+ * Notflix Launcher: the launcher's own logo is the Notflix wordmark everywhere, sized by its height or width.
+ * [option] and [colouredLauncher] pick the launcher logo's colours upstream; the wordmark keeps its red.
+ */
+@Suppress("UNUSED_PARAMETER")
+@Composable
+fun LauncherLogo(
+    modifier: Modifier = Modifier,
+    option: AppIconOption = AppIconOption.ORIGINAL,
+    colouredLauncher: Boolean? = null
+) {
+    Image(
+        painter = painterResource(R.drawable.notflix_wordmark),
+        contentDescription = "Notflix",
+        modifier = modifier,
+        contentScale = ContentScale.Fit
+    )
+}

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sports settings: toggles, channel checks, reminders, the fixes and links dialogs. -->
+    <string name="sportsui_sx_t_hide_scores">Hide Scores</string>
+    <string name="sportsui_sx_t_for_when_you_re_watching_on_catch_up_or">For when you\'re watching on catch-up or later. Games show who\'s playing and when, but not the score</string>
+    <string name="sportsui_sx_t_score_on_the_info_bar">Score on the Info Bar</string>
+    <string name="sportsui_sx_t_shows_the_live_score_on_live_tv_s_info">Shows the live score on Live TV\'s info bar while you watch a game</string>
+    <string name="sportsui_sx_t_game_card_on_the_info_panel">Game Card on the Info Panel</string>
+    <string name="sportsui_sx_t_shows_the_game_s_card_in_the_top_right">Shows the game\'s card in the top right corner when you press OK while watching. Off: only the small score on the info bar</string>
+    <string name="sportsui_sx_t_pinned_scoreboards">Pinned Scoreboards</string>
+    <string name="sportsui_sx_t_pin_up_to_3_live_games_from_the_info">Pin up to 3 live games (from the info bar or a game\'s page) and their scores stay in the top-left corner while you watch. Off: the pin button is hidden</string>
+    <string name="sportsui_sx_t_score_pop_ups_while_watching">Score Pop-ups While Watching</string>
+    <string name="sportsui_sx_t_when_the_game_you_re_watching_full_screen_scores">When the game you\'re watching full screen scores, a card shows the new score and where the team now sits in the live table. OK on it opens the game panel</string>
+    <string name="sportsui_sx_t_video_window_in_sports">Video Window in Sports</string>
+    <string name="sportsui_sx_t_games_play_in_a_window_on_the_sports_page">Games play in a window on the Sports page while you browse. Off: games open full screen, and the page uses the whole width</string>
+    <string name="sportsui_sx_t_only_games_on_my_channels">Only Games on My Channels</string>
+    <string name="sportsui_sx_t_leaves_out_games_none_of_your_channels_show_games">Leaves out games none of your channels show. Games of teams you follow always show</string>
+    <string name="sportsui_sx_t_best_channel_first">Best Channel First</string>
+    <string name="sportsui_sx_t_sorts_by_resolution_then_fps_with_checks_on_working">Sorts by resolution, then FPS. With checks on, working feeds come first.</string>
+    <string name="sportsui_sx_t_remind_me_about_my_teams">Remind Me About My Teams</string>
+    <string name="sportsui_sx_t_a_message_before_your_teams_play_with_a_button">A message before your teams play, with a button to watch. Games you set a reminder on are always reminded</string>
+    <string name="sportsui_sx_t_switch_to_the_game_automatically">Switch to the Game Automatically</string>
+    <string name="sportsui_sx_t_when_a_reminder_goes_off_nuvio_switches_to_the">When a reminder goes off, Notflix switches to the game a minute before it starts (with 10 seconds to cancel). Only while Notflix is open. Each game\'s own choice on its page comes first</string>
+    <string name="sportsui_sx_t_scoring_alerts_for_my_teams">Scoring Alerts for My Teams</string>
+    <string name="sportsui_sx_t_a_small_card_in_the_corner_when_one_of">A small card in the corner when one of your teams scores, and the final score when the game ends, wherever you are in the app</string>
+    <string name="sportsui_sx_t_show_highlights">Show Highlights</string>
+    <string name="sportsui_sx_t_a_finished_game_s_page_lists_highlights_recaps_and">A finished game\'s page lists highlights, recaps and big plays. Off: only replays of the whole game (and condensed games, if they\'re on)</string>
+    <string name="sportsui_sx_t_show_condensed_games">Show Condensed Games</string>
+    <string name="sportsui_sx_t_a_finished_game_s_page_lists_condensed_games_the">A finished game\'s page lists condensed games: the whole game cut down to the action</string>
+    <string name="sportsui_sx_when_it_starts">When it starts</string>
+    <string name="sportsui_sx_check_off">Off</string>
+    <string name="sportsui_sx_check_off_desc">Skip automatic checks.</string>
+    <string name="sportsui_sx_check_idle">Auto when idle</string>
+    <string name="sportsui_sx_check_idle_short">Idle only</string>
+    <string name="sportsui_sx_check_idle_desc">Check when no stream is open.</string>
+    <string name="sportsui_sx_check_preview">Auto with preview</string>
+    <string name="sportsui_sx_check_preview_short">With preview</string>
+    <string name="sportsui_sx_check_preview_desc">Check while live video plays if that IPTV login has a spare connection.</string>
+    <string name="sportsui_sx_turn_on">Turn On</string>
+    <string name="sportsui_sx_follow_nothing">Nothing yet. Follow teams and leagues to see them on My Sports.</string>
+    <string name="sportsui_sx_and_more">" and %1$d more"</string>
+    <string name="sportsui_sx_region_sub">Each game lists only this region\'s (or language\'s) channels, with the others one click away. Also on each game\'s page</string>
+    <string name="sportsui_sx_groups_sub">Channels in these groups go to the top of every game\'s list (your UK sports channels, say). Without any, channels from your region come first</string>
+    <string name="sportsui_sx_none">None</string>
+    <string name="sportsui_sx_about">Scores, schedules, team logos and colors come from ESPN\'s free public feed. Some event dates come from sporting-events.org, and the wrestling schedule and logos from TheSportsDB. Darts, snooker, rugby and other sports they don\'t cover are found in your own TV guide.</string>
+    <string name="sportsui_sx_same_as_tv">Same as this TV (%1$s)</string>
+    <string name="sportsui_sx_forget_them">Forget Them</string>
+    <string name="sportsui_sx_cancel">Cancel</string>
+    <string name="sportsui_sx_from_guide">From your guide</string>
+    <string name="sportsui_sx_channel_gone">Channel no longer in your playlists</string>
+    <string name="sportsui_sx_forget_all">Forget All Channel Fixes</string>
+    <plurals name="sportsui_sx_minutes_before">
+        <item quantity="one">%d minute before</item>
+        <item quantity="other">%d minutes before</item>
+    </plurals>
+</resources>

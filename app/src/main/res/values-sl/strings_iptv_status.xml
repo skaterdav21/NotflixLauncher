@@ -60,4 +60,17 @@
     <string name="iptv_status_sync_too_big">\"Vaša nastavitev Live TV je prevelika za shranjevanje v oblak.\"</string>
     <string name="iptv_status_sync_limit">\"Danes je bilo preveč shranjevanj. Sinhronizacija se nadaljuje jutri.\"</string>
     <string name="iptv_status_sync_unreachable">\"Sinhronizacije ni bilo mogoče doseči. Poskus bo ponovljen.\"</string>
+    <string name="iptv_setup_sync_heading">\"Sinhronizacija nastavitve\"</string>
+    <string name="iptv_setup_sync_keep_question">\"Obdržati nastavitev Live TV na vseh vaših napravah?\"</string>
+    <string name="iptv_setup_sync_save">\"Shrani mojo nastavitev\"</string>
+    <string name="iptv_setup_sync_not_now">\"Ne zdaj\"</string>
+    <string name="iptv_setup_sync_saved_title">\"Imate shranjeno nastavitev Live TV\"</string>
+    <string name="iptv_setup_sync_saved_body">\"Ta televizor ima tudi svojo nastavitev. Združi obdrži sezname predvajanja in vodnike obeh. Uporabi shranjeno nastavitev nadomesti tisto, kar je na tem televizorju.\"</string>
+    <string name="iptv_setup_sync_combine">\"Združi obe\"</string>
+    <string name="iptv_setup_sync_use_saved">\"Uporabi shranjeno nastavitev\"</string>
+    <string name="iptv_live_notice_switched_backup">%1$s trenutno ne deluje. Preklopljeno na %2$s z %3$s.</string>
+    <string name="iptv_live_notice_not_in_favorites">Tega kanala ni več na vašem seznamu Priljubljenih, zato ga ni mogoče premakniti.</string>
+    <string name="iptv_live_notice_finding_in_nuvio">Iskanje »%1$s« v Notflix …</string>
+    <string name="iptv_live_notice_not_in_group">Tega kanala ni več v tej skupini, zato ga ni mogoče premakniti.</string>
+    <string name="iptv_live_notice_not_restarted">Live TV se je zadnjič zaprl, medtem ko se je %1$s zaganjal, zato se ni zagnal znova. Izberite ga za ponovni poskus.</string>
 </resources>

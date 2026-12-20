@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_pl_captions_on">Sous-titres activés</string>
+    <string name="iptv_pl_no_captions">Aucun sous-titre sur cette chaîne</string>
+    <string name="iptv_pl_captions_off">Sous-titres désactivés</string>
+    <string name="iptv_pl_score_pinned">Score épinglé dans le coin</string>
+    <string name="iptv_pl_score_unpinned">Score désépinglé</string>
+    <string name="iptv_pl_no_channel_shows">Aucune de vos chaînes ne diffuse %1$s pour le moment</string>
+    <string name="iptv_pl_recent_cleared">Récemment regardés effacés</string>
+    <string name="iptv_pl_no_backups">Aucune chaîne de secours pour cette chaîne</string>
+    <string name="iptv_pl_no_previous">Aucune chaîne précédente pour le moment</string>
+    <string name="iptv_pl_nothing_playing">Rien en cours de lecture</string>
+    <string name="iptv_pl_rec_starting">Démarrage de l\'enregistrement…</string>
+    <string name="iptv_pl_rec_play_failed">Impossible de lire cet enregistrement · appuyez sur OK pour réessayer</string>
+    <string name="iptv_pl_stream_unavailable">Flux indisponible · appuyez sur OK pour réessayer</string>
+    <string name="iptv_pl_reconnecting_attempt">Reconnexion… (tentative %1$d)</string>
+    <string name="iptv_pl_stop_watching">Arrêter de regarder</string>
+    <string name="iptv_pl_back_to_live">Retour au direct</string>
+    <string name="iptv_pl_go_live">Revenir au direct</string>
+    <string name="iptv_pl_sleep_off">Minuteur de veille désactivé</string>
+    <string name="iptv_pl_sleep_on">Minuteur de veille : %1$d min</string>
+    <string name="iptv_pl_bell_on_it">Activée</string>
+    <string name="iptv_pl_screen_size">Taille de l\'écran : %1$s</string>
+    <string name="iptv_pl_si_resolution">Résolution</string>
+    <string name="iptv_pl_si_shape">Forme</string>
+    <string name="iptv_pl_si_frame_rate">Fréquence d\'images</string>
+    <string name="iptv_pl_si_video">Vidéo</string>
+    <string name="iptv_pl_si_unknown">Inconnu</string>
+    <string name="iptv_pl_si_video_bitrate">Débit vidéo</string>
+    <string name="iptv_pl_si_not_known">Pas encore connu</string>
+    <string name="iptv_pl_si_captions">Sous-titres</string>
+    <string name="iptv_pl_si_buffered">En mémoire tampon</string>
+</resources>

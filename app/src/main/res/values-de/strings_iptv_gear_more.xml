@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gp_record_until">Aufnehmen bis</string>
+    <string name="iptv_gp_sleep_hint">Stoppt die Wiedergabe nach</string>
+    <string name="iptv_gp_audio_hint">Gilt für diesen Sender</string>
+    <string name="iptv_gp_record_hint">Aufnahme-Taste halten, um das zu überspringen</string>
+    <string name="iptv_gp_record_time_hint">◀ ▶ ändert die Zeit</string>
+    <string name="iptv_gp_more_captions">Weitere Untertitelspuren</string>
+    <string name="iptv_gp_until_i_stop">Bis ich es stoppe</string>
+    <string name="iptv_gp_my_groups">"Meine Gruppen"</string>
+    <string name="iptv_gp_first_list">"Erste Liste"</string>
+    <string name="iptv_gp_last_used">"Zuletzt verwendete"</string>
+    <string name="iptv_gp_playlist_group">"%1$s · Playlist-Gruppe"</string>
+    <string name="iptv_gp_your_group">"Deine Gruppe"</string>
+    <string name="iptv_gp_group_not_found">"Gruppe nicht gefunden"</string>
+    <string name="iptv_gp_not_in_playlists">"Gerade nicht in deinen Playlists"</string>
+</resources>

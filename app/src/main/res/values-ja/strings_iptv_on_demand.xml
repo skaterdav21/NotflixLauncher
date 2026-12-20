@@ -197,4 +197,10 @@
     <string name="iptv_od_moving_stop">移動を停止</string>
     <string name="iptv_od_moving_keep">続ける</string>
     <string name="iptv_od_not_connected">未接続 · %1$s を接続してください</string>
+    <string name="iptv_on_demand_choose_version">バージョンを選択</string>
+    <string name="iptv_on_demand_choose_version_hint">プロバイダーにはこのタイトルが複数あります。</string>
+    <string name="iptv_on_demand_search_row">\"On Demand\"</string>
+    <string name="iptv_on_demand_kind_series">"シリーズ"</string>
+    <string name="iptv_on_demand_kind_movie">映画</string>
+    <string name="iptv_od_dl_folder_failed">ダウンロードフォルダーを開けませんでした。</string>
 </resources>

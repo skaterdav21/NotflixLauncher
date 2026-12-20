@@ -7,4 +7,15 @@
     <string name="iptv_keyword_recording_dialog_duplicate">此频道上已存在该关键词录制。</string>
     <string name="iptv_keyword_recording_dialog_invalid">请输入至少包含一个字母或数字的单词或短语。</string>
     <string name="iptv_keyword_recording_dialog_save_failed">无法保存关键词录制。请重试。</string>
+    <string name="iptv_manual_rec_schedule_a_recording">安排录制</string>
+    <string name="iptv_manual_rec_change_the_highlighted_setting">◀ ▶ 更改选中的设置</string>
+    <string name="iptv_manual_rec_schedule">赛程</string>
+    <string name="iptv_manual_rec_cancel">取消</string>
+    <string name="iptv_manual_rec_start_time">开始时间</string>
+    <string name="iptv_manual_rec_recording_name">录制名称</string>
+    <string name="iptv_manual_rec_repeat_on">重复于</string>
+    <string name="iptv_manual_rec_ok_ticks_a_day">按 OK 勾选一天</string>
+    <string name="iptv_manual_rec_new_recording">新建录制</string>
+    <string name="iptv_manual_rec_your_favorites_and_recent_channels_for_any_other">你的收藏和最近频道。对于其他频道，请在节目单中长按它并选择“安排录制”。</string>
+    <string name="iptv_manual_rec_no_favorites_or_recent_channels_yet">还没有收藏或最近频道。</string>
 </resources>

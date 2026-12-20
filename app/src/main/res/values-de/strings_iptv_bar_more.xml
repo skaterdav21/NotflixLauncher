@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_bar_channel">Sendername &amp; Logo</string>
+    <string name="iptv_bar_group">Gruppenname</string>
+    <string name="iptv_bar_group_hint">Auf der Leiste und in den Backup-Listen</string>
+    <string name="iptv_bar_tags_hint">Live, Qualität, Ton, Catch-up</string>
+    <string name="iptv_bar_description">Beschreibung</string>
+    <string name="iptv_bar_progress">Fortschrittsbalken</string>
+    <string name="iptv_bar_progress_hint">Immer gezeigt, während pausiert</string>
+    <string name="iptv_bar_clock">Uhr</string>
+    <string name="iptv_bar_up_next">Als Nächstes</string>
+    <string name="iptv_bar_quick_tab">Schnellsender-Tab</string>
+    <string name="iptv_bar_quick_tab_hint">Der Tab unter der Leiste (▼ öffnet ihn)</string>
+    <string name="iptv_bar_bell">Glocke</string>
+    <string name="iptv_bar_bell_hint">Folge der Sendung oder setze den Film auf deinen Kalender</string>
+    <string name="iptv_bar_tag_paused">PAUSIERTES LIVE</string>
+    <string name="iptv_bar_up_next_heading">ALS NÄCHSTES</string>
+    <string name="iptv_bar_mv_back_all">Zurück: alle Bereiche</string>
+    <string name="iptv_bar_mv_hold_full">OK halten: Vollbild</string>
+    <string name="iptv_bar_mv_pick_game_again">OK: anderes Spiel wählen</string>
+    <string name="iptv_bar_mv_try_next">OK: anderen Stream versuchen · Nächster: %1$s</string>
+    <string name="iptv_bar_mv_try_next_more">OK: anderen Stream versuchen · Nächster: %1$s · %2$d weitere</string>
+    <string name="iptv_bar_mv_pick_game">OK, um ein Spiel zu wählen</string>
+    <string name="iptv_bar_mv_pick_channel">OK, um einen Sender zu wählen</string>
+    <string name="iptv_bar_mv_all_panes">Alle Bereiche</string>
+    <string name="iptv_bar_mv_full_screen">Vollbild</string>
+    <string name="iptv_bar_mv_exit">Beenden</string>
+    <string name="iptv_bar_tied">Gleichstand</string>
+</resources>

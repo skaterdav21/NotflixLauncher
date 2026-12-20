@@ -105,6 +105,7 @@ fun GridHomeContent(
     gridFocusState: HomeScreenFocusState,
     onNavigateToDetail: (String, String, String) -> Unit,
     onContinueWatchingClick: (ContinueWatchingItem) -> Unit,
+    onContinueWatchingDetails: (ContinueWatchingItem) -> Unit,
     onContinueWatchingStartFromBeginning: (ContinueWatchingItem) -> Unit = {},
     onContinueWatchingPlayManually: (ContinueWatchingItem) -> Unit = {},
     showContinueWatchingManualPlayOption: Boolean = false,
@@ -134,6 +135,8 @@ fun GridHomeContent(
         initialFirstVisibleItemIndex = gridFocusState.verticalScrollIndex,
         initialFirstVisibleItemScrollOffset = gridFocusState.verticalScrollOffset
     )
+    // Fork: the launcher's top bar fades while the grid is scrolled under it (HomeTopBarHeader.kt).
+    ReportHomeContentScrolled(remember { derivedStateOf { gridState.firstVisibleItemIndex > 0 || gridState.firstVisibleItemScrollOffset > 0 } }.value)
     val focusRequesters = remember { mutableMapOf<String, FocusRequester>() }
     val lastFocusedGridItemKey = remember { mutableStateOf(gridFocusState.focusedItemKey) }
     var restoredSavedGridFocus by remember { mutableStateOf(false) }
@@ -554,6 +557,7 @@ fun GridHomeContent(
                                 mdbListShowOnHero = uiState.mdbListShowOnHero,
                                 mdbListRatingOrder = uiState.mdbListRatingOrder,
                                 descriptionAutoScrollEnabled = uiState.heroDescriptionAutoScrollEnabled,
+                                showFocusRing = true,
                                 initialActiveIndex = savedHeroIndex.intValue,
                                 onItemFocus = {
                                     lastFocusedGridItemKey.value = "hero"
@@ -574,6 +578,7 @@ fun GridHomeContent(
                                 },
                                 fullWidth = gridWidth,
                                 modifier = Modifier.fillMaxWidth()
+                                    .upToHomeTopBar() // Fork: Up reaches the launcher's top bar (HomeTopBarHeader.kt)
                             )
                         }
                         else -> { /* pre-section should only contain Hero */ }
@@ -614,19 +619,7 @@ fun GridHomeContent(
                         onStartFromBeginning = onContinueWatchingStartFromBeginning,
                         showManualPlayOption = showContinueWatchingManualPlayOption,
                         onPlayManually = onContinueWatchingPlayManually,
-                        onDetailsClick = { item ->
-                            onNavigateToDetail(
-                                when (item) {
-                                    is ContinueWatchingItem.InProgress -> item.progress.contentId
-                                    is ContinueWatchingItem.NextUp -> item.info.contentId
-                                },
-                                when (item) {
-                                    is ContinueWatchingItem.InProgress -> item.progress.contentType
-                                    is ContinueWatchingItem.NextUp -> item.info.contentType
-                                },
-                                ""
-                            )
-                        },
+                        onDetailsClick = onContinueWatchingDetails,
                         onMarkWatched = onMarkContinueWatchingWatched,
                         onRemoveItem = { item ->
                             val contentId = when (item) {
@@ -735,19 +728,7 @@ fun GridHomeContent(
                         onStartFromBeginning = onContinueWatchingStartFromBeginning,
                         showManualPlayOption = showContinueWatchingManualPlayOption,
                         onPlayManually = onContinueWatchingPlayManually,
-                        onDetailsClick = { item ->
-                            onNavigateToDetail(
-                                when (item) {
-                                    is ContinueWatchingItem.InProgress -> item.progress.contentId
-                                    is ContinueWatchingItem.NextUp -> item.info.contentId
-                                },
-                                when (item) {
-                                    is ContinueWatchingItem.InProgress -> item.progress.contentType
-                                    is ContinueWatchingItem.NextUp -> item.info.contentType
-                                },
-                                ""
-                            )
-                        },
+                        onDetailsClick = onContinueWatchingDetails,
                         onMarkWatched = onMarkContinueWatchingWatched,
                         onRemoveItem = { item ->
                             val contentId = when (item) {
@@ -809,6 +790,7 @@ fun GridHomeContent(
                                 mdbListShowOnHero = uiState.mdbListShowOnHero,
                                 mdbListRatingOrder = uiState.mdbListRatingOrder,
                                 descriptionAutoScrollEnabled = uiState.heroDescriptionAutoScrollEnabled,
+                                showFocusRing = true,
                                 initialActiveIndex = savedHeroIndex.intValue,
                                 onItemFocus = {
                                     lastFocusedGridItemKey.value = "hero"
@@ -829,6 +811,7 @@ fun GridHomeContent(
                                 },
                                 fullWidth = gridWidth,
                                 modifier = Modifier.fillMaxWidth()
+                                    .upToHomeTopBar() // Fork: Up reaches the launcher's top bar (HomeTopBarHeader.kt)
                             )
                         }
 
@@ -938,13 +921,14 @@ fun GridHomeContent(
                     }
 
                     is GridItem.InstalledAppsRow -> {
-                        // The installed apps, placed like any other row.
+                        // The installed apps, placed like any other row; landscape or portrait by its own setting.
+                        val appsLandscape = com.nuvio.tv.core.apps.rememberAppsRowLandscape()
                         com.nuvio.tv.ui.components.InstalledAppsHomeRow(
                             startPadding = 0.dp,
                             titleStyle = MaterialTheme.typography.headlineMedium,
                             // The grid draws a portrait poster at the setting's width, a landscape one at the portrait height.
-                            widthScale = if (globalLandscape) posterCardStyle.height / posterCardStyle.width else 1f,
-                            tileAspect = if (globalLandscape) null else posterCardStyle.width / posterCardStyle.height
+                            widthScale = if (appsLandscape) posterCardStyle.height / posterCardStyle.width else 1f,
+                            tileAspect = if (appsLandscape) null else posterCardStyle.width / posterCardStyle.height
                         )
                     }
                     // A Live TV or Sports row across the grid, sized like its posters.

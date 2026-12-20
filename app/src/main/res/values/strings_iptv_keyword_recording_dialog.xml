@@ -7,4 +7,15 @@
     <string name="iptv_keyword_recording_dialog_duplicate">This keyword recording already exists on this channel.</string>
     <string name="iptv_keyword_recording_dialog_invalid">Enter a word or phrase with at least one letter or number.</string>
     <string name="iptv_keyword_recording_dialog_save_failed">Could not save the keyword recording. Try again.</string>
+    <string name="iptv_manual_rec_schedule_a_recording">"Schedule a Recording"</string>
+    <string name="iptv_manual_rec_change_the_highlighted_setting">"◀ ▶ change the highlighted setting"</string>
+    <string name="iptv_manual_rec_schedule">"Schedule"</string>
+    <string name="iptv_manual_rec_cancel">"Cancel"</string>
+    <string name="iptv_manual_rec_start_time">"Start time"</string>
+    <string name="iptv_manual_rec_recording_name">"Recording name"</string>
+    <string name="iptv_manual_rec_repeat_on">"Repeat on"</string>
+    <string name="iptv_manual_rec_ok_ticks_a_day">"OK ticks a day"</string>
+    <string name="iptv_manual_rec_new_recording">"New Recording"</string>
+    <string name="iptv_manual_rec_your_favorites_and_recent_channels_for_any_other">"Your favorites and recent channels. For any other channel, long-press it in the guide and choose Schedule a Recording."</string>
+    <string name="iptv_manual_rec_no_favorites_or_recent_channels_yet">"No favorites or recent channels yet."</string>
 </resources>

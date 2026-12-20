@@ -118,4 +118,6 @@
     <string name="home_rows_recordings_title">"Opnames"</string>
     <string name="home_rows_pick_recordings_hint">"Programma\'s die je van Live TV hebt opgenomen, nieuwste eerst"</string>
     <string name="home_rows_options_saved_subtitle">"Rij met opgeslagen items"</string>
+    <string name="iptv_home_row_live_tv">"Live tv"</string>
+    <string name="iptv_home_row_next">"Hierna: %1$s %2$s"</string>
 </resources>

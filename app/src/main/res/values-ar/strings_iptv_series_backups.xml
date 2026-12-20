@@ -15,4 +15,12 @@
     <string name="iptv_series_backup_switching">فشل الأرشيف لـ \"%1$s\" على %2$s. يتم حفظه من %3$s بدلاً من ذلك.</string>
     <string name="iptv_series_backup_no_catchup_notice">هذه النسخة لا تحتوي على أرشيف، لذلك لا يمكن استخدامها.</string>
     <string name="iptv_series_backup_close">إغلاق</string>
+    <string name="iptv_recordings_recordings">"التسجيلات"</string>
+    <string name="iptv_recordings_no_recordings_yet">لا توجد تسجيلات بعد</string>
+    <string name="iptv_recordings_in_the_live_tv_guide_hold_ok_on">في دليل Live TV، اضغط مطولًا على OK على عرض واختر «تسجيل» أو «تسجيل المسلسل». استخدم «+ تسجيل جديد» للجدولة حسب الوقت أو الكلمة المفتاحية.</string>
+    <string name="iptv_recordings_to_cancel_hold_ok_on_this_recording">للإلغاء، اضغط مطولًا على OK على هذا التسجيل</string>
+    <string name="iptv_recordings_moving_recordings">نقل التسجيلات</string>
+    <string name="iptv_recordings_watched">تمت المشاهدة</string>
+    <string name="iptv_recordings_new">جديد</string>
+    <string name="iptv_recordings_breadcrumb">التسجيلات  ›  %1$s</string>
 </resources>

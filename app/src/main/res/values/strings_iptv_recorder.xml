@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Live TV recorder notices (LiveTvRecorder.kt). -->
+    <string name="iptv_recorder_could_not_start">"Couldn\'t start recording \"%1$s\": %2$s"</string>
+    <string name="iptv_recorder_no_space">"Not enough storage space to record \"%1$s\""</string>
+    <string name="iptv_recorder_network_nearly_full">"The network folder is nearly full (%1$s free), so \"%2$s\" may stop early"</string>
+    <string name="iptv_recorder_network_unreachable">"Can\'t reach the network folder right now (%1$s). \"%2$s\" records on this device and is copied across once it\'s back"</string>
+    <string name="iptv_recorder_recording_elsewhere_stop">"That\'s being recorded on another TV: stop it there"</string>
+    <string name="iptv_recorder_recording_elsewhere_delete">"That\'s still being recorded on another TV: delete it once it\'s finished"</string>
+    <string name="iptv_recorder_names_not_refreshed">"Recording names could not be refreshed from the network folder. Try opening Recordings again"</string>
+    <string name="iptv_recorder_already_moving">"Already moving recordings: wait for it to finish"</string>
+    <string name="iptv_recorder_nothing_to_move">"Nothing to move: already on %1$s"</string>
+    <string name="iptv_recorder_not_enough_room">"Not enough room on %1$s: needs %2$s, has %3$s free"</string>
+    <string name="iptv_recorder_title_problem">"\"%1$s\": %2$s"</string>
+    <string name="iptv_recorder_deleted_oldest">"Storage is low: deleted the oldest recording, \"%1$s\""</string>
+    <string name="iptv_recorder_storage_unavailable">"storage unavailable"</string>
+    <string name="iptv_recorder_started_on">"Recording \"%1$s\" on %2$s"</string>
+</resources>

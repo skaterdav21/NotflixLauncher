@@ -6,8 +6,19 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.junit.Before
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
 
+/** Robolectric: the labels come from the app's English strings (sportsText). */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
 class SportsLiveTableTest {
+
+    @Before fun strings() = SportsStrings.init(RuntimeEnvironment.getApplication())
+
 
     private fun row(id: String, pos: Int, played: Int, gd: Int, pts: Int, wins: Int = 0) = StandingsRow(
         id = id, name = id, shortName = id, abbr = id, logo = null, pos = pos,

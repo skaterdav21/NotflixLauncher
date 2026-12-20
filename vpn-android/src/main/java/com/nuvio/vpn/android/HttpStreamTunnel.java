@@ -75,7 +75,8 @@ final class HttpStreamTunnel implements TunnelEngine {
         try {
             VpnPlaybackProtection.beforeRequest(address, () -> requestCancelledNative(request));
             java.net.URI uri = java.net.URI.create(address);
-            return VpnPlaybackProtection.isLanDestination(uri) ? 2 : 1;
+            // Fork: the IPTV provider's servers with "Live TV outside the VPN" on go direct like a LAN target.
+            return VpnPlaybackProtection.isLanDestination(uri) || VpnIptvBypass.covers(uri) ? 2 : 1;
         } catch (IOException | RuntimeException failure) {
             return 0;
         }

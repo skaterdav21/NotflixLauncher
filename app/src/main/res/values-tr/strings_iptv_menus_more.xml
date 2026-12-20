@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_mx_view_posters">Posterler</string>
+    <string name="iptv_mx_view_list">Liste</string>
+    <string name="iptv_mx_view_cards">Kartlar</string>
+    <string name="iptv_mx_view_label">Görünüm: %1$s</string>
+    <string name="iptv_mx_show_more">%1$d tane daha göster</string>
+    <string name="iptv_mx_ch_line">KN: %1$s</string>
+    <string name="iptv_mx_tag_playing">OYNATILIYOR</string>
+    <string name="iptv_mx_watching">İzleniyor</string>
+    <string name="iptv_mx_channels">"Kanallar"</string>
+    <string name="iptv_mx_a11y_playing">Oynatılıyor</string>
+</resources>

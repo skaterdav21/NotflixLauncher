@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_bar_poster">Cartaz</string>
+    <string name="iptv_bar_channel">Nome e logótipo do canal</string>
+    <string name="iptv_bar_group">Nome do grupo</string>
+    <string name="iptv_bar_group_hint">Na barra e nas listas de cópias de segurança</string>
+    <string name="iptv_bar_tags">Etiquetas</string>
+    <string name="iptv_bar_tags_hint">Em direto, qualidade, som, reposição</string>
+    <string name="iptv_bar_description">Descrição</string>
+    <string name="iptv_bar_progress">Barra de progresso</string>
+    <string name="iptv_bar_progress_hint">Sempre mostrado enquanto está em pausa</string>
+    <string name="iptv_bar_clock">Relógio</string>
+    <string name="iptv_bar_up_next">A seguir</string>
+    <string name="iptv_bar_quick_tab">Separador de canais rápidos</string>
+    <string name="iptv_bar_quick_tab_hint">O separador por baixo da barra (▼ abre-o)</string>
+    <string name="iptv_bar_bell">Sino</string>
+    <string name="iptv_bar_bell_hint">Seguir o programa ou pôr o filme no seu Calendário</string>
+    <string name="iptv_bar_tag_live">● EM DIRETO</string>
+    <string name="iptv_bar_tag_catchup">REPOSIÇÃO</string>
+    <string name="iptv_bar_tag_paused">DIRETO EM PAUSA</string>
+    <string name="iptv_bar_up_next_heading">A SEGUIR</string>
+    <string name="iptv_bar_mv_back_all">Voltar: todos os painéis</string>
+    <string name="iptv_bar_mv_hold_full">Manter OK: ecrã inteiro</string>
+    <string name="iptv_bar_mv_pick_game_again">OK: escolher outro jogo</string>
+    <string name="iptv_bar_mv_try_next">OK: tentar outra transmissão · A seguir: %1$s</string>
+    <string name="iptv_bar_mv_try_next_more">OK: tentar outra transmissão · A seguir: %1$s · mais %2$d</string>
+    <string name="iptv_bar_mv_pick_game">OK para escolher um jogo</string>
+    <string name="iptv_bar_mv_pick_channel">OK para escolher um canal</string>
+    <string name="iptv_bar_mv_sports">DESPORTO</string>
+    <string name="iptv_bar_mv_streams">Fontes</string>
+    <string name="iptv_bar_mv_all_panes">Todos os painéis</string>
+    <string name="iptv_bar_mv_full_screen">Ecrã inteiro</string>
+    <string name="iptv_bar_catchup">Reposição</string>
+    <string name="iptv_bar_mv_exit">Sair</string>
+    <string name="iptv_bar_tied">empatados</string>
+</resources>

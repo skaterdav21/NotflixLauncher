@@ -21,6 +21,8 @@ class LauncherAccessibilityService : AccessibilityService() {
     private var boundAtElapsed = 0L
     private val mainHandler = Handler(Looper.getMainLooper())
     private var recheckPending = false
+    /** Fire TV only: covers Amazon's home and launches past Android's 5-second hold (see [FireTvHomeCover]). */
+    private var fireCover: FireTvHomeCover? = null
     private val recheckHome = Runnable {
         recheckPending = false
         if (HomeForegroundDelivery.isResumed) return@Runnable
@@ -54,6 +56,7 @@ class LauncherAccessibilityService : AccessibilityService() {
             info.feedbackType = AccessibilityServiceInfo.FEEDBACK_GENERIC
             info.flags = AccessibilityServiceInfo.DEFAULT or AccessibilityServiceInfo.FLAG_REQUEST_FILTER_KEY_EVENTS
             serviceInfo = info
+            fireCover = FireTvHomeCover.forThisTv(this)?.also { it.attach() }
             LauncherSetup.observeNativeHome(this, LauncherSetup.isDefaultHome(this))
             operational.value = true
             LauncherSetup.noteOverrideWasOn(this)
@@ -79,7 +82,7 @@ class LauncherAccessibilityService : AccessibilityService() {
         // Notflix Launcher: already in front means nothing to take back. Delivering it anyway counted as a
         // Home press, and each service reconnect in the boot window sent Home back to the top mid-browse.
         Handler(Looper.getMainLooper()).postDelayed({
-            if (!HomeForegroundDelivery.isResumed) launchHome(SystemClock.uptimeMillis())
+            if (!HomeForegroundDelivery.isResumed) fireCover?.onWindow(FireTvHomeCover.AMAZON_LAUNCHER) ?: launchHome(SystemClock.uptimeMillis())
         }, BOOT_OPEN_DELAY_MS)
     }
 
@@ -183,6 +186,11 @@ class LauncherAccessibilityService : AccessibilityService() {
             delivery.onOtherApplicationWindow()
             return
         }
+        fireCover?.let { cover ->
+            // Fire TV never makes this the Home app: Amazon's home is always covered and replaced.
+            if (LauncherSetup.accessibilityFallbackAllowed(this)) cover.onWindow(pkg)
+            return
+        }
         // Runs for every window change in every app, on the main thread. When Nuvio is the native
         // HOME (the normal case) nothing below applies, so do one cheap resolver check and stop
         // before the full capability scan (several PackageManager/RoleManager binder calls).
@@ -223,13 +231,6 @@ class LauncherAccessibilityService : AccessibilityService() {
         }
     }
 
-    /** A stock launcher's own home activity (not a dialog or settings screen in the same package). */
-    private fun isLauncherEntry(pkg: String, className: String): Boolean = runCatching {
-        val home = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).setPackage(pkg)
-        @Suppress("DEPRECATION")
-        packageManager.queryIntentActivities(home, 0).any { it.activityInfo.name == className }
-    }.getOrDefault(false)
-
     private fun isApplicationActivity(pkg: String, className: String): Boolean = runCatching {
         @Suppress("DEPRECATION")
         packageManager.getActivityInfo(ComponentName(pkg, className), 0)
@@ -240,6 +241,8 @@ class LauncherAccessibilityService : AccessibilityService() {
     override fun onInterrupt() {}
 
     override fun onUnbind(intent: Intent?): Boolean {
+        fireCover?.detach()
+        fireCover = null
         cancelHomeRecheck()
         operational.value = false
         if (activeServiceRef?.get() === this) {
@@ -254,6 +257,8 @@ class LauncherAccessibilityService : AccessibilityService() {
     }
 
     override fun onDestroy() {
+        fireCover?.detach()
+        fireCover = null
         cancelHomeRecheck()
         operational.value = false
         if (activeServiceRef?.get() === this) {
@@ -289,6 +294,7 @@ class LauncherAccessibilityService : AccessibilityService() {
                 val intent = Intent(this, MainActivity::class.java).apply {
                     putExtra(LauncherHomeRequest.EXTRA_GO_HOME, true)
                     putExtra(LauncherHomeRequest.EXTRA_HOME_PRESS_UPTIME_MS, pressedAtMs)
+                    if (!fromKeyPress) putExtra(StartPageReturn.EXTRA_START_PAGE, true) // Fork: not a Home press
                     addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
                 }
                 startActivity(intent)

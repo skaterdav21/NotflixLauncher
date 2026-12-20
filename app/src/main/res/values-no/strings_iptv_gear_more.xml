@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gp_record_until">Ta opp til</string>
+    <string name="iptv_gp_sleep_hint">Stopper avspilling etter</string>
+    <string name="iptv_gp_audio_hint">Gjelder denne kanalen</string>
+    <string name="iptv_gp_record_hint">Hold inne Opptak for å hoppe over dette</string>
+    <string name="iptv_gp_record_time_hint">◀ ▶ endre tiden</string>
+    <string name="iptv_gp_more_captions">Flere tekstspor</string>
+    <string name="iptv_gp_until_i_stop">Til jeg stopper det</string>
+    <string name="iptv_gp_my_groups">\"Mine grupper\"</string>
+    <string name="iptv_gp_first_list">Første liste</string>
+    <string name="iptv_gp_last_used">Sist brukt</string>
+    <string name="iptv_gp_playlist_group">%1$s · spillelistegruppe</string>
+    <string name="iptv_gp_your_group">Din gruppe</string>
+    <string name="iptv_gp_group_not_found">Gruppe ikke funnet</string>
+    <string name="iptv_gp_not_in_playlists">Ikke i spillelistene dine nå</string>
+</resources>

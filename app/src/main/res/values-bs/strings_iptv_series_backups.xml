@@ -15,4 +15,12 @@
     <string name="iptv_series_backup_switching">Arhiva za \"%1$s\" nije uspjela na %2$s. Sprema se s %3$s.</string>
     <string name="iptv_series_backup_no_catchup_notice">Ova kopija nema arhivu, pa se ne može koristiti.</string>
     <string name="iptv_series_backup_close">Zatvori</string>
+    <string name="iptv_recordings_recordings">Snimci</string>
+    <string name="iptv_recordings_no_recordings_yet">Još nema snimaka</string>
+    <string name="iptv_recordings_in_the_live_tv_guide_hold_ok_on">U Live TV vodiču držite OK na emisiji i odaberite Snimi ili Snimi seriju. Koristite + Novo snimanje da zakažete po vremenu ili ključnoj riječi.</string>
+    <string name="iptv_recordings_to_cancel_hold_ok_on_this_recording">Za otkazivanje držite OK na ovom snimku</string>
+    <string name="iptv_recordings_moving_recordings">Premještanje snimaka</string>
+    <string name="iptv_recordings_watched">Odgledano</string>
+    <string name="iptv_recordings_new">NOVO</string>
+    <string name="iptv_recordings_breadcrumb">Snimci  ›  %1$s</string>
 </resources>

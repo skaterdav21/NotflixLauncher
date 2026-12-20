@@ -4,6 +4,8 @@ package com.nuvio.tv.core.launcher
 internal enum class SetupStep(val id: String) {
     /** Connecting to the TV's own debugging service. */
     CONNECT("connect"),
+    /** Fire TV: Android's "Connection request" for the setup tunnel waits for Down, then OK on the remote. */
+    TUNNEL("tunnel"),
     /** Network debugging: the TV is showing "Allow debugging?" and waits for the remote. */
     ALLOW_ON_TV("allow"),
     HOME("home"),

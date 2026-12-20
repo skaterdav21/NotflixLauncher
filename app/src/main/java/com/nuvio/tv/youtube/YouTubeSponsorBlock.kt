@@ -145,10 +145,10 @@ fun BoxScope.SponsorSkipCard() {
             .align(Alignment.BottomStart)
             .padding(start = 32.dp, bottom = 110.dp)
             .clip(RoundedCornerShape(10.dp))
-            .background(Color(0xE6111114))
+            .background(com.nuvio.tv.ui.theme.NuvioTheme.colors.BackgroundElevated)
             .padding(horizontal = 16.dp, vertical = 10.dp)
     ) {
-        Text(stringResource(R.string.onetube_skip_prompt, text), color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Bold)
-        Text(stringResource(R.string.onetube_press_ok), color = Color(0xFFBBBBBB), fontSize = 12.sp)
+        Text(stringResource(R.string.onetube_skip_prompt, text), color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextPrimary, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+        Text(stringResource(R.string.onetube_press_ok), color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextSecondary, fontSize = 12.sp)
     }
 }

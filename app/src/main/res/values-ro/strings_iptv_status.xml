@@ -60,4 +60,17 @@
     <string name="iptv_status_sync_too_big">\"Configurarea ta Live TV este prea mare ca să fie salvată în cloud.\"</string>
     <string name="iptv_status_sync_limit">\"Prea multe salvări azi. Sincronizarea continuă mâine.\"</string>
     <string name="iptv_status_sync_unreachable">\"Nu s-a putut ajunge la sincronizare. Va încerca din nou.\"</string>
+    <string name="iptv_setup_sync_heading">\"Sincronizarea configurării\"</string>
+    <string name="iptv_setup_sync_keep_question">Păstrezi configurarea Live TV pe toate dispozitivele tale?</string>
+    <string name="iptv_setup_sync_save">Salvează configurarea mea</string>
+    <string name="iptv_setup_sync_not_now">Nu acum</string>
+    <string name="iptv_setup_sync_saved_title">Ai o configurare Live TV salvată</string>
+    <string name="iptv_setup_sync_saved_body">Acest televizor are și propria configurare. Combinarea păstrează listele de redare și ghidurile din ambele. Folosirea configurării salvate înlocuiește ce este pe acest televizor.</string>
+    <string name="iptv_setup_sync_combine">Combină ambele</string>
+    <string name="iptv_setup_sync_use_saved">Folosește configurarea salvată</string>
+    <string name="iptv_live_notice_switched_backup">%1$s nu funcționează acum. S-a comutat la %2$s din %3$s.</string>
+    <string name="iptv_live_notice_not_in_favorites">Canalul respectiv nu mai este în lista ta Favorite, așa că nu poate fi mutat.</string>
+    <string name="iptv_live_notice_finding_in_nuvio">Se caută „%1$s” în Notflix…</string>
+    <string name="iptv_live_notice_not_in_group">Canalul respectiv nu mai este în acest grup, așa că nu poate fi mutat.</string>
+    <string name="iptv_live_notice_not_restarted">Live TV s-a închis în timp ce %1$s pornea data trecută, așa că n-a mai fost pornit. Alege-l pentru a încerca din nou.</string>
 </resources>

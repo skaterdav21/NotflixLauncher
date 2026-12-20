@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_setup_on">Ativado</string>
+    <string name="tv_setup_off">Desativado</string>
+    <string name="tv_setup_auto">Automático</string>
+    <string name="tv_setup_res_title">Ajuste de resolução</string>
+    <string name="tv_setup_dv7_hdr10">Apenas HDR10 (Camada base)</string>
+</resources>

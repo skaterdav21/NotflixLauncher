@@ -11,6 +11,15 @@ import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.withContext
+import com.nuvio.tv.core.player.cacheFrameRate
+import com.nuvio.tv.core.player.detectFrameRateFromExtractor
+import com.nuvio.tv.core.player.detectFrameRateFromNextLib
+import com.nuvio.tv.core.player.detectFrameRateWithOkHttpProbe
+import com.nuvio.tv.core.player.extractorProbeHeaders
+import com.nuvio.tv.core.player.getCachedFrameRate
+import com.nuvio.tv.core.player.matchFrameRateAndWait
+import com.nuvio.tv.core.player.refineFrameRateForDisplay
+import com.nuvio.tv.core.player.streamHeadersForAfrProbe
 
 /**
  * AFR preflight probe budgets.
@@ -196,10 +205,12 @@ internal suspend fun PlayerRuntimeController.runAfrPreflightIfEnabled(
                     )
                     withTimeoutOrNull(fallbackBudget) {
                         withContext(Dispatchers.IO) {
+                            val probeJob = coroutineContext[Job]
                             FrameRateUtils.detectFrameRateFromExtractor(
                                 context = context,
                                 sourceUrl = url,
-                                headers = probeHeaders
+                                headers = probeHeaders,
+                                isCancelled = { probeJob?.isActive != true || isStale() }
                             )
                         }
                     }

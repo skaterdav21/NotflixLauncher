@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_pl_captions_on">Titulky zapnuté</string>
+    <string name="iptv_pl_no_captions">Na tomto kanáli nie sú žiadne titulky</string>
+    <string name="iptv_pl_captions_off">Titulky vypnuté</string>
+    <string name="iptv_pl_score_pinned">Skóre pripnuté v rohu</string>
+    <string name="iptv_pl_score_unpinned">Skóre odopnuté</string>
+    <string name="iptv_pl_no_channel_shows">Žiadny z vašich kanálov teraz nevysiela %1$s</string>
+    <string name="iptv_pl_recent_cleared">Nedávno sledované vymazané</string>
+    <string name="iptv_pl_no_backups">Pre tento kanál nie sú žiadne záložné kanály</string>
+    <string name="iptv_pl_no_previous">Zatiaľ žiadny predchádzajúci kanál</string>
+    <string name="iptv_pl_nothing_playing">Nič sa neprehráva</string>
+    <string name="iptv_pl_rec_starting">Spúšťam nahrávanie…</string>
+    <string name="iptv_pl_rec_play_failed">Túto nahrávku sa nepodarilo prehrať · stlačte OK a skúste to znova</string>
+    <string name="iptv_pl_stream_unavailable">Stream nie je k dispozícii · stlačte OK a skúste to znova</string>
+    <string name="iptv_pl_reconnecting_attempt">Znova sa pripájam… (pokus %1$d)</string>
+    <string name="iptv_pl_stop_watching">Prestať sledovať</string>
+    <string name="iptv_pl_back_to_live">Späť na živé vysielanie</string>
+    <string name="iptv_pl_go_live">Na živé vysielanie</string>
+    <string name="iptv_pl_sleep_off">Časovač vypnutia vypnutý</string>
+    <string name="iptv_pl_sleep_on">Časovač vypnutia: %1$d min</string>
+    <string name="iptv_pl_bell_on_it">Na ňom</string>
+    <string name="iptv_pl_screen_size">Veľkosť obrazovky: %1$s</string>
+    <string name="iptv_pl_si_resolution">Rozlíšenie</string>
+    <string name="iptv_pl_si_shape">Tvar</string>
+    <string name="iptv_pl_si_frame_rate">Snímková frekvencia</string>
+    <string name="iptv_pl_si_unknown">Neznáme</string>
+    <string name="iptv_pl_si_not_known">Zatiaľ neznáme</string>
+    <string name="iptv_pl_si_audio">Zvuk</string>
+    <string name="iptv_pl_si_captions">Titulky</string>
+    <string name="iptv_pl_si_buffered">Vyrovnávacia pamäť</string>
+    <string name="iptv_pl_si_source">Zdroj</string>
+</resources>

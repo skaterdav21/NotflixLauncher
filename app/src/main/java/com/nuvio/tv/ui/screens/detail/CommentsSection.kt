@@ -61,7 +61,6 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -71,7 +70,6 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -1104,15 +1102,6 @@ private fun formatCommentTimestamp(createdAt: String?, updatedAt: String?): Stri
 
     val formatter = DateTimeFormatter.ofPattern("MMM d, yyyy", Locale.getDefault())
     return formatter.format(instant.atZone(ZoneId.systemDefault()))
-}
-
-private fun commentMaxLines(length: Int): Int = when {
-    length <= 160 -> 7
-    length <= 280 -> 10
-    length <= 420 -> 13
-    length <= 650 -> 17
-    length <= 900 -> 22
-    else -> 28
 }
 
 private fun selectedEpisodeLabel(video: Video): String {

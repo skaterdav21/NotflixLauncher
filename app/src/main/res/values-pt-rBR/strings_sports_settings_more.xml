@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sportsui_sx_check_off">Desativado</string>
+    <string name="sportsui_sx_none">Nenhum</string>
+    <string name="sportsui_sx_cancel">Cancelar</string>
+    <string name="sportsui_sx_from_guide">Do seu guia</string>
+</resources>

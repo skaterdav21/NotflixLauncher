@@ -14,6 +14,7 @@ import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Text
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.R
+import androidx.compose.ui.text.style.TextOverflow
 
 /** How the in-player live chat looks. Kept in [YouTubeSettings], applied as the viewer changes it. */
 data class ChatAppearance(
@@ -136,6 +137,6 @@ fun YouTubeChatSettingsPanel(
 @Composable
 private fun CycleRow(label: String, value: String, onCycle: () -> Unit) {
     Button(onClick = onCycle, modifier = Modifier.fillMaxWidth().height(44.dp)) {
-        Text("$label: $value", maxLines = 1)
+        Text("$label: $value", maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }

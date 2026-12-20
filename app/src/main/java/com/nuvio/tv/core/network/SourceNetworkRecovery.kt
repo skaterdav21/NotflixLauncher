@@ -25,6 +25,7 @@ class SourceNetworkRecovery @Inject constructor(@ApplicationContext context: Con
     private var vpnGeneration = VpnPlaybackProtection.networkRecoveryRevision()
     // This singleton lives with the process. Register before the final read to avoid losing a
     // connection that becomes ready between initialisation and listener registration.
+    // Never read, but creating it registers the listener: keep it (linters call it unused).
     private val vpnSubscription = VpnPlaybackProtection.observeNetworkRecovery { vpnRecovered() }
 
     init {

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_recorder_could_not_start">Impossible de démarrer l\'enregistrement de « %1$s » : %2$s</string>
+    <string name="iptv_recorder_no_space">Pas assez d\'espace de stockage pour enregistrer « %1$s »</string>
+    <string name="iptv_recorder_network_nearly_full">Le dossier réseau est presque plein (%1$s libre), donc « %2$s » risque de s\'arrêter plus tôt</string>
+    <string name="iptv_recorder_network_unreachable">Impossible d\'atteindre le dossier réseau pour le moment (%1$s). « %2$s » s\'enregistre sur cet appareil et sera copié une fois qu\'il sera de retour</string>
+    <string name="iptv_recorder_recording_elsewhere_stop">Ceci est en cours d\'enregistrement sur un autre téléviseur : arrêtez-le là-bas</string>
+    <string name="iptv_recorder_recording_elsewhere_delete">Ceci est toujours en cours d\'enregistrement sur un autre téléviseur : supprimez-le une fois terminé</string>
+    <string name="iptv_recorder_names_not_refreshed">Les noms des enregistrements n\'ont pas pu être actualisés depuis le dossier réseau. Essayez de rouvrir Enregistrements</string>
+    <string name="iptv_recorder_already_moving">Déplacement d\'enregistrements déjà en cours : attendez qu\'il se termine</string>
+    <string name="iptv_recorder_nothing_to_move">Rien à déplacer : déjà sur %1$s</string>
+    <string name="iptv_recorder_not_enough_room">Pas assez de place sur %1$s : il faut %2$s, il reste %3$s de libre</string>
+    <string name="iptv_recorder_title_problem">« %1$s » : %2$s</string>
+    <string name="iptv_recorder_deleted_oldest">Stockage faible : l\'enregistrement le plus ancien, « %1$s », a été supprimé</string>
+    <string name="iptv_recorder_storage_unavailable">stockage indisponible</string>
+</resources>

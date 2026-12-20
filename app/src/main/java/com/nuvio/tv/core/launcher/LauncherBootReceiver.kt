@@ -146,6 +146,7 @@ class LauncherBootReceiver : BroadcastReceiver() {
     private fun relaunch(context: Context, attempt: Int) {
         val launchIntent = Intent(context, MainActivity::class.java).apply {
             putExtra(LauncherHomeRequest.EXTRA_GO_HOME, true)
+            putExtra(StartPageReturn.EXTRA_START_PAGE, true) // Fork: after boot, the start page
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
         }
         runCatching { context.startActivity(launchIntent) }

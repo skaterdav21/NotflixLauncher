@@ -23,6 +23,11 @@ import com.nuvio.tv.livetv.ondemand.VodKind
 import com.nuvio.tv.livetv.ondemand.vodDownloads
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
+import com.nuvio.tv.livetv.ondemand.homeOptions
+import com.nuvio.tv.livetv.ondemand.homeReadStamp
+import com.nuvio.tv.livetv.ondemand.homeReadStampCurrent
+import com.nuvio.tv.livetv.ondemand.continueTarget
+import com.nuvio.tv.livetv.ondemand.removeFromHome
 
 /**
  * What Home does with an On Demand card (its id starts with "nuviovod:"); each returns false
@@ -66,6 +71,8 @@ fun HomeVodRowsHost(
     onOpenDownloads: () -> Unit = {},
     onPlayRecording: (recordingId: String, poster: String?) -> Unit = { _, _ -> },
     onOpenRecordings: () -> Unit = {},
+    /** nuTube and Music rows: play a video, play a playlist, open nuTube or Music. */
+    appRows: HomeAppRowActions = HomeAppRowActions(),
     content: @Composable () -> Unit
 ) {
     // Created here (not only by a row on screen), so a row left off Home for being empty comes
@@ -75,7 +82,7 @@ fun HomeVodRowsHost(
     val names by rowsModel.names.collectAsStateWithLifecycle()
     // Downloaded and Recordings rows: their cards, and what OK, hold OK and See all do on them.
     val savedRowList = remember(rows) { rows.filter { it.isSavedRow } }
-    val saved = rememberSavedHomeRows(savedRowList, names, onPlayDownload, onOpenDownloads, onPlayRecording, onOpenRecordings)
+    val saved = rememberSavedHomeRows(savedRowList, names, onPlayDownload, onOpenDownloads, onPlayRecording, onOpenRecordings, appRows)
     val savedCards = saved.rows
     LaunchedEffect(savedCards) { rowsModel.setSavedRows(savedCards) }
     val vodRows = remember(rows) { rows.filter { it.kind == HomeLiveRow.KIND_VOD } }

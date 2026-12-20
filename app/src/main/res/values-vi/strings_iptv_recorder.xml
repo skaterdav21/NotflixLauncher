@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_recorder_could_not_start">Không thể bắt đầu ghi \"%1$s\": %2$s</string>
+    <string name="iptv_recorder_no_space">Không đủ dung lượng để ghi \"%1$s\"</string>
+    <string name="iptv_recorder_network_nearly_full">Thư mục mạng sắp đầy (còn trống %1$s), nên \"%2$s\" có thể dừng sớm</string>
+    <string name="iptv_recorder_network_unreachable">Hiện không kết nối được tới thư mục mạng (%1$s). \"%2$s\" ghi trên thiết bị này và sẽ được sao chép sang khi thư mục mạng hoạt động trở lại</string>
+    <string name="iptv_recorder_recording_elsewhere_stop">Chương trình đó đang được ghi trên một TV khác: hãy dừng ghi ở TV đó</string>
+    <string name="iptv_recorder_recording_elsewhere_delete">Chương trình đó vẫn đang được ghi trên một TV khác: hãy xóa khi ghi xong</string>
+    <string name="iptv_recorder_names_not_refreshed">Không thể làm mới tên các bản ghi từ thư mục mạng. Hãy thử mở lại Bản ghi</string>
+    <string name="iptv_recorder_already_moving">Đang chuyển bản ghi rồi: hãy đợi quá trình xong</string>
+    <string name="iptv_recorder_nothing_to_move">Không có gì để chuyển: đã ở trên %1$s rồi</string>
+    <string name="iptv_recorder_not_enough_room">Không đủ chỗ trên %1$s: cần %2$s, còn trống %3$s</string>
+    <string name="iptv_recorder_deleted_oldest">Dung lượng thấp: đã xóa bản ghi cũ nhất, \"%1$s\"</string>
+    <string name="iptv_recorder_storage_unavailable">bộ nhớ không khả dụng</string>
+</resources>

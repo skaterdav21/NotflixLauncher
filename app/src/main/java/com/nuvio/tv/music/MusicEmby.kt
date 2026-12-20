@@ -138,7 +138,7 @@ object MusicEmby {
             buildList {
                 for (i in 0 until items.length()) {
                     val item = items.optJSONObject(i) ?: continue
-                    add(item.toAlbum(config))
+                    add(item.toAlbum())
                 }
             }
         }
@@ -255,7 +255,7 @@ object MusicEmby {
         }
     }
 
-    private fun JSONObject.toAlbum(config: EmbyMusicConfig): EmbyAlbum = EmbyAlbum(
+    private fun JSONObject.toAlbum(): EmbyAlbum = EmbyAlbum(
         id = optString("Id"),
         name = optString("Name").ifBlank { "Unknown album" },
         // AlbumArtist is the album's credit; Artists is the per-track list and is an array.

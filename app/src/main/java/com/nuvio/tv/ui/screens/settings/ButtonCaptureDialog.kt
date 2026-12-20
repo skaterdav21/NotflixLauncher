@@ -3,6 +3,8 @@
 package com.nuvio.tv.ui.screens.settings
 
 import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.R
+import androidx.compose.ui.res.stringResource
 import android.view.KeyEvent as AndroidKeyEvent
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
@@ -67,7 +69,6 @@ import com.nuvio.tv.core.launcher.ButtonMappingScope
 import com.nuvio.tv.core.launcher.ButtonPressType
 import com.nuvio.tv.core.launcher.CapturedButtonInfo
 import com.nuvio.tv.core.launcher.RemoteButtonCatalog
-import com.nuvio.tv.core.launcher.RemoteButtonCategory
 import com.nuvio.tv.core.launcher.RemoteButtonDescriptor
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
@@ -112,8 +113,8 @@ internal fun ButtonCaptureDialog(
             } else {
                 NuvioDialog(
                     onDismiss = onCancel,
-                    title = "Add Button Mapping",
-                    subtitle = "Press the physical remote button you want to configure.",
+                    title = stringResource(R.string.button_mapper_add_button),
+                    subtitle = stringResource(R.string.button_mapper_press_the_physical_remote_button_you_want_to),
                     width = 560.dp,
                     suppressFirstKeyUp = false
                 ) {
@@ -149,12 +150,12 @@ internal fun ButtonCaptureDialog(
                                     modifier = Modifier.size(36.dp)
                                 )
                                 Text(
-                                    text = "Listening for remote button press… (${remainingSeconds}s)",
+                                    text = stringResource(R.string.button_mapper_x_listening, remainingSeconds),
                                     style = MaterialTheme.typography.titleMedium,
                                     color = NuvioTheme.colors.TextPrimary
                                 )
                                 Text(
-                                    text = "D-pad, OK, and Back navigate this dialog. Press any other remote button to detect it, or choose from known buttons below.",
+                                    text = stringResource(R.string.button_mapper_d_pad_ok_and_back_navigate_this_dialog),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = NuvioTheme.colors.TextSecondary
                                 )
@@ -162,14 +163,14 @@ internal fun ButtonCaptureDialog(
                         }
 
                         DialogOptionCard(
-                            title = "Choose from Known Remote Buttons",
-                            subtitle = "Select Home, Back, Menu, Media, Netflix, YouTube, Guide, Colored, or App buttons manually",
+                            title = stringResource(R.string.button_mapper_choose_from_known_remote_buttons),
+                            subtitle = stringResource(R.string.button_mapper_select_home_back_menu_media_netflix_youtube_guide),
                             onClick = { showKnownButtonPicker = true }
                         )
 
                         DialogOptionCard(
-                            title = "Cancel",
-                            subtitle = "Close without adding a button mapping",
+                            title = stringResource(R.string.button_mapper_cancel),
+                            subtitle = stringResource(R.string.button_mapper_close_without_adding_a_button_mapping),
                             modifier = Modifier.focusRequester(cancelFocusRequester),
                             onClick = onCancel
                         )
@@ -195,8 +196,8 @@ internal fun ButtonCaptureDialog(
             } else {
                 NuvioDialog(
                     onDismiss = onCancel,
-                    title = "No Button Detected",
-                    subtitle = "No key event was received before the capture timeout expired.",
+                    title = stringResource(R.string.button_mapper_no_button_detected),
+                    subtitle = stringResource(R.string.button_mapper_no_key_event_was_received_before_the_capture),
                     width = 560.dp
                 ) {
                     Column(
@@ -216,28 +217,28 @@ internal fun ButtonCaptureDialog(
                                 .padding(NuvioTheme.spacing.md)
                         ) {
                             Text(
-                                text = "If you pressed a branded shortcut button, your TV or remote firmware may reserve that key at the system level and not expose it to Android apps. Enabling Notflix's Accessibility Service allows global key filtering for buttons that Android exposes.",
+                                text = stringResource(R.string.button_mapper_if_you_pressed_a_branded_shortcut_button_your),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = NuvioTheme.colors.TextSecondary
                             )
                         }
 
                         DialogOptionCard(
-                            title = "Try Detecting Again",
-                            subtitle = "Start another 10-second button capture window",
+                            title = stringResource(R.string.button_mapper_try_detecting_again),
+                            subtitle = stringResource(R.string.button_mapper_start_another_10_second_button_capture_window),
                             modifier = Modifier.focusRequester(retryFocusRequester),
                             onClick = onRetryCapture
                         )
 
                         DialogOptionCard(
-                            title = "Choose from Known Remote Buttons",
-                            subtitle = "Pick a standard Android TV remote button from the catalog",
+                            title = stringResource(R.string.button_mapper_choose_from_known_remote_buttons),
+                            subtitle = stringResource(R.string.button_mapper_pick_a_standard_android_tv_remote_button_from),
                             onClick = { showKnownButtonPicker = true }
                         )
 
                         DialogOptionCard(
-                            title = "Cancel",
-                            subtitle = "Return to Button Mapper",
+                            title = stringResource(R.string.button_mapper_cancel),
+                            subtitle = stringResource(R.string.button_mapper_return_to_button_mapper),
                             onClick = onCancel
                         )
                     }
@@ -318,8 +319,8 @@ private fun CapturedButtonConfigurationDialog(
 
     NuvioDialog(
         onDismiss = onCancel,
-        title = if (info.isSystemReserved) "System-Reserved Button" else "Configure ${draftMapping.displayName}",
-        subtitle = "Key code: ${info.keyCodeLabel} • Category: ${formatCategoryName(info.descriptor.category)}",
+        title = if (info.isSystemReserved) stringResource(R.string.button_mapper_x_system_reserved_button) else stringResource(R.string.button_mapper_x_configure, draftMapping.displayName),
+        subtitle = stringResource(R.string.button_mapper_x_key_code_category, info.keyCodeLabel, formatCategoryName(info.descriptor.category)),
         width = 600.dp
     ) {
         Column(
@@ -341,14 +342,17 @@ private fun CapturedButtonConfigurationDialog(
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(
-                        text = "Status: ${formatCapabilityBadge(info.capabilityStatus)}",
+                        text = stringResource(R.string.button_mapper_x_status, formatCapabilityBadge(info.capabilityStatus)),
                         style = MaterialTheme.typography.labelLarge,
                         color = NuvioTheme.colors.TextPrimary,
                         fontWeight = FontWeight.SemiBold
                     )
                     Text(
-                        text = "Available in Notflix: ${if (info.availableInNuvio) "Yes" else "Unverified"} • " +
-                            "Available Globally: ${if (info.availableGlobally) "Yes" else "Requires Accessibility / Firmware Support"}",
+                        text = stringResource(
+                            R.string.button_mapper_x_availability,
+                            if (info.availableInNuvio) stringResource(R.string.button_mapper_x_yes) else stringResource(R.string.button_mapper_x_unverified),
+                            if (info.availableGlobally) stringResource(R.string.button_mapper_x_yes) else stringResource(R.string.button_mapper_x_needs_support)
+                        ),
                         style = MaterialTheme.typography.bodySmall,
                         color = NuvioTheme.colors.TextSecondary
                     )
@@ -364,19 +368,19 @@ private fun CapturedButtonConfigurationDialog(
 
             if (info.isSystemReserved) {
                 Text(
-                    text = "Volume, Power, and D-pad navigation keys remain system-controlled by default so normal TV operation and remote navigation are never disrupted.",
+                    text = stringResource(R.string.button_mapper_volume_power_and_d_pad_navigation_keys_remain),
                     style = MaterialTheme.typography.bodyMedium,
                     color = NuvioTheme.colors.TextSecondary
                 )
                 DialogOptionCard(
-                    title = "Detect Another Button",
-                    subtitle = "Press a different remote button",
+                    title = stringResource(R.string.button_mapper_detect_another_button),
+                    subtitle = stringResource(R.string.button_mapper_press_a_different_remote_button),
                     modifier = Modifier.focusRequester(primaryFocusRequester),
                     onClick = onRetryCapture
                 )
                 DialogOptionCard(
-                    title = "Cancel",
-                    subtitle = "Close without saving",
+                    title = stringResource(R.string.button_mapper_cancel),
+                    subtitle = stringResource(R.string.button_mapper_close_without_saving),
                     onClick = onCancel
                 )
             } else {
@@ -389,49 +393,49 @@ private fun CapturedButtonConfigurationDialog(
                 ) {
                     item {
                         DialogOptionCard(
-                            title = "Single Click",
+                            title = stringResource(R.string.button_mapper_single_click),
                             subtitle = formatButtonActionLabel(draftMapping.singleAction, installedApps),
-                            trailing = "Edit",
+                            trailing = stringResource(R.string.button_mapper_x_edit),
                             modifier = Modifier.focusRequester(primaryFocusRequester),
                             onClick = { editingPressType = ButtonPressType.SINGLE_PRESS }
                         )
                     }
                     item {
                         DialogOptionCard(
-                            title = "Double Click",
+                            title = stringResource(R.string.button_mapper_double_click),
                             subtitle = formatButtonActionLabel(draftMapping.doubleAction, installedApps),
-                            trailing = "Edit",
+                            trailing = stringResource(R.string.button_mapper_x_edit),
                             onClick = { editingPressType = ButtonPressType.DOUBLE_PRESS }
                         )
                     }
                     item {
                         DialogOptionCard(
-                            title = "Long Press",
+                            title = stringResource(R.string.button_mapper_long_press),
                             subtitle = formatButtonActionLabel(draftMapping.longAction, installedApps),
-                            trailing = "Edit",
+                            trailing = stringResource(R.string.button_mapper_x_edit),
                             onClick = { editingPressType = ButtonPressType.LONG_PRESS }
                         )
                     }
                     item {
                         DialogOptionCard(
-                            title = "Save Mapping",
-                            subtitle = "Save ${draftMapping.displayName} assignments to Button Mapper",
-                            trailing = "Confirm",
+                            title = stringResource(R.string.button_mapper_save_mapping),
+                            subtitle = stringResource(R.string.button_mapper_x_save_assignments, draftMapping.displayName),
+                            trailing = stringResource(R.string.button_mapper_x_confirm),
                             highlighted = true,
                             onClick = { onConfirmSave(draftMapping) }
                         )
                     }
                     item {
                         DialogOptionCard(
-                            title = "Detect Another Button",
-                            subtitle = "Listen for a different physical button press",
+                            title = stringResource(R.string.button_mapper_detect_another_button),
+                            subtitle = stringResource(R.string.button_mapper_listen_for_a_different_physical_button_press),
                             onClick = onRetryCapture
                         )
                     }
                     item {
                         DialogOptionCard(
-                            title = "Cancel",
-                            subtitle = "Discard changes and close",
+                            title = stringResource(R.string.button_mapper_cancel),
+                            subtitle = stringResource(R.string.button_mapper_discard_changes_and_close),
                             onClick = onCancel
                         )
                     }
@@ -457,8 +461,8 @@ internal fun KnownRemoteButtonPickerDialog(
 
     NuvioDialog(
         onDismiss = onDismiss,
-        title = "Select Remote Button",
-        subtitle = "Choose a supported remote button category.",
+        title = stringResource(R.string.button_mapper_select_remote_button),
+        subtitle = stringResource(R.string.button_mapper_choose_a_supported_remote_button_category),
         width = 580.dp
     ) {
         var attachedFirstFocus = false
@@ -490,7 +494,7 @@ internal fun KnownRemoteButtonPickerDialog(
                     }
                     DialogOptionCard(
                         title = descriptor.displayName,
-                        subtitle = descriptor.note ?: "KeyCode ${descriptor.keyCode}",
+                        subtitle = descriptor.note ?: stringResource(R.string.button_mapper_x_key_code, descriptor.keyCode),
                         trailing = "#${descriptor.keyCode}",
                         modifier = modifier,
                         onClick = { onSelectButton(descriptor.keyCode) }
@@ -544,9 +548,9 @@ internal fun ButtonActionPickerDialog(
     }
 
     val pressTitle = when (pressType) {
-        ButtonPressType.SINGLE_PRESS -> "Single Click"
-        ButtonPressType.DOUBLE_PRESS -> "Double Click"
-        ButtonPressType.LONG_PRESS -> "Long Press"
+        ButtonPressType.SINGLE_PRESS -> stringResource(R.string.button_mapper_single_click)
+        ButtonPressType.DOUBLE_PRESS -> stringResource(R.string.button_mapper_double_click)
+        ButtonPressType.LONG_PRESS -> stringResource(R.string.button_mapper_long_press)
     }
 
     val defaultAction = remember(keyCode, pressType) {
@@ -556,7 +560,7 @@ internal fun ButtonActionPickerDialog(
     NuvioDialog(
         onDismiss = onDismiss,
         title = "$buttonName — $pressTitle",
-        subtitle = "Select an action for this button gesture.",
+        subtitle = stringResource(R.string.button_mapper_select_an_action_for_this_button_gesture),
         width = 600.dp
     ) {
         LazyColumn(
@@ -568,12 +572,12 @@ internal fun ButtonActionPickerDialog(
         ) {
             // Other (Do Nothing / Restore Default)
             item(key = "cat_other") {
-                CategorySectionLabel("Other")
+                CategorySectionLabel(stringResource(R.string.button_mapper_x_sec_other))
             }
             item(key = "act_none") {
                 DialogOptionCard(
-                    title = "Do Nothing (Not Assigned)",
-                    subtitle = "Leave this press type unassigned",
+                    title = stringResource(R.string.button_mapper_do_nothing_not_assigned),
+                    subtitle = stringResource(R.string.button_mapper_leave_this_press_type_unassigned),
                     selected = currentAction == ButtonAction.None,
                     modifier = Modifier.focusRequester(firstFocusRequester),
                     onClick = { onSelectAction(ButtonAction.None) }
@@ -581,65 +585,67 @@ internal fun ButtonActionPickerDialog(
             }
             item(key = "act_restore_default") {
                 DialogOptionCard(
-                    title = "Restore Default",
-                    subtitle = "Reset to default (${formatButtonActionLabel(defaultAction, installedApps)})",
+                    title = stringResource(R.string.button_mapper_restore_default),
+                    subtitle = stringResource(R.string.button_mapper_x_reset_to_default, formatButtonActionLabel(defaultAction, installedApps)),
                     onClick = { onSelectAction(ButtonAction.RestoreDefault) }
                 )
             }
 
             // Nuvio Navigation
             item(key = "cat_nuvio_nav") {
-                CategorySectionLabel("Notflix Navigation")
+                CategorySectionLabel(stringResource(R.string.button_mapper_x_sec_nuvio_navigation))
             }
             item(key = "act_top_home") {
                 DialogOptionCard(
-                    title = "Go to Top of Home",
-                    subtitle = "Navigate to the Notflix Home screen and scroll to the very top",
+                    title = stringResource(R.string.button_mapper_go_to_top_of_home),
+                    subtitle = stringResource(R.string.button_mapper_navigate_to_the_nuvio_home_screen_and_scroll),
                     selected = currentAction == ButtonAction.GoToTopOfHome,
                     onClick = { onSelectAction(ButtonAction.GoToTopOfHome) }
                 )
             }
             item(key = "act_open_home") {
                 DialogOptionCard(
-                    title = "Open Home",
-                    subtitle = "Open the Notflix Home screen",
+                    title = stringResource(R.string.button_mapper_open_home),
+                    subtitle = stringResource(R.string.button_mapper_open_the_nuvio_home_screen),
                     selected = currentAction == ButtonAction.OpenHome,
                     onClick = { onSelectAction(ButtonAction.OpenHome) }
                 )
             }
             item(key = "act_search") {
                 DialogOptionCard(
-                    title = "Search",
-                    subtitle = "Open Notflix Search",
+                    title = stringResource(R.string.button_mapper_search),
+                    subtitle = stringResource(R.string.button_mapper_open_nuvio_search),
                     selected = currentAction == ButtonAction.OpenSearch,
                     onClick = { onSelectAction(ButtonAction.OpenSearch) }
                 )
             }
             item(key = "act_library") {
                 DialogOptionCard(
-                    title = "Library",
-                    subtitle = "Open Notflix Library",
+                    title = stringResource(R.string.quick_settings_library),
+                    subtitle = stringResource(R.string.button_mapper_open_nuvio_library),
                     selected = currentAction == ButtonAction.OpenLibrary,
                     onClick = { onSelectAction(ButtonAction.OpenLibrary) }
                 )
             }
             item(key = "act_settings") {
                 DialogOptionCard(
-                    title = "Settings",
-                    subtitle = "Open Notflix Settings",
+                    title = stringResource(R.string.top_bar_settings),
+                    subtitle = stringResource(R.string.button_mapper_open_nuvio_settings),
                     selected = currentAction == ButtonAction.OpenSettings,
                     onClick = { onSelectAction(ButtonAction.OpenSettings) }
                 )
             }
 
+            pageActionOptions(currentAction, onSelectAction)
+
             // Profiles
             item(key = "cat_profiles") {
-                CategorySectionLabel("Profiles")
+                CategorySectionLabel(stringResource(R.string.button_mapper_x_sec_profiles))
             }
             item(key = "act_profile_switcher") {
                 DialogOptionCard(
-                    title = "Open Profile Switcher",
-                    subtitle = "Switch between Notflix user profiles",
+                    title = stringResource(R.string.button_mapper_open_profile_switcher),
+                    subtitle = stringResource(R.string.button_mapper_switch_between_nuvio_user_profiles),
                     selected = currentAction == ButtonAction.OpenProfileSwitcher,
                     onClick = { onSelectAction(ButtonAction.OpenProfileSwitcher) }
                 )
@@ -647,41 +653,42 @@ internal fun ButtonActionPickerDialog(
 
             // Launcher
             item(key = "cat_launcher") {
-                CategorySectionLabel("Launcher")
+                CategorySectionLabel(stringResource(R.string.button_mapper_x_sec_launcher))
             }
             item(key = "act_open_apps") {
                 DialogOptionCard(
-                    title = "Go to Apps Row",
-                    subtitle = "Go to the Apps row on the Home page",
+                    title = stringResource(R.string.button_mapper_go_to_apps_row),
+                    subtitle = stringResource(R.string.button_mapper_go_to_the_apps_row_on_the_home),
                     selected = currentAction == ButtonAction.OpenApps,
                     onClick = { onSelectAction(ButtonAction.OpenApps) }
                 )
             }
             item(key = "act_open_app_drawer") {
                 DialogOptionCard(
-                    title = "Open App Drawer",
-                    subtitle = "Open the Apps page from the side menu",
+                    title = stringResource(R.string.button_mapper_open_app_drawer),
+                    subtitle = stringResource(R.string.button_mapper_open_the_apps_page_from_the_side_menu),
                     selected = currentAction == ButtonAction.OpenAppDrawer,
                     onClick = { onSelectAction(ButtonAction.OpenAppDrawer) }
                 )
             }
+            gearMenuActionOptions(currentAction, onSelectAction)
 
             // Live TV
             item(key = "cat_live_tv") {
-                CategorySectionLabel("Live TV")
+                CategorySectionLabel(stringResource(R.string.button_mapper_x_sec_live_tv))
             }
             item(key = "act_live_tv") {
                 DialogOptionCard(
-                    title = "Open Live TV",
-                    subtitle = "Open Notflix Live TV channels",
+                    title = stringResource(R.string.button_mapper_open_live_tv),
+                    subtitle = stringResource(R.string.button_mapper_open_nuvio_live_tv_channels),
                     selected = currentAction == ButtonAction.OpenLiveTv,
                     onClick = { onSelectAction(ButtonAction.OpenLiveTv) }
                 )
             }
             item(key = "act_tv_guide") {
                 DialogOptionCard(
-                    title = "Open TV Guide",
-                    subtitle = "Open the Notflix Live TV EPG Guide",
+                    title = stringResource(R.string.button_mapper_open_tv_guide),
+                    subtitle = stringResource(R.string.button_mapper_open_the_nuvio_live_tv_epg_guide),
                     selected = currentAction == ButtonAction.OpenTvGuide,
                     onClick = { onSelectAction(ButtonAction.OpenTvGuide) }
                 )
@@ -689,19 +696,19 @@ internal fun ButtonActionPickerDialog(
 
             // Applications
             item(key = "cat_applications") {
-                CategorySectionLabel("Applications")
+                CategorySectionLabel(stringResource(R.string.button_mapper_x_sec_applications))
             }
             item(key = "act_launch_app") {
                 val appSubtitle = if (currentAction is ButtonAction.LaunchApp) {
-                    "Currently selected: ${formatButtonActionLabel(currentAction, installedApps)}"
+                    stringResource(R.string.button_mapper_x_currently_selected, formatButtonActionLabel(currentAction, installedApps))
                 } else {
-                    "Choose any installed application on this device"
+                    stringResource(R.string.button_mapper_x_choose_any_app)
                 }
                 DialogOptionCard(
-                    title = "Launch Installed Application…",
+                    title = stringResource(R.string.button_mapper_launch_installed_application),
                     subtitle = appSubtitle,
                     selected = currentAction is ButtonAction.LaunchApp,
-                    trailing = "Browse",
+                    trailing = stringResource(R.string.button_mapper_x_browse),
                     onClick = {
                         onRefreshApps()
                         showAppPicker = true
@@ -711,73 +718,74 @@ internal fun ButtonActionPickerDialog(
 
             // Media
             item(key = "cat_media") {
-                CategorySectionLabel("Media")
+                CategorySectionLabel(stringResource(R.string.button_mapper_x_sec_media))
             }
             item(key = "act_media_play_pause") {
                 DialogOptionCard(
-                    title = "Play / Pause",
-                    subtitle = "Send Play/Pause to the active media session",
+                    title = stringResource(R.string.button_mapper_play_pause),
+                    subtitle = stringResource(R.string.button_mapper_send_play_pause_to_the_active_media_session),
                     selected = currentAction == ButtonAction.MediaPlayPause,
                     onClick = { onSelectAction(ButtonAction.MediaPlayPause) }
                 )
             }
             item(key = "act_media_rewind") {
                 DialogOptionCard(
-                    title = "Rewind",
-                    subtitle = "Send Rewind to the active media session",
+                    title = stringResource(R.string.button_mapper_rewind),
+                    subtitle = stringResource(R.string.button_mapper_send_rewind_to_the_active_media_session),
                     selected = currentAction == ButtonAction.MediaRewind,
                     onClick = { onSelectAction(ButtonAction.MediaRewind) }
                 )
             }
             item(key = "act_media_ff") {
                 DialogOptionCard(
-                    title = "Fast Forward",
-                    subtitle = "Send Fast Forward to the active media session",
+                    title = stringResource(R.string.button_mapper_fast_forward),
+                    subtitle = stringResource(R.string.button_mapper_send_fast_forward_to_the_active_media_session),
                     selected = currentAction == ButtonAction.MediaFastForward,
                     onClick = { onSelectAction(ButtonAction.MediaFastForward) }
                 )
             }
             item(key = "act_media_prev") {
                 DialogOptionCard(
-                    title = "Previous",
-                    subtitle = "Send Previous Track to the active media session",
+                    title = stringResource(R.string.button_mapper_previous),
+                    subtitle = stringResource(R.string.button_mapper_send_previous_track_to_the_active_media_session),
                     selected = currentAction == ButtonAction.MediaPrevious,
                     onClick = { onSelectAction(ButtonAction.MediaPrevious) }
                 )
             }
             item(key = "act_media_next") {
                 DialogOptionCard(
-                    title = "Next",
-                    subtitle = "Send Next Track to the active media session",
+                    title = stringResource(R.string.now_playing_next),
+                    subtitle = stringResource(R.string.button_mapper_send_next_track_to_the_active_media_session),
                     selected = currentAction == ButtonAction.MediaNext,
                     onClick = { onSelectAction(ButtonAction.MediaNext) }
                 )
             }
             item(key = "act_media_stop") {
                 DialogOptionCard(
-                    title = "Stop",
-                    subtitle = "Send Stop to the active media session",
+                    title = stringResource(R.string.button_mapper_stop),
+                    subtitle = stringResource(R.string.button_mapper_send_stop_to_the_active_media_session),
                     selected = currentAction == ButtonAction.MediaStop,
                     onClick = { onSelectAction(ButtonAction.MediaStop) }
                 )
             }
+            nowPlayingActionOptions(currentAction, onSelectAction)
 
             // Android
             item(key = "cat_android") {
-                CategorySectionLabel("Android")
+                CategorySectionLabel(stringResource(R.string.button_mapper_x_sec_android))
             }
             item(key = "act_android_settings") {
                 DialogOptionCard(
-                    title = "Open Android Settings",
-                    subtitle = "Open the device's system Settings menu",
+                    title = stringResource(R.string.button_mapper_open_android_settings),
+                    subtitle = stringResource(R.string.button_mapper_open_the_device_s_system_settings_menu),
                     selected = currentAction == ButtonAction.OpenAndroidSettings,
                     onClick = { onSelectAction(ButtonAction.OpenAndroidSettings) }
                 )
             }
             item(key = "act_display_settings") {
                 DialogOptionCard(
-                    title = "Open Display Settings",
-                    subtitle = "Open Android Display & Sound settings",
+                    title = stringResource(R.string.button_mapper_open_display_settings),
+                    subtitle = stringResource(R.string.button_mapper_open_android_display_sound_settings),
                     selected = currentAction == ButtonAction.OpenDisplaySettings,
                     onClick = { onSelectAction(ButtonAction.OpenDisplaySettings) }
                 )
@@ -819,8 +827,8 @@ internal fun InstalledAppSelectorDialog(
 
     NuvioDialog(
         onDismiss = onDismiss,
-        title = "Select Application",
-        subtitle = "Choose an installed application to launch when this button is pressed.",
+        title = stringResource(R.string.button_mapper_select_application),
+        subtitle = stringResource(R.string.button_mapper_choose_an_installed_application_to_launch_when_this),
         width = 600.dp
     ) {
         Column(
@@ -860,7 +868,7 @@ internal fun InstalledAppSelectorDialog(
                         Box(modifier = Modifier.weight(1f)) {
                             if (searchQuery.isEmpty()) {
                                 Text(
-                                    text = "Search apps by name or package…",
+                                    text = stringResource(R.string.button_mapper_search_apps_by_name_or_package),
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = NuvioTheme.colors.TextSecondary
                                 )
@@ -905,12 +913,12 @@ internal fun InstalledAppSelectorDialog(
                     ) {
                         Icon(
                             imageVector = Icons.Default.Refresh,
-                            contentDescription = "Refresh installed applications",
+                            contentDescription = stringResource(R.string.button_mapper_x_refresh_apps),
                             tint = NuvioTheme.colors.TextPrimary,
                             modifier = Modifier.size(18.dp)
                         )
                         Text(
-                            text = "Refresh",
+                            text = stringResource(R.string.button_mapper_refresh),
                             style = MaterialTheme.typography.labelMedium,
                             color = NuvioTheme.colors.TextPrimary
                         )
@@ -927,9 +935,9 @@ internal fun InstalledAppSelectorDialog(
                 ) {
                     Text(
                         text = if (installedApps.isEmpty()) {
-                            "Loading installed applications…"
+                            stringResource(R.string.button_mapper_x_loading_apps)
                         } else {
-                            "No installed applications match \"$searchQuery\"."
+                            stringResource(R.string.button_mapper_x_no_apps_match, searchQuery)
                         },
                         style = MaterialTheme.typography.bodyMedium,
                         color = NuvioTheme.colors.TextSecondary
@@ -1084,13 +1092,13 @@ internal fun ConfirmButtonMapperActionDialog(
         ) {
             DialogOptionCard(
                 title = confirmText,
-                subtitle = "Confirm this operation",
+                subtitle = stringResource(R.string.button_mapper_confirm_this_operation),
                 highlighted = true,
                 onClick = onConfirm
             )
             DialogOptionCard(
-                title = "Cancel",
-                subtitle = "Keep current configuration",
+                title = stringResource(R.string.button_mapper_cancel),
+                subtitle = stringResource(R.string.button_mapper_keep_current_configuration),
                 modifier = Modifier.focusRequester(cancelFocusRequester),
                 onClick = onDismiss
             )
@@ -1099,7 +1107,7 @@ internal fun ConfirmButtonMapperActionDialog(
 }
 
 @Composable
-private fun CategorySectionLabel(title: String) {
+internal fun CategorySectionLabel(title: String) {
     Text(
         text = title,
         style = MaterialTheme.typography.labelMedium,
@@ -1184,13 +1192,4 @@ internal fun DialogOptionCard(
             }
         }
     }
-}
-
-internal fun formatCategoryName(category: RemoteButtonCategory): String = when (category) {
-    RemoteButtonCategory.NAVIGATION -> "Navigation"
-    RemoteButtonCategory.MEDIA -> "Media Controls"
-    RemoteButtonCategory.APP_SHORTCUT -> "App Shortcut Buttons"
-    RemoteButtonCategory.TV_CONTROL -> "TV Controls"
-    RemoteButtonCategory.COLORED -> "Colored Buttons"
-    RemoteButtonCategory.OTHER -> "Other Buttons"
 }

@@ -119,4 +119,6 @@
     <string name="home_rows_recordings_title">Înregistrări</string>
     <string name="home_rows_pick_recordings_hint">Emisiuni înregistrate de tine din Live TV, cele mai noi primele</string>
     <string name="home_rows_options_saved_subtitle">Rând salvat</string>
+    <string name="iptv_home_row_live_tv">\"Live TV\"</string>
+    <string name="iptv_home_row_next">Urmează: %1$s %2$s</string>
 </resources>

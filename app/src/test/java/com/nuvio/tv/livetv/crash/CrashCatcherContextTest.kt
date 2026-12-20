@@ -60,6 +60,7 @@ class CrashCatcherContextTest {
         context = mockk {
             every { packageName } returns application.packageName
             every { filesDir } returns directory
+            every { getExternalFilesDir(any()) } returns null
             every { packageManager } returns application.packageManager
             every { getSharedPreferences("livetv_crash_catcher", Context.MODE_PRIVATE) } returns preferences
             every { getSystemService(ActivityManager::class.java) } returns manager

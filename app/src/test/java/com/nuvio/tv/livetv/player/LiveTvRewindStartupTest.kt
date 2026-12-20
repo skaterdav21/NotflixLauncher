@@ -22,6 +22,7 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
+import com.nuvio.tv.livetv.declaredKotlinMethod
 
 @OptIn(ExperimentalCoroutinesApi::class)
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
@@ -181,13 +182,13 @@ class LiveTvRewindStartupTest {
     }
 
     private fun start() {
-        val method = LiveTvPlaybackController::class.java.getDeclaredMethod(
+        val method = LiveTvPlaybackController::class.java.declaredKotlinMethod(
             "startAlwaysBuffer", LiveChannel::class.java, String::class.java,
             Boolean::class.javaPrimitiveType, Boolean::class.javaPrimitiveType).apply { isAccessible = true }
         assertTrue(method.invoke(controller, channel, channel.url, false, false) as Boolean)
     }
 
-    private fun shouldBuffer(): Boolean = LiveTvPlaybackController::class.java.getDeclaredMethod(
+    private fun shouldBuffer(): Boolean = LiveTvPlaybackController::class.java.declaredKotlinMethod(
         "shouldBuffer", LiveChannel::class.java, String::class.java, Boolean::class.javaPrimitiveType).apply { isAccessible = true }
         .invoke(controller, channel, null, false) as Boolean
 

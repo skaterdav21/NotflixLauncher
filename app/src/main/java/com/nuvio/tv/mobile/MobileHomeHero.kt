@@ -23,6 +23,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
+import androidx.compose.ui.text.style.TextOverflow
 
 /** Home on a phone: the hero's "View Details" button and the page dots under it, like the official app. */
 @Composable
@@ -90,7 +91,7 @@ fun MobileFolderHeader(title: String, imageUrl: String?, onBack: () -> Unit) {
                 androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null, tint = Color.White)
             }
             androidx.compose.foundation.layout.Spacer(Modifier.width(12.dp))
-            Text(title, color = Color.White, fontSize = 30.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+            Text(title, color = Color.White, fontSize = 30.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }

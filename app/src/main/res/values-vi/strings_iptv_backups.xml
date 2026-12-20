@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="livetv_backups_also_showing">"Cũng đang chiếu %1$s"</string>
+    <string name="iptv_backup_menu_now">Đang chiếu: %1$s</string>
+    <string name="iptv_backup_menu_hidden">Đã ẩn %1$s. Kênh vẫn hiển thị trong Bản sao lưu.</string>
 </resources>

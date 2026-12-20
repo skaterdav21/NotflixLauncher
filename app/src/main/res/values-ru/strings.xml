@@ -3,6 +3,7 @@
     <string name="type_movie">Фильм</string>
     <string name="type_series">Сериал</string>
     <string name="type_unknown">Неизвестно</string>
+
     <!-- WebConfigServers -->
     <string name="web_manage_addons_title">Управление аддонами</string>
     <string name="web_manage_addons_subtitle">Управление аддонами, каталогами и коллекциями</string>
@@ -59,12 +60,14 @@
     <string name="web_import_tab_paste">Вставить</string>
     <string name="web_import_tab_file">Файл</string>
     <string name="web_import_tab_url">URL</string>
+
     <!-- HomeScreen -->
     <string name="home_no_addons">Нет установленных аддонов. Добавьте один для начала.</string>
     <string name="home_no_catalog_addons">Нет установленных аддонов каталога. Установите аддон каталога, чтобы увидеть контент.</string>
     <string name="auth_notice_nuvio_logged_out">Вы вышли из системы Notflix. Пожалуйста, войдите снова.</string>
     <string name="auth_notice_trakt_logged_out">Вы вышли из системы Trakt. Пожалуйста, переподключитесь.</string>
     <string name="error_generic">Произошла ошибка</string>
+
     <!-- ErrorState -->
     <string name="action_retry">Повторить</string>
     <string name="error_state_generic_issue">Что-то пошло не так.</string>
@@ -72,7 +75,7 @@
     <string name="error_state_fix_retry_soon">попробуйте снова через минуту.</string>
     <string name="error_state_issue_no_metadata_any_addon">Не удалось загрузить данные для этого ID, так как ни один из установленных аддонов не вернул метаданные.</string>
     <string name="error_state_fix_no_metadata_any_addon">попробуйте другой аддон, отключите \"Предпочитать внешний аддон метаданных\" в настройках интерфейса или убедитесь, что установленный аддон поддерживает этот ID.</string>
-    <string name="error_state_prefix_no_supported_metadata">Ни один установленный аддон не поддерживает метаданные для </string>
+    <string name="error_state_prefix_no_supported_metadata">"Ни один установленный аддон не поддерживает метаданные для "</string>
     <string name="error_state_prefix_no_addon_for_id">Ни один установленный аддон не смог предоставить метаданные для id=</string>
     <string name="error_state_fix_no_supported_metadata">установите или обновите аддон, который поддерживает этот тип контента, затем повторите попытку.</string>
     <string name="error_state_prefix_tried_meta_addons">Проверены аддоны метаданных:</string>
@@ -99,6 +102,7 @@
     <string name="error_stream_tried_none">Проверены аддоны потоков: %1$s. Ни один из них не вернул потоки для id=%2$s (тип=%3$s).</string>
     <string name="error_stream_tried_generic">Проверены аддоны потоков: %1$s. Не удалось загрузить потоки для id=%2$s (тип=%3$s).</string>
     <string name="error_stream_tried_issues">Проверены аддоны потоков: %1$s. Не удалось загрузить потоки для id=%2$s (тип=%3$s). Проблемы: %4$s.</string>
+
     <!-- ContinueWatchingSection -->
     <string name="continue_watching">Продолжить просмотр</string>
     <string name="cw_upcoming">Скоро</string>
@@ -137,6 +141,7 @@
     <!-- CatalogRowSection -->
     <string name="catalog_from_addon">от %1$s</string>
     <string name="action_see_all">Показать все</string>
+
     <!-- HeroSection -->
     <string name="hero_creator">Создатель: %1$s</string>
     <string name="hero_director">Режиссер: %1$s</string>
@@ -179,6 +184,7 @@
     <string name="detail_marked_episodes_watched">Отмечено эпизодов как просмотренные: %1$d</string>
     <string name="detail_marked_episodes_unwatched">Отмечено эпизодов как непросмотренные: %1$d</string>
     <string name="detail_marked_previous_watched">Предыдущие эпизоды отмечены как просмотренные: %1$d</string>
+
     <!-- MetaDetailsScreen -->
     <string name="detail_btn_play">Смотреть</string>
     <string name="detail_btn_resume">Продолжить</string>
@@ -236,20 +242,24 @@
     <string name="detail_lists_subtitle">Выберите списки, в которые нужно включить этот тайтл.</string>
     <string name="action_save">Сохранить</string>
     <string name="action_saving">Сохранение…</string>
+
     <!-- AppLanguage -->
     <string name="appearance_language">Язык приложения</string>
     <string name="appearance_language_subtitle">Переопределить язык системы</string>
     <string name="appearance_language_system">Системный по умолчанию</string>
     <string name="appearance_language_dialog_title">Выберите язык</string>
     <string name="appearance_language_restart_hint">Перезапустите приложение, чтобы применить смену языка.</string>
+
     <!-- Font -->
     <string name="appearance_font">Шрифт приложения</string>
     <string name="appearance_font_subtitle">Выберите предпочитаемый шрифт</string>
     <string name="appearance_font_dialog_title">Выберите шрифт</string>
+
     <!-- ThemeSettingsScreen -->
     <string name="appearance_title">Внешний вид</string>
     <string name="appearance_subtitle">Выберите цветовую тему, шрифт и язык</string>
     <string name="cd_selected">Выбрано</string>
+
     <!-- AboutScreen -->
     <string name="about_title">О приложении</string>
     <string name="about_subtitle">Информация о приложении, обновления и ссылки</string>
@@ -270,13 +280,13 @@
     <string name="about_privacy_policy_subtitle">Посмотреть политику конфиденциальности</string>
     <string name="support_nuvio_name">Поддержать Notflix</string>
     <string name="about_supporters_contributors_subtitle">Признание и титры проекта</string>
+
     <!-- SettingsScreen categories -->
     <string name="settings_account">Аккаунт</string>
     <string name="settings_profiles">Профили</string>
     <string name="settings_layout">Интерфейс</string>
     <string name="settings_content_discovery">Контент и поиск</string>
     <string name="settings_content_discovery_subtitle">Аддоны, плагины, каталоги и источники поиска контента</string>
-    <string name="settings_content_discovery_addons_subtitle">Управление аддонами, порядком каталогов и коллекциями</string>
     <string name="settings_content_discovery_plugins_subtitle">Управление репозиториями и провайдерами потоков</string>
     <string name="settings_integration">Интеграции</string>
     <string name="settings_playback">Воспроизведение</string>
@@ -333,6 +343,7 @@
     <string name="settings_tmdb_subtitle">Настройки обогащения метаданными</string>
     <string name="settings_mdblist_subtitle">Провайдеры внешних рейтингов</string>
     <string name="settings_animeskip_subtitle">Таймкоды пропуска интро/аутро для аниме</string>
+
     <!-- PlaybackSettingsScreen -->
     <string name="playback_title">Настройки воспроизведения</string>
     <string name="playback_subtitle">Настройка опций видео и субтитров</string>
@@ -343,6 +354,7 @@
     <string name="action_none">Нет</string>
     <string name="action_back">Назад</string>
     <string name="action_close">Закрыть</string>
+
     <!-- SupportersContributorsScreen -->
     <string name="supporters_contributors_back_button">Назад к деталям</string>
     <string name="supporter_membership_title">Членство спонсора Notflix</string>
@@ -382,6 +394,7 @@
     <string name="contributors_show_kofi_qr">Показать Ko-fi QR</string>
     <string name="contributors_hide_kofi_qr">Скрыть Ko-fi QR</string>
     <string name="contributors_profile_unavailable">Ссылка на профиль GitHub недоступна.</string>
+
     <!-- PlaybackSettingsSections -->
     <string name="playback_loading_overlay">Экран загрузки</string>
     <string name="playback_loading_overlay_sub">Показывать экран загрузки до появления первого кадра видео.</string>
@@ -414,6 +427,7 @@
     <string name="playback_player_ask_desc">Выбирать плеер каждый раз</string>
     <string name="playback_engine_exoplayer_desc">Лучшая совместимость с текущими функциями Notflix.</string>
     <string name="playback_engine_mvplayer_desc">Использует libmpv с интерфейсом управления Notflix. Экспериментально.</string>
+
     <!-- PlaybackAudioSettings -->
     <string name="audio_autoplay_trailers">Автовоспроизведение трейлеров</string>
     <string name="audio_autoplay_trailers_sub">Автоматически воспроизводить трейлеры на странице описания после периода бездействия</string>
@@ -452,6 +466,7 @@
     <string name="audio_decoder_prefer_device_desc">Использовать аппаратные декодеры, если доступны, иначе FFmpeg. Рекомендуется для большинства устройств.</string>
     <string name="audio_decoder_prefer_app_desc">Использовать декодеры FFmpeg, если доступны. Лучшая поддержка форматов, но выше нагрузка на процессор.</string>
     <string name="audio_decoder_controls">Управляет использованием аппаратных или программных (FFmpeg) декодеров для аудио и видео</string>
+
     <!-- PlaybackSubtitleSettings -->
     <string name="sub_not_set">Не задано</string>
     <string name="sub_forced_lang">Принудительные (Forced)</string>
@@ -526,6 +541,7 @@
     <string name="autoplay_regex_matches">Сопоставляется с названием потока/описанием/аддоном/url. Пример: 4K|2160p|Remux</string>
     <string name="autoplay_regex_presets">Пресеты</string>
     <string name="autoplay_invalid_regex">Неверный Regex паттерн</string>
+
     <!-- LayoutSettingsScreen -->
     <string name="layout_title">Настройки интерфейса</string>
     <string name="layout_subtitle">Настройка макета главного экрана, видимости контента и поведения постеров</string>
@@ -658,6 +674,7 @@
     <string name="layout_card_radius">Радиус углов</string>
     <string name="layout_reset_default">Сбросить по умолчанию</string>
     <string name="layout_custom">Пользовательский</string>
+
     <!-- MDBListSettingsScreen -->
     <string name="mdblist_title">Рейтинги MDBList</string>
     <string name="mdblist_enable_title">Включить рейтинги MDBList</string>
@@ -667,6 +684,7 @@
     <string name="mdblist_dialog_placeholder">Введите API ключ MDBList</string>
     <string name="mdblist_not_set">Не задан</string>
     <string name="mdblist_invalid_api_key">Неверный API ключ MDBList</string>
+
     <!-- Anime-Skip -->
     <string name="animeskip_title">Пропуск в аниме (Anime Skip)</string>
     <string name="animeskip_subtitle">Настройте свой Client ID от Anime Skip для пропуска интро/аутро</string>
@@ -679,6 +697,7 @@
     <string name="animeskip_dialog_placeholder">Введите Client ID</string>
     <string name="animeskip_invalid_client_id">Неверный Client ID</string>
     <string name="action_clear">Очистить</string>
+
     <!-- TmdbSettingsScreen -->
     <string name="tmdb_title">Обогащение через TMDB</string>
     <string name="tmdb_subtitle">Выберите, какие поля метаданных должны загружаться из TMDB</string>
@@ -708,7 +727,9 @@
     <string name="tmdb_more_like_this_subtitle">Фоны рекомендаций TMDB на странице деталей</string>
     <string name="tmdb_collections_title">Коллекции</string>
     <string name="tmdb_collections_subtitle">Коллекции фильмов TMDB в порядке выхода</string>
+
     <string name="tmdb_language_dialog_title">Язык TMDB</string>
+
     <!-- TraktScreen -->
     <string name="trakt_description">Синхронизируйте свой список просмотра, прогресс, историю просмотров (скробблинг) и личные списки с Trakt.</string>
     <string name="trakt_connected_as">Подключен как %1$s</string>
@@ -743,6 +764,7 @@
     <string name="trakt_cw_window_subtitle">Выберите, за какой период активность Trakt должна отображаться в \"Продолжить просмотр\".</string>
     <string name="trakt_all_history">Вся история</string>
     <string name="trakt_days_format">%1$d дней</string>
+
     <!-- DebugSettingsScreen -->
     <string name="debug_title">Отладка</string>
     <string name="debug_subtitle">Инструменты разработчика (только для debug сборок)</string>
@@ -781,6 +803,7 @@
     <string name="debug_generate_library_placeholder">Количество элементов</string>
     <string name="debug_generate_library_button">Сгенерировать</string>
     <string name="debug_generating_library">Генерация\u2026</string>
+
     <!-- ProfileSettingsContent -->
     <string name="profile_title">Профили</string>
     <string name="profile_subtitle">Управление профилями пользователей для этого аккаунта</string>
@@ -848,6 +871,8 @@
     <string name="profile_pin_overlay_mismatch">PIN-коды не совпали. Введите новый PIN-код еще раз.</string>
     <string name="profile_pin_overlay_forgot_hint">Забыли PIN? Сбросьте его в вашем аккаунте Notflix на веб-сайте Notflix.</string>
     <string name="profile_pin_overlay_back_hint">Нажмите \"Назад\" для отмены</string>
+
+
     <!-- AddonManagerScreen -->
     <string name="addon_title">Аддоны</string>
     <string name="addon_readonly_notice">Используются аддоны основного профиля, их нельзя изменить</string>
@@ -880,6 +905,7 @@
     <string name="addon_confirm_no_changes">Видимых изменений не обнаружено</string>
     <string name="addon_confirm_reject">Отклонить</string>
     <string name="addon_confirm_confirm">Подтвердить</string>
+
     <!-- CatalogOrderScreen -->
     <string name="catalog_order_title">Порядок каталогов на главном экране</string>
     <string name="catalog_order_subtitle">Это управляет порядком строк каталогов на Главном экране (Классический + Современный + Сетка).</string>
@@ -887,6 +913,7 @@
     <string name="catalog_order_disabled_on_home">Отключено на главном экране</string>
     <string name="catalog_order_enable">Включить</string>
     <string name="catalog_order_disable">Отключить</string>
+
     <!-- StreamScreen -->
     <string name="stream_retry">Повторить</string>
     <string name="stream_no_streams">Потоки не найдены</string>
@@ -895,6 +922,7 @@
     <string name="stream_player_picker_title">Какой плеер использовать?</string>
     <string name="stream_player_internal">Встроенный</string>
     <string name="stream_player_external">Внешний</string>
+
     <!-- PlayerScreen -->
     <string name="player_no_external_player">Внешний плеер не найден</string>
     <string name="player_loading_preparing">Подготовка потока…</string>
@@ -911,6 +939,7 @@
     <string name="player_engine_switching_manual_message">Переключение на %1$s...</string>
     <string name="playback_show_loading_status">Показывать статус загрузки</string>
     <string name="playback_show_loading_status_sub">Отображать пошаговый прогресс во время инициализации плеера.</string>
+
     <!-- ParentalGuideOverlay -->
     <string name="parental_nudity">Обнажение</string>
     <string name="parental_violence">Насилие</string>
@@ -943,6 +972,7 @@
     <string name="player_more_speed">Скорость воспроизведения</string>
     <string name="player_more_aspect_ratio">Соотношение сторон</string>
     <string name="player_more_open_external">Открыть во внешнем плеере</string>
+
     <!-- StreamInfoOverlay -->
     <string name="stream_info_section_source">ИСТОЧНИК</string>
     <string name="stream_info_section_file">ФАЙЛ</string>
@@ -964,11 +994,13 @@
     <string name="stream_info_source">Источник</string>
     <string name="stream_info_subtitle_source_addon">Аддон</string>
     <string name="stream_info_subtitle_source_embedded">Вшитые</string>
+
     <!-- StreamSourcesSidePanel -->
     <string name="sources_title">Источники</string>
     <string name="sources_close">Закрыть</string>
     <string name="sources_playing">Воспроизводится</string>
     <string name="sources_no_streams">Потоки не найдены</string>
+
     <!-- EpisodesSidePanel -->
     <string name="episodes_panel_close">Закрыть</string>
     <string name="episodes_panel_back">Назад</string>
@@ -985,6 +1017,7 @@
     <string name="player_aspect_tunneling_unavailable">Недоступно при туннельном воспроизведении</string>
     <string name="player_aspect_mode_slight_zoom">Легкое увеличение</string>
     <string name="player_aspect_mode_cinema_zoom">Кино-увеличение</string>
+
     <!-- AudioDialog -->
     <string name="audio_dialog_title">Аудио</string>
     <string name="audio_mix_label">Усиление (PCM)</string>
@@ -994,6 +1027,7 @@
     <string name="audio_mix_range">Диапазон: от %1$d дБ до %2$d дБ</string>
     <string name="audio_mix_range_saved">Диапазон: от %1$d дБ до %2$d дБ (сохранено)</string>
     <string name="audio_mix_unavailable">Усиление недоступно на этом устройстве</string>
+
     <!-- SubtitleDialog / SubtitleStyleSidePanel -->
     <string name="subtitle_dialog_title">Субтитры</string>
     <string name="subtitle_loading_addon">Загрузка субтитров из аддонов\u2026</string>
@@ -1023,6 +1057,7 @@
     <string name="pause_cast_label">В ролях</string>
     <string name="pause_back_to_details">Назад к деталям</string>
     <string name="pause_as_character">роль: %1$s</string>
+
     <!-- PostPlayOverlay -->
     <string name="next_episode_label">Следующий эпизод</string>
     <string name="next_episode_finding_source">Поиск источника…</string>
@@ -1036,6 +1071,7 @@
     <string name="skip_generic">Пропустить</string>
     <string name="display_mode_refresh">Обновление</string>
     <string name="display_mode_resolution">Разрешение</string>
+
     <!-- SearchScreen -->
     <string name="search_placeholder">Поиск фильмов и сериалов</string>
     <string name="search_start_title">Начните поиск</string>
@@ -1048,6 +1084,7 @@
     <string name="search_voice_mic_permission">Для голосового поиска требуется разрешение на использование микрофона.</string>
     <string name="search_voice_failed">Ошибка распознавания голоса. Попробуйте еще раз.</string>
     <string name="search_voice_unavailable">Голосовой поиск недоступен на этом устройстве.</string>
+
     <!-- LibraryScreen -->
     <string name="library_title">Библиотека</string>
     <string name="library_filter_list">Список</string>
@@ -1059,7 +1096,7 @@
     <string name="library_watched_filter_all">Все</string>
     <string name="library_watched_filter_watched">Просмотренные</string>
     <string name="library_watched_filter_unwatched">Непросмотренные</string>
-    <!-- Genre names (from TMDB movie + TV) -->
+    <!-- Genre names (from TMDB movie + TV) -->    
     <string name="genre_action">Боевик</string>
     <string name="genre_adventure">Приключения</string>
     <string name="genre_animation">Мультфильм</string>
@@ -1124,6 +1161,7 @@
     <string name="library_source_local">ЛОКАЛЬНО</string>
     <string name="library_syncing_library">Синхронизация библиотеки\u2026</string>
     <string name="library_type_all">Все</string>
+
     <!-- AccountSettingsContent -->
     <string name="account_loading">Загрузка\u2026</string>
     <string name="account_sync_description">Синхронизируйте вашу библиотеку, прогресс просмотра, аддоны и плагины между устройствами.</string>
@@ -1138,6 +1176,7 @@
     <string name="account_sign_out">Выйти</string>
     <string name="account_sign_out_confirm_title">Выйти из аккаунта?</string>
     <string name="account_sign_out_confirm_subtitle">Вам потребуется снова войти в аккаунт, чтобы синхронизировать библиотеку, прогресс просмотра, аддоны и плагины на этом устройстве.</string>
+
     <!-- AuthSignInScreen -->
     <string name="auth_signin_title">Войти</string>
     <string name="auth_signin_tv_disabled">Ввод Email/пароля на ТВ отключен. Продолжите с помощью QR-кода.</string>
@@ -1188,6 +1227,7 @@
     <string name="custom_server_save_failed">Не удалось сохранить конфигурацию сервера.</string>
     <string name="custom_server_session_clear_failed">Не удалось безопасно очистить текущую сессию. Сервер не был изменён.</string>
     <string name="custom_server_restart_failed">Сервер сохранён, но приложение не удалось перезапустить автоматически. Перезапустите его вручную.</string>
+
     <!-- AuthQrSignInScreen -->
     <string name="auth_qr_tagline">Смотрите вашу библиотеку где угодно</string>
     <string name="auth_qr_finishing">Завершение входа\u2026</string>
@@ -1205,6 +1245,7 @@
     <string name="auth_qr_back">Назад</string>
     <string name="auth_qr_terms_prefix">Регистрируясь или входя в систему, я соглашаюсь с</string>
     <string name="auth_qr_terms_link">Условиями использования</string>
+
     <!-- SyncCodeGenerateScreen -->
     <string name="sync_generate_title">Генерация кода синхронизации</string>
     <string name="sync_generate_subtitle">Создайте PIN-код для защиты вашего кода синхронизации. Поделитесь кодом с вашими другими устройствами.</string>
@@ -1213,6 +1254,7 @@
     <string name="sync_generate_done">Готово</string>
     <string name="sync_generate_pin_label">Выберите PIN (4-8 символов)</string>
     <string name="sync_generate_pin_placeholder">Введите PIN</string>
+
     <!-- SyncCodeClaimScreen -->
     <string name="sync_claim_title">Связать устройство</string>
     <string name="sync_claim_subtitle">Введите код синхронизации и PIN-код с другого устройства, чтобы привязать это устройство.</string>
@@ -1222,6 +1264,7 @@
     <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
     <string name="sync_claim_pin_label">PIN</string>
     <string name="sync_claim_pin_placeholder">Введите PIN</string>
+
     <!-- PluginScreen -->
     <string name="plugin_readonly_notice">Используются плагины основного профиля, их нельзя изменить</string>
     <string name="plugin_repositories_section">Репозитории (%1$d)</string>
@@ -1248,6 +1291,7 @@
     <string name="plugin_updated_format">Обновлено: %1$s</string>
     <string name="plugin_test_btn">Тест</string>
     <string name="plugin_test_results">Результаты теста (%1$d потоков)</string>
+
     <!-- ProfileSelectionScreen -->
     <string name="profile_selection_title">Кто смотрит?</string>
     <string name="profile_selection_subtitle">Выберите профиль для продолжения</string>
@@ -1259,6 +1303,7 @@
     <string name="profile_delete_confirm_subtitle">Это безвозвратно удалит профиль и все его данные, включая библиотеку, историю просмотров и настройки аддонов. Это действие нельзя отменить.</string>
     <string name="profile_delete_btn">Удалить профиль</string>
     <string name="profile_saving">Сохранение\u2026</string>
+
     <!-- CastDetailScreen -->
     <string name="cast_detail_error">Что-то пошло не так</string>
     <string name="cast_detail_retry">Повторить</string>
@@ -1266,14 +1311,17 @@
     <string name="cast_detail_born">Родился: %1$s</string>
     <string name="cast_detail_born_died">Годы жизни: %1$s — †%2$s</string>
     <string name="cast_detail_age">возраст %1$d</string>
+
     <!-- CatalogSeeAllScreen -->
     <string name="catalog_see_all_from">из %1$s</string>
     <string name="catalog_see_all_empty_title">Нет доступных элементов</string>
     <string name="catalog_see_all_empty_subtitle">Попробуйте другой каталог или загляните позже</string>
+
     <!-- LayoutSelectionScreen -->
     <string name="layout_selection_welcome">Добро пожаловать в Notflix</string>
     <string name="layout_selection_subtitle">Выберите макет вашего главного экрана</string>
     <string name="layout_selection_continue">Продолжить</string>
+
     <!-- UpdatePromptDialog -->
     <string name="update_title">Обновление приложения</string>
     <string name="update_available">Доступно обновление</string>
@@ -1293,11 +1341,13 @@
     <string name="account_linked_devices">Связанные устройства (%1$d)</string>
     <string name="account_no_linked_devices">Нет связанных устройств</string>
     <string name="account_unlink">Отвязать</string>
+
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Загрузка рейтингов эпизода...</string>
     <string name="ratings_unavailable">Рейтинги эпизода недоступны.</string>
     <string name="ratings_load_error">Не удалось загрузить рейтинги эпизода.</string>
     <string name="ratings_season_summary">Сезон %1$d - %2$d эпизодов</string>
+
     <!-- SearchDiscoverSection -->
     <string name="discover_title">Навигатор</string>
     <string name="discover_load_more">Загрузить еще</string>
@@ -1311,14 +1361,17 @@
     <string name="discover_empty_no_catalog_subtitle">Выберите каталог для просмотра</string>
     <string name="discover_empty_no_content_title">Контент не найден</string>
     <string name="discover_empty_no_content_subtitle">Попробуйте другой жанр или каталог</string>
+
     <!-- AddonManagerScreen -->
     <string name="addon_confirm_total_addons">Всего аддонов: %1$d</string>
     <string name="addon_confirm_total_catalogs">Всего каталогов: %1$d</string>
     <string name="addon_catalogs_types">Каталоги: %1$d - Типы: %2$s</string>
+
     <!-- PluginScreen -->
     <string name="plugin_and_more">... и еще %1$d</string>
     <string name="plugin_providers_count">%1$d провайдеров</string>
     <string name="plugin_no_repos">Репозитории еще не добавлены.\nДобавьте репозиторий для начала работы.</string>
+
     <!-- ProfileSettingsContent -->
 
     <!-- PlaybackAudioSettings -->
@@ -1344,6 +1397,7 @@
     <string name="profile_pin_invalid">Неверный PIN. Попробуйте снова.</string>
     <string name="profile_pin_verify_error">Не удалось проверить PIN. Попробуйте снова.</string>
     <string name="profile_pin_incorrect">Текущий PIN неверен.</string>
+
     <!-- Account Screen -->
     <string name="account_signin_create_title">Вход / Создать аккаунт</string>
     <string name="account_signin_create_desc">Используйте email и пароль для создания аккаунта или входа.</string>
@@ -1352,23 +1406,28 @@
     <string name="account_signed_in_as">Вы вошли как</string>
     <string name="account_generate_sync_signed_in_desc">Создайте код, чтобы другие устройства могли синхронизироваться с этим аккаунтом.</string>
     <string name="account_unknown_device">Неизвестное устройство</string>
+
     <!-- Sync screens -->
     <string name="sync_claim_linking">Связывание\u2026</string>
     <string name="sync_generate_generating">Генерация\u2026</string>
     <string name="sync_generate_code_btn">Сгенерировать код</string>
+
     <!-- Search -->
     <string name="search_no_results_title">Нет результатов</string>
     <string name="search_no_results_subtitle">Попробуйте поискать с другими ключевыми словами</string>
     <string name="discover_disabled_title">Навигатор отключен</string>
     <string name="discover_disabled_subtitle">Включите Навигатор в настройках поиска</string>
+
     <!-- Library -->
     <string name="library_list_create_dialog_title">Создать список</string>
     <string name="library_list_edit_dialog_title">Редактировать список</string>
     <string name="library_sync_btn">Синхронизировать</string>
     <string name="library_syncing_btn">Синхронизация\u2026</string>
+
     <!-- Error messages (shared) -->
     <string name="error_network_required">Подключитесь к Wi-Fi или Ethernet, чтобы использовать эту функцию</string>
     <string name="error_server_ports_unavailable">Не удалось запустить сервер. Все порты заняты.</string>
+
     <!-- Plugin errors -->
     <string name="plugin_error_invalid_url">Пожалуйста, введите действительный URL</string>
     <string name="plugin_error_add_repo">Не удалось добавить репозиторий: %1$s</string>
@@ -1376,27 +1435,37 @@
     <string name="plugin_error_test">Тест не пройден: %1$s</string>
     <string name="plugin_test_no_results">Нет результатов</string>
     <string name="plugin_test_found_streams">Найдено %1$d потоков</string>
+
     <!-- Trakt errors -->
     <string name="trakt_error_code_expired">Код устройства устарел. Начните заново.</string>
     <string name="trakt_error_code_used">Код устройства уже использован. Начните заново.</string>
     <string name="trakt_error_denied">Авторизация отклонена в Trakt.</string>
+
     <!-- Account errors -->
     <string name="account_error_signin_required">Сначала войдите в аккаунт.</string>
+
     <!-- Search errors -->
     <string name="search_error_no_catalogs">В установленных аддонах нет каталогов для поиска</string>
+
     <!-- Home errors -->
     <string name="home_error_no_catalog_addons">Нет установленных аддонов каталогов</string>
+
     <!-- Player errors -->
     <string name="player_error_no_stream_url">URL потока не предоставлен</string>
+
     <!-- Playback subtitle settings -->
     <string name="subtitle_style_weight">Вес</string>
+
     <!-- Plugin screen -->
     <string name="plugin_version">Версия %1$s</string>
+
     <!-- Stream screen -->
     <string name="stream_episode_label">С%1$d Э%2$d</string>
+
     <!-- Episode ratings -->
     <string name="ratings_season_label">С%1$d</string>
     <string name="ratings_episode_label">Э%1$d</string>
+
     <!-- Content descriptions -->
     <string name="cd_play">Воспроизвести</string>
     <string name="cd_pause">Пауза</string>
@@ -1438,10 +1507,12 @@
     <string name="cd_collapse">Свернуть %1$s</string>
     <string name="cd_qr_login">QR-код входа</string>
     <string name="cd_nuvio">Notflix</string>
+
     <!-- Debug -->
     <string name="debug_signin_success">Вход успешно выполнен</string>
     <string name="debug_generate_description">Сгенерированный отладкой элемент %1$s #%2$d</string>
     <string name="debug_generate_result_failed">Ошибка: %1$s</string>
+
     <!-- Collection Management -->
     <string name="collections_header">Коллекции</string>
     <string name="collections_empty">Пока нет коллекций. Создайте одну для организации ваших каталогов.</string>
@@ -1468,6 +1539,7 @@
     <string name="collections_valid_summary">%1$d коллекция(ий), %2$d папка(ок)</string>
     <string name="collections_confirm_import">Подтвердить импорт</string>
     <string name="collections_folder_count">%1$d папка(ок)</string>
+
     <!-- Collection Editor -->
     <string name="collections_editor_row_title">Название строки</string>
     <string name="collections_editor_save">Сохранить</string>
@@ -1515,8 +1587,10 @@
     <string name="collections_card_subtitle">Группируйте каталоги в папки на вашем главном экране</string>
     <string name="collections_tab_all">Все</string>
     <string name="collections_tab_combined">Объединенные</string>
+
     <string name="playback_player_auto">Авто (Лучшее для контента)</string>
     <string name="playback_player_auto_desc">ExoPlayer для фильмов и сериалов · MPV для аниме</string>
+
     <!-- Batch 1: basic types, web import strings -->
     <string name="tv_channel_continue_watching">Продолжить просмотр</string>
     <string name="type_movies">Фильмы</string>
@@ -2773,6 +2847,26 @@
     <string name="stream_test_video_bitrate">Средний битрейт видео: %1$s</string>
     <string name="stream_test_error_connection">Ошибка соединения. Возможно, ссылка на последний воспроизведённый поток устарела или недоступна. Воспроизведите видео заново и повторите попытку.</string>
 
+    <string name="settings_home_screen_rows">Ряды главного экрана</string>
+    <string name="settings_home_screen_rows_subtitle">Выберите порядок рядов на главном экране</string>
+    <string name="music_downloads_channel_name">"Загрузка музыки"</string>
+    <string name="music_party_channel_name">"Музыкальная вечеринка"</string>
+    <string name="about_update_optimize_install_subtitle">"Более быстрый первый запуск после обновления, но приложение закрывается примерно на минуту во время установки. Выключите, чтобы вместо этого использовать экран установщика Android."</string>
+    <string name="about_update_optimize_install_title">"Оптимизация обновлений во время установки"</string>
+    <string name="addon_tracking_consent_body">"%1$s — это дополнение для отслеживания. Notflix будет отправлять на него ваши действия: что вы воспроизводите, приостанавливаете и останавливаете с указанием позиции воспроизведения, что вы добавляете в свою библиотеку или удаляете из нее, а также что вы отмечаете как просмотренное или непросмотренное. Эти данные покидают Notflix и обрабатываются разработчиком дополнения и службой, к которой оно подключается."</string>
+    <string name="addon_tracking_consent_cancel">"Отмена"</string>
+    <string name="addon_tracking_consent_checkbox">"Я согласен поделиться своей историей просмотра и библиотекой с этим дополнением"</string>
+    <string name="addon_tracking_consent_checked">"Проверено"</string>
+    <string name="addon_tracking_consent_install">"Установить"</string>
+    <string name="addon_tracking_consent_title">"Аддон отслеживания"</string>
+    <string name="addon_tracking_consent_unchecked">"Не проверено"</string>
+    <string name="library_empty_local_hint">"Измените фильтры или начните сохранять избранное, чтобы увидеть их здесь."</string>
+    <string name="library_empty_simkl_hint">"Измените фильтры или используйте + в деталях, чтобы добавить элементы в статус Simkl."</string>
+    <string name="library_empty_title">"Нет элементов для отображения"</string>
+    <string name="library_empty_trakt_hint">"Измените фильтры или используйте + в деталях, чтобы добавить элементы в список или списки наблюдения."</string>
+    <string name="sub_outline_width">"Ширина контура"</string>
+    <string name="update_ready_closes">"Загрузка завершена. Приложение закрывается во время установки обновления, что может занять минуту. После этого откройте его снова."</string>
+    <string name="update_ready_closes_and_reopens">"Загрузка завершена. Приложение закрывается во время установки обновления и открывается снова само по себе, что может занять минуту."</string>
     <string name="autoplay_priority_audio_languages_title">Языки аудио</string>
     <string name="autoplay_priority_audio_languages_desc">Выберите один или несколько языков. Если ничего не выбрано, принимается любой язык.</string>
     <string name="autoplay_priority_audio_languages_any">Любой</string>
@@ -2849,26 +2943,6 @@
     <string name="notflix_billboard_info_description">Подробнее: %1$s</string>
     <string name="notflix_billboard_select">Выберите название %1$d из %2$d</string>
     <string name="playback_unavailable_message">Ни одно дополнение источников не может воспроизвести этот контент. Установите его в Настройки › Дополнения (руководства на r/NotflixTV).</string>
-    <string name="settings_home_screen_rows">Ряды главного экрана</string>
-    <string name="settings_home_screen_rows_subtitle">Выберите порядок рядов на главном экране</string>
-    <string name="music_downloads_channel_name">"Загрузка музыки"</string>
-    <string name="music_party_channel_name">"Музыкальная вечеринка"</string>
-    <string name="about_update_optimize_install_subtitle">"Более быстрый первый запуск после обновления, но приложение закрывается примерно на минуту во время установки. Выключите, чтобы вместо этого использовать экран установщика Android."</string>
-    <string name="about_update_optimize_install_title">"Оптимизация обновлений во время установки"</string>
-    <string name="addon_tracking_consent_body">"%1$s — это дополнение для отслеживания. Notflix будет отправлять на него ваши действия: что вы воспроизводите, приостанавливаете и останавливаете с указанием позиции воспроизведения, что вы добавляете в свою библиотеку или удаляете из нее, а также что вы отмечаете как просмотренное или непросмотренное. Эти данные покидают Notflix и обрабатываются разработчиком дополнения и службой, к которой оно подключается."</string>
-    <string name="addon_tracking_consent_cancel">"Отмена"</string>
-    <string name="addon_tracking_consent_checkbox">"Я согласен поделиться своей историей просмотра и библиотекой с этим дополнением"</string>
-    <string name="addon_tracking_consent_checked">"Проверено"</string>
-    <string name="addon_tracking_consent_install">"Установить"</string>
-    <string name="addon_tracking_consent_title">"Аддон отслеживания"</string>
-    <string name="addon_tracking_consent_unchecked">"Не проверено"</string>
-    <string name="library_empty_local_hint">"Измените фильтры или начните сохранять избранное, чтобы увидеть их здесь."</string>
-    <string name="library_empty_simkl_hint">"Измените фильтры или используйте + в деталях, чтобы добавить элементы в статус Simkl."</string>
-    <string name="library_empty_title">"Нет элементов для отображения"</string>
-    <string name="library_empty_trakt_hint">"Измените фильтры или используйте + в деталях, чтобы добавить элементы в список или списки наблюдения."</string>
-    <string name="sub_outline_width">"Ширина контура"</string>
-    <string name="update_ready_closes">"Загрузка завершена. Приложение закрывается во время установки обновления, что может занять минуту. После этого откройте его снова."</string>
-    <string name="update_ready_closes_and_reopens">"Загрузка завершена. Приложение закрывается во время установки обновления и открывается снова само по себе, что может занять минуту."</string>
     <string name="settings_p2p_cache_memory_only">Только память</string>
     <string name="settings_p2p_cache_memory_only_description">Данные торрента остаются в ОЗУ и никогда не записываются в хранилище. При перемотке назад они загружаются заново.</string>
     <string name="subtitle_style_customize_ass">Настроить стиль ASS/SSA</string>

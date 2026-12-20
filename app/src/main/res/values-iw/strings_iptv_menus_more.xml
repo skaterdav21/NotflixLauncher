@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_mx_view_posters">פוסטרים</string>
+    <string name="iptv_mx_view_list">רשימה</string>
+    <string name="iptv_mx_view_cards">כרטיסים</string>
+    <string name="iptv_mx_view_label">תצוגה: %1$s</string>
+    <string name="iptv_mx_show_more">הצגת עוד %1$d</string>
+    <string name="iptv_mx_ch_line">ערוץ: %1$s</string>
+    <string name="iptv_mx_tag_playing">מתנגן</string>
+    <string name="iptv_mx_watching">בצפייה</string>
+    <string name="iptv_mx_channels">"ערוצים"</string>
+    <string name="iptv_mx_a11y_playing">מנגן</string>
+</resources>

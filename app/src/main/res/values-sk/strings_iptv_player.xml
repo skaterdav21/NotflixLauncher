@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gear_add_multiview">Pridať do Multiview</string>
+    <string name="iptv_gear_hide_channel">Skryť kanál</string>
+    <string name="iptv_gear_previous_channel">Predchádzajúci kanál</string>
+    <string name="iptv_gear_reload_stream">Znova načítať stream</string>
+    <string name="iptv_gear_screen_size">Veľkosť obrazovky</string>
+    <string name="iptv_gear_sleep_timer">Časovač vypnutia</string>
+    <string name="iptv_gear_stream_info">Informácie o streame</string>
+    <string name="iptv_player_ok_to_play_now_back_to_stop">OK prehrať teraz · Späť pre zastavenie</string>
+    <string name="iptv_player_rec">● NAHRÁVA SA</string>
+    <string name="iptv_player_audio">Zvuk</string>
+    <string name="iptv_player_subtitles">Titulky</string>
+    <string name="iptv_player_no_tracks_available">Nie sú k dispozícii žiadne stopy</string>
+    <string name="iptv_player_off">Vypnuté</string>
+    <string name="iptv_player_backups">Zálohy</string>
+    <string name="iptv_player_watching">Sledujem</string>
+    <string name="iptv_player_stops_playback_after">Zastaví prehrávanie po</string>
+    <string name="iptv_player_tv_guide">TV sprievodca</string>
+    <string name="iptv_player_no_channels_here_yet">Zatiaľ tu nie sú žiadne kanály</string>
+    <string name="iptv_player_watching_caps">SLEDUJEM</string>
+    <string name="iptv_player_clear">Vymazať</string>
+    <string name="iptv_player_close">Zavrieť</string>
+    <string name="iptv_player_no_program_information">Žiadne info o programe</string>
+    <string name="iptv_player_live">NAŽIVO</string>
+    <string name="iptv_player_no_program_information_for_this_channel">Žiadne info o programe pre tento kanál</string>
+    <string name="iptv_player_up_next_in">Ďalej o %1$d</string>
+    <string name="iptv_player_notice_pause_failed">Tento kanál sa nedal nahrať na pozastavenie, takže je späť naživo</string>
+    <string name="iptv_player_notice_switched_same_game">%1$s práve teraz nefunguje. Prepnulo sa na %2$s, vysiela rovnaký zápas.</string>
+    <string name="iptv_player_notice_thumbs_paused">Náhľady pri posúvaní pozastavené, aby prehrávanie zostalo plynulé (málo pamäte)</string>
+    <string name="iptv_player_a11y_play">Prehrať</string>
+    <string name="iptv_player_a11y_pause">Pozastaviť</string>
+    <string name="iptv_player_game">Zápas</string>
+    <string name="iptv_player_a11y_sources">Zdroje</string>
+    <string name="iptv_player_a11y_pinned">Pripnuté</string>
+    <string name="iptv_player_a11y_bell">Zazvoniť na zvonček</string>
+    <string name="iptv_player_a11y_bell_on">Zvonček zapnutý</string>
+    <string name="iptv_player_a11y_back">Späť</string>
+</resources>

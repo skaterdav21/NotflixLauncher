@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gp_record_until">Felvétel eddig:</string>
+    <string name="iptv_gp_sleep_hint">Leállítja a lejátszást ennyi idő után:</string>
+    <string name="iptv_gp_audio_hint">Erre a csatornára vonatkozik</string>
+    <string name="iptv_gp_record_hint">Tartsd lenyomva a Felvétel gombot a kihagyáshoz</string>
+    <string name="iptv_gp_record_time_hint">◀ ▶ az idő módosítása</string>
+    <string name="iptv_gp_more_captions">További feliratsávok</string>
+    <string name="iptv_gp_until_i_stop">Amíg le nem állítom</string>
+    <string name="iptv_gp_my_groups">\"Csoportjaim\"</string>
+    <string name="iptv_gp_first_list">Első lista</string>
+    <string name="iptv_gp_last_used">Legutóbb használt</string>
+    <string name="iptv_gp_playlist_group">%1$s · lejátszási lista csoportja</string>
+    <string name="iptv_gp_your_group">Saját csoportod</string>
+    <string name="iptv_gp_group_not_found">Csoport nem található</string>
+    <string name="iptv_gp_not_in_playlists">Jelenleg nincs a lejátszási listáidban</string>
+</resources>

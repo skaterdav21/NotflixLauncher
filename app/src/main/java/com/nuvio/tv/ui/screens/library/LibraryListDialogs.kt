@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.library
 
+import com.nuvio.tv.ui.util.tryRequestFocus
 import android.view.KeyEvent as AndroidKeyEvent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -80,7 +81,7 @@ internal fun ManageListsDialog(
     LaunchedEffect(personalTabs.size, pending) {
         if (pending) return@LaunchedEffect
         val target = firstFocusRequester
-        val focused = runCatching { target.requestFocus() }.isSuccess
+        val focused = target.tryRequestFocus()
         if (!focused) {
             delay(16)
             runCatching { target.requestFocus() }

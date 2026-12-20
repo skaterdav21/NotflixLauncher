@@ -1,6 +1,8 @@
 package com.nuvio.tv.launcher
 
 import android.content.Context
+import androidx.compose.ui.res.stringResource
+import com.nuvio.tv.R
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -95,7 +97,7 @@ fun MenuNameButton(id: String, pages: PinnedPages) {
             .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { editing = true },
         contentAlignment = Alignment.Center
     ) {
-        Icon(Icons.Default.Edit, contentDescription = "Rename in the side menu", tint = focusedTextColor(focused), modifier = Modifier.size(20.dp))
+        Icon(Icons.Default.Edit, contentDescription = stringResource(R.string.launcher_mx_menu_rename_a11y), tint = focusedTextColor(focused), modifier = Modifier.size(20.dp))
     }
     if (editing) MenuNameDialog(pages.name(id), onSave = { pages.rename(id, it) }, onDismiss = { editing = false })
 }
@@ -106,7 +108,7 @@ private fun MenuNameDialog(current: String, onSave: (String?) -> Unit, onDismiss
     var text by remember { mutableStateOf(current) }
     val field = remember { FocusRequester() }
     LaunchedEffect(Unit) { runCatching { field.requestFocus() } }
-    NuvioDialog(onDismiss = onDismiss, title = "Name in the Side Menu", width = 460.dp) {
+    NuvioDialog(onDismiss = onDismiss, title = stringResource(R.string.launcher_mx_menu_name_title), width = 460.dp) {
         androidx.compose.foundation.text.BasicTextField(
             value = text,
             onValueChange = { text = it.take(24) },
@@ -122,9 +124,9 @@ private fun MenuNameDialog(current: String, onSave: (String?) -> Unit, onDismiss
                 .background(NuvioTheme.colors.BackgroundCard)
                 .padding(14.dp)
         )
-        DialogButton("Save") { onSave(text); onDismiss() }
-        DialogButton("Use the App's Name") { onSave(null); onDismiss() }
-        DialogButton("Close", onDismiss)
+        DialogButton(stringResource(R.string.launcher_mx_save)) { onSave(text); onDismiss() }
+        DialogButton(stringResource(R.string.launcher_mx_use_app_name)) { onSave(null); onDismiss() }
+        DialogButton(stringResource(R.string.launcher_mx_close), onDismiss)
     }
 }
 

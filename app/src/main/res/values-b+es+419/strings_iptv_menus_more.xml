@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_mx_view_posters">Pósteres</string>
+    <string name="iptv_mx_view_list">Lista</string>
+    <string name="iptv_mx_watching">Viendo</string>
+    <string name="iptv_mx_channels">Canales</string>
+    <string name="iptv_mx_a11y_playing">Reproduciendo</string>
+</resources>

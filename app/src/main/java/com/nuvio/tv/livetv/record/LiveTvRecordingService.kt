@@ -14,6 +14,7 @@ import android.os.PowerManager
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import com.nuvio.tv.R
+import com.nuvio.tv.core.util.withAppLocale
 
 /**
  * Keeps recordings going while the app is in the background: a foreground service (Android
@@ -53,11 +54,14 @@ class LiveTvRecordingService : Service() {
     private var wakeLock: PowerManager.WakeLock? = null
     private var wifiLock: WifiManager.WifiLock? = null
 
+    /** The notification's text in the app's language. */
+    private fun text(id: Int): String = withAppLocale().getString(id)
+
     override fun onCreate() {
         super.onCreate()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val channel = NotificationChannel(CHANNEL_ID, "Recordings", NotificationManager.IMPORTANCE_LOW).apply {
-                description = "Shown while Live TV is recording"
+            val channel = NotificationChannel(CHANNEL_ID, text(R.string.iptv_rec_notif_channel), NotificationManager.IMPORTANCE_LOW).apply {
+                description = text(R.string.iptv_rec_notif_channel_desc)
                 setShowBadge(false)
                 setSound(null, null)
             }
@@ -69,7 +73,7 @@ class LiveTvRecordingService : Service() {
         scanNotification = intent?.getBooleanExtra("commercialScan", false) == true
         val notification: Notification = NotificationCompat.Builder(this, CHANNEL_ID)
             .setContentTitle(getString(R.string.app_name))
-            .setContentText(if (scanNotification) getString(R.string.iptv_dvr_scanning) else "Recording Live TV")
+            .setContentText(text(if (scanNotification) R.string.iptv_dvr_scanning else R.string.iptv_rec_notif_recording))
             .setSmallIcon(android.R.drawable.ic_media_play)
             .setOngoing(true)
             .setPriority(NotificationCompat.PRIORITY_LOW)

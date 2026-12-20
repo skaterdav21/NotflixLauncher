@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_mr_today">Hoy</string>
+    <string name="iptv_mr_tomorrow">Mañana</string>
+    <string name="iptv_mr_name">Nombre</string>
+</resources>

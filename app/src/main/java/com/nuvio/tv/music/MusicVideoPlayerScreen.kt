@@ -1,6 +1,7 @@
 package com.nuvio.tv.music
 
 import android.graphics.Color as AndroidColor
+import com.nuvio.tv.ui.util.tryRequestFocus
 import android.content.Context
 import android.view.LayoutInflater
 import androidx.activity.compose.BackHandler
@@ -305,7 +306,7 @@ internal fun MusicVideoPlayerScreen(
             // starts. Retrying also avoids leaving the remote on the bare surface.
             repeat(4) {
                 withFrameNanos { }
-                if (runCatching { playFocus.requestFocus() }.isSuccess) return@LaunchedEffect
+                if (playFocus.tryRequestFocus()) return@LaunchedEffect
             }
         } else {
             // The buttons leave the composition while hidden, taking the focus with them.
@@ -756,7 +757,7 @@ private fun MiniVideoPlayerSurface(
     LaunchedEffect(Unit) {
         repeat(4) {
             withFrameNanos { }
-            if (runCatching { expandFocus.requestFocus() }.isSuccess) return@LaunchedEffect
+            if (expandFocus.tryRequestFocus()) return@LaunchedEffect
         }
     }
     BackHandler(enabled = miniHasFocus) { onExitFocus() }

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_mx_view_posters">போஸ்டர்கள்</string>
+    <string name="iptv_mx_view_list">பட்டியல்</string>
+    <string name="iptv_mx_view_cards">அட்டைகள்</string>
+    <string name="iptv_mx_view_label">காட்சி: %1$s</string>
+    <string name="iptv_mx_show_more">மேலும் %1$d காட்டவும்</string>
+    <string name="iptv_mx_ch_line">சே: %1$s</string>
+    <string name="iptv_mx_tag_playing">இயங்குகிறது</string>
+    <string name="iptv_mx_watching">பார்த்துக்கொண்டிருக்கிறது</string>
+    <string name="iptv_mx_channels">சேனல்கள்</string>
+    <string name="iptv_mx_a11y_playing">இயங்குகிறது</string>
+</resources>

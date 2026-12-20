@@ -6,6 +6,13 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import com.nuvio.tv.core.player.cacheFrameRate
+import com.nuvio.tv.core.player.clearFrameRateCache
+import com.nuvio.tv.core.player.extractorProbeHeaders
+import com.nuvio.tv.core.player.getCachedFrameRate
+import com.nuvio.tv.core.player.shouldUseNextLibProbe
+import com.nuvio.tv.core.player.snapToStandardRate
+import com.nuvio.tv.core.player.streamHeadersForAfrProbe
 
 /**
  * Policy-level tests for AFR preflight behaviour that can be verified without

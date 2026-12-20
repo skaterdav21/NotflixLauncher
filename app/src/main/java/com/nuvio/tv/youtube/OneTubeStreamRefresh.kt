@@ -19,6 +19,10 @@ object OneTubeStreamRefresh {
 
         /** Looks [videoId] up again, after dropping its cached links. Null when nothing playable came back. */
         suspend fun refresh(videoId: String): YtPlayable?
+
+        /** Looks [videoId] up, using the cached links when they are still fresh. */
+        suspend fun lookup(videoId: String): Result<YtPlayable> =
+            refresh(videoId)?.let { Result.success(it) } ?: Result.failure(IllegalStateException("No stream for $videoId"))
     }
 
     /** How many times one video may be refreshed within [ATTEMPT_WINDOW_MS]. */
@@ -88,8 +92,11 @@ object OneTubeStreamRefresh {
         return sources.lastOrNull()?.refresh(videoId)
     }
 
+    /** Looks [videoId] up through the newest view model, without marking any client refused. Null when none is open. */
+    suspend fun lookup(videoId: String): Result<YtPlayable>? = sources.lastOrNull()?.lookup(videoId)
+
     /** The line added under a OneTube playback error, naming the client, so a screenshot says which one failed. */
-    fun errorDetail(videoId: String): String? = clientFor(videoId)?.let { "OneTube client: $it" }
+    fun errorDetail(videoId: String): String? = clientFor(videoId)?.let { "nuTube client: $it" }
 
     internal fun resetForTest() {
         sources.clear()

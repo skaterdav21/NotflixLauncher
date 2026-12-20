@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_bar_poster">Plakát</string>
+    <string name="iptv_bar_channel">Název a logo kanálu</string>
+    <string name="iptv_bar_group">Název skupiny</string>
+    <string name="iptv_bar_group_hint">Na liště a v seznamech záloh</string>
+    <string name="iptv_bar_tags">Značky</string>
+    <string name="iptv_bar_tags_hint">Živě, kvalita, zvuk, zpětné sledování</string>
+    <string name="iptv_bar_description">Popis</string>
+    <string name="iptv_bar_progress">Lišta postupu</string>
+    <string name="iptv_bar_progress_hint">Vždy zobrazeno při pozastavení</string>
+    <string name="iptv_bar_clock">Hodiny</string>
+    <string name="iptv_bar_up_next">Další</string>
+    <string name="iptv_bar_quick_tab">Záložka rychlých kanálů</string>
+    <string name="iptv_bar_quick_tab_hint">Záložka pod lištou (▼ ji otevře)</string>
+    <string name="iptv_bar_bell">Zvonek</string>
+    <string name="iptv_bar_bell_hint">Sledovat pořad, nebo dát film do Kalendáře</string>
+    <string name="iptv_bar_tag_live">● ŽIVĚ</string>
+    <string name="iptv_bar_tag_catchup">ZPĚTNÉ SLEDOVÁNÍ</string>
+    <string name="iptv_bar_tag_paused">POZASTAVENÉ ŽIVÉ</string>
+    <string name="iptv_bar_up_next_heading">DALŠÍ</string>
+    <string name="iptv_bar_mv_back_all">Zpět: všechna okna</string>
+    <string name="iptv_bar_mv_hold_full">Podržte OK: celá obrazovka</string>
+    <string name="iptv_bar_mv_pick_game_again">OK: vybrat jiný zápas</string>
+    <string name="iptv_bar_mv_try_next">OK: zkusit jiný stream · Další: %1$s</string>
+    <string name="iptv_bar_mv_try_next_more">OK: zkusit jiný stream · Další: %1$s · ještě %2$d</string>
+    <string name="iptv_bar_mv_pick_game">OK pro výběr zápasu</string>
+    <string name="iptv_bar_mv_pick_channel">OK pro výběr kanálu</string>
+    <string name="iptv_bar_mv_sports">SPORT</string>
+    <string name="iptv_bar_mv_streams">Streamy</string>
+    <string name="iptv_bar_mv_all_panes">Všechna okna</string>
+    <string name="iptv_bar_mv_full_screen">Celá obrazovka</string>
+    <string name="iptv_bar_catchup">Archiv</string>
+    <string name="iptv_bar_mv_exit">Ukončit</string>
+    <string name="iptv_bar_tied">shodně</string>
+</resources>

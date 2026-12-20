@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_cx_all">"Alle"</string>
+    <string name="iptv_cx_ok_sports">OK  In Sports öffnen</string>
+    <string name="iptv_cx_ok_live">OK  Live TV-Optionen</string>
+    <string name="iptv_cx_ok_show">OK  Sendungsseite</string>
+    <string name="iptv_cx_bell_on">Glocke an</string>
+</resources>

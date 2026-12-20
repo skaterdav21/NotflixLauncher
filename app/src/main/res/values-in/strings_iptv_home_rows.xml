@@ -117,4 +117,6 @@
     <string name="home_rows_recordings_title">"Rekaman"</string>
     <string name="home_rows_pick_recordings_hint">"Acara yang Anda rekam dari Live TV, terbaru dulu"</string>
     <string name="home_rows_options_saved_subtitle">"Baris tersimpan"</string>
+    <string name="iptv_home_row_live_tv">\"Live TV\"</string>
+    <string name="iptv_home_row_next">"Berikutnya: %1$s %2$s"</string>
 </resources>

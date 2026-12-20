@@ -171,7 +171,6 @@
     <string name="sharing_f_shared_livetv_app_icon_color">অ্যাপ আইকনের রঙ</string>
     <string name="sharing_f_profile_theme_settings_selected_theme">@string/appearance_color_theme</string>
     <string name="sharing_f_profile_theme_settings_custom_theme_colors">কাস্টম থিম রঙ</string>
-    <string name="sharing_f_shared_livetv_app_icon_iptv_branding">অ্যাপ আইকনে IPTV ব্র্যান্ডিং</string>
     <string name="sharing_f_shared_app_locale_locale_tag">@string/appearance_language</string>
     <string name="sharing_f_profile_theme_settings_selected_font">@string/sub_font</string>
     <string name="sharing_f_profile_theme_settings_settings_ui_style">@string/appearance_settings_style</string>

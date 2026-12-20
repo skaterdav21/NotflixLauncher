@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_quick_channels_title">Canais rápidos</string>
+    <string name="iptv_quick_channels_built_in">Embutida</string>
+    <string name="iptv_vod_sort_recently_added">Adicionados Recentemente</string>
+    <string name="iptv_vod_sort_shuffle">Aleatório</string>
+</resources>

@@ -32,8 +32,6 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.SQLiteMode
-import kotlin.coroutines.Continuation
-import kotlin.coroutines.intrinsics.suspendCoroutineUninterceptedOrReturn
 
 /**
  * Exercises the actual repository projections before matching. Passing both cards straight to
@@ -52,6 +50,7 @@ class SportsKnownChannelsTest {
     private lateinit var followsJson: MutableStateFlow<String>
 
     @Before fun createFixture() {
+        SportsStrings.init(RuntimeEnvironment.getApplication()) // match reasons come from the app's strings
         previousOnDemand = BackgroundWork.onDemandPlaying.value
         BackgroundWork.onDemandPlaying.value = false
         previousScores = SportsLive.byChannel.value
@@ -190,8 +189,7 @@ class SportsKnownChannelsTest {
         @Suppress("UNCHECKED_CAST")
         val reminderContext = field("reminderContext").get(repository) as StateFlow<List<SportsEvent>>
         withTimeout(10_000) { reminderContext.first { it.any { event -> event.id == fixture.imported.id } } }
-        val required = SportsRepository::class.java.getDeclaredMethod("requiredDuringPlayback")
-            .apply { isAccessible = true }.invoke(repository) as Set<*>
+        val required = repository.requiredDuringPlayback()
         assertTrue(required.contains(fixture.imported.leagueId))
         assertEquals(listOf(fixture.guide.id), repository.events.value.map { it.id })
         assertEquals(listOf(fixture.guide.id), repository.known.value.map { it.id })
@@ -217,6 +215,7 @@ class SportsKnownChannelsTest {
         every { preferences.userState } returns MutableStateFlow(LiveUserState())
         every { preferences.sportsSettingsJson } returns MutableStateFlow(settings.toJson())
         every { preferences.sportsMineJson } returns followsJson
+        every { preferences.sportsShowInSidebar } returns MutableStateFlow<Boolean?>(null) // no per-profile choice
         val channels = mockk<LiveTvChannelStore>()
         every { channels.displayChannels } returns MutableStateFlow(listOf(channel))
         repository = SportsRepository(
@@ -266,11 +265,8 @@ class SportsKnownChannelsTest {
         )
     }
 
-    private suspend fun runQuickMatch(): Unit = suspendCoroutineUninterceptedOrReturn { continuation ->
-        val method = SportsRepository::class.java.getDeclaredMethod(
-            "runMatch", Boolean::class.javaPrimitiveType, Continuation::class.java
-        ).apply { isAccessible = true }
-        method.invoke(repository, true, continuation)
+    private suspend fun runQuickMatch() {
+        repository.runMatch(true)
     }
 
     private suspend fun awaitMatches(eventId: String): Map<String, List<ChannelMatch>> = withTimeout(10_000) {

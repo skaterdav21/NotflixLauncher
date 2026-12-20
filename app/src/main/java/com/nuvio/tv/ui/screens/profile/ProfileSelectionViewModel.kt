@@ -18,6 +18,7 @@ import com.nuvio.tv.domain.model.CosmeticEntitlement
 import com.nuvio.tv.domain.model.UserProfile
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -34,6 +35,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 /** M52: outcome of an age-limit change, enforced by [ProfileSelectionViewModel.setAgeLimit]. */
@@ -404,10 +406,14 @@ class ProfileSelectionViewModel @Inject constructor(
 
     fun deleteProfile(id: Int) {
         viewModelScope.launch {
-            runCatching { liveTvPreferences.stopMatching(id, keepCopy = false) }
-            profileManager.deleteProfile(id)
-            profileSyncService.deleteProfileData(id)
-            profileSyncService.pushToRemote()
+            // Not cancellable as a whole: Back mid-delete cancels this scope, and a delete that stops after
+            // its local half leaves the profile on the server, so the next pull lists it again, empty.
+            withContext(NonCancellable) {
+                runCatching { liveTvPreferences.stopMatching(id, keepCopy = false) }
+                profileManager.deleteProfile(id)
+                profileSyncService.deleteProfileData(id)
+                profileSyncService.pushToRemote()
+            }
             refreshProfilePinStates()
         }
     }

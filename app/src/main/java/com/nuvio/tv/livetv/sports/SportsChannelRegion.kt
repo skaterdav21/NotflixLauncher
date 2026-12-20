@@ -1,5 +1,7 @@
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.ui.theme.NuvioColors
+
 import androidx.compose.foundation.border
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -151,17 +153,17 @@ internal fun RegionButton(choice: String, modifier: Modifier = Modifier, onClick
         ChannelRegions.shortName(choice) + "  ▾",
         modifier = modifier
             .clip(shape)
-            .background(if (choice.isNotBlank()) Color.White.copy(alpha = 0.14f) else SportsLook.Card)
+            .background(if (choice.isNotBlank()) NuvioColors.TextPrimary.copy(alpha = 0.14f) else SportsLook.Card)
             .border(
                 if (focused) NuvioTheme.focusRing.border(2.dp)
-                else androidx.compose.foundation.BorderStroke(1.dp, if (choice.isNotBlank()) Color.White.copy(alpha = 0.35f) else SportsLook.Border),
+                else androidx.compose.foundation.BorderStroke(1.dp, if (choice.isNotBlank()) NuvioColors.TextPrimary.copy(alpha = 0.35f) else SportsLook.Border),
                 shape
             )
             .onFocusChanged { focused = it.isFocused }
             .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 7.dp),
-        color = Color.White,
-        size = 12.sp, weight = FontWeight.ExtraBold
+        color = NuvioColors.TextPrimary,
+        size = SportsType.Small, weight = FontWeight.ExtraBold
     )
 }
 
@@ -177,10 +179,10 @@ internal fun RegionDialog(
     val selected = remember { FocusRequester() }
     fun count(n: Int) = sportsText(R.string.sportsui_channels_count, n)
     SportsDialog(onDismiss = onDismiss, width = 520.dp) {
-        LiveText(sportsText(R.string.sportsui_channels_from), color = Color.White, size = 20.sp, weight = FontWeight.Bold)
+        LiveText(sportsText(R.string.sportsui_channels_from), color = NuvioColors.TextPrimary, size = SportsType.Large, weight = FontWeight.Bold)
         LiveText(
             sportsText(R.string.sportsui_region_explainer),
-            color = SportsLook.Dim, size = 12.sp, maxLines = 3
+            color = SportsLook.Dim, size = SportsType.Small, maxLines = 3
         )
         Spacer(Modifier.height(10.dp))
         SportsMenuRow(

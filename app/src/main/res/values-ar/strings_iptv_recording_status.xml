@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_rec_hevc_kept_shared">تم الاحتفاظ بالأصل: تسجيلات المجلد المشترك لا تُحوَّل على هذا التلفاز</string>
+    <string name="iptv_rec_hevc_couldnt_queue">تعذّر إضافة تحويل HEVC إلى القائمة: %1$s</string>
+    <string name="iptv_rec_hevc_storage_unavailable">التخزين غير متاح</string>
+    <string name="iptv_rec_hevc_cancelled">تم إلغاء التحويل؛ وتم الاحتفاظ بالأصل</string>
+    <string name="iptv_rec_hevc_paused">متوقف مؤقتًا: تحسين التسجيل متوقف</string>
+    <string name="iptv_rec_hevc_waiting">بانتظار توقف التشغيل والتسجيل</string>
+    <string name="iptv_rec_hevc_kept_original">تم الاحتفاظ بالأصل: %1$s</string>
+    <string name="iptv_rec_hevc_preparing">جارٍ تحضير تحويل HEVC</string>
+    <string name="iptv_rec_hevc_converting">جارٍ التحويل إلى HEVC</string>
+    <string name="iptv_rec_hevc_saved">تم توفير %1$s باستخدام HEVC</string>
+    <string name="iptv_rec_hevc_couldnt_finish">تعذّر إكمال تحويل HEVC: %1$s</string>
+    <string name="iptv_rec_hevc_conversion_failed">فشل التحويل</string>
+    <string name="iptv_rec_hevc_temp_files">تعذّرت إزالة ملفات التحويل المؤقتة؛ وتم الاحتفاظ بالأصل</string>
+    <string name="iptv_rec_hevc_why_android">يتطلب تحسين HEVC نظام Android 10 أو أحدث.</string>
+    <string name="iptv_rec_hevc_why_no_encoder">لا يحتوي هذا الجهاز على مشفّر HEVC مدعوم بالأجهزة.</string>
+    <string name="iptv_rec_hevc_why_bitrate">معدل بت الفيديو لهذا التسجيل منخفض مسبقًا أو لا يمكن قياسه.</string>
+    <string name="iptv_rec_hevc_why_resolution">لا يمكن لمشفّر HEVC بالأجهزة الحفاظ على دقة هذا التسجيل ومعدل إطاراته.</string>
+    <string name="iptv_rec_hevc_why_space">لا توجد مساحة مؤقتة كافية لتحسين هذا التسجيل بأمان.</string>
+    <string name="iptv_rec_hevc_why_verify">تعذّر التحقق من ملف MP4 المقطّع للتسجيل المحوَّل.</string>
+    <string name="iptv_rec_hevc_why_changed">تغيّر التسجيل الأصلي أثناء تحسينه.</string>
+    <string name="iptv_rec_hevc_why_not_smaller">لم يجعل HEVC هذا التسجيل أصغر بشكل ملحوظ.</string>
+    <string name="iptv_rec_hevc_why_features">تعذّر تحسين التسجيل دون فقدان ميزات.</string>
+    <string name="iptv_rec_notif_channel">"التسجيلات"</string>
+    <string name="iptv_rec_notif_channel_desc">يظهر أثناء تسجيل Live TV</string>
+    <string name="iptv_rec_notif_recording">تسجيل Live TV</string>
+</resources>

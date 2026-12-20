@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="account_server_title">Server</string>
+    <string name="account_server_subtitle">Using %1$s. Connect to a self-hosted Notflix server or switch back.</string>
+    <string name="account_server_official">the official Notflix server</string>
+</resources>

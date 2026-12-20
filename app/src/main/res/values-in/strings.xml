@@ -6,6 +6,7 @@
     <string name="type_series">Serial</string>
     <string name="type_series_plural">Serial</string>
     <string name="type_unknown">Tidak Diketahui</string>
+
     <!-- WebConfigServers -->
     <string name="web_manage_addons_title">Kelola Addon</string>
     <string name="web_manage_addons_subtitle">Kelola addon, katalog, dan koleksi</string>
@@ -95,12 +96,14 @@
     <string name="web_import_error_source_missing_trakt_id">Koleksi \"{collection}\", folder \"{folder}\", sumber {index}: ID daftar Trakt tidak ada</string>
     <string name="web_import_success">Berhasil mengimpor {count} koleksi. Periksa dan tekan Simpan Perubahan untuk menerapkan.</string>
     <string name="web_import_invalid_json">JSON tidak valid</string>
+
     <!-- HomeScreen -->
     <string name="home_no_addons">Tidak ada addon terpasang. Tambahkan satu untuk memulai.</string>
     <string name="home_no_catalog_addons">Tidak ada addon katalog terpasang. Pasang addon katalog untuk melihat konten.</string>
     <string name="auth_notice_nuvio_logged_out">Anda telah keluar dari Notflix. Silakan masuk kembali.</string>
     <string name="auth_notice_trakt_logged_out">Anda telah keluar dari Trakt. Silakan sambungkan kembali.</string>
     <string name="error_generic">Terjadi kesalahan</string>
+
     <!-- ErrorState -->
     <string name="action_retry">Coba Lagi</string>
     <string name="error_state_generic_issue">Terjadi kesalahan.</string>
@@ -108,7 +111,7 @@
     <string name="error_state_fix_retry_soon">coba lagi sebentar.</string>
     <string name="error_state_issue_no_metadata_any_addon">Detail tidak dapat dimuat karena tidak ada addon terpasang yang menyediakan metadata untuk ID ini.</string>
     <string name="error_state_fix_no_metadata_any_addon">coba addon lain, nonaktifkan \"Utamakan addon meta eksternal\" di pengaturan Tata Letak, atau pastikan addon yang terpasang mendukung ID ini.</string>
-    <string name="error_state_prefix_no_supported_metadata">Tidak ada addon terpasang yang mendukung metadata untuk </string>
+    <string name="error_state_prefix_no_supported_metadata">"Tidak ada addon terpasang yang mendukung metadata untuk "</string>
     <string name="error_state_prefix_no_addon_for_id">Tidak ada addon terpasang yang bisa menyediakan metadata untuk id=</string>
     <string name="error_state_fix_no_supported_metadata">pasang atau perbarui addon yang mendukung tipe konten ini, lalu coba lagi.</string>
     <string name="error_state_prefix_tried_meta_addons">Dicoba addon meta:</string>
@@ -135,6 +138,7 @@
     <string name="error_stream_tried_none">Mencoba addon stream: %1$s. Tidak ada yang menyediakan stream untuk id=%2$s (type=%3$s).</string>
     <string name="error_stream_tried_generic">Mencoba addon stream: %1$s. Stream tidak dapat dimuat untuk id=%2$s (type=%3$s).</string>
     <string name="error_stream_tried_issues">Mencoba addon stream: %1$s. Stream tidak dapat dimuat untuk id=%2$s (type=%3$s). Masalah: %4$s.</string>
+
     <!-- ContinueWatchingSection -->
     <string name="continue_watching">Lanjutkan Menonton</string>
     <string name="cw_upcoming">Akan Datang</string>
@@ -170,6 +174,7 @@
     <string name="catalog_from_addon">dari %1$s</string>
     <string name="action_see_all">Lihat Semua</string>
     <string name="action_load_more">Muat Lebih Banyak</string>
+
     <!-- HeroSection -->
     <string name="hero_creator">Pencipta: %1$s</string>
     <string name="hero_director">Sutradara: %1$s</string>
@@ -213,6 +218,7 @@
     <string name="detail_marked_episodes_watched">Episode ditandai sudah ditonton: %1$d</string>
     <string name="detail_marked_episodes_unwatched">Episode ditandai belum ditonton: %1$d</string>
     <string name="detail_marked_previous_watched">Episode sebelumnya ditandai sudah ditonton: %1$d</string>
+
     <!-- MetaDetailsScreen -->
     <string name="detail_btn_play">Putar</string>
     <string name="detail_btn_resume">Lanjutkan</string>
@@ -299,16 +305,19 @@
     <string name="detail_lists_subtitle">Pilih daftar yang harus menyertakan judul ini.</string>
     <string name="action_save">Simpan</string>
     <string name="action_saving">Menyimpan…</string>
+
     <!-- AppLanguage -->
     <string name="appearance_language">Bahasa Aplikasi</string>
     <string name="appearance_language_subtitle">Ganti bahasa sistem</string>
     <string name="appearance_language_system">Bawaan sistem</string>
     <string name="appearance_language_dialog_title">Pilih Bahasa</string>
     <string name="appearance_language_restart_hint">Restart aplikasi untuk menerapkan perubahan bahasa.</string>
+
     <!-- Font -->
     <string name="appearance_font">Font Aplikasi</string>
     <string name="appearance_font_subtitle">Pilih font yang Anda sukai</string>
     <string name="appearance_font_dialog_title">Pilih Font</string>
+
     <!-- ThemeSettingsScreen -->
     <string name="appearance_title">Tampilan</string>
     <string name="appearance_subtitle">Pilih tema warna, font, dan bahasa</string>
@@ -328,6 +337,7 @@
     <string name="appearance_font_and_language">Font dan Bahasa</string>
     <string name="appearance_font_and_language_subtitle">Pilih jenis huruf dan lokal yang digunakan di seluruh aplikasi</string>
     <string name="cd_selected">Dipilih</string>
+
     <!-- AboutScreen -->
     <string name="about_title">Tentang</string>
     <string name="about_subtitle">Informasi aplikasi, pembaruan, dan tautan hukum</string>
@@ -361,6 +371,7 @@
     <string name="licenses_attributions_exoplayer_body">Digunakan sebagai mesin pemutaran Android. Dilisensikan di bawah Apache License, Versi 2.0.</string>
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
     <string name="licenses_attributions_libmpv_body">Digunakan sebagai mesin pemutaran Android. Wrapper libmpv-android dilisensikan di bawah lisensi MIT; mpv/libmpv dan komponen native yang disertakan tetap menggunakan ketentuan lisensi upstream-nya.</string>
+
     <!-- SettingsScreen categories -->
     <string name="settings_experience">Pengalaman</string>
     <string name="settings_account">Akun</string>
@@ -474,6 +485,7 @@
     <string name="settings_mdblist_subtitle">Penyedia rating eksternal</string>
     <string name="settings_animeskip_subtitle">Cap waktu lewati intro/outro anime</string>
     <string name="settings_debrid_subtitle">Sumber akun cloud eksperimental</string>
+
     <!-- PlaybackSettingsScreen -->
     <string name="playback_title">Pengaturan Pemutaran</string>
     <string name="playback_subtitle">Konfigurasikan pemutaran video dan opsi subtitle</string>
@@ -484,6 +496,7 @@
     <string name="sub_opacity">Opasitas</string>
     <string name="action_none">Tidak Ada</string>
     <string name="action_close">Tutup</string>
+
     <!-- SupportersContributorsScreen -->
     <string name="supporters_contributors_back_button">Kembali ke detail</string>
     <string name="supporters_tab">Donatur</string>
@@ -506,6 +519,7 @@
     <string name="contributors_show_kofi_qr">Tampilkan QR Ko-fi</string>
     <string name="contributors_hide_kofi_qr">Sembunyikan QR Ko-fi</string>
     <string name="contributors_profile_unavailable">Tautan profil GitHub tidak tersedia.</string>
+
     <!-- PlaybackSettingsSections -->
     <string name="playback_loading_overlay">Overlay Pemuatan</string>
     <string name="playback_loading_overlay_sub">Tampilkan layar pemuatan hingga frame video pertama muncul.</string>
@@ -558,6 +572,7 @@
     <string name="playback_player_auto_desc">ExoPlayer untuk Film &amp; Serial TV · MPV untuk Anime</string>
     <string name="playback_engine_exoplayer_desc">Kompatibilitas terbaik dengan fitur Notflix saat ini.</string>
     <string name="playback_engine_mvplayer_desc">Menggunakan libmpv dengan kontrol OSD Notflix. Eksperimental.</string>
+
     <!-- PlaybackAudioSettings -->
     <string name="audio_autoplay_trailers">Putar Otomatis Trailer</string>
     <string name="audio_autoplay_trailers_sub">Putar trailer secara otomatis di layar detail setelah periode tidak aktif</string>
@@ -599,6 +614,7 @@
     <string name="audio_decoder_prefer_device_desc">Gunakan dekoder hardware bila tersedia, fallback ke FFmpeg. Disarankan untuk kebanyakan perangkat.</string>
     <string name="audio_decoder_prefer_app_desc">Gunakan dekoder FFmpeg bila tersedia. Dukungan format lebih baik tetapi penggunaan CPU lebih tinggi.</string>
     <string name="audio_decoder_controls">Mengontrol apakah dekoder hardware atau software (FFmpeg) digunakan untuk audio dan video</string>
+
     <!-- PlaybackSubtitleSettings -->
     <string name="sub_not_set">Tidak diatur</string>
     <string name="sub_forced_lang">Dipaksa</string>
@@ -672,6 +688,7 @@
     <string name="autoplay_regex_matches">Dicocokkan dengan nama/judul/deskripsi/addon/url stream. Contoh: 4K|2160p|Remux</string>
     <string name="autoplay_regex_presets">Preset</string>
     <string name="autoplay_invalid_regex">Pola regex tidak valid</string>
+
     <!-- LayoutSettingsScreen -->
     <string name="layout_title">Pengaturan Tata Letak</string>
     <string name="layout_subtitle">Sesuaikan tata letak beranda, visibilitas konten, dan perilaku poster</string>
@@ -779,6 +796,8 @@
     <string name="layout_card_radius">Radius Sudut</string>
     <string name="layout_reset_default">Setelan Bawaan</string>
     <string name="layout_custom">Kustom</string>
+
+
     <!-- MDBListSettingsScreen -->
     <string name="mdblist_title">Rating MDBList</string>
     <string name="mdblist_enable_title">Aktifkan Rating MDBList</string>
@@ -788,6 +807,7 @@
     <string name="mdblist_dialog_placeholder">Masukkan kunci API MDBList</string>
     <string name="mdblist_not_set">Tidak diatur</string>
     <string name="mdblist_invalid_api_key">Kunci API MDBList tidak valid</string>
+
     <string name="debrid_title">Layanan Debrid</string>
     <string name="debrid_subtitle">Hubungkan akun untuk akses link dan pustaka cloud</string>
     <string name="debrid_experimental_notice">Integrasi ini masih bersifat eksperimental dan dapat dipertahankan, diubah, atau dihapus di sewaktu-waktu.</string>
@@ -864,12 +884,14 @@
     <string name="debrid_stream_release_groups_required">Grup rilis wajib</string>
     <string name="debrid_stream_release_groups_excluded">Grup rilis dikeciualikan</string>
     <string name="debrid_stream_release_groups_input_subtitle">Masukkan satu grup per baris.</string>
+
     <string name="debrid_formatter_title">Editor Web</string>
     <string name="debrid_formatter_subtitle">Konfigurasikan tampilan sumber, filter, dan pengurutan dari perangkat lain.</string>
     <string name="debrid_formatter_configure">Buka editor web</string>
     <string name="debrid_formatter_reset_title">Atur ulang format</string>
     <string name="debrid_formatter_reset_subtitle">Kembalikan format ke setelan bawaan.</string>
     <string name="debrid_formatter_qr_instruction">Pindai kode QR ini di ponsel Anda untuk mengonfigurasi pengaturan sumber Debrid.</string>
+
     <!-- Anime-Skip -->
     <string name="animeskip_title">Anime Skip</string>
     <string name="animeskip_subtitle">Konfigurasikan Client ID Anime Skip Anda untuk lewati intro/outro anime</string>
@@ -882,6 +904,7 @@
     <string name="animeskip_dialog_placeholder">Masukkan Client ID</string>
     <string name="animeskip_invalid_client_id">Client ID tidak valid</string>
     <string name="action_clear">Hapus</string>
+
     <!-- TmdbSettingsScreen -->
     <string name="tmdb_title">Pengayaan TMDB</string>
     <string name="tmdb_subtitle">Pilih bidang metadata mana yang harus berasal dari TMDB</string>
@@ -913,7 +936,9 @@
     <string name="tmdb_more_like_this_subtitle">Backdrop rekomendasi TMDB di halaman detail</string>
     <string name="tmdb_collections_title">Koleksi</string>
     <string name="tmdb_collections_subtitle">Koleksi film TMDB dalam urutan rilis</string>
+
     <string name="tmdb_language_dialog_title">Bahasa TMDB</string>
+
     <!-- TraktScreen -->
     <string name="trakt_description">Sinkronkan daftar tonton, progres menonton, lanjutkan menonton, scrobble, dan daftar pribadi dengan Trakt.</string>
     <string name="trakt_connected_as">Terhubung sebagai %1$s</string>
@@ -964,6 +989,7 @@
     <string name="trakt_cw_window_subtitle">Pilih seberapa banyak aktivitas Trakt yang harus muncul di lanjutkan menonton.</string>
     <string name="trakt_all_history">Semua riwayat</string>
     <string name="trakt_days_format">%1$d hari</string>
+
     <!-- DebugSettingsScreen -->
     <string name="debug_title">Debug</string>
     <string name="debug_subtitle">Alat pengembang dan tanda fitur (hanya build debug)</string>
@@ -991,6 +1017,7 @@
     <string name="debug_generate_library_placeholder">Jumlah item</string>
     <string name="debug_generate_library_button">Buat</string>
     <string name="debug_generating_library">Membuat\u2026</string>
+
     <!-- ProfileSettingsContent -->
     <string name="profile_title">Profil</string>
     <string name="profile_subtitle">Kelola profil pengguna untuk akun ini</string>
@@ -1038,6 +1065,8 @@
     <string name="profile_pin_overlay_mismatch">PIN tidak cocok. Masukkan PIN baru lagi.</string>
     <string name="profile_pin_overlay_forgot_hint">Lupa PIN? Setel ulang dari akun Notflix Anda di situs web nuvio.</string>
     <string name="profile_pin_overlay_back_hint">Tekan kembali untuk membatalkan</string>
+
+
     <!-- Essential addon setup wizard -->
     <string name="essential_addon_setup_title">Siapkan add-on</string>
     <string name="essential_addon_setup_subtitle">Pasang satu add-on untuk mulai streaming. Anda bisa menambahkan lebih banyak nanti dari Addon.</string>
@@ -1084,6 +1113,7 @@
     <string name="addon_refresh_done_subtitle">Addon baru saja diperbarui</string>
     <string name="addon_pending_collections_updated">Koleksi diperbarui</string>
     <string name="addon_pending_collections_replace">%1$d koleksi akan menggantikan koleksi saat ini</string>
+
     <!-- CatalogOrderScreen -->
     <string name="catalog_order_title">Susun Ulang Katalog Beranda</string>
     <string name="catalog_order_subtitle">Ini mengontrol urutan baris katalog di Beranda (Klasik + Modern + Grid).</string>
@@ -1093,6 +1123,8 @@
     <string name="catalog_order_disabled_on_home">Dinonaktifkan di Beranda</string>
     <string name="catalog_order_enable">Aktifkan</string>
     <string name="catalog_order_disable">Nonaktifkan</string>
+
+
     <!-- StreamScreen -->
     <string name="stream_retry">Coba Lagi</string>
     <string name="stream_no_streams">Tidak ada stream ditemukan</string>
@@ -1115,6 +1147,7 @@
     <string name="stream_player_internal">Internal</string>
     <string name="stream_player_external">Eksternal</string>
     <string name="stream_filter_all">Semua</string>
+
     <!-- PlayerScreen -->
     <string name="player_no_external_player">Tidak ada pemutar eksternal ditemukan</string>
     <string name="player_loading_preparing">Mempersiapkan stream…</string>
@@ -1141,6 +1174,7 @@
     <string name="subtitle_timing_press_back_cancel">Tekan Kembali untuk membatalkan</string>
     <string name="subtitle_timing_captured_at">Ditangkap pada %1$s</string>
     <string name="subtitle_timing_capturing">Menangkap…</string>
+
     <!-- ParentalGuideOverlay -->
     <string name="parental_nudity">Nuditas</string>
     <string name="parental_violence">Kekerasan</string>
@@ -1161,6 +1195,7 @@
     <string name="player_more_speed">Kecepatan Pemutaran</string>
     <string name="player_more_aspect_ratio">Rasio Aspek</string>
     <string name="player_more_open_external">Buka di Pemutar Eksternal</string>
+
     <!-- StreamInfoOverlay -->
     <string name="stream_info_section_source">SUMBER</string>
     <string name="stream_info_section_file">FILE</string>
@@ -1181,11 +1216,13 @@
     <string name="stream_info_subtitle_source_addon">Addon</string>
     <string name="stream_info_subtitle_source_embedded">Tertanam</string>
     <string name="stream_info_player_engine">Mesin Pemutar</string>
+
     <!-- StreamSourcesSidePanel -->
     <string name="sources_title">Sumber</string>
     <string name="sources_close">Tutup</string>
     <string name="sources_playing">Sedang Diputar</string>
     <string name="sources_no_streams">Tidak ada stream ditemukan</string>
+
     <!-- EpisodesSidePanel -->
     <string name="episodes_panel_close">Tutup</string>
     <string name="episodes_panel_back">Kembali</string>
@@ -1202,6 +1239,7 @@
     <string name="player_aspect_tunneling_unavailable">Tidak tersedia selama pemutaran melalui tunnel</string>
     <string name="player_aspect_mode_slight_zoom">Zoom Sedikit</string>
     <string name="player_aspect_mode_cinema_zoom">Zoom Sinema</string>
+
     <!-- AudioDialog -->
     <string name="audio_dialog_title">Audio</string>
     <string name="audio_delay_label">Penundaan Audio</string>
@@ -1219,6 +1257,7 @@
     <string name="audio_center_mix_unavailable">Center Mix hanya tersedia saat downmix FFmpeg aktif.</string>
     <string name="audio_maintain_original_audio_on_downmix_title">Pertahankan audio asli saat downmix</string>
     <string name="audio_maintain_original_audio_on_downmix_subtitle">Jika dinonaktifkan, normalisasi downmix dapat menurunkan volume keseluruhan.</string>
+
     <!-- SubtitleDialog / SubtitleStyleSidePanel -->
     <string name="subtitle_dialog_title">Subtitle</string>
     <string name="subtitle_loading_addon">Memuat subtitle dari addon\u2026</string>
@@ -1248,6 +1287,7 @@
     <string name="pause_cast_label">Pemeran</string>
     <string name="pause_back_to_details">Kembali ke detail</string>
     <string name="pause_as_character">sebagai %1$s</string>
+
     <!-- PostPlayOverlay -->
     <string name="next_episode_label">Episode Berikutnya</string>
     <string name="next_episode_finding_source">Mencari sumber…</string>
@@ -1273,6 +1313,8 @@
     <string name="skip_generic">Lewati</string>
     <string name="display_mode_refresh">Perbarui</string>
     <string name="display_mode_resolution">Resolusi</string>
+
+
     <!-- SearchScreen -->
     <string name="search_placeholder">Cari film &amp; serial</string>
     <string name="search_start_title">Mulai Mencari</string>
@@ -1284,6 +1326,7 @@
     <string name="search_voice_mic_permission">Izin mikrofon diperlukan untuk pencarian suara.</string>
     <string name="search_voice_failed">Pengenalan suara gagal. Coba lagi.</string>
     <string name="search_voice_unavailable">Pencarian suara tidak tersedia di perangkat ini.</string>
+
     <!-- LibraryScreen -->
     <string name="library_title">Pustaka</string>
     <string name="library_filter_list">Daftar</string>
@@ -1369,6 +1412,7 @@
     <string name="cloud_library_type_usenet">Usenet</string>
     <string name="cloud_library_type_web">Web</string>
     <string name="cloud_library_type_files">Files</string>
+
     <!-- AccountSettingsContent -->
     <string name="account_loading">Memuat\u2026</string>
     <string name="account_sync_description">Sinkronkan pustaka, progres tonton, addon, dan plugin di semua perangkat.</string>
@@ -1379,10 +1423,12 @@
     <string name="account_total_label">Total</string>
     <string name="account_loading_sync">Memuat data sinkronisasi\u2026</string>
     <string name="account_sign_out">Keluar</string>
+
     <!-- AuthSignInScreen -->
     <string name="auth_signin_title">Masuk</string>
     <string name="auth_signin_tv_disabled">Entri email/kata sandi di TV dinonaktifkan. Lanjutkan dengan masuk QR.</string>
     <string name="auth_signin_qr_btn">Lanjutkan dengan QR</string>
+
     <!-- AuthQrSignInScreen -->
     <string name="auth_qr_finishing">Menyelesaikan masuk\u2026</string>
     <string name="auth_qr_expires">Kedaluwarsa dalam %1$s</string>
@@ -1396,6 +1442,7 @@
     <string name="auth_qr_please_wait">Harap tunggu\u2026</string>
     <string name="auth_qr_continue">Lanjutkan</string>
     <string name="auth_qr_back">Kembali</string>
+
     <!-- SyncCodeGenerateScreen -->
     <string name="sync_generate_title">Buat Kode Sinkronisasi</string>
     <string name="sync_generate_subtitle">Buat PIN untuk melindungi kode sinkronisasi Anda. Bagikan kode tersebut ke perangkat lain Anda.</string>
@@ -1404,6 +1451,7 @@
     <string name="sync_generate_done">Selesai</string>
     <string name="sync_generate_pin_label">Pilih PIN (4-8 karakter)</string>
     <string name="sync_generate_pin_placeholder">Masukkan PIN</string>
+
     <!-- SyncCodeClaimScreen -->
     <string name="sync_claim_title">Tautkan Perangkat</string>
     <string name="sync_claim_subtitle">Masukkan kode sinkronisasi dan PIN dari perangkat lain Anda untuk menautkan perangkat ini.</string>
@@ -1413,6 +1461,7 @@
     <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
     <string name="sync_claim_pin_label">PIN</string>
     <string name="sync_claim_pin_placeholder">Masukkan PIN</string>
+
     <!-- PluginScreen -->
     <string name="plugin_readonly_notice">Menggunakan plugin profil utama dan tidak dapat diubah</string>
     <string name="plugin_repositories_section">Repositori (%1$d)</string>
@@ -1446,6 +1495,7 @@
     <string name="plugin_updated_format">Diperbarui: %1$s</string>
     <string name="plugin_test_btn">Uji</string>
     <string name="plugin_test_results">Hasil Uji (%1$d stream)</string>
+
     <!-- ProfileSelectionScreen -->
     <string name="profile_selection_title">Siapa yang menonton?</string>
     <string name="profile_selection_subtitle">Pilih profil untuk melanjutkan</string>
@@ -1457,6 +1507,7 @@
     <string name="profile_delete_confirm_subtitle">Ini akan menghapus profil ini secara permanen beserta semua datanya termasuk pustaka, riwayat tonton, dan pengaturan addon. Tindakan ini tidak dapat dibatalkan.</string>
     <string name="profile_delete_btn">Hapus Profil</string>
     <string name="profile_saving">Menyimpan\u2026</string>
+
     <!-- CastDetailScreen -->
     <string name="cast_detail_error">Terjadi kesalahan</string>
     <string name="cast_detail_retry">Coba Lagi</string>
@@ -1464,14 +1515,17 @@
     <string name="cast_detail_born">Lahir: %1$s</string>
     <string name="cast_detail_born_died">Lahir: %1$s — †%2$s</string>
     <string name="cast_detail_age">usia %1$d</string>
+
     <!-- CatalogSeeAllScreen -->
     <string name="catalog_see_all_from">dari %1$s</string>
     <string name="catalog_see_all_empty_title">Tidak ada item tersedia</string>
     <string name="catalog_see_all_empty_subtitle">Coba katalog lain atau periksa kembali nanti</string>
+
     <!-- LayoutSelectionScreen -->
     <string name="layout_selection_welcome">Selamat datang di Notflix</string>
     <string name="layout_selection_subtitle">Pilih tata letak layar beranda Anda</string>
     <string name="layout_selection_continue">Lanjutkan</string>
+
     <!-- UpdatePromptDialog -->
     <string name="update_title">Pembaruan Aplikasi</string>
     <string name="update_download">Unduh</string>
@@ -1485,11 +1539,13 @@
     <string name="account_linked_devices">Perangkat Tertaut (%1$d)</string>
     <string name="account_no_linked_devices">Tidak ada perangkat tertaut</string>
     <string name="account_unlink">Putuskan Tautan</string>
+
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Memuat rating episode...</string>
     <string name="ratings_unavailable">Rating episode tidak tersedia.</string>
     <string name="ratings_load_error">Tidak dapat memuat rating episode.</string>
     <string name="ratings_season_summary">Musim %1$d - %2$d episode</string>
+
     <!-- SearchDiscoverSection -->
     <string name="discover_title">Temukan</string>
     <string name="discover_load_more">Muat lebih banyak</string>
@@ -1503,14 +1559,17 @@
     <string name="discover_empty_no_catalog_subtitle">Pilih katalog penemuan untuk dijelajahi</string>
     <string name="discover_empty_no_content_title">Tidak ada konten ditemukan</string>
     <string name="discover_empty_no_content_subtitle">Coba genre atau katalog yang berbeda</string>
+
     <!-- AddonManagerScreen -->
     <string name="addon_confirm_total_addons">Total addon: %1$d</string>
     <string name="addon_confirm_total_catalogs">Total katalog: %1$d</string>
     <string name="addon_catalogs_types">Katalog: %1$d - Tipe: %2$s</string>
+
     <!-- PluginScreen -->
     <string name="plugin_and_more">... dan %1$d lainnya</string>
     <string name="plugin_providers_count">%1$d penyedia</string>
     <string name="plugin_no_repos">Belum ada repositori ditambahkan.\nTambahkan repositori untuk memulai.</string>
+
     <!-- ProfileSettingsContent -->
 
     <!-- PlaybackAudioSettings -->
@@ -1537,6 +1596,7 @@
     <string name="profile_pin_verify_error">Tidak dapat memverifikasi PIN. Coba lagi.</string>
     <string name="profile_pin_incorrect">PIN saat ini salah.</string>
     <string name="profile_pin_current_required">Profil ini sudah memiliki PIN. Masukkan PIN saat ini untuk mengubahnya.</string>
+
     <!-- Account Screen -->
     <string name="account_signin_create_title">Masuk / Buat Akun</string>
     <string name="account_signin_create_desc">Gunakan email dan kata sandi untuk membuat atau masuk ke akun Anda.</string>
@@ -1545,23 +1605,28 @@
     <string name="account_signed_in_as">Masuk sebagai</string>
     <string name="account_generate_sync_signed_in_desc">Buat kode agar perangkat lain dapat disinkronkan dengan akun ini.</string>
     <string name="account_unknown_device">Perangkat Tidak Dikenal</string>
+
     <!-- Sync screens -->
     <string name="sync_claim_linking">Menautkan\u2026</string>
     <string name="sync_generate_generating">Membuat\u2026</string>
     <string name="sync_generate_code_btn">Buat Kode</string>
+
     <!-- Search -->
     <string name="search_no_results_title">Tidak Ada Hasil</string>
     <string name="search_no_results_subtitle">Coba cari dengan kata kunci yang berbeda</string>
     <string name="discover_disabled_title">Penemuan dinonaktifkan</string>
     <string name="discover_disabled_subtitle">Aktifkan Penemuan di pengaturan Tata Letak</string>
+
     <!-- Library -->
     <string name="library_list_create_dialog_title">Buat Daftar</string>
     <string name="library_list_edit_dialog_title">Edit Daftar</string>
     <string name="library_sync_btn">Sinkronkan</string>
     <string name="library_syncing_btn">Menyinkronkan\u2026</string>
+
     <!-- Error messages (shared) -->
     <string name="error_network_required">Hubungkan ke Wi-Fi atau Ethernet untuk menggunakan fitur ini</string>
     <string name="error_server_ports_unavailable">Tidak dapat memulai server. Semua port digunakan.</string>
+
     <!-- Plugin errors -->
     <string name="plugin_error_invalid_url">Masukkan URL yang valid</string>
     <string name="plugin_error_add_repo">Gagal menambahkan repositori: %1$s</string>
@@ -1572,6 +1637,7 @@
     <string name="plugin_repo_added_with_providers">Menambahkan %1$s dengan %2$d penyedia</string>
     <string name="plugin_repo_removed">Repositori dihapus</string>
     <string name="plugin_repo_refreshed">Repositori diperbarui</string>
+
     <!-- Trakt errors -->
     <string name="trakt_error_code_expired">Kode perangkat kedaluwarsa. Mulai lagi.</string>
     <string name="trakt_error_code_used">Kode perangkat sudah digunakan. Mulai lagi.</string>
@@ -1595,27 +1661,37 @@
     <string name="trakt_status_rate_limited_slowing_polling">Dibatasi, memperlambat polling...</string>
     <string name="trakt_user_fallback">Pengguna Trakt</string>
     <string name="trakt_error_failed_start">Gagal memulai autentikasi Trakt</string>
+
     <!-- General errors -->
     <string name="error_unknown">Error tidak diketahui</string>
     <string name="addon_error_not_found">Addon tidak ditemukan</string>
+
     <!-- Account errors -->
     <string name="account_error_signin_required">Masuk dengan akun terlebih dahulu.</string>
+
     <!-- Search errors -->
     <string name="search_error_no_catalogs">Tidak ada katalog yang bisa dicari ditemukan di addon terpasang</string>
+
     <!-- Home errors -->
     <string name="home_error_no_catalog_addons">Tidak ada addon katalog terpasang</string>
+
     <!-- Player errors -->
     <string name="player_error_no_stream_url">Tidak ada URL stream yang diberikan</string>
     <string name="player_error_failed_start_torrent">Gagal memulai torrent: %1$s</string>
+
     <!-- Playback subtitle settings -->
     <string name="subtitle_style_weight">Bobot</string>
+
     <!-- Plugin screen -->
     <string name="plugin_version">Versi %1$s</string>
+
     <!-- Stream screen -->
     <string name="stream_episode_label">M%1$d E%2$d</string>
+
     <!-- Episode ratings -->
     <string name="ratings_season_label">M%1$d</string>
     <string name="ratings_episode_label">E%1$d</string>
+
     <!-- Content descriptions -->
     <string name="cd_play">Putar</string>
     <string name="cd_pause">Jeda</string>
@@ -1656,11 +1732,13 @@
     <string name="cd_collapse">Ciutkan %1$s</string>
     <string name="cd_qr_login">Kode login QR</string>
     <string name="cd_nuvio">Notflix</string>
+
     <!-- Debug -->
     <string name="debug_signin_success">Berhasil masuk</string>
     <string name="debug_generate_description">Item debug yang dibuat %1$s #%2$d</string>
     <string name="debug_generate_result_failed">Gagal: %1$s</string>
     <string name="debug_generate_library_result_added">Menambahkan %1$d item ke pustaka</string>
+
     <!-- Collection Management -->
     <string name="collections_header">Koleksi</string>
     <string name="collections_delete_confirm_title">Hapus Koleksi?</string>
@@ -1698,6 +1776,7 @@
     <string name="collections_valid_summary">%1$d koleksi, %2$d folder</string>
     <string name="collections_confirm_import">Konfirmasi Impor</string>
     <string name="collections_folder_count">%1$d folder</string>
+
     <!-- Collection Editor -->
     <string name="collections_editor_row_title">Judul Baris</string>
     <string name="collections_editor_save">Simpan</string>
@@ -1919,8 +1998,10 @@
     <string name="cast_error_load_details_for">Tidak dapat memuat detail untuk %1$s</string>
     <string name="tmdb_entity_error_load_named">Tidak dapat memuat %1$s</string>
     <string name="tmdb_entity_error_load">Tidak dapat memuat entitas TMDB</string>
+
     <!-- Catalog see-all fallback -->
     <string name="catalog_see_all_title_fallback">Katalog</string>
+
     <!-- Collection editor: emoji categories -->
     <string name="collections_editor_emoji_category_streaming">Streaming</string>
     <string name="collections_editor_emoji_category_genres">Genre</string>
@@ -1961,8 +2042,10 @@
     <string name="autoplay_regex_preset_english">Inggris</string>
     <string name="autoplay_regex_preset_no_cam_ts">Tanpa CAM/TS</string>
     <string name="autoplay_regex_preset_no_remux_hdr">Tanpa REMUX/HDR</string>
+
     <!-- Playback settings sections -->
     <string name="playback_player_internal_desc">Gunakan pemutar bawaan Notflix TV</string>
+
     <!-- Player runtime: torrent overlay + tracks -->
     <string name="player_torrent_peer_info">%1$d seed · %2$d peer</string>
     <string name="player_torrent_buffered_status">%1$s dibuffer · %2$s · %3$s</string>
@@ -1971,6 +2054,7 @@
     <string name="player_torrent_connecting_peers">Menghubungkan ke peer…</string>
     <string name="player_track_audio_fallback">Audio %1$d</string>
     <string name="player_track_subtitle_fallback">Subtitle %1$d</string>
+
     <!-- Player runtime: error recovery -->
     <string name="player_error_stream_blocked">\n\nSumber stream diblokir atau dibatasi. Coba sumber lain.</string>
     <string name="player_error_stream_removed">\n\nTautan stream telah kedaluwarsa atau dihapus. Coba sumber lain.</string>
@@ -1989,6 +2073,7 @@
     <string name="subtitle_timing_load_lines_failed">Gagal memuat baris subtitle.</string>
     <string name="subtitle_download_failed_http">Unduhan subtitle gagal (HTTP %1$d)</string>
     <string name="subtitle_download_empty_content">Unduhan subtitle menghasilkan konten kosong.</string>
+
     <!-- Collection import errors -->
     <string name="collections_import_error_empty_input">Input kosong</string>
     <string name="collections_import_error_expected_array">Format tidak valid: seharusnya berupa array</string>
@@ -2006,6 +2091,7 @@
     <string name="collections_import_error_missing_tmdb_type">Koleksi \"%1$s\", folder \"%2$s\", sumber %3$d: tipe sumber TMDB tidak ada</string>
     <string name="collections_import_error_missing_trakt_list_id">Koleksi \"%1$s\", folder \"%2$s\", sumber %3$d: ID daftar Trakt tidak ada</string>
     <string name="collections_import_error_json_parse">Error parse JSON: %1$s</string>
+
     <!-- Library messages -->
     <string name="library_synced">Pustaka disinkronkan</string>
     <string name="library_error_refresh_failed">Gagal memperbarui pustaka</string>
@@ -2038,6 +2124,7 @@
     <string name="trakt_library_error_list_limit_reached">Batas daftar Trakt tercapai. Diperlukan peningkatan.</string>
     <string name="trakt_error_request_failed">Permintaan Trakt gagal</string>
     <string name="trakt_error_mark_watched_failed">Gagal menandai sudah ditonton di Trakt (%1$d)</string>
+
     <!-- Detail / poster options errors -->
     <string name="detail_error_update_library_failed">Gagal memperbarui pustaka</string>
     <string name="detail_error_load_lists_failed">Gagal memuat daftar</string>
@@ -2046,9 +2133,11 @@
     <string name="detail_error_update_episode_watched_failed">Gagal memperbarui status tonton episode</string>
     <string name="poster_options_error_load_lists_failed">Gagal memuat daftar</string>
     <string name="poster_options_error_update_lists_failed">Gagal memperbarui daftar</string>
+
     <!-- Search errors -->
     <string name="search_error_load_addons_failed">Gagal memuat addon</string>
     <string name="search_error_failed">Pencarian gagal</string>
+
     <!-- Stream / TMDB / addons fallbacks -->
     <string name="stream_unknown">Stream Tidak Diketahui</string>
     <string name="stream_embedded_group">Stream Tertanam</string>
@@ -2057,6 +2146,7 @@
     <string name="web_tmdb_company_fallback">Perusahaan TMDB %1$d</string>
     <string name="web_tmdb_collection_fallback">Koleksi TMDB %1$d</string>
     <string name="web_error_invalid_request_body">Isi permintaan tidak valid</string>
+
     <!-- Subtitle preferred language fallback -->
 
     <!-- Supporters / contributors / sponsors errors -->
@@ -2070,19 +2160,24 @@
     <!-- Contributor role badges -->
     <string name="contributor_role_translator">Penerjemah</string>
     <string name="contributor_role_maintainer">Pemelihara</string>
+
     <!-- Network / safe API errors -->
     <string name="network_error_empty_response_body">Isi respons kosong</string>
     <string name="network_error_unknown">Terjadi error tidak diketahui</string>
+
     <!-- Network settings: fast.com errors -->
     <string name="network_fast_error_script_path_missing">fast.com: jalur skrip tidak ditemukan</string>
     <string name="network_fast_error_token_missing">fast.com: token tidak ditemukan dalam bundel</string>
+
     <!-- Torrent service / TorrServer binary errors -->
+
     <!-- Player runtime: stream / external link errors -->
     <string name="player_torrent_starting_engine">Memulai mesin P2P…</string>
     <string name="player_stream_error_invalid_external_url">URL eksternal tidak valid</string>
     <string name="player_stream_error_open_external_link_failed">Tidak dapat membuka tautan eksternal</string>
     <string name="player_stream_error_invalid_url">URL stream tidak valid</string>
     <string name="player_stream_error_missing_content_type">Tipe konten tidak ada</string>
+
     <!-- Meta repository: addon detail error fragments -->
     <string name="meta_error_detail_no_metadata_for_id">tidak menyediakan metadata untuk ID ini</string>
 
@@ -2094,18 +2189,23 @@
     <string name="stream_error_detail_addon_cleartext_blocked">addon menggunakan koneksi HTTP tidak aman yang diblokir oleh Android</string>
     <string name="stream_error_detail_addon_request_failed">permintaan addon gagal</string>
     <string name="stream_error_fetch_failed">Gagal mengambil stream</string>
+
     <!-- Trakt: paginated fetch + comments -->
     <string name="trakt_library_error_paginated_fetch_failed">Pengambilan halaman Trakt gagal (%1$d)</string>
+
     <!-- Home: poster long-press list picker errors -->
     <string name="home_poster_lists_error_load_failed">Gagal memuat daftar</string>
     <string name="home_poster_lists_error_update_failed">Gagal memperbarui daftar</string>
+
     <!-- Profile selection: PIN overlay messages -->
     <string name="profile_pin_saved_for_profile">PIN disimpan untuk %1$s.</string>
     <string name="profile_pin_lock_removed_for_profile">Kunci PIN dihapus untuk %1$s.</string>
+
     <!-- Trakt: Related / comments / list items error fallbacks -->
     <string name="trakt_related_error_request_failed">Permintaan terkait Trakt gagal</string>
     <string name="trakt_comments_error_request_failed">Permintaan komentar Trakt gagal</string>
     <string name="trakt_library_error_fetch_list_items">Gagal mengambil item daftar</string>
+
     <string name="hero_synopsis_read_more">Baca selengkapnya</string>
     <string name="hero_synopsis_dismiss_hint">Tekan kembali untuk menutup</string>
     <string name="playback_unavailable">Pemutaran tidak tersedia</string>
@@ -2200,7 +2300,6 @@
     <string name="licenses_attributions_torbox_body">Nuvio terhubung ke TorBox untuk autentikasi akun, akses pustaka cloud, pemeriksaan cache, dan fitur pemutaran cloud. Nuvio tidak berafiliasi dengan atau didukung oleh TorBox.</string>
     <string name="settings_content_discovery">Konten &amp; Penemuan</string>
     <string name="settings_content_discovery_subtitle">Add-on, plugin, katalog, dan sumber penemuan</string>
-    <string name="settings_content_discovery_addons_subtitle">Kelola add-on, urutan katalog, dan koleksi</string>
     <string name="settings_content_discovery_plugins_subtitle">Kelola repositori dan penyedia stream</string>
     <string name="settings_tracking_title">Pelacakan</string>
     <string name="settings_tracking_description">Hubungkan penyedia pelacakan dan pilih yang menggerakkan Pustaka dan Lanjutkan Menonton Anda.</string>
@@ -3097,6 +3196,7 @@
     <string name="autosync_label_synced">Tersinkron otomatis</string>
     <string name="stream_resume_from_time">Lanjutkan dari %1$s</string>
     <string name="stream_resume_from_percent">Lanjutkan dari %1$d%%</string>
+
     <plurals name="ambient_mode_timeout_minutes">
         <item quantity="one">%1$d menit</item>
         <item quantity="other">%1$d menit</item>
@@ -3109,6 +3209,9 @@
         <item quantity="one">Masih memuat setelah %1$d detik</item>
         <item quantity="other">Masih memuat setelah %1$d detik</item>
     </plurals>
+
+    <string name="settings_home_screen_rows">Baris Layar Beranda</string>
+    <string name="settings_home_screen_rows_subtitle">Pilih urutan baris di layar beranda Anda</string>
     <string name="autoplay_priority_audio_languages_title">Bahasa audio</string>
     <string name="autoplay_priority_audio_languages_desc">Pilih satu atau beberapa bahasa. Jika tidak ada yang dipilih, semua bahasa diterima.</string>
     <string name="autoplay_priority_audio_languages_any">Apa saja</string>
@@ -3184,8 +3287,6 @@
     <string name="notflix_billboard_play_description">Putar %1$s</string>
     <string name="notflix_billboard_info_description">Informasi selengkapnya: %1$s</string>
     <string name="notflix_billboard_select">Pilih judul %1$d dari %2$d</string>
-    <string name="settings_home_screen_rows">Baris Layar Beranda</string>
-    <string name="settings_home_screen_rows_subtitle">Pilih urutan baris di layar beranda Anda</string>
     <string name="settings_p2p_cache_memory_only">Hanya memori</string>
     <string name="settings_p2p_cache_memory_only_description">Data torrent tetap di RAM dan tidak pernah ditulis ke penyimpanan. Memundurkan video akan mengunduhnya lagi.</string>
     <string name="subtitle_style_customize_ass">Sesuaikan gaya ASS/SSA</string>

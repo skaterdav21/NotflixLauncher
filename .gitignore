@@ -42,6 +42,7 @@ db/
 backups/
 .supabase_db.env
 scripts/*
+!scripts/notflix_brand_*.py
 !scripts/generate-release-notes.sh
 !scripts/generate_release_notes.py
 !scripts/release_notes/
@@ -50,6 +51,8 @@ scripts/*
 !scripts/release_beta.py
 !scripts/tests/
 !scripts/tests/*.py
+!scripts/check_hardcoded.py
+!scripts/hardcoded_baseline.txt
 /supabase
 /SUPPORTER_COSMETICS.md
 tv-samples
@@ -59,9 +62,7 @@ bugs/
 avatars/
 local-assets/supporter-profile-backgrounds/
 logs
-AGENTS.md
 /PR.md
-docs/
 status-page/
 # M53: private avatar gallery (third-party material, never in git or the public build).
 app/src/notflixPrivate/

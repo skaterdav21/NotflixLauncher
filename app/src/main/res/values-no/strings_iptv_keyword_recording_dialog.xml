@@ -7,4 +7,15 @@
     <string name="iptv_keyword_recording_dialog_duplicate">Dette nøkkelordopptaket finnes allerede på denne kanalen.</string>
     <string name="iptv_keyword_recording_dialog_invalid">Skriv et ord eller en frase med minst én bokstav eller ett tall.</string>
     <string name="iptv_keyword_recording_dialog_save_failed">Kunne ikke lagre nøkkelordopptaket. Prøv igjen.</string>
+    <string name="iptv_manual_rec_schedule_a_recording">Planlegg et opptak</string>
+    <string name="iptv_manual_rec_change_the_highlighted_setting">◀ ▶ endre den markerte innstillingen</string>
+    <string name="iptv_manual_rec_schedule">Program</string>
+    <string name="iptv_manual_rec_cancel">Avbryt</string>
+    <string name="iptv_manual_rec_start_time">Starttid</string>
+    <string name="iptv_manual_rec_recording_name">Opptaksnavn</string>
+    <string name="iptv_manual_rec_repeat_on">Gjenta på</string>
+    <string name="iptv_manual_rec_ok_ticks_a_day">OK krysser av en dag</string>
+    <string name="iptv_manual_rec_new_recording">Nytt opptak</string>
+    <string name="iptv_manual_rec_your_favorites_and_recent_channels_for_any_other">Favorittene og de siste kanalene dine. For alle andre kanaler, hold inne OK på den i guiden og velg Planlegg et opptak.</string>
+    <string name="iptv_manual_rec_no_favorites_or_recent_channels_yet">Ingen favoritter eller siste kanaler ennå.</string>
 </resources>

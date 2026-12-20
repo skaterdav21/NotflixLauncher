@@ -1,6 +1,7 @@
 package com.nuvio.tv.livetv.crash
 
 import android.app.Activity
+import com.nuvio.tv.R
 import android.content.Intent
 import android.graphics.Color
 import android.graphics.Typeface
@@ -32,24 +33,22 @@ class CrashReportActivity : Activity() {
         super.onCreate(savedInstanceState)
         val report = intent.getStringExtra(CrashCatcher.EXTRA_REPORT)
             ?: CrashCatcher.lastReport(this)
-            ?: "No crash details were saved."
+            ?: getString(R.string.iptv_crash_no_details)
 
         fun dp(v: Int) = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v.toFloat(), resources.displayMetrics).toInt()
 
         val title = TextView(this).apply {
             text = when {
-                report.startsWith(CrashCatcher.RECOVERED_HEADING) -> "Movie startup freeze recovered"
-                report.startsWith(CrashCatcher.SLOW_START_HEADING) -> "Slow movie startup"
-                else -> "Nuvio + IPTV stopped"
+                report.startsWith(CrashCatcher.RECOVERED_HEADING) -> getString(R.string.iptv_crash_freeze_recovered)
+                report.startsWith(CrashCatcher.SLOW_START_HEADING) -> getString(R.string.iptv_crash_slow_start)
+                else -> getString(R.string.iptv_crash_stopped)
             }
             setTextColor(Color.WHITE)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 24f)
             typeface = Typeface.DEFAULT_BOLD
         }
         val hint = TextView(this).apply {
-            text = "To send this report: put your phone on the same Wi-Fi as this TV, scan the code with " +
-                "your phone's camera, tap Copy short report and paste it in your message. No Wi-Fi? Take a " +
-                "photo of this screen instead. Use up/down to scroll."
+            text = getString(R.string.iptv_crash_how_to_send)
             setTextColor(Color.parseColor("#B0B0B8"))
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
             setPadding(0, dp(6), dp(16), dp(12))
@@ -107,7 +106,7 @@ class CrashReportActivity : Activity() {
         }
         // Only offered after a crash, when this screen is all that's left of the app.
         val restart = Button(this).apply {
-            text = "Restart app"
+            text = getString(R.string.iptv_crash_restart)
             visibility = if (isTaskRoot) View.VISIBLE else View.GONE
             setOnClickListener {
                 packageManager.getLaunchIntentForPackage(packageName)?.let {
@@ -117,7 +116,7 @@ class CrashReportActivity : Activity() {
             }
         }
         val close = Button(this).apply {
-            text = "Close"
+            text = getString(R.string.iptv_crash_close)
             setOnClickListener { finish() }
         }
         val buttons = LinearLayout(this).apply {

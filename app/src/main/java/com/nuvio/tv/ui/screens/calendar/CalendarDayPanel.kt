@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.calendar
 
+import com.nuvio.tv.ui.util.tryRequestFocus
 import android.text.format.DateFormat
 import android.view.KeyEvent as AndroidKeyEvent
 import androidx.compose.foundation.background
@@ -101,7 +102,7 @@ internal fun CalendarDayPanel(
         if (restoreKey == null) return@LaunchedEffect
         if (restoreIndex < 0 && isLoading) return@LaunchedEffect
         withFrameNanos { }
-        val restored = restoreIndex >= 0 && runCatching { restoreRequester.requestFocus() }.isSuccess
+        val restored = restoreIndex >= 0 && restoreRequester.tryRequestFocus()
         onRestoreHandled(restored)
     }
 

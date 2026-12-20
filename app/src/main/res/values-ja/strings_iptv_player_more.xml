@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_pl_captions_on">字幕オン</string>
+    <string name="iptv_pl_no_captions">このチャンネルには字幕がありません</string>
+    <string name="iptv_pl_captions_off">字幕オフ</string>
+    <string name="iptv_pl_score_pinned">スコアを隅にピン留めしました</string>
+    <string name="iptv_pl_score_unpinned">スコアのピン留めを外しました</string>
+    <string name="iptv_pl_no_channel_shows">今、%1$sを放送しているチャンネルはありません</string>
+    <string name="iptv_pl_recent_cleared">最近視聴したものをクリアしました</string>
+    <string name="iptv_pl_no_backups">このチャンネルのバックアップチャンネルがありません</string>
+    <string name="iptv_pl_no_previous">まだ前のチャンネルがありません</string>
+    <string name="iptv_pl_nothing_playing">再生中のものはありません</string>
+    <string name="iptv_pl_rec_starting">録画を開始しています…</string>
+    <string name="iptv_pl_rec_play_failed">この録画を再生できませんでした・OKを押してもう一度試してください</string>
+    <string name="iptv_pl_stream_unavailable">ストリームを利用できません・OKを押して再試行してください</string>
+    <string name="iptv_pl_reconnecting_attempt">再接続しています…（%1$d回目の試行）</string>
+    <string name="iptv_pl_stop_watching">視聴を停止</string>
+    <string name="iptv_pl_back_to_live">ライブに戻る</string>
+    <string name="iptv_pl_go_live">ライブに戻る</string>
+    <string name="iptv_pl_sleep_off">スリープタイマー オフ</string>
+    <string name="iptv_pl_sleep_on">スリープタイマー：%1$d分</string>
+    <string name="iptv_pl_bell_on_it">設定済み</string>
+    <string name="iptv_pl_screen_size">画面サイズ：%1$s</string>
+    <string name="iptv_pl_si_resolution">解像度</string>
+    <string name="iptv_pl_si_shape">形状</string>
+    <string name="iptv_pl_si_frame_rate">フレームレート</string>
+    <string name="iptv_pl_si_video">映像</string>
+    <string name="iptv_pl_si_unknown">不明</string>
+    <string name="iptv_pl_si_video_bitrate">ビデオビットレート</string>
+    <string name="iptv_pl_si_not_known">まだ分かりません</string>
+    <string name="iptv_pl_si_audio">音声</string>
+    <string name="iptv_pl_si_captions">字幕</string>
+    <string name="iptv_pl_si_buffered">バッファー済み</string>
+    <string name="iptv_pl_si_source">ソース</string>
+</resources>

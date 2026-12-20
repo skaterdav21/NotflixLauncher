@@ -7,6 +7,7 @@
     <string name="type_series">Серіал</string>
     <string name="type_series_plural">Серіали</string>
     <string name="type_unknown">Невідомо</string>
+
     <string name="web_manage_addons_title">Керування адонами</string>
     <string name="web_manage_addons_subtitle">Керування адонами, каталогами та колекціями</string>
     <string name="web_manage_addons_only_subtitle">Встановити або видалити адони</string>
@@ -95,18 +96,20 @@
     <string name="web_import_error_source_missing_trakt_id">Колекція «{collection}», папка «{folder}», джерело {index}: відсутній ID списку Trakt</string>
     <string name="web_import_success">Імпортовано {count} колекцій(і). Перевірте та натисніть «Зберегти зміни».</string>
     <string name="web_import_invalid_json">Невірний JSON</string>
+
     <string name="home_no_addons">Немає встановлених адонів. Додайте один для початку.</string>
     <string name="home_no_catalog_addons">Немає встановлених адонів каталогу. Встановіть адон каталогу, щоб побачити контент.</string>
     <string name="auth_notice_nuvio_logged_out">Ви вийшли з системи Notflix. Будь ласка, увійдіть знову.</string>
     <string name="auth_notice_trakt_logged_out">Ви вийшли з системи Trakt. Будь ласка, підключіться знову.</string>
     <string name="error_generic">Сталася помилка</string>
+
     <string name="action_retry">Повторити</string>
     <string name="error_state_generic_issue">Щось пішло не так.</string>
     <string name="error_state_possible_fix">Можливе рішення: %1$s</string>
     <string name="error_state_fix_retry_soon">спробуйте знову через хвилину.</string>
     <string name="error_state_issue_no_metadata_any_addon">Не вдалося завантажити дані для цього ID, оскільки жоден із встановлених адонів не повернув метадані.</string>
     <string name="error_state_fix_no_metadata_any_addon">спробуйте інший адон, вимкніть «Надавати перевагу зовнішньому адону метаданих» у налаштуваннях інтерфейсу або переконайтеся, що встановлений адон підтримує цей ID.</string>
-    <string name="error_state_prefix_no_supported_metadata">Жоден встановлений адон не підтримує метадані для </string>
+    <string name="error_state_prefix_no_supported_metadata">"Жоден встановлений адон не підтримує метадані для "</string>
     <string name="error_state_prefix_no_addon_for_id">Жоден встановлений адон не зміг надати метадані для id=</string>
     <string name="error_state_fix_no_supported_metadata">встановіть або оновіть адон, який підтримує цей тип контенту, і повторіть спробу.</string>
     <string name="error_state_prefix_tried_meta_addons">Перевірено адони метаданих:</string>
@@ -133,6 +136,7 @@
     <string name="error_stream_tried_none">Перевірено адони потоків: %1$s. Жоден із них не повернув потоки для id=%2$s (тип=%3$s).</string>
     <string name="error_stream_tried_generic">Перевірено адони потоків: %1$s. Не вдалося завантажити потоки для id=%2$s (тип=%3$s).</string>
     <string name="error_stream_tried_issues">Перевірено адони потоків: %1$s. Не вдалося завантажити потоки для id=%2$s (тип=%3$s). Проблеми: %4$s.</string>
+
     <string name="continue_watching">Продовжити перегляд</string>
     <string name="cw_upcoming">Незабаром</string>
     <string name="cw_next_up">Далі</string>
@@ -170,6 +174,7 @@
     <string name="catalog_from_addon">від %1$s</string>
     <string name="action_see_all">Показати всі</string>
     <string name="action_load_more">Завантажити ще</string>
+
     <string name="hero_creator">Автор: %1$s</string>
     <string name="hero_director">Режисер: %1$s</string>
     <string name="hero_writer">Сценарист: %1$s</string>
@@ -210,6 +215,7 @@
     <string name="detail_marked_episodes_watched">Позначено епізодів як переглянуті: %1$d</string>
     <string name="detail_marked_episodes_unwatched">Позначено епізодів як непереглянуті: %1$d</string>
     <string name="detail_marked_previous_watched">Попередні епізоди позначено як переглянуті: %1$d</string>
+
     <string name="detail_btn_play">Дивитися</string>
     <string name="detail_btn_resume">Продовжити</string>
     <string name="detail_btn_play_episode">Дивитися С%1$dЕ%2$d</string>
@@ -295,14 +301,17 @@
     <string name="detail_lists_subtitle">Оберіть списки, до яких потрібно включити цей підзаголовок.</string>
     <string name="action_save">Зберегти</string>
     <string name="action_saving">Збереження…</string>
+
     <string name="appearance_language">Мова застосунку</string>
     <string name="appearance_language_subtitle">Перевизначити мову системи</string>
     <string name="appearance_language_system">Системна за замовчуванням</string>
     <string name="appearance_language_dialog_title">Оберіть мову</string>
     <string name="appearance_language_restart_hint">Перезапустіть застосунок, щоб застосувати зміну мови.</string>
+
     <string name="appearance_font">Шрифт застосунку</string>
     <string name="appearance_font_subtitle">Оберіть бажаний шрифт</string>
     <string name="appearance_font_dialog_title">Оберіть шрифт</string>
+
     <string name="appearance_title">Зовнішній вигляд</string>
     <string name="appearance_subtitle">Оберіть колірну тему, шрифт та мову</string>
     <string name="appearance_color_theme">Колірна тема</string>
@@ -321,6 +330,7 @@
     <string name="appearance_font_and_language">Шрифт та мова</string>
     <string name="appearance_font_and_language_subtitle">Оберіть шрифт та локаль для всього застосунку</string>
     <string name="cd_selected">Вибрано</string>
+
     <string name="about_title">Про застосунок</string>
     <string name="about_subtitle">Інформація про застосунок, оновлення та посилання</string>
     <string name="about_made_with_love">Зроблено з ❤️ командою Tapframe та друзями</string>
@@ -357,6 +367,7 @@
     <string name="licenses_attributions_exoplayer_body">Використовується як рушій відтворення Android. Ліцензовано під Apache License, Version 2.0.</string>
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
     <string name="licenses_attributions_libmpv_body">Використовується як рушій відтворення Android. Обгортка libmpv-android ліцензована під MIT; mpv/libmpv та вбудовані нативні компоненти зберігають умови своїх ліцензій.</string>
+
     <!-- SettingsScreen categories -->
     <string name="settings_experience">Режим роботи</string>
     <string name="settings_account">Акаунт</string>
@@ -472,6 +483,7 @@
     <string name="settings_mdblist_subtitle">Провайдери зовнішніх рейтингів</string>
     <string name="settings_animeskip_subtitle">Таймкоди пропуску інтро/аутро для аніме</string>
     <string name="settings_debrid_subtitle">Експериментальні хмарні джерела акаунтів</string>
+
     <string name="playback_title">Налаштування відтворення</string>
     <string name="playback_subtitle">Налаштування параметрів відео та субтитрів</string>
     <string name="cd_decrease">Зменшити</string>
@@ -503,6 +515,7 @@
     <string name="contributors_show_kofi_qr">Показати Ko-fi QR</string>
     <string name="contributors_hide_kofi_qr">Приховати Ko-fi QR</string>
     <string name="contributors_profile_unavailable">Посилання на профіль GitHub недоступне.</string>
+
     <string name="playback_loading_overlay">Екран завантаження</string>
     <string name="playback_loading_overlay_sub">Показувати екран завантаження до появи першого кадру відео.</string>
     <string name="playback_pause_overlay">Екран паузи</string>
@@ -556,6 +569,7 @@
     <string name="playback_player_auto_desc">ExoPlayer для фільмів та серіалів · MPV для аніме</string>
     <string name="playback_engine_exoplayer_desc">Найкраща сумісність з поточними функціями Notflix.</string>
     <string name="playback_engine_mvplayer_desc">Використовує libmpv з інтерфейсом керування Notflix. Експериментальний.</string>
+
     <string name="video_section">Відео</string>
     <string name="audio_autoplay_trailers">Автовідтворення трейлерів</string>
     <string name="audio_autoplay_trailers_sub">Автоматично відтворювати трейлери на сторінці опису після періоду бездіяльності</string>
@@ -700,6 +714,7 @@
     <string name="autoplay_regex_matches">Співставляється з назвою потоку/описом/адоном/url. Приклад: 4K|2160p|Remux</string>
     <string name="autoplay_regex_presets">Пресети</string>
     <string name="autoplay_invalid_regex">Невірний Regex шаблон</string>
+
     <string name="layout_title">Налаштування інтерфейсу</string>
     <string name="layout_subtitle">Налаштування макету головного екрана, видимості контенту та поведінки постерів</string>
     <string name="layout_classic">Класичний вигляд</string>
@@ -808,6 +823,8 @@
     <string name="layout_card_radius">Радіус кутів</string>
     <string name="layout_reset_default">Скинути за замовчуванням</string>
     <string name="layout_custom">Користувацький</string>
+
+
     <string name="mdblist_title">Рейтинги MDBList</string>
     <string name="mdblist_enable_title">Увімкнути рейтинги MDBList</string>
     <string name="mdblist_enable_subtitle">Отримувати рейтинги від зовнішніх провайдерів на сторінці метаданих</string>
@@ -816,6 +833,7 @@
     <string name="mdblist_dialog_placeholder">Введіть API ключ MDBList</string>
     <string name="mdblist_not_set">Не задано</string>
     <string name="mdblist_invalid_api_key">Невірний API ключ MDBList</string>
+
     <string name="debrid_title">Підключені сервіси</string>
     <string name="debrid_subtitle">Підключіть акаунти для доступу до посилань та бібліотеки</string>
     <string name="debrid_experimental_notice">Ці інтеграції є експериментальними та можуть бути збережені, змінені або видалені пізніше.</string>
@@ -898,6 +916,7 @@
     <string name="debrid_stream_release_groups_required">Обов\'язкові групи релізів</string>
     <string name="debrid_stream_release_groups_excluded">Виключені групи релізів</string>
     <string name="debrid_stream_release_groups_input_subtitle">Введіть одну групу на рядок.</string>
+
     <string name="debrid_formatter_title">Веб-редактор</string>
     <string name="debrid_formatter_subtitle">Налаштуйте відображення, фільтри та сортування джерел з іншого пристрою.</string>
     <string name="debrid_formatter_configure">Відкрити веб-редактор</string>
@@ -931,6 +950,7 @@
     <string name="streams_size">РОЗМІР %1$s</string>
     <string name="action_import">Імпортувати</string>
     <string name="action_delete">Видалити</string>
+
     <!-- Anime-Skip -->
     <string name="animeskip_title">Пропуск в аніме (Anime Skip)</string>
     <string name="animeskip_subtitle">Налаштуйте свій Client ID від Anime Skip для пропуску інтро/аутро</string>
@@ -943,6 +963,7 @@
     <string name="animeskip_dialog_placeholder">Введіть Client ID</string>
     <string name="animeskip_invalid_client_id">Невірний Client ID</string>
     <string name="action_clear">Очистити</string>
+
     <string name="tmdb_title">Збагачення через TMDB</string>
     <string name="tmdb_subtitle">Оберіть, які поля метаданих повинні завантажуватися з TMDB</string>
     <string name="tmdb_enable_title">Увімкнути збагачення TMDB</string>
@@ -973,7 +994,9 @@
     <string name="tmdb_more_like_this_subtitle">Фони рекомендацій TMDB на сторінці деталей</string>
     <string name="tmdb_collections_title">Колекції</string>
     <string name="tmdb_collections_subtitle">Колекції фільмів TMDB у порядку виходу</string>
+
     <string name="tmdb_language_dialog_title">Мова TMDB</string>
+
     <string name="trakt_description">Синхронізуйте свій список перегляду, прогрес, історію переглядів (скроблінг) та особисті списки з Trakt.</string>
     <string name="trakt_connected_as">Підключено як %1$s</string>
     <string name="trakt_awaiting_instruction">Перейдіть на trakt.tv/activate та введіть цей код:</string>
@@ -1023,6 +1046,7 @@
     <string name="trakt_cw_window_subtitle">Оберіть, за який період активність Trakt повинна відображатися в «Продовжити перегляд».</string>
     <string name="trakt_all_history">Вся історія</string>
     <string name="trakt_days_format">%1$d днів</string>
+
     <string name="debug_title">Налагодження</string>
     <string name="debug_subtitle">Інструменти розробника (тільки для debug збірок)</string>
     <string name="debug_section_popup">Тестування спливаючих вікон</string>
@@ -1051,6 +1075,7 @@
     <string name="debug_generate_library_placeholder">Кількість елементів</string>
     <string name="debug_generate_library_button">Згенерувати</string>
     <string name="debug_generating_library">Генерація\u2026</string>
+
     <string name="profile_title">Профілі</string>
     <string name="profile_subtitle">Керування профілями користувачів для цього акаунту</string>
     <string name="profile_manage_button">Керування профілями</string>
@@ -1097,6 +1122,8 @@
     <string name="profile_pin_overlay_mismatch">PIN-коди не збіглися. Введіть новий PIN-код ще раз.</string>
     <string name="profile_pin_overlay_forgot_hint">Забули PIN? Скиньте його у вашому акаунті Notflix на веб-сайті Notflix.</string>
     <string name="profile_pin_overlay_back_hint">Натисніть «Назад» для скасування</string>
+
+
     <!-- Essential addon setup wizard -->
     <string name="essential_addon_setup_title">Налаштуйте адони</string>
     <string name="essential_addon_setup_subtitle">Встановіть один адон для початку стримінгу. Пізніше можна додати ще з розділу Адони.</string>
@@ -1146,6 +1173,7 @@
     <string name="addon_confirm_total_addons">Всього адонів: %1$d</string>
     <string name="addon_confirm_total_catalogs">Всього каталогів: %1$d</string>
     <string name="addon_catalogs_types">Каталоги: %1$d - Типи: %2$s</string>
+
     <string name="catalog_order_title">Порядок каталогів на головному екрані</string>
     <string name="catalog_order_subtitle">Це керує порядком рядків каталогів на Головному екрані (Класичний + Сучасний + Сітка).</string>
     <string name="catalog_order_follow_addons">Слідувати порядку адонів</string>
@@ -1154,6 +1182,8 @@
     <string name="catalog_order_disabled_on_home">Вимкнено на головному екрані</string>
     <string name="catalog_order_enable">Увімкнути</string>
     <string name="catalog_order_disable">Вимкнути</string>
+
+
     <string name="stream_retry">Повторити</string>
     <string name="stream_no_streams">Потоки не знайдено</string>
     <string name="stream_no_streams_hint">Спробуйте встановити більше адонів для пошуку потоків</string>
@@ -1176,6 +1206,7 @@
     <string name="stream_player_external">Зовнішній</string>
     <string name="stream_filter_all">Всі</string>
     <string name="stream_episode_label">С%1$d Е%2$d</string>
+
     <string name="player_no_external_player">Зовнішній плеєр не знайдено</string>
     <string name="player_loading_preparing">Підготовка потоку…</string>
     <string name="player_loading_detecting_format">Визначення формату потоку…</string>
@@ -1201,6 +1232,7 @@
     <string name="subtitle_timing_press_back_cancel">Натисніть Назад для скасування</string>
     <string name="subtitle_timing_captured_at">Захоплено о %1$s</string>
     <string name="subtitle_timing_capturing">Захоплення…</string>
+
     <!-- ParentalGuideOverlay -->
     <string name="parental_nudity">Відвертість</string>
     <string name="parental_violence">Насильство</string>
@@ -1222,6 +1254,8 @@
     <string name="player_more_aspect_ratio">Співвідношення сторін</string>
     <string name="player_more_open_external">Відкрити у зовнішньому плеєрі</string>
     <string name="player_error_no_stream_url">URL потоку не надано</string>
+
+
     <string name="stream_info_section_source">ДЖЕРЕЛО</string>
     <string name="stream_info_section_file">ФАЙЛ</string>
     <string name="stream_info_section_video">ВІДЕО</string>
@@ -1241,10 +1275,12 @@
     <string name="stream_info_subtitle_source_addon">Адон</string>
     <string name="stream_info_subtitle_source_embedded">Вбудовані</string>
     <string name="stream_info_player_engine">Рушій плеєра</string>
+
     <string name="sources_title">Джерела</string>
     <string name="sources_close">Закрити</string>
     <string name="sources_playing">Відтворюється</string>
     <string name="sources_no_streams">Потоки не знайдено</string>
+
     <string name="episodes_panel_close">Закрити</string>
     <string name="episodes_panel_back">Назад</string>
     <string name="episodes_panel_no_streams">Потоки не знайдено</string>
@@ -1260,6 +1296,7 @@
     <string name="player_aspect_tunneling_unavailable">Недоступно при тунельному відтворенні</string>
     <string name="player_aspect_mode_slight_zoom">Легке збільшення</string>
     <string name="player_aspect_mode_cinema_zoom">Кіно-збільшення</string>
+
     <string name="audio_dialog_title">Аудіо</string>
     <string name="audio_delay_label">Затримка аудіо</string>
     <string name="audio_delay_range">Діапазон: від %1$.2fс до %2$.2fс</string>
@@ -1276,6 +1313,7 @@
     <string name="audio_center_mix_unavailable">Центральний канал доступний тільки при активному мікшуванні FFmpeg.</string>
     <string name="audio_maintain_original_audio_on_downmix_title">Зберігати вихідне аудіо при мікшуванні</string>
     <string name="audio_maintain_original_audio_on_downmix_subtitle">При вимкненні нормалізація мікшування може знизити загальну гучність.</string>
+
     <string name="subtitle_dialog_title">Субтитри</string>
     <string name="subtitle_loading_addon">Завантаження субтитрів з адонів\u2026</string>
     <string name="subtitle_text_color">Колір тексту</string>
@@ -1304,6 +1342,7 @@
     <string name="pause_cast_label">У ролях</string>
     <string name="pause_back_to_details">Назад до деталей</string>
     <string name="pause_as_character">роль: %1$s</string>
+
     <!-- PostPlayOverlay -->
     <string name="next_episode_label">Наступний епізод</string>
     <string name="next_episode_finding_source">Пошук джерела…</string>
@@ -1431,9 +1470,11 @@
     <string name="cloud_library_type_usenet">Usenet</string>
     <string name="cloud_library_type_web">Web</string>
     <string name="cloud_library_type_files">Файли</string>
+
     <!-- Cloud library repository errors -->
     <string name="cloud_library_error_provider_unavailable">Хмарна бібліотека недоступна для %1$s.</string>
     <string name="cloud_library_error_disabled">Хмарну бібліотеку вимкнено.</string>
+
     <!-- AccountSettingsContent -->
     <string name="account_loading">Завантаження\u2026</string>
     <string name="account_sync_description">Синхронізуйте вашу бібліотеку, прогрес перегляду, адони та плагіни між пристроями.</string>
@@ -1452,6 +1493,7 @@
     <string name="account_signed_in_as">Ви увійшли як</string>
     <string name="account_generate_sync_signed_in_desc">Створіть код, щоб інші пристрої могли синхронізуватися з цим акаунтом.</string>
     <string name="account_unknown_device">Невідомий пристрій</string>
+
     <string name="auth_signin_title">Увійти</string>
     <string name="auth_signin_tv_disabled">Введення Email/пароля на ТВ вимкнено. Продовжіть за допомогою QR-коду.</string>
     <string name="auth_signin_qr_btn">Продовжити за QR</string>
@@ -1468,6 +1510,7 @@
     <string name="auth_qr_please_wait">Будь ласка, зачекайте\u2026</string>
     <string name="auth_qr_continue">Продовжити</string>
     <string name="auth_qr_back">Назад</string>
+
     <string name="sync_generate_title">Генерація коду синхронізації</string>
     <string name="sync_generate_subtitle">Створіть PIN-код для захисту вашого коду синхронізації. Поділіться кодом з іншими вашими пристроями.</string>
     <string name="sync_generate_code_label">Ваш код синхронізації</string>
@@ -1477,6 +1520,7 @@
     <string name="sync_generate_pin_placeholder">Введіть PIN</string>
     <string name="sync_generate_generating">Генерація\u2026</string>
     <string name="sync_generate_code_btn">Згенерувати код</string>
+
     <string name="sync_claim_title">Зв\'язати пристрій</string>
     <string name="sync_claim_subtitle">Введіть код синхронізації та PIN-код з іншого пристрою, щоб прив\'язати цей пристрій.</string>
     <string name="sync_claim_success">Пристрій успішно зв\'язано! Ваші адони та плагіни тепер синхронізуватимуться.</string>
@@ -1486,6 +1530,7 @@
     <string name="sync_claim_pin_label">PIN</string>
     <string name="sync_claim_pin_placeholder">Введіть PIN</string>
     <string name="sync_claim_linking">Зв\'язування\u2026</string>
+
     <string name="plugin_readonly_notice">Використовуються плагіни основного профілю, їх не можна змінити</string>
     <string name="plugin_repositories_section">Репозиторії (%1$d)</string>
     <string name="plugin_providers_section">Провайдери (%1$d)</string>
@@ -1528,6 +1573,7 @@
     <string name="plugin_test_no_results">Немає результатів</string>
     <string name="plugin_test_found_streams">Знайдено %1$d потоків</string>
     <string name="plugin_version">Версія %1$s</string>
+
     <string name="profile_selection_title">Хто дивиться?</string>
     <string name="profile_selection_subtitle">Оберіть профіль для продовження</string>
     <string name="profile_selection_hint">Утримуйте для керування профілем</string>
@@ -1538,18 +1584,22 @@
     <string name="profile_delete_confirm_subtitle">Це безповоротно видалить профіль та всі його дані, включаючи бібліотеку, історію переглядів та налаштування адонів. Цю дію не можна скасувати.</string>
     <string name="profile_delete_btn">Видалити профіль</string>
     <string name="profile_saving">Збереження\u2026</string>
+
     <string name="cast_detail_error">Щось пішло не так</string>
     <string name="cast_detail_retry">Повторити</string>
     <string name="cast_detail_filmography">Фільмографія</string>
     <string name="cast_detail_born">Народився: %1$s</string>
     <string name="cast_detail_born_died">Роки життя: %1$s — †%2$s</string>
     <string name="cast_detail_age">вік %1$d</string>
+
     <string name="catalog_see_all_from">з %1$s</string>
     <string name="catalog_see_all_empty_title">Немає доступних елементів</string>
     <string name="catalog_see_all_empty_subtitle">Спробуйте інший каталог або зайдіть пізніше</string>
+
     <string name="layout_selection_welcome">Ласкаво просимо до Notflix</string>
     <string name="layout_selection_subtitle">Оберіть макет вашого головного екрана</string>
     <string name="layout_selection_continue">Продовжити</string>
+
     <string name="update_title">Оновлення застосунку</string>
     <string name="update_download">Завантажити</string>
     <string name="update_downloading_ellipsis">Завантаження…</string>
@@ -1562,11 +1612,13 @@
     <string name="account_linked_devices">Зв\'язані пристрої (%1$d)</string>
     <string name="account_no_linked_devices">Немає зв\'язаних пристроїв</string>
     <string name="account_unlink">Від\'єднати</string>
+
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Завантаження рейтингів епізоду...</string>
     <string name="ratings_unavailable">Рейтинги епізоду недоступні.</string>
     <string name="ratings_load_error">Не вдалося завантажити рейтинги епізоду.</string>
     <string name="ratings_season_summary">Сезон %1$d - %2$d епізодів</string>
+
     <!-- SearchDiscoverSection -->
     <string name="discover_title">Навігатор</string>
     <string name="discover_load_more">Завантажити ще</string>
@@ -1580,8 +1632,11 @@
     <string name="discover_empty_no_catalog_subtitle">Оберіть каталог для перегляду</string>
     <string name="discover_empty_no_content_title">Контент не знайдено</string>
     <string name="discover_empty_no_content_subtitle">Спробуйте інший жанр або каталог</string>
+
     <!-- AddonManagerScreen -->
+
     <!-- PluginScreen -->
+
     <!-- ProfileSettingsContent -->
 
     <!-- PlaybackAudioSettings -->
@@ -1605,6 +1660,7 @@
     <string name="update_error_check_failed">Перевірка оновлень не вдалася</string>
     <string name="update_error_download_failed">Завантаження не вдалося</string>
     <string name="update_error_apk_missing">Завантажений файл відсутній</string>
+
     <!-- Profile PIN errors -->
     <string name="profile_pin_save_error">Не вдалося зберегти PIN. Спробуйте знову.</string>
     <string name="profile_pin_locked">Профіль заблоковано. Спробуйте через %1$d с.</string>
@@ -1612,20 +1668,28 @@
     <string name="profile_pin_verify_error">Не вдалося перевірити PIN. Спробуйте знову.</string>
     <string name="profile_pin_incorrect">Поточний PIN невірний.</string>
     <string name="profile_pin_current_required">Цей профіль вже має PIN. Введіть поточний PIN для зміни.</string>
+
     <!-- Account Screen -->
+
     <!-- Sync screens -->
+
     <!-- Search -->
     <string name="discover_disabled_title">Навігатор вимкнено</string>
     <string name="discover_disabled_subtitle">Увімкніть Навігатор у налаштуваннях пошуку</string>
+
     <!-- Library -->
+
     <!-- Error messages (shared) -->
     <string name="error_network_required">Підключіться до Wi-Fi або Ethernet, щоб використовувати цю функцію</string>
     <string name="error_server_ports_unavailable">Не вдалося запустити сервер. Всі порти зайняті.</string>
+
     <!-- Plugin errors -->
     <string name="plugin_repo_added_with_providers">Додано %1$s з %2$d провайдерами</string>
     <string name="plugin_repo_removed">Репозиторій видалено</string>
     <string name="plugin_repo_refreshed">Репозиторій оновлено</string>
+
     <!-- Trakt errors -->
+
     <string name="trakt_error_code_expired">Код пристрою застарів. Почніть знову.</string>
     <string name="trakt_error_code_used">Код пристрою вже використано. Почніть знову.</string>
     <string name="trakt_error_denied">Авторизацію відхилено в Trakt.</string>
@@ -1648,18 +1712,26 @@
     <string name="trakt_status_rate_limited_slowing_polling">Обмеження запитів, уповільнення опитування...</string>
     <string name="trakt_user_fallback">Користувач Trakt</string>
     <string name="trakt_error_failed_start">Не вдалося запустити авторизацію Trakt</string>
+
     <!-- General errors -->
     <string name="error_unknown">Невідома помилка</string>
     <string name="addon_error_not_found">Адон не знайдено</string>
+
     <!-- Account errors -->
+
     <!-- Search errors -->
+
     <!-- Home errors -->
     <string name="home_error_no_catalog_addons">Немає встановлених адонів каталогів</string>
+
     <!-- Player errors -->
     <string name="player_error_failed_start_torrent">Не вдалося запустити торент: %1$s</string>
+
     <!-- Playback subtitle settings -->
+
     <string name="ratings_season_label">С%1$d</string>
     <string name="ratings_episode_label">Е%1$d</string>
+
     <string name="cd_play">Відтворити</string>
     <string name="cd_pause">Пауза</string>
     <string name="cd_subtitles">Субтитри</string>
@@ -1699,10 +1771,12 @@
     <string name="cd_collapse">Згорнути %1$s</string>
     <string name="cd_qr_login">QR-код входу</string>
     <string name="cd_nuvio">Notflix</string>
+
     <string name="debug_signin_success">Вхід успішно виконано</string>
     <string name="debug_generate_description">Згенерований налагодженням елемент %1$s #%2$d</string>
     <string name="debug_generate_result_failed">Помилка: %1$s</string>
     <string name="debug_generate_library_result_added">Додано %1$d елементів до бібліотеки</string>
+
     <!-- Collection Management -->
     <string name="collections_header">Колекції</string>
     <string name="collections_delete_confirm_title">Видалити колекцію?</string>
@@ -1740,6 +1814,7 @@
     <string name="collections_valid_summary">%1$d колекція(й), %2$d папка(ок)</string>
     <string name="collections_confirm_import">Підтвердити імпорт</string>
     <string name="collections_folder_count">%1$d папка(ок)</string>
+
     <!-- Collection Editor -->
     <string name="collections_editor_row_title">Назва рядка</string>
     <string name="collections_editor_save">Зберегти</string>
@@ -1961,8 +2036,10 @@
     <string name="cast_error_load_details_for">Не вдалося завантажити деталі для %1$s</string>
     <string name="tmdb_entity_error_load_named">Не вдалося завантажити %1$s</string>
     <string name="tmdb_entity_error_load">Не вдалося завантажити об\'єкт TMDB</string>
+
     <!-- Catalog see-all fallback -->
     <string name="catalog_see_all_title_fallback">Каталог</string>
+
     <!-- Collection editor: emoji categories -->
     <string name="collections_editor_emoji_category_streaming">Стримінг</string>
     <string name="collections_editor_emoji_category_genres">Жанри</string>
@@ -2003,8 +2080,10 @@
     <string name="autoplay_regex_preset_english">Англійська</string>
     <string name="autoplay_regex_preset_no_cam_ts">Без CAM/TS</string>
     <string name="autoplay_regex_preset_no_remux_hdr">Без REMUX/HDR</string>
+
     <!-- Playback settings sections -->
     <string name="playback_player_internal_desc">Використовувати вбудований плеєр Notflix TV</string>
+
     <!-- Player runtime: torrent overlay + tracks -->
     <string name="player_torrent_peer_info">%1$d сідів · %2$d пірів</string>
     <string name="player_torrent_buffered_status">%1$s буфер · %2$s · %3$s</string>
@@ -2013,6 +2092,7 @@
     <string name="player_torrent_connecting_peers">Підключення до пірів…</string>
     <string name="player_track_audio_fallback">Аудіо %1$d</string>
     <string name="player_track_subtitle_fallback">Субтитри %1$d</string>
+
     <!-- Player runtime: error recovery -->
     <string name="player_error_stream_blocked">\n\nДжерело потоку заблоковано або обмежено. Спробуйте інше джерело.</string>
     <string name="player_error_stream_removed">\n\nПосилання на потік застаріло або видалено. Спробуйте інше джерело.</string>
@@ -2031,6 +2111,7 @@
     <string name="subtitle_timing_load_lines_failed">Не вдалося завантажити рядки субтитрів.</string>
     <string name="subtitle_download_failed_http">Завантаження субтитрів не вдалося (HTTP %1$d)</string>
     <string name="subtitle_download_empty_content">Завантаження субтитрів повернуло порожній вміст.</string>
+
     <!-- Collection import errors -->
     <string name="collections_import_error_empty_input">Порожній ввід</string>
     <string name="collections_import_error_expected_array">Невірний формат: очікується масив</string>
@@ -2048,6 +2129,7 @@
     <string name="collections_import_error_missing_tmdb_type">Колекція \"%1$s\", папка \"%2$s\", джерело %3$d: відсутній тип джерела TMDB</string>
     <string name="collections_import_error_missing_trakt_list_id">Колекція \"%1$s\", папка \"%2$s\", джерело %3$d: відсутній ID списку Trakt</string>
     <string name="collections_import_error_json_parse">Помилка розбору JSON: %1$s</string>
+
     <!-- Library messages -->
     <string name="library_synced">Бібліотеку синхронізовано</string>
     <string name="library_error_refresh_failed">Не вдалося оновити бібліотеку</string>
@@ -2080,6 +2162,7 @@
     <string name="trakt_library_error_list_limit_reached">Досягнуто ліміту списків Trakt. Потрібне оновлення.</string>
     <string name="trakt_error_request_failed">Запит Trakt не виконано</string>
     <string name="trakt_error_mark_watched_failed">Не вдалося позначити перегляд у Trakt (%1$d)</string>
+
     <!-- Detail / poster options errors -->
     <string name="detail_error_update_library_failed">Не вдалося оновити бібліотеку</string>
     <string name="detail_error_load_lists_failed">Не вдалося завантажити списки</string>
@@ -2088,9 +2171,11 @@
     <string name="detail_error_update_episode_watched_failed">Не вдалося оновити статус перегляду епізоду</string>
     <string name="poster_options_error_load_lists_failed">Не вдалося завантажити списки</string>
     <string name="poster_options_error_update_lists_failed">Не вдалося оновити списки</string>
+
     <!-- Search errors -->
     <string name="search_error_load_addons_failed">Не вдалося завантажити адони</string>
     <string name="search_error_failed">Пошук не вдався</string>
+
     <!-- Stream / TMDB / addons fallbacks -->
     <string name="stream_unknown">Невідомий потік</string>
     <string name="stream_embedded_group">Вбудовані потоки</string>
@@ -2099,6 +2184,7 @@
     <string name="web_tmdb_company_fallback">Компанія TMDB %1$d</string>
     <string name="web_tmdb_collection_fallback">Колекція TMDB %1$d</string>
     <string name="web_error_invalid_request_body">Невірне тіло запиту</string>
+
     <!-- Subtitle preferred language fallback -->
 
     <!-- Supporters / contributors / sponsors errors -->
@@ -2112,19 +2198,24 @@
     <!-- Contributor role badges -->
     <string name="contributor_role_translator">Перекладач</string>
     <string name="contributor_role_maintainer">Мейнтейнер</string>
+
     <!-- Network / safe API errors -->
     <string name="network_error_empty_response_body">Порожнє тіло відповіді</string>
     <string name="network_error_unknown">Невідома помилка мережі</string>
+
     <!-- Network settings: fast.com errors -->
     <string name="network_fast_error_script_path_missing">Відсутній шлях скрипту fast.com</string>
     <string name="network_fast_error_token_missing">Відсутній токен fast.com</string>
+
     <!-- Torrent service / TorrServer binary errors -->
+
     <!-- Player runtime: stream / external link errors -->
     <string name="player_torrent_starting_engine">Запуск рушія P2P…</string>
     <string name="player_stream_error_invalid_external_url">Невірний зовнішній URL потоку</string>
     <string name="player_stream_error_open_external_link_failed">Не вдалося відкрити зовнішнє посилання</string>
     <string name="player_stream_error_invalid_url">Невірний URL потоку</string>
     <string name="player_stream_error_missing_content_type">Відсутній тип вмісту потоку</string>
+
     <!-- Meta repository: addon detail error fragments -->
     <string name="meta_error_detail_no_metadata_for_id">не повернув метадані для цього ID</string>
 
@@ -2136,14 +2227,18 @@
     <string name="stream_error_detail_addon_cleartext_blocked">адон використовує незахищене HTTP-з\'єднання, заблоковане Android</string>
     <string name="stream_error_detail_addon_request_failed">запит до адона не виконано</string>
     <string name="stream_error_fetch_failed">Не вдалося завантажити потоки</string>
+
     <!-- Trakt: paginated fetch + comments -->
     <string name="trakt_library_error_paginated_fetch_failed">Не вдалося завантажити список Trakt (%1$d)</string>
+
     <!-- Home: poster long-press list picker errors -->
     <string name="home_poster_lists_error_load_failed">Не вдалося завантажити списки</string>
     <string name="home_poster_lists_error_update_failed">Не вдалося оновити списки</string>
+
     <!-- Profile selection: PIN overlay messages -->
     <string name="profile_pin_saved_for_profile">PIN збережено для профілю \"%1$s\"</string>
     <string name="profile_pin_lock_removed_for_profile">Блокування PIN знято з профілю \"%1$s\"</string>
+
     <!-- Trakt: Related / comments / list items error fallbacks -->
     <string name="trakt_related_error_request_failed">Не вдалося завантажити схожі</string>
     <string name="trakt_comments_error_request_failed">Не вдалося завантажити коментарі</string>
@@ -2197,6 +2292,7 @@
     <string name="debrid_picker_required_release_groups_subtitle">Показувати тільки обрані групи релізів.</string>
     <string name="debrid_picker_excluded_release_groups_title">Виключені групи релізів</string>
     <string name="debrid_picker_excluded_release_groups_subtitle">Приховувати обрані групи релізів.</string>
+
     <!-- Debrid: selection count + size range labels -->
     <string name="debrid_selection_count_any">Будь-яка кількість</string>
     <plurals name="debrid_selection_count_value">
@@ -2209,11 +2305,14 @@
     <string name="debrid_size_range_up_to">До %1$d ГБ</string>
     <string name="debrid_size_range_min_plus">%1$d ГБ+</string>
     <string name="debrid_size_range_min_max">%1$d–%2$d ГБ</string>
+
     <!-- Subtitle selection: unknown language fallback -->
     <string name="subtitle_language_unknown">Невідома</string>
+
     <!-- External playback keep-alive service -->
     <string name="external_playback_notification_text">Відтворення у зовнішньому плеєрі</string>
     <string name="external_playback_channel_description">Утримує застосунок активним під час відтворення у зовнішньому плеєрі</string>
+
     <!-- Web config page: Direct Debrid formatter -->
     <string name="web_debrid_title">Налаштування Direct Debrid</string>
     <string name="web_debrid_intro_title">Налаштування потоків Debrid</string>
@@ -2231,16 +2330,19 @@
     <string name="web_debrid_restore_default">Відновити за замовчуванням</string>
     <string name="web_debrid_save_settings">Зберегти налаштування</string>
     <string name="web_debrid_status_load_error">Не вдалося завантажити налаштування Debrid</string>
+
     <!-- Web config pages: shared save status -->
     <string name="web_status_saving">Збереження…</string>
     <string name="web_status_saved_streams">Збережено. Нові потоки використовуватимуть ці налаштування.</string>
     <string name="web_status_could_not_save">Не вдалося зберегти</string>
+
     <!-- Web config page: stream badge import status -->
     <string name="web_stream_badge_importing">Імпортування…</string>
     <string name="web_stream_badge_imported">URL значка імпортовано.</string>
     <string name="web_stream_badge_import_error">Імпорт значка не вдався.</string>
     <string name="web_stream_badge_deleted">URL значка видалено.</string>
     <string name="web_stream_badge_load_error">Не вдалося завантажити налаштування значків потоків</string>
+
     <!-- Playback — Buffer & Network settings -->
     <string name="playback_section_buffer_network">Буфер та мережа</string>
     <string name="playback_section_buffer_network_desc">Скільки контенту зберігати в пам\'яті та як отримувати потоки.</string>
@@ -2289,9 +2391,9 @@
     <string name="playback_net_connection_count_sub">Кількість паралельних TCP-з\'єднань. Вищі значення збільшують використання пам\'яті та пропускну здатність, але з убуваючою віддачею.</string>
     <string name="playback_net_chunk_size">Розмір чанку</string>
     <string name="playback_net_chunk_size_sub">Розмір кожного чанку завантаження на з\'єднання. Більші чанки зменшують накладні витрати, але використовують більше пам\'яті.</string>
+
     <string name="settings_content_discovery">Контент і пошук</string>
     <string name="settings_content_discovery_subtitle">Адони, плагіни, каталоги та джерела пошуку</string>
-    <string name="settings_content_discovery_addons_subtitle">Керуйте адонами, порядком каталогів і колекціями</string>
     <string name="settings_content_discovery_plugins_subtitle">Керуйте репозиторіями та постачальниками потоків</string>
     <string name="advanced_playback_issue_reports">Звіти про проблеми відтворення</string>
     <string name="advanced_playback_issue_reports_subtitle">Показувати кнопки звіту під час відтворення, тривалого завантаження та помилок відтворення</string>
@@ -2374,6 +2476,8 @@
     <string name="profile_default_name">Профіль %1$d</string>
     <string name="detail_tmdb_fallback_title">TMDB %1$d</string>
     <string name="collections_editor_tmdb_collection_fallback">Колекція TMDB %1$d</string>
+    <string name="settings_home_screen_rows">Ряди головного екрана</string>
+    <string name="settings_home_screen_rows_subtitle">Виберіть порядок рядів на головному екрані</string>
     <string name="autoplay_priority_audio_languages_title">Мови аудіо</string>
     <string name="autoplay_priority_audio_languages_desc">Виберіть одну або кілька мов. Якщо жодну не вибрано, приймається будь-яка мова.</string>
     <string name="autoplay_priority_audio_languages_any">Будь-яка</string>
@@ -2450,8 +2554,6 @@
     <string name="notflix_billboard_info_description">Докладніше: %1$s</string>
     <string name="notflix_billboard_select">Виберіть назву %1$d з %2$d</string>
     <string name="playback_unavailable_message">Жодне доповнення джерел не може відтворити цей контент. Встановіть його в Налаштування › Доповнення (посібники на r/NotflixTV).</string>
-    <string name="settings_home_screen_rows">Ряди головного екрана</string>
-    <string name="settings_home_screen_rows_subtitle">Виберіть порядок рядів на головному екрані</string>
     <string name="settings_p2p_cache_memory_only">Лише пам\'ять</string>
     <string name="settings_p2p_cache_memory_only_description">Дані торента залишаються в ОЗП і ніколи не записуються в сховище. Під час перемотування назад вони завантажуються знову.</string>
     <string name="subtitle_style_customize_ass">Налаштувати стиль ASS/SSA</string>

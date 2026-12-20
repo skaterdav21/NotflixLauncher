@@ -197,4 +197,10 @@
     <string name="iptv_od_moving_stop">ले जाना रोकें</string>
     <string name="iptv_od_moving_keep">जारी रखें</string>
     <string name="iptv_od_not_connected">कनेक्ट नहीं है · %1$s लगाएँ</string>
+    <string name="iptv_on_demand_choose_version">कोई संस्करण चुनें</string>
+    <string name="iptv_on_demand_choose_version_hint">आपके प्रोवाइडर के पास यह शीर्षक एक से ज़्यादा बार है।</string>
+    <string name="iptv_on_demand_search_row">\"On Demand\"</string>
+    <string name="iptv_on_demand_kind_series">सीरीज़</string>
+    <string name="iptv_on_demand_kind_movie">फ़िल्म</string>
+    <string name="iptv_od_dl_folder_failed">डाउनलोड फ़ोल्डर खुल नहीं सका।</string>
 </resources>

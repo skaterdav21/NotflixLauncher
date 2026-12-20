@@ -270,6 +270,9 @@ class TrailerPlayerPool @Inject constructor(
 
     fun isHandoffPending(): Boolean = pendingHandoff != null
 
+    /** The title last opened in the player, until its details page has skipped the trailer autoplay for it. */
+    @Volatile var watchedItemId: String? = null
+
     val playInBackgroundPreference: Boolean
         get() = cachedPlayInBackground
 

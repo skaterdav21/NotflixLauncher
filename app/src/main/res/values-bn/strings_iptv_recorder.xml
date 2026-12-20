@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_recorder_could_not_start">\"%1$s\" রেকর্ড শুরু করা যায়নি: %2$s</string>
+    <string name="iptv_recorder_no_space">\"%1$s\" রেকর্ড করতে যথেষ্ট স্টোরেজ নেই</string>
+    <string name="iptv_recorder_network_nearly_full">নেটওয়ার্ক ফোল্ডার প্রায় ভরে গেছে (%1$s খালি), তাই \"%2$s\" আগেই থেমে যেতে পারে</string>
+    <string name="iptv_recorder_network_unreachable">এখন নেটওয়ার্ক ফোল্ডারে পৌঁছানো যাচ্ছে না (%1$s)। \"%2$s\" এই ডিভাইসে রেকর্ড হচ্ছে, আর ফিরে এলে সেখানে কপি করা হবে</string>
+    <string name="iptv_recorder_recording_elsewhere_stop">সেটি অন্য টিভিতে রেকর্ড হচ্ছে: সেখানে থামান</string>
+    <string name="iptv_recorder_recording_elsewhere_delete">সেটি এখনও অন্য টিভিতে রেকর্ড হচ্ছে: শেষ হলে মুছে ফেলুন</string>
+    <string name="iptv_recorder_names_not_refreshed">নেটওয়ার্ক ফোল্ডার থেকে রেকর্ডিংয়ের নাম রিফ্রেশ করা যায়নি। রেকর্ডিং আবার খুলে চেষ্টা করুন</string>
+    <string name="iptv_recorder_already_moving">রেকর্ডিং ইতিমধ্যে সরানো হচ্ছে: শেষ হওয়া পর্যন্ত অপেক্ষা করুন</string>
+    <string name="iptv_recorder_nothing_to_move">সরানোর কিছু নেই: ইতিমধ্যে %1$s-এ আছে</string>
+    <string name="iptv_recorder_not_enough_room">%1$s-এ যথেষ্ট জায়গা নেই: %2$s দরকার, %3$s খালি আছে</string>
+    <string name="iptv_recorder_deleted_oldest">স্টোরেজ কম: সবচেয়ে পুরোনো রেকর্ডিং \"%1$s\" মুছে ফেলা হয়েছে</string>
+    <string name="iptv_recorder_storage_unavailable">স্টোরেজ নেই</string>
+</resources>

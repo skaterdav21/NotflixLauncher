@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_bar_poster">Plakat</string>
+    <string name="iptv_bar_channel">Ime in logotip kanala</string>
+    <string name="iptv_bar_group">Ime skupine</string>
+    <string name="iptv_bar_group_hint">Na vrstici in na seznamih varnostnih kopij</string>
+    <string name="iptv_bar_tags">Oznake</string>
+    <string name="iptv_bar_tags_hint">V živo, kakovost, zvok, zamik</string>
+    <string name="iptv_bar_description">Opis</string>
+    <string name="iptv_bar_progress">Vrstica napredka</string>
+    <string name="iptv_bar_progress_hint">Vedno prikazano med premorom</string>
+    <string name="iptv_bar_clock">Ura</string>
+    <string name="iptv_bar_up_next">Naprej</string>
+    <string name="iptv_bar_quick_tab">Zavihek hitrih kanalov</string>
+    <string name="iptv_bar_quick_tab_hint">Zavihek pod vrstico (▼ ga odpre)</string>
+    <string name="iptv_bar_bell">Zvonček</string>
+    <string name="iptv_bar_bell_hint">Spremljaj oddajo ali dodaj film v koledar</string>
+    <string name="iptv_bar_tag_live">● V ŽIVO</string>
+    <string name="iptv_bar_tag_catchup">ZAMIK</string>
+    <string name="iptv_bar_tag_paused">ZAUSTAVLJENO V ŽIVO</string>
+    <string name="iptv_bar_up_next_heading">NAPREJ</string>
+    <string name="iptv_bar_mv_back_all">Nazaj: vsa okna</string>
+    <string name="iptv_bar_mv_hold_full">Držite OK: celoten zaslon</string>
+    <string name="iptv_bar_mv_pick_game_again">OK: izberite drugo tekmo</string>
+    <string name="iptv_bar_mv_try_next">OK: poskusite drug tok · Naprej: %1$s</string>
+    <string name="iptv_bar_mv_try_next_more">OK: poskusite drug tok · Naprej: %1$s · še %2$d</string>
+    <string name="iptv_bar_mv_pick_game">OK za izbiro tekme</string>
+    <string name="iptv_bar_mv_pick_channel">OK za izbiro kanala</string>
+    <string name="iptv_bar_mv_sports">ŠPORT</string>
+    <string name="iptv_bar_mv_streams">Viri (Streami)</string>
+    <string name="iptv_bar_mv_all_panes">Vsa okna</string>
+    <string name="iptv_bar_mv_full_screen">Celoten zaslon</string>
+    <string name="iptv_bar_catchup">Zamik</string>
+    <string name="iptv_bar_mv_exit">Izhod</string>
+    <string name="iptv_bar_tied">izenačeno</string>
+</resources>

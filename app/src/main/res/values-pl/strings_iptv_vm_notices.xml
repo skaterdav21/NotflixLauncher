@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_vm_watch_from_rec_start">Oglądaj od początku nagrania</string>
+    <string name="iptv_vm_rec_uses_connection">Nagranie „%1$s” używa połączenia z tym dostawcą. Jeśli ten kanał nie odtwarza się, Twoje konto może pozwalać tylko na jedno naraz.</string>
+    <string name="iptv_vm_top_favorites">Już na górze Ulubionych.</string>
+    <string name="iptv_vm_bottom_favorites">Już na dole Ulubionych.</string>
+    <string name="iptv_vm_top_group">Już na górze tej grupy.</string>
+    <string name="iptv_vm_bottom_group">Już na dole tej grupy.</string>
+    <string name="iptv_vm_rec_cancelled">Nagrywanie anulowane</string>
+    <string name="iptv_vm_series_stopped">Zatrzymano nagrywanie „%1$s”\"</string>
+    <string name="iptv_vm_rec_stopped">Nagrywanie zatrzymane. Jest w Nagraniach.</string>
+    <string name="iptv_vm_already_recording">Ten kanał już nagrywa</string>
+    <string name="iptv_vm_rec_is_starting">To nagranie się rozpoczyna</string>
+    <string name="iptv_vm_rec_starting">Rozpoczynanie nagrywania „%1$s”\"</string>
+    <string name="iptv_vm_rec_not_started">Nie udało się rozpocząć nagrywania</string>
+    <string name="iptv_vm_rec_until_low">Nagrywanie „%1$s” do %2$s. Mało miejsca, więc może zatrzymać się wcześniej.</string>
+    <string name="iptv_vm_rec_until">Nagrywanie „%1$s” do %2$s</string>
+    <string name="iptv_vm_storage_unavailable">pamięć niedostępna</string>
+    <string name="iptv_vm_rec_start_failed">Nie udało się rozpocząć nagrywania „%1$s”: %2$s</string>
+</resources>

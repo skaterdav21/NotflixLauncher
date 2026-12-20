@@ -4,8 +4,19 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Test
+import org.junit.Before
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
 
+/** Robolectric: the labels come from the app's English strings (sportsText). */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
 class SportsScoreDelayTest {
+
+    @Before fun strings() = SportsStrings.init(RuntimeEnvironment.getApplication())
+
 
     private fun team(id: String) = TeamInfo("nfl", id, id, id, id, null, null, null, null)
 

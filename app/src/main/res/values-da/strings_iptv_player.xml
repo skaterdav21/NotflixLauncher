@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gear_add_multiview">Tilføj til Multiview</string>
+    <string name="iptv_gear_hide_channel">Skjul kanal</string>
+    <string name="iptv_gear_previous_channel">Forrige kanal</string>
+    <string name="iptv_gear_reload_stream">Genindlæs stream</string>
+    <string name="iptv_gear_screen_size">Skærmstørrelse</string>
+    <string name="iptv_gear_sleep_timer">Søvntimer</string>
+    <string name="iptv_gear_stream_info">Stream-info</string>
+    <string name="iptv_player_ok_to_play_now_back_to_stop">OK for at afspille nu · Tilbage for at stoppe</string>
+    <string name="iptv_player_rec">● OPT</string>
+    <string name="iptv_player_audio">Lyd</string>
+    <string name="iptv_player_subtitles">Undertekster</string>
+    <string name="iptv_player_no_tracks_available">Ingen spor tilgængelige</string>
+    <string name="iptv_player_off">Fra</string>
+    <string name="iptv_player_backups">Sikkerhedskopier</string>
+    <string name="iptv_player_watching">Ser</string>
+    <string name="iptv_player_stops_playback_after">Stopper afspilning efter</string>
+    <string name="iptv_player_tv_guide">TV-guide</string>
+    <string name="iptv_player_no_channels_here_yet">Ingen kanaler her endnu</string>
+    <string name="iptv_player_watching_caps">SER</string>
+    <string name="iptv_player_clear">Ryd</string>
+    <string name="iptv_player_close">Luk</string>
+    <string name="iptv_player_no_program_information">Ingen programoplysninger</string>
+    <string name="iptv_player_no_program_information_for_this_channel">Ingen programoplysninger for denne kanal</string>
+    <string name="iptv_player_up_next_in">Næste om %1$d</string>
+    <string name="iptv_player_notice_pause_failed">Denne kanal kunne ikke optages for at sætte den på pause, så den er tilbage til live</string>
+    <string name="iptv_player_notice_switched_same_game">%1$s virker ikke lige nu. Skiftede til %2$s, som viser samme kamp.</string>
+    <string name="iptv_player_notice_thumbs_paused">Søgeminiaturebilleder sat på pause for at holde afspilningen jævn (lav hukommelse)</string>
+    <string name="iptv_player_a11y_play">Afspil</string>
+    <string name="iptv_player_game">Kamp</string>
+    <string name="iptv_player_a11y_sources">Kilder</string>
+    <string name="iptv_player_a11y_pinned">Fastgjort</string>
+    <string name="iptv_player_a11y_bell">Ring klokken</string>
+    <string name="iptv_player_a11y_bell_on">Klokke til</string>
+    <string name="iptv_player_a11y_back">Tilbage</string>
+</resources>

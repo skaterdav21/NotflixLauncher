@@ -40,7 +40,6 @@ internal fun MusicGeminiCard(
     onShareLiked: (Boolean) -> Unit,
     onShareRecents: (Boolean) -> Unit,
     onSharePlaylists: (Boolean) -> Unit,
-    modifier: Modifier = Modifier,
 ) {
     var key by remember { mutableStateOf("") }
     var replacing by remember { mutableStateOf(false) }

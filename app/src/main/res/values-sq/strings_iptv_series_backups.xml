@@ -15,4 +15,12 @@
     <string name="iptv_series_backup_switching">Catch-up për \"%1$s\" dështoi në %2$s. Po ruhet nga %3$s.</string>
     <string name="iptv_series_backup_no_catchup_notice">Kjo kopje nuk ka catch-up, prandaj nuk mund të përdoret.</string>
     <string name="iptv_series_backup_close">Mbyll</string>
+    <string name="iptv_recordings_recordings">Regjistrimet</string>
+    <string name="iptv_recordings_no_recordings_yet">Ende nuk ka regjistrime</string>
+    <string name="iptv_recordings_in_the_live_tv_guide_hold_ok_on">Në udhëzuesin Live TV, mbani shtypur OK te një emision dhe zgjidhni Regjistro ose Regjistro serialin. Përdorni + Regjistrim i ri për të programuar sipas orës ose fjalës kyçe.</string>
+    <string name="iptv_recordings_to_cancel_hold_ok_on_this_recording">Për ta anuluar, mbani shtypur OK te ky regjistrim</string>
+    <string name="iptv_recordings_moving_recordings">Po zhvendosen regjistrimet</string>
+    <string name="iptv_recordings_watched">Shikuar</string>
+    <string name="iptv_recordings_new">E RE</string>
+    <string name="iptv_recordings_breadcrumb">Regjistrimet  ›  %1$s</string>
 </resources>

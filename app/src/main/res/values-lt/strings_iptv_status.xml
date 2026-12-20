@@ -60,4 +60,17 @@
     <string name="iptv_status_sync_too_big">\"Jūsų Live TV sąranka per didelė, kad būtų išsaugota debesyje.\"</string>
     <string name="iptv_status_sync_limit">\"Šiandien per daug išsaugojimų. Sinchronizavimas tęsis rytoj.\"</string>
     <string name="iptv_status_sync_unreachable">\"Nepavyko pasiekti sinchronizavimo. Bus bandoma vėl.\"</string>
+    <string name="iptv_setup_sync_heading">\"Nustatymų sinchronizavimas\"</string>
+    <string name="iptv_setup_sync_keep_question">„Išsaugoti Live TV sąranką visuose įrenginiuose?“</string>
+    <string name="iptv_setup_sync_save">„Išsaugoti mano sąranką“</string>
+    <string name="iptv_setup_sync_not_now">„Ne dabar“</string>
+    <string name="iptv_setup_sync_saved_title">„Turite išsaugotą Live TV sąranką“</string>
+    <string name="iptv_setup_sync_saved_body">„Šis televizorius taip pat turi savo sąranką. „Sujungti“ išlaiko grojaraščius ir programas iš abiejų. „Naudoti išsaugotą sąranką“ pakeičia tai, kas yra šiame televizoriuje.“</string>
+    <string name="iptv_setup_sync_combine">„Sujungti abi“</string>
+    <string name="iptv_setup_sync_use_saved">„Naudoti išsaugotą sąranką“</string>
+    <string name="iptv_live_notice_switched_backup">%1$s šiuo metu neveikia. Perjungta į %2$s iš %3$s.</string>
+    <string name="iptv_live_notice_not_in_favorites">Šio kanalo jūsų mėgstamų sąraše daugiau nėra, todėl jo negalima perkelti.</string>
+    <string name="iptv_live_notice_finding_in_nuvio">Ieškoma „%1$s“ Notflix…</string>
+    <string name="iptv_live_notice_not_in_group">Šio kanalo šioje grupėje daugiau nėra, todėl jo negalima perkelti.</string>
+    <string name="iptv_live_notice_not_restarted">Live TV užsidarė, kol %1$s buvo paleidžiamas praėjusį kartą, todėl jis nebuvo paleistas dar kartą. Pasirinkite jį, kad bandytumėte dar kartą.</string>
 </resources>

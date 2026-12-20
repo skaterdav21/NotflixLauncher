@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Live TV guide, phone layout only. -->
+    <string name="iptv_guide_phone_groups">Groups</string>
+</resources>

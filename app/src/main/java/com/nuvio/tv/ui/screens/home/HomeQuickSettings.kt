@@ -9,7 +9,6 @@ import android.content.pm.PackageManager
 import android.media.AudioDeviceInfo
 import android.media.AudioManager
 import android.provider.Settings
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -18,6 +17,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.collectAsState
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.padding
@@ -136,7 +137,10 @@ internal fun HomeQuickSettingsPanel(
     // accessories", Fire TV's "Controllers & Bluetooth"). Each tile tries, in order: its own page in the TV's
     // Settings app found by [pageNames] (when [namedFirst]), the standard page (TV Settings first, so Sound and
     // Display don't pop up a chooser), its page by name, and last the main Settings page, so it always leads somewhere.
-    fun openSystem(action: String, pageNames: List<String> = emptyList(), namedFirst: Boolean = false) {
+    fun openSystem(action: String, pageNames: List<String> = emptyList(), namedFirst: Boolean = false, tvAction: String? = null) {
+        // Android TV's own action for the page, tried first where a TV answers it (a TCL's Sound Mode and Sound
+        // Customization panel, which the generic action doesn't reach); a TV without it falls through to the rest.
+        val tv = tvAction?.let { a -> listOf<() -> Boolean>({ start(Intent(a).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }) }.orEmpty()
         val named = { settingsPageByName(context, pageNames)?.let { start(it) } == true }
         val standard = listOf(TV_SETTINGS_PACKAGE, null).map { pkg ->
             { start(Intent(action).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK).also { if (pkg != null) it.setPackage(pkg) }) }
@@ -144,7 +148,7 @@ internal fun HomeQuickSettingsPanel(
         val main = listOf(TV_SETTINGS_PACKAGE, null).map { pkg ->
             { start(Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK).also { if (pkg != null) it.setPackage(pkg) }, mainIsFine = true) }
         }
-        val attempts = if (namedFirst) listOf(named) + standard + main else standard + listOf(named) + main
+        val attempts = tv + if (namedFirst) listOf(named) + standard + main else standard + listOf(named) + main
         startFirstThatStays(attempts)
     }
 
@@ -156,23 +160,26 @@ internal fun HomeQuickSettingsPanel(
             now = System.currentTimeMillis()
         }
     }
+    // Home's weather switch (Settings → Launcher) covers the weather here too.
+    val showWeather = LauncherClockVisibility.Spot.HOME_WEATHER !in rememberHiddenClockSpots()
     val timeText = remember(now) { formatQuickSettingsTime(context, now) }
     val dateText = remember(now) { SimpleDateFormat("EEE, MMM d", Locale.getDefault()).format(Date(now)) }
     val audioOutput = remember(now) { activeAudioOutputName(context) }
     val googleHomePanel = remember { googleHomePanelIntent(context) }
     val audioOutputPicker = remember { audioOutputPickerIntent(context) }
 
-    Column(modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    // Scrolls once the notifications below the tiles outgrow the panel; focus carries the scroll.
+    Column(modifier.verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 // The weather to the right of the date (the same reading as under Home's clock).
                 // A thin divider and the weather in the clock's white keep it a separate item from the date.
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                     Text(dateText, style = MaterialTheme.typography.titleMedium, color = NuvioTheme.colors.TextSecondary)
-                    if (HomeWeather.now.collectAsState().value != null) {
+                    if (showWeather && HomeWeather.now.collectAsState().value != null) {
                         Box(Modifier.width(1.dp).height(16.dp).background(NuvioTheme.colors.TextSecondary.copy(alpha = 0.35f)))
                     }
-                    HomeWeatherInline()
+                    if (showWeather) HomeWeatherInline()
                 }
                 Text(timeText, style = MaterialTheme.typography.headlineMedium, color = NuvioTheme.colors.TextPrimary)
             }
@@ -217,7 +224,7 @@ internal fun HomeQuickSettingsPanel(
             // The TV's own output picker (speakers, HDMI, Bluetooth headphones) where it has one, else Display & Sound.
             QuickTile(Icons.Default.VolumeUp, stringResource(R.string.quick_settings_audio_output), audioOutput) {
                 // Shield answers the standard Sound page with nothing at all, so its own page comes first.
-                if (audioOutputPicker?.let { start(it) } != true) openSystem(Settings.ACTION_SOUND_SETTINGS, SOUND_PAGES, namedFirst = true)
+                if (audioOutputPicker?.let { start(it) } != true) openSystem(Settings.ACTION_SOUND_SETTINGS, SOUND_PAGES, namedFirst = true, tvAction = TV_SOUND_ACTION)
             },
             QuickTile(Icons.Default.Accessibility, stringResource(R.string.quick_settings_accessibility), null) { openSystem(Settings.ACTION_ACCESSIBILITY_SETTINGS, ACCESSIBILITY_PAGES) },
             // Google TV's own Google Home panel (smart home devices), where the TV has one; as Projectivy does.
@@ -239,10 +246,12 @@ internal fun HomeQuickSettingsPanel(
                 if (pair.size == 1) Spacer(Modifier.weight(1f))
             }
         }
+        if (LauncherClockVisibility.Spot.NOTIFICATIONS_BUTTON in rememberHiddenClockSpots()) QuickSettingsNotifications(firstFocus, onDismissPanel = onDismiss)
     }
 }
 
 private const val TV_SETTINGS_PACKAGE = "com.android.tv.settings"
+private const val TV_SOUND_ACTION = "com.android.tv.action.VIEW_SOUND_SETTINGS"
 
 // Settings apps to look in for a page by name, besides whichever answers the main Settings page.
 private val SETTINGS_PACKAGES = listOf(TV_SETTINGS_PACKAGE, "com.amazon.tv.settings.v2", "com.amazon.tv.settings")

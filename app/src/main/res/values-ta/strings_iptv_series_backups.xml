@@ -15,4 +15,12 @@
     <string name="iptv_series_backup_switching">\"%1$s\" க்கான கேட்ச்-அப் %2$s இல் தோல்வியடைந்தது. %3$s இலிருந்து சேமிக்கப்படுகிறது.</string>
     <string name="iptv_series_backup_no_catchup_notice">இந்த நகலில் கேட்ச்-அப் இல்லை, எனவே பயன்படுத்த முடியாது.</string>
     <string name="iptv_series_backup_close">மூடு</string>
+    <string name="iptv_recordings_recordings">பதிவுகள்</string>
+    <string name="iptv_recordings_no_recordings_yet">இன்னும் பதிவுகள் எதுவும் இல்லை</string>
+    <string name="iptv_recordings_in_the_live_tv_guide_hold_ok_on">Live TV வழிகாட்டியில், ஒரு நிகழ்ச்சியின் மீது OK-ஐ அழுத்திப் பிடித்து, பதிவு செய்யவும் அல்லது தொடரைப் பதிவு செய்யவும் என்பதைத் தேர்ந்தெடுக்கவும். நேரம் அல்லது முக்கியச்சொல் மூலம் திட்டமிட + புதிய பதிவு என்பதைப் பயன்படுத்தவும்.</string>
+    <string name="iptv_recordings_to_cancel_hold_ok_on_this_recording">ரத்து செய்ய, இந்தப் பதிவின் மீது OK-ஐ அழுத்திப் பிடிக்கவும்</string>
+    <string name="iptv_recordings_moving_recordings">பதிவுகளை நகர்த்துகிறது</string>
+    <string name="iptv_recordings_watched">பார்த்தது</string>
+    <string name="iptv_recordings_new">புதியது</string>
+    <string name="iptv_recordings_breadcrumb">பதிவுகள்  ›  %1$s</string>
 </resources>

@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.requiredWidth
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.border
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -111,6 +112,8 @@ fun HeroCarousel(
     mdbListShowOnHero: Boolean = false,
     mdbListRatingOrder: List<String> = com.nuvio.tv.domain.model.MDBListSettings.DEFAULT_RATING_ORDER,
     descriptionAutoScrollEnabled: Boolean = false,
+    /** Draws the theme's focus ring while the carousel has focus (Grid Home, where nothing else shows it). */
+    showFocusRing: Boolean = false,
     modifier: Modifier = Modifier
 ) {
     if (items.isEmpty()) return
@@ -164,6 +167,11 @@ fun HeroCarousel(
                 isFocused = it.hasFocus || it.isFocused
             }
             .focusable()
+            .then(
+                if (showFocusRing && isFocused) {
+                    Modifier.border(NuvioTheme.focusRing.border(2.dp), RoundedCornerShape(NuvioTheme.spacing.md))
+                } else Modifier
+            )
             .semantics {
                 role = Role.Button
                 contentDescription = items.getOrNull(safeActiveIndex)?.name.orEmpty()

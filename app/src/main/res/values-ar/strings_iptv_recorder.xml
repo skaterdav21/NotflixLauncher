@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_recorder_could_not_start">تعذّر بدء تسجيل \"%1$s\": %2$s</string>
+    <string name="iptv_recorder_no_space">لا توجد مساحة تخزين كافية لتسجيل \"%1$s\"</string>
+    <string name="iptv_recorder_network_nearly_full">مجلد الشبكة ممتلئ تقريبًا (%1$s متاح)، لذا قد يتوقف \"%2$s\" مبكرًا</string>
+    <string name="iptv_recorder_network_unreachable">تعذّر الوصول إلى مجلد الشبكة الآن (%1$s). يُسجَّل \"%2$s\" على هذا الجهاز ويُنسخ عند عودته</string>
+    <string name="iptv_recorder_recording_elsewhere_stop">يُسجَّل ذلك على تلفاز آخر: أوقفه هناك</string>
+    <string name="iptv_recorder_recording_elsewhere_delete">ما زال يُسجَّل على تلفاز آخر: احذفه بعد انتهائه</string>
+    <string name="iptv_recorder_names_not_refreshed">تعذّر تحديث أسماء التسجيلات من مجلد الشبكة. حاول فتح التسجيلات مجددًا</string>
+    <string name="iptv_recorder_already_moving">جارٍ نقل التسجيلات مسبقًا: انتظر حتى ينتهي</string>
+    <string name="iptv_recorder_nothing_to_move">لا شيء لنقله: موجود مسبقًا على %1$s</string>
+    <string name="iptv_recorder_not_enough_room">لا توجد مساحة كافية على %1$s: يحتاج %2$s، والمتاح %3$s</string>
+    <string name="iptv_recorder_deleted_oldest">التخزين منخفض: تم حذف أقدم تسجيل، \"%1$s\"</string>
+    <string name="iptv_recorder_storage_unavailable">التخزين غير متاح</string>
+</resources>

@@ -197,4 +197,10 @@
     <string name="iptv_od_moving_stop">Ustavi premikanje</string>
     <string name="iptv_od_moving_keep">Nadaljuj</string>
     <string name="iptv_od_not_connected">Ni povezano · priključite %1$s</string>
+    <string name="iptv_on_demand_choose_version">Izberite različico</string>
+    <string name="iptv_on_demand_choose_version_hint">Vaš ponudnik ima ta naslov več kot enkrat.</string>
+    <string name="iptv_on_demand_search_row">\"On Demand\"</string>
+    <string name="iptv_on_demand_kind_series">Serija</string>
+    <string name="iptv_on_demand_kind_movie">Film</string>
+    <string name="iptv_od_dl_folder_failed">Mape za prenose ni bilo mogoče odpreti.</string>
 </resources>

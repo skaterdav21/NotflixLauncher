@@ -12,10 +12,13 @@ data class SetupSection(val title: String, val intro: String, val commands: List
  * goes to the right one. [tvIp] is this TV's address on the home network.
  */
 object LauncherSetupCommands {
+    /** [shell] run on this TV from a computer, as the reference writes it (`adb -s IP:PORT shell …`). */
+    fun adb(tvIp: String?, shell: String) = "adb -s ${tvIp ?: "TV_IP"}:PORT shell $shell"
+
     fun sections(component: String, tvIp: String?, listenerComponent: String? = null): List<SetupSection> {
         val ip = tvIp ?: "TV_IP"
         val target = "$ip:PORT"
-        fun adb(shell: String) = "adb -s $target shell $shell"
+        fun adb(shell: String) = adb(tvIp, shell)
         fun adbAll(shell: List<String>) = shell.joinToString("\n") { adb(it) }
         return listOf(
             SetupSection(

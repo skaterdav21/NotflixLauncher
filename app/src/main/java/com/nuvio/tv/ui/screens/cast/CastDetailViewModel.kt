@@ -16,6 +16,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import com.nuvio.tv.core.tmdb.fetchPersonDetail
 
 @HiltViewModel
 class CastDetailViewModel @Inject constructor(

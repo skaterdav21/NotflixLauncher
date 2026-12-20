@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_bar_channel">Nama &amp; logo channel</string>
+    <string name="iptv_bar_group">Nama grup</string>
+    <string name="iptv_bar_group_hint">Di bar dan di daftar cadangan</string>
+    <string name="iptv_bar_tags">Tag</string>
+    <string name="iptv_bar_tags_hint">Live, kualitas, suara, catch-up</string>
+    <string name="iptv_bar_description">Deskripsi</string>
+    <string name="iptv_bar_progress">Bar progres</string>
+    <string name="iptv_bar_progress_hint">Selalu tampil saat dijeda</string>
+    <string name="iptv_bar_clock">Jam</string>
+    <string name="iptv_bar_up_next">Berikutnya</string>
+    <string name="iptv_bar_quick_tab">Tab channel cepat</string>
+    <string name="iptv_bar_quick_tab_hint">Tab di bawah bar (▼ membukanya)</string>
+    <string name="iptv_bar_bell">Lonceng</string>
+    <string name="iptv_bar_bell_hint">Ikuti acara, atau masukkan film ke Kalendermu</string>
+    <string name="iptv_bar_tag_paused">LIVE DIJEDA</string>
+    <string name="iptv_bar_up_next_heading">BERIKUTNYA</string>
+    <string name="iptv_bar_mv_back_all">Kembali: semua panel</string>
+    <string name="iptv_bar_mv_hold_full">Tahan OK: layar penuh</string>
+    <string name="iptv_bar_mv_pick_game_again">OK: pilih pertandingan lain</string>
+    <string name="iptv_bar_mv_try_next">OK: coba stream lain · Berikutnya: %1$s</string>
+    <string name="iptv_bar_mv_try_next_more">OK: coba stream lain · Berikutnya: %1$s · %2$d lagi</string>
+    <string name="iptv_bar_mv_pick_game">OK untuk memilih pertandingan</string>
+    <string name="iptv_bar_mv_pick_channel">OK untuk memilih channel</string>
+    <string name="iptv_bar_mv_sports">OLAHRAGA</string>
+    <string name="iptv_bar_mv_streams">Stream</string>
+    <string name="iptv_bar_mv_all_panes">Semua panel</string>
+    <string name="iptv_bar_mv_full_screen">Layar penuh</string>
+    <string name="iptv_bar_catchup">Tonton ulang</string>
+    <string name="iptv_bar_mv_exit">Keluar</string>
+    <string name="iptv_bar_tied">seri</string>
+</resources>

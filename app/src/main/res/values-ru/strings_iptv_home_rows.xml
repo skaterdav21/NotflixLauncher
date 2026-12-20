@@ -120,4 +120,6 @@
     <string name="home_rows_recordings_title">"Записи"</string>
     <string name="home_rows_pick_recordings_hint">"Передачи, записанные из Live TV, сначала новые"</string>
     <string name="home_rows_options_saved_subtitle">"Строка сохранённого"</string>
+    <string name="iptv_home_row_live_tv">"ТВ в прямом эфире"</string>
+    <string name="iptv_home_row_next">"Далее: %1$s %2$s"</string>
 </resources>

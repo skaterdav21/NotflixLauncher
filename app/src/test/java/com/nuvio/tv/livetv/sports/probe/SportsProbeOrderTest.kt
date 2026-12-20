@@ -7,8 +7,20 @@ import com.nuvio.tv.livetv.sports.SportsChannelSort
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertSame
 import org.junit.Test
+import org.junit.Before
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import com.nuvio.tv.livetv.sports.SportsStrings
 
+/** Robolectric: the labels come from the app's English strings (sportsText). */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
 class SportsProbeOrderTest {
+
+    @Before fun strings() = SportsStrings.init(RuntimeEnvironment.getApplication())
+
     @Test
     fun `working leads uncertain stays in original order and unavailable trails`() {
         val states = listOf(null, SportsProbeStatus.UNAVAILABLE, SportsProbeStatus.CHECKING,

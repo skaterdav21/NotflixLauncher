@@ -303,7 +303,7 @@ class EpisodeShuffleTvTest {
         var stops = 0
         var opens = 0
         setContent {
-            HeroContentSection(meta, null, null, onPlayClick = {}, isInLibrary = false,
+            HeroContentSection(meta, null, null, nextToWatch = null, onPlayClick = {}, isInLibrary = false,
                 onToggleLibrary = {}, onLibraryLongPress = {}, isMovieWatched = false,
                 isMovieWatchedPending = false, onToggleMovieWatched = {}, showRandomEpisodeButton = true,
                 episodeShuffle = settings, onRandomEpisodeClick = {

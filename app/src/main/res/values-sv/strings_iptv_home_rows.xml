@@ -118,4 +118,6 @@
     <string name="home_rows_recordings_title">Inspelningar</string>
     <string name="home_rows_pick_recordings_hint">Serier du spelat in från Live TV, nyaste först</string>
     <string name="home_rows_options_saved_subtitle">Sparad rad</string>
+    <string name="iptv_home_row_live_tv">\"Live TV\"</string>
+    <string name="iptv_home_row_next">Nästa: %1$s %2$s</string>
 </resources>

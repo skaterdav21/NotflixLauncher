@@ -61,7 +61,7 @@ internal object SharingCatalog {
         SharingField("shared:livetv_app_icon","color","App icon color",SharingCategory.APPEARANCE,"Theme, colors & language",false,false,null,emptyList(),false,null,"str",false),
         SharingField("profile:theme_settings","selected_theme","Color theme",SharingCategory.APPEARANCE,"Theme, colors & language",true,false,null,emptyList(),false,"theme_settings","str",false),
         SharingField("profile:theme_settings","custom_theme_colors","Custom theme colors",SharingCategory.APPEARANCE,"Theme, colors & language",true,false,null,emptyList(),false,"theme_settings","str",false),
-        SharingField("shared:livetv_app_icon","iptv_branding","IPTV branding on the app icon",SharingCategory.APPEARANCE,"Theme, colors & language",false,false,null,emptyList(),false,null,"b",false),
+        SharingField("shared:livetv_app_icon","launcher_follows_icon_color","LAUNCHER follows icon color",SharingCategory.APPEARANCE,"Theme, colors & language",false,false,null,emptyList(),false,null,"b",false),
         SharingField("shared:app_locale","locale_tag","App language",SharingCategory.APPEARANCE,"Theme, colors & language",false,false,null,emptyList(),false,null,"str",false),
         SharingField("profile:theme_settings","selected_font","Font",SharingCategory.APPEARANCE,"Theme, colors & language",true,false,null,emptyList(),false,"theme_settings","str",false),
         SharingField("profile:theme_settings","settings_ui_style","Settings style",SharingCategory.APPEARANCE,"Theme, colors & language",true,false,null,emptyList(),false,"theme_settings","str",false),

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_mx_view_posters">Posteri</string>
+    <string name="iptv_mx_view_list">Popis</string>
+    <string name="iptv_mx_view_cards">Kartice</string>
+    <string name="iptv_mx_view_label">Prikaz: %1$s</string>
+    <string name="iptv_mx_show_more">Prikaži još %1$d</string>
+    <string name="iptv_mx_ch_line">KAN: %1$s</string>
+    <string name="iptv_mx_tag_playing">REPRODUCIRA SE</string>
+    <string name="iptv_mx_watching">Gledam</string>
+    <string name="iptv_mx_channels">Kanali</string>
+    <string name="iptv_mx_a11y_playing">Reproducira se</string>
+</resources>

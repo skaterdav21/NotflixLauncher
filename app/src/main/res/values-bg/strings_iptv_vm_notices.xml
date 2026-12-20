@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_vm_watch_from_rec_start">Гледай от началото на записа</string>
+    <string name="iptv_vm_rec_uses_connection">Записът на \"%1$s\" използва връзка към този доставчик. Ако този канал не се възпроизвежда, акаунтът ви може да позволява само една наведнъж.</string>
+    <string name="iptv_vm_top_favorites">Вече е най-отгоре в Любими.</string>
+    <string name="iptv_vm_bottom_favorites">Вече е най-отдолу в Любими.</string>
+    <string name="iptv_vm_top_group">Вече е най-отгоре в тази група.</string>
+    <string name="iptv_vm_bottom_group">Вече е най-отдолу в тази група.</string>
+    <string name="iptv_vm_rec_cancelled">Записът е отменен</string>
+    <string name="iptv_vm_series_stopped">Записът на \"%1$s\" е спрян</string>
+    <string name="iptv_vm_rec_stopped">Записът е спрян. Намира се в Записи.</string>
+    <string name="iptv_vm_already_recording">Този канал вече се записва</string>
+    <string name="iptv_vm_rec_is_starting">Този запис започва</string>
+    <string name="iptv_vm_rec_starting">Започвам записа на \"%1$s\"</string>
+    <string name="iptv_vm_rec_not_started">Записът не можа да започне</string>
+    <string name="iptv_vm_rec_until_low">Записва се \"%1$s\" до %2$s. Паметта е малко, затова може да спре по-рано.</string>
+    <string name="iptv_vm_rec_until">Записва се \"%1$s\" до %2$s</string>
+    <string name="iptv_vm_storage_unavailable">паметта не е налична</string>
+    <string name="iptv_vm_rec_start_failed">Записът на \"%1$s\" не можа да започне: %2$s</string>
+</resources>

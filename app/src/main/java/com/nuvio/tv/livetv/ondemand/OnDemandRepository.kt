@@ -36,6 +36,8 @@ import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 import javax.inject.Singleton
 import com.nuvio.tv.livetv.data.ForkHttp
+import com.nuvio.tv.livetv.data.onDemandImportTimes
+import com.nuvio.tv.livetv.data.setOnDemandImportTime
 
 /** What the provider reports about the file itself (from its own media scan). */
 data class VodTech(
@@ -127,6 +129,8 @@ class OnDemandRepository @Inject constructor(
         // Big catalogs (100,000+ titles) on slow panels can take a long time to send.
         .callTimeout(40, TimeUnit.MINUTES)
         .dns(com.nuvio.tv.livetv.data.ForkDns.provider)
+        // Fork: outside a Full app VPN with "Live TV outside the VPN" on (the provider's catalog and titles).
+        .socketFactory(com.nuvio.vpn.android.VpnIptvBypass.socketFactoryWhenOn(javax.net.SocketFactory.getDefault()))
         .build()
     private val refreshHttp = com.nuvio.vpn.android.VpnHttpClient.wrapForRefresh(http)
 

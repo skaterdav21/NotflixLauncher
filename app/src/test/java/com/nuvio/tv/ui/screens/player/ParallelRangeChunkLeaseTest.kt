@@ -133,7 +133,7 @@ class ParallelRangeChunkLeaseTest {
             .declaredConstructors.single().apply { isAccessible = true }.newInstance(allocation, allocation.buffer)
 
     private fun call(target: Any, name: String, vararg args: Any?): Any? = target.javaClass.declaredMethods
-        .single { it.name == name && it.parameterCount == args.size }
+        .single { (it.name == name || it.name.matches(Regex(Regex.escape(name) + "\\\$app_\\w+"))) && it.parameterCount == args.size }
         .apply { isAccessible = true }.invoke(target, *args)
 
     private fun releaseSessionBuffer(buffer: Any, poolCap: Int) {

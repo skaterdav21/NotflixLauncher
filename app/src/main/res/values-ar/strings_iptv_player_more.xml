@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_pl_captions_on">الترجمة مفعّلة</string>
+    <string name="iptv_pl_no_captions">لا توجد ترجمة على هذه القناة</string>
+    <string name="iptv_pl_captions_off">الترجمة متوقفة</string>
+    <string name="iptv_pl_score_pinned">النتيجة مثبّتة في الزاوية</string>
+    <string name="iptv_pl_score_unpinned">تم إلغاء تثبيت النتيجة</string>
+    <string name="iptv_pl_no_channel_shows">لا تعرض أي من قنواتك %1$s الآن</string>
+    <string name="iptv_pl_recent_cleared">تم مسح ما شُاهد مؤخرًا</string>
+    <string name="iptv_pl_no_backups">لا توجد قنوات احتياطية لهذه القناة</string>
+    <string name="iptv_pl_no_previous">لا توجد قناة سابقة بعد</string>
+    <string name="iptv_pl_nothing_playing">لا شيء يُشغَّل</string>
+    <string name="iptv_pl_rec_starting">جارٍ بدء التسجيل…</string>
+    <string name="iptv_pl_rec_play_failed">تعذّر تشغيل هذا التسجيل · اضغط OK للمحاولة مجددًا</string>
+    <string name="iptv_pl_stream_unavailable">البث غير متاح · اضغط OK لإعادة المحاولة</string>
+    <string name="iptv_pl_reconnecting_attempt">جارٍ إعادة الاتصال… (المحاولة %1$d)</string>
+    <string name="iptv_pl_stop_watching">إيقاف المشاهدة</string>
+    <string name="iptv_pl_back_to_live">العودة إلى المباشر</string>
+    <string name="iptv_pl_go_live">إلى البث المباشر</string>
+    <string name="iptv_pl_sleep_off">مؤقت النوم متوقف</string>
+    <string name="iptv_pl_sleep_on">مؤقت النوم: %1$d دقيقة</string>
+    <string name="iptv_pl_bell_on_it">عليه</string>
+    <string name="iptv_pl_screen_size">حجم الشاشة: %1$s</string>
+    <string name="iptv_pl_si_resolution">الدقة</string>
+    <string name="iptv_pl_si_shape">الشكل</string>
+    <string name="iptv_pl_si_frame_rate">معدل الإطارات</string>
+    <string name="iptv_pl_si_video">الفيديو</string>
+    <string name="iptv_pl_si_unknown">غير معروف</string>
+    <string name="iptv_pl_si_video_bitrate">معدل بت الفيديو</string>
+    <string name="iptv_pl_si_not_known">غير معروف بعد</string>
+    <string name="iptv_pl_si_audio">الصوت</string>
+    <string name="iptv_pl_si_captions">الترجمة</string>
+    <string name="iptv_pl_si_buffered">مخزّن مؤقتًا</string>
+    <string name="iptv_pl_si_source">المصدر</string>
+</resources>

@@ -1,6 +1,7 @@
 package com.nuvio.tv.livetv.home
 
 
+import com.nuvio.tv.mobile.mobileTap
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
@@ -48,6 +49,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -156,6 +159,8 @@ fun LiveTvHomeHint(modifier: Modifier = Modifier) {
         Row(
             modifier = Modifier
                 .padding(start = 12.dp)
+                // A phone has no Up key: a tap on the hint opens the row.
+                .mobileTap(onClick = { LiveTvHomeReveal.revealFromBelow() })
                 .clip(shape)
                 .background(Color.White.copy(alpha = 0.10f))
                 .border(1.dp, Color.White.copy(alpha = 0.18f), shape)
@@ -164,7 +169,7 @@ fun LiveTvHomeHint(modifier: Modifier = Modifier) {
         ) {
             Box(Modifier.size(7.dp).clip(androidx.compose.foundation.shape.CircleShape).background(Color(0xFFE24B4A)))
             Spacer(Modifier.width(6.dp))
-            LiveText("Live TV", size = 12.sp, weight = FontWeight.Medium, color = NuvioTheme.colors.TextPrimary)
+            LiveText(stringResource(R.string.iptv_home_row_live_tv), size = 12.sp, weight = FontWeight.Medium, color = NuvioTheme.colors.TextPrimary)
             Spacer(Modifier.width(4.dp))
             androidx.tv.material3.Icon(
                 androidx.compose.material.icons.Icons.Default.KeyboardArrowUp, contentDescription = null,
@@ -296,10 +301,12 @@ private fun LiveTvHomeRowContent(
     }
     // With an update banner above the page, Up from the Live TV row goes on to the banner.
     val bannerShown by LiveTvHomeReveal.updateBannerShown.collectAsStateWithLifecycle()
+    val catcherLabel = stringResource(R.string.iptv_home_row_live_tv) // TalkBack reads the row's name, not a blank
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .height(1.dp)
+            .semantics { contentDescription = catcherLabel }
             .focusRequester(catcherRequester)
             .focusProperties { canFocus = !open && !(bannerShown && rowHasFocus) }
             .onFocusChanged {
@@ -328,6 +335,8 @@ private fun LiveTvHomeRowContent(
         val target = lastFocusedKey?.let { cardFocus[it] }
         runCatching { (target ?: firstCard).requestFocus() }.onFailure { runCatching { firstCard.requestFocus() } }
     }
+    val heroScope = androidx.compose.runtime.rememberCoroutineScope()
+    val heroPageList = LocalLiveTvPageListState.current
     val alpha by androidx.compose.animation.core.animateFloatAsState(
         1f, label = "liveRowAlpha"
     )
@@ -339,6 +348,20 @@ private fun LiveTvHomeRowContent(
                 // Notifications and Settings buttons (see the spot above). Same in every layout.
                 .onPreviewKeyEvent {
                     if (it.type == androidx.compose.ui.input.key.KeyEventType.KeyDown) {
+                        // Hero Landing takes Up from this row. In order: the row tucks away, the page settles at its
+                        // top, then the highlight goes to the carousel and the page slides down under it. Doing it
+                        // all at once left the page half way between the two.
+                        if (it.key == androidx.compose.ui.input.key.Key.DirectionUp && com.nuvio.tv.ui.screens.home.HeroLanding.attached) {
+                            leavingUp = false
+                            heroScope.launch {
+                                LiveTvHomeReveal.open.value = false
+                                androidx.compose.runtime.withFrameNanos { }
+                                androidx.compose.runtime.withFrameNanos { }
+                                runCatching { heroPageList?.scrollToItem(0) }
+                                com.nuvio.tv.ui.screens.home.HeroLanding.focusHero()
+                            }
+                            return@onPreviewKeyEvent true
+                        }
                         leavingUp = it.key == androidx.compose.ui.input.key.Key.DirectionUp
                     }
                     false
@@ -371,7 +394,7 @@ private fun LiveTvHomeRowContent(
                     when (settings.homeRowSource) {
                         "recent" -> stringResource(R.string.iptv_settings_recently_watched)
                         "favorites", "" -> stringResource(R.string.iptv_settings_favorites)
-                        else -> "Live TV"
+                        else -> stringResource(R.string.iptv_home_row_live_tv)
                     }
                 }
                 if (titleStyle != null) {
@@ -514,7 +537,7 @@ private fun HomeCard(
                     Spacer(Modifier.height(3.dp))
                 }
                 val sub = if (showNext && entry.next != null) {
-                    "Next: ${formatClock(entry.next.startMs, use24h)} ${entry.next.title}"
+                    stringResource(R.string.iptv_home_row_next, formatClock(entry.next.startMs, use24h), entry.next.title)
                 } else {
                     listOfNotNull("${entry.channel.number}  ${entry.channel.name}", p?.let { minutesLeftLabel(it.stopMs, now) })
                         .joinToString(" · ")

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_pl_captions_on">ক্যাপশন চালু</string>
+    <string name="iptv_pl_no_captions">এই চ্যানেলে কোনো ক্যাপশন নেই</string>
+    <string name="iptv_pl_captions_off">ক্যাপশন বন্ধ</string>
+    <string name="iptv_pl_score_pinned">স্কোর কোণায় পিন করা হয়েছে</string>
+    <string name="iptv_pl_score_unpinned">স্কোরের পিন খোলা হয়েছে</string>
+    <string name="iptv_pl_no_channel_shows">আপনার কোনো চ্যানেল এখন %1$s দেখাচ্ছে না</string>
+    <string name="iptv_pl_recent_cleared">সম্প্রতি দেখা মুছে ফেলা হয়েছে</string>
+    <string name="iptv_pl_no_backups">এই চ্যানেলের কোনো ব্যাকআপ চ্যানেল নেই</string>
+    <string name="iptv_pl_no_previous">এখনও আগের কোনো চ্যানেল নেই</string>
+    <string name="iptv_pl_nothing_playing">কিছু চলছে না</string>
+    <string name="iptv_pl_rec_starting">রেকর্ডিং শুরু হচ্ছে…</string>
+    <string name="iptv_pl_rec_play_failed">এই রেকর্ডিং চালানো যায়নি · আবার চেষ্টা করতে OK চাপুন</string>
+    <string name="iptv_pl_stream_unavailable">স্ট্রিম নেই · আবার চেষ্টা করতে OK চাপুন</string>
+    <string name="iptv_pl_reconnecting_attempt">আবার সংযোগ করা হচ্ছে… (চেষ্টা %1$d)</string>
+    <string name="iptv_pl_stop_watching">দেখা বন্ধ করুন</string>
+    <string name="iptv_pl_back_to_live">লাইভে ফিরুন</string>
+    <string name="iptv_pl_go_live">লাইভে যান</string>
+    <string name="iptv_pl_sleep_off">স্লিপ টাইমার বন্ধ</string>
+    <string name="iptv_pl_sleep_on">স্লিপ টাইমার: %1$d মিনিট</string>
+    <string name="iptv_pl_bell_on_it">এটিতে</string>
+    <string name="iptv_pl_screen_size">স্ক্রিনের সাইজ: %1$s</string>
+    <string name="iptv_pl_si_resolution">রেজল্যুশন</string>
+    <string name="iptv_pl_si_shape">আকার</string>
+    <string name="iptv_pl_si_frame_rate">ফ্রেম রেট</string>
+    <string name="iptv_pl_si_video">ভিডিও</string>
+    <string name="iptv_pl_si_unknown">অজানা</string>
+    <string name="iptv_pl_si_video_bitrate">ভিডিও বিটরেট</string>
+    <string name="iptv_pl_si_not_known">এখনও জানা যায়নি</string>
+    <string name="iptv_pl_si_audio">অডিও</string>
+    <string name="iptv_pl_si_captions">ক্যাপশন</string>
+    <string name="iptv_pl_si_buffered">বাফার হয়েছে</string>
+    <string name="iptv_pl_si_source">সোর্স</string>
+</resources>

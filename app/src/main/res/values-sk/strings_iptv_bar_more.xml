@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_bar_poster">Plagát</string>
+    <string name="iptv_bar_channel">Názov a logo kanála</string>
+    <string name="iptv_bar_group">Názov skupiny</string>
+    <string name="iptv_bar_group_hint">Na lište a v zoznamoch záloh</string>
+    <string name="iptv_bar_tags">Značky</string>
+    <string name="iptv_bar_tags_hint">Naživo, kvalita, zvuk, catch-up</string>
+    <string name="iptv_bar_description">Popis</string>
+    <string name="iptv_bar_progress">Lišta priebehu</string>
+    <string name="iptv_bar_progress_hint">Vždy zobrazené počas pauzy</string>
+    <string name="iptv_bar_clock">Hodiny</string>
+    <string name="iptv_bar_up_next">Nasledujúca epizóda</string>
+    <string name="iptv_bar_quick_tab">Karta rýchlych kanálov</string>
+    <string name="iptv_bar_quick_tab_hint">Karta pod lištou (▼ ju otvorí)</string>
+    <string name="iptv_bar_bell">Zvonček</string>
+    <string name="iptv_bar_bell_hint">Sledovať program alebo pridať film do kalendára</string>
+    <string name="iptv_bar_tag_live">● NAŽIVO</string>
+    <string name="iptv_bar_tag_paused">POZASTAVENÉ NAŽIVO</string>
+    <string name="iptv_bar_up_next_heading">ĎALEJ</string>
+    <string name="iptv_bar_mv_back_all">Späť: všetky okná</string>
+    <string name="iptv_bar_mv_hold_full">Podržte OK: celá obrazovka</string>
+    <string name="iptv_bar_mv_pick_game_again">OK: vybrať iný zápas</string>
+    <string name="iptv_bar_mv_try_next">OK: skúsiť iný stream · Ďalší: %1$s</string>
+    <string name="iptv_bar_mv_try_next_more">OK: skúsiť iný stream · Ďalší: %1$s · ešte %2$d</string>
+    <string name="iptv_bar_mv_pick_game">OK pre výber zápasu</string>
+    <string name="iptv_bar_mv_pick_channel">OK pre výber kanála</string>
+    <string name="iptv_bar_mv_sports">ŠPORT</string>
+    <string name="iptv_bar_mv_streams">Streamy</string>
+    <string name="iptv_bar_mv_all_panes">Všetky okná</string>
+    <string name="iptv_bar_mv_full_screen">Celá obrazovka</string>
+    <string name="iptv_bar_catchup">Archív</string>
+    <string name="iptv_bar_mv_exit">Ukončiť</string>
+    <string name="iptv_bar_tied">rovnako</string>
+</resources>

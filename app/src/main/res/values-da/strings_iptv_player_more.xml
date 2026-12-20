@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_pl_captions_on">Undertekster til</string>
+    <string name="iptv_pl_no_captions">Ingen undertekster på denne kanal</string>
+    <string name="iptv_pl_captions_off">Undertekster fra</string>
+    <string name="iptv_pl_score_pinned">Resultat fastgjort i hjørnet</string>
+    <string name="iptv_pl_score_unpinned">Resultat frigjort</string>
+    <string name="iptv_pl_no_channel_shows">Ingen af dine kanaler viser %1$s lige nu</string>
+    <string name="iptv_pl_recent_cleared">Senest sete ryddet</string>
+    <string name="iptv_pl_no_backups">Ingen backupkanaler til denne kanal</string>
+    <string name="iptv_pl_no_previous">Ingen forrige kanal endnu</string>
+    <string name="iptv_pl_nothing_playing">Intet afspilles</string>
+    <string name="iptv_pl_rec_starting">Starter optagelsen…</string>
+    <string name="iptv_pl_rec_play_failed">Kunne ikke afspille denne optagelse · tryk OK for at prøve igen</string>
+    <string name="iptv_pl_stream_unavailable">Stream utilgængelig · tryk OK for at prøve igen</string>
+    <string name="iptv_pl_reconnecting_attempt">Genopretter forbindelse… (forsøg %1$d)</string>
+    <string name="iptv_pl_stop_watching">Stop med at se</string>
+    <string name="iptv_pl_back_to_live">Tilbage til live</string>
+    <string name="iptv_pl_go_live">Gå live</string>
+    <string name="iptv_pl_sleep_off">Søvntimer fra</string>
+    <string name="iptv_pl_sleep_on">Søvntimer: %1$d min</string>
+    <string name="iptv_pl_bell_on_it">På den</string>
+    <string name="iptv_pl_screen_size">Skærmstørrelse: %1$s</string>
+    <string name="iptv_pl_si_resolution">Opløsning</string>
+    <string name="iptv_pl_si_shape">Format</string>
+    <string name="iptv_pl_si_frame_rate">Billedhastighed</string>
+    <string name="iptv_pl_si_unknown">Ukendt</string>
+    <string name="iptv_pl_si_video_bitrate">Videobithastighed</string>
+    <string name="iptv_pl_si_not_known">Ikke kendt endnu</string>
+    <string name="iptv_pl_si_audio">Lyd</string>
+    <string name="iptv_pl_si_captions">Undertekster</string>
+    <string name="iptv_pl_si_buffered">Bufferet</string>
+    <string name="iptv_pl_si_source">Kilde</string>
+</resources>

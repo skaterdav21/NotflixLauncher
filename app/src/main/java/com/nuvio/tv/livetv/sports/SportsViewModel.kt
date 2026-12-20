@@ -25,6 +25,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 import com.nuvio.tv.R
+import com.nuvio.tv.livetv.player.setPictureHidden
 
 @HiltViewModel
 class SportsViewModel @Inject constructor(
@@ -119,11 +120,6 @@ class SportsViewModel @Inject constructor(
 
     val use24h: StateFlow<Boolean> = livePrefs.settings.map { it.use24HourClock }
         .stateIn(viewModelScope, SharingStarted.Eagerly, false)
-
-    /** The guide's chosen backdrop (Settings → Live TV), shared so Sports matches it. */
-    val backdrop: StateFlow<String> = livePrefs.settings.map { it.guideBackdrop }
-        .distinctUntilChanged()
-        .stateIn(viewModelScope, SharingStarted.Eagerly, "auto")
 
     /** Live TV has channels at all (otherwise the page explains channels need a playlist). */
     val hasChannels: StateFlow<Boolean> = liveRepo.channels.map { it.isNotEmpty() }

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_mx_view_posters">Omslagsbilder</string>
+    <string name="iptv_mx_view_list">Lista</string>
+    <string name="iptv_mx_view_cards">Kort</string>
+    <string name="iptv_mx_view_label">Vy: %1$s</string>
+    <string name="iptv_mx_show_more">Visa %1$d till</string>
+    <string name="iptv_mx_ch_line">KAN: %1$s</string>
+    <string name="iptv_mx_tag_playing">SPELAS</string>
+    <string name="iptv_mx_watching">Tittar på</string>
+    <string name="iptv_mx_channels">Kanaler</string>
+    <string name="iptv_mx_a11y_playing">Spelar</string>
+</resources>

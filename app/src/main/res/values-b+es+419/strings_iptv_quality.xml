@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="quality_rules_open">Mostrar</string>
+    <string name="quality_rules_close">Ocultar</string>
+    <string name="stream_sort_best_first">Mejor calidad primero</string>
+    <string name="quality_low_groups_push_down">Mover al final</string>
+    <string name="quality_low_groups_hide">Ocultar</string>
+</resources>

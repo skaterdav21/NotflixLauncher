@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="livetv_backups_also_showing">"Vysílají také %1$s"</string>
+    <string name="iptv_backup_menu_now">Teď: %1$s</string>
+    <string name="iptv_backup_menu_hidden">%1$s skryto. Stále se zobrazuje v Zálohách.</string>
 </resources>

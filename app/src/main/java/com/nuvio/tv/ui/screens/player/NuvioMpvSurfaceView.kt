@@ -104,22 +104,33 @@ class NuvioMpvSurfaceView @JvmOverloads constructor(
         }
     }
 
-    fun setMedia(url: String, headers: Map<String, String>, startPositionMs: Long = 0L) {
+    fun setMedia(
+        url: String,
+        headers: Map<String, String>,
+        startPositionMs: Long = 0L,
+        startPercent: Float? = null
+    ) {
         playbackFailure.set(null)
         ensureInitialized()
         clearNotflixSharpenForNewMedia()
+        val percentStart = startPercent?.takeIf { startPositionMs <= 0L && it > 0f && it < 100f }
         val requestKey = buildMediaRequestKey(url = url, headers = headers) +
-            "#start=${startPositionMs.coerceAtLeast(0L)}"
+            "#start=${startPositionMs.coerceAtLeast(0L)}" +
+            (percentStart?.let { "#startPercent=$it" } ?: "")
         if (hasQueuedInitialMedia && requestKey == lastMediaRequestKey) {
             return
         }
         applyHeaders(headers)
         markMediaRequested(url)
-        val startOption = startPositionMs
-            .takeIf { it > 0L }
+        val startValue = when {
+            startPositionMs > 0L -> String.format(Locale.US, "+%.3f", startPositionMs / 1000.0)
+            percentStart != null -> String.format(Locale.US, "%.4f%%", percentStart)
+            else -> null
+        }
+        val startOption = startValue
             ?.let {
                 buildList {
-                    add(String.format(Locale.US, "start=+%.3f", it / 1000.0))
+                    add("start=$it")
                     // Avoid decoding forward from a distant keyframe before showing resumed Hi10P video.
                     if (hi10pGnextSoftwareFallbackActive) add("hr-seek=no")
                 }.joinToString(",")
@@ -1185,30 +1196,6 @@ class NuvioMpvSurfaceView @JvmOverloads constructor(
         return String.format(Locale.US, "#%08X", color)
     }
 
-    private fun applyCoverAspectScale() {
-        val viewAspect = if (width > 0 && height > 0) {
-            width.toFloat() / height.toFloat()
-        } else {
-            0f
-        }
-        val videoAspect = readVideoAspectRatio()
-
-        if (videoAspect != null && videoAspect > 0f && viewAspect > 0f) {
-            if (videoAspect > viewAspect) {
-                scaleX = 1.0f
-                scaleY = videoAspect / viewAspect
-            } else {
-                scaleX = viewAspect / videoAspect
-                scaleY = 1.0f
-            }
-            return
-        }
-
-        // Fallback to a visible zoom when video metadata/aspect is unavailable.
-        scaleX = MPV_COVER_FALLBACK_SCALE
-        scaleY = MPV_COVER_FALLBACK_SCALE
-    }
-
     private fun readVideoAspectRatio(): Float? {
         if (!initialized) return null
 
@@ -1243,7 +1230,6 @@ class NuvioMpvSurfaceView @JvmOverloads constructor(
         private const val MPV_HWDEC_DISABLED = "no"
         /** `loadfile` insertion index; only meaningful for insert-at flags, -1 is mpv's default. */
         private const val LOADFILE_DEFAULT_INDEX = "-1"
-        private const val MPV_COVER_FALLBACK_SCALE = 1.15f
         private const val MPV_MAX_VOLUME_PERCENT = 400.0
         private const val ASPECT_RETRY_DELAY_MS = 120L
         private const val MAX_ASPECT_RETRY_COUNT = 10

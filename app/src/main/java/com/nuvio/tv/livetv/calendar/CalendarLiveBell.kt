@@ -1,6 +1,8 @@
 package com.nuvio.tv.livetv.calendar
 
 import androidx.compose.runtime.Composable
+import com.nuvio.tv.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -54,7 +56,7 @@ fun rememberLiveBell(program: EpgProgram?, channel: LiveChannel?): LiveBell? {
     if (known && title == null) return null
     if (title == null) {
         // Still being worked out: ringing it works it out first.
-        return LiveBell(on = false, label = "Ring the bell", value = "Off", isMovie = false) {
+        return LiveBell(on = false, label = stringResource(R.string.iptv_calendar_bell_ring), value = stringResource(R.string.iptv_calendar_bell_off), isMovie = false) {
             scope.launch {
                 val t = repo.liveTitle(program, channel)
                 LiveTvNotice.show(if (t == null) "Couldn't find \"${program.title}\" to follow" else repo.toggleLiveBell(t, program, channel))
@@ -66,12 +68,12 @@ fun rememberLiveBell(program: EpgProgram?, channel: LiveChannel?): LiveBell? {
     if (movie && program.stopMs <= System.currentTimeMillis()) return null
     val on = follows.let { repo.isLiveBellOn(title, program, channel) }
     val label = when {
-        movie && on -> "Take this movie off your Calendar"
-        movie -> "Ring the bell: put this movie on your Calendar"
-        on -> "Turn off the bell for this show"
-        else -> "Ring the bell: follow this show"
+        movie && on -> stringResource(R.string.iptv_calendar_bell_movie_off)
+        movie -> stringResource(R.string.iptv_calendar_bell_movie_on)
+        on -> stringResource(R.string.iptv_calendar_bell_show_off)
+        else -> stringResource(R.string.iptv_calendar_bell_show_on)
     }
-    return LiveBell(on = on, label = label, value = if (on) "On" else "Off", isMovie = movie) {
+    return LiveBell(on = on, label = label, value = stringResource(if (on) R.string.iptv_calendar_bell_on else R.string.iptv_calendar_bell_off), isMovie = movie) {
         scope.launch { LiveTvNotice.show(repo.toggleLiveBell(title, program, channel)) }
     }
 }

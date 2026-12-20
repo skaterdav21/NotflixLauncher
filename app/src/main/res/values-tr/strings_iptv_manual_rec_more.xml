@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_mr_pick_days">Günleri seç</string>
+    <string name="iptv_mr_every_day">Her gün</string>
+    <string name="iptv_mr_weekdays">Hafta içi</string>
+    <string name="iptv_mr_weekends">Hafta sonu</string>
+    <string name="iptv_mr_today">Bugün</string>
+    <string name="iptv_mr_tomorrow">Yarın</string>
+    <string name="iptv_mr_len_min">%1$d dk</string>
+    <string name="iptv_mr_len_h">%1$d sa</string>
+    <string name="iptv_mr_len_h_min">%1$d sa %2$d dk</string>
+    <string name="iptv_mr_repeat">Tekrarla</string>
+    <string name="iptv_mr_day">Gün</string>
+    <string name="iptv_mr_length">Süre</string>
+    <string name="iptv_mr_name">Ad</string>
+    <string name="iptv_mr_ends_at">%1$s saatinde biter. Erken Başlama ve Kayda Sonrasında Devam Et sürelerin eklenir.</string>
+    <string name="iptv_mr_need_day">Tekrarlamak için en az bir gün seç.</string>
+    <string name="iptv_mr_time_passed">Bu saat zaten geçti. Daha ileri bir gün veya saat seç.</string>
+    <string name="iptv_mr_bad_time">\"%1$s\" saat olarak okunamadı. 20:30 veya 8:30 PM dene.</string>
+    <string name="iptv_mr_set">Ayarla</string>
+</resources>

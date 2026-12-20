@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_recorder_could_not_start">\"%1$s\"-ஐப் பதிவு செய்யத் தொடங்க முடியவில்லை: %2$s</string>
+    <string name="iptv_recorder_no_space">\"%1$s\"-ஐப் பதிவு செய்ய போதுமான சேமிப்பு இடம் இல்லை</string>
+    <string name="iptv_recorder_network_nearly_full">நெட்வொர்க் கோப்புறை கிட்டத்தட்ட நிரம்பியுள்ளது (%1$s இலவசம்), எனவே \"%2$s\" முன்கூட்டியே நிற்கலாம்</string>
+    <string name="iptv_recorder_network_unreachable">இப்போது நெட்வொர்க் கோப்புறையை அணுக முடியவில்லை (%1$s). \"%2$s\" இந்தச் சாதனத்தில் பதிவாகி, அது திரும்பியதும் நகலெடுக்கப்படும்</string>
+    <string name="iptv_recorder_recording_elsewhere_stop">அது வேறு டிவியில் பதிவாகிக்கொண்டிருக்கிறது: அங்கே அதை நிறுத்தவும்</string>
+    <string name="iptv_recorder_recording_elsewhere_delete">அது இன்னும் வேறு டிவியில் பதிவாகிக்கொண்டிருக்கிறது: அது முடிந்ததும் அதை நீக்கவும்</string>
+    <string name="iptv_recorder_names_not_refreshed">நெட்வொர்க் கோப்புறையிலிருந்து பதிவுப் பெயர்களைப் புதுப்பிக்க முடியவில்லை. பதிவுகளை மீண்டும் திறக்க முயற்சிக்கவும்</string>
+    <string name="iptv_recorder_already_moving">ஏற்கனவே பதிவுகளை நகர்த்துகிறது: அது முடியும் வரை காத்திருக்கவும்</string>
+    <string name="iptv_recorder_nothing_to_move">நகர்த்த எதுவும் இல்லை: ஏற்கனவே %1$s-இல் உள்ளது</string>
+    <string name="iptv_recorder_not_enough_room">%1$s-இல் போதுமான இடம் இல்லை: %2$s தேவை, %3$s இலவசமாக உள்ளது</string>
+    <string name="iptv_recorder_deleted_oldest">சேமிப்பு குறைவாக உள்ளது: பழைய பதிவான \"%1$s\" நீக்கப்பட்டது</string>
+    <string name="iptv_recorder_storage_unavailable">சேமிப்பு கிடைக்கவில்லை</string>
+</resources>

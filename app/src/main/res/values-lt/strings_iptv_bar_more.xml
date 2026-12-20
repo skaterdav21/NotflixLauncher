@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_bar_poster">Plakatas</string>
+    <string name="iptv_bar_channel">Kanalo pavadinimas ir logotipas</string>
+    <string name="iptv_bar_group">Grupės pavadinimas</string>
+    <string name="iptv_bar_group_hint">Juostoje ir atsarginių kopijų sąrašuose</string>
+    <string name="iptv_bar_tags">Žymos</string>
+    <string name="iptv_bar_tags_hint">Tiesiogiai, kokybė, garsas, pakartojimas</string>
+    <string name="iptv_bar_description">Aprašymas</string>
+    <string name="iptv_bar_progress">Eigos juosta</string>
+    <string name="iptv_bar_progress_hint">Visada rodoma pristabdžius</string>
+    <string name="iptv_bar_clock">Laikrodis</string>
+    <string name="iptv_bar_up_next">Toliau</string>
+    <string name="iptv_bar_quick_tab">Greitųjų kanalų skirtukas</string>
+    <string name="iptv_bar_quick_tab_hint">Skirtukas po juosta (▼ atidaro)</string>
+    <string name="iptv_bar_bell">Varpelis</string>
+    <string name="iptv_bar_bell_hint">Stebėti laidą arba įtraukti filmą į kalendorių</string>
+    <string name="iptv_bar_tag_live">● TIESIOGIAI</string>
+    <string name="iptv_bar_tag_catchup">PAKARTOJIMAS</string>
+    <string name="iptv_bar_tag_paused">PRISTABDYTA TIESIOGINĖ TRANSLIACIJA</string>
+    <string name="iptv_bar_up_next_heading">TOLIAU</string>
+    <string name="iptv_bar_mv_back_all">Atgal: visi langai</string>
+    <string name="iptv_bar_mv_hold_full">Laikykite OK: visas ekranas</string>
+    <string name="iptv_bar_mv_pick_game_again">OK: pasirinkti kitas rungtynes</string>
+    <string name="iptv_bar_mv_try_next">OK: bandyti kitą srautą · Kitas: %1$s</string>
+    <string name="iptv_bar_mv_try_next_more">OK: bandyti kitą srautą · Kitas: %1$s · dar %2$d</string>
+    <string name="iptv_bar_mv_pick_game">OK – pasirinkti rungtynes</string>
+    <string name="iptv_bar_mv_pick_channel">OK – pasirinkti kanalą</string>
+    <string name="iptv_bar_mv_sports">SPORTAS</string>
+    <string name="iptv_bar_mv_streams">Srautai</string>
+    <string name="iptv_bar_mv_all_panes">Visi langai</string>
+    <string name="iptv_bar_mv_full_screen">Visas ekranas</string>
+    <string name="iptv_bar_catchup">Pakartojimas</string>
+    <string name="iptv_bar_mv_exit">Išeiti</string>
+    <string name="iptv_bar_tied">lygiosios</string>
+</resources>

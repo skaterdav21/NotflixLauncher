@@ -1,5 +1,7 @@
 package com.nuvio.tv.livetv.thumbs
 
+import com.nuvio.tv.R
+import com.nuvio.tv.core.util.withAppLocale
 import android.app.ActivityManager
 import android.content.Context
 import android.graphics.Bitmap
@@ -489,7 +491,7 @@ object SeekThumbs {
             if (lowMemoryNoted) return
             lowMemoryNoted = true
             LiveTvLoadReport.add("Seek thumbnails: paused to keep playback smooth ($why)")
-            LiveTvNotice.show("Seek thumbnails paused to keep playback smooth (low memory)")
+            LiveTvNotice.show(context.withAppLocale().getString(R.string.iptv_player_notice_thumbs_paused))
             SeekThumbSettings.update(context) { it.copy(lastLowMemoryAt = System.currentTimeMillis()) }
         }
 

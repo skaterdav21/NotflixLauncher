@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gp_record_until">Şu zamana kadar kaydet</string>
+    <string name="iptv_gp_sleep_hint">Şu süre sonra oynatmayı durdurur</string>
+    <string name="iptv_gp_audio_hint">Bu kanal için geçerli</string>
+    <string name="iptv_gp_record_hint">Bunu atlamak için Kaydet\'e basılı tut</string>
+    <string name="iptv_gp_record_time_hint">◀ ▶ saati değiştir</string>
+    <string name="iptv_gp_more_captions">Daha fazla altyazı parçası</string>
+    <string name="iptv_gp_until_i_stop">Ben durdurana kadar</string>
+    <string name="iptv_gp_my_groups">"Gruplarım"</string>
+    <string name="iptv_gp_first_list">"İlk liste"</string>
+    <string name="iptv_gp_last_used">"Son kullanılan"</string>
+    <string name="iptv_gp_playlist_group">"%1$s · oynatma listesi grubu"</string>
+    <string name="iptv_gp_your_group">"Grubun"</string>
+    <string name="iptv_gp_group_not_found">"Grup bulunamadı"</string>
+    <string name="iptv_gp_not_in_playlists">"Şu anda oynatma listelerinde yok"</string>
+</resources>

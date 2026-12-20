@@ -1,45 +1,16 @@
 package com.nuvio.tv.core.launcher
 
 /**
- * The page the TV serves to a phone on the same Wi-Fi: a short wizard in the look of the TV's first-run screen. It
- * polls the TV's status, so each step moves on by itself as the user flips the switch on the TV; once debugging is on,
- * the whole setup runs at once (Home button, notifications; the background settings and the speed-up compile follow
- * quietly). A phone can't run ADB, so the TV runs the commands on itself (see [LocalAdbSetup]). "More options" keeps
- * only what setup doesn't already do, each with a line saying when you'd want it, plus the commands for a computer.
+ * The page the TV serves to a phone on the same Wi-Fi: a short wizard in the look of the TV's first-run screen. On first
+ * run it opens with Nuvio sign-in, so the account syncs while the rest runs. It polls the TV's status, so each step moves
+ * on by itself as the user flips the switch on the TV; once debugging is on, the whole setup runs at once (Home button,
+ * notifications; the background settings and the speed-up compile follow quietly). A phone can't run ADB, so the TV runs
+ * the commands on itself (see [LocalAdbSetup]). "More options" has Run setup again and the commands for a computer; the
+ * other launcher tools are on the TV, in Settings → Launcher → Troubleshooting.
  */
 internal object LauncherSetupPage {
 
-    private data class Tool(val action: DeviceAction, val label: String, val note: String, val confirm: String? = null)
-
-    /** Something not right, or stopping: useful on any TV. */
-    private val tools = listOf(
-        Tool(DeviceAction.CHECK_HOME, "Check the Home button", "Shows which launcher opens when you press Home."),
-        Tool(DeviceAction.RESTORE_ORIGINAL, "Go back to the TV's own launcher", "Home opens the launcher your TV came with again. Do this before uninstalling Notflix.")
-    )
-
-    /** Only on Google TV and the Shield, which keep taking Home back. These switch the TV's own launcher off and on. */
-    private val stockTools = listOf(
-        Tool(
-            DeviceAction.DISABLE_STOCK, "Turn off the TV's own launcher",
-            "Home then has only Notflix to open, with no override needed on the Shield. If Home ever shows a black screen, turn it back on here.",
-            confirm = "Turn off the TV's own launcher? If Home ever shows a black screen, turn it back on from this page."
-        ),
-        Tool(
-            DeviceAction.UNINSTALL_STOCK, "Remove the TV's own launcher",
-            "Like turning it off, but it stays off after a restart (a Chromecast turns it back on). Riskier for the same reason.",
-            confirm = "Remove the TV's own launcher for this user? If Home ever shows a black screen, turn it back on from this page."
-        ),
-        Tool(DeviceAction.ENABLE_STOCK, "Turn the TV's own launcher back on", "Undoes both of the above. Use this if Home shows a black screen.")
-    )
-
     fun html(appName: String, sections: List<SetupSection>): String {
-        fun toolHtml(list: List<Tool>) = buildString {
-            list.forEach { t ->
-                append("<button class=\"tool run\" data-action=\"").append(t.action.id).append("\"")
-                t.confirm?.let { append(" data-confirm=\"").append(esc(it)).append("\"") }
-                append("><b>").append(esc(t.label)).append("</b><span>").append(esc(t.note)).append("</span></button>")
-            }
-        }
         val reference = buildString {
             sections.forEach { section ->
                 append("<h4>").append(esc(section.title)).append("</h4>")
@@ -53,8 +24,6 @@ internal object LauncherSetupPage {
         }
         return TEMPLATE
             .replace("%%TITLE%%", esc(appName))
-            .replace("%%TOOLS%%", toolHtml(tools))
-            .replace("%%GTV_TOOLS%%", toolHtml(stockTools))
             .replace("%%REFERENCE%%", reference)
     }
 
@@ -93,7 +62,7 @@ details{margin-top:34px;border-top:1px solid rgba(255,255,255,.08);padding-top:1
 h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#a8a8a8;margin:22px 0 8px;font-weight:700}
 .tool{display:block;width:100%;text-align:left;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:#f5f5f1;margin:8px 0}
 .tool b{display:block;font-size:15px}.tool span{display:block;font-size:13px;color:#a8a8a8;margin-top:4px;line-height:1.4;font-weight:400}
-#toolmsg,.out{white-space:pre-wrap;font-size:14px;color:#eeeeee;background:rgba(229,9,20,.10);border:1px solid rgba(229,9,20,.3);border-radius:12px;padding:12px;margin:12px 0;display:none}
+.out{white-space:pre-wrap;font-size:14px;color:#eeeeee;background:rgba(229,9,20,.10);border:1px solid rgba(229,9,20,.3);border-radius:12px;padding:12px;margin:12px 0;display:none}
 .cmd{background:rgba(0,0,0,.3);border-radius:12px;padding:12px;margin:8px 0}.cmd b{font-size:13px}
 pre{background:rgba(0,0,0,.4);border-radius:8px;padding:8px;margin:6px 0;font-size:12px;white-space:pre-wrap;word-break:break-all;color:#d6d6d6}
 .copy{font-size:13px;padding:6px 14px;border-radius:8px;background:#fff;color:#111}
@@ -132,7 +101,8 @@ pre{background:rgba(0,0,0,.4);border-radius:8px;padding:8px;margin:6px 0;font-si
 
 <div id="work" class="hide">
 <p class="small">Setting up</p><h1>Almost done</h1>
-<div class="ask hide" id="allow">Your TV is asking <b>Allow debugging?</b> Tick <b>Always allow</b>, then choose <b>Allow</b> with your remote.</div>
+<div class="ask hide" id="tunnel">Your TV is showing a <b>Connection request</b> from Notflix. It only lets the setup reach this TV and closes when setup ends. On the remote, press <b>Down</b>, then <b>OK</b>.</div>
+<div class="ask hide" id="allow">Your TV is asking <b>Allow debugging?</b> Tick <b>Always allow</b>, then choose <b>Allow</b> with your remote. If nothing is highlighted, press <b>Down</b> first.</div>
 <div class="steps">
 <div class="step" data-s="connect"><div class="ic"></div><div><b>Connecting to your TV</b><span>Through the debugging switch you just turned on.</span></div></div>
 <div class="step" data-s="home"><div class="ic"></div><div><b>Taking over the Home button</b><span>So pressing Home on your remote opens Notflix.</span></div></div>
@@ -142,10 +112,10 @@ pre{background:rgba(0,0,0,.4);border-radius:8px;padding:8px;margin:6px 0;font-si
 </div>
 
 <div id="signin" class="hide">
-<p class="small">Last step, optional</p><h1>Sign in to Nuvio</h1>
-<p>Brings your add-ons, library and watch progress to this TV. You can also do it later in the TV's Settings.</p>
+<p class="small">Optional</p><h1>Sign in to Nuvio</h1>
+<p>Brings your add-ons, library and watch progress to this TV, and gets them loading while you finish the setup. You can also do it later in the TV's Settings.</p>
 <a class="primary" id="signBtn" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;opacity:.5;pointer-events:none">Sign in</a>
-<button class="tool" id="signSkip" style="text-align:center"><b>Skip for now</b></button>
+<button class="tool" id="signSkip" style="text-align:center"><b>Skip sign-in</b></button>
 </div>
 
 <div id="done" class="hide">
@@ -162,68 +132,52 @@ pre{background:rgba(0,0,0,.4);border-radius:8px;padding:8px;margin:6px 0;font-si
 </div>
 
 <details id="more"><summary>More options</summary>
-<div id="toolmsg"></div>
 <h4>Something not right?</h4>
-<button class="tool" id="rerun"><b>Run setup again</b><span>Repeats every step. Safe to do any time, for example after an update or if Home stops opening Notflix.</span></button>
-%%TOOLS%%
-<div id="gtv" class="hide">
-<h4>If the TV keeps taking Home back</h4>
-%%GTV_TOOLS%%
-</div>
+<button class="tool" id="rerun"><b>Run setup again</b><span>Repeats every step. Safe to do any time, for example after an update or if Home stops opening Notflix. More launcher tools are on the TV, in Settings → Launcher → Troubleshooting.</span></button>
 <details><summary>Use a computer instead</summary>%%REFERENCE%%</details>
 </details>
 </div>
 <script>
-var started=false,asked=false,toolRun=false,toolOut='toolmsg',setupDone=false,doneMsg='',signinDone=false,signSince=0,last='',steps=['connect','home','notifications','checks'];
+var started=false,asked=false,setupDone=false,signinDone=false,signSince=0,last='',steps=['connect','home','notifications','checks'];
 function el(i){return document.getElementById(i)}
 function show(id){['welcome','dev','debug','pair','work','signin','done','fail'].forEach(function(s){el(s).classList.toggle('hide',s!==id)})}
 function post(url,body){return fetch(url,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body||''}).then(function(r){return r.json()})}
 function runSetup(code){asked=true;setupDone=false;post('/api/setup',code?('code='+code):'').then(function(d){if(d.state==='failed'&&code){el('codeErr').textContent=d.message;asked=false}})}
-function ticks(step){var i=steps.indexOf(step==='allow'?'connect':step);
+function ticks(step){var i=steps.indexOf(step==='allow'||step==='tunnel'?'connect':step);
  document.querySelectorAll('.step').forEach(function(row,n){row.className='step'+(n<i?' ok':(n===i?' now':''))});
- el('allow').classList.toggle('hide',step!=='allow')}
+ el('allow').classList.toggle('hide',step!=='allow');el('tunnel').classList.toggle('hide',step!=='tunnel')}
 function render(d){
  last=d.state==='working'?(d.step||'connect'):d.state;
- el('gtv').classList.toggle('hide',!d.stockTools);
- if(toolRun){if(d.state==='working')return;toolRun=false;el(toolOut).style.display='block';el(toolOut).textContent=d.message||'Done.';return}
- if(d.tool){if(setupDone){afterDone(d);return}d.state='idle'}
  if(!started){el('start').textContent=d.setUpBefore?'Run setup again':'Start';return}
+ // First run: Nuvio sign-in comes first (or Skip), so the account syncs on the TV while the rest runs.
+ if(d.signInPending&&!signinDone&&d.state==='idle'){signIn(d);return}
  if(d.state==='working'){show('work');ticks(d.step||'connect');return}
  if(d.state==='needs_code'){show('pair');el('pairHint').innerHTML=d.pairingOpen?'Enter the code shown on the TV.':'On the TV, under Wireless debugging, choose <b>Pair device with pairing code</b>. A code appears; type it here.';asked=false;return}
- if(d.state==='done'){if(!setupDone){setupDone=true;doneMsg=d.message||''}afterDone(d);return}
+ if(d.state==='done'){setupDone=true;show('done');el('doneMsg').textContent=d.message||'';return}
  if(d.state==='failed'){show('fail');el('failMsg').textContent=d.message||'';return}
  if(!d.devOptions){show('dev');el('devPath').textContent=d.devPath;return}
  if(!d.debugging){show('debug');el('debugTitle').textContent='Turn on '+d.debugName;el('debugPath').textContent=d.debugPath;return}
  if(!asked){show('work');ticks('connect');runSetup()}}
-// First run: Nuvio sign-in on the phone (or Skip), then "You're all set" with the extras.
-function afterDone(d){
- if(d.firstRun&&!signinDone){
-  if(d.signedIn){signinDone=true}else{
-   if(!signSince)signSince=Date.now();show('signin');var u=d.signInUrl;
-   // The button stays where it is (greyed out until the sign-in link arrives), so nothing moves under your finger.
-   var b=el('signBtn');b.style.opacity=u?'1':'.5';b.style.pointerEvents=u?'auto':'none';if(u)b.href=u;
-   b.textContent=u?'Sign in':(Date.now()-signSince>25000?'Sign in later in the TV\'s Settings':'Sign in');return}}
- show('done');el('doneMsg').textContent=doneMsg}
-// The TV stopped answering while a tool ran: say so instead of "Working…" for good.
-function lost(){if(!toolRun)return false;toolRun=false;el(toolOut).textContent='Lost the connection to the TV. Make sure Notflix is open on the TV, then try again.';return true}
+function signIn(d){
+ if(!signSince)signSince=Date.now();show('signin');var u=d.signInUrl;
+ // The button stays where it is (greyed out until the sign-in link arrives), so nothing moves under your finger.
+ var b=el('signBtn');b.style.opacity=u?'1':'.5';b.style.pointerEvents=u?'auto':'none';if(u)b.href=u;
+ b.textContent=u?'Sign in':(Date.now()-signSince>25000?'Sign in later in the TV\'s Settings':'Sign in')}
 // The TV not answering means it finished only once the setup was past Home (that step can restart Notflix). Before
 // that (waiting for a code while you're in the TV's Settings, or connecting) it's only out of reach: keep asking.
 function poll(){fetch('/api/status').then(function(r){return r.json()}).then(render).catch(function(){
- if(lost()||setupDone||!started)return;
+ if(setupDone||!started)return;
  if(last==='notifications'||last==='checks'){show('done');el('doneMsg').textContent='The TV has finished. Press Home on your remote to open Notflix.';setupDone=true;return}
  if(last==='needs_code')el('pairHint').innerHTML='Can\'t reach the TV right now. Keep this page open: once the TV shows the code, type it here.';
  else{show('fail');el('failMsg').textContent='Can\'t reach the TV right now. Keep this page open, with Notflix open on the TV: it carries on when the TV answers.'}})
  .then(function(){setTimeout(poll,1000)})}
-el('signSkip').onclick=function(){signinDone=true;post('/api/skip-signin');show('done');el('doneMsg').textContent=doneMsg};
+el('signSkip').onclick=function(){signinDone=true;post('/api/skip-signin')};
 el('start').onclick=function(){started=true;el('welcome').classList.add('hide')};
 el('retry').onclick=function(){asked=false;show('work');ticks('connect');runSetup()};
 el('rerun').onclick=function(){started=true;asked=false;el('more').open=false;show('work');ticks('connect');runSetup();window.scrollTo(0,0)};
 el('code').oninput=function(){this.value=this.value.replace(/\D/g,'').slice(0,6);el('codeErr').textContent=''};
 el('pairBtn').onclick=function(){var c=el('code').value;if(c.length!==6){el('codeErr').textContent='Enter the 6-digit code.';return}
  show('work');ticks('connect');runSetup(c)};
-document.querySelectorAll('button.run').forEach(function(b){b.onclick=function(){var c=b.getAttribute('data-confirm');if(c&&!confirm(c))return;
- toolOut=b.getAttribute('data-out')||'toolmsg';toolRun=true;el(toolOut).style.display='block';el(toolOut).textContent='Working…';
- post('/api/run','action='+encodeURIComponent(b.getAttribute('data-action'))).then(function(d){if(d.state==='failed'){toolRun=false;el(toolOut).textContent=d.message}},lost)}});
 function copyCmd(btn){var t=btn.parentNode.querySelector('pre').innerText;
 var done=function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},1500)};
 if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,function(){fb(t,done)})}else{fb(t,done)}}

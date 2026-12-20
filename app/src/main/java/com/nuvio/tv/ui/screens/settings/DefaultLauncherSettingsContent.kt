@@ -21,16 +21,15 @@ import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.SportsScore
 import androidx.compose.material.icons.filled.SwitchAccount
+import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Title
 import androidx.compose.material.icons.filled.ViewModule
-import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material.icons.filled.Wallpaper
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -50,8 +49,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
+import com.nuvio.tv.ui.screens.setup.LauncherSetupWizardPrefs
 import com.nuvio.tv.R
 import com.nuvio.tv.core.apps.AppNameMode
 import com.nuvio.tv.core.apps.AppNameModeStore
@@ -75,7 +74,7 @@ import kotlinx.coroutines.launch
  * Settings → Launcher. Everything the launcher adds, in one place and in Nuvio's own settings look, each row with a
  * line saying what it does: whether the Home button opens Nuvio (selecting it runs the phone setup that makes it),
  * the app tiles' look, Now Playing, and, folded away,
- * the Home-button troubleshooting tools. Settings → Appearance and Menu & Features no longer carry launcher cards.
+ * the Home-button troubleshooting tools (with the launcher tools from the phone page, LauncherDeviceTools). Settings → Appearance and Menu & Features no longer carry launcher cards.
  */
 @Composable
 internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequester? = null) {
@@ -84,10 +83,8 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
     val scope = rememberCoroutineScope()
     // Null on flavors without the on-device setup.
     val selfSetup = remember { LocalAdbSetupFactory.create(context) }
-    var showSelfSetup by remember { mutableStateOf(false) }
-    var setupRevision by remember { mutableIntStateOf(0) }
-    val secureGranted = remember(setupRevision) { AccessibilityWatchdog.canWriteSecureSettings(context) }
-    var keepOverride by remember(setupRevision) { mutableStateOf(AccessibilityWatchdog.isOptedIn(context)) }
+    val secureGranted = remember { AccessibilityWatchdog.canWriteSecureSettings(context) }
+    var keepOverride by remember { mutableStateOf(AccessibilityWatchdog.isOptedIn(context)) }
     var smoothVolume by remember { mutableStateOf(com.nuvio.tv.core.launcher.LauncherVolumeKeys.isEnabled(context)) }
     var troubleshooting by remember { mutableStateOf(false) }
 
@@ -96,6 +93,8 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
     val menuShape = rememberAppTileShape(menu = true)
     val nameMode = rememberAppNameMode()
     val rowSize = rememberAppsRowSize()
+    remember(context) { com.nuvio.tv.core.apps.AppsRowOrientation.ensureLoaded(context) }
+    val rowOrientation by com.nuvio.tv.core.apps.AppsRowOrientation.value.collectAsState()
     // Which tile style is being picked: false the Home row, true the Apps page and panel; null none.
     var pickingStyleFor by remember { mutableStateOf<Boolean?>(null) }
     AppsRowBackdropStore.ensureLoaded(context)
@@ -110,6 +109,7 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
         iconPackState.installedIconPacks.firstOrNull { it.packageName == selected }?.name ?: selected
     }
 
+    val navigationSounds by remember { com.nuvio.tv.core.launcher.NavigationSounds.enabled(context) }.collectAsState()
     val nowPlayingCard by remember { LauncherNowPlayingSettings.cardOnHome(context) }.collectAsState()
     val sportsScores by remember { com.nuvio.tv.ui.screens.home.HomeSportsScores.enabled(context) }.collectAsState()
     val playingDots by remember { LauncherNowPlayingSettings.playingDots(context) }.collectAsState()
@@ -142,22 +142,23 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
             value = stringResource(if (homeWorks) R.string.launcher_settings_home_works else R.string.launcher_settings_home_not_set),
             description = stringResource(
                 when {
-                    selfSetup == null -> R.string.launcher_settings_home_desc_plain
                     homeWorks -> R.string.launcher_settings_home_desc_works
                     else -> R.string.launcher_settings_home_desc_setup
                 }
             ),
             chevron = true,
-            onClick = {
-                when {
-                    selfSetup != null -> showSelfSetup = true
-                    roleIgnored -> setup.openAccessibilitySettings()
-                    else -> setup.requestDefaultHome()
-                }
-            },
+            // The whole first-run setup again, from its first screen.
+            onClick = { LauncherSetupWizardPrefs.openFromStart(context) },
             modifier = if (initialFocusRequester != null) Modifier.focusRequester(initialFocusRequester) else Modifier
         )
         ProfileIdleSettingsRow(icon = Icons.Default.SwitchAccount)
+        PageToggle(
+            label = stringResource(R.string.launcher_settings_navigation_sounds),
+            icon = Icons.Default.VolumeUp,
+            description = stringResource(R.string.launcher_settings_navigation_sounds_desc),
+            checked = navigationSounds,
+            onToggle = { com.nuvio.tv.core.launcher.NavigationSounds.setEnabled(context, !navigationSounds) }
+        )
 
         SettingsSectionLabel(stringResource(R.string.launcher_settings_section_apps))
         // Per profile, unlike hiding the row in Content & Discovery (shared by profiles that use the main add-ons).
@@ -206,6 +207,20 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
             selected = rowSize,
             optionLabel = { it.label() },
             onSelect = { AppsRowSize.set(context, it) }
+        )
+        // Landscape or portrait tiles, apart from the posters' landscape mode.
+        PageChoice(
+            label = stringResource(R.string.launcher_settings_row_orientation),
+            icon = Icons.Default.ViewModule,
+            description = stringResource(R.string.launcher_settings_row_orientation_desc),
+            options = com.nuvio.tv.core.apps.AppsRowOrientation.values().toList(),
+            selected = rowOrientation,
+            optionLabel = {
+                stringResource(
+                    if (it.landscape) R.string.launcher_settings_row_orientation_landscape else R.string.launcher_settings_row_orientation_portrait
+                )
+            },
+            onSelect = { com.nuvio.tv.core.apps.AppsRowOrientation.set(context, it) }
         )
         PageChoice(
             label = stringResource(R.string.launcher_settings_app_background),
@@ -340,6 +355,8 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
                     }
                 )
             }
+            // The launcher tools that were on the phone page's More options.
+            if (selfSetup != null) LauncherDeviceTools(selfSetup)
             if (selfSetup == null) {
                 Text(
                     stringResource(R.string.self_setup_unavailable_build),
@@ -353,13 +370,6 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
         }
     }
 
-    if (showSelfSetup && selfSetup != null) {
-        LocalAdbSetupDialog(
-            setup = selfSetup,
-            onDismiss = { showSelfSetup = false; setupRevision++ },
-            onFinished = { showSelfSetup = false; setupRevision++ }
-        )
-    }
     if (showWallpaperPicker) {
         PictureBrowserDialog(
             title = stringResource(R.string.apps_row_wallpaper_title),

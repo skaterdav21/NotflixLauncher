@@ -7,4 +7,15 @@
     <string name="iptv_keyword_recording_dialog_duplicate">הקלטה זו לפי מילת מפתח כבר קיימת בערוץ זה.</string>
     <string name="iptv_keyword_recording_dialog_invalid">יש להזין מילה או ביטוי עם לפחות אות או מספר אחד.</string>
     <string name="iptv_keyword_recording_dialog_save_failed">לא ניתן לשמור את ההקלטה לפי מילת מפתח. יש לנסות שוב.</string>
+    <string name="iptv_manual_rec_schedule_a_recording">תזמון הקלטה</string>
+    <string name="iptv_manual_rec_change_the_highlighted_setting">◀ ▶ שינוי ההגדרה המודגשת</string>
+    <string name="iptv_manual_rec_schedule">לוח זמנים</string>
+    <string name="iptv_manual_rec_cancel">ביטול</string>
+    <string name="iptv_manual_rec_start_time">שעת התחלה</string>
+    <string name="iptv_manual_rec_recording_name">שם ההקלטה</string>
+    <string name="iptv_manual_rec_repeat_on">חזרה ב</string>
+    <string name="iptv_manual_rec_ok_ticks_a_day">OK מסמן יום</string>
+    <string name="iptv_manual_rec_new_recording">הקלטה חדשה</string>
+    <string name="iptv_manual_rec_your_favorites_and_recent_channels_for_any_other">המועדפים והערוצים האחרונים שלכם. לכל ערוץ אחר, לחצו לחיצה ארוכה עליו במדריך ובחרו תזמון הקלטה.</string>
+    <string name="iptv_manual_rec_no_favorites_or_recent_channels_yet">עדיין אין מועדפים או ערוצים אחרונים.</string>
 </resources>

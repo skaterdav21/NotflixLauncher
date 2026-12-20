@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_rec_hevc_kept_shared">Origineel behouden: opnames in gedeelde mappen worden op deze tv niet geconverteerd</string>
+    <string name="iptv_rec_hevc_couldnt_queue">HEVC-conversie kon niet in de wachtrij worden gezet: %1$s</string>
+    <string name="iptv_rec_hevc_storage_unavailable">opslag niet beschikbaar</string>
+    <string name="iptv_rec_hevc_cancelled">Conversie geannuleerd; origineel behouden</string>
+    <string name="iptv_rec_hevc_paused">Gepauzeerd: opname-optimalisatie staat uit</string>
+    <string name="iptv_rec_hevc_waiting">Wachten tot afspelen en opnemen stoppen</string>
+    <string name="iptv_rec_hevc_kept_original">Origineel behouden: %1$s</string>
+    <string name="iptv_rec_hevc_preparing">HEVC-conversie voorbereiden</string>
+    <string name="iptv_rec_hevc_converting">Converteren naar HEVC</string>
+    <string name="iptv_rec_hevc_saved">%1$s opgeslagen met HEVC</string>
+    <string name="iptv_rec_hevc_couldnt_finish">HEVC-conversie kon niet worden voltooid: %1$s</string>
+    <string name="iptv_rec_hevc_conversion_failed">conversie mislukt</string>
+    <string name="iptv_rec_hevc_temp_files">Tijdelijke conversiebestanden konden niet worden verwijderd; origineel behouden</string>
+    <string name="iptv_rec_hevc_why_android">HEVC-optimalisatie vereist Android 10 of nieuwer.</string>
+    <string name="iptv_rec_hevc_why_no_encoder">Dit apparaat heeft geen ondersteunde hardware-HEVC-encoder.</string>
+    <string name="iptv_rec_hevc_why_bitrate">De videobitrate van deze opname is al laag of kan niet worden gemeten.</string>
+    <string name="iptv_rec_hevc_why_resolution">De hardware-HEVC-encoder kan de resolutie en framerate van deze opname niet behouden.</string>
+    <string name="iptv_rec_hevc_why_space">Niet genoeg tijdelijke ruimte om deze opname veilig te optimaliseren.</string>
+    <string name="iptv_rec_hevc_why_verify">De gefragmenteerde MP4 van de geconverteerde opname kon niet worden geverifieerd.</string>
+    <string name="iptv_rec_hevc_why_changed">De originele opname is gewijzigd tijdens het optimaliseren.</string>
+    <string name="iptv_rec_hevc_why_not_smaller">HEVC heeft deze opname niet merkbaar kleiner gemaakt.</string>
+    <string name="iptv_rec_hevc_why_features">De opname kan niet worden geoptimaliseerd zonder functies te verliezen.</string>
+    <string name="iptv_rec_notif_channel">"Opnames"</string>
+    <string name="iptv_rec_notif_channel_desc">Getoond tijdens het opnemen van Live TV</string>
+    <string name="iptv_rec_notif_recording">Live TV opnemen</string>
+</resources>

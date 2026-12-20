@@ -60,4 +60,17 @@
     <string name="iptv_status_sync_too_big">\"আপনার Live TV সেটআপ ক্লাউডে সেভ করার জন্য অনেক বড়।\"</string>
     <string name="iptv_status_sync_limit">\"আজ অনেক বেশি সেভ। আগামীকাল সিঙ্ক চলবে।\"</string>
     <string name="iptv_status_sync_unreachable">\"সিঙ্কে পৌঁছানো যায়নি। আবার চেষ্টা করবে।\"</string>
+    <string name="iptv_setup_sync_heading">\"সেটআপ সিঙ্ক\"</string>
+    <string name="iptv_setup_sync_keep_question">\"আপনার সব ডিভাইসে আপনার Live TV সেটআপ রাখবেন?\"</string>
+    <string name="iptv_setup_sync_save">\"আমার সেটআপ সেভ করুন\"</string>
+    <string name="iptv_setup_sync_not_now">\"এখন নয়\"</string>
+    <string name="iptv_setup_sync_saved_title">\"আপনার একটি সেভ করা Live TV সেটআপ আছে\"</string>
+    <string name="iptv_setup_sync_saved_body">\"এই টিভির নিজের সেটআপও আছে। একত্র করলে দুটিরই প্লেলিস্ট ও গাইড থাকে। সেভ করা সেটআপ ব্যবহার করলে এই টিভিতে যা আছে তা বদলে যাবে।\"</string>
+    <string name="iptv_setup_sync_combine">\"দুটোই একত্র করুন\"</string>
+    <string name="iptv_setup_sync_use_saved">\"সেভ করা সেটআপ ব্যবহার করুন\"</string>
+    <string name="iptv_live_notice_switched_backup">%1$s এখন কাজ করছে না। %3$s থেকে %2$s-এ বদলে যাওয়া হয়েছে।</string>
+    <string name="iptv_live_notice_not_in_favorites">সেই চ্যানেল আর আপনার প্রিয় তালিকায় নেই, তাই এটি সরানো যাবে না।</string>
+    <string name="iptv_live_notice_finding_in_nuvio">Notflix-তে \"%1$s\" খোঁজা হচ্ছে…</string>
+    <string name="iptv_live_notice_not_in_group">সেই চ্যানেল আর এই গ্রুপে নেই, তাই এটি সরানো যাবে না।</string>
+    <string name="iptv_live_notice_not_restarted">গতবার %1$s শুরু হওয়ার সময় Live TV বন্ধ হয়ে গিয়েছিল, তাই এটি আবার শুরু হয়নি। আবার চেষ্টা করতে এটি বেছে নিন।</string>
 </resources>

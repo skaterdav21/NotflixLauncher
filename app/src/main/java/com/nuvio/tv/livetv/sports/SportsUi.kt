@@ -1,5 +1,7 @@
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.ui.theme.NuvioPrimitives
+
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import com.nuvio.tv.livetv.ui.formatClock
@@ -20,7 +22,7 @@ internal fun teamColor(t: TeamInfo?): Color {
         main.luminance() > 0.62f && alt != null && alt.luminance() < 0.62f -> alt
         else -> main
     }
-    return pick ?: Color(0xFF3A4150)
+    return pick ?: NuvioPrimitives.neutral750 // no colour known: a plain grey band
 }
 
 internal fun leagueColor(l: League?): Color = Color(l?.color ?: 0xFF2A2F3A)

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_vm_watch_from_rec_start">Kijk vanaf het begin van de opname</string>
+    <string name="iptv_vm_rec_uses_connection">Opname \"%1$s\" gebruikt een verbinding met deze provider. Als deze zender niet speelt, staat je account mogelijk maar één tegelijk toe.</string>
+    <string name="iptv_vm_top_favorites">Al bovenaan Favorieten.</string>
+    <string name="iptv_vm_bottom_favorites">Al onderaan Favorieten.</string>
+    <string name="iptv_vm_top_group">Al bovenaan deze groep.</string>
+    <string name="iptv_vm_bottom_group">Al onderaan deze groep.</string>
+    <string name="iptv_vm_rec_cancelled">Opname geannuleerd</string>
+    <string name="iptv_vm_series_stopped">Opname van \"%1$s\" gestopt</string>
+    <string name="iptv_vm_rec_stopped">Opname gestopt. Deze staat in Opnames.</string>
+    <string name="iptv_vm_already_recording">Deze zender neemt al op</string>
+    <string name="iptv_vm_rec_is_starting">Deze opname wordt gestart</string>
+    <string name="iptv_vm_rec_starting">Opname van \"%1$s\" starten</string>
+    <string name="iptv_vm_rec_not_started">De opname kon niet starten</string>
+    <string name="iptv_vm_rec_until_low">\"%1$s\" opnemen tot %2$s. De opslag is bijna vol, dus het stopt mogelijk eerder.</string>
+    <string name="iptv_vm_rec_until">\"%1$s\" opnemen tot %2$s</string>
+    <string name="iptv_vm_storage_unavailable">opslag niet beschikbaar</string>
+    <string name="iptv_vm_rec_start_failed">Opname van \"%1$s\" kon niet worden gestart: %2$s</string>
+</resources>

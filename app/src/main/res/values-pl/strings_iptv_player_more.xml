@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_pl_captions_on">Napisy włączone</string>
+    <string name="iptv_pl_no_captions">Brak napisów na tym kanale</string>
+    <string name="iptv_pl_captions_off">Napisy wyłączone</string>
+    <string name="iptv_pl_score_pinned">Wynik przypięty w rogu</string>
+    <string name="iptv_pl_score_unpinned">Wynik odpięty</string>
+    <string name="iptv_pl_no_channel_shows">Żaden z Twoich kanałów nie pokazuje teraz %1$s</string>
+    <string name="iptv_pl_recent_cleared">Ostatnio oglądane wyczyszczone</string>
+    <string name="iptv_pl_no_backups">Brak kanałów zapasowych dla tego kanału</string>
+    <string name="iptv_pl_no_previous">Brak jeszcze poprzedniego kanału</string>
+    <string name="iptv_pl_nothing_playing">Nic nie leci</string>
+    <string name="iptv_pl_rec_starting">Rozpoczynanie nagrywania…</string>
+    <string name="iptv_pl_rec_play_failed">Nie można odtworzyć tego nagrania · naciśnij OK, aby spróbować ponownie</string>
+    <string name="iptv_pl_stream_unavailable">Strumień niedostępny · naciśnij OK, aby ponowić</string>
+    <string name="iptv_pl_reconnecting_attempt">Ponowne łączenie… (próba %1$d)</string>
+    <string name="iptv_pl_stop_watching">Przestań oglądać</string>
+    <string name="iptv_pl_back_to_live">Wróć do na żywo</string>
+    <string name="iptv_pl_go_live">Na żywo</string>
+    <string name="iptv_pl_sleep_off">Timer snu wyłączony</string>
+    <string name="iptv_pl_sleep_on">Timer snu: %1$d min</string>
+    <string name="iptv_pl_bell_on_it">Na nim</string>
+    <string name="iptv_pl_screen_size">Rozmiar ekranu: %1$s</string>
+    <string name="iptv_pl_si_resolution">Rozdzielczość</string>
+    <string name="iptv_pl_si_shape">Kształt</string>
+    <string name="iptv_pl_si_frame_rate">Liczba klatek</string>
+    <string name="iptv_pl_si_video">Wideo</string>
+    <string name="iptv_pl_si_unknown">Nieznany</string>
+    <string name="iptv_pl_si_video_bitrate">Bitrate wideo</string>
+    <string name="iptv_pl_si_not_known">Jeszcze nieznane</string>
+    <string name="iptv_pl_si_audio">Dźwięk</string>
+    <string name="iptv_pl_si_captions">Napisy</string>
+    <string name="iptv_pl_si_buffered">Zbuforowano</string>
+    <string name="iptv_pl_si_source">Źródło</string>
+</resources>

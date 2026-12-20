@@ -16,7 +16,6 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.sync.withPermit
-import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import java.util.concurrent.ConcurrentHashMap
@@ -36,7 +35,6 @@ class LiveTvPosterResolver @Inject constructor(
     private val store: LiveTvPosterStore
 ) {
     private val cache = boundedCache<String, Result>(4_000)
-    private val mutex = Mutex()
 
     data class Result(val poster: String?)
 
@@ -550,9 +548,6 @@ class LiveTvPosterResolver @Inject constructor(
         )
         return hit?.meta
     }
-
-    private suspend fun <T> requestPermitsAware(block: suspend () -> T): T? =
-        runCatching { withTimeoutOrNull(20_000) { block() } }.getOrNull()
 
     /** A match in one of your addon catalogs: its details page and its poster. */
     data class Hit(val meta: MetaPreview, val addonBaseUrl: String, val type: String)

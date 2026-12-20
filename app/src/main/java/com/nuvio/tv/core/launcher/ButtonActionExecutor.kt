@@ -46,6 +46,9 @@ interface ButtonActionPlatformBridge {
     fun openAndroidSettings(): Boolean
     fun openDisplaySettings(): Boolean
     fun startNuvioWithAction(action: ButtonAction): Boolean
+    fun openGoogleHome(): Boolean = false
+    fun openExternalNowPlaying(): Boolean = false
+    fun toggleBackgroundAudio(): Boolean = false
 }
 
 /**
@@ -134,6 +137,15 @@ class AndroidButtonActionPlatformBridge(
         return false
     }
 
+    override fun openGoogleHome(): Boolean {
+        val intent = ButtonMapperExtraActions.googleHomeIntent(context) ?: return false
+        return runCatching { context.startActivity(intent) }.isSuccess
+    }
+
+    override fun openExternalNowPlaying(): Boolean = ButtonMapperExtraActions.openExternalNowPlaying(context)
+
+    override fun toggleBackgroundAudio(): Boolean = ButtonMapperExtraActions.toggleBackgroundAudio()
+
     override fun startNuvioWithAction(action: ButtonAction): Boolean = runCatching {
         val intent = Intent(context, MainActivity::class.java).apply {
             addFlags(
@@ -217,7 +229,7 @@ class ButtonActionExecutor(
 
     fun isForegroundAttached(): Boolean = foregroundRegistration?.ownerRef?.get() != null
 
-    fun executePassthroughBack(source: ButtonEventSource) {
+    fun executePassthroughBack() {
         val foreground = foregroundRegistration
         val owner = foreground?.ownerRef?.get()
         if (foreground != null && owner != null) {
@@ -245,7 +257,32 @@ class ButtonActionExecutor(
             ButtonAction.OpenApps,
             ButtonAction.OpenAppDrawer,
             ButtonAction.OpenLiveTv,
-            ButtonAction.OpenTvGuide -> executeNuvioDestinationAction(action, fromLaunchIntent)
+            ButtonAction.OpenTvGuide,
+            is ButtonAction.OpenPage,
+            ButtonAction.OpenQuickSettings -> executeNuvioDestinationAction(action, fromLaunchIntent)
+
+            ButtonAction.OpenGoogleHome -> {
+                if (platformBridge.openGoogleHome()) {
+                    ActionExecutionResult.ExecutedViaLauncherIntent(action)
+                } else {
+                    ActionExecutionResult.Failed(action, "This TV has no Google Home panel")
+                }
+            }
+
+            // Another app's audio opens that app; Nuvio's own opens its page inside Nuvio.
+            ButtonAction.OpenNowPlaying ->
+                if (platformBridge.openExternalNowPlaying()) {
+                    ActionExecutionResult.ExecutedViaLauncherIntent(action)
+                } else {
+                    executeNuvioDestinationAction(action, fromLaunchIntent)
+                }
+
+            ButtonAction.BackgroundAudioPlayPause ->
+                if (platformBridge.toggleBackgroundAudio()) {
+                    ActionExecutionResult.ExecutedInForeground(action)
+                } else {
+                    ActionExecutionResult.Failed(action, "Nothing is playing in the background")
+                }
 
             ButtonAction.MediaPlayPause -> dispatchMedia(action, KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE)
             ButtonAction.MediaRewind -> dispatchMedia(action, KeyEvent.KEYCODE_MEDIA_REWIND)

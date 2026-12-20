@@ -40,7 +40,7 @@ object BadStreamLinks {
         if (fresh.isEmpty()) return
         p.edit().putStringSet(KEY_SET, marked() + fresh).apply()
         version++
-        android.util.Log.i("BadStreamLinks", "stored keys=${fresh.map { it.take(12) }} total=${marked().size}")
+        android.util.Log.d("BadStreamLinks", "stored ${fresh.size} keys, total=${marked().size}")
     }
 
     /** Every identity the link has, so a mark made under any of them still matches the list. */

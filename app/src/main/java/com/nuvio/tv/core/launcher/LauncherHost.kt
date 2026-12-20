@@ -55,6 +55,9 @@ class LauncherHost(
      */
     internal val pendingHomeRequestNonce = MutableStateFlow(0)
 
+    /** Fork: the Home request last acted on, so rebuilding the screens (a profile switch) doesn't repeat it. */
+    internal var handledHomeRequestNonce = 0
+
     /** Set when Home is double-tapped; consumed once the profile switcher is shown. */
     internal val pendingProfileSwitchRequest = MutableStateFlow(false)
 
@@ -128,7 +131,7 @@ class LauncherHost(
     }
 
     fun onWindowFocusChanged(hasFocus: Boolean) {
-        if (!hasFocus) builtMapper()?.cancelPendingGestures()
+        if (!hasFocus) builtMapper()?.cancelPendingGestures() else WakeFocusRescue.check(WakeFocusRescue.AFTER_WINDOW_FOCUS_MS)
     }
 
     /** As the launcher, Back never leaves the app and there is no "press back again to exit" prompt. */
@@ -149,6 +152,7 @@ class LauncherHost(
      * the Button Mapper while it is learning a button, the remote's Apps button, or the Home key.
      */
     fun onDispatchKeyEvent(event: KeyEvent): Boolean {
+        WakeFocusRescue.onKey(event)
         // Button Mapper: while the user is teaching it a button (Settings), that press belongs to it.
         val mapper = builtMapper()
         if (mapper != null && mapper.captureController.isListening()) {
@@ -261,6 +265,21 @@ class LauncherHost(
                 com.nuvio.tv.livetv.calendar.CalendarNav.openLiveTv()
                 true
             }
+            is ButtonAction.OpenPage -> {
+                // OneTube playing on as audio opens on that video again, as from the side menu.
+                val reopened = action.page == MappablePage.ONETUBE &&
+                    com.nuvio.tv.youtube.OneTubeBackground.reopenFromMenu()
+                if (!reopened) openMappedRoute(action.page.route)
+                true
+            }
+            ButtonAction.OpenQuickSettings -> {
+                pendingQuickSettingsNonce.value += 1
+                true
+            }
+            ButtonAction.OpenNowPlaying -> {
+                ButtonMapperExtraActions.openInAppNowPlaying()
+                true
+            }
             else -> false
         }
     }
@@ -300,6 +319,10 @@ class LauncherHost(
                 buttonMapperProvider.get().onActivityIntent(intent, SystemClock.uptimeMillis(), fromNewIntent)
             }.getOrDefault(false)
             if (handled) return
+        }
+        if (intent?.getBooleanExtra(StartPageReturn.EXTRA_START_PAGE, false) == true) {
+            intent.removeExtra(StartPageReturn.EXTRA_START_PAGE)
+            StartPageReturn.startedByLauncher() // Fork: the launcher brought itself up
         }
         val press = LauncherHomeRequest.onIntent(
             intent = intent,

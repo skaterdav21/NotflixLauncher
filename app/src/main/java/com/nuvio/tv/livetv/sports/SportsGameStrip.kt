@@ -1,5 +1,7 @@
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.ui.theme.NuvioColors
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -341,14 +343,14 @@ internal fun SportsGameStrip(
         ) {
             if (streamsOpen) {
                 Column(Modifier.widthIn(max = 180.dp)) {
-                    LiveText(streamGame?.event?.title ?: sportsText(R.string.sportsui_streams), size = 9.sp, color = NuvioTheme.colors.TextSecondary)
-                    LiveText(sportsText(R.string.sportsui_other_streams), size = 13.sp, weight = FontWeight.Bold)
+                    LiveText(streamGame?.event?.title ?: sportsText(R.string.sportsui_streams), size = SportsType.Tiny, color = NuvioTheme.colors.TextSecondary)
+                    LiveText(sportsText(R.string.sportsui_other_streams), size = SportsType.Body, weight = FontWeight.Bold)
                 }
             } else {
                 Column(Modifier.widthIn(max = 180.dp)) {
                     LiveText(if (activeRow != null) sportsText(R.string.sportsui_sports_row_of, rowIndex + 1, rows.size) else sportsText(R.string.sportsui_sports),
-                        size = 9.sp, color = NuvioTheme.colors.TextSecondary)
-                    LiveText(activeRow?.title ?: sportsText(R.string.sportsui_live_games), size = 13.sp, weight = FontWeight.Bold)
+                        size = SportsType.Tiny, color = NuvioTheme.colors.TextSecondary)
+                    LiveText(activeRow?.title ?: sportsText(R.string.sportsui_live_games), size = SportsType.Body, weight = FontWeight.Bold)
                 }
             }
             Spacer(Modifier.width(5.dp))
@@ -356,7 +358,7 @@ internal fun SportsGameStrip(
                 key(control.id) {
                     if (control.id == "pane0") {
                         Spacer(Modifier.width(5.dp))
-                        LiveText(sportsText(R.string.sportsui_pane), size = 11.sp, color = NuvioTheme.colors.TextSecondary)
+                        LiveText(sportsText(R.string.sportsui_pane), size = SportsType.Small, color = NuvioTheme.colors.TextSecondary)
                     }
                     if (control.id == "channels" || (control.id == "close" && onChannels == null)) Spacer(Modifier.weight(1f))
                     StripButton(
@@ -401,10 +403,10 @@ internal fun SportsGameStrip(
         if (streamsOpen) {
             if (streamGame == null || streams.isEmpty()) {
                 Column(Modifier.fillMaxWidth().weight(1f), verticalArrangement = Arrangement.Center) {
-                    LiveText(sportsText(R.string.sportsui_no_streams), size = 16.sp, weight = FontWeight.SemiBold)
+                    LiveText(sportsText(R.string.sportsui_no_streams), size = SportsType.Title, weight = FontWeight.SemiBold)
                     LiveText(if (streamGame == null) sportsText(R.string.sportsui_choose_game_first)
                         else sportsText(R.string.sportsui_no_streams_remain, streamGame.event.title),
-                        size = 12.sp, color = NuvioTheme.colors.TextSecondary)
+                        size = SportsType.Small, color = NuvioTheme.colors.TextSecondary)
                 }
             } else {
                 LazyRow(
@@ -455,9 +457,9 @@ internal fun SportsGameStrip(
             }
         } else if (rowGames.isEmpty()) {
             Column(Modifier.fillMaxWidth().weight(1f), verticalArrangement = Arrangement.Center) {
-                LiveText(sportsText(R.string.sportsui_no_live_games), size = 16.sp, weight = FontWeight.SemiBold)
+                LiveText(sportsText(R.string.sportsui_no_live_games), size = SportsType.Title, weight = FontWeight.SemiBold)
                 LiveText(sportsText(R.string.sportsui_live_games_appear),
-                    size = 12.sp, color = NuvioTheme.colors.TextSecondary)
+                    size = SportsType.Small, color = NuvioTheme.colors.TextSecondary)
             }
         } else {
             LazyRow(
@@ -553,7 +555,7 @@ internal fun SportsGameStrip(
         }
         LiveText(if (streamsOpen) sportsText(R.string.sportsui_strip_hint_streams, destination)
             else sportsText(R.string.sportsui_strip_hint, destination, hold),
-            size = 10.sp, color = NuvioTheme.colors.TextSecondary)
+            size = SportsType.Tiny, color = NuvioTheme.colors.TextSecondary)
     }
 }
 
@@ -582,7 +584,7 @@ private fun StripButton(control: StripControl, onClick: () -> Unit, modifier: Mo
             control.enabled -> NuvioTheme.colors.TextPrimary
             else -> NuvioTheme.colors.TextSecondary
         },
-        size = 12.sp,
+        size = SportsType.Small,
         weight = if (control.selected) FontWeight.Bold else FontWeight.Medium,
     )
 }
@@ -613,12 +615,12 @@ private fun StripStreamCard(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             ChannelLogo(match.channel.logo, backup = match.channel.logoBackup, size = 24.dp)
-            LiveText(game.event.title, Modifier.weight(1f), size = 10.sp,
+            LiveText(game.event.title, Modifier.weight(1f), size = SportsType.Tiny,
                 color = NuvioTheme.colors.TextSecondary)
             if (playing) PlayingBadge(accent, sportsText(R.string.sportsui_playing))
             else if (best) SportsBadge(sportsText(R.string.sportsui_best_match), MultiviewNeutralTag, NuvioTheme.colors.TextPrimary)
         }
-        LiveText(match.channel.name, size = 13.sp, maxLines = 2, weight = FontWeight.ExtraBold)
+        LiveText(match.channel.name, size = SportsType.Body, maxLines = 2, weight = FontWeight.ExtraBold)
         Row(
             Modifier.fillMaxWidth().weight(1f),
             horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -627,12 +629,12 @@ private fun StripStreamCard(
             match.quality?.takeIf { it.isNotBlank() }?.let {
                 SportsBadge(it, accent.copy(alpha = 0.25f), NuvioTheme.colors.TextPrimary)
             }
-            LiveText(match.channel.sourceName, Modifier.weight(1f), size = 10.sp,
+            LiveText(match.channel.sourceName, Modifier.weight(1f), size = SportsType.Tiny,
                 color = NuvioTheme.colors.TextSecondary)
         }
         val reason = match.how.takeIf { it.isNotBlank() }
         LiveText(if (!match.sure && reason != null) sportsText(R.string.sportsui_guess, reason) else reason.orEmpty(),
-            size = 10.sp, color = NuvioTheme.colors.TextSecondary)
+            size = SportsType.Tiny, color = NuvioTheme.colors.TextSecondary)
     }
 }
 
@@ -694,22 +696,22 @@ internal fun StripGameCard(
         ) {
             EventMark(event, league, 17.dp)
             LiveText(league?.short ?: sport.label, Modifier.weight(1f),
-                color = if (chosen) NuvioTheme.colors.OnSecondary else Color.White.copy(alpha = 0.78f),
-                size = 10.sp, weight = if (chosen) FontWeight.Bold else FontWeight.SemiBold)
+                color = if (chosen) NuvioTheme.colors.OnSecondary else NuvioColors.TextPrimary.copy(alpha = 0.78f),
+                size = SportsType.Tiny, weight = if (chosen) FontWeight.Bold else FontWeight.SemiBold)
             SportsBadge(
                 if (assignedPanes.isNotEmpty()) assignedPanes.joinToString(" · ") { "P${it + 1}" }
                 else if (event.state == GameState.LIVE) sportsText(R.string.sportsui_live) else if (upcoming != null) sportsText(R.string.sportsui_next) else sportsText(R.string.sportsui_soon),
                 // On the solid top line the pane tag is drawn the other way round so it still shows.
                 if (assignedPanes.isNotEmpty()) NuvioTheme.colors.OnSecondary
-                else if (upcoming != null && event.state != GameState.LIVE) Color.White.copy(alpha = 0.14f)
+                else if (upcoming != null && event.state != GameState.LIVE) NuvioColors.TextPrimary.copy(alpha = 0.14f)
                 else SportsLook.Live.copy(alpha = 0.85f),
-                if (assignedPanes.isNotEmpty()) NuvioTheme.colors.Secondary else Color.White,
+                if (assignedPanes.isNotEmpty()) NuvioTheme.colors.Secondary else NuvioColors.TextPrimary,
             )
         }
         if (sides.size == 2) {
             sides.forEach { side ->
                 TeamBand(event.id, side, showScore = event.hasScore && !hideScores, dim = false, followed = false,
-                    modifier = Modifier.height(26.dp), logo = 20.dp, name = 11.sp, score = 17.sp, extra = null,
+                    modifier = Modifier.height(26.dp), logo = 20.dp, name = SportsType.Small, score = SportsType.Title, extra = null,
                     offenseSport = sport.takeIf { event.state == GameState.LIVE && !hideScores },
                     inlineRecord = sport == Sport.AMERICAN_FOOTBALL && !hideScores)
             }
@@ -718,9 +720,9 @@ internal fun StripGameCard(
         }
         Column(Modifier.fillMaxWidth().weight(1f).padding(horizontal = 9.dp, vertical = 3.dp),
             verticalArrangement = Arrangement.Center) {
-            LiveText(status, size = 10.sp, color = Color.White.copy(alpha = 0.78f))
+            LiveText(status, size = SportsType.Tiny, color = NuvioColors.TextPrimary.copy(alpha = 0.78f))
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-                LiveText(channel?.channel?.name ?: (if (upcoming != null) event.broadcasts.take(3).joinToString(" · ") else sportsText(R.string.sportsui_no_matched_channel)), Modifier.weight(1f, fill = false), size = 11.sp,
+                LiveText(channel?.channel?.name ?: (if (upcoming != null) event.broadcasts.take(3).joinToString(" · ") else sportsText(R.string.sportsui_no_matched_channel)), Modifier.weight(1f, fill = false), size = SportsType.Small,
                     color = if (available) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextSecondary,
                     weight = FontWeight.SemiBold)
                 if (otherStreams > 0) SportsBadge(if (otherStreams == 1) sportsText(R.string.sportsui_plus_one_stream) else sportsText(R.string.sportsui_plus_n_streams, otherStreams),

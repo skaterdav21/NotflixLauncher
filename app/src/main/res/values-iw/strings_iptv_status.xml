@@ -60,4 +60,17 @@
     <string name="iptv_status_sync_too_big">"הגדרת Live TV גדולה מדי לשמירה בענן."</string>
     <string name="iptv_status_sync_limit">"יותר מדי שמירות היום. הסנכרון ימשיך מחר."</string>
     <string name="iptv_status_sync_unreachable">"אין חיבור לסנכרון. ינסה שוב."</string>
+    <string name="iptv_setup_sync_heading">"סנכרון ההגדרה"</string>
+    <string name="iptv_setup_sync_keep_question">\"לשמור את הגדרות Live TV שלכם בכל המכשירים?\"</string>
+    <string name="iptv_setup_sync_save">\"שמירת ההגדרות שלי\"</string>
+    <string name="iptv_setup_sync_not_now">\"לא עכשיו\"</string>
+    <string name="iptv_setup_sync_saved_title">\"יש לכם הגדרת Live TV שמורה\"</string>
+    <string name="iptv_setup_sync_saved_body">\"לטלוויזיה הזו יש גם הגדרה משלה. שילוב שומר את רשימות ההשמעה והמדריכים משניהם. שימוש בהגדרה השמורה מחליף את מה שיש בטלוויזיה הזו.\"</string>
+    <string name="iptv_setup_sync_combine">\"שילוב של שתיהן\"</string>
+    <string name="iptv_setup_sync_use_saved">\"שימוש בהגדרה השמורה\"</string>
+    <string name="iptv_live_notice_switched_backup">%1$s לא עובד כרגע. עברנו ל-%2$s מ-%3$s.</string>
+    <string name="iptv_live_notice_not_in_favorites">הערוץ הזה כבר לא נמצא ברשימת המועדפים שלכם, אז לא ניתן להזיז אותו.</string>
+    <string name="iptv_live_notice_finding_in_nuvio">מחפש את \"%1$s\" ב-Notflix…</string>
+    <string name="iptv_live_notice_not_in_group">הערוץ הזה כבר לא נמצא בקבוצה הזו, אז לא ניתן להזיז אותו.</string>
+    <string name="iptv_live_notice_not_restarted">Live TV נסגר בזמן ש-%1$s התחיל בפעם האחרונה, אז הוא לא התחיל שוב. בחרו אותו כדי לנסות שוב.</string>
 </resources>

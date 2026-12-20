@@ -27,17 +27,16 @@ import androidx.media3.exoplayer.upstream.Allocation
 import androidx.media3.exoplayer.upstream.DefaultAllocatorNative
 
 import java.nio.ByteBuffer
-import java.util.LinkedHashMap
 
 @UnstableApi
 internal class ParallelRangeDataSource(
-    private val upstreamFactory: OkHttpDataSource.Factory,
+    internal val upstreamFactory: OkHttpDataSource.Factory,
     private val parallelConnections: Int = PlayerSettings.DEFAULT_PARALLEL_CONNECTION_COUNT,
-    private val chunkSize: Long = PlayerSettings.DEFAULT_PARALLEL_CHUNK_SIZE_KB.toLong() * 1024,
-    private val useNativeMemory: Boolean = false,
+    internal val chunkSize: Long = PlayerSettings.DEFAULT_PARALLEL_CHUNK_SIZE_KB.toLong() * 1024,
+    internal val useNativeMemory: Boolean = false,
 
     private val prefetchDepthChunks: Int = parallelConnections + 1,
-    private val shouldAllowBackgroundPrefetch: () -> Boolean = { true },
+    internal val shouldAllowBackgroundPrefetch: () -> Boolean = { true },
     private val onResolvedUri: (Uri?) -> Unit = {},
     private val consumeBootstrapCache: (DataSpec) -> BootstrapCacheEntry? = { null },
     private val updateBootstrapCache: (BootstrapCacheEntry?) -> Unit = {},
@@ -46,34 +45,34 @@ internal class ParallelRangeDataSource(
 ) : DataSource, androidx.media3.common.ByteBufferDataReader {
 
     companion object {
-        private const val TAG = "ParallelRangeDS"
-        private const val READ_BUFFER_SIZE = 64 * 1024
+        internal const val TAG = "ParallelRangeDS"
+        internal const val READ_BUFFER_SIZE = 64 * 1024
 
         private const val BOOTSTRAP_READ_BYTES = 256L * 1024L
 
-        private const val IN_FLIGHT_WAIT_CAP_MS = 3_000L
-        private const val IN_FLIGHT_POLL_MS = 2L
+        internal const val IN_FLIGHT_WAIT_CAP_MS = 3_000L
+        internal const val IN_FLIGHT_POLL_MS = 2L
 
-        private const val HEDGE_MIN_OPEN_MS = 1_500L
-        private const val HEDGE_WINDOW_MS = 2_000L
-        private const val HEDGE_STALL_RATE_BPS = 256L * 1024L
-        private const val HEDGE_MAX_RESTARTS = 3
+        internal const val HEDGE_MIN_OPEN_MS = 1_500L
+        internal const val HEDGE_WINDOW_MS = 2_000L
+        internal const val HEDGE_STALL_RATE_BPS = 256L * 1024L
+        internal const val HEDGE_MAX_RESTARTS = 3
 
-        private const val HEDGE_STALL_RATE_CDN = 256L * 1024L
-        private const val HEDGE_STALL_RATE_USENET = 128L * 1024L
-        private const val HEDGE_WINDOWS_CDN = 1
-        private const val HEDGE_WINDOWS_USENET = 2
+        internal const val HEDGE_STALL_RATE_CDN = 256L * 1024L
+        internal const val HEDGE_STALL_RATE_USENET = 128L * 1024L
+        internal const val HEDGE_WINDOWS_CDN = 1
+        internal const val HEDGE_WINDOWS_USENET = 2
 
         @VisibleForTesting
         internal var allocateChunk: (Int) -> Allocation? = { DefaultAllocatorNative.createAllocation(it) }
         @VisibleForTesting
         internal var freeChunk: (Allocation) -> Unit = { DefaultAllocatorNative.freeAllocation(it) }
 
-        private val readBufferLocal = object : ThreadLocal<ByteArray>() {
+        internal val readBufferLocal = object : ThreadLocal<ByteArray>() {
             override fun initialValue(): ByteArray = ByteArray(READ_BUFFER_SIZE)
         }
 
-        private val sharedExecutor: ExecutorService by lazy {
+        internal val sharedExecutor: ExecutorService by lazy {
             val threadFactory = ThreadFactory { runnable ->
                 Thread(runnable, "parallel-ds-worker").apply {
                     priority = Thread.NORM_PRIORITY
@@ -91,7 +90,7 @@ internal class ParallelRangeDataSource(
         }
 
         private val activeInstances = java.util.concurrent.atomic.AtomicInteger(0)
-        private val globalBufferPool = ConcurrentHashMap<Long, ConcurrentLinkedDeque<PooledBuffer>>()
+        internal val globalBufferPool = ConcurrentHashMap<Long, ConcurrentLinkedDeque<PooledBuffer>>()
 
         private fun freeDirectBuffer(buffer: ByteBuffer) {
             if (!buffer.isDirect) return
@@ -111,27 +110,27 @@ internal class ParallelRangeDataSource(
 
         private const val RETAINED_SESSION_TTL_MS = 45_000L
 
-        private const val EARNED_PREFETCH_BYTES = 1L * 1024L * 1024L
+        internal const val EARNED_PREFETCH_BYTES = 1L * 1024L * 1024L
 
         private const val EVICTION_TOUCH_GUARD_MS = 2_000L
 
-        private const val MAX_CONSECUTIVE_ZERO_READS = 3
+        internal const val MAX_CONSECUTIVE_ZERO_READS = 3
 
-        private const val ESCALATE_AFTER_MS = 2_000L
-        private const val ESCALATE_POLL_EXTENSION_MS = 3_000L
+        internal const val ESCALATE_AFTER_MS = 2_000L
+        internal const val ESCALATE_POLL_EXTENSION_MS = 3_000L
 
-        private const val RATE_LIMIT_MAX_BACKOFF_RETRIES = 3
-        private const val RATE_LIMIT_BACKOFF_BASE_MS = 500L
+        internal const val RATE_LIMIT_MAX_BACKOFF_RETRIES = 3
+        internal const val RATE_LIMIT_BACKOFF_BASE_MS = 500L
 
-        private const val RATE_LIMIT_BACKOFF_CYCLE_CAP_MS = 3_000L
+        internal const val RATE_LIMIT_BACKOFF_CYCLE_CAP_MS = 3_000L
 
-        private const val RATE_LIMIT_WAIT_HARD_CAP_MS = 15_000L
-        private const val RATE_LIMIT_BACKOFF_JITTER_MS = 250L
-        private const val RATE_LIMIT_SLEEP_SLICE_MS = 100L
+        internal const val RATE_LIMIT_WAIT_HARD_CAP_MS = 15_000L
+        internal const val RATE_LIMIT_BACKOFF_JITTER_MS = 250L
+        internal const val RATE_LIMIT_SLEEP_SLICE_MS = 100L
 
         private const val RATE_LIMIT_DEPTH_STEP_BASE_MS = 10_000L
         private const val RATE_LIMIT_DEPTH_STEP_MAX_MS = 60_000L
-        private const val RATE_LIMIT_ESCALATION_MAX = 5
+        internal const val RATE_LIMIT_ESCALATION_MAX = 5
 
         @Volatile var hudClampLatched: Boolean = false
         @Volatile var hudClampTrips: Int = 0
@@ -144,14 +143,14 @@ internal class ParallelRangeDataSource(
         @Volatile var hudHedgeRestarts: Int = 0
         @Volatile var hudHedgeExhausted: Boolean = false
 
-        private val obsAnnounced = AtomicBoolean(false)
+        internal val obsAnnounced = AtomicBoolean(false)
 
         fun hudClampCooldownRemainingMs(nowUptimeMs: Long): Long {
             if (!hudClampLatched) return 0L
             return (hudNextStepAtMs - nowUptimeMs).coerceAtLeast(0L)
         }
 
-        private class ChunkSession(
+        internal class ChunkSession(
             val requestUri: Uri,
 
             @Volatile var requestHeaders: Map<String, String>,
@@ -263,7 +262,7 @@ internal class ParallelRangeDataSource(
 
         private var pendingChunkSession: ChunkSession? = null
 
-        private fun releaseSessionBuffer(buffer: PooledBuffer, chunkSz: Long, poolCap: Int) {
+        internal fun releaseSessionBuffer(buffer: PooledBuffer, chunkSz: Long, poolCap: Int) {
             buffer.release { recycleBuffer(it, chunkSz, poolCap) }
         }
 
@@ -404,7 +403,7 @@ internal class ParallelRangeDataSource(
             }
         }
 
-        private fun obtainPendingSession(
+        internal fun obtainPendingSession(
             requestUri: Uri,
             requestHeaders: Map<String, String>,
             chunkSz: Long,
@@ -441,7 +440,7 @@ internal class ParallelRangeDataSource(
             }
         }
 
-        private fun enforceSessionCap(session: ChunkSession, protectIndex: Long, poolCap: Int) {
+        internal fun enforceSessionCap(session: ChunkSession, protectIndex: Long, poolCap: Int) {
             if (session.futures.size <= session.chunkCap) return
             synchronized(session) {
                 while (session.futures.size > session.chunkCap) {
@@ -483,7 +482,7 @@ internal class ParallelRangeDataSource(
     }
 
     // Readers lease the memory per copy; it is recycled once, after release and the last lease.
-    private class PooledBuffer(
+    internal class PooledBuffer(
         val allocation: Allocation?,
         val byteBuffer: ByteBuffer
     ) {
@@ -518,9 +517,9 @@ internal class ParallelRangeDataSource(
         }
     }
 
-    private class DownloadedChunk(val buffer: PooledBuffer, val size: Int)
+    internal class DownloadedChunk(val buffer: PooledBuffer, val size: Int)
 
-    private class InFlightChunk(buffer: PooledBuffer) {
+    internal class InFlightChunk(buffer: PooledBuffer) {
         @Volatile var buffer: PooledBuffer? = buffer
         @Volatile var watermark: Int = 0
     }
@@ -536,39 +535,39 @@ internal class ParallelRangeDataSource(
         val createdAtUptimeMs: Long
     )
 
-    private var resolvedUri: Uri? = null
+    internal var resolvedUri: Uri? = null
     private var originalDataSpec: DataSpec? = null
-    private var totalFileLength: Long = C.LENGTH_UNSET.toLong()
-    private var position: Long = 0
-    private var bytesRemaining: Long = C.LENGTH_UNSET.toLong()
-    private val closed = AtomicBoolean(false)
+    internal var totalFileLength: Long = C.LENGTH_UNSET.toLong()
+    internal var position: Long = 0
+    internal var bytesRemaining: Long = C.LENGTH_UNSET.toLong()
+    internal val closed = AtomicBoolean(false)
 
-    private val effectivePrefetchDepth: Int =
+    internal val effectivePrefetchDepth: Int =
         prefetchDepthChunks.coerceAtLeast(parallelConnections + 1)
 
-    private val maxPoolSize = effectivePrefetchDepth + 2
+    internal val maxPoolSize = effectivePrefetchDepth + 2
 
-    private var currentChunk: DownloadedChunk? = null
-    private var currentChunkIndex: Long = -1
-    private var currentChunkReadOffset: Int = 0
+    internal var currentChunk: DownloadedChunk? = null
+    internal var currentChunkIndex: Long = -1
+    internal var currentChunkReadOffset: Int = 0
     private var bootstrapPrefetchDeferred: Boolean = false
-    private var bootstrapChunk: DownloadedChunk? = null
-    private var bootstrapStartPosition: Long = C.TIME_UNSET
-    private var continuationSource: OkHttpDataSource? = null
-    private var continuationEndPositionExclusive: Long = C.TIME_UNSET
+    internal var bootstrapChunk: DownloadedChunk? = null
+    internal var bootstrapStartPosition: Long = C.TIME_UNSET
+    internal var continuationSource: OkHttpDataSource? = null
+    internal var continuationEndPositionExclusive: Long = C.TIME_UNSET
 
-    private var pendingContinuationOpen: Boolean = false
+    internal var pendingContinuationOpen: Boolean = false
 
-    private val transferListeners = mutableListOf<TransferListener>()
+    internal val transferListeners = mutableListOf<TransferListener>()
 
     private var fallbackSource: OkHttpDataSource? = null
 
-    private var session: ChunkSession? = null
+    internal var session: ChunkSession? = null
 
-    private var bytesServedThisOpen: Long = 0L
-    private var inFlightServeLogged: Boolean = false
+    internal var bytesServedThisOpen: Long = 0L
+    internal var inFlightServeLogged: Boolean = false
 
-    private val sessionChunkCap: Int = effectivePrefetchDepth +
+    internal val sessionChunkCap: Int = effectivePrefetchDepth +
         if (com.nuvio.tv.ui.screens.settings.MemoryBudget.isLowRamTier) 2 else 4
 
     override fun open(dataSpec: DataSpec): Long {
@@ -947,338 +946,19 @@ internal class ParallelRangeDataSource(
         return readSize
     }
 
-    private fun materialisePendingContinuation() {
-        pendingContinuationOpen = false
-        if (bytesRemaining <= 0L) return
-        val activeSession = session ?: return
-        val boundary = ((position / chunkSize) + 1L) * chunkSize
-        val end = minOf(boundary, position + bytesRemaining)
-        val length = end - position
-        if (length <= 0L) return
-        val source = upstreamFactory.createDataSource()
-        transferListeners.forEach { source.addTransferListener(it) }
-        try {
-            source.open(
-                DataSpec.Builder()
-                    .setUri(activeSession.resolvedUri ?: activeSession.requestUri)
-                    .setPosition(position)
-                    .setLength(length)
-                    .build()
-            )
-        } catch (e: Exception) {
-            try { source.close() } catch (_: Exception) {}
-            Log.w(TAG, "Continuation open failed at $position; using chunk path: ${e.message}")
-            return
-        }
-        continuationSource = source
-        continuationEndPositionExclusive = end
-
-        activeSession.noteRead(position / chunkSize)
-        Log.d(TAG, "Continuation open at $position, $length bytes to boundary $end")
-    }
-
-    private fun releaseInFlightBuffer(
-        activeSession: ChunkSession,
-        chunkIndex: Long,
-        inFlight: InFlightChunk,
-        buffer: PooledBuffer
-    ) {
-        inFlight.buffer = null
-        activeSession.inFlight.remove(chunkIndex, inFlight)
-        releaseBuffer(buffer)
-    }
-
-    private fun escalateReaderBlockedChunk(
-        activeSession: ChunkSession,
-        chunkIndex: Long,
-        future: CompletableFuture<*>,
-        waitedMs: Long,
-        watermark: Int
-    ) {
-        if (future.isDone || future.isCancelled || activeSession.abandoned.get()) {
-            Log.i(TAG, "RS_ESCALATE skip chunk=$chunkIndex reason=done")
-            return
-        }
-        if (hudClampLatched) {
-            Log.i(TAG, "RS_ESCALATE skip chunk=$chunkIndex reason=clamp")
-            return
-        }
-        val typed = activeSession.futures[chunkIndex]
-        if (typed == null || typed !== future) {
-            Log.i(TAG, "RS_ESCALATE skip chunk=$chunkIndex reason=stale")
-            return
-        }
-        if (!activeSession.escalatedChunks.add(chunkIndex)) {
-            Log.i(TAG, "RS_ESCALATE skip chunk=$chunkIndex reason=already")
-            return
-        }
-        Log.w(TAG, "RS_ESCALATE fired chunk=$chunkIndex waitMs=$waitedMs watermark=$watermark")
-        val t0 = SystemClock.elapsedRealtime()
-        sharedExecutor.execute {
-            try {
-                if (typed.isDone || typed.isCancelled || activeSession.abandoned.get()) return@execute
-                val result = downloadChunkOnce(activeSession, chunkIndex, typed, allowStallRestart = false)
-                if (typed.complete(result)) {
-                    Log.w(TAG, "RS_ESCALATE won chunk=$chunkIndex ms=${SystemClock.elapsedRealtime() - t0}")
-                } else {
-                    releaseBuffer(result.buffer)
-                    Log.i(TAG, "RS_ESCALATE lost chunk=$chunkIndex")
-                }
-            } catch (e: Exception) {
-
-                Log.w(TAG, "RS_ESCALATE failed chunk=$chunkIndex: ${e.message}")
-            } catch (e: OutOfMemoryError) {
-                drainIdleBuffers(activeSession.chunkSize)
-                Log.w(TAG, "RS_ESCALATE failed chunk=$chunkIndex: chunk buffer OOM (contained)")
-            }
-        }
-    }
-
-    private fun awaitServeFromInFlight(
-        activeSession: ChunkSession,
-        chunkIndex: Long,
-        future: CompletableFuture<*>,
-        target: ByteArray,
-        targetOffset: Int,
-        maxLength: Int
-    ): Int {
-        val offsetInChunk = (position % chunkSize).toInt()
-        val waitT0 = SystemClock.elapsedRealtime()
-
-        var escalatedThisWait = false
-        var baselineWatermark = Int.MIN_VALUE
-        while (true) {
-
-            if (closed.get() || future.isDone) return 0
-
-            val inFlight = activeSession.inFlight[chunkIndex]
-            if (inFlight != null) {
-                val available = inFlight.watermark - offsetInChunk
-                if (available > 0) {
-                    val toCopy = minOf(maxLength, available)
-                    val buf = inFlight.buffer ?: return 0
-                    buf.leased { bytes ->
-                        val view = bytes.duplicate()
-                        view.position(offsetInChunk)
-                        view.get(target, targetOffset, toCopy)
-                    } ?: return 0
-                    val waitedMs = SystemClock.elapsedRealtime() - waitT0
-                    if (!inFlightServeLogged) {
-                        inFlightServeLogged = true
-                        Log.i(
-                            TAG,
-                            "RS_INFLIGHT pos=$position chunk=$chunkIndex " +
-                                "watermark=${inFlight.watermark} served=$toCopy waitMs=$waitedMs"
-                        )
-                    }
-                    position += toCopy
-                    bytesRemaining -= toCopy
-                    bytesServedThisOpen += toCopy
-                    return toCopy
-                }
-            }
-
-            val wmNow = inFlight?.watermark ?: -1
-            if (baselineWatermark == Int.MIN_VALUE) baselineWatermark = wmNow
-            if (!escalatedThisWait &&
-                wmNow == baselineWatermark &&
-                SystemClock.elapsedRealtime() - waitT0 >=
-                    minOf(ESCALATE_AFTER_MS, IN_FLIGHT_WAIT_CAP_MS.toLong())
-            ) {
-                escalateReaderBlockedChunk(
-                    activeSession, chunkIndex, future,
-                    SystemClock.elapsedRealtime() - waitT0, wmNow
-                )
-                escalatedThisWait = true
-            }
-            if (SystemClock.elapsedRealtime() - waitT0 >=
-                IN_FLIGHT_WAIT_CAP_MS.toLong() +
-                    (if (escalatedThisWait) ESCALATE_POLL_EXTENSION_MS else 0L)
-            ) {
-                Log.i(
-                    TAG,
-                    "RS_INFLIGHT_GIVEUP pos=$position chunk=$chunkIndex " +
-                        "waitMs=${SystemClock.elapsedRealtime() - waitT0}"
-                )
-                return 0
-            }
-            try {
-                Thread.sleep(IN_FLIGHT_POLL_MS)
-            } catch (_: InterruptedException) {
-                Thread.currentThread().interrupt()
-                return 0
-            }
-        }
-    }
-
-    private fun scheduleChunks() {
-        if (!shouldAllowBackgroundPrefetch()) return
-
-        if (bytesRemaining == 0L) return
-        val currentChunkIdx =
-            if (continuationSource != null && continuationEndPositionExclusive != C.TIME_UNSET && position < continuationEndPositionExclusive) {
-                (continuationEndPositionExclusive + chunkSize - 1L) / chunkSize
-            } else {
-                position / chunkSize
-            }
-
-        val earnedAhead = if (bytesServedThisOpen >= EARNED_PREFETCH_BYTES) effectivePrefetchDepth else 1
-
-        val maxAhead = session?.currentAllowedDepth(effectivePrefetchDepth)?.coerceAtMost(earnedAhead)
-            ?: earnedAhead
-
-        for (i in 0 until maxAhead) {
-            val ci = currentChunkIdx + i
-            if (totalFileLength != C.LENGTH_UNSET.toLong() && ci * chunkSize >= totalFileLength) break
-            ensureChunkScheduled(ci)
-        }
-    }
-
-    private fun ensureChunkScheduled(chunkIndex: Long) {
-        val activeSession = session ?: return
-
-        enforceSessionCap(activeSession, protectIndex = chunkIndex, poolCap = maxPoolSize)
-        activeSession.futures.computeIfAbsent(chunkIndex) {
-            val future = CompletableFuture<DownloadedChunk>()
-            activeSession.touch(chunkIndex)
-            Log.d(TAG, "Scheduling chunk $chunkIndex")
-            sharedExecutor.execute {
-                try {
-                    if (!future.isCancelled && !activeSession.abandoned.get()) {
-                        val result = downloadChunk(activeSession, chunkIndex, future)
-                        if (!future.complete(result)) {
-                            releaseBuffer(result.buffer)
-                        }
-                    } else if (future.isCancelled) {
-
-                    } else {
-                        future.completeExceptionally(IOException("Session abandoned"))
-                    }
-                } catch (e: Exception) {
-                    future.completeExceptionally(e)
-                } catch (e: OutOfMemoryError) {
-
-                    drainIdleBuffers(activeSession.chunkSize)
-                    future.completeExceptionally(
-                        IOException("Native chunk buffer allocation failed (out of memory)", e)
-                    )
-                }
-            }
-            future
-        }
-    }
-
-    private fun downloadChunk(activeSession: ChunkSession, chunkIndex: Long, future: CompletableFuture<*>): DownloadedChunk {
-        var lastException: Exception? = null
-        for (attempt in 0..1) {
-
-            if (future.isDone || future.isCancelled || activeSession.abandoned.get()) throw IOException("Cancelled")
-            try {
-                return downloadChunkOnce(activeSession, chunkIndex, future)
-            } catch (e: Exception) {
-
-                if (activeSession.abandoned.get() || future.isCancelled) throw IOException("Session abandoned or cancelled")
-                lastException = e
-
-                if (e is StalledChunkException) {
-                    return downloadChunkWithStallRestart(activeSession, chunkIndex, future, e)
-                }
-                val rlError = e.findRateLimitException()
-                if (rlError != null) {
-                    return downloadChunkWithRateLimitBackoff(activeSession, chunkIndex, future, rlError)
-                }
-                if (attempt == 0) {
-                    if (e.isTransientInterruption()) {
-                        Log.d(TAG, "Chunk $chunkIndex interrupted during prefetch (attempt 1), retrying")
-                        try {
-                            Thread.sleep(50)
-                        } catch (_: InterruptedException) {
-                        }
-                    } else {
-                        Log.w(TAG, "Chunk $chunkIndex download failed (attempt 1), retrying: ${e.message}")
-                    }
-                }
-            }
-        }
-        throw IOException("Failed to download chunk $chunkIndex after 2 attempts", lastException)
-    }
-
-    private fun downloadChunkOnce(activeSession: ChunkSession, chunkIndex: Long, future: CompletableFuture<*>, allowStallRestart: Boolean = true): DownloadedChunk {
-        val sessionLength = activeSession.totalLength
-        val start = chunkIndex * chunkSize
-        val end = if (sessionLength > 0L) {
-            minOf(start + chunkSize, sessionLength)
-        } else {
-            start + chunkSize
-        }
-
-        val ds = upstreamFactory.createDataSource()
-        transferListeners.forEach { ds.addTransferListener(it) }
-        activeSession.activeSources.add(ds)
-        try {
-            val uri = activeSession.resolvedUri ?: activeSession.requestUri
-            val spec = DataSpec.Builder()
-                .setUri(uri)
-                .setPosition(start)
-                .setLength(end - start)
-                .build()
-
-            if (future.isCancelled || activeSession.abandoned.get()) throw IOException("Cancelled")
-            Log.d(TAG, "Starting chunk download: idx=$chunkIndex, range=$start-$end")
-            ds.open(spec)
-
-            val expectedBytes = if (sessionLength > 0L) end - start else -1L
-            val chunk = readIntoChunk(activeSession, chunkIndex, ds, future, expectedBytes, allowStallRestart)
-            Log.d(TAG, "Successfully downloaded chunk $chunkIndex, size=${chunk.size} bytes")
-            return chunk
-        } finally {
-            activeSession.activeSources.remove(ds)
-            try { ds.close() } catch (_: Exception) {}
-        }
-    }
-
-    private fun downloadChunkWithStallRestart(
-        activeSession: ChunkSession,
-        chunkIndex: Long,
-        future: CompletableFuture<*>,
-        firstStall: StalledChunkException
-    ): DownloadedChunk {
-        var lastStall = firstStall
-        var attempt = 0
-        while (attempt < HEDGE_MAX_RESTARTS) {
-            if (future.isCancelled || activeSession.abandoned.get()) throw IOException("Cancelled")
-            hudHedgeRestarts++
-            Log.w(TAG, "HEDGE_RESTART chunk=$chunkIndex attempt=${attempt + 1}/$HEDGE_MAX_RESTARTS " +
-                "prevRateBps=${lastStall.rateBps} atWatermark=${lastStall.watermark}")
-            try {
-                return downloadChunkOnce(activeSession, chunkIndex, future)
-            } catch (e: Exception) {
-                if (activeSession.abandoned.get() || future.isCancelled) throw IOException("Session abandoned or cancelled")
-                if (e !is StalledChunkException) throw e
-                lastStall = e
-                attempt++
-            }
-        }
-
-        hudHedgeExhausted = true
-        Log.w(TAG, "HEDGE_RESTART chunk=$chunkIndex exhausted after $HEDGE_MAX_RESTARTS; " +
-            "final attempt with watchdog disabled")
-        return downloadChunkOnce(activeSession, chunkIndex, future, allowStallRestart = false)
-    }
-
-    private class StalledChunkException(
+    internal class StalledChunkException(
         val chunkIndex: Long,
         val watermark: Int,
         val rateBps: Long
     ) : IOException("chunk $chunkIndex body stalled at ${rateBps}B/s (watermark=$watermark)")
 
-    private fun Exception.isTransientInterruption(): Boolean {
+    internal fun Exception.isTransientInterruption(): Boolean {
         if (this is InterruptedIOException || this is InterruptedException) return true
         val cause = cause
         return cause is InterruptedIOException || cause is InterruptedException
     }
 
-    private fun Throwable.findRateLimitException(): HttpDataSource.InvalidResponseCodeException? {
+    internal fun Throwable.findRateLimitException(): HttpDataSource.InvalidResponseCodeException? {
         var cause: Throwable? = this
         var depth = 0
         while (cause != null && depth < 6) {
@@ -1291,252 +971,6 @@ internal class ParallelRangeDataSource(
             depth++
         }
         return null
-    }
-
-    private fun downloadChunkWithRateLimitBackoff(
-        activeSession: ChunkSession,
-        chunkIndex: Long,
-        future: CompletableFuture<*>,
-        firstError: HttpDataSource.InvalidResponseCodeException
-    ): DownloadedChunk {
-        var rl: HttpDataSource.InvalidResponseCodeException = firstError
-        var lastException: Exception = firstError
-        val escalation = activeSession.beginRateLimitEpisode(effectivePrefetchDepth)
-        var attempt = 0
-        while (attempt < RATE_LIMIT_MAX_BACKOFF_RETRIES) {
-            val waitMs = rateLimitWaitMs(attempt, escalation, rl)
-            Log.w(TAG, "Chunk $chunkIndex rate-limited (HTTP ${rl.responseCode}); backing off ${waitMs}ms " +
-                "(attempt ${attempt + 1}/$RATE_LIMIT_MAX_BACKOFF_RETRIES, escalation $escalation)")
-            if (!sleepInterruptibly(waitMs, future, activeSession)) throw IOException("Cancelled during rate-limit backoff")
-            if (future.isCancelled || activeSession.abandoned.get()) throw IOException("Cancelled")
-            try {
-                return downloadChunkOnce(activeSession, chunkIndex, future)
-            } catch (e: Exception) {
-                if (activeSession.abandoned.get() || future.isCancelled) throw IOException("Session abandoned or cancelled")
-                lastException = e
-
-                rl = e.findRateLimitException() ?: throw e
-                activeSession.noteRateLimitHit()
-                attempt++
-            }
-        }
-        throw IOException("Chunk $chunkIndex still rate-limited after $RATE_LIMIT_MAX_BACKOFF_RETRIES backoffs", lastException)
-    }
-
-    private fun rateLimitWaitMs(
-        attempt: Int,
-        escalation: Int,
-        rl: HttpDataSource.InvalidResponseCodeException
-    ): Long {
-        val jitter = (Math.random() * RATE_LIMIT_BACKOFF_JITTER_MS).toLong()
-        val header = rl.headerFields.entries
-            .firstOrNull { it.key?.equals("Retry-After", ignoreCase = true) == true }
-            ?.value?.firstOrNull()?.trim()
-        val headerMs = ParallelRangeRetryAfter.parseHeaderMs(header)
-        if (headerMs != null) {
-            return headerMs.coerceAtMost(RATE_LIMIT_WAIT_HARD_CAP_MS) + jitter
-        }
-        val cycleCapMs = (RATE_LIMIT_BACKOFF_CYCLE_CAP_MS shl escalation.coerceIn(0, RATE_LIMIT_ESCALATION_MAX))
-            .coerceAtMost(RATE_LIMIT_WAIT_HARD_CAP_MS)
-        val base = RATE_LIMIT_BACKOFF_BASE_MS shl (attempt + escalation).coerceIn(0, 6)
-        return base.coerceIn(RATE_LIMIT_BACKOFF_BASE_MS, cycleCapMs) + jitter
-    }
-
-    private fun sleepInterruptibly(
-        totalMs: Long,
-        future: CompletableFuture<*>,
-        activeSession: ChunkSession
-    ): Boolean {
-        var slept = 0L
-        while (slept < totalMs) {
-            if (future.isCancelled || activeSession.abandoned.get()) return false
-            val slice = minOf(RATE_LIMIT_SLEEP_SLICE_MS, totalMs - slept)
-            try {
-                Thread.sleep(slice)
-            } catch (_: InterruptedException) {
-                return false
-            }
-            slept += slice
-        }
-        return !(future.isCancelled || activeSession.abandoned.get())
-    }
-
-    private fun readIntoChunk(
-        activeSession: ChunkSession,
-        chunkIndex: Long,
-        ds: DataSource,
-        future: CompletableFuture<*>,
-        expectedBytes: Long,
-        allowStallRestart: Boolean = true
-    ): DownloadedChunk {
-        val buffer = acquireBuffer()
-
-        val inFlight = InFlightChunk(buffer)
-        activeSession.inFlight[chunkIndex] = inFlight
-        val tempArray = readBufferLocal.get()!!
-        var totalRead = 0
-        var consecutiveZeroReads = 0
-
-        if (obsAnnounced.compareAndSet(false, true)) {
-            Log.w(TAG, "OBS_ACTIVE build=hedge-3a minOpenMs=$HEDGE_MIN_OPEN_MS " +
-                "windowMs=$HEDGE_WINDOW_MS stallRateBps=$HEDGE_STALL_RATE_BPS " +
-                "maxRestarts=$HEDGE_MAX_RESTARTS")
-        }
-
-        val hedgeChunkT0 = SystemClock.elapsedRealtime()
-        var hedgeLastCheckT0 = hedgeChunkT0
-        var hedgeLastCheckBytes = 0
-
-        val hedgeIsUsenet = activeSession.resolvedUri?.path?.contains("/usenet/") == true
-        val hedgeStallRateBps = if (hedgeIsUsenet) HEDGE_STALL_RATE_USENET else HEDGE_STALL_RATE_CDN
-        val hedgeWindowsRequired = if (hedgeIsUsenet) HEDGE_WINDOWS_USENET else HEDGE_WINDOWS_CDN
-        var hedgeConsecutiveStalled = 0
-        try {
-            val byteBufferReader = if (useNativeMemory && ds is androidx.media3.common.ByteBufferDataReader && ds.supportsByteBufferRead()) {
-                ds
-            } else {
-                null
-            }
-
-            while (!activeSession.abandoned.get()) {
-                if (future.isCancelled) {
-                    throw IOException("Chunk download cancelled")
-                }
-                val maxRead = minOf(buffer.byteBuffer.capacity() - totalRead, READ_BUFFER_SIZE)
-                if (maxRead <= 0) break
-
-                val read = if (byteBufferReader != null) {
-                    buffer.byteBuffer.position(totalRead)
-                    byteBufferReader.read(buffer.byteBuffer, maxRead)
-                } else {
-                    val r = ds.read(tempArray, 0, maxRead)
-                    if (r != C.RESULT_END_OF_INPUT) {
-                        buffer.byteBuffer.position(totalRead)
-                        buffer.byteBuffer.put(tempArray, 0, r)
-                    }
-                    r
-                }
-
-                if (read == C.RESULT_END_OF_INPUT) break
-
-                if (read == 0) {
-                    if (++consecutiveZeroReads >= MAX_CONSECUTIVE_ZERO_READS) {
-                        throw IOException(
-                            "No read progress after $MAX_CONSECUTIVE_ZERO_READS attempts " +
-                                "(read $totalRead of $expectedBytes bytes)"
-                        )
-                    }
-                } else {
-                    consecutiveZeroReads = 0
-                }
-                totalRead += read
-
-                inFlight.watermark = totalRead
-
-                val hedgeNowMs = SystemClock.elapsedRealtime()
-                if (hedgeNowMs - hedgeChunkT0 >= HEDGE_MIN_OPEN_MS &&
-                    hedgeNowMs - hedgeLastCheckT0 >= HEDGE_WINDOW_MS) {
-                    val hedgeWindowMs = hedgeNowMs - hedgeLastCheckT0
-                    val hedgeWindowBytes = totalRead - hedgeLastCheckBytes
-                    val hedgeRateBps = if (hedgeWindowMs > 0L)
-                        hedgeWindowBytes.toLong() * 1000L / hedgeWindowMs else Long.MAX_VALUE
-                    val hedgeStalled = hedgeRateBps < hedgeStallRateBps
-                    if (hedgeStalled) hedgeConsecutiveStalled++ else hedgeConsecutiveStalled = 0
-                    Log.w(TAG, "HEDGE_SAMPLE chunk=$chunkIndex watermark=$totalRead " +
-                        "windowBytes=$hedgeWindowBytes windowMs=$hedgeWindowMs " +
-                        "rateBps=$hedgeRateBps stalled=$hedgeStalled " +
-                        "consec=$hedgeConsecutiveStalled/$hedgeWindowsRequired " +
-                        "usenet=$hedgeIsUsenet clamp=$hudClampLatched " +
-                        "restartable=$allowStallRestart")
-                    if (hedgeConsecutiveStalled >= hedgeWindowsRequired &&
-                        allowStallRestart && !hudClampLatched) {
-
-                        throw StalledChunkException(chunkIndex, totalRead, hedgeRateBps)
-                    }
-                    hedgeLastCheckT0 = hedgeNowMs
-                    hedgeLastCheckBytes = totalRead
-                }
-            }
-
-            if (expectedBytes > 0L && totalRead < expectedBytes && !activeSession.abandoned.get()) {
-                throw IOException("Short chunk: read $totalRead of $expectedBytes bytes")
-            }
-        } catch (e: Exception) {
-            releaseInFlightBuffer(activeSession, chunkIndex, inFlight, buffer)
-            if (activeSession.abandoned.get()) throw IOException("Session abandoned")
-            throw e
-        }
-        if (activeSession.abandoned.get()) {
-            releaseInFlightBuffer(activeSession, chunkIndex, inFlight, buffer)
-            throw IOException("Session abandoned")
-        }
-
-        activeSession.inFlight.remove(chunkIndex, inFlight)
-        buffer.byteBuffer.flip()
-        return DownloadedChunk(buffer, totalRead)
-    }
-
-    private fun parseContentRangeTotal(headers: Map<String, List<String>>): Long {
-        val value = headers.entries
-            .firstOrNull { it.key.equals("Content-Range", ignoreCase = true) }
-            ?.value?.firstOrNull()
-            ?: return C.LENGTH_UNSET.toLong()
-        val totalPart = value.substringAfterLast('/', missingDelimiterValue = "").trim()
-        if (totalPart.isEmpty() || totalPart == "*") return C.LENGTH_UNSET.toLong()
-        return totalPart.toLongOrNull() ?: C.LENGTH_UNSET.toLong()
-    }
-
-    private fun readBootstrapChunk(ds: DataSource, maxBytes: Int): DownloadedChunk {
-        val buffer = ByteArray(maxBytes)
-        var totalRead = 0
-        try {
-            while (!closed.get() && totalRead < buffer.size) {
-                val maxRead = minOf(buffer.size - totalRead, READ_BUFFER_SIZE)
-                if (maxRead <= 0) break
-                val read = ds.read(buffer, totalRead, maxRead)
-                if (read == C.RESULT_END_OF_INPUT) break
-                totalRead += read
-            }
-        } catch (e: Exception) {
-            if (closed.get()) throw IOException("DataSource closed")
-            throw e
-        }
-        if (closed.get()) {
-            throw IOException("DataSource closed")
-        }
-        val wrapped = ByteBuffer.wrap(buffer, 0, totalRead)
-        return DownloadedChunk(PooledBuffer(null, wrapped), totalRead)
-    }
-
-    private fun acquireBuffer(): PooledBuffer {
-        val pool = globalBufferPool.computeIfAbsent(chunkSize) { ConcurrentLinkedDeque() }
-        val idle = pool.pollLast()
-        if (idle != null) {
-            idle.byteBuffer.clear()
-            return PooledBuffer(idle.allocation, idle.byteBuffer)
-        }
-        // Native memory in every engine mode. Chunks on the Java heap fill small heaps and stall
-        // playback on blocking GC; Android's allocateDirect is heap memory too.
-        val allocation = allocateChunk(chunkSize.toInt())
-        val allocBuffer = allocation?.buffer
-        return if (allocation != null && allocBuffer != null) {
-            PooledBuffer(allocation, allocBuffer)
-        } else {
-            PooledBuffer(null, ByteBuffer.allocate(chunkSize.toInt()))
-        }
-    }
-
-    private fun releaseBuffer(buffer: PooledBuffer) {
-        releaseSessionBuffer(buffer, chunkSize, maxPoolSize)
-    }
-
-    private fun resetLocalReadState() {
-        currentChunk = null
-        currentChunkIndex = -1
-        currentChunkReadOffset = 0
-        bootstrapChunk = null
-        bootstrapStartPosition = C.TIME_UNSET
-        inFlightServeLogged = false
     }
 
     override fun close() {
@@ -1708,32 +1142,13 @@ internal class ParallelRangeDataSource(
         return readSize
     }
 
-    internal fun prestartChunk0(uri: Uri) {
-        val pending = obtainPendingSession(
-            uri, emptyMap(), chunkSize, sessionChunkCap, maxPoolSize, effectivePrefetchDepth
-        ) ?: return
-        session = pending
-        try {
-            ensureChunkScheduled(0L)
-            Log.i(
-                TAG,
-                "PRESTART: scheduled chunk 0 ahead of player build " +
-                    "chunkSize=${chunkSize / 1024L}KB host=${uri.host} " +
-                    "pathLen=${uri.path?.length ?: -1} queryLen=${uri.query?.length ?: -1} " +
-                    "uriLen=${uri.toString().length}"
-            )
-        } finally {
-            session = null
-        }
-    }
-
     class Factory(
-        private val upstreamFactory: OkHttpDataSource.Factory,
+        internal val upstreamFactory: OkHttpDataSource.Factory,
         private val parallelConnections: Int = PlayerSettings.DEFAULT_PARALLEL_CONNECTION_COUNT,
-        private val chunkSize: Long = PlayerSettings.DEFAULT_PARALLEL_CHUNK_SIZE_KB.toLong() * 1024,
-        private val useNativeMemory: Boolean = false,
+        internal val chunkSize: Long = PlayerSettings.DEFAULT_PARALLEL_CHUNK_SIZE_KB.toLong() * 1024,
+        internal val useNativeMemory: Boolean = false,
         private val prefetchDepthChunks: Int = parallelConnections + 1,
-        private val shouldAllowBackgroundPrefetch: () -> Boolean = { true },
+        internal val shouldAllowBackgroundPrefetch: () -> Boolean = { true },
         private val onResolvedUri: (Uri?) -> Unit = {},
         private val allowContinuationReopen: Boolean = true
     ) : DataSource.Factory {
@@ -1770,99 +1185,6 @@ internal class ParallelRangeDataSource(
                     startupBootstrapCache = entry
                 }
             )
-        }
-    }
-}
-
-internal object PrefetchWindowStore {
-    private const val TAG = "ParallelRangeDS"
-    private const val TTL_MS = 300_000L
-    const val TAIL_WINDOW_BYTES = 4_194_304L
-
-    private const val STORE_CAP = 8
-
-    private val headEntries = object : LinkedHashMap<Uri, ParallelRangeDataSource.BootstrapCacheEntry>(STORE_CAP, 0.75f, true) {
-        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<Uri, ParallelRangeDataSource.BootstrapCacheEntry>?): Boolean {
-            return size > STORE_CAP
-        }
-    }
-
-    private val tailEntries = object : LinkedHashMap<Uri, ParallelRangeDataSource.BootstrapCacheEntry>(STORE_CAP, 0.75f, true) {
-        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<Uri, ParallelRangeDataSource.BootstrapCacheEntry>?): Boolean {
-            return size > STORE_CAP
-        }
-    }
-
-    fun putHead(entry: ParallelRangeDataSource.BootstrapCacheEntry) {
-        synchronized(headEntries) {
-            headEntries[entry.requestUri] = entry
-        }
-        Log.i(
-            TAG,
-            "PREFETCH_WINDOW put head bytes=${entry.bootstrapSize} " +
-                "total=${entry.totalFileLength} host=${entry.resolvedUri?.host}"
-        )
-    }
-
-    fun putTail(entry: ParallelRangeDataSource.BootstrapCacheEntry) {
-        synchronized(tailEntries) {
-            tailEntries[entry.requestUri] = entry
-        }
-        Log.i(TAG, "PREFETCH_WINDOW put tail start=${entry.startPosition} bytes=${entry.bootstrapSize}")
-    }
-
-    fun consumeHead(dataSpec: DataSpec): ParallelRangeDataSource.BootstrapCacheEntry? {
-        if (dataSpec.position != 0L) return null
-        if (dataSpec.length != C.LENGTH_UNSET.toLong()) return null
-        val cached = synchronized(headEntries) {
-            val entry = headEntries[dataSpec.uri] ?: return null
-            if (SystemClock.uptimeMillis() - entry.createdAtUptimeMs > TTL_MS) {
-                headEntries.remove(dataSpec.uri)
-                return null
-            }
-            if (entry.startPosition != 0L) return null
-
-            headEntries.remove(dataSpec.uri)
-            entry
-        }
-        Log.i(TAG, "PREFETCH_WINDOW head hit bytes=${cached.bootstrapSize} total=${cached.totalFileLength}")
-        return cached
-    }
-
-    fun peekTail(uri: Uri, position: Long): ParallelRangeDataSource.BootstrapCacheEntry? {
-        val cached = synchronized(tailEntries) {
-            val entry = tailEntries[uri] ?: return null
-            if (SystemClock.uptimeMillis() - entry.createdAtUptimeMs > TTL_MS) {
-                tailEntries.remove(uri)
-                return null
-            }
-            if (position < entry.startPosition || position >= entry.startPosition + entry.bootstrapSize) return null
-
-            entry
-        }
-        Log.i(TAG, "PREFETCH_WINDOW tail hit pos=$position start=${cached.startPosition}")
-        return cached
-    }
-
-    fun hasFreshTail(uri: Uri): Boolean {
-        return synchronized(tailEntries) {
-            val entry = tailEntries[uri] ?: return false
-            if (SystemClock.uptimeMillis() - entry.createdAtUptimeMs > TTL_MS) {
-                tailEntries.remove(uri)
-                return false
-            }
-            true
-        }
-    }
-
-    fun peekHead(uri: Uri): ByteArray? {
-        return synchronized(headEntries) {
-            val entry = headEntries[uri] ?: return null
-            if (SystemClock.uptimeMillis() - entry.createdAtUptimeMs > TTL_MS) {
-                headEntries.remove(uri)
-                return null
-            }
-            entry.bootstrapData
         }
     }
 }

@@ -107,7 +107,7 @@
     <string name="error_state_fix_retry_soon">опитайте отново след малко.</string>
     <string name="error_state_issue_no_metadata_any_addon">Този идентификатор не можа да зареди подробности, защото нито един от инсталираните добавки не върна метаданни.</string>
     <string name="error_state_fix_no_metadata_any_addon">опитайте друга добавка, деактивирайте \"Предпочитай външна мета добавка\" в настройките на оформлението или потвърдете, че инсталирана добавка поддържа този идентификатор.</string>
-    <string name="error_state_prefix_no_supported_metadata">Няма инсталирана добавка, която да поддържа метаданни за </string>
+    <string name="error_state_prefix_no_supported_metadata">"Няма инсталирана добавка, която да поддържа метаданни за "</string>
     <string name="error_state_prefix_no_addon_for_id">Нито една инсталирана добавка не може да предостави метаданни за id=</string>
     <string name="error_state_fix_no_supported_metadata">инсталирайте или актуализирайте добавка, която поддържа този тип съдържание, след което опитайте отново.</string>
     <string name="error_state_prefix_tried_meta_addons">Изпробвани мета добавки:</string>
@@ -461,7 +461,6 @@
     <string name="settings_layout">Оформление</string>
     <string name="settings_content_discovery">Съдържание и откриване</string>
     <string name="settings_content_discovery_subtitle">Добавки, плъгини, каталози и източници за откриване</string>
-    <string name="settings_content_discovery_addons_subtitle">Управление на добавки, подреждане в каталога и колекции</string>
     <string name="settings_content_discovery_plugins_subtitle">Управление на хранилища и доставчици на стрийминг</string>
     <string name="settings_integration">Интеграции</string>
     <string name="settings_playback">Възпроизвеждане</string>
@@ -2161,7 +2160,7 @@
     <string name="update_unknown_sources">Разрешаване на инсталиранията от неизвестни източници.</string>
 <!-- AccountScreen --> 
     <string name="account_title">Акаунт</string>
-    <string name="account_sign_in_description">Влезте, за да синхронизирате библиотеката си, напредъка си в гледането, добавките и плъгините на различни устройства. Синхронизирането на библиотеката използва Nuvio Sync, когато Trakt не е свързан, а напредъкът в гледането може да използва Trakt или Nuvio Sync.</string>
+    <string name="account_sign_in_description">Влезте, за да синхронизирате библиотеката си, напредъка си в гледането, добавките и плъгините на различни устройства. Синхронизирането на библиотеката използва Notflix Sync, когато Trakt не е свързан, а напредъкът в гледането може да използва Trakt или Notflix Sync.</string>
     <string name="account_sync_code_title">Код за синхронизация</string>
     <string name="account_sync_code_description">Синхронизирайте между устройства без създаване на акаунт.</string>
     <string name="account_linked_devices">Свързани устройства (%1$d)</string>

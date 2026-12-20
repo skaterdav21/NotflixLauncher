@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_mr_pick_days">दिन चुनें</string>
+    <string name="iptv_mr_every_day">हर दिन</string>
+    <string name="iptv_mr_weekdays">सप्ताह के दिन</string>
+    <string name="iptv_mr_weekends">सप्ताहांत</string>
+    <string name="iptv_mr_today">आज</string>
+    <string name="iptv_mr_tomorrow">कल</string>
+    <string name="iptv_mr_len_min">%1$d मिनट</string>
+    <string name="iptv_mr_len_h">%1$d घंटे</string>
+    <string name="iptv_mr_len_h_min">%1$d घंटे %2$d मिनट</string>
+    <string name="iptv_mr_repeat">दोहराएँ</string>
+    <string name="iptv_mr_day">दिन</string>
+    <string name="iptv_mr_length">लंबाई</string>
+    <string name="iptv_mr_name">नाम</string>
+    <string name="iptv_mr_ends_at">%1$s पर खत्म होता है। आपका जल्दी शुरू करें और बाद तक रिकॉर्डिंग जारी रखें समय जोड़ा जाता है।</string>
+    <string name="iptv_mr_need_day">दोहराने के लिए कम से कम एक दिन चुनें।</string>
+    <string name="iptv_mr_time_passed">वह समय बीत चुका है। बाद का दिन या समय चुनें।</string>
+    <string name="iptv_mr_bad_time">\"%1$s\" को समय के रूप में पढ़ा नहीं जा सका। 8:30 PM या 20:30 आज़माएँ।</string>
+    <string name="iptv_mr_set">तय करें</string>
+</resources>

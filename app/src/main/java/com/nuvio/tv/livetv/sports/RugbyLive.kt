@@ -67,10 +67,10 @@ internal object RugbyLive {
         val game = snap?.takeIf { now - it.atMs < TOO_OLD_MS }?.let { match(ev, it) }
         if (game != null) {
             val st = (game.status + " " + game.progress).lowercase(Locale.ROOT)
-            if (Regex("""\bht\b|half ?time|break""").containsMatchIn(st)) return ev.copy(status = sportsText(R.string.sportsui_half_time_dash), progress = 0.5f)
-            val base = Regex("""^(\d{1,3})""").find(game.progress.trim())?.groupValues?.get(1)?.toIntOrNull()
+            if (HALF_TIME.containsMatchIn(st)) return ev.copy(status = sportsText(R.string.sportsui_half_time_dash), progress = 0.5f)
+            val base = LEADING_MINUTE.find(game.progress.trim())?.groupValues?.get(1)?.toIntOrNull()
             if (base != null && base in 1..120) {
-                val secondHalf = base > 40 || Regex("""\b2h\b|2nd|second""").containsMatchIn(st)
+                val secondHalf = base > 40 || SECOND_HALF.containsMatchIn(st)
                 // Counted on since the job read it, a little at most: it's only a reading.
                 val since = ((now - snap!!.atMs).coerceAtLeast(0L) / MINUTE).toInt().coerceAtMost(10)
                 val cap = if (secondHalf) maxOf(80, base) else maxOf(40, base)
@@ -110,10 +110,15 @@ internal object RugbyLive {
     }
 
     private fun clean(s: String): String =
-        SportsCatalog.norm(s).replace(Regex("""\b(rugby|union|league|rfc|rfu|rlfc|xv|team)\b"""), " ")
-            .replace(Regex("""\s+"""), " ").trim()
+        SportsCatalog.norm(s).replace(TEAM_FILLER, " ")
+            .replace(SPACES, " ").trim()
 
     private val MINUTE_FIRST = Regex("""^(\d{1,3})'""")
+    private val HALF_TIME = Regex("""\bht\b|half ?time|break""")
+    private val LEADING_MINUTE = Regex("""^(\d{1,3})""")
+    private val SECOND_HALF = Regex("""\b2h\b|2nd|second""")
+    private val TEAM_FILLER = Regex("""\b(rugby|union|league|rfc|rfu|rlfc|xv|team)\b""")
+    private val SPACES = Regex("""\s+""")
 
     private fun parseUtc(s: String?): Long? = runCatching {
         SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US).apply { timeZone = TimeZone.getTimeZone("UTC") }.parse(s!!)!!.time

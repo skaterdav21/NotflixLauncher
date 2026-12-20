@@ -1,6 +1,7 @@
 package com.nuvio.tv.music
 
 import androidx.activity.compose.BackHandler
+import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -864,7 +865,7 @@ private fun QueuePanel(
                 song = item,
                 index = index,
                 onDown = if (index == state.upNext.lastIndex) {
-                    { runCatching { playFocus.requestFocus() }.isSuccess }
+                    { playFocus.tryRequestFocus() }
                 } else {
                     null
                 },

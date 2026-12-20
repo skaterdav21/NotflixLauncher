@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_pl_captions_on">Teks aktif</string>
+    <string name="iptv_pl_no_captions">Tidak ada teks di channel ini</string>
+    <string name="iptv_pl_captions_off">Teks mati</string>
+    <string name="iptv_pl_score_pinned">Skor disematkan di pojok</string>
+    <string name="iptv_pl_score_unpinned">Skor dilepas</string>
+    <string name="iptv_pl_no_channel_shows">Tidak ada channel-mu yang menayangkan %1$s saat ini</string>
+    <string name="iptv_pl_recent_cleared">Yang baru ditonton dihapus</string>
+    <string name="iptv_pl_no_backups">Tidak ada channel cadangan untuk channel ini</string>
+    <string name="iptv_pl_no_previous">Belum ada channel sebelumnya</string>
+    <string name="iptv_pl_nothing_playing">Tidak ada yang diputar</string>
+    <string name="iptv_pl_rec_starting">Memulai rekaman…</string>
+    <string name="iptv_pl_rec_play_failed">Rekaman ini tidak bisa diputar · tekan OK untuk mencoba lagi</string>
+    <string name="iptv_pl_stream_unavailable">Stream tidak tersedia · tekan OK untuk mencoba lagi</string>
+    <string name="iptv_pl_reconnecting_attempt">Menyambung ulang… (percobaan %1$d)</string>
+    <string name="iptv_pl_stop_watching">Berhenti menonton</string>
+    <string name="iptv_pl_back_to_live">Kembali ke live</string>
+    <string name="iptv_pl_go_live">Ke siaran langsung</string>
+    <string name="iptv_pl_sleep_off">Timer tidur mati</string>
+    <string name="iptv_pl_sleep_on">Timer tidur: %1$d mnt</string>
+    <string name="iptv_pl_bell_on_it">Aktif</string>
+    <string name="iptv_pl_screen_size">Ukuran layar: %1$s</string>
+    <string name="iptv_pl_si_resolution">Resolusi</string>
+    <string name="iptv_pl_si_shape">Bentuk</string>
+    <string name="iptv_pl_si_unknown">Tidak Diketahui</string>
+    <string name="iptv_pl_si_video_bitrate">Bitrate video</string>
+    <string name="iptv_pl_si_not_known">Belum diketahui</string>
+    <string name="iptv_pl_si_captions">Teks</string>
+    <string name="iptv_pl_si_buffered">Tersangga</string>
+    <string name="iptv_pl_si_source">Sumber</string>
+</resources>

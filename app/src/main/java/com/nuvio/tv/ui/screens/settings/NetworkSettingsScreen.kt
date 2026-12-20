@@ -84,6 +84,7 @@ import java.net.URL
 private interface ClearCwCacheEntryPoint {
     fun cwEnrichmentCache(): com.nuvio.tv.data.local.ContinueWatchingEnrichmentCache
     fun calendarRepository(): com.nuvio.tv.core.calendar.CalendarRepository
+    fun profileManager(): com.nuvio.tv.core.profile.ProfileManager
 }
 
 @dagger.hilt.EntryPoint
@@ -558,7 +559,7 @@ fun AdvancedSettingsContent(
                     checked = uiState.sentryEnabled,
                     onToggle = { showSentryDialog = true }
                 )
-                SettingsToggleRow(
+                if (com.nuvio.tv.data.repository.playbackReportsAvailable) SettingsToggleRow(
                     title = stringResource(R.string.advanced_playback_issue_reports),
                     subtitle = stringResource(R.string.advanced_playback_issue_reports_subtitle),
                     checked = uiState.playbackIssueReportsEnabled,
@@ -776,13 +777,15 @@ fun AdvancedSettingsContent(
                     },
                     onClick = {
                         if (!cleared) {
+                            val entryPoint = dagger.hilt.android.EntryPointAccessors
+                                .fromApplication(
+                                    context.applicationContext,
+                                    ClearCwCacheEntryPoint::class.java
+                                )
+                            // The profile the user cleared from, before any switch can land.
+                            val profileId = entryPoint.profileManager().activeProfileId.value
                             scope.launch {
-                                val entryPoint = dagger.hilt.android.EntryPointAccessors
-                                    .fromApplication(
-                                        context.applicationContext,
-                                        ClearCwCacheEntryPoint::class.java
-                                    )
-                                entryPoint.cwEnrichmentCache().clearAll()
+                                entryPoint.cwEnrichmentCache().clearAll(profileId)
                                 entryPoint.calendarRepository().expireAll()
                                 cleared = true
                             }

@@ -7,4 +7,15 @@
     <string name="iptv_keyword_recording_dialog_duplicate">Този запис по ключова дума вече съществува за този канал.</string>
     <string name="iptv_keyword_recording_dialog_invalid">Въведете дума или фраза с поне една буква или цифра.</string>
     <string name="iptv_keyword_recording_dialog_save_failed">Записът по ключова дума не можа да се запази. Опитайте отново.</string>
+    <string name="iptv_manual_rec_schedule_a_recording">Планирай запис</string>
+    <string name="iptv_manual_rec_change_the_highlighted_setting">◀ ▶ променя маркираната настройка</string>
+    <string name="iptv_manual_rec_schedule">Програма</string>
+    <string name="iptv_manual_rec_cancel">Отказ</string>
+    <string name="iptv_manual_rec_start_time">Начален час</string>
+    <string name="iptv_manual_rec_recording_name">Име на записа</string>
+    <string name="iptv_manual_rec_repeat_on">Повтаряй в</string>
+    <string name="iptv_manual_rec_ok_ticks_a_day">OK отбелязва ден</string>
+    <string name="iptv_manual_rec_new_recording">Нов запис</string>
+    <string name="iptv_manual_rec_your_favorites_and_recent_channels_for_any_other">Любимите ви и скорошни канали. За всеки друг канал го задръжте в програмата и изберете Планирай запис.</string>
+    <string name="iptv_manual_rec_no_favorites_or_recent_channels_yet">Още няма любими или скорошни канали.</string>
 </resources>

@@ -32,10 +32,9 @@ object YouTubeSettings {
     private const val KEY_COMPATIBILITY = "compatibility_mode"
     private const val KEY_AUTO_SUBTITLES = "auto_subtitles"
     private const val KEY_VIDEO_PREVIEWS = "video_previews"
+    private const val KEY_CARD_SIZE = "card_size_dp"
     private const val KEY_PREVIEW_SOUND = "video_preview_sound"
     private const val KEY_CONTENT_REGION = "content_region"
-    private const val KEY_POSTER_COLUMNS = "poster_columns"
-    private const val KEY_SHOW_CLOCK = "show_clock"
     private const val KEY_CHAT_POSITION = "chat_position"
     private const val KEY_CHAT_SIZE = "chat_size"
     private const val KEY_CHAT_TEXT_COLOR = "chat_text_color"
@@ -60,9 +59,16 @@ object YouTubeSettings {
         _homeRowChanges.value = _homeRowChanges.value + 1
     }
 
-    fun videoPreviews(context: Context) = prefs(context).getBoolean(KEY_VIDEO_PREVIEWS, true)
+    /** Off by default on low-memory TVs: a preview player per highlighted card slows browsing there. */
+    fun videoPreviews(context: Context) =
+        prefs(context).getBoolean(KEY_VIDEO_PREVIEWS, !com.nuvio.tv.ui.screens.settings.MemoryBudget.isLowRamTier)
     fun setVideoPreviews(context: Context, on: Boolean) = prefs(context).edit().putBoolean(KEY_VIDEO_PREVIEWS, on).apply()
-    fun previewSound(context: Context) = prefs(context).getBoolean(KEY_PREVIEW_SOUND, true)
+
+    /** The poster width (dp) nuTube's cards are sized from, or 0 to follow Home's Continue Watching row. */
+    fun cardSizeDp(context: Context): Int = prefs(context).getInt(KEY_CARD_SIZE, 0)
+    fun setCardSizeDp(context: Context, widthDp: Int) = prefs(context).edit().putInt(KEY_CARD_SIZE, widthDp).apply()
+    /** Off by default: a highlighted card's preview plays muted until sound is turned on. */
+    fun previewSound(context: Context) = prefs(context).getBoolean(KEY_PREVIEW_SOUND, false)
     fun setPreviewSound(context: Context, on: Boolean) = prefs(context).edit().putBoolean(KEY_PREVIEW_SOUND, on).apply()
 
     fun autoSubtitles(context: Context) = prefs(context).getBoolean(KEY_AUTO_SUBTITLES, true)
@@ -72,18 +78,6 @@ object YouTubeSettings {
     fun contentRegion(context: Context): String = prefs(context).getString(KEY_CONTENT_REGION, "") ?: ""
     fun setContentRegion(context: Context, region: String) =
         prefs(context).edit().putString(KEY_CONTENT_REGION, normalizeYouTubeContentRegion(region)).apply()
-
-    /** How many posters fit across a row in the YouTube grids (3 to 5). */
-    fun posterColumns(context: Context): Int =
-        if (context.resources.configuration.screenWidthDp < 600) 2 // A phone's width fits two posters
-        else prefs(context).getInt(KEY_POSTER_COLUMNS, 5).coerceIn(3, 5)
-    fun setPosterColumns(context: Context, columns: Int) =
-        prefs(context).edit().putInt(KEY_POSTER_COLUMNS, columns.coerceIn(3, 5)).apply()
-
-    /** The time in the middle of the YouTube header. */
-    fun showClock(context: Context) = prefs(context).getBoolean(KEY_SHOW_CLOCK, true)
-    fun setShowClock(context: Context, on: Boolean) =
-        prefs(context).edit().putBoolean(KEY_SHOW_CLOCK, on).apply()
 
     /** Where the live chat sits: top/center/bottom combined with start/center/end. */
     fun chatPosition(context: Context): String =

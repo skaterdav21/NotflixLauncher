@@ -7,4 +7,15 @@
     <string name="iptv_keyword_recording_dialog_duplicate">এই কিওয়ার্ড রেকর্ডিং এই চ্যানেলে ইতিমধ্যে আছে।</string>
     <string name="iptv_keyword_recording_dialog_invalid">অন্তত একটি অক্ষর বা নম্বরসহ একটি শব্দ বা বাক্যাংশ লিখুন।</string>
     <string name="iptv_keyword_recording_dialog_save_failed">কিওয়ার্ড রেকর্ডিং সেভ করা যায়নি। আবার চেষ্টা করুন।</string>
+    <string name="iptv_manual_rec_schedule_a_recording">রেকর্ডিং শিডিউল করুন</string>
+    <string name="iptv_manual_rec_change_the_highlighted_setting">◀ ▶ হাইলাইট করা সেটিং বদলান</string>
+    <string name="iptv_manual_rec_schedule">শিডিউল</string>
+    <string name="iptv_manual_rec_cancel">বাতিল</string>
+    <string name="iptv_manual_rec_start_time">শুরুর সময়</string>
+    <string name="iptv_manual_rec_recording_name">রেকর্ডিংয়ের নাম</string>
+    <string name="iptv_manual_rec_repeat_on">পুনরাবৃত্তি হবে</string>
+    <string name="iptv_manual_rec_ok_ticks_a_day">OK একটি দিনে টিক দেয়</string>
+    <string name="iptv_manual_rec_new_recording">নতুন রেকর্ডিং</string>
+    <string name="iptv_manual_rec_your_favorites_and_recent_channels_for_any_other">আপনার প্রিয় ও সাম্প্রতিক চ্যানেল। অন্য কোনো চ্যানেলের জন্য, গাইডে সেটি চেপে ধরে রেকর্ডিং শিডিউল করুন বেছে নিন।</string>
+    <string name="iptv_manual_rec_no_favorites_or_recent_channels_yet">এখনও কোনো প্রিয় বা সাম্প্রতিক চ্যানেল নেই।</string>
 </resources>

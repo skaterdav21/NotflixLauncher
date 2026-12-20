@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_vm_watch_from_rec_start">Παρακολούθηση από την αρχή της εγγραφής</string>
+    <string name="iptv_vm_rec_uses_connection">Η εγγραφή \"%1$s\" χρησιμοποιεί μια σύνδεση με αυτόν τον πάροχο. Αν αυτό το κανάλι δεν παίζει, ο λογαριασμός σας μπορεί να επιτρέπει μόνο μία τη φορά.</string>
+    <string name="iptv_vm_top_favorites">Ήδη στην κορυφή των Αγαπημένων.</string>
+    <string name="iptv_vm_bottom_favorites">Ήδη στο τέλος των Αγαπημένων.</string>
+    <string name="iptv_vm_top_group">Ήδη στην κορυφή αυτής της ομάδας.</string>
+    <string name="iptv_vm_bottom_group">Ήδη στο τέλος αυτής της ομάδας.</string>
+    <string name="iptv_vm_rec_cancelled">Η εγγραφή ακυρώθηκε</string>
+    <string name="iptv_vm_series_stopped">Σταμάτησε η εγγραφή του \"%1$s\"</string>
+    <string name="iptv_vm_rec_stopped">Η εγγραφή σταμάτησε. Είναι στις Εγγραφές.</string>
+    <string name="iptv_vm_already_recording">Αυτό το κανάλι ήδη εγγράφεται</string>
+    <string name="iptv_vm_rec_is_starting">Αυτή η εγγραφή ξεκινά</string>
+    <string name="iptv_vm_rec_starting">Έναρξη εγγραφής του \"%1$s\"</string>
+    <string name="iptv_vm_rec_not_started">Δεν ήταν δυνατή η έναρξη της εγγραφής</string>
+    <string name="iptv_vm_rec_until_low">Εγγραφή του \"%1$s\" έως %2$s. Ο χώρος αποθήκευσης είναι χαμηλός, οπότε μπορεί να σταματήσει νωρίς.</string>
+    <string name="iptv_vm_rec_until">Εγγραφή του \"%1$s\" έως %2$s</string>
+    <string name="iptv_vm_storage_unavailable">ο αποθηκευτικός χώρος δεν είναι διαθέσιμος</string>
+    <string name="iptv_vm_rec_start_failed">Δεν ήταν δυνατή η έναρξη εγγραφής του \"%1$s\": %2$s</string>
+</resources>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_pl_captions_on">Teksting på</string>
+    <string name="iptv_pl_no_captions">Ingen teksting på denne kanalen</string>
+    <string name="iptv_pl_captions_off">Teksting av</string>
+    <string name="iptv_pl_score_pinned">Resultatet er festet i hjørnet</string>
+    <string name="iptv_pl_score_unpinned">Resultatet er løsnet</string>
+    <string name="iptv_pl_no_channel_shows">Ingen av kanalene dine viser %1$s akkurat nå</string>
+    <string name="iptv_pl_recent_cleared">Nylig sett tømt</string>
+    <string name="iptv_pl_no_backups">Ingen reservekanaler for denne kanalen</string>
+    <string name="iptv_pl_no_previous">Ingen forrige kanal ennå</string>
+    <string name="iptv_pl_nothing_playing">Ingenting spilles av</string>
+    <string name="iptv_pl_rec_starting">Starter opptaket …</string>
+    <string name="iptv_pl_rec_play_failed">Kunne ikke spille av dette opptaket · trykk OK for å prøve igjen</string>
+    <string name="iptv_pl_stream_unavailable">Strømmen er utilgjengelig · trykk OK for å prøve igjen</string>
+    <string name="iptv_pl_reconnecting_attempt">Kobler til på nytt … (forsøk %1$d)</string>
+    <string name="iptv_pl_stop_watching">Stopp å se</string>
+    <string name="iptv_pl_back_to_live">Tilbake til direkte</string>
+    <string name="iptv_pl_go_live">Gå til direkte</string>
+    <string name="iptv_pl_sleep_off">Innsovningstimer av</string>
+    <string name="iptv_pl_sleep_on">Innsovningstimer: %1$d min</string>
+    <string name="iptv_pl_bell_on_it">På den</string>
+    <string name="iptv_pl_screen_size">Skjermstørrelse: %1$s</string>
+    <string name="iptv_pl_si_resolution">Oppløsning</string>
+    <string name="iptv_pl_si_shape">Form</string>
+    <string name="iptv_pl_si_frame_rate">Bilder per sekund</string>
+    <string name="iptv_pl_si_unknown">Ukjent</string>
+    <string name="iptv_pl_si_video_bitrate">Videobithastighet</string>
+    <string name="iptv_pl_si_not_known">Ikke kjent ennå</string>
+    <string name="iptv_pl_si_audio">Lyd</string>
+    <string name="iptv_pl_si_captions">Teksting</string>
+    <string name="iptv_pl_si_buffered">Bufret</string>
+</resources>

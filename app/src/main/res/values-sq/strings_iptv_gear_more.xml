@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gp_record_until">Regjistro deri</string>
+    <string name="iptv_gp_sleep_hint">Ndalon luajtjen pas</string>
+    <string name="iptv_gp_audio_hint">Vlen për këtë kanal</string>
+    <string name="iptv_gp_record_hint">Mbani shtypur Regjistro për ta kaluar këtë</string>
+    <string name="iptv_gp_record_time_hint">◀ ▶ ndrysho orën</string>
+    <string name="iptv_gp_more_captions">Më shumë pista titrash</string>
+    <string name="iptv_gp_until_i_stop">Deri sa ta ndaloj</string>
+    <string name="iptv_gp_my_groups">\"Grupet e mia\"</string>
+    <string name="iptv_gp_first_list">Lista e parë</string>
+    <string name="iptv_gp_last_used">E fundit e përdorur</string>
+    <string name="iptv_gp_playlist_group">%1$s · grup i listës së kanaleve</string>
+    <string name="iptv_gp_your_group">Grupi yt</string>
+    <string name="iptv_gp_group_not_found">Grupi nuk u gjet</string>
+    <string name="iptv_gp_not_in_playlists">Nuk është në listat e tua të kanaleve tani</string>
+</resources>

@@ -118,4 +118,6 @@
     <string name="home_rows_recordings_title">பதிவுகள்</string>
     <string name="home_rows_pick_recordings_hint">Live TV இலிருந்து நீங்கள் பதிவு செய்த நிகழ்ச்சிகள், புதியவை முதலில்</string>
     <string name="home_rows_options_saved_subtitle">சேமித்த வரிசை</string>
+    <string name="iptv_home_row_live_tv">\"Live TV\"</string>
+    <string name="iptv_home_row_next">அடுத்து: %1$s %2$s</string>
 </resources>

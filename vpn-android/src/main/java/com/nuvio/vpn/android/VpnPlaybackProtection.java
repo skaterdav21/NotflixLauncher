@@ -120,6 +120,8 @@ public final class VpnPlaybackProtection {
     /** Classify a single HTTP request with the device's current LAN exception. */
     public static StreamRoutePolicy.Route playbackRoute(URI uri, ProtectionMode mode) {
         StreamRoutePolicy.Route route = StreamRoutePolicy.decide(uri, mode, true);
+        // Fork: the IPTV provider's servers with "Live TV outside the VPN" on (VpnIptvBypass).
+        if (route == StreamRoutePolicy.Route.TUNNEL && VpnIptvBypass.covers(uri)) return StreamRoutePolicy.Route.DIRECT;
         if (route == StreamRoutePolicy.Route.TUNNEL && mode.isPlaybackScoped() && isLanDestination(uri))
             return StreamRoutePolicy.Route.DIRECT;
         if (route == StreamRoutePolicy.Route.TUNNEL && mode == ProtectionMode.APP_WIDE && application != null)
@@ -438,7 +440,7 @@ public final class VpnPlaybackProtection {
                 String scheme = uri == null ? null : uri.getScheme();
                 boolean remote = scheme != null && !"file".equalsIgnoreCase(scheme)
                         && !"content".equalsIgnoreCase(scheme) && !"asset".equalsIgnoreCase(scheme);
-                if (!remote
+                if (!remote || VpnIptvBypass.covers(uri) // Fork: IPTV outside the VPN, nothing to wait for
                         || (settings.getMode() == ProtectionMode.HTTP_ONLY && !"http".equalsIgnoreCase(scheme))) {
                     result.complete(null);
                     return;

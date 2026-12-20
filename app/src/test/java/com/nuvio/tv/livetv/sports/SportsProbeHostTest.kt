@@ -522,7 +522,7 @@ class SportsProbeHostTest {
                 every { known } returns this@Fixture.known
                 every { matches } returns this@Fixture.matches
                 every { vodMatches } returns MutableStateFlow(emptyMap())
-                every { videoMatches } returns videos
+                every { videoMatches } returns this@Fixture.videos
             }
             val liveRepository = mockk<LiveTvRepository> {
                 coEvery { readPlaylistConnectionUsage(any()) } answers { connectionUsage(firstArg()) }

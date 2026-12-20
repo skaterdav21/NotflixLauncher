@@ -15,4 +15,12 @@
     <string name="iptv_series_backup_switching">Le replay de « %1$s » a échoué sur %2$s. Enregistrement depuis %3$s.</string>
     <string name="iptv_series_backup_no_catchup_notice">Cette copie n\'a pas de replay, elle ne peut donc pas être utilisée.</string>
     <string name="iptv_series_backup_close">Fermer</string>
+    <string name="iptv_recordings_recordings">"Enregistrements"</string>
+    <string name="iptv_recordings_no_recordings_yet">Aucun enregistrement pour le moment</string>
+    <string name="iptv_recordings_in_the_live_tv_guide_hold_ok_on">Dans le guide Live TV, maintenez OK sur une émission et choisissez Enregistrer ou Enregistrer la série. Utilisez + Nouvel enregistrement pour programmer par heure ou par mot-clé.</string>
+    <string name="iptv_recordings_to_cancel_hold_ok_on_this_recording">Pour annuler, maintenez OK sur cet enregistrement</string>
+    <string name="iptv_recordings_moving_recordings">Déplacement des enregistrements</string>
+    <string name="iptv_recordings_watched">Vu</string>
+    <string name="iptv_recordings_new">NOUVEAU</string>
+    <string name="iptv_recordings_breadcrumb">Enregistrements  ›  %1$s</string>
 </resources>

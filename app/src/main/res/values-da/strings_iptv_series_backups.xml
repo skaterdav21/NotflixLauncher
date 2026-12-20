@@ -15,4 +15,12 @@
     <string name="iptv_series_backup_switching">Catch-up for \"%1$s\" fejlede på %2$s. Gemmer den fra %3$s i stedet.</string>
     <string name="iptv_series_backup_no_catchup_notice">Denne kopi har ingen catch-up, så den kan ikke bruges.</string>
     <string name="iptv_series_backup_close">Luk</string>
+    <string name="iptv_recordings_recordings">Optagelser</string>
+    <string name="iptv_recordings_no_recordings_yet">Ingen optagelser endnu</string>
+    <string name="iptv_recordings_in_the_live_tv_guide_hold_ok_on">I Live TV-guiden skal du holde OK nede på et program og vælge Optag eller Optag serie. Brug + Ny optagelse til at planlægge efter tid eller søgeord.</string>
+    <string name="iptv_recordings_to_cancel_hold_ok_on_this_recording">For at annullere skal du holde OK nede på denne optagelse</string>
+    <string name="iptv_recordings_moving_recordings">Flytter optagelser</string>
+    <string name="iptv_recordings_watched">Set</string>
+    <string name="iptv_recordings_new">NY</string>
+    <string name="iptv_recordings_breadcrumb">Optagelser  ›  %1$s</string>
 </resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_mx_view_posters">海報</string>
+    <string name="iptv_mx_view_list">清單</string>
+    <string name="iptv_mx_view_cards">卡片</string>
+    <string name="iptv_mx_view_label">檢視：%1$s</string>
+    <string name="iptv_mx_show_more">再顯示 %1$d 個</string>
+    <string name="iptv_mx_ch_line">頻道：%1$s</string>
+    <string name="iptv_mx_tag_playing">播放中</string>
+    <string name="iptv_mx_watching">觀看中</string>
+    <string name="iptv_mx_channels">"頻道"</string>
+    <string name="iptv_mx_a11y_playing">播放中</string>
+</resources>

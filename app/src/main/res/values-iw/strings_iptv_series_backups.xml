@@ -15,4 +15,12 @@
     <string name="iptv_series_backup_switching">הארכיון של \"%1$s\" נכשל ב-%2$s. שומר אותו מ-%3$s במקום.</string>
     <string name="iptv_series_backup_no_catchup_notice">לעותק הזה אין ארכיון, ולכן לא ניתן להשתמש בו.</string>
     <string name="iptv_series_backup_close">סגור</string>
+    <string name="iptv_recordings_recordings">"הקלטות"</string>
+    <string name="iptv_recordings_no_recordings_yet">עדיין אין הקלטות</string>
+    <string name="iptv_recordings_in_the_live_tv_guide_hold_ok_on">במדריך Live TV, החזיקו את OK על תוכנית ובחרו הקלטה או הקלטת סדרה. השתמשו ב-+ הקלטה חדשה כדי לתזמן לפי שעה או מילת מפתח.</string>
+    <string name="iptv_recordings_to_cancel_hold_ok_on_this_recording">כדי לבטל, החזיקו את OK על ההקלטה הזו</string>
+    <string name="iptv_recordings_moving_recordings">מעביר הקלטות</string>
+    <string name="iptv_recordings_watched">נצפה</string>
+    <string name="iptv_recordings_new">חדש</string>
+    <string name="iptv_recordings_breadcrumb">הקלטות  ›  %1$s</string>
 </resources>

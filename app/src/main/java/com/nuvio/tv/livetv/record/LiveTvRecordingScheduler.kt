@@ -1,5 +1,7 @@
 package com.nuvio.tv.livetv.record
 
+import com.nuvio.tv.R
+import com.nuvio.tv.core.util.withAppLocale
 import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
@@ -42,6 +44,9 @@ import java.io.File
 import java.text.Normalizer
 import javax.inject.Inject
 import javax.inject.Singleton
+import com.nuvio.tv.livetv.data.guideShiftMs
+import com.nuvio.tv.livetv.data.learnServerZone
+import com.nuvio.tv.livetv.data.listingsBetween
 
 /** The channel a recording is set for, saved with it so it can start without loading Live TV. */
 data class ChannelSnapshot(
@@ -300,6 +305,8 @@ class LiveTvRecordingScheduler @Inject constructor(
     private val repository: LiveTvRepository,
     private val prefs: LiveTvPreferences
 ) {
+    /** Notice text in the app's chosen language. */
+    private fun text(id: Int, vararg args: Any): String = context.withAppLocale().getString(id, *args)
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val mutex = Mutex()
     private val file = File(File(context.filesDir, "livetv"), "recording_schedules.json")
@@ -493,7 +500,7 @@ class LiveTvRecordingScheduler @Inject constructor(
                         recorder.start(channel, channel.url, title, full.episode, full.description,
                             program.startMs, program.stopMs, program.stopMs + padPost,
                             onFinished = { seriesId?.let { keepOnlyNewest(it) } }, seriesId = seriesId)
-                    }.onFailure { LiveTvNotice.show("Couldn't start recording \"$title\": ${it.message ?: "storage unavailable"}") }
+                    }.onFailure { LiveTvNotice.show(text(R.string.iptv_recorder_could_not_start, title, it.message ?: text(R.string.iptv_recorder_storage_unavailable))) }
                 }
             }
             return null to "Starting recording \"$title\" now"
@@ -998,7 +1005,7 @@ class LiveTvRecordingScheduler @Inject constructor(
                     return@launch
                 }
                 remove(s)
-                LiveTvNotice.show("Recording \"${s.title}\" on ${channel.name}")
+                LiveTvNotice.show(text(R.string.iptv_recorder_started_on, s.title, channel.name))
                 if (_repeats.value.any { it.id == s.seriesId }) expandRepeats()
                 return@launch
             }

@@ -6,8 +6,19 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.junit.Before
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
 
+/** Robolectric: the labels come from the app's English strings (sportsText). */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
 class SportsStaleTest {
+
+    @Before fun strings() = SportsStrings.init(RuntimeEnvironment.getApplication())
+
     private val now = 1_800_000_000_000L
     private val hour = 3_600_000L
     private val day = 24 * hour

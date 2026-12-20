@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_mx_view_posters">Постери</string>
+    <string name="iptv_mx_view_list">Список</string>
+    <string name="iptv_mx_view_cards">Картки</string>
+    <string name="iptv_mx_view_label">Вигляд: %1$s</string>
+    <string name="iptv_mx_show_more">Показати ще %1$d</string>
+    <string name="iptv_mx_ch_line">КАН: %1$s</string>
+    <string name="iptv_mx_tag_playing">ГРАЄ</string>
+    <string name="iptv_mx_watching">Дивлюся</string>
+    <string name="iptv_mx_channels">"Канали"</string>
+    <string name="iptv_mx_a11y_playing">Відтворюється</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_gp_record_until">Записвай до</string>
+    <string name="iptv_gp_sleep_hint">Спира възпроизвеждането след</string>
+    <string name="iptv_gp_audio_hint">Важи за този канал</string>
+    <string name="iptv_gp_record_hint">Задръж Запис, за да пропуснеш това</string>
+    <string name="iptv_gp_record_time_hint">◀ ▶ променя часа</string>
+    <string name="iptv_gp_more_captions">Още писти със субтитри</string>
+    <string name="iptv_gp_until_i_stop">Докато не го спра</string>
+    <string name="iptv_gp_my_groups">\"Моите групи\"</string>
+    <string name="iptv_gp_first_list">Първи списък</string>
+    <string name="iptv_gp_last_used">Последно използваният</string>
+    <string name="iptv_gp_playlist_group">%1$s · група от плейлист</string>
+    <string name="iptv_gp_your_group">Вашата група</string>
+    <string name="iptv_gp_group_not_found">Групата не е намерена</string>
+    <string name="iptv_gp_not_in_playlists">В момента не е във вашите плейлисти</string>
+</resources>

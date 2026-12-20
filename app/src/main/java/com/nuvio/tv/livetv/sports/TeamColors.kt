@@ -1,3 +1,4 @@
+// theme-check: off (a table of team colours: they stay the teams' own, docs/THEME.md)
 package com.nuvio.tv.livetv.sports
 
 import kotlinx.coroutines.flow.MutableStateFlow

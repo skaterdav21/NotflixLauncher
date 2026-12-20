@@ -1,8 +1,10 @@
 package com.nuvio.tv.youtube
 
 import androidx.activity.compose.BackHandler
-import com.nuvio.tv.ui.components.GlassBackdropLayer
-import com.nuvio.tv.ui.components.rememberGlassBackdrop
+import androidx.compose.foundation.BorderStroke
+import com.nuvio.tv.ui.components.LoadingIndicator
+import com.nuvio.tv.ui.theme.NuvioTheme
+import androidx.tv.material3.MaterialTheme
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -12,6 +14,7 @@ import androidx.compose.foundation.focusable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
@@ -29,7 +32,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -47,7 +49,6 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
@@ -66,15 +67,14 @@ import com.nuvio.tv.R
 
 private enum class PanelMode { HOME, PLAYLISTS, COMMENTS, REPLIES }
 
-/** The sheet's corners. */
-private val SheetShape = RoundedCornerShape(28.dp)
-
-/** Liquid glass: a see-through dark fill, a little lighter toward the top, with a bright rim. */
-private val GlassFill = Brush.verticalGradient(listOf(Color(0xD92A2A33), Color(0xE6101014)))
-private val GlassRim = Brush.verticalGradient(listOf(Color(0x99FFFFFF), Color(0x1AFFFFFF)))
-
-private val RowBg = Color(0xFF1C1C1E)
-private val Accent = Color(0xFFFF0033)
+// Drawn as Nuvio draws its player side panels (ChaptersSidePanel): an elevated panel, Nuvio cards, the focus ring.
+private val RowBg: Color @Composable get() = NuvioTheme.colors.BackgroundCard
+private val RowFocusedBg: Color @Composable get() = NuvioTheme.colors.FocusBackground
+private val TextMain: Color @Composable get() = NuvioTheme.colors.TextPrimary
+private val TextMuted: Color @Composable get() = NuvioTheme.colors.TextSecondary
+private val RowShape: RoundedCornerShape @Composable get() = RoundedCornerShape(NuvioTheme.radii.xl)
+@Composable private fun focusBorder(focused: Boolean): BorderStroke =
+    if (focused) NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs) else BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent)
 
 /** One row in the panel's lists. */
 private class PanelEntry(
@@ -83,6 +83,8 @@ private class PanelEntry(
     val titleLines: Int = 2,
     val thumbnail: String? = null,
     val extraDetail: String? = null,
+    /** A comment's author and time: shown small above [title], in the compact comment style. */
+    val author: String? = null,
     /** Holding OK on the row, when it has something to do for that. */
     val onLongClick: (() -> Unit)? = null,
     val onClick: () -> Unit = {}
@@ -114,7 +116,6 @@ fun BoxScope.YouTubePlayerPanel(
 ) {
     val state by viewModel.state.collectAsState()
     // Frosted copy of the video behind the panel, taken once when it opens.
-    val backdrop = rememberGlassBackdrop()
     var mode by remember(videoId, startWithRecommendations, startInComments, startInPlaylists) {
         mutableStateOf(
             when {
@@ -150,21 +151,20 @@ fun BoxScope.YouTubePlayerPanel(
     BackHandler { goBack() }
 
     val panelLayout = if (mode == PanelMode.HOME) {
-        // Sized to its content at the bottom, so the video stays visible above it with no empty glass below the cards.
-        Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(start = 32.dp, end = 32.dp, bottom = 24.dp)
+        // Sized to its content at the bottom, so the video stays visible above it.
+        Modifier.align(Alignment.BottomCenter).fillMaxWidth()
+            .clip(RoundedCornerShape(topStart = NuvioTheme.spacing.lg, topEnd = NuvioTheme.spacing.lg))
     } else {
-        // A glass panel on the right, so the video stays visible on the left.
+        // Nuvio's side panel on the right, so the video stays visible on the left.
         Modifier
             .align(Alignment.CenterEnd)
-            .fillMaxHeight(0.86f)
-            .width(460.dp)
-            .padding(end = 32.dp, top = 24.dp, bottom = 24.dp)
+            .fillMaxHeight()
+            .width(520.dp)
+            .clip(RoundedCornerShape(topStart = NuvioTheme.spacing.lg, bottomStart = NuvioTheme.spacing.lg))
     }
     Box(
         panelLayout
-            .clip(SheetShape)
-            .background(GlassFill)
-            .border(1.dp, GlassRim, SheetShape)
+            .background(NuvioTheme.colors.BackgroundElevated)
             // Taking Back on the panel itself, before the activity's back dispatcher, is what makes
             // one press move one level while the panel has the remote.
             .onPreviewKeyEvent { e ->
@@ -175,7 +175,6 @@ fun BoxScope.YouTubePlayerPanel(
                 true
             }
     ) {
-        GlassBackdropLayer(backdrop)
         if (mode == PanelMode.HOME) {
             val info = state.info
             // One fluid move: the page rises from below while the video and its controls scroll up.
@@ -206,14 +205,7 @@ fun BoxScope.YouTubePlayerPanel(
                     Modifier
                         .fillMaxWidth()
                         // Fades in from the video above, so the list reads as a continuation of the page.
-                        .background(
-                            Brush.verticalGradient(
-                                listOf(Color(0x00111114), Color(0xEB111114), Color(0xFF111114)),
-                                startY = 0f,
-                                endY = 260f
-                            )
-                        )
-                        .padding(horizontal = 24.dp, vertical = 20.dp)
+                        .padding(horizontal = NuvioTheme.spacing.xl, vertical = NuvioTheme.spacing.lg)
                 ) {
                     // A hairline above the list: Up from its top row lands here, which returns to the video.
                     Box(
@@ -227,6 +219,7 @@ fun BoxScope.YouTubePlayerPanel(
                     RecommendationsContent(
                         title = info?.title.orEmpty(),
                         chapters = info?.chapters.orEmpty(),
+                        chapterThumbnails = info?.chapterThumbnails.orEmpty(),
                         related = state.related,
                         loading = state.loading || state.relatedLoading,
                         firstItemFocusRequester = firstItemFocus,
@@ -244,29 +237,20 @@ fun BoxScope.YouTubePlayerPanel(
                 }
             }
         } else {
-            Column(Modifier.fillMaxSize().padding(24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(Modifier.fillMaxSize().padding(NuvioTheme.spacing.lg), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
                 val info = state.info
-                // The sheet's grab handle.
-                Box(
-                    Modifier
-                        .align(Alignment.CenterHorizontally)
-                        .width(44.dp)
-                        .height(5.dp)
-                        .clip(RoundedCornerShape(3.dp))
-                        .background(Color.White.copy(alpha = 0.35f))
-                )
 
             // The heading for this level. The list below it is always there, so it always owns the remote.
             when (mode) {
-                PanelMode.HOME -> Text(stringResource(R.string.onetube_chapters_recommendations), color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-                PanelMode.PLAYLISTS -> Text(stringResource(R.string.onetube_save_to_playlist), color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-                PanelMode.COMMENTS -> Text(stringResource(R.string.onetube_comments), color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                PanelMode.HOME -> Text(stringResource(R.string.onetube_chapters_recommendations), style = MaterialTheme.typography.headlineSmall, color = TextMain)
+                PanelMode.PLAYLISTS -> Text(stringResource(R.string.onetube_save_to_playlist), style = MaterialTheme.typography.headlineSmall, color = TextMain)
+                PanelMode.COMMENTS -> Text(stringResource(R.string.onetube_comments), style = MaterialTheme.typography.headlineSmall, color = TextMain)
                 PanelMode.REPLIES -> {
-                    Text(stringResource(R.string.onetube_replies), color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.onetube_replies), style = MaterialTheme.typography.headlineSmall, color = TextMain)
                     replyingTo?.let {
                         Text(
                             "${it.author}: ${it.text}",
-                            color = Color.Gray, fontSize = 12.sp, maxLines = 2, overflow = TextOverflow.Ellipsis
+                            style = MaterialTheme.typography.bodySmall, color = TextMuted, maxLines = 2, overflow = TextOverflow.Ellipsis
                         )
                     }
                 }
@@ -277,9 +261,6 @@ fun BoxScope.YouTubePlayerPanel(
                 PanelMode.PLAYLISTS -> state.playlists == null
                 PanelMode.COMMENTS -> state.commentsLoading && state.comments.isEmpty()
                 PanelMode.REPLIES -> state.repliesLoading && state.replies.isEmpty()
-            }
-            if (busy) {
-                Box(Modifier.fillMaxWidth().padding(16.dp), Alignment.Center) { CircularProgressIndicator(color = Accent) }
             }
 
             val entries: List<PanelEntry> = when (mode) {
@@ -314,12 +295,13 @@ fun BoxScope.YouTubePlayerPanel(
                 PanelMode.COMMENTS -> state.comments.map { c ->
                     PanelEntry(
                         title = c.text,
+                        author = listOfNotNull(c.author, c.published).joinToString("  ·  "),
                         detail = listOfNotNull(
                             "Liked  ✓".takeIf { c.liked },
-                            c.author, c.published, c.likes?.let { "$it likes" },
+                            c.likes?.let { "$it likes" },
                             c.replyCount?.let { if (c.replyKey == null) null else if (it.any { ch -> ch.isLetter() }) it else "$it replies" }
                         ).joinToString("  ·  "),
-                        titleLines = 6,
+                        titleLines = 5,
                         // Hold OK to like a comment (or take the like back), the way SmartTube does.
                         onLongClick = { viewModel.toggleCommentLike(c) },
                         onClick = {
@@ -336,12 +318,16 @@ fun BoxScope.YouTubePlayerPanel(
                 PanelMode.REPLIES -> state.replies.map { c ->
                     PanelEntry(
                         title = c.text,
-                        detail = listOfNotNull(c.author, c.published, c.likes?.let { "$it likes" }).joinToString("  ·  "),
-                        titleLines = 6
+                        author = listOfNotNull(c.author, c.published).joinToString("  ·  "),
+                        detail = c.likes?.let { "$it likes" },
+                        titleLines = 5
                     )
                 }
             }
 
+            // The list, with its spinner and empty message laid over it: in the column above the list they pushed the
+            // sort bar down each time a page of comments started loading.
+            Box(Modifier.weight(1f).fillMaxWidth()) {
             if (!busy && entries.isEmpty()) {
                 Text(
                     when (mode) {
@@ -350,7 +336,7 @@ fun BoxScope.YouTubePlayerPanel(
                         PanelMode.COMMENTS -> stringResource(R.string.onetube_no_comments)
                         PanelMode.REPLIES -> stringResource(R.string.onetube_no_replies)
                     },
-                    color = Color.Gray, fontSize = 14.sp
+                    style = MaterialTheme.typography.bodyMedium, color = TextMuted
                 )
             }
 
@@ -358,7 +344,7 @@ fun BoxScope.YouTubePlayerPanel(
             key(mode) {
                 NavigableList(
                     entries = entries,
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.fillMaxSize(),
                     startAt = if (mode == PanelMode.COMMENTS) commentsIndex else 0,
                     onSelectedChange = { if (mode == PanelMode.COMMENTS) commentsIndex = it },
                     header = if (mode == PanelMode.COMMENTS) {
@@ -380,14 +366,16 @@ fun BoxScope.YouTubePlayerPanel(
                     }
                 )
             }
+            if (busy) Box(Modifier.fillMaxSize(), Alignment.Center) { LoadingIndicator() }
+            }
 
             state.message?.let {
-                Text(it, color = Color(0xFFFFC107), fontSize = 13.sp)
+                Text(it, style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.Warning)
             }
             if (mode == PanelMode.COMMENTS && entries.isNotEmpty()) {
                 Text(
-                    if (state.signedIn) stringResource(R.string.onetube_hold_ok_like) else stringResource(R.string.onetube_sign_in_like_comments),
-                    color = Color.Gray, fontSize = 12.sp
+                    if (state.signedIn) stringResource(com.nuvio.tv.mobile.touchHint(R.string.onetube_hold_ok_like, R.string.onetube_hold_like_touch)) else stringResource(R.string.onetube_sign_in_like_comments),
+                    style = MaterialTheme.typography.bodySmall, color = TextMuted
                 )
             }
             }
@@ -399,6 +387,7 @@ fun BoxScope.YouTubePlayerPanel(
 private fun RecommendationsContent(
     title: String,
     chapters: List<Pair<String, Long>>,
+    chapterThumbnails: Map<Long, String>,
     related: List<YtItem>,
     loading: Boolean,
     firstItemFocusRequester: FocusRequester,
@@ -412,14 +401,13 @@ private fun RecommendationsContent(
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(
                 text = title.ifBlank { stringResource(R.string.onetube_up_next) },
-                color = Color.White,
-                fontSize = 18.sp,
-                fontWeight = FontWeight.Bold,
+                style = MaterialTheme.typography.headlineSmall,
+                color = TextMain,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f)
             )
-            Text(stringResource(R.string.onetube_back_return), color = Color.Gray, fontSize = 12.sp)
+            Text(stringResource(R.string.onetube_back_return), style = MaterialTheme.typography.bodySmall, color = TextMuted)
         }
 
         LazyColumn(
@@ -428,16 +416,17 @@ private fun RecommendationsContent(
         ) {
             if (chapters.isNotEmpty()) {
                 item {
-                    Text(stringResource(R.string.onetube_chapters), color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.onetube_chapters), style = MaterialTheme.typography.titleSmall, color = TextMain)
                 }
                 item {
-                    LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    LazyRow(contentPadding = CARD_ROW_ROOM, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         items(chapters.size) { index ->
                             val (chapterTitle, startMs) = chapters[index]
                             RecommendationCard(
                                 title = chapterTitle,
-                                detail = formatChapterTime(startMs),
-                                thumbnail = null,
+                                detail = "",
+                                badge = formatChapterTime(startMs),
+                                thumbnail = chapterThumbnails[startMs],
                                 focusRequester = if (index == 0) firstItemFocusRequester else null,
                                 upFocusRequester = if (index == 0) firstItemUpFocusRequester else null,
                                 onUpFromTop = onUpFromTop,
@@ -449,15 +438,15 @@ private fun RecommendationsContent(
             }
 
             item {
-                Text(stringResource(R.string.onetube_related_suggestions), color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                Text(stringResource(R.string.onetube_related_suggestions), style = MaterialTheme.typography.titleSmall, color = TextMain)
             }
             if (related.isEmpty() && loading) {
-                item { Text(stringResource(R.string.onetube_loading_recommendations), color = Color.Gray, fontSize = 13.sp) }
+                item { Text(stringResource(R.string.onetube_loading_recommendations), style = MaterialTheme.typography.bodySmall, color = TextMuted) }
             } else if (related.isEmpty()) {
-                item { Text(stringResource(R.string.onetube_no_recommendations), color = Color.Gray, fontSize = 13.sp) }
+                item { Text(stringResource(R.string.onetube_no_recommendations), style = MaterialTheme.typography.bodySmall, color = TextMuted) }
             } else {
                 item {
-                    LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    LazyRow(contentPadding = CARD_ROW_ROOM, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         items(related.size) { index ->
                             val item = related[index]
                             val focusRequester = if (chapters.isEmpty() && index == 0) firstItemFocusRequester else null
@@ -473,7 +462,8 @@ private fun RecommendationsContent(
                             } else {
                                 RecommendationCard(
                                     title = item.title,
-                                    detail = listOfNotNull(item.author, item.badge).joinToString(" · "),
+                                    detail = item.author.orEmpty(),
+                                    badge = item.badge,
                                     thumbnail = item.thumbnail,
                                     focusRequester = focusRequester,
                                     upFocusRequester = upFocusRequester,
@@ -494,6 +484,8 @@ private fun RecommendationCard(
     title: String,
     detail: String,
     thumbnail: String?,
+    /** The duration (or a chapter's start), drawn on the thumbnail. */
+    badge: String? = null,
     focusRequester: FocusRequester?,
     upFocusRequester: FocusRequester? = null,
     onUpFromTop: () -> Unit = {},
@@ -517,9 +509,9 @@ private fun RecommendationCard(
                 }
             } else Modifier)
             .width(220.dp)
-            .clip(RoundedCornerShape(10.dp))
-            .background(RowBg)
-            .border(3.dp, if (focused) Color.White else Color.Transparent, RoundedCornerShape(10.dp))
+            .clip(RowShape)
+            .background(if (focused) RowFocusedBg else RowBg)
+            .border(focusBorder(focused), RowShape)
             // The focused card grows a little, so it's clear where the remote is.
             .graphicsLayer {
                 val scale = if (focused) 1.06f else 1f
@@ -533,8 +525,8 @@ private fun RecommendationCard(
         Box(
             Modifier
                 .fillMaxWidth()
-                .height(92.dp)
-                .background(Color(0xFF303034))
+                .aspectRatio(16f / 9f)
+                .background(NuvioTheme.colors.SurfaceVariant)
         ) {
             if (!thumbnail.isNullOrBlank()) {
                 AsyncImage(
@@ -544,20 +536,24 @@ private fun RecommendationCard(
                     modifier = Modifier.fillMaxSize()
                 )
             }
-            if (detail.matches(Regex("\\d+:\\d{2}(:\\d{2})?"))) {
+            if (!badge.isNullOrBlank()) {
                 Text(
-                    detail,
-                    color = Color.White,
-                    fontSize = 12.sp,
-                    modifier = Modifier.align(Alignment.BottomEnd).background(Color.Black.copy(alpha = 0.8f)).padding(horizontal = 6.dp, vertical = 2.dp)
+                    badge,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = NuvioTheme.colors.TextPrimary,
+                    modifier = Modifier
+                        .align(Alignment.BottomEnd)
+                        .padding(6.dp)
+                        .clip(RoundedCornerShape(NuvioTheme.radii.sm))
+                        .background(NuvioTheme.colors.Background.copy(alpha = 0.8f))
+                        .padding(horizontal = 6.dp, vertical = 2.dp)
                 )
             }
         }
-        Column(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 7.dp)) {
-            Text(title, color = Color.White, fontSize = 13.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            if (detail.isNotBlank() && !detail.matches(Regex("\\d+:\\d{2}(:\\d{2})?"))) {
-                Text(detail, color = Color.Gray, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            }
+        // Two title lines and a detail line on every card, so a row's cards are all the same height.
+        Column(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 8.dp)) {
+            Text(title, style = MaterialTheme.typography.bodyMedium, color = TextMain, minLines = 2, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(detail, style = MaterialTheme.typography.bodySmall, color = TextMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -588,9 +584,9 @@ private fun ChannelRecommendationCard(
                 }
             } else Modifier)
             .width(220.dp)
-            .clip(RoundedCornerShape(10.dp))
-            .background(RowBg)
-            .border(3.dp, if (focused) Color.White else Color.Transparent, RoundedCornerShape(10.dp))
+            .clip(RowShape)
+            .background(if (focused) RowFocusedBg else RowBg)
+            .border(focusBorder(focused), RowShape)
             // The focused card grows a little, so it's clear where the remote is.
             .graphicsLayer {
                 val scale = if (focused) 1.06f else 1f
@@ -605,7 +601,7 @@ private fun ChannelRecommendationCard(
             Modifier
                 .fillMaxWidth()
                 .height(92.dp)
-                .background(Color(0xFF303034))
+                .background(NuvioTheme.colors.SurfaceVariant)
         ) {
             if (!channel.thumbnail.isNullOrBlank()) {
                 AsyncImage(
@@ -629,14 +625,17 @@ private fun ChannelRecommendationCard(
             )
         }
         Column(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 7.dp)) {
-            Text(channel.title, color = Color.White, fontSize = 13.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(channel.title, style = MaterialTheme.typography.bodyMedium, color = TextMain, maxLines = 2, overflow = TextOverflow.Ellipsis)
             val detail = channel.author ?: channel.meta
             if (!detail.isNullOrBlank()) {
-                Text(detail, color = Color.Gray, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(detail, style = MaterialTheme.typography.bodySmall, color = TextMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
     }
 }
+
+/** Room around a row of cards, so the highlighted one can grow without its edges being cut off by the row. */
+private val CARD_ROW_ROOM = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 10.dp)
 
 private fun formatChapterTime(timeMs: Long): String {
     val totalSeconds = (timeMs / 1000L).coerceAtLeast(0L)
@@ -653,26 +652,25 @@ private fun SortBar(sort: Int, focused: Boolean) {
     Row(
         Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(10.dp))
-            .border(2.dp, if (focused) Color.White else Color.Transparent, RoundedCornerShape(10.dp))
+            .clip(RowShape)
+            .border(focusBorder(focused), RowShape)
             .padding(horizontal = 8.dp, vertical = 6.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(stringResource(R.string.onetube_sort_by), color = Color.Gray, fontSize = 13.sp)
+        Text(stringResource(R.string.onetube_sort_by), style = MaterialTheme.typography.bodySmall, color = TextMuted)
         listOf(stringResource(R.string.onetube_top), stringResource(R.string.onetube_newest)).forEachIndexed { index, label ->
             Text(
                 label,
-                color = Color.White,
-                fontSize = 14.sp,
-                fontWeight = if (index == sort) FontWeight.Bold else FontWeight.Normal,
+                style = MaterialTheme.typography.labelLarge,
+                color = if (index == sort) NuvioTheme.colors.OnSecondary else TextMain,
                 modifier = Modifier
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(if (index == sort) Accent else RowBg)
+                    .clip(RoundedCornerShape(NuvioTheme.radii.xl))
+                    .background(if (index == sort) NuvioTheme.colors.Secondary else RowBg)
                     .padding(horizontal = 14.dp, vertical = 6.dp)
             )
         }
-        if (focused) Text(stringResource(R.string.onetube_switch_hint), color = Color.Gray, fontSize = 11.sp)
+        if (focused && com.nuvio.tv.mobile.keyHintsShown) Text(stringResource(R.string.onetube_switch_hint), style = MaterialTheme.typography.bodySmall, color = TextMuted)
     }
 }
 
@@ -776,17 +774,21 @@ private fun NavigableList(
         LazyColumn(
             state = listState,
             modifier = Modifier.weight(1f).fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            verticalArrangement = Arrangement.spacedBy(if (entries.firstOrNull()?.author != null) 2.dp else 8.dp)
         ) {
             itemsIndexed(entries) { index, entry ->
                 val isSelected = index == selected && !onHeader
+                if (entry.author != null) {
+                    CommentRow(entry, isSelected)
+                    return@itemsIndexed
+                }
                 Row(
                     Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(10.dp))
-                        .background(if (isSelected) Color(0xFF2A2A2E) else RowBg)
-                        .border(2.dp, if (isSelected) Color.White else Color.Transparent, RoundedCornerShape(10.dp))
-                        .padding(8.dp),
+                        .clip(RowShape)
+                        .background(if (isSelected) RowFocusedBg else RowBg)
+                        .border(focusBorder(isSelected), RowShape)
+                        .padding(horizontal = 14.dp, vertical = 12.dp),
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -798,8 +800,8 @@ private fun NavigableList(
                             modifier = Modifier
                                 .width(124.dp)
                                 .height(70.dp)
-                                .clip(RoundedCornerShape(6.dp))
-                                .background(Color(0xFF303034))
+                                .clip(RoundedCornerShape(NuvioTheme.radii.md))
+                                .background(NuvioTheme.colors.SurfaceVariant)
                         )
                     }
                     Column(
@@ -807,16 +809,36 @@ private fun NavigableList(
                             .weight(1f)
                             .padding(horizontal = if (entry.thumbnail.isNullOrBlank()) 6.dp else 0.dp, vertical = 3.dp)
                     ) {
-                        Text(entry.title, color = Color.White, fontSize = 15.sp, maxLines = entry.titleLines, overflow = TextOverflow.Ellipsis)
+                        Text(entry.title, style = MaterialTheme.typography.bodyLarge, color = TextMain, maxLines = entry.titleLines, overflow = TextOverflow.Ellipsis)
                         if (!entry.detail.isNullOrBlank()) {
-                            Text(entry.detail, color = Color.Gray, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(entry.detail, style = MaterialTheme.typography.bodySmall, color = TextMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                         if (!entry.extraDetail.isNullOrBlank()) {
-                            Text(entry.extraDetail, color = Color.Gray, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(entry.extraDetail, style = MaterialTheme.typography.bodySmall, color = TextMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                     }
                 }
             }
+        }
+    }
+}
+
+/** A comment as SmartTube lists it: no card, just the author and time, the text, then likes and replies. */
+@Composable
+private fun CommentRow(entry: PanelEntry, selected: Boolean) {
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .clip(RowShape)
+            .background(if (selected) RowFocusedBg else Color.Transparent)
+            .border(focusBorder(selected), RowShape)
+            .padding(horizontal = 12.dp, vertical = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(2.dp)
+    ) {
+        Text(entry.author.orEmpty(), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, color = TextMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(entry.title, style = MaterialTheme.typography.bodyMedium, color = TextMain, maxLines = entry.titleLines, overflow = TextOverflow.Ellipsis)
+        if (!entry.detail.isNullOrBlank()) {
+            Text(entry.detail, style = MaterialTheme.typography.labelSmall, color = TextMuted, maxLines = 1)
         }
     }
 }

@@ -95,18 +95,20 @@
     <string name="web_import_error_source_missing_trakt_id">אוסף \"{collection}\", תיקייה \"{folder}\", מקור {index}: חסר מזהה רשימת Trakt</string>
     <string name="web_import_success">יובאו {count} אוספים. יש לסקור אותם וללחוץ על \"שמירת השינויים\" כדי להחיל.</string>
     <string name="web_import_invalid_json">לא תקין JSON</string>
+
     <string name="home_no_addons">אין עדיין תוספים מותקנים. יש להוסיף תוסף כדי להתחיל לצפות.</string>
     <string name="home_no_catalog_addons">אין תוספי קטלוג מותקנים עדיין. יש להתקין תוסף קטלוג כדי להתחיל לראות תוכן.</string>
     <string name="auth_notice_nuvio_logged_out">יצאת מחשבון Notflix. נדרשת התחברות מחדש.</string>
     <string name="auth_notice_trakt_logged_out">יצאת מחשבון Trakt. נדרשת התחברות מחדש.</string>
     <string name="error_generic">אירעה שגיאה</string>
+
     <string name="action_retry">ניסיון נוסף</string>
     <string name="error_state_generic_issue">משהו השתבש.</string>
     <string name="error_state_possible_fix">פתרון אפשרי: %1$s</string>
     <string name="error_state_fix_retry_soon">אפשר לנסות שוב בעוד רגע.</string>
     <string name="error_state_issue_no_metadata_any_addon">לא ניתן לטעון פרטים עבור פריט זה כי אף אחד מהתוספים המותקנים לא סיפק עליו מידע.</string>
     <string name="error_state_fix_no_metadata_any_addon">אפשר לנסות תוסף אחר, לבטל את \"העדפת מטא-דאטה מתוסף חיצוני\" בהגדרות התצוגה, או לבדוק שתוסף מותקן תומך במזהה זה.</string>
-    <string name="error_state_prefix_no_supported_metadata">אין תוסף מותקן שתומך במטא-דאטה עבור </string>
+    <string name="error_state_prefix_no_supported_metadata">"אין תוסף מותקן שתומך במטא-דאטה עבור "</string>
     <string name="error_state_prefix_no_addon_for_id">אף תוסף מותקן לא הצליח לספק מטא-דאטה עבור מזהה:</string>
     <string name="error_state_fix_no_supported_metadata">יש להתקין או לעדכן תוסף שתומך בסוג תוכן זה, ואז לנסות שוב.</string>
     <string name="error_state_prefix_tried_meta_addons">תוספי מטא-דאטה שנוסו:</string>
@@ -133,6 +135,7 @@
     <string name="error_stream_tried_none">תוספי סטרים שנוסו: %1$s. אף אחד מהם לא החזיר מקורות עבור id=%2$s (type=%3$s).</string>
     <string name="error_stream_tried_generic">תוספי סטרים שנוסו: %1$s. לא ניתן היה לטעון מקורות עבור id=%2$s (type=%3$s).</string>
     <string name="error_stream_tried_issues">תוספי סטרים שנוסו: %1$s. לא ניתן היה לטעון מקורות עבור id=%2$s (type=%3$s). בעיות: %4$s.</string>
+
     <string name="continue_watching">המשך בצפייה</string>
     <string name="cw_upcoming">בקרוב</string>
     <string name="cw_next_up">הפרק הבא</string>
@@ -177,6 +180,7 @@
     <string name="catalog_from_addon">מ-%1$s</string>
     <string name="action_see_all">הצגת הכול</string>
     <string name="action_load_more">לטעון עוד</string>
+
     <string name="hero_creator">יוצר: %1$s</string>
     <string name="hero_director">בימוי: %1$s</string>
     <string name="hero_writer">כתיבה: %1$s</string>
@@ -226,6 +230,7 @@
     <string name="detail_marked_episodes_watched">%1$d פרקים סומנו כנצפו.</string>
     <string name="detail_marked_episodes_unwatched">%1$d פרקים סומנו כלא נצפו.</string>
     <string name="detail_marked_previous_watched">%1$d פרקים קודמים סומנו כנצפו.</string>
+
     <string name="playback_unavailable">ההפעלה לא זמינה</string>
     <string name="playback_unavailable_message">אף תוסף מקורות לא יכול להפעיל כותר זה. התקן תוסף בהגדרות › תוספים (מדריכים ב-r/NotflixTV).</string>
     <string name="detail_btn_play">הפעלה</string>
@@ -317,14 +322,17 @@
     <string name="detail_lists_subtitle">יש לבחור באילו רשימות יופיע הפריט הזה.</string>
     <string name="action_save">שמירה</string>
     <string name="action_saving">שומר…</string>
+
     <string name="appearance_language">שפת האפליקציה</string>
     <string name="appearance_language_subtitle">החלפת שפת האפליקציה</string>
     <string name="appearance_language_system">ברירת מחדל של המערכת</string>
     <string name="appearance_language_dialog_title">בחירת שפה</string>
     <string name="appearance_language_restart_hint">יש להפעיל מחדש את האפליקציה כדי להחיל את שינוי השפה.</string>
+
     <string name="appearance_font">גופן האפליקציה</string>
     <string name="appearance_font_subtitle">בחירת הגופן המועדף</string>
     <string name="appearance_font_dialog_title">בחירת גופן</string>
+
     <string name="appearance_title">מראה</string>
     <string name="appearance_subtitle">בחירת ערכת הצבעים, הגופן והשפה</string>
     <string name="appearance_color_theme">ערכת צבעים</string>
@@ -409,6 +417,7 @@
     <string name="appearance_font_and_language">גופן ושפה</string>
     <string name="appearance_font_and_language_subtitle">בחירת הגופן והשפה המשמשים בכל האפליקציה</string>
     <string name="cd_selected">נבחר</string>
+
     <string name="about_title">אודות</string>
     <string name="about_subtitle">מידע על האפליקציה, עדכונים וקישורים משפטיים</string>
     <string name="about_made_with_love">נוצר באהבה ❤️ על ידי Tapframe וחברים</string>
@@ -419,6 +428,8 @@
     <string name="about_update_auto_install_subtitle">הורדת גרסאות חדשות ברקע והתקנתן כשהמכשיר במצב סרק</string>
     <string name="about_update_auto_install_notice_title">הודעה לאחר עדכונים אוטומטיים</string>
     <string name="about_update_auto_install_notice_subtitle">הצגת באנר בהפעלה הבאה לאחר שהאפליקציה מתעדכנת בעצמה</string>
+    <string name="about_update_optimize_install_title">אופטימיזציית עדכונים בזמן ההתקנה</string>
+    <string name="about_update_optimize_install_subtitle">הפעלה ראשונה מהירה יותר לאחר עדכון, אך האפליקציה נסגרת למשך כדקה בזמן ההתקנה. יש לכבות כדי להשתמש במקום זאת במסך ההתקנה של Android.</string>
     <string name="about_update_channel_title">ערוץ עדכון</string>
     <string name="about_update_channel_subtitle">בחירת ערוץ העדכונים המועדף</string>
     <string name="about_check_updates">בדיקת עדכונים</string>
@@ -464,6 +475,7 @@
     <string name="licenses_attributions_exoplayer_body">משמש כמנוע הפעלה באנדרואיד. מורשה תחת רישיון Apache, גרסה 2.0.</string>
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
     <string name="licenses_attributions_libmpv_body">משמש כמנוע הפעלה באנדרואיד. עטיפת libmpv-android מורשית תחת רישיון MIT; mpv/libmpv ורכיבים טבעיים מצורפים שומרים על תנאי הרישיון המקוריים שלהם.</string>
+
     <!-- SettingsScreen categories -->
     <string name="settings_experience">חווית שימוש</string>
     <string name="settings_account">חשבון</string>
@@ -471,7 +483,6 @@
     <string name="settings_layout">תצוגה</string>
     <string name="settings_content_discovery">תוכן וגילוי</string>
     <string name="settings_content_discovery_subtitle">תוספים, פלאגינים, קטלוגים ומקורות גילוי</string>
-    <string name="settings_content_discovery_addons_subtitle">ניהול תוספים, סדר קטלוג ואוספים</string>
     <string name="settings_content_discovery_plugins_subtitle">ניהול מאגרים וספקי מקורות</string>
     <string name="settings_integration">אינטגרציות</string>
     <string name="settings_playback">הפעלה</string>
@@ -716,6 +727,7 @@
     <string name="contributors_show_kofi_qr">הצגת קוד QR של Ko-fi</string>
     <string name="contributors_hide_kofi_qr">הסתרת קוד QR של Ko-fi</string>
     <string name="contributors_profile_unavailable">קישור לפרופיל GitHub אינו זמין.</string>
+
     <string name="playback_section_player_title">נגן</string>
     <string name="playback_section_player_title_desc">נגן ברירת מחדל, מנוע פנימי וחלופה במקרה שגיאה.</string>
     <string name="playback_section_stream_selection">בחירת מקור</string>
@@ -808,6 +820,7 @@
     <string name="playback_player_auto_desc">ExoPlayer לסרטים ולתוכניות טלוויזיה · MPV לאנימה</string>
     <string name="playback_engine_exoplayer_desc">התאימות הטובה ביותר עם תכונות Notflix הנוכחיות.</string>
     <string name="playback_engine_mvplayer_desc">משתמש ב-Libmpv עם פקדי המסך של Notflix. ניסיוני.</string>
+
     <string name="video_section">וידאו</string>
     <string name="playback_true_black_letterbox">פסים שחורים אמיתיים</string>
     <string name="playback_true_black_letterbox_sub">השארת הפסים סביב התמונה ללא צביעה, כדי ש-HDR יישאר שחור אמיתי. כדאי להשאיר זאת כבוי אם מופיע קו בהיר על הפסים.</string>
@@ -927,6 +940,7 @@
     <string name="sub_outline">קו מתאר</string>
     <string name="sub_outline_sub">הוספת קו מתאר סביב טקסט הכתוביות לנראות טובה יותר</string>
     <string name="sub_outline_color">צבע קו מתאר</string>
+    <string name="sub_outline_width">עובי המתאר</string>
     <string name="sub_hdr_style">סגנון נפרד ל-HDR / Dolby Vision</string>
     <string name="sub_hdr_style_sub">שימוש בצבע טקסט שונה ובבהירות מעומעמת יותר לכתוביות בווידאו HDR ו-Dolby Vision</string>
     <string name="sub_hdr_text_color">צבע טקסט ב-HDR</string>
@@ -970,6 +984,7 @@
 
     <string name="autoplay_preload_next_episode">טעינה מוקדמת של מקורות עבור הפרק הבא</string>
     <string name="autoplay_preload_next_episode_sub">התחלת חיפוש מקורות ברקע לפני הופעת הכפתור למעבר לפרק הבא.</string>
+
     <string name="autoplay_reuse_last_link">שימוש חוזר בקישור האחרון</string>
     <string name="autoplay_reuse_last_link_sub">הפעלה אוטומטית של המקור האחרון שעבד עבור אותו סרט/פרק, כשהמטמון עדיין תקף</string>
     <string name="autoplay_last_link_cache">משך מטמון קישור אחרון</string>
@@ -1026,6 +1041,7 @@
     <string name="autoplay_regex_matches">מחפש התאמה בשם, בכותרת, בתיאור, בתוסף או בכתובת ה-URL של המקור. דוגמה: 4K|2160p|Remux</string>
     <string name="autoplay_regex_presets">הגדרות מוכנות</string>
     <string name="autoplay_invalid_regex">תבנית regex לא תקינה</string>
+
     <string name="layout_title">הגדרות תצוגה</string>
     <string name="layout_subtitle">הגדרת מבנה הבית ואפשרויות הפוסטרים</string>
     <string name="layout_classic">קלאסי</string>
@@ -1145,6 +1161,8 @@
     <string name="layout_trailer_pause_on_scroll_sub">השהיית הטריילר בגלילה למטה והמשכתו מאותה הנקודה בגלילה מעלה.</string>
     <string name="layout_trailer_4k">טריילרים ב-4K</string>
     <string name="layout_trailer_4k_sub">הפעלת טריילרים ברזולוציה מעל 1080p כשהם זמינים. צורך הרבה יותר זיכרון; כבוי כברירת מחדל במכשירים עם 2GB RAM או פחות.</string>
+    <string name="layout_trailer_subtitles">כתוביות בטריילר</string>
+    <string name="layout_trailer_subtitles_sub">הצגת כתוביות בטריילרים בשפת הכתוביות המועדפת שלך, כשזמין.</string>
     <string name="layout_detail_group_episodes">פרקים</string>
     <string name="layout_detail_group_trailers">טריילרים</string>
     <string name="layout_detail_group_metadata">מטא-דאטה</string>
@@ -1165,6 +1183,8 @@
     <string name="layout_trailer_muted">הפעלת טריילר ללא שמע</string>
     <string name="layout_trailer_muted_sub_preview">השתקת שמע הטריילר בתצוגה מקדימה אוטומטית.</string>
     <string name="layout_trailer_muted_sub_expanded">השתקת שמע הטריילר בכרטיסים מורחבים.</string>
+    <string name="layout_trailer_continue_in_details">המשך הטריילר בדף הפרטים</string>
+    <string name="layout_trailer_continue_in_details_sub">המשך הפעלת הטריילר בעת פתיחת דף הפרטים.</string>
     <string name="layout_section_card_style">כרטיס פוסטר</string>
     <string name="layout_section_card_style_desc">כוונון רוחב כרטיס ורדיוס פינה.</string>
     <string name="settings_card_depth_title">אפקט עומק לכרטיס</string>
@@ -1200,6 +1220,7 @@
     <string name="layout_trailer_location_sub">בחירת המיקום שבו מופעלת תצוגה מקדימה של הטריילר בדף הבית המודרני.</string>
     <string name="layout_trailer_expanded_card">בתוך הכרטיס המורחב</string>
     <string name="layout_trailer_hero_media">בחלקו העליון של המסך</string>
+    <string name="layout_trailer_hero_media_no_expand">מדיית האזור הראשי (ללא הרחבה)</string>
     <string name="layout_preset_compact">קומפקטי</string>
     <string name="layout_preset_dense">צפוף</string>
     <string name="layout_preset_standard">רגיל</string>
@@ -1215,6 +1236,7 @@
     <string name="layout_card_radius">רדיוס פינה</string>
     <string name="layout_reset_default">איפוס לברירת מחדל</string>
     <string name="layout_custom">מותאם אישית</string>
+
     <!-- Custom Poster URL -->
     <string name="layout_custom_poster_title">מקור פוסטרים מותאם אישית</string>
     <string name="layout_custom_poster_description">אפשר לספק תבנית כתובת URL לפוסטרים משירות חיצוני. אם לתבנית אין ערך עבור כותרת מסוימת, נעשה שימוש בפוסטר המקורי במקום.</string>
@@ -1222,6 +1244,7 @@
     <string name="layout_custom_poster_active">✓ מקור פוסטרים מותאם אישית פעיל</string>
     <string name="layout_custom_poster_qr">הגדרה דרך הטלפון</string>
     <string name="custom_poster_qr_instruction">סריקת קוד ה-QR עם הטלפון מאפשרת להדביק תבנית כתובת URL לפוסטר</string>
+
     <!-- Custom Poster URL - Screen Toggles -->
     <string name="layout_custom_poster_screen_home">מסך הבית</string>
     <string name="layout_custom_poster_screen_continue_watching">שורת המשך הצפייה</string>
@@ -1230,6 +1253,7 @@
     <string name="layout_custom_poster_screen_search">חיפוש</string>
     <string name="layout_custom_poster_screen_details">מסך פרטי הכותרת</string>
     <string name="layout_custom_poster_screen_tv_recommendations">המלצות הטלוויזיה</string>
+
     <!-- Custom Poster Web Page -->
     <string name="layout_always_show_landscape_clearlogo">תמיד רקע עם לוגו עבור פוסטרים לרוחב</string>
     <string name="layout_always_show_landscape_clearlogo_sub">התעלמות מפוסטר לרוחב מהתוסף, ושימוש ברקע עם שכבת לוגו שקוף במקום.</string>
@@ -1280,6 +1304,7 @@
     <string name="mdblist_rate_limited">מגבלת הבקשות של MDBList מוצתה. הסנכרון יתחדש לאחר איפוס המגבלה.</string>
     <string name="mdblist_revoke_failed">הניתוק בוצע במכשיר זה. כדי לבטל את הגישה לגמרי, יש להסיר את האפליקציה בהגדרות חשבון ה-MDBList.</string>
     <string name="mdblist_title">דירוגי MDBList</string>
+    <string name="mdblist_subtitle">הגדרת הדירוגים החיצוניים שמוצגים באזור הראשי של הפרטים</string>
     <string name="mdblist_enable_title">אפשור דירוגי MDBList</string>
     <string name="mdblist_enable_subtitle">משיכת דירוגים מספקים חיצוניים במסך הפרטים</string>
     <string name="mdblist_api_key_title">מפתח API</string>
@@ -1299,6 +1324,7 @@
     <string name="mdblist_library_lists_summary">%1$d מתוך %2$d מוצגות</string>
     <string name="tracking_mdblist_features_title">תכונות MDBList</string>
     <string name="tracking_mdblist_features_subtitle">הגדרות ייעודיות ל-MDBList</string>
+
     <string name="debrid_title">שירותים מחוברים</string>
     <string name="debrid_subtitle">חיבור חשבונות לגישה לקישורים ולספרייה</string>
     <string name="debrid_experimental_notice">אינטגרציות אלו הן ניסיוניות וייתכן שיישארו, ישתנו או יוסרו בהמשך.</string>
@@ -1381,6 +1407,7 @@
     <string name="debrid_stream_release_groups_required">קבוצות שחרור נדרשות</string>
     <string name="debrid_stream_release_groups_excluded">קבוצות שחרור שהוחרגו</string>
     <string name="debrid_stream_release_groups_input_subtitle">יש להזין קבוצה אחת בכל שורה.</string>
+
     <string name="debrid_formatter_title">עורך אינטרנטי</string>
     <string name="debrid_formatter_subtitle">הגדרת תצוגת מקור, סינון ומיון ממכשיר אחר.</string>
     <string name="debrid_formatter_configure">פתיחת עורך אינטרנטי</string>
@@ -1424,6 +1451,7 @@
     <string name="streams_size">גודל %1$s</string>
     <string name="action_import">ייבוא</string>
     <string name="action_delete">מחיקה</string>
+
     <!-- Anime-Skip -->
     <string name="animeskip_title">Anime Skip</string>
     <string name="animeskip_subtitle">הגדרת מזהה לקוח Anime Skip לדילוג על הקדמות וסיומים באנימה</string>
@@ -1436,6 +1464,7 @@
     <string name="animeskip_dialog_placeholder">מזהה לקוח</string>
     <string name="animeskip_invalid_client_id">מזהה לקוח לא תקין</string>
     <string name="action_clear">ניקוי</string>
+
     <string name="tmdb_title">העשרת TMDB</string>
     <string name="tmdb_subtitle">בחירת שדות המטא-דאטה שיגיעו מ-TMDB</string>
     <string name="tmdb_enable_title">אפשור העשרת TMDB</string>
@@ -1460,13 +1489,17 @@
     <string name="tmdb_networks_subtitle">רשתות עם לוגואים מ-TMDB</string>
     <string name="tmdb_episodes_title">פרקים</string>
     <string name="tmdb_episodes_subtitle">כותרות פרקים, סקירות, תמונות ממוזערות ומשך מ-TMDB</string>
+    <string name="tmdb_season_posters_title">פוסטרים של עונות</string>
+    <string name="tmdb_season_posters_subtitle">פוסטרים של עונות מ-TMDB ללשוניות העונות בדף הפרטים</string>
     <string name="tmdb_trailers_title">טריילרים</string>
     <string name="tmdb_trailers_subtitle">טריילרים אפשריים מתוך סרטוני TMDB עבור אזור הטריילר בעמוד הפרטים</string>
     <string name="tmdb_more_like_this_title">עוד כמו זה</string>
     <string name="tmdb_more_like_this_subtitle">תמונות רקע להמלצות TMDB בעמוד הפרטים</string>
     <string name="tmdb_collections_title">אוספים</string>
     <string name="tmdb_collections_subtitle">אוספי סרטים TMDB לפי סדר יציאה</string>
+
     <string name="tmdb_language_dialog_title">שפת TMDB</string>
+
     <string name="trakt_description">סנכרון רשימת הצפייה, ההתקדמות, המשך הצפייה, הסקרובלינג והרשימות האישיות עם Trakt.</string>
     <string name="trakt_connected_as">מחוברים בתור %1$s</string>
     <string name="trakt_awaiting_instruction">יש לעבור אל trakt.tv/activate ולהזין את הקוד:</string>
@@ -1517,6 +1550,7 @@
     <string name="trakt_cw_window_subtitle">בחירת היקף פעילות ה-Trakt שתופיע בהמשך צפייה.</string>
     <string name="trakt_all_history">כל ההיסטוריה</string>
     <string name="trakt_days_format">%1$d ימים</string>
+
     <string name="debug_title">ניפוי שגיאות</string>
     <string name="debug_subtitle">כלי מפתחים ודגלי פיצ׳רים (גרסאות debug בלבד)</string>
     <string name="debug_section_popup">בדיקת Popup / Dialog</string>
@@ -1556,6 +1590,7 @@
     <string name="debug_generate_library_placeholder">מספר פריטים</string>
     <string name="debug_generate_library_button">יצירה</string>
     <string name="debug_generating_library">יוצר…</string>
+
     <string name="profile_title">פרופילים</string>
     <string name="profile_subtitle">ניהול פרופילי המשתמש שבחשבון זה</string>
     <string name="profile_manage_button">ניהול פרופילים</string>
@@ -1648,6 +1683,13 @@
     <string name="addon_installing">מתקין</string>
     <string name="addon_install_btn">התקנה</string>
     <string name="addon_install_success">%1$s הותקן</string>
+    <string name="addon_tracking_consent_title">תוסף מעקב</string>
+    <string name="addon_tracking_consent_body">%1$s הוא תוסף מעקב. Notflix תשלח אליו את הפעילות שלך: מה שמופעל, מושהה ומופסק יחד עם מיקום ההפעלה, מה שנוסף לספרייה שלך או מוסר ממנה, ומה שסומן כנצפה או כלא נצפה. הנתונים האלה יוצאים מ-Notflix ומטופלים על ידי מפתח התוסף ועל ידי השירות שאליו הוא מתחבר.</string>
+    <string name="addon_tracking_consent_checkbox">הסכמה לשיתוף פעילות הצפייה והספרייה שלי עם התוסף הזה</string>
+    <string name="addon_tracking_consent_checked">מסומן</string>
+    <string name="addon_tracking_consent_unchecked">לא מסומן</string>
+    <string name="addon_tracking_consent_cancel">ביטול</string>
+    <string name="addon_tracking_consent_install">התקנה</string>
     <string name="addon_error_invalid_url">יש להזין כתובת תוסף תקינה</string>
     <string name="addon_error_invalid_scheme">כתובת התוסף חייבת להתחיל ב-http או https</string>
     <string name="addon_installed_section">מותקן</string>
@@ -1685,6 +1727,7 @@
     <string name="addon_confirm_total_addons">סה״כ תוספים: %1$d</string>
     <string name="addon_confirm_total_catalogs">סה״כ קטלוגים: %1$d</string>
     <string name="addon_catalogs_types">קטלוגים: %1$d - סוגים: %2$s</string>
+
     <string name="catalog_order_title">סידור מחדש של קטלוגי הבית</string>
     <string name="catalog_order_subtitle">קובע את סדר שורות הקטלוג בבית (קלאסי + מודרני + רשת).</string>
     <string name="catalog_order_follow_addons">לפי סדר התוספים</string>
@@ -1743,6 +1786,7 @@
     <string name="stream_player_external">חיצוני</string>
     <string name="stream_filter_all">הכול</string>
     <string name="stream_episode_label">S%1$d E%2$d</string>
+
     <string name="player_no_external_player">לא נמצא נגן חיצוני</string>
     <string name="player_loading_preparing">בהכנה…</string>
     <string name="player_loading_detecting_format">מזהה פורמט…</string>
@@ -1771,6 +1815,7 @@
     <string name="subtitle_timing_press_back_cancel">יש לבחור את השורה שנשמעה בזמן הלחיצה על \"סנכרון\". לביטול, יש ללחוץ חזרה.</string>
     <string name="subtitle_timing_captured_at">נקלט ב-%1$s</string>
     <string name="subtitle_timing_capturing">קולט…</string>
+
     <!-- ParentalGuideOverlay -->
     <string name="parental_nudity">עירום</string>
     <string name="parental_violence">אלימות</string>
@@ -1828,10 +1873,12 @@
     <string name="stream_info_subtitle_source_addon">תוסף</string>
     <string name="stream_info_subtitle_source_embedded">מוטמע</string>
     <string name="stream_info_player_engine">מנוע נגן</string>
+
     <string name="sources_title">מקורות</string>
     <string name="sources_close">סגירה</string>
     <string name="sources_playing">מנגן</string>
     <string name="sources_no_streams">לא נמצאו מקורות. לכו לקולנוע.</string>
+
     <string name="episodes_panel_close">סגירה</string>
     <string name="episodes_panel_back">חזרה</string>
     <string name="episodes_panel_no_streams">לא נמצאו מקורות. לכו לקולנוע.</string>
@@ -1847,6 +1894,7 @@
     <string name="player_aspect_tunneling_unavailable">לא זמין במהלך הפעלה במצב tunneling</string>
     <string name="player_aspect_mode_slight_zoom">זום קל</string>
     <string name="player_aspect_mode_cinema_zoom">זום קולנוע</string>
+
     <string name="audio_dialog_title">שמע</string>
     <string name="audio_delay_label">השהיית שמע</string>
     <string name="audio_delay_range">טווח: &#x200E;%1$.2f שנ׳ עד &#x200E;%2$.2f שנ׳</string>
@@ -1869,6 +1917,7 @@
     <string name="audio_downmix_lfe_level_off">כבוי</string>
     <string name="audio_downmix_lfe_level_half">50%</string>
     <string name="audio_downmix_lfe_level_full">100%</string>
+
     <string name="subtitle_dialog_title">כתוביות</string>
     <string name="subtitle_loading_addon">הכתוביות מהתוספים נטענות…</string>
     <string name="subtitle_no_subtitles_found">לא נמצאו כתוביות</string>
@@ -1903,6 +1952,7 @@
     <string name="pause_cast_label">שחקנים</string>
     <string name="pause_back_to_details">חזרה לפרטים</string>
     <string name="pause_as_character">בתפקיד %1$s</string>
+
     <!-- PostPlayOverlay -->
     <string name="next_episode_label">הפרק הבא</string>
     <string name="next_episode_finding_source">מחפש מקור…</string>
@@ -2059,6 +2109,10 @@
     <string name="library_status_dropped">ננטש</string>
     <string name="library_syncing_library">מסנכרן ספרייה…</string>
     <string name="library_type_all">הכול</string>
+    <string name="library_empty_title">אין פריטים להצגה</string>
+    <string name="library_empty_local_hint">יש לשנות את המסננים או להתחיל לשמור מועדפים כדי לראות אותם כאן</string>
+    <string name="library_empty_trakt_hint">יש לשנות את המסננים או להשתמש ב-+ בדף הפרטים כדי להוסיף פריטים לרשימת הצפייה או לרשימות</string>
+    <string name="library_empty_simkl_hint">יש לשנות את המסננים או להשתמש ב-+ בדף הפרטים כדי להוסיף פריטים לסטטוס ב-Simkl</string>
     <string name="library_empty_trakt_not_auth_title">Trakt לא מחובר</string>
     <string name="library_empty_trakt_not_auth_subtitle">יש לחבר את חשבון ה-Trakt בהגדרות כדי לצפות בספריית ה-Trakt</string>
     <string name="library_empty_simkl_not_auth_title">Simkl לא מחובר</string>
@@ -2092,9 +2146,11 @@
     <string name="cloud_library_type_usenet">Usenet</string>
     <string name="cloud_library_type_web">אינטרנט</string>
     <string name="cloud_library_type_files">קבצים</string>
+
     <!-- Cloud library repository errors -->
     <string name="cloud_library_error_provider_unavailable">ספריית הענן אינה זמינה עבור %1$s.</string>
     <string name="cloud_library_error_disabled">ספריית הענן מושבתת</string>
+
     <!-- AccountSettingsContent -->
     <string name="account_loading">טוען…</string>
     <string name="account_sync_description">סנכרון הספרייה, התקדמות הצפייה, התוספים והפלאגינים שלך בין מכשירים.</string>
@@ -2117,6 +2173,7 @@
     <string name="account_signed_in_as">מחוברים בתור</string>
     <string name="account_generate_sync_signed_in_desc">יצירת קוד כדי שמכשירים אחרים יוכלו להסתנכרן עם החשבון הזה.</string>
     <string name="account_unknown_device">מכשיר לא ידוע</string>
+
     <string name="auth_signin_title">התחברות</string>
     <string name="auth_signin_tv_disabled">הזנת אימייל/סיסמה בטלוויזיה מושבתת. יש להמשיך עם כניסת קוד QR.</string>
     <string name="auth_signin_qr_btn">המשך עם קוד QR</string>
@@ -2183,6 +2240,7 @@
     <string name="auth_qr_back">חזרה</string>
     <string name="auth_qr_terms_prefix">בהרשמה / התחברות, ניתנת הסכמה ל</string>
     <string name="auth_qr_terms_link">תנאי השימוש</string>
+
     <string name="sync_generate_title">יצירת קוד סנכרון</string>
     <string name="sync_generate_subtitle">יש ליצור סיסמה להגנה על קוד הסנכרון. ניתן לשתף את הקוד עם המכשירים האחרים.</string>
     <string name="sync_generate_code_label">קוד הסנכרון שלך</string>
@@ -2192,6 +2250,7 @@
     <string name="sync_generate_pin_placeholder">סיסמה</string>
     <string name="sync_generate_generating">יוצר…</string>
     <string name="sync_generate_code_btn">יצירת קוד</string>
+
     <string name="sync_claim_title">קישור מכשיר</string>
     <string name="sync_claim_subtitle">הזנת קוד הסנכרון והסיסמה מהמכשיר האחר שלך, לקישור מכשיר זה.</string>
     <string name="sync_claim_success">המכשיר קושר בהצלחה! התוספים והפלאגינים שלך יסונכרנו עכשיו.</string>
@@ -2201,6 +2260,7 @@
     <string name="sync_claim_pin_label">סיסמה</string>
     <string name="sync_claim_pin_placeholder">סיסמה</string>
     <string name="sync_claim_linking">מקשר…</string>
+
     <string name="plugin_readonly_notice">הפרופיל משתמש בפלאגינים של הפרופיל הראשי ולא ניתן לשנותם</string>
     <string name="plugin_repositories_section">מאגרים (%1$d)</string>
     <string name="plugin_providers_section">ספקים (%1$d)</string>
@@ -2243,6 +2303,7 @@
     <string name="plugin_test_no_results">לא נמצאו תוצאות</string>
     <string name="plugin_test_found_streams">נמצאו %1$d מקורות</string>
     <string name="plugin_version">גרסה %1$s</string>
+
     <string name="profile_selection_title">מי צופה?</string>
     <string name="profile_selection_subtitle">בחירת פרופיל להמשך</string>
     <string name="profile_selection_hint">לחיצה ממושכת לניהול הפרופיל</string>
@@ -2253,18 +2314,23 @@
     <string name="profile_delete_confirm_subtitle">פעולה זו תמחק לצמיתות את הפרופיל וכל הנתונים שלו כולל ספרייה, היסטוריית צפייה והגדרות תוסף. לא ניתן לבטל פעולה זו.</string>
     <string name="profile_delete_btn">מחיקת פרופיל</string>
     <string name="profile_saving">שומר…</string>
+
     <string name="cast_detail_error">משהו השתבש</string>
     <string name="cast_detail_retry">ניסיון נוסף</string>
     <string name="cast_detail_filmography">פילמוגרפיה</string>
+    <string name="cast_detail_filter_all">הכול</string>
     <string name="cast_detail_born">תאריך לידה: %1$s</string>
     <string name="cast_detail_born_died">%1$s — †%2$s</string>
     <string name="cast_detail_age">גיל %1$d</string>
+
     <string name="catalog_see_all_from">מ-%1$s</string>
     <string name="catalog_see_all_empty_title">אין פריטים זמינים</string>
     <string name="catalog_see_all_empty_subtitle">אפשר לנסות קטלוג אחר או לחזור מאוחר יותר</string>
+
     <string name="layout_selection_welcome">ברוכים הבאים ל-Notflix</string>
     <string name="layout_selection_subtitle">בחירת פריסת מסך הבית</string>
     <string name="layout_selection_continue">המשך</string>
+
     <string name="update_title">עדכון אפליקציה</string>
     <string name="update_available">עדכון זמין</string>
     <string name="update_download">הורדה</string>
@@ -2283,11 +2349,13 @@
     <string name="account_linked_devices">מכשירים מקושרים (%1$d)</string>
     <string name="account_no_linked_devices">אין מכשירים מקושרים</string>
     <string name="account_unlink">ביטול קישור</string>
+
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">טוען דירוגי פרקים…</string>
     <string name="ratings_unavailable">דירוגי פרקים אינם זמינים.</string>
     <string name="ratings_load_error">לא ניתן לטעון דירוגי פרקים.</string>
     <string name="ratings_season_summary">עונה %1$d - %2$d פרקים</string>
+
     <!-- SearchDiscoverSection -->
     <string name="discover_title">גילוי</string>
     <string name="discover_load_more">טעינת עוד פריטים</string>
@@ -2301,8 +2369,11 @@
     <string name="discover_empty_no_catalog_subtitle">בחירת קטלוג לגלישה</string>
     <string name="discover_empty_no_content_title">לא נמצא תוכן</string>
     <string name="discover_empty_no_content_subtitle">אפשר לנסות ז׳אנר או קטלוג אחר</string>
+
     <!-- AddonManagerScreen -->
+
     <!-- PluginScreen -->
+
     <!-- ProfileSettingsContent -->
 
     <!-- PlaybackAudioSettings -->
@@ -2323,6 +2394,8 @@
 
     <string name="update_waiting_for_stable">הגרסה היציבה הבאה תתקבל כשתהיה זמינה</string>
     <string name="update_download_complete">ההורדה הושלמה. מוכן להתקנה.</string>
+    <string name="update_ready_closes">ההורדה הושלמה. האפליקציה נסגרת בזמן התקנת העדכון, ויכול לקחת כדקה. יש לפתוח אותה שוב לאחר מכן.</string>
+    <string name="update_ready_closes_and_reopens">ההורדה הושלמה. האפליקציה נסגרת בזמן התקנת העדכון ונפתחת מחדש מעצמה, ויכול לקחת כדקה.</string>
     <string name="update_installed_automatically">עודכן אוטומטית כשהמכשיר היה במצב סרק</string>
     <string name="update_close">סגירה</string>
     <string name="update_open_settings">פתיחת הגדרות</string>
@@ -2332,10 +2405,12 @@
     <string name="update_optimized_install_message_reopens">כשההתקנה המותאמת מופעלת, האפליקציה נסגרת בזמן ש-Android מתקין ומבצע אופטימיזציה לעדכון, ואי אפשר לפתוח אותה עד שהתהליך מסתיים. זה יכול לקחת כדקה. זה תקין: האפליקציה נפתחת שוב מעצמה בסיום.</string>
     <string name="update_use_system_installer">שימוש במתקין של Android ללא אופטימיזציה</string>
     <string name="update_ignore">התעלמות</string>
+
     <!-- Update flow errors -->
     <string name="update_error_check_failed">בדיקת העדכון נכשלה</string>
     <string name="update_error_download_failed">ההורדה נכשלה</string>
     <string name="update_error_apk_missing">הקובץ שהורד חסר</string>
+
     <!-- Profile PIN errors -->
     <string name="profile_pin_save_error">לא ניתן היה לשמור את הסיסמה. כדאי לנסות שוב.</string>
     <string name="profile_pin_locked">הפרופיל נעול. כדאי לנסות שוב בעוד %1$d שנ׳.</string>
@@ -2343,20 +2418,32 @@
     <string name="profile_pin_verify_error">לא ניתן היה לאמת את הסיסמה. כדאי לנסות שוב.</string>
     <string name="profile_pin_incorrect">הסיסמה הנוכחית שגויה.</string>
     <string name="profile_pin_current_required">לפרופיל זה יש כבר סיסמה. יש להזין את הסיסמה הנוכחית כדי לשנות אותה.</string>
+
     <!-- Account Screen -->
+
     <!-- Sync screens -->
+
     <!-- Search -->
     <string name="discover_disabled_title">גילוי מושבת</string>
     <string name="discover_disabled_subtitle">הפעלת גילוי בהגדרות התצוגה</string>
+
     <!-- Library -->
+
     <!-- Error messages (shared) -->
     <string name="error_network_required">נדרש חיבור ל-Wi-Fi או לאינטרנט כדי להשתמש בתכונה זו</string>
     <string name="error_server_ports_unavailable">לא ניתן היה להפעיל את השרת. כל היציאות בשימוש.</string>
+
     <!-- Plugin errors -->
     <string name="plugin_repo_added_with_providers">התווסף %1$s עם %2$d ספקים</string>
     <string name="plugin_repo_removed">המאגר הוסר</string>
     <string name="plugin_repo_refreshed">המאגר רוענן</string>
+    <string name="plugin_repo_delete_confirm_title">למחוק את המאגר?</string>
+    <string name="plugin_repo_delete_confirm_message">האם למחוק אותו?</string>
+    <string name="plugin_repo_delete_no">לא</string>
+    <string name="plugin_repo_delete_yes">כן</string>
+
     <!-- Trakt errors -->
+
     <string name="trakt_error_code_expired">קוד המכשיר פג תוקף. יש להתחיל מחדש.</string>
     <string name="trakt_error_code_used">קוד המכשיר כבר נוצל. יש להתחיל מחדש.</string>
     <string name="trakt_error_denied">האימות נדחה ב-Trakt.</string>
@@ -2379,18 +2466,26 @@
     <string name="trakt_status_rate_limited_slowing_polling">קצב מוגבל, מאט את הבדיקה…</string>
     <string name="trakt_user_fallback">משתמש Trakt</string>
     <string name="trakt_error_failed_start">התחלת אימות Trakt נכשלה</string>
+
     <!-- General errors -->
     <string name="error_unknown">שגיאה לא ידועה</string>
     <string name="addon_error_not_found">התוסף לא נמצא</string>
+
     <!-- Account errors -->
+
     <!-- Search errors -->
+
     <!-- Home errors -->
     <string name="home_error_no_catalog_addons">אין תוספי קטלוג מותקנים.</string>
+
     <!-- Player errors -->
     <string name="player_error_failed_start_torrent">התחלת הטורנט נכשלה: %1$s</string>
+
     <!-- Playback subtitle settings -->
+
     <string name="ratings_season_label">S%1$d</string>
     <string name="ratings_episode_label">E%1$d</string>
+
     <string name="cd_play">הפעלה</string>
     <string name="cd_pause">השהיה</string>
     <string name="cd_subtitles">כתוביות</string>
@@ -2414,6 +2509,7 @@
     <string name="cd_loading_logo">טוען לוגו</string>
     <string name="cd_move_up">הזזה למעלה</string>
     <string name="cd_move_down">הזזה למטה</string>
+    <string name="cd_reorder">שינוי סדר</string>
     <string name="cd_edit">עריכה</string>
     <string name="cd_delete">מחיקה</string>
     <string name="cd_qr_code">קוד QR</string>
@@ -2441,10 +2537,12 @@
     <string name="cd_collapse">כיווץ %1$s</string>
     <string name="cd_qr_login">קוד התחברות QR</string>
     <string name="cd_nuvio">Notflix</string>
+
     <string name="debug_signin_success">ההתחברות הצליחה</string>
     <string name="debug_generate_description">פריט %1$s שנוצר לצורכי דיבאג #%2$d</string>
     <string name="debug_generate_result_failed">נכשל: %1$s</string>
     <string name="debug_generate_library_result_added">נוספו %1$d פריטים לספרייה</string>
+
     <!-- Collection Management -->
     <string name="collections_header">אוספים</string>
     <string name="collections_delete_confirm_title">למחוק אוסף?</string>
@@ -2482,9 +2580,21 @@
     <string name="collections_valid_summary">%1$d אוספים, %2$d תיקיות</string>
     <string name="collections_confirm_import">אישור ייבוא</string>
     <string name="collections_folder_count">%1$d תיקיות</string>
+    <string name="collections_pinned">מוצמד</string>
+
     <!-- Collection Editor -->
     <string name="collections_editor_row_title">כותרת שורה</string>
     <string name="collections_editor_save">שמירה</string>
+    <string name="collections_editor_unsaved_title">לשמור שינויים?</string>
+    <string name="collections_editor_unsaved_subtitle">יש שינויים שלא נשמרו באוסף הזה.</string>
+    <string name="collections_editor_unsaved_incomplete_title">שינויים שלא נשמרו</string>
+    <string name="collections_editor_unsaved_missing_title_and_folder">יש להזין כותרת ולהוסיף לפחות תיקייה אחת כדי לשמור את האוסף הזה.</string>
+    <string name="collections_editor_unsaved_missing_title">יש להזין כותרת לאוסף כדי לשמור את השינויים.</string>
+    <string name="collections_editor_unsaved_missing_folder">יש להוסיף לפחות תיקייה אחת כדי לשמור את האוסף הזה.</string>
+    <string name="collections_editor_folder_unsaved_title">לשמור שינויים בתיקייה?</string>
+    <string name="collections_editor_folder_unsaved_subtitle">יש שינויים שלא נשמרו בתיקייה הזו.</string>
+    <string name="collections_editor_folder_unsaved_incomplete_title">שינויים בתיקייה שלא נשמרו</string>
+    <string name="collections_editor_folder_unsaved_missing_source">יש להוסיף לפחות מקור אחד כדי לשמור את התיקייה הזו.</string>
     <string name="collections_editor_backdrop">תמונת רקע</string>
     <string name="collections_editor_pin_above">נעיצה מעל הקטלוגים</string>
     <string name="collections_editor_pin_above_desc">הצגת אוסף זה מעל כל קטלוגי הבית הרגילים. מספר אוספים נעוצים מסודרים לפי סדר יצירת האוספים.</string>
@@ -2713,8 +2823,10 @@
     <string name="cast_error_load_details_for">לא ניתן היה לטעון פרטים עבור %1$s</string>
     <string name="tmdb_entity_error_load_named">לא ניתן היה לטעון את %1$s</string>
     <string name="tmdb_entity_error_load">לא ניתן היה לטעון נתונים מ-TMDB</string>
+
     <!-- Catalog see-all fallback -->
     <string name="catalog_see_all_title_fallback">קטלוג</string>
+
     <!-- Collection editor: emoji categories -->
     <string name="collections_editor_emoji_category_streaming">סטרימינג</string>
     <string name="collections_editor_emoji_category_genres">ז׳אנרים</string>
@@ -2755,8 +2867,10 @@
     <string name="autoplay_regex_preset_english">אנגלית</string>
     <string name="autoplay_regex_preset_no_cam_ts">ללא CAM/TS</string>
     <string name="autoplay_regex_preset_no_remux_hdr">ללא REMUX/HDR</string>
+
     <!-- Playback settings sections -->
     <string name="playback_player_internal_desc">שימוש בנגן המובנה של Notflix TV</string>
+
     <!-- Player runtime: torrent overlay + tracks -->
     <string name="player_torrent_peer_info">%1$d מקורות · %2$d עמיתים</string>
     <string name="player_torrent_buffered_status">%1$s במאגר · %2$s · %3$s</string>
@@ -2769,6 +2883,7 @@
     <string name="player_torrent_loading_status">%1$s ירדו · %2$s · %3$s</string>
     <string name="player_track_audio_fallback">שמע %1$d</string>
     <string name="player_track_subtitle_fallback">כתוביות %1$d</string>
+
     <!-- Player runtime: error recovery -->
     <string name="player_error_stream_blocked">\n\nהמקור חסום או מוגבל. כדאי לנסות מקור אחר.</string>
     <string name="player_error_stream_removed">\n\nקישור המקור פג תוקף או הוסר. כדאי לנסות מקור אחר.</string>
@@ -2787,6 +2902,7 @@
     <string name="subtitle_timing_load_lines_failed">טעינת שורות הכתוביות נכשלה.</string>
     <string name="subtitle_download_failed_http">הורדת הכתוביות נכשלה (HTTP %1$d)</string>
     <string name="subtitle_download_empty_content">הכתוביות שהורדו היו ריקות.</string>
+
     <!-- Collection import errors -->
     <string name="collections_import_error_empty_input">קלט ריק</string>
     <string name="collections_import_error_expected_array">פורמט לא תקין: צפוי מערך</string>
@@ -2804,6 +2920,7 @@
     <string name="collections_import_error_missing_tmdb_type">אוסף \"%1$s\", תיקייה \"%2$s\", מקור %3$d: חסר סוג מקור TMDB</string>
     <string name="collections_import_error_missing_trakt_list_id">אוסף \"%1$s\", תיקייה \"%2$s\", מקור %3$d: חסר מזהה רשימת Trakt</string>
     <string name="collections_import_error_json_parse">שגיאת פענוח JSON: %1$s</string>
+
     <!-- Library messages -->
     <string name="library_synced">הספרייה סונכרנה</string>
     <string name="library_error_refresh_failed">ריענון הספרייה נכשל</string>
@@ -2870,6 +2987,7 @@
     <string name="cd_simkl_qr">קוד QR להפעלת Simkl</string>
     <string name="cd_simkl_logo">לוגו Simkl</string>
     <string name="trakt_error_mark_watched_failed">נכשל בסימון כנצפה ב-Trakt (%1$d)</string>
+
     <!-- Detail / poster options errors -->
     <string name="detail_error_update_library_failed">נכשל בעדכון הספרייה</string>
     <string name="detail_error_load_lists_failed">נכשל בטעינת הרשימות</string>
@@ -2878,9 +2996,11 @@
     <string name="detail_error_update_episode_watched_failed">עדכון סטטוס הצפייה בפרק נכשל</string>
     <string name="poster_options_error_load_lists_failed">טעינת הרשימות נכשלה</string>
     <string name="poster_options_error_update_lists_failed">עדכון הרשימות נכשל</string>
+
     <!-- Search errors -->
     <string name="search_error_load_addons_failed">טעינת התוספים נכשלה</string>
     <string name="search_error_failed">החיפוש נכשל</string>
+
     <!-- Stream / TMDB / addons fallbacks -->
     <string name="stream_unknown">מקור לא ידוע</string>
     <string name="stream_embedded_group">מקורות מוטמעים</string>
@@ -2889,6 +3009,7 @@
     <string name="web_tmdb_company_fallback">חברת הפקה TMDB %1$d</string>
     <string name="web_tmdb_collection_fallback">אוסף TMDB %1$d</string>
     <string name="web_error_invalid_request_body">גוף הבקשה לא תקין</string>
+
     <!-- Subtitle preferred language fallback -->
 
     <!-- Supporters / contributors / sponsors errors -->
@@ -2902,20 +3023,25 @@
     <!-- Contributor role badges -->
     <string name="contributor_role_translator">תרגום</string>
     <string name="contributor_role_maintainer">תחזוקה</string>
+
     <!-- Network / safe API errors -->
     <string name="network_error_empty_response_body">גוף תגובה ריק</string>
     <string name="network_error_unknown">אירעה שגיאה לא ידועה</string>
+
     <!-- Network settings: fast.com errors -->
     <string name="network_fast_error_script_path_missing">fast.com: נתיב הסקריפט לא נמצא</string>
     <string name="network_fast_error_token_missing">fast.com: האסימון לא נמצא בחבילה</string>
+
     <!-- Torrent service errors -->
     <string name="torrent_error_start_timeout">הטורנט לא התחיל תוך %1$d שניות</string>
+
     <!-- Player runtime: stream / external link errors -->
     <string name="player_torrent_starting_engine">מפעיל מנוע P2P…</string>
     <string name="player_stream_error_invalid_external_url">כתובת חיצונית לא תקינה</string>
     <string name="player_stream_error_open_external_link_failed">לא ניתן לפתוח קישור חיצוני</string>
     <string name="player_stream_error_invalid_url">כתובת מקור לא תקינה</string>
     <string name="player_stream_error_missing_content_type">חסר סוג תוכן</string>
+
     <!-- Meta repository: addon detail error fragments -->
     <string name="meta_error_detail_no_metadata_for_id">לא החזיר מטא-דאטה עבור מזהה זה</string>
 
@@ -2927,14 +3053,18 @@
     <string name="stream_error_detail_addon_cleartext_blocked">התוסף משתמש בחיבור HTTP לא מאובטח שנחסם על ידי Android</string>
     <string name="stream_error_detail_addon_request_failed">בקשת התוסף נכשלה</string>
     <string name="stream_error_fetch_failed">משיכת המקורות נכשלה</string>
+
     <!-- Trakt: paginated fetch + comments -->
     <string name="trakt_library_error_paginated_fetch_failed">משיכת הנתונים המפוצלת מ-Trakt נכשלה (%1$d)</string>
+
     <!-- Home: poster long-press list picker errors -->
     <string name="home_poster_lists_error_load_failed">טעינת הרשימות נכשלה</string>
     <string name="home_poster_lists_error_update_failed">עדכון הרשימות נכשל</string>
+
     <!-- Profile selection: PIN overlay messages -->
     <string name="profile_pin_saved_for_profile">הסיסמה נשמרה עבור %1$s.</string>
     <string name="profile_pin_lock_removed_for_profile">נעילת הסיסמה הוסרה עבור %1$s.</string>
+
     <!-- Trakt: Related / comments / list items error fallbacks -->
     <string name="trakt_related_error_request_failed">בקשת התוכן הקשור מ-Trakt נכשלה</string>
     <string name="trakt_comments_error_request_failed">בקשת התגובות מ-Trakt נכשלה</string>
@@ -2988,6 +3118,7 @@
     <string name="debrid_picker_required_release_groups_subtitle">הצגת קבוצות שחרור שנבחרו בלבד.</string>
     <string name="debrid_picker_excluded_release_groups_title">קבוצות שחרור מוחרגות</string>
     <string name="debrid_picker_excluded_release_groups_subtitle">הסתרת קבוצות שחרור שנבחרו.</string>
+
     <!-- Debrid: selection count + size range labels -->
     <string name="debrid_selection_count_any">הכול</string>
     <plurals name="debrid_selection_count_value">
@@ -2998,11 +3129,14 @@
     <string name="debrid_size_range_up_to">עד %1$dGB</string>
     <string name="debrid_size_range_min_plus">%1$dGB+</string>
     <string name="debrid_size_range_min_max">%1$d-%2$dGB</string>
+
     <!-- Subtitle selection: unknown language fallback -->
     <string name="subtitle_language_unknown">לא ידוע</string>
+
     <!-- External playback keep-alive service -->
     <string name="external_playback_notification_text">מתבצעת הפעלה בנגן חיצוני</string>
     <string name="external_playback_channel_description">שומר את האפליקציה פעילה במהלך הפעלה בנגן חיצוני</string>
+
     <!-- Web config page: Direct Debrid formatter -->
     <string name="web_debrid_title">הגדרות Direct Debrid</string>
     <string name="web_debrid_intro_title">התאמה אישית של מקורות Debrid</string>
@@ -3022,10 +3156,12 @@
     <string name="web_debrid_preset_detailed">הגדרה מוכנה מפורטת</string>
     <string name="web_debrid_save_settings">שמירת הגדרות</string>
     <string name="web_debrid_status_load_error">לא ניתן היה לטעון את הגדרות ה-Debrid</string>
+
     <!-- Web config pages: shared save status -->
     <string name="web_status_saving">שומר…</string>
     <string name="web_status_saved_streams">נשמר. זרמים חדשים ישתמשו בהגדרות אלה.</string>
     <string name="web_status_could_not_save">לא ניתן היה לשמור</string>
+
     <!-- Web config page: stream badge import status -->
     <string name="web_stream_badge_importing">מייבא…</string>
     <string name="web_stream_badge_imported">כתובת URL של התג יובאה.</string>
@@ -3035,6 +3171,7 @@
     <string name="web_stream_badge_error_url_required">יש להזין כתובת URL של JSON לתג.</string>
     <string name="web_stream_badge_error_url_scheme">כתובת ה-URL של התג חייבת להתחיל ב-http:// או ב-https://.</string>
     <string name="web_stream_badge_error_import_limit">ניתן לייבא עד %1$d כתובות URL של תגים.</string>
+
     <!-- Playback — Buffer & Network settings -->
     <string name="playback_section_buffer_network">אגירת נתונים ורשת</string>
     <string name="playback_section_buffer_network_desc">כמה תוכן לשמור בזיכרון וכיצד למשוך מקורות.</string>
@@ -3089,6 +3226,7 @@
     <string name="playback_net_connection_count_sub">מספר חיבורי TCP מקבילים. יותר = הורדה מהירה יותר, אבל גם יותר עומס על המכשיר.</string>
     <string name="playback_net_chunk_size">גודל מקטע</string>
     <string name="playback_net_chunk_size_sub">גודל החלקים שמורדים בכל פעם. אין צורך לשנות בדרך כלל.</string>
+
     <!-- Playback diagnostics card -->
     <string name="diag_last_playback_title">אבחון ההפעלה האחרונה</string>
     <string name="diag_no_data">אין עדיין נתוני הפעלה. יש להפעיל תוכן ולחזור לכאן כדי לראות את פרטי החלטת DV להפעלה זו.</string>
@@ -3134,8 +3272,10 @@
     <string name="diag_value_off">כבוי</string>
     <string name="diag_value_conversions_fmt">%1$d מתוך %2$d הצליחו</string>
     <string name="diag_value_never_rendered">מעולם לא הוצג</string>
+
     <!-- Player errors -->
     <string name="player_error_play_stream_failed">הפעלת הסטרים שנבחר נכשלה</string>
+
     <!-- Size and speed units -->
     <string name="unit_size_b">%1$d B</string>
     <string name="unit_size_kb">%1$s KB</string>
@@ -3144,11 +3284,13 @@
     <string name="unit_speed_b_s">%1$d B/s</string>
     <string name="unit_speed_kb_s">%1$s KB/s</string>
     <string name="unit_speed_mb_s">%1$s MB/s</string>
+
     <!-- Misc fallbacks -->
     <string name="playback_estimated_memory_usage">שימוש משוער בזיכרון: &#x200E;%1$d / %2$d MB</string>
     <string name="profile_default_name">פרופיל %1$d</string>
     <string name="detail_tmdb_fallback_title">TMDB %1$d</string>
     <string name="collections_editor_tmdb_collection_fallback">אוסף TMDB %1$d</string>
+
     <!-- Stream Throughput Speed & Chunk Diagnostic Test -->
     <string name="stream_test_section_header">אבחון תפוקת מקור</string>
     <string name="stream_test_card_title">הרצת בדיקת מהירות על המקור האחרון שהופעל</string>
@@ -3197,6 +3339,7 @@
     <string name="shuffle_save_failed">לא ניתן היה לעדכן את הערבוב. כדאי לנסות שוב.</string>
     <string name="shuffle_change_selection">בחירת פרקים</string>
     <string name="shuffle_badge">ערבוב פרקים פעיל</string>
+
     <!-- Subtitle AutoSync -->
     <string name="autosync_setting_title">סנכרון אוטומטי של כתוביות</string>
     <string name="autosync_setting_description">התאמת התזמון של כתוביות התוסף שנבחרו לתזמון הכתוביות המוטמעות בסרטון.</string>
@@ -3207,8 +3350,27 @@
     <string name="autosync_thorough_title">חיפוש יסודי בסנכרון אוטומטי</string>
     <string name="autosync_thorough_description">השוואה מתמשכת מול כתוביות ורצועות מוטמעות נוספות לקבלת התאמה קרובה יותר לפני הסנכרון. כשהאפשרות כבויה, נעשה שימוש בהתאמה החזקה הראשונה שנמצאה, מוקדם יותר. מוחלות רק התאמות ודאיות.</string>
     <string name="autosync_label_synced">מסונכרן אוטומטית</string>
+    <string name="autosync_status_title">סטטוס סנכרון אוטומטי</string>
+    <string name="autosync_status_synced">מסונכרן</string>
+    <string name="autosync_status_not_needed">לא נדרש</string>
+    <string name="autosync_status_in_progress">בתהליך</string>
+    <string name="autosync_status_no_fit">ייתכן שאינו תואם</string>
+    <string name="autosync_status_no_reference">אין כתוביות מוטמעות</string>
+    <string name="autosync_status_failed">נכשל</string>
     <string name="stream_resume_from_time">המשך מ-%1$s</string>
     <string name="stream_resume_from_percent">המשך מ-%1$d%%</string>
+    <string name="settings_home_screen_rows">שורות במסך הבית</string>
+    <string name="settings_home_screen_rows_subtitle">בחרו את סדר השורות במסך הבית</string>
+    <string name="player_disc_titles">כותרות הדיסק</string>
+    <string name="player_disc_title_feature">סרט ראשי · %1$d דק׳</string>
+    <string name="player_disc_title_extra">תוספת · %1$d דק׳</string>
+    <string name="player_disc_title_subtitles">כתוביות %1$s</string>
+    <string name="player_disc_title_failed">לא ניתן היה להפעיל את הכותרת הזו</string>
+    <plurals name="player_disc_title_clips">
+        <item quantity="one">קטע אחד</item>
+        <item quantity="two">שני קטעים</item>
+        <item quantity="other">%d קטעים</item>
+    </plurals>
     <string name="autoplay_priority_audio_languages_title">שפות שמע</string>
     <string name="autoplay_priority_audio_languages_desc">בחרו שפה אחת או יותר. אם לא נבחרה שפה, כל שפה תתקבל.</string>
     <string name="autoplay_priority_audio_languages_any">כל שפה</string>
@@ -3284,66 +3446,6 @@
     <string name="notflix_billboard_play_description">הפעל %1$s</string>
     <string name="notflix_billboard_info_description">מידע נוסף: %1$s</string>
     <string name="notflix_billboard_select">בחר כותרת %1$d מתוך %2$d</string>
-    <string name="about_update_optimize_install_title">אופטימיזציית עדכונים בזמן ההתקנה</string>
-    <string name="about_update_optimize_install_subtitle">הפעלה ראשונה מהירה יותר לאחר עדכון, אך האפליקציה נסגרת למשך כדקה בזמן ההתקנה. יש לכבות כדי להשתמש במקום זאת במסך ההתקנה של Android.</string>
-    <string name="sub_outline_width">עובי המתאר</string>
-    <string name="layout_trailer_subtitles">כתוביות בטריילר</string>
-    <string name="layout_trailer_subtitles_sub">הצגת כתוביות בטריילרים בשפת הכתוביות המועדפת שלך, כשזמין.</string>
-    <string name="layout_trailer_continue_in_details">המשך הטריילר בדף הפרטים</string>
-    <string name="layout_trailer_continue_in_details_sub">המשך הפעלת הטריילר בעת פתיחת דף הפרטים.</string>
-    <string name="layout_trailer_hero_media_no_expand">מדיית האזור הראשי (ללא הרחבה)</string>
-    <string name="mdblist_subtitle">הגדרת הדירוגים החיצוניים שמוצגים באזור הראשי של הפרטים</string>
-    <string name="tmdb_season_posters_title">פוסטרים של עונות</string>
-    <string name="tmdb_season_posters_subtitle">פוסטרים של עונות מ-TMDB ללשוניות העונות בדף הפרטים</string>
-    <string name="addon_tracking_consent_title">תוסף מעקב</string>
-    <string name="addon_tracking_consent_body">%1$s הוא תוסף מעקב. Notflix תשלח אליו את הפעילות שלך: מה שמופעל, מושהה ומופסק יחד עם מיקום ההפעלה, מה שנוסף לספרייה שלך או מוסר ממנה, ומה שסומן כנצפה או כלא נצפה. הנתונים האלה יוצאים מ-Notflix ומטופלים על ידי מפתח התוסף ועל ידי השירות שאליו הוא מתחבר.</string>
-    <string name="addon_tracking_consent_checkbox">הסכמה לשיתוף פעילות הצפייה והספרייה שלי עם התוסף הזה</string>
-    <string name="addon_tracking_consent_checked">מסומן</string>
-    <string name="addon_tracking_consent_unchecked">לא מסומן</string>
-    <string name="addon_tracking_consent_cancel">ביטול</string>
-    <string name="addon_tracking_consent_install">התקנה</string>
-    <string name="library_empty_title">אין פריטים להצגה</string>
-    <string name="library_empty_local_hint">יש לשנות את המסננים או להתחיל לשמור מועדפים כדי לראות אותם כאן</string>
-    <string name="library_empty_trakt_hint">יש לשנות את המסננים או להשתמש ב-+ בדף הפרטים כדי להוסיף פריטים לרשימת הצפייה או לרשימות</string>
-    <string name="library_empty_simkl_hint">יש לשנות את המסננים או להשתמש ב-+ בדף הפרטים כדי להוסיף פריטים לסטטוס ב-Simkl</string>
-    <string name="cast_detail_filter_all">הכול</string>
-    <string name="update_ready_closes">ההורדה הושלמה. האפליקציה נסגרת בזמן התקנת העדכון, ויכול לקחת כדקה. יש לפתוח אותה שוב לאחר מכן.</string>
-    <string name="update_ready_closes_and_reopens">ההורדה הושלמה. האפליקציה נסגרת בזמן התקנת העדכון ונפתחת מחדש מעצמה, ויכול לקחת כדקה.</string>
-    <string name="plugin_repo_delete_confirm_title">למחוק את המאגר?</string>
-    <string name="plugin_repo_delete_confirm_message">האם למחוק אותו?</string>
-    <string name="plugin_repo_delete_no">לא</string>
-    <string name="plugin_repo_delete_yes">כן</string>
-    <string name="cd_reorder">שינוי סדר</string>
-    <string name="collections_pinned">מוצמד</string>
-    <string name="collections_editor_unsaved_title">לשמור שינויים?</string>
-    <string name="collections_editor_unsaved_subtitle">יש שינויים שלא נשמרו באוסף הזה.</string>
-    <string name="collections_editor_unsaved_incomplete_title">שינויים שלא נשמרו</string>
-    <string name="collections_editor_unsaved_missing_title_and_folder">יש להזין כותרת ולהוסיף לפחות תיקייה אחת כדי לשמור את האוסף הזה.</string>
-    <string name="collections_editor_unsaved_missing_title">יש להזין כותרת לאוסף כדי לשמור את השינויים.</string>
-    <string name="collections_editor_unsaved_missing_folder">יש להוסיף לפחות תיקייה אחת כדי לשמור את האוסף הזה.</string>
-    <string name="collections_editor_folder_unsaved_title">לשמור שינויים בתיקייה?</string>
-    <string name="collections_editor_folder_unsaved_subtitle">יש שינויים שלא נשמרו בתיקייה הזו.</string>
-    <string name="collections_editor_folder_unsaved_incomplete_title">שינויים בתיקייה שלא נשמרו</string>
-    <string name="collections_editor_folder_unsaved_missing_source">יש להוסיף לפחות מקור אחד כדי לשמור את התיקייה הזו.</string>
-    <string name="autosync_status_title">סטטוס סנכרון אוטומטי</string>
-    <string name="autosync_status_synced">מסונכרן</string>
-    <string name="autosync_status_not_needed">לא נדרש</string>
-    <string name="autosync_status_in_progress">בתהליך</string>
-    <string name="autosync_status_no_fit">ייתכן שאינו תואם</string>
-    <string name="autosync_status_no_reference">אין כתוביות מוטמעות</string>
-    <string name="autosync_status_failed">נכשל</string>
-    <string name="settings_home_screen_rows">שורות במסך הבית</string>
-    <string name="settings_home_screen_rows_subtitle">בחרו את סדר השורות במסך הבית</string>
-    <string name="player_disc_titles">כותרות הדיסק</string>
-    <string name="player_disc_title_feature">סרט ראשי · %1$d דק׳</string>
-    <string name="player_disc_title_extra">תוספת · %1$d דק׳</string>
-    <string name="player_disc_title_subtitles">כתוביות %1$s</string>
-    <string name="player_disc_title_failed">לא ניתן היה להפעיל את הכותרת הזו</string>
-    <plurals name="player_disc_title_clips">
-        <item quantity="one">קטע אחד</item>
-        <item quantity="two">שני קטעים</item>
-        <item quantity="other">%d קטעים</item>
-    </plurals>
     <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
     <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
     <string name="sub_on_rewind">כתוביות בחזרה לאחור</string>

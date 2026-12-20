@@ -7,4 +7,15 @@
     <string name="iptv_keyword_recording_dialog_duplicate">Rekaman kata kunci ini sudah ada di saluran ini.</string>
     <string name="iptv_keyword_recording_dialog_invalid">Masukkan kata atau frasa dengan setidaknya satu huruf atau angka.</string>
     <string name="iptv_keyword_recording_dialog_save_failed">Tidak dapat menyimpan rekaman kata kunci. Coba lagi.</string>
+    <string name="iptv_manual_rec_schedule_a_recording">Jadwalkan Rekaman</string>
+    <string name="iptv_manual_rec_change_the_highlighted_setting">◀ ▶ ubah pengaturan yang disorot</string>
+    <string name="iptv_manual_rec_schedule">Jadwal</string>
+    <string name="iptv_manual_rec_cancel">Batal</string>
+    <string name="iptv_manual_rec_start_time">Waktu mulai</string>
+    <string name="iptv_manual_rec_recording_name">Nama rekaman</string>
+    <string name="iptv_manual_rec_repeat_on">Ulangi pada</string>
+    <string name="iptv_manual_rec_ok_ticks_a_day">OK mencentang hari</string>
+    <string name="iptv_manual_rec_new_recording">Rekaman Baru</string>
+    <string name="iptv_manual_rec_your_favorites_and_recent_channels_for_any_other">Channel favorit dan terakhirmu. Untuk channel lain, tekan lama di panduan lalu pilih Jadwalkan Rekaman.</string>
+    <string name="iptv_manual_rec_no_favorites_or_recent_channels_yet">Belum ada channel favorit atau terakhir.</string>
 </resources>

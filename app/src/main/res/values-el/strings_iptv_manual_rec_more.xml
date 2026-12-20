@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_mr_pick_days">Επιλογή ημερών</string>
+    <string name="iptv_mr_every_day">Κάθε μέρα</string>
+    <string name="iptv_mr_weekdays">Καθημερινές</string>
+    <string name="iptv_mr_weekends">Σαββατοκύριακα</string>
+    <string name="iptv_mr_today">Σήμερα</string>
+    <string name="iptv_mr_tomorrow">Αύριο</string>
+    <string name="iptv_mr_len_min">%1$d λ</string>
+    <string name="iptv_mr_len_h">%1$d ώ</string>
+    <string name="iptv_mr_len_h_min">%1$d ώ %2$d λ</string>
+    <string name="iptv_mr_repeat">Επανάληψη</string>
+    <string name="iptv_mr_day">Ημέρα</string>
+    <string name="iptv_mr_length">Διάρκεια</string>
+    <string name="iptv_mr_name">Όνομα</string>
+    <string name="iptv_mr_ends_at">Τελειώνει στις %1$s. Προστίθενται οι χρόνοι Πρόωρης έναρξης και Συνέχισης εγγραφής μετά.</string>
+    <string name="iptv_mr_need_day">Διαλέξτε τουλάχιστον μία ημέρα για επανάληψη.</string>
+    <string name="iptv_mr_time_passed">Αυτή η ώρα έχει ήδη περάσει. Διαλέξτε μεταγενέστερη ημέρα ή ώρα.</string>
+    <string name="iptv_mr_bad_time">Δεν ήταν δυνατή η ανάγνωση του \"%1$s\" ως ώρα. Δοκιμάστε 8:30 PM ή 20:30.</string>
+    <string name="iptv_mr_set">Ορισμός</string>
+</resources>

@@ -197,4 +197,10 @@
     <string name="iptv_od_moving_stop">Taşımayı Durdur</string>
     <string name="iptv_od_moving_keep">Devam Et</string>
     <string name="iptv_od_not_connected">Bağlı değil · %1$s tak</string>
+    <string name="iptv_on_demand_choose_version">Bir sürüm seçin</string>
+    <string name="iptv_on_demand_choose_version_hint">Sağlayıcında bu başlık birden fazla var.</string>
+    <string name="iptv_on_demand_search_row">\"On Demand\"</string>
+    <string name="iptv_on_demand_kind_series">"Diziler"</string>
+    <string name="iptv_on_demand_kind_movie">Film</string>
+    <string name="iptv_od_dl_folder_failed">İndirme klasörü açılamadı.</string>
 </resources>

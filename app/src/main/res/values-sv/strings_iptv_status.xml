@@ -60,4 +60,17 @@
     <string name="iptv_status_sync_too_big">\"Din Live TV-konfiguration är för stor för att spara i molnet.\"</string>
     <string name="iptv_status_sync_limit">\"För många sparningar idag. Synkroniseringen fortsätter imorgon.\"</string>
     <string name="iptv_status_sync_unreachable">\"Kunde inte nå synkroniseringen. Försöker igen.\"</string>
+    <string name="iptv_setup_sync_heading">\"Setup Sync\"</string>
+    <string name="iptv_setup_sync_keep_question">Behålla din Live TV-installation på alla dina enheter?</string>
+    <string name="iptv_setup_sync_save">Spara min installation</string>
+    <string name="iptv_setup_sync_not_now">Inte nu</string>
+    <string name="iptv_setup_sync_saved_title">Du har en sparad Live TV-installation</string>
+    <string name="iptv_setup_sync_saved_body">Den här TV:n har också sin egen installation. Kombinera behåller spellistorna och guiderna från båda. Använd den sparade installationen ersätter det som finns på den här TV:n.</string>
+    <string name="iptv_setup_sync_combine">Kombinera båda</string>
+    <string name="iptv_setup_sync_use_saved">Använd den sparade installationen</string>
+    <string name="iptv_live_notice_switched_backup">%1$s fungerar inte just nu. Växlade till %2$s från %3$s.</string>
+    <string name="iptv_live_notice_not_in_favorites">Den kanalen finns inte längre i din favoritlista, så den kan inte flyttas.</string>
+    <string name="iptv_live_notice_finding_in_nuvio">Letar efter \"%1$s\" i Notflix…</string>
+    <string name="iptv_live_notice_not_in_group">Den kanalen finns inte längre i den här gruppen, så den kan inte flyttas.</string>
+    <string name="iptv_live_notice_not_restarted">Live TV stängdes medan %1$s startade förra gången, så den startades inte igen. Välj den för att försöka igen.</string>
 </resources>

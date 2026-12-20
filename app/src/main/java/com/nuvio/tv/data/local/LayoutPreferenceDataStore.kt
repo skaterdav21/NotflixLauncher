@@ -132,6 +132,7 @@ class LayoutPreferenceDataStore @Inject constructor(
     private val detailPageTrailerButtonEnabledKey = booleanPreferencesKey("detail_page_trailer_button_enabled")
     private val preferExternalMetaAddonDetailKey = booleanPreferencesKey("prefer_external_meta_addon_detail")
     private val modernHeroFullScreenBackdropKey = booleanPreferencesKey("modern_hero_full_screen_backdrop")
+    private val modernHeroLandingKey = booleanPreferencesKey("modern_hero_landing")
     private val hideUnreleasedContentKey = booleanPreferencesKey("hide_unreleased_content")
     private val showFullReleaseDateKey = booleanPreferencesKey("show_full_release_date")
     private val memoryOnlyVerticalScrollKey = booleanPreferencesKey("memory_only_vertical_scroll")
@@ -266,6 +267,11 @@ class LayoutPreferenceDataStore @Inject constructor(
 
     val modernHeroFullScreenBackdropEnabled: Flow<Boolean> = profileFlow { prefs ->
         prefs[modernHeroFullScreenBackdropKey] ?: false
+    }
+
+    /** Modern Home opens on a full-screen hero carousel (HeroLanding.kt). */
+    val modernHeroLandingEnabled: Flow<Boolean> = profileFlow { prefs ->
+        prefs[modernHeroLandingKey] ?: false
     }
 
     val heroSectionEnabled: Flow<Boolean> = profileFlow { prefs ->
@@ -641,6 +647,12 @@ class LayoutPreferenceDataStore @Inject constructor(
     suspend fun setModernHeroFullScreenBackdropEnabled(enabled: Boolean) {
         store().edit { prefs ->
             prefs[modernHeroFullScreenBackdropKey] = enabled
+        }
+    }
+
+    suspend fun setModernHeroLandingEnabled(enabled: Boolean) {
+        store().edit { prefs ->
+            prefs[modernHeroLandingKey] = enabled
         }
     }
 

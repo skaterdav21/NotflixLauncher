@@ -63,8 +63,12 @@ internal class LoopbackAdbSetup(private val context: Context) : LocalAdbSetup {
                             ?: throw IllegalStateException("Open \"Pair device with pairing code\" on the TV, then enter the code it shows.")
                         check(it.pair(port, pairingCode.trim())) { "Pairing was rejected. Check the code and try again." }
                     }
-                    check(connect(it, connectPort, onStep)) { "Could not connect to the TV's debugging." }
-                    applyGrants(it, onStep)
+                    try {
+                        check(connect(it, connectPort, onStep)) { "Could not connect to the TV's debugging." }
+                        applyGrants(it, onStep)
+                    } finally {
+                        releaseTunnel()
+                    }
                 }
                 LauncherSelfSetup.markSetUpFromPhone(context)
                 // The speed-up compile takes every core for a minute or so: it waits for the TV's next standby,
@@ -79,13 +83,17 @@ internal class LoopbackAdbSetup(private val context: Context) : LocalAdbSetup {
                 KeyStoreAdbConnectionManager(context).use { manager ->
                     manager.setApi(Build.VERSION.SDK_INT)
                     manager.setTimeout(15, TimeUnit.SECONDS)
-                    val connected = try {
-                        connect(manager, connectPort, onStep = {})
-                    } catch (e: PairingCodeNeededException) {
-                        throw IllegalStateException("This TV isn't set up yet. Run the setup first.", e)
+                    try {
+                        val connected = try {
+                            connect(manager, connectPort, onStep = {})
+                        } catch (e: PairingCodeNeededException) {
+                            throw IllegalStateException("This TV isn't set up yet. Run the setup first.", e)
+                        }
+                        check(connected) { "Could not reach the TV's debugging. Is it still switched on?" }
+                        perform(manager, action)
+                    } finally {
+                        releaseTunnel()
                     }
-                    check(connected) { "Could not reach the TV's debugging. Is it still switched on?" }
-                    perform(manager, action)
                 }
             }.onFailure { Log.w(TAG, "Loopback ADB action $action failed", it) }
         }
@@ -100,7 +108,19 @@ internal class LoopbackAdbSetup(private val context: Context) : LocalAdbSetup {
             DebuggingStatus.networkDebuggingOpen() -> {
                 onStep(SetupStep.ALLOW_ON_TV)
                 manager.setTimeout(ALLOW_TIMEOUT_S, TimeUnit.SECONDS)
-                manager.connect(DebuggingStatus.NETWORK_DEBUGGING_PORT).also { manager.setTimeout(15, TimeUnit.SECONDS) }
+                val started = android.os.SystemClock.elapsedRealtime()
+                val direct = runCatching { manager.connect(DebuggingStatus.NETWORK_DEBUGGING_PORT) }
+                // Fire OS 7.6.6.9+ and 8.1.0.3+ drop a connection from the TV itself at once (a refused prompt or
+                // no answer takes far longer): go round that through the setup tunnel.
+                val refusedAtOnce = android.os.SystemClock.elapsedRealtime() - started < SELF_REFUSED_MS
+                val connected = if (direct.getOrNull() != true && refusedAtOnce && DebuggingStatus.family(context) == TvFamily.FIRE_TV) {
+                    runCatching { manager.disconnect() }
+                    connectThroughTunnel(manager, onStep)
+                } else {
+                    direct.getOrThrow()
+                }
+                manager.setTimeout(15, TimeUnit.SECONDS)
+                connected
             }
             else -> {
                 onStep(SetupStep.CONNECT)
@@ -109,6 +129,37 @@ internal class LoopbackAdbSetup(private val context: Context) : LocalAdbSetup {
         }
     } catch (e: AdbPairingRequiredException) {
         throw PairingCodeNeededException()
+    }
+
+    /**
+     * Fire TV: asks once for Android's "Connection request" (Down, then OK on the remote), then connects through
+     * [AdbTunnelVpnService]; the TV then asks "Allow debugging?" as usual. The tunnel closes when the run ends.
+     */
+    private fun connectThroughTunnel(manager: AbsAdbConnectionManager, onStep: (SetupStep) -> Unit): Boolean {
+        if (!usingTunnel) { usingTunnel = true; AdbTunnelVpnService.acquire() }
+        check(!AdbTunnelVpnService.otherVpnUp()) { "Turn off the VPN on this TV for a moment, then try again: Fire TV setup needs to open its own local connection." }
+        if (!AdbTunnelVpnService.startIfAllowed(context)) {
+            onStep(SetupStep.TUNNEL)
+            AdbTunnelConsentActivity.declined = false
+            context.startActivity(
+                android.content.Intent(context, AdbTunnelConsentActivity::class.java).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+            )
+        }
+        val until = android.os.SystemClock.elapsedRealtime() + ALLOW_TIMEOUT_S * 1000
+        while (!AdbTunnelVpnService.active) {
+            check(!AdbTunnelConsentActivity.declined) { "The connection request on the TV was declined. Try again and choose OK." }
+            check(android.os.SystemClock.elapsedRealtime() < until) { "The TV's connection request wasn't answered. Try again: press Down, then OK." }
+            Thread.sleep(250)
+        }
+        onStep(SetupStep.ALLOW_ON_TV)
+        return manager.connect(AdbTunnelVpnService.VIRT_ADBD, DebuggingStatus.NETWORK_DEBUGGING_PORT)
+    }
+
+    /** This run holds the tunnel (one run at a time per instance: PhonePairingSession.begin). */
+    @Volatile private var usingTunnel = false
+
+    private fun releaseTunnel() {
+        if (usingTunnel) { usingTunnel = false; AdbTunnelVpnService.release(context) }
     }
 
     private fun findPairingPort(): Int? {
@@ -141,6 +192,9 @@ internal class LoopbackAdbSetup(private val context: Context) : LocalAdbSetup {
             LauncherSelfSetup.finish(context)
         } else {
             enableOverride(manager)
+        }
+        if (DebuggingStatus.family(context) == TvFamily.FIRE_TV) {
+            DeviceCommands.fireAlarmNow.forEach { runCatching { shell(manager, it) } }
         }
         onStep(SetupStep.NOTIFICATIONS)
         allowNotifications(manager)
@@ -214,6 +268,9 @@ internal class LoopbackAdbSetup(private val context: Context) : LocalAdbSetup {
                 "No other launcher found on this TV (the stock one may be turned off; turn it back on first)."
             } else {
                 shell(manager, DeviceCommands.setHome(other))
+                if (DebuggingStatus.family(context) == TvFamily.FIRE_TV) {
+                    DeviceCommands.fireAlarmDefault.forEach { runCatching { shell(manager, it) } }
+                }
                 "The Home button now opens $other."
             }
         }
@@ -314,6 +371,8 @@ internal class LoopbackAdbSetup(private val context: Context) : LocalAdbSetup {
         /** How long network debugging's "Allow debugging?" prompt is given to be answered on the remote. */
         const val ALLOW_TIMEOUT_S = 90L
         const val SHELL_TIMEOUT_S = 20L
+        /** Fire OS refuses the TV's own connection within a moment; a real "Allow?" prompt takes longer. */
+        const val SELF_REFUSED_MS = 5_000L
         val shellExecutor: java.util.concurrent.Executor = java.util.concurrent.Executors.newCachedThreadPool()
         /** Outlives the setup dialog, so the compile finishes after it closes. */
         val background = CoroutineScope(SupervisorJob() + Dispatchers.IO)

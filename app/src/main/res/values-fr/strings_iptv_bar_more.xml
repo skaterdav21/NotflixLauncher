@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="iptv_bar_poster">Affiche</string>
+    <string name="iptv_bar_channel">Nom et logo de la chaîne</string>
+    <string name="iptv_bar_group">Nom du groupe</string>
+    <string name="iptv_bar_group_hint">Sur la barre et dans les listes de sauvegardes</string>
+    <string name="iptv_bar_tags">Étiquettes</string>
+    <string name="iptv_bar_tags_hint">En direct, qualité, son, rattrapage</string>
+    <string name="iptv_bar_progress">Barre de progression</string>
+    <string name="iptv_bar_progress_hint">Toujours affiché en pause</string>
+    <string name="iptv_bar_clock">Horloge</string>
+    <string name="iptv_bar_up_next">À suivre</string>
+    <string name="iptv_bar_quick_tab">Onglet des chaînes rapides</string>
+    <string name="iptv_bar_quick_tab_hint">L\'onglet sous la barre (▼ l\'ouvre)</string>
+    <string name="iptv_bar_bell">Cloche</string>
+    <string name="iptv_bar_bell_hint">Suivre l\'émission, ou mettre le film sur votre Calendrier</string>
+    <string name="iptv_bar_tag_live">● EN DIRECT</string>
+    <string name="iptv_bar_tag_catchup">RATTRAPAGE</string>
+    <string name="iptv_bar_tag_paused">DIRECT EN PAUSE</string>
+    <string name="iptv_bar_up_next_heading">À SUIVRE</string>
+    <string name="iptv_bar_mv_back_all">Retour : tous les volets</string>
+    <string name="iptv_bar_mv_hold_full">Maintenez OK : plein écran</string>
+    <string name="iptv_bar_mv_pick_game_again">OK : choisir un autre match</string>
+    <string name="iptv_bar_mv_try_next">OK : essayer un autre flux · Suivant : %1$s</string>
+    <string name="iptv_bar_mv_try_next_more">OK : essayer un autre flux · Suivant : %1$s · %2$d de plus</string>
+    <string name="iptv_bar_mv_pick_game">OK pour choisir un match</string>
+    <string name="iptv_bar_mv_pick_channel">OK pour choisir une chaîne</string>
+    <string name="iptv_bar_mv_streams">Flux</string>
+    <string name="iptv_bar_mv_all_panes">Tous les volets</string>
+    <string name="iptv_bar_mv_full_screen">Plein écran</string>
+    <string name="iptv_bar_catchup">Replay</string>
+    <string name="iptv_bar_mv_exit">Quitter</string>
+    <string name="iptv_bar_tied">à égalité</string>
+</resources>

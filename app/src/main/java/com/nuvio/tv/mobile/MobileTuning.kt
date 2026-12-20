@@ -57,9 +57,6 @@ fun Modifier.mobileOpenLink(url: String): Modifier {
     }
 }
 
-/** Height of the player's seek bar touch area: taller in the mobile view so a finger can hit it. */
-fun mobileSeekHeight(tv: Dp): Dp = if (MobileMode.scaffoldShown) 36.dp else tv
-
 /**
  * Touch seeking for the player's progress bar (mobile view only): a tap jumps to that point, a drag scrubs.
  * The bar speaks in "move by this many ms" (preview) and "apply" (commit), so a touch is turned into deltas
