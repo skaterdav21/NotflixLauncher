@@ -1,0 +1,85 @@
+run 50669509372 commit 8eb6fd65b8c96dc1f1d181df20387aa84d9c8329 status success
+
+BUILD SUCCESSFUL in 18m 33s
+
+----- tail -----
+w: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/livetv/ondemand/TidyView.kt:418:19 Unnecessary safe call on a non-null receiver of type 'ResponseBody'.
+w: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/livetv/player/LiveTvPlaybackController.kt:76:5 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/livetv/sports/SportsRepository.kt:55:5 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/livetv/sports/SportsRepository.kt:742:59 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
+w: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/livetv/sync/LiveTvCloudSync.kt:85:5 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/livetv/sync/LiveTvCloudSync.kt:139:35 This declaration is in a preview state and can be changed in a backwards-incompatible manner with a best-effort migration. Its usage should be marked with '@kotlinx.coroutines.FlowPreview' or '@OptIn(kotlinx.coroutines.FlowPreview::class)' if you accept the drawback of relying on preview API
+w: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/livetv/sync/LiveTvCloudSync.kt:259:54 Unnecessary safe call on a non-null receiver of type 'JSONObject'.
+w: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/livetv/sync/LiveTvCloudSync.kt:716:73 Unnecessary safe call on a non-null receiver of type 'JSONObject'.
+w: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/livetv/sync/LiveTvCloudSync.kt:771:72 Unnecessary safe call on a non-null receiver of type 'ResponseBody'.
+w: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/livetv/sync/LiveTvDriveSync.kt:68:5 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/livetv/sync/LiveTvDriveSync.kt:150:35 This declaration is in a preview state and can be changed in a backwards-incompatible manner with a best-effort migration. Its usage should be marked with '@kotlinx.coroutines.FlowPreview' or '@OptIn(kotlinx.coroutines.FlowPreview::class)' if you accept the drawback of relying on preview API
+w: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/livetv/sync/LiveTvDriveSync.kt:897:30 Unnecessary safe call on a non-null receiver of type 'ResponseBody'.
+w: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/livetv/sync/LiveTvDriveSync.kt:904:30 Unnecessary safe call on a non-null receiver of type 'ResponseBody'.
+w: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/music/MusicDriveUploader.kt:454:40 Unnecessary safe call on a non-null receiver of type 'ResponseBody'.
+w: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/music/MusicDriveUploader.kt:498:38 Unnecessary safe call on a non-null receiver of type 'ResponseBody'.
+w: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/music/MusicDriveUploader.kt:505:41 Unnecessary safe call on a non-null receiver of type 'ResponseBody'.
+w: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/music/MusicDriveUploader.kt:518:41 Unnecessary safe call on a non-null receiver of type 'ResponseBody'.
+w: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/music/MusicDriveUploader.kt:538:34 Java type mismatch: inferred type is 'String?', but 'String' was expected.
+w: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/main/java/com/nuvio/tv/music/MusicScrobbler.kt:264:37 Unnecessary safe call on a non-null receiver of type 'ResponseBody'.
+
+> Task :app:compileFullReleaseJavaWithJavac
+> Task :app:hiltAggregateDepsFullRelease
+
+> Task :app:hiltJavaCompileFullRelease
+warning: Kapt support in Moshi Kotlin Code Gen is deprecated and will be removed in 2.0. Please migrate to KSP. https://github.com/square/moshi#codegen
+1 warning
+
+> Task :app:processFullReleaseJavaRes
+> Task :app:mergeFullReleaseJavaResource
+> Task :app:generateFullReleaseLintVitalReportModel
+> Task :app:transformFullReleaseClassesWithAsm
+> Task :app:mergeFullReleaseGeneratedProguardFiles
+> Task :app:expandFullReleaseArtProfileWildcards
+> Task :app:produceFullReleaseComposeMapping
+> Task :app:reportFullReleaseComposeMappingErrors
+> Task :app:lintVitalAnalyzeFullRelease
+> Task :app:minifyFullReleaseWithR8
+> Task :app:lintVitalReportFullRelease
+> Task :app:lintVitalFullRelease
+
+> Task :app:minifyFullReleaseWithR8
+WARNING: R8: Unable to include all startup classes in classes.dex. Startup classes were distributed in: classes.dex, classes2.dex.
+
+> Task :app:mergeFullReleaseComposeMapping
+> Task :app:generateSentryProguardUuidFullRelease
+> Task :app:convertShrunkResourcesToBinaryFullRelease
+> Task :app:l8DexDesugarLibFullRelease
+> Task :app:compileFullReleaseArtProfile
+> Task :app:optimizeFullReleaseResources
+> Task :app:embedFullReleaseUpdateDexMetadata
+> Task :app:mergeFullReleaseAssets
+> Task :app:injectSentryDebugMetaPropertiesIntoAssetsFullRelease
+> Task :app:compressFullReleaseAssets
+> Task :app:packageFullRelease
+> Task :app:createFullReleaseApkListingFileRedirect
+> Task :app:assembleFullRelease
+
+> Task :app:uploadSentryProguardMappingsFullRelease
+> skipping upload.
+
+[Incubating] Problems report is available at: file:///home/runner/work/NotflixLauncher/NotflixLauncher/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 18m 33s
+270 actionable tasks: 185 executed, 4 from cache, 81 up-to-date
