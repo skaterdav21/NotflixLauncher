@@ -161,7 +161,9 @@ android {
             .get()
         minSdk = 24
         targetSdk = 36
-        versionCode = 1086
+        // Notflix Launcher: above the merge-test prereleases (1086 * 100 + 9xx), so every release, and
+        // the update banner's install, goes over a test build too. Never lower this; raise it if needed.
+        versionCode = 1096
         versionName = "1.2.0-beta.7"
         // Faster Rewind Anytime start (picture first, rewind history saved alongside): on in every
         // build; -PfastTsRewind=false turns it off.
