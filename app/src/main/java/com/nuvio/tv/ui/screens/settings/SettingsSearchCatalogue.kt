@@ -219,7 +219,7 @@ internal fun settingsSearchCatalogue(
         row("Only Games on My Channels", "Leaves out games none of your channels show. Games of teams you follow always show")
         row("Best Channel First", "Sorts by resolution, then FPS. With checks on, working feeds come first.")
         row("Remind Me About My Teams", "A message before your teams play, with a button to watch. Games you set a reminder on are always reminded")
-        row("Switch to the Game Automatically", "When a reminder goes off, Nuvio switches to the game a minute before it starts (with 10 seconds to cancel). Only while Nuvio is open. Each game's own choice on its page comes first")
+        row("Switch to the Game Automatically", "When a reminder goes off, Notflix switches to the game a minute before it starts (with 10 seconds to cancel). Only while Notflix is open. Each game's own choice on its page comes first")
         row("Scoring Alerts for My Teams", "A small card in the corner when one of your teams scores, and the final score when the game ends, wherever you are in the app")
         row("Find Channels Again", "Looks through your channels and guide for today's games now")
         row("Channels From")
@@ -231,7 +231,7 @@ internal fun settingsSearchCatalogue(
     }
     group(SettingsCategory.SIDE_MENU) {
         row("Open the App On", "The app opens straight on this page; Back opens the menu as usual. Takes effect the next time the app starts.")
-        row("Line Above Live TV", "The thin line between Nuvio's pages and the Live TV pages. Off: the pages sit a little closer together.")
+        row("Line Above Live TV", "The thin line between Notflix's pages and the Live TV pages. Off: the pages sit a little closer together.")
         row("Shrink the Menu to Fit", "When there are more pages than fit on screen, the menu gets a little smaller so everything shows without scrolling. Off: the menu scrolls.")
     }
     group(SettingsCategory.CALENDAR) {

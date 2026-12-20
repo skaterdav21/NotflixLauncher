@@ -94,7 +94,7 @@ internal object PhoneSetupChecks {
             runCatching { com.nuvio.tv.core.network.LineSpeedTest.measureDownloadMbps(context) }.getOrNull()
         }?.takeIf { it > 0.0 }?.let { mbps ->
             com.nuvio.tv.core.player.StreamThroughputStore.saveBaseline(mbps)
-            "Your internet runs at about ${"%.0f".format(mbps)} Mbps, so Nuvio picks streams it can play smoothly."
+            "Your internet runs at about ${"%.0f".format(mbps)} Mbps, so Notflix picks streams it can play smoothly."
         }
         return listOfNotNull(plays, speed).joinToString("\n")
     }

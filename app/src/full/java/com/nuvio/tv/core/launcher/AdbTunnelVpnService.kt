@@ -43,7 +43,7 @@ class AdbTunnelVpnService : VpnService() {
             return
         }
         tun = runCatching {
-            Builder().setSession("Nuvio setup").addAddress(TUN_ADDR, PREFIX).addRoute(SUBNET, PREFIX)
+            Builder().setSession("Notflix setup").addAddress(TUN_ADDR, PREFIX).addRoute(SUBNET, PREFIX)
                 .setMtu(MTU).setBlocking(true).establish()
         }.onFailure { Log.w(TAG, "tunnel: establish failed", it) }.getOrNull()
         if (tun == null) {

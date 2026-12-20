@@ -1194,7 +1194,6 @@
     <string name="settings_experience">अनुभव</string>
     <string name="settings_content_discovery">कंटेंट और खोज</string>
     <string name="settings_content_discovery_subtitle">ऐड-ऑन, प्लगइन, कैटलॉग और खोज स्रोत</string>
-    <string name="settings_content_discovery_addons_subtitle">ऐड-ऑन, कैटलॉग क्रम और कलेक्शन मैनेज करें</string>
     <string name="settings_content_discovery_plugins_subtitle">रिपॉज़िटरी और स्ट्रीम प्रोवाइडर मैनेज करें</string>
     <string name="settings_tracking_title">ट्रैकिंग</string>
     <string name="settings_tracking_description">ट्रैकिंग प्रोवाइडर कनेक्ट करें और चुनें कि आपकी लाइब्रेरी और देखना जारी रखें को कौन संचालित करे।</string>
