@@ -5,11 +5,11 @@
     <string name="notflix_tv_whats_new_version">பதிப்பு %1$s</string>
     <string name="notflix_tv_whats_new_ack">புரிந்தது</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Contextual (i) help in Settings: tap the info icon on any option to see what it does.</item>
-        <item>Netflix-style Next Episode countdown: starts immediately with a live 5-second bar while loading sources in parallel, and jumps right away when tapped.</item>
-        <item>Smarter end-of-episode credits detection using chapters, subtitle dialogue end, and runtime fallback.</item>
-        <item>Search directly by pasting an IMDb link or tt... ID.</item>
-        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
-        <item>Playback and UI polish: no overlapping "Skip outro" above "Next episode" and lighter background updates.</item>
+        <item>ஸ்மார்ட் பதிவிறக்கங்கள்: பதிவிறக்கிய எபிசோடைப் பார்க்கும்போது அடுத்தது தானாகப் பதிவிறங்கும் (Wi-Fi இல் மட்டும்).</item>
+        <item>முழு சீசனையும் ஒரே முறையில் பதிவிறக்கி, பதிவிறக்கங்களை SD கார்டில் சேமிக்கவும்.</item>
+        <item>புத்திசாலித்தனமான தேடல்: எழுத்துப்பிழை அல்லது குறியீடுகள் இல்லாவிட்டாலும் நீங்கள் தேடுவதைக் கண்டுபிடிக்கும்.</item>
+        <item>பின்னோக்கும்போது வசனங்கள் (விருப்பம்), சுருள் அடைப்புக்குறிகளில் உள்ள மொழிபெயர்ப்பாளர் குறிப்புகள் இனி காட்டப்படாது.</item>
+        <item>விருப்பமான மிதக்கும் கீழ்ப் பட்டி, பிளேயரில் இரு விரல்களால் பெரிதாக்கலாம்.</item>
+        <item>Simkl உள்நுழைவு சரிசெய்யப்பட்டது, Notflix இப்போது Nuvio உடன் சேர்ந்து இயங்கும்.</item>
     </string-array>
 </resources>

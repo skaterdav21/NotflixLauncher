@@ -6,4 +6,6 @@
     <string name="notflix_trailers_empty">Inga trailrar just nu. Försök igen senare.</string>
     <string name="notflix_trailers_sound_on">Ljud</string>
     <string name="notflix_trailers_sound_off">Ljud av</string>
+    <string name="notflix_floating_nav_bar_title">Flytande navigeringsfält</string>
+    <string name="notflix_floating_nav_bar_desc">Genomskinligt flytande glasfält längst ned i Netflix-stil</string>
 </resources>

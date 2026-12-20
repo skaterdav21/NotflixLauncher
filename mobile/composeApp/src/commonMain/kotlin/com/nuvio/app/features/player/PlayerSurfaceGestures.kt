@@ -61,6 +61,7 @@ internal fun Modifier.playerSurfaceDragGestures(
     clearLiveGestureFeedbackState: State<() -> Unit>,
     revealLockedOverlayState: State<() -> Unit>,
     commitHorizontalSeekState: State<(Long) -> Unit>,
+    onPinchZoomState: State<(Boolean) -> Unit>? = null,
 ): Modifier =
     pointerInput(
         gestureController,
@@ -116,9 +117,43 @@ internal fun Modifier.playerSurfaceDragGestures(
             var verticalGestureActivationDy = 0f
             val horizontalSeekBaselineMs = currentPositionMsState.value
             var horizontalSeekPreviewMs = horizontalSeekBaselineMs
+            var isPinchGesture = false
+            var initialPinchSpan = 0f
+            var pinchTriggered = false
 
             while (true) {
                 val event = awaitPointerEvent()
+                val pressedChanges = event.changes.filter { it.pressed }
+                if (onPinchZoomState != null && pressedChanges.size >= 2) {
+                    val currentSpan = (pressedChanges[0].position - pressedChanges[1].position).getDistance()
+                    if (!isPinchGesture) {
+                        isPinchGesture = true
+                        if (gestureMode == PlayerGestureMode.HorizontalSeek) {
+                            clearLiveGestureFeedbackState.value()
+                        }
+                        gestureMode = null
+                        deactivateHoldToSpeedState.value()
+                        initialPinchSpan = currentSpan
+                    } else if (initialPinchSpan <= 20f) {
+                        initialPinchSpan = currentSpan
+                    } else if (!pinchTriggered) {
+                        val scale = currentSpan / initialPinchSpan
+                        if (scale >= 1.15f) {
+                            onPinchZoomState.value(true)
+                            pinchTriggered = true
+                        } else if (scale <= 0.85f) {
+                            onPinchZoomState.value(false)
+                            pinchTriggered = true
+                        }
+                    }
+                    event.changes.forEach { it.consume() }
+                    continue
+                }
+                if (isPinchGesture) {
+                    if (pressedChanges.isEmpty()) break
+                    event.changes.forEach { it.consume() }
+                    continue
+                }
                 val change = event.changes.firstOrNull { it.id == down.id } ?: break
                 if (!change.pressed) break
 
@@ -216,7 +251,7 @@ internal fun Modifier.playerSurfaceDragGestures(
                 change.consume()
             }
 
-            if (gestureMode == PlayerGestureMode.HorizontalSeek && !isHoldToSpeedGestureActiveState.value) {
+            if (!isPinchGesture && gestureMode == PlayerGestureMode.HorizontalSeek && !isHoldToSpeedGestureActiveState.value) {
                 commitHorizontalSeekState.value(horizontalSeekPreviewMs)
                 clearLiveGestureFeedbackState.value()
             }

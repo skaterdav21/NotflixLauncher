@@ -18,6 +18,16 @@ class AppUrlBridgeTest {
     }
 
     @Test
+    fun `builds and parses notflix scheme links`() {
+        val meta = buildMetaDeepLinkUrl(type = "series", id = "tt0944947")
+        assertEquals("notflix://meta?type=series&id=tt0944947", meta)
+        assertEquals(AppDeepLink.Meta(type = "series", id = "tt0944947"), parseAppDeepLink(meta))
+        assertEquals(AppDeepLink.Downloads, parseAppDeepLink(buildDownloadsDeepLinkUrl()))
+        assertEquals(AppDeepLink.Party("K7M2QX"), parseAppDeepLink("notflix://party/K7M2QX"))
+        assertNull(parseAppDeepLink("notflix://auth/simkl?code=abc"))
+    }
+
+    @Test
     fun `parses existing notification meta deeplink`() {
         assertEquals(
             AppDeepLink.Meta(type = "series", id = "tt0944947"),

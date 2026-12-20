@@ -280,6 +280,17 @@ private fun NotflixSettingsBody(
                                     // 3. Extras
                                     link("TRAILERS")
                                 }
+                                "DOWNLOADS" -> {
+                                    item("notflix_downloads_settings") { NotflixDownloadsSettings() }
+                                    item("notflix_downloads_open") {
+                                        SettingsNavigationRow(
+                                            title = stringResource(Res.string.compose_settings_root_downloads_title),
+                                            description = null,
+                                            isTablet = false,
+                                            onClick = onDownloads,
+                                        )
+                                    }
+                                }
                                 "ACCOUNTS" -> {
                                     listOf(SettingsPage.Debrid.name, "TRAKT", "SIMKL", "MDBLIST",
                                         SettingsPage.TmdbEnrichment.name, "ANIME_SKIP", "ACCOUNTS_ADVANCED").forEach(::link)

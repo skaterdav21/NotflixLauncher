@@ -762,6 +762,10 @@ internal fun MainAppContent(
                                 )
                             }
 
+                            is AddAddonResult.TrackingConsentRequired -> {
+                                AddonRepository.requestTrackingConsent(result.manifest)
+                            }
+
                             is AddAddonResult.Error -> {
                                 NuvioToastController.show(result.message)
                             }
@@ -1138,6 +1142,7 @@ internal fun MainAppContent(
                     is PartyEvent.ControlChanged -> getString(
                         if (event.hostOnly) Res.string.party_control_host_only else Res.string.party_control_everyone,
                     )
+                    PartyEvent.PauseRequested -> getString(Res.string.party_pause_requested)
                 }
                 NuvioToastController.show(message)
             }

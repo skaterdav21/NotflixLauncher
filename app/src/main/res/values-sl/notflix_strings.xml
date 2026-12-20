@@ -193,12 +193,12 @@
     <string name="notflix_whats_new_about_title">Novosti v tej različici</string>
     <string name="notflix_whats_new_about_subtitle">Oglejte si spremembe v različici %1$s</string>
     <string-array name="notflix_whats_new_items">
-        <item>Contextual help panel in Settings: see a clear explanation for every option as you move with the remote.</item>
-        <item>External .ttf and .otf subtitle fonts: import and pick your own fonts in Playback settings (ExoPlayer and MPV).</item>
-        <item>Smarter end-of-episode credits detection (chapters, subtitles, and runtime fallback) with live countdown on Next Episode.</item>
-        <item>Search directly by pasting an IMDb link or tt... ID.</item>
-        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
-        <item>Fixes for Season selector focus, resuming movies from Continue Watching, and Ambient Mode catalogs.</item>
+        <item>Pametnejše iskanje: najde, kar iščete, tudi s tipkarskimi napakami, brez strešic ali ločil.</item>
+        <item>Podnapisi ob previjanju nazaj (izbirno): gledate brez podnapisov in previjete nazaj? Vklopijo se samo za tisti del.</item>
+        <item>Čistejši podnapisi: prevajalčeve opombe v zavitih oklepajih in ostale oznake se ne prikazujejo več.</item>
+        <item>Zvok TrueHD ne zapre več aplikacije na 32-bitnih televizorjih, poleg tega boljša podpora za MKV, DTS in M2TS.</item>
+        <item>Popravljena zaslona za ustvarjanje in urejanje profila: Shrani in Prekliči sta vedno vidna.</item>
+        <item>Posodobljen predvajalnik mpv, prijava v Premiumize s ključem API in zanesljivejše predvajanje.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Ključ Notflix</string>
     <string name="notflix_tmdb_attribution">Ta izdelek uporablja API TMDB, vendar ga TMDB ne podpira ali potrjuje.</string>

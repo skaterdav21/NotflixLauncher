@@ -6,4 +6,6 @@
     <string name="notflix_trailers_empty">Hiện chưa có trailer. Hãy thử lại sau.</string>
     <string name="notflix_trailers_sound_on">Âm thanh</string>
     <string name="notflix_trailers_sound_off">Tắt tiếng</string>
+    <string name="notflix_floating_nav_bar_title">Thanh điều hướng nổi</string>
+    <string name="notflix_floating_nav_bar_desc">Thanh kính mờ nổi ở cuối màn hình, kiểu Netflix</string>
 </resources>

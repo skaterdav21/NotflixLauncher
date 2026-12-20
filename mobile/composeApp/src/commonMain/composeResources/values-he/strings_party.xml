@@ -83,4 +83,11 @@
     <string name="party_chat_new_messages">הודעות חדשות</string>
     <string name="party_companion_chatting_as">שיחה בשם %1$s</string>
     <string name="party_companion_seat_left">המכשיר האחר שלך עזב את מסיבת הצפייה.</string>
+    <string name="party_pause_requested">הושהה מהטלפון שלך</string>
+    <string name="party_quick_pause">השהיה מהירה</string>
+    <string name="party_quick_pause_sent">ההשהיה נשלחה למסך שלך</string>
+    <string name="party_sync_ok">מסונכרן ✓</string>
+    <string name="party_sync_adjusting">מכוונן…</string>
+    <string name="party_sync_buffering">%1$s בטעינה</string>
+    <string name="party_share_invite">שיתוף ההזמנה</string>
 </resources>

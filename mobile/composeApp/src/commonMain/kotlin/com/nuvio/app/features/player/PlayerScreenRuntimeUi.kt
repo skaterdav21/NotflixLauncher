@@ -18,6 +18,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.focus.FocusRequester
@@ -200,6 +201,7 @@ internal fun PlayerScreenRuntime.RenderPlayerRuntimeUi(
                 clearLiveGestureFeedbackState = gestureCallbacks.clearLiveGestureFeedback,
                 revealLockedOverlayState = gestureCallbacks.revealLockedOverlay,
                 commitHorizontalSeekState = gestureCallbacks.commitHorizontalSeek,
+                onPinchZoomState = rememberUpdatedState { zoomIn -> setPinchZoom(zoomIn) },
             ),
     ) {
         val playerSurfaceSourceUrl = if (isP2pPlaybackActive) p2pResolvedSourceUrl else activeSourceUrl
@@ -234,6 +236,7 @@ internal fun PlayerScreenRuntime.RenderPlayerRuntimeUi(
                     sourceAudioUrl = activeSourceAudioUrl,
                     sourceHeaders = activeSourceHeaders,
                     sourceResponseHeaders = activeSourceResponseHeaders,
+                    clearKeys = activeStream?.behaviorHints?.clearKeys,
                     externalSubtitles = externalSubtitles,
                     streamType = activeStreamType,
                     modifier = videoModifier,
@@ -448,7 +451,8 @@ private fun PlayerScreenRuntime.RenderPlayerControls(
             chapters = chapters,
             onChaptersClick = if (chapters.isNotEmpty()) { { openChaptersPanel() } } else null,
             onOpenInExternalPlayer = args.onOpenInExternalPlayer
-                ?.takeUnless { ServerStreams.isServerSourceId(activeProviderAddonId) }
+                // External players cannot be handed ClearKey keys.
+                ?.takeUnless { ServerStreams.isServerSourceId(activeProviderAddonId) || activeStream?.behaviorHints?.clearKeys != null }
                 ?.let { openExternal ->
                 {
                     val loadedSubtitles = addonSubtitles
@@ -509,6 +513,7 @@ private fun PlayerScreenRuntime.RenderPlayerControls(
                     isScrubbingTimeline = false
                     scrubbingPositionMs = null
                 } else {
+                    maybeShowSubtitlesOnRewind(playbackSnapshot.positionMs, targetMs)
                     finishTimelineScrub(targetMs)
                     playerController?.seekTo(targetMs)
                     scheduleProgressSyncAfterSeek()
@@ -707,6 +712,7 @@ private fun PlayerScreenRuntime.RenderPlayerModals(displayedPositionMs: Long) {
             if (serverSubtitleTracks.isNotEmpty() && index >= 0) {
                 selectServerSubtitleTrack(index)
             } else {
+                forgetRewindSubtitles()
                 val wasCustom = useCustomSubtitles
                 isUserExplicitSubtitleSelection = true
                 preferredSubtitleSelectionApplied = true
@@ -723,6 +729,7 @@ private fun PlayerScreenRuntime.RenderPlayerModals(displayedPositionMs: Long) {
             }
         },
         onAddonSubtitleSelected = { addon ->
+            forgetRewindSubtitles()
             isUserExplicitSubtitleSelection = true
             selectedAddonSubtitleId = addon.selectionKey
             selectedSubtitleIndex = -1

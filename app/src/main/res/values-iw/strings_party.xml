@@ -75,4 +75,7 @@
     <string name="party_invite_share">או לשתף את הקוד. חברים יכולים להזין אותו במסיבת צפייה בכל אפליקציית Notflix.</string>
     <string name="party_invite_qr">קוד QR להזמנה למסיבת צפייה</string>
     <string name="party_phone_chat_note">יש לפתוח את מסיבת הצפייה בטלפון עם פרופיל זה כדי לשוחח בצ׳אט.</string>
+    <string name="party_pause_requested">הושהה מהטלפון שלך</string>
+    <string name="party_cinema_mode_title">מצב קולנוע</string>
+    <string name="party_cinema_mode_description">מסתיר את הצ׳אט והתגובות של המסיבה מעל הווידאו.</string>
 </resources>

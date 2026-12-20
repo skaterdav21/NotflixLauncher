@@ -1380,7 +1380,7 @@ object TmdbMetadataService {
         }
 
         if (enrichment != null && settings.useTrailers && enrichment.trailers.isNotEmpty()) {
-            updated = updated.copy(trailers = enrichment.trailers)
+            updated = updated.copy(trailers = (enrichment.trailers + updated.trailers).distinctBy { it.key })
         }
 
         return updated
@@ -1858,6 +1858,7 @@ object TmdbMetadataService {
                             else -> 2
                         }
                     }
+                    .thenBy { com.notflix.mobile.tmdb.trailerRegionRank(it.iso31661, language) }
                     .thenByDescending { it.official }
                     .thenByDescending { it.publishedAt.orEmpty() }
             )
@@ -2370,6 +2371,7 @@ private data class TmdbVideoResult(
     val official: Boolean? = null,
     @SerialName("published_at") val publishedAt: String? = null,
     @SerialName("iso_639_1") val iso6391: String? = null,
+    @SerialName("iso_3166_1") val iso31661: String? = null,
 )
 
 private fun TmdbVideoResult.toMetaTrailer(
@@ -2391,6 +2393,8 @@ private fun TmdbVideoResult.toMetaTrailer(
         seasonNumber = seasonNumber,
         displayName = displayName,
         iso6391 = iso6391?.trim()?.takeIf { it.isNotBlank() },
+        iso31661 = iso31661?.trim()?.takeIf { it.isNotBlank() },
+        fromTmdb = true,
     )
 }
 

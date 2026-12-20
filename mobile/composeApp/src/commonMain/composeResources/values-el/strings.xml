@@ -2282,6 +2282,8 @@
     <string name="settings_playback_subtitle_size">Μέγεθος υποτίτλων</string>
     <string name="settings_playback_subtitle_strip_sdh">Αφαίρεση υποτίτλων SDH</string>
     <string name="settings_playback_subtitle_strip_sdh_description">Απόκρυψη περιγραφών ήχου και ετικετών ομιλητών από τους υποτίτλους κειμένου.</string>
+    <string name="settings_playback_subtitles_on_rewind">Υπότιτλοι στην επιστροφή</string>
+    <string name="settings_playback_subtitles_on_rewind_description">Με τους υπότιτλους κλειστούς, μια επιστροφή έως ένα λεπτό τους εμφανίζει μέχρι να φτάσεις εκεί που ήσουν</string>
     <string name="settings_playback_subtitle_text_color">Χρώμα κειμένου</string>
     <string name="settings_playback_subtitle_use_forced">Χρήση αναγκαστικών υποτίτλων</string>
     <string name="settings_playback_subtitle_use_forced_description">Προτίμηση αναγκαστικών υποτίτλων όταν ταιριάζουν με τις ρυθμίσεις γλώσσας υποτίτλων σας.</string>
@@ -2537,4 +2539,8 @@
     <string name="notflix_config_import_error">No se pudo importar la configuración</string>
     <string name="notflix_config_import_hint">Pega una copia JSON de preferencias de Notflix.</string>
     <string name="notflix_config_import_action">Importar</string>
+    <string name="addons_tracking_consent_title">Πρόσθετο παρακολούθησης</string>
+    <string name="addons_tracking_consent_body">Το %1$s είναι πρόσθετο παρακολούθησης. Το Notflix θα του στέλνει τη δραστηριότητά σας: τι αναπαράγετε, τι παγώνετε και τι διακόπτετε μαζί με τη θέση αναπαραγωγής, τι προσθέτετε ή αφαιρείτε από τη βιβλιοθήκη σας και τι σημαίνετε ως προβληθέν ή μη προβληθέν. Αυτά τα δεδομένα φεύγουν από το Notflix και τα διαχειρίζεται ο δημιουργός του προσθέτου και η υπηρεσία στην οποία συνδέεται.</string>
+    <string name="addons_tracking_consent_checkbox">Συμφωνώ να μοιράζομαι τη δραστηριότητα προβολής και τη βιβλιοθήκη μου με αυτό το πρόσθετο</string>
+    <string name="settings_meta_hero_trailer_playback_description_direct_only">Αναπαραγωγή προεπισκόπησης τρέιλερ για το επιλεγμένο περιεχόμενο, όταν υπάρχει. Απαιτεί πρόσθετο μεταδεδομένων με άμεσους συνδέσμους τρέιλερ· αυτή η έκδοση δεν υποστηρίζει τρέιλερ από το YouTube.</string>
 </resources>

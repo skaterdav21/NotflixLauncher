@@ -87,4 +87,20 @@
     <string name="notflix_show_for_you_desc">Rekomendacijos pagal tai, ką žiūrite, pradžios ekrane</string>
     <string name="notflix_custom_poster_title">Savas plakatų šaltinis</string>
     <string name="parental_age_rating">Amžiaus cenzas</string>
+    <string name="extras_smart_downloads_cap_unlimited">Vietos riba: Neribota</string>
+    <string name="extras_smart_downloads_next_queued">Išmanieji atsisiuntimai: S%1$02dE%2$02d įtrauktas į eilę</string>
+    <string name="extras_download_season_title">Atsisiųsti %1$d sezoną</string>
+    <string name="extras_download_season_unwatched_only">Tik nežiūrėtos serijos</string>
+    <string name="extras_download_season_auto_match">Automatiškai parinkti geriausią nuorodą kiekvienai serijai</string>
+    <string name="extras_download_season_pick_group">Arba pasirink pavyzdinę nuorodą / grupę (%1$s)</string>
+    <string name="extras_download_season_loading_sources">Ieškoma atsisiunčiamų šaltinių…</string>
+    <string name="extras_download_season_progress">%1$d sezonas įtraukiamas į eilę: %2$d / %3$d…</string>
+    <string name="extras_download_season_all_downloaded">Visos pasirinktos serijos jau atsisiųstos</string>
+    <string name="extras_download_season_queued_with_skipped">Į eilę įtraukta serijų: %1$d (be atsisiuntimo nuorodos: %2$d)</string>
+    <string name="extras_download_season_none_found">Šiam sezonui nerasta atsisiuntimo nuorodų</string>
+    <string name="extras_download_season_start">Automatiškai atsisiųsti serijų: %1$d</string>
+    <string name="extras_download_location_title">Atsisiuntimų vieta</string>
+    <string name="extras_download_location_internal">Vidinė atmintis</string>
+    <string name="extras_download_location_sd">SD kortelė</string>
+    <string name="extras_download_location_free">Laisva: %1$s</string>
 </resources>

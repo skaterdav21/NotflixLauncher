@@ -2716,4 +2716,18 @@
     <string name="autosync_status_failed">Dështoi</string>
     <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
     <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
+    <string name="sub_on_rewind">Titrat kur kthehesh pas</string>
+    <string name="sub_on_rewind_desc">Kur titrat janë të fikura, kthimi pas deri në një minutë i shfaq derisa të kthehesh aty ku ishe</string>
+    <string name="addon_tracking_consent_title">Shtesë gjurmimi</string>
+    <string name="addon_tracking_consent_body">%1$s është shtesë gjurmimi. Notflix do t\'i dërgojë aktivitetin tënd: çfarë luan, ndal dhe ndalon bashkë me pozicionin, çfarë shton ose heq nga biblioteka dhe çfarë shënon si të parë ose të pashikuar. Këto të dhëna dalin nga Notflix dhe trajtohen nga zhvilluesi i shtesës dhe shërbimi me të cilin lidhet.</string>
+    <string name="addon_tracking_consent_checkbox">Pranoj të ndaj aktivitetin dhe bibliotekën time me këtë shtesë</string>
+    <string name="addon_tracking_consent_checked">E shënuar</string>
+    <string name="addon_tracking_consent_unchecked">E pashënuar</string>
+    <string name="addon_tracking_consent_cancel">Anulo</string>
+    <string name="addon_tracking_consent_install">Instalo</string>
+    <string name="player_play_without_audio">Luaj pa zë</string>
+    <string name="player_audio_unavailable_hint">Pista audio e këtij transmetimi nuk mund të deshifrohet sepse mungon çelësi DRM. Mund ta shikosh videon pa zë.</string>
+    <string name="audio_autoplay_trailers_sub_direct_only">Luaj automatikisht trailerët në faqen e detajeve dhe pas shikimit. Kërkon një shtesë metadatash me lidhje të drejtpërdrejta trailerësh; ky version nuk mbështet trailerët e YouTube.</string>
+    <string name="layout_autoplay_trailer_sub_direct_only">Luaj një pamje paraprake të trailerit për përmbajtjen e zgjedhur, kur ka. Kërkon një shtesë metadatash me lidhje të drejtpërdrejta trailerësh; ky version nuk mbështet trailerët e YouTube.</string>
+    <string name="layout_autoplay_trailer_expanded_sub_direct_only">Luaj trailerin brenda sfondit të zgjeruar, kur ka. Kërkon një shtesë metadatash me lidhje të drejtpërdrejta trailerësh; ky version nuk mbështet trailerët e YouTube.</string>
 </resources>

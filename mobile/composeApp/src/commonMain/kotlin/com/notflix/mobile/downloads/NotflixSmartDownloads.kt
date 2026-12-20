@@ -11,9 +11,12 @@ data class SmartDownloadsSettings(
     val enabled: Boolean = false,
     val autoDeleteWatched: Boolean = true,
     val wifiOnly: Boolean = true,
-    val maxStorageGb: Int = 8,
+    // 0 means Unlimited; default 16 GB so episodes + next episode fit comfortably.
+    val maxStorageGb: Int = 16,
 ) {
-    val maxStorageBytes: Long get() = maxStorageGb.coerceIn(1, 64) * 1024L * 1024L * 1024L
+    val isUnlimited: Boolean get() = maxStorageGb <= 0
+    val maxStorageBytes: Long
+        get() = if (isUnlimited) Long.MAX_VALUE else maxStorageGb.coerceIn(4, 256) * 1024L * 1024L * 1024L
 }
 
 /**
@@ -34,11 +37,16 @@ object NotflixSmartDownloads {
     fun ensureLoaded(profileId: Int = ProfileRepository.activeProfileId): SmartDownloadsSettings {
         if (loadedProfileId == profileId) return _settings.value
         loadedProfileId = profileId
+        val parsedGb = runCatching { NotflixProfileStorage.load(profileId, KEY_MAX_GB)?.toIntOrNull() }.getOrNull()
         val loaded = SmartDownloadsSettings(
             enabled = runCatching { NotflixProfileStorage.loadBoolean(profileId, KEY_ENABLED) }.getOrNull() ?: false,
             autoDeleteWatched = runCatching { NotflixProfileStorage.loadBoolean(profileId, KEY_AUTO_DELETE) }.getOrNull() ?: true,
             wifiOnly = runCatching { NotflixProfileStorage.loadBoolean(profileId, KEY_WIFI_ONLY) }.getOrNull() ?: true,
-            maxStorageGb = runCatching { NotflixProfileStorage.load(profileId, KEY_MAX_GB)?.toIntOrNull() }.getOrNull()?.coerceIn(2, 64) ?: 8,
+            maxStorageGb = when {
+                parsedGb == null -> 16
+                parsedGb <= 0 -> 0
+                else -> parsedGb.coerceIn(4, 256)
+            },
         )
         _settings.value = loaded
         return loaded

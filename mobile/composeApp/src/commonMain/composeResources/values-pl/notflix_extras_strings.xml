@@ -87,4 +87,20 @@
     <string name="notflix_show_for_you_desc">Polecenia na podstawie tego, co oglądasz, na ekranie głównym</string>
     <string name="notflix_custom_poster_title">Własne źródło plakatów</string>
     <string name="parental_age_rating">Kategoria wiekowa</string>
+    <string name="extras_smart_downloads_cap_unlimited">Limit pamięci: Bez limitu</string>
+    <string name="extras_smart_downloads_next_queued">Inteligentne pobieranie: dodano S%1$02dE%2$02d do kolejki</string>
+    <string name="extras_download_season_title">Pobierz sezon %1$d</string>
+    <string name="extras_download_season_unwatched_only">Tylko nieobejrzane odcinki</string>
+    <string name="extras_download_season_auto_match">Automatycznie wybierz najlepszy link dla każdego odcinka</string>
+    <string name="extras_download_season_pick_group">Albo wybierz link / grupę wzorcową (%1$s)</string>
+    <string name="extras_download_season_loading_sources">Szukanie źródeł do pobrania…</string>
+    <string name="extras_download_season_progress">Dodawanie sezonu %1$d do kolejki: %2$d / %3$d…</string>
+    <string name="extras_download_season_all_downloaded">Wszystkie wybrane odcinki są już pobrane</string>
+    <string name="extras_download_season_queued_with_skipped">W kolejce: %1$d odc. (%2$d bez linku do pobrania)</string>
+    <string name="extras_download_season_none_found">Nie znaleziono linków do pobrania dla tego sezonu</string>
+    <string name="extras_download_season_start">Pobierz automatycznie %1$d odc.</string>
+    <string name="extras_download_location_title">Miejsce pobierania</string>
+    <string name="extras_download_location_internal">Pamięć wewnętrzna</string>
+    <string name="extras_download_location_sd">Karta SD</string>
+    <string name="extras_download_location_free">Wolne: %1$s</string>
 </resources>

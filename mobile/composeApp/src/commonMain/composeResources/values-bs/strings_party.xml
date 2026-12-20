@@ -2,4 +2,11 @@
 <resources>
     <string name="party_start_title">Gledajte zajedno</string>
     <string name="party_status_offline">Van mreže</string>
+    <string name="party_pause_requested">Pauzirano s telefona</string>
+    <string name="party_quick_pause">Brza pauza</string>
+    <string name="party_quick_pause_sent">Pauza poslana na vaš ekran</string>
+    <string name="party_sync_ok">Sinhronizirano ✓</string>
+    <string name="party_sync_adjusting">Usklađivanje…</string>
+    <string name="party_sync_buffering">%1$s se učitava</string>
+    <string name="party_share_invite">Podijeli pozivnicu</string>
 </resources>

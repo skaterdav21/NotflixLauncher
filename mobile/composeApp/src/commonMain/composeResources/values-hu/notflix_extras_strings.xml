@@ -87,4 +87,20 @@
     <string name="notflix_show_for_you_desc">Ajánlások aszerint, amit nézel, a kezdőképernyőn</string>
     <string name="notflix_custom_poster_title">Egyéni poszterforrás</string>
     <string name="parental_age_rating">Korhatár-besorolás</string>
+    <string name="extras_smart_downloads_cap_unlimited">Tárhelykorlát: Korlátlan</string>
+    <string name="extras_smart_downloads_next_queued">Okos letöltések: S%1$02dE%2$02d sorba állítva</string>
+    <string name="extras_download_season_title">%1$d. évad letöltése</string>
+    <string name="extras_download_season_unwatched_only">Csak a nem látott epizódok</string>
+    <string name="extras_download_season_auto_match">A legjobb link automatikus kiválasztása minden epizódhoz</string>
+    <string name="extras_download_season_pick_group">Vagy válassz egy referencialinket / csoportot (%1$s)</string>
+    <string name="extras_download_season_loading_sources">Letölthető források keresése…</string>
+    <string name="extras_download_season_progress">A(z) %1$d. évad sorba állítása: %2$d / %3$d…</string>
+    <string name="extras_download_season_all_downloaded">Az összes kiválasztott epizód már le van töltve</string>
+    <string name="extras_download_season_queued_with_skipped">%1$d epizód sorba állítva (%2$d epizódhoz nincs letölthető link)</string>
+    <string name="extras_download_season_none_found">Ehhez az évadhoz nem található letölthető link</string>
+    <string name="extras_download_season_start">%1$d epizód automatikus letöltése</string>
+    <string name="extras_download_location_title">Letöltések helye</string>
+    <string name="extras_download_location_internal">Belső tárhely</string>
+    <string name="extras_download_location_sd">SD-kártya</string>
+    <string name="extras_download_location_free">%1$s szabad</string>
 </resources>

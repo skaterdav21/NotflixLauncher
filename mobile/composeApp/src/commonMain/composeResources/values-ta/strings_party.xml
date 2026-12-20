@@ -84,4 +84,11 @@
     <string name="party_chat_new_messages">புதிய செய்திகள்</string>
     <string name="party_companion_chatting_as">%1$s என்ற பெயரில் அரட்டை</string>
     <string name="party_companion_seat_left">உங்கள் மற்ற சாதனம் அறையிலிருந்து வெளியேறியது.</string>
+    <string name="party_pause_requested">உங்கள் ஃபோனிலிருந்து இடைநிறுத்தப்பட்டது</string>
+    <string name="party_quick_pause">விரைவு இடைநிறுத்தம்</string>
+    <string name="party_quick_pause_sent">உங்கள் திரைக்கு இடைநிறுத்தம் அனுப்பப்பட்டது</string>
+    <string name="party_sync_ok">ஒத்திசைவில் ✓</string>
+    <string name="party_sync_adjusting">சரிசெய்கிறது…</string>
+    <string name="party_sync_buffering">%1$s ஏற்றுகிறார்</string>
+    <string name="party_share_invite">அழைப்பைப் பகிர்</string>
 </resources>

@@ -102,8 +102,10 @@ internal fun mapTrailers(
     return (fromTrailers + fromStreams).sortedByDescending { it.url != null }
 }
 
+// A YouTube page is not a playable stream: those trailers come through ytId.
 private fun isHttpTrailerUrl(url: String): Boolean =
-    url.startsWith("https://", ignoreCase = true) || url.startsWith("http://", ignoreCase = true)
+    (url.startsWith("https://", ignoreCase = true) || url.startsWith("http://", ignoreCase = true)) &&
+        !Regex("""^https?://([a-z0-9-]+\.)*(youtube\.com|youtu\.be|youtube-nocookie\.com)(/|$)""", RegexOption.IGNORE_CASE).containsMatchIn(url)
 
 internal fun collectTrailerUrls(
     trailers: List<MetaTrailerDto>?,

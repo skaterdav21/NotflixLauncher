@@ -7,4 +7,5 @@
     <string name="autosync_status_no_fit">一致しない可能性</string>
     <string name="autosync_status_no_reference">内蔵字幕なし</string>
     <string name="autosync_status_failed">失敗</string>
+    <string name="autosync_label_synced">自動同期しました</string>
 </resources>

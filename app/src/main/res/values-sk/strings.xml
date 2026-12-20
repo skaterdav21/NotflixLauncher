@@ -3269,4 +3269,8 @@
     <string name="layout_autoplay_trailer_expanded_sub_direct_only">Prehrávať upútavku v rozbalenom pozadí, ak je k dispozícii. Vyžaduje meta doplnok, ktorý vracia priame streamy upútaviek; upútavky z YouTube nie sú v tejto verzii podporované.</string>
     <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
     <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
+    <string name="sub_on_rewind">Titulky pri pretočení späť</string>
+    <string name="sub_on_rewind_desc">Keď sú titulky vypnuté, pretočenie späť najviac o minútu ich zobrazí, kým sa nevrátite tam, kde ste boli</string>
+    <string name="player_play_without_audio">Prehrať bez zvuku</string>
+    <string name="player_audio_unavailable_hint">Zvukovú stopu tohto streamu nemožno dešifrovať, pretože chýba kľúč DRM. Video môžete pozerať aj bez zvuku.</string>
 </resources>

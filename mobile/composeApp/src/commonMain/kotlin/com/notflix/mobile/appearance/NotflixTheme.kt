@@ -247,8 +247,13 @@ fun NotflixAppearanceTheme(
     val currentContent by rememberUpdatedState(content)
     val app = remember { movableContentOf { currentContent() } }
 
+    val fullScreenStack = remember { com.notflix.mobile.shell.NotflixFullScreenStack() }
+
     if (!NotflixAppearancePolicy.isNotflix(appearance)) {
-        CompositionLocalProvider(LocalNotflixAppearance provides false) {
+        CompositionLocalProvider(
+            LocalNotflixAppearance provides false,
+            com.notflix.mobile.shell.LocalNotflixFullScreenStack provides fullScreenStack,
+        ) {
             androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.fillMaxSize()) {
                 nuvio(app)
                 // Only the priority-list screen can open with the Nuvio look (when that mode is already chosen).
@@ -283,15 +288,21 @@ fun NotflixAppearanceTheme(
         LocalAppTheme provides AppTheme.CRIMSON,
         LocalThemePalette provides palette,
         LocalNotflixAppearance provides true,
+        com.notflix.mobile.shell.LocalNotflixFullScreenStack provides fullScreenStack,
     ) {
         MaterialTheme(
             colorScheme = colorScheme,
             typography = typography,
         ) {
-            androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.fillMaxSize()) {
-                SkeletonAnimationProvider(content = app)
-                // Notflix screens opened over the app (lists and settings with several options).
-                com.notflix.mobile.shell.NotflixFullScreenHost()
+            androidx.compose.foundation.layout.BoxWithConstraints(androidx.compose.ui.Modifier.fillMaxSize()) {
+                val tabletScale = com.notflix.mobile.settings.notflixTabletScale(maxWidth.value.toInt())
+                CompositionLocalProvider(
+                    com.notflix.mobile.settings.LocalNotflixTabletScale provides tabletScale,
+                ) {
+                    SkeletonAnimationProvider(content = app)
+                    // Notflix screens opened over the app (lists and settings with several options).
+                    com.notflix.mobile.shell.NotflixFullScreenHost()
+                }
             }
         }
     }

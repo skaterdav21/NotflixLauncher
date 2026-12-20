@@ -22,6 +22,8 @@ import nuvio.composeapp.generated.resources.notflix_show_for_you_desc
 import nuvio.composeapp.generated.resources.notflix_show_for_you_title
 import nuvio.composeapp.generated.resources.notflix_show_my_list_desc
 import nuvio.composeapp.generated.resources.notflix_show_my_list_title
+import nuvio.composeapp.generated.resources.notflix_floating_nav_bar_desc
+import nuvio.composeapp.generated.resources.notflix_floating_nav_bar_title
 import nuvio.composeapp.generated.resources.notflix_show_trailer_feed_desc
 import nuvio.composeapp.generated.resources.notflix_show_trailer_feed_title
 import org.jetbrains.compose.resources.stringResource
@@ -91,6 +93,13 @@ internal fun NotflixHomeRowsSettings() {
             onCheckedChange = { NotflixHomeRowsPreference.setShowTrailerFeed(profileId, it) },
         )
     }
+    SettingsSwitchRow(
+        title = stringResource(Res.string.notflix_floating_nav_bar_title),
+        description = stringResource(Res.string.notflix_floating_nav_bar_desc),
+        checked = remember(profileId, revision) { NotflixHomeRowsPreference.floatingNavBar(profileId) },
+        isTablet = false,
+        onCheckedChange = { NotflixHomeRowsPreference.setFloatingNavBar(profileId, it) },
+    )
     SettingsSwitchRow(
         title = stringResource(Res.string.extras_show_addon_name_title),
         description = stringResource(Res.string.extras_show_addon_name_desc),

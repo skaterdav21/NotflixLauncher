@@ -122,16 +122,21 @@ internal fun notflixSearchResults(rows: List<CatalogRow>, query: String = ""): L
             }
         }
     }
-    val queryLower = normalizeSearchTitle(query)
-    if (queryLower.isEmpty()) return best.values.map { it.item }
+    val queryClean = cleanSearchText(query)
+    if (queryClean.isEmpty()) return best.values.map { it.item }
     return best.values.map { hit ->
         val rank = minOf(
-            normalizedTitleMatchRank(hit.item.name, queryLower),
-            hit.item.originalTitle?.let { normalizedTitleMatchRank(it, queryLower) } ?: Int.MAX_VALUE
+            smartTitleMatchRank(hit.item.name, queryClean),
+            hit.item.originalTitle?.let { smartTitleMatchRank(it, queryClean) } ?: Int.MAX_VALUE
         )
-        hit to rank
+        val coveragePenalty = minOf(
+            smartTitleCoveragePenalty(hit.item.name, queryClean),
+            hit.item.originalTitle?.let { smartTitleCoveragePenalty(it, queryClean) } ?: 100
+        )
+        Triple(hit, rank, coveragePenalty)
     }.sortedWith(
-        compareBy<Pair<Hit, Int>> { it.second }
+        compareBy<Triple<Hit, Int, Int>> { it.second }
+            .thenBy { it.third }
             .thenByDescending { it.first.item.originalTitle != null }
             .thenBy { it.first.position }
             .thenByDescending { it.first.item.imdbRating ?: 0f }
@@ -139,30 +144,8 @@ internal fun notflixSearchResults(rows: List<CatalogRow>, query: String = ""): L
     ).map { it.first.item }
 }
 
-/** 0 exact, 1 prefix, 2 a word starts with it, 3 contains, 4 every query word starts a title word, 5 other. */
-private val NOTFLIX_WORD_SPLIT = Regex("""[^\p{L}\p{N}]+""")
-private val NOTFLIX_LEADING_ARTICLE = Regex("^(the|el|la|los|las) ")
-private val NOTFLIX_DIACRITICS = Regex("""\p{M}+""")
-
-private fun normalizeSearchTitle(text: String): String =
-    NOTFLIX_DIACRITICS.replace(Normalizer.normalize(text.lowercase(Locale.ROOT), Normalizer.Form.NFD), "")
-        .trim()
-
 internal fun notflixTitleMatchRank(title: String, query: String): Int =
-    normalizedTitleMatchRank(title, normalizeSearchTitle(query))
-
-private fun normalizedTitleMatchRank(title: String, queryLower: String): Int {
-    val titleLower = normalizeSearchTitle(title)
-    val withoutArticle = titleLower.replaceFirst(NOTFLIX_LEADING_ARTICLE, "")
-    if (titleLower == queryLower || withoutArticle == queryLower) return 0
-    if (titleLower.startsWith(queryLower) || withoutArticle.startsWith(queryLower)) return 1
-    val words = titleLower.split(NOTFLIX_WORD_SPLIT).filter { it.isNotEmpty() }
-    if (words.any { it.startsWith(queryLower) }) return 2
-    if (titleLower.contains(queryLower)) return 3
-    val queryWords = queryLower.split(NOTFLIX_WORD_SPLIT).filter { it.isNotEmpty() }
-    if (queryWords.size > 1 && queryWords.all { q -> words.any { it.startsWith(q) } }) return 4
-    return 5
-}
+    smartTitleMatchRank(title, query)
 
 /** Explore identity mirrors the ViewModel dedupe (apiType:id): equal ids of different types never collide. */
 internal fun notflixDiscoverKey(item: MetaPreview): String = "${item.apiType}:${item.id}"

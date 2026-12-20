@@ -83,4 +83,11 @@
     <string name="party_chat_new_messages">Nowe wiadomości</string>
     <string name="party_companion_chatting_as">Czatujesz jako %1$s</string>
     <string name="party_companion_seat_left">Twoje drugie urządzenie opuściło wspólne oglądanie.</string>
+    <string name="party_pause_requested">Wstrzymano z telefonu</string>
+    <string name="party_quick_pause">Szybka pauza</string>
+    <string name="party_quick_pause_sent">Pauza wysłana na Twój ekran</string>
+    <string name="party_sync_ok">Zsynchronizowano ✓</string>
+    <string name="party_sync_adjusting">Dostosowywanie…</string>
+    <string name="party_sync_buffering">%1$s wczytuje</string>
+    <string name="party_share_invite">Udostępnij zaproszenie</string>
 </resources>

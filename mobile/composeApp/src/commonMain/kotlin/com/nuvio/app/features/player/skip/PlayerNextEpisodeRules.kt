@@ -68,7 +68,7 @@ object PlayerNextEpisodeRules {
             // Calculate the user's configured threshold as milliseconds from end.
             val userThresholdMs = when (thresholdMode) {
                 NextEpisodeThresholdMode.PERCENTAGE -> {
-                    val clampedPercent = thresholdPercent.coerceIn(97f, 100f)
+                    val clampedPercent = thresholdPercent.coerceIn(80f, 100f)
                     ((1.0 - clampedPercent / 100.0) * durationMs).toLong()
                 }
                 NextEpisodeThresholdMode.MINUTES_BEFORE_END -> {
@@ -80,7 +80,7 @@ object PlayerNextEpisodeRules {
             return if (postOutroGapMs > userThresholdMs) {
                 when (thresholdMode) {
                     NextEpisodeThresholdMode.PERCENTAGE -> {
-                        val clampedPercent = thresholdPercent.coerceIn(97f, 100f)
+                        val clampedPercent = thresholdPercent.coerceIn(80f, 100f)
                         (positionMs.toDouble() / durationMs.toDouble()) >= (clampedPercent / 100.0)
                     }
                     NextEpisodeThresholdMode.MINUTES_BEFORE_END -> {
@@ -99,7 +99,7 @@ object PlayerNextEpisodeRules {
         if (durationMs <= 0L) return false
         return when (thresholdMode) {
             NextEpisodeThresholdMode.PERCENTAGE -> {
-                val clampedPercent = thresholdPercent.coerceIn(97f, 100f)
+                val clampedPercent = thresholdPercent.coerceIn(80f, 100f)
                 (positionMs.toDouble() / durationMs.toDouble()) >= (clampedPercent / 100.0)
             }
             NextEpisodeThresholdMode.MINUTES_BEFORE_END -> {
@@ -109,6 +109,17 @@ object PlayerNextEpisodeRules {
             }
         }
     }
+
+    fun postCreditsSkipStartMs(
+        skipIntervals: List<SkipInterval>,
+        durationMs: Long,
+    ): Long? =
+        skipIntervals
+            .filter {
+                it.startTime.isFinite() &&
+                    it.internalSkipAction(skipIntervals, durationMs)?.skipsToPostCredits == true
+            }
+            .minOfOrNull { (it.startTime * 1_000.0).toLong() }
 
     fun hasEpisodeAired(raw: String?): Boolean {
         val value = raw?.trim()?.takeIf { it.isNotEmpty() } ?: return true
@@ -174,7 +185,7 @@ object PlayerNextEpisodeRules {
         thresholdMinutesBeforeEnd: Float,
     ): Long = when (thresholdMode) {
         NextEpisodeThresholdMode.PERCENTAGE -> {
-            val clampedPercent = thresholdPercent.coerceIn(97f, 100f)
+            val clampedPercent = thresholdPercent.coerceIn(80f, 100f)
             kotlin.math.ceil(durationMs * (clampedPercent / 100.0)).toLong()
         }
         NextEpisodeThresholdMode.MINUTES_BEFORE_END -> {

@@ -1209,6 +1209,8 @@
     <string name="settings_playback_subtitle_size">Ondertitelgrootte</string>
     <string name="settings_playback_subtitle_strip_sdh">SDH-ondertiteling verwijderen</string>
     <string name="settings_playback_subtitle_strip_sdh_description">Verberg geluidsbeschrijvingen en sprekerlabels in tekstondertiteling.</string>
+    <string name="settings_playback_subtitles_on_rewind">Ondertiteling bij terugspoelen</string>
+    <string name="settings_playback_subtitles_on_rewind_description">Met ondertiteling uit verschijnt die na maximaal een minuut terugspoelen tot je weer bent waar je was</string>
     <string name="settings_playback_subtitle_text_color">Tekstkleur</string>
     <string name="settings_playback_subtitle_use_forced">Geforceerde ondertitels gebruiken</string>
     <string name="settings_playback_subtitle_use_forced_description">Geef de voorkeur aan geforceerde ondertiteling wanneer de audio overeenkomt met de ondertiteltaal; is die niet beschikbaar, dan wordt er niets geselecteerd.</string>
@@ -2569,4 +2571,25 @@
     <string name="notflix_config_import_error">No se pudo importar la configuración</string>
     <string name="notflix_config_import_hint">Pega una copia JSON de preferencias de Notflix.</string>
     <string name="notflix_config_import_action">Importar</string>
+    <string name="settings_continue_watching_click_action_title">Bij selecteren</string>
+    <string name="settings_continue_watching_click_action_description">Wat er opent als je een item bij Verder kijken selecteert</string>
+    <string name="settings_continue_watching_click_action_stream">Stream openen</string>
+    <string name="settings_continue_watching_click_action_stream_desc">Kies een bron of hervat het afspelen</string>
+    <string name="settings_continue_watching_click_action_details">Details openen</string>
+    <string name="settings_continue_watching_click_action_details_desc">Open de detailpagina van de titel</string>
+    <string name="settings_continue_watching_click_action_details_upcoming">Alleen details voor aankomende titels</string>
+    <string name="settings_continue_watching_click_action_details_upcoming_desc">Open details voor afleveringen die nog niet zijn uitgezonden, en de stream voor de rest</string>
+    <string name="settings_playback_auto_switch_engine_blocked_by_fallback">Zet terugvallen op de volgende passende bron uit om dit te gebruiken.</string>
+    <string name="settings_playback_fallback_next_source">Terugvallen op de volgende passende bron bij een fout</string>
+    <string name="settings_playback_fallback_next_source_description">Als de automatisch gekozen bron faalt of niet op tijd start, worden stilletjes de volgende passende bronnen geprobeerd.</string>
+    <string name="settings_playback_fallback_max_sources">Bronnen om te proberen bij een fout</string>
+    <string name="settings_playback_fallback_startup_timeout">Tijd waarin een bron moet starten</string>
+    <string name="settings_playback_fallback_next_source_blocked_by_engine_switch">Zet automatisch wisselen van engine bij afspeelfouten uit om dit te gebruiken.</string>
+    <string name="player_error_source_startup_timeout">De bron is niet binnen %1$d seconden gestart.</string>
+    <string name="settings_playback_chapter_title">Hoofdstuktitel tonen</string>
+    <string name="settings_playback_chapter_title_description">Toon de naam van het huidige hoofdstuk boven de voortgangsbalk.</string>
+    <string name="addons_tracking_consent_title">Tracking-add-on</string>
+    <string name="addons_tracking_consent_body">%1$s is een tracking-add-on. Notflix stuurt je activiteit naar deze add-on: wat je afspeelt, pauzeert en stopt, inclusief de afspeelpositie, wat je aan je bibliotheek toevoegt of eruit verwijdert, en wat je als bekeken of onbekeken markeert. Deze gegevens verlaten Notflix en worden verwerkt door de ontwikkelaar van de add-on en de dienst waarmee die verbinding maakt.</string>
+    <string name="addons_tracking_consent_checkbox">Ik ga akkoord met het delen van mijn kijkactiviteit en bibliotheek met deze add-on</string>
+    <string name="settings_meta_hero_trailer_playback_description_direct_only">Trailervoorbeeld afspelen voor de geselecteerde titel, indien beschikbaar. Vereist een meta-add-on met directe trailerstreams; YouTube-trailers worden in deze versie niet ondersteund.</string>
 </resources>

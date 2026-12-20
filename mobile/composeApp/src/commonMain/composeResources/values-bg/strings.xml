@@ -1217,6 +1217,8 @@
     <string name="settings_playback_subtitle_size">Размер на субтитрите</string>
     <string name="settings_playback_subtitle_strip_sdh">Премахване на SDH субтитри</string>
     <string name="settings_playback_subtitle_strip_sdh_description">Скриване на описанията на звуците и имената на говорещите от текстовите субтитри.</string>
+    <string name="settings_playback_subtitles_on_rewind">Субтитри при връщане</string>
+    <string name="settings_playback_subtitles_on_rewind_description">Когато субтитрите са изключени, връщането назад до една минута ги показва, докато стигнеш мястото, където беше</string>
     <string name="settings_playback_subtitle_text_color">Цвят на текста</string>
     <string name="settings_playback_subtitle_use_forced">Използвай принудителни субтитри</string>
     <string name="settings_playback_subtitle_use_forced_description">Предпочитай принудителни субтитри при съответствие с настройките ви за субтитри.</string>
@@ -2501,4 +2503,8 @@
     <string name="notflix_config_import_error">No se pudo importar la configuración</string>
     <string name="notflix_config_import_hint">Pega una copia JSON de preferencias de Notflix.</string>
     <string name="notflix_config_import_action">Importar</string>
+    <string name="addons_tracking_consent_title">Добавка за проследяване</string>
+    <string name="addons_tracking_consent_body">%1$s е добавка за проследяване. Notflix ще ѝ изпраща активността ти: какво пускаш, паузираш и спираш заедно с позицията, какво добавяш или махаш от библиотеката си и какво отбелязваш като гледано или негледано. Тези данни напускат Notflix и се обработват от разработчика на добавката и услугата, към която се свързва.</string>
+    <string name="addons_tracking_consent_checkbox">Съгласен съм да споделям активността и библиотеката си с тази добавка</string>
+    <string name="settings_meta_hero_trailer_playback_description_direct_only">Пускане на трейлър за избраното съдържание, когато има. Изисква мета добавка, която дава директни връзки към трейлъри; тази версия не поддържа трейлъри от YouTube.</string>
 </resources>

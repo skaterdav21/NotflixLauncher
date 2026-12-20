@@ -562,4 +562,10 @@
     <string name="notflix_config_import_error">No se pudo importar la configuración</string>
     <string name="notflix_config_import_hint">Pega una copia JSON de preferencias de Notflix.</string>
     <string name="notflix_config_import_action">Importar</string>
+    <string name="addons_tracking_consent_title">Spårningstillägg</string>
+    <string name="addons_tracking_consent_body">%1$s är ett spårningstillägg. Notflix skickar information till tillägget om vad du spelar upp, pausar och stoppar samt uppspelningspositionen, vad du lägger till i eller tar bort från biblioteket och vad du markerar som sett eller osett. Informationen skickas utanför Notflix och hanteras av tilläggets utvecklare och den tjänst som tillägget ansluter till.</string>
+    <string name="addons_tracking_consent_checkbox">Jag samtycker till att dela min visningsaktivitet och mitt bibliotek med det här tillägget</string>
+    <string name="settings_meta_hero_trailer_playback_description_direct_only">Spela upp en förhandsvisning av trailern för valt innehåll när den finns. Kräver ett meta-tillägg med direkta trailerlänkar; YouTube-trailers stöds inte i den här versionen.</string>
+    <string name="settings_playback_subtitles_on_rewind">Undertexter vid tillbakaspolning</string>
+    <string name="settings_playback_subtitles_on_rewind_description">När undertexter är avstängda visas de vid ett hopp bakåt på upp till en minut tills du är tillbaka där du var</string>
 </resources>

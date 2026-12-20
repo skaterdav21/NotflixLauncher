@@ -84,4 +84,11 @@
     <string name="party_chat_new_messages">رسائل جديدة</string>
     <string name="party_companion_chatting_as">الدردشة باسم %1$s</string>
     <string name="party_companion_seat_left">غادر جهازك الآخر حفلة المشاهدة.</string>
+    <string name="party_pause_requested">تم الإيقاف المؤقت من هاتفك</string>
+    <string name="party_quick_pause">إيقاف مؤقت سريع</string>
+    <string name="party_quick_pause_sent">تم إرسال الإيقاف المؤقت إلى شاشتك</string>
+    <string name="party_sync_ok">متزامن ✓</string>
+    <string name="party_sync_adjusting">جارٍ الضبط…</string>
+    <string name="party_sync_buffering">%1$s يتم التحميل لديه</string>
+    <string name="party_share_invite">مشاركة الدعوة</string>
 </resources>

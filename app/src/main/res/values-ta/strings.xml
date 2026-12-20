@@ -2058,4 +2058,18 @@
     <string name="autosync_status_failed">தோல்வி</string>
     <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
     <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
+    <string name="addon_tracking_consent_title">கண்காணிப்பு ஆட்ஆன்</string>
+    <string name="addon_tracking_consent_body">%1$s ஒரு கண்காணிப்பு ஆட்ஆன். Notflix உங்கள் செயல்பாட்டை இதற்கு அனுப்பும்: நீங்கள் இயக்குவது, இடைநிறுத்துவது, நிறுத்துவது மற்றும் அதன் நிலை, நூலகத்தில் சேர்ப்பது அல்லது நீக்குவது, பார்த்தது அல்லது பார்க்காதது எனக் குறிப்பது. இந்தத் தரவு Notflix-ஐ விட்டு வெளியேறி, ஆட்ஆன் உருவாக்குநரும் அது இணையும் சேவையும் கையாளும்.</string>
+    <string name="addon_tracking_consent_checkbox">இந்த ஆட்ஆனுடன் என் பார்வைச் செயல்பாட்டையும் நூலகத்தையும் பகிர ஒப்புக்கொள்கிறேன்</string>
+    <string name="addon_tracking_consent_checked">குறிக்கப்பட்டது</string>
+    <string name="addon_tracking_consent_unchecked">குறிக்கப்படவில்லை</string>
+    <string name="addon_tracking_consent_cancel">ரத்துசெய்</string>
+    <string name="addon_tracking_consent_install">நிறுவு</string>
+    <string name="player_play_without_audio">ஒலி இல்லாமல் இயக்கு</string>
+    <string name="player_audio_unavailable_hint">DRM விசை இல்லாததால் இந்த ஸ்ட்ரீமின் ஒலித் தடத்தை மறைகுறிநீக்க முடியவில்லை. ஒலி இல்லாமல் வீடியோவைப் பார்க்கலாம்.</string>
+    <string name="audio_autoplay_trailers_sub_direct_only">விவரப் பக்கத்திலும் பார்த்து முடித்த பின்னும் டிரெய்லர்களைத் தானாக இயக்கும். நேரடி டிரெய்லர் இணைப்புகளைத் தரும் மெட்டா ஆட்ஆன் தேவை; இந்தப் பதிப்பில் YouTube டிரெய்லர்கள் ஆதரிக்கப்படவில்லை.</string>
+    <string name="layout_autoplay_trailer_sub_direct_only">தேர்ந்தெடுத்த உள்ளடக்கத்தின் டிரெய்லர் முன்னோட்டத்தை இருந்தால் இயக்கும். நேரடி டிரெய்லர் இணைப்புகளைத் தரும் மெட்டா ஆட்ஆன் தேவை; இந்தப் பதிப்பில் YouTube டிரெய்லர்கள் ஆதரிக்கப்படவில்லை.</string>
+    <string name="layout_autoplay_trailer_expanded_sub_direct_only">விரிந்த பின்னணியில் டிரெய்லரை இருந்தால் இயக்கும். நேரடி டிரெய்லர் இணைப்புகளைத் தரும் மெட்டா ஆட்ஆன் தேவை; இந்தப் பதிப்பில் YouTube டிரெய்லர்கள் ஆதரிக்கப்படவில்லை.</string>
+    <string name="sub_on_rewind">பின்னோக்கிச் செல்லும்போது வசனங்கள்</string>
+    <string name="sub_on_rewind_desc">வசனங்கள் அணைக்கப்பட்டிருக்கும்போது ஒரு நிமிடம் வரை பின்னோக்கிச் சென்றால், முன்பிருந்த இடத்துக்கு வரும் வரை அவை தெரியும்</string>
 </resources>

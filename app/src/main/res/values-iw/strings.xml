@@ -3346,4 +3346,11 @@
     </plurals>
     <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
     <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
+    <string name="sub_on_rewind">כתוביות בחזרה לאחור</string>
+    <string name="sub_on_rewind_desc">כשהכתוביות כבויות, חזרה לאחור של עד דקה מציגה אותן עד שתחזור למקום שבו היית</string>
+    <string name="player_play_without_audio">הפעלה ללא שמע</string>
+    <string name="player_audio_unavailable_hint">לא ניתן לפענח את רצועת השמע של הזרם כי מפתח ה־DRM חסר. אפשר עדיין לצפות בווידאו ללא שמע.</string>
+    <string name="audio_autoplay_trailers_sub_direct_only">הפעלה אוטומטית של טריילרים בדף הפרטים ואחרי הצפייה. נדרש תוסף מטא־נתונים שמספק קישורים ישירים לטריילרים; גרסה זו אינה תומכת בטריילרים מ־YouTube.</string>
+    <string name="layout_autoplay_trailer_sub_direct_only">הפעלת תצוגה מקדימה של טריילר לתוכן הנבחר, כשיש. נדרש תוסף מטא־נתונים שמספק קישורים ישירים לטריילרים; גרסה זו אינה תומכת בטריילרים מ־YouTube.</string>
+    <string name="layout_autoplay_trailer_expanded_sub_direct_only">הפעלת הטריילר בתוך הרקע המורחב, כשיש. נדרש תוסף מטא־נתונים שמספק קישורים ישירים לטריילרים; גרסה זו אינה תומכת בטריילרים מ־YouTube.</string>
 </resources>

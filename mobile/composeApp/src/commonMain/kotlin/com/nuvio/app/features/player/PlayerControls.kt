@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeContent
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -246,11 +247,11 @@ internal fun PlayerControlsShell(
                     modifier = Modifier
                         .align(Alignment.TopStart)
                         .fillMaxWidth()
-                        .windowInsetsPadding(WindowInsets.safeContent.only(WindowInsetsSides.Top))
+                        .windowInsetsPadding(WindowInsets.statusBars.only(WindowInsetsSides.Top))
                         .padding(
                             start = metrics.horizontalPadding,
                             end = metrics.horizontalPadding,
-                            top = metrics.verticalPadding / 4,
+                            top = 8.dp,
                         ),
                 )
             } else {
@@ -264,8 +265,8 @@ internal fun PlayerControlsShell(
                         onSwitchEngineClick = onSwitchEngineClick,
                         modifier = Modifier
                             .align(Alignment.TopEnd)
-                            .windowInsetsPadding(WindowInsets.safeContent.only(WindowInsetsSides.Top))
-                            .padding(horizontal = metrics.horizontalPadding, vertical = metrics.verticalPadding / 4),
+                            .windowInsetsPadding(WindowInsets.statusBars.only(WindowInsetsSides.Top))
+                            .padding(horizontal = metrics.horizontalPadding, vertical = 8.dp),
                     )
                 }
                 ParentalGuideOverlay(

@@ -2342,6 +2342,8 @@
     <string name="community_membership_tier_supporter">Supporter</string>
     <string name="community_membership_tier_supporter_plus">Supporter Plus</string>
     <string name="settings_playback_subtitle_strip_sdh_description">Nascondi le descrizioni dei suoni e le etichette dei parlanti nei sottotitoli testuali.</string>
+    <string name="settings_playback_subtitles_on_rewind">Sottotitoli quando torni indietro</string>
+    <string name="settings_playback_subtitles_on_rewind_description">Con i sottotitoli disattivati, tornando indietro fino a un minuto vengono mostrati finché non torni al punto in cui eri</string>
     <string name="settings_playback_exo_native_memory_description">Mantieni i buffer di riproduzione nella memoria nativa invece che nell'heap Java, così i file di grandi dimensioni possono essere bufferizzati più a lungo senza aumentare la pressione sulla memoria.</string>
     <string name="settings_playback_exo_native_memory_unsupported">Questo dispositivo non supporta la memoria nativa per la riproduzione.</string>
     <string name="settings_playback_exo_native_memory_device">Memoria del dispositivo: %1$s. Limite sicuro del buffer: %2$d MB.</string>
@@ -2570,4 +2572,9 @@
     <string name="notflix_config_import_error">No se pudo importar la configuración</string>
     <string name="notflix_config_import_hint">Pega una copia JSON de preferencias de Notflix.</string>
     <string name="notflix_config_import_action">Importar</string>
+    <string name="settings_continue_watching_click_action_description">Cosa si apre quando selezioni un elemento di Continua a guardare</string>
+    <string name="addons_tracking_consent_title">Addon di tracciamento</string>
+    <string name="addons_tracking_consent_body">%1$s è un addon di tracciamento. Notflix gli invierà la tua attività: cosa riproduci, metti in pausa e interrompi con la posizione di riproduzione, cosa aggiungi o rimuovi dalla libreria e cosa segni come visto o non visto. Questi dati escono da Notflix e sono gestiti dallo sviluppatore dell'addon e dal servizio a cui si collega.</string>
+    <string name="addons_tracking_consent_checkbox">Accetto di condividere la mia attività di visione e la mia libreria con questo addon</string>
+    <string name="settings_meta_hero_trailer_playback_description_direct_only">Riproduce l'anteprima del trailer per il contenuto selezionato, se disponibile. Richiede un componente aggiuntivo di metadati con link diretti ai trailer; questa versione non supporta i trailer di YouTube.</string>
 </resources>

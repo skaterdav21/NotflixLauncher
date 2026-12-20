@@ -3340,4 +3340,8 @@
     </plurals>
     <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
     <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
+    <string name="sub_on_rewind">Phụ đề khi tua lại</string>
+    <string name="sub_on_rewind_desc">Khi tắt phụ đề, tua lại tối đa một phút sẽ hiện phụ đề cho đến khi bạn quay về chỗ cũ</string>
+    <string name="player_play_without_audio">Phát không có âm thanh</string>
+    <string name="player_audio_unavailable_hint">Không thể giải mã bản âm thanh của luồng này vì thiếu khóa DRM. Bạn vẫn có thể xem video không có âm thanh.</string>
 </resources>

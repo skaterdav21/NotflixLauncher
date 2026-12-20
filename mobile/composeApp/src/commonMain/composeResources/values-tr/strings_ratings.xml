@@ -1,4 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="settings_tracking_ratings">Puanlar</string>
+    <string name="rating_rate">Puanla</string>
+    <string name="rating_your_rating">Puanın</string>
+    <string name="rating_rate_episode">Bölümü puanla</string>
+    <string name="rating_rated">Puan: %1$s/10</string>
+    <string name="rating_value">10 üzerinden %1$s</string>
+    <string name="rating_syncs_to">%1$s ile eşitlenir</string>
+    <string name="rating_saved">Puan kaydedildi</string>
+    <string name="rating_removed">Puan kaldırıldı</string>
+    <string name="rating_failed">Puanın %1$s üzerinde güncellenemedi</string>
+    <string name="settings_tracking_ratings_description">Puanlarının nereye kaydedildiği ve nereden gösterildiği</string>
+    <string name="settings_tracking_ratings_picker_subtitle">Yapımları ayrıntı sayfasından puanla. Puanların seçtiğin hizmete kaydedilir ve oradan gösterilir.</string>
+    <string name="settings_tracking_ratings_off_description">Puanlama düğmesini gizle.</string>
+    <string name="settings_tracking_ratings_simkl_description">Film ve dizileri puanla. Simkl listelerinde olmayan bir yapımı puanlamak onu listelerine ekler.</string>
+    <string name="settings_tracking_ratings_mdblist_description">Film, dizi ve bölümleri puanla.</string>
 </resources>

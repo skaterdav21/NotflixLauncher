@@ -6,4 +6,6 @@
     <string name="notflix_trailers_empty">Nu există trailere acum. Încearcă mai târziu.</string>
     <string name="notflix_trailers_sound_on">Sunet</string>
     <string name="notflix_trailers_sound_off">Fără sunet</string>
+    <string name="notflix_floating_nav_bar_title">Bară de navigare plutitoare</string>
+    <string name="notflix_floating_nav_bar_desc">Bară de sticlă translucidă și plutitoare în partea de jos, în stil Netflix</string>
 </resources>

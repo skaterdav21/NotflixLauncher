@@ -17,6 +17,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -94,6 +95,19 @@ internal fun PlaybackSubtitleSettings(
                             settings.subtitleStyle.copy(stripSdh = enabled),
                         )
                     },
+                )
+                SettingsGroupDivider(isTablet = isTablet)
+                val subtitlesOnRewind by com.notflix.mobile.player.NotflixPlaybackGesturePrefs.subtitlesOnRewind
+                    .also { com.notflix.mobile.player.NotflixPlaybackGesturePrefs.ensureLoaded() }
+                    .collectAsStateWithLifecycle()
+                SettingsSwitchRow(
+                    settingId = "PlaybackSubtitleSettings.settings_playback_subtitles_on_rewind",
+                    title = stringResource(Res.string.settings_playback_subtitles_on_rewind),
+                    description = stringResource(Res.string.settings_playback_subtitles_on_rewind_description),
+                    checked = subtitlesOnRewind,
+                    enabled = !settings.externalPlayerEnabled,
+                    isTablet = isTablet,
+                    onCheckedChange = com.notflix.mobile.player.NotflixPlaybackGesturePrefs::setSubtitlesOnRewind,
                 )
                 SettingsGroupDivider(isTablet = isTablet)
                 SettingsSwitchRow(

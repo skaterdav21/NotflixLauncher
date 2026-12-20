@@ -83,4 +83,11 @@
     <string name="party_chat_new_messages">Nuovi messaggi</string>
     <string name="party_companion_chatting_as">Stai scrivendo come %1$s</string>
     <string name="party_companion_seat_left">Il tuo altro dispositivo ha lasciato la watch party.</string>
+    <string name="party_pause_requested">In pausa dal telefono</string>
+    <string name="party_quick_pause">Pausa rapida</string>
+    <string name="party_quick_pause_sent">Pausa inviata al tuo schermo</string>
+    <string name="party_sync_ok">Sincronizzato ✓</string>
+    <string name="party_sync_adjusting">Regolazione…</string>
+    <string name="party_sync_buffering">%1$s sta caricando</string>
+    <string name="party_share_invite">Condividi invito</string>
 </resources>

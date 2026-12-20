@@ -54,6 +54,7 @@ import com.nuvio.tv.core.party.PartyUiState
 import com.nuvio.tv.ui.screens.detail.formatPlaybackTime
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.screens.player.DialogButton
+import com.nuvio.tv.ui.screens.settings.SettingsToggleRow
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 @Composable
@@ -72,6 +73,8 @@ fun PartyPanel(
     onRemove: (PartyMember) -> Unit,
     onHostOnlyChange: (Boolean) -> Unit,
     onSharingChange: (Boolean) -> Unit,
+    cinemaMode: Boolean,
+    onCinemaModeChange: (Boolean) -> Unit,
     behindMs: Long?,
     onCatchUp: () -> Unit,
     onClose: () -> Unit,
@@ -131,6 +134,8 @@ fun PartyPanel(
                         onRemove = onRemove,
                         onHostOnlyChange = onHostOnlyChange,
                         onSharingChange = onSharingChange,
+                        cinemaMode = cinemaMode,
+                        onCinemaModeChange = onCinemaModeChange,
                     )
                 }
             }
@@ -207,6 +212,8 @@ private fun PartyContent(
     onRemove: (PartyMember) -> Unit,
     onHostOnlyChange: (Boolean) -> Unit,
     onSharingChange: (Boolean) -> Unit,
+    cinemaMode: Boolean,
+    onCinemaModeChange: (Boolean) -> Unit,
 ) {
     val contentFocusRequester = remember { FocusRequester() }
     LaunchedEffect(Unit) { contentFocusRequester.requestFocusAfterFrames() }
@@ -226,6 +233,8 @@ private fun PartyContent(
             onRemove = onRemove,
             onHostOnlyChange = onHostOnlyChange,
             onSharingChange = onSharingChange,
+            cinemaMode = cinemaMode,
+            onCinemaModeChange = onCinemaModeChange,
             modifier = Modifier
                 .weight(1f)
                 .focusRequester(contentFocusRequester),
@@ -247,6 +256,8 @@ private fun PartyDetailsList(
     onRemove: (PartyMember) -> Unit,
     onHostOnlyChange: (Boolean) -> Unit,
     onSharingChange: (Boolean) -> Unit,
+    cinemaMode: Boolean,
+    onCinemaModeChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var confirmSwitch by remember { mutableStateOf(false) }
@@ -319,6 +330,12 @@ private fun PartyDetailsList(
                 sharingNote = stringResource(R.string.party_share_unavailable).takeUnless { canShareStream },
             )
         }
+        SettingsToggleRow(
+            title = stringResource(R.string.party_cinema_mode_title),
+            subtitle = stringResource(R.string.party_cinema_mode_description),
+            checked = cinemaMode,
+            onToggle = { onCinemaModeChange(!cinemaMode) },
+        )
         AnimatedVisibility(
             visible = !party.isHost && party.hostOnly,
             enter = fadeIn() + expandVertically(),

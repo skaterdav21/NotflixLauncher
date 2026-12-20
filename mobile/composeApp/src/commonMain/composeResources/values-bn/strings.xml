@@ -1176,6 +1176,8 @@
     <string name="settings_playback_subtitle_size">সাবটাইটেল সাইজ</string>
     <string name="settings_playback_subtitle_strip_sdh">SDH সাবটাইটেল বাদ দিন</string>
     <string name="settings_playback_subtitle_strip_sdh_description">টেক্সট সাবটাইটেল থেকে শব্দের বর্ণনা এবং স্পিকার লেবেল লুকান।</string>
+    <string name="settings_playback_subtitles_on_rewind">পিছিয়ে গেলে সাবটাইটেল</string>
+    <string name="settings_playback_subtitles_on_rewind_description">সাবটাইটেল বন্ধ থাকলে এক মিনিট পর্যন্ত পিছিয়ে গেলে আগের জায়গায় ফেরা পর্যন্ত সেগুলো দেখানো হয়</string>
     <string name="settings_playback_subtitle_text_color">টেক্সট কালার</string>
     <string name="settings_playback_subtitle_use_forced">ফোর্সড সাবটাইটেল ব্যবহার করুন</string>
     <string name="settings_playback_subtitle_use_forced_description">অডিওর ভাষা সাবটাইটেলের ভাষার সাথে মিলে গেলে ফোর্সড সাবটাইটেলকে অগ্রাধিকার দিন; উপলব্ধ না থাকলে কোনোটিই নির্বাচন করবেন না।</string>
@@ -2537,4 +2539,8 @@
     <string name="notflix_config_import_error">No se pudo importar la configuración</string>
     <string name="notflix_config_import_hint">Pega una copia JSON de preferencias de Notflix.</string>
     <string name="notflix_config_import_action">Importar</string>
+    <string name="addons_tracking_consent_title">ট্র্যাকিং অ্যাডঅন</string>
+    <string name="addons_tracking_consent_body">%1$s একটি ট্র্যাকিং অ্যাডঅন। Notflix এটিকে আপনার কার্যকলাপ পাঠাবে: আপনি কী চালান, থামান ও বন্ধ করেন ও তার অবস্থান, লাইব্রেরিতে কী যোগ বা সরান, এবং কী দেখা বা না-দেখা হিসেবে চিহ্নিত করেন। এই ডেটা Notflix-এর বাইরে যায় এবং অ্যাডঅনের নির্মাতা ও সংযুক্ত পরিষেবা তা পরিচালনা করে।</string>
+    <string name="addons_tracking_consent_checkbox">আমি এই অ্যাডঅনের সাথে আমার দেখার কার্যকলাপ ও লাইব্রেরি শেয়ার করতে সম্মত</string>
+    <string name="settings_meta_hero_trailer_playback_description_direct_only">ফোকাস করা কনটেন্টের ট্রেলার প্রিভিউ চালায়, থাকলে। সরাসরি ট্রেলার লিংক দেয় এমন একটি মেটা অ্যাডঅন দরকার; এই সংস্করণে YouTube ট্রেলার সমর্থিত নয়।</string>
 </resources>

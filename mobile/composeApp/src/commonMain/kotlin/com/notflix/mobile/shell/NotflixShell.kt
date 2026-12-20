@@ -2,6 +2,7 @@ package com.notflix.mobile.shell
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -22,8 +23,10 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Person
@@ -47,6 +50,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -168,6 +172,11 @@ fun NotflixMainTabs(
                 com.nuvio.app.features.profiles.ProfileRepository.activeProfileId,
             )
     }
+    val floatingNavBar = remember(profileState, rowsRevision) {
+        com.notflix.mobile.home.NotflixHomeRowsPreference.floatingNavBar(
+            com.nuvio.app.features.profiles.ProfileRepository.activeProfileId,
+        )
+    }
     var trailersOpen by rememberSaveable { mutableStateOf(false) }
     // Any other way to a tab (settings gear, a deep link) leaves the feed.
     LaunchedEffect(selectedTab) { trailersOpen = false }
@@ -190,8 +199,8 @@ fun NotflixMainTabs(
     val body: @Composable (Modifier) -> Unit = { modifier ->
         Box(modifier) {
             CompositionLocalProvider(
-                // The Notflix bar takes real layout space, so screens need no overlay padding.
-                LocalNuvioBottomNavigationOverlayPadding provides 0.dp,
+                // Classic bar takes layout space; floating glass pill overlays the bottom edge.
+                LocalNuvioBottomNavigationOverlayPadding provides if (!rail && floatingNavBar) 96.dp else 0.dp,
                 LocalNuvioNavBarScrollState provides navBarScrollState,
                 LocalNotflixSwitchProfile provides onSwitchProfile,
                 LocalNotflixOpenSettings provides { onTabSelected(AppScreenTab.Settings) },
@@ -206,7 +215,14 @@ fun NotflixMainTabs(
                 )
             }
             com.notflix.mobile.hidden.NotflixHiddenUndoBar(
-                Modifier.align(Alignment.BottomCenter).padding(horizontal = 16.dp, vertical = 12.dp),
+                Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(
+                        start = 16.dp,
+                        end = 16.dp,
+                        top = 12.dp,
+                        bottom = if (!rail && floatingNavBar) 92.dp else 12.dp,
+                    ),
             )
             // "Mi Notflix" is the library; its settings sit behind a gear, as App Settings does
             // in the reference app.
@@ -235,6 +251,16 @@ fun NotflixMainTabs(
                 NotflixRail(items, selected, onSelect)
                 body(Modifier.weight(1f).fillMaxHeight())
             }
+        } else if (floatingNavBar) {
+            Box(Modifier.fillMaxSize()) {
+                body(Modifier.fillMaxSize())
+                NotflixFloatingGlassBottomBar(
+                    items = items,
+                    selected = selected,
+                    onSelect = onSelect,
+                    modifier = Modifier.align(Alignment.BottomCenter),
+                )
+            }
         } else {
             Column(Modifier.fillMaxSize()) {
                 body(Modifier.weight(1f).fillMaxWidth())
@@ -258,6 +284,88 @@ private fun NotflixSettingsShortcut(onClick: () -> Unit, modifier: Modifier = Mo
         contentAlignment = Alignment.Center,
     ) {
         Icon(Icons.Filled.Settings, contentDescription = null, tint = NotflixColors.Text)
+    }
+}
+
+@Composable
+private fun NotflixFloatingGlassBottomBar(
+    items: List<NotflixBarItem>,
+    selected: NotflixDestination,
+    onSelect: (NotflixDestination) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val pillShape = RoundedCornerShape(36.dp)
+    val itemPillShape = RoundedCornerShape(28.dp)
+    val glassFill = Brush.verticalGradient(
+        listOf(
+            Color(0xD91E1E24),
+            Color(0xEB101014),
+        ),
+    )
+    val glassBorder = Brush.verticalGradient(
+        listOf(
+            Color.White.copy(alpha = 0.28f),
+            Color.White.copy(alpha = 0.08f),
+        ),
+    )
+    Box(
+        modifier
+            .windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal))
+            .padding(horizontal = 20.dp, vertical = 10.dp)
+            .widthIn(max = 420.dp)
+            .fillMaxWidth()
+            .height(64.dp)
+            .shadow(elevation = 18.dp, shape = pillShape, ambientColor = Color.Black, spotColor = Color.Black)
+            .clip(pillShape)
+            .background(glassFill)
+            .border(1.dp, glassBorder, pillShape)
+            .padding(horizontal = 6.dp, vertical = 5.dp)
+            .testTag("notflix-navigation"),
+    ) {
+        Row(
+            Modifier.fillMaxSize(),
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            items.forEach { item ->
+                val isSelected = item.destination == selected
+                val color = if (isSelected) NotflixColors.Text else NotflixColors.Secondary.copy(alpha = 0.78f)
+                Column(
+                    Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                        .clip(itemPillShape)
+                        .then(
+                            if (isSelected) {
+                                Modifier
+                                    .background(Color.White.copy(alpha = 0.14f), itemPillShape)
+                                    .border(0.5.dp, Color.White.copy(alpha = 0.18f), itemPillShape)
+                            } else {
+                                Modifier
+                            },
+                        )
+                        .clickable(
+                            interactionSource = remember { MutableInteractionSource() },
+                            indication = null,
+                            role = Role.Tab,
+                            onClick = { onSelect(item.destination) },
+                        ),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center,
+                ) {
+                    Icon(item.icon, contentDescription = null, tint = color, modifier = Modifier.size(23.dp))
+                    Spacer(Modifier.height(2.dp))
+                    Text(
+                        text = stringResource(item.label),
+                        color = color,
+                        fontSize = 11.sp,
+                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+        }
     }
 }
 

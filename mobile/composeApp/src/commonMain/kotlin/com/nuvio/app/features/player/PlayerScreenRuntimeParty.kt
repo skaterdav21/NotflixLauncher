@@ -63,6 +63,8 @@ import com.nuvio.app.features.party.PartyStream
 import com.nuvio.app.features.party.isShareableStreamUrl
 import com.nuvio.app.features.party.PartySync
 import com.nuvio.app.features.party.UnreadBadge
+import com.nuvio.app.features.party.FloatingReactions
+import com.nuvio.app.features.party.ReactionBar
 import com.nuvio.app.features.party.messageRes
 import com.nuvio.app.features.party.partyMediaKey
 import kotlinx.coroutines.delay
@@ -79,6 +81,9 @@ import nuvio.composeapp.generated.resources.party_caught_up
 import nuvio.composeapp.generated.resources.party_host_only_note
 import nuvio.composeapp.generated.resources.party_paused_for_you
 import nuvio.composeapp.generated.resources.party_reconnecting
+import nuvio.composeapp.generated.resources.party_sync_adjusting
+import nuvio.composeapp.generated.resources.party_sync_buffering
+import nuvio.composeapp.generated.resources.party_sync_ok
 import nuvio.composeapp.generated.resources.party_waiting
 import nuvio.composeapp.generated.resources.party_waiting_for
 import org.jetbrains.compose.resources.getString
@@ -187,6 +192,7 @@ internal fun PlayerScreenRuntime.currentPartyStream(): PartyStream? {
         bingeGroup = stream.behaviorHints.bingeGroup,
         streamType = activeStreamType,
         badges = stream.badges,
+        clearKeys = stream.behaviorHints.clearKeys,
     )
 }
 
@@ -298,7 +304,11 @@ internal fun PlayerScreenRuntime.BindPartyEffects() {
 
     LaunchedEffect(Unit) {
         PartyRepository.events.collect { event ->
-            if (event is PartyEvent.MediaChanged) handlePartyMediaChange(event.media)
+            when (event) {
+                is PartyEvent.MediaChanged -> handlePartyMediaChange(event.media)
+                PartyEvent.PauseRequested -> if (isPartySynced && shouldPlay) setPlaybackPlaying(false)
+                else -> Unit
+            }
         }
     }
 
@@ -538,7 +548,10 @@ internal fun BoxScope.RenderParty(
                     noticeText != null -> noticeText
                     partyBehind && !shouldPlay -> stringResource(Res.string.party_paused_for_you)
                     partyBehind -> partyBehindMs?.let { stringResource(Res.string.party_behind, formatPlaybackTime(it)) }
-                    else -> null
+                    playback == null || party.media.key != partyKey -> null
+                    else -> party.bufferingNames().takeIf { it.isNotEmpty() }
+                        ?.let { stringResource(Res.string.party_sync_buffering, it.joinToString()) }
+                        ?: stringResource(if (partyRateNudge != null) Res.string.party_sync_adjusting else Res.string.party_sync_ok)
                 },
                 onClick = { openPartyPanel() },
                 modifier = Modifier
@@ -546,6 +559,21 @@ internal fun BoxScope.RenderParty(
                     .windowInsetsPadding(WindowInsets.safeContent.only(WindowInsetsSides.Top))
                     .padding(top = metrics.verticalPadding / 4 + 8.dp),
             )
+            FloatingReactions()
+            AnimatedVisibility(
+                visible = controlsVisible && !playerControlsLocked && !showPartyPanel,
+                enter = fadeIn(),
+                exit = fadeOut(),
+                modifier = Modifier
+                    .align(Alignment.TopCenter)
+                    .windowInsetsPadding(WindowInsets.safeContent.only(WindowInsetsSides.Top))
+                    .padding(top = metrics.verticalPadding / 4 + 60.dp),
+            ) {
+                ReactionBar(onReact = { emoji ->
+                    controlsActivityTick += 1
+                    PartyRepository.sendReaction(emoji)
+                })
+            }
         }
         PartyPanel(
             visible = panelVisible,
@@ -597,6 +625,11 @@ private fun PartyNotice.text(): String = when (action) {
     PartyAction.Seeked -> stringResource(Res.string.party_action_seeked, name, formatPlaybackTime(positionMs))
     PartyAction.Speed -> stringResource(Res.string.party_action_speed, name, formatPlaybackSpeedLabel(rate))
 }
+
+private fun ActiveParty.bufferingNames(): List<String> =
+    presence.values
+        .filter { it.memberId != memberId && it.mediaKey == media.key && it.status == PartyMemberStatus.Buffering }
+        .mapNotNull { member(it.memberId)?.displayName }
 
 private fun ActiveParty.waitingNames(): List<String> =
     PartySync.waitingMemberIds(this, emptySet())

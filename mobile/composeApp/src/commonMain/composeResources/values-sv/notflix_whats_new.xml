@@ -5,11 +5,11 @@
     <string name="notflix_tv_whats_new_version">Version %1$s</string>
     <string name="notflix_tv_whats_new_ack">Uppfattat</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Contextual (i) help in Settings: tap the info icon on any option to see what it does.</item>
-        <item>Netflix-style Next Episode countdown: starts immediately with a live 5-second bar while loading sources in parallel, and jumps right away when tapped.</item>
-        <item>Smarter end-of-episode credits detection using chapters, subtitle dialogue end, and runtime fallback.</item>
-        <item>Search directly by pasting an IMDb link or tt... ID.</item>
-        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
-        <item>Playback and UI polish: no overlapping "Skip outro" above "Next episode" and lighter background updates.</item>
+        <item>Smarta nedladdningar: när du tittar på ett nedladdat avsnitt laddas nästa ned automatiskt (endast via wifi).</item>
+        <item>Ladda ned en hel säsong på en gång och spara nedladdningar på SD-kortet.</item>
+        <item>Smartare sökning: hittar det du menar även med stavfel, utan accenter eller skiljetecken.</item>
+        <item>Undertexter vid tillbakaspolning (valfritt), och översättarens anteckningar inom klammerparenteser visas inte längre.</item>
+        <item>Valfritt flytande bottenfält, och nyp för att zooma i spelaren.</item>
+        <item>Inloggningen till Simkl är fixad, och Notflix fungerar nu sida vid sida med Nuvio.</item>
     </string-array>
 </resources>

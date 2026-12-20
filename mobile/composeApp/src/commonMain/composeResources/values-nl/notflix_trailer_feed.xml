@@ -6,4 +6,6 @@
     <string name="notflix_trailers_empty">Nu geen trailers. Probeer het later opnieuw.</string>
     <string name="notflix_trailers_sound_on">Geluid</string>
     <string name="notflix_trailers_sound_off">Gedempt</string>
+    <string name="notflix_floating_nav_bar_title">Zwevende navigatiebalk</string>
+    <string name="notflix_floating_nav_bar_desc">Doorschijnende zwevende glazen balk onderaan, in Netflix-stijl</string>
 </resources>

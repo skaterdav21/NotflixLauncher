@@ -54,6 +54,7 @@ internal fun notflixSettingsInventory(): List<NotflixSettingLocation> = listOf(
     NotflixSettingLocation("PlaybackSubtitleSettings.sub_use_forced_subtitles", NotflixSettingsPage.SUBTITLES),
     NotflixSettingLocation("PlaybackSubtitleSettings.sub_show_only_preferred_languages", NotflixSettingsPage.SUBTITLES_ADVANCED),
     NotflixSettingLocation("PlaybackSubtitleSettings.sub_strip_sdh", NotflixSettingsPage.SUBTITLES),
+    NotflixSettingLocation("PlaybackSubtitleSettings.sub_on_rewind", NotflixSettingsPage.SUBTITLES_ADVANCED),
     NotflixSettingLocation("PlaybackSubtitleSettings.sub_size", NotflixSettingsPage.SUBTITLES),
     NotflixSettingLocation("PlaybackSubtitleSettings.sub_vertical_offset", NotflixSettingsPage.SUBTITLES),
     NotflixSettingLocation("PlaybackSubtitleSettings.sub_bold", NotflixSettingsPage.SUBTITLES_ADVANCED),

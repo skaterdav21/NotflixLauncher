@@ -76,4 +76,7 @@
     <string name="party_invite_share">অথবা কোডটি শেয়ার করুন। বন্ধুরা যেকোনো Notflix অ্যাপের ওয়াচ পার্টিতে এটি লিখতে পারবেন।</string>
     <string name="party_invite_qr">ওয়াচ পার্টি আমন্ত্রণের QR কোড</string>
     <string name="party_phone_chat_note">চ্যাট করতে আপনার ফোনে এই প্রোফাইল দিয়ে ওয়াচ পার্টি খুলুন।</string>
+    <string name="party_pause_requested">আপনার ফোন থেকে বিরতি দেওয়া হয়েছে</string>
+    <string name="party_cinema_mode_title">সিনেমা মোড</string>
+    <string name="party_cinema_mode_description">ভিডিওর উপরে পার্টির চ্যাট ও প্রতিক্রিয়া লুকায়।</string>
 </resources>

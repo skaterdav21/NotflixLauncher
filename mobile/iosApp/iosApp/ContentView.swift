@@ -1319,9 +1319,7 @@ struct NativeNavContentView: View {
         guard UIDevice.current.userInterfaceIdiom == .phone else {
             return false
         }
-        if #available(iOS 26.0, *) {
-            return true
-        }
+        // Notflix: Compose draws its own bottom bar; the iOS 26 system bar would show a second one.
         return false
     }
 

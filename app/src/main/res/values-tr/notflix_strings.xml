@@ -189,12 +189,12 @@
     <string name="notflix_whats_new_about_title">Bu sürümdeki yenilikler</string>
     <string name="notflix_whats_new_about_subtitle">%1$s sürümündeki değişikliklere bakın</string>
     <string-array name="notflix_whats_new_items">
-        <item>Contextual help panel in Settings: see a clear explanation for every option as you move with the remote.</item>
-        <item>External .ttf and .otf subtitle fonts: import and pick your own fonts in Playback settings (ExoPlayer and MPV).</item>
-        <item>Smarter end-of-episode credits detection (chapters, subtitles, and runtime fallback) with live countdown on Next Episode.</item>
-        <item>Search directly by pasting an IMDb link or tt... ID.</item>
-        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
-        <item>Fixes for Season selector focus, resuming movies from Continue Watching, and Ambient Mode catalogs.</item>
+        <item>Daha akıllı arama: yazım hatası, eksik aksan veya noktalama olsa bile aradığınızı bulur.</item>
+        <item>Geri sarınca altyazı (isteğe bağlı): altyazısız izlerken geri sardığınızda yalnızca o bölüm için açılır.</item>
+        <item>Daha temiz altyazılar: çevirmenin süslü parantez içindeki notları ve artık etiketler artık görünmüyor.</item>
+        <item>TrueHD ses artık 32 bit TV’lerde uygulamayı kapatmıyor, ayrıca daha iyi MKV, DTS ve M2TS desteği.</item>
+        <item>Profil oluşturma ve düzenleme ekranları düzeltildi: Kaydet ve İptal her zaman görünür.</item>
+        <item>Güncellenmiş mpv oynatıcı, API anahtarıyla Premiumize girişi ve daha güvenilir oynatma.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Notflix anahtarı</string>
     <string name="notflix_tmdb_attribution">Bu ürün TMDB API\'sini kullanır ancak TMDB tarafından onaylanmamış veya sertifikalandırılmamıştır.</string>

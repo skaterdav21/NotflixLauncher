@@ -87,4 +87,20 @@
     <string name="notflix_show_for_you_desc">आप जो देखते हैं उसके आधार पर सुझाव, होम पर</string>
     <string name="notflix_custom_poster_title">कस्टम पोस्टर स्रोत</string>
     <string name="parental_age_rating">आयु रेटिंग</string>
+    <string name="extras_smart_downloads_cap_unlimited">स्टोरेज सीमा: असीमित</string>
+    <string name="extras_smart_downloads_next_queued">स्मार्ट डाउनलोड: S%1$02dE%2$02d कतार में जोड़ा गया</string>
+    <string name="extras_download_season_title">सीज़न %1$d डाउनलोड करें</string>
+    <string name="extras_download_season_unwatched_only">सिर्फ़ बिना देखे एपिसोड</string>
+    <string name="extras_download_season_auto_match">हर एपिसोड के लिए सबसे अच्छा लिंक अपने-आप चुनें</string>
+    <string name="extras_download_season_pick_group">या कोई संदर्भ लिंक / ग्रुप चुनें (%1$s)</string>
+    <string name="extras_download_season_loading_sources">डाउनलोड करने लायक स्रोत खोजे जा रहे हैं…</string>
+    <string name="extras_download_season_progress">सीज़न %1$d कतार में जोड़ा जा रहा है: %2$d / %3$d…</string>
+    <string name="extras_download_season_all_downloaded">चुने गए सभी एपिसोड पहले से डाउनलोड हैं</string>
+    <string name="extras_download_season_queued_with_skipped">%1$d एपिसोड कतार में (%2$d का कोई डाउनलोड लिंक नहीं था)</string>
+    <string name="extras_download_season_none_found">इस सीज़न के लिए कोई डाउनलोड लिंक नहीं मिला</string>
+    <string name="extras_download_season_start">%1$d एपिसोड अपने-आप डाउनलोड करें</string>
+    <string name="extras_download_location_title">डाउनलोड की जगह</string>
+    <string name="extras_download_location_internal">आंतरिक स्टोरेज</string>
+    <string name="extras_download_location_sd">SD कार्ड</string>
+    <string name="extras_download_location_free">%1$s खाली</string>
 </resources>

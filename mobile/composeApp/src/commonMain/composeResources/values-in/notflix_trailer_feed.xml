@@ -6,4 +6,6 @@
     <string name="notflix_trailers_empty">Belum ada trailer. Coba lagi nanti.</string>
     <string name="notflix_trailers_sound_on">Suara</string>
     <string name="notflix_trailers_sound_off">Bisu</string>
+    <string name="notflix_floating_nav_bar_title">Bilah navigasi melayang</string>
+    <string name="notflix_floating_nav_bar_desc">Bilah kaca transparan melayang di bagian bawah, ala Netflix</string>
 </resources>

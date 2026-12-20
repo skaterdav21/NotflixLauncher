@@ -3225,4 +3225,18 @@
     <string name="autosync_status_failed">Неуспешно</string>
     <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
     <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
+    <string name="addon_tracking_consent_title">Добавка за проследяване</string>
+    <string name="addon_tracking_consent_body">%1$s е добавка за проследяване. Notflix ще ѝ изпраща активността ти: какво пускаш, паузираш и спираш заедно с позицията, какво добавяш или махаш от библиотеката си и какво отбелязваш като гледано или негледано. Тези данни напускат Notflix и се обработват от разработчика на добавката и услугата, към която се свързва.</string>
+    <string name="addon_tracking_consent_checkbox">Съгласен съм да споделям активността и библиотеката си с тази добавка</string>
+    <string name="addon_tracking_consent_checked">Отметнато</string>
+    <string name="addon_tracking_consent_unchecked">Неотметнато</string>
+    <string name="addon_tracking_consent_cancel">Отказ</string>
+    <string name="addon_tracking_consent_install">Инсталирай</string>
+    <string name="player_play_without_audio">Пусни без звук</string>
+    <string name="player_audio_unavailable_hint">Аудиото на този поток не може да се дешифрира, защото липсва DRM ключът. Пак можеш да гледаш видеото без звук.</string>
+    <string name="audio_autoplay_trailers_sub_direct_only">Автоматично пускане на трейлъри в страницата с подробности и след гледане. Изисква мета добавка, която дава директни връзки към трейлъри; тази версия не поддържа трейлъри от YouTube.</string>
+    <string name="layout_autoplay_trailer_sub_direct_only">Пускане на трейлър за избраното съдържание, когато има. Изисква мета добавка, която дава директни връзки към трейлъри; тази версия не поддържа трейлъри от YouTube.</string>
+    <string name="layout_autoplay_trailer_expanded_sub_direct_only">Пускане на трейлъра в разширения фон, когато има. Изисква мета добавка, която дава директни връзки към трейлъри; тази версия не поддържа трейлъри от YouTube.</string>
+    <string name="sub_on_rewind">Субтитри при връщане</string>
+    <string name="sub_on_rewind_desc">Когато субтитрите са изключени, връщането назад до една минута ги показва, докато стигнеш мястото, където беше</string>
 </resources>

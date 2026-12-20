@@ -1713,6 +1713,8 @@ internal fun PlayerRuntimeController.tryAutoSelectPreferredSubtitleFromAvailable
         }
         youtubeSubtitleStartApplied = true
     }
+    // Temporary subtitles on rewind: the automatic choice must not replace them, or they would stay on.
+    if (rewindSubtitleTrackIndex != null) return
     if (isUserExplicitSubtitleSelection) {
         Log.d(PlayerRuntimeController.TAG, "AUTO_SUB stop: user explicitly selected current subtitle")
         return

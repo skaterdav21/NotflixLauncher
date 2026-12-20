@@ -63,13 +63,29 @@
 
     <!-- Smart Downloads -->
     <string name="extras_smart_downloads_title">Smart Downloads</string>
-    <string name="extras_smart_downloads_desc">Auto-delete watched episodes and queue the next one on Wi-Fi</string>
+    <string name="extras_smart_downloads_desc">Pre-download the next episode while watching offline &amp; auto-delete watched ones</string>
     <string name="extras_smart_downloads_auto_delete">Delete watched episodes</string>
     <string name="extras_smart_downloads_wifi_only">Wi-Fi only</string>
     <string name="extras_smart_downloads_cap">Storage limit: %1$d GB</string>
+    <string name="extras_smart_downloads_cap_unlimited">Storage limit: Unlimited</string>
     <string name="extras_smart_downloads_used">Used: %1$s</string>
+    <string name="extras_smart_downloads_next_queued">Smart Downloads: queued S%1$02dE%2$02d</string>
     <string name="extras_download_season">Download Season %1$d</string>
+    <string name="extras_download_season_title">Download Season %1$d</string>
+    <string name="extras_download_season_unwatched_only">Unwatched episodes only</string>
+    <string name="extras_download_season_auto_match">Auto-pick best link for each episode</string>
+    <string name="extras_download_season_pick_group">Or tap a reference link / group (%1$s)</string>
+    <string name="extras_download_season_loading_sources">Finding downloadable sources…</string>
+    <string name="extras_download_season_progress">Queueing Season %1$d: %2$d / %3$d…</string>
+    <string name="extras_download_season_all_downloaded">All selected episodes are already downloaded</string>
     <string name="extras_download_season_queued">Queued %1$d episodes for download</string>
+    <string name="extras_download_season_queued_with_skipped">Queued %1$d episodes (%2$d had no downloadable link)</string>
+    <string name="extras_download_season_none_found">No downloadable links found for this season</string>
+    <string name="extras_download_season_start">Auto-download %1$d episodes</string>
+    <string name="extras_download_location_title">Download location</string>
+    <string name="extras_download_location_internal">Internal storage</string>
+    <string name="extras_download_location_sd">SD Card</string>
+    <string name="extras_download_location_free">%1$s free</string>
 
     <!-- Calendar Reminders -->
     <string name="extras_remind_me">Remind me</string>

@@ -121,7 +121,7 @@ internal fun PlaybackUpNextSettings(
                         com.notflix.mobile.settings.NotflixSettingsChoiceSetting(
                             title = stringResource(if (percent) Res.string.settings_playback_threshold_percentage else Res.string.settings_playback_minutes_before_end),
                             value = if (percent) settings.nextEpisodeThresholdPercent else settings.nextEpisodeThresholdMinutesBeforeEnd,
-                            options = if (percent) (194..200).map { it / 2f } else (0..7).map { it / 2f },
+                            options = if (percent) (80..96).map { it.toFloat() } + (194..200).map { it / 2f } else (0..7).map { it / 2f },
                             label = { stringResource(if (percent) Res.string.settings_playback_threshold_percentage_value else Res.string.settings_playback_minutes_value, formatStep(it)) },
                             onSelect = { if (percent) PlayerSettingsRepository.setNextEpisodeThresholdPercent(it) else PlayerSettingsRepository.setNextEpisodeThresholdMinutesBeforeEnd(it) },
                         )
@@ -170,8 +170,8 @@ internal fun PlaybackUpNextSettings(
                                 onValueChangeFinished = {
                                     PlayerSettingsRepository.setNextEpisodeThresholdPercent(sliderValue)
                                 },
-                                valueRange = 97f..100f,
-                                steps = calculateSteps(97f, 100f, 0.5f),
+                                valueRange = 80f..100f,
+                                steps = calculateSteps(80f, 100f, 0.5f),
                                 modifier = Modifier.fillMaxWidth(),
                             )
                         }

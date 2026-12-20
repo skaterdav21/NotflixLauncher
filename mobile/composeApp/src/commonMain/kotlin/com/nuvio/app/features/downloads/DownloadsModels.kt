@@ -54,6 +54,7 @@ data class DownloadItem(
     val updatedAtEpochMs: Long,
     // null preserves the network policy of transfers created outside the Notflix picker.
     val allowMobileData: Boolean? = null,
+    val bingeGroup: String? = null,
 ) {
     val isEpisode: Boolean
         get() = seasonNumber != null && episodeNumber != null

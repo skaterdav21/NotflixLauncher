@@ -87,4 +87,20 @@
     <string name="notflix_show_for_you_desc">視聴内容にもとづくおすすめをホームに表示</string>
     <string name="notflix_custom_poster_title">カスタムポスターのソース</string>
     <string name="parental_age_rating">年齢区分</string>
+    <string name="extras_smart_downloads_cap_unlimited">容量上限: 無制限</string>
+    <string name="extras_smart_downloads_next_queued">スマートダウンロード: S%1$02dE%2$02d をキューに追加しました</string>
+    <string name="extras_download_season_title">シーズン %1$d をダウンロード</string>
+    <string name="extras_download_season_unwatched_only">未視聴のエピソードのみ</string>
+    <string name="extras_download_season_auto_match">各エピソードに最適なリンクを自動で選ぶ</string>
+    <string name="extras_download_season_pick_group">または基準にするリンク / グループを選ぶ（%1$s）</string>
+    <string name="extras_download_season_loading_sources">ダウンロードできるソースを検索中…</string>
+    <string name="extras_download_season_progress">シーズン %1$d をキューに追加中: %2$d / %3$d…</string>
+    <string name="extras_download_season_all_downloaded">選択したエピソードはすべてダウンロード済みです</string>
+    <string name="extras_download_season_queued_with_skipped">%1$d 話をキューに追加しました（%2$d 話はダウンロードできるリンクがありません）</string>
+    <string name="extras_download_season_none_found">このシーズンでダウンロードできるリンクが見つかりません</string>
+    <string name="extras_download_season_start">%1$d 話を自動ダウンロード</string>
+    <string name="extras_download_location_title">ダウンロード先</string>
+    <string name="extras_download_location_internal">内部ストレージ</string>
+    <string name="extras_download_location_sd">SDカード</string>
+    <string name="extras_download_location_free">空き %1$s</string>
 </resources>

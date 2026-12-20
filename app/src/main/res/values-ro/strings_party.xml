@@ -76,4 +76,7 @@
     <string name="party_invite_share">Sau trimite codul. Prietenii îl pot introduce în Watch Party din orice aplicație Notflix.</string>
     <string name="party_invite_qr">Cod QR de invitație Watch Party</string>
     <string name="party_phone_chat_note">Deschide Watch Party pe telefon cu acest profil pentru a folosi chatul.</string>
+    <string name="party_pause_requested">Pus pe pauză de pe telefon</string>
+    <string name="party_cinema_mode_title">Mod cinema</string>
+    <string name="party_cinema_mode_description">Ascunde chatul și reacțiile petrecerii peste video.</string>
 </resources>

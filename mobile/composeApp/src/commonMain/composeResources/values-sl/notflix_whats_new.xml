@@ -5,11 +5,11 @@
     <string name="notflix_tv_whats_new_version">Različica %1$s</string>
     <string name="notflix_tv_whats_new_ack">Razumem</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Contextual (i) help in Settings: tap the info icon on any option to see what it does.</item>
-        <item>Netflix-style Next Episode countdown: starts immediately with a live 5-second bar while loading sources in parallel, and jumps right away when tapped.</item>
-        <item>Smarter end-of-episode credits detection using chapters, subtitle dialogue end, and runtime fallback.</item>
-        <item>Search directly by pasting an IMDb link or tt... ID.</item>
-        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
-        <item>Playback and UI polish: no overlapping "Skip outro" above "Next episode" and lighter background updates.</item>
+        <item>Pametni prenosi: ko gledate preneseno epizodo, se naslednja prenese sama (samo prek Wi-Fi).</item>
+        <item>Prenesite celo sezono naenkrat in shranjujte prenose na kartico SD.</item>
+        <item>Pametnejše iskanje: najde, kar iščete, tudi s tipkarskimi napakami, brez strešic ali ločil.</item>
+        <item>Podnapisi ob previjanju nazaj (izbirno), prevajalčeve opombe v zavitih oklepajih pa se ne prikazujejo več.</item>
+        <item>Izbirna plavajoča spodnja vrstica in povečava z dvema prstoma v predvajalniku.</item>
+        <item>Popravljena prijava v Simkl, Notflix pa zdaj deluje ob Nuviu.</item>
     </string-array>
 </resources>

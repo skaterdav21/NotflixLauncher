@@ -20,11 +20,17 @@ internal class SubtitleCuePresenter(private val style: () -> SubtitleStyleState)
     }
 
     fun refresh(): List<Cue> {
+        val cleanedCues = cues.mapNotNull { cue ->
+            val raw = cue.text?.toString() ?: return@mapNotNull cue
+            if ('{' !in raw) return@mapNotNull cue
+            val cleaned = SubtitleBraceCommentSanitizer.strip(raw) ?: return@mapNotNull null
+            if (cleaned == raw) cue else cue.buildUpon().setText(cleaned).build()
+        }
         if (!canStyle || !style().usesStyledOverlay) {
             text = ""
-            return cues
+            return cleanedCues
         }
-        text = cues.mapNotNull { it.text?.toString() }.joinToString("\n")
-        return cues.filter { it.text == null }
+        text = cleanedCues.mapNotNull { it.text?.toString() }.joinToString("\n")
+        return cleanedCues.filter { it.text == null }
     }
 }

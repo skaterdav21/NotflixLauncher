@@ -87,4 +87,20 @@
     <string name="notflix_show_for_you_desc">Aanbevelingen op basis van wat je kijkt, op Home</string>
     <string name="notflix_custom_poster_title">Eigen posterbron</string>
     <string name="parental_age_rating">Leeftijdsclassificatie</string>
+    <string name="extras_smart_downloads_cap_unlimited">Opslaglimiet: Onbeperkt</string>
+    <string name="extras_smart_downloads_next_queued">Slimme downloads: S%1$02dE%2$02d in de wachtrij gezet</string>
+    <string name="extras_download_season_title">Seizoen %1$d downloaden</string>
+    <string name="extras_download_season_unwatched_only">Alleen ongeziene afleveringen</string>
+    <string name="extras_download_season_auto_match">Automatisch de beste link voor elke aflevering kiezen</string>
+    <string name="extras_download_season_pick_group">Of kies een referentielink / groep (%1$s)</string>
+    <string name="extras_download_season_loading_sources">Zoeken naar downloadbare bronnen…</string>
+    <string name="extras_download_season_progress">Seizoen %1$d in de wachtrij zetten: %2$d / %3$d…</string>
+    <string name="extras_download_season_all_downloaded">Alle geselecteerde afleveringen zijn al gedownload</string>
+    <string name="extras_download_season_queued_with_skipped">%1$d afleveringen in de wachtrij (%2$d zonder downloadbare link)</string>
+    <string name="extras_download_season_none_found">Geen downloadbare links gevonden voor dit seizoen</string>
+    <string name="extras_download_season_start">%1$d afleveringen automatisch downloaden</string>
+    <string name="extras_download_location_title">Downloadlocatie</string>
+    <string name="extras_download_location_internal">Interne opslag</string>
+    <string name="extras_download_location_sd">SD-kaart</string>
+    <string name="extras_download_location_free">%1$s vrij</string>
 </resources>

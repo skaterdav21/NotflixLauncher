@@ -105,6 +105,15 @@ class PlayerNextEpisodeRulesTest {
         SkipInterval(startTime = startSec, endTime = endSec, type = "outro", provider = "introdb")
 
     @Test
+    fun `percentage mode honours thresholds down to 80 percent`() {
+        val duration = 100 * 60_000L
+        assertFalse(shouldShow(positionMs = 79 * 60_000L, durationMs = duration, percent = 80f))
+        assertTrue(shouldShow(positionMs = 80 * 60_000L, durationMs = duration, percent = 80f))
+        // Below the minimum it clamps to 80 rather than firing earlier.
+        assertFalse(shouldShow(positionMs = 70 * 60_000L, durationMs = duration, percent = 50f))
+    }
+
+    @Test
     fun `percentage mode fires past the threshold`() {
         assertTrue(shouldShow(positionMs = 44 * 60_000L, durationMs = 45 * 60_000L))
     }

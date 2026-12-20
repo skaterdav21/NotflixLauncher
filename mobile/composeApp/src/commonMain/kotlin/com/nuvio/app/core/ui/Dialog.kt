@@ -61,7 +61,7 @@ fun DialogSurface(
                 com.notflix.mobile.settings.LocalNotflixSettingsFrame provides frame,
                 com.notflix.mobile.settings.LocalNotflixSettingsRows provides null,
             ) {
-                Column(Modifier.fillMaxWidth().padding(NuvioTokens.Space.s16), verticalArrangement = Arrangement.spacedBy(NuvioTokens.Space.s8)) {
+                Column(Modifier.weight(1f).fillMaxWidth().padding(NuvioTokens.Space.s16), verticalArrangement = Arrangement.spacedBy(NuvioTokens.Space.s8)) {
                     if (message != null) Text(message)
                     content()
                 }

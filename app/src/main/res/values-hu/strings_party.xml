@@ -75,4 +75,7 @@
     <string name="party_invite_share">Vagy oszd meg a kódot. A barátaid bármelyik Notflix-alkalmazásban megadhatják a Közös nézésnél.</string>
     <string name="party_invite_qr">Nézőparti-meghívó QR-kódja</string>
     <string name="party_phone_chat_note">A csevegéshez nyisd meg a Nézőpartit a telefonodon ezzel a profillal.</string>
+    <string name="party_pause_requested">Szüneteltetve a telefonodról</string>
+    <string name="party_cinema_mode_title">Mozi mód</string>
+    <string name="party_cinema_mode_description">Elrejti a parti csevegését és reakcióit a videó fölött.</string>
 </resources>

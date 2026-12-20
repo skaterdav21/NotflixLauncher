@@ -6,4 +6,6 @@
     <string name="notflix_trailers_empty">لا توجد إعلانات حاليًا. حاول لاحقًا.</string>
     <string name="notflix_trailers_sound_on">الصوت</string>
     <string name="notflix_trailers_sound_off">صامت</string>
+    <string name="notflix_floating_nav_bar_title">شريط تنقل عائم</string>
+    <string name="notflix_floating_nav_bar_desc">شريط زجاجي شفاف عائم أسفل الشاشة على طريقة Netflix</string>
 </resources>

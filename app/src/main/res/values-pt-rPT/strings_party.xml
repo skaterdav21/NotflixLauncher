@@ -75,4 +75,7 @@
     <string name="party_invite_share">Ou partilha o código. Os amigos podem introduzi-lo em Sessão de grupo em qualquer aplicação Notflix.</string>
     <string name="party_invite_qr">Código QR de convite para sessão de grupo</string>
     <string name="party_phone_chat_note">Abre a Sessão de grupo no teu telemóvel com este perfil para conversar.</string>
+    <string name="party_pause_requested">Pausado a partir do telemóvel</string>
+    <string name="party_cinema_mode_title">Modo cinema</string>
+    <string name="party_cinema_mode_description">Oculta o chat e as reações da festa sobre o vídeo.</string>
 </resources>

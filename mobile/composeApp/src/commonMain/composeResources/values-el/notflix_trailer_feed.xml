@@ -6,4 +6,6 @@
     <string name="notflix_trailers_empty">Δεν υπάρχουν τρέιλερ τώρα. Δοκιμάστε αργότερα.</string>
     <string name="notflix_trailers_sound_on">Ήχος</string>
     <string name="notflix_trailers_sound_off">Σίγαση</string>
+    <string name="notflix_floating_nav_bar_title">Αιωρούμενη γραμμή πλοήγησης</string>
+    <string name="notflix_floating_nav_bar_desc">Ημιδιαφανής αιωρούμενη γυάλινη γραμμή στο κάτω μέρος, σε στιλ Netflix</string>
 </resources>

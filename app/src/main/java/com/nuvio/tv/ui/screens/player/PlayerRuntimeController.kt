@@ -738,6 +738,9 @@ class PlayerRuntimeController(
     internal var mpvLastFileError: String? = null
     internal var mpvErrorRecoveryArmed: Boolean = false
     internal var mpvFallbackUserAgentRetried: Boolean = false
+    internal var rewindSubtitleTrackIndex: Int? = null
+    internal var rewindSubtitleUntilMs: Long = 0L
+    internal var rewindSubtitleJob: Job? = null
     internal var mpvLastRequestedStartPositionMs: Long = 0L
     internal var mpvStableProgressResetJob: Job? = null
     @Volatile internal var mpvLastErrorLogLine: String? = null

@@ -87,4 +87,20 @@
     <string name="notflix_show_for_you_desc">Recomandări după ce urmărești, pe pagina principală</string>
     <string name="notflix_custom_poster_title">Sursă de postere personalizată</string>
     <string name="parental_age_rating">Clasificare pe vârste</string>
+    <string name="extras_smart_downloads_cap_unlimited">Limită de spațiu: Nelimitat</string>
+    <string name="extras_smart_downloads_next_queued">Descărcări inteligente: S%1$02dE%2$02d adăugat în coadă</string>
+    <string name="extras_download_season_title">Descarcă sezonul %1$d</string>
+    <string name="extras_download_season_unwatched_only">Doar episoadele nevizionate</string>
+    <string name="extras_download_season_auto_match">Alege automat cel mai bun link pentru fiecare episod</string>
+    <string name="extras_download_season_pick_group">Sau alege un link / grup de referință (%1$s)</string>
+    <string name="extras_download_season_loading_sources">Se caută surse descărcabile…</string>
+    <string name="extras_download_season_progress">Se adaugă sezonul %1$d în coadă: %2$d / %3$d…</string>
+    <string name="extras_download_season_all_downloaded">Toate episoadele selectate sunt deja descărcate</string>
+    <string name="extras_download_season_queued_with_skipped">%1$d episoade în coadă (%2$d fără link de descărcare)</string>
+    <string name="extras_download_season_none_found">Nu s-au găsit linkuri de descărcare pentru acest sezon</string>
+    <string name="extras_download_season_start">Descarcă automat %1$d episoade</string>
+    <string name="extras_download_location_title">Locația descărcărilor</string>
+    <string name="extras_download_location_internal">Memorie internă</string>
+    <string name="extras_download_location_sd">Card SD</string>
+    <string name="extras_download_location_free">%1$s liberi</string>
 </resources>

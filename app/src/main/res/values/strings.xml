@@ -3303,7 +3303,7 @@
     <string name="autoplay_priority_priority_language">Language</string>
     <string name="autoplay_priority_audio_order_title">Selected languages, in order</string>
     <string name="layout_cw_card_style_title">Continue Watching style</string>
-    <string name="trakt_credentials_help">1. Entra en trakt.tv con tu cuenta y abre la página de aplicaciones API (trakt.tv/oauth/applications).\n2. Crea una aplicación nueva y guarda.\n3. Copia el Client ID y el Client Secret que te muestra.\n4. Pégalos aquí. El secreto se queda solo en este dispositivo.</string>
+    <string name="trakt_credentials_help">1. Sign in at trakt.tv and open the API apps page (trakt.tv/oauth/applications).\n2. Create a new app and save it.\n3. Copy the Client ID and Client Secret it shows you.\n4. Paste them here. The secret stays on this device only.</string>
     <string name="trakt_credentials_client_id">Client ID</string>
     <string name="trakt_credentials_client_secret">Client Secret (optional; new Trakt apps do not have one)</string>
     <string name="trakt_credentials_hint">Paste the value</string>
@@ -3648,4 +3648,6 @@
     <string name="dead_link_keep_watching">Keep Watching</string>
     <string name="notflix_direct_play_title">Direct play (Play only)</string>
     <string name="notflix_direct_play_sub">Start playback right away when selecting a title. Long-press to open details.</string>
+    <string name="sub_on_rewind">Subtitles on rewind</string>
+    <string name="sub_on_rewind_desc">With subtitles off, jumping back up to a minute shows them until you\'re back where you were</string>
 </resources>

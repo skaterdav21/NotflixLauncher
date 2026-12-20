@@ -853,7 +853,9 @@ private fun NotflixHomeBody(
             else -> LazyColumn(
                 Modifier.fillMaxSize().testTag("notflix-home-list"),
                 state = homeListState,
-                contentPadding = PaddingValues(bottom = 16.dp),
+                contentPadding = PaddingValues(
+                    bottom = 16.dp + com.nuvio.app.core.ui.LocalNuvioBottomNavigationOverlayPadding.current,
+                ),
             ) {
                 // Always present: if the rows load first, a hero inserted later would land above the viewport.
                 item(key = "notflix_hero", contentType = "hero") {
@@ -1386,7 +1388,8 @@ private fun Top10Row(
     homeListState: LazyListState,
 ) {
     val style = rememberNotflixPosterStyle()
-    val posterWidth = NotflixPosterSize.fromWidth(style.widthDp).width
+    val tabletScale = com.notflix.mobile.settings.LocalNotflixTabletScale.current
+    val posterWidth = (NotflixPosterSize.fromWidth(style.widthDp).width * tabletScale).toInt()
     val posterHeight = posterWidth * 1.45f
     val density = androidx.compose.ui.platform.LocalDensity.current
     val (reqW, reqH) = remember(density, posterWidth, posterHeight) {
@@ -1505,7 +1508,8 @@ private fun PosterRow(
     homeListState: LazyListState,
 ) {
     val style = rememberNotflixPosterStyle()
-    val width = NotflixPosterSize.fromWidth(style.widthDp).width
+    val tabletScale = com.notflix.mobile.settings.LocalNotflixTabletScale.current
+    val width = (NotflixPosterSize.fromWidth(style.widthDp).width * tabletScale).toInt()
     val height = width * 1.45f
     val density = androidx.compose.ui.platform.LocalDensity.current
     val (reqW, reqH) = remember(density, width, height) {
@@ -1698,7 +1702,8 @@ private fun AiringRow(
                 val episode = entry.item.seasonNumber?.let { season ->
                     stringResource(Res.string.notflix_episode_code, season, entry.item.episodeNumber ?: 0)
                 }
-                Column(Modifier.width(104.dp)) {
+                val cardW = (104f * com.notflix.mobile.settings.LocalNotflixTabletScale.current).dp
+                Column(Modifier.width(cardW)) {
                     Box(
                         Modifier
                             .size(width = 104.dp, height = 150.dp)
@@ -1759,11 +1764,14 @@ internal fun ContinueCard(
         is NotflixProgressLabel.MinutesLeft -> stringResource(Res.string.notflix_minutes_left, progress.minutes)
         NotflixProgressLabel.None -> ""
     }
-    Column(Modifier.width(118.dp).clip(RoundedCornerShape(6.dp)).background(NotflixColors.Surface)) {
+    val tabletScale = com.notflix.mobile.settings.LocalNotflixTabletScale.current
+    val cardWidth = (118f * tabletScale).dp
+    val cardHeight = (160f * tabletScale).dp
+    Column(Modifier.width(cardWidth).clip(RoundedCornerShape(6.dp)).background(NotflixColors.Surface)) {
         Box(
             Modifier
                 .fillMaxWidth()
-                .height(160.dp)
+                .height(cardHeight)
                 .background(NotflixColors.Card)
                 .clickable(role = Role.Button, onClick = onPlay)
                 .semantics { contentDescription = item.title },
@@ -1772,7 +1780,9 @@ internal fun ContinueCard(
             val cardImage = item.poster ?: item.rawPosterUrl ?: item.imageUrl
             val platformContext = coil3.compose.LocalPlatformContext.current
             val density = androidx.compose.ui.platform.LocalDensity.current
-            val (cwW, cwH) = remember(density) { with(density) { 118.dp.roundToPx() to 160.dp.roundToPx() } }
+            val (cwW, cwH) = remember(density, cardWidth, cardHeight) {
+                with(density) { cardWidth.roundToPx() to cardHeight.roundToPx() }
+            }
             // A custom poster (BetterPoster…) that fails falls back to the catalog's own, as the other rows do.
             val cardRequest = remember(cardImage, item.rawPosterUrl, cwW, cwH, platformContext) {
                 cardImage?.let { url ->

@@ -2300,6 +2300,8 @@
     <string name="settings_playback_pause_overlay_description">Zobraziť vrstvu s podrobnosťami po 5 sekundách pozastavenia.</string>
     <string name="settings_playback_subtitle_strip_sdh">Odstrániť SDH titulky</string>
     <string name="settings_playback_subtitle_strip_sdh_description">Skryť opisy zvukov a označenia rečníkov z textových titulkov.</string>
+    <string name="settings_playback_subtitles_on_rewind">Titulky pri pretočení späť</string>
+    <string name="settings_playback_subtitles_on_rewind_description">Keď sú titulky vypnuté, pretočenie späť najviac o minútu ich zobrazí, kým sa nevrátite tam, kde ste boli</string>
     <string name="settings_tmdb_api_key_label">API kľúč</string>
     <string name="settings_tmdb_api_key_override_description">Použite vlastný API kľúč TMDB alebo nechajte prázdne pre použitie predvoleného.</string>
     <string name="settings_tmdb_personal_api_key">Osobný API kľúč</string>
@@ -2585,4 +2587,8 @@
     <string name="notflix_config_import_error">No se pudo importar la configuración</string>
     <string name="notflix_config_import_hint">Pega una copia JSON de preferencias de Notflix.</string>
     <string name="notflix_config_import_action">Importar</string>
+    <string name="addons_tracking_consent_title">Doplnok na sledovanie</string>
+    <string name="addons_tracking_consent_body">%1$s je doplnok na sledovanie. Notflix mu bude odosielať vašu aktivitu: čo prehrávate, pozastavíte a zastavíte s pozíciou prehrávania, čo pridáte do knižnice alebo z nej odstránite, a čo označíte ako pozreté alebo nepozreté. Tieto údaje opúšťajú Notflix a spracúva ich vývojár doplnku a služba, ku ktorej sa pripája.</string>
+    <string name="addons_tracking_consent_checkbox">Súhlasím so zdieľaním aktivity sledovania a knižnice s týmto doplnkom</string>
+    <string name="settings_meta_hero_trailer_playback_description_direct_only">Prehrávať ukážku upútavky pre označený obsah, ak je k dispozícii. Vyžaduje meta doplnok, ktorý vracia priame streamy upútaviek; upútavky z YouTube nie sú v tejto verzii podporované.</string>
 </resources>

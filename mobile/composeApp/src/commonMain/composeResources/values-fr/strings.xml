@@ -1218,6 +1218,8 @@
     <string name="settings_playback_subtitle_size">Taille des sous-titres</string>
     <string name="settings_playback_subtitle_strip_sdh">Retirer les annotations SDH</string>
     <string name="settings_playback_subtitle_strip_sdh_description">Masquer les descriptions sonores et les indications de locuteur dans les sous-titres texte.</string>
+    <string name="settings_playback_subtitles_on_rewind">Sous-titres au retour en arrière</string>
+    <string name="settings_playback_subtitles_on_rewind_description">Sous-titres désactivés, un retour en arrière d\'une minute au plus les affiche jusqu\'à revenir là où vous étiez</string>
     <string name="settings_playback_subtitle_text_color">Couleur du texte</string>
     <string name="settings_playback_subtitle_use_forced">Utiliser les sous-titres forcés</string>
     <string name="settings_playback_subtitle_use_forced_description">Privilégie les sous-titres forcés lorsque la langue audio correspond à celle des sous-titres&#160;; s’il n’y en a pas, ne sélectionne rien.</string>
@@ -2586,4 +2588,8 @@
     <string name="notflix_config_import_error">No se pudo importar la configuración</string>
     <string name="notflix_config_import_hint">Pega una copia JSON de preferencias de Notflix.</string>
     <string name="notflix_config_import_action">Importar</string>
+    <string name="addons_tracking_consent_title">Addon de suivi</string>
+    <string name="addons_tracking_consent_body">%1$s est un addon de suivi. Notflix lui enverra votre activité&#160;: ce que vous lancez, mettez en pause et arrêtez avec la position de lecture, ce que vous ajoutez à votre bibliothèque ou en retirez, et ce que vous marquez comme vu ou non vu. Ces données quittent Notflix et sont traitées par le développeur de l’addon et par le service auquel il se connecte.</string>
+    <string name="addons_tracking_consent_checkbox">J’accepte de partager mon activité de visionnage et ma bibliothèque avec cet addon</string>
+    <string name="settings_meta_hero_trailer_playback_description_direct_only">Lit un aperçu de la bande-annonce dans le hero des métadonnées lorsqu’une bande-annonce est disponible. Nécessite un addon de métadonnées qui renvoie des flux directs de bandes-annonces. Les bandes-annonces YouTube ne sont pas prises en charge dans cette version.</string>
 </resources>

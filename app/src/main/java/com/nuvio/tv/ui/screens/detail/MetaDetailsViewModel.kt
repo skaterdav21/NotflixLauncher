@@ -3327,12 +3327,15 @@ class MetaDetailsViewModel @Inject constructor(
         if (trailerHandoffActive) return
         val meta = _uiState.value.meta ?: return
         val appLanguage = trailerAppLanguage
-        val fallbackYtId = if (appLanguage == null) meta.trailerYtIds.firstOrNull() else {
+        val languageYtId = if (appLanguage == null) null else {
             meta.trailers.firstNotNullOfOrNull {
                 it.ytId?.takeIf { id -> id.isNotBlank() &&
                     com.nuvio.tv.data.trailer.matchesNotflixTrailerLanguage(it.lang, appLanguage) }
-            } ?: meta.trailerYtIds.firstOrNull()
+            }
         }
+        val fallbackYtId = languageYtId ?: meta.trailerYtIds.firstOrNull()
+        // A trailer in the app language beats an add-on's direct url, which beats any other YouTube one.
+        val fallbackTrailerUrl = meta.trailerUrls.firstOrNull()?.takeIf { languageYtId == null }
 
         trailerFetchJob?.cancel()
         trailerFetchJob = viewModelScope.launch {
@@ -3360,7 +3363,7 @@ class MetaDetailsViewModel @Inject constructor(
                     tmdbId = tmdbId,
                     type = meta.apiType,
                     appLanguage = appLanguage
-                ) ?: meta.trailerUrls.firstOrNull()?.let { url ->
+                ) ?: fallbackTrailerUrl?.let { url ->
                     com.nuvio.tv.data.trailer.TrailerPlaybackSource(videoUrl = url)
                 } ?: fallbackYtId?.let { ytId ->
                     trailerService.getTrailerPlaybackSourceFromYouTubeUrl(
@@ -3378,7 +3381,7 @@ class MetaDetailsViewModel @Inject constructor(
                         tmdbId = tmdbId,
                         type = meta.apiType,
                         appLanguage = appLanguage
-                    ) ?: meta.trailerUrls.firstOrNull() ?: fallbackYtId?.let { ytId ->
+                    ) ?: fallbackTrailerUrl ?: fallbackYtId?.let { ytId ->
                         "https://www.youtube.com/watch?v=$ytId"
                     }
                 } else {

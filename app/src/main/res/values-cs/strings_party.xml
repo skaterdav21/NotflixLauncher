@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="party_pause_requested">Pozastaveno z telefonu</string>
+    <string name="party_cinema_mode_title">Režim kino</string>
+    <string name="party_cinema_mode_description">Skryje chat a reakce party přes video.</string>
+</resources>

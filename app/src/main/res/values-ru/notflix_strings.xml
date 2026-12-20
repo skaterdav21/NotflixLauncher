@@ -193,12 +193,12 @@
     <string name="notflix_whats_new_about_title">Новое в этой версии</string>
     <string name="notflix_whats_new_about_subtitle">Посмотрите изменения в версии %1$s</string>
     <string-array name="notflix_whats_new_items">
-        <item>Contextual help panel in Settings: see a clear explanation for every option as you move with the remote.</item>
-        <item>External .ttf and .otf subtitle fonts: import and pick your own fonts in Playback settings (ExoPlayer and MPV).</item>
-        <item>Smarter end-of-episode credits detection (chapters, subtitles, and runtime fallback) with live countdown on Next Episode.</item>
-        <item>Search directly by pasting an IMDb link or tt... ID.</item>
-        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
-        <item>Fixes for Season selector focus, resuming movies from Continue Watching, and Ambient Mode catalogs.</item>
+        <item>Умный поиск: находит нужное даже с опечатками, без диакритики и знаков препинания.</item>
+        <item>Субтитры при перемотке назад (по желанию): смотрите без субтитров и отмотали назад? Они включатся только для этого фрагмента.</item>
+        <item>Чище субтитры: заметки переводчика в фигурных скобках и лишние теги больше не показываются.</item>
+        <item>Звук TrueHD больше не закрывает приложение на 32-битных телевизорах, плюс улучшена поддержка MKV, DTS и M2TS.</item>
+        <item>Исправлены экраны создания и редактирования профиля: «Сохранить» и «Отмена» всегда видны.</item>
+        <item>Обновлён плеер mpv, вход в Premiumize по ключу API и более надёжное воспроизведение.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Ключ Notflix</string>
     <string name="notflix_tmdb_attribution">Этот продукт использует API TMDB, но не одобрен и не сертифицирован TMDB.</string>

@@ -2,4 +2,11 @@
 <resources>
     <string name="party_start_title">Glej skupaj</string>
     <string name="party_status_offline">Brez povezave</string>
+    <string name="party_pause_requested">Začasno ustavljeno s telefona</string>
+    <string name="party_quick_pause">Hitri premor</string>
+    <string name="party_quick_pause_sent">Premor poslan na vaš zaslon</string>
+    <string name="party_sync_ok">Sinhronizirano ✓</string>
+    <string name="party_sync_adjusting">Usklajevanje…</string>
+    <string name="party_sync_buffering">%1$s nalaga</string>
+    <string name="party_share_invite">Deli povabilo</string>
 </resources>

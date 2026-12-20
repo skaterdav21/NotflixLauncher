@@ -87,4 +87,20 @@
     <string name="notflix_show_for_you_desc">Rekomendasi berdasarkan tontonanmu, di Beranda</string>
     <string name="notflix_custom_poster_title">Sumber poster kustom</string>
     <string name="parental_age_rating">Rating usia</string>
+    <string name="extras_smart_downloads_cap_unlimited">Batas penyimpanan: Tanpa batas</string>
+    <string name="extras_smart_downloads_next_queued">Unduhan Pintar: S%1$02dE%2$02d masuk antrean</string>
+    <string name="extras_download_season_title">Unduh Musim %1$d</string>
+    <string name="extras_download_season_unwatched_only">Hanya episode yang belum ditonton</string>
+    <string name="extras_download_season_auto_match">Pilih tautan terbaik untuk setiap episode secara otomatis</string>
+    <string name="extras_download_season_pick_group">Atau pilih tautan / grup acuan (%1$s)</string>
+    <string name="extras_download_season_loading_sources">Mencari sumber yang bisa diunduh…</string>
+    <string name="extras_download_season_progress">Memasukkan Musim %1$d ke antrean: %2$d / %3$d…</string>
+    <string name="extras_download_season_all_downloaded">Semua episode yang dipilih sudah diunduh</string>
+    <string name="extras_download_season_queued_with_skipped">%1$d episode masuk antrean (%2$d tidak punya tautan unduhan)</string>
+    <string name="extras_download_season_none_found">Tidak ada tautan unduhan untuk musim ini</string>
+    <string name="extras_download_season_start">Unduh otomatis %1$d episode</string>
+    <string name="extras_download_location_title">Lokasi unduhan</string>
+    <string name="extras_download_location_internal">Penyimpanan internal</string>
+    <string name="extras_download_location_sd">Kartu SD</string>
+    <string name="extras_download_location_free">%1$s tersisa</string>
 </resources>

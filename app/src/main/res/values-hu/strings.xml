@@ -3334,4 +3334,8 @@
     <string name="settings_home_screen_rows_subtitle">Válaszd ki a sorok sorrendjét a kezdőképernyőn</string>
     <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
     <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
+    <string name="sub_on_rewind">Felirat visszatekeréskor</string>
+    <string name="sub_on_rewind_desc">Kikapcsolt feliratnál a legfeljebb egyperces visszaugrás megjeleníti őket, amíg vissza nem érsz oda, ahol voltál</string>
+    <string name="player_play_without_audio">Lejátszás hang nélkül</string>
+    <string name="player_audio_unavailable_hint">A stream hangsávja nem fejthető vissza, mert hiányzik a DRM-kulcs. A videót hang nélkül is megnézheted.</string>
 </resources>

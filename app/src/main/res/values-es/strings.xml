@@ -1949,7 +1949,7 @@ Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar e
     <string name="cloud_library_error_disabled">La biblioteca en la nube está desactivada.</string>
     <!-- AccountSettingsContent -->
     <string name="account_loading">Cargando\u2026</string>
-    <string name="account_sync_description">Sincroniza tu biblioteca, progreso de visualización, complementos y complementos en dispositivos.</string>
+    <string name="account_sync_description">Sincroniza tu biblioteca, progreso de visualización, complementos y plugins en dispositivos.</string>
     <string name="account_sync_restart_note">La sincronización no es en tiempo real en dispositivos activos. Reinicia este dispositivo después de iniciar sesión o para recopilar cambios realizados en otro lugar.</string>
     <string name="account_signin_qr_title">Iniciar sesión con QR</string>
     <string name="account_signin_qr_subtitle">Escanea un código QR y completa el inicio de sesión de correo electrónico en tu teléfono</string>
@@ -1960,7 +1960,7 @@ Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar e
     <string name="account_loading_sync">Cargando datos de sincronización\u2026</string>
     <string name="account_sign_out">Cerrar sesión</string>
     <string name="account_sign_out_confirm_title">¿Cerrar sesión?</string>
-    <string name="account_sign_out_confirm_subtitle">Necesitarás iniciar sesión de nuevo para sincronizar biblioteca, progreso de visualización, complementos y complementos en este dispositivo.</string>
+    <string name="account_sign_out_confirm_subtitle">Necesitarás iniciar sesión de nuevo para sincronizar biblioteca, progreso de visualización, complementos y plugins en este dispositivo.</string>
     <string name="account_error_signin_required">Inicia sesión con una cuenta primero.</string>
     <string name="account_signin_create_title">Iniciar sesión / Crear cuenta</string>
     <string name="account_signin_create_desc">Usa correo electrónico y contraseña para crear tu cuenta o iniciar sesión en ella.</string>
@@ -2046,7 +2046,7 @@ Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar e
     <string name="sync_generate_code_btn">Generar código</string>
     <string name="sync_claim_title">Vincular dispositivo</string>
     <string name="sync_claim_subtitle">Introduce el código de sincronización y PIN de tu otro dispositivo para vincular este dispositivo.</string>
-    <string name="sync_claim_success">¡Dispositivo vinculado con éxito! Tus complementos y complementos ahora se sincronizarán.</string>
+    <string name="sync_claim_success">¡Dispositivo vinculado con éxito! Tus complementos y plugins ahora se sincronizarán.</string>
     <string name="sync_claim_done">Hecho</string>
     <string name="sync_claim_code_label">Código de sincronización</string>
     <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
@@ -2129,7 +2129,7 @@ Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar e
     <string name="update_unknown_sources">Permite instalaciones de fuentes desconocidas para continuar.</string>
     <!-- AccountScreen -->
     <string name="account_title">Cuenta</string>
-    <string name="account_sign_in_description">Inicia sesión para sincronizar tu biblioteca, progreso de visualización, complementos y complementos en dispositivos. La sincronización de biblioteca y progreso de visualización solo ocurre cuando Trakt no está conectado.</string>
+    <string name="account_sign_in_description">Inicia sesión para sincronizar tu biblioteca, progreso de visualización, complementos y plugins en dispositivos. La sincronización de biblioteca y progreso de visualización solo ocurre cuando Trakt no está conectado.</string>
     <string name="account_sync_code_title">Código de sincronización</string>
     <string name="account_sync_code_description">Sincroniza entre dispositivos sin crear una cuenta.</string>
     <string name="account_linked_devices">Dispositivos vinculados (%1$d)</string>
@@ -3206,4 +3206,11 @@ Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar e
     <string name="autosync_status_failed">Error</string>
     <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
     <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
+    <string name="sub_on_rewind">Subtítulos al retroceder</string>
+    <string name="sub_on_rewind_desc">Con los subtítulos quitados, al retroceder hasta un minuto se muestran hasta volver al punto donde estabas</string>
+    <string name="player_play_without_audio">Reproducir sin audio</string>
+    <string name="player_audio_unavailable_hint">No se puede descifrar el audio de este enlace porque falta su clave DRM. Puedes ver el vídeo sin audio.</string>
+    <string name="audio_autoplay_trailers_sub_direct_only">Reproduce los tráileres automáticamente en la ficha y al terminar. Necesita un complemento de metadatos que dé tráileres con enlace directo: esta versión no admite los de YouTube.</string>
+    <string name="layout_autoplay_trailer_sub_direct_only">Reproduce un avance del título seleccionado cuando lo haya. Necesita un complemento de metadatos que dé tráileres con enlace directo: esta versión no admite los de YouTube.</string>
+    <string name="layout_autoplay_trailer_expanded_sub_direct_only">Reproduce el tráiler dentro del fondo ampliado cuando lo haya. Necesita un complemento de metadatos que dé tráileres con enlace directo: esta versión no admite los de YouTube.</string>
 </resources>

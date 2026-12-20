@@ -3354,4 +3354,11 @@
   </plurals>
     <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
     <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
+    <string name="sub_on_rewind">Υπότιτλοι στην επιστροφή</string>
+    <string name="sub_on_rewind_desc">Με τους υπότιτλους κλειστούς, μια επιστροφή έως ένα λεπτό τους εμφανίζει μέχρι να φτάσεις εκεί που ήσουν</string>
+    <string name="player_play_without_audio">Αναπαραγωγή χωρίς ήχο</string>
+    <string name="player_audio_unavailable_hint">Το κομμάτι ήχου αυτής της ροής δεν μπορεί να αποκρυπτογραφηθεί επειδή λείπει το κλειδί DRM. Μπορείς να δεις το βίντεο χωρίς ήχο.</string>
+    <string name="audio_autoplay_trailers_sub_direct_only">Αυτόματη αναπαραγωγή τρέιλερ στη σελίδα λεπτομερειών και μετά την προβολή. Απαιτεί πρόσθετο μεταδεδομένων με άμεσους συνδέσμους τρέιλερ· αυτή η έκδοση δεν υποστηρίζει τρέιλερ από το YouTube.</string>
+    <string name="layout_autoplay_trailer_sub_direct_only">Αναπαραγωγή προεπισκόπησης τρέιλερ για το επιλεγμένο περιεχόμενο, όταν υπάρχει. Απαιτεί πρόσθετο μεταδεδομένων με άμεσους συνδέσμους τρέιλερ· αυτή η έκδοση δεν υποστηρίζει τρέιλερ από το YouTube.</string>
+    <string name="layout_autoplay_trailer_expanded_sub_direct_only">Αναπαραγωγή του τρέιλερ μέσα στο διευρυμένο φόντο, όταν υπάρχει. Απαιτεί πρόσθετο μεταδεδομένων με άμεσους συνδέσμους τρέιλερ· αυτή η έκδοση δεν υποστηρίζει τρέιλερ από το YouTube.</string>
 </resources>

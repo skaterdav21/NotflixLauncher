@@ -5,11 +5,11 @@
     <string name="notflix_tv_whats_new_version">Versija %1$s</string>
     <string name="notflix_tv_whats_new_ack">Supratau</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Contextual (i) help in Settings: tap the info icon on any option to see what it does.</item>
-        <item>Netflix-style Next Episode countdown: starts immediately with a live 5-second bar while loading sources in parallel, and jumps right away when tapped.</item>
-        <item>Smarter end-of-episode credits detection using chapters, subtitle dialogue end, and runtime fallback.</item>
-        <item>Search directly by pasting an IMDb link or tt... ID.</item>
-        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
-        <item>Playback and UI polish: no overlapping "Skip outro" above "Next episode" and lighter background updates.</item>
+        <item>Išmanieji atsisiuntimai: žiūrint atsisiųstą seriją, kita atsisiunčiama savaime (tik per Wi-Fi).</item>
+        <item>Atsisiųskite visą sezoną iš karto ir saugokite atsisiuntimus SD kortelėje.</item>
+        <item>Išmanesnė paieška: randa, ko ieškote, net su rašybos klaidomis, be diakritinių ženklų ar skyrybos.</item>
+        <item>Subtitrai atsukant atgal (pasirinktinai), o vertėjo pastabos riestiniuose skliaustuose neberodomos.</item>
+        <item>Pasirenkama plaukiojanti apatinė juosta ir mastelio keitimas dviem pirštais grotuve.</item>
+        <item>Pataisytas prisijungimas prie Simkl, o Notflix dabar veikia šalia Nuvio.</item>
     </string-array>
 </resources>

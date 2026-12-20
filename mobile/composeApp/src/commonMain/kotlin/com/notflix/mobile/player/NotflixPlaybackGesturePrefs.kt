@@ -11,6 +11,8 @@ internal expect object NotflixPlaybackGestureStorage {
     fun saveSeekBackwardSeconds(seconds: Int)
     fun loadSeekForwardSeconds(): Int?
     fun saveSeekForwardSeconds(seconds: Int)
+    fun loadSubtitlesOnRewind(): Boolean?
+    fun saveSubtitlesOnRewind(enabled: Boolean)
 }
 
 /**
@@ -30,6 +32,10 @@ internal object NotflixPlaybackGesturePrefs {
     private val _seekForwardSeconds = MutableStateFlow(DEFAULT_SEEK_SECONDS)
     val seekForwardSeconds: StateFlow<Int> = _seekForwardSeconds.asStateFlow()
 
+    /** Short rewinds with subtitles off show them until playback is back where it was (off by default). */
+    private val _subtitlesOnRewind = MutableStateFlow(false)
+    val subtitlesOnRewind: StateFlow<Boolean> = _subtitlesOnRewind.asStateFlow()
+
     private var loaded = false
 
     fun ensureLoaded() {
@@ -38,12 +44,19 @@ internal object NotflixPlaybackGesturePrefs {
         _doubleTapSeekEnabled.value = NotflixPlaybackGestureStorage.loadDoubleTapSeekEnabled() ?: true
         _seekBackwardSeconds.value = sanitizeSeconds(NotflixPlaybackGestureStorage.loadSeekBackwardSeconds())
         _seekForwardSeconds.value = sanitizeSeconds(NotflixPlaybackGestureStorage.loadSeekForwardSeconds())
+        _subtitlesOnRewind.value = NotflixPlaybackGestureStorage.loadSubtitlesOnRewind() ?: false
     }
 
     fun setDoubleTapSeekEnabled(enabled: Boolean) {
         ensureLoaded()
         _doubleTapSeekEnabled.value = enabled
         NotflixPlaybackGestureStorage.saveDoubleTapSeekEnabled(enabled)
+    }
+
+    fun setSubtitlesOnRewind(enabled: Boolean) {
+        ensureLoaded()
+        _subtitlesOnRewind.value = enabled
+        NotflixPlaybackGestureStorage.saveSubtitlesOnRewind(enabled)
     }
 
     fun setSeekBackwardSeconds(seconds: Int) {

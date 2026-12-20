@@ -1,4 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="settings_playback_auto_sync_tolerance_off">オフ</string>
+    <string name="settings_playback_subtitle_auto_sync">字幕の自動同期</string>
+    <string name="settings_playback_subtitle_auto_sync_description">選択したアドオン字幕を、動画に埋め込まれた字幕のタイミングに合わせます。</string>
+    <string name="settings_playback_auto_sync_mode_aggressive">自動同期の検索：徹底</string>
+    <string name="settings_playback_auto_sync_mode_aggressive_description">同期の前に、他の字幕や埋め込みトラックと比較を続けて、より近い一致を探します。確実な一致のみが適用されます。</string>
+    <string name="settings_playback_auto_sync_mode_passive">自動同期の検索：高速</string>
+    <string name="settings_playback_auto_sync_mode_passive_description">最初の有力な一致を早めに使用します。「徹底」と同様、確実な一致のみが適用されます。</string>
+    <string name="settings_playback_auto_sync_tolerance">自動同期の許容範囲：%1$s</string>
+    <string name="settings_playback_auto_sync_tolerance_description">同期による移動がこの値以下の場合は、元の字幕タイミングを維持します。タップして変更。</string>
+    <string name="settings_playback_auto_sync_tolerance_value">%1$d ms</string>
 </resources>

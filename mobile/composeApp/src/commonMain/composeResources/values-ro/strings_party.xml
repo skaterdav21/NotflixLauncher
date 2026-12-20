@@ -1,4 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="party_start_title">Vizionează împreună</string>
+    <string name="party_pause_requested">Pus pe pauză de pe telefon</string>
+    <string name="party_quick_pause">Pauză rapidă</string>
+    <string name="party_quick_pause_sent">Pauza a fost trimisă pe ecranul tău</string>
+    <string name="party_sync_ok">Sincronizat ✓</string>
+    <string name="party_sync_adjusting">Se ajustează…</string>
+    <string name="party_sync_buffering">%1$s se încarcă</string>
+    <string name="party_share_invite">Distribuie invitația</string>
 </resources>

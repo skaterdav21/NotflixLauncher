@@ -1001,46 +1001,83 @@ class SearchViewModel @Inject constructor(
     }
 
     private suspend fun loadNotflixTmdbResults(query: String, generation: Long) {
-        if (!tmdbSettingsDataStore.settings.first().enabled) return
         val items = try {
-            withTimeoutOrNull(4_000) {
-                val results = tmdbService.searchTitles(query, notflixSearchLanguage)
-                    .filter { it.mediaType == "movie" || it.mediaType == "tv" }
-                    .sortedWith(compareBy<com.nuvio.tv.data.remote.api.TmdbRecommendationResult> {
-                        minOf(
-                            notflixTitleMatchRank(it.title ?: it.name.orEmpty(), query),
-                            notflixTitleMatchRank(it.originalTitle ?: it.originalName.orEmpty(), query)
-                        )
-                    }.thenByDescending { it.popularity ?: 0.0 })
-                    .take(16)
-                coroutineScope {
-                    results.map { hit ->
-                        async {
-                            val mediaType = hit.mediaType ?: return@async null
-                            val id = tmdbService.tmdbToImdb(hit.id, mediaType) ?: return@async null
-                            val title = hit.title ?: hit.name ?: return@async null
-                            val tmdbRating = hit.voteAverage?.toFloat()?.takeIf { it > 0f }
-                            MetaPreview(
-                                id = id,
-                                type = if (mediaType == "movie") ContentType.MOVIE else ContentType.SERIES,
-                                name = title,
-                                poster = searchImageUrl(hit.posterPath),
-                                posterShape = PosterShape.POSTER,
-                                background = searchImageUrl(hit.backdropPath),
-                                logo = null,
-                                description = hit.overview,
-                                releaseInfo = hit.releaseDate ?: hit.firstAirDate,
-                                imdbRating = tmdbRating,
-                                ratingSource = com.nuvio.tv.domain.model.RatingSource.TMDB,
-                                imdbId = id,
-                                genres = emptyList(),
-                                released = hit.releaseDate ?: hit.firstAirDate,
-                                originalTitle = hit.originalTitle ?: hit.originalName ?: title
-                            )
-                        }
-                    }.awaitAll().filterNotNull()
+            val primary = withTimeoutOrNull(4_000) {
+                tmdbService.searchTitles(query, notflixSearchLanguage)
+            }.orEmpty().filter { it.mediaType == "movie" || it.mediaType == "tv" }
+
+            val hasStrongPrimaryHit = primary.size >= 4 && primary.any { hit ->
+                minOf(
+                    smartTitleMatchRank(hit.title ?: hit.name.orEmpty(), query),
+                    smartTitleMatchRank(hit.originalTitle ?: hit.originalName.orEmpty(), query)
+                ) <= 3
+            }
+
+            val mergedByKey = LinkedHashMap<String, com.nuvio.tv.data.remote.api.TmdbRecommendationResult>()
+            primary.forEach { hit -> mergedByKey.putIfAbsent("${hit.mediaType}:${hit.id}", hit) }
+
+            if (!hasStrongPrimaryHit) {
+                val fallbacks = notflixSmartQueryCandidates(query)
+                if (fallbacks.isNotEmpty()) {
+                    val fallbackHits = coroutineScope {
+                        fallbacks.map { candidate ->
+                            async {
+                                withTimeoutOrNull(3_500) {
+                                    tmdbService.searchTitles(candidate, notflixSearchLanguage)
+                                }.orEmpty().filter { it.mediaType == "movie" || it.mediaType == "tv" }
+                            }
+                        }.awaitAll().flatten()
+                    }
+                    fallbackHits.forEach { hit -> mergedByKey.putIfAbsent("${hit.mediaType}:${hit.id}", hit) }
                 }
-            }.orEmpty()
+            }
+
+            val rankedHits = mergedByKey.values
+                .sortedWith(
+                    compareBy<com.nuvio.tv.data.remote.api.TmdbRecommendationResult> {
+                        minOf(
+                            smartTitleMatchRank(it.title ?: it.name.orEmpty(), query),
+                            smartTitleMatchRank(it.originalTitle ?: it.originalName.orEmpty(), query)
+                        )
+                    }.thenBy {
+                        minOf(
+                            smartTitleCoveragePenalty(it.title ?: it.name.orEmpty(), query),
+                            smartTitleCoveragePenalty(it.originalTitle ?: it.originalName.orEmpty(), query)
+                        )
+                    }.thenByDescending { it.popularity ?: 0.0 }
+                )
+                .take(16)
+
+            coroutineScope {
+                rankedHits.map { hit ->
+                    async {
+                        val mediaType = hit.mediaType ?: return@async null
+                        val title = hit.title ?: hit.name ?: return@async null
+                        val imdbId = withTimeoutOrNull(2_500) {
+                            tmdbService.tmdbToImdb(hit.id, mediaType)
+                        }
+                        val resolvedId = imdbId ?: "tmdb:${hit.id}"
+                        val tmdbRating = hit.voteAverage?.toFloat()?.takeIf { it > 0f }
+                        MetaPreview(
+                            id = resolvedId,
+                            type = if (mediaType == "movie") ContentType.MOVIE else ContentType.SERIES,
+                            name = title,
+                            poster = searchImageUrl(hit.posterPath),
+                            posterShape = PosterShape.POSTER,
+                            background = searchImageUrl(hit.backdropPath),
+                            logo = null,
+                            description = hit.overview,
+                            releaseInfo = hit.releaseDate ?: hit.firstAirDate,
+                            imdbRating = tmdbRating,
+                            ratingSource = com.nuvio.tv.domain.model.RatingSource.TMDB,
+                            imdbId = imdbId,
+                            genres = emptyList(),
+                            released = hit.releaseDate ?: hit.firstAirDate,
+                            originalTitle = hit.originalTitle ?: hit.originalName ?: title
+                        )
+                    }
+                }.awaitAll().filterNotNull()
+            }
         } catch (e: CancellationException) {
             throw e
         } catch (_: Exception) {

@@ -6,4 +6,6 @@
     <string name="notflix_trailers_empty">Teď nejsou žádné trailery. Zkuste to později.</string>
     <string name="notflix_trailers_sound_on">Zvuk</string>
     <string name="notflix_trailers_sound_off">Ztlumeno</string>
+    <string name="notflix_floating_nav_bar_title">Plovoucí navigační lišta</string>
+    <string name="notflix_floating_nav_bar_desc">Průsvitná plovoucí skleněná lišta dole ve stylu Netflixu</string>
 </resources>

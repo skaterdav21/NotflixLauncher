@@ -193,12 +193,12 @@
     <string name="notflix_whats_new_about_title">Kas naujo šioje versijoje</string>
     <string name="notflix_whats_new_about_subtitle">Peržiūrėkite %1$s versijos pakeitimus</string>
     <string-array name="notflix_whats_new_items">
-        <item>Contextual help panel in Settings: see a clear explanation for every option as you move with the remote.</item>
-        <item>External .ttf and .otf subtitle fonts: import and pick your own fonts in Playback settings (ExoPlayer and MPV).</item>
-        <item>Smarter end-of-episode credits detection (chapters, subtitles, and runtime fallback) with live countdown on Next Episode.</item>
-        <item>Search directly by pasting an IMDb link or tt... ID.</item>
-        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
-        <item>Fixes for Season selector focus, resuming movies from Continue Watching, and Ambient Mode catalogs.</item>
+        <item>Išmanesnė paieška: randa, ko ieškote, net su rašybos klaidomis, be diakritinių ženklų ar skyrybos.</item>
+        <item>Subtitrai atsukant atgal (pasirinktinai): žiūrite be subtitrų ir atsukate atgal? Jie įsijungia tik tai atkarpai.</item>
+        <item>Švaresni subtitrai: vertėjo pastabos riestiniuose skliaustuose ir likusios žymos neberodomos.</item>
+        <item>TrueHD garsas nebeuždaro programėlės 32 bitų televizoriuose, be to, geresnis MKV, DTS ir M2TS palaikymas.</item>
+        <item>Pataisyti profilio kūrimo ir redagavimo ekranai: Išsaugoti ir Atšaukti visada matomi.</item>
+        <item>Atnaujintas mpv grotuvas, prisijungimas prie Premiumize API raktu ir patikimesnis atkūrimas.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Notflix raktas</string>
     <string name="notflix_tmdb_attribution">Šis produktas naudoja TMDB API, tačiau jo nepalaiko ir nesertifikuoja TMDB.</string>

@@ -75,4 +75,7 @@
     <string name="party_invite_share">Of deel de code. Vrienden kunnen die invoeren bij Samen kijken in elke Nuvio-app.</string>
     <string name="party_invite_qr">QR-code voor uitnodiging voor Samen kijken</string>
     <string name="party_phone_chat_note">Open Samen kijken op je telefoon met dit profiel om te chatten.</string>
+    <string name="party_pause_requested">Gepauzeerd vanaf je telefoon</string>
+    <string name="party_cinema_mode_title">Bioscoopmodus</string>
+    <string name="party_cinema_mode_description">Verbergt de partychat en reacties boven de video.</string>
 </resources>

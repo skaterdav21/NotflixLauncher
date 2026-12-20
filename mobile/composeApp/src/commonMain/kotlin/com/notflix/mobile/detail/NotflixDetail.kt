@@ -189,6 +189,7 @@ fun NotflixDetailContent(
     var savedTab by rememberSaveable(meta.id) { mutableStateOf<String?>(null) }
     val tab = NotflixDetailRules.selectedTab(savedTab, tabs)
     var savedSeason by rememberSaveable(meta.id) { mutableStateOf<Int?>(null) }
+    var showSeasonDownloadSheet by remember(meta.id) { mutableStateOf(false) }
     val season = savedSeason?.takeIf { it in episodesBySeason } ?: NotflixDetailRules.initialSeason(seasons, preferredSeason)
     val episodes = season?.let { episodesBySeason[it] }.orEmpty()
     val prefetchContext = coil3.compose.LocalPlatformContext.current
@@ -378,11 +379,7 @@ fun NotflixDetailContent(
                                         .clip(RoundedCornerShape(5.dp))
                                         .background(NotflixColors.Card)
                                         .clickable(role = Role.Button) {
-                                            episodes.forEach { ep ->
-                                                if (!episodeWatched(ep)) {
-                                                    onEpisodeDownload(ep)?.invoke()
-                                                }
-                                            }
+                                            showSeasonDownloadSheet = true
                                         }
                                         .padding(horizontal = 10.dp, vertical = 7.dp),
                                 ) {
@@ -508,6 +505,15 @@ fun NotflixDetailContent(
         com.notflix.mobile.companion.NotflixTvRemoteScreen(
             pendingCastItem = Triple(meta.id, meta.type, meta.name),
             onBack = { showTvRemote = false },
+        )
+    }
+    if (showSeasonDownloadSheet && season != null) {
+        com.notflix.mobile.downloads.NotflixSeasonDownloadSheet(
+            meta = meta,
+            seasonNumber = season,
+            episodes = episodes,
+            isEpisodeWatched = episodeWatched,
+            onDismiss = { showSeasonDownloadSheet = false },
         )
     }
 }

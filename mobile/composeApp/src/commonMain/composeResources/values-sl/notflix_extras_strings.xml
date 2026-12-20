@@ -87,4 +87,20 @@
     <string name="notflix_show_for_you_desc">Priporočila glede na to, kar gledate, na začetnem zaslonu</string>
     <string name="notflix_custom_poster_title">Lasten vir plakatov</string>
     <string name="parental_age_rating">Starostna omejitev</string>
+    <string name="extras_smart_downloads_cap_unlimited">Omejitev prostora: Brez omejitve</string>
+    <string name="extras_smart_downloads_next_queued">Pametni prenosi: S%1$02dE%2$02d dodano v čakalno vrsto</string>
+    <string name="extras_download_season_title">Prenesi sezono %1$d</string>
+    <string name="extras_download_season_unwatched_only">Samo neogledane epizode</string>
+    <string name="extras_download_season_auto_match">Samodejno izberi najboljšo povezavo za vsako epizodo</string>
+    <string name="extras_download_season_pick_group">Ali izberi referenčno povezavo / skupino (%1$s)</string>
+    <string name="extras_download_season_loading_sources">Iskanje virov za prenos…</string>
+    <string name="extras_download_season_progress">Dodajanje sezone %1$d v vrsto: %2$d / %3$d…</string>
+    <string name="extras_download_season_all_downloaded">Vse izbrane epizode so že prenesene</string>
+    <string name="extras_download_season_queued_with_skipped">V vrsti je %1$d epizod (%2$d brez povezave za prenos)</string>
+    <string name="extras_download_season_none_found">Za to sezono ni bilo najdenih povezav za prenos</string>
+    <string name="extras_download_season_start">Samodejno prenesi %1$d epizod</string>
+    <string name="extras_download_location_title">Mesto prenosov</string>
+    <string name="extras_download_location_internal">Notranji pomnilnik</string>
+    <string name="extras_download_location_sd">Kartica SD</string>
+    <string name="extras_download_location_free">Prosto: %1$s</string>
 </resources>

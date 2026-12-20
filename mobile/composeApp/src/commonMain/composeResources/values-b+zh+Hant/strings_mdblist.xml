@@ -36,4 +36,20 @@
     <string name="library_list_delete_failed">刪除清單失敗</string>
     <string name="library_list_link">連結</string>
     <string name="library_list_friends">好友</string>
+    <string name="settings_mdb_ratings_credentials_required">請在追蹤中連結 MDBList，或輸入 API 金鑰以取得評分。</string>
+    <string name="settings_mdb_ratings_key_override_description">API 金鑰會覆寫您已連結帳號的評分設定。清除並儲存後，即可再次使用已連結的帳號。</string>
+    <string name="tracking_source_mdblist">MDBList</string>
+    <string name="settings_mdblist_library_description">觀看清單以及您的靜態電影與影集清單。</string>
+    <string name="settings_mdblist_progress_description">來自 MDBList 的觀看記錄、繼續觀看進度與接著播放。</string>
+    <string name="library_mdblist_title">MDBList 媒體庫</string>
+    <string name="library_mdblist_load_failed">無法載入您的 MDBList 媒體庫</string>
+    <string name="library_mdblist_empty_title">您的 MDBList 媒體庫是空的</string>
+    <string name="library_mdblist_empty_message">將電影與影集加入觀看清單，或建立靜態清單。</string>
+    <string name="settings_mdblist_connect">連結 MDBList</string>
+    <string name="settings_mdblist_open_login">開啟登入頁面</string>
+    <string name="settings_mdblist_disconnect">中斷 MDBList 連結</string>
+    <string name="settings_mdblist_visit">前往 MDBList</string>
+    <string name="library_list_delete_message">這會從 MDBList 移除「%1$s」及其所有清單項目。</string>
+    <string name="library_list_private_description">只有您能看到此清單。</string>
+    <string name="library_list_public_description">任何人都能看到此清單。</string>
 </resources>

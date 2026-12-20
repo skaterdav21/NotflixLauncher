@@ -6,4 +6,6 @@
     <string name="notflix_trailers_empty">現在、予告編はありません。後でもう一度お試しください。</string>
     <string name="notflix_trailers_sound_on">サウンド</string>
     <string name="notflix_trailers_sound_off">ミュート</string>
+    <string name="notflix_floating_nav_bar_title">フローティングナビゲーションバー</string>
+    <string name="notflix_floating_nav_bar_desc">画面下部に浮かぶ Netflix 風の半透明ガラスバー</string>
 </resources>

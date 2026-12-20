@@ -26,15 +26,14 @@ Notflix es una capa visual hecha por fans para Nuvio. Conserva todo lo que hace 
 > [!IMPORTANT]
 > Notflix **no aloja, indexa ni distribuye contenido**. Solo muestra lo que devuelven los complementos y servicios que configures. Es un proyecto independiente de fans, **sin relación con ningún servicio de streaming**, y no es una versión oficial de Nuvio.
 
-## Novedades de la 1.0.8
+## Novedades de la 1.0.10
 
-- **Nuevo algoritmo «Para ti» (TV y Móvil):** las recomendaciones ahora mezclan tus distintos gustos de forma equilibrada en lugar de agruparse por bloques de género, manteniendo arriba los títulos con más coincidencias.
-- **Pósters personalizados (RPDB / BetterPoster) en todas las filas:** arreglados en *Mi lista*, *Para ti* y *Top 10* tanto en tele como en móvil; además, quitar la URL de pósters ahora se sincroniza entre dispositivos.
-- **«Continuar viendo» y sincronización (TV y Móvil):** las series terminadas ya no se quedan atascadas en el último episodio durante los créditos finales (umbral del 85%) y quitar una serie en *Siguiente episodio* borra también su progreso en Supabase para que no reaparezca en otros dispositivos.
-- **MDBList OAuth arreglado (TV y Móvil):** ya vuelve a conectar sin errores al vincular cuenta.
-- **Siguiente episodio más rápido y perfiles infantiles más estrictos:** búsqueda de fuentes en paralelo durante la cuenta atrás de 5 s (pulsar OK/tocar salta al instante y *Saltar outro* se oculta solo), clasificación por edad más estricta, bloqueo duro de géneros adultos y filtro de edad en búsqueda directa por IMDb en TV.
-- **Tele:** avatares oficiales de perfil arreglados (Android TV 14 / Shield Pro), opción para ocultar el botón *¿Qué veo hoy?*, géneros + sinopsis desplegable + precarga de fuentes en **Match en grupo**, Modo Ambiente corregido (selector de catálogos y fallback) y botón de *No me gusta* arreglado en la ficha.
-- **Móvil:** descargas en segundo plano arregladas en Android 14/15/16 (WorkManager, VPN y datos móviles) y pestaña **Tráileres** corregida en sub-perfiles.
+- **Buscador más listo (tele y móvil):** encuentra lo que buscas aunque escribas con erratas, sin tildes o sin signos.
+- **Subtítulos:** ya no salen las notas del traductor entre llaves ni etiquetas sueltas, y la opción *subtítulos al retroceder* los enciende solo para el trozo que vuelves a ver.
+- **«Siguiente episodio» desde el 80 %**, tráileres en español latino primero, y ya se reproducen los streams protegidos con ClearKey.
+- **Ya funcionan los complementos de seguimiento:** los que aprenden de lo que ves reciben los avisos de empezar, pausar y parar, después de que des permiso.
+- **Tele:** el audio TrueHD ya no cierra la app en teles de 32 bits, mejor soporte de MKV, DTS y M2TS, pantallas de perfil arregladas y reproductor mpv actualizado.
+- **Móvil:** las Descargas inteligentes bajan solas el siguiente episodio, temporadas enteras de una vez, descargas en la tarjeta SD, barra inferior flotante opcional y zoom con dos dedos.
 
 La 1.0 trajo la app para móviles Android y sacó de beta la de la tele. Lista completa en las [notas de la versión](https://github.com/DaoeZ/notflix/releases/latest).
 
@@ -76,7 +75,7 @@ La 1.0 trajo la app para móviles Android y sacó de beta la de la tele. Lista c
 ### Móviles Android
 
 - **El estilo de Notflix, pensado para el dedo.** Banner rotativo, las mismas filas que en la tele (también el Top 10 de tu país), *¿Qué veo hoy?* y fichas con logo, tráiler, temporadas, episodios, resumen de la temporada anterior (desde la segunda) y críticas de Wikipedia.
-- **Descargas** desde fuentes compatibles, también temporadas enteras, con *Solo Wi-Fi* activado de serie. Las **Descargas inteligentes** borran los episodios vistos y ponen en cola el siguiente, dentro de un límite de espacio. **Enviar a la TV** copia una descarga terminada a la app de la tele.
+- **Descargas** desde fuentes compatibles, también temporadas enteras, en la memoria interna o en la tarjeta SD, con *Solo Wi-Fi* activado de serie. Las **Descargas inteligentes** borran los episodios vistos y ponen en cola el siguiente, dentro de un límite de espacio. **Enviar a la TV** copia una descarga terminada a la app de la tele.
 - **Mando y teclado de la tele** desde el móvil, y mandar un título o episodio a la tele.
 - **Reproductor** con botones con nombre y personalizables, modo noche, temporizador para dormir, *¿Sigues viendo?* y recomendaciones al terminar.
 - **Se sincroniza con la tele.** Con la misma cuenta de Nuvio se comparten perfiles, biblioteca, progreso, títulos ocultos, límites de edad, ajustes de Notflix y Trakt.
@@ -115,8 +114,9 @@ Abre la [última versión](https://github.com/DaoeZ/notflix/releases/latest) en 
 ## Primeros pasos
 
 1. Inicia sesión con una cuenta de Nuvio escaneando el QR, o elige *Continuar sin cuenta*. Con cuenta, tus complementos, perfiles, biblioteca y progreso aparecen en todos tus aparatos. Si usas Stremio, en r/StremioEnEspanol, r/NuvioAddons y r/StremioAddons hay guías para pasar tu cuenta a Nuvio.
-2. Crea un perfil para cada persona, y un perfil KIDS para los peques.
-3. Opcional: conecta Trakt o Simkl con un código en *Ajustes → Cuentas conectadas*. Ahí también puedes poner tu propia clave de TMDB, que tiene prioridad sobre la integrada.
+2. **Añade un complemento de fuentes.** Notflix no trae contenido: hasta que añadas uno, Reproducir solo encuentra tráileres. La guía fijada en [r/NotflixTV](https://www.reddit.com/r/NotflixTV/) te lleva paso a paso.
+3. Crea un perfil para cada persona, y un perfil KIDS para los peques.
+4. Opcional: conecta Trakt o Simkl con un código en *Configuración → Cuentas conectadas*. Ahí también puedes poner tu propia clave de TMDB, que tiene prioridad sobre la integrada.
 
 ## Compilar desde el código
 

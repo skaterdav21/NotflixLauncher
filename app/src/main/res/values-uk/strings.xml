@@ -2464,4 +2464,18 @@
     <string name="autosync_status_failed">Помилка</string>
     <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
     <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
+    <string name="addon_tracking_consent_title">Аддон відстеження</string>
+    <string name="addon_tracking_consent_body">%1$s — аддон відстеження. Notflix надсилатиме йому вашу активність: що ви запускаєте, ставите на паузу та зупиняєте разом із позицією відтворення, що додаєте до бібліотеки чи вилучаєте з неї і що позначаєте переглянутим або непереглянутим. Ці дані залишають Notflix і обробляються розробником аддона та сервісом, до якого він підключається.</string>
+    <string name="addon_tracking_consent_checkbox">Я погоджуюся ділитися з цим аддоном своєю активністю та бібліотекою</string>
+    <string name="addon_tracking_consent_checked">Позначено</string>
+    <string name="addon_tracking_consent_unchecked">Не позначено</string>
+    <string name="addon_tracking_consent_cancel">Скасувати</string>
+    <string name="addon_tracking_consent_install">Встановити</string>
+    <string name="player_play_without_audio">Дивитися без звуку</string>
+    <string name="player_audio_unavailable_hint">Звукову доріжку цього потоку не можна розшифрувати: бракує ключа DRM. Відео можна дивитися без звуку.</string>
+    <string name="audio_autoplay_trailers_sub_direct_only">Автоматично відтворювати трейлери на сторінці опису та після перегляду. Потрібен мета-аддон із прямими посиланнями на трейлери: трейлери YouTube у цій версії не підтримуються.</string>
+    <string name="layout_autoplay_trailer_sub_direct_only">Показувати трейлер вибраного вмісту, якщо він є. Потрібен мета-аддон із прямими посиланнями на трейлери: трейлери YouTube у цій версії не підтримуються.</string>
+    <string name="layout_autoplay_trailer_expanded_sub_direct_only">Відтворювати трейлер у розгорнутому фоні, якщо він є. Потрібен мета-аддон із прямими посиланнями на трейлери: трейлери YouTube у цій версії не підтримуються.</string>
+    <string name="sub_on_rewind">Субтитри під час перемотування назад</string>
+    <string name="sub_on_rewind_desc">Якщо субтитри вимкнено, перемотування назад до хвилини показує їх, доки ви не повернетеся туди, де були</string>
 </resources>

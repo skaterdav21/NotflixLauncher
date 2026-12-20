@@ -84,4 +84,11 @@
     <string name="party_chat_new_messages">Új üzenetek</string>
     <string name="party_companion_chatting_as">Csevegés mint %1$s</string>
     <string name="party_companion_seat_left">A másik eszközöd kilépett a Nézőpartiból.</string>
+    <string name="party_pause_requested">Szüneteltetve a telefonodról</string>
+    <string name="party_quick_pause">Gyors szünet</string>
+    <string name="party_quick_pause_sent">Szünet elküldve a képernyődre</string>
+    <string name="party_sync_ok">Szinkronban ✓</string>
+    <string name="party_sync_adjusting">Igazítás…</string>
+    <string name="party_sync_buffering">%1$s tölt</string>
+    <string name="party_share_invite">Meghívó megosztása</string>
 </resources>

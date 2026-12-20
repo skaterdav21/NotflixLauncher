@@ -87,4 +87,20 @@
     <string name="notflix_show_for_you_desc">توصيات حسب ما تشاهده، في الصفحة الرئيسية</string>
     <string name="notflix_custom_poster_title">مصدر ملصقات مخصص</string>
     <string name="parental_age_rating">التصنيف العمري</string>
+    <string name="extras_smart_downloads_cap_unlimited">حد التخزين: بلا حدود</string>
+    <string name="extras_smart_downloads_next_queued">التنزيلات الذكية: تمت إضافة S%1$02dE%2$02d إلى القائمة</string>
+    <string name="extras_download_season_title">تنزيل الموسم %1$d</string>
+    <string name="extras_download_season_unwatched_only">الحلقات غير المشاهدة فقط</string>
+    <string name="extras_download_season_auto_match">اختيار أفضل رابط لكل حلقة تلقائيًا</string>
+    <string name="extras_download_season_pick_group">أو اختر رابطًا / مجموعة مرجعية (%1$s)</string>
+    <string name="extras_download_season_loading_sources">جارٍ البحث عن مصادر قابلة للتنزيل…</string>
+    <string name="extras_download_season_progress">جارٍ إضافة الموسم %1$d: %2$d / %3$d…</string>
+    <string name="extras_download_season_all_downloaded">كل الحلقات المحددة منزّلة بالفعل</string>
+    <string name="extras_download_season_queued_with_skipped">تمت إضافة %1$d حلقة (%2$d بلا رابط قابل للتنزيل)</string>
+    <string name="extras_download_season_none_found">لم يتم العثور على روابط قابلة للتنزيل لهذا الموسم</string>
+    <string name="extras_download_season_start">تنزيل %1$d حلقة تلقائيًا</string>
+    <string name="extras_download_location_title">موقع التنزيلات</string>
+    <string name="extras_download_location_internal">وحدة التخزين الداخلية</string>
+    <string name="extras_download_location_sd">بطاقة SD</string>
+    <string name="extras_download_location_free">%1$s متاح</string>
 </resources>

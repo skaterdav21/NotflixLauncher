@@ -83,4 +83,11 @@
     <string name="party_chat_new_messages">Tin nhắn mới</string>
     <string name="party_companion_chatting_as">Đang trò chuyện bằng %1$s</string>
     <string name="party_companion_seat_left">Thiết bị khác của bạn đã rời phòng xem chung.</string>
+    <string name="party_pause_requested">Đã tạm dừng từ điện thoại</string>
+    <string name="party_quick_pause">Tạm dừng nhanh</string>
+    <string name="party_quick_pause_sent">Đã gửi lệnh tạm dừng tới màn hình</string>
+    <string name="party_sync_ok">Đã đồng bộ ✓</string>
+    <string name="party_sync_adjusting">Đang điều chỉnh…</string>
+    <string name="party_sync_buffering">%1$s đang tải</string>
+    <string name="party_share_invite">Chia sẻ lời mời</string>
 </resources>

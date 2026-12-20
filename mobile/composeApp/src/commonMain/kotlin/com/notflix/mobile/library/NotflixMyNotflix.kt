@@ -135,7 +135,9 @@ fun NotflixMyNotflixContent(
             // In landscape the system bar sits on a side: keep the content clear of it, as Home does.
             .windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Horizontal))
             .testTag("notflix-my"),
-        contentPadding = PaddingValues(bottom = 24.dp),
+        contentPadding = PaddingValues(
+            bottom = 24.dp + com.nuvio.app.core.ui.LocalNuvioBottomNavigationOverlayPadding.current,
+        ),
     ) {
         item(key = "header") {
             Text(

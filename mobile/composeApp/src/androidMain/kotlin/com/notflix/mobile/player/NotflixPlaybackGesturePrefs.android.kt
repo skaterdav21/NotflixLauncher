@@ -8,6 +8,7 @@ internal actual object NotflixPlaybackGestureStorage {
     private const val KEY_DOUBLE_TAP = "double_tap_seek_enabled"
     private const val KEY_SEEK_BACK = "seek_backward_seconds"
     private const val KEY_SEEK_FORWARD = "seek_forward_seconds"
+    private const val KEY_SUBTITLES_ON_REWIND = "subtitles_on_rewind"
 
     private var preferences: SharedPreferences? = null
 
@@ -40,5 +41,14 @@ internal actual object NotflixPlaybackGestureStorage {
 
     actual fun saveSeekForwardSeconds(seconds: Int) {
         preferences?.edit()?.putInt(KEY_SEEK_FORWARD, seconds)?.apply()
+    }
+
+    actual fun loadSubtitlesOnRewind(): Boolean? {
+        val sp = preferences ?: return null
+        return if (sp.contains(KEY_SUBTITLES_ON_REWIND)) sp.getBoolean(KEY_SUBTITLES_ON_REWIND, false) else null
+    }
+
+    actual fun saveSubtitlesOnRewind(enabled: Boolean) {
+        preferences?.edit()?.putBoolean(KEY_SUBTITLES_ON_REWIND, enabled)?.apply()
     }
 }

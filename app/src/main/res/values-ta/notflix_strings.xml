@@ -189,12 +189,12 @@
     <string name="notflix_whats_new_about_title">இந்தப் பதிப்பில் புதியவை</string>
     <string name="notflix_whats_new_about_subtitle">பதிப்பு %1$s இன் மாற்றங்களைப் பார்</string>
     <string-array name="notflix_whats_new_items">
-        <item>Contextual help panel in Settings: see a clear explanation for every option as you move with the remote.</item>
-        <item>External .ttf and .otf subtitle fonts: import and pick your own fonts in Playback settings (ExoPlayer and MPV).</item>
-        <item>Smarter end-of-episode credits detection (chapters, subtitles, and runtime fallback) with live countdown on Next Episode.</item>
-        <item>Search directly by pasting an IMDb link or tt... ID.</item>
-        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
-        <item>Fixes for Season selector focus, resuming movies from Continue Watching, and Ambient Mode catalogs.</item>
+        <item>புத்திசாலித்தனமான தேடல்: எழுத்துப்பிழை அல்லது குறியீடுகள் இல்லாவிட்டாலும் நீங்கள் தேடுவதைக் கண்டுபிடிக்கும்.</item>
+        <item>பின்னோக்கும்போது வசனங்கள் (விருப்பம்): வசனங்கள் இல்லாமல் பார்த்து பின்னோக்கினால், அந்தப் பகுதிக்கு மட்டும் தோன்றும்.</item>
+        <item>தூய்மையான வசனங்கள்: சுருள் அடைப்புக்குறிகளில் உள்ள மொழிபெயர்ப்பாளர் குறிப்புகளும் மீதமுள்ள குறிச்சொற்களும் இனி காட்டப்படாது.</item>
+        <item>TrueHD ஒலி இனி 32-பிட் டிவிகளில் செயலியை மூடாது, மேலும் MKV, DTS, M2TS க்கு சிறந்த ஆதரவு.</item>
+        <item>சுயவிவரம் உருவாக்கும், திருத்தும் திரைகள் சரிசெய்யப்பட்டன: சேமி, ரத்துசெய் எப்போதும் தெரியும்.</item>
+        <item>புதுப்பிக்கப்பட்ட mpv பிளேயர், API விசையுடன் Premiumize உள்நுழைவு, மேலும் நம்பகமான இயக்கம்.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Notflix விசை</string>
     <string name="notflix_tmdb_attribution">இந்தத் தயாரிப்பு TMDB API-ஐப் பயன்படுத்துகிறது, ஆனால் TMDB ஆல் அங்கீகரிக்கப்படவில்லை அல்லது சான்றளிக்கப்படவில்லை.</string>

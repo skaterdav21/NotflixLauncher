@@ -75,4 +75,7 @@
     <string name="party_invite_share">Alebo zdieľajte kód. Priatelia ho môžu zadať v sekcii Spoločné sledovanie v ľubovoľnej aplikácii Notflix.</string>
     <string name="party_invite_qr">QR kód na pozvánku do spoločného sledovania</string>
     <string name="party_phone_chat_note">Otvorte Spoločné sledovanie na telefóne s týmto profilom pre četovanie.</string>
+    <string name="party_pause_requested">Pozastavené z telefónu</string>
+    <string name="party_cinema_mode_title">Režim kino</string>
+    <string name="party_cinema_mode_description">Skryje chat a reakcie párty cez video.</string>
 </resources>

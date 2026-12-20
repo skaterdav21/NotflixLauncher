@@ -13,6 +13,7 @@ internal object NotflixHomeRowsPreference {
     private const val SHOW_MY_LIST_KEY = "notflix_home_show_my_list"
     private const val SHOW_FOR_YOU_KEY = "notflix_home_show_for_you"
     private const val SHOW_TRAILER_FEED_KEY = "notflix_show_trailer_feed"
+    private const val FLOATING_NAV_BAR_KEY = "notflix_floating_nav_bar"
 
     private val _revision = MutableStateFlow(0)
     /** Bumps on every change so Home and Settings redraw. */
@@ -34,6 +35,11 @@ internal object NotflixHomeRowsPreference {
     fun showTrailerFeed(profileId: Int): Boolean = NotflixProfileStorage.loadBoolean(profileId, SHOW_TRAILER_FEED_KEY) ?: true
 
     fun setShowTrailerFeed(profileId: Int, show: Boolean) = save(profileId, SHOW_TRAILER_FEED_KEY, show)
+
+    /** Optional Netflix-style translucent floating pill nav bar (off by default, toggle in Home settings). */
+    fun floatingNavBar(profileId: Int): Boolean = NotflixProfileStorage.loadBoolean(profileId, FLOATING_NAV_BAR_KEY) ?: false
+
+    fun setFloatingNavBar(profileId: Int, enabled: Boolean) = save(profileId, FLOATING_NAV_BAR_KEY, enabled)
 
     fun showAddonName(profileId: Int): Boolean = NotflixProfileStorage.loadBoolean(profileId, SHOW_ADDON_NAME_KEY) ?: true
 

@@ -75,4 +75,7 @@
     <string name="party_invite_share">Lub udostępnij kod. Znajomi mogą go wpisać we Wspólnym oglądaniu w dowolnej aplikacji Notflix.</string>
     <string name="party_invite_qr">Kod QR zaproszenia</string>
     <string name="party_phone_chat_note">Otwórz Wspólne oglądanie na telefonie z tym profilem, aby czatować.</string>
+    <string name="party_pause_requested">Wstrzymano z telefonu</string>
+    <string name="party_cinema_mode_title">Tryb kinowy</string>
+    <string name="party_cinema_mode_description">Ukrywa czat i reakcje imprezy nad filmem.</string>
 </resources>

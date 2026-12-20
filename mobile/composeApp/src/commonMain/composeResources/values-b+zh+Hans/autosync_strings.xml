@@ -1,4 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="settings_playback_auto_sync_tolerance_off">关闭</string>
+    <string name="settings_playback_subtitle_auto_sync">自动同步字幕</string>
+    <string name="settings_playback_subtitle_auto_sync_description">将所选扩展字幕与视频内嵌字幕的时间轴对齐。</string>
+    <string name="settings_playback_auto_sync_mode_aggressive">自动同步搜索：彻底</string>
+    <string name="settings_playback_auto_sync_mode_aggressive_description">同步前会持续比对其他字幕和内嵌轨道，以找到更接近的匹配。仅在有把握时才会应用匹配结果。</string>
+    <string name="settings_playback_auto_sync_mode_passive">自动同步搜索：快速</string>
+    <string name="settings_playback_auto_sync_mode_passive_description">更早采用第一个可靠的匹配。与“彻底”一样，仅在有把握时才会应用匹配结果。</string>
+    <string name="settings_playback_auto_sync_tolerance">自动同步容差：%1$s</string>
+    <string name="settings_playback_auto_sync_tolerance_description">当同步导致的偏移不超过此值时，保留原有字幕时间。点按可更改。</string>
+    <string name="settings_playback_auto_sync_tolerance_value">%1$d 毫秒</string>
 </resources>

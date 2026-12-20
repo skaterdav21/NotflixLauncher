@@ -1,4 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="settings_playback_auto_sync_tolerance_off">Aus</string>
+    <string name="settings_playback_subtitle_auto_sync">Untertitel automatisch synchronisieren</string>
+    <string name="settings_playback_subtitle_auto_sync_description">Den Untertitel des gewählten Add-ons an das Timing der im Video eingebetteten Untertitel anpassen.</string>
+    <string name="settings_playback_auto_sync_mode_aggressive">Auto-Sync-Suche: Gründlich</string>
+    <string name="settings_playback_auto_sync_mode_aggressive_description">Vergleicht vor dem Synchronisieren weiter andere Untertitel und eingebettete Spuren auf eine genauere Übereinstimmung. Es werden nur sichere Treffer angewendet.</string>
+    <string name="settings_playback_auto_sync_mode_passive">Auto-Sync-Suche: Schnell</string>
+    <string name="settings_playback_auto_sync_mode_passive_description">Verwendet früher den ersten starken Treffer. Wie bei „Gründlich“ werden nur sichere Treffer angewendet.</string>
+    <string name="settings_playback_auto_sync_tolerance">Toleranz der Auto-Synchronisierung: %1$s</string>
+    <string name="settings_playback_auto_sync_tolerance_description">Das ursprüngliche Untertitel-Timing beibehalten, wenn die Synchronisierung es um nicht mehr als diesen Wert verschieben würde. Zum Ändern tippen.</string>
+    <string name="settings_playback_auto_sync_tolerance_value">%1$d ms</string>
 </resources>

@@ -2070,4 +2070,18 @@
     <string name="autosync_status_failed">Neuspešno</string>
     <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
     <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
+    <string name="addon_tracking_consent_title">Dodatek za sledenje</string>
+    <string name="addon_tracking_consent_body">%1$s je dodatek za sledenje. Notflix mu bo pošiljal tvojo dejavnost: kaj predvajaš, zaustaviš in ustaviš skupaj s položajem predvajanja, kaj dodaš v knjižnico ali odstraniš iz nje ter kaj označiš kot ogledano ali neogledano. Ti podatki zapustijo Notflix in z njimi upravljata razvijalec dodatka in storitev, s katero se povezuje.</string>
+    <string name="addon_tracking_consent_checkbox">Strinjam se, da s tem dodatkom delim svojo dejavnost in knjižnico</string>
+    <string name="addon_tracking_consent_checked">Označeno</string>
+    <string name="addon_tracking_consent_unchecked">Ni označeno</string>
+    <string name="addon_tracking_consent_cancel">Prekliči</string>
+    <string name="addon_tracking_consent_install">Namesti</string>
+    <string name="player_play_without_audio">Predvajaj brez zvoka</string>
+    <string name="player_audio_unavailable_hint">Zvočnega posnetka tega pretoka ni mogoče dešifrirati, ker manjka ključ DRM. Video lahko še vedno gledaš brez zvoka.</string>
+    <string name="audio_autoplay_trailers_sub_direct_only">Samodejno predvajaj napovednike na strani s podrobnostmi in po ogledu. Potreben je meta dodatek z neposrednimi povezavami do napovednikov; ta različica ne podpira napovednikov iz YouTuba.</string>
+    <string name="layout_autoplay_trailer_sub_direct_only">Predvajaj predogled napovednika za izbrano vsebino, ko obstaja. Potreben je meta dodatek z neposrednimi povezavami do napovednikov; ta različica ne podpira napovednikov iz YouTuba.</string>
+    <string name="layout_autoplay_trailer_expanded_sub_direct_only">Predvajaj napovednik v razširjenem ozadju, ko obstaja. Potreben je meta dodatek z neposrednimi povezavami do napovednikov; ta različica ne podpira napovednikov iz YouTuba.</string>
+    <string name="sub_on_rewind">Podnapisi pri previjanju nazaj</string>
+    <string name="sub_on_rewind_desc">Ko so podnapisi izklopljeni, jih previjanje nazaj do ene minute prikaže, dokler se ne vrneš tja, kjer si bil</string>
 </resources>

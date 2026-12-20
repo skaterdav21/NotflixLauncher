@@ -87,4 +87,20 @@
     <string name="notflix_show_for_you_desc">Rekomandime sipas asaj që shikon, në kreu</string>
     <string name="notflix_custom_poster_title">Burim vetjak posterash</string>
     <string name="parental_age_rating">Kategoria e moshës</string>
+    <string name="extras_smart_downloads_cap_unlimited">Kufiri i hapësirës: Pa kufi</string>
+    <string name="extras_smart_downloads_next_queued">Shkarkime inteligjente: S%1$02dE%2$02d u shtua në radhë</string>
+    <string name="extras_download_season_title">Shkarko sezonin %1$d</string>
+    <string name="extras_download_season_unwatched_only">Vetëm episodet e pashikuara</string>
+    <string name="extras_download_season_auto_match">Zgjidh automatikisht lidhjen më të mirë për çdo episod</string>
+    <string name="extras_download_season_pick_group">Ose zgjidh një lidhje / grup reference (%1$s)</string>
+    <string name="extras_download_season_loading_sources">Po kërkohen burime për shkarkim…</string>
+    <string name="extras_download_season_progress">Sezoni %1$d po shtohet në radhë: %2$d / %3$d…</string>
+    <string name="extras_download_season_all_downloaded">Të gjitha episodet e zgjedhura janë shkarkuar tashmë</string>
+    <string name="extras_download_season_queued_with_skipped">%1$d episode në radhë (%2$d pa lidhje shkarkimi)</string>
+    <string name="extras_download_season_none_found">Nuk u gjetën lidhje shkarkimi për këtë sezon</string>
+    <string name="extras_download_season_start">Shkarko automatikisht %1$d episode</string>
+    <string name="extras_download_location_title">Vendndodhja e shkarkimeve</string>
+    <string name="extras_download_location_internal">Hapësira e brendshme</string>
+    <string name="extras_download_location_sd">Karta SD</string>
+    <string name="extras_download_location_free">%1$s të lira</string>
 </resources>

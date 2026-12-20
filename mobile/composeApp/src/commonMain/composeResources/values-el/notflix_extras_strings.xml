@@ -87,4 +87,20 @@
     <string name="notflix_show_for_you_desc">Προτάσεις με βάση ό,τι βλέπετε, στην αρχική</string>
     <string name="notflix_custom_poster_title">Δική σας πηγή αφισών</string>
     <string name="parental_age_rating">Ηλικιακή κατάταξη</string>
+    <string name="extras_smart_downloads_cap_unlimited">Όριο χώρου: Χωρίς όριο</string>
+    <string name="extras_smart_downloads_next_queued">Έξυπνες λήψεις: το S%1$02dE%2$02d μπήκε στην ουρά</string>
+    <string name="extras_download_season_title">Λήψη σεζόν %1$d</string>
+    <string name="extras_download_season_unwatched_only">Μόνο επεισόδια που δεν έχεις δει</string>
+    <string name="extras_download_season_auto_match">Αυτόματη επιλογή του καλύτερου συνδέσμου για κάθε επεισόδιο</string>
+    <string name="extras_download_season_pick_group">Ή διάλεξε έναν σύνδεσμο / ομάδα αναφοράς (%1$s)</string>
+    <string name="extras_download_season_loading_sources">Αναζήτηση πηγών για λήψη…</string>
+    <string name="extras_download_season_progress">Προσθήκη σεζόν %1$d στην ουρά: %2$d / %3$d…</string>
+    <string name="extras_download_season_all_downloaded">Όλα τα επιλεγμένα επεισόδια έχουν ήδη ληφθεί</string>
+    <string name="extras_download_season_queued_with_skipped">%1$d επεισόδια στην ουρά (%2$d χωρίς σύνδεσμο λήψης)</string>
+    <string name="extras_download_season_none_found">Δεν βρέθηκαν σύνδεσμοι λήψης για αυτή τη σεζόν</string>
+    <string name="extras_download_season_start">Αυτόματη λήψη %1$d επεισοδίων</string>
+    <string name="extras_download_location_title">Τοποθεσία λήψεων</string>
+    <string name="extras_download_location_internal">Εσωτερικός χώρος αποθήκευσης</string>
+    <string name="extras_download_location_sd">Κάρτα SD</string>
+    <string name="extras_download_location_free">%1$s ελεύθερα</string>
 </resources>

@@ -3044,4 +3044,18 @@
     <string name="autosync_status_failed">ব্যর্থ</string>
     <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
     <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
+    <string name="sub_on_rewind">পিছিয়ে গেলে সাবটাইটেল</string>
+    <string name="sub_on_rewind_desc">সাবটাইটেল বন্ধ থাকলে এক মিনিট পর্যন্ত পিছিয়ে গেলে আগের জায়গায় ফেরা পর্যন্ত সেগুলো দেখানো হয়</string>
+    <string name="addon_tracking_consent_title">ট্র্যাকিং অ্যাডঅন</string>
+    <string name="addon_tracking_consent_body">%1$s একটি ট্র্যাকিং অ্যাডঅন। Notflix এটিকে আপনার কার্যকলাপ পাঠাবে: আপনি কী চালান, থামান ও বন্ধ করেন ও তার অবস্থান, লাইব্রেরিতে কী যোগ বা সরান, এবং কী দেখা বা না-দেখা হিসেবে চিহ্নিত করেন। এই ডেটা Notflix-এর বাইরে যায় এবং অ্যাডঅনের নির্মাতা ও সংযুক্ত পরিষেবা তা পরিচালনা করে।</string>
+    <string name="addon_tracking_consent_checkbox">আমি এই অ্যাডঅনের সাথে আমার দেখার কার্যকলাপ ও লাইব্রেরি শেয়ার করতে সম্মত</string>
+    <string name="addon_tracking_consent_checked">চিহ্নিত</string>
+    <string name="addon_tracking_consent_unchecked">চিহ্নিত নয়</string>
+    <string name="addon_tracking_consent_cancel">বাতিল</string>
+    <string name="addon_tracking_consent_install">ইনস্টল</string>
+    <string name="player_play_without_audio">অডিও ছাড়া চালান</string>
+    <string name="player_audio_unavailable_hint">DRM কী না থাকায় এই স্ট্রিমের অডিও ট্র্যাক ডিক্রিপ্ট করা যাচ্ছে না। আপনি অডিও ছাড়া ভিডিও দেখতে পারেন।</string>
+    <string name="audio_autoplay_trailers_sub_direct_only">বিবরণ ও প্লে-শেষের পর্দায় ট্রেলার স্বয়ংক্রিয়ভাবে চালায়। সরাসরি ট্রেলার লিংক দেয় এমন একটি মেটা অ্যাডঅন দরকার; এই সংস্করণে YouTube ট্রেলার সমর্থিত নয়।</string>
+    <string name="layout_autoplay_trailer_sub_direct_only">ফোকাস করা কনটেন্টের ট্রেলার প্রিভিউ চালায়, থাকলে। সরাসরি ট্রেলার লিংক দেয় এমন একটি মেটা অ্যাডঅন দরকার; এই সংস্করণে YouTube ট্রেলার সমর্থিত নয়।</string>
+    <string name="layout_autoplay_trailer_expanded_sub_direct_only">প্রসারিত ব্যাকড্রপের ভিতরে ট্রেলার চালায়, থাকলে। সরাসরি ট্রেলার লিংক দেয় এমন একটি মেটা অ্যাডঅন দরকার; এই সংস্করণে YouTube ট্রেলার সমর্থিত নয়।</string>
 </resources>

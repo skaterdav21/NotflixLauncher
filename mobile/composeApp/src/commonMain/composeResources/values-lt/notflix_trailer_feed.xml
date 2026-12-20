@@ -6,4 +6,6 @@
     <string name="notflix_trailers_empty">Šiuo metu anonsų nėra. Bandykite vėliau.</string>
     <string name="notflix_trailers_sound_on">Garsas</string>
     <string name="notflix_trailers_sound_off">Nutildyta</string>
+    <string name="notflix_floating_nav_bar_title">Slankioji naršymo juosta</string>
+    <string name="notflix_floating_nav_bar_desc">Permatoma slankioji stiklinė juosta apačioje, kaip Netflix</string>
 </resources>

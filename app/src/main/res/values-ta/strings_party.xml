@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="party_pause_requested">உங்கள் ஃபோனிலிருந்து இடைநிறுத்தப்பட்டது</string>
+    <string name="party_cinema_mode_title">சினிமா பயன்முறை</string>
+    <string name="party_cinema_mode_description">வீடியோவின் மேல் பார்ட்டி அரட்டையும் எதிர்வினைகளும் மறைக்கப்படும்.</string>
+</resources>

@@ -1,4 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="settings_tracking_ratings">评分</string>
+    <string name="rating_rate">评分</string>
+    <string name="rating_your_rating">您的评分</string>
+    <string name="rating_rate_episode">为剧集评分</string>
+    <string name="rating_rated">已评 %1$s/10</string>
+    <string name="rating_value">%1$s 分（满分 10 分）</string>
+    <string name="rating_syncs_to">同步到 %1$s</string>
+    <string name="rating_saved">评分已保存</string>
+    <string name="rating_removed">评分已移除</string>
+    <string name="rating_failed">无法更新您在 %1$s 上的评分</string>
+    <string name="settings_tracking_ratings_description">您的评分保存和显示的位置</string>
+    <string name="settings_tracking_ratings_picker_subtitle">在作品详情页为其评分。您的评分将保存到您所选的服务，并从该服务显示。</string>
+    <string name="settings_tracking_ratings_off_description">隐藏评分按钮。</string>
+    <string name="settings_tracking_ratings_simkl_description">为电影和剧集评分。为不在您 Simkl 列表中的作品评分时，会将其添加到列表。</string>
+    <string name="settings_tracking_ratings_mdblist_description">为电影、剧集和单集评分。</string>
 </resources>

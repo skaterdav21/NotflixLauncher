@@ -87,4 +87,20 @@
     <string name="notflix_show_for_you_desc">நீங்கள் பார்ப்பதை வைத்துப் பரிந்துரைகள், முகப்பில்</string>
     <string name="notflix_custom_poster_title">தனிப்பயன் போஸ்டர் மூலம்</string>
     <string name="parental_age_rating">வயது மதிப்பீடு</string>
+    <string name="extras_smart_downloads_cap_unlimited">சேமிப்பக வரம்பு: வரம்பற்றது</string>
+    <string name="extras_smart_downloads_next_queued">ஸ்மார்ட் பதிவிறக்கங்கள்: S%1$02dE%2$02d வரிசையில் சேர்க்கப்பட்டது</string>
+    <string name="extras_download_season_title">சீசன் %1$d-ஐப் பதிவிறக்கு</string>
+    <string name="extras_download_season_unwatched_only">பார்க்காத எபிசோடுகள் மட்டும்</string>
+    <string name="extras_download_season_auto_match">ஒவ்வொரு எபிசோடுக்கும் சிறந்த இணைப்பைத் தானாகத் தேர்ந்தெடு</string>
+    <string name="extras_download_season_pick_group">அல்லது ஒரு குறிப்பு இணைப்பு / குழுவைத் தேர்ந்தெடு (%1$s)</string>
+    <string name="extras_download_season_loading_sources">பதிவிறக்கக்கூடிய மூலங்களைத் தேடுகிறது…</string>
+    <string name="extras_download_season_progress">சீசன் %1$d வரிசையில் சேர்க்கப்படுகிறது: %2$d / %3$d…</string>
+    <string name="extras_download_season_all_downloaded">தேர்ந்தெடுத்த எல்லா எபிசோடுகளும் ஏற்கெனவே பதிவிறக்கப்பட்டுள்ளன</string>
+    <string name="extras_download_season_queued_with_skipped">%1$d எபிசோடுகள் வரிசையில் (%2$d-க்குப் பதிவிறக்க இணைப்பு இல்லை)</string>
+    <string name="extras_download_season_none_found">இந்த சீசனுக்குப் பதிவிறக்க இணைப்புகள் கிடைக்கவில்லை</string>
+    <string name="extras_download_season_start">%1$d எபிசோடுகளைத் தானாகப் பதிவிறக்கு</string>
+    <string name="extras_download_location_title">பதிவிறக்க இடம்</string>
+    <string name="extras_download_location_internal">உள் சேமிப்பகம்</string>
+    <string name="extras_download_location_sd">SD கார்டு</string>
+    <string name="extras_download_location_free">%1$s காலி</string>
 </resources>

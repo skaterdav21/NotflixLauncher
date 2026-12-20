@@ -1218,6 +1218,8 @@
     <string name="settings_playback_subtitle_size">Cỡ chữ</string>
     <string name="settings_playback_subtitle_strip_sdh">Loại bỏ chú thích phụ đề</string>
     <string name="settings_playback_subtitle_strip_sdh_description">Ẩn các mô tả âm thanh và nhãn người nói khỏi văn bản phụ đề.</string>
+    <string name="settings_playback_subtitles_on_rewind">Phụ đề khi tua lại</string>
+    <string name="settings_playback_subtitles_on_rewind_description">Khi tắt phụ đề, tua lại tối đa một phút sẽ hiện phụ đề cho đến khi bạn quay về chỗ cũ</string>
     <string name="settings_playback_subtitle_text_color">Màu chữ</string>
     <string name="settings_playback_subtitle_use_forced">Sử dụng phụ đề bắt buộc</string>
     <string name="settings_playback_subtitle_use_forced_description">Ưu tiên phụ đề bắt buộc khi ngôn ngữ âm thanh trùng với ngôn ngữ phụ đề; nếu không có thì không chọn gì cả.</string>
@@ -2586,4 +2588,8 @@
     <string name="notflix_config_import_error">No se pudo importar la configuración</string>
     <string name="notflix_config_import_hint">Pega una copia JSON de preferencias de Notflix.</string>
     <string name="notflix_config_import_action">Importar</string>
+    <string name="addons_tracking_consent_title">Tiện ích theo dõi</string>
+    <string name="addons_tracking_consent_body">%1$s là một tiện ích theo dõi. Notflix sẽ gửi cho tiện ích này hoạt động của bạn: những gì bạn phát, tạm dừng và dừng kèm vị trí phát lại, nội dung bạn thêm vào hoặc xóa khỏi thư viện và nội dung bạn đánh dấu đã xem hoặc chưa xem. Dữ liệu này sẽ rời khỏi Notflix và được xử lý bởi nhà phát triển tiện ích cùng dịch vụ mà nó kết nối.</string>
+    <string name="addons_tracking_consent_checkbox">Tôi đồng ý chia sẻ hoạt động xem và thư viện với tiện ích này</string>
+    <string name="settings_meta_hero_trailer_playback_description_direct_only">Phát bản xem trước trailer trong khu vực nổi bật khi có sẵn trailer. Yêu cầu tiện ích siêu dữ liệu trả về luồng trailer trực tiếp; phiên bản này chưa hỗ trợ trailer từ YouTube.</string>
 </resources>

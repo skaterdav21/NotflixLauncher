@@ -189,12 +189,12 @@
     <string name="notflix_whats_new_about_title">Neu in dieser Version</string>
     <string name="notflix_whats_new_about_subtitle">Sieh dir die Änderungen der Version %1$s an</string>
     <string-array name="notflix_whats_new_items">
-        <item>Kontext-Hilfe in den Einstellungen: Sieh beim Navigieren mit der Fernbedienung sofort, was jede Option bewirkt.</item>
-        <item>Externe .ttf- und .otf-Untertitelschriften: eigene Schriften unter Wiedergabe importieren und auswählen (ExoPlayer und MPV).</item>
-        <item>Schlauere Abspann-Erkennung am Episodenende (Kapitel, Untertitel und Laufzeit) mit Countdown auf „Nächste Folge“.</item>
-        <item>Direktsuche durch Einfügen eines IMDb-Links oder einer tt...-ID.</item>
-        <item>Eigene Poster (BetterPoster, RPDB) gelten jetzt auch für „Für dich“, „Top 10“ und „Meine Liste“.</item>
-        <item>Korrekturen beim Fokus der Staffelauswahl, beim Fortsetzen von Filmen aus „Weiterschauen“ und im Ambient-Modus.</item>
+        <item>Schlauere Suche: findet, was du meinst, auch mit Tippfehlern, ohne Akzente oder Satzzeichen.</item>
+        <item>Untertitel beim Zurückspulen (optional): Ohne Untertitel zurückspringen und sie erscheinen nur für diese Stelle.</item>
+        <item>Sauberere Untertitel: Übersetzernotizen in geschweiften Klammern und übrige Tags werden nicht mehr angezeigt.</item>
+        <item>TrueHD-Audio schließt die App auf 32-Bit-Fernsehern nicht mehr, dazu bessere Unterstützung für MKV, DTS und M2TS.</item>
+        <item>Profil erstellen und bearbeiten behoben: Speichern und Abbrechen sind immer sichtbar.</item>
+        <item>Aktualisierter mpv-Player, Premiumize-Anmeldung mit API-Schlüssel und zuverlässigere Wiedergabe.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Notflix-Schlüssel</string>
     <string name="notflix_tmdb_attribution">Dieses Produkt verwendet die TMDB-API, wird jedoch nicht von TMDB unterstützt oder zertifiziert.</string>

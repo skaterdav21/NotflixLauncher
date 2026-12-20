@@ -2272,6 +2272,8 @@
     <string name="settings_playback_pause_overlay_description">Részletek megjelenítése 5 másodperc szüneteltetés után.</string>
     <string name="settings_playback_subtitle_strip_sdh">SDH feliratok tisztítása</string>
     <string name="settings_playback_subtitle_strip_sdh_description">Hangeffektek és beszélőnevek elrejtése a szöveges feliratokból.</string>
+    <string name="settings_playback_subtitles_on_rewind">Felirat visszatekeréskor</string>
+    <string name="settings_playback_subtitles_on_rewind_description">Kikapcsolt feliratnál a legfeljebb egyperces visszaugrás megjeleníti őket, amíg vissza nem érsz oda, ahol voltál</string>
     <string name="settings_playback_exo_native_memory">ExoPlayer natív memória</string>
     <string name="settings_playback_exo_native_memory_description">A lejátszási pufferek natív memóriában tartása a Java heap helyett, így a nagy fájlok jobban pufferezhetők memórianyomás nélkül.</string>
     <string name="settings_playback_exo_native_memory_unsupported">Ez az eszköz nem támogatja a natív lejátszási memóriát.</string>
@@ -2474,4 +2476,8 @@
     <string name="notflix_config_import_error">No se pudo importar la configuración</string>
     <string name="notflix_config_import_hint">Pega una copia JSON de preferencias de Notflix.</string>
     <string name="notflix_config_import_action">Importar</string>
+    <string name="addons_tracking_consent_title">Aktivitáskövető kiegészítő</string>
+    <string name="addons_tracking_consent_body">A(z) %1$s egy aktivitáskövető kiegészítő. A Notflix elküldi neki a tevékenységedet: mit indítasz el, szüneteltetsz és állítasz le (a lejátszási pozícióval együtt), mit adsz hozzá a könyvtáradhoz vagy távolítasz el onnan, és mit jelölsz megtekintettként vagy nem megtekintettként. Ezek az adatok elhagyják a Nuviót, és a kiegészítő fejlesztője, valamint az általa használt szolgáltatás kezeli őket.</string>
+    <string name="addons_tracking_consent_checkbox">Hozzájárulok, hogy a megtekintési aktivitásomat és a könyvtáramat megosszam ezzel a kiegészítővel</string>
+    <string name="settings_meta_hero_trailer_playback_description_direct_only">Előzetesek automatikus lejátszása a fejlécben, ha elérhető előzetes. Olyan metaadat-kiegészítő kell hozzá, amely közvetlen előzetes-streameket ad vissza, a YouTube-előzeteseket ez a verzió nem támogatja.</string>
 </resources>

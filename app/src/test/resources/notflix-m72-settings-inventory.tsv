@@ -49,6 +49,7 @@ PlaybackSubtitleSettings.sub_secondary_lang	app/src/main/java/com/nuvio/tv/ui/sc
 PlaybackSubtitleSettings.sub_use_forced_subtitles	app/src/main/java/com/nuvio/tv/ui/screens/settings/PlaybackSubtitleSettings.kt:74
 PlaybackSubtitleSettings.sub_show_only_preferred_languages	app/src/main/java/com/nuvio/tv/ui/screens/settings/PlaybackSubtitleSettings.kt:81
 PlaybackSubtitleSettings.sub_strip_sdh	app/src/main/java/com/nuvio/tv/ui/screens/settings/PlaybackSubtitleSettings.kt:88
+PlaybackSubtitleSettings.sub_on_rewind	app/src/main/java/com/nuvio/tv/ui/screens/settings/PlaybackSubtitleSettings.kt:105
 PlaybackSubtitleSettings.sub_size	app/src/main/java/com/nuvio/tv/ui/screens/settings/PlaybackSubtitleSettings.kt:97
 PlaybackSubtitleSettings.sub_vertical_offset	app/src/main/java/com/nuvio/tv/ui/screens/settings/PlaybackSubtitleSettings.kt:107
 PlaybackSubtitleSettings.sub_bold	app/src/main/java/com/nuvio/tv/ui/screens/settings/PlaybackSubtitleSettings.kt:117

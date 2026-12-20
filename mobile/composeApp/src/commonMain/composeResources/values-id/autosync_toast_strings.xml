@@ -7,4 +7,5 @@
     <string name="autosync_status_no_fit">Mungkin tidak cocok</string>
     <string name="autosync_status_no_reference">Tidak ada subtitle tertanam</string>
     <string name="autosync_status_failed">Gagal</string>
+    <string name="autosync_label_synced">Tersinkron otomatis</string>
 </resources>

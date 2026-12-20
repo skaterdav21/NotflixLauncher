@@ -84,4 +84,11 @@
     <string name="party_chat_new_messages">নতুন বার্তা</string>
     <string name="party_companion_chatting_as">%1$s হিসেবে চ্যাট করছেন</string>
     <string name="party_companion_seat_left">আপনার অন্য ডিভাইসটি ওয়াচ পার্টি ত্যাগ করেছে।</string>
+    <string name="party_pause_requested">আপনার ফোন থেকে বিরতি দেওয়া হয়েছে</string>
+    <string name="party_quick_pause">দ্রুত বিরতি</string>
+    <string name="party_quick_pause_sent">আপনার স্ক্রিনে বিরতি পাঠানো হয়েছে</string>
+    <string name="party_sync_ok">সিঙ্কড ✓</string>
+    <string name="party_sync_adjusting">সমন্বয় হচ্ছে…</string>
+    <string name="party_sync_buffering">%1$s লোড হচ্ছে</string>
+    <string name="party_share_invite">আমন্ত্রণ শেয়ার করুন</string>
 </resources>

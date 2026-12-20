@@ -1,4 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="settings_tracking_ratings">Penilaian</string>
+    <string name="rating_rate">Beri rating</string>
+    <string name="rating_your_rating">Rating Anda</string>
+    <string name="rating_rate_episode">Beri rating episode</string>
+    <string name="rating_rated">Dinilai %1$s/10</string>
+    <string name="rating_value">%1$s dari 10</string>
+    <string name="rating_syncs_to">Disinkronkan ke %1$s</string>
+    <string name="rating_saved">Rating disimpan</string>
+    <string name="rating_removed">Rating dihapus</string>
+    <string name="rating_failed">Tidak dapat memperbarui rating Anda di %1$s</string>
+    <string name="settings_tracking_ratings_description">Tempat rating Anda disimpan dan ditampilkan</string>
+    <string name="settings_tracking_ratings_picker_subtitle">Beri rating judul dari halaman detailnya. Rating Anda disimpan ke dan ditampilkan dari layanan yang Anda pilih.</string>
+    <string name="settings_tracking_ratings_off_description">Sembunyikan tombol beri rating.</string>
+    <string name="settings_tracking_ratings_simkl_description">Beri rating film dan acara. Memberi rating judul yang tidak ada di daftar Simkl Anda akan menambahkannya ke daftar tersebut.</string>
+    <string name="settings_tracking_ratings_mdblist_description">Beri rating film, acara, dan episode.</string>
 </resources>

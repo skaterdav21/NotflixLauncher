@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -407,9 +408,11 @@ internal fun NotflixEditProfileOverlay(
         ?: avatarUrlChoice
         ?: currentAvatarUrl.takeIf { !avatarCleared && avatarId == profile.avatarId }
     val nameFocus = remember { FocusRequester() }
+    // Start on the Kids toggle: focusing the name field would pop the on-screen keyboard at once.
+    val kidsFocus = remember { FocusRequester() }
     LaunchedEffect(Unit) {
         repeat(2) { withFrameNanos { } }
-        runCatching { nameFocus.requestFocus() }
+        runCatching { kidsFocus.requestFocus() }
     }
 
     Box(
@@ -422,44 +425,99 @@ internal fun NotflixEditProfileOverlay(
         NotflixWordmark(22.dp, Modifier.padding(start = Spec.GUTTER.dp, top = 20.dp))
         Row(
             modifier = Modifier
-                .align(Alignment.Center)
-                .padding(horizontal = 64.dp)
-                .fillMaxWidth(),
+                .fillMaxSize()
+                .padding(start = 64.dp, end = 64.dp, top = 64.dp, bottom = 24.dp),
             horizontalArrangement = Arrangement.spacedBy(40.dp),
             verticalAlignment = Alignment.Top
         ) {
-            Box(
-                modifier = Modifier
-                    .size(150.dp)
-                    .clip(RoundedCornerShape(8.dp))
-                    .background(parseProfileColor(colorHex)),
-                contentAlignment = Alignment.Center
+            Column(
+                modifier = Modifier.width(160.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                when {
-                    previewAvatarImageUrl != null -> AsyncImage(
-                        model = previewAvatarImageUrl,
-                        contentDescription = name,
-                        modifier = Modifier.fillMaxSize(),
-                        contentScale = ContentScale.Crop
+                Box(
+                    modifier = Modifier
+                        .size(150.dp)
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(parseProfileColor(colorHex)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    when {
+                        previewAvatarImageUrl != null -> AsyncImage(
+                            model = previewAvatarImageUrl,
+                            contentDescription = name,
+                            modifier = Modifier.fillMaxSize(),
+                            contentScale = ContentScale.Crop
+                        )
+                        kids -> KidsLogo(40.sp, kColor = Color.White)
+                        else -> Text(
+                            text = name.trim().take(1).uppercase().ifEmpty { "?" },
+                            color = Color.White,
+                            fontFamily = Spec.BrandFont,
+                            fontSize = 72.sp
+                        )
+                    }
+                }
+                Spacer(Modifier.height(4.dp))
+                NotflixChoice(
+                    selected = true,
+                    enabled = name.isNotBlank() && !isSaving,
+                    onClick = {
+                        onSave(
+                            profile.copy(
+                                name = name,
+                                avatarColorHex = colorHex,
+                                avatarId = avatarId,
+                                avatarUrl = avatarUrlChoice
+                            ),
+                            ageLimit
+                        )
+                    },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("notflix-edit-save")
+                ) {
+                    Text(
+                        text = stringResource(
+                            if (isSaving) R.string.profile_saving else R.string.notflix_profile_save
+                        ),
+                        color = Spec.Background,
+                        fontFamily = Spec.BodyFont,
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.Bold,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth()
                     )
-                    kids -> KidsLogo(40.sp, kColor = Color.White)
-                    else -> Text(
-                        text = name.trim().take(1).uppercase().ifEmpty { "?" },
-                        color = Color.White,
-                        fontFamily = Spec.BrandFont,
-                        fontSize = 72.sp
+                }
+                NotflixChoice(
+                    selected = false,
+                    onClick = onDismiss,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(
+                        text = stringResource(R.string.notflix_profile_cancel),
+                        color = Spec.Text,
+                        fontFamily = Spec.BodyFont,
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth()
                     )
                 }
             }
             Column(
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight()
+                    .verticalScroll(rememberScrollState())
+                    .padding(bottom = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 Text(
                     text = stringResource(R.string.profile_edit_header),
                     color = Spec.Text,
                     fontFamily = Spec.BodyFont,
-                    fontSize = 30.sp,
+                    fontSize = 28.sp,
                     fontWeight = FontWeight.Bold
                 )
                 ProfileNameField(
@@ -471,7 +529,7 @@ internal fun NotflixEditProfileOverlay(
                 NotflixKidsToggle(
                     kids = kids,
                     onClick = { ageLimit = notflixAgeLimitAfterKidsToggle(!kids) },
-                    modifier = Modifier.testTag("notflix-edit-kids")
+                    modifier = Modifier.focusRequester(kidsFocus).testTag("notflix-edit-kids")
                 )
                 Text(
                     text = stringResource(R.string.notflix_profile_age_label),
@@ -493,6 +551,10 @@ internal fun NotflixEditProfileOverlay(
                     fontFamily = Spec.BodyFont,
                     fontSize = 13.sp
                 )
+                NotflixChoosePhotoChoice(
+                    onClick = { showPhotoPicker = true },
+                    modifier = Modifier.testTag("notflix-edit-photo")
+                )
                 if (avatarCatalog.isNotEmpty()) {
                     AvatarPickerGrid(
                         avatars = avatarCatalog,
@@ -511,7 +573,7 @@ internal fun NotflixEditProfileOverlay(
                         onAvatarFocused = { avatar -> focusedAvatarName = avatar?.displayName },
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(300.dp),
+                            .height(240.dp),
                         notflixSkin = true
                     )
                     Text(
@@ -522,47 +584,6 @@ internal fun NotflixEditProfileOverlay(
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
-                }
-                NotflixChoosePhotoChoice(
-                    onClick = { showPhotoPicker = true },
-                    modifier = Modifier.testTag("notflix-edit-photo")
-                )
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    NotflixChoice(
-                        selected = true,
-                        enabled = name.isNotBlank() && !isSaving,
-                        onClick = {
-                            onSave(
-                                profile.copy(
-                                    name = name,
-                                    avatarColorHex = colorHex,
-                                    avatarId = avatarId,
-                                    avatarUrl = avatarUrlChoice
-                                ),
-                                ageLimit
-                            )
-                        },
-                        modifier = Modifier.testTag("notflix-edit-save")
-                    ) {
-                        Text(
-                            text = stringResource(
-                                if (isSaving) R.string.profile_saving else R.string.notflix_profile_save
-                            ),
-                            color = Spec.Background,
-                            fontFamily = Spec.BodyFont,
-                            fontSize = 15.sp,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-                    NotflixChoice(selected = false, onClick = onDismiss) {
-                        Text(
-                            text = stringResource(R.string.notflix_profile_cancel),
-                            color = Spec.Text,
-                            fontFamily = Spec.BodyFont,
-                            fontSize = 15.sp,
-                            fontWeight = FontWeight.SemiBold
-                        )
-                    }
                 }
             }
         }

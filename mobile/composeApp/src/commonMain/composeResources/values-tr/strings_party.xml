@@ -84,4 +84,11 @@
     <string name="party_chat_new_messages">Yeni mesajlar</string>
     <string name="party_companion_chatting_as">%1$s olarak sohbet ediliyor</string>
     <string name="party_companion_seat_left">Diğer cihazınız izleme partisinden ayrıldı.</string>
+    <string name="party_pause_requested">Telefondan duraklatıldı</string>
+    <string name="party_quick_pause">Hızlı duraklat</string>
+    <string name="party_quick_pause_sent">Duraklatma ekranına gönderildi</string>
+    <string name="party_sync_ok">Senkronize ✓</string>
+    <string name="party_sync_adjusting">Ayarlanıyor…</string>
+    <string name="party_sync_buffering">%1$s yükleniyor</string>
+    <string name="party_share_invite">Daveti paylaş</string>
 </resources>

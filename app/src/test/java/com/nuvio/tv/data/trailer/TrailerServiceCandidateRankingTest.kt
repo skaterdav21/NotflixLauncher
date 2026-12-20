@@ -37,6 +37,21 @@ class TrailerServiceCandidateRankingTest {
     }
 
     @Test
+    fun `Latin American Spanish trailers win over Castilian ones`() {
+        val castilian = TmdbVideoResult(site = "YouTube", type = "Trailer", key = "castilian12", iso6391 = "es", iso31661 = "ES", official = true)
+        val argentina = TmdbVideoResult(site = "YouTube", type = "Trailer", key = "argentina12", iso6391 = "es", iso31661 = "AR")
+        val mexico = TmdbVideoResult(site = "YouTube", type = "Teaser", key = "mexico12345", iso6391 = "es", iso31661 = "MX")
+        val all = listOf(castilian, argentina, mexico)
+
+        assertEquals(listOf("mexico12345", "argentina12", "castilian12"), rankTmdbVideoCandidates(all, "es-MX").map { it.key })
+        assertEquals("castilian12", rankTmdbVideoCandidates(all, "es-ES").first().key)
+        // App in "Español" with the TMDB language set to Mexican Spanish.
+        assertEquals("es-MX", notflixTrailerLanguage("es", "es-MX"))
+        assertEquals("es-MX", notflixTrailerLanguage("es-419", "es-ES"))
+        assertEquals("fr", notflixTrailerLanguage("fr", "es-MX"))
+    }
+
+    @Test
     fun `video type remains higher priority than resolution`() {
         val lowResolutionTrailer = youtubeVideo(
             key = LOW_RESOLUTION_KEY,

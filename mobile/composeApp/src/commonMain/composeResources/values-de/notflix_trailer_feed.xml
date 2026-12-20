@@ -6,4 +6,6 @@
     <string name="notflix_trailers_empty">Gerade keine Trailer. Versuche es später erneut.</string>
     <string name="notflix_trailers_sound_on">Ton</string>
     <string name="notflix_trailers_sound_off">Stumm</string>
+    <string name="notflix_floating_nav_bar_title">Schwebende Navigationsleiste</string>
+    <string name="notflix_floating_nav_bar_desc">Durchscheinende schwebende Glasleiste unten im Netflix-Stil</string>
 </resources>

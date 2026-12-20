@@ -79,6 +79,22 @@ object PartyCompanion {
         scope.launch { end(null) }
     }
 
+    fun sendReaction(emoji: String) {
+        PartyReactions.show(emoji)
+        scope.launch {
+            val link = _state.value.link ?: return@launch
+            runCatching { channel?.send(PartyReactions.REACTION_EVENT, PartyReactions.payload(link.memberId, emoji)) }
+        }
+    }
+
+    /** Asks the screen playing on this seat to pause. Returns false when the channel is down. */
+    fun requestPause(): Boolean {
+        val link = _state.value.link ?: return false
+        if (!link.connected) return false
+        scope.launch { runCatching { channel?.send(PartyReactions.PAUSE_EVENT, PartyReactions.pausePayload(link.memberId)) } }
+        return true
+    }
+
     internal suspend fun stop() {
         withContext(dispatcher) { end(null) }
     }
@@ -140,6 +156,7 @@ object PartyCompanion {
         val link = _state.value.link ?: return
         when (event) {
             "chat" -> PartyChat.receive(payload)
+            PartyReactions.REACTION_EVENT -> PartyReactions.receive(payload)
             "media" -> payload["media"]
                 ?.let { runCatching { PartyApi.json.decodeFromJsonElement(PartyMedia.serializer(), it) }.getOrNull() }
                 ?.let { media -> updateLink { it.copy(media = media) } }

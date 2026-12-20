@@ -1,4 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="settings_tracking_ratings">Оценки</string>
+    <string name="rating_rate">Оценить</string>
+    <string name="rating_your_rating">Ваша оценка</string>
+    <string name="rating_rate_episode">Оценить эпизод</string>
+    <string name="rating_rated">Оценка: %1$s/10</string>
+    <string name="rating_value">%1$s из 10</string>
+    <string name="rating_syncs_to">Синхронизируется с %1$s</string>
+    <string name="rating_saved">Оценка сохранена</string>
+    <string name="rating_removed">Оценка удалена</string>
+    <string name="rating_failed">Не удалось обновить вашу оценку в %1$s</string>
+    <string name="settings_tracking_ratings_description">Где сохраняются и откуда показываются ваши оценки</string>
+    <string name="settings_tracking_ratings_picker_subtitle">Оценивайте названия на странице сведений. Ваши оценки сохраняются в выбранном сервисе и показываются из него.</string>
+    <string name="settings_tracking_ratings_off_description">Скрыть кнопку оценки.</string>
+    <string name="settings_tracking_ratings_simkl_description">Оценивайте фильмы и сериалы. Оценка названия, которого нет в ваших списках Simkl, добавляет его в них.</string>
+    <string name="settings_tracking_ratings_mdblist_description">Оценивайте фильмы, сериалы и эпизоды.</string>
 </resources>

@@ -6,4 +6,6 @@
     <string name="notflix_trailers_empty">Şu anda fragman yok. Daha sonra tekrar deneyin.</string>
     <string name="notflix_trailers_sound_on">Ses</string>
     <string name="notflix_trailers_sound_off">Sessiz</string>
+    <string name="notflix_floating_nav_bar_title">Yüzen gezinme çubuğu</string>
+    <string name="notflix_floating_nav_bar_desc">Altta Netflix tarzı yarı saydam yüzen cam çubuk</string>
 </resources>

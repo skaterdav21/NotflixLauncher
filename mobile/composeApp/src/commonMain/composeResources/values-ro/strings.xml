@@ -1996,4 +1996,10 @@
     <string name="notflix_config_import_error">No se pudo importar la configuración</string>
     <string name="notflix_config_import_hint">Pega una copia JSON de preferencias de Notflix.</string>
     <string name="notflix_config_import_action">Importar</string>
+    <string name="addons_tracking_consent_title">Addon de urmărire</string>
+    <string name="addons_tracking_consent_body">%1$s este un addon de urmărire. Notflix îi va trimite activitatea ta: ce redai, pui pe pauză și oprești împreună cu poziția de redare, ce adaugi sau elimini din Bibliotecă și ce marchezi ca vizionat sau nevizionat. Aceste date părăsesc Notflix și sunt gestionate de dezvoltatorul addon-ului și de serviciul la care se conectează.</string>
+    <string name="addons_tracking_consent_checkbox">Sunt de acord să partajez activitatea de vizionare și Biblioteca cu acest addon</string>
+    <string name="settings_meta_hero_trailer_playback_description_direct_only">Redă previzualizarea trailerului pentru conținutul selectat, când există. Necesită un supliment de metadate cu linkuri directe la trailere; această versiune nu acceptă trailere YouTube.</string>
+    <string name="settings_playback_subtitles_on_rewind">Subtitrări la derulare înapoi</string>
+    <string name="settings_playback_subtitles_on_rewind_description">Cu subtitrările oprite, o derulare înapoi de până la un minut le afișează până ajungi din nou unde erai</string>
 </resources>

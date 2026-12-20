@@ -33,6 +33,7 @@ internal actual object DownloadsPlatformDownloader {
     @Synchronized
     internal fun scheduler(context: Context): AndroidDownloadScheduler {
         appContext = context.applicationContext
+        com.notflix.mobile.downloads.NotflixDownloadLocation.initialize(context.applicationContext)
         return downloadScheduler ?: AndroidDownloadScheduler(context.applicationContext).also { downloadScheduler = it }
     }
 
@@ -138,21 +139,27 @@ internal actual object DownloadsPlatformDownloader {
                 ?.name
                 ?.takeIf { it.isNotBlank() }
             ?: return null
-        val downloadsDir = File(context.filesDir, "downloads")
-        val localFile = File(downloadsDir, fileName)
-        return localFile.takeIf { it.exists() }?.toURI()?.toString()
+        val knownDirs = com.notflix.mobile.downloads.NotflixDownloadLocation.allKnownDownloadDirs(context)
+        for (downloadsDir in knownDirs) {
+            val localFile = File(downloadsDir, fileName)
+            if (localFile.exists()) return localFile.toURI().toString()
+        }
+        return null
     }
 
     actual fun localVideoPath(localFileUri: String?, filename: String): String? = runCatching {
         val context = checkNotNull(appContext)
         val file = checkNotNull(resolveLocalFileUri(localFileUri, filename)?.toLocalFileOrNull()).canonicalFile
-        check(file.isFile && file.parentFile == File(context.filesDir, "downloads").canonicalFile)
+        val allowedParents = com.notflix.mobile.downloads.NotflixDownloadLocation
+            .allKnownDownloadDirs(context)
+            .map { it.canonicalFile }
+        check(file.isFile && file.parentFile in allowedParents)
         file.path
     }.getOrNull()
 
     actual fun openDownloadsDirectory(): Boolean {
         val context = appContext ?: return false
-        val downloadsDir = File(context.filesDir, "downloads").apply { mkdirs() }
+        val downloadsDir = com.notflix.mobile.downloads.NotflixDownloadLocation.activeDownloadsDir(context).apply { mkdirs() }
         val uri = runCatching {
             FileProvider.getUriForFile(
                 context,

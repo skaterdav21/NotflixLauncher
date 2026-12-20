@@ -6,4 +6,6 @@
     <string name="notflix_trailers_empty">暂无预告片，请稍后再试。</string>
     <string name="notflix_trailers_sound_on">声音</string>
     <string name="notflix_trailers_sound_off">静音</string>
+    <string name="notflix_floating_nav_bar_title">悬浮导航栏</string>
+    <string name="notflix_floating_nav_bar_desc">底部的 Netflix 风格半透明悬浮玻璃栏</string>
 </resources>

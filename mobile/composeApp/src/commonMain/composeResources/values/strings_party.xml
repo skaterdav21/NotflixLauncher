@@ -83,4 +83,11 @@
     <string name="party_chat_new_messages">New messages</string>
     <string name="party_companion_chatting_as">Chatting as %1$s</string>
     <string name="party_companion_seat_left">Your other device left the watch party.</string>
+    <string name="party_pause_requested">Paused from your phone</string>
+    <string name="party_quick_pause">Quick pause</string>
+    <string name="party_quick_pause_sent">Pause sent to your screen</string>
+    <string name="party_sync_ok">In sync ✓</string>
+    <string name="party_sync_adjusting">Syncing…</string>
+    <string name="party_sync_buffering">%1$s is loading</string>
+    <string name="party_share_invite">Share invite</string>
 </resources>

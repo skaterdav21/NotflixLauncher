@@ -619,7 +619,7 @@ class TmdbMetadataService(
             localizedResults + fallbackResults
         }
 
-        return rankTmdbTrailers(mergedResults)
+        return rankTmdbTrailers(mergedResults, preferredLanguage)
             .mapNotNull { video ->
                 val ytId = video.key?.trim()?.takeIf { YOUTUBE_VIDEO_ID_REGEX.matches(it) } ?: return@mapNotNull null
                 MetaTrailer(
@@ -633,7 +633,7 @@ class TmdbMetadataService(
             .distinctBy { it.ytId }
     }
 
-    private fun rankTmdbTrailers(results: List<TmdbVideoResult>): List<TmdbVideoResult> {
+    private fun rankTmdbTrailers(results: List<TmdbVideoResult>, preferredLanguage: String): List<TmdbVideoResult> {
         fun typePriority(type: String?): Int = when (type?.trim()?.lowercase(Locale.US)) {
             "trailer" -> 0
             "teaser" -> 1
@@ -649,7 +649,9 @@ class TmdbMetadataService(
                     !video.key.isNullOrBlank()
             }
             .sortedWith(
-                compareBy<TmdbVideoResult> { typePriority(it.type) }
+                // Notflix: Latin American Spanish before Castilian when that is the chosen language.
+                compareBy<TmdbVideoResult> { com.nuvio.tv.data.trailer.regionRank(it.iso31661, preferredLanguage) }
+                    .thenBy { typePriority(it.type) }
                     .thenByDescending { it.official == true }
                     .thenByDescending { it.publishedAt.orEmpty() }
             )

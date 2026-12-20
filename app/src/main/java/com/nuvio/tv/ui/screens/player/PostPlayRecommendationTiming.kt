@@ -119,7 +119,7 @@ private fun movieRecommendationTriggerPositionMs(
     val postCreditsGapMs = durationMs - latestCreditsEndMs
     val userThresholdMs = when (episodeThresholdMode) {
         NextEpisodeThresholdMode.PERCENTAGE ->
-            ((1.0 - episodeThresholdPercent.coerceIn(97f, 100f) / 100.0) * durationMs).toLong()
+            ((1.0 - episodeThresholdPercent.coerceIn(80f, 100f) / 100.0) * durationMs).toLong()
         NextEpisodeThresholdMode.MINUTES_BEFORE_END ->
             (episodeThresholdMinutesBeforeEnd.coerceIn(0f, 3.5f) * 60_000f).toLong()
     }

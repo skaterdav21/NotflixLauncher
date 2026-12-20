@@ -2,4 +2,11 @@
 <resources>
     <string name="party_start_title">Se sammen</string>
     <string name="party_host">Vært</string>
+    <string name="party_pause_requested">Sat på pause fra din telefon</string>
+    <string name="party_quick_pause">Hurtig pause</string>
+    <string name="party_quick_pause_sent">Pause sendt til din skærm</string>
+    <string name="party_sync_ok">Synkroniseret ✓</string>
+    <string name="party_sync_adjusting">Justerer…</string>
+    <string name="party_sync_buffering">%1$s indlæser</string>
+    <string name="party_share_invite">Del invitation</string>
 </resources>

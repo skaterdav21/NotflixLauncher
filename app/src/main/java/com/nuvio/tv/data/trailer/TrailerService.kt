@@ -107,7 +107,7 @@ class TrailerService(
             Log.d(TAG, "Trailers disabled in TMDB enrichment settings; skipping lookup")
             return@withContext null
         }
-        val tmdbLanguage = normalizeTmdbTrailerLanguage(appLanguage ?: tmdbSettings?.language)
+        val tmdbLanguage = notflixTrailerLanguage(appLanguage, tmdbSettings?.language)
 
         val cacheKey = "$title|$year|$tmdbId|$type|$tmdbLanguage|${appLanguage != null}|${maxTrailerVideoHeight()}"
 
@@ -187,7 +187,7 @@ class TrailerService(
             return@withContext null
         }
         val mediaType = normalizeTmdbMediaType(type)
-        val tmdbLanguage = normalizeTmdbTrailerLanguage(appLanguage ?: tmdbSettings.language)
+        val tmdbLanguage = notflixTrailerLanguage(appLanguage, tmdbSettings.language)
         trailerCandidates(numericTmdbId, mediaType, tmdbLanguage, requirePreferredLanguage = appLanguage != null)
             .firstOrNull()
             ?.key
@@ -684,6 +684,32 @@ internal fun normalizeTmdbTrailerLanguage(language: String?): String {
     }
 }
 
+/**
+ * The app language decides the trailer language; the TMDB language setting only adds its region
+ * when it is the same language (app "Español" + TMDB "es-MX" gives Latin American trailers).
+ */
+internal fun notflixTrailerLanguage(appLanguage: String?, tmdbLanguage: String?): String {
+    val app = appLanguage?.let(::normalizeTmdbTrailerLanguage) ?: return normalizeTmdbTrailerLanguage(tmdbLanguage)
+    val tmdb = normalizeTmdbTrailerLanguage(tmdbLanguage)
+    return if (!app.contains('-') && tmdb.substringBefore('-') == app && tmdb.contains('-')) tmdb else app
+}
+
+private val LATIN_AMERICAN_REGIONS = setOf(
+    "MX", "AR", "CO", "CL", "PE", "VE", "EC", "GT", "CU", "BO", "DO", "HN", "PY", "SV", "NI", "CR", "PA", "UY", "PR", "US", "419"
+)
+
+/** 0: the preferred region, 1: Latin American Spanish when that is the preference, 2: anything else. */
+internal fun regionRank(iso31661: String?, preferredLanguageCode: String): Int {
+    val region = preferredLanguageCode.substringAfter('-', "").uppercase().takeIf { it.isNotEmpty() } ?: return 2
+    val candidate = iso31661?.trim()?.uppercase() ?: return 2
+    return when {
+        candidate == region -> 0
+        preferredLanguageCode.startsWith("es", ignoreCase = true) && region in LATIN_AMERICAN_REGIONS &&
+            candidate in LATIN_AMERICAN_REGIONS -> 1
+        else -> 2
+    }
+}
+
 internal fun normalizeTmdbMediaType(type: String?): String? {
     return when (type?.lowercase()) {
         "movie", "film" -> "movie"
@@ -756,8 +782,10 @@ internal fun rankTmdbVideoCandidates(
         }
         .distinctBy { it.key }
         .sortedWith(
-            compareBy<TmdbVideoResult> { videoTypePriority(it.type) }
-                .thenBy { languageRank(it.iso6391) }
+            compareBy<TmdbVideoResult> { languageRank(it.iso6391) }
+                // Same language from another country (Castilian vs Latin American Spanish) comes last.
+                .thenBy { if (languageRank(it.iso6391) == 0) regionRank(it.iso31661, preferredLanguageCode) else 2 }
+                .thenBy { videoTypePriority(it.type) }
                 .thenBy { if (it.official == true) 0 else 1 }
                 .thenByDescending { it.size ?: 0 }
                 .thenByDescending { parsePublishedAtEpoch(it.publishedAt) }

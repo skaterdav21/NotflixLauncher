@@ -10,6 +10,7 @@ internal enum class NotflixSettingsSection(val title: StringResource) {
     PLAYBACK(Res.string.notflix_settings_playback),
     SUBTITLES(Res.string.notflix_settings_subtitles),
     HOME(Res.string.notflix_settings_home),
+    DOWNLOADS(Res.string.notflix_settings_downloads),
     ACCOUNTS(Res.string.notflix_settings_connected_accounts),
     ADDONS(Res.string.notflix_settings_addons),
     SYSTEM(Res.string.notflix_settings_system),

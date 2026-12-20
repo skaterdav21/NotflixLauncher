@@ -338,7 +338,7 @@ internal fun PlaybackUpNextSection(
             value = (settings.nextEpisodeThresholdPercent * 2f).roundToInt(),
             valueText = "${formatHalfStepValue(settings.nextEpisodeThresholdPercent)}%",
             notflixValueScale = .5f,
-            minValue = 194,
+            minValue = 160,
             maxValue = 200,
             step = 1,
             onValueChange = { value -> onUpdate { setNextEpisodeThresholdPercent(value / 2f) } }

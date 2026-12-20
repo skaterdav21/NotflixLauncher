@@ -2,8 +2,8 @@ package com.nuvio.app.features.player
 
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
-import androidx.compose.foundation.layout.add
 import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.safeContent
 import androidx.compose.foundation.layout.union
@@ -129,9 +129,11 @@ internal fun playerHorizontalSafePadding(): Dp {
 
 @Composable
 internal fun playerTimelineBottomInsets(metrics: PlayerLayoutMetrics): WindowInsets {
-    val safeInsets = WindowInsets.safeContent.only(WindowInsetsSides.Bottom)
-    val contentInsets = WindowInsets(bottom = metrics.sliderBottomOffset / 2)
-    return if (isIos) safeInsets.union(contentInsets) else safeInsets.add(contentInsets)
+    // Use navigationBars (not safeContent, which adds tall systemGestures insets on Android)
+    // combined with a compact minimum margin so the bottom controls sit low like Netflix.
+    val safeInsets = WindowInsets.navigationBars.only(WindowInsetsSides.Bottom)
+    val contentInsets = WindowInsets(bottom = 8.dp)
+    return safeInsets.union(contentInsets)
 }
 
 internal fun PlayerResizeMode.next(): PlayerResizeMode =

@@ -87,4 +87,20 @@
     <string name="notflix_show_for_you_desc">Препоръки според това, което гледате, на началния екран</string>
     <string name="notflix_custom_poster_title">Собствен източник на плакати</string>
     <string name="parental_age_rating">Възрастова категория</string>
+    <string name="extras_smart_downloads_cap_unlimited">Лимит на място: Без ограничение</string>
+    <string name="extras_smart_downloads_next_queued">Умни изтегляния: S%1$02dE%2$02d е добавен в опашката</string>
+    <string name="extras_download_season_title">Изтегляне на сезон %1$d</string>
+    <string name="extras_download_season_unwatched_only">Само негледани епизоди</string>
+    <string name="extras_download_season_auto_match">Автоматичен избор на най-добрата връзка за всеки епизод</string>
+    <string name="extras_download_season_pick_group">Или избери референтна връзка / група (%1$s)</string>
+    <string name="extras_download_season_loading_sources">Търсене на източници за изтегляне…</string>
+    <string name="extras_download_season_progress">Добавяне на сезон %1$d в опашката: %2$d / %3$d…</string>
+    <string name="extras_download_season_all_downloaded">Всички избрани епизоди вече са изтеглени</string>
+    <string name="extras_download_season_queued_with_skipped">%1$d епизода в опашката (%2$d без връзка за изтегляне)</string>
+    <string name="extras_download_season_none_found">Не са намерени връзки за изтегляне за този сезон</string>
+    <string name="extras_download_season_start">Автоматично изтегляне на %1$d епизода</string>
+    <string name="extras_download_location_title">Място за изтегляния</string>
+    <string name="extras_download_location_internal">Вътрешна памет</string>
+    <string name="extras_download_location_sd">SD карта</string>
+    <string name="extras_download_location_free">%1$s свободни</string>
 </resources>

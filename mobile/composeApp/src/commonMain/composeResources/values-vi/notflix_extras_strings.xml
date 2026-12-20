@@ -87,4 +87,20 @@
     <string name="notflix_show_for_you_desc">Gợi ý dựa trên những gì bạn xem, trên Trang chủ</string>
     <string name="notflix_custom_poster_title">Nguồn poster tùy chỉnh</string>
     <string name="parental_age_rating">Phân loại độ tuổi</string>
+    <string name="extras_smart_downloads_cap_unlimited">Giới hạn dung lượng: Không giới hạn</string>
+    <string name="extras_smart_downloads_next_queued">Tải xuống thông minh: đã thêm S%1$02dE%2$02d vào hàng đợi</string>
+    <string name="extras_download_season_title">Tải xuống mùa %1$d</string>
+    <string name="extras_download_season_unwatched_only">Chỉ các tập chưa xem</string>
+    <string name="extras_download_season_auto_match">Tự động chọn liên kết tốt nhất cho từng tập</string>
+    <string name="extras_download_season_pick_group">Hoặc chọn một liên kết / nhóm tham chiếu (%1$s)</string>
+    <string name="extras_download_season_loading_sources">Đang tìm nguồn có thể tải xuống…</string>
+    <string name="extras_download_season_progress">Đang thêm mùa %1$d vào hàng đợi: %2$d / %3$d…</string>
+    <string name="extras_download_season_all_downloaded">Tất cả các tập đã chọn đều đã được tải xuống</string>
+    <string name="extras_download_season_queued_with_skipped">Đã thêm %1$d tập vào hàng đợi (%2$d tập không có liên kết tải xuống)</string>
+    <string name="extras_download_season_none_found">Không tìm thấy liên kết tải xuống cho mùa này</string>
+    <string name="extras_download_season_start">Tự động tải xuống %1$d tập</string>
+    <string name="extras_download_location_title">Vị trí tải xuống</string>
+    <string name="extras_download_location_internal">Bộ nhớ trong</string>
+    <string name="extras_download_location_sd">Thẻ SD</string>
+    <string name="extras_download_location_free">Còn trống %1$s</string>
 </resources>

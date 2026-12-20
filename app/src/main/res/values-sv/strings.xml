@@ -4097,4 +4097,11 @@
     <string name="usenet_stats_sessions_failed">%1$d (%2$d kunde inte öppnas)</string>
     <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
     <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
+    <string name="player_play_without_audio">Spela upp utan ljud</string>
+    <string name="player_audio_unavailable_hint">Ljudspåret i den här strömmen kan inte dekrypteras eftersom DRM-nyckeln saknas. Du kan fortfarande se videon utan ljud.</string>
+    <string name="audio_autoplay_trailers_sub_direct_only">Spela upp trailers automatiskt på detaljsidan och efter uppspelning. Kräver ett meta-tillägg med direkta trailerlänkar; YouTube-trailers stöds inte i den här versionen.</string>
+    <string name="layout_autoplay_trailer_sub_direct_only">Spela upp en förhandsvisning av trailern för valt innehåll när den finns. Kräver ett meta-tillägg med direkta trailerlänkar; YouTube-trailers stöds inte i den här versionen.</string>
+    <string name="layout_autoplay_trailer_expanded_sub_direct_only">Spela upp trailern i den utökade bakgrunden när den finns. Kräver ett meta-tillägg med direkta trailerlänkar; YouTube-trailers stöds inte i den här versionen.</string>
+    <string name="sub_on_rewind">Undertexter vid tillbakaspolning</string>
+    <string name="sub_on_rewind_desc">När undertexter är avstängda visas de vid ett hopp bakåt på upp till en minut tills du är tillbaka där du var</string>
 </resources>

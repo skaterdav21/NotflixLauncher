@@ -1209,6 +1209,8 @@
     <string name="settings_playback_subtitle_size">字幕サイズ</string>
     <string name="settings_playback_subtitle_strip_sdh">SDH字幕を除去</string>
     <string name="settings_playback_subtitle_strip_sdh_description">テキスト字幕から効果音の説明や話者ラベルを非表示にします。</string>
+    <string name="settings_playback_subtitles_on_rewind">巻き戻し時に字幕</string>
+    <string name="settings_playback_subtitles_on_rewind_description">字幕がオフのとき、1分以内の巻き戻しで元の位置に戻るまで字幕を表示します</string>
     <string name="settings_playback_subtitle_text_color">テキストの色</string>
     <string name="settings_playback_subtitle_use_forced">強制字幕を使用</string>
     <string name="settings_playback_subtitle_use_forced_description">字幕言語の設定に一致する場合、強制字幕を優先します。</string>
@@ -2570,4 +2572,25 @@
     <string name="notflix_config_import_error">No se pudo importar la configuración</string>
     <string name="notflix_config_import_hint">Pega una copia JSON de preferencias de Notflix.</string>
     <string name="notflix_config_import_action">Importar</string>
+    <string name="settings_continue_watching_click_action_title">選択時の動作</string>
+    <string name="settings_continue_watching_click_action_description">「続きを見る」の項目を選択したときに開く画面</string>
+    <string name="settings_continue_watching_click_action_stream">ストリームを開く</string>
+    <string name="settings_continue_watching_click_action_stream_desc">ソースを選ぶか、再生を再開します</string>
+    <string name="settings_continue_watching_click_action_details">詳細を開く</string>
+    <string name="settings_continue_watching_click_action_details_desc">作品の詳細ページを開きます</string>
+    <string name="settings_continue_watching_click_action_details_upcoming">配信前の作品のみ詳細</string>
+    <string name="settings_continue_watching_click_action_details_upcoming_desc">未配信のエピソードは詳細を、それ以外はストリームを開きます</string>
+    <string name="settings_playback_auto_switch_engine_blocked_by_fallback">これを使うには、「失敗時に次の一致するソースへ切り替え」をオフにしてください。</string>
+    <string name="settings_playback_fallback_next_source">失敗時に次の一致するソースへ切り替え</string>
+    <string name="settings_playback_fallback_next_source_description">自動選択されたソースが失敗するか、時間内に開始しない場合、次の一致するソースを自動で試します。</string>
+    <string name="settings_playback_fallback_max_sources">失敗時に試すソース数</string>
+    <string name="settings_playback_fallback_startup_timeout">ソースの開始までの待ち時間</string>
+    <string name="settings_playback_fallback_next_source_blocked_by_engine_switch">これを使うには、「再生エラー時にエンジンを自動切り替え」をオフにしてください。</string>
+    <string name="player_error_source_startup_timeout">ソースが%1$d秒以内に開始しませんでした。</string>
+    <string name="settings_playback_chapter_title">チャプタータイトルを表示</string>
+    <string name="settings_playback_chapter_title_description">現在のチャプター名をシークバーの上に表示します。</string>
+    <string name="addons_tracking_consent_title">トラッキングアドオン</string>
+    <string name="addons_tracking_consent_body">%1$s はトラッキングアドオンです。Notflix はあなたのアクティビティをこのアドオンに送信します：再生・一時停止・停止した内容と再生位置、ライブラリへの追加・削除、視聴済み・未視聴の設定。これらのデータは Notflix の外に送られ、アドオンの開発者と接続先のサービスが扱います。</string>
+    <string name="addons_tracking_consent_checkbox">視聴アクティビティとライブラリをこのアドオンと共有することに同意します</string>
+    <string name="settings_meta_hero_trailer_playback_description_direct_only">フォーカス中の作品の予告編プレビューを再生します（ある場合）。直接リンクの予告編を返すメタアドオンが必要です。このバージョンは YouTube の予告編に対応していません。</string>
 </resources>

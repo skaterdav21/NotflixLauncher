@@ -87,4 +87,20 @@
     <string name="notflix_show_for_you_desc">Consigli in base a ciò che guardi, nella Home</string>
     <string name="notflix_custom_poster_title">Fonte locandine personalizzata</string>
     <string name="parental_age_rating">Classificazione per età</string>
+    <string name="extras_smart_downloads_cap_unlimited">Limite spazio: Illimitato</string>
+    <string name="extras_smart_downloads_next_queued">Download intelligenti: S%1$02dE%2$02d in coda</string>
+    <string name="extras_download_season_title">Scarica stagione %1$d</string>
+    <string name="extras_download_season_unwatched_only">Solo episodi non visti</string>
+    <string name="extras_download_season_auto_match">Scegli automaticamente il link migliore per ogni episodio</string>
+    <string name="extras_download_season_pick_group">Oppure scegli un link / gruppo di riferimento (%1$s)</string>
+    <string name="extras_download_season_loading_sources">Ricerca di fonti scaricabili…</string>
+    <string name="extras_download_season_progress">Messa in coda della stagione %1$d: %2$d / %3$d…</string>
+    <string name="extras_download_season_all_downloaded">Tutti gli episodi selezionati sono già scaricati</string>
+    <string name="extras_download_season_queued_with_skipped">%1$d episodi in coda (%2$d senza link scaricabile)</string>
+    <string name="extras_download_season_none_found">Nessun link scaricabile trovato per questa stagione</string>
+    <string name="extras_download_season_start">Scarica automaticamente %1$d episodi</string>
+    <string name="extras_download_location_title">Posizione dei download</string>
+    <string name="extras_download_location_internal">Memoria interna</string>
+    <string name="extras_download_location_sd">Scheda SD</string>
+    <string name="extras_download_location_free">%1$s liberi</string>
 </resources>

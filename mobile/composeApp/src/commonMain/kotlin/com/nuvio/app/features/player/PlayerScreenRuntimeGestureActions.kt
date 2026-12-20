@@ -211,6 +211,7 @@ internal fun PlayerScreenRuntime.seekBy(offsetMs: Long) {
         .let { if (playbackSnapshot.durationMs > 0L) it.coerceAtMost(playbackSnapshot.durationMs) else it }
     val targetMs = if (isPartyControlLocked) ownSeekTarget(requestedMs) ?: return else requestedMs
     lastManualSkipSeekPositions = fromMs to targetMs
+    maybeShowSubtitlesOnRewind(fromMs, targetMs)
     pendingSeekTarget = targetMs to TimeSource.Monotonic.markNow()
     if (isPartySynced) playerController?.seekTo(targetMs) else playerController?.seekBy(offsetMs)
     scheduleProgressSyncAfterSeek()
@@ -252,6 +253,7 @@ internal fun PlayerScreenRuntime.handleDoubleTapSeek(direction: PlayerSeekDirect
     val targetPositionMs = if (isPartyControlLocked) ownSeekTarget(requestedPositionMs) ?: return else requestedPositionMs
     accumulatedSeekState = nextState
     lastManualSkipSeekPositions = currentPositionMs to targetPositionMs
+    maybeShowSubtitlesOnRewind(nextState.baselinePositionMs, targetPositionMs)
     playerController?.seekTo(targetPositionMs)
     scheduleProgressSyncAfterSeek()
     publishPartyPlayback(positionMs = targetPositionMs)
@@ -277,6 +279,17 @@ internal fun PlayerScreenRuntime.cycleResizeMode() {
         },
     )
     controlsVisible = true
+}
+
+internal fun PlayerScreenRuntime.setPinchZoom(zoomIn: Boolean) {
+    val targetMode = if (zoomIn) PlayerResizeMode.Zoom else PlayerResizeMode.Fit
+    if (resizeMode == targetMode) return
+    resizeMode = targetMode
+    lastSyncedSettingsResizeMode = targetMode
+    PlayerSettingsRepository.setResizeMode(targetMode)
+    showGestureMessage(
+        if (targetMode == PlayerResizeMode.Zoom) resizeModeZoomLabel else resizeModeFitLabel,
+    )
 }
 
 internal fun PlayerScreenRuntime.cyclePlaybackSpeed() {
@@ -378,6 +391,7 @@ internal fun PlayerScreenRuntime.rememberSurfaceGestureCallbacks(): PlayerSurfac
                 requestedPositionMs
             }
             lastManualSkipSeekPositions = playbackSnapshot.positionMs to targetPositionMs
+            maybeShowSubtitlesOnRewind(playbackSnapshot.positionMs, targetPositionMs)
             playerController?.seekTo(targetPositionMs)
             scheduleProgressSyncAfterSeek()
             publishPartyPlayback(positionMs = targetPositionMs)

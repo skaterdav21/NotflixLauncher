@@ -189,12 +189,12 @@
     <string name="notflix_whats_new_about_title">此版本的新功能</string>
     <string name="notflix_whats_new_about_subtitle">查看版本 %1$s 的更改</string>
     <string-array name="notflix_whats_new_items">
-        <item>Contextual help panel in Settings: see a clear explanation for every option as you move with the remote.</item>
-        <item>External .ttf and .otf subtitle fonts: import and pick your own fonts in Playback settings (ExoPlayer and MPV).</item>
-        <item>Smarter end-of-episode credits detection (chapters, subtitles, and runtime fallback) with live countdown on Next Episode.</item>
-        <item>Search directly by pasting an IMDb link or tt... ID.</item>
-        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
-        <item>Fixes for Season selector focus, resuming movies from Continue Watching, and Ambient Mode catalogs.</item>
+        <item>更聪明的搜索：即使有错别字、缺少重音或标点，也能找到你想要的内容。</item>
+        <item>倒退时显示字幕（可选）：不开字幕观看时倒退，字幕只在那一段显示。</item>
+        <item>更干净的字幕：花括号中的译者注释和残留标签不再显示。</item>
+        <item>TrueHD 音频不再导致 32 位电视上的应用退出，并改进了 MKV、DTS 和 M2TS 支持。</item>
+        <item>修复了创建和编辑个人资料界面：“保存”和“取消”始终可见。</item>
+        <item>更新了 mpv 播放器，支持用 API 密钥登录 Premiumize，播放更稳定。</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Notflix 密钥</string>
     <string name="notflix_tmdb_attribution">本产品使用 TMDB API，但未经 TMDB 认可或认证。</string>

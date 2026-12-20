@@ -87,4 +87,20 @@
     <string name="notflix_show_for_you_desc">在首页显示根据你的观看推荐的内容</string>
     <string name="notflix_custom_poster_title">自定义海报来源</string>
     <string name="parental_age_rating">年龄分级</string>
+    <string name="extras_smart_downloads_cap_unlimited">存储上限：无限制</string>
+    <string name="extras_smart_downloads_next_queued">智能下载：已将 S%1$02dE%2$02d 加入队列</string>
+    <string name="extras_download_season_title">下载第 %1$d 季</string>
+    <string name="extras_download_season_unwatched_only">仅未观看的剧集</string>
+    <string name="extras_download_season_auto_match">自动为每集选择最佳链接</string>
+    <string name="extras_download_season_pick_group">或选择一个参考链接 / 分组（%1$s）</string>
+    <string name="extras_download_season_loading_sources">正在查找可下载的来源…</string>
+    <string name="extras_download_season_progress">正在将第 %1$d 季加入队列：%2$d / %3$d…</string>
+    <string name="extras_download_season_all_downloaded">所选剧集均已下载</string>
+    <string name="extras_download_season_queued_with_skipped">已将 %1$d 集加入队列（%2$d 集没有可下载的链接）</string>
+    <string name="extras_download_season_none_found">未找到本季可下载的链接</string>
+    <string name="extras_download_season_start">自动下载 %1$d 集</string>
+    <string name="extras_download_location_title">下载位置</string>
+    <string name="extras_download_location_internal">内部存储</string>
+    <string name="extras_download_location_sd">SD 卡</string>
+    <string name="extras_download_location_free">可用 %1$s</string>
 </resources>

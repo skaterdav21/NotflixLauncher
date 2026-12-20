@@ -83,4 +83,11 @@
     <string name="party_chat_new_messages">Nové správy</string>
     <string name="party_companion_chatting_as">Píšete ako %1$s</string>
     <string name="party_companion_seat_left">Vaše iné zariadenie opustilo spoločné sledovanie.</string>
+    <string name="party_pause_requested">Pozastavené z telefónu</string>
+    <string name="party_quick_pause">Rýchla pauza</string>
+    <string name="party_quick_pause_sent">Pauza odoslaná na vašu obrazovku</string>
+    <string name="party_sync_ok">Synchronizované ✓</string>
+    <string name="party_sync_adjusting">Dolaďovanie…</string>
+    <string name="party_sync_buffering">%1$s načítava</string>
+    <string name="party_share_invite">Zdieľať pozvánku</string>
 </resources>

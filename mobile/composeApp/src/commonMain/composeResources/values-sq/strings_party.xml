@@ -5,4 +5,11 @@
     <string name="party_status_ready">Duke shikuar</string>
     <string name="party_status_offline">Jashtë linje</string>
     <string name="party_switch_confirm">Ndërro</string>
+    <string name="party_pause_requested">U ndal nga telefoni</string>
+    <string name="party_quick_pause">Pauzë e shpejtë</string>
+    <string name="party_quick_pause_sent">Pauza u dërgua në ekranin tënd</string>
+    <string name="party_sync_ok">I sinkronizuar ✓</string>
+    <string name="party_sync_adjusting">Po rregullohet…</string>
+    <string name="party_sync_buffering">%1$s po ngarkon</string>
+    <string name="party_share_invite">Ndaj ftesën</string>
 </resources>

@@ -189,12 +189,12 @@
     <string name="notflix_whats_new_about_title">Wat is er nieuw in deze versie</string>
     <string name="notflix_whats_new_about_subtitle">Bekijk de wijzigingen in versie %1$s</string>
     <string-array name="notflix_whats_new_items">
-        <item>Contextual help panel in Settings: see a clear explanation for every option as you move with the remote.</item>
-        <item>External .ttf and .otf subtitle fonts: import and pick your own fonts in Playback settings (ExoPlayer and MPV).</item>
-        <item>Smarter end-of-episode credits detection (chapters, subtitles, and runtime fallback) with live countdown on Next Episode.</item>
-        <item>Search directly by pasting an IMDb link or tt... ID.</item>
-        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
-        <item>Fixes for Season selector focus, resuming movies from Continue Watching, and Ambient Mode catalogs.</item>
+        <item>Slimmer zoeken: vindt wat je bedoelt, ook met typefouten, zonder accenten of leestekens.</item>
+        <item>Ondertitels bij terugspoelen (optioneel): kijk je zonder ondertitels en spoel je terug, dan verschijnen ze alleen voor dat stukje.</item>
+        <item>Schonere ondertitels: notities van de vertaler tussen accolades en losse tags worden niet meer getoond.</item>
+        <item>TrueHD-audio sluit de app niet meer af op 32-bit-tv’s, plus betere ondersteuning voor MKV, DTS en M2TS.</item>
+        <item>Schermen voor profiel maken en bewerken hersteld: Opslaan en Annuleren altijd zichtbaar.</item>
+        <item>Bijgewerkte mpv-speler, Premiumize-aanmelding met API-sleutel en betrouwbaarder afspelen.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Notflix-sleutel</string>
     <string name="notflix_tmdb_attribution">Dit product gebruikt de TMDB-API, maar wordt niet ondersteund of gecertificeerd door TMDB.</string>

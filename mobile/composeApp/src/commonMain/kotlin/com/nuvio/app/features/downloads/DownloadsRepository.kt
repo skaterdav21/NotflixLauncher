@@ -133,7 +133,8 @@ object DownloadsRepository {
             ?.takeIf { it.isNotBlank() }
             ?: return DownloadEnqueueResult.MissingUrl
 
-        if (!sourceUrl.isSupportedDownloadUrl()) {
+        // A ClearKey file would be stored encrypted, with no keys to play it back.
+        if (!sourceUrl.isSupportedDownloadUrl() || stream.behaviorHints.clearKeys != null) {
             return DownloadEnqueueResult.UnsupportedFormat
         }
 
@@ -205,6 +206,7 @@ object DownloadsRepository {
             createdAtEpochMs = now,
             updatedAtEpochMs = now,
             allowMobileData = allowMobileData,
+            bingeGroup = stream.behaviorHints.bingeGroup?.trim()?.takeIf { it.isNotBlank() },
         )
 
         currentItems.add(0, item)
@@ -335,9 +337,9 @@ object DownloadsRepository {
         enforceSmartStorageCap()
     }
 
-    fun enforceSmartStorageCap() {
+    fun enforceSmartStorageCap(protectedKeys: Set<String> = emptySet()) {
         val settings = com.notflix.mobile.downloads.NotflixSmartDownloads.ensureLoaded()
-        if (!settings.enabled) return
+        if (!settings.enabled || settings.isUnlimited) return
         ensureLoaded()
         val cap = settings.maxStorageBytes
         val completed = _uiState.value.items
@@ -346,6 +348,7 @@ object DownloadsRepository {
         var total = completed.sumOf { (it.totalBytes ?: it.downloadedBytes).coerceAtLeast(0L) }
         for (oldest in completed) {
             if (total <= cap) break
+            if (oldest.logicalContentKey in protectedKeys) continue
             val bytes = (oldest.totalBytes ?: oldest.downloadedBytes).coerceAtLeast(0L)
             cancelDownload(oldest.id)
             total -= bytes

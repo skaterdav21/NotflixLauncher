@@ -2646,9 +2646,11 @@ private class SubtitleOffsetRenderersFactory(
         out: ArrayList<Renderer>
     ) {
         val normalizingOutput = CueNormalizingTextOutput(
-            delegate = SdhFilteringTextOutput(
-                CueTrackingTextOutput(StyledCueTextOutput(output, presentCues), onCuesShown),
-                shouldStripSdhProvider
+            delegate = BraceCommentSanitizingTextOutput(
+                SdhFilteringTextOutput(
+                    CueTrackingTextOutput(StyledCueTextOutput(output, presentCues), onCuesShown),
+                    shouldStripSdhProvider
+                )
             ),
             shouldNormalizeCuePositionProvider = shouldNormalizeCuePositionProvider,
             isBuiltInSubtitleProvider = isBuiltInSubtitleProvider,

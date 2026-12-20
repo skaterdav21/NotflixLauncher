@@ -20,6 +20,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import com.nuvio.app.features.addons.AddonPlayerAction
 import com.nuvio.app.features.details.MetaDetailsRepository
 import com.nuvio.app.features.p2p.P2pSettingsRepository
 import com.nuvio.app.features.p2p.P2pStreamRequest
@@ -145,6 +146,7 @@ internal fun PlayerScreenRuntime.BindPlayerRuntimeEffects() {
         isUserExplicitAudioSelection = false
         isUserExplicitSubtitleSelection = false
         hasScannedTextTracksOnce = false
+        forgetRewindSubtitles()
         selectedSubtitleIndex = -1
         selectedAddonSubtitleId = null
         useCustomSubtitles = false
@@ -561,15 +563,57 @@ private fun PlayerScreenRuntime.BindPlayerUiVisibilityEffects() {
             isEnded = playbackSnapshot.isEnded,
         )
         if (playbackSnapshot.isEnded) {
+            if (activeSeasonNumber != null && activeEpisodeNumber != null && playerMetaVideos.isNotEmpty()) {
+                com.notflix.mobile.downloads.NotflixAutoDownloadEngine.triggerSmartNextEpisodeIfNeeded(
+                    contentType = contentType ?: parentMetaType,
+                    parentMetaId = parentMetaId,
+                    parentMetaType = parentMetaType,
+                    title = title,
+                    logo = logo,
+                    poster = poster,
+                    background = background,
+                    currentVideoId = activeVideoId,
+                    currentSeason = activeSeasonNumber,
+                    currentEpisode = activeEpisodeNumber,
+                    episodes = playerMetaVideos,
+                )
+            }
             flushWatchProgress(TrackingScrobbleAction.STOP)
             previousIsPlaying = false
             pendingSeekScrobbleRestart = false
             return@LaunchedEffect
         }
 
+        if (
+            playbackSnapshot.isPlaying &&
+            activeSeasonNumber != null &&
+            activeEpisodeNumber != null &&
+            playerMetaVideos.isNotEmpty() &&
+            playbackSnapshot.durationMs > 0L &&
+            playbackSnapshot.positionMs >= (playbackSnapshot.durationMs * 7L) / 10L
+        ) {
+            com.notflix.mobile.downloads.NotflixAutoDownloadEngine.triggerSmartNextEpisodeIfNeeded(
+                contentType = contentType ?: parentMetaType,
+                parentMetaId = parentMetaId,
+                parentMetaType = parentMetaType,
+                title = title,
+                logo = logo,
+                poster = poster,
+                background = background,
+                currentVideoId = activeVideoId,
+                currentSeason = activeSeasonNumber,
+                currentEpisode = activeEpisodeNumber,
+                episodes = playerMetaVideos,
+            )
+        }
+
         if (previousIsPlaying && !playbackSnapshot.isPlaying && !playbackSnapshot.isLoading) {
             pendingSeekScrobbleRestart = false
             flushWatchProgress(TrackingScrobbleAction.PAUSE)
+        }
+
+        if (!previousIsPlaying && playbackSnapshot.isPlaying) {
+            emitAddonPlayerEvent(AddonPlayerAction.START)
         }
 
         if (playbackSnapshot.isPlaying && pendingSeekScrobbleRestart) {

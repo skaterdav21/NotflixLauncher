@@ -807,4 +807,10 @@
     <string name="notflix_config_import_error">No se pudo importar la configuración</string>
     <string name="notflix_config_import_hint">Pega una copia JSON de preferencias de Notflix.</string>
     <string name="notflix_config_import_action">Importar</string>
+    <string name="addons_tracking_consent_title">Dodatek za sledenje</string>
+    <string name="addons_tracking_consent_body">%1$s je dodatek za sledenje. Notflix mu bo pošiljal tvojo dejavnost: kaj predvajaš, zaustaviš in ustaviš skupaj s položajem predvajanja, kaj dodaš v knjižnico ali odstraniš iz nje ter kaj označiš kot ogledano ali neogledano. Ti podatki zapustijo Notflix in z njimi upravljata razvijalec dodatka in storitev, s katero se povezuje.</string>
+    <string name="addons_tracking_consent_checkbox">Strinjam se, da s tem dodatkom delim svojo dejavnost in knjižnico</string>
+    <string name="settings_meta_hero_trailer_playback_description_direct_only">Predvajaj predogled napovednika za izbrano vsebino, ko obstaja. Potreben je meta dodatek z neposrednimi povezavami do napovednikov; ta različica ne podpira napovednikov iz YouTuba.</string>
+    <string name="settings_playback_subtitles_on_rewind">Podnapisi pri previjanju nazaj</string>
+    <string name="settings_playback_subtitles_on_rewind_description">Ko so podnapisi izklopljeni, jih previjanje nazaj do ene minute prikaže, dokler se ne vrneš tja, kjer si bil</string>
 </resources>

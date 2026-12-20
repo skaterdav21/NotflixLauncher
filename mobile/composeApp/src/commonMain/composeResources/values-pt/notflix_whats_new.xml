@@ -5,11 +5,11 @@
     <string name="notflix_tv_whats_new_version">Versão %1$s</string>
     <string name="notflix_tv_whats_new_ack">Entendi</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Ajuda contextual (i) nas Definições: toca no ícone de informação de qualquer opção para ver o que faz.</item>
-        <item>Contagem decrescente de «Próximo episódio» ao estilo Netflix: arranca logo com barra de 5 s enquanto procura fonte em paralelo e salta ao tocar.</item>
-        <item>Deteção inteligente de créditos finais com base em capítulos, fim de diálogo nas legendas e duração.</item>
-        <item>Pesquisa direta ao colar uma ligação IMDb ou um ID tt...</item>
-        <item>Os pósteres personalizados (BetterPoster, RPDB) aplicam-se agora também em «Para ti», «Top 10» e «A minha lista».</item>
-        <item>Otimização e acabamento: «Saltar outro» deixa de se sobrepor a «Próximo episódio» e menos trabalho em segundo plano na reprodução.</item>
+        <item>Transferências inteligentes: ao veres um episódio transferido, o seguinte é transferido sozinho (só com Wi-Fi).</item>
+        <item>Transfere uma temporada inteira de uma vez e guarda as transferências no cartão SD.</item>
+        <item>Pesquisa mais inteligente: encontra o que procuras mesmo com gralhas, sem acentos ou pontuação.</item>
+        <item>Legendas ao recuar (opcional), e as notas do tradutor entre chavetas já não aparecem.</item>
+        <item>Barra inferior flutuante opcional, e aperta com dois dedos para fazer zoom no leitor.</item>
+        <item>Início de sessão no Simkl corrigido, e o Notflix já convive com o Nuvio.</item>
     </string-array>
 </resources>

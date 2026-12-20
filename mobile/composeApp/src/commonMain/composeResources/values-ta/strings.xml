@@ -13,4 +13,10 @@
     <string name="notflix_config_import_error">No se pudo importar la configuración</string>
     <string name="notflix_config_import_hint">Pega una copia JSON de preferencias de Notflix.</string>
     <string name="notflix_config_import_action">Importar</string>
+    <string name="addons_tracking_consent_title">கண்காணிப்பு ஆட்ஆன்</string>
+    <string name="addons_tracking_consent_body">%1$s ஒரு கண்காணிப்பு ஆட்ஆன். Notflix உங்கள் செயல்பாட்டை இதற்கு அனுப்பும்: நீங்கள் இயக்குவது, இடைநிறுத்துவது, நிறுத்துவது மற்றும் அதன் நிலை, நூலகத்தில் சேர்ப்பது அல்லது நீக்குவது, பார்த்தது அல்லது பார்க்காதது எனக் குறிப்பது. இந்தத் தரவு Notflix-ஐ விட்டு வெளியேறி, ஆட்ஆன் உருவாக்குநரும் அது இணையும் சேவையும் கையாளும்.</string>
+    <string name="addons_tracking_consent_checkbox">இந்த ஆட்ஆனுடன் என் பார்வைச் செயல்பாட்டையும் நூலகத்தையும் பகிர ஒப்புக்கொள்கிறேன்</string>
+    <string name="settings_meta_hero_trailer_playback_description_direct_only">தேர்ந்தெடுத்த உள்ளடக்கத்தின் டிரெய்லர் முன்னோட்டத்தை இருந்தால் இயக்கும். நேரடி டிரெய்லர் இணைப்புகளைத் தரும் மெட்டா ஆட்ஆன் தேவை; இந்தப் பதிப்பில் YouTube டிரெய்லர்கள் ஆதரிக்கப்படவில்லை.</string>
+    <string name="settings_playback_subtitles_on_rewind">பின்னோக்கிச் செல்லும்போது வசனங்கள்</string>
+    <string name="settings_playback_subtitles_on_rewind_description">வசனங்கள் அணைக்கப்பட்டிருக்கும்போது ஒரு நிமிடம் வரை பின்னோக்கிச் சென்றால், முன்பிருந்த இடத்துக்கு வரும் வரை அவை தெரியும்</string>
 </resources>

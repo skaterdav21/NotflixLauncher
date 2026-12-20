@@ -1,4 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="settings_playback_auto_sync_tolerance_off">बंद</string>
+    <string name="settings_playback_subtitle_auto_sync">सबटाइटल ऑटो सिंक</string>
+    <string name="settings_playback_subtitle_auto_sync_description">चुने गए ऐडऑन सबटाइटल को वीडियो में एम्बेडेड सबटाइटल के समय से मिलाएँ।</string>
+    <string name="settings_playback_auto_sync_mode_aggressive">ऑटो सिंक खोज: विस्तृत</string>
+    <string name="settings_playback_auto_sync_mode_aggressive_description">सिंक से पहले बेहतर मिलान के लिए अन्य सबटाइटल और एम्बेडेड ट्रैक की तुलना करता रहता है। केवल भरोसेमंद मिलान ही लागू होते हैं।</string>
+    <string name="settings_playback_auto_sync_mode_passive">ऑटो सिंक खोज: तेज़</string>
+    <string name="settings_playback_auto_sync_mode_passive_description">पहला मज़बूत मिलान जल्दी इस्तेमाल करता है। विस्तृत मोड की तरह केवल भरोसेमंद मिलान ही लागू होते हैं।</string>
+    <string name="settings_playback_auto_sync_tolerance">ऑटो सिंक सहनशीलता: %1$s</string>
+    <string name="settings_playback_auto_sync_tolerance_description">जब सिंक सबटाइटल का समय इससे अधिक न बदले, तो मूल समय रखें। बदलने के लिए टैप करें।</string>
+    <string name="settings_playback_auto_sync_tolerance_value">%1$d ms</string>
 </resources>

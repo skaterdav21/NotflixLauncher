@@ -189,12 +189,12 @@
     <string name="notflix_whats_new_about_title">Có gì mới trong phiên bản này</string>
     <string name="notflix_whats_new_about_subtitle">Xem thay đổi ở phiên bản %1$s</string>
     <string-array name="notflix_whats_new_items">
-        <item>Contextual help panel in Settings: see a clear explanation for every option as you move with the remote.</item>
-        <item>External .ttf and .otf subtitle fonts: import and pick your own fonts in Playback settings (ExoPlayer and MPV).</item>
-        <item>Smarter end-of-episode credits detection (chapters, subtitles, and runtime fallback) with live countdown on Next Episode.</item>
-        <item>Search directly by pasting an IMDb link or tt... ID.</item>
-        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
-        <item>Fixes for Season selector focus, resuming movies from Continue Watching, and Ambient Mode catalogs.</item>
+        <item>Tìm kiếm thông minh hơn: tìm đúng thứ bạn muốn kể cả khi gõ sai, thiếu dấu hoặc dấu câu.</item>
+        <item>Phụ đề khi tua lại (tùy chọn): đang xem không phụ đề và tua lại? Phụ đề chỉ bật cho đoạn đó.</item>
+        <item>Phụ đề gọn hơn: ghi chú của người dịch trong ngoặc nhọn và thẻ thừa không còn hiển thị.</item>
+        <item>Âm thanh TrueHD không còn làm thoát ứng dụng trên TV 32-bit, cùng hỗ trợ MKV, DTS và M2TS tốt hơn.</item>
+        <item>Đã sửa màn hình tạo và sửa hồ sơ: Lưu và Hủy luôn hiển thị.</item>
+        <item>Trình phát mpv được cập nhật, đăng nhập Premiumize bằng khóa API và phát ổn định hơn.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Khóa Notflix</string>
     <string name="notflix_tmdb_attribution">Sản phẩm này sử dụng API của TMDB nhưng không được TMDB chứng thực hoặc công nhận.</string>

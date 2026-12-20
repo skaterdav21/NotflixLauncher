@@ -467,14 +467,15 @@ internal fun HomeViewModel.requestTrailerPreviewPipeline(
         trailerPreviewAudioUrlsState.clear()
         trailerPreviewAppLanguage = appLanguage
     }
-    val resolvedFallbackYtId = if (appLanguage == null) {
-        fallbackYtId ?: findCatalogItemById(itemId)?.trailerYtIds?.firstOrNull()
-    } else {
+    val languageYtId = if (appLanguage == null) null else {
         findCatalogItemById(itemId)?.trailers?.firstNotNullOfOrNull {
             it.ytId?.takeIf { id -> id.isNotBlank() && matchesNotflixTrailerLanguage(it.lang, appLanguage) }
-        } ?: fallbackYtId ?: findCatalogItemById(itemId)?.trailerYtIds?.firstOrNull()
+        }
     }
-    val resolvedFallbackUrl = fallbackUrl ?: findCatalogItemById(itemId)?.trailerUrls?.firstOrNull()
+    val resolvedFallbackYtId = languageYtId ?: fallbackYtId ?: findCatalogItemById(itemId)?.trailerYtIds?.firstOrNull()
+    // A trailer in the app language beats an add-on's direct url, which beats any other YouTube one.
+    val resolvedFallbackUrl = (fallbackUrl ?: findCatalogItemById(itemId)?.trailerUrls?.firstOrNull())
+        ?.takeIf { languageYtId == null }
 
     // Always bump version — only the latest request (highest version) will proceed after debounce
     activeTrailerPreviewItemId = itemId

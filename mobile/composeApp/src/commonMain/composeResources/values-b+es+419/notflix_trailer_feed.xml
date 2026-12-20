@@ -6,4 +6,6 @@
     <string name="notflix_trailers_empty">Ahora no hay tráilers. Vuelve a intentarlo más tarde.</string>
     <string name="notflix_trailers_sound_on">Sonido</string>
     <string name="notflix_trailers_sound_off">Silencio</string>
+    <string name="notflix_floating_nav_bar_title">Barra de navegación flotante</string>
+    <string name="notflix_floating_nav_bar_desc">Barra translúcida flotante de cristal en la parte inferior, estilo Netflix</string>
 </resources>

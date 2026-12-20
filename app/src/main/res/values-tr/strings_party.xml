@@ -75,4 +75,7 @@
     <string name="party_invite_share">Kodu da paylaşabilirsiniz. Arkadaşlarınız kodu herhangi bir Notflix uygulamasında Birlikte izleme ekranına girebilir.</string>
     <string name="party_invite_qr">Birlikte izleme davet QR kodu</string>
     <string name="party_phone_chat_note">Sohbet için bu profille telefonunuzda Birlikte izlemeyi açın.</string>
+    <string name="party_pause_requested">Telefondan duraklatıldı</string>
+    <string name="party_cinema_mode_title">Sinema modu</string>
+    <string name="party_cinema_mode_description">Videonun üzerindeki parti sohbetini ve tepkilerini gizler.</string>
 </resources>

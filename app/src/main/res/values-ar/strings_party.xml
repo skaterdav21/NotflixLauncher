@@ -75,4 +75,7 @@
     <string name="party_invite_share">أو شارك الرمز. يمكن للأصدقاء إدخاله في المشاهدة الجماعية على أي تطبيق Notflix.</string>
     <string name="party_invite_qr">رمز QR لدعوة المشاهدة الجماعية</string>
     <string name="party_phone_chat_note">افتح مشاهدة جماعية على هاتفك بهذا الملف الشخصي للدردشة.</string>
+    <string name="party_pause_requested">تم الإيقاف المؤقت من هاتفك</string>
+    <string name="party_cinema_mode_title">وضع السينما</string>
+    <string name="party_cinema_mode_description">يخفي دردشة الحفلة والتفاعلات فوق الفيديو.</string>
 </resources>

@@ -3363,4 +3363,8 @@
     <string name="settings_home_screen_rows_subtitle">Izaberite redosled redova na početnom ekranu</string>
     <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
     <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
+    <string name="sub_on_rewind">Titlovi pri vraćanju</string>
+    <string name="sub_on_rewind_desc">Kada su titlovi isključeni, vraćanje do jednog minuta ih prikazuje dok se ne vratiš gde si bio</string>
+    <string name="player_play_without_audio">Pusti bez zvuka</string>
+    <string name="player_audio_unavailable_hint">Audio zapis ovog strima ne može da se dešifruje jer nedostaje DRM ključ. Video i dalje možeš da gledaš bez zvuka.</string>
 </resources>

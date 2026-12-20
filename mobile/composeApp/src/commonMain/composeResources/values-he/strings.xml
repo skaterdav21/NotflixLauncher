@@ -1604,4 +1604,10 @@
     <string name="notflix_config_import_error">No se pudo importar la configuración</string>
     <string name="notflix_config_import_hint">Pega una copia JSON de preferencias de Notflix.</string>
     <string name="notflix_config_import_action">Importar</string>
+    <string name="addons_tracking_consent_title">תוסף מעקב</string>
+    <string name="addons_tracking_consent_body">%1$s הוא תוסף מעקב. Notflix תשלח אליו את הפעילות שלך: מה שמופעל, מושהה ומופסק יחד עם מיקום ההפעלה, מה שנוסף לספרייה שלך או מוסר ממנה, ומה שסומן כנצפה או כלא נצפה. הנתונים האלה יוצאים מ-Notflix ומטופלים על ידי מפתח התוסף ועל ידי השירות שאליו הוא מתחבר.</string>
+    <string name="addons_tracking_consent_checkbox">הסכמה לשיתוף פעילות הצפייה והספרייה שלי עם התוסף הזה</string>
+    <string name="settings_meta_hero_trailer_playback_description_direct_only">הפעלת תצוגה מקדימה של טריילר לתוכן הנבחר, כשיש. נדרש תוסף מטא־נתונים שמספק קישורים ישירים לטריילרים; גרסה זו אינה תומכת בטריילרים מ־YouTube.</string>
+    <string name="settings_playback_subtitles_on_rewind">כתוביות בחזרה לאחור</string>
+    <string name="settings_playback_subtitles_on_rewind_description">כשהכתוביות כבויות, חזרה לאחור של עד דקה מציגה אותן עד שתחזור למקום שבו היית</string>
 </resources>

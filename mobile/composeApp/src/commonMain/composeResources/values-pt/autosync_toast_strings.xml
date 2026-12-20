@@ -7,4 +7,5 @@
     <string name="autosync_status_no_fit">Pode não coincidir</string>
     <string name="autosync_status_no_reference">Sem legendas integradas</string>
     <string name="autosync_status_failed">Falhou</string>
+    <string name="autosync_label_synced">Sincronizado automaticamente</string>
 </resources>

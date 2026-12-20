@@ -23,6 +23,16 @@ class SimklPkceTest {
     }
 
     @Test
+    fun pinPollingWaitsThroughFailedPollsAndOnlyStopsOnARealAnswer() {
+        assertEquals(SimklPinPollStep.Wait, simklPinPollStep(null))
+        assertEquals(SimklPinPollStep.Wait, simklPinPollStep(SimklPinResponse(result = "KO")))
+        assertEquals(SimklPinPollStep.Authorized("tok"), simklPinPollStep(SimklPinResponse(result = "OK", accessToken = " tok ")))
+        assertEquals(SimklPinPollStep.Failed, simklPinPollStep(SimklPinResponse(result = "OK")))
+        assertEquals(SimklPinPollStep.Failed, simklPinPollStep(SimklPinResponse(result = "OK", accessToken = "tok", deviceCode = "D")))
+        assertEquals(SimklPinPollStep.Failed, simklPinPollStep(SimklPinResponse(result = "error")))
+    }
+
+    @Test
     fun `base64 url encoding is unpadded and url safe`() {
         assertEquals("", byteArrayOf().base64UrlWithoutPadding())
         assertEquals("Zg", "f".encodeToByteArray().base64UrlWithoutPadding())

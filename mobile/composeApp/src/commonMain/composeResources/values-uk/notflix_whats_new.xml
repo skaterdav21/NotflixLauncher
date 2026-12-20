@@ -5,11 +5,11 @@
     <string name="notflix_tv_whats_new_version">Версія %1$s</string>
     <string name="notflix_tv_whats_new_ack">Зрозуміло</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Contextual (i) help in Settings: tap the info icon on any option to see what it does.</item>
-        <item>Netflix-style Next Episode countdown: starts immediately with a live 5-second bar while loading sources in parallel, and jumps right away when tapped.</item>
-        <item>Smarter end-of-episode credits detection using chapters, subtitle dialogue end, and runtime fallback.</item>
-        <item>Search directly by pasting an IMDb link or tt... ID.</item>
-        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
-        <item>Playback and UI polish: no overlapping "Skip outro" above "Next episode" and lighter background updates.</item>
+        <item>Розумні завантаження: коли ви дивитеся завантажену серію, наступна завантажується сама (лише через Wi-Fi).</item>
+        <item>Завантажуйте цілий сезон за раз і зберігайте завантаження на SD-карту.</item>
+        <item>Розумніший пошук: знаходить потрібне навіть з помилками, без діакритики та розділових знаків.</item>
+        <item>Субтитри під час перемотування назад (за бажанням), а примітки перекладача у фігурних дужках більше не показуються.</item>
+        <item>Необов’язкова плаваюча нижня панель і масштабування двома пальцями в плеєрі.</item>
+        <item>Виправлено вхід у Simkl, і тепер Notflix працює поруч із Nuvio.</item>
     </string-array>
 </resources>

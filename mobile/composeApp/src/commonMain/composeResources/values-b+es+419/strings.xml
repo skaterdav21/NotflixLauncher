@@ -1801,6 +1801,8 @@
     <string name="settings_playback_subtitle_size">Tamaño de subtítulo</string>
     <string name="settings_playback_subtitle_strip_sdh">Ocultar subtítulos SDH</string>
     <string name="settings_playback_subtitle_strip_sdh_description">Ocultar descripciones de sonido y nombres de hablantes en subtítulos de texto.</string>
+    <string name="settings_playback_subtitles_on_rewind">Subtítulos al retroceder</string>
+    <string name="settings_playback_subtitles_on_rewind_description">Con los subtítulos desactivados, al retroceder hasta un minuto se muestran hasta volver al punto donde estabas</string>
     <string name="settings_playback_subtitle_use_forced_description">Prefiere los subtítulos forzados cuando coincidan con la configuración de idioma de los subtítulos.</string>
     <string name="settings_playback_threshold_percentage_value">%1$s%</string>
     <string name="settings_playback_timeout_seconds">%1$ss</string>
@@ -2491,4 +2493,24 @@
     <string name="notflix_config_import_error">No se pudo importar la configuración</string>
     <string name="notflix_config_import_hint">Pega una copia JSON de preferencias de Notflix.</string>
     <string name="notflix_config_import_action">Importar</string>
+    <plurals name="details_season_count">
+        <item quantity="one">%1$d temporada</item>
+        <item quantity="other">%1$d temporadas</item>
+    </plurals>
+    <plurals name="cw_airs_in_days">
+        <item quantity="one">Se transmite dentro de %1$d día</item>
+        <item quantity="other">Se transmite dentro de %1$d días</item>
+    </plurals>
+    <plurals name="cw_airs_in_days_short">
+        <item quantity="one">En %1$d día</item>
+        <item quantity="other">En %1$d días</item>
+    </plurals>
+    <plurals name="entity_browse_title_count">
+        <item quantity="one">%d título</item>
+        <item quantity="other">%d títulos</item>
+    </plurals>
+    <string name="addons_tracking_consent_title">Addon de seguimiento</string>
+    <string name="addons_tracking_consent_body">%1$s es un addon de seguimiento. Notflix le enviará tu actividad: lo que reproduces, pausas o detienes, incluida la posición de reproducción; lo que agregas o quitas de tu biblioteca; y lo que marcas como visto o no visto. Estos datos salen de Notflix y los gestionan el desarrollador del addon y el servicio al que se conecta.</string>
+    <string name="addons_tracking_consent_checkbox">Acepto compartir mi actividad de reproducción y mi biblioteca con este addon</string>
+    <string name="settings_meta_hero_trailer_playback_description_direct_only">Reproduce un avance del título seleccionado cuando esté disponible. Requiere un complemento de metadatos que dé tráilers con enlace directo: esta versión no admite los de YouTube.</string>
 </resources>

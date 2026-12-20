@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="party_pause_requested">Пауза з телефона</string>
+    <string name="party_cinema_mode_title">Режим кіно</string>
+    <string name="party_cinema_mode_description">Приховує чат і реакції вечірки поверх відео.</string>
+</resources>

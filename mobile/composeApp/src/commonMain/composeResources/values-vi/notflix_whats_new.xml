@@ -5,11 +5,11 @@
     <string name="notflix_tv_whats_new_version">Phiên bản %1$s</string>
     <string name="notflix_tv_whats_new_ack">Đã hiểu</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Contextual (i) help in Settings: tap the info icon on any option to see what it does.</item>
-        <item>Netflix-style Next Episode countdown: starts immediately with a live 5-second bar while loading sources in parallel, and jumps right away when tapped.</item>
-        <item>Smarter end-of-episode credits detection using chapters, subtitle dialogue end, and runtime fallback.</item>
-        <item>Search directly by pasting an IMDb link or tt... ID.</item>
-        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
-        <item>Playback and UI polish: no overlapping "Skip outro" above "Next episode" and lighter background updates.</item>
+        <item>Tải xuống thông minh: khi bạn xem một tập đã tải, tập tiếp theo tự tải về (chỉ qua Wi-Fi).</item>
+        <item>Tải cả mùa phim một lần và lưu bản tải xuống vào thẻ SD.</item>
+        <item>Tìm kiếm thông minh hơn: tìm đúng thứ bạn muốn kể cả khi gõ sai, thiếu dấu hoặc dấu câu.</item>
+        <item>Phụ đề khi tua lại (tùy chọn), và ghi chú của người dịch trong ngoặc nhọn không còn hiển thị.</item>
+        <item>Thanh dưới nổi tùy chọn, và thu phóng bằng hai ngón tay trong trình phát.</item>
+        <item>Đã sửa đăng nhập Simkl, và Notflix giờ chạy song song với Nuvio.</item>
     </string-array>
 </resources>

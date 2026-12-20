@@ -174,6 +174,8 @@ data class SubtitleStyleSettings(
     val shadowSize: Int = SHADOW_SIZE_DEFAULT,
     val fileColorBrightness: Float = 1f,
     val customizeAss: Boolean = false,
+    /** Short rewinds with subtitles off show them until playback is back where it was. */
+    val subtitlesOnRewind: Boolean = false,
     /** Notflix: a font file imported from Notflix Settings (null = the built-in choice above). */
     val customFontId: String? = null
 ) {
@@ -819,6 +821,7 @@ class PlayerSettingsDataStore @Inject constructor(
     private val subtitleUseForcedSubtitlesKey = booleanPreferencesKey("subtitle_use_forced_subtitles")
     private val subtitleShowOnlyPreferredLanguagesKey = booleanPreferencesKey("subtitle_show_only_preferred_languages")
     private val subtitleStripSdhKey = booleanPreferencesKey("subtitle_strip_sdh")
+    private val subtitlesOnRewindKey = booleanPreferencesKey("subtitles_on_rewind")
     private val subtitleSizeKey = intPreferencesKey("subtitle_size")
     private val subtitleVerticalOffsetKey = intPreferencesKey("subtitle_vertical_offset")
     private val subtitleBoldKey = booleanPreferencesKey("subtitle_bold")
@@ -1251,7 +1254,7 @@ class PlayerSettingsDataStore @Inject constructor(
                     value = prefs[nextEpisodeThresholdPercentKey]
                         ?: prefs[nextEpisodeThresholdPercentLegacyKey]?.toFloat()
                         ?: 99f,
-                    min = 97f,
+                    min = 80f,
                     max = 100f
                 ),
                 nextEpisodeThresholdMinutesBeforeEnd = normalizeHalfStep(
@@ -1314,6 +1317,7 @@ class PlayerSettingsDataStore @Inject constructor(
                             prefs[subtitleSecondaryLanguageKey]?.let(::normalizeSelectableLanguageCode) == SUBTITLE_LANGUAGE_FORCED,
                         showOnlyPreferredLanguages = prefs[subtitleShowOnlyPreferredLanguagesKey] ?: false,
                         stripSdh = prefs[subtitleStripSdhKey] ?: false,
+                        subtitlesOnRewind = prefs[subtitlesOnRewindKey] ?: false,
                         size = prefs[subtitleSizeKey] ?: 100,
                         verticalOffset = prefs[subtitleVerticalOffsetKey] ?: 5,
                         bold = prefs[subtitleBoldKey] ?: false,
@@ -1785,7 +1789,7 @@ class PlayerSettingsDataStore @Inject constructor(
         store().edit { prefs ->
             prefs[nextEpisodeThresholdPercentKey] = normalizeHalfStep(
                 value = percent,
-                min = 97f,
+                min = 80f,
                 max = 100f
             )
         }
@@ -2162,6 +2166,10 @@ class PlayerSettingsDataStore @Inject constructor(
                 (isSubtitleLanguageChoice(prefs[subtitlePreferredLanguageKey] ?: SubtitleLanguageOption.DEVICE) ||
                     isSubtitleLanguageChoice(prefs[subtitleSecondaryLanguageKey]))
         }
+    }
+
+    suspend fun setSubtitlesOnRewind(enabled: Boolean) {
+        store().edit { it[subtitlesOnRewindKey] = enabled }
     }
 
     suspend fun setSubtitleStripSdh(enabled: Boolean) {

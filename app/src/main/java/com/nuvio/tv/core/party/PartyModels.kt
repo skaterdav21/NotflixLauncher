@@ -217,7 +217,18 @@ sealed interface PartyEvent {
     data object Ended : PartyEvent
     data class MediaChanged(val media: PartyMedia) : PartyEvent
     data class ControlChanged(val hostOnly: Boolean) : PartyEvent
+    data object PauseRequested : PartyEvent
 }
+
+/** Chat lines and reactions shown over the video. Both arrive as broadcasts: no backend change. */
+sealed interface PartyOverlayItem {
+    data class Chat(val name: String, val body: String) : PartyOverlayItem
+    data class Reaction(val emoji: String) : PartyOverlayItem
+}
+
+internal const val PARTY_REACTION_EVENT = "reaction"
+internal const val PARTY_PAUSE_EVENT = "pause_request"
+val PARTY_REACTIONS = listOf("❤️", "😂", "😱", "🔥", "👏")
 
 enum class PartyAction {
     Paused,

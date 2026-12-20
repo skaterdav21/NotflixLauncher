@@ -75,4 +75,7 @@
     <string name="party_invite_share">O comparte el código. Tus amigos pueden introducirlo en Ver en grupo desde cualquier app de Notflix.</string>
     <string name="party_invite_qr">Código QR de invitación para ver en grupo</string>
     <string name="party_phone_chat_note">Abre Ver en grupo en tu teléfono con este perfil para chatear.</string>
+    <string name="party_pause_requested">Pausado desde el móvil</string>
+    <string name="party_cinema_mode_title">Modo cine</string>
+    <string name="party_cinema_mode_description">Oculta el chat y las reacciones del grupo sobre el vídeo.</string>
 </resources>

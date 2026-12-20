@@ -1207,6 +1207,8 @@
     <string name="settings_playback_subtitle_size">Tamanho das legendas</string>
     <string name="settings_playback_subtitle_strip_sdh">Remover legendas SDH</string>
     <string name="settings_playback_subtitle_strip_sdh_description">Oculta descrições sonoras e identificações de personagens em legendas de texto.</string>
+    <string name="settings_playback_subtitles_on_rewind">Legendas ao voltar</string>
+    <string name="settings_playback_subtitles_on_rewind_description">Com as legendas desativadas, voltar até um minuto as mostra até você chegar de novo onde estava</string>
     <string name="settings_playback_subtitle_text_color">Cor do texto</string>
     <string name="settings_playback_subtitle_use_forced">Utilizar legendas forçadas</string>
     <string name="settings_playback_subtitle_use_forced_description">Dá preferência a legendas forçadas quando corresponderem às configurações de idioma das legendas.</string>
@@ -2587,4 +2589,9 @@
     <string name="notflix_config_import_error">No se pudo importar la configuración</string>
     <string name="notflix_config_import_hint">Pega una copia JSON de preferencias de Notflix.</string>
     <string name="notflix_config_import_action">Importar</string>
+    <string name="settings_continue_watching_click_action_description">O que abre ao selecionar um item de Continuar assistindo</string>
+    <string name="addons_tracking_consent_title">Addon de rastreamento</string>
+    <string name="addons_tracking_consent_body">%1$s é um addon de rastreamento. O Notflix enviará sua atividade: o que você reproduz, pausa e para, com a posição de reprodução; o que adiciona ou remove da sua biblioteca; e o que marca como assistido ou não assistido. Esses dados saem do Notflix e são tratados pelo desenvolvedor do addon e pelo serviço ao qual ele se conecta.</string>
+    <string name="addons_tracking_consent_checkbox">Concordo em compartilhar minha atividade de reprodução e minha biblioteca com este addon</string>
+    <string name="settings_meta_hero_trailer_playback_description_direct_only">Reproduz uma prévia do título selecionado quando houver. Requer um complemento de metadados com trailers de link direto; esta versão não suporta trailers do YouTube.</string>
 </resources>

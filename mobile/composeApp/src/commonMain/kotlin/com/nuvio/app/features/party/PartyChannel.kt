@@ -79,7 +79,7 @@ internal class PartyChannel(
     }
 
     companion object {
-        val PARTY_EVENTS = listOf("state", "state_request", "status", "control", "member_joined", "member_left", "ended", "media", "stream", "chat")
-        val COMPANION_EVENTS = listOf("chat", "media", "member_left", "ended")
+        val PARTY_EVENTS = listOf("state", "state_request", "status", "control", "member_joined", "member_left", "ended", "media", "stream", "chat", PartyReactions.REACTION_EVENT, PartyReactions.PAUSE_EVENT)
+        val COMPANION_EVENTS = listOf("chat", "media", "member_left", "ended", PartyReactions.REACTION_EVENT)
     }
 }

@@ -5,11 +5,11 @@
     <string name="notflix_tv_whats_new_version">Verze %1$s</string>
     <string name="notflix_tv_whats_new_ack">Rozumím</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Contextual (i) help in Settings: tap the info icon on any option to see what it does.</item>
-        <item>Netflix-style Next Episode countdown: starts immediately with a live 5-second bar while loading sources in parallel, and jumps right away when tapped.</item>
-        <item>Smarter end-of-episode credits detection using chapters, subtitle dialogue end, and runtime fallback.</item>
-        <item>Search directly by pasting an IMDb link or tt... ID.</item>
-        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
-        <item>Playback and UI polish: no overlapping "Skip outro" above "Next episode" and lighter background updates.</item>
+        <item>Chytré stahování: když sledujete stažený díl, další se stáhne sám (jen přes Wi-Fi).</item>
+        <item>Stáhněte celou sérii najednou a ukládejte stažené soubory na SD kartu.</item>
+        <item>Chytřejší vyhledávání: najde, co hledáte, i s překlepy, bez diakritiky nebo interpunkce.</item>
+        <item>Titulky při přetáčení zpět (volitelné) a poznámky překladatele ve složených závorkách se už nezobrazují.</item>
+        <item>Volitelný plovoucí spodní panel a přiblížení dvěma prsty v přehrávači.</item>
+        <item>Opravené přihlášení k Simkl a Notflix teď funguje vedle Nuvio.</item>
     </string-array>
 </resources>

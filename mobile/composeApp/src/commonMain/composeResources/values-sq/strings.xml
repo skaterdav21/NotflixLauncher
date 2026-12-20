@@ -1137,4 +1137,10 @@
     <string name="notflix_config_import_error">No se pudo importar la configuración</string>
     <string name="notflix_config_import_hint">Pega una copia JSON de preferencias de Notflix.</string>
     <string name="notflix_config_import_action">Importar</string>
+    <string name="addons_tracking_consent_title">Shtesë gjurmimi</string>
+    <string name="addons_tracking_consent_body">%1$s është shtesë gjurmimi. Notflix do t'i dërgojë aktivitetin tënd: çfarë luan, ndal dhe ndalon bashkë me pozicionin, çfarë shton ose heq nga biblioteka dhe çfarë shënon si të parë ose të pashikuar. Këto të dhëna dalin nga Notflix dhe trajtohen nga zhvilluesi i shtesës dhe shërbimi me të cilin lidhet.</string>
+    <string name="addons_tracking_consent_checkbox">Pranoj të ndaj aktivitetin dhe bibliotekën time me këtë shtesë</string>
+    <string name="settings_meta_hero_trailer_playback_description_direct_only">Luaj një pamje paraprake të trailerit për përmbajtjen e zgjedhur, kur ka. Kërkon një shtesë metadatash me lidhje të drejtpërdrejta trailerësh; ky version nuk mbështet trailerët e YouTube.</string>
+    <string name="settings_playback_subtitles_on_rewind">Titrat kur kthehesh pas</string>
+    <string name="settings_playback_subtitles_on_rewind_description">Kur titrat janë të fikura, kthimi pas deri në një minutë i shfaq derisa të kthehesh aty ku ishe</string>
 </resources>

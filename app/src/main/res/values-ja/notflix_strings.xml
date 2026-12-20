@@ -189,12 +189,12 @@
     <string name="notflix_whats_new_about_title">このバージョンの新機能</string>
     <string name="notflix_whats_new_about_subtitle">バージョン %1$s の変更点を見る</string>
     <string-array name="notflix_whats_new_items">
-        <item>Contextual help panel in Settings: see a clear explanation for every option as you move with the remote.</item>
-        <item>External .ttf and .otf subtitle fonts: import and pick your own fonts in Playback settings (ExoPlayer and MPV).</item>
-        <item>Smarter end-of-episode credits detection (chapters, subtitles, and runtime fallback) with live countdown on Next Episode.</item>
-        <item>Search directly by pasting an IMDb link or tt... ID.</item>
-        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
-        <item>Fixes for Season selector focus, resuming movies from Continue Watching, and Ambient Mode catalogs.</item>
+        <item>検索がより賢く：誤字やアクセント・記号の抜けがあっても目的の作品を見つけます。</item>
+        <item>巻き戻し時の字幕（任意）：字幕なしで観ていて巻き戻すと、その部分だけ字幕が表示されます。</item>
+        <item>字幕がすっきり：波かっこ内の翻訳者メモや残ったタグが表示されなくなりました。</item>
+        <item>32ビットのテレビでTrueHD音声によりアプリが終了しなくなり、MKV・DTS・M2TSの対応も向上しました。</item>
+        <item>プロフィールの作成・編集画面を修正：「保存」と「キャンセル」が常に表示されます。</item>
+        <item>mpvプレーヤーを更新し、APIキーでのPremiumizeログインに対応、再生もより安定しました。</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Notflixキー</string>
     <string name="notflix_tmdb_attribution">この製品はTMDB APIを使用していますが、TMDBによって承認または認定されていません。</string>

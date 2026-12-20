@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="party_pause_requested">U ndal nga telefoni</string>
+    <string name="party_cinema_mode_title">Modaliteti kinema</string>
+    <string name="party_cinema_mode_description">Fsheh bisedën dhe reagimet e festës mbi video.</string>
+</resources>

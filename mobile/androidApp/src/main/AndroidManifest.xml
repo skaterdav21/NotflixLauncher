@@ -67,14 +67,7 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
 
-                <data android:scheme="nuvio" />
-            </intent-filter>
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="notflix" android:host="offline-transfer" />
-                <data android:scheme="notflix" android:host="companion" />
+                <data android:scheme="notflix" />
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />

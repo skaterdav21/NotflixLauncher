@@ -1191,6 +1191,8 @@
     <string name="settings_playback_subtitle_size">Veličina titla</string>
     <string name="settings_playback_subtitle_strip_sdh">Ukloni SDH titlove</string>
     <string name="settings_playback_subtitle_strip_sdh_description">Sakrij opise zvukova i nazive govornika iz tekstualnih titlova.</string>
+    <string name="settings_playback_subtitles_on_rewind">Titlovi pri vraćanju</string>
+    <string name="settings_playback_subtitles_on_rewind_description">Kad su titlovi isključeni, vraćanje do jedne minute prikazuje ih dok se ne vratiš gdje si bio</string>
     <string name="settings_playback_subtitle_text_color">Boja teksta</string>
     <string name="settings_playback_subtitle_use_forced">Koristi prisilne titlove</string>
     <string name="settings_playback_subtitle_use_forced_description">Preferiraj prisilne titlove kada zvuk odgovara jeziku titla; ako nisu dostupni, ne odabiri ništa.</string>
@@ -2504,4 +2506,8 @@
     <string name="notflix_config_import_error">No se pudo importar la configuración</string>
     <string name="notflix_config_import_hint">Pega una copia JSON de preferencias de Notflix.</string>
     <string name="notflix_config_import_action">Importar</string>
+    <string name="addons_tracking_consent_title">Dodatak za praćenje</string>
+    <string name="addons_tracking_consent_body">%1$s je dodatak za praćenje. Notflix će mu slati tvoju aktivnost: što reproduciraš, pauziraš i zaustavljaš zajedno s položajem reprodukcije, što dodaješ u biblioteku ili iz nje uklanjaš te što označavaš kao pogledano ili nepogledano. Ti podaci napuštaju Notflix, a njima upravljaju razvijatelj dodatka i usluga s kojom se povezuje.</string>
+    <string name="addons_tracking_consent_checkbox">Pristajem dijeliti svoju aktivnost gledanja i biblioteku s ovim dodatkom</string>
+    <string name="settings_meta_hero_trailer_playback_description_direct_only">Reproducira pregled trailera za odabrani sadržaj kada postoji. Potreban je meta dodatak s izravnim poveznicama na trailere; ova verzija ne podržava YouTube trailere.</string>
 </resources>

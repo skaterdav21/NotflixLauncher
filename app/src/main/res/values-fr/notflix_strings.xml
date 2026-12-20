@@ -189,12 +189,12 @@
     <string name="notflix_whats_new_about_title">Nouveautés de cette version</string>
     <string name="notflix_whats_new_about_subtitle">Voir les changements de la version %1$s</string>
     <string-array name="notflix_whats_new_items">
-        <item>Panneau d’aide contextuelle dans les Paramètres : voyez à quoi sert chaque option en naviguant à la télécommande.</item>
-        <item>Polices de sous-titres externes .ttf et .otf : importez et choisissez vos propres polices dans Lecture (ExoPlayer et MPV).</item>
-        <item>Détection intelligente du générique de fin (chapitres, sous-titres et durée) avec compte à rebours sur « Épisode suivant ».</item>
-        <item>Recherche directe en collant un lien IMDb ou un identifiant tt...</item>
-        <item>Les affiches personnalisées (BetterPoster, RPDB) s’appliquent désormais aussi à « Pour vous », « Top 10 » et « Ma liste ».</item>
-        <item>Correctifs pour le focus du sélecteur de saisons, la reprise de films depuis « Continuer à regarder » et le Mode Ambiant.</item>
+        <item>Recherche plus intelligente : trouve ce que vous cherchez même avec des fautes, sans accents ni ponctuation.</item>
+        <item>Sous-titres au retour arrière (optionnel) : sans sous-titres, revenez en arrière et ils s’affichent juste pour ce passage.</item>
+        <item>Sous-titres plus propres : les notes du traducteur entre accolades et les balises orphelines ne s’affichent plus.</item>
+        <item>L’audio TrueHD ne ferme plus l’app sur les TV 32 bits, et meilleure prise en charge des MKV, DTS et M2TS.</item>
+        <item>Écrans de création et de modification de profil corrigés : Enregistrer et Annuler toujours visibles.</item>
+        <item>Lecteur mpv mis à jour, connexion Premiumize par clé API et lecture plus fiable.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Clé Notflix</string>
     <string name="notflix_tmdb_attribution">Ce produit utilise l\'API TMDB mais n\'est ni approuvé ni certifié par TMDB.</string>

@@ -87,4 +87,20 @@
     <string name="notflix_show_for_you_desc">Anbefalinger basert på det du ser, på startsiden</string>
     <string name="notflix_custom_poster_title">Egen plakatkilde</string>
     <string name="parental_age_rating">Aldersgrense</string>
+    <string name="extras_smart_downloads_cap_unlimited">Lagringsgrense: Ubegrenset</string>
+    <string name="extras_smart_downloads_next_queued">Smarte nedlastinger: S%1$02dE%2$02d satt i kø</string>
+    <string name="extras_download_season_title">Last ned sesong %1$d</string>
+    <string name="extras_download_season_unwatched_only">Bare usette episoder</string>
+    <string name="extras_download_season_auto_match">Velg automatisk den beste lenken for hver episode</string>
+    <string name="extras_download_season_pick_group">Eller velg en referanselenke / gruppe (%1$s)</string>
+    <string name="extras_download_season_loading_sources">Søker etter kilder som kan lastes ned…</string>
+    <string name="extras_download_season_progress">Setter sesong %1$d i kø: %2$d / %3$d…</string>
+    <string name="extras_download_season_all_downloaded">Alle valgte episoder er allerede lastet ned</string>
+    <string name="extras_download_season_queued_with_skipped">%1$d episoder satt i kø (%2$d manglet nedlastbar lenke)</string>
+    <string name="extras_download_season_none_found">Fant ingen nedlastbare lenker for denne sesongen</string>
+    <string name="extras_download_season_start">Last ned %1$d episoder automatisk</string>
+    <string name="extras_download_location_title">Nedlastingsplassering</string>
+    <string name="extras_download_location_internal">Intern lagring</string>
+    <string name="extras_download_location_sd">SD-kort</string>
+    <string name="extras_download_location_free">%1$s ledig</string>
 </resources>

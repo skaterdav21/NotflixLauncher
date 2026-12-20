@@ -6,4 +6,6 @@
     <string name="notflix_trailers_empty">אין טריילרים כרגע. נסו שוב מאוחר יותר.</string>
     <string name="notflix_trailers_sound_on">קול</string>
     <string name="notflix_trailers_sound_off">מושתק</string>
+    <string name="notflix_floating_nav_bar_title">סרגל ניווט צף</string>
+    <string name="notflix_floating_nav_bar_desc">סרגל זכוכית שקוף וצף בתחתית המסך, בסגנון Netflix</string>
 </resources>

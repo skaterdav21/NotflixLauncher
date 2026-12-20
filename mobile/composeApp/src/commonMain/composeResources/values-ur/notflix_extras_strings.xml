@@ -87,4 +87,20 @@
     <string name="notflix_show_for_you_desc">آپ جو دیکھتے ہیں اس کی بنیاد پر سفارشات، ہوم پر</string>
     <string name="notflix_custom_poster_title">اپنی مرضی کا پوسٹر ماخذ</string>
     <string name="parental_age_rating">عمر کی درجہ بندی</string>
+    <string name="extras_smart_downloads_cap_unlimited">اسٹوریج کی حد: لامحدود</string>
+    <string name="extras_smart_downloads_next_queued">اسمارٹ ڈاؤن لوڈز: S%1$02dE%2$02d قطار میں شامل</string>
+    <string name="extras_download_season_title">سیزن %1$d ڈاؤن لوڈ کریں</string>
+    <string name="extras_download_season_unwatched_only">صرف نہ دیکھی گئی اقساط</string>
+    <string name="extras_download_season_auto_match">ہر قسط کے لیے بہترین لنک خود بخود چنیں</string>
+    <string name="extras_download_season_pick_group">یا کوئی حوالہ لنک / گروپ چنیں (%1$s)</string>
+    <string name="extras_download_season_loading_sources">ڈاؤن لوڈ کے قابل ذرائع تلاش ہو رہے ہیں…</string>
+    <string name="extras_download_season_progress">سیزن %1$d قطار میں شامل ہو رہا ہے: %2$d / %3$d…</string>
+    <string name="extras_download_season_all_downloaded">چنی گئی تمام اقساط پہلے ہی ڈاؤن لوڈ ہو چکی ہیں</string>
+    <string name="extras_download_season_queued_with_skipped">%1$d اقساط قطار میں (%2$d کا ڈاؤن لوڈ لنک نہیں تھا)</string>
+    <string name="extras_download_season_none_found">اس سیزن کے لیے کوئی ڈاؤن لوڈ لنک نہیں ملا</string>
+    <string name="extras_download_season_start">%1$d اقساط خود بخود ڈاؤن لوڈ کریں</string>
+    <string name="extras_download_location_title">ڈاؤن لوڈ کی جگہ</string>
+    <string name="extras_download_location_internal">اندرونی اسٹوریج</string>
+    <string name="extras_download_location_sd">SD کارڈ</string>
+    <string name="extras_download_location_free">%1$s خالی</string>
 </resources>

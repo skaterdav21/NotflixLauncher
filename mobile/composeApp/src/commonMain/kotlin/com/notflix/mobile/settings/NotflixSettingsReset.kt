@@ -41,6 +41,13 @@ internal fun notflixSettingsResetActions(section: NotflixSettingsSection): List<
                 com.nuvio.app.features.home.HomeCatalogSettingsRepository.resetCatalogPreferencesToDefaults()
             },
         )
+        NotflixSettingsSection.DOWNLOADS -> listOf(
+            NotflixSettingsResetAction("smartDownloads", Res.string.extras_smart_downloads_title) {
+                com.notflix.mobile.downloads.NotflixSmartDownloads.update {
+                    com.notflix.mobile.downloads.SmartDownloadsSettings()
+                }
+            },
+        )
         NotflixSettingsSection.ACCOUNTS -> listOf(
             NotflixSettingsResetAction("animeSkipEnabled", Res.string.settings_playback_anime_skip) { PlayerSettingsRepository.setAnimeSkipEnabled(defaults.animeSkipEnabled) },
         )

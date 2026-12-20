@@ -1,4 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="settings_tracking_ratings">Oceny</string>
+    <string name="rating_rate">Oceń</string>
+    <string name="rating_your_rating">Twoja ocena</string>
+    <string name="rating_rate_episode">Oceń odcinek</string>
+    <string name="rating_rated">Ocena: %1$s/10</string>
+    <string name="rating_value">%1$s na 10</string>
+    <string name="rating_syncs_to">Synchronizuje z %1$s</string>
+    <string name="rating_saved">Zapisano ocenę</string>
+    <string name="rating_removed">Usunięto ocenę</string>
+    <string name="rating_failed">Nie udało się zaktualizować oceny w %1$s</string>
+    <string name="settings_tracking_ratings_description">Gdzie zapisywane i skąd pokazywane są Twoje oceny</string>
+    <string name="settings_tracking_ratings_picker_subtitle">Oceniaj tytuły na stronie ze szczegółami. Oceny są zapisywane w wybranej usłudze i stamtąd pokazywane.</string>
+    <string name="settings_tracking_ratings_off_description">Ukryj przycisk oceniania.</string>
+    <string name="settings_tracking_ratings_simkl_description">Oceniaj filmy i seriale. Ocena tytułu spoza Twoich list Simkl dodaje go do nich.</string>
+    <string name="settings_tracking_ratings_mdblist_description">Oceniaj filmy, seriale i odcinki.</string>
 </resources>

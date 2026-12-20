@@ -2109,6 +2109,8 @@
     <string name="settings_playback_parental_guide_description">Při spuštění přehrávání zobrazit překryv s rodičovským upozorněním.</string>
     <string name="settings_playback_subtitle_strip_sdh">Odstranit prvky SDH z titulků</string>
     <string name="settings_playback_subtitle_strip_sdh_description">Skrýt v textových titulcích popisy zvuků a označení mluvčích.</string>
+    <string name="settings_playback_subtitles_on_rewind">Titulky při přetočení zpět</string>
+    <string name="settings_playback_subtitles_on_rewind_description">Když jsou titulky vypnuté, přetočení zpět až o minutu je zobrazí, dokud se nevrátíte tam, kde jste byli</string>
     <string name="settings_tracking_data_sources">Zdroje</string>
     <string name="settings_tracking_features">PŘEDVOLBY ZDROJŮ</string>
     <string name="settings_tracking_viewing_discovery">Funkce Trakt</string>
@@ -2356,4 +2358,8 @@
     <string name="notflix_config_import_error">No se pudo importar la configuración</string>
     <string name="notflix_config_import_hint">Pega una copia JSON de preferencias de Notflix.</string>
     <string name="notflix_config_import_action">Importar</string>
+    <string name="addons_tracking_consent_title">Sledovací doplněk</string>
+    <string name="addons_tracking_consent_body">%1$s je sledovací doplněk. Notflix mu bude posílat vaši aktivitu: co přehráváte, pozastavujete a zastavujete i s pozicí přehrávání, co přidáváte do knihovny nebo z ní odebíráte a co označujete jako zhlédnuté či nezhlédnuté. Tato data opouštějí Notflix a zpracovává je vývojář doplňku a služba, ke které se připojuje.</string>
+    <string name="addons_tracking_consent_checkbox">Souhlasím se sdílením své aktivity a knihovny s tímto doplňkem</string>
+    <string name="settings_meta_hero_trailer_playback_description_direct_only">Přehraje ukázku traileru pro vybraný obsah, pokud je k dispozici. Vyžaduje meta doplněk s přímými odkazy na trailery; tato verze nepodporuje trailery z YouTube.</string>
 </resources>

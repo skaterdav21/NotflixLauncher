@@ -35,6 +35,8 @@ import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.Share
+import com.notflix.mobile.shell.notflixShareText
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -82,6 +84,7 @@ import nuvio.composeapp.generated.resources.party_host_only_note
 import nuvio.composeapp.generated.resources.party_host_only_title
 import nuvio.composeapp.generated.resources.party_invite_copied
 import nuvio.composeapp.generated.resources.party_invite_message
+import nuvio.composeapp.generated.resources.party_share_invite
 import nuvio.composeapp.generated.resources.party_leave
 import nuvio.composeapp.generated.resources.party_open_seat
 import nuvio.composeapp.generated.resources.party_reconnecting
@@ -125,12 +128,13 @@ internal fun PartyOverview(
             connected = party.connected,
             copied = copied,
             onCopy = copyInvite,
+            onShare = { notflixShareText(invite) },
         )
         MembersSection(
             party = party,
             ringColor = ringColor,
             onRemove = { memberToRemove = it },
-            onInvite = copyInvite,
+            onInvite = { notflixShareText(invite) },
             selfBehindMs = selfBehindMs,
         )
     }
@@ -155,6 +159,7 @@ private fun CodeSection(
     connected: Boolean,
     copied: Boolean,
     onCopy: () -> Unit,
+    onShare: () -> Unit,
 ) {
     val tokens = MaterialTheme.nuvio
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -198,6 +203,12 @@ private fun CodeSection(
                     onClick = onCopy,
                 )
             }
+            NuvioIconActionButton(
+                icon = Icons.Rounded.Share,
+                contentDescription = stringResource(Res.string.party_share_invite),
+                tint = tokens.colors.textPrimary,
+                onClick = onShare,
+            )
         }
         CodeSlots(code = code)
     }

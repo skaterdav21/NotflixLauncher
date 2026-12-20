@@ -1002,4 +1002,10 @@
     <string name="notflix_config_import_error">No se pudo importar la configuración</string>
     <string name="notflix_config_import_hint">Pega una copia JSON de preferencias de Notflix.</string>
     <string name="notflix_config_import_action">Importar</string>
+    <string name="addons_tracking_consent_title">Аддон відстеження</string>
+    <string name="addons_tracking_consent_body">%1$s — аддон відстеження. Notflix надсилатиме йому вашу активність: що ви запускаєте, ставите на паузу та зупиняєте разом із позицією відтворення, що додаєте до бібліотеки чи вилучаєте з неї і що позначаєте переглянутим або непереглянутим. Ці дані залишають Notflix і обробляються розробником аддона та сервісом, до якого він підключається.</string>
+    <string name="addons_tracking_consent_checkbox">Я погоджуюся ділитися з цим аддоном своєю активністю та бібліотекою</string>
+    <string name="settings_meta_hero_trailer_playback_description_direct_only">Показувати трейлер вибраного вмісту, якщо він є. Потрібен мета-аддон із прямими посиланнями на трейлери: трейлери YouTube у цій версії не підтримуються.</string>
+    <string name="settings_playback_subtitles_on_rewind">Субтитри під час перемотування назад</string>
+    <string name="settings_playback_subtitles_on_rewind_description">Якщо субтитри вимкнено, перемотування назад до хвилини показує їх, доки ви не повернетеся туди, де були</string>
 </resources>

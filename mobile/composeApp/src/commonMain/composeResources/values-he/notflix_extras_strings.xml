@@ -87,4 +87,20 @@
     <string name="notflix_show_for_you_desc">המלצות לפי מה שאתה צופה, במסך הבית</string>
     <string name="notflix_custom_poster_title">מקור פוסטרים מותאם אישית</string>
     <string name="parental_age_rating">סיווג גיל</string>
+    <string name="extras_smart_downloads_cap_unlimited">מגבלת אחסון: ללא הגבלה</string>
+    <string name="extras_smart_downloads_next_queued">הורדות חכמות: S%1$02dE%2$02d נוסף לתור</string>
+    <string name="extras_download_season_title">הורדת עונה %1$d</string>
+    <string name="extras_download_season_unwatched_only">רק פרקים שלא נצפו</string>
+    <string name="extras_download_season_auto_match">בחירה אוטומטית של הקישור הטוב ביותר לכל פרק</string>
+    <string name="extras_download_season_pick_group">או לבחור קישור / קבוצה לדוגמה (%1$s)</string>
+    <string name="extras_download_season_loading_sources">מחפש מקורות להורדה…</string>
+    <string name="extras_download_season_progress">מוסיף את עונה %1$d לתור: %2$d / %3$d…</string>
+    <string name="extras_download_season_all_downloaded">כל הפרקים שנבחרו כבר הורדו</string>
+    <string name="extras_download_season_queued_with_skipped">%1$d פרקים נוספו לתור (ל-%2$d אין קישור להורדה)</string>
+    <string name="extras_download_season_none_found">לא נמצאו קישורים להורדה לעונה זו</string>
+    <string name="extras_download_season_start">הורדה אוטומטית של %1$d פרקים</string>
+    <string name="extras_download_location_title">מיקום ההורדות</string>
+    <string name="extras_download_location_internal">אחסון פנימי</string>
+    <string name="extras_download_location_sd">כרטיס SD</string>
+    <string name="extras_download_location_free">%1$s פנויים</string>
 </resources>

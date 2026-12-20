@@ -5,11 +5,11 @@
     <string name="notflix_tv_whats_new_version">Versi %1$s</string>
     <string name="notflix_tv_whats_new_ack">Mengerti</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Contextual (i) help in Settings: tap the info icon on any option to see what it does.</item>
-        <item>Netflix-style Next Episode countdown: starts immediately with a live 5-second bar while loading sources in parallel, and jumps right away when tapped.</item>
-        <item>Smarter end-of-episode credits detection using chapters, subtitle dialogue end, and runtime fallback.</item>
-        <item>Search directly by pasting an IMDb link or tt... ID.</item>
-        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
-        <item>Playback and UI polish: no overlapping "Skip outro" above "Next episode" and lighter background updates.</item>
+        <item>Unduhan pintar: saat Anda menonton episode yang diunduh, episode berikutnya terunduh sendiri (hanya lewat Wi-Fi).</item>
+        <item>Unduh satu musim penuh sekaligus dan simpan unduhan di kartu SD.</item>
+        <item>Pencarian lebih pintar: menemukan yang Anda maksud meski ada salah ketik, tanpa aksen, atau tanda baca.</item>
+        <item>Subtitle saat mundur (opsional), dan catatan penerjemah dalam kurung kurawal tidak lagi muncul.</item>
+        <item>Bilah bawah mengambang opsional, dan zoom dengan dua jari di pemutar.</item>
+        <item>Masuk ke Simkl diperbaiki, dan Notflix kini berjalan berdampingan dengan Nuvio.</item>
     </string-array>
 </resources>

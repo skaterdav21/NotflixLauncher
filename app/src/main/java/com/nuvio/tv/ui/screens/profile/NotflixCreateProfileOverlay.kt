@@ -15,7 +15,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -82,8 +84,13 @@ internal fun NotflixCreateProfileOverlay(
     }
     Box(Modifier.fillMaxSize().background(Spec.Background).notflixFocusTrap().testTag("notflix-create-profile")) {
         NotflixWordmark(22.dp, Modifier.padding(start = Spec.GUTTER.dp, top = 20.dp))
-        Row(Modifier.align(Alignment.Center).padding(horizontal = 80.dp), horizontalArrangement = Arrangement.spacedBy(48.dp),
-            verticalAlignment = Alignment.CenterVertically) {
+        Row(
+            Modifier
+                .align(Alignment.Center)
+                .padding(start = 80.dp, end = 80.dp, top = 60.dp, bottom = 24.dp),
+            horizontalArrangement = Arrangement.spacedBy(48.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
             // Live preview of the profile tile.
             Box(Modifier.size(150.dp).background(Color(android.graphics.Color.parseColor(colorHex)), RoundedCornerShape(8.dp)),
                 contentAlignment = Alignment.Center) {
@@ -99,7 +106,12 @@ internal fun NotflixCreateProfileOverlay(
                     else -> Text(name.trim().take(1).uppercase().ifEmpty { "?" }, color = Color.White, fontFamily = Spec.BrandFont, fontSize = 72.sp)
                 }
             }
-            Column(Modifier.width(560.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            Column(
+                Modifier
+                    .width(560.dp)
+                    .verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
                 Text(stringResource(R.string.notflix_profile_add_title), color = Spec.Text, fontFamily = Spec.BodyFont,
                     fontSize = 30.sp, fontWeight = FontWeight.Bold)
                 Text(stringResource(R.string.notflix_profile_add_subtitle), color = Spec.Secondary, fontFamily = Spec.BodyFont, fontSize = 15.sp)

@@ -2440,4 +2440,18 @@
     <string name="autosync_status_failed">Mislykkedes</string>
     <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
     <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
+    <string name="addon_tracking_consent_title">Sporings-tilføjelse</string>
+    <string name="addon_tracking_consent_body">%1$s er en sporings-tilføjelse. Notflix sender den din aktivitet: hvad du afspiller, sætter på pause og stopper med afspilningspositionen, hvad du tilføjer til eller fjerner fra dit bibliotek, og hvad du markerer som set eller ikke set. Disse data forlader Notflix og håndteres af tilføjelsens udvikler og den tjeneste, den forbinder til.</string>
+    <string name="addon_tracking_consent_checkbox">Jeg accepterer at dele min aktivitet og mit bibliotek med denne tilføjelse</string>
+    <string name="addon_tracking_consent_checked">Markeret</string>
+    <string name="addon_tracking_consent_unchecked">Ikke markeret</string>
+    <string name="addon_tracking_consent_cancel">Annuller</string>
+    <string name="addon_tracking_consent_install">Installer</string>
+    <string name="player_play_without_audio">Afspil uden lyd</string>
+    <string name="player_audio_unavailable_hint">Lydsporet i denne stream kan ikke dekrypteres, fordi DRM-nøglen mangler. Du kan stadig se videoen uden lyd.</string>
+    <string name="audio_autoplay_trailers_sub_direct_only">Afspil trailere automatisk på detaljesiden og efter afspilning. Kræver et meta-tilføjelsesprogram med direkte trailerlinks; YouTube-trailere understøttes ikke i denne version.</string>
+    <string name="layout_autoplay_trailer_sub_direct_only">Afspil en trailerforhåndsvisning for det valgte indhold, når den findes. Kræver et meta-tilføjelsesprogram med direkte trailerlinks; YouTube-trailere understøttes ikke i denne version.</string>
+    <string name="layout_autoplay_trailer_expanded_sub_direct_only">Afspil traileren i den udvidede baggrund, når den findes. Kræver et meta-tilføjelsesprogram med direkte trailerlinks; YouTube-trailere understøttes ikke i denne version.</string>
+    <string name="sub_on_rewind">Undertekster ved tilbagespoling</string>
+    <string name="sub_on_rewind_desc">Når undertekster er slået fra, vises de ved et spring tilbage på op til et minut, indtil du er tilbage, hvor du var</string>
 </resources>

@@ -83,4 +83,11 @@
     <string name="party_chat_new_messages">Nieuwe berichten</string>
     <string name="party_companion_chatting_as">Je chat als %1$s</string>
     <string name="party_companion_seat_left">Je andere apparaat heeft de kijksessie verlaten.</string>
+    <string name="party_pause_requested">Gepauzeerd vanaf je telefoon</string>
+    <string name="party_quick_pause">Snelle pauze</string>
+    <string name="party_quick_pause_sent">Pauze naar je scherm gestuurd</string>
+    <string name="party_sync_ok">Gesynchroniseerd ✓</string>
+    <string name="party_sync_adjusting">Bijstellen…</string>
+    <string name="party_sync_buffering">%1$s is aan het laden</string>
+    <string name="party_share_invite">Uitnodiging delen</string>
 </resources>

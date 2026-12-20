@@ -75,4 +75,7 @@
     <string name="party_invite_share">Ou compartilhe o código. Seus amigos podem digitá-lo em Assistir juntos, em qualquer app do Notflix.</string>
     <string name="party_invite_qr">QR Code de convite para a sessão</string>
     <string name="party_phone_chat_note">Para conversar, abra Assistir juntos no celular usando este perfil.</string>
+    <string name="party_pause_requested">Pausado pelo celular</string>
+    <string name="party_cinema_mode_title">Modo cinema</string>
+    <string name="party_cinema_mode_description">Oculta o chat e as reações da festa sobre o vídeo.</string>
 </resources>

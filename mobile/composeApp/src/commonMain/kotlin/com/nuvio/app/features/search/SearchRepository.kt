@@ -246,9 +246,46 @@ object SearchRepository {
             }
 
             val completedResults = results.filterNotNull()
-            val sections = results.orderedSections()
+            var sections = results.orderedSections()
+
+            val hasStrongHit = sections.any { section ->
+                section.items.any { item -> smartTitleMatchRank(item.name, effectiveQuery) <= 3 }
+            }
+            if (imdbId == null && !hasStrongHit) {
+                val fallbacks = notflixSmartQueryCandidates(effectiveQuery)
+                if (fallbacks.isNotEmpty() && activeAddons.isNotEmpty()) {
+                    val fallbackSections = mutableListOf<HomeCatalogSection>()
+                    val fallbackChannel = Channel<HomeCatalogSection>(Channel.UNLIMITED)
+                    val fallbackRequests = fallbacks.flatMap { candidate ->
+                        buildSearchRequests(addons = activeAddons, query = candidate)
+                    }
+                    val fallbackJobs = fallbackRequests.map { req ->
+                        launch {
+                            runCatching { req.toSection(forceRefresh = forceRefresh) }
+                                .onSuccess { fallbackChannel.trySend(it) }
+                                .onFailure { if (it is CancellationException) throw it }
+                        }
+                    }
+                    val closeFallbackJob = launch {
+                        fallbackJobs.joinAll()
+                        fallbackChannel.close()
+                    }
+                    try {
+                        for (sec in fallbackChannel) {
+                            fallbackSections += sec
+                        }
+                    } finally {
+                        closeFallbackJob.cancel()
+                        fallbackChannel.close()
+                    }
+                    if (fallbackSections.isNotEmpty()) {
+                        sections = mergeFallbackSearchSections(sections, fallbackSections)
+                    }
+                }
+            }
+
             val firstFailure = completedResults.firstNotNullOfOrNull { result -> result.error?.let { it.serverMessage() ?: it.message } }
-            val allFailed = completedResults.isNotEmpty() && completedResults.all { it.error != null }
+            val allFailed = sections.isEmpty() && completedResults.isNotEmpty() && completedResults.all { it.error != null }
 
             _uiState.value = SearchUiState(
                 isLoading = sections.isEmpty() && hasPendingAddonManifests,
@@ -746,3 +783,23 @@ private fun String.typeSortKey(): String =
         "anime" -> "2_anime"
         else -> "9_$this"
     }
+
+private fun mergeFallbackSearchSections(
+    primary: List<HomeCatalogSection>,
+    fallbacks: List<HomeCatalogSection>,
+): List<HomeCatalogSection> {
+    val byKey = LinkedHashMap<String, HomeCatalogSection>()
+    for (section in primary + fallbacks) {
+        val existing = byKey[section.key]
+        if (existing == null) {
+            byKey[section.key] = section
+        } else {
+            val seenIds = existing.items.mapTo(HashSet()) { "${it.type}:${it.id}" }
+            val extra = section.items.filter { seenIds.add("${it.type}:${it.id}") }
+            if (extra.isNotEmpty()) {
+                byKey[section.key] = existing.copy(items = existing.items + extra)
+            }
+        }
+    }
+    return byKey.values.toList()
+}

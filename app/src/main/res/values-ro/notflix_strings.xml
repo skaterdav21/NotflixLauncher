@@ -191,12 +191,12 @@
     <string name="notflix_whats_new_about_title">Noutăți în această versiune</string>
     <string name="notflix_whats_new_about_subtitle">Vezi modificările din versiunea %1$s</string>
     <string-array name="notflix_whats_new_items">
-        <item>Contextual help panel in Settings: see a clear explanation for every option as you move with the remote.</item>
-        <item>External .ttf and .otf subtitle fonts: import and pick your own fonts in Playback settings (ExoPlayer and MPV).</item>
-        <item>Smarter end-of-episode credits detection (chapters, subtitles, and runtime fallback) with live countdown on Next Episode.</item>
-        <item>Search directly by pasting an IMDb link or tt... ID.</item>
-        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
-        <item>Fixes for Season selector focus, resuming movies from Continue Watching, and Ambient Mode catalogs.</item>
+        <item>Căutare mai inteligentă: găsește ce cauți chiar și cu greșeli de tastare, fără diacritice sau punctuație.</item>
+        <item>Subtitrări la derularea înapoi (opțional): te uiți fără subtitrări și dai înapoi? Apar doar pentru acea porțiune.</item>
+        <item>Subtitrări mai curate: notele traducătorului între acolade și etichetele rămase nu mai apar.</item>
+        <item>Sunetul TrueHD nu mai închide aplicația pe televizoarele pe 32 de biți, plus suport mai bun pentru MKV, DTS și M2TS.</item>
+        <item>Ecranele de creare și editare a profilului reparate: Salvează și Anulează sunt mereu vizibile.</item>
+        <item>Player mpv actualizat, conectare la Premiumize cu cheie API și redare mai fiabilă.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Cheie Notflix</string>
     <string name="notflix_tmdb_attribution">Acest produs folosește API-ul TMDB, dar nu este aprobat sau certificat de TMDB.</string>

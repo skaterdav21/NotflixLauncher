@@ -189,12 +189,12 @@
     <string name="notflix_whats_new_about_title">Yang baru di versi ini</string>
     <string name="notflix_whats_new_about_subtitle">Lihat perubahan di versi %1$s</string>
     <string-array name="notflix_whats_new_items">
-        <item>Contextual help panel in Settings: see a clear explanation for every option as you move with the remote.</item>
-        <item>External .ttf and .otf subtitle fonts: import and pick your own fonts in Playback settings (ExoPlayer and MPV).</item>
-        <item>Smarter end-of-episode credits detection (chapters, subtitles, and runtime fallback) with live countdown on Next Episode.</item>
-        <item>Search directly by pasting an IMDb link or tt... ID.</item>
-        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
-        <item>Fixes for Season selector focus, resuming movies from Continue Watching, and Ambient Mode catalogs.</item>
+        <item>Pencarian lebih pintar: menemukan yang Anda maksud meski ada salah ketik, tanpa aksen, atau tanda baca.</item>
+        <item>Subtitle saat mundur (opsional): menonton tanpa subtitle lalu mundur? Subtitle menyala hanya untuk bagian itu.</item>
+        <item>Subtitle lebih bersih: catatan penerjemah dalam kurung kurawal dan tag sisa tidak lagi muncul.</item>
+        <item>Audio TrueHD tidak lagi menutup aplikasi di TV 32-bit, plus dukungan MKV, DTS, dan M2TS yang lebih baik.</item>
+        <item>Layar buat dan edit profil diperbaiki: Simpan dan Batal selalu terlihat.</item>
+        <item>Pemutar mpv diperbarui, masuk Premiumize dengan kunci API, dan pemutaran lebih andal.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Kunci Notflix</string>
     <string name="notflix_tmdb_attribution">Produk ini menggunakan API TMDB tetapi tidak didukung atau disertifikasi oleh TMDB.</string>

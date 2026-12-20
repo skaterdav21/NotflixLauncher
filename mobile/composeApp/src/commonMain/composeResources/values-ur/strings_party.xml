@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="party_pause_requested">آپ کے فون سے روکا گیا</string>
+    <string name="party_quick_pause">فوری وقفہ</string>
+    <string name="party_quick_pause_sent">آپ کی اسکرین پر وقفہ بھیج دیا گیا</string>
+    <string name="party_sync_ok">ہم آہنگ ✓</string>
+    <string name="party_sync_adjusting">ہم آہنگ کیا جا رہا ہے…</string>
+    <string name="party_sync_buffering">%1$s لوڈ ہو رہا ہے</string>
+    <string name="party_share_invite">دعوت شیئر کریں</string>
+</resources>

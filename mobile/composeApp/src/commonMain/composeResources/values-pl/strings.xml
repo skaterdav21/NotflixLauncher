@@ -43,6 +43,9 @@
     <string name="addons_error_enter_url">Wprowadź URL dodatku.</string>
     <string name="addons_input_placeholder">URL dodatku</string>
     <string name="addons_install_button">Zainstaluj dodatek</string>
+    <string name="addons_tracking_consent_title">Dodatek śledzący</string>
+    <string name="addons_tracking_consent_body">%1$s to dodatek śledzący. Notflix będzie wysyłać do niego Twoją aktywność: co odtwarzasz, wstrzymujesz i zatrzymujesz wraz z pozycją odtwarzania, co dodajesz do biblioteki lub z niej usuwasz oraz co oznaczasz jako obejrzane lub nieobejrzane. Te dane opuszczają Notflix i trafiają do twórcy dodatku oraz serwisu, z którym się łączy.</string>
+    <string name="addons_tracking_consent_checkbox">Zgadzam się na udostępnianie temu dodatkowi mojej aktywności oglądania i biblioteki</string>
     <string name="addons_loading_manifest_details">Ładowanie szczegółów manifestu...</string>
     <string name="addons_modal_checking_message">Walidacja URL manifestu i ładowanie szczegółów dodatku przed instalacją.</string>
     <string name="addons_modal_checking_title">Sprawdzanie dodatku</string>
@@ -1804,6 +1807,7 @@
     <string name="settings_fusion_badge_url_status_summary">%1$s, %2$d włączonych badge, %3$d grup</string>
     <string name="settings_meta_hero_trailer_playback">Odtwarzanie zwiastuna w tle</string>
     <string name="settings_meta_hero_trailer_playback_description">Odtwarzaj podgląd zwiastuna w tle szczegółów gdy dostępny.</string>
+    <string name="settings_meta_hero_trailer_playback_description_direct_only">Odtwarzaj podgląd zwiastuna w tle szczegółów gdy dostępny. Wymaga addonu meta, który zwraca bezpośrednie strumienie zwiastunów, zwiastuny z YouTube nie są obsługiwane w tej wersji.</string>
     <string name="settings_p2p_hide_stats_subtitle">Ukryj bufor, seedy, peery i prędkość pobierania podczas ładowania i odtwarzania</string>
     <string name="settings_p2p_hide_stats_title">Ukryj statystyki torrenta</string>
     <string name="settings_p2p_subtitle">Zezwalaj na strumienie peer-to-peer (torrent)</string>
@@ -2170,6 +2174,8 @@
     <string name="settings_playback_pause_overlay_description">Pokaż szczegóły po 5 sekundach pauzy.</string>
     <string name="settings_playback_subtitle_strip_sdh">Usuń napisy SDH</string>
     <string name="settings_playback_subtitle_strip_sdh_description">Ukryj opisy dźwięków i etykiety mówców z napisów tekstowych.</string>
+    <string name="settings_playback_subtitles_on_rewind">Napisy przy przewijaniu wstecz</string>
+    <string name="settings_playback_subtitles_on_rewind_description">Gdy napisy są wyłączone, cofnięcie o maksymalnie minutę pokazuje je, dopóki nie wrócisz do miejsca, w którym byłeś</string>
     <string name="settings_tracking_data_sources">Źródła</string>
     <string name="settings_tracking_features">PREFERENCJE ŹRÓDEŁ</string>
     <string name="settings_tracking_viewing_discovery">Funkcje Trakt</string>
@@ -2554,4 +2560,15 @@
     <string name="notflix_config_import_error">No se pudo importar la configuración</string>
     <string name="notflix_config_import_hint">Pega una copia JSON de preferencias de Notflix.</string>
     <string name="notflix_config_import_action">Importar</string>
+    <string name="compose_player_audio_amplification">Wzmocnienie</string>
+    <string name="compose_player_audio_amplification_keep">Zachowaj dla następnych filmów</string>
+    <string name="compose_player_center_mix">Poziom kanału centralnego</string>
+    <string name="settings_playback_remember_audio_delay">Zapamiętuj opóźnienie dźwięku dla urządzenia</string>
+    <string name="settings_playback_remember_audio_delay_description">Przywraca opóźnienie dźwięku ustawione w odtwarzaczu, gdy dźwięk znów jest odtwarzany na tym samym wyjściu, np. głośniku telefonu, słuchawkach przewodowych lub każdym urządzeniu Bluetooth</string>
+    <string name="settings_playback_downmix_section">Downmix</string>
+    <string name="settings_playback_downmix">Włącz downmix</string>
+    <string name="settings_playback_downmix_description">Miksuje dźwięk przestrzenny do poniższej liczby kanałów za pomocą dekodera FFmpeg aplikacji. Wymaga priorytetu dekodera wideo „Preferuj dekodery aplikacji (FFmpeg)”. Wyjście Bluetooth zawsze otrzymuje downmix 2.0.</string>
+    <string name="settings_playback_downmix_channels">Liczba kanałów</string>
+    <string name="settings_playback_downmix_maintain_volume">Zachowaj oryginalny poziom dźwięku przy downmixie</string>
+    <string name="settings_playback_downmix_maintain_volume_description">Gdy wyłączone, normalizacja downmixu może obniżyć ogólną głośność.</string>
 </resources>

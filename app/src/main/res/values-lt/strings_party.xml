@@ -75,4 +75,7 @@
     <string name="party_invite_share">Arba bendrinkite kodą. Draugai gali jį įvesti bet kurios „Notflix“ programos skiltyje „Žiūrėjimas kartu“.</string>
     <string name="party_invite_qr">Kvietimo žiūrėti kartu QR kodas</string>
     <string name="party_phone_chat_note">Norėdami kalbėtis, telefone atidarykite „Žiūrėjimas kartu“ su šiuo profiliu.</string>
+    <string name="party_pause_requested">Pristabdyta iš telefono</string>
+    <string name="party_cinema_mode_title">Kino režimas</string>
+    <string name="party_cinema_mode_description">Paslepia vakarėlio pokalbį ir reakcijas virš vaizdo.</string>
 </resources>

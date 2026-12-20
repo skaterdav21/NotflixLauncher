@@ -5,11 +5,11 @@
     <string name="notflix_tv_whats_new_version">ورژن %1$s</string>
     <string name="notflix_tv_whats_new_ack">سمجھ گیا</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Contextual (i) help in Settings: tap the info icon on any option to see what it does.</item>
-        <item>Netflix-style Next Episode countdown: starts immediately with a live 5-second bar while loading sources in parallel, and jumps right away when tapped.</item>
-        <item>Smarter end-of-episode credits detection using chapters, subtitle dialogue end, and runtime fallback.</item>
-        <item>Search directly by pasting an IMDb link or tt... ID.</item>
-        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
-        <item>Playback and UI polish: no overlapping "Skip outro" above "Next episode" and lighter background updates.</item>
+        <item>اسمارٹ ڈاؤن لوڈ: ڈاؤن لوڈ کی گئی قسط دیکھنے پر اگلی خود بخود ڈاؤن لوڈ ہو جاتی ہے (صرف Wi-Fi پر)۔</item>
+        <item>پورا سیزن ایک ساتھ ڈاؤن لوڈ کریں اور ڈاؤن لوڈز SD کارڈ پر محفوظ کریں۔</item>
+        <item>زیادہ سمجھدار تلاش: املا کی غلطیوں، اعراب یا رموزِ اوقاف کے بغیر بھی وہی ڈھونڈتی ہے جو آپ چاہتے ہیں۔</item>
+        <item>پیچھے جانے پر سب ٹائٹل (اختیاری)، اور گھنگریالے بریکٹ میں مترجم کے نوٹس اب نظر نہیں آتے۔</item>
+        <item>اختیاری تیرتی نچلی بار، اور پلیئر میں دو انگلیوں سے زوم۔</item>
+        <item>Simkl سائن اِن ٹھیک کر دیا گیا، اور Notflix اب Nuvio کے ساتھ ساتھ چلتا ہے۔</item>
     </string-array>
 </resources>

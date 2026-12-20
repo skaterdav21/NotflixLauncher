@@ -193,12 +193,12 @@
     <string name="notflix_whats_new_about_title">Novinky v této verzi</string>
     <string name="notflix_whats_new_about_subtitle">Podívejte se na změny ve verzi %1$s</string>
     <string-array name="notflix_whats_new_items">
-        <item>Contextual help panel in Settings: see a clear explanation for every option as you move with the remote.</item>
-        <item>External .ttf and .otf subtitle fonts: import and pick your own fonts in Playback settings (ExoPlayer and MPV).</item>
-        <item>Smarter end-of-episode credits detection (chapters, subtitles, and runtime fallback) with live countdown on Next Episode.</item>
-        <item>Search directly by pasting an IMDb link or tt... ID.</item>
-        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
-        <item>Fixes for Season selector focus, resuming movies from Continue Watching, and Ambient Mode catalogs.</item>
+        <item>Chytřejší vyhledávání: najde, co hledáte, i s překlepy, bez diakritiky nebo interpunkce.</item>
+        <item>Titulky při přetáčení zpět (volitelné): díváte se bez titulků a přetočíte zpět? Zapnou se jen pro ten úsek.</item>
+        <item>Čistší titulky: poznámky překladatele ve složených závorkách a zbylé značky se už nezobrazují.</item>
+        <item>Zvuk TrueHD už nezavírá aplikaci na 32bitových televizích, navíc lepší podpora MKV, DTS a M2TS.</item>
+        <item>Opravené obrazovky vytvoření a úpravy profilu: Uložit a Zrušit jsou vždy vidět.</item>
+        <item>Aktualizovaný přehrávač mpv, přihlášení k Premiumize klíčem API a spolehlivější přehrávání.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Klíč Notflix</string>
     <string name="notflix_tmdb_attribution">Tento produkt používá rozhraní API TMDB, ale není schválen ani certifikován společností TMDB.</string>

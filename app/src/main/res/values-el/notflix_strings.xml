@@ -189,12 +189,12 @@
     <string name="notflix_whats_new_about_title">Τι νέο σε αυτή την έκδοση</string>
     <string name="notflix_whats_new_about_subtitle">Δείτε τις αλλαγές της έκδοσης %1$s</string>
     <string-array name="notflix_whats_new_items">
-        <item>Contextual help panel in Settings: see a clear explanation for every option as you move with the remote.</item>
-        <item>External .ttf and .otf subtitle fonts: import and pick your own fonts in Playback settings (ExoPlayer and MPV).</item>
-        <item>Smarter end-of-episode credits detection (chapters, subtitles, and runtime fallback) with live countdown on Next Episode.</item>
-        <item>Search directly by pasting an IMDb link or tt... ID.</item>
-        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
-        <item>Fixes for Season selector focus, resuming movies from Continue Watching, and Ambient Mode catalogs.</item>
+        <item>Εξυπνότερη αναζήτηση: βρίσκει αυτό που ψάχνετε ακόμη και με τυπογραφικά λάθη, χωρίς τόνους ή σημεία στίξης.</item>
+        <item>Υπότιτλοι στην επιστροφή (προαιρετικό): βλέπετε χωρίς υπότιτλους και γυρίζετε πίσω; Εμφανίζονται μόνο για εκείνο το κομμάτι.</item>
+        <item>Πιο καθαροί υπότιτλοι: οι σημειώσεις του μεταφραστή σε άγκιστρα και οι περιττές ετικέτες δεν εμφανίζονται πια.</item>
+        <item>Ο ήχος TrueHD δεν κλείνει πια την εφαρμογή σε τηλεοράσεις 32 bit, και καλύτερη υποστήριξη MKV, DTS και M2TS.</item>
+        <item>Διορθώθηκαν οι οθόνες δημιουργίας και επεξεργασίας προφίλ: τα Αποθήκευση και Ακύρωση φαίνονται πάντα.</item>
+        <item>Ενημερωμένο πρόγραμμα αναπαραγωγής mpv, σύνδεση στο Premiumize με κλειδί API και πιο αξιόπιστη αναπαραγωγή.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Κλειδί Notflix</string>
     <string name="notflix_tmdb_attribution">Αυτό το προϊόν χρησιμοποιεί το API του TMDB αλλά δεν υποστηρίζεται ούτε πιστοποιείται από το TMDB.</string>

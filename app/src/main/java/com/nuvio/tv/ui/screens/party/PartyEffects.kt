@@ -25,6 +25,7 @@ fun PartyEffects(repository: PartyRepository) {
                 is PartyEvent.ControlChanged -> context.getString(
                     if (event.hostOnly) R.string.party_control_host_only else R.string.party_control_everyone,
                 )
+                PartyEvent.PauseRequested -> context.getString(R.string.party_pause_requested)
             }
             Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
         }

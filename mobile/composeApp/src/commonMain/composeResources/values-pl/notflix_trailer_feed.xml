@@ -6,4 +6,6 @@
     <string name="notflix_trailers_empty">Brak zwiastunów. Spróbuj później.</string>
     <string name="notflix_trailers_sound_on">Dźwięk</string>
     <string name="notflix_trailers_sound_off">Wyciszono</string>
+    <string name="notflix_floating_nav_bar_title">Pływający pasek nawigacji</string>
+    <string name="notflix_floating_nav_bar_desc">Półprzezroczysty pływający szklany pasek na dole, w stylu Netflixa</string>
 </resources>

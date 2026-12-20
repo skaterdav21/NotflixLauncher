@@ -87,4 +87,20 @@
     <string name="notflix_show_for_you_desc">İzlediklerine göre öneriler, ana sayfada</string>
     <string name="notflix_custom_poster_title">Özel poster kaynağı</string>
     <string name="parental_age_rating">Yaş sınırı</string>
+    <string name="extras_smart_downloads_cap_unlimited">Depolama sınırı: Sınırsız</string>
+    <string name="extras_smart_downloads_next_queued">Akıllı İndirmeler: S%1$02dE%2$02d sıraya eklendi</string>
+    <string name="extras_download_season_title">%1$d. sezonu indir</string>
+    <string name="extras_download_season_unwatched_only">Yalnızca izlenmemiş bölümler</string>
+    <string name="extras_download_season_auto_match">Her bölüm için en iyi bağlantıyı otomatik seç</string>
+    <string name="extras_download_season_pick_group">Ya da bir referans bağlantı / grup seç (%1$s)</string>
+    <string name="extras_download_season_loading_sources">İndirilebilir kaynaklar aranıyor…</string>
+    <string name="extras_download_season_progress">%1$d. sezon sıraya ekleniyor: %2$d / %3$d…</string>
+    <string name="extras_download_season_all_downloaded">Seçilen tüm bölümler zaten indirildi</string>
+    <string name="extras_download_season_queued_with_skipped">%1$d bölüm sıraya eklendi (%2$d bölümün indirilebilir bağlantısı yoktu)</string>
+    <string name="extras_download_season_none_found">Bu sezon için indirilebilir bağlantı bulunamadı</string>
+    <string name="extras_download_season_start">%1$d bölümü otomatik indir</string>
+    <string name="extras_download_location_title">İndirme konumu</string>
+    <string name="extras_download_location_internal">Dahili depolama</string>
+    <string name="extras_download_location_sd">SD kart</string>
+    <string name="extras_download_location_free">%1$s boş</string>
 </resources>

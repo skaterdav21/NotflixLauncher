@@ -1,4 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="settings_tracking_ratings">評分</string>
+    <string name="rating_rate">評分</string>
+    <string name="rating_your_rating">您的評分</string>
+    <string name="rating_rate_episode">為集數評分</string>
+    <string name="rating_rated">已評 %1$s/10</string>
+    <string name="rating_value">10 分中的 %1$s 分</string>
+    <string name="rating_syncs_to">同步至 %1$s</string>
+    <string name="rating_saved">評分已儲存</string>
+    <string name="rating_removed">評分已移除</string>
+    <string name="rating_failed">無法更新您在 %1$s 上的評分</string>
+    <string name="settings_tracking_ratings_description">儲存與顯示評分的來源</string>
+    <string name="settings_tracking_ratings_picker_subtitle">在作品的詳細資料頁面評分。您的評分會儲存到並顯示自您選擇的服務。</string>
+    <string name="settings_tracking_ratings_off_description">隱藏評分按鈕。</string>
+    <string name="settings_tracking_ratings_simkl_description">為電影與影集評分。為不在您 Simkl 清單中的作品評分，會將其加入清單。</string>
+    <string name="settings_tracking_ratings_mdblist_description">為電影、影集與集數評分。</string>
 </resources>

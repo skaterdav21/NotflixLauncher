@@ -196,15 +196,26 @@ object SimklAuthRepository : TrackingAuthProvider {
                 if (remaining <= 0L) break
                 delay(minOf(session.pollIntervalMillis, remaining))
                 if (!isCurrent() || SimklPlatformClock.nowEpochMs() >= session.expiresAt) break
-                val response = requestPin("/oauth/pin/${session.code}")
-                if (!isCurrent()) return
-                val token = response.accessToken?.trim()?.takeIf { it.isNotBlank() }
-                if (response.result == "OK" && token != null && response.deviceCode.isNullOrBlank()) {
-                    pinPollingJob = null
-                    completeToken(token, expiresIn = null)
-                    return
+                val response = try {
+                    requestPin("/oauth/pin/${session.code}")
+                } catch (error: CancellationException) {
+                    throw error
+                } catch (_: Exception) {
+                    null
                 }
-                check(response.result == "KO" && response.deviceCode.isNullOrBlank())
+                if (!isCurrent()) return
+                when (val step = simklPinPollStep(response)) {
+                    SimklPinPollStep.Wait -> Unit
+                    is SimklPinPollStep.Authorized -> {
+                        pinPollingJob = null
+                        completeToken(step.token, expiresIn = null)
+                        return
+                    }
+                    SimklPinPollStep.Failed -> {
+                        finishPin(SimklAuthError.TOKEN_EXCHANGE_FAILED)
+                        return
+                    }
+                }
             }
             if (isCurrent()) finishPin(SimklAuthError.AUTHORIZATION_EXPIRED)
         } catch (error: CancellationException) {
@@ -502,6 +513,28 @@ object SimklAuthRepository : TrackingAuthProvider {
         )
 
     private const val TOKEN_EXPIRY_SKEW_MS = 60_000L
+}
+
+internal sealed interface SimklPinPollStep {
+    data object Wait : SimklPinPollStep
+    data class Authorized(val token: String) : SimklPinPollStep
+    data object Failed : SimklPinPollStep
+}
+
+/**
+ * One poll of the PIN sign-in. A poll that got no answer (null: the app was in the background
+ * with the browser open, the network changed, Simkl returned 429/5xx) keeps waiting until the
+ * code expires instead of failing the sign-in the user is completing on simkl.com.
+ */
+internal fun simklPinPollStep(response: SimklPinResponse?): SimklPinPollStep {
+    if (response == null) return SimklPinPollStep.Wait
+    if (!response.deviceCode.isNullOrBlank()) return SimklPinPollStep.Failed
+    val token = response.accessToken?.trim()?.takeIf { it.isNotBlank() }
+    return when {
+        response.result == "OK" && token != null -> SimklPinPollStep.Authorized(token)
+        response.result == "KO" -> SimklPinPollStep.Wait
+        else -> SimklPinPollStep.Failed
+    }
 }
 
 internal data class SimklPinSession(

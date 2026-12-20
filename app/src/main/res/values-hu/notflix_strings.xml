@@ -189,12 +189,12 @@
     <string name="notflix_whats_new_about_title">Újdonságok ebben a verzióban</string>
     <string name="notflix_whats_new_about_subtitle">Tekintse meg a(z) %1$s verzió változásait</string>
     <string-array name="notflix_whats_new_items">
-        <item>Contextual help panel in Settings: see a clear explanation for every option as you move with the remote.</item>
-        <item>External .ttf and .otf subtitle fonts: import and pick your own fonts in Playback settings (ExoPlayer and MPV).</item>
-        <item>Smarter end-of-episode credits detection (chapters, subtitles, and runtime fallback) with live countdown on Next Episode.</item>
-        <item>Search directly by pasting an IMDb link or tt... ID.</item>
-        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
-        <item>Fixes for Season selector focus, resuming movies from Continue Watching, and Ambient Mode catalogs.</item>
+        <item>Okosabb keresés: akkor is megtalálja, amit keresel, ha elgépeled, vagy ékezetek és írásjelek nélkül írod.</item>
+        <item>Felirat visszatekeréskor (opcionális): felirat nélkül nézed és visszatekersz? Csak arra a részre kapcsol be.</item>
+        <item>Tisztább feliratok: a fordító kapcsos zárójeles megjegyzései és a maradék címkék már nem jelennek meg.</item>
+        <item>A TrueHD hang már nem zárja be az alkalmazást 32 bites tévéken, és jobb MKV-, DTS- és M2TS-támogatás.</item>
+        <item>Javítva a profil létrehozása és szerkesztése: a Mentés és a Mégse mindig látható.</item>
+        <item>Frissített mpv lejátszó, Premiumize-bejelentkezés API-kulccsal és megbízhatóbb lejátszás.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Notflix-kulcs</string>
     <string name="notflix_tmdb_attribution">Ez a termék a TMDB API-t használja, de a TMDB nem támogatja és nem tanúsítja.</string>

@@ -1902,6 +1902,8 @@ Du bruker denne funksjonen helt på eget ansvar. P2P kan deaktiveres når som he
     <string name="settings_playback_subtitle_size">Undertekststørrelse</string>
     <string name="settings_playback_subtitle_strip_sdh">Fjern SDH-undertekster</string>
     <string name="settings_playback_subtitle_strip_sdh_description">Skjul lydbeskrivelser og taleretiketter fra tekstundertekster.</string>
+    <string name="settings_playback_subtitles_on_rewind">Undertekster ved tilbakespoling</string>
+    <string name="settings_playback_subtitles_on_rewind_description">Når undertekster er av, vises de ved et hopp tilbake på opptil ett minutt til du er tilbake der du var</string>
     <string name="settings_playback_subtitle_text_color">Tekstfarge</string>
     <string name="settings_playback_subtitle_use_forced">Bruk tvungne undertekster</string>
     <string name="settings_playback_subtitle_use_forced_description">Foretrekk tvungne undertekster når lyden matcher undertekstspråket; hvis utilgjengelig, velg ingenting.</string>
@@ -2350,4 +2352,8 @@ Du bruker denne funksjonen helt på eget ansvar. P2P kan deaktiveres når som he
     <string name="notflix_config_import_error">No se pudo importar la configuración</string>
     <string name="notflix_config_import_hint">Pega una copia JSON de preferencias de Notflix.</string>
     <string name="notflix_config_import_action">Importar</string>
+    <string name="addons_tracking_consent_title">Sporingstillegg</string>
+    <string name="addons_tracking_consent_body">%1$s er et sporingstillegg. Notflix sender det aktiviteten din: hva du spiller av, setter på pause og stopper med avspillingsposisjonen, hva du legger til i eller fjerner fra biblioteket, og hva du markerer som sett eller usett. Disse dataene forlater Notflix og håndteres av utvikleren av tillegget og tjenesten det kobler til.</string>
+    <string name="addons_tracking_consent_checkbox">Jeg godtar å dele aktiviteten og biblioteket mitt med dette tillegget</string>
+    <string name="settings_meta_hero_trailer_playback_description_direct_only">Spill av en forhåndsvisning av traileren for valgt innhold når den finnes. Krever et meta-tillegg med direkte trailerlenker; YouTube-trailere støttes ikke i denne versjonen.</string>
 </resources>

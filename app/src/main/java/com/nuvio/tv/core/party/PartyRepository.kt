@@ -74,6 +74,17 @@ class PartyRepository @Inject constructor(
     val events: SharedFlow<PartyEvent> = _events.asSharedFlow()
 
     private val _notices = MutableSharedFlow<PartyNotice>(extraBufferCapacity = 8)
+
+    private val _overlay = MutableSharedFlow<PartyOverlayItem>(extraBufferCapacity = 32)
+    val overlay: SharedFlow<PartyOverlayItem> = _overlay.asSharedFlow()
+
+    // "Cinema mode": hides chat and reactions over the video. Kept for the app session.
+    private val _cinemaMode = MutableStateFlow(false)
+    val cinemaMode: StateFlow<Boolean> = _cinemaMode.asStateFlow()
+
+    fun setCinemaMode(enabled: Boolean) {
+        _cinemaMode.value = enabled
+    }
     val notices: SharedFlow<PartyNotice> = _notices.asSharedFlow()
 
     private val _sharedStream = MutableStateFlow<PartyStream?>(null)
@@ -386,6 +397,18 @@ class PartyRepository @Inject constructor(
                     ?.let { decode(it, PartyStream.serializer()) }
                     ?.takeIf { isShareableStreamUrl(it.url) }
             }
+            "chat" -> {
+                val body = payload.string("body")?.trim()?.take(CHAT_OVERLAY_LIMIT)?.takeIf { it.isNotEmpty() } ?: return
+                val name = payload.string("name")?.takeIf { it.isNotBlank() }
+                    ?: payload.string("member_id")?.let { party.member(it)?.displayName }
+                    .orEmpty()
+                _overlay.tryEmit(PartyOverlayItem.Chat(name, body))
+            }
+            PARTY_REACTION_EVENT -> payload.string("emoji")
+                ?.takeIf { it in PARTY_REACTIONS }
+                ?.let { _overlay.tryEmit(PartyOverlayItem.Reaction(it)) }
+            // A companion phone linked to this seat asks this screen to pause.
+            PARTY_PAUSE_EVENT -> if (payload.string("member_id") == party.memberId) _events.tryEmit(PartyEvent.PauseRequested)
         }
     }
 
@@ -716,6 +739,7 @@ class PartyRepository @Inject constructor(
         val WAIT_LIMIT = 15.seconds
         val CLOCK_SAMPLE_GAP = 0.4.seconds
         const val CLOCK_SAMPLES = 4
+        const val CHAT_OVERLAY_LIMIT = 200
     }
 }
 

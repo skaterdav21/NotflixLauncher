@@ -1,4 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="settings_tracking_ratings">रेटिंग</string>
+    <string name="rating_rate">रेट करें</string>
+    <string name="rating_your_rating">आपकी रेटिंग</string>
+    <string name="rating_rate_episode">एपिसोड रेट करें</string>
+    <string name="rating_rated">%1$s/10 रेटिंग दी</string>
+    <string name="rating_value">10 में से %1$s</string>
+    <string name="rating_syncs_to">%1$s में सिंक होता है</string>
+    <string name="rating_saved">रेटिंग सेव हो गई</string>
+    <string name="rating_removed">रेटिंग हटा दी गई</string>
+    <string name="rating_failed">%1$s पर आपकी रेटिंग अपडेट नहीं हो सकी</string>
+    <string name="settings_tracking_ratings_description">आपकी रेटिंग कहाँ सेव होती हैं और कहाँ से दिखती हैं</string>
+    <string name="settings_tracking_ratings_picker_subtitle">टाइटल को उनके जानकारी पेज से रेट करें। आपकी रेटिंग उसी सेवा में सेव होती हैं और वहीं से दिखती हैं जिसे आप चुनते हैं।</string>
+    <string name="settings_tracking_ratings_off_description">रेट बटन छुपाएँ।</string>
+    <string name="settings_tracking_ratings_simkl_description">फ़िल्मों और शो को रेट करें। जो टाइटल आपकी Simkl सूचियों में नहीं है, उसे रेट करने पर वह उनमें जुड़ जाता है।</string>
+    <string name="settings_tracking_ratings_mdblist_description">फ़िल्में, शो और एपिसोड रेट करें।</string>
 </resources>

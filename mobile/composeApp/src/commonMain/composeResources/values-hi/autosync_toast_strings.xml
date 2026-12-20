@@ -7,4 +7,5 @@
     <string name="autosync_status_no_fit">मेल न खाए</string>
     <string name="autosync_status_no_reference">कोई एम्बेडेड सबटाइटल नहीं</string>
     <string name="autosync_status_failed">विफल</string>
+    <string name="autosync_label_synced">ऑटो सिंक हुआ</string>
 </resources>

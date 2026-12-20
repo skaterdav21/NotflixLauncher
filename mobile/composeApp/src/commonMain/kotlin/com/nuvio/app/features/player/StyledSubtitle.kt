@@ -33,8 +33,8 @@ import androidx.compose.ui.unit.sp
 
 @Composable
 internal fun StyledSubtitleOverlay(text: String, style: SubtitleStyleState, modifier: Modifier = Modifier) {
+    val cleanText = SubtitleBraceCommentSanitizer.strip(text) ?: return
     val fontFamily = rememberSubtitleFontFamily(style.appearance.fontId)
-    if (text.isBlank()) return
     BoxWithConstraints(modifier.fillMaxSize()) {
         val scale = (maxHeight / 360.dp).coerceAtMost(1f)
         Box(
@@ -44,7 +44,7 @@ internal fun StyledSubtitleOverlay(text: String, style: SubtitleStyleState, modi
             ),
             contentAlignment = Alignment.BottomCenter,
         ) {
-            StyledSubtitleText(text, style, scale = scale, fontFamily = fontFamily)
+            StyledSubtitleText(cleanText, style, scale = scale, fontFamily = fontFamily)
         }
     }
 }

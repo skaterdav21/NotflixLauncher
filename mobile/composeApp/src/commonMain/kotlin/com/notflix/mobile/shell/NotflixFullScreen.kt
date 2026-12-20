@@ -1,12 +1,17 @@
 package com.notflix.mobile.shell
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusGroup
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -18,14 +23,16 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Surface
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -43,6 +50,7 @@ import androidx.compose.ui.unit.sp
 import com.notflix.mobile.appearance.NotflixColors
 import com.nuvio.app.core.ui.NuvioScreenHeader
 import com.nuvio.app.core.ui.PlatformBackHandler
+import com.nuvio.app.isIos
 import com.notflix.mobile.streams.NotflixProfileContext
 import com.notflix.mobile.streams.StreamAutoPlayPriorityConfig
 
@@ -55,7 +63,14 @@ internal class NotflixEditorDraft<T>(val initial: T) {
     fun isCurrent(): Boolean = context.isCurrent()
 }
 
-/** The screens open right now, drawn by [NotflixFullScreenHost] over the whole app (last on top). */
+/** Per-host stack of open [NotflixFullScreen]s so multiple iOS UIViewControllers never collide. */
+internal class NotflixFullScreenStack {
+    val open = mutableStateListOf<NotflixFullScreens.Entry>()
+}
+
+internal val LocalNotflixFullScreenStack = staticCompositionLocalOf<NotflixFullScreenStack?> { null }
+
+/** Fallback stack for standalone tests that compose [NotflixFullScreenHost] without [NotflixTheme]. */
 internal object NotflixFullScreens {
     class Entry(val content: @Composable () -> Unit)
 
@@ -68,15 +83,14 @@ internal object NotflixFullScreens {
  */
 @Composable
 fun NotflixFullScreenHost() {
-    NotflixFullScreens.open.forEach { entry -> key(entry) { entry.content() } }
+    val list = LocalNotflixFullScreenStack.current?.open ?: NotflixFullScreens.open
+    list.forEach { entry -> key(entry) { entry.content() } }
 }
 
 /**
  * A page of its own over the whole screen, with ← to go back (promoter's rule: lists and settings with
  * several options are screens, not pop-ups). ←, the system Back and the back gesture call [onBack].
  * The caller keeps it open by composing it; it closes when the caller stops composing it.
- * shortcut: a layer over the app, not a route in Nuvio's navigation, so no Nuvio file is touched; move
- * it to a route if it ever needs deep links or to survive the app being killed.
  */
 @Composable
 fun NotflixFullScreen(
@@ -86,50 +100,65 @@ fun NotflixFullScreen(
 ) {
     val settings = com.notflix.mobile.settings.LocalNotflixSettingsFrame.current
     val settingsRoute = settings?.route
+    val targetList = LocalNotflixFullScreenStack.current?.open ?: NotflixFullScreens.open
     val currentTitle by rememberUpdatedState(title)
     val currentOnBack by rememberUpdatedState(onBack)
     val currentContent by rememberUpdatedState(content)
     val entry = remember {
         NotflixFullScreens.Entry {
             if (settings?.active == false) return@Entry
+            val useFocusTrap = settings != null && !isIos
             val pageFocus = remember { FocusRequester() }
-            DisposableEffect(pageFocus) {
-                settings?.modalFocus?.add(pageFocus)
-                onDispose { settings?.modalFocus?.remove(pageFocus) }
+            DisposableEffect(pageFocus, useFocusTrap) {
+                if (useFocusTrap) settings?.modalFocus?.add(pageFocus)
+                onDispose { if (useFocusTrap) settings?.modalFocus?.remove(pageFocus) }
             }
-            LaunchedEffect(pageFocus) {
-                if (settings != null) { withFrameNanos { }; runCatching { pageFocus.requestFocus() } }
+            LaunchedEffect(pageFocus, useFocusTrap) {
+                if (useFocusTrap) { withFrameNanos { }; runCatching { pageFocus.requestFocus() } }
             }
             PlatformBackHandler(enabled = true) { currentOnBack() }
-            // Surface gives the text its light colour and stops touches reaching the app underneath.
-            Surface(Modifier.fillMaxSize(), color = NotflixColors.Background, contentColor = NotflixColors.Text) {
-                Column(
+            // Keep the backdrop touch-blocker as a sibling behind the scrollable Column so
+            // iOS/iPadOS touch scrolling inside LazyColumn / verticalScroll is never intercepted.
+            Box(Modifier.fillMaxSize().background(NotflixColors.Background)) {
+                Box(
                     Modifier
-                        .fillMaxSize()
-                        .then(if (settings == null) Modifier else Modifier
-                            .focusRequester(pageFocus)
-                            .focusProperties { onExit = { cancelFocusChange() } }
-                            .focusGroup())
-                        .windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))
-                        .testTag("notflix-full-screen"),
-                ) {
-                    androidx.compose.runtime.CompositionLocalProvider(
-                        com.nuvio.app.navigation.LocalUseNativeNavigation provides
-                            (settings == null && com.nuvio.app.navigation.LocalUseNativeNavigation.current),
+                        .matchParentSize()
+                        .clickable(
+                            interactionSource = remember { MutableInteractionSource() },
+                            indication = null,
+                            onClick = {},
+                        ),
+                )
+                CompositionLocalProvider(LocalContentColor provides NotflixColors.Text) {
+                    Column(
+                        Modifier
+                            .fillMaxSize()
+                            .then(if (!useFocusTrap) Modifier else Modifier
+                                .focusRequester(pageFocus)
+                                .focusProperties { onExit = { cancelFocusChange() } }
+                                .focusGroup())
+                            .windowInsetsPadding(WindowInsets.statusBars.only(WindowInsetsSides.Top))
+                            .windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))
+                            .testTag("notflix-full-screen"),
                     ) {
-                        NuvioScreenHeader(title = currentTitle, onBack = { currentOnBack() }, modifier = Modifier.padding(horizontal = 16.dp))
+                        CompositionLocalProvider(
+                            com.nuvio.app.navigation.LocalUseNativeNavigation provides
+                                (settings == null && com.nuvio.app.navigation.LocalUseNativeNavigation.current),
+                        ) {
+                            NuvioScreenHeader(title = currentTitle, onBack = { currentOnBack() }, modifier = Modifier.padding(horizontal = 16.dp))
+                        }
+                        currentContent()
                     }
-                    currentContent()
                 }
             }
         }
     }
-    DisposableEffect(entry, settings, settingsRoute) {
+    DisposableEffect(entry, targetList, settings, settingsRoute) {
         settings?.let { it.openLayers++ }
-        NotflixFullScreens.open.add(entry)
+        targetList.add(entry)
         onDispose {
             settings?.let { it.openLayers-- }
-            NotflixFullScreens.open.remove(entry)
+            targetList.remove(entry)
             if (settings != null && settingsRoute != null && settings.route == settingsRoute) settings.restoreAfterOverlay(settingsRoute)
         }
     }
@@ -168,7 +197,11 @@ fun <T> NotflixChoiceScreen(
                 runCatching { selectedFocus.requestFocus() }
             }
         }
-        LazyColumn(Modifier.fillMaxSize(), state = listState) {
+        LazyColumn(
+            Modifier.weight(1f).fillMaxWidth(),
+            state = listState,
+            contentPadding = PaddingValues(bottom = 32.dp),
+        ) {
             items(options.size) { index ->
                 val option = options[index]
                 val isSelected = option == selected

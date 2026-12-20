@@ -6,4 +6,6 @@
     <string name="notflix_trailers_empty">अभी कोई ट्रेलर नहीं है। बाद में फिर कोशिश करें।</string>
     <string name="notflix_trailers_sound_on">आवाज़</string>
     <string name="notflix_trailers_sound_off">म्यूट</string>
+    <string name="notflix_floating_nav_bar_title">फ़्लोटिंग नेविगेशन बार</string>
+    <string name="notflix_floating_nav_bar_desc">नीचे Netflix जैसा पारदर्शी फ़्लोटिंग ग्लास बार</string>
 </resources>

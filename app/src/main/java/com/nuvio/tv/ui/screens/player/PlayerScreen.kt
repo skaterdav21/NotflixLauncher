@@ -195,6 +195,7 @@ import com.nuvio.tv.core.party.PartySync
 import com.nuvio.tv.ui.screens.party.ConfirmDialog
 import com.nuvio.tv.ui.screens.party.PartyPanel
 import com.nuvio.tv.ui.screens.party.PartyStatusPill
+import com.nuvio.tv.ui.screens.party.PartyWatchOverlay
 import com.nuvio.tv.core.player.PlayerWindowBackdrop
 import com.nuvio.tv.ui.util.keepLtr
 import com.nuvio.tv.ui.util.localizeEpisodeTitle
@@ -336,6 +337,7 @@ fun PlayerScreen(
     val partyAvailable by viewModel.party.available.collectAsState()
     val partyCanUse by viewModel.party.canUse.collectAsState()
     val partyProfile by viewModel.party.profile.collectAsState()
+    val partyCinemaMode by viewModel.party.cinemaMode.collectAsState()
     var partyNotice by remember { mutableStateOf<PartyNotice?>(null) }
     LaunchedEffect(Unit) {
         viewModel.party.notices.collectLatest { next ->
@@ -2037,6 +2039,7 @@ fun PlayerScreen(
                     .padding(top = 28.dp)
                     .then(playerControlsDim)
             )
+            if (uiState.error == null) PartyWatchOverlay(repository = viewModel.party)
         }
 
         AnimatedVisibility(
@@ -2295,6 +2298,8 @@ fun PlayerScreen(
                     onRemove = { member -> viewModel.party.removeMember(member.id) },
                     onHostOnlyChange = { enabled -> viewModel.party.setHostOnly(enabled) },
                     onSharingChange = { enabled -> viewModel.party.setSharing(enabled) },
+                    cinemaMode = partyCinemaMode,
+                    onCinemaModeChange = { enabled -> viewModel.party.setCinemaMode(enabled) },
                     behindMs = if (uiState.partyBehind) uiState.partyBehindMs ?: 0L else null,
                     onCatchUp = {
                         viewModel.catchUpParty()

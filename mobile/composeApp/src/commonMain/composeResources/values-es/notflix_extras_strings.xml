@@ -63,13 +63,29 @@
 
     <!-- Descargas inteligentes -->
     <string name="extras_smart_downloads_title">Descargas inteligentes</string>
-    <string name="extras_smart_downloads_desc">Borra episodios vistos y descarga el siguiente por Wi-Fi</string>
+    <string name="extras_smart_downloads_desc">Descarga el siguiente episodio al ver uno descargado y borra los ya vistos</string>
     <string name="extras_smart_downloads_auto_delete">Borrar episodios ya vistos</string>
     <string name="extras_smart_downloads_wifi_only">Solo por Wi-Fi</string>
     <string name="extras_smart_downloads_cap">Límite de espacio: %1$d GB</string>
+    <string name="extras_smart_downloads_cap_unlimited">Límite de espacio: Sin límite</string>
     <string name="extras_smart_downloads_used">En uso: %1$s</string>
+    <string name="extras_smart_downloads_next_queued">Descargas inteligentes: S%1$02dE%2$02d en cola</string>
     <string name="extras_download_season">Descargar T%1$d</string>
+    <string name="extras_download_season_title">Descargar temporada %1$d</string>
+    <string name="extras_download_season_unwatched_only">Solo episodios sin ver</string>
+    <string name="extras_download_season_auto_match">Elegir el mejor enlace automáticamente</string>
+    <string name="extras_download_season_pick_group">O elige un enlace / grupo de referencia (%1$s)</string>
+    <string name="extras_download_season_loading_sources">Buscando fuentes descargables…</string>
+    <string name="extras_download_season_progress">Encolando T%1$d: %2$d / %3$d…</string>
+    <string name="extras_download_season_all_downloaded">Todos los episodios seleccionados ya están descargados</string>
     <string name="extras_download_season_queued">En cola %1$d episodios para descargar</string>
+    <string name="extras_download_season_queued_with_skipped">%1$d episodios en cola (%2$d sin enlace descargable)</string>
+    <string name="extras_download_season_none_found">No se encontraron enlaces descargables para esta temporada</string>
+    <string name="extras_download_season_start">Descargar %1$d episodios (auto)</string>
+    <string name="extras_download_location_title">Ubicación de descargas</string>
+    <string name="extras_download_location_internal">Almacenamiento interno</string>
+    <string name="extras_download_location_sd">Tarjeta SD</string>
+    <string name="extras_download_location_free">%1$s libres</string>
 
     <!-- Recordatorios de estreno -->
     <string name="extras_remind_me">Avísame</string>

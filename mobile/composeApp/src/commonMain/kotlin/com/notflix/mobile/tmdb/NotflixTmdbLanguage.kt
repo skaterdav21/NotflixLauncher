@@ -76,6 +76,25 @@ fun notflixTrailerFallbackLanguage(requested: String): String? =
             !requested.substringBefore('-').equals("en", ignoreCase = true)
     }
 
+private val LATIN_AMERICAN_REGIONS = setOf(
+    "MX", "AR", "CO", "CL", "PE", "VE", "EC", "GT", "CU", "BO", "DO", "HN", "PY", "SV", "NI", "CR", "PA", "UY", "PR", "US", "419",
+)
+
+/**
+ * 0: the region of [language] ("es-MX"), 1: another Latin American country when that is the
+ * preference, 2: anything else. Keeps Castilian trailers behind the Latin American ones.
+ */
+fun trailerRegionRank(region: String?, language: String): Int {
+    val wanted = language.replace('_', '-').substringAfter('-', "").uppercase().takeIf { it.isNotEmpty() } ?: return 2
+    val candidate = region?.trim()?.uppercase() ?: return 2
+    return when {
+        candidate == wanted -> 0
+        language.startsWith("es", ignoreCase = true) && wanted in LATIN_AMERICAN_REGIONS &&
+            candidate in LATIN_AMERICAN_REGIONS -> 1
+        else -> 2
+    }
+}
+
 /** The trailer to play first: the app language, then English, then whatever there is (order kept). */
 fun preferredTrailerOrder(trailers: List<MetaTrailer>, appLanguage: String): List<MetaTrailer> {
     val wanted = appLanguage.substringBefore('-').lowercase()

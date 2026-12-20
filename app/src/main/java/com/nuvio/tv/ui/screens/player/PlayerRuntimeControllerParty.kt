@@ -214,7 +214,11 @@ internal fun PlayerRuntimeController.bindParty() {
     }
     scope.launch {
         party.events.collect { event ->
-            if (event is PartyEvent.MediaChanged) handlePartyMediaChange(event.media)
+            when (event) {
+                is PartyEvent.MediaChanged -> handlePartyMediaChange(event.media)
+                PartyEvent.PauseRequested -> if (isPartySynced && isPlaybackCurrentlyPlaying()) onEvent(PlayerEvent.OnPlayPause)
+                else -> Unit
+            }
         }
     }
 }

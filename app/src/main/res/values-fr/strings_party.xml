@@ -75,4 +75,7 @@
     <string name="party_invite_share">Ou partagez le code. Vos amis peuvent le saisir dans Watch party sur n’importe quelle application Notflix.</string>
     <string name="party_invite_qr">Code QR d’invitation à la watch party</string>
     <string name="party_phone_chat_note">Ouvrez la watch party sur votre téléphone avec ce profil pour discuter.</string>
+    <string name="party_pause_requested">Mis en pause depuis votre téléphone</string>
+    <string name="party_cinema_mode_title">Mode cinéma</string>
+    <string name="party_cinema_mode_description">Masque le chat et les réactions de la watch party sur la vidéo.</string>
 </resources>

@@ -58,8 +58,10 @@ fun handleAppUrl(url: String) {
             com.notflix.mobile.companion.NotflixTvCompanionClient.savePairing(companion.hostPort, companion.code)
             return
         }
-        AppDeepLinkRepository.handleUrl(normalizedUrl)
-        return
+        if (parseOfflinePairing(normalizedUrl) != null) {
+            AppDeepLinkRepository.handleUrl(normalizedUrl)
+            return
+        }
     }
     if (infusePlaybackCallbacks.handleUrl(normalizedUrl)) return
 
@@ -72,16 +74,19 @@ fun buildMetaDeepLinkUrl(
     type: String,
     id: String,
 ): String = buildString {
-    append("nuvio://meta?type=")
+    append("$APP_URL_SCHEME://meta?type=")
     append(type.trim().encodeURLParameter())
     append("&id=")
     append(id.trim().encodeURLParameter())
 }
 
-fun buildDownloadsDeepLinkUrl(): String = "nuvio://downloads"
+fun buildDownloadsDeepLinkUrl(): String = "$APP_URL_SCHEME://downloads"
+
+// Notflix's own scheme: nuvio:// belongs to Nuvio, which can be installed on the same device.
+const val APP_URL_SCHEME = "notflix"
 
 internal fun parseAppDeepLink(url: String): AppDeepLink? {
-    if (url.startsWith("notflix:")) return parseOfflinePairing(url)?.let(AppDeepLink::OfflineTransfer)
+    parseOfflinePairing(url)?.let { return AppDeepLink.OfflineTransfer(it) }
     val parsedUrl = runCatching { Url(url) }.getOrNull() ?: return null
     val scheme = parsedUrl.protocol.name.lowercase()
     if (scheme == "stremio") {
@@ -96,7 +101,8 @@ internal fun parseAppDeepLink(url: String): AppDeepLink? {
     if (scheme == "https") {
         return if (host == "nuvio.tv" && pathSegments.firstOrNull() == "party") partyDeepLink(pathSegments.getOrNull(1)) else null
     }
-    if (scheme != "nuvio") return null
+    // nuvio:// still parses for links made by older Notflix builds.
+    if (scheme != APP_URL_SCHEME && scheme != "nuvio") return null
 
     return when (host) {
         "meta" -> {

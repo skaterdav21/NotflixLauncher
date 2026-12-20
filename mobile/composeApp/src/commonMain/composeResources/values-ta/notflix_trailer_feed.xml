@@ -6,4 +6,6 @@
     <string name="notflix_trailers_empty">இப்போது டிரெய்லர்கள் இல்லை. பின்னர் முயலுங்கள்.</string>
     <string name="notflix_trailers_sound_on">ஒலி</string>
     <string name="notflix_trailers_sound_off">முடக்கப்பட்டது</string>
+    <string name="notflix_floating_nav_bar_title">மிதக்கும் வழிசெலுத்தல் பட்டி</string>
+    <string name="notflix_floating_nav_bar_desc">கீழே Netflix பாணியிலான ஒளிபுகும் மிதக்கும் கண்ணாடிப் பட்டி</string>
 </resources>

@@ -83,4 +83,11 @@
     <string name="party_chat_new_messages">Nove poruke</string>
     <string name="party_companion_chatting_as">Razgovarate kao %1$s</string>
     <string name="party_companion_seat_left">Vaš drugi uređaj napustio je zajedničko gledanje.</string>
+    <string name="party_pause_requested">Pauzirano s telefona</string>
+    <string name="party_quick_pause">Brza pauza</string>
+    <string name="party_quick_pause_sent">Pauza poslana na vaš zaslon</string>
+    <string name="party_sync_ok">Sinkronizirano ✓</string>
+    <string name="party_sync_adjusting">Usklađivanje…</string>
+    <string name="party_sync_buffering">%1$s učitava</string>
+    <string name="party_share_invite">Podijeli pozivnicu</string>
 </resources>

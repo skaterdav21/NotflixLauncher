@@ -1175,6 +1175,8 @@
     <string name="settings_playback_subtitle_size">سب ٹائٹل سائز</string>
     <string name="settings_playback_subtitle_strip_sdh">SDH سب ٹائٹلز صاف کریں</string>
     <string name="settings_playback_subtitle_strip_sdh_description">متنی سب ٹائٹلز سے آواز کی وضاحتیں اور speaker labels چھپائیں۔</string>
+    <string name="settings_playback_subtitles_on_rewind">پیچھے جانے پر سب ٹائٹل</string>
+    <string name="settings_playback_subtitles_on_rewind_description">سب ٹائٹل بند ہوں تو ایک منٹ تک پیچھے جانے پر وہ تب تک دکھائی دیتے ہیں جب تک آپ پہلی جگہ پر واپس نہ آ جائیں</string>
     <string name="settings_playback_subtitle_text_color">متن کا رنگ</string>
     <string name="settings_playback_subtitle_use_forced">Forced Subtitles استعمال کریں</string>
     <string name="settings_playback_subtitle_use_forced_description">جب آڈیو اور سب ٹائٹل کی زبان ایک ہو تو forced subtitles کو ترجیح دیں؛ دستیاب نہ ہوں تو کچھ منتخب نہ کریں۔</string>
@@ -2376,4 +2378,8 @@
     <string name="notflix_config_import_error">No se pudo importar la configuración</string>
     <string name="notflix_config_import_hint">Pega una copia JSON de preferencias de Notflix.</string>
     <string name="notflix_config_import_action">Importar</string>
+    <string name="addons_tracking_consent_title">ٹریکنگ ایڈ آن</string>
+    <string name="addons_tracking_consent_body">%1$s ایک ٹریکنگ ایڈ آن ہے۔ Notflix اسے آپ کی سرگرمی بھیجے گا: آپ کیا چلاتے، روکتے اور بند کرتے ہیں اور اس کی جگہ، اپنی لائبریری میں کیا شامل کرتے یا ہٹاتے ہیں، اور کسے دیکھا ہوا یا نہ دیکھا ہوا نشان زد کرتے ہیں۔ یہ ڈیٹا Notflix سے باہر جاتا ہے اور اسے ایڈ آن کا ڈویلپر اور وہ سروس سنبھالتی ہے جس سے یہ جڑتا ہے۔</string>
+    <string name="addons_tracking_consent_checkbox">میں اپنی دیکھنے کی سرگرمی اور لائبریری اس ایڈ آن کے ساتھ شیئر کرنے پر متفق ہوں</string>
+    <string name="settings_meta_hero_trailer_playback_description_direct_only">جب دستیاب ہو تو منتخب مواد کا ٹریلر پیش نظارہ چلائیں۔ براہ راست ٹریلر لنکس دینے والا میٹا ایڈ آن درکار ہے؛ اس ورژن میں YouTube ٹریلرز کی سہولت نہیں ہے۔</string>
 </resources>

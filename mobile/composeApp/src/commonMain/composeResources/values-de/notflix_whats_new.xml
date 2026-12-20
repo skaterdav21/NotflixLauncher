@@ -5,11 +5,11 @@
     <string name="notflix_tv_whats_new_version">Version %1$s</string>
     <string name="notflix_tv_whats_new_ack">Verstanden</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Kontext-Hilfe (i) in den Einstellungen: Tippe auf das Info-Symbol einer Option, um eine kurze Erklärung zu sehen.</item>
-        <item>„Nächste Folge“-Countdown wie bei Netflix: startet sofort mit 5-Sekunden-Balken während die Quelle parallel geladen wird und springt beim Tippen sofort weiter.</item>
-        <item>Schlauere Abspann-Erkennung über Kapitel, Dialogende in Untertiteln und Laufzeit.</item>
-        <item>Direktsuche durch Einfügen eines IMDb-Links oder einer tt...-ID.</item>
-        <item>Eigene Poster (BetterPoster, RPDB) gelten jetzt auch für „Für dich“, „Top 10“ und „Meine Liste“.</item>
-        <item>Feinschliff und Optimierung: kein überlappendes „Outro überspringen“ mehr über „Nächste Folge“ und geringere Last bei der Wiedergabe.</item>
+        <item>Smarte Downloads: Schaust du eine heruntergeladene Folge, lädt die nächste von selbst herunter (nur im WLAN).</item>
+        <item>Lade eine ganze Staffel auf einmal herunter und speichere Downloads auf der SD-Karte.</item>
+        <item>Schlauere Suche: findet, was du meinst, auch mit Tippfehlern, ohne Akzente oder Satzzeichen.</item>
+        <item>Untertitel beim Zurückspulen (optional), und Übersetzernotizen in geschweiften Klammern werden nicht mehr angezeigt.</item>
+        <item>Optionale schwebende untere Leiste und Zoomen mit zwei Fingern im Player.</item>
+        <item>Simkl-Anmeldung behoben, und Notflix funktioniert jetzt neben Nuvio.</item>
     </string-array>
 </resources>

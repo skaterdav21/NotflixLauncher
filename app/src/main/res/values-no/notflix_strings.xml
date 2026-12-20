@@ -189,12 +189,12 @@
     <string name="notflix_whats_new_about_title">Nyheter i denne versjonen</string>
     <string name="notflix_whats_new_about_subtitle">Se endringene i versjon %1$s</string>
     <string-array name="notflix_whats_new_items">
-        <item>Contextual help panel in Settings: see a clear explanation for every option as you move with the remote.</item>
-        <item>External .ttf and .otf subtitle fonts: import and pick your own fonts in Playback settings (ExoPlayer and MPV).</item>
-        <item>Smarter end-of-episode credits detection (chapters, subtitles, and runtime fallback) with live countdown on Next Episode.</item>
-        <item>Search directly by pasting an IMDb link or tt... ID.</item>
-        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
-        <item>Fixes for Season selector focus, resuming movies from Continue Watching, and Ambient Mode catalogs.</item>
+        <item>Smartere søk: finner det du mener, selv med skrivefeil, uten aksenter eller tegnsetting.</item>
+        <item>Undertekster ved tilbakespoling (valgfritt): ser du uten undertekster og spoler tilbake, vises de bare for den biten.</item>
+        <item>Renere undertekster: oversetterens notater i krøllparenteser og løse tagger vises ikke lenger.</item>
+        <item>TrueHD-lyd lukker ikke lenger appen på 32-biters TV-er, pluss bedre støtte for MKV, DTS og M2TS.</item>
+        <item>Skjermene for å opprette og redigere profiler er fikset: Lagre og Avbryt er alltid synlige.</item>
+        <item>Oppdatert mpv-spiller, Premiumize-pålogging med API-nøkkel og mer stabil avspilling.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Notflix-nøkkel</string>
     <string name="notflix_tmdb_attribution">Dette produktet bruker TMDB API, men er ikke godkjent eller sertifisert av TMDB.</string>

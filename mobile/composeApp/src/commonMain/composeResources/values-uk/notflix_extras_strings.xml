@@ -87,4 +87,20 @@
     <string name="notflix_show_for_you_desc">Рекомендації на основі того, що ви дивитеся, на головній</string>
     <string name="notflix_custom_poster_title">Власне джерело постерів</string>
     <string name="parental_age_rating">Віковий рейтинг</string>
+    <string name="extras_smart_downloads_cap_unlimited">Ліміт місця: Без обмежень</string>
+    <string name="extras_smart_downloads_next_queued">Розумні завантаження: S%1$02dE%2$02d додано в чергу</string>
+    <string name="extras_download_season_title">Завантажити сезон %1$d</string>
+    <string name="extras_download_season_unwatched_only">Лише непереглянуті серії</string>
+    <string name="extras_download_season_auto_match">Автоматично вибирати найкраще посилання для кожної серії</string>
+    <string name="extras_download_season_pick_group">Або виберіть посилання / групу-зразок (%1$s)</string>
+    <string name="extras_download_season_loading_sources">Пошук джерел для завантаження…</string>
+    <string name="extras_download_season_progress">Сезон %1$d додається в чергу: %2$d / %3$d…</string>
+    <string name="extras_download_season_all_downloaded">Усі вибрані серії вже завантажено</string>
+    <string name="extras_download_season_queued_with_skipped">У черзі серій: %1$d (без посилання для завантаження: %2$d)</string>
+    <string name="extras_download_season_none_found">Для цього сезону не знайдено посилань для завантаження</string>
+    <string name="extras_download_season_start">Автоматично завантажити серій: %1$d</string>
+    <string name="extras_download_location_title">Місце завантажень</string>
+    <string name="extras_download_location_internal">Внутрішня пам'ять</string>
+    <string name="extras_download_location_sd">SD-карта</string>
+    <string name="extras_download_location_free">Вільно: %1$s</string>
 </resources>

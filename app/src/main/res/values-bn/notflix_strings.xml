@@ -189,12 +189,12 @@
     <string name="notflix_whats_new_about_title">এই সংস্করণে নতুন</string>
     <string name="notflix_whats_new_about_subtitle">সংস্করণ %1$s-এর পরিবর্তন দেখুন</string>
     <string-array name="notflix_whats_new_items">
-        <item>Contextual help panel in Settings: see a clear explanation for every option as you move with the remote.</item>
-        <item>External .ttf and .otf subtitle fonts: import and pick your own fonts in Playback settings (ExoPlayer and MPV).</item>
-        <item>Smarter end-of-episode credits detection (chapters, subtitles, and runtime fallback) with live countdown on Next Episode.</item>
-        <item>Search directly by pasting an IMDb link or tt... ID.</item>
-        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
-        <item>Fixes for Season selector focus, resuming movies from Continue Watching, and Ambient Mode catalogs.</item>
+        <item>আরও স্মার্ট সার্চ: বানান ভুল বা যতিচিহ্ন ছাড়াও যা খুঁজছেন তা খুঁজে পায়।</item>
+        <item>রিওয়াইন্ডে সাবটাইটেল (ঐচ্ছিক): সাবটাইটেল ছাড়া দেখছেন আর পিছিয়ে গেলেন? শুধু সেই অংশের জন্য চালু হয়।</item>
+        <item>পরিষ্কার সাবটাইটেল: কোঁকড়া বন্ধনীতে অনুবাদকের নোট ও বাড়তি ট্যাগ আর দেখা যায় না।</item>
+        <item>TrueHD অডিও আর 32-বিট টিভিতে অ্যাপ বন্ধ করে না, সঙ্গে MKV, DTS ও M2TS-এর ভালো সমর্থন।</item>
+        <item>প্রোফাইল তৈরি ও সম্পাদনার স্ক্রিন ঠিক করা হয়েছে: সংরক্ষণ ও বাতিল সবসময় দেখা যায়।</item>
+        <item>আপডেট করা mpv প্লেয়ার, API কী দিয়ে Premiumize সাইন-ইন এবং আরও নির্ভরযোগ্য প্লেব্যাক।</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Notflix কী</string>
     <string name="notflix_tmdb_attribution">এই পণ্যটি TMDB API ব্যবহার করে কিন্তু TMDB দ্বারা অনুমোদিত বা প্রত্যয়িত নয়।</string>

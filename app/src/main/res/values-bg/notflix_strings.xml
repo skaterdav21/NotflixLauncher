@@ -189,12 +189,12 @@
     <string name="notflix_whats_new_about_title">Новости в тази версия</string>
     <string name="notflix_whats_new_about_subtitle">Вижте промените във версия %1$s</string>
     <string-array name="notflix_whats_new_items">
-        <item>Contextual help panel in Settings: see a clear explanation for every option as you move with the remote.</item>
-        <item>External .ttf and .otf subtitle fonts: import and pick your own fonts in Playback settings (ExoPlayer and MPV).</item>
-        <item>Smarter end-of-episode credits detection (chapters, subtitles, and runtime fallback) with live countdown on Next Episode.</item>
-        <item>Search directly by pasting an IMDb link or tt... ID.</item>
-        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
-        <item>Fixes for Season selector focus, resuming movies from Continue Watching, and Ambient Mode catalogs.</item>
+        <item>По-умно търсене: намира това, което търсите, дори с правописни грешки, без ударения или пунктуация.</item>
+        <item>Субтитри при превъртане назад (по избор): гледате без субтитри и върнете назад? Включват се само за този откъс.</item>
+        <item>По-чисти субтитри: бележките на преводача във фигурни скоби и остатъчните тагове вече не се показват.</item>
+        <item>Аудиото TrueHD вече не затваря приложението на 32-битови телевизори, плюс по-добра поддръжка на MKV, DTS и M2TS.</item>
+        <item>Поправени екрани за създаване и редактиране на профил: „Запази“ и „Отказ“ винаги се виждат.</item>
+        <item>Обновен плейър mpv, вход в Premiumize с API ключ и по-надеждно възпроизвеждане.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Ключ на Notflix</string>
     <string name="notflix_tmdb_attribution">Този продукт използва API на TMDB, но не е одобрен или сертифициран от TMDB.</string>

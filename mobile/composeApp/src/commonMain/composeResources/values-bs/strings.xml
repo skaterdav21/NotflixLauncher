@@ -529,4 +529,10 @@
     <string name="notflix_config_import_error">No se pudo importar la configuración</string>
     <string name="notflix_config_import_hint">Pega una copia JSON de preferencias de Notflix.</string>
     <string name="notflix_config_import_action">Importar</string>
+    <string name="addons_tracking_consent_title">Dodatak za praćenje</string>
+    <string name="addons_tracking_consent_body">%1$s je dodatak za praćenje. Notflix će mu slati tvoju aktivnost: šta puštaš, pauziraš i zaustavljaš s pozicijom reprodukcije, šta dodaješ u biblioteku ili uklanjaš iz nje i šta označavaš kao gledano ili negledano. Ovi podaci napuštaju Notflix i njima upravljaju programer dodatka i servis na koji se povezuje.</string>
+    <string name="addons_tracking_consent_checkbox">Slažem se da dijelim svoju aktivnost i biblioteku s ovim dodatkom</string>
+    <string name="settings_meta_hero_trailer_playback_description_direct_only">Pušta pregled trejlera za odabrani sadržaj kada postoji. Potreban je meta dodatak koji daje direktne linkove na trejlere; ova verzija ne podržava YouTube trejlere.</string>
+    <string name="settings_playback_subtitles_on_rewind">Titlovi pri vraćanju</string>
+    <string name="settings_playback_subtitles_on_rewind_description">Kada su titlovi isključeni, vraćanje do jedne minute ih prikazuje dok se ne vratiš gdje si bio</string>
 </resources>

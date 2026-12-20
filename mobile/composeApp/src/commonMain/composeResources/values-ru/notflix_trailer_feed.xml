@@ -6,4 +6,6 @@
     <string name="notflix_trailers_empty">Сейчас трейлеров нет. Попробуйте позже.</string>
     <string name="notflix_trailers_sound_on">Звук</string>
     <string name="notflix_trailers_sound_off">Без звука</string>
+    <string name="notflix_floating_nav_bar_title">Плавающая панель навигации</string>
+    <string name="notflix_floating_nav_bar_desc">Полупрозрачная плавающая стеклянная панель внизу в стиле Netflix</string>
 </resources>

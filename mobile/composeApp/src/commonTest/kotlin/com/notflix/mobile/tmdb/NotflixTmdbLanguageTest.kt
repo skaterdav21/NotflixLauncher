@@ -47,4 +47,13 @@ class NotflixTmdbLanguageTest {
     @Test
     fun without_a_build_key_tmdb_stays_off_so_the_app_works_with_the_addons() =
         kotlin.test.assertFalse(notflixTmdbEnabledByDefault(buildKey = ""))
+
+    @Test
+    fun latin_american_trailers_go_before_castilian_ones() {
+        assertEquals(0, trailerRegionRank("MX", "es-MX"))
+        assertEquals(1, trailerRegionRank("AR", "es-MX"))
+        assertEquals(2, trailerRegionRank("ES", "es-MX"))
+        assertEquals(0, trailerRegionRank("ES", "es-ES"))
+        assertEquals(2, trailerRegionRank("MX", "es"))
+    }
 }

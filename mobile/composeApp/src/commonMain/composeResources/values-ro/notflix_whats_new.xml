@@ -5,11 +5,11 @@
     <string name="notflix_tv_whats_new_version">Versiunea %1$s</string>
     <string name="notflix_tv_whats_new_ack">Am înțeles</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Contextual (i) help in Settings: tap the info icon on any option to see what it does.</item>
-        <item>Netflix-style Next Episode countdown: starts immediately with a live 5-second bar while loading sources in parallel, and jumps right away when tapped.</item>
-        <item>Smarter end-of-episode credits detection using chapters, subtitle dialogue end, and runtime fallback.</item>
-        <item>Search directly by pasting an IMDb link or tt... ID.</item>
-        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
-        <item>Playback and UI polish: no overlapping "Skip outro" above "Next episode" and lighter background updates.</item>
+        <item>Descărcări inteligente: când te uiți la un episod descărcat, următorul se descarcă singur (doar pe Wi-Fi).</item>
+        <item>Descarcă un sezon întreg dintr-odată și salvează descărcările pe cardul SD.</item>
+        <item>Căutare mai inteligentă: găsește ce cauți chiar și cu greșeli de tastare, fără diacritice sau punctuație.</item>
+        <item>Subtitrări la derularea înapoi (opțional), iar notele traducătorului între acolade nu mai apar.</item>
+        <item>Bară inferioară plutitoare opțională și zoom cu două degete în player.</item>
+        <item>Conectarea la Simkl reparată, iar Notflix funcționează acum alături de Nuvio.</item>
     </string-array>
 </resources>

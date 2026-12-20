@@ -87,4 +87,20 @@
     <string name="notflix_show_for_you_desc">Odporúčania podľa toho, čo pozeráte, na úvodnej obrazovke</string>
     <string name="notflix_custom_poster_title">Vlastný zdroj plagátov</string>
     <string name="parental_age_rating">Veková klasifikácia</string>
+    <string name="extras_smart_downloads_cap_unlimited">Limit úložiska: Bez obmedzenia</string>
+    <string name="extras_smart_downloads_next_queued">Inteligentné sťahovanie: S%1$02dE%2$02d pridané do frontu</string>
+    <string name="extras_download_season_title">Stiahnuť sériu %1$d</string>
+    <string name="extras_download_season_unwatched_only">Len nevidené diely</string>
+    <string name="extras_download_season_auto_match">Automaticky vybrať najlepší odkaz pre každý diel</string>
+    <string name="extras_download_season_pick_group">Alebo vyber referenčný odkaz / skupinu (%1$s)</string>
+    <string name="extras_download_season_loading_sources">Hľadajú sa zdroje na stiahnutie…</string>
+    <string name="extras_download_season_progress">Pridávanie série %1$d do frontu: %2$d / %3$d…</string>
+    <string name="extras_download_season_all_downloaded">Všetky vybrané diely sú už stiahnuté</string>
+    <string name="extras_download_season_queued_with_skipped">Vo fronte %1$d dielov (%2$d bez odkazu na stiahnutie)</string>
+    <string name="extras_download_season_none_found">Pre túto sériu sa nenašli odkazy na stiahnutie</string>
+    <string name="extras_download_season_start">Automaticky stiahnuť %1$d dielov</string>
+    <string name="extras_download_location_title">Umiestnenie sťahovania</string>
+    <string name="extras_download_location_internal">Interné úložisko</string>
+    <string name="extras_download_location_sd">SD karta</string>
+    <string name="extras_download_location_free">Voľné: %1$s</string>
 </resources>

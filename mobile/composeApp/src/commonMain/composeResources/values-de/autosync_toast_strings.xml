@@ -7,4 +7,5 @@
     <string name="autosync_status_no_fit">Passt evtl. nicht</string>
     <string name="autosync_status_no_reference">Keine eingebetteten Untertitel</string>
     <string name="autosync_status_failed">Fehlgeschlagen</string>
+    <string name="autosync_label_synced">Automatisch synchronisiert</string>
 </resources>

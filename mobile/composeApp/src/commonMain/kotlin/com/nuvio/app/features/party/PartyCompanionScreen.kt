@@ -1,6 +1,7 @@
 package com.nuvio.app.features.party
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
@@ -28,12 +29,15 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.app.core.ui.DialogButton
+import com.nuvio.app.core.ui.NuvioToastController
 import com.nuvio.app.core.ui.nuvio
 import nuvio.composeapp.generated.resources.Res
 import nuvio.composeapp.generated.resources.action_back
 import nuvio.composeapp.generated.resources.party_companion_chatting_as
 import nuvio.composeapp.generated.resources.party_companion_seat_left
 import nuvio.composeapp.generated.resources.party_error_ended
+import nuvio.composeapp.generated.resources.party_quick_pause
+import nuvio.composeapp.generated.resources.party_quick_pause_sent
 import nuvio.composeapp.generated.resources.party_reconnecting
 import org.jetbrains.compose.resources.stringResource
 
@@ -54,43 +58,62 @@ internal fun PartyCompanionScreen(onBack: () -> Unit) {
 private fun LinkedChat(link: PartyCompanionLink) {
     val tokens = MaterialTheme.nuvio
     val seat = link.seat
-    Column(modifier = Modifier.fillMaxSize()) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 8.dp, bottom = 16.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            if (seat != null) PartyAvatar(member = seat, size = 40.dp)
-            Column(
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(2.dp),
+    val pauseSent = stringResource(Res.string.party_quick_pause_sent)
+    Box(modifier = Modifier.fillMaxSize()) {
+        Column(modifier = Modifier.fillMaxSize()) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 8.dp, bottom = 16.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(
-                    text = stringResource(Res.string.party_companion_chatting_as, seat?.displayName.orEmpty()),
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.SemiBold,
-                    color = tokens.colors.textPrimary,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                Text(
-                    text = if (link.reconnecting) stringResource(Res.string.party_reconnecting) else link.media.displayTitle(),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = if (link.reconnecting) tokens.colors.accent else tokens.colors.textMuted,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                if (seat != null) PartyAvatar(member = seat, size = 40.dp)
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                ) {
+                    Text(
+                        text = stringResource(Res.string.party_companion_chatting_as, seat?.displayName.orEmpty()),
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.SemiBold,
+                        color = tokens.colors.textPrimary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    Text(
+                        text = if (link.reconnecting) stringResource(Res.string.party_reconnecting) else link.media.displayTitle(),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = if (link.reconnecting) tokens.colors.accent else tokens.colors.textMuted,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = 12.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                ReactionBar(onReact = PartyCompanion::sendReaction)
+                DialogButton(
+                    text = stringResource(Res.string.party_quick_pause),
+                    onClick = { if (PartyCompanion.requestPause()) NuvioToastController.show(pauseSent) },
+                    enabled = link.connected,
+                    modifier = Modifier.weight(1f),
                 )
             }
+            PartyChatContent(
+                members = link.members,
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom)),
+            )
         }
-        PartyChatContent(
-            members = link.members,
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxWidth()
-                .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom)),
-        )
+        FloatingReactions()
     }
 }
 

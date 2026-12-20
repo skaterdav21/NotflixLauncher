@@ -5,11 +5,11 @@
     <string name="notflix_tv_whats_new_version">Version %1$s</string>
     <string name="notflix_tv_whats_new_ack">Compris</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Aide contextuelle (i) dans les Paramètres : touchez l’icône d’info sur chaque option pour savoir ce qu’elle fait.</item>
-        <item>Compte à rebours « Épisode suivant » façon Netflix : démarre immédiatement sur 5 s pendant la recherche de source en parallèle et lance tout de suite au toucher.</item>
-        <item>Détection intelligente du générique de fin grâce aux chapitres, à la fin des dialogues des sous-titres et à la durée.</item>
-        <item>Recherche directe en collant un lien IMDb ou un identifiant tt...</item>
-        <item>Les affiches personnalisées (BetterPoster, RPDB) s’appliquent désormais aussi à « Pour vous », « Top 10 » et « Ma liste ».</item>
-        <item>Finitions et optimisation : plus de superposition de « Passer l’outro » au-dessus d’« Épisode suivant » et charge réduite en lecture.</item>
+        <item>Téléchargements intelligents : quand vous regardez un épisode téléchargé, le suivant se télécharge tout seul (Wi-Fi uniquement).</item>
+        <item>Téléchargez une saison entière d’un coup et enregistrez les téléchargements sur la carte SD.</item>
+        <item>Recherche plus intelligente : trouve ce que vous cherchez même avec des fautes, sans accents ni ponctuation.</item>
+        <item>Sous-titres au retour arrière (optionnel), et les notes du traducteur entre accolades ne s’affichent plus.</item>
+        <item>Barre inférieure flottante optionnelle, et pincez pour zoomer dans le lecteur.</item>
+        <item>Connexion Simkl corrigée, et Notflix cohabite désormais avec Nuvio.</item>
     </string-array>
 </resources>

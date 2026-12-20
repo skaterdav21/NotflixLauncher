@@ -75,4 +75,7 @@
     <string name="party_invite_share">Ή μοιραστείτε τον κωδικό. Οι φίλοι μπορούν να τον εισάγουν στο Πάρτι προβολής σε οποιαδήποτε εφαρμογή Notflix.</string>
     <string name="party_invite_qr">Κωδικός QR πρόσκλησης πάρτι προβολής</string>
     <string name="party_phone_chat_note">Ανοίξτε το Πάρτι προβολής στο τηλέφωνό σας με αυτό το προφίλ για συνομιλία.</string>
+    <string name="party_pause_requested">Παύση από το κινητό σας</string>
+    <string name="party_cinema_mode_title">Λειτουργία σινεμά</string>
+    <string name="party_cinema_mode_description">Κρύβει τη συνομιλία και τις αντιδράσεις του πάρτι πάνω από το βίντεο.</string>
 </resources>

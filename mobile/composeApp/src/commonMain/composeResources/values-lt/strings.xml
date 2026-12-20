@@ -441,4 +441,10 @@
     <string name="notflix_config_import_error">No se pudo importar la configuración</string>
     <string name="notflix_config_import_hint">Pega una copia JSON de preferencias de Notflix.</string>
     <string name="notflix_config_import_action">Importar</string>
+    <string name="addons_tracking_consent_title">Sekimo priedas</string>
+    <string name="addons_tracking_consent_body">%1$s yra sekimo priedas. Notflix jam siųs jūsų veiklą: ką paleidžiate, pristabdote ir sustabdote kartu su atkūrimo vieta, ką pridedate į biblioteką ar iš jos šalinate ir ką pažymite kaip žiūrėtą ar nežiūrėtą. Šie duomenys palieka Notflix ir juos tvarko priedo kūrėjas bei paslauga, prie kurios jis jungiasi.</string>
+    <string name="addons_tracking_consent_checkbox">Sutinku dalytis savo veikla ir biblioteka su šiuo priedu</string>
+    <string name="settings_meta_hero_trailer_playback_description_direct_only">Leisti pasirinkto turinio anonso peržiūrą, kai jis yra. Reikia meta priedo, pateikiančio tiesiogines anonsų nuorodas; ši versija nepalaiko YouTube anonsų.</string>
+    <string name="settings_playback_subtitles_on_rewind">Subtitrai atsukus atgal</string>
+    <string name="settings_playback_subtitles_on_rewind_description">Kai subtitrai išjungti, atsukus atgal iki minutės jie rodomi, kol grįšite ten, kur buvote</string>
 </resources>

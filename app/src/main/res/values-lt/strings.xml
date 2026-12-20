@@ -3103,4 +3103,18 @@
     <string name="autosync_status_failed">Nepavyko</string>
     <string name="notflix_direct_play_title">Reproducción directa (Solo Play)</string>
     <string name="notflix_direct_play_sub">Empieza a reproducir al instante al elegir un título. Mantén pulsado para abrir la ficha.</string>
+    <string name="addon_tracking_consent_title">Sekimo priedas</string>
+    <string name="addon_tracking_consent_body">%1$s yra sekimo priedas. Notflix jam siųs jūsų veiklą: ką paleidžiate, pristabdote ir sustabdote kartu su atkūrimo vieta, ką pridedate į biblioteką ar iš jos šalinate ir ką pažymite kaip žiūrėtą ar nežiūrėtą. Šie duomenys palieka Notflix ir juos tvarko priedo kūrėjas bei paslauga, prie kurios jis jungiasi.</string>
+    <string name="addon_tracking_consent_checkbox">Sutinku dalytis savo veikla ir biblioteka su šiuo priedu</string>
+    <string name="addon_tracking_consent_checked">Pažymėta</string>
+    <string name="addon_tracking_consent_unchecked">Nepažymėta</string>
+    <string name="addon_tracking_consent_cancel">Atšaukti</string>
+    <string name="addon_tracking_consent_install">Įdiegti</string>
+    <string name="player_play_without_audio">Leisti be garso</string>
+    <string name="player_audio_unavailable_hint">Šio srauto garso takelio negalima iššifruoti, nes trūksta DRM rakto. Vaizdo įrašą vis tiek galite žiūrėti be garso.</string>
+    <string name="audio_autoplay_trailers_sub_direct_only">Automatiškai leisti anonsus informacijos puslapyje ir po peržiūros. Reikia meta priedo, pateikiančio tiesiogines anonsų nuorodas; ši versija nepalaiko YouTube anonsų.</string>
+    <string name="layout_autoplay_trailer_sub_direct_only">Leisti pasirinkto turinio anonso peržiūrą, kai jis yra. Reikia meta priedo, pateikiančio tiesiogines anonsų nuorodas; ši versija nepalaiko YouTube anonsų.</string>
+    <string name="layout_autoplay_trailer_expanded_sub_direct_only">Leisti anonsą išplėstame fone, kai jis yra. Reikia meta priedo, pateikiančio tiesiogines anonsų nuorodas; ši versija nepalaiko YouTube anonsų.</string>
+    <string name="sub_on_rewind">Subtitrai atsukus atgal</string>
+    <string name="sub_on_rewind_desc">Kai subtitrai išjungti, atsukus atgal iki minutės jie rodomi, kol grįšite ten, kur buvote</string>
 </resources>

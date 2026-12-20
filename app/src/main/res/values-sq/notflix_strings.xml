@@ -189,12 +189,12 @@
     <string name="notflix_whats_new_about_title">Të rejat në këtë version</string>
     <string name="notflix_whats_new_about_subtitle">Shihni ndryshimet e versionit %1$s</string>
     <string-array name="notflix_whats_new_items">
-        <item>Contextual help panel in Settings: see a clear explanation for every option as you move with the remote.</item>
-        <item>External .ttf and .otf subtitle fonts: import and pick your own fonts in Playback settings (ExoPlayer and MPV).</item>
-        <item>Smarter end-of-episode credits detection (chapters, subtitles, and runtime fallback) with live countdown on Next Episode.</item>
-        <item>Search directly by pasting an IMDb link or tt... ID.</item>
-        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
-        <item>Fixes for Season selector focus, resuming movies from Continue Watching, and Ambient Mode catalogs.</item>
+        <item>Kërkim më i zgjuar: gjen atë që kërkoni edhe me gabime shtypi, pa theksa apo shenja pikësimi.</item>
+        <item>Titra kur ktheheni pas (opsionale): po shikoni pa titra dhe ktheheni pas? Ato ndizen vetëm për atë pjesë.</item>
+        <item>Titra më të pastra: shënimet e përkthyesit në kllapa gjarpërushe dhe etiketat e mbetura nuk shfaqen më.</item>
+        <item>Audioja TrueHD nuk e mbyll më aplikacionin në televizorët 32-bit, plus mbështetje më e mirë për MKV, DTS dhe M2TS.</item>
+        <item>Ekranet e krijimit dhe redaktimit të profilit u rregulluan: Ruaj dhe Anulo janë gjithmonë të dukshme.</item>
+        <item>Luajtës mpv i përditësuar, hyrje në Premiumize me çelës API dhe luajtje më e besueshme.</item>
     </string-array>
     <string name="notflix_provider_tmdb_built_in">Çelësi Notflix</string>
     <string name="notflix_tmdb_attribution">Ky produkt përdor API-n e TMDB, por nuk është miratuar ose certifikuar nga TMDB.</string>

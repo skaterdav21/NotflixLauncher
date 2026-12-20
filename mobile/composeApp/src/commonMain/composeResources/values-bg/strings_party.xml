@@ -83,4 +83,11 @@
     <string name="party_chat_new_messages">Нови съобщения</string>
     <string name="party_companion_chatting_as">Чат като %1$s</string>
     <string name="party_companion_seat_left">Другото ви устройство напусна партито.</string>
+    <string name="party_pause_requested">Пауза от телефона ви</string>
+    <string name="party_quick_pause">Бърза пауза</string>
+    <string name="party_quick_pause_sent">Паузата е изпратена до екрана ви</string>
+    <string name="party_sync_ok">Синхронизирано ✓</string>
+    <string name="party_sync_adjusting">Настройване…</string>
+    <string name="party_sync_buffering">%1$s зарежда</string>
+    <string name="party_share_invite">Споделяне на поканата</string>
 </resources>

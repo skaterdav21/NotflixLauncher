@@ -5,11 +5,11 @@
     <string name="notflix_tv_whats_new_version">版本 %1$s</string>
     <string name="notflix_tv_whats_new_ack">知道了</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Contextual (i) help in Settings: tap the info icon on any option to see what it does.</item>
-        <item>Netflix-style Next Episode countdown: starts immediately with a live 5-second bar while loading sources in parallel, and jumps right away when tapped.</item>
-        <item>Smarter end-of-episode credits detection using chapters, subtitle dialogue end, and runtime fallback.</item>
-        <item>Search directly by pasting an IMDb link or tt... ID.</item>
-        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
-        <item>Playback and UI polish: no overlapping "Skip outro" above "Next episode" and lighter background updates.</item>
+        <item>智能下载：观看已下载的剧集时，下一集会自动下载（仅限 Wi-Fi）。</item>
+        <item>一次下载整季，并可将下载内容保存到 SD 卡。</item>
+        <item>更聪明的搜索：即使有错别字、缺少重音或标点，也能找到你想要的内容。</item>
+        <item>倒退时显示字幕（可选），花括号中的译者注释不再显示。</item>
+        <item>可选的悬浮底部栏，播放器支持双指缩放。</item>
+        <item>修复了 Simkl 登录，Notflix 现在可与 Nuvio 共存。</item>
     </string-array>
 </resources>

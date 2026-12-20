@@ -6,4 +6,6 @@
     <string name="notflix_trailers_empty">Ingen trailere akkurat nå. Prøv igjen senere.</string>
     <string name="notflix_trailers_sound_on">Lyd</string>
     <string name="notflix_trailers_sound_off">Lydløs</string>
+    <string name="notflix_floating_nav_bar_title">Flytende navigasjonslinje</string>
+    <string name="notflix_floating_nav_bar_desc">Gjennomsiktig flytende glasslinje nederst i Netflix-stil</string>
 </resources>

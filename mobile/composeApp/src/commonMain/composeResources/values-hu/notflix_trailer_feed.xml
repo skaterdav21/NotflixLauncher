@@ -6,4 +6,6 @@
     <string name="notflix_trailers_empty">Most nincsenek előzetesek. Próbáld később.</string>
     <string name="notflix_trailers_sound_on">Hang</string>
     <string name="notflix_trailers_sound_off">Némítva</string>
+    <string name="notflix_floating_nav_bar_title">Lebegő navigációs sáv</string>
+    <string name="notflix_floating_nav_bar_desc">Áttetsző, lebegő üvegsáv alul, Netflix-stílusban</string>
 </resources>

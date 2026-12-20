@@ -5,11 +5,11 @@
     <string name="notflix_tv_whats_new_version">الإصدار %1$s</string>
     <string name="notflix_tv_whats_new_ack">فهمت</string>
     <string-array name="notflix_tv_whats_new_items">
-        <item>Contextual (i) help in Settings: tap the info icon on any option to see what it does.</item>
-        <item>Netflix-style Next Episode countdown: starts immediately with a live 5-second bar while loading sources in parallel, and jumps right away when tapped.</item>
-        <item>Smarter end-of-episode credits detection using chapters, subtitle dialogue end, and runtime fallback.</item>
-        <item>Search directly by pasting an IMDb link or tt... ID.</item>
-        <item>Custom posters (BetterPoster, RPDB) now also apply to "For You", "Top 10", and "My List".</item>
-        <item>Playback and UI polish: no overlapping "Skip outro" above "Next episode" and lighter background updates.</item>
+        <item>التنزيلات الذكية: عندما تشاهد حلقة منزّلة، تُنزَّل الحلقة التالية تلقائيًا (عبر Wi-Fi فقط).</item>
+        <item>نزّل موسمًا كاملًا دفعة واحدة واحفظ التنزيلات على بطاقة SD.</item>
+        <item>بحث أذكى: يجد ما تقصده حتى مع الأخطاء الإملائية أو بدون تشكيل أو علامات ترقيم.</item>
+        <item>الترجمة عند الرجوع (اختياري)، ولم تعد ملاحظات المترجم بين الأقواس المعقوفة تظهر.</item>
+        <item>شريط سفلي عائم اختياري، والتكبير بإصبعين في المشغل.</item>
+        <item>إصلاح تسجيل الدخول إلى Simkl، وأصبح Notflix يعمل جنبًا إلى جنب مع Nuvio.</item>
     </string-array>
 </resources>
