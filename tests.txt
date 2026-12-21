@@ -1,20 +1,44 @@
-run 50578816838 commit 978c2085f9fa22b4e1f08967448c30f0db289da8
+run 50716137554 commit 258f44c7844631f7befd429764b44c267a1fcb07
 tests 0, failed 0
 
 
 ----- compile / gradle errors -----
-> Task :app:compileFullDebugUnitTestKotlin FAILED
 e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/core/auth/AccountLocalDataResetCancellationTest.kt:53:90 No value passed for parameter 'watchStats'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/core/profile/ProfileManagerActiveProfileReadyTest.kt:39:107 Argument type mismatch: actual type is 'TestDispatcher', but 'WatchStatsRepository' was expected.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/core/profile/ProfileManagerActiveProfileReadyTest.kt:39:107 No value passed for parameter 'offlineVideos'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/core/profile/ProfileManagerRemovedProfileDataTest.kt:84:94 No value passed for parameter 'offlineVideos'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/core/profile/ProfileManagerRemovedProfileDataTest.kt:157:102 No value passed for parameter 'offlineVideos'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/core/profile/ProfileManagerRemovedProfileDataTest.kt:168:102 No value passed for parameter 'offlineVideos'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/core/profile/ProfileManagerRemovedProfileDataTest.kt:192:103 No value passed for parameter 'offlineVideos'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/core/profile/ProfileManagerRemovedProfileDataTest.kt:214:114 Argument type mismatch: actual type is 'ExecutorCoroutineDispatcher', but 'NotflixOfflineVideos' was expected.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/core/profile/ProfileManagerRemovedProfileDataTest.kt:230:114 Argument type mismatch: actual type is 'TestDispatcher', but 'NotflixOfflineVideos' was expected.
 e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/data/local/NotflixAppearanceStoreTest.kt:464:93 No value passed for parameter 'watchStats'.
 e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/data/repository/TraktLibraryServiceDiskCacheTest.kt:120:13 No value passed for parameter 'authDataStore'.
 e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/data/repository/TraktLibraryServiceTest.kt:94:13 No value passed for parameter 'authDataStore'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/livetv/data/LiveTvMenuProfilePreferencesTest.kt:41:47 Argument type mismatch: actual type is 'UserProfile?', but 'StateFlow<Int>' was expected.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/components/posteroptions/PosterOptionsCardActionsTest.kt:45:47 Return type mismatch: expected 'Int?', actual 'Unit'.
 e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/collection/FolderNotflixPreviewResolverTest.kt:70:13 No value passed for parameter 'trailerPlayerPool'.
 e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/collection/FolderNotflixPreviewResolverTest.kt:70:13 No value passed for parameter 'backgroundTrailerController'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomeLibraryPremieresStartupTest.kt:218:13 No value passed for parameter 'ageGate'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomeLibraryPremieresStartupTest.kt:218:13 No value passed for parameter 'hiddenTitlesRepository'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomeLibraryPremieresStartupTest.kt:218:13 No value passed for parameter 'tmdbAvailability'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomeLibraryPremieresStartupTest.kt:218:13 No value passed for parameter 'homeLiveRows'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/detail/MetaDetailsViewModelProfileTest.kt:249:13 Argument type mismatch: actual type is 'TmdbSettingsDataStore', but 'StreamRepository' was expected.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/detail/MetaDetailsViewModelProfileTest.kt:251:13 Argument type mismatch: actual type is 'MDBListRepository', but 'ImdbEpisodeRatingsRepository' was expected.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/detail/MetaDetailsViewModelProfileTest.kt:252:13 Argument type mismatch: actual type is 'MDBListSettingsDataStore', but 'MDBListRepository' was expected.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/detail/MetaDetailsViewModelProfileTest.kt:253:36 Argument type mismatch: actual type is 'WatchProgressRepository', but 'LibraryRepository' was expected.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/detail/MetaDetailsViewModelProfileTest.kt:253:61 Argument type mismatch: actual type is 'WatchedItemsPreferences', but 'WatchProgressRepository' was expected.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/detail/MetaDetailsViewModelProfileTest.kt:254:13 Argument type mismatch: actual type is 'TrailerPlayerPool', but 'TrailerSettingsDataStore' was expected.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/detail/MetaDetailsViewModelProfileTest.kt:255:13 Argument type mismatch: actual type is 'BackgroundTrailerController', but 'TrailerPlayerPool' was expected.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/detail/MetaDetailsViewModelProfileTest.kt:257:13 Argument type mismatch: actual type is 'TraktSettingsDataStore', but 'TraktRelatedService' was expected.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/detail/MetaDetailsViewModelProfileTest.kt:259:13 Argument type mismatch: actual type is 'SimklAuthRepository', but 'SimklRelatedService' was expected.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/detail/MetaDetailsViewModelProfileTest.kt:260:13 Argument type mismatch: actual type is 'LayoutPreferenceDataStore', but 'SimklAuthRepository' was expected.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/detail/MetaDetailsViewModelProfileTest.kt:265:82 Argument type mismatch: actual type is 'ProfileManager', but 'PlayerSettingsDataStore' was expected.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/detail/MetaDetailsViewModelProfileTest.kt:266:13 Argument type mismatch: actual type is 'MetaDetailsSessionState', but 'ProfileManager' was expected.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/detail/MetaDetailsViewModelProfileTest.kt:267:13 Argument type mismatch: actual type is 'WatchedSeriesStateHolder', but 'ActiveProfileAgeGate' was expected.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/detail/MetaDetailsViewModelProfileTest.kt:268:13 Argument type mismatch: actual type is 'SimklSyncRepository', but 'WatchedSeriesStateHolder' was expected.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/detail/MetaDetailsViewModelProfileTest.kt:269:36 Argument type mismatch: actual type is 'SavedStateHandle', but 'SimklSyncRepository' was expected.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/detail/MetaDetailsViewModelProfileTest.kt:269:36 No value passed for parameter 'simklTrackingHistoryWriter'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/detail/MetaDetailsViewModelProfileTest.kt:269:36 No value passed for parameter 'savedStateHandle'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomeEnrichmentRetryTest.kt:365:23 Unresolved reference 'updateCatalogItemMdbListRatings'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomeLibraryPremieresStartupTest.kt:243:13 No value passed for parameter 'ageGate'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomeLibraryPremieresStartupTest.kt:243:13 No value passed for parameter 'hiddenTitlesRepository'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomeLibraryPremieresStartupTest.kt:243:13 No value passed for parameter 'tmdbAvailability'.
 e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomePosterWatchedTest.kt:146:13 No value passed for parameter 'ageGate'.
 e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomePosterWatchedTest.kt:146:13 No value passed for parameter 'hiddenTitlesRepository'.
 e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomePosterWatchedTest.kt:146:13 No value passed for parameter 'tmdbAvailability'.
@@ -25,6 +49,20 @@ e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/co
 e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomePosterWatchedTest.kt:151:32 Cannot infer type for type parameter 'T'. Specify it explicitly.
 e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomePosterWatchedTest.kt:151:53 Syntax error: Unexpected tokens (use ';' to separate expressions on the same line).
 e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomePosterWatchedTest.kt:152:13 Unresolved reference 'hiddenTitlesRepository'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomeProfileSwitchIsolationTest.kt:474:13 Argument type mismatch: actual type is 'SimklSyncRepository', but 'HiddenTitlesRepository' was expected.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomeProfileSwitchIsolationTest.kt:476:13 Argument type mismatch: actual type is 'ServerCatalog', but 'TvRecommendationManager' was expected.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomeProfileSwitchIsolationTest.kt:477:13 Argument type mismatch: actual type is 'CalendarRepository', but 'SimklSyncRepository' was expected.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomeProfileSwitchIsolationTest.kt:481:59 No value passed for parameter 'calendarRepository'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomeProfileSwitchIsolationTest.kt:481:59 No value passed for parameter 'trailerPlayerPool'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomeProfileSwitchIsolationTest.kt:481:59 No value passed for parameter 'backgroundTrailerController'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomeSmoothnessStartupTest.kt:453:13 No value passed for parameter 'ageGate'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomeSmoothnessStartupTest.kt:453:13 No value passed for parameter 'hiddenTitlesRepository'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomeSmoothnessStartupTest.kt:453:13 No value passed for parameter 'tmdbAvailability'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomeSmoothnessStartupTest.kt:453:13 No value passed for parameter 'homeLiveRows'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomeStartupReviewFixesTest.kt:1076:13 No value passed for parameter 'ageGate'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomeStartupReviewFixesTest.kt:1076:13 No value passed for parameter 'hiddenTitlesRepository'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomeStartupReviewFixesTest.kt:1076:13 No value passed for parameter 'tmdbAvailability'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomeStartupReviewFixesTest.kt:1076:13 No value passed for parameter 'homeLiveRows'.
 e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/NotflixCatalogLedgerTest.kt:162:13 No parameter with name 'onDemandRepository' found.
 e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/NotflixCatalogLedgerTest.kt:162:34 Cannot infer type for type parameter 'T'. Specify it explicitly.
 e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/NotflixCatalogLedgerTest.kt:163:13 No parameter with name 'liveTvPreferences' found.
@@ -49,24 +87,38 @@ e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/co
 e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/NotflixLocalizedMetadataTest.kt:348:13 No value passed for parameter 'simklRewatchWriter'.
 e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/NotflixLocalizedMetadataTest.kt:348:13 No value passed for parameter 'calendarRepository'.
 e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/NotflixLocalizedMetadataTest.kt:348:36 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/settings/SettingsCatalogTest.kt:28:34 Unresolved reference 'REMOTE_BUTTONS'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/profile/ProfileDeleteRemoteStepsTest.kt:56:17 Argument type mismatch: actual type is 'ProfileBackgroundRepository', but 'AvatarRepository' was expected.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/profile/ProfileDeleteRemoteStepsTest.kt:57:17 Argument type mismatch: actual type is 'MemberAccessRepository', but 'ProfileBackgroundRepository' was expected.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/profile/ProfileDeleteRemoteStepsTest.kt:58:17 Argument type mismatch: actual type is 'ProfileLockStateDataStore', but 'MemberAccessRepository' was expected.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/profile/ProfileDeleteRemoteStepsTest.kt:59:17 Argument type mismatch: actual type is 'ThemeDataStore', but 'ProfileLockStateDataStore' was expected.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/profile/ProfileDeleteRemoteStepsTest.kt:59:17 No value passed for parameter 'ageLimitStore'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/profile/ProfileDeleteRemoteStepsTest.kt:59:17 No value passed for parameter 'themeDataStore'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/profile/ProfileDeleteRemoteStepsTest.kt:59:17 No value passed for parameter 'liveTvPreferences'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/profile/ProfileDeleteRemoteStepsTest.kt:67:70 No value passed for parameter 'ageLimitStore'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/profile/ProfileDeleteRemoteStepsTest.kt:67:70 No value passed for parameter 'profileLockStateDataStore'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/profile/ProfileDeleteRemoteStepsTest.kt:67:70 No value passed for parameter 'hiddenTitlesRepository'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/profile/ProfileDeleteRemoteStepsTest.kt:67:70 No value passed for parameter 'metaRepository'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/profile/ProfileDeleteRemoteStepsTest.kt:67:70 No value passed for parameter 'tmdbService'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/profile/ProfileDeleteRemoteStepsTest.kt:67:70 No value passed for parameter 'tmdbMetadataService'.
+e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/profile/ProfileDeleteRemoteStepsTest.kt:67:70 No value passed for parameter 'tmdbSettings'.
 e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/settings/SettingsStructureTest.kt:99:31 Unresolved reference 'HOME_ROWS'.
 e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/settings/SettingsStructureTest.kt:117:86 Unresolved reference 'HOME_ROWS'.
 e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/settings/SettingsStructureTest.kt:129:86 Unresolved reference 'HOME_ROWS'.
+> Task :app:compileFullDebugUnitTestKotlin FAILED
 * What went wrong:
 
 ----- failed tests from the log -----
 > Task :app:compileFullDebugUnitTestKotlin FAILED
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/core/auth/AccountLocalDataResetCancellationTest.kt:53:90 No value passed for parameter 'watchStats'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/data/local/NotflixAppearanceStoreTest.kt:464:93 No value passed for parameter 'watchStats'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/data/repository/TraktLibraryServiceDiskCacheTest.kt:120:13 No value passed for parameter 'authDataStore'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/data/repository/TraktLibraryServiceTest.kt:94:13 No value passed for parameter 'authDataStore'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/livetv/data/LiveTvMenuProfilePreferencesTest.kt:41:47 Argument type mismatch: actual type is 'UserProfile?', but 'StateFlow<Int>' was expected.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/collection/FolderNotflixPreviewResolverTest.kt:70:13 No value passed for parameter 'trailerPlayerPool'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/collection/FolderNotflixPreviewResolverTest.kt:70:13 No value passed for parameter 'backgroundTrailerController'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomeLibraryPremieresStartupTest.kt:218:13 No value passed for parameter 'ageGate'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomeLibraryPremieresStartupTest.kt:218:13 No value passed for parameter 'hiddenTitlesRepository'.
-e: file:///home/runner/work/NotflixLauncher/NotflixLauncher/app/src/test/java/com/nuvio/tv/ui/screens/home/HomeLibraryPremieresStartupTest.kt:218:13 No value passed for parameter 'tmdbAvailability'.
+> Task :app:l8DexDesugarLibFullDebug
+> Task :app:compileFullDebugArtProfile
+> Task :app:embedFullDebugUpdateDexMetadata
+> Task :app:mergeFullDebugAssets
+> Task :app:packageFullDebugUnitTestForUnitTest
+> Task :app:generateFullDebugUnitTestConfig
+
+[Incubating] Problems report is available at: file:///home/runner/work/NotflixLauncher/NotflixLauncher/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
 
 ----- result files -----
 0
