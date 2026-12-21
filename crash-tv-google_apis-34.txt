@@ -1,4 +1,4 @@
-Crash check google_apis API 34 x86_64 run 50672724499
+Crash check google_apis API 34 x86_64 run 50696044180
 Performing Streamed Install
 Success
 x86_64,arm64-v8a
@@ -7,8 +7,8 @@ Starting: Intent { cmp=com.nuvio.tv.notflixlauncher/com.nuvio.tv.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.nuvio.tv.notflixlauncher/com.nuvio.tv.MainActivity
-TotalTime: 4463
-WaitTime: 4468
+TotalTime: 3690
+WaitTime: 3711
 Complete
 == screen 1-start:
 text="Sign in to sync your library and your progress across all your screens."
@@ -51,8 +51,6 @@ content-desc="Library"
 content-desc="Live TV"
 content-desc="More"
 text="P"
-text="Download"
-text="Release notes"
 no 'Profile|Who.s watching|Main|Default|Guest|Kids' on screen
 == screen 3-after-profile:
 content-desc="NOTFLIX"
@@ -82,8 +80,6 @@ content-desc="Library"
 content-desc="Live TV"
 content-desc="More"
 text="P"
-text="Release notes"
-text="Download"
 profile compile: Success 
 tv mode: Physical size: 320x640 Override size: 1920x1080  Physical density: 160 Override density: 320 
 == screen 3b-tv:
@@ -115,8 +111,10 @@ content-desc="Clayface"
 text="IMDb"
 text="7.4"
 content-desc="Wildwood"
-text="8:02 PM"
-text="48°"
+content-desc="Notifications"
+content-desc="Settings"
+text="12:24 AM"
+text="30°"
 content-desc="Home"
 content-desc="Search"
 content-desc="Library"
@@ -125,8 +123,6 @@ content-desc="Live TV"
 content-desc="Sports"
 content-desc="nuTube"
 content-desc="Music"
-content-desc="Settings"
-text="v1.0.62 • 103 MB"
 == screen 4-home:
 content-desc="NOTFLIX"
 text="FILM"
@@ -156,8 +152,10 @@ content-desc="Clayface"
 text="IMDb"
 text="7.4"
 content-desc="Wildwood"
-text="8:02 PM"
-text="48°"
+content-desc="Notifications"
+content-desc="Settings"
+text="12:24 AM"
+text="30°"
 content-desc="Home"
 content-desc="Search"
 content-desc="Library"
@@ -166,8 +164,6 @@ content-desc="Live TV"
 content-desc="Sports"
 content-desc="nuTube"
 content-desc="Music"
-content-desc="Settings"
-text="v1.0.62 • 103 MB"
 == screen 5-browse:
 text="1"
 content-desc="You Can See Everything"
@@ -203,24 +199,19 @@ content-desc="Sports"
 content-desc="nuTube"
 content-desc="Music"
 content-desc="Settings"
-text="v1.0.62 • 103 MB"
-text="Download complete. Ready to install."
-text="Install"
-text="Release notes"
-text="Close"
 == frames browse-single-presses:
 Total frames rendered: 46
-Janky frames: 46 (100.00%)
+Janky frames: 45 (97.83%)
 Janky frames (legacy): 46 (100.00%)
-50th percentile: 81ms
-90th percentile: 97ms
-95th percentile: 150ms
-99th percentile: 750ms
-Number Slow UI thread: 2
+50th percentile: 85ms
+90th percentile: 109ms
+95th percentile: 129ms
+99th percentile: 650ms
+Number Slow UI thread: 3
 Number Slow bitmap uploads: 0
-Number Slow issue draw commands: 46
-Number Frame deadline missed: 46
-Number Frame deadline missed (legacy): 46
+Number Slow issue draw commands: 45
+Number Frame deadline missed: 45
+Number Frame deadline missed (legacy): 45
 == screen 5b-card-open:
 text="1"
 content-desc="You Can See Everything"
@@ -240,7 +231,7 @@ content-desc="Hide this title"
 text="⋯"
 content-desc="Hold for options"
 text="2026– · 55 min"
-text="Ends at 8:57 PM"
+text="Ends at 1:20 AM"
 text="Drama · Horror · Thriller"
 text="A group of misbehaving Catholic school girls experience prophetic visions after a dance-team initiation goes wrong, triggering mass hysteria throughout their town."
 content-desc="Only Murders in the Building"
@@ -281,7 +272,7 @@ content-desc="Hide this title"
 text="⋯"
 content-desc="Hold for options"
 text="2026– · 55 min"
-text="Ends at 8:57 PM"
+text="Ends at 1:20 AM"
 text="Drama · Horror · Thriller"
 text="A group of misbehaving Catholic school girls experience prophetic visions after a dance-team initiation goes wrong, triggering mass hysteria throughout their town."
 content-desc="Only Murders in the Building"
@@ -341,23 +332,19 @@ content-desc="Sports"
 content-desc="nuTube"
 content-desc="Music"
 content-desc="Settings"
-text="v1.0.62 • 103 MB"
-text="Download complete. Ready to install."
-text="Install"
-text="Release notes"
 == frames held-key:
-Total frames rendered: 33
-Janky frames: 33 (100.00%)
-Janky frames (legacy): 33 (100.00%)
-50th percentile: 85ms
-90th percentile: 101ms
+Total frames rendered: 34
+Janky frames: 34 (100.00%)
+Janky frames (legacy): 34 (100.00%)
+50th percentile: 93ms
+90th percentile: 150ms
 95th percentile: 200ms
-99th percentile: 250ms
-Number Slow UI thread: 1
-Number Slow bitmap uploads: 0
-Number Slow issue draw commands: 33
-Number Frame deadline missed: 33
-Number Frame deadline missed (legacy): 33
+99th percentile: 300ms
+Number Slow UI thread: 3
+Number Slow bitmap uploads: 1
+Number Slow issue draw commands: 34
+Number Frame deadline missed: 34
+Number Frame deadline missed (legacy): 34
 == screen 6b-back-row-start:
 text="1"
 content-desc="You Can See Everything"
@@ -388,11 +375,6 @@ content-desc="Sports"
 content-desc="nuTube"
 content-desc="Music"
 content-desc="Settings"
-text="v1.0.62 • 103 MB"
-text="Download complete. Ready to install."
-text="Install"
-text="Release notes"
-text="Close"
 == screen 6c-back-top:
 content-desc="NOTFLIX"
 text="FILM"
@@ -422,8 +404,10 @@ content-desc="Clayface"
 text="IMDb"
 text="7.4"
 content-desc="Wildwood"
-text="8:03 PM"
-text="48°"
+content-desc="Notifications"
+content-desc="Settings"
+text="12:25 AM"
+text="30°"
 content-desc="Home"
 content-desc="Search"
 content-desc="Library"
@@ -432,8 +416,6 @@ content-desc="Live TV"
 content-desc="Sports"
 content-desc="nuTube"
 content-desc="Music"
-content-desc="Settings"
-text="v1.0.62 • 103 MB"
 == screen 6d-up-header:
 content-desc="NOTFLIX"
 text="FILM"
@@ -463,8 +445,10 @@ content-desc="Clayface"
 text="IMDb"
 text="7.4"
 content-desc="Wildwood"
-text="8:03 PM"
-text="48°"
+content-desc="Settings"
+text="12:25 AM"
+text="30°"
+content-desc="Notifications"
 content-desc="Home"
 content-desc="Search"
 content-desc="Library"
@@ -473,8 +457,6 @@ content-desc="Live TV"
 content-desc="Sports"
 content-desc="nuTube"
 content-desc="Music"
-content-desc="Settings"
-text="v1.0.62 • 103 MB"
 == screen 6e-play-key:
 content-desc="NOTFLIX"
 content-desc="En nombre de otro"
@@ -495,11 +477,6 @@ content-desc="Like"
 content-desc="Not for me"
 text="Playback unavailable"
 text="Creator and Cast"
-text="v1.0.62 • 103 MB"
-text="Download complete. Ready to install."
-text="Install"
-text="Release notes"
-text="Close"
 == screen 7-menu:
 text="2026 · 102 min"
 text="Drama"
@@ -523,8 +500,10 @@ text="IMDb"
 text="7.4"
 content-desc="Wildwood"
 text="Top 10 Movies in United States Today"
-text="8:03 PM"
-text="48°"
+content-desc="Notifications"
+content-desc="Settings"
+text="12:26 AM"
+text="30°"
 content-desc="Notflix Launcher"
 content-desc="Home"
 text="Home"
@@ -539,12 +518,11 @@ text="Live TV"
 content-desc="Sports"
 text="Sports"
 content-desc="nuTube"
-text="nuTube"
-content-desc="Music"
 == screen 8-menu-page:
 text="My list"
 text="0 titles"
 text="Added ↓"
+text="▾"
 text="Saved"
 text="Cloud"
 text="All"
@@ -562,28 +540,24 @@ content-desc="Sports"
 content-desc="nuTube"
 content-desc="Music"
 content-desc="Settings"
-text="v1.0.62 • 103 MB"
-text="Download complete. Ready to install."
-text="Release notes"
-text="Close"
-text="Install"
 == frames menu-page:
-Total frames rendered: 54
-Janky frames: 50 (92.59%)
-Janky frames (legacy): 54 (100.00%)
+Total frames rendered: 59
+Janky frames: 51 (86.44%)
+Janky frames (legacy): 59 (100.00%)
 50th percentile: 65ms
 90th percentile: 150ms
-95th percentile: 200ms
-99th percentile: 250ms
-Number Slow UI thread: 21
-Number Slow bitmap uploads: 5
-Number Slow issue draw commands: 49
-Number Frame deadline missed: 50
+95th percentile: 150ms
+99th percentile: 200ms
+Number Slow UI thread: 20
+Number Slow bitmap uploads: 4
+Number Slow issue draw commands: 51
+Number Frame deadline missed: 51
 Number Frame deadline missed (legacy): 51
 == screen 9-after-back:
 text="My list"
 text="0 titles"
 text="Added ↓"
+text="▾"
 text="Saved"
 text="Cloud"
 text="Filters"
@@ -610,15 +584,11 @@ content-desc="Music"
 text="Music"
 content-desc="Settings"
 text="Settings"
-text="v1.0.62 • 103 MB"
-text="Download complete. Ready to install."
-text="Install"
-text="Release notes"
-text="Close"
 == screen 10-after-back2:
 text="My list"
 text="0 titles"
 text="Added ↓"
+text="▾"
 text="Saved"
 text="Cloud"
 text="All"
@@ -636,11 +606,6 @@ content-desc="Sports"
 content-desc="nuTube"
 content-desc="Music"
 content-desc="Settings"
-text="v1.0.62 • 103 MB"
-text="Download complete. Ready to install."
-text="Install"
-text="Release notes"
-text="Close"
 == screen 11-detail:
 text="List"
 text="All"
@@ -652,21 +617,22 @@ text="Completed"
 text="Dropped"
 == frames detail:
 Total frames rendered: 17
-Janky frames: 9 (52.94%)
-Janky frames (legacy): 10 (58.82%)
-50th percentile: 24ms
-90th percentile: 48ms
-95th percentile: 65ms
-99th percentile: 65ms
-Number Slow UI thread: 2
+Janky frames: 7 (41.18%)
+Janky frames (legacy): 9 (52.94%)
+50th percentile: 26ms
+90th percentile: 81ms
+95th percentile: 85ms
+99th percentile: 85ms
+Number Slow UI thread: 3
 Number Slow bitmap uploads: 0
-Number Slow issue draw commands: 8
-Number Frame deadline missed: 9
-Number Frame deadline missed (legacy): 5
+Number Slow issue draw commands: 6
+Number Frame deadline missed: 7
+Number Frame deadline missed (legacy): 3
 == screen 12-back-home:
 text="My list"
 text="0 titles"
 text="Added ↓"
+text="▾"
 text="Saved"
 text="Cloud"
 text="All"
@@ -684,21 +650,88 @@ content-desc="Sports"
 content-desc="nuTube"
 content-desc="Music"
 content-desc="Settings"
-text="v1.0.62 • 103 MB"
-text="Download complete. Ready to install."
-text="Install"
-text="Release notes"
-text="Close"
 == screen 14-search:
-text="App Update"
-text="Allow installs from unknown sources to continue."
-text="Close"
-text="Open Settings"
+text="Search"
+content-desc="Voice search"
+content-desc="Phone keyboard &amp; remote"
+text="A"
+text="B"
+text="C"
+text="D"
+text="E"
+text="F"
+text="G"
+text="H"
+text="I"
+text="J"
+text="K"
+text="L"
+text="M"
+text="N"
+text="O"
+text="P"
+text="Q"
+text="R"
+text="S"
+text="T"
+text="U"
+text="V"
+text="W"
+text="X"
+text="Y"
+text="Z"
+text="0"
+text="1"
+text="2"
+text="3"
+text="4"
+text="5"
+text="6"
+text="7"
+text="8"
+text="9"
+text="Space"
 == screen 15-search-down:
-text="App Update"
-text="Allow installs from unknown sources to continue."
-text="Close"
-text="Open Settings"
+text="Search"
+content-desc="Voice search"
+content-desc="Phone keyboard &amp; remote"
+text="A"
+text="B"
+text="C"
+text="D"
+text="E"
+text="F"
+text="G"
+text="H"
+text="I"
+text="J"
+text="K"
+text="L"
+text="M"
+text="N"
+text="O"
+text="P"
+text="Q"
+text="R"
+text="S"
+text="T"
+text="U"
+text="V"
+text="W"
+text="X"
+text="Y"
+text="Z"
+text="0"
+text="1"
+text="2"
+text="3"
+text="4"
+text="5"
+text="6"
+text="7"
+text="8"
+text="9"
+text="Space"
 == screen 16-settings:
 text="Settings"
 text="Profile &amp; account"
@@ -725,11 +758,6 @@ content-desc="Sports"
 content-desc="nuTube"
 content-desc="Music"
 content-desc="Settings"
-text="v1.0.62 • 103 MB"
-text="Download complete. Ready to install."
-text="Install"
-text="Release notes"
-text="Close"
 == screen 17-settings-page:
 text="Settings"
 text="Profile &amp; account"
@@ -758,11 +786,6 @@ content-desc="Sports"
 content-desc="nuTube"
 content-desc="Music"
 content-desc="Settings"
-text="v1.0.62 • 103 MB"
-text="Download complete. Ready to install."
-text="Install"
-text="Release notes"
-text="Close"
 == screen 18-settings-scrolled:
 text="Settings"
 text="Profile &amp; account"
@@ -788,11 +811,6 @@ content-desc="Sports"
 content-desc="nuTube"
 content-desc="Music"
 content-desc="Settings"
-text="v1.0.62 • 103 MB"
-text="Download complete. Ready to install."
-text="Install"
-text="Release notes"
-text="Close"
 == screen 19-settings-back:
 text="Settings"
 text="Profile &amp; account"
@@ -819,11 +837,6 @@ content-desc="Sports"
 content-desc="nuTube"
 content-desc="Music"
 content-desc="Settings"
-text="v1.0.62 • 103 MB"
-text="Download complete. Ready to install."
-text="Install"
-text="Release notes"
-text="Close"
 == screen 19b-home-settings:
 text="Settings"
 text="Profile &amp; account"
@@ -850,11 +863,6 @@ content-desc="Sports"
 content-desc="nuTube"
 content-desc="Music"
 content-desc="Settings"
-text="v1.0.62 • 103 MB"
-text="Download complete. Ready to install."
-text="Install"
-text="Release notes"
-text="Close"
 == screen 20-home-again:
 text="2026 · 102 min"
 text="Drama"
@@ -878,8 +886,10 @@ text="IMDb"
 text="7.4"
 content-desc="Wildwood"
 text="Top 10 Movies in United States Today"
-text="8:05 PM"
-text="48°"
+content-desc="Notifications"
+content-desc="Settings"
+text="12:28 AM"
+text="30°"
 content-desc="Notflix Launcher"
 content-desc="Home"
 text="Home"
@@ -894,64 +904,75 @@ text="Live TV"
 content-desc="Sports"
 text="Sports"
 content-desc="nuTube"
-text="nuTube"
-content-desc="Music"
 == screen 21-apps:
 content-desc="NOTFLIX"
-content-desc="You Can See Everything"
-text="2h 55m"
-text="October 16, 2026"
-text="Documentary • Biography"
-text="United States"
-text="IMDb 7.9/10"
-content-desc="IMDb 7.9/10"
+content-desc="Pride and Prejudice"
+text="53m"
+text="2026–"
+text="Drama • Romance"
+text="ENDED · United Kingdom"
 text="Cast"
-text="Billy Evans"
-text="Nathan Fielder"
-text="Elizabeth Holmes"
-text="Director: Nathan Fielder, Lance Oppenheim"
-content-desc="Read more"
-text="Thirty-four days before she's sent to prison, notorious Theranos founder Elizabeth Holmes invites a skeptical film crew to document her every move. What begins as an intimate portrait becomes a mind-bending three-year journey."
-text="Read more"
-content-desc="Download movie"
+text="Emma Corrin"
+text="Jack Lowden"
+text="Olivia Colman"
+text="Writer: Dolly Alderton"
+text="Elizabeth Bennet and wealthy landowner Fitzwilliam Darcy navigate pride and prejudice as obstacles in their complex relationship before finding love and marriage."
 content-desc="Add to Library"
 content-desc="Ring the bell: new episodes on Home and in your Calendar"
 content-desc="Mark as Watched"
 content-desc="Like"
+content-desc="Not for me"
 text="Playback unavailable"
-text="v1.0.62 • 103 MB"
-text="Download complete. Ready to install."
-text="Install"
-text="Release notes"
-text="Close"
+text="‹ Prev"
+text="Season 1 ▾"
+text="Next ›"
+text="1. Episode 1"
+text="Dec 3, 2026"
+text="2. Episode 2"
+text="Dec 3, 2026"
+text="3. Episode 3"
+text="Dec 3, 2026"
+text="4. Episode 4"
+text="Dec 3, 2026"
+text="5. Episode 5"
+text="Dec 3, 2026"
+text="Creator and Cast"
+text="Ratings"
 == screen 21-apps-moved:
-content-desc="NOTFLIX"
-content-desc="You Can See Everything"
-text="2h 55m"
-text="October 16, 2026"
-text="Documentary • Biography"
-text="United States"
-text="IMDb 7.9/10"
-content-desc="IMDb 7.9/10"
+text="53m"
+text="2026–"
+text="Drama • Romance"
+text="ENDED · United Kingdom"
 text="Cast"
-text="Billy Evans"
-text="Nathan Fielder"
-text="Elizabeth Holmes"
-text="Director: Nathan Fielder, Lance Oppenheim"
-content-desc="Read more"
-text="Thirty-four days before she's sent to prison, notorious Theranos founder Elizabeth Holmes invites a skeptical film crew to document her every move. What begins as an intimate portrait becomes a mind-bending three-year journey."
-text="Read more"
+text="Emma Corrin"
+text="Jack Lowden"
+text="Olivia Colman"
+text="Writer: Dolly Alderton"
+text="Elizabeth Bennet and wealthy landowner Fitzwilliam Darcy navigate pride and prejudice as obstacles in their complex relationship before finding love and marriage."
 text="Playback unavailable"
 content-desc="Add to Library"
 content-desc="Ring the bell: new episodes on Home and in your Calendar"
 content-desc="Mark as Watched"
 content-desc="Like"
-content-desc="Download movie"
-text="v1.0.62 • 103 MB"
-text="Download complete. Ready to install."
-text="Install"
-text="Release notes"
-text="Close"
+content-desc="Not for me"
+text="2. Episode 2"
+text="Dec 3, 2026"
+text="3. Episode 3"
+text="Dec 3, 2026"
+text="4. Episode 4"
+text="Dec 3, 2026"
+text="5. Episode 5"
+text="Dec 3, 2026"
+text="Creator and Cast"
+text="Ratings"
+text="S1"
+text="Season 1 - 6 episodes"
+content-desc="S1E1, —"
+content-desc="S1E2, —"
+content-desc="S1E3, —"
+content-desc="S1E4, —"
+content-desc="S1E5, —"
+content-desc="S1E6, —"
 == screen 22-livetv:
 content-desc="NOTFLIX"
 content-desc="Pride and Prejudice"
@@ -986,11 +1007,6 @@ text="5. Episode 5"
 text="Dec 3, 2026"
 text="Creator and Cast"
 text="Ratings"
-text="v1.0.62 • 103 MB"
-text="Download complete. Ready to install."
-text="Install"
-text="Release notes"
-text="Close"
 == screen 22-livetv-moved:
 text="53m"
 text="2026–"
@@ -1009,6 +1025,7 @@ content-desc="Mark as Watched"
 content-desc="Like"
 content-desc="Not for me"
 text="2. Episode 2"
+text="Dec 3, 2026"
 text="3. Episode 3"
 text="Dec 3, 2026"
 text="4. Episode 4"
@@ -1025,12 +1042,49 @@ content-desc="S1E3, —"
 content-desc="S1E4, —"
 content-desc="S1E5, —"
 content-desc="S1E6, —"
-text="v1.0.62 • 103 MB"
-text="Download complete. Ready to install."
-text="Install"
-text="Release notes"
-text="Close"
 == screen 23-sports:
+content-desc="NOTFLIX"
+content-desc="Dune: Part Three"
+text="2h 31m"
+text="December 18, 2026"
+text="Action • Adventure • Drama"
+text="United States"
+text="Cast"
+text="Timothée Chalamet"
+text="Zendaya"
+text="Jason Momoa"
+text="Director: Denis Villeneuve"
+text="Emperor Paul Atreides faces the fallout from his ascent to power as political plots and a galaxy-wide holy war endanger the future only he can see."
+content-desc="Download movie"
+content-desc="Add to Library"
+content-desc="Ring the bell: new episodes on Home and in your Calendar"
+content-desc="Mark as Watched"
+content-desc="Like"
+content-desc="Not for me"
+text="Playback unavailable"
+text="Creator and Cast"
+== screen 23-sports-moved:
+content-desc="NOTFLIX"
+content-desc="Dune: Part Three"
+text="2h 31m"
+text="December 18, 2026"
+text="Action • Adventure • Drama"
+text="United States"
+text="Cast"
+text="Timothée Chalamet"
+text="Zendaya"
+text="Jason Momoa"
+text="Director: Denis Villeneuve"
+text="Emperor Paul Atreides faces the fallout from his ascent to power as political plots and a galaxy-wide holy war endanger the future only he can see."
+text="Playback unavailable"
+content-desc="Add to Library"
+content-desc="Ring the bell: new episodes on Home and in your Calendar"
+content-desc="Mark as Watched"
+content-desc="Like"
+content-desc="Not for me"
+content-desc="Download movie"
+text="Creator and Cast"
+== screen 24-curio:
 content-desc="NOTFLIX"
 content-desc="Pride and Prejudice"
 text="53m"
@@ -1064,12 +1118,7 @@ text="5. Episode 5"
 text="Dec 3, 2026"
 text="Creator and Cast"
 text="Ratings"
-text="v1.0.62 • 103 MB"
-text="Download complete. Ready to install."
-text="Install"
-text="Release notes"
-text="Close"
-== screen 23-sports-moved:
+== screen 24-curio-moved:
 text="53m"
 text="2026–"
 text="Drama • Romance"
@@ -1087,6 +1136,7 @@ content-desc="Mark as Watched"
 content-desc="Like"
 content-desc="Not for me"
 text="2. Episode 2"
+text="Dec 3, 2026"
 text="3. Episode 3"
 text="Dec 3, 2026"
 text="4. Episode 4"
@@ -1103,74 +1153,13 @@ content-desc="S1E3, —"
 content-desc="S1E4, —"
 content-desc="S1E5, —"
 content-desc="S1E6, —"
-text="v1.0.62 • 103 MB"
-text="Download complete. Ready to install."
-text="Install"
-text="Release notes"
-text="Close"
-== screen 24-curio:
-content-desc="NOTFLIX"
-content-desc="You Can See Everything"
-text="2h 55m"
-text="October 16, 2026"
-text="Documentary • Biography"
-text="United States"
-text="IMDb 7.9/10"
-content-desc="IMDb 7.9/10"
-text="Cast"
-text="Billy Evans"
-text="Nathan Fielder"
-text="Elizabeth Holmes"
-text="Director: Nathan Fielder, Lance Oppenheim"
-content-desc="Read more"
-text="Thirty-four days before she's sent to prison, notorious Theranos founder Elizabeth Holmes invites a skeptical film crew to document her every move. What begins as an intimate portrait becomes a mind-bending three-year journey."
-text="Read more"
-content-desc="Download movie"
-content-desc="Add to Library"
-content-desc="Ring the bell: new episodes on Home and in your Calendar"
-content-desc="Mark as Watched"
-content-desc="Like"
-text="Playback unavailable"
-text="v1.0.62 • 103 MB"
-text="Download complete. Ready to install."
-text="Install"
-text="Release notes"
-text="Close"
-== screen 24-curio-moved:
-content-desc="NOTFLIX"
-content-desc="You Can See Everything"
-text="2h 55m"
-text="October 16, 2026"
-text="Documentary • Biography"
-text="United States"
-text="IMDb 7.9/10"
-content-desc="IMDb 7.9/10"
-text="Cast"
-text="Billy Evans"
-text="Nathan Fielder"
-text="Elizabeth Holmes"
-text="Director: Nathan Fielder, Lance Oppenheim"
-content-desc="Read more"
-text="Thirty-four days before she's sent to prison, notorious Theranos founder Elizabeth Holmes invites a skeptical film crew to document her every move. What begins as an intimate portrait becomes a mind-bending three-year journey."
-text="Read more"
-text="Playback unavailable"
-content-desc="Add to Library"
-content-desc="Ring the bell: new episodes on Home and in your Calendar"
-content-desc="Mark as Watched"
-content-desc="Like"
-content-desc="Download movie"
-text="v1.0.62 • 103 MB"
-text="Download complete. Ready to install."
-text="Install"
-text="Release notes"
-text="Close"
 == launch times
 warm: LaunchState: UNKNOWN (0)
 warm: TotalTime: 0
-warm: WaitTime: 7
+warm: WaitTime: 2
 cold: LaunchState: COLD
-cold: TotalTime: 860
-cold: WaitTime: 864
+cold: TotalTime: 938
+cold: WaitTime: 943
 == screen 13-cold-start:
 content-desc="NOTFLIX"
 text="FILM"
@@ -1200,8 +1189,10 @@ content-desc="Clayface"
 text="IMDb"
 text="7.4"
 content-desc="Wildwood"
-text="8:08 PM"
-text="48°"
+content-desc="Notifications"
+content-desc="Settings"
+text="12:30 AM"
+text="31°"
 content-desc="Home"
 content-desc="Search"
 content-desc="Library"
@@ -1210,27 +1201,25 @@ content-desc="Live TV"
 content-desc="Sports"
 content-desc="nuTube"
 content-desc="Music"
-content-desc="Settings"
-text="v1.0.62 • 103 MB"
-== app process: 9774
+== app process: 9715
 == intro log
-12-20 20:00:22.240  4335  4335 D NotflixIntro: waiting
-12-20 20:00:55.354  4335  4335 D NotflixIntro: start local_asset=true sound_preference=true requested_volume=1.0 audio_focus=true active=1
-12-20 20:00:55.372  4335  4335 D NotflixIntro: running
-12-20 20:00:56.175  4335  4335 D NotflixIntro: first_frame position_ms=0 elapsed_ms=849
-12-20 20:01:00.212  4335  4335 D NotflixIntro: release active=0 elapsed_ms=4886
-12-20 20:01:00.252  4335  4335 D NotflixIntro: finished reason=COMPLETE
-12-20 20:02:00.520  6263  6263 D NotflixIntro: waiting
-12-20 20:02:00.899  6263  6263 D NotflixIntro: start local_asset=true sound_preference=true requested_volume=1.0 audio_focus=true active=1
-12-20 20:02:00.906  6263  6263 D NotflixIntro: running
-12-20 20:02:01.283  6263  6263 D NotflixIntro: first_frame position_ms=0 elapsed_ms=418
-12-20 20:02:05.248  6263  6263 D NotflixIntro: release active=0 elapsed_ms=4382
-12-20 20:02:05.263  6263  6263 D NotflixIntro: finished reason=COMPLETE
-12-20 20:07:56.717  9774  9774 D NotflixIntro: waiting
-12-20 20:07:57.276  9774  9774 D NotflixIntro: start local_asset=true sound_preference=true requested_volume=1.0 audio_focus=true active=1
-12-20 20:07:57.302  9774  9774 D NotflixIntro: running
-12-20 20:07:57.727  9774  9774 D NotflixIntro: first_frame position_ms=0 elapsed_ms=519
-12-20 20:08:01.471  9774  9774 D NotflixIntro: release active=0 elapsed_ms=4263
-12-20 20:08:01.474  9774  9774 D NotflixIntro: finished reason=COMPLETE
+12-21 00:22:41.664  4378  4378 D NotflixIntro: waiting
+12-21 00:23:14.977  4378  4378 D NotflixIntro: start local_asset=true sound_preference=true requested_volume=1.0 audio_focus=true active=1
+12-21 00:23:15.047  4378  4378 D NotflixIntro: running
+12-21 00:23:15.788  4378  4378 D NotflixIntro: first_frame position_ms=0 elapsed_ms=836
+12-21 00:23:19.876  4378  4378 D NotflixIntro: release active=0 elapsed_ms=4924
+12-21 00:23:19.886  4378  4378 D NotflixIntro: finished reason=COMPLETE
+12-21 00:24:16.984  6167  6167 D NotflixIntro: waiting
+12-21 00:24:17.467  6167  6167 D NotflixIntro: start local_asset=true sound_preference=true requested_volume=1.0 audio_focus=true active=1
+12-21 00:24:17.475  6167  6167 D NotflixIntro: running
+12-21 00:24:17.928  6167  6167 D NotflixIntro: first_frame position_ms=0 elapsed_ms=480
+12-21 00:24:21.645  6167  6167 D NotflixIntro: release active=0 elapsed_ms=4197
+12-21 00:24:21.658  6167  6167 D NotflixIntro: finished reason=COMPLETE
+12-21 00:30:16.850  9715  9715 D NotflixIntro: waiting
+12-21 00:30:17.360  9715  9715 D NotflixIntro: start local_asset=true sound_preference=true requested_volume=1.0 audio_focus=true active=1
+12-21 00:30:17.413  9715  9715 D NotflixIntro: running
+12-21 00:30:17.907  9715  9715 D NotflixIntro: first_frame position_ms=0 elapsed_ms=591
+12-21 00:30:21.160  9715  9715 D NotflixIntro: release active=0 elapsed_ms=3845
+12-21 00:30:21.166  9715  9715 D NotflixIntro: finished reason=COMPLETE
 == App crashes
 == App errors
