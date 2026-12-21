@@ -26,13 +26,15 @@ class NotflixCardOpeningTest {
         assertEquals(NotflixCardOpening.INSTANT, NotflixCardOpening.SEC_8.next)
     }
 
-    @Test fun `unknown or corrupt stored values keep the five second default`() {
-        assertEquals(NotflixCardOpening.SEC_5, NotflixCardOpening.decode(null))
-        assertEquals(NotflixCardOpening.SEC_5, NotflixCardOpening.decode(0))
-        assertEquals(NotflixCardOpening.SEC_5, NotflixCardOpening.decode("2000"))
-        assertEquals(NotflixCardOpening.SEC_5, NotflixCardOpening.decode(false))
+    @Test fun `unknown or corrupt stored values keep the seven second default`() {
+        assertEquals(NotflixCardOpening.SEC_7, NotflixCardOpening.decode(null))
+        assertEquals(NotflixCardOpening.SEC_7, NotflixCardOpening.decode(0))
+        assertEquals(NotflixCardOpening.SEC_7, NotflixCardOpening.decode("2000"))
+        assertEquals(NotflixCardOpening.SEC_7, NotflixCardOpening.decode(false))
         assertEquals(NotflixCardOpening.NORMAL, NotflixCardOpening.decode(800))
         assertEquals(NotflixCardOpening.SLOW, NotflixCardOpening.decode(2000))
         assertEquals(NotflixCardOpening.INSTANT, NotflixCardOpening.decode(150L))
+        // 5 s was the default before 7 s.
+        assertEquals(NotflixCardOpening.SEC_7, NotflixCardOpening.decode(5000))
     }
 }

@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.home
 
+import androidx.compose.ui.zIndex
 import com.nuvio.tv.ui.appearance.NotflixBrowseStyle
 
 import androidx.compose.ui.draw.drawWithContent
@@ -747,16 +748,19 @@ fun NotflixHomeContent(
                             val columnOffset = if (result.row == 0) { if (hero == null) 0 else
                                 with(density) { (Spec.HERO_HEIGHT - 164).dp.roundToPx() } }
                             else -with(density) { (Spec.NAV_HEIGHT + 80).dp.roundToPx() }
-                            val onScreen = column.layoutInfo.visibleItemsInfo.firstOrNull { it.index == columnItem }
-                            // Notflix Launcher: a row already on screen glides into place while focus moves now.
-                            if ((glide || netflixGlide) && !reducedHome && onScreen != null && rowStates[destination.key] != null) {
-                                val distance = (onScreen.offset + columnOffset).toFloat()
+                            val visible = column.layoutInfo.visibleItemsInfo
+                            // Notflix Launcher: the next row just below the screen (Continue Watching under the
+                            // billboard) has a known place too, so it glides in instead of the page jumping.
+                            val onScreenOffset = visible.firstOrNull { it.index == columnItem }?.offset
+                                ?: visible.lastOrNull()?.takeIf { it.index + 1 == columnItem }
+                                    ?.let { it.offset + it.size + column.layoutInfo.mainAxisItemSpacing }
+                            if ((glide || netflixGlide) && !reducedHome && onScreenOffset != null) {
+                                val distance = (onScreenOffset + columnOffset).toFloat()
                                 scope.launch { verticalGlider.glideBy(distance, held = !glide) }
                             } else column.scrollToItem(columnItem, columnOffset)
-                            if (rowStates[destination.key] == null) {
-                                withFrameNanos { }
-                                if (rowStates[destination.key] == null) withFrameNanos { }
-                            }
+                            // A row gliding in from below the screen is composed once the glide brings it in.
+                            var waited = 0
+                            while (rowStates[destination.key] == null && waited++ < 30) withFrameNanos { }
                         }
                         val rowState = rowStates[destination.key]
                         var rowScrolled = false
@@ -1603,7 +1607,7 @@ private fun NotflixRow(
                     .onFocusChanged { if (it.isFocused) onStatusFocused() }
                     .testTag("notflix-status-${row.key}")
                     .onPreviewKeyEvent { if (it.type == KeyEventType.KeyDown && it.key in directions) { onKey(0, it.key); true } else false }, onRetry)
-        } else LazyRow(state = horizontal, contentPadding = PaddingValues(horizontal = Spec.GUTTER.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+        } else LazyRow(state = horizontal, contentPadding = PaddingValues(horizontal = Spec.GUTTER.dp, vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
             itemsIndexed(row.tiles, key = { _, tile -> tile.key }, contentType = { _, tile ->
                 when {
                     tile.folder != null -> "folder"
@@ -1612,11 +1616,15 @@ private fun NotflixRow(
                     else -> "poster"
                 }
             }) { index, original ->
-                val localizedPoster by androidx.compose.runtime.produceState<String?>(
-                    null, original.meta?.id, original.canonical, posterLanguage, loadLocalizedPoster, cwCustomPosterActive
+                val posterKey = "${original.canonical}|$posterLanguage|$cwCustomPosterActive"
+                val localizedPoster by androidx.compose.runtime.produceState(
+                    NotflixLocalizedPosters.get(posterKey), original.meta?.id, original.canonical, posterLanguage, loadLocalizedPoster, cwCustomPosterActive
                 ) {
-                    value = null
-                    if (!row.wide) {
+                    // Notflix Launcher: a poster already resolved this session is shown straight away. Starting from
+                    // null made every card that scrolled back into view show its first poster, then swap (a reload).
+                    val known = NotflixLocalizedPosters.get(posterKey)
+                    value = known
+                    if (known == null && !NotflixLocalizedPosters.contains(posterKey) && !row.wide) {
                         val lookupMeta = original.meta ?: original.cw?.takeIf { !cwCustomPosterActive }?.let { cw ->
                             val id = cw.contentId()
                             val apiType = cw.contentType()
@@ -1635,7 +1643,13 @@ private fun NotflixRow(
                                 genres = emptyList()
                             )
                         }
-                        lookupMeta?.let { value = loadLocalizedPoster?.invoke(it, posterLanguage) }
+                        lookupMeta?.let { lookup ->
+                            loadLocalizedPoster?.let { load ->
+                                val found = load(lookup, posterLanguage)
+                                NotflixLocalizedPosters.put(posterKey, found)
+                                value = found
+                            }
+                        }
                     }
                 }
                 val poster = localizedPoster ?: original.poster
@@ -1692,7 +1706,10 @@ private fun NotflixRow(
                     expanded.startsWith("${row.key}|")
                 val dimAlpha = animateFloatAsState(if (stepBack) 0.45f else 1f,
                     tween(220, easing = NotflixBrowseStyle.NetflixEase), label = "notflix-dim-around")
-                val cardModifier = Modifier.graphicsLayer { alpha = dimAlpha.value; compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha }.focusRequester(requester).onFocusChanged {
+                // The grown, outlined selected card draws above its neighbours.
+                var cardFocused by remember(identity) { mutableStateOf(false) }
+                val cardModifier = Modifier.zIndex(if (cardFocused) 1f else 0f).graphicsLayer { alpha = dimAlpha.value; compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha }.focusRequester(requester).onFocusChanged {
+                    cardFocused = it.isFocused
                     if (it.isFocused) onFocused(index, tile)
                     onActualFocus(identity, it.isFocused)
                 }
@@ -1851,7 +1868,7 @@ internal fun NotflixCard(tile: NotflixTile, identity: String, wide: Boolean, exp
     val targetScale = when {
         reducedMotion -> 1f
         pressed -> 0.97f
-        focusedLook -> 1.025f
+        focusedLook -> Spec.FOCUS_SCALE
         else -> 1f
     }
     val animatedScale = animateFloatAsState(targetScale,
@@ -1879,7 +1896,7 @@ internal fun NotflixCard(tile: NotflixTile, identity: String, wide: Boolean, exp
             focused = it.isFocused
             if (!it.isFocused) pressed = false
         }.clip(RoundedCornerShape(5.dp))
-        .background(Spec.Surface).border(2.dp, if (focusedLook) Spec.Text else Color.Transparent, RoundedCornerShape(5.dp))
+        .background(Spec.Surface).border(Spec.FOCUS_BORDER.dp, if (focusedLook) Color.White else Color.Transparent, RoundedCornerShape(5.dp))
     Box(
         (if (interactive) cardBox
             .onPreviewKeyEvent { event ->
@@ -2011,6 +2028,7 @@ private fun CardArtwork(tile: NotflixTile, image: String?, showTitle: Boolean, m
         }
     }
     var failed by remember(image) { mutableStateOf(false) }
+    var shownRequest by remember { mutableStateOf<ImageRequest?>(null) }
     var logoFailed by remember(tile.meta?.logo) { mutableStateOf(false) }
     var sharpFailed by remember(sharpImage) { mutableStateOf(false) }
     var sharpLoaded by remember(sharpImage) { mutableStateOf(false) }
@@ -2022,8 +2040,16 @@ private fun CardArtwork(tile: NotflixTile, image: String?, showTitle: Boolean, m
         val veil = 1f - contentAlpha()
         if (veil > 0f) drawRect(Spec.Background.copy(alpha = veil))
     }) {
+        // Notflix Launcher: when the art changes (the catalog poster giving way to the one in the app language),
+        // the old one stays until the new one is ready, instead of the card going blank while it loads.
+        val previous = shownRequest
+        if (previous != null && previous != baseRequest && !failed) AsyncImage(previous, null, Modifier.matchParentSize(),
+            contentScale = ContentScale.Crop)
         if (baseRequest != null && !failed) AsyncImage(baseRequest, null, Modifier.matchParentSize(),
-            contentScale = ContentScale.Crop, onSuccess = { notflixHomeTiming("poster-ready", tile.canonical.hashCode()) },
+            contentScale = ContentScale.Crop, onSuccess = {
+                shownRequest = baseRequest
+                notflixHomeTiming("poster-ready", tile.canonical.hashCode())
+            },
             onError = { failed = true })
         if (!sharpImage.isNullOrBlank() && sharpImage != image && !sharpFailed) {
             // La imagen normal ya está visible; la nítida solo tapa cuando Coil la tiene.

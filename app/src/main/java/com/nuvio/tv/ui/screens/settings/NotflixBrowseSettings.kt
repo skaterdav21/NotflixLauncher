@@ -81,8 +81,8 @@ internal fun NotflixBrowseSettingsRows() {
         subtitle = stringResource(R.string.notflix_browse_immersive_help),
         checked = immersive, onToggle = { NotflixBrowseStyle.setImmersiveBackground(!immersive) })
 
-    val isDefault = glide == Glide.NETFLIX && speed == Speed.NORMAL && shape == ExpandShape.WIDESCREEN &&
-        expandOnHover && trailerStart == TrailerStart.QUICK && dim && immersive && downIntoButtons
+    val isDefault = glide == Glide.CLASSIC && speed == Speed.NORMAL && shape == ExpandShape.WIDESCREEN &&
+        expandOnHover && trailerStart == TrailerStart.QUICK && dim && !immersive && downIntoButtons
     SettingsActionRow(
         title = stringResource(R.string.notflix_browse_reset_title),
         subtitle = stringResource(if (isDefault) R.string.notflix_browse_reset_done else R.string.notflix_browse_reset_help),

@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.asStateFlow
 
 /**
  * Notflix Launcher: how Home browses, the Netflix way. Every behaviour here has a switch in
- * Settings > Home > Browsing; the defaults are the Netflix-style ones.
+ * Settings > Home > Browsing. Defaults favour smooth browsing: rows stay put, no art behind them.
  */
 object NotflixBrowseStyle {
     /** How rows move as focus travels. */
@@ -27,7 +27,7 @@ object NotflixBrowseStyle {
     private const val PREFS = "notflix_browse_style"
     private var prefs: SharedPreferences? = null
 
-    private val _glide = MutableStateFlow(Glide.NETFLIX)
+    private val _glide = MutableStateFlow(Glide.CLASSIC)
     val glide: StateFlow<Glide> = _glide.asStateFlow()
     private val _speed = MutableStateFlow(Speed.NORMAL)
     val speed: StateFlow<Speed> = _speed.asStateFlow()
@@ -37,7 +37,7 @@ object NotflixBrowseStyle {
     val expandOnHover: StateFlow<Boolean> = _expandOnHover.asStateFlow()
     private val _trailerStart = MutableStateFlow(TrailerStart.QUICK)
     val trailerStart: StateFlow<TrailerStart> = _trailerStart.asStateFlow()
-    private val _immersive = MutableStateFlow(true)
+    private val _immersive = MutableStateFlow(false)
     val immersiveBackground: StateFlow<Boolean> = _immersive.asStateFlow()
     private val _downIntoButtons = MutableStateFlow(true)
     /** Down on an open card steps into its buttons (true) or moves to the next row (false, Netflix). */
@@ -49,12 +49,18 @@ object NotflixBrowseStyle {
     fun initialize(context: Context) {
         val sp = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         prefs = sp
-        _glide.value = enumOr(sp.getString("glide", null), Glide.NETFLIX)
+        // Notflix Launcher 1.0.64: rows stay put and the art behind the rows is off (smoother, lighter).
+        // Applied once to every install, including ones that saved the old defaults with Reset.
+        if (!sp.getBoolean("defaults_v2", false)) {
+            sp.edit().putString("glide", Glide.CLASSIC.name).putBoolean("immersive_background", false)
+                .putBoolean("defaults_v2", true).apply()
+        }
+        _glide.value = enumOr(sp.getString("glide", null), Glide.CLASSIC)
         _speed.value = enumOr(sp.getString("speed", null), Speed.NORMAL)
         _expandShape.value = enumOr(sp.getString("expand_shape", null), ExpandShape.WIDESCREEN)
         _expandOnHover.value = sp.getBoolean("expand_on_hover", true)
         _trailerStart.value = enumOr(sp.getString("trailer_start", null), TrailerStart.QUICK)
-        _immersive.value = sp.getBoolean("immersive_background", true)
+        _immersive.value = sp.getBoolean("immersive_background", false)
         _dimOthers.value = sp.getBoolean("dim_around_expanded", true)
         // v2 key: Down now steps into an open card's buttons by default (Left/Right then walk them).
         _downIntoButtons.value = sp.getBoolean("down_into_buttons_v2", true)
@@ -71,8 +77,8 @@ object NotflixBrowseStyle {
 
     /** Back to the Netflix-style defaults (Settings > Home > Browsing > Reset). */
     fun resetToDefaults() {
-        setGlide(Glide.NETFLIX); setSpeed(Speed.NORMAL); setExpandShape(ExpandShape.WIDESCREEN)
-        setExpandOnHover(true); setTrailerStart(TrailerStart.QUICK); setImmersiveBackground(true); setDimAroundExpanded(true); setDownIntoButtons(true)
+        setGlide(Glide.CLASSIC); setSpeed(Speed.NORMAL); setExpandShape(ExpandShape.WIDESCREEN)
+        setExpandOnHover(true); setTrailerStart(TrailerStart.QUICK); setImmersiveBackground(false); setDimAroundExpanded(true); setDownIntoButtons(true)
         setDownIntoButtons(false)
     }
 

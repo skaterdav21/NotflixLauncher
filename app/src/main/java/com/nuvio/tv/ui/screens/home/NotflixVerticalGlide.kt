@@ -10,7 +10,7 @@ import com.nuvio.tv.ui.appearance.NotflixBrowseStyle
 /**
  * Notflix Launcher: moving between Home rows. Each press used to start a new tween from a standstill,
  * so quick presses stopped and restarted the page (abrupt, shaky). This glider keeps the speed it
- * already has when a new press retargets it, and settles on a soft spring with a slight bounce.
+ * already has when a new press retargets it, and settles on a soft spring without any bounce.
  */
 internal class NotflixVerticalGlider(private val state: LazyListState) {
     private val anim = Animatable(0f)
@@ -36,12 +36,11 @@ internal class NotflixVerticalGlider(private val state: LazyListState) {
 
     private fun spec(held: Boolean): AnimationSpec<Float> {
         val stiffness = when (NotflixBrowseStyle.speed.value) {
-            NotflixBrowseStyle.Speed.RELAXED -> 170f
-            NotflixBrowseStyle.Speed.NORMAL -> 240f
-            NotflixBrowseStyle.Speed.QUICK -> 380f
+            NotflixBrowseStyle.Speed.RELAXED -> 110f
+            NotflixBrowseStyle.Speed.NORMAL -> 160f
+            NotflixBrowseStyle.Speed.QUICK -> 260f
         }
-        // A held key glides on without bouncing at every row; a single press lands with a small bounce.
-        return if (held) spring(dampingRatio = 1f, stiffness = stiffness * 2.2f)
-        else spring(dampingRatio = 0.74f, stiffness = stiffness)
+        // Critically damped: it eases into place and never overshoots. A held key glides faster.
+        return spring(dampingRatio = 1f, stiffness = if (held) stiffness * 2.2f else stiffness)
     }
 }

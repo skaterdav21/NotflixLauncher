@@ -35,6 +35,9 @@ object NotflixVisualSpec {
     const val NAV_HEIGHT = 44
     const val HERO_HEIGHT = 390
     const val FOCUS_MS = 90
+    /** Notflix Launcher: the selected card grows and gets a white outline, so it is easy to see. */
+    const val FOCUS_SCALE = 1.06f
+    const val FOCUS_BORDER = 3
     const val EXPAND_MS = 150
     /** Notflix Launcher: a card opens smoothly and closes quickly. */
     const val EXPAND_OPEN_MS = 480

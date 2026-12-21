@@ -352,6 +352,6 @@ private fun NotflixCardOpening.labelRes(): Int = when (this) {
     NotflixCardOpening.NORMAL -> R.string.notflix_card_open_normal
     NotflixCardOpening.SLOW -> R.string.notflix_card_open_slow
     NotflixCardOpening.SEC_3 -> R.string.notflix_card_open_3s
-    NotflixCardOpening.SEC_5 -> R.string.notflix_card_open_5s
+    NotflixCardOpening.SEC_7 -> R.string.notflix_card_open_7s
     NotflixCardOpening.SEC_8 -> R.string.notflix_card_open_8s
 }

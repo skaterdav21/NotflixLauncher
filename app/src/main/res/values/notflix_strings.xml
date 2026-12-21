@@ -16,7 +16,7 @@
     <string name="notflix_card_open_normal">0.8 Seconds</string>
     <string name="notflix_card_open_slow">2 Seconds</string>
     <string name="notflix_card_open_3s" translatable="false">3 Seconds</string>
-    <string name="notflix_card_open_5s" translatable="false">5 Seconds (Default)</string>
+    <string name="notflix_card_open_7s" translatable="false">7 Seconds (Default)</string>
     <string name="notflix_card_open_8s" translatable="false">8 Seconds</string>
     <string name="notflix_card_size_title">Card size</string>
     <string name="notflix_card_size_help">Applies only to Notflix Home. Changes posters and Continue watching; card details stay readable.</string>
