@@ -157,7 +157,9 @@ if (providers.environmentVariable("CI").orNull != "true") {
     }
 }
 // Test builds (-PlivetvTestBuild=true) leave it out as well, 3 to 5 minutes on GitHub: real releases run it.
-if ((project.findProperty("livetvTestBuild") as String)?.toBoolean() == true) {
+// Notflix Launcher: our CI builds with a 6 GB Gradle heap, where lint and R8 side by side run out of memory, so
+// builds that pass -PlivetvVersionName (our release workflow) leave lint out too.
+if ((project.findProperty("livetvTestBuild") as String)?.toBoolean() == true || project.findProperty("livetvVersionName")) {
     rootProject.allprojects { p -> p.tasks.matching { it.name.startsWith("lintVital") }.configureEach { enabled = false } }
 }
 // vpn-android keeps its CMake state in .cxx but its fetched OpenVPN sources under build/, which clean deletes. CMake
