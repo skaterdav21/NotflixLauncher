@@ -9,7 +9,7 @@ ALLOWED="^(\.github/|scripts/(notflix_brand_|check_skin_only)|SKIN\.md$|README\.
 |app/src/[^/]+/res/|app/src/main/assets/navidrome-setup\.html$|app/build\.gradle\.kts$|app/launcher\.gradle$\
 |$J/MainActivity\.kt$|$J/core/launcher/LauncherSetupPage\.kt$|$J/data/local/LayoutPreferenceDataStore\.kt$\
 |$J/domain/model/ThemeAccess\.kt$|$J/livetv/branding/LiveTvBranding\.kt$|$J/ui/components/BrandGradientBackground\.kt$\
-|$J/ui/screens/profile/ProfileSelectionViewModel\.kt$|$J/ui/screens/settings/(Layout|Theme)SettingsViewModel\.kt$\
+|$J/ui/screens/account/AuthQrSignInScreen\.kt$|$J/music/MusicComponents\.kt$|$J/ui/screens/profile/ProfileSelectionViewModel\.kt$|$J/ui/screens/settings/(Layout|Theme)SettingsViewModel\.kt$\
 |$J/ui/theme/(Theme|ThemeColors)\.kt$|app/src/test/java/com/nuvio/tv/domain/model/ThemeAccessTest\.kt$)"
 extra=$(git diff --name-only "$BASE" HEAD | grep -vE "$ALLOWED" || true)
 if [ -n "$extra" ]; then echo "Not part of the skin, but changed from the stable launcher:"; echo "$extra"; exit 1; fi

@@ -24,6 +24,7 @@ def brand(text):
         kept.append(match.group(0))
         return "\0%d\0" % (len(kept) - 1)
 
+    text = text.replace("Nuvio TV Launcher", "Notflix Launcher")
     text = WORD.sub("Notflix", KEEP_TEXT.sub(hide, text))
     return re.sub("\0(\\d+)\0", lambda m: kept[int(m.group(1))], text)
 

@@ -204,13 +204,13 @@
     
 <string name="setup_flow_welcome_heading">Let\'s set it up</string>
     
-<string name="setup_home_body">Android will ask you to choose a Home app. Pick Notflix TV Launcher, then Set as default.</string>
+<string name="setup_home_body">Android will ask you to choose a Home app. Pick Notflix Launcher, then Set as default.</string>
     
 <string name="setup_home_title">Make Notflix your Home app</string>
     
 <string name="setup_notifications_body">Lets Notflix show your TV\'s notifications under the bell on the Home screen.</string>
     
-<string name="setup_notifications_hint">In the list that opens, switch on Notflix TV Launcher, then press Back.</string>
+<string name="setup_notifications_hint">In the list that opens, switch on Notflix Launcher, then press Back.</string>
     
 <string name="setup_notifications_phone_hint">Some TVs do not let the remote use the Android notification page. Setting up from your phone works on every TV.</string>
     

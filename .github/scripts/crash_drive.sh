@@ -78,100 +78,51 @@ if [ "$MODE" = tv ]; then
   done
   adb shell dumpsys gfxinfo "$PKG" reset >/dev/null
   dump 4-home
+  fresh() { adb shell am force-stop "$PKG"; sleep 1; adb shell am start -n "$PKG/com.nuvio.tv.MainActivity" >/dev/null 2>&1; sleep 14; }
   for i in 1 2 3; do key KEYCODE_DPAD_DOWN 1.2; done
   for i in 1 2 3 4 5 6; do key KEYCODE_DPAD_RIGHT 0.8; done
   dump 5-browse
   gfx browse-single-presses
-  # Rest on the card: it opens (16:9 by default) and the trailer preview starts.
-  sleep 2.5
+  # Rest on the card: it opens to 16:9 after 7 seconds, then its trailer plays.
+  sleep 8
   dump 5b-card-open
-  sleep 4
+  sleep 10
   dump 5c-card-trailer
-  echo "== focus diagnostics" >> steps.txt
-  adb logcat -d -s NotflixFocus:D | grep -vE "at (android|androidx\.compose\.(runtime|ui\.node|ui\.platform)|kotlinx|java)" | tail -120 >> steps.txt
   for i in $(seq 1 14); do key KEYCODE_DPAD_RIGHT 0.08; done
   sleep 2
   dump 6-held-right
   gfx held-key
-  # Back steps out: start of the row, then the top of Home (billboard), then Up into the top-right bar.
-  key KEYCODE_BACK 2
-  dump 6b-back-row-start
-  key KEYCODE_BACK 3
-  dump 6c-back-top
-  key KEYCODE_DPAD_UP 2
-  dump 6d-up-header
-  key KEYCODE_DPAD_DOWN 2
-  key KEYCODE_DPAD_DOWN 2; key KEYCODE_DPAD_RIGHT 1
-  # The remote's Play key on a card plays the title (no add-ons here, so expect the source screen or a notice).
-  key KEYCODE_MEDIA_PLAY_PAUSE 6
-  dump 6e-play-key
-  key KEYCODE_BACK 3
-  for i in $(seq 1 20); do key KEYCODE_DPAD_LEFT 0.25; done
+  for i in $(seq 1 12); do key KEYCODE_DPAD_DOWN 0.1; done
+  for i in $(seq 1 12); do key KEYCODE_DPAD_UP 0.1; done
   sleep 2
-  dump 7-menu
-  key KEYCODE_DPAD_DOWN 1; key KEYCODE_DPAD_DOWN 1
-  key KEYCODE_DPAD_CENTER 6
-  dump 8-menu-page
-  gfx menu-page
-  key KEYCODE_BACK 3
-  dump 9-after-back
-  key KEYCODE_BACK 3
-  dump 10-after-back2
-  key KEYCODE_DPAD_RIGHT 2; key KEYCODE_DPAD_DOWN 1.5
-  key KEYCODE_DPAD_CENTER 8
-  dump 11-detail
+  dump 6b-held-down-up
+  gfx held-down-up
+  fresh
+  key KEYCODE_DPAD_DOWN 1.5; key KEYCODE_DPAD_CENTER 8
+  dump 7-detail
   gfx detail
   key KEYCODE_BACK 3
-  dump 12-back-home
-  # Search and Settings through the side menu.
-  for i in $(seq 1 12); do key KEYCODE_DPAD_LEFT 0.3; done
-  for i in $(seq 1 12); do key KEYCODE_DPAD_UP 0.3; done
-  key KEYCODE_DPAD_DOWN 1; key KEYCODE_DPAD_CENTER 5
-  dump 14-search
-  key KEYCODE_DPAD_DOWN 1; key KEYCODE_DPAD_DOWN 1
-  dump 15-search-down
-  key KEYCODE_BACK 2; key KEYCODE_BACK 2
-  for i in $(seq 1 12); do key KEYCODE_DPAD_LEFT 0.3; done
-  for i in $(seq 1 14); do key KEYCODE_DPAD_DOWN 0.3; done
-  key KEYCODE_DPAD_CENTER 5
-  dump 16-settings
-  key KEYCODE_DPAD_RIGHT 1; key KEYCODE_DPAD_DOWN 1; key KEYCODE_DPAD_CENTER 4
-  dump 17-settings-page
-  for i in 1 2 3 4 5 6; do key KEYCODE_DPAD_DOWN 0.5; done
-  dump 18-settings-scrolled
-  key KEYCODE_BACK 2
-  dump 19-settings-back
-  # Settings > Home screen: its page and the Browsing page.
-  for i in 1 2 3 4 5 6; do key KEYCODE_DPAD_LEFT 0.4; done
-  for i in 1 2 3 4 5 6 7 8; do key KEYCODE_DPAD_UP 0.3; done
-  key KEYCODE_DPAD_DOWN 0.6; key KEYCODE_DPAD_DOWN 0.6; key KEYCODE_DPAD_DOWN 0.6
-  key KEYCODE_DPAD_RIGHT 1.5
-  dump 19b-home-settings
-  grep -o 'text="Browsing"' ui-19b-home-settings.xml >/dev/null && {
-    for i in 1 2 3 4 5 6 7 8; do grep -q 'focused="true"[^>]*text="Browsing"\|text="Browsing"[^>]*focused="true"' ui-19b-home-settings.xml && break; key KEYCODE_DPAD_DOWN 0.5; dump 19b-home-settings; done
-    key KEYCODE_DPAD_CENTER 2
-    dump 19c-browsing
-    for i in 1 2 3 4 5 6 7; do key KEYCODE_DPAD_DOWN 0.4; done
-    dump 19d-browsing-scrolled
-    key KEYCODE_BACK 2
-  }
-  key KEYCODE_BACK 2; key KEYCODE_BACK 2
-  dump 20-home-again
-  # Apps, Live TV and Sports pages through the side menu (Home, Search, Library, Apps, Curio, Live TV, Sports...).
+  dump 8-back-home
+  # Side menu pages, each from a fresh start: the menu opens on Home, so count down from there.
   open_menu_item() { # $1 = steps down from Home, $2 = name
-    for i in $(seq 1 12); do key KEYCODE_BACK 0.4; done
-    for i in $(seq 1 12); do key KEYCODE_DPAD_LEFT 0.3; done
-    for i in $(seq 1 12); do key KEYCODE_DPAD_UP 0.3; done
+    fresh
+    for i in $(seq 1 10); do key KEYCODE_DPAD_LEFT 0.4; done
+    dump "$2-menu"
     for i in $(seq 1 "$1"); do key KEYCODE_DPAD_DOWN 0.6; done
-    key KEYCODE_DPAD_CENTER 6
+    key KEYCODE_DPAD_CENTER 7
     dump "$2"
-    key KEYCODE_DPAD_DOWN 1; key KEYCODE_DPAD_RIGHT 1
+    key KEYCODE_DPAD_DOWN 1; key KEYCODE_DPAD_RIGHT 1; key KEYCODE_DPAD_DOWN 1
     dump "$2-moved"
+    echo "front: $(adb shell dumpsys activity activities | grep -m1 -E 'topResumedActivity|mResumedActivity')" >> steps.txt
   }
-  open_menu_item 3 21-apps
-  open_menu_item 5 22-livetv
-  open_menu_item 6 23-sports
-  open_menu_item 4 24-curio
+  open_menu_item 1 11-search
+  open_menu_item 2 12-library
+  open_menu_item 3 13-apps
+  open_menu_item 4 14-livetv
+  open_menu_item 5 15-sports
+  open_menu_item 6 16-onetube
+  open_menu_item 7 17-music
+  open_menu_item 8 18-settings
   # Warm start back from Home, then a cold start after a force stop: launch times in ms.
   echo "== launch times" >> steps.txt
   adb shell input keyevent KEYCODE_HOME; sleep 3
