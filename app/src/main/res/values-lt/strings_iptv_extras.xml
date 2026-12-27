@@ -23,7 +23,7 @@
     <string name="iptv_backup_restored">Atsarginė kopija atkurta. Įkeliami pasikeitę grojaraščiai ir gidai.</string>
     <string name="iptv_backup_restore_failed">Šios atsarginės kopijos atkurti nepavyko (joje nėra grojaraščių ar gidų).</string>
     <string name="iptv_backup_restore_confirm_title">Atkurti šią atsarginę kopiją?</string>
-    <string name="iptv_backup_restore_confirm_message">Išsaugota %1$s, %2$s. Ji pakeis šio įrenginio Nuvio sąranką. Įjungus „Setup Sync“, pasikeis ir kiti jūsų įrenginiai.</string>
+    <string name="iptv_backup_restore_confirm_message">Išsaugota %1$s, %2$s. Ji pakeis šio įrenginio Notflix sąranką. Įjungus „Setup Sync“, pasikeis ir kiti jūsų įrenginiai.</string>
     <string name="iptv_backup_restore_confirm_button">Atkurti</string>
     <string name="iptv_backup_not_a_backup">Tai nėra Notflix + IPTV atsarginės kopijos failas (.nptv).</string>
     <string name="iptv_backup_private_note">Atsarginės kopijos faile yra jūsų grojaraščių prisijungimo duomenys. Saugokite jį privačiai.</string>
@@ -31,7 +31,7 @@
     <string name="iptv_backup_phone_check_tv">Išsiųsta. Norėdami baigti, televizoriuje pasirinkite „Atkurti“.</string>
     <string name="iptv_backup_phone_title">Notflix + IPTV atsarginė kopija</string>
     <string name="iptv_backup_phone_save_heading">Išsaugoti atsarginę kopiją</string>
-    <string name="iptv_backup_phone_save_text">Išsaugo šio televizoriaus Nuvio sąranką jūsų telefone kaip .nptv failą.</string>
+    <string name="iptv_backup_phone_save_text">Išsaugo šio televizoriaus Notflix sąranką jūsų telefone kaip .nptv failą.</string>
     <string name="iptv_backup_phone_save_button">Išsaugoti atsarginės kopijos failą</string>
     <string name="iptv_backup_phone_restore_heading">Atkurti atsarginę kopiją</string>
     <string name="iptv_backup_phone_restore_text">Pasirinkite .nptv failą siųsti į televizorių. Nieko nepasikeis, kol nepatvirtinsite televizoriuje.</string>
@@ -492,7 +492,7 @@
     <string name="iptv_sports_how_early">Kaip anksti</string>
     <string name="iptv_sports_how_early_hint">Kada pasirodo priminimas</string>
     <string name="iptv_sports_auto_switch_game">Automatiškai perjungti į rungtynes</string>
-    <string name="iptv_sports_auto_switch_game_hint">Kai suveikia priminimas, Nuvio perjungia į rungtynes likus minutei iki pradžios (su 10 sekundžių atšaukti). Tik kol Nuvio atidarytas. Kiekvienų rungtynių pasirinkimas jų puslapyje yra svarbesnis</string>
+    <string name="iptv_sports_auto_switch_game_hint">Kai suveikia priminimas, Notflix perjungia į rungtynes likus minutei iki pradžios (su 10 sekundžių atšaukti). Tik kol Notflix atidarytas. Kiekvienų rungtynių pasirinkimas jų puslapyje yra svarbesnis</string>
     <string name="iptv_sports_scoring_alerts">Įvarčių įspėjimai mano komandoms</string>
     <string name="iptv_sports_scoring_alerts_hint">Maža kortelė kampe, kai viena jūsų komandų įmuša įvartį, ir galutinis rezultatas pasibaigus rungtynėms, kad ir kur būtumėte programoje</string>
     <string name="iptv_sports_find_channels_again">Ieškoti kanalų dar kartą</string>
@@ -986,9 +986,9 @@
     <string name="iptv_multiview_ok_replace_or_retry">OK – pakeisti arba bandyti šį langą dar kartą</string>
     <string name="iptv_crash_title_freeze_recovered">Filmo paleidimo užstrigimas atstatytas</string>
     <string name="iptv_crash_title_slow_start">Lėtas filmo paleidimas</string>
-    <string name="iptv_crash_title_stopped">Nuvio Launcher sustojo</string>
+    <string name="iptv_crash_title_stopped">Notflix Launcher sustojo</string>
     <string name="iptv_crash_hint_send_report">Norėdami išsiųsti šią ataskaitą: prijunkite telefoną prie to paties „Wi-Fi“ kaip ir šį televizorių, nuskaitykite kodą telefono kamera, palieskite „Kopijuoti trumpą ataskaitą“ ir įklijuokite ją į savo pranešimą. Nėra „Wi-Fi“? Vietoj to nufotografuokite šį ekraną. Slinkite aukštyn / žemyn.</string>
-    <string name="iptv_crash_page_title">Nuvio Launcher strigties ataskaita</string>
+    <string name="iptv_crash_page_title">Notflix Launcher strigties ataskaita</string>
     <string name="iptv_crash_restart_app">Paleisti programą iš naujo</string>
     <string name="iptv_sports_win_label">LAIMĖJIMAS</string>
     <string name="iptv_sports_win_chance_short">%1$d%% laimėjimo tikimybė</string>
@@ -1454,7 +1454,7 @@
     <string name="iptv_sports_region_uk_short">JK</string>
     <string name="iptv_sports_region_us_short">JAV</string>
     <string name="iptv_sports_region_au_short">Australija</string>
-    <string name="iptv_stalker_external_unavailable">Stalker srautai šiuo metu leidžiami tik Nuvio viduje. Išorinis atkūrimas nepasiekiamas.</string>
+    <string name="iptv_stalker_external_unavailable">Stalker srautai šiuo metu leidžiami tik Notflix viduje. Išorinis atkūrimas nepasiekiamas.</string>
     <string name="iptv_brand_tagline">Live TV  ·  On Demand  ·  Transliacija</string>
     <string name="iptv_sports_hint_autoplay">Tiesioginės rungtynės  ·  OK – žiūrėti per visą ekraną  ·  Palaikykite OK – rungtynių informacija</string>
     <string name="iptv_sports_hint_autoplay_rows">Tiesioginės rungtynės  ·  OK – žiūrėti per visą ekraną  ·  Palaikykite OK – rungtynių informacija  ·  ◀ ▶ per eilutę</string>

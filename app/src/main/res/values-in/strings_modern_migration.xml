@@ -26,7 +26,7 @@
     <string name="touch_thumbs_sub">Ketuk judul untuk mengubah atau menghapus penilaiannya</string>
     <string name="touch_spoiler">Ketuk untuk menampilkan spoiler.</string>
     <string name="touch_ambient_sub">Isi layar dengan gambar latar saat tidak disentuh beberapa lama</string>
-    <string name="touch_profile_idle_sub">Kembali ke pemilih profil saat Nuvio tidak digunakan beberapa lama.</string>
+    <string name="touch_profile_idle_sub">Kembali ke pemilih profil saat Notflix tidak digunakan beberapa lama.</string>
     <string name="mui_remove_from_top_bar">Hapus dari bilah atas</string>
     <string name="mui_unpin_league">Lepas sematan %1$s</string>
     <string name="mui_stop_following_league">Berhenti mengikuti %1$s</string>

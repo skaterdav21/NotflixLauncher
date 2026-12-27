@@ -81,7 +81,7 @@
     <string name="nutube_settings_device_compatibility">"Përputhshmëria e luajtjes"</string>
     <string name="nutube_settings_default_quality">"Cilësia fillestare"</string>
     <string name="nutube_settings_volume_offset">"Fortësia e zërit"</string>
-    <string name="nutube_settings_makes_nutube_quieter_or_louder_than_the_other">"Barazon volumin e nuTube me pjesën tjetër të Nuvio. Nën zero është më i ulët."</string>
+    <string name="nutube_settings_makes_nutube_quieter_or_louder_than_the_other">"Barazon volumin e nuTube me pjesën tjetër të Notflix. Nën zero është më i ulët."</string>
     <string name="nutube_settings_dearrow">"DeArrow"</string>
     <string name="nutube_settings_community_written_titles_and_thumbnails_in_place_of">"Zëvendëson titujt joshës me tituj dhe foto nga shikues të tjerë. Zbatohet kur faqja ngarkohet herën tjetër."</string>
     <string name="nutube_settings_better_titles">"Tituj të sinqertë"</string>

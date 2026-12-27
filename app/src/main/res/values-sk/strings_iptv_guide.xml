@@ -161,8 +161,8 @@
     <string name="iptv_guide_epg_unassigned_none">Nepriradené: žiadny sprievodca (Automaticky ho vráti späť)</string>
     <string name="iptv_guide_favorites_in_group_one">%1$d obľúbený v tejto skupine</string>
     <string name="iptv_guide_favorites_in_group_other">%1$d obľúbených v tejto skupine</string>
-    <string name="iptv_guide_find_stream">Nájsť a streamovať v Nuvio</string>
-    <string name="iptv_guide_find_stream_title">Nájsť a streamovať „%1$s“ v Nuvio</string>
+    <string name="iptv_guide_find_stream">Nájsť a streamovať v Notflix</string>
+    <string name="iptv_guide_find_stream_title">Nájsť a streamovať „%1$s“ v Notflix</string>
     <string name="iptv_guide_from_guides">Z vašich sprievodcov</string>
     <string name="iptv_guide_from_phone">Z telefónu</string>
     <string name="iptv_guide_from_playlists">Z vašich playlistov</string>
@@ -305,7 +305,7 @@
     <string name="iptv_guide_not_in_favorites">Tento kanál už nie je vo vašom zozname Obľúbené, takže ho nemožno presunúť.</string>
     <string name="iptv_guide_already_top_favorites">Už je na začiatku Obľúbených.</string>
     <string name="iptv_guide_already_bottom_favorites">Už je na konci Obľúbených.</string>
-    <string name="iptv_guide_finding_in_nuvio">Hľadám „%1$s“ v Nuvio…</string>
+    <string name="iptv_guide_finding_in_nuvio">Hľadám „%1$s“ v Notflix…</string>
     <string name="iptv_guide_not_in_group">Tento kanál už nie je v tejto skupine, takže ho nemožno presunúť.</string>
     <string name="iptv_guide_already_top_group">Už je na začiatku tejto skupiny.</string>
     <string name="iptv_guide_already_bottom_group">Už je na konci tejto skupiny.</string>

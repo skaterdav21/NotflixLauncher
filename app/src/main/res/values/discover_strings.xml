@@ -31,7 +31,7 @@
     <string name="discover_send_ratings_sub">Not for me, like and love go to Trakt, Simkl and MDBList as 3, 7 and 10 out of 10. A rating you gave on a tracker yourself is never changed. Simkl only gets titles you\'ve watched.</string>
     <string name="discover_send_ratings_none">No tracker is signed in on this profile, so nothing is sent yet.</string>
     <string name="discover_use_ratings">Use My Tracker Ratings</string>
-    <string name="discover_use_ratings_sub">Ratings you gave on your trackers become thumbs here: 9 or 10 is love, 6 to 8 like, 1 to 4 not for me. A thumb you press in Nuvio always wins.</string>
+    <string name="discover_use_ratings_sub">Ratings you gave on your trackers become thumbs here: 9 or 10 is love, 6 to 8 like, 1 to 4 not for me. A thumb you press in Notflix always wins.</string>
     <string name="discover_thumb_from">From %1$s</string>
     <string name="discover_your_thumbs">Your Thumbs</string>
     <plurals name="discover_your_thumbs_sub">

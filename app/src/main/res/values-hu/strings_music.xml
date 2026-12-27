@@ -179,7 +179,7 @@
     <string name="music_p2_nothing_downloaded_yet">"Még nincs letöltés"</string>
     <string name="music_p2_nothing_to_play">"Nincs mit lejátszani"</string>
     <string name="music_p2_now_playing">"MOST SZÓL"</string>
-    <string name="music_p2_nuvio_needs_permission_to_read">"A Nuvio-nak engedély kell az eszközön és az USB-meghajtókon lévő zenefájlok olvasásához."</string>
+    <string name="music_p2_nuvio_needs_permission_to_read">"A Notflix-nak engedély kell az eszközön és az USB-meghajtókon lévő zenefájlok olvasásához."</string>
     <string name="music_p2_offline">"OFFLINE"</string>
     <string name="music_p2_on_your_computer_open">"Nyisd meg a számítógépen:"</string>
     <string name="music_p2_open_album">"Album megnyitása"</string>
@@ -221,7 +221,7 @@
     <string name="music_p2_transfer_to_a_computer">"Átvitel számítógépre"</string>
     <string name="music_p2_upload">"Feltöltés"</string>
     <string name="music_p2_upload_local_music">"Helyi zene feltöltése"</string>
-    <string name="music_p2_uploads_local_tracks_to_a">"A helyi számokat a saját Drive-od „Nuvio Music” mappájába tölti fel."</string>
+    <string name="music_p2_uploads_local_tracks_to_a">"A helyi számokat a saját Drive-od „Notflix Music” mappájába tölti fel."</string>
     <string name="music_p2_waiting">"Várakozás…"</string>
     <string name="music_p2_waiting_for_wi_fi_downloads">"Wi-Fire vár. A letöltés nem forgalomkorlátos hálózaton folytatódik."</string>
     <string name="music_p2_working">"Folyamatban…"</string>
@@ -263,7 +263,7 @@
     <string name="music_sources_is_off">"A(z) %1$s ki van kapcsolva."</string>
     <string name="music_sources_prefer_off_subtitle">"Először a YouTube szól; a kiegészítők csak a keresési találatokban szerepelnek."</string>
     <string name="music_sources_added_count">"%1$d hozzáadva"</string>
-    <string name="music_sources_prefer_help">"Amikor egy YouTube-szám indul, a Nuvio azonos címet, előadót és hosszt keres a kiegészítőidben. Ha nincs biztos egyezés, a YouTube szól a szokásos módon."</string>
+    <string name="music_sources_prefer_help">"Amikor egy YouTube-szám indul, a Notflix azonos címet, előadót és hosszt keres a kiegészítőidben. Ha nincs biztos egyezés, a YouTube szól a szokásos módon."</string>
     <string name="music_sources_lossless_only">"Ez a forrás csak veszteségmentes hangra képes kimeneten használható."</string>
     <string name="music_sources_paste_url_first">"Előbb illeszd be a kiegészítő URL-jét."</string>
     <string name="music_sources_substitution_off">"A kiegészítővel való helyettesítés ki van kapcsolva."</string>
@@ -412,7 +412,7 @@
     <string name="music_spotify_cursor_off_hint">"A kurzor ki. Nyomd meg a Vissza vagy a Mégse gombot."</string>
     <string name="music_spotify_dpad_hint">"A nyilak mozgatják a kurzort · OK kattint · Vissza elrejti"</string>
     <string name="music_spotify_waiting">"Spotify-bejelentkezésre vár."</string>
-    <string name="music_share_page_title">"Nuvio Music"</string>
+    <string name="music_share_page_title">"Notflix Music"</string>
     <string name="music_share_download_all">"Összes letöltése (.zip)"</string>
     <string name="music_share_footer">"Ezt az oldalt csak a hálózat eszközei nyithatják meg. A bezáráshoz állítsd le a megosztást a TV-n."</string>
     <plurals name="music_share_track_count">
@@ -466,7 +466,7 @@
     <string name="music_drive_connect_first">"Előbb csatlakoztasd a Google Drive-ot."</string>
     <string name="music_drive_no_local">"Nincs feltölthető helyi zene."</string>
     <string name="music_drive_expired">"A Google Drive-hozzáférés lejárt. Csatlakozz újra."</string>
-    <string name="music_drive_folder_failed">"Nem sikerült létrehozni a Nuvio Music mappát a Drive-on."</string>
+    <string name="music_drive_folder_failed">"Nem sikerült létrehozni a Notflix Music mappát a Drive-on."</string>
     <string name="music_drive_upload_failed">"%1$d szám feltöltve; %2$d sikertelen."</string>
     <string name="music_drive_already_there">"Már minden fent van a Drive-on (%1$d már ott volt)."</string>
     <string name="music_drive_uploaded">"%1$d szám feltöltve a Google Drive-ra."</string>
@@ -482,7 +482,7 @@
     <string name="music_party_notification_title">"Megy a buli"</string>
     <string name="music_party_notification_text">"A vendégek a buli oldaláról adhatnak hozzá számokat."</string>
     <string name="music_playback_channel_name">"Zenelejátszás"</string>
-    <string name="music_playback_channel_description">"A Nuvio-ban szóló zene vezérlői"</string>
+    <string name="music_playback_channel_description">"A Notflix-ban szóló zene vezérlői"</string>
     <string name="music_search_songs">"Számok"</string>
     <string name="music_search_videos">"Videók"</string>
     <string name="music_search_artists">"Előadók"</string>
@@ -497,8 +497,8 @@
     <string name="music_optional">"nem kötelező"</string>
     <string name="music_err_addon_manifest">A kiegészítő manifestjét nem sikerült beolvasni.</string>
     <string name="music_err_addon_url">Ez nem érvényes kiegészítő-URL.</string>
-    <string name="music_err_addon_bitchord">Ez a kiegészítő BitChord alkalmazásos ellenőrzést kér, amit a Nuvio nem tud biztosítani.</string>
-    <string name="music_err_addon_signin">Ez a kiegészítő olyan bejelentkezést kér, amelyet a Nuvio még nem támogat.</string>
+    <string name="music_err_addon_bitchord">Ez a kiegészítő BitChord alkalmazásos ellenőrzést kér, amit a Notflix nem tud biztosítani.</string>
+    <string name="music_err_addon_signin">Ez a kiegészítő olyan bejelentkezést kér, amelyet a Notflix még nem támogat.</string>
     <string name="music_err_addon_no_track">Ennél a kiegészítőnél nincs meg ez a szám.</string>
     <string name="music_err_addon_rate">Ez a kiegészítő korlátozza a kéréseket. Próbáld újra kicsit később.</string>
     <string name="music_err_addon_http">A kiegészítő HTTP %1$s választ adott.</string>

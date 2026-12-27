@@ -2413,7 +2413,7 @@
     <string name="cd_emoji_option">Emoji %1$s</string>
     <string name="cd_trailer_controls">Controale trailer</string>
     <string name="cd_seek_bar">Bară de derulare</string>
-    <string name="cd_nuvio_logo">Nuvio Launcher</string>
+    <string name="cd_nuvio_logo">Notflix Launcher</string>
     <string name="cd_trakt_logo">Logo Trakt</string>
     <string name="cd_trakt_qr">QR activare Trakt</string>
     <string name="cd_imdb">IMDb</string>
@@ -2756,7 +2756,7 @@
     <string name="autoplay_regex_preset_no_remux_hdr">Fără REMUX/HDR</string>
 
     <!-- Playback settings sections -->
-    <string name="playback_player_internal_desc">Folosește playerul integrat al Nuvio Launcher</string>
+    <string name="playback_player_internal_desc">Folosește playerul integrat al Notflix Launcher</string>
 
     <!-- Player runtime: torrent overlay + tracks -->
     <string name="player_torrent_peer_info">%1$d seeds · %2$d peers</string>
@@ -3431,7 +3431,7 @@
     <string name="vod_downloads_title">"Descărcări"</string>
     <string name="youtube_continue_unavailable">"Acest videoclip YouTube nu poate fi deschis acum."</string>
     <string name="youtube_settings_continue_watching_on_home">"Continuă vizionarea pe ecranul principal"</string>
-    <string name="youtube_settings_continue_watching_on_home_desc">"Afișează videoclipurile începute pe pagina YouTube într-un rând separat pe ecranul principal Nuvio."</string>
+    <string name="youtube_settings_continue_watching_on_home_desc">"Afișează videoclipurile începute pe pagina YouTube într-un rând separat pe ecranul principal Notflix."</string>
     <string name="ambient_mode_music_subtitle">"Permite pornirea protectorului de ecran cât timp muzica se redă în fundal"</string>
     <string name="ambient_mode_music_title">"Protector de ecran în timpul muzicii"</string>
     <string name="youtube_continue_watching">"Continuă vizionarea - nuTube"</string>
@@ -3468,7 +3468,7 @@
     <string name="profile_pin_unlock_action">Deblochează</string>
     <string name="subtitle_on">Activat</string>
     <string name="livetv_guide_filter_unknown_help">Activează Include limbile necunoscute în filtrele de canale pentru a vedea fluxurile fără etichetă de limbă.</string>
-    <string name="settings_integrations_subtitle">Conturile tale de urmărire și serviciile cu care funcționează Nuvio</string>
+    <string name="settings_integrations_subtitle">Conturile tale de urmărire și serviciile cu care funcționează Notflix</string>
     <string name="profile_subtitle">Gestionează profilurile de utilizator ale acestui cont</string>
     <string name="profile_title">Profiluri</string>
     <string name="settings_account_section_subtitle">Starea contului și a sincronizării</string>

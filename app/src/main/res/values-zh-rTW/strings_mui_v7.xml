@@ -23,7 +23,7 @@
     <string name="mui7_delete_group">刪除群組</string>
     <string name="mui7_delete_group_q">要刪除「%1$s」嗎？其中的頻道仍保留在各自的播放清單中。</string>
     <string name="mui7_favorite">收藏</string>
-    <string name="mui7_find_nuvio">在 Nuvio 中尋找並播放</string>
+    <string name="mui7_find_nuvio">在 Notflix 中尋找並播放</string>
     <string name="mui7_group_dupes">合併重複頻道</string>
     <string name="mui7_hidden">已隱藏</string>
     <string name="mui7_hide_group">隱藏群組「%1$s」</string>

@@ -2250,7 +2250,7 @@
   <string name="cd_emoji_option">Emoji %1$s</string>
   <string name="cd_trailer_controls">Χειριστήρια τρέιλερ</string>
   <string name="cd_seek_bar">Γραμμή προόδου αναπαραγωγής</string>
-  <string name="cd_nuvio_logo">Nuvio Launcher</string>
+  <string name="cd_nuvio_logo">Notflix Launcher</string>
   <string name="cd_trakt_logo">Λογότυπο Trakt</string>
   <string name="cd_trakt_qr">QR ενεργοποίησης Trakt</string>
   <string name="cd_imdb">IMDb</string>
@@ -2578,7 +2578,7 @@
   <string name="autoplay_regex_preset_no_cam_ts">Χωρίς CAM/TS</string>
   <string name="autoplay_regex_preset_no_remux_hdr">Χωρίς REMUX/HDR</string>
   <!-- Playback settings sections -->
-  <string name="playback_player_internal_desc">Χρήση του ενσωματωμένου προγράμματος αναπαραγωγής Nuvio Launcher</string>
+  <string name="playback_player_internal_desc">Χρήση του ενσωματωμένου προγράμματος αναπαραγωγής Notflix Launcher</string>
   <!-- Player runtime: torrent overlay + tracks -->
   <string name="player_torrent_peer_info">%1$d διανομείς · %2$d λήπτες</string>
   <string name="player_torrent_buffered_status">%1$s στην προσωρινή μνήμη · %2$s · %3$s</string>
@@ -3341,7 +3341,7 @@
     <string name="vod_downloads_title">"Λήψεις"</string>
     <string name="youtube_continue_unavailable">"Δεν ήταν δυνατό το άνοιγμα αυτού του βίντεο YouTube τώρα."</string>
     <string name="youtube_settings_continue_watching_on_home">"Συνέχεια παρακολούθησης στην Αρχική"</string>
-    <string name="youtube_settings_continue_watching_on_home_desc">"Εμφάνιση των βίντεο που ξεκινήσατε στη σελίδα YouTube σε δική τους σειρά στην Αρχική του Nuvio."</string>
+    <string name="youtube_settings_continue_watching_on_home_desc">"Εμφάνιση των βίντεο που ξεκινήσατε στη σελίδα YouTube σε δική τους σειρά στην Αρχική του Notflix."</string>
     <string name="ambient_mode_music_subtitle">"Να ξεκινά η προφύλαξη οθόνης ενώ παίζει μουσική στο παρασκήνιο"</string>
     <string name="ambient_mode_music_title">"Προφύλαξη οθόνης κατά τη μουσική"</string>
     <string name="youtube_continue_watching">"Συνέχεια παρακολούθησης - nuTube"</string>
@@ -3381,7 +3381,7 @@
     <string name="profile_pin_unlock_action">Ξεκλείδωμα</string>
     <string name="subtitle_on">Ενεργό</string>
     <string name="livetv_guide_filter_unknown_help">Ενεργοποιήστε τη «Συμπερίληψη άγνωστων γλωσσών» στα φίλτρα καναλιών για να εμφανίζονται ροές χωρίς ετικέτα γλώσσας.</string>
-    <string name="settings_integrations_subtitle">Οι λογαριασμοί παρακολούθησης και οι υπηρεσίες με τις οποίες συνεργάζεται το Nuvio</string>
+    <string name="settings_integrations_subtitle">Οι λογαριασμοί παρακολούθησης και οι υπηρεσίες με τις οποίες συνεργάζεται το Notflix</string>
   <string name="profile_subtitle">Διαχείριση προφίλ χρηστών για αυτόν τον λογαριασμό</string>
   <string name="profile_title">Προφίλ</string>
   <string name="settings_account_section_subtitle">Κατάσταση λογαριασμού και συγχρονισμού</string>

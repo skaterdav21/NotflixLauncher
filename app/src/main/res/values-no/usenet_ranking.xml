@@ -63,7 +63,7 @@
     <string name="usenet_ranking_unmatched">"Ikke noe navngitt kvalitetsnivå"</string>
     <string name="usenet_ranking_score">"Poeng"</string>
     <string name="usenet_ranking_import_export">"Importer / eksporter profil"</string>
-    <string name="usenet_ranking_import_hint">"Del egne Nuvio-profiler uten leverandørpassord eller indekserernøkler. Import laster inn et utkast; se over og lagre for å ta det i bruk."</string>
+    <string name="usenet_ranking_import_hint">"Del egne Notflix-profiler uten leverandørpassord eller indekserernøkler. Import laster inn et utkast; se over og lagre for å ta det i bruk."</string>
     <string name="usenet_ranking_imported">"Profilen er importert som utkast. Forhåndsvis eller lagre for å ta den i bruk."</string>
     <string name="usenet_ranking_all">"Alle betingelser må stemme"</string>
     <string name="usenet_ranking_any">"Minst én betingelse må stemme"</string>

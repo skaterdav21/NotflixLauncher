@@ -21,7 +21,7 @@
     <string name="button_mapper_x_open_app">"פתיחת %1$s"</string>
     <string name="button_mapper_x_open_app_missing">"פתיחת %1$s (לא מותקן)"</string>
     <string name="button_mapper_x_available_globally">"זמין בכל מקום"</string>
-    <string name="button_mapper_x_available_in_nuvio">"זמין ב-Nuvio"</string>
+    <string name="button_mapper_x_available_in_nuvio">"זמין ב-Notflix"</string>
     <string name="button_mapper_x_unverified_remote">"לא אומת בשלט הזה"</string>
     <string name="button_mapper_x_system_reserved">"שמור למערכת"</string>
     <string name="button_mapper_x_cat_navigation">"ניווט"</string>
@@ -35,12 +35,12 @@
     <string name="button_mapper_x_configure">"הגדרת %1$s"</string>
     <string name="button_mapper_x_key_code_category">"קוד מקש: %1$s • קטגוריה: %2$s"</string>
     <string name="button_mapper_x_status">"מצב: %1$s"</string>
-    <string name="button_mapper_x_availability">"זמין ב-Nuvio: %1$s • זמין בכל מקום: %2$s"</string>
+    <string name="button_mapper_x_availability">"זמין ב-Notflix: %1$s • זמין בכל מקום: %2$s"</string>
     <string name="button_mapper_x_needs_support">"דורש נגישות או תמיכה בקושחה"</string>
     <string name="button_mapper_x_save_assignments">"שמירת ההקצאות של %1$s במיפוי הלחצנים"</string>
     <string name="button_mapper_x_key_code">"מקש %1$d"</string>
     <string name="button_mapper_x_reset_to_default">"איפוס לברירת המחדל (%1$s)"</string>
-    <string name="button_mapper_x_sec_nuvio_navigation">"ניווט ב-Nuvio"</string>
+    <string name="button_mapper_x_sec_nuvio_navigation">"ניווט ב-Notflix"</string>
     <string name="button_mapper_x_sec_launcher">"מסך הפתיחה"</string>
     <string name="button_mapper_x_sec_applications">"אפליקציות"</string>
     <string name="button_mapper_x_currently_selected">"נבחר כעת: %1$s"</string>
@@ -56,9 +56,9 @@
     <string name="button_mapper_x_mapper_disabled">"המיפוי כבוי"</string>
     <string name="button_mapper_x_factory_default">"ברירת מחדל של היצרן"</string>
     <string name="button_mapper_x_single_double_long">"לחיצה: %1$s • כפולה: %2$s • ארוכה: %3$s"</string>
-    <string name="button_mapper_x_scope_both">"ב-Nuvio ובכל מקום"</string>
-    <string name="button_mapper_x_scope_foreground">"רק כש-Nuvio פתוח"</string>
-    <string name="button_mapper_x_scope_global">"רק מחוץ ל-Nuvio (כללי)"</string>
+    <string name="button_mapper_x_scope_both">"ב-Notflix ובכל מקום"</string>
+    <string name="button_mapper_x_scope_foreground">"רק כש-Notflix פתוח"</string>
+    <string name="button_mapper_x_scope_global">"רק מחוץ ל-Notflix (כללי)"</string>
     <string name="button_mapper_x_edit_title">"עריכת %1$s"</string>
     <string name="button_mapper_x_key_code_badge">"מקש %1$d • %2$s"</string>
     <string name="button_mapper_x_cycle">"מעבר בין אפשרויות"</string>

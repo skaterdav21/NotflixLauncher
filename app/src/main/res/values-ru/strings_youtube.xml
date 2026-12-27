@@ -217,7 +217,7 @@
     <string name="nutube_settings_device_compatibility">"Совместимость воспроизведения"</string>
     <string name="nutube_settings_default_quality">"Начальное качество"</string>
     <string name="nutube_settings_volume_offset">"Уровень громкости"</string>
-    <string name="nutube_settings_makes_nutube_quieter_or_louder_than_the_other">"Выравнивает громкость nuTube с остальным Nuvio. Ниже нуля — тише."</string>
+    <string name="nutube_settings_makes_nutube_quieter_or_louder_than_the_other">"Выравнивает громкость nuTube с остальным Notflix. Ниже нуля — тише."</string>
     <string name="nutube_settings_dearrow">"DeArrow"</string>
     <string name="nutube_settings_community_written_titles_and_thumbnails_in_place_of">"Заменяет кликбейт названиями и картинками от других зрителей. Подействует при следующей загрузке страницы."</string>
     <string name="nutube_settings_better_titles">"Честные названия"</string>

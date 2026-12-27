@@ -71,6 +71,6 @@
     <string name="music_output_usb">"USB-lyd"</string>
     <string name="music_output_wired">"kablet udgang"</string>
     <string name="music_output_dock">"dock"</string>
-    <string name="music_notification_title">"Nuvio Music"</string>
+    <string name="music_notification_title">"Notflix Music"</string>
     <string name="music_notification_ready">"Klar til afspilning"</string>
 </resources>

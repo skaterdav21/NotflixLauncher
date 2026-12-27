@@ -73,7 +73,7 @@
     <string name="load_before_play_title">Tải trước khi phát</string>
     <string name="load_before_play_sub">Tải vài giây đầu của video đã chọn trong khi trang tiêu đề đang mở, để bắt đầu nhanh hơn khi bạn nhấn Phát. Dùng một ít dữ liệu ngay cả khi bạn không phát. Không bao giờ dùng dữ liệu di động.</string>
     <string name="switch_sources_that_stop_title">"Đổi nguồn hay bị dừng"</string>
-    <string name="switch_sources_that_stop_sub">"Nếu một nguồn bị treo hoặc cứ dừng liên tục khi bạn đang xem, Nuvio sẽ thử các nguồn khác và phát tiếp bằng nguồn nhanh hơn từ đúng vị trí đó. Với nguồn do bạn tự chọn, Nuvio sẽ hỏi trước."</string>
+    <string name="switch_sources_that_stop_sub">"Nếu một nguồn bị treo hoặc cứ dừng liên tục khi bạn đang xem, Notflix sẽ thử các nguồn khác và phát tiếp bằng nguồn nhanh hơn từ đúng vị trí đó. Với nguồn do bạn tự chọn, Notflix sẽ hỏi trước."</string>
     <string name="source_stops_title">"Nguồn này cứ bị dừng"</string>
     <string name="source_stops_body">"Nguồn tải không đủ nhanh. Một nguồn khác có thể phát mượt hơn, từ đúng vị trí này."</string>
     <string name="source_stopped_switched">"Nguồn trước cứ bị dừng. Đang phát nguồn khác."</string>

@@ -824,7 +824,7 @@
     <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Uygulamada neler olduğu, yan menüdeki sırası ve açılış sayfası. Kapalı bir sayfa her yerde kapalıdır."</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"OK bir sayfayı açar veya kapatır. Oklar menüde yukarı veya aşağı taşır."</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"Kapalı: Ayarlar yan menüden çıkar. Ana sayfanın üstündeki dişli yine açar."</string>
-    <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Nuvio sayfaları ile Canlı TV sayfaları arasındaki ince çizgi. Kapalı: sayfalar biraz daha yakın durur."</string>
+    <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Notflix sayfaları ile Canlı TV sayfaları arasındaki ince çizgi. Kapalı: sayfalar biraz daha yakın durur."</string>
     <string name="iptv_side_menu_when_your_shows_new_episodes_and_your_movies">"Dizilerinin yeni bölümlerinin ve filmlerinin çıkış zamanı (zilini açtığın diziler, Kütüphanen ve izlediklerin)"</string>
     <string name="iptv_side_menu_ok_on_an_episode_that_s_in_your">"Canlı TV rehberindeki bir bölümde OK, Canlı TV seçeneklerini (izle, kaydet, hatırlat) veya dizinin sayfasını açar"</string>
     <string name="iptv_settings_picture_sound_pausing_and_recording">"Görüntü, ses, duraklatma ve kayıt"</string>
@@ -919,7 +919,7 @@
     <string name="iptv_settings_pages">"Sayfalar"</string>
     <string name="iptv_settings_pages_subtitle">"OK bir sayfayı açar veya kapatır. Oklar menüde yukarı veya aşağı taşır. Ayarlar her zaman en altta kalır."</string>
     <string name="iptv_settings_line_above_live_tv">"Live TV Üstündeki Çizgi"</string>
-    <string name="iptv_settings_line_above_live_tv_subtitle">"Nuvio sayfaları ile Live TV sayfaları arasındaki ince çizgi."</string>
+    <string name="iptv_settings_line_above_live_tv_subtitle">"Notflix sayfaları ile Live TV sayfaları arasındaki ince çizgi."</string>
     <string name="iptv_settings_shrink_the_menu_to_fit">"Menüyü Sığdırmak için Küçült"</string>
     <string name="iptv_settings_shrink_the_menu_to_fit_subtitle">"Ekrana sığmayacak kadar çok sayfa olunca menü biraz küçülür, böylece her şey kaydırmadan görünür. Kapalı: menü kaydırılır."</string>
     <string name="iptv_settings_put_back_the_usual_order">"Olağan Sırayı Geri Koy"</string>

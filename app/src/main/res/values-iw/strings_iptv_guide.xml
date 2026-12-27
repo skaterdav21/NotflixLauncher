@@ -161,8 +161,8 @@
     <string name="iptv_guide_epg_unassigned_none">לא הוקצה: אין מדריך (אוטומטי מחזיר אותו)</string>
     <string name="iptv_guide_favorites_in_group_one">מועדף %1$d בקבוצה הזו</string>
     <string name="iptv_guide_favorites_in_group_other">%1$d מועדפים בקבוצה הזו</string>
-    <string name="iptv_guide_find_stream">חיפוש והזרמה ב-Nuvio</string>
-    <string name="iptv_guide_find_stream_title">חיפוש והזרמה של \"%1$s\" ב-Nuvio</string>
+    <string name="iptv_guide_find_stream">חיפוש והזרמה ב-Notflix</string>
+    <string name="iptv_guide_find_stream_title">חיפוש והזרמה של \"%1$s\" ב-Notflix</string>
     <string name="iptv_guide_from_guides">מהמדריכים שלך</string>
     <string name="iptv_guide_from_phone">מהטלפון</string>
     <string name="iptv_guide_from_playlists">מרשימות ההשמעה שלך</string>
@@ -305,7 +305,7 @@
     <string name="iptv_guide_not_in_favorites">הערוץ הזה כבר לא נמצא ברשימת המועדפים שלכם, אז לא ניתן להזיז אותו.</string>
     <string name="iptv_guide_already_top_favorites">כבר בראש המועדפים.</string>
     <string name="iptv_guide_already_bottom_favorites">כבר בתחתית המועדפים.</string>
-    <string name="iptv_guide_finding_in_nuvio">מחפש את \"%1$s\" ב-Nuvio…</string>
+    <string name="iptv_guide_finding_in_nuvio">מחפש את \"%1$s\" ב-Notflix…</string>
     <string name="iptv_guide_not_in_group">הערוץ הזה כבר לא נמצא בקבוצה הזו, אז לא ניתן להזיז אותו.</string>
     <string name="iptv_guide_already_top_group">כבר בראש הקבוצה הזו.</string>
     <string name="iptv_guide_already_bottom_group">כבר בתחתית הקבוצה הזו.</string>

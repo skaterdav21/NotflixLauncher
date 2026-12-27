@@ -514,7 +514,7 @@
 <string name="app_action_unpin_from_sidebar">Unpin from Sidebar</string>
 <string name="self_setup_step_accounts">Connect your accounts on your phone, or skip them there.</string>
 <string name="setup_compile_why">Why Am I Seeing This?</string>
-<string name="setup_compile_why_body">After a new installation or update, apps that are not installed through the Google Play Store need an “optimization” step. Nuvio Launcher postpones this step until the first time you put your streaming device into standby mode, so that you can jump right in after installing.\n\nOptimization lets the app run more efficiently and gives you a smoother, more reliable experience. This only happens once after every update.</string>
+<string name="setup_compile_why_body">After a new installation or update, apps that are not installed through the Google Play Store need an “optimization” step. Notflix Launcher postpones this step until the first time you put your streaming device into standby mode, so that you can jump right in after installing.\n\nOptimization lets the app run more efficiently and gives you a smoother, more reliable experience. This only happens once after every update.</string>
 <string name="preflight_checking">Checking %1$s…</string>
 <string name="preflight_is_on">%1$s is enabled</string>
 <string name="preflight_is_off">%1$s is not enabled yet</string>
@@ -529,13 +529,13 @@
 <string name="setup_sync_retry">Try Again</string>
 <string name="setup_sync_later">Do It Later</string>
 <string name="preflight_ready_body_paired">Your phone is finishing the setup.</string>
-<string name="setup_slogan_first" translatable="false">Everything Nuvio.</string>
+<string name="setup_slogan_first" translatable="false">Everything Notflix.</string>
 <string name="setup_slogan_second" translatable="false">Right at Home.</string>
 <string name="setup_scan_heading">Scan to Get Started</string>
-<string name="setup_scan_body">We\'ll get you signed in to Nuvio and make Nuvio Launcher your device\'s home screen.</string>
-<string name="mobile_welcome_title">Sign In to Nuvio</string>
+<string name="setup_scan_body">We\'ll get you signed in to Nuvio and make Notflix Launcher your device\'s home screen.</string>
+<string name="mobile_welcome_title">Sign In to Notflix</string>
 <string name="mobile_welcome_body">Bring your add-ons, library and watch progress to this device.</string>
-<string name="mobile_link_private">You sign in on Nuvio\'s own page. This app never sees your password.</string>
+<string name="mobile_link_private">You sign in on Notflix\'s own page. This app never sees your password.</string>
 <string name="setup_failed_retry">Press Try Again on your phone, or choose ? for help.</string>
 <string name="setup_phone_late">Phone not connecting? Choose ? for help.</string>
 <string name="setup_help_title">Need Help?</string>
@@ -544,23 +544,23 @@
 <string name="setup_no_phone">Set Up Without a Phone</string>
 <string name="setup_help_remote">Just use your remote</string>
 <string name="setup_check_tv">Check TV Settings</string>
-<string name="launcher_tool_stock_off_desc">Home then has only Nuvio to open. Google\'s setup app is turned off with it, because it would take Home over. If Home doesn\'t end up on Nuvio, everything is turned back on.</string>
+<string name="launcher_tool_stock_off_desc">Home then has only Notflix to open. Google\'s setup app is turned off with it, because it would take Home over. If Home doesn\'t end up on Notflix, everything is turned back on.</string>
 <string name="launcher_tool_stock_off_confirm">Turn off the TV\'s own launcher and Google\'s setup app? Casting and Google Home may stop working until you turn them back on in Settings → Launcher → Advanced Launcher Options.</string>
 <string name="launcher_tool_stock_remove_confirm">Remove the TV\'s own launcher and Google\'s setup app for this user? Casting and Google Home may stop working until you turn them back on in Settings → Launcher → Advanced Launcher Options.</string>
-<string name="launcher_tool_stock_off">Done. Home opens Nuvio, and the TV\'s own launcher is off. Restart the TV once to check that Nuvio comes up.</string>
+<string name="launcher_tool_stock_off">Done. Home opens Notflix, and the TV\'s own launcher is off. Restart the TV once to check that Notflix comes up.</string>
 <string name="launcher_tool_stock_wifi">Not done, because it would take this TV off Wi-Fi. The Wi-Fi was saved during the TV\'s first setup and belongs to Google\'s setup app. In the TV\'s Settings, forget the Wi-Fi network and join it again, then try this again.</string>
 <string name="launcher_tool_stock_wifi_unknown">Not done. This TV didn\'t say whether its Wi-Fi belongs to Google\'s setup app, and turning that off could take the TV off Wi-Fi.</string>
-<string name="launcher_tool_stock_undone">This TV didn\'t make Nuvio its Home app, so its own launcher was turned back on.</string>
+<string name="launcher_tool_stock_undone">This TV didn\'t make Notflix its Home app, so its own launcher was turned back on.</string>
 <string name="launcher_tool_stock_on">The TV\'s own launcher is on.</string>
 <string name="launcher_tool_no_other_launcher">No other launcher was found on this TV.</string>
-<string name="home_problem_lost_title">Home Stopped Opening Nuvio</string>
+<string name="home_problem_lost_title">Home Stopped Opening Notflix</string>
 <string name="home_problem_lost_body">The update reset your TV\'s Home button. Setting it up again takes about two minutes.</string>
 <string name="home_problem_fix_phone">Set Up with Your Phone</string>
 <string name="home_problem_fix_tv">Set Up on This TV</string>
 <string name="home_problem_not_now">Not Now</string>
 <string name="home_problem_setup_off">Turn Off Google\'s Setup App</string>
     <string name="home_problem_setup_title">A Restart Could Show a Black Screen</string>
-<string name="home_problem_setup_body">Your TV\'s own launcher is off, and Google\'s setup screen has taken its place on the Home button. Turn that off too, and Home opens Nuvio.</string>
+<string name="home_problem_setup_body">Your TV\'s own launcher is off, and Google\'s setup screen has taken its place on the Home button. Turn that off too, and Home opens Notflix.</string>
 <string name="setup_skip_launcher">Skip Launcher Setup</string>
     <string name="launcher_settings_top_bar_order">Arrange Your Info Bar</string>
     <string name="launcher_settings_top_bar_order_desc">Choose what shows at the top right of Home, and in what order.</string>
@@ -601,7 +601,7 @@
 <string name="launcher_settings_wake_recovery">Wake-up Recovery</string>
 <string name="launcher_settings_wake_recovery_desc">For TVs where Home doesn\'t answer the remote after standby until Home is pressed again. Keeps the Home Button Override running to put Home back after each wake, and brings back the app you were watching. Needs the override turned on.</string>
 <string name="launcher_settings_leave_keys_to_tv">Leave Remote Buttons to the TV</string>
-<string name="launcher_settings_leave_keys_to_tv_desc">For TVs where holding volume moves it one step. Home still opens Nuvio, but outside Nuvio the Button Mapper, the Apps and Settings buttons and Home\'s double press stop working.</string>
+<string name="launcher_settings_leave_keys_to_tv_desc">For TVs where holding volume moves it one step. Home still opens Notflix, but outside Notflix the Button Mapper, the Apps and Settings buttons and Home\'s double press stop working.</string>
     <string name="discover_sync_part_description">Your ratings, the channels you made, saved questions and Discover\'s settings, for each profile. The AI key stays on each device.</string>
     <string name="layout_hero_landing_centred_row">Center the First Row Under the Carousel</string>
     <string name="layout_hero_landing_centred_row_sub">Puts the first row in the middle of the screen while the hero carousel shows. Only when the whole row fits: a row with more cards than the screen has room for stays at the left. It slides back to the left when you move down to it.</string>
@@ -609,7 +609,7 @@
     <string name="launcher_settings_section_clock_weather_desc">What shows at the top of Home and in what order, and the clock and weather there and in Ambient Mode.</string>
     <string name="launcher_settings_section_now_playing_desc">What Home shows while something is playing.</string>
     <string name="performance_mode">Performance Mode</string>
-    <string name="performance_mode_desc">Makes Nuvio lighter on slower boxes: no blur, expanding posters, trailers on Home or moving artwork, smaller backdrops, and updates wait while you browse. Your own settings come back when it is off.</string>
+    <string name="performance_mode_desc">Makes Notflix lighter on slower boxes: no blur, expanding posters, trailers on Home or moving artwork, smaller backdrops, and updates wait while you browse. Your own settings come back when it is off.</string>
     <string name="performance_mode_automatic">Automatic</string>
     <string name="performance_mode_automatic_desc">On for boxes with 2 GB of memory or less, or when Home keeps stuttering.</string>
     <string name="performance_mode_automatic_on">Automatic (On)</string>
@@ -700,7 +700,7 @@
     <string name="side_menu_line_above_nutube">Line Above nuTube</string>
     <string name="side_menu_line_above_nutube_desc">"The thin line above nuTube in the side menu."</string>
     <string name="side_menu_logo">Logo</string>
-    <string name="side_menu_logo_desc">"The Nuvio Launcher logo at the top of the side menu, in the color picked for the app icon."</string>
+    <string name="side_menu_logo_desc">"The Notflix Launcher logo at the top of the side menu, in the color picked for the app icon."</string>
     <string name="launcher_settings_interface_size">Interface Size</string>
     <string name="launcher_settings_interface_size_desc">How big everything on Home is. Smaller fits more on screen. Your app tile and poster sizes still count.</string>
     <string name="launcher_settings_text_size">Text Size</string>

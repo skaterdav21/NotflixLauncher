@@ -208,7 +208,7 @@
     <string name="nutube_settings_video_format">Codec</string>
     <string name="nutube_settings_default_quality">Starting Quality</string>
     <string name="nutube_settings_volume_offset">Loudness</string>
-    <string name="nutube_settings_makes_nutube_quieter_or_louder_than_the_other">Evens out nuTube\'s volume against the rest of Nuvio. Below zero is softer.</string>
+    <string name="nutube_settings_makes_nutube_quieter_or_louder_than_the_other">Evens out nuTube\'s volume against the rest of Notflix. Below zero is softer.</string>
     <string name="nutube_settings_dearrow">"DeArrow"</string>
     <string name="nutube_settings_community_written_titles_and_thumbnails_in_place_of">Swaps clickbait for titles and pictures written by other viewers. Applies when a page next loads.</string>
     <string name="nutube_settings_better_titles">Honest Titles</string>

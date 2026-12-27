@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="setup_vault_about">Održava Vaše Nuvio podešavanje istim na svim uređajima. Šifruje se na ovom uređaju pre čuvanja i mogu da ga otvore samo Vaši uređaji. Niko drugi ne može da ga pročita, pa ni mi.</string>
+    <string name="setup_vault_about">Održava Vaše Notflix podešavanje istim na svim uređajima. Šifruje se na ovom uređaju pre čuvanja i mogu da ga otvore samo Vaši uređaji. Niko drugi ne može da ga pročita, pa ni mi.</string>
     <string name="setup_vault_needs_nuvio">Prvo se prijavite na Nuvio. Tako se pronalazi Vaše sačuvano podešavanje.</string>
     <string name="setup_vault_join_title">Odobri ovaj uređaj</string>
     <string name="setup_vault_join_body">Na uređaju koji se već sinhronizuje otvorite Podešavanja, zatim „%1$s” i izaberite %2$s.</string>

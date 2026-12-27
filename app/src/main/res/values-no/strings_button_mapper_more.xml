@@ -18,7 +18,7 @@
     <string name="button_mapper_x_open_app">"Åpne %1$s"</string>
     <string name="button_mapper_x_open_app_missing">"Åpne %1$s (ikke installert)"</string>
     <string name="button_mapper_x_available_globally">"Tilgjengelig overalt"</string>
-    <string name="button_mapper_x_available_in_nuvio">"Tilgjengelig i Nuvio"</string>
+    <string name="button_mapper_x_available_in_nuvio">"Tilgjengelig i Notflix"</string>
     <string name="button_mapper_x_unverified_remote">"Ikke bekreftet på denne fjernkontrollen"</string>
     <string name="button_mapper_x_system_reserved">"Reservert av systemet"</string>
     <string name="button_mapper_x_cat_navigation">"Navigasjon"</string>
@@ -32,12 +32,12 @@
     <string name="button_mapper_x_configure">"Konfigurer %1$s"</string>
     <string name="button_mapper_x_key_code_category">"Tastekode: %1$s • Kategori: %2$s"</string>
     <string name="button_mapper_x_status">"Status: %1$s"</string>
-    <string name="button_mapper_x_availability">"Tilgjengelig i Nuvio: %1$s • Tilgjengelig overalt: %2$s"</string>
+    <string name="button_mapper_x_availability">"Tilgjengelig i Notflix: %1$s • Tilgjengelig overalt: %2$s"</string>
     <string name="button_mapper_x_needs_support">"Krever tilgjengelighet / fastvarestøtte"</string>
     <string name="button_mapper_x_save_assignments">"Lagre tilordningene for %1$s i Knappetilordning"</string>
     <string name="button_mapper_x_key_code">"Tastekode %1$d"</string>
     <string name="button_mapper_x_reset_to_default">"Tilbakestill til standard (%1$s)"</string>
-    <string name="button_mapper_x_sec_nuvio_navigation">"Nuvio-navigasjon"</string>
+    <string name="button_mapper_x_sec_nuvio_navigation">"Notflix-navigasjon"</string>
     <string name="button_mapper_x_sec_launcher">"Launcher"</string>
     <string name="button_mapper_x_sec_applications">"Apper"</string>
     <string name="button_mapper_x_currently_selected">"Valgt nå: %1$s"</string>
@@ -53,9 +53,9 @@
     <string name="button_mapper_x_mapper_disabled">"Knappetilordning av"</string>
     <string name="button_mapper_x_factory_default">"Fabrikkstandard"</string>
     <string name="button_mapper_x_single_double_long">"Enkelt: %1$s • Dobbelt: %2$s • Langt: %3$s"</string>
-    <string name="button_mapper_x_scope_both">"I Nuvio og overalt"</string>
-    <string name="button_mapper_x_scope_foreground">"Bare mens Nuvio er åpen"</string>
-    <string name="button_mapper_x_scope_global">"Bare utenfor Nuvio (overalt)"</string>
+    <string name="button_mapper_x_scope_both">"I Notflix og overalt"</string>
+    <string name="button_mapper_x_scope_foreground">"Bare mens Notflix er åpen"</string>
+    <string name="button_mapper_x_scope_global">"Bare utenfor Notflix (overalt)"</string>
     <string name="button_mapper_x_edit_title">"Rediger %1$s"</string>
     <string name="button_mapper_x_key_code_badge">"Tastekode %1$d • %2$s"</string>
     <string name="button_mapper_x_cycle">"Bytt"</string>

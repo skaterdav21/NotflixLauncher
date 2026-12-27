@@ -161,8 +161,8 @@
     <string name="iptv_guide_epg_unassigned_none">Otilldelad: ingen guide (Automatiskt lägger tillbaka den)</string>
     <string name="iptv_guide_favorites_in_group_one">%1$d favorit i den här gruppen</string>
     <string name="iptv_guide_favorites_in_group_other">%1$d favoriter i den här gruppen</string>
-    <string name="iptv_guide_find_stream">Hitta &amp; strömma i Nuvio</string>
-    <string name="iptv_guide_find_stream_title">Hitta &amp; strömma \"%1$s\" i Nuvio</string>
+    <string name="iptv_guide_find_stream">Hitta &amp; strömma i Notflix</string>
+    <string name="iptv_guide_find_stream_title">Hitta &amp; strömma \"%1$s\" i Notflix</string>
     <string name="iptv_guide_from_guides">Från dina guider</string>
     <string name="iptv_guide_from_phone">Från telefonen</string>
     <string name="iptv_guide_from_playlists">Från dina spellistor</string>
@@ -305,7 +305,7 @@
     <string name="iptv_guide_not_in_favorites">Den kanalen finns inte längre i din favoritlista, så den kan inte flyttas.</string>
     <string name="iptv_guide_already_top_favorites">Redan överst i Favoriter.</string>
     <string name="iptv_guide_already_bottom_favorites">Redan nederst i Favoriter.</string>
-    <string name="iptv_guide_finding_in_nuvio">Letar efter \"%1$s\" i Nuvio…</string>
+    <string name="iptv_guide_finding_in_nuvio">Letar efter \"%1$s\" i Notflix…</string>
     <string name="iptv_guide_not_in_group">Den kanalen finns inte längre i den här gruppen, så den kan inte flyttas.</string>
     <string name="iptv_guide_already_top_group">Redan överst i den här gruppen.</string>
     <string name="iptv_guide_already_bottom_group">Redan nederst i den här gruppen.</string>

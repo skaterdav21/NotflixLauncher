@@ -17,7 +17,7 @@
     <string name="button_mapper_x_open_app">"%1$s-ஐத் திற"</string>
     <string name="button_mapper_x_open_app_missing">"%1$s-ஐத் திற (நிறுவப்படவில்லை)"</string>
     <string name="button_mapper_x_available_globally">"எங்கும் கிடைக்கும்"</string>
-    <string name="button_mapper_x_available_in_nuvio">"Nuvio-இல் கிடைக்கும்"</string>
+    <string name="button_mapper_x_available_in_nuvio">"Notflix-இல் கிடைக்கும்"</string>
     <string name="button_mapper_x_unverified_remote">"இந்த ரிமோட்டில் சரிபார்க்கப்படவில்லை"</string>
     <string name="button_mapper_x_system_reserved">"கணினிக்கு ஒதுக்கப்பட்டது"</string>
     <string name="button_mapper_x_cat_navigation">"வழிசெலுத்தல்"</string>
@@ -31,12 +31,12 @@
     <string name="button_mapper_x_configure">"%1$s-ஐ அமை"</string>
     <string name="button_mapper_x_key_code_category">"விசைக் குறியீடு: %1$s • வகை: %2$s"</string>
     <string name="button_mapper_x_status">"நிலை: %1$s"</string>
-    <string name="button_mapper_x_availability">"Nuvio-இல் கிடைக்கும்: %1$s • எங்கும் கிடைக்கும்: %2$s"</string>
+    <string name="button_mapper_x_availability">"Notflix-இல் கிடைக்கும்: %1$s • எங்கும் கிடைக்கும்: %2$s"</string>
     <string name="button_mapper_x_needs_support">"அணுகல்தன்மை / ஃபார்ம்வேர் ஆதரவு தேவை"</string>
     <string name="button_mapper_x_save_assignments">"%1$s செயல்களைப் பொத்தான் அமைப்பில் சேமி"</string>
     <string name="button_mapper_x_key_code">"விசைக் குறியீடு %1$d"</string>
     <string name="button_mapper_x_reset_to_default">"இயல்புநிலைக்கு மீட்டமை (%1$s)"</string>
-    <string name="button_mapper_x_sec_nuvio_navigation">"Nuvio வழிசெலுத்தல்"</string>
+    <string name="button_mapper_x_sec_nuvio_navigation">"Notflix வழிசெலுத்தல்"</string>
     <string name="button_mapper_x_sec_launcher">"லாஞ்சர்"</string>
     <string name="button_mapper_x_sec_applications">"பயன்பாடுகள்"</string>
     <string name="button_mapper_x_currently_selected">"இப்போது தேர்ந்தது: %1$s"</string>
@@ -52,9 +52,9 @@
     <string name="button_mapper_x_mapper_disabled">"பொத்தான் அமைப்பு முடக்கம்"</string>
     <string name="button_mapper_x_factory_default">"தொழிற்சாலை இயல்புநிலை"</string>
     <string name="button_mapper_x_single_double_long">"ஒருமுறை: %1$s • இருமுறை: %2$s • நீண்ட: %3$s"</string>
-    <string name="button_mapper_x_scope_both">"Nuvio-இலும் எங்கும்"</string>
-    <string name="button_mapper_x_scope_foreground">"Nuvio திறந்திருக்கும்போது மட்டும்"</string>
-    <string name="button_mapper_x_scope_global">"Nuvio-க்கு வெளியே மட்டும் (எங்கும்)"</string>
+    <string name="button_mapper_x_scope_both">"Notflix-இலும் எங்கும்"</string>
+    <string name="button_mapper_x_scope_foreground">"Notflix திறந்திருக்கும்போது மட்டும்"</string>
+    <string name="button_mapper_x_scope_global">"Notflix-க்கு வெளியே மட்டும் (எங்கும்)"</string>
     <string name="button_mapper_x_edit_title">"%1$s-ஐத் திருத்து"</string>
     <string name="button_mapper_x_key_code_badge">"விசைக் குறியீடு %1$d • %2$s"</string>
     <string name="button_mapper_x_cycle">"சுழற்சியாக மாற்று"</string>

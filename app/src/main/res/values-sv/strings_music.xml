@@ -175,7 +175,7 @@
     <string name="music_p2_nothing_downloaded_yet">"Inget nedladdat än"</string>
     <string name="music_p2_nothing_to_play">"Inget att spela upp"</string>
     <string name="music_p2_now_playing">"SPELAS NU"</string>
-    <string name="music_p2_nuvio_needs_permission_to_read">"Nuvio behöver behörighet för att läsa musikfiler på den här enheten och på USB-enheter."</string>
+    <string name="music_p2_nuvio_needs_permission_to_read">"Notflix behöver behörighet för att läsa musikfiler på den här enheten och på USB-enheter."</string>
     <string name="music_p2_offline">"OFFLINE"</string>
     <string name="music_p2_on_your_computer_open">"Öppna på datorn:"</string>
     <string name="music_p2_open_album">"Öppna album"</string>
@@ -219,7 +219,7 @@
     <string name="music_p2_transfer_to_a_computer">"Överför till en dator"</string>
     <string name="music_p2_upload">"Ladda upp"</string>
     <string name="music_p2_upload_local_music">"Ladda upp lokal musik"</string>
-    <string name="music_p2_uploads_local_tracks_to_a">"Laddar upp lokala spår till en mapp ”Nuvio Music” på din egen Drive."</string>
+    <string name="music_p2_uploads_local_tracks_to_a">"Laddar upp lokala spår till en mapp ”Notflix Music” på din egen Drive."</string>
     <string name="music_p2_waiting">"Väntar…"</string>
     <string name="music_p2_waiting_for_wi_fi_downloads">"Väntar på wifi. Nedladdningarna återupptas på ett nätverk utan datagräns."</string>
     <string name="music_p2_working">"Arbetar…"</string>
@@ -261,7 +261,7 @@
     <string name="music_sources_is_off">"%1$s är av."</string>
     <string name="music_sources_prefer_off_subtitle">"YouTube spelas först; tillägg används bara i sökresultaten."</string>
     <string name="music_sources_added_count">"%1$d tillagda"</string>
-    <string name="music_sources_prefer_help">"När ett YouTube-spår startar letar Nuvio efter samma titel, artist och längd i dina tillägg. Om det inte finns en säker träff spelas YouTube som vanligt."</string>
+    <string name="music_sources_prefer_help">"När ett YouTube-spår startar letar Notflix efter samma titel, artist och längd i dina tillägg. Om det inte finns en säker träff spelas YouTube som vanligt."</string>
     <string name="music_sources_lossless_only">"Källan används bara på en utgång som klarar förlustfritt ljud."</string>
     <string name="music_sources_paste_url_first">"Klistra in tilläggets URL först."</string>
     <string name="music_sources_substitution_off">"Tilläggsersättning är av."</string>
@@ -410,7 +410,7 @@
     <string name="music_spotify_cursor_off_hint">"Markören av. Tryck på Bakåt eller Avbryt."</string>
     <string name="music_spotify_dpad_hint">"Styrkorset flyttar markören · OK klickar · Bakåt döljer den"</string>
     <string name="music_spotify_waiting">"Väntar på Spotify-inloggning."</string>
-    <string name="music_share_page_title">"Nuvio Music"</string>
+    <string name="music_share_page_title">"Notflix Music"</string>
     <string name="music_share_download_all">"Ladda ner alla (.zip)"</string>
     <string name="music_share_footer">"Bara enheter på det här nätverket kan öppna sidan. Sluta dela från TV:n för att stänga den."</string>
     <plurals name="music_share_track_count">
@@ -466,7 +466,7 @@
     <string name="music_drive_connect_first">"Anslut Google Drive först."</string>
     <string name="music_drive_no_local">"Ingen lokal musik att ladda upp."</string>
     <string name="music_drive_expired">"Åtkomsten till Google Drive har gått ut. Anslut igen."</string>
-    <string name="music_drive_folder_failed">"Det gick inte att skapa mappen Nuvio Music i Drive."</string>
+    <string name="music_drive_folder_failed">"Det gick inte att skapa mappen Notflix Music i Drive."</string>
     <string name="music_drive_upload_failed">"Laddade upp %1$d spår; %2$d misslyckades."</string>
     <string name="music_drive_already_there">"Allt finns redan i Drive (%1$d finns redan)."</string>
     <string name="music_drive_uploaded">"Laddade upp %1$d spår till Google Drive."</string>
@@ -482,7 +482,7 @@
     <string name="music_party_notification_title">"Festen är igång"</string>
     <string name="music_party_notification_text">"Gäster kan lägga till låtar från festsidan."</string>
     <string name="music_playback_channel_name">"Musikuppspelning"</string>
-    <string name="music_playback_channel_description">"Kontroller för musik som spelas i Nuvio"</string>
+    <string name="music_playback_channel_description">"Kontroller för musik som spelas i Notflix"</string>
     <string name="music_search_songs">"Låtar"</string>
     <string name="music_search_videos">"Videor"</string>
     <string name="music_search_artists">"Artister"</string>
@@ -497,8 +497,8 @@
     <string name="music_optional">"valfritt"</string>
     <string name="music_err_addon_manifest">Det gick inte att läsa tilläggets manifest.</string>
     <string name="music_err_addon_url">Det där är ingen giltig URL till ett tillägg.</string>
-    <string name="music_err_addon_bitchord">Tillägget kräver verifiering i BitChord-appen, vilket Nuvio inte kan erbjuda.</string>
-    <string name="music_err_addon_signin">Tillägget kräver en inloggning som Nuvio inte stöder än.</string>
+    <string name="music_err_addon_bitchord">Tillägget kräver verifiering i BitChord-appen, vilket Notflix inte kan erbjuda.</string>
+    <string name="music_err_addon_signin">Tillägget kräver en inloggning som Notflix inte stöder än.</string>
     <string name="music_err_addon_no_track">Det tillägget har inte den här låten.</string>
     <string name="music_err_addon_rate">Tillägget begränsar antalet förfrågningar. Försök igen om en stund.</string>
     <string name="music_err_addon_http">Tillägget svarade med HTTP %1$s.</string>

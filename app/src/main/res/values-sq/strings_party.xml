@@ -13,7 +13,7 @@
     <string name="party_start_title">"Shikoni së bashku"</string>
     <string name="party_start_description">"Fto miqtë. Secili luan nga burimet e veta dhe mbetet i sinkronizuar."</string>
     <string name="party_start_action">"Nis shikimin së bashku"</string>
-    <string name="party_sign_in_required">"Hyr në llogarinë Nuvio për të përdorur shikimin së bashku."</string>
+    <string name="party_sign_in_required">"Hyr në llogarinë Notflix për të përdorur shikimin së bashku."</string>
     <string name="party_unavailable">"Shikimi së bashku nuk ofrohet tani."</string>
     <string name="party_experimental">"Shikimi së bashku është eksperimental dhe mund të mos punojë siç pritet."</string>
     <string name="party_code_label">"Kodi i festës"</string>
@@ -76,7 +76,7 @@
     <string name="party_share_unavailable">"Ky transmetim nuk mund të ndahet."</string>
     <string name="party_shared_by">"Ndarë nga %1$s"</string>
     <string name="party_invite_scan">"Skano me telefon për t\'u bashkuar"</string>
-    <string name="party_invite_share">"Ose ndaj kodin. Miqtë mund ta fusin te \"Shikim së bashku\" në çdo aplikacion Nuvio."</string>
+    <string name="party_invite_share">"Ose ndaj kodin. Miqtë mund ta fusin te \"Shikim së bashku\" në çdo aplikacion Notflix."</string>
     <string name="party_invite_qr">"Kodi QR i ftesës për shikim së bashku"</string>
     <string name="party_phone_chat_note">"Hap \"Shikim së bashku\" në telefon me këtë profil për të biseduar."</string>
 </resources>

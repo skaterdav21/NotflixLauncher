@@ -161,8 +161,8 @@
     <string name="iptv_guide_epg_unassigned_none">Unassigned: no guide (Automatic puts it back)</string>
     <string name="iptv_guide_favorites_in_group_one">%1$d favorite in this group</string>
     <string name="iptv_guide_favorites_in_group_other">%1$d favorites in this group</string>
-    <string name="iptv_guide_find_stream">Find &amp; stream in Nuvio</string>
-    <string name="iptv_guide_find_stream_title">Find &amp; stream \"%1$s\" in Nuvio</string>
+    <string name="iptv_guide_find_stream">Find &amp; stream in Notflix</string>
+    <string name="iptv_guide_find_stream_title">Find &amp; stream \"%1$s\" in Notflix</string>
     <string name="iptv_guide_from_guides">From your guides</string>
     <string name="iptv_guide_from_phone">From phone</string>
     <string name="iptv_guide_from_playlists">From your playlists</string>
@@ -305,7 +305,7 @@
     <string name="iptv_guide_not_in_favorites">That channel isn\'t in your Favorites list anymore, so it can\'t be moved.</string>
     <string name="iptv_guide_already_top_favorites">Already at the top of Favorites.</string>
     <string name="iptv_guide_already_bottom_favorites">Already at the bottom of Favorites.</string>
-    <string name="iptv_guide_finding_in_nuvio">Finding \"%1$s\" in Nuvio…</string>
+    <string name="iptv_guide_finding_in_nuvio">Finding \"%1$s\" in Notflix…</string>
     <string name="iptv_guide_not_in_group">That channel isn\'t in this group anymore, so it can\'t be moved.</string>
     <string name="iptv_guide_already_top_group">Already at the top of this group.</string>
     <string name="iptv_guide_already_bottom_group">Already at the bottom of this group.</string>

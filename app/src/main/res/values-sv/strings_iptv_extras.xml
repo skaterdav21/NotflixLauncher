@@ -23,7 +23,7 @@
     <string name="iptv_backup_restored">Säkerhetskopian återställd. Spellistor och guider som ändrats laddas.</string>
     <string name="iptv_backup_restore_failed">Den säkerhetskopian kunde inte återställas (den har inga spellistor eller guider).</string>
     <string name="iptv_backup_restore_confirm_title">Återställ den här säkerhetskopian?</string>
-    <string name="iptv_backup_restore_confirm_message">Sparad %1$s på %2$s. Den ersätter den här enhetens Nuvio-inställning. Med Setup Sync på ändras dina andra enheter också.</string>
+    <string name="iptv_backup_restore_confirm_message">Sparad %1$s på %2$s. Den ersätter den här enhetens Notflix-inställning. Med Setup Sync på ändras dina andra enheter också.</string>
     <string name="iptv_backup_restore_confirm_button">Återställ</string>
     <string name="iptv_backup_not_a_backup">Det är inte en säkerhetskopia från Notflix + IPTV (.nptv).</string>
     <string name="iptv_backup_private_note">Säkerhetskopian innehåller dina inloggningar för spellistor. Håll den privat.</string>
@@ -31,7 +31,7 @@
     <string name="iptv_backup_phone_check_tv">Skickad. Välj Återställ på TV:n för att slutföra.</string>
     <string name="iptv_backup_phone_title">Notflix + IPTV-säkerhetskopia</string>
     <string name="iptv_backup_phone_save_heading">Spara en säkerhetskopia</string>
-    <string name="iptv_backup_phone_save_text">Sparar den här TV:ns Nuvio-inställning på telefonen som en .nptv-fil.</string>
+    <string name="iptv_backup_phone_save_text">Sparar den här TV:ns Notflix-inställning på telefonen som en .nptv-fil.</string>
     <string name="iptv_backup_phone_save_button">Spara säkerhetskopia</string>
     <string name="iptv_backup_phone_restore_heading">Återställ en säkerhetskopia</string>
     <string name="iptv_backup_phone_restore_text">Välj en .nptv-fil att skicka till TV:n. Inget ändras förrän du bekräftar på TV:n.</string>
@@ -492,7 +492,7 @@
     <string name="iptv_sports_how_early">Hur tidigt</string>
     <string name="iptv_sports_how_early_hint">När påminnelsen kommer</string>
     <string name="iptv_sports_auto_switch_game">Växla till matchen automatiskt</string>
-    <string name="iptv_sports_auto_switch_game_hint">När en påminnelse går igång växlar Nuvio till matchen en minut innan den börjar (med 10 sekunder att avbryta). Bara medan Nuvio är öppet. Varje matchs eget val på sin sida gäller först</string>
+    <string name="iptv_sports_auto_switch_game_hint">När en påminnelse går igång växlar Notflix till matchen en minut innan den börjar (med 10 sekunder att avbryta). Bara medan Notflix är öppet. Varje matchs eget val på sin sida gäller först</string>
     <string name="iptv_sports_scoring_alerts">Resultataviseringar för mina lag</string>
     <string name="iptv_sports_scoring_alerts_hint">Ett litet kort i hörnet när ett av dina lag gör mål, och slutresultatet när matchen slutar, var du än är i appen</string>
     <string name="iptv_sports_find_channels_again">Hitta kanaler igen</string>
@@ -986,9 +986,9 @@
     <string name="iptv_multiview_ok_replace_or_retry">OK för att ersätta eller försöka igen med den här rutan</string>
     <string name="iptv_crash_title_freeze_recovered">Filmstartfrysning återställd</string>
     <string name="iptv_crash_title_slow_start">Långsam filmstart</string>
-    <string name="iptv_crash_title_stopped">Nuvio Launcher stoppade</string>
+    <string name="iptv_crash_title_stopped">Notflix Launcher stoppade</string>
     <string name="iptv_crash_hint_send_report">För att skicka den här rapporten: sätt telefonen på samma Wi-Fi som den här TV:n, skanna koden med telefonens kamera, tryck på Kopiera kort rapport och klistra in den i ditt meddelande. Inget Wi-Fi? Ta ett foto av den här skärmen istället. Använd upp/ner för att bläddra.</string>
-    <string name="iptv_crash_page_title">Nuvio Launcher kraschrapport</string>
+    <string name="iptv_crash_page_title">Notflix Launcher kraschrapport</string>
     <string name="iptv_crash_restart_app">Starta om appen</string>
     <string name="iptv_sports_win_label">VINST</string>
     <string name="iptv_sports_win_chance_short">%1$d%% vinstchans</string>
@@ -1452,7 +1452,7 @@
     <string name="iptv_sports_region_uk_short">Storbritannien</string>
     <string name="iptv_sports_region_us_short">USA</string>
     <string name="iptv_sports_region_au_short">Australien</string>
-    <string name="iptv_stalker_external_unavailable">Stalker-strömmar spelas för närvarande bara inne i Nuvio. Extern uppspelning är inte tillgänglig.</string>
+    <string name="iptv_stalker_external_unavailable">Stalker-strömmar spelas för närvarande bara inne i Notflix. Extern uppspelning är inte tillgänglig.</string>
     <string name="iptv_brand_tagline">Live TV  ·  On Demand  ·  Streaming</string>
     <string name="iptv_sports_hint_autoplay">Livematcher: OK för att titta i helskärm  ·  Håll OK för matchinfo</string>
     <string name="iptv_sports_hint_autoplay_rows">Livematcher: OK för att titta i helskärm  ·  Håll OK för matchinfo  ·  ◀ ▶ genom en rad</string>

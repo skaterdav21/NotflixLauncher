@@ -545,9 +545,9 @@
     <string name="iptv_settings_google_drive_sync_needs_to_be_set_up">"את סנכרון Google Drive צריך להגדיר מי שבונה את האפליקציה."</string>
     <string name="iptv_settings_your_playlists_guides_favorites_hidden_channels_and_live">"רשימות ההשמעה, המדריכים, המועדפים, הערוצים המוסתרים והגדרות Live TV נשמרים ב-Google Drive שלך, בתיקיית אפליקציה פרטית שרק האפליקציה הזו רואה. שום דבר לא נשמר במקום אחר."</string>
     <string name="iptv_settings_connect_google_drive">"חיבור Google Drive"</string>
-    <string name="iptv_settings_keeps_your_live_tv_setup_the_same_on">"שומר את הגדרת Nuvio זהה בכל טלוויזיה, בעזרת Google Drive שלך. נכנסים עם קוד בטלפון."</string>
+    <string name="iptv_settings_keeps_your_live_tv_setup_the_same_on">"שומר את הגדרת Notflix זהה בכל טלוויזיה, בעזרת Google Drive שלך. נכנסים עם קוד בטלפון."</string>
     <string name="iptv_settings_account_2">"חשבון"</string>
-    <string name="iptv_settings_the_google_account_your_live_tv_setup_is">"חשבון Google שאליו נשמרת הגדרת Nuvio"</string>
+    <string name="iptv_settings_the_google_account_your_live_tv_setup_is">"חשבון Google שאליו נשמרת הגדרת Notflix"</string>
     <string name="iptv_settings_connected">"מחובר"</string>
     <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"הפסקת סנכרון במכשיר הזה (הגיבוי נשאר ב-Drive)"</string>
     <string name="iptv_settings_sign_in_to_nuvio_to_use_it">"היכנסו ל-Notflix כדי להשתמש בזה"</string>
@@ -825,7 +825,7 @@
     <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"מה יש באפליקציה, הסדר בתפריט הצד והעמוד שבו היא נפתחת. עמוד כבוי כבוי בכל מקום."</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"OK מפעיל או מכבה עמוד. החצים מזיזים אותו בתפריט."</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"כבוי: ההגדרות יורדות מתפריט הצד. גלגל השיניים בראש מסך הבית עדיין פותח אותן."</string>
-    <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"הקו הדק בין העמודים של Nuvio לעמודי Live TV. כבוי: העמודים מעט קרובים יותר."</string>
+    <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"הקו הדק בין העמודים של Notflix לעמודי Live TV. כבוי: העמודים מעט קרובים יותר."</string>
     <string name="iptv_side_menu_when_your_shows_new_episodes_and_your_movies">"מתי יוצאים הפרקים החדשים של הסדרות שלכם והסרטים שלכם (מה שהפעלתם לו פעמון, הספרייה ומה שאתם צופים בו)"</string>
     <string name="iptv_side_menu_ok_on_an_episode_that_s_in_your">"OK על פרק שנמצא במדריך Live TV פותח את האפשרויות שלו (צפייה, הקלטה, תזכורת) או את עמוד הסדרה"</string>
     <string name="iptv_settings_picture_sound_pausing_and_recording">"תמונה, צליל, השהיה והקלטה"</string>
@@ -920,7 +920,7 @@
     <string name="iptv_settings_pages">"דפים"</string>
     <string name="iptv_settings_pages_subtitle">"OK מפעיל או מכבה דף. החצים מזיזים אותו למעלה או למטה בתפריט. הגדרות תמיד נשארות בתחתית."</string>
     <string name="iptv_settings_line_above_live_tv">"קו מעל Live TV"</string>
-    <string name="iptv_settings_line_above_live_tv_subtitle">"הקו הדק בין הדפים של Nuvio לדפי Live TV."</string>
+    <string name="iptv_settings_line_above_live_tv_subtitle">"הקו הדק בין הדפים של Notflix לדפי Live TV."</string>
     <string name="iptv_settings_shrink_the_menu_to_fit">"כווצו את התפריט כדי שיתאים"</string>
     <string name="iptv_settings_shrink_the_menu_to_fit_subtitle">"כשיש יותר דפים ממה שנכנס במסך, התפריט נעשה קצת יותר קטן כדי שהכול יוצג בלי גלילה. כבוי: התפריט גולל."</string>
     <string name="iptv_settings_put_back_the_usual_order">"החזרת הסדר הרגיל"</string>

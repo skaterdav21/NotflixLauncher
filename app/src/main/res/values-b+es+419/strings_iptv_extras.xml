@@ -13,7 +13,7 @@
     <string name="iptv_backup_with_phone">"Guardar o restaurar con tu teléfono"</string>
     <string name="iptv_backup_with_phone_description">"Escanea un código para guardar el archivo en tu teléfono o enviar uno de vuelta"</string>
     <string name="iptv_backup_save_on_tv">"Guardar una copia en este dispositivo"</string>
-    <string name="iptv_backup_save_on_tv_description">"Se guarda en Descargas › Nuvio Launcher"</string>
+    <string name="iptv_backup_save_on_tv_description">"Se guarda en Descargas › Notflix Launcher"</string>
     <string name="iptv_backup_restore_on_tv">"Restaurar desde este dispositivo"</string>
     <string name="iptv_backup_restore_on_tv_description">"Copias guardadas en este dispositivo, las más recientes primero"</string>
     <string name="iptv_backup_none_on_tv">"Aún no hay copias guardadas en este dispositivo. Guarda una primero o usa tu teléfono."</string>
@@ -25,11 +25,11 @@
     <string name="iptv_backup_restore_confirm_title">"¿Restaurar esta copia?"</string>
     <string name="iptv_backup_restore_confirm_message">"Guardada %1$s en %2$s. Reemplaza la configuración de Live TV de este dispositivo. Con la sincronización de configuración activada, tus otros dispositivos también cambian."</string>
     <string name="iptv_backup_restore_confirm_button">"Restaurar"</string>
-    <string name="iptv_backup_not_a_backup">"Ese no es un archivo de copia de Nuvio Launcher (.nptv)."</string>
+    <string name="iptv_backup_not_a_backup">"Ese no es un archivo de copia de Notflix Launcher (.nptv)."</string>
     <string name="iptv_backup_private_note">"El archivo de copia contiene los accesos de tus playlists. Mantenlo en privado."</string>
     <string name="iptv_backup_phone_steps">"1. Conecta tu teléfono a la misma red Wi-Fi que este televisor.\n2. Escanea el código con la cámara del teléfono.\n3. Guarda la copia o elige un archivo de copia para enviarlo aquí."</string>
     <string name="iptv_backup_phone_check_tv">"Enviado. Elige Restaurar en tu televisor para terminar."</string>
-    <string name="iptv_backup_phone_title">"Copia de Nuvio Launcher"</string>
+    <string name="iptv_backup_phone_title">"Copia de Notflix Launcher"</string>
     <string name="iptv_backup_phone_save_heading">"Guardar una copia"</string>
     <string name="iptv_backup_phone_save_text">"Guarda la configuración de Live TV de este televisor en tu teléfono como archivo .nptv."</string>
     <string name="iptv_backup_phone_save_button">"Guardar archivo de copia"</string>

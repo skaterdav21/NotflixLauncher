@@ -63,6 +63,6 @@
     <string name="music_output_usb">"USB 音频"</string>
     <string name="music_output_wired">"有线输出"</string>
     <string name="music_output_dock">"底座"</string>
-    <string name="music_notification_title">"Nuvio 音乐"</string>
+    <string name="music_notification_title">"Notflix 音乐"</string>
     <string name="music_notification_ready">"准备播放"</string>
 </resources>

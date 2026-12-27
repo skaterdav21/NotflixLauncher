@@ -63,7 +63,7 @@
     <string name="usenet_ranking_unmatched">"कोई नामित क्वालिटी स्तर नहीं"</string>
     <string name="usenet_ranking_score">"स्कोर"</string>
     <string name="usenet_ranking_import_export">"प्रोफ़ाइल इंपोर्ट / एक्सपोर्ट"</string>
-    <string name="usenet_ranking_import_hint">"प्रदाता पासवर्ड या इंडेक्सर कुंजी के बिना Nuvio प्रोफ़ाइल साझा करें। इंपोर्ट एक ड्राफ़्ट लोड करता है; जाँचकर लागू करने के लिए सेव करें।"</string>
+    <string name="usenet_ranking_import_hint">"प्रदाता पासवर्ड या इंडेक्सर कुंजी के बिना Notflix प्रोफ़ाइल साझा करें। इंपोर्ट एक ड्राफ़्ट लोड करता है; जाँचकर लागू करने के लिए सेव करें।"</string>
     <string name="usenet_ranking_imported">"प्रोफ़ाइल ड्राफ़्ट के रूप में इंपोर्ट हुई। लागू करने के लिए प्रीव्यू या सेव करें।"</string>
     <string name="usenet_ranking_all">"सभी शर्तें मिलें"</string>
     <string name="usenet_ranking_any">"कोई भी शर्त मिले"</string>

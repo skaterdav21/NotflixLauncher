@@ -161,8 +161,8 @@
     <string name="iptv_guide_epg_unassigned_none">Незададено: няма програма (Автоматично го връща)</string>
     <string name="iptv_guide_favorites_in_group_one">%1$d любим в тази група</string>
     <string name="iptv_guide_favorites_in_group_other">%1$d любими в тази група</string>
-    <string name="iptv_guide_find_stream">Намери и пусни в Nuvio</string>
-    <string name="iptv_guide_find_stream_title">Намери и пусни \"%1$s\" в Nuvio</string>
+    <string name="iptv_guide_find_stream">Намери и пусни в Notflix</string>
+    <string name="iptv_guide_find_stream_title">Намери и пусни \"%1$s\" в Notflix</string>
     <string name="iptv_guide_from_guides">От Вашите програмни водачи</string>
     <string name="iptv_guide_from_phone">От телефона</string>
     <string name="iptv_guide_from_playlists">От Вашите плейлисти</string>
@@ -305,7 +305,7 @@
     <string name="iptv_guide_not_in_favorites">Този канал вече не е в списъка ви с Любими, затова не може да се премести.</string>
     <string name="iptv_guide_already_top_favorites">Вече е най-отгоре в Любими.</string>
     <string name="iptv_guide_already_bottom_favorites">Вече е най-отдолу в Любими.</string>
-    <string name="iptv_guide_finding_in_nuvio">Търся \"%1$s\" в Nuvio…</string>
+    <string name="iptv_guide_finding_in_nuvio">Търся \"%1$s\" в Notflix…</string>
     <string name="iptv_guide_not_in_group">Този канал вече не е в тази група, затова не може да се премести.</string>
     <string name="iptv_guide_already_top_group">Вече е най-отгоре в тази група.</string>
     <string name="iptv_guide_already_bottom_group">Вече е най-отдолу в тази група.</string>

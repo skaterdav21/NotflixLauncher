@@ -61,7 +61,7 @@
     <string name="usenet_ranking_unmatched">"Без названного уровня качества"</string>
     <string name="usenet_ranking_score">"Баллы"</string>
     <string name="usenet_ranking_import_export">"Импорт / экспорт профиля"</string>
-    <string name="usenet_ranking_import_hint">"Делитесь профилями Nuvio без паролей провайдеров и ключей индексаторов. Импорт загружает черновик: проверьте и нажмите «Сохранить»."</string>
+    <string name="usenet_ranking_import_hint">"Делитесь профилями Notflix без паролей провайдеров и ключей индексаторов. Импорт загружает черновик: проверьте и нажмите «Сохранить»."</string>
     <string name="usenet_ranking_imported">"Профиль загружен как черновик. Нажмите «Предпросмотр» или «Сохранить»."</string>
     <string name="usenet_ranking_enabled">"Включено"</string>
     <string name="usenet_ranking_all">"Все условия"</string>

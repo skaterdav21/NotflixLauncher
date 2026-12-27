@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="setup_vault_about">Nuvio kurulumunu tüm cihazlarında aynı tutar. Kaydedilmeden önce bu cihazda şifrelenir ve yalnızca kendi cihazların açabilir. Başka kimse okuyamaz, biz bile.</string>
+    <string name="setup_vault_about">Notflix kurulumunu tüm cihazlarında aynı tutar. Kaydedilmeden önce bu cihazda şifrelenir ve yalnızca kendi cihazların açabilir. Başka kimse okuyamaz, biz bile.</string>
     <string name="setup_vault_needs_nuvio">Önce Nuvio’da oturum aç. Kayıtlı kurulumun böyle bulunur.</string>
     <string name="setup_vault_join_title">Bu cihazı onayla</string>
     <string name="setup_vault_join_body">Zaten eşitlenen bir cihazda Ayarlar bölümünü, ardından “%1$s” öğesini aç ve %2$s seçeneğini seç.</string>

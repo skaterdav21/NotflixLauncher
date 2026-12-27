@@ -63,6 +63,6 @@
     <string name="music_output_usb">"USBオーディオ"</string>
     <string name="music_output_wired">"有線出力"</string>
     <string name="music_output_dock">"ドック"</string>
-    <string name="music_notification_title">"Nuvio Music"</string>
+    <string name="music_notification_title">"Notflix Music"</string>
     <string name="music_notification_ready">"再生の準備完了"</string>
 </resources>

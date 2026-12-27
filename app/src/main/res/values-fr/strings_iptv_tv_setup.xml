@@ -77,7 +77,7 @@
     <string name="load_before_play_title">Charger avant la lecture</string>
     <string name="load_before_play_sub">Charge les premières secondes de la vidéo choisie pendant que la page du titre est ouverte, pour qu’elle démarre plus vite quand vous appuyez sur Lecture. Utilise un peu de données même si vous ne la lisez pas. Jamais en données mobiles.</string>
     <string name="switch_sources_that_stop_title">"Changer les sources qui s'arrêtent sans cesse"</string>
-    <string name="switch_sources_that_stop_sub">"Si une source se fige ou s'arrête sans cesse pendant la lecture, Nuvio en teste d'autres et continue avec une plus rapide, au même endroit. Si vous avez choisi la source vous-même, il demande d'abord."</string>
+    <string name="switch_sources_that_stop_sub">"Si une source se fige ou s'arrête sans cesse pendant la lecture, Notflix en teste d'autres et continue avec une plus rapide, au même endroit. Si vous avez choisi la source vous-même, il demande d'abord."</string>
     <string name="source_stops_title">"Cette source s'arrête sans cesse"</string>
     <string name="source_stops_body">"Elle ne se charge pas assez vite. Une autre source pourrait être plus fluide, au même endroit."</string>
     <string name="source_stopped_switched">"La source précédente s'arrêtait sans cesse. Lecture d'une autre."</string>

@@ -64,7 +64,7 @@
     <string name="usenet_addon_name_template">"Шаблон метки результата"</string>
     <string name="usenet_addon_name_insert_variable">"Вставить переменную"</string>
     <string name="usenet_addon_name_preview">"Пример: %1$s"</string>
-    <string name="usenet_indexer_variable_custom_name">"Название, введённое в Nuvio"</string>
+    <string name="usenet_indexer_variable_custom_name">"Название, введённое в Notflix"</string>
     <string name="usenet_indexer_variable_name">"Название от индексатора или NZBHydra2"</string>
     <string name="usenet_indexer_variable_aggregator">"NZBHydra2, если результат от него"</string>
     <string name="usenet_indexer_variable_host">"Имя хоста индексатора или агрегатора"</string>
@@ -196,9 +196,9 @@
     <string name="usenet_sources_save_error">"Не удалось загрузить или сохранить источники Usenet. Проверьте память устройства и повторите."</string>
     <string name="usenet_user_agent">"User-Agent"</string>
     <string name="usenet_search_user_agent">"User-Agent поиска и API"</string>
-    <string name="usenet_search_user_agent_description">"Как Nuvio называет себя при поиске в индексаторах, проверке возможностей и соединения. Меняйте, только если индексатор просит другое."</string>
+    <string name="usenet_search_user_agent_description">"Как Notflix называет себя при поиске в индексаторах, проверке возможностей и соединения. Меняйте, только если индексатор просит другое."</string>
     <string name="usenet_download_user_agent">"User-Agent загрузки NZB"</string>
-    <string name="usenet_download_user_agent_description">"Как Nuvio называет себя при загрузке NZB. Собственный User-Agent индексатора или аддона важнее. Меняйте, только если индексатор просит другое."</string>
+    <string name="usenet_download_user_agent_description">"Как Notflix называет себя при загрузке NZB. Собственный User-Agent индексатора или аддона важнее. Меняйте, только если индексатор просит другое."</string>
     <string name="usenet_user_agent_default">"%1$s (по умолчанию)"</string>
     <string name="usenet_user_agent_invalid">"Обычный текст в одну строку, до 256 символов."</string>
     <string name="usenet_user_agent_global">"Общая настройка (%1$s)"</string>

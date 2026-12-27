@@ -3462,7 +3462,7 @@
     <string name="vod_downloads_title">"Downloads"</string>
     <string name="youtube_continue_unavailable">"Kan deze YouTube-video nu niet openen."</string>
     <string name="youtube_settings_continue_watching_on_home">"Verder kijken op Home"</string>
-    <string name="youtube_settings_continue_watching_on_home_desc">"Toon video\'s die je op de YouTube-pagina bent gestart in een eigen rij op het startscherm van Nuvio."</string>
+    <string name="youtube_settings_continue_watching_on_home_desc">"Toon video\'s die je op de YouTube-pagina bent gestart in een eigen rij op het startscherm van Notflix."</string>
     <string name="ambient_mode_music_subtitle">"Laat de screensaver starten terwijl muziek op de achtergrond speelt"</string>
     <string name="ambient_mode_music_title">"Screensaver tijdens muziek"</string>
     <string name="youtube_continue_watching">"Verder kijken - nuTube"</string>
@@ -3502,7 +3502,7 @@
     <string name="profile_pin_unlock_action">Ontgrendelen</string>
     <string name="subtitle_on">Aan</string>
     <string name="livetv_guide_filter_unknown_help">Zet Onbekende talen opnemen aan bij de zenderfilters om feeds zonder taallabel te tonen.</string>
-    <string name="settings_integrations_subtitle">Je trackingaccounts en de diensten waarmee Nuvio werkt</string>
+    <string name="settings_integrations_subtitle">Je trackingaccounts en de diensten waarmee Notflix werkt</string>
     <string name="profile_subtitle">Beheer gebruikersprofielen voor dit account</string>
     <string name="profile_title">Profielen</string>
     <string name="settings_account_section_subtitle">Account- en synchronisatiestatus</string>

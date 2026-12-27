@@ -79,7 +79,7 @@
     <string name="load_before_play_title">Wczytaj przed odtworzeniem</string>
     <string name="load_before_play_sub">Wczytuje pierwsze sekundy wybranego filmu, gdy strona tytułu jest otwarta, aby szybciej ruszył po naciśnięciu Odtwórz. Zużywa trochę danych, nawet jeśli go nie odtworzysz. Nigdy przez dane komórkowe.</string>
     <string name="switch_sources_that_stop_title">"Zmieniaj źródła, które ciągle się zatrzymują"</string>
-    <string name="switch_sources_that_stop_sub">"Jeśli podczas oglądania źródło stanie lub ciągle się zacina, Nuvio sprawdza inne i kontynuuje z szybszego od tego samego miejsca. Jeśli źródło zostało wybrane przez Ciebie, najpierw pyta."</string>
+    <string name="switch_sources_that_stop_sub">"Jeśli podczas oglądania źródło stanie lub ciągle się zacina, Notflix sprawdza inne i kontynuuje z szybszego od tego samego miejsca. Jeśli źródło zostało wybrane przez Ciebie, najpierw pyta."</string>
     <string name="source_stops_title">"To źródło ciągle się zatrzymuje"</string>
     <string name="source_stops_body">"Nie ładuje się wystarczająco szybko. Inne źródło może działać płynniej, od tego samego miejsca."</string>
     <string name="source_stopped_switched">"Poprzednie źródło ciągle się zatrzymywało. Odtwarzane jest inne."</string>

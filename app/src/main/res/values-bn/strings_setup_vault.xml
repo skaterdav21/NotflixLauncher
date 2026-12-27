@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="setup_vault_about">আপনার সব ডিভাইসে Nuvio সেটআপ একই রাখে। সেভ হওয়ার আগে এটি এই ডিভাইসেই এনক্রিপ্ট করা হয় এবং শুধু আপনার ডিভাইসগুলোই এটি খুলতে পারে। আর কেউ এটি পড়তে পারে না, আমরাও না।</string>
+    <string name="setup_vault_about">আপনার সব ডিভাইসে Notflix সেটআপ একই রাখে। সেভ হওয়ার আগে এটি এই ডিভাইসেই এনক্রিপ্ট করা হয় এবং শুধু আপনার ডিভাইসগুলোই এটি খুলতে পারে। আর কেউ এটি পড়তে পারে না, আমরাও না।</string>
     <string name="setup_vault_needs_nuvio">আগে Nuvio-তে সাইন ইন করুন। এভাবেই আপনার সেভ করা সেটআপ খুঁজে পাওয়া যায়।</string>
     <string name="setup_vault_join_title">এই ডিভাইস অনুমোদন করুন</string>
     <string name="setup_vault_join_body">আগে থেকেই সিঙ্ক হচ্ছে এমন ডিভাইসে সেটিংস খুলুন, তারপর “%1$s”, এবং “%2$s” বেছে নিন।</string>

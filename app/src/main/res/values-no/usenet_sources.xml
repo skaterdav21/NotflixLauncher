@@ -68,7 +68,7 @@
     <string name="usenet_addon_name_template">"Mal for resultatetikett"</string>
     <string name="usenet_addon_name_insert_variable">"Sett inn variabel"</string>
     <string name="usenet_addon_name_preview">"Eksempel: %1$s"</string>
-    <string name="usenet_indexer_variable_custom_name">"Navnet du skrev inn i Nuvio"</string>
+    <string name="usenet_indexer_variable_custom_name">"Navnet du skrev inn i Notflix"</string>
     <string name="usenet_indexer_variable_name">"Navn oppgitt av indeksereren eller NZBHydra2"</string>
     <string name="usenet_indexer_variable_aggregator">"NZBHydra2 når den leverte resultatet"</string>
     <string name="usenet_indexer_variable_host">"Vertsnavn til indekserer eller samletjeneste"</string>
@@ -194,9 +194,9 @@
     <string name="usenet_sources_save_error">"Kunne ikke laste inn eller lagre Usenet-kildene. Sjekk lagringen på enheten og prøv igjen."</string>
     <string name="usenet_user_agent">"User-Agent"</string>
     <string name="usenet_search_user_agent">"User-Agent for søk/API"</string>
-    <string name="usenet_search_user_agent_description">"Hvordan Nuvio identifiserer seg ved søk hos indekserere, kapasitetssjekker og tilkoblingstester. Endre bare hvis en indekserer ber om noe annet."</string>
+    <string name="usenet_search_user_agent_description">"Hvordan Notflix identifiserer seg ved søk hos indekserere, kapasitetssjekker og tilkoblingstester. Endre bare hvis en indekserer ber om noe annet."</string>
     <string name="usenet_download_user_agent">"User-Agent for NZB-nedlasting"</string>
-    <string name="usenet_download_user_agent_description">"Hvordan Nuvio identifiserer seg ved nedlasting av NZB-filer (grabs). En indekserers eller et tilleggs egen User-Agent har forrang. Endre bare hvis en indekserer ber om noe annet."</string>
+    <string name="usenet_download_user_agent_description">"Hvordan Notflix identifiserer seg ved nedlasting av NZB-filer (grabs). En indekserers eller et tilleggs egen User-Agent har forrang. Endre bare hvis en indekserer ber om noe annet."</string>
     <string name="usenet_user_agent_default">"%1$s (standard)"</string>
     <string name="usenet_user_agent_invalid">"Bruk ren tekst på én linje, opptil 256 tegn."</string>
     <string name="usenet_user_agent_global">"Global innstilling (%1$s)"</string>

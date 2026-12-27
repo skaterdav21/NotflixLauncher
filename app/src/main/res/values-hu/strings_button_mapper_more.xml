@@ -38,7 +38,7 @@
     <string name="button_mapper_x_save_assignments">"%1$s hozzárendeléseinek mentése a gombkiosztóba"</string>
     <string name="button_mapper_x_key_code">"Gomb: %1$d"</string>
     <string name="button_mapper_x_reset_to_default">"Visszaállítás alapra (%1$s)"</string>
-    <string name="button_mapper_x_sec_nuvio_navigation">"Nuvio-navigáció"</string>
+    <string name="button_mapper_x_sec_nuvio_navigation">"Notflix-navigáció"</string>
     <string name="button_mapper_x_sec_launcher">"Indító"</string>
     <string name="button_mapper_x_sec_applications">"Alkalmazások"</string>
     <string name="button_mapper_x_currently_selected">"Most kiválasztva: %1$s"</string>
@@ -55,7 +55,7 @@
     <string name="button_mapper_x_factory_default">"Gyári alapbeállítás"</string>
     <string name="button_mapper_x_single_double_long">"Egy nyomás: %1$s • Dupla: %2$s • Hosszú: %3$s"</string>
     <string name="button_mapper_x_scope_both">"A Nuvióban és mindenhol"</string>
-    <string name="button_mapper_x_scope_foreground">"Csak ha a Nuvio nyitva van"</string>
+    <string name="button_mapper_x_scope_foreground">"Csak ha a Notflix nyitva van"</string>
     <string name="button_mapper_x_scope_global">"Csak a Nuvión kívül (globális)"</string>
     <string name="button_mapper_x_edit_title">"%1$s szerkesztése"</string>
     <string name="button_mapper_x_key_code_badge">"Gomb: %1$d • %2$s"</string>

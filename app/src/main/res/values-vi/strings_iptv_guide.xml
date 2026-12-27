@@ -161,8 +161,8 @@
     <string name="iptv_guide_epg_unassigned_none">Chưa gán: không có hướng dẫn (Tự động sẽ gán lại)</string>
     <string name="iptv_guide_favorites_in_group_one">%1$d kênh yêu thích trong nhóm này</string>
     <string name="iptv_guide_favorites_in_group_other">%1$d kênh yêu thích trong nhóm này</string>
-    <string name="iptv_guide_find_stream">Tìm &amp; phát trong Nuvio</string>
-    <string name="iptv_guide_find_stream_title">Tìm &amp; phát \"%1$s\" trong Nuvio</string>
+    <string name="iptv_guide_find_stream">Tìm &amp; phát trong Notflix</string>
+    <string name="iptv_guide_find_stream_title">Tìm &amp; phát \"%1$s\" trong Notflix</string>
     <string name="iptv_guide_from_guides">Từ lịch phát sóng của bạn</string>
     <string name="iptv_guide_from_phone">Từ điện thoại</string>
     <string name="iptv_guide_from_playlists">Từ danh sách phát của bạn</string>
@@ -305,7 +305,7 @@
     <string name="iptv_guide_not_in_favorites">Kênh đó không còn trong danh sách Yêu thích của bạn, nên không thể di chuyển.</string>
     <string name="iptv_guide_already_top_favorites">Đã ở đầu mục Yêu thích.</string>
     <string name="iptv_guide_already_bottom_favorites">Đã ở cuối mục Yêu thích.</string>
-    <string name="iptv_guide_finding_in_nuvio">Đang tìm \"%1$s\" trong Nuvio…</string>
+    <string name="iptv_guide_finding_in_nuvio">Đang tìm \"%1$s\" trong Notflix…</string>
     <string name="iptv_guide_not_in_group">Kênh đó không còn trong nhóm này, nên không thể di chuyển.</string>
     <string name="iptv_guide_already_top_group">Đã ở đầu nhóm này.</string>
     <string name="iptv_guide_already_bottom_group">Đã ở cuối nhóm này.</string>

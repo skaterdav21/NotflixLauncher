@@ -23,7 +23,7 @@
     <string name="iptv_backup_restored">"הגיבוי שוחזר. פלייליסטים ומדריכים שהשתנו נטענים."</string>
     <string name="iptv_backup_restore_failed">"לא ניתן היה לשחזר את הגיבוי (אין בו פלייליסטים או מדריכים)."</string>
     <string name="iptv_backup_restore_confirm_title">"לשחזר את הגיבוי הזה?"</string>
-    <string name="iptv_backup_restore_confirm_message">"נשמר ב-%1$s במכשיר %2$s. הוא יחליף את הגדרות Nuvio במכשיר הזה. כש-Setup Sync פועל, גם המכשירים האחרים ישתנו."</string>
+    <string name="iptv_backup_restore_confirm_message">"נשמר ב-%1$s במכשיר %2$s. הוא יחליף את הגדרות Notflix במכשיר הזה. כש-Setup Sync פועל, גם המכשירים האחרים ישתנו."</string>
     <string name="iptv_backup_restore_confirm_button">"שחזור"</string>
     <string name="iptv_backup_not_a_backup">"זה לא קובץ גיבוי של Notflix + IPTV ‏(‎.nptv)."</string>
     <string name="iptv_backup_private_note">"קובץ הגיבוי מכיל את פרטי הכניסה לפלייליסטים. שמרו אותו בפרטיות."</string>
@@ -31,7 +31,7 @@
     <string name="iptv_backup_phone_check_tv">"נשלח. בחרו \"שחזור\" בטלוויזיה כדי לסיים."</string>
     <string name="iptv_backup_phone_title">"גיבוי Notflix + IPTV"</string>
     <string name="iptv_backup_phone_save_heading">"שמירת גיבוי"</string>
-    <string name="iptv_backup_phone_save_text">"שומר את הגדרות Nuvio של הטלוויזיה בטלפון כקובץ ‎.nptv."</string>
+    <string name="iptv_backup_phone_save_text">"שומר את הגדרות Notflix של הטלוויזיה בטלפון כקובץ ‎.nptv."</string>
     <string name="iptv_backup_phone_save_button">"שמירת קובץ הגיבוי"</string>
     <string name="iptv_backup_phone_restore_heading">"שחזור גיבוי"</string>
     <string name="iptv_backup_phone_restore_text">"בחרו קובץ ‎.nptv לשליחה לטלוויזיה. שום דבר לא ישתנה עד שתאשרו בטלוויזיה."</string>
@@ -492,7 +492,7 @@
     <string name="iptv_sports_how_early">כמה מוקדם</string>
     <string name="iptv_sports_how_early_hint">מתי התזכורת מופיעה</string>
     <string name="iptv_sports_auto_switch_game">מעבר אוטומטי למשחק</string>
-    <string name="iptv_sports_auto_switch_game_hint">כשתזכורת מצלצלת, Nuvio עובר למשחק דקה לפני שהוא מתחיל (עם 10 שניות לביטול). רק בזמן ש-Nuvio פתוח. הבחירה של כל משחק בדף שלו קודמת</string>
+    <string name="iptv_sports_auto_switch_game_hint">כשתזכורת מצלצלת, Notflix עובר למשחק דקה לפני שהוא מתחיל (עם 10 שניות לביטול). רק בזמן ש-Notflix פתוח. הבחירה של כל משחק בדף שלו קודמת</string>
     <string name="iptv_sports_scoring_alerts">התראות ניקוד לקבוצות שלי</string>
     <string name="iptv_sports_scoring_alerts_hint">כרטיס קטן בפינה כשאחת מהקבוצות שלכם מבקיעה, והתוצאה הסופית כשהמשחק מסתיים, בכל מקום באפליקציה</string>
     <string name="iptv_sports_find_channels_again">חיפוש ערוצים שוב</string>
@@ -986,9 +986,9 @@
     <string name="iptv_multiview_ok_replace_or_retry">OK להחלפה או לניסיון חוזר של החלונית הזו</string>
     <string name="iptv_crash_title_freeze_recovered">קפיאת הפעלת סרט שוחזרה</string>
     <string name="iptv_crash_title_slow_start">הפעלת סרט איטית</string>
-    <string name="iptv_crash_title_stopped">Nuvio Launcher נעצר</string>
+    <string name="iptv_crash_title_stopped">Notflix Launcher נעצר</string>
     <string name="iptv_crash_hint_send_report">כדי לשלוח את הדוח הזה: שימו את הטלפון על אותו Wi-Fi כמו הטלוויזיה הזו, סרקו את הקוד עם מצלמת הטלפון, הקישו על העתקת דוח קצר והדביקו אותו בהודעה. אין Wi-Fi? צלמו את המסך הזה במקום. השתמשו למעלה/למטה כדי לגלול.</string>
-    <string name="iptv_crash_page_title">דוח קריסה של Nuvio Launcher</string>
+    <string name="iptv_crash_page_title">דוח קריסה של Notflix Launcher</string>
     <string name="iptv_crash_restart_app">הפעלה מחדש של האפליקציה</string>
     <string name="iptv_sports_win_label">ניצחון</string>
     <string name="iptv_sports_win_chance_short">%1$d%% ניצחון</string>
@@ -1453,7 +1453,7 @@
     <string name="iptv_sports_region_uk_short">בריטניה</string>
     <string name="iptv_sports_region_us_short">ארה״ב</string>
     <string name="iptv_sports_region_au_short">אוסטרליה</string>
-    <string name="iptv_stalker_external_unavailable">זרמי Stalker מתנגנים כרגע רק בתוך Nuvio. הפעלה חיצונית לא זמינה.</string>
+    <string name="iptv_stalker_external_unavailable">זרמי Stalker מתנגנים כרגע רק בתוך Notflix. הפעלה חיצונית לא זמינה.</string>
     <string name="iptv_brand_tagline">Live TV  ·  On Demand  ·  סטרימינג</string>
     <string name="iptv_sports_hint_autoplay">משחקים בשידור חי: OK לצפייה במסך מלא  ·  החזיקו OK לפרטי המשחק</string>
     <string name="iptv_sports_hint_autoplay_rows">משחקים בשידור חי: OK לצפייה במסך מלא  ·  החזיקו OK לפרטי המשחק  ·  ◀ ▶ לאורך שורה</string>

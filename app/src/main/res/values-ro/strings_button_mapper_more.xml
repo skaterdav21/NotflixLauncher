@@ -20,7 +20,7 @@
     <string name="button_mapper_x_open_app">"Deschide %1$s"</string>
     <string name="button_mapper_x_open_app_missing">"Deschide %1$s (neinstalată)"</string>
     <string name="button_mapper_x_available_globally">"Disponibil peste tot"</string>
-    <string name="button_mapper_x_available_in_nuvio">"Disponibil în Nuvio"</string>
+    <string name="button_mapper_x_available_in_nuvio">"Disponibil în Notflix"</string>
     <string name="button_mapper_x_unverified_remote">"Neverificat pe această telecomandă"</string>
     <string name="button_mapper_x_system_reserved">"Rezervat de sistem"</string>
     <string name="button_mapper_x_cat_navigation">"Navigare"</string>
@@ -34,12 +34,12 @@
     <string name="button_mapper_x_configure">"Configurează %1$s"</string>
     <string name="button_mapper_x_key_code_category">"Cod tastă: %1$s • Categorie: %2$s"</string>
     <string name="button_mapper_x_status">"Stare: %1$s"</string>
-    <string name="button_mapper_x_availability">"Disponibil în Nuvio: %1$s • Disponibil peste tot: %2$s"</string>
+    <string name="button_mapper_x_availability">"Disponibil în Notflix: %1$s • Disponibil peste tot: %2$s"</string>
     <string name="button_mapper_x_needs_support">"Necesită accesibilitate sau suport în firmware"</string>
     <string name="button_mapper_x_save_assignments">"Salvează atribuirile pentru %1$s în maparea butoanelor"</string>
     <string name="button_mapper_x_key_code">"Tasta %1$d"</string>
     <string name="button_mapper_x_reset_to_default">"Revino la implicit (%1$s)"</string>
-    <string name="button_mapper_x_sec_nuvio_navigation">"Navigare în Nuvio"</string>
+    <string name="button_mapper_x_sec_nuvio_navigation">"Navigare în Notflix"</string>
     <string name="button_mapper_x_sec_launcher">"Lansator"</string>
     <string name="button_mapper_x_sec_applications">"Aplicații"</string>
     <string name="button_mapper_x_currently_selected">"Selectat acum: %1$s"</string>
@@ -55,9 +55,9 @@
     <string name="button_mapper_x_mapper_disabled">"Mapare dezactivată"</string>
     <string name="button_mapper_x_factory_default">"Setare din fabrică"</string>
     <string name="button_mapper_x_single_double_long">"O apăsare: %1$s • Două: %2$s • Lungă: %3$s"</string>
-    <string name="button_mapper_x_scope_both">"În Nuvio și peste tot"</string>
-    <string name="button_mapper_x_scope_foreground">"Doar când Nuvio este deschis"</string>
-    <string name="button_mapper_x_scope_global">"Doar în afara Nuvio (global)"</string>
+    <string name="button_mapper_x_scope_both">"În Notflix și peste tot"</string>
+    <string name="button_mapper_x_scope_foreground">"Doar când Notflix este deschis"</string>
+    <string name="button_mapper_x_scope_global">"Doar în afara Notflix (global)"</string>
     <string name="button_mapper_x_edit_title">"Editează %1$s"</string>
     <string name="button_mapper_x_key_code_badge">"Tasta %1$d • %2$s"</string>
     <string name="button_mapper_x_cycle">"Comută pe rând"</string>

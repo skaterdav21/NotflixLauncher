@@ -545,9 +545,9 @@
     <string name="iptv_settings_google_drive_sync_needs_to_be_set_up">"Google Drive 同步需要由构建此应用的人进行设置。"</string>
     <string name="iptv_settings_your_playlists_guides_favorites_hidden_channels_and_live">"你的播放列表、节目指南、收藏、隐藏频道和 Live TV 设置保存在你自己的 Google Drive 中，位于只有此应用能看到的私有应用文件夹里。不会存储在其他任何地方。"</string>
     <string name="iptv_settings_connect_google_drive">"连接 Google Drive"</string>
-    <string name="iptv_settings_keeps_your_live_tv_setup_the_same_on">"使用你自己的 Google Drive，让每台电视上的 Nuvio 设置保持一致。用手机上的代码登录。"</string>
+    <string name="iptv_settings_keeps_your_live_tv_setup_the_same_on">"使用你自己的 Google Drive，让每台电视上的 Notflix 设置保持一致。用手机上的代码登录。"</string>
     <string name="iptv_settings_account_2">"账户"</string>
-    <string name="iptv_settings_the_google_account_your_live_tv_setup_is">"保存 Nuvio 设置的 Google 账户"</string>
+    <string name="iptv_settings_the_google_account_your_live_tv_setup_is">"保存 Notflix 设置的 Google 账户"</string>
     <string name="iptv_settings_connected">"已连接"</string>
     <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"在此设备上停止同步（备份保留在 Drive 中）"</string>
     <string name="iptv_settings_sign_in_to_nuvio_to_use_it">"登录 Notflix 后即可使用"</string>
@@ -823,7 +823,7 @@
     <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"应用中包含的内容、它们在侧边菜单中的顺序，以及打开时的页面。关闭的页面在所有位置都会关闭。"</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"按 OK 打开或关闭页面。方向箭头可在菜单中上移或下移。"</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"关：“设置”从侧边菜单中移除。首页顶部的齿轮仍可打开它。"</string>
-    <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Nuvio 页面与 Live TV 页面之间的细线。关：页面之间更紧凑。"</string>
+    <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Notflix 页面与 Live TV 页面之间的细线。关：页面之间更紧凑。"</string>
     <string name="iptv_side_menu_when_your_shows_new_episodes_and_your_movies">"你的剧集新一集和电影的推出时间（已开启铃铛的剧集、你的媒体库以及正在观看的内容）"</string>
     <string name="iptv_side_menu_ok_on_an_episode_that_s_in_your">"在 Live TV 指南中的剧集上按 OK，可打开其 Live TV 选项（观看、录制、提醒）或剧集页面"</string>
     <string name="iptv_settings_picture_sound_pausing_and_recording">"画面、声音、暂停和录制"</string>
@@ -918,7 +918,7 @@
     <string name="iptv_settings_pages">页面</string>
     <string name="iptv_settings_pages_subtitle">按 OK 开启或关闭页面。方向键可在菜单中上下移动它。设置始终位于底部。</string>
     <string name="iptv_settings_line_above_live_tv">Live TV 上方的线</string>
-    <string name="iptv_settings_line_above_live_tv_subtitle">"Nuvio 页面与 Live TV 页面之间的细线。"</string>
+    <string name="iptv_settings_line_above_live_tv_subtitle">"Notflix 页面与 Live TV 页面之间的细线。"</string>
     <string name="iptv_settings_shrink_the_menu_to_fit">缩小菜单以适配</string>
     <string name="iptv_settings_shrink_the_menu_to_fit_subtitle">当页面太多无法全部显示时，菜单会稍微缩小，以便无需滚动即可全部显示。关闭后：菜单可以滚动。</string>
     <string name="iptv_settings_put_back_the_usual_order">恢复常用顺序</string>

@@ -26,7 +26,7 @@
     <string name="touch_thumbs_sub">יש להקיש על כותר כדי לשנות או למחוק את הדירוג שלו</string>
     <string name="touch_spoiler">יש להקיש כדי להציג את הספוילר.</string>
     <string name="touch_ambient_sub">ממלא את המסך בתמונות רקע כשלא נגעו בו זמן מה</string>
-    <string name="touch_profile_idle_sub">חוזר לבחירת הפרופיל כשלא השתמשו ב-Nuvio זמן מה.</string>
+    <string name="touch_profile_idle_sub">חוזר לבחירת הפרופיל כשלא השתמשו ב-Notflix זמן מה.</string>
     <string name="mui_remove_from_top_bar">הסר מהסרגל העליון</string>
     <string name="mui_unpin_league">בטל הצמדה של %1$s</string>
     <string name="mui_stop_following_league">הפסק לעקוב אחרי %1$s</string>

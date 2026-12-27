@@ -235,7 +235,7 @@
     <string name="usenet_addon_name_template">"תבנית תווית התוצאה"</string>
     <string name="usenet_addon_name_insert_variable">"הוספת משתנה"</string>
     <string name="usenet_addon_name_preview">"תצוגה לדוגמה: %1$s"</string>
-    <string name="usenet_indexer_variable_custom_name">"השם שהזנתם ב-Nuvio"</string>
+    <string name="usenet_indexer_variable_custom_name">"השם שהזנתם ב-Notflix"</string>
     <string name="usenet_indexer_variable_name">"השם שדווח על ידי האינדקסר או NZBHydra2"</string>
     <string name="usenet_indexer_variable_aggregator">"NZBHydra2 כשהוא סיפק את התוצאה"</string>
     <string name="usenet_indexer_variable_host">"שם המארח של האינדקסר או המאגד"</string>

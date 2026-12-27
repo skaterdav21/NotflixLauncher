@@ -95,7 +95,7 @@
     <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Qué hay en la app, su orden en el menú lateral y la página con la que se abre. Una página desactivada lo está en todas partes."</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"OK activa o desactiva una página. Las flechas la suben o bajan en el menú."</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"Desactivado: Configuración sale del menú lateral. El engranaje en la parte superior de Inicio la sigue abriendo."</string>
-    <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"La línea fina entre las páginas de Nuvio y las de TV en vivo. Desactivada: las páginas quedan un poco más juntas."</string>
+    <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"La línea fina entre las páginas de Notflix y las de TV en vivo. Desactivada: las páginas quedan un poco más juntas."</string>
     <string name="iptv_side_menu_when_your_shows_new_episodes_and_your_movies">"Cuándo salen los episodios nuevos de tus series y tus películas (series con aviso activado, tu Biblioteca y lo que estás viendo)"</string>
     <string name="iptv_side_menu_ok_on_an_episode_that_s_in_your">"OK en un episodio que está en tu guía abre sus opciones de TV en vivo (ver, grabar, recordar) o la página de la serie"</string>
     <string name="iptv_settings_live_tv">"Live TV"</string>
@@ -106,7 +106,7 @@
     <string name="iptv_settings_guide">"Guía"</string>
     <string name="iptv_settings_on_demand">"On Demand"</string>
     <string name="iptv_settings_movies_and_shows_from_your_provider">"Películas y series de tu proveedor"</string>
-    <string name="iptv_settings_how_live_tv_shows_up_in_the_rest">"Cómo aparece Live TV en el resto de Nuvio"</string>
+    <string name="iptv_settings_how_live_tv_shows_up_in_the_rest">"Cómo aparece Live TV en el resto de Notflix"</string>
     <string name="iptv_settings_integration">"Integración"</string>
     <string name="iptv_settings_always">"Siempre"</string>
     <string name="iptv_settings_with_player_controls">"Con los controles del reproductor"</string>
@@ -423,13 +423,13 @@
     <string name="iptv_settings_clear_posters_and_show_info_2">"¿Borrar pósteres e información?"</string>
     <string name="iptv_settings_live_tv_forgets_every_poster_and_show_description">"Live TV olvida todos los pósteres y descripciones encontrados. Se vuelven a buscar en tus addons mientras navegas."</string>
     <string name="iptv_settings_posters_and_show_info_cleared">"Pósteres e información borrados"</string>
-    <string name="iptv_settings_home_screen_nuvio">"Pantalla de inicio y Nuvio"</string>
-    <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"La fila de Live TV en el inicio de Nuvio y el menú"</string>
+    <string name="iptv_settings_home_screen_nuvio">"Pantalla de inicio y Notflix"</string>
+    <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"La fila de Live TV en el inicio de Notflix y el menú"</string>
     <string name="iptv_settings_rows_on_your_tv_s_home_screen">"Filas en la pantalla de inicio de tu televisor"</string>
     <string name="iptv_settings_card_shape">"Forma de tarjeta"</string>
     <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Iguala la fila de tu launcher: Ancha para Google TV y la mayoría, Alta para filas de pósteres, Cuadrada para filas cuadradas. Cada tarjeta muestra el canal, lo que dan y hasta cuándo."</string>
     <string name="iptv_settings_tall">"Alta"</string>
-    <string name="iptv_settings_row_inside_nuvio_s_home_page">"Fila en el inicio de Nuvio"</string>
+    <string name="iptv_settings_row_inside_nuvio_s_home_page">"Fila en el inicio de Notflix"</string>
     <string name="iptv_settings_live_tv_row_on_the_home_screen">"Fila de Live TV en Inicio"</string>
     <string name="iptv_settings_for_this_profile_tucked_above_your_top_row">"Para este perfil. Oculta sobre tu primera fila: presiona Arriba para verla."</string>
     <string name="iptv_settings_channels_in_the_row">"Canales en la fila"</string>
@@ -637,7 +637,7 @@
     <string name="iptv_settings_advanced_provider_settings">"Ajustes avanzados del proveedor"</string>
     <string name="iptv_settings_only_enter_values_supplied_by_your_provider">"Ingresa solo los valores que te dio tu proveedor"</string>
     <string name="iptv_settings_adds_the_provider_s_live_channels_to_the">"Agrega los canales en vivo del proveedor a la guía de TV"</string>
-    <string name="iptv_settings_adds_the_provider_s_movies_and_series_to">"Agrega las películas y series del proveedor a On Demand y a la lista de streams de Nuvio"</string>
+    <string name="iptv_settings_adds_the_provider_s_movies_and_series_to">"Agrega las películas y series del proveedor a On Demand y a la lista de streams de Notflix"</string>
     <string name="iptv_settings_show_all">"Mostrar todo"</string>
     <string name="iptv_settings_nothing_is_hidden">"No hay nada oculto."</string>
     <string name="iptv_settings_select_an_item_to_show_it_again">"Selecciona un elemento para volver a mostrarlo."</string>

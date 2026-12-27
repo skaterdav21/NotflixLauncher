@@ -161,8 +161,8 @@
     <string name="iptv_guide_epg_unassigned_none">Neatribuit: niciun ghid (Automat îl pune înapoi)</string>
     <string name="iptv_guide_favorites_in_group_one">%1$d favorit în acest grup</string>
     <string name="iptv_guide_favorites_in_group_other">%1$d favorite în acest grup</string>
-    <string name="iptv_guide_find_stream">Găsește și redă în Nuvio</string>
-    <string name="iptv_guide_find_stream_title">Găsește și redă „%1$s” în Nuvio</string>
+    <string name="iptv_guide_find_stream">Găsește și redă în Notflix</string>
+    <string name="iptv_guide_find_stream_title">Găsește și redă „%1$s” în Notflix</string>
     <string name="iptv_guide_from_guides">Din ghidurile dvs.</string>
     <string name="iptv_guide_from_phone">De pe telefon</string>
     <string name="iptv_guide_from_playlists">Din playlisturile dvs.</string>
@@ -305,7 +305,7 @@
     <string name="iptv_guide_not_in_favorites">Canalul respectiv nu mai este în lista ta Favorite, așa că nu poate fi mutat.</string>
     <string name="iptv_guide_already_top_favorites">Deja în vârful listei Favorite.</string>
     <string name="iptv_guide_already_bottom_favorites">Deja la sfârșitul listei Favorite.</string>
-    <string name="iptv_guide_finding_in_nuvio">Se caută „%1$s” în Nuvio…</string>
+    <string name="iptv_guide_finding_in_nuvio">Se caută „%1$s” în Notflix…</string>
     <string name="iptv_guide_not_in_group">Canalul respectiv nu mai este în acest grup, așa că nu poate fi mutat.</string>
     <string name="iptv_guide_already_top_group">Deja în vârful acestui grup.</string>
     <string name="iptv_guide_already_bottom_group">Deja la sfârșitul acestui grup.</string>

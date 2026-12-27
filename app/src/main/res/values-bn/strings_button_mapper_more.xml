@@ -20,7 +20,7 @@
     <string name="button_mapper_x_open_app">"%1$s খুলুন"</string>
     <string name="button_mapper_x_open_app_missing">"%1$s খুলুন (ইনস্টল নেই)"</string>
     <string name="button_mapper_x_available_globally">"সবখানে পাওয়া যায়"</string>
-    <string name="button_mapper_x_available_in_nuvio">"Nuvio-তে পাওয়া যায়"</string>
+    <string name="button_mapper_x_available_in_nuvio">"Notflix-তে পাওয়া যায়"</string>
     <string name="button_mapper_x_unverified_remote">"এই রিমোটে যাচাই করা হয়নি"</string>
     <string name="button_mapper_x_system_reserved">"সিস্টেমের জন্য সংরক্ষিত"</string>
     <string name="button_mapper_x_cat_navigation">"নেভিগেশন"</string>
@@ -34,12 +34,12 @@
     <string name="button_mapper_x_configure">"%1$s কনফিগার করুন"</string>
     <string name="button_mapper_x_key_code_category">"কী কোড: %1$s • বিভাগ: %2$s"</string>
     <string name="button_mapper_x_status">"অবস্থা: %1$s"</string>
-    <string name="button_mapper_x_availability">"Nuvio-তে পাওয়া যায়: %1$s • সবখানে পাওয়া যায়: %2$s"</string>
+    <string name="button_mapper_x_availability">"Notflix-তে পাওয়া যায়: %1$s • সবখানে পাওয়া যায়: %2$s"</string>
     <string name="button_mapper_x_needs_support">"অ্যাক্সেসিবিলিটি / ফার্মওয়্যার সমর্থন প্রয়োজন"</string>
     <string name="button_mapper_x_save_assignments">"%1$s-এর নির্ধারণ বোতাম ম্যাপারে সেভ করুন"</string>
     <string name="button_mapper_x_key_code">"কী কোড %1$d"</string>
     <string name="button_mapper_x_reset_to_default">"ডিফল্টে ফেরান (%1$s)"</string>
-    <string name="button_mapper_x_sec_nuvio_navigation">"Nuvio নেভিগেশন"</string>
+    <string name="button_mapper_x_sec_nuvio_navigation">"Notflix নেভিগেশন"</string>
     <string name="button_mapper_x_sec_launcher">"লঞ্চার"</string>
     <string name="button_mapper_x_sec_applications">"অ্যাপ্লিকেশন"</string>
     <string name="button_mapper_x_currently_selected">"এখন নির্বাচিত: %1$s"</string>
@@ -55,9 +55,9 @@
     <string name="button_mapper_x_mapper_disabled">"ম্যাপার বন্ধ"</string>
     <string name="button_mapper_x_factory_default">"ফ্যাক্টরি ডিফল্ট"</string>
     <string name="button_mapper_x_single_double_long">"একবার: %1$s • দুবার: %2$s • দীর্ঘ: %3$s"</string>
-    <string name="button_mapper_x_scope_both">"Nuvio-তে ও সবখানে"</string>
-    <string name="button_mapper_x_scope_foreground">"শুধু Nuvio খোলা থাকলে"</string>
-    <string name="button_mapper_x_scope_global">"শুধু Nuvio-র বাইরে (সবখানে)"</string>
+    <string name="button_mapper_x_scope_both">"Notflix-তে ও সবখানে"</string>
+    <string name="button_mapper_x_scope_foreground">"শুধু Notflix খোলা থাকলে"</string>
+    <string name="button_mapper_x_scope_global">"শুধু Notflix-র বাইরে (সবখানে)"</string>
     <string name="button_mapper_x_edit_title">"%1$s সম্পাদনা করুন"</string>
     <string name="button_mapper_x_key_code_badge">"কী কোড %1$d • %2$s"</string>
     <string name="button_mapper_x_cycle">"পালাক্রমে বদলান"</string>

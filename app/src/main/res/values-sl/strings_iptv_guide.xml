@@ -161,8 +161,8 @@
     <string name="iptv_guide_epg_unassigned_none">Nedodeljeno: ni vodnika (Samodejno ga vrne nazaj)</string>
     <string name="iptv_guide_favorites_in_group_one">%1$d priljubljen v tej skupini</string>
     <string name="iptv_guide_favorites_in_group_other">%1$d priljubljenih v tej skupini</string>
-    <string name="iptv_guide_find_stream">Poišči in pretakaj v Nuvio</string>
-    <string name="iptv_guide_find_stream_title">Poišči in pretakaj »%1$s« v Nuvio</string>
+    <string name="iptv_guide_find_stream">Poišči in pretakaj v Notflix</string>
+    <string name="iptv_guide_find_stream_title">Poišči in pretakaj »%1$s« v Notflix</string>
     <string name="iptv_guide_from_guides">Iz vaših vodnikov</string>
     <string name="iptv_guide_from_phone">S telefona</string>
     <string name="iptv_guide_from_playlists">Iz vaših seznamov predvajanja</string>
@@ -305,7 +305,7 @@
     <string name="iptv_guide_not_in_favorites">Tega kanala ni več na vašem seznamu Priljubljenih, zato ga ni mogoče premakniti.</string>
     <string name="iptv_guide_already_top_favorites">Že na vrhu Priljubljenih.</string>
     <string name="iptv_guide_already_bottom_favorites">Že na dnu Priljubljenih.</string>
-    <string name="iptv_guide_finding_in_nuvio">Iskanje »%1$s« v Nuvio …</string>
+    <string name="iptv_guide_finding_in_nuvio">Iskanje »%1$s« v Notflix …</string>
     <string name="iptv_guide_not_in_group">Tega kanala ni več v tej skupini, zato ga ni mogoče premakniti.</string>
     <string name="iptv_guide_already_top_group">Že na vrhu te skupine.</string>
     <string name="iptv_guide_already_bottom_group">Že na dnu te skupine.</string>

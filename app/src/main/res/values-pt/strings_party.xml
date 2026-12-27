@@ -65,7 +65,7 @@
     <string name="party_invite_scan">"Leia com um telemóvel para entrar"</string>
     <string name="party_invite_qr">"Código QR de convite para sessão de grupo"</string>
     <string name="party_start_description">"Convide os amigos. Cada um reproduz das suas fontes e todos ficam sincronizados."</string>
-    <string name="party_sign_in_required">"Inicie sessão na sua conta Nuvio para usar as sessões de grupo."</string>
+    <string name="party_sign_in_required">"Inicie sessão na sua conta Notflix para usar as sessões de grupo."</string>
     <string name="party_experimental">"As sessões de grupo são experimentais e podem não funcionar como esperado."</string>
     <string name="party_remove_message">"Não poderá voltar a entrar nesta sessão."</string>
     <string name="party_end_message">"Todos serão desligados da sessão."</string>
@@ -74,6 +74,6 @@
     <string name="party_error_network">"Não foi possível chegar à sessão de grupo. Verifique a ligação."</string>
     <string name="party_host_only_description">"Os outros podem continuar a pausar ou recuar só para si."</string>
     <string name="party_share_description">"Os amigos podem reproduzir o seu link em vez de escolherem o deles. Pode incluir a sua chave debrid."</string>
-    <string name="party_invite_share">"Ou partilhe o código. Os amigos podem introduzi-lo em Sessão de grupo em qualquer aplicação Nuvio."</string>
+    <string name="party_invite_share">"Ou partilhe o código. Os amigos podem introduzi-lo em Sessão de grupo em qualquer aplicação Notflix."</string>
     <string name="party_phone_chat_note">"Abra Sessão de grupo no telemóvel com este perfil para conversar."</string>
 </resources>

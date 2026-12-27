@@ -47,10 +47,10 @@
     <string name="iptv_status_sync_too_big">"Din Live TV-konfiguration är för stor för att spara i molnet."</string>
     <string name="iptv_status_sync_unreachable">"Kunde inte nå synkroniseringen. Försöker igen."</string>
     <string name="iptv_setup_sync_heading">"Setup Sync"</string>
-    <string name="iptv_setup_sync_keep_question">Behålla din Nuvio-installation på alla dina enheter?</string>
+    <string name="iptv_setup_sync_keep_question">Behålla din Notflix-installation på alla dina enheter?</string>
     <string name="iptv_setup_sync_save">Spara min installation</string>
     <string name="iptv_setup_sync_not_now">Inte nu</string>
-    <string name="iptv_setup_sync_saved_title">Du har en sparad Nuvio-installation</string>
+    <string name="iptv_setup_sync_saved_title">Du har en sparad Notflix-installation</string>
     <string name="iptv_setup_sync_saved_body">Den här enheten har också sin egen installation. Kombinera behåller spellistorna och guiderna från båda. Använd den sparade installationen ersätter det som finns på den här enheten.</string>
     <string name="iptv_setup_sync_combine">Kombinera båda</string>
     <string name="iptv_setup_sync_use_saved">Använd den sparade installationen</string>

@@ -77,7 +77,7 @@
     <string name="load_before_play_title">Učitaj prije puštanja</string>
     <string name="load_before_play_sub">Učitava prve sekunde odabranog videa dok je stranica naslova otvorena, pa počinje brže kad pritisnete Pusti. Troši nešto podataka i ako ga ne pustite. Nikad na mobilnim podacima.</string>
     <string name="switch_sources_that_stop_title">"Zamijeni izvore koji stalno zastaju"</string>
-    <string name="switch_sources_that_stop_sub">"Ako izvor stane ili stalno zastaje dok gledaš, Nuvio testira druge izvore i nastavlja bržim s istog mjesta. Ako si izvor sam odabrao, prvo pita."</string>
+    <string name="switch_sources_that_stop_sub">"Ako izvor stane ili stalno zastaje dok gledaš, Notflix testira druge izvore i nastavlja bržim s istog mjesta. Ako si izvor sam odabrao, prvo pita."</string>
     <string name="source_stops_title">"Ovaj izvor stalno zastaje"</string>
     <string name="source_stops_body">"Ne učitava se dovoljno brzo. Drugi izvor bi mogao raditi bolje, s istog mjesta."</string>
     <string name="source_stopped_switched">"Prethodni izvor je stalno zastajao. Pušta se drugi."</string>

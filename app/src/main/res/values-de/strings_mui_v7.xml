@@ -23,7 +23,7 @@
     <string name="mui7_delete_group">Gruppe löschen</string>
     <string name="mui7_delete_group_q">„%1$s“ löschen? Die Sender bleiben in ihren Playlists.</string>
     <string name="mui7_favorite">Favorit</string>
-    <string name="mui7_find_nuvio">In Nuvio suchen und streamen</string>
+    <string name="mui7_find_nuvio">In Notflix suchen und streamen</string>
     <string name="mui7_group_dupes">Doppelte Sender gruppieren</string>
     <string name="mui7_hidden">Ausgeblendet</string>
     <string name="mui7_hide_group">Gruppe „%1$s“ ausblenden</string>

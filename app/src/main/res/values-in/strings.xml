@@ -3497,7 +3497,7 @@
     <string name="vod_downloads_title">"Unduhan"</string>
     <string name="youtube_continue_unavailable">"Video YouTube ini tidak dapat dibuka sekarang."</string>
     <string name="youtube_settings_continue_watching_on_home">"Lanjutkan Menonton di Beranda"</string>
-    <string name="youtube_settings_continue_watching_on_home_desc">"Tampilkan video yang Anda mulai di halaman YouTube dalam baris tersendiri di Beranda Nuvio."</string>
+    <string name="youtube_settings_continue_watching_on_home_desc">"Tampilkan video yang Anda mulai di halaman YouTube dalam baris tersendiri di Beranda Notflix."</string>
     <string name="ambient_mode_music_subtitle">"Biarkan screensaver aktif saat musik diputar di latar belakang"</string>
     <string name="ambient_mode_music_title">"Screensaver saat Musik"</string>
     <string name="youtube_continue_watching">"Lanjutkan Menonton - nuTube"</string>
@@ -3537,7 +3537,7 @@
     <string name="profile_pin_unlock_action">Buka kunci</string>
     <string name="subtitle_on">Aktif</string>
     <string name="livetv_guide_filter_unknown_help">Aktifkan Sertakan bahasa tak dikenal di filter Channel untuk menampilkan feed tanpa label bahasa.</string>
-    <string name="settings_integrations_subtitle">Akun pelacakan Anda, dan layanan yang didukung Nuvio</string>
+    <string name="settings_integrations_subtitle">Akun pelacakan Anda, dan layanan yang didukung Notflix</string>
     <string name="profile_subtitle">Kelola profil pengguna untuk akun ini</string>
     <string name="profile_title">Profil</string>
     <string name="settings_account_section_subtitle">Status akun dan sinkronisasi</string>

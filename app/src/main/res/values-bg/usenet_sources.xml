@@ -66,7 +66,7 @@
     <string name="usenet_addon_name_template">"Шаблон за етикета"</string>
     <string name="usenet_addon_name_insert_variable">"Вмъкване на променлива"</string>
     <string name="usenet_addon_name_preview">"Примерен преглед: %1$s"</string>
-    <string name="usenet_indexer_variable_custom_name">"Името, въведено в Nuvio"</string>
+    <string name="usenet_indexer_variable_custom_name">"Името, въведено в Notflix"</string>
     <string name="usenet_indexer_variable_name">"Името, подадено от индексатора или NZBHydra2"</string>
     <string name="usenet_indexer_variable_aggregator">"NZBHydra2, когато резултатът е дошъл от него"</string>
     <string name="usenet_indexer_variable_host">"Хост на индексатора или агрегатора"</string>
@@ -193,9 +193,9 @@
     <string name="usenet_sources_save_error">"Usenet източниците не можаха да се заредят или запазят. Проверете паметта на устройството и опитайте отново."</string>
     <string name="usenet_user_agent">"User-Agent"</string>
     <string name="usenet_search_user_agent">"User-Agent за търсене/API"</string>
-    <string name="usenet_search_user_agent_description">"Как Nuvio се представя при търсене в индексатори, проверки и тестове на връзката. Променяйте само ако индексатор поиска друго."</string>
+    <string name="usenet_search_user_agent_description">"Как Notflix се представя при търсене в индексатори, проверки и тестове на връзката. Променяйте само ако индексатор поиска друго."</string>
     <string name="usenet_download_user_agent">"User-Agent за изтегляне на NZB"</string>
-    <string name="usenet_download_user_agent_description">"Как Nuvio се представя при изтегляне на NZB. User-Agent на самия индексатор или добавка е с предимство. Променяйте само ако индексатор поиска друго."</string>
+    <string name="usenet_download_user_agent_description">"Как Notflix се представя при изтегляне на NZB. User-Agent на самия индексатор или добавка е с предимство. Променяйте само ако индексатор поиска друго."</string>
     <string name="usenet_user_agent_default">"%1$s (по подразбиране)"</string>
     <string name="usenet_user_agent_invalid">"Обикновен текст на един ред, до 256 знака."</string>
     <string name="usenet_user_agent_global">"Общата настройка (%1$s)"</string>

@@ -23,7 +23,7 @@
     <string name="iptv_backup_restored">Biztonsági mentés visszaállítva. A megváltozott lejátszási listák és műsorújságok betöltődnek.</string>
     <string name="iptv_backup_restore_failed">Azt a biztonsági mentést nem lehetett visszaállítani (nincsenek benne lejátszási listák vagy műsorújságok).</string>
     <string name="iptv_backup_restore_confirm_title">Visszaállítod ezt a biztonsági mentést?</string>
-    <string name="iptv_backup_restore_confirm_message">Mentve: %1$s, %2$s. Ez lecseréli ennek az eszköznek a Nuvio beállításait. Bekapcsolt Setup Sync mellett a többi eszközöd is megváltozik.</string>
+    <string name="iptv_backup_restore_confirm_message">Mentve: %1$s, %2$s. Ez lecseréli ennek az eszköznek a Notflix beállításait. Bekapcsolt Setup Sync mellett a többi eszközöd is megváltozik.</string>
     <string name="iptv_backup_restore_confirm_button">Visszaállítás</string>
     <string name="iptv_backup_not_a_backup">Ez nem Notflix + IPTV biztonsági mentési fájl (.nptv).</string>
     <string name="iptv_backup_private_note">A biztonsági mentési fájl tartalmazza a lejátszási listáid bejelentkezéseit. Tartsd privátban.</string>
@@ -31,7 +31,7 @@
     <string name="iptv_backup_phone_check_tv">Elküldve. Válaszd a Visszaállítást a TV-den a befejezéshez.</string>
     <string name="iptv_backup_phone_title">Notflix + IPTV biztonsági mentés</string>
     <string name="iptv_backup_phone_save_heading">Biztonsági mentés mentése</string>
-    <string name="iptv_backup_phone_save_text">Elmenti ennek a TV-nek a Nuvio beállításait a telefonodra .nptv fájlként.</string>
+    <string name="iptv_backup_phone_save_text">Elmenti ennek a TV-nek a Notflix beállításait a telefonodra .nptv fájlként.</string>
     <string name="iptv_backup_phone_save_button">Biztonsági mentési fájl mentése</string>
     <string name="iptv_backup_phone_restore_heading">Biztonsági mentés visszaállítása</string>
     <string name="iptv_backup_phone_restore_text">Válassz egy .nptv fájlt, hogy a TV-re küldd. Semmi sem változik, amíg meg nem erősíted a TV-n.</string>
@@ -492,7 +492,7 @@
     <string name="iptv_sports_how_early">Mennyivel előbb</string>
     <string name="iptv_sports_how_early_hint">Mikor jön az emlékeztető</string>
     <string name="iptv_sports_auto_switch_game">Automatikus váltás a meccsre</string>
-    <string name="iptv_sports_auto_switch_game_hint">Amikor megszólal egy emlékeztető, a Nuvio egy perccel a kezdés előtt átvált a meccsre (10 másodperc a megszakításra). Csak amíg a Nuvio nyitva van. Az egyes meccsek saját választása az oldalukon az elsődleges</string>
+    <string name="iptv_sports_auto_switch_game_hint">Amikor megszólal egy emlékeztető, a Notflix egy perccel a kezdés előtt átvált a meccsre (10 másodperc a megszakításra). Csak amíg a Notflix nyitva van. Az egyes meccsek saját választása az oldalukon az elsődleges</string>
     <string name="iptv_sports_scoring_alerts">Eredményértesítések a csapataimról</string>
     <string name="iptv_sports_scoring_alerts_hint">Egy kis kártya a sarokban, amikor az egyik csapatod gólt szerez, és a végeredmény, amikor a meccs véget ér, bárhol is vagy az appban</string>
     <string name="iptv_sports_find_channels_again">Csatornák újbóli keresése</string>
@@ -986,9 +986,9 @@
     <string name="iptv_multiview_ok_replace_or_retry">OK: ennek az ablaknak a cseréje vagy újrapróbálása</string>
     <string name="iptv_crash_title_freeze_recovered">Filmindítási lefagyás helyreállítva</string>
     <string name="iptv_crash_title_slow_start">Lassú filmindítás</string>
-    <string name="iptv_crash_title_stopped">A Nuvio Launcher leállt</string>
+    <string name="iptv_crash_title_stopped">A Notflix Launcher leállt</string>
     <string name="iptv_crash_hint_send_report">A jelentés elküldéséhez: tedd a telefonodat ugyanarra a Wi-Fi-re, mint ezt a tévét, olvasd be a kódot a telefon kamerájával, koppints a Rövid jelentés másolása lehetőségre, és illeszd be az üzenetedbe. Nincs Wi-Fi? Készíts inkább egy fotót erről a képernyőről. Görgetéshez használd a fel/le gombot.</string>
-    <string name="iptv_crash_page_title">Nuvio Launcher összeomlási jelentés</string>
+    <string name="iptv_crash_page_title">Notflix Launcher összeomlási jelentés</string>
     <string name="iptv_crash_restart_app">App újraindítása</string>
     <string name="iptv_sports_win_label">GYŐZELEM</string>
     <string name="iptv_sports_win_chance_short">%1$d%% győzelem</string>
@@ -1452,7 +1452,7 @@
     <string name="iptv_sports_region_uk_short">UK</string>
     <string name="iptv_sports_region_us_short">USA</string>
     <string name="iptv_sports_region_au_short">Ausztrália</string>
-    <string name="iptv_stalker_external_unavailable">A Stalker streamek jelenleg csak a Nuvio-n belül játszhatók le. A külső lejátszás nem elérhető.</string>
+    <string name="iptv_stalker_external_unavailable">A Stalker streamek jelenleg csak a Notflix-n belül játszhatók le. A külső lejátszás nem elérhető.</string>
     <string name="iptv_brand_tagline">Live TV  ·  On Demand  ·  Streaming</string>
     <string name="iptv_sports_hint_autoplay">Élő meccsek  ·  OK: nézés teljes képernyőn  ·  OK nyomva tartása: meccsinfó</string>
     <string name="iptv_sports_hint_autoplay_rows">Élő meccsek  ·  OK: nézés teljes képernyőn  ·  OK nyomva tartása: meccsinfó  ·  ◀ ▶ soron végig</string>

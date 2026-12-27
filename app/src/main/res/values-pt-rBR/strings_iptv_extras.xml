@@ -9,7 +9,7 @@
     <string name="iptv_backup_file_summary">"Salve sua configuração em um arquivo ou restaure um"</string>
     <string name="iptv_backup_with_phone">"Backup ou restauração pelo celular"</string>
     <string name="iptv_backup_save_on_tv">"Salvar um backup neste dispositivo"</string>
-    <string name="iptv_backup_save_on_tv_description">"Salvo em Downloads › Nuvio Launcher"</string>
+    <string name="iptv_backup_save_on_tv_description">"Salvo em Downloads › Notflix Launcher"</string>
     <string name="iptv_backup_restore_on_tv">"Restaurar deste dispositivo"</string>
     <string name="iptv_backup_restore_on_tv_description">"Backups salvos neste dispositivo, o mais recente primeiro"</string>
     <string name="iptv_backup_saved_to">"Salvo em %1$s"</string>
@@ -17,7 +17,7 @@
     <string name="iptv_backup_restore_confirm_title">"Restaurar este backup?"</string>
     <string name="iptv_backup_restore_confirm_button">"Restaurar"</string>
     <string name="iptv_backup_phone_check_tv">"Enviado. Escolha Restaurar na TV para concluir."</string>
-    <string name="iptv_backup_phone_title">"Backup do Nuvio Launcher"</string>
+    <string name="iptv_backup_phone_title">"Backup do Notflix Launcher"</string>
     <string name="iptv_backup_phone_save_heading">"Salvar um backup"</string>
     <string name="iptv_backup_phone_save_button">"Salvar arquivo de backup"</string>
     <string name="iptv_backup_phone_restore_heading">"Restaurar um backup"</string>
@@ -32,7 +32,7 @@
     <string name="iptv_backup_restored">"Backup restaurado. Playlists e guias que mudaram estão carregando."</string>
     <string name="iptv_backup_restore_failed">"Não foi possível restaurar esse backup (ele não tem playlists nem guias)."</string>
     <string name="iptv_backup_restore_confirm_message">"Salvo %1$s em %2$s. Ele substitui a configuração do dispositivo ao vivo deste dispositivo. Com a sincronização ativada, seus outros dispositivos também mudam."</string>
-    <string name="iptv_backup_not_a_backup">"Esse não é um arquivo de backup do Nuvio Launcher (.nptv)."</string>
+    <string name="iptv_backup_not_a_backup">"Esse não é um arquivo de backup do Notflix Launcher (.nptv)."</string>
     <string name="iptv_backup_private_note">"O arquivo de backup guarda os logins das suas playlists. Mantenha em sigilo."</string>
     <string name="iptv_backup_phone_steps">"1. Conecte o celular ao mesmo Wi-Fi desta TV.\n2. Escaneie o código com a câmera do celular.\n3. Salve o backup ou escolha um arquivo de backup para enviar para cá."</string>
     <string name="iptv_backup_phone_save_text">"Salva a configuração da TV ao vivo desta TV no celular como um arquivo .nptv."</string>
@@ -364,7 +364,7 @@
     <string name="iptv_sports_win_end">FIM</string>
     <string name="iptv_player_captions_none_seen">%1$s (nenhum visto ainda)</string>
     <string name="iptv_multiview_press_ok">Aperte OK</string>
-    <string name="iptv_crash_page_title">Relatório de falha do Nuvio Launcher</string>
+    <string name="iptv_crash_page_title">Relatório de falha do Notflix Launcher</string>
     <string name="iptv_sports_win_label">VITÓRIA</string>
     <string name="iptv_sports_win_chance_short">%1$d%% de vitória</string>
     <string name="iptv_sports_starting">Começando</string>
@@ -736,6 +736,6 @@
     <string name="iptv_sports_region_uk_short">Reino Unido</string>
     <string name="iptv_sports_region_us_short">EUA</string>
     <string name="iptv_sports_region_au_short">Austrália</string>
-    <string name="iptv_stalker_external_unavailable">Streams Stalker atualmente só tocam dentro do Nuvio. A reprodução externa não está disponível.</string>
+    <string name="iptv_stalker_external_unavailable">Streams Stalker atualmente só tocam dentro do Notflix. A reprodução externa não está disponível.</string>
     <string name="iptv_sports_hub_live_autoplay">OK para assistir em tela cheia  ·  Segure OK para info do jogo</string>
 </resources>

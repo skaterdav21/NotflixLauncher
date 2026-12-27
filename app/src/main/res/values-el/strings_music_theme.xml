@@ -71,6 +71,6 @@
     <string name="music_output_usb">"Ήχος USB"</string>
     <string name="music_output_wired">"ενσύρματη έξοδος"</string>
     <string name="music_output_dock">"βάση"</string>
-    <string name="music_notification_title">"Nuvio Music"</string>
+    <string name="music_notification_title">"Notflix Music"</string>
     <string name="music_notification_ready">"Έτοιμο για αναπαραγωγή"</string>
 </resources>

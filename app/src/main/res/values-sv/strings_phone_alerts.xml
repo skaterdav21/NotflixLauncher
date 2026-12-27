@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="alerts_page_sub">Vad den här enheten berättar när Nuvio är stängt.</string>
+    <string name="alerts_page_sub">Vad den här enheten berättar när Notflix är stängt.</string>
     <string name="alerts_allow">Tillåt aviseringar</string>
-    <string name="alerts_allow_sub">Nuvio letar efter nytt med några timmars mellanrum. Valen stannar på den här enheten.</string>
-    <string name="alerts_blocked">Android blockerar aviseringar från Nuvio</string>
+    <string name="alerts_allow_sub">Notflix letar efter nytt med några timmars mellanrum. Valen stannar på den här enheten.</string>
+    <string name="alerts_blocked">Android blockerar aviseringar från Notflix</string>
     <string name="alerts_blocked_sub">Öppna Androids inställningar och tillåt dem där.</string>
     <string name="alerts_about">Vad du vill få veta</string>
     <string name="alerts_episodes_sub">När det kommer ett nytt avsnitt av en serie vars klocka du har slagit på i Kalender.</string>
@@ -13,7 +13,7 @@
     <string name="alerts_channels_sub">Välj vilka kanaler du vill höra om. Väljer du ingen gäller alla.</string>
     <string name="alerts_channels_sign_in">Logga in på nuTube för att välja kanaler.</string>
     <string name="alerts_reminders_sub">Program med påminnelse och matcher som snart börjar.</string>
-    <string name="alerts_scores_sub">Mål och slutresultat för dina lag. De kan komma några minuter sent när Nuvio är stängt. Sporter med många poäng, som basket, skickar bara slutresultatet.</string>
+    <string name="alerts_scores_sub">Mål och slutresultat för dina lag. De kan komma några minuter sent när Notflix är stängt. Sporter med många poäng, som basket, skickar bara slutresultatet.</string>
     <string name="alerts_scores_hidden">Av så länge Dölj resultat är på i sportinställningarna.</string>
     <string name="alerts_recordings">Inspelningar och nedladdningar</string>
     <string name="alerts_recordings_sub">När en är klar eller har misslyckats.</string>

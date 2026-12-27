@@ -31,7 +31,7 @@
     <string name="discover_send_ratings_sub">Не для мене, Подобається та Обожнюю надходять у Trakt, Simkl і MDBList як 3, 7 і 10 з 10. Оцінка, яку ви самі поставили в трекері, ніколи не змінюється. Simkl отримує лише переглянуті тайтли.</string>
     <string name="discover_send_ratings_none">У цьому профілі не підключено жодного трекера, тож поки нічого не надсилається.</string>
     <string name="discover_use_ratings">Використовувати мої оцінки з трекерів</string>
-    <string name="discover_use_ratings_sub">Оцінки з ваших трекерів переносяться сюди: 9 або 10 означає Обожнюю, від 6 до 8 Подобається, від 1 до 4 Не для мене. Оцінка, поставлена в Nuvio, завжди важливіша.</string>
+    <string name="discover_use_ratings_sub">Оцінки з ваших трекерів переносяться сюди: 9 або 10 означає Обожнюю, від 6 до 8 Подобається, від 1 до 4 Не для мене. Оцінка, поставлена в Notflix, завжди важливіша.</string>
     <string name="discover_thumb_from">З %1$s</string>
     <string name="discover_your_thumbs">Ваші оцінки</string>
     <plurals name="discover_your_thumbs_sub">

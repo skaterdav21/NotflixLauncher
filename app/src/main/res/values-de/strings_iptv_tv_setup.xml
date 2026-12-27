@@ -75,7 +75,7 @@
     <string name="load_before_play_title">Vor dem Abspielen laden</string>
     <string name="load_before_play_sub">Lädt die ersten Sekunden des gewählten Videos, während die Titelseite offen ist, damit es beim Drücken von Abspielen schneller startet. Verbraucht etwas Daten, auch wenn du es nicht abspielst. Nie über mobile Daten.</string>
     <string name="switch_sources_that_stop_title">"Stockende Quellen wechseln"</string>
-    <string name="switch_sources_that_stop_sub">"Wenn eine Quelle beim Ansehen stehen bleibt oder immer wieder stockt, testet Nuvio andere und macht mit einer schnelleren an derselben Stelle weiter. Hast du die Quelle selbst ausgewählt, fragt es zuerst."</string>
+    <string name="switch_sources_that_stop_sub">"Wenn eine Quelle beim Ansehen stehen bleibt oder immer wieder stockt, testet Notflix andere und macht mit einer schnelleren an derselben Stelle weiter. Hast du die Quelle selbst ausgewählt, fragt es zuerst."</string>
     <string name="source_stops_title">"Diese Quelle stockt immer wieder"</string>
     <string name="source_stops_body">"Sie lädt nicht schnell genug. Eine andere Quelle läuft vielleicht flüssiger, ab derselben Stelle."</string>
     <string name="source_stopped_switched">"Die letzte Quelle stockte immer wieder. Eine andere wird abgespielt."</string>

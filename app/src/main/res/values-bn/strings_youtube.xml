@@ -81,7 +81,7 @@
     <string name="nutube_settings_device_compatibility">"প্লেব্যাকের সামঞ্জস্য"</string>
     <string name="nutube_settings_default_quality">"শুরুর মান"</string>
     <string name="nutube_settings_volume_offset">"শব্দের মাত্রা"</string>
-    <string name="nutube_settings_makes_nutube_quieter_or_louder_than_the_other">"nuTube-এর ভলিউম Nuvio-র বাকি অংশের সমান করে। শূন্যের নিচে মৃদু হয়।"</string>
+    <string name="nutube_settings_makes_nutube_quieter_or_louder_than_the_other">"nuTube-এর ভলিউম Notflix-র বাকি অংশের সমান করে। শূন্যের নিচে মৃদু হয়।"</string>
     <string name="nutube_settings_dearrow">"DeArrow"</string>
     <string name="nutube_settings_community_written_titles_and_thumbnails_in_place_of">"ক্লিকবেটের বদলে অন্য দর্শকদের লেখা শিরোনাম ও ছবি দেখায়। পরেরবার পেজ লোড হলে কার্যকর হয়।"</string>
     <string name="nutube_settings_better_titles">"সৎ শিরোনাম"</string>

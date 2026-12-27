@@ -23,7 +23,7 @@
     <string name="iptv_backup_restored">"Cadangan dipulihkan. Playlist dan panduan yang berubah sedang dimuat."</string>
     <string name="iptv_backup_restore_failed">"Cadangan itu tidak bisa dipulihkan (tidak ada playlist atau panduan)."</string>
     <string name="iptv_backup_restore_confirm_title">"Pulihkan Cadangan Ini?"</string>
-    <string name="iptv_backup_restore_confirm_message">"Disimpan %1$s di %2$s. Ini menggantikan pengaturan Nuvio di perangkat ini. Dengan Setup Sync aktif, perangkat Anda yang lain juga berubah."</string>
+    <string name="iptv_backup_restore_confirm_message">"Disimpan %1$s di %2$s. Ini menggantikan pengaturan Notflix di perangkat ini. Dengan Setup Sync aktif, perangkat Anda yang lain juga berubah."</string>
     <string name="iptv_backup_restore_confirm_button">"Pulihkan"</string>
     <string name="iptv_backup_not_a_backup">"Itu bukan file cadangan Notflix + IPTV (.nptv)."</string>
     <string name="iptv_backup_private_note">"File cadangan berisi login playlist Anda. Jaga kerahasiaannya."</string>
@@ -31,7 +31,7 @@
     <string name="iptv_backup_phone_check_tv">"Terkirim. Pilih Pulihkan di TV untuk menyelesaikan."</string>
     <string name="iptv_backup_phone_title">"Cadangan Notflix + IPTV"</string>
     <string name="iptv_backup_phone_save_heading">"Simpan cadangan"</string>
-    <string name="iptv_backup_phone_save_text">"Menyimpan pengaturan Nuvio Launcher ini di ponsel sebagai file .nptv."</string>
+    <string name="iptv_backup_phone_save_text">"Menyimpan pengaturan Notflix Launcher ini di ponsel sebagai file .nptv."</string>
     <string name="iptv_backup_phone_save_button">"Simpan file cadangan"</string>
     <string name="iptv_backup_phone_restore_heading">"Pulihkan cadangan"</string>
     <string name="iptv_backup_phone_restore_text">"Pilih file .nptv untuk dikirim ke TV. Tidak ada yang berubah sampai Anda mengonfirmasi di TV."</string>
@@ -492,7 +492,7 @@
     <string name="iptv_sports_how_early">Seberapa Awal</string>
     <string name="iptv_sports_how_early_hint">Kapan pengingat muncul</string>
     <string name="iptv_sports_auto_switch_game">Beralih ke Pertandingan Otomatis</string>
-    <string name="iptv_sports_auto_switch_game_hint">Saat pengingat berbunyi, Nuvio beralih ke pertandingan semenit sebelum mulai (dengan 10 detik untuk membatalkan). Hanya saat Nuvio terbuka. Pilihan masing-masing pertandingan di halamannya didahulukan</string>
+    <string name="iptv_sports_auto_switch_game_hint">Saat pengingat berbunyi, Notflix beralih ke pertandingan semenit sebelum mulai (dengan 10 detik untuk membatalkan). Hanya saat Notflix terbuka. Pilihan masing-masing pertandingan di halamannya didahulukan</string>
     <string name="iptv_sports_scoring_alerts">Peringatan Skor untuk Tim-timku</string>
     <string name="iptv_sports_scoring_alerts_hint">Kartu kecil di pojok saat salah satu timmu mencetak gol, dan skor akhir saat pertandingan berakhir, di mana pun kamu berada di aplikasi</string>
     <string name="iptv_sports_find_channels_again">Cari Channel Lagi</string>
@@ -986,9 +986,9 @@
     <string name="iptv_multiview_ok_replace_or_retry">OK untuk mengganti atau mencoba lagi panel ini</string>
     <string name="iptv_crash_title_freeze_recovered">Pembekuan saat memulai film berhasil dipulihkan</string>
     <string name="iptv_crash_title_slow_start">Memulai film lambat</string>
-    <string name="iptv_crash_title_stopped">Nuvio Launcher berhenti</string>
+    <string name="iptv_crash_title_stopped">Notflix Launcher berhenti</string>
     <string name="iptv_crash_hint_send_report">Untuk mengirim laporan ini: sambungkan ponselmu ke Wi-Fi yang sama dengan TV ini, pindai kode dengan kamera ponsel, ketuk Salin laporan singkat lalu tempel di pesanmu. Tidak ada Wi-Fi? Foto layar ini saja. Gunakan atas/bawah untuk menggulir.</string>
-    <string name="iptv_crash_page_title">Laporan crash Nuvio Launcher</string>
+    <string name="iptv_crash_page_title">Laporan crash Notflix Launcher</string>
     <string name="iptv_crash_restart_app">Mulai ulang aplikasi</string>
     <string name="iptv_sports_win_label">MENANG</string>
     <string name="iptv_sports_win_chance_short">%1$d%% peluang menang</string>
@@ -1451,7 +1451,7 @@
     <string name="iptv_sports_region_uk_short">UK</string>
     <string name="iptv_sports_region_us_short">AS</string>
     <string name="iptv_sports_region_au_short">Australia</string>
-    <string name="iptv_stalker_external_unavailable">Stream Stalker saat ini hanya bisa diputar di dalam Nuvio. Pemutaran eksternal tidak tersedia.</string>
+    <string name="iptv_stalker_external_unavailable">Stream Stalker saat ini hanya bisa diputar di dalam Notflix. Pemutaran eksternal tidak tersedia.</string>
     <string name="iptv_brand_tagline">Live TV  ·  On Demand  ·  Streaming</string>
     <string name="iptv_sports_hint_autoplay">Pertandingan langsung: OK untuk menonton layar penuh  ·  Tahan OK untuk info pertandingan</string>
     <string name="iptv_sports_hint_autoplay_rows">Pertandingan langsung: OK untuk menonton layar penuh  ·  Tahan OK untuk info pertandingan  ·  ◀ ▶ menyusuri baris</string>

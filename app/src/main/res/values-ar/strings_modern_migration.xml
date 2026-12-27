@@ -26,7 +26,7 @@
     <string name="touch_thumbs_sub">اضغط على عنوان لتغيير تقييمه أو مسحه</string>
     <string name="touch_spoiler">اضغط لإظهار الحرق.</string>
     <string name="touch_ambient_sub">املأ الشاشة بصور الخلفية عندما لا تُلمس لفترة</string>
-    <string name="touch_profile_idle_sub">العودة إلى اختيار الملف الشخصي عندما لا يُستخدم Nuvio لفترة.</string>
+    <string name="touch_profile_idle_sub">العودة إلى اختيار الملف الشخصي عندما لا يُستخدم Notflix لفترة.</string>
     <string name="mui_remove_from_top_bar">إزالة من الشريط العلوي</string>
     <string name="mui_unpin_league">إلغاء تثبيت %1$s</string>
     <string name="mui_stop_following_league">إلغاء متابعة %1$s</string>

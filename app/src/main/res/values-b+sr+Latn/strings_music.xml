@@ -178,7 +178,7 @@
     <string name="music_p2_nothing_downloaded_yet">"Još ništa nije preuzeto"</string>
     <string name="music_p2_nothing_to_play">"Nema šta da se pusti"</string>
     <string name="music_p2_now_playing">"TRENUTNO SVIRA"</string>
-    <string name="music_p2_nuvio_needs_permission_to_read">"Nuvio mora imati dozvolu da čita muzičke datoteke na ovom uređaju i USB diskovima."</string>
+    <string name="music_p2_nuvio_needs_permission_to_read">"Notflix mora imati dozvolu da čita muzičke datoteke na ovom uređaju i USB diskovima."</string>
     <string name="music_p2_offline">"OFLAJN"</string>
     <string name="music_p2_on_your_computer_open">"Na računaru otvorite:"</string>
     <string name="music_p2_open_album">"Otvori album"</string>
@@ -220,7 +220,7 @@
     <string name="music_p2_transfer_to_a_computer">"Prenos na računar"</string>
     <string name="music_p2_upload">"Otpremi"</string>
     <string name="music_p2_upload_local_music">"Otpremi lokalnu muziku"</string>
-    <string name="music_p2_uploads_local_tracks_to_a">"Otprema lokalne pesme u folder „Nuvio Music“ na vašem Drive disku."</string>
+    <string name="music_p2_uploads_local_tracks_to_a">"Otprema lokalne pesme u folder „Notflix Music“ na vašem Drive disku."</string>
     <string name="music_p2_waiting">"Čeka se…"</string>
     <string name="music_p2_waiting_for_wi_fi_downloads">"Čeka se Wi-Fi. Preuzimanja se nastavljaju na mreži bez ograničenja protoka."</string>
     <string name="music_p2_working">"Radi se…"</string>
@@ -262,7 +262,7 @@
     <string name="music_sources_is_off">"%1$s je isključen."</string>
     <string name="music_sources_prefer_off_subtitle">"Prvo svira YouTube; dodaci se koriste samo u rezultatima pretrage."</string>
     <string name="music_sources_added_count">"Dodato: %1$d"</string>
-    <string name="music_sources_prefer_help">"Kada krene YouTube pesma, Nuvio u vašim dodacima traži isti naslov, izvođača i trajanje. Ako nema sigurnog poklapanja, YouTube svira uobičajeno."</string>
+    <string name="music_sources_prefer_help">"Kada krene YouTube pesma, Notflix u vašim dodacima traži isti naslov, izvođača i trajanje. Ako nema sigurnog poklapanja, YouTube svira uobičajeno."</string>
     <string name="music_sources_lossless_only">"Ovaj izvor se koristi samo na izlazu koji podržava zvuk bez gubitaka."</string>
     <string name="music_sources_paste_url_first">"Najpre nalepite URL dodatka."</string>
     <string name="music_sources_substitution_off">"Zamena preko dodataka je isključena."</string>
@@ -412,7 +412,7 @@
     <string name="music_spotify_cursor_off_hint">"Kursor isključen. Pritisnite Nazad ili Otkaži."</string>
     <string name="music_spotify_dpad_hint">"Strelice pomeraju kursor · OK klikće · Nazad ga sakriva"</string>
     <string name="music_spotify_waiting">"Čeka se Spotify prijava."</string>
-    <string name="music_share_page_title">"Nuvio Music"</string>
+    <string name="music_share_page_title">"Notflix Music"</string>
     <string name="music_share_download_all">"Preuzmi sve (.zip)"</string>
     <string name="music_share_footer">"Ovu stranicu mogu otvoriti samo uređaji na ovoj mreži. Prekinite deljenje na televizoru da je zatvorite."</string>
     <plurals name="music_share_track_count">
@@ -467,7 +467,7 @@
     <string name="music_drive_connect_first">"Najpre povežite Google Drive."</string>
     <string name="music_drive_no_local">"Nema lokalne muzike za otpremanje."</string>
     <string name="music_drive_expired">"Pristup Google Drive disku je istekao. Povežite ponovo."</string>
-    <string name="music_drive_folder_failed">"Nije bilo moguće napraviti folder Nuvio Music na Drive disku."</string>
+    <string name="music_drive_folder_failed">"Nije bilo moguće napraviti folder Notflix Music na Drive disku."</string>
     <string name="music_drive_upload_failed">"Otpremljeno pesama: %1$d; neuspelo: %2$d."</string>
     <string name="music_drive_already_there">"Sve je već na Drive disku (već tamo: %1$d)."</string>
     <string name="music_drive_uploaded">"Otpremljeno pesama na Google Drive: %1$d."</string>
@@ -483,7 +483,7 @@
     <string name="music_party_notification_title">"Žurka je u toku"</string>
     <string name="music_party_notification_text">"Gosti mogu dodavati pesme sa stranice žurke."</string>
     <string name="music_playback_channel_name">"Reprodukcija muzike"</string>
-    <string name="music_playback_channel_description">"Kontrole za muziku koja svira u Nuvio"</string>
+    <string name="music_playback_channel_description">"Kontrole za muziku koja svira u Notflix"</string>
     <string name="music_search_songs">"Pesme"</string>
     <string name="music_search_videos">"Video snimci"</string>
     <string name="music_search_artists">"Izvođači"</string>
@@ -499,8 +499,8 @@
     <string name="music_p2_popular">"Popularno"</string>
     <string name="music_err_addon_manifest">Nije bilo moguće pročitati manifest dodatka.</string>
     <string name="music_err_addon_url">To nije ispravan URL dodatka.</string>
-    <string name="music_err_addon_bitchord">Ovaj dodatak zahteva proveru u aplikaciji BitChord, što Nuvio ne može da obezbedi.</string>
-    <string name="music_err_addon_signin">Ovaj dodatak traži prijavu koju Nuvio još ne podržava.</string>
+    <string name="music_err_addon_bitchord">Ovaj dodatak zahteva proveru u aplikaciji BitChord, što Notflix ne može da obezbedi.</string>
+    <string name="music_err_addon_signin">Ovaj dodatak traži prijavu koju Notflix još ne podržava.</string>
     <string name="music_err_addon_no_track">Taj dodatak nema ovu pesmu.</string>
     <string name="music_err_addon_rate">Ovaj dodatak ograničava broj zahteva. Probajte ponovo uskoro.</string>
     <string name="music_err_addon_http">Dodatak je vratio HTTP %1$s.</string>

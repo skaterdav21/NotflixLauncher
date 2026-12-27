@@ -26,7 +26,7 @@
     <string name="touch_thumbs_sub">रेटिंग बदलने या हटाने के लिए किसी शीर्षक पर टैप करें</string>
     <string name="touch_spoiler">स्पॉइलर देखने के लिए टैप करें।</string>
     <string name="touch_ambient_sub">कुछ देर तक न छूने पर स्क्रीन को बैकड्रॉप से भरता है</string>
-    <string name="touch_profile_idle_sub">कुछ देर तक Nuvio इस्तेमाल न होने पर प्रोफ़ाइल चुनने पर लौटता है।</string>
+    <string name="touch_profile_idle_sub">कुछ देर तक Notflix इस्तेमाल न होने पर प्रोफ़ाइल चुनने पर लौटता है।</string>
     <string name="mui_remove_from_top_bar">ऊपरी बार से हटाएँ</string>
     <string name="mui_unpin_league">%1$s अनपिन करें</string>
     <string name="mui_stop_following_league">%1$s को फ़ॉलो करना बंद करें</string>

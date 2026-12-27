@@ -179,7 +179,7 @@
     <string name="music_p2_nothing_downloaded_yet">"Nimic descărcat încă"</string>
     <string name="music_p2_nothing_to_play">"Nimic de redat"</string>
     <string name="music_p2_now_playing">"SE REDĂ ACUM"</string>
-    <string name="music_p2_nuvio_needs_permission_to_read">"Nuvio are nevoie de permisiune pentru a citi fișierele muzicale de pe acest dispozitiv și de pe unitățile USB."</string>
+    <string name="music_p2_nuvio_needs_permission_to_read">"Notflix are nevoie de permisiune pentru a citi fișierele muzicale de pe acest dispozitiv și de pe unitățile USB."</string>
     <string name="music_p2_offline">"OFFLINE"</string>
     <string name="music_p2_on_your_computer_open">"Pe computer, deschide:"</string>
     <string name="music_p2_open_album">"Deschide albumul"</string>
@@ -221,7 +221,7 @@
     <string name="music_p2_transfer_to_a_computer">"Transfer pe computer"</string>
     <string name="music_p2_upload">"Încarcă"</string>
     <string name="music_p2_upload_local_music">"Încarcă muzica locală"</string>
-    <string name="music_p2_uploads_local_tracks_to_a">"Încarcă piesele locale într-un folder „Nuvio Music” din Drive-ul tău."</string>
+    <string name="music_p2_uploads_local_tracks_to_a">"Încarcă piesele locale într-un folder „Notflix Music” din Drive-ul tău."</string>
     <string name="music_p2_waiting">"Se așteaptă…"</string>
     <string name="music_p2_waiting_for_wi_fi_downloads">"Se așteaptă Wi-Fi. Descărcările se reiau pe o rețea fără limită de date."</string>
     <string name="music_p2_working">"Se lucrează…"</string>
@@ -263,7 +263,7 @@
     <string name="music_sources_is_off">"%1$s este oprit."</string>
     <string name="music_sources_prefer_off_subtitle">"YouTube se redă primul; add-on-urile sunt folosite doar în rezultatele căutării."</string>
     <string name="music_sources_added_count">"%1$d adăugate"</string>
-    <string name="music_sources_prefer_help">"Când începe o piesă YouTube, Nuvio caută în add-on-uri același titlu, artist și durată. Dacă nu există o potrivire sigură, YouTube se redă normal."</string>
+    <string name="music_sources_prefer_help">"Când începe o piesă YouTube, Notflix caută în add-on-uri același titlu, artist și durată. Dacă nu există o potrivire sigură, YouTube se redă normal."</string>
     <string name="music_sources_lossless_only">"Sursa este folosită doar pe o ieșire compatibilă cu audio fără pierderi."</string>
     <string name="music_sources_paste_url_first">"Lipește mai întâi URL-ul add-on-ului."</string>
     <string name="music_sources_substitution_off">"Înlocuirea prin add-on este oprită."</string>
@@ -413,7 +413,7 @@
     <string name="music_spotify_cursor_off_hint">"Cursor oprit. Apasă Înapoi sau Anulare."</string>
     <string name="music_spotify_dpad_hint">"Săgețile mută cursorul · OK face clic · Înapoi îl ascunde"</string>
     <string name="music_spotify_waiting">"Se așteaptă conectarea la Spotify."</string>
-    <string name="music_share_page_title">"Nuvio Music"</string>
+    <string name="music_share_page_title">"Notflix Music"</string>
     <string name="music_share_download_all">"Descarcă tot (.zip)"</string>
     <string name="music_share_footer">"Doar dispozitivele din această rețea pot deschide pagina. Oprește partajarea de pe TV ca s-o închizi."</string>
     <plurals name="music_share_track_count">
@@ -468,7 +468,7 @@
     <string name="music_drive_connect_first">"Conectează mai întâi Google Drive."</string>
     <string name="music_drive_no_local">"Nu există muzică locală de încărcat."</string>
     <string name="music_drive_expired">"Accesul la Google Drive a expirat. Conectează din nou."</string>
-    <string name="music_drive_folder_failed">"Folderul Nuvio Music nu a putut fi creat în Drive."</string>
+    <string name="music_drive_folder_failed">"Folderul Notflix Music nu a putut fi creat în Drive."</string>
     <string name="music_drive_upload_failed">"%1$d piese încărcate; %2$d eșuate."</string>
     <string name="music_drive_already_there">"Totul este deja în Drive (%1$d deja acolo)."</string>
     <string name="music_drive_uploaded">"%1$d piese încărcate în Google Drive."</string>
@@ -484,7 +484,7 @@
     <string name="music_party_notification_title">"Petrecerea e în toi"</string>
     <string name="music_party_notification_text">"Invitații pot adăuga melodii din pagina petrecerii."</string>
     <string name="music_playback_channel_name">"Redare muzică"</string>
-    <string name="music_playback_channel_description">"Comenzi pentru muzica redată în Nuvio"</string>
+    <string name="music_playback_channel_description">"Comenzi pentru muzica redată în Notflix"</string>
     <string name="music_search_songs">"Melodii"</string>
     <string name="music_search_videos">"Videoclipuri"</string>
     <string name="music_search_artists">"Artiști"</string>
@@ -499,8 +499,8 @@
     <string name="music_optional">"opțional"</string>
     <string name="music_err_addon_manifest">Manifestul add-on-ului nu a putut fi citit.</string>
     <string name="music_err_addon_url">Acesta nu este un URL de add-on valid.</string>
-    <string name="music_err_addon_bitchord">Acest add-on cere verificarea prin aplicația BitChord, pe care Nuvio nu o poate oferi.</string>
-    <string name="music_err_addon_signin">Acest add-on cere o autentificare pe care Nuvio încă nu o acceptă.</string>
+    <string name="music_err_addon_bitchord">Acest add-on cere verificarea prin aplicația BitChord, pe care Notflix nu o poate oferi.</string>
+    <string name="music_err_addon_signin">Acest add-on cere o autentificare pe care Notflix încă nu o acceptă.</string>
     <string name="music_err_addon_no_track">Acel add-on nu are această piesă.</string>
     <string name="music_err_addon_rate">Acest add-on limitează cererile. Încercați din nou în scurt timp.</string>
     <string name="music_err_addon_http">Add-on-ul a returnat HTTP %1$s.</string>

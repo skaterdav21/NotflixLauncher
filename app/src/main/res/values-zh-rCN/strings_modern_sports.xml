@@ -33,8 +33,8 @@
     <string name="msp_tag_highlights">集锦</string>
     <string name="msp_tag_play">片段</string>
     <string name="msp_tag_recorded">已录制</string>
-    <string name="msp_no_replays">你的播放列表中没有可重温的内容。Nuvio Live Sports 插件有许多比赛的回放。</string>
-    <string name="msp_get_nuvio_sports">获取 Nuvio Live Sports</string>
+    <string name="msp_no_replays">你的播放列表中没有可重温的内容。Notflix Live Sports 插件有许多比赛的回放。</string>
+    <string name="msp_get_nuvio_sports">获取 Notflix Live Sports</string>
     <string name="msp_whats_happened">比赛动态</string>
     <string name="msp_goal">进球</string>
     <string name="msp_stats">统计</string>

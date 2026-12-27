@@ -21,7 +21,7 @@
     <string name="button_mapper_x_open_app">"Ouvrir %1$s"</string>
     <string name="button_mapper_x_open_app_missing">"Ouvrir %1$s (non installée)"</string>
     <string name="button_mapper_x_available_globally">"Disponible partout"</string>
-    <string name="button_mapper_x_available_in_nuvio">"Disponible dans Nuvio"</string>
+    <string name="button_mapper_x_available_in_nuvio">"Disponible dans Notflix"</string>
     <string name="button_mapper_x_unverified_remote">"Non vérifié sur cette télécommande"</string>
     <string name="button_mapper_x_system_reserved">"Réservé au système"</string>
     <string name="button_mapper_x_cat_navigation">"Navigation"</string>
@@ -35,12 +35,12 @@
     <string name="button_mapper_x_configure">"Configurer %1$s"</string>
     <string name="button_mapper_x_key_code_category">"Code de touche : %1$s • Catégorie : %2$s"</string>
     <string name="button_mapper_x_status">"État : %1$s"</string>
-    <string name="button_mapper_x_availability">"Disponible dans Nuvio : %1$s • Disponible partout : %2$s"</string>
+    <string name="button_mapper_x_availability">"Disponible dans Notflix : %1$s • Disponible partout : %2$s"</string>
     <string name="button_mapper_x_needs_support">"Nécessite l\'accessibilité ou la prise en charge du micrologiciel"</string>
     <string name="button_mapper_x_save_assignments">"Enregistrer les attributions de %1$s dans l\'attribution des boutons"</string>
     <string name="button_mapper_x_key_code">"Touche %1$d"</string>
     <string name="button_mapper_x_reset_to_default">"Réinitialiser (%1$s)"</string>
-    <string name="button_mapper_x_sec_nuvio_navigation">"Navigation Nuvio"</string>
+    <string name="button_mapper_x_sec_nuvio_navigation">"Navigation Notflix"</string>
     <string name="button_mapper_x_sec_launcher">"Launcher"</string>
     <string name="button_mapper_x_sec_applications">"Applications"</string>
     <string name="button_mapper_x_currently_selected">"Sélection actuelle : %1$s"</string>
@@ -56,9 +56,9 @@
     <string name="button_mapper_x_mapper_disabled">"Attribution désactivée"</string>
     <string name="button_mapper_x_factory_default">"Réglage d\'usine"</string>
     <string name="button_mapper_x_single_double_long">"Simple : %1$s • Double : %2$s • Long : %3$s"</string>
-    <string name="button_mapper_x_scope_both">"Dans Nuvio et partout ailleurs"</string>
-    <string name="button_mapper_x_scope_foreground">"Seulement quand Nuvio est ouvert"</string>
-    <string name="button_mapper_x_scope_global">"Seulement hors de Nuvio (partout ailleurs)"</string>
+    <string name="button_mapper_x_scope_both">"Dans Notflix et partout ailleurs"</string>
+    <string name="button_mapper_x_scope_foreground">"Seulement quand Notflix est ouvert"</string>
+    <string name="button_mapper_x_scope_global">"Seulement hors de Notflix (partout ailleurs)"</string>
     <string name="button_mapper_x_edit_title">"Modifier %1$s"</string>
     <string name="button_mapper_x_key_code_badge">"Touche %1$d • %2$s"</string>
     <string name="button_mapper_x_cycle">"Alterner"</string>

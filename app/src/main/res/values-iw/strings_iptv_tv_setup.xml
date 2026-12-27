@@ -77,7 +77,7 @@
     <string name="load_before_play_title">טעינה לפני הפעלה</string>
     <string name="load_before_play_sub">טוען את השניות הראשונות של הסרטון שנבחר בזמן שדף הכותר פתוח, כדי שיתחיל מהר יותר כשלוחצים על הפעלה. משתמש במעט נתונים גם אם לא מפעילים אותו. אף פעם לא בנתונים סלולריים.</string>
     <string name="switch_sources_that_stop_title">"החלפת מקורות שנעצרים שוב ושוב"</string>
-    <string name="switch_sources_that_stop_sub">"אם מקור נתקע או נעצר שוב ושוב בזמן הצפייה, Nuvio בודק מקורות אחרים וממשיך עם מהיר יותר מאותה נקודה. אם בחרתם את המקור בעצמכם, הוא שואל קודם."</string>
+    <string name="switch_sources_that_stop_sub">"אם מקור נתקע או נעצר שוב ושוב בזמן הצפייה, Notflix בודק מקורות אחרים וממשיך עם מהיר יותר מאותה נקודה. אם בחרתם את המקור בעצמכם, הוא שואל קודם."</string>
     <string name="source_stops_title">"המקור הזה נעצר שוב ושוב"</string>
     <string name="source_stops_body">"הוא לא נטען מהר מספיק. ייתכן שמקור אחר יתנגן חלק יותר, מאותה נקודה."</string>
     <string name="source_stopped_switched">"המקור הקודם נעצר שוב ושוב. מתנגן מקור אחר."</string>

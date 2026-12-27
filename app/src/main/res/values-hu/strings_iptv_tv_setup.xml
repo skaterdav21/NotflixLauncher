@@ -75,7 +75,7 @@
     <string name="load_before_play_title">Betöltés lejátszás előtt</string>
     <string name="load_before_play_sub">Betölti a kiválasztott videó első másodperceit, amíg a cím oldala nyitva van, így gyorsabban indul, amikor megnyomod a Lejátszást. Akkor is használ némi adatot, ha nem játszod le. Mobiladaton soha.</string>
     <string name="switch_sources_that_stop_title">"Folyton megálló források cseréje"</string>
-    <string name="switch_sources_that_stop_sub">"Ha egy forrás nézés közben leáll vagy folyton megakad, a Nuvio másokat próbál ki, és egy gyorsabbal folytatja ugyanonnan. Ha a forrást te választottad, előbb megkérdezi."</string>
+    <string name="switch_sources_that_stop_sub">"Ha egy forrás nézés közben leáll vagy folyton megakad, a Notflix másokat próbál ki, és egy gyorsabbal folytatja ugyanonnan. Ha a forrást te választottad, előbb megkérdezi."</string>
     <string name="source_stops_title">"Ez a forrás folyton megáll"</string>
     <string name="source_stops_body">"Nem töltődik elég gyorsan. Egy másik forrás talán simábban fut, ugyanonnan."</string>
     <string name="source_stopped_switched">"Az előző forrás folyton megállt. Egy másik indul."</string>

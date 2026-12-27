@@ -216,7 +216,7 @@
     <string name="nutube_settings_device_compatibility">"Compatibilité de lecture"</string>
     <string name="nutube_settings_default_quality">"Qualité de départ"</string>
     <string name="nutube_settings_volume_offset">"Volume sonore"</string>
-    <string name="nutube_settings_makes_nutube_quieter_or_louder_than_the_other">"Aligne le volume de nuTube sur le reste de Nuvio. En dessous de zéro, c\'est plus doux."</string>
+    <string name="nutube_settings_makes_nutube_quieter_or_louder_than_the_other">"Aligne le volume de nuTube sur le reste de Notflix. En dessous de zéro, c\'est plus doux."</string>
     <string name="nutube_settings_dearrow">"DeArrow"</string>
     <string name="nutube_settings_community_written_titles_and_thumbnails_in_place_of">"Remplace les titres racoleurs par des titres et images d\'autres spectateurs. S\'applique au prochain chargement d\'une page."</string>
     <string name="nutube_settings_better_titles">"Titres honnêtes"</string>

@@ -77,7 +77,7 @@
     <string name="load_before_play_title">Carregar antes de reproduzir</string>
     <string name="load_before_play_sub">Carrega os primeiros segundos do vídeo escolhido enquanto a página do título está aberta, para começar mais depressa quando prime Reproduzir. Usa alguns dados mesmo que não o reproduza. Nunca com dados móveis.</string>
     <string name="switch_sources_that_stop_title">"Mudar as fontes que param constantemente"</string>
-    <string name="switch_sources_that_stop_sub">"Se uma fonte ficar parada ou parar constantemente enquanto vê, o Nuvio testa outras e continua com uma mais rápida a partir do mesmo ponto. Se escolheu a fonte, pergunta primeiro."</string>
+    <string name="switch_sources_that_stop_sub">"Se uma fonte ficar parada ou parar constantemente enquanto vê, o Notflix testa outras e continua com uma mais rápida a partir do mesmo ponto. Se escolheu a fonte, pergunta primeiro."</string>
     <string name="source_stops_title">"Esta fonte para constantemente"</string>
     <string name="source_stops_body">"Não carrega com rapidez suficiente. Outra fonte pode reproduzir melhor, a partir do mesmo ponto."</string>
     <string name="source_stopped_switched">"A fonte anterior parava constantemente. A reproduzir outra."</string>

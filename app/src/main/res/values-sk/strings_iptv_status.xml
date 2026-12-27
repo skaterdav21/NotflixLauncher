@@ -47,10 +47,10 @@
     <string name="iptv_status_sync_too_big">"Vaše nastavenie Live TV je príliš veľké na uloženie do cloudu."</string>
     <string name="iptv_status_sync_unreachable">"Synchronizáciu sa nepodarilo dosiahnuť. Skúsi sa to znova."</string>
     <string name="iptv_setup_sync_heading">"Synchronizácia nastavenia"</string>
-    <string name="iptv_setup_sync_keep_question">"Uchovať vaše nastavenie Nuvio na všetkých vašich zariadeniach?"</string>
+    <string name="iptv_setup_sync_keep_question">"Uchovať vaše nastavenie Notflix na všetkých vašich zariadeniach?"</string>
     <string name="iptv_setup_sync_save">"Uložiť moje nastavenie"</string>
     <string name="iptv_setup_sync_not_now">"Nie teraz"</string>
-    <string name="iptv_setup_sync_saved_title">"Máte uložené nastavenie Nuvio"</string>
+    <string name="iptv_setup_sync_saved_title">"Máte uložené nastavenie Notflix"</string>
     <string name="iptv_setup_sync_saved_body">"Toto zariadenie má tiež vlastné nastavenie. Kombinovať zachová zoznamy skladieb a sprievodce z oboch. Použiť uložené nastavenie nahradí to, čo je na tomto zariadení."</string>
     <string name="iptv_setup_sync_combine">"Kombinovať obe"</string>
     <string name="iptv_setup_sync_use_saved">"Použiť uložené nastavenie"</string>

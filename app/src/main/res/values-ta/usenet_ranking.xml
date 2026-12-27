@@ -63,7 +63,7 @@
     <string name="usenet_ranking_unmatched">"பெயரிட்ட தர நிலை இல்லை"</string>
     <string name="usenet_ranking_score">"புள்ளி"</string>
     <string name="usenet_ranking_import_export">"சுயவிவர இறக்குமதி / ஏற்றுமதி"</string>
-    <string name="usenet_ranking_import_hint">"வழங்குநர் கடவுச்சொற்கள், இண்டெக்சர் விசைகள் இன்றி உள்ளமைந்த Nuvio சுயவிவரங்களைப் பகிரவும். இறக்குமதி ஒரு வரைவை ஏற்றும்; பார்த்துவிட்டுப் பயன்படுத்தச் சேமிக்கவும்."</string>
+    <string name="usenet_ranking_import_hint">"வழங்குநர் கடவுச்சொற்கள், இண்டெக்சர் விசைகள் இன்றி உள்ளமைந்த Notflix சுயவிவரங்களைப் பகிரவும். இறக்குமதி ஒரு வரைவை ஏற்றும்; பார்த்துவிட்டுப் பயன்படுத்தச் சேமிக்கவும்."</string>
     <string name="usenet_ranking_imported">"சுயவிவரம் வரைவாக இறக்குமதியானது. பயன்படுத்த முன்னோட்டமிடவும் அல்லது சேமிக்கவும்."</string>
     <string name="usenet_ranking_all">"எல்லா நிபந்தனைகளும் பொருந்த"</string>
     <string name="usenet_ranking_any">"ஏதேனும் ஒன்று பொருந்த"</string>

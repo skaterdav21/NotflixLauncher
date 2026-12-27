@@ -3476,7 +3476,7 @@
     <string name="vod_downloads_title">"Stiahnuté"</string>
     <string name="youtube_continue_unavailable">"Toto YouTube video sa teraz nepodarilo otvoriť."</string>
     <string name="youtube_settings_continue_watching_on_home">"Pokračovať v pozeraní na Domov"</string>
-    <string name="youtube_settings_continue_watching_on_home_desc">"Zobraziť rozpozerané videá zo stránky YouTube vo vlastnom riadku na domovskej obrazovke Nuvio."</string>
+    <string name="youtube_settings_continue_watching_on_home_desc">"Zobraziť rozpozerané videá zo stránky YouTube vo vlastnom riadku na domovskej obrazovke Notflix."</string>
     <string name="ambient_mode_music_subtitle">"Povoliť spustenie šetriča obrazovky, kým na pozadí hrá hudba"</string>
     <string name="ambient_mode_music_title">"Šetrič počas hudby"</string>
     <string name="youtube_continue_watching">"Pokračovať v pozeraní - nuTube"</string>
@@ -3516,7 +3516,7 @@
     <string name="profile_pin_unlock_action">Odomknúť</string>
     <string name="subtitle_on">Zapnuté</string>
     <string name="livetv_guide_filter_unknown_help">Zapnite vo filtroch kanálov Zahrnúť neznáme jazyky, aby sa zobrazili streamy bez označenia jazyka.</string>
-    <string name="settings_integrations_subtitle">Vaše účty na sledovanie a služby, s ktorými Nuvio pracuje</string>
+    <string name="settings_integrations_subtitle">Vaše účty na sledovanie a služby, s ktorými Notflix pracuje</string>
     <string name="profile_subtitle">Spravovať používateľské profily pre tento účet</string>
     <string name="profile_title">Profily</string>
     <string name="settings_account_section_subtitle">Účet a stav synchronizácie</string>

@@ -12,7 +12,7 @@
     <string name="party_start_title">"Sledujte společně"</string>
     <string name="party_start_description">"Pozvěte přátele. Každý přehrává ze svých zdrojů a všichni zůstávají synchronizovaní."</string>
     <string name="party_start_action">"Spustit společné sledování"</string>
-    <string name="party_sign_in_required">"Pro společné sledování se přihlaste k účtu Nuvio."</string>
+    <string name="party_sign_in_required">"Pro společné sledování se přihlaste k účtu Notflix."</string>
     <string name="party_unavailable">"Společné sledování teď není dostupné."</string>
     <string name="party_experimental">"Společné sledování je experimentální a nemusí fungovat podle očekávání."</string>
     <string name="party_code_label">"Kód party"</string>
@@ -76,7 +76,7 @@
     <string name="party_share_unavailable">"Tento stream nelze sdílet."</string>
     <string name="party_shared_by">"Sdílí %1$s"</string>
     <string name="party_invite_scan">"Naskenujte telefonem a připojte se"</string>
-    <string name="party_invite_share">"Nebo sdílejte kód. Přátelé ho zadají ve Společném sledování v kterékoli aplikaci Nuvio."</string>
+    <string name="party_invite_share">"Nebo sdílejte kód. Přátelé ho zadají ve Společném sledování v kterékoli aplikaci Notflix."</string>
     <string name="party_invite_qr">"QR kód pozvánky ke společnému sledování"</string>
     <string name="party_phone_chat_note">"Pro chat otevřete v telefonu s tímto profilem Společné sledování."</string>
 </resources>

@@ -23,7 +23,7 @@
     <string name="mui7_delete_group">Elimina gruppo</string>
     <string name="mui7_delete_group_q">Eliminare “%1$s”? I canali restano nelle loro playlist.</string>
     <string name="mui7_favorite">Preferito</string>
-    <string name="mui7_find_nuvio">Cerca e guarda in Nuvio</string>
+    <string name="mui7_find_nuvio">Cerca e guarda in Notflix</string>
     <string name="mui7_group_dupes">Raggruppa canali duplicati</string>
     <string name="mui7_hidden">Nascosto</string>
     <string name="mui7_hide_group">Nascondi il gruppo “%1$s”</string>

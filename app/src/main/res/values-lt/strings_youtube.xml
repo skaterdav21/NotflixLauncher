@@ -82,7 +82,7 @@
     <string name="nutube_settings_device_compatibility">"Atkūrimo suderinamumas"</string>
     <string name="nutube_settings_default_quality">"Pradinė kokybė"</string>
     <string name="nutube_settings_volume_offset">"Garsumas"</string>
-    <string name="nutube_settings_makes_nutube_quieter_or_louder_than_the_other">"Suvienodina nuTube garsumą su likusiu Nuvio. Žemiau nulio – tyliau."</string>
+    <string name="nutube_settings_makes_nutube_quieter_or_louder_than_the_other">"Suvienodina nuTube garsumą su likusiu Notflix. Žemiau nulio – tyliau."</string>
     <string name="nutube_settings_dearrow">"DeArrow"</string>
     <string name="nutube_settings_community_written_titles_and_thumbnails_in_place_of">"Pakeičia viliojančias antraštes kitų žiūrovų parašytais pavadinimais ir paveikslėliais. Taikoma kitą kartą įkėlus puslapį."</string>
     <string name="nutube_settings_better_titles">"Sąžiningi pavadinimai"</string>

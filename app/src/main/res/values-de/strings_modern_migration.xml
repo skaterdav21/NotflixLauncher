@@ -26,7 +26,7 @@
     <string name="touch_thumbs_sub">Tippe auf einen Titel, um seine Bewertung zu ändern oder zu löschen</string>
     <string name="touch_spoiler">Tippen, um den Spoiler anzuzeigen.</string>
     <string name="touch_ambient_sub">Füllt den Bildschirm mit Hintergrundbildern, wenn er eine Weile nicht berührt wurde</string>
-    <string name="touch_profile_idle_sub">Kehrt zur Profilauswahl zurück, wenn Nuvio eine Weile nicht benutzt wurde.</string>
+    <string name="touch_profile_idle_sub">Kehrt zur Profilauswahl zurück, wenn Notflix eine Weile nicht benutzt wurde.</string>
     <string name="mui_remove_from_top_bar">Aus der oberen Leiste entfernen</string>
     <string name="mui_unpin_league">%1$s lösen</string>
     <string name="mui_stop_following_league">%1$s nicht mehr folgen</string>

@@ -3406,7 +3406,7 @@
     <string name="vod_downloads_title">"Letöltések"</string>
     <string name="youtube_continue_unavailable">"Ez a YouTube-videó most nem nyitható meg."</string>
     <string name="youtube_settings_continue_watching_on_home">"Nézés folytatása a Kezdőlapon"</string>
-    <string name="youtube_settings_continue_watching_on_home_desc">"A YouTube oldalon elkezdett videók külön sorban jelennek meg a Nuvio Kezdőlapján."</string>
+    <string name="youtube_settings_continue_watching_on_home_desc">"A YouTube oldalon elkezdett videók külön sorban jelennek meg a Notflix Kezdőlapján."</string>
     <string name="ambient_mode_music_subtitle">"A képernyővédő elindulhat, miközben a háttérben zene szól"</string>
     <string name="ambient_mode_music_title">"Képernyővédő zene közben"</string>
     <string name="youtube_continue_watching">"Nézés folytatása - nuTube"</string>

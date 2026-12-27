@@ -826,7 +826,7 @@
     <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Co jest w aplikacji, kolejność w menu bocznym i strona, na której się otwiera. Wyłączona strona jest wyłączona wszędzie."</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"OK włącza lub wyłącza stronę. Strzałki przesuwają ją w menu."</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"Wyłączone: Ustawienia znikają z menu bocznego. Nadal otwiera je koło zębate u góry ekranu głównego."</string>
-    <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Cienka linia między stronami Nuvio a stronami TV na żywo. Wyłączona: strony są nieco bliżej siebie."</string>
+    <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Cienka linia między stronami Notflix a stronami TV na żywo. Wyłączona: strony są nieco bliżej siebie."</string>
     <string name="iptv_side_menu_when_your_shows_new_episodes_and_your_movies">"Kiedy wychodzą nowe odcinki seriali i filmy (seriale z włączonym dzwonkiem, twoja Biblioteka i to, co oglądasz)"</string>
     <string name="iptv_side_menu_ok_on_an_episode_that_s_in_your">"OK na odcinku z przewodnika otwiera jego opcje TV na żywo (oglądaj, nagraj, przypomnij) lub stronę serialu"</string>
     <string name="iptv_settings_picture_sound_pausing_and_recording">"Obraz, dźwięk, pauza i nagrywanie"</string>
@@ -921,7 +921,7 @@
     <string name="iptv_settings_pages">"Strony"</string>
     <string name="iptv_settings_pages_subtitle">"OK włącza lub wyłącza stronę. Strzałki przesuwają ją w górę lub w dół menu. Ustawienia zawsze zostają na dole."</string>
     <string name="iptv_settings_line_above_live_tv">"Linia nad Live TV"</string>
-    <string name="iptv_settings_line_above_live_tv_subtitle">"Cienka linia między stronami Nuvio a stronami Live TV."</string>
+    <string name="iptv_settings_line_above_live_tv_subtitle">"Cienka linia między stronami Notflix a stronami Live TV."</string>
     <string name="iptv_settings_shrink_the_menu_to_fit">"Zmniejsz menu, aby się zmieściło"</string>
     <string name="iptv_settings_shrink_the_menu_to_fit_subtitle">"Gdy stron jest więcej, niż mieści się na ekranie, menu robi się trochę mniejsze, żeby wszystko było widać bez przewijania. Wyłączone: menu przewija się."</string>
     <string name="iptv_settings_put_back_the_usual_order">"Przywróć zwykłą kolejność"</string>

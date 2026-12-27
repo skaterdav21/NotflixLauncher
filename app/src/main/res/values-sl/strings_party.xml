@@ -13,7 +13,7 @@
     <string name="party_start_title">"Glejte skupaj"</string>
     <string name="party_start_description">"Povabite prijatelje. Vsak predvaja iz svojih virov in ostane usklajen."</string>
     <string name="party_start_action">"Začni skupni ogled"</string>
-    <string name="party_sign_in_required">"Za skupni ogled se prijavite v račun Nuvio."</string>
+    <string name="party_sign_in_required">"Za skupni ogled se prijavite v račun Notflix."</string>
     <string name="party_unavailable">"Skupni ogled trenutno ni na voljo."</string>
     <string name="party_experimental">"Skupni ogled je preizkusen in morda ne bo deloval po pričakovanjih."</string>
     <string name="party_code_label">"Koda zabave"</string>
@@ -76,7 +76,7 @@
     <string name="party_share_unavailable">"Tega vira ni mogoče deliti."</string>
     <string name="party_shared_by">"Delil: %1$s"</string>
     <string name="party_invite_scan">"Za pridružitev skenirajte s telefonom"</string>
-    <string name="party_invite_share">"Ali delite kodo. Prijatelji jo lahko vnesejo v Skupni ogled v kateri koli aplikaciji Nuvio."</string>
+    <string name="party_invite_share">"Ali delite kodo. Prijatelji jo lahko vnesejo v Skupni ogled v kateri koli aplikaciji Notflix."</string>
     <string name="party_invite_qr">"Koda QR z vabilom na skupni ogled"</string>
     <string name="party_phone_chat_note">"Za klepet v telefonu s tem profilom odprite Skupni ogled."</string>
 </resources>

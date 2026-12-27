@@ -82,7 +82,7 @@
     <string name="nutube_settings_device_compatibility">"Lejátszási kompatibilitás"</string>
     <string name="nutube_settings_default_quality">"Kezdő minőség"</string>
     <string name="nutube_settings_volume_offset">"Hangosság"</string>
-    <string name="nutube_settings_makes_nutube_quieter_or_louder_than_the_other">"A nuTube hangerejét a Nuvio többi részéhez igazítja. Nulla alatt halkabb."</string>
+    <string name="nutube_settings_makes_nutube_quieter_or_louder_than_the_other">"A nuTube hangerejét a Notflix többi részéhez igazítja. Nulla alatt halkabb."</string>
     <string name="nutube_settings_dearrow">"DeArrow"</string>
     <string name="nutube_settings_community_written_titles_and_thumbnails_in_place_of">"A kattintásvadász címeket és képeket más nézők által írtakra cseréli. A következő oldalbetöltéskor lép életbe."</string>
     <string name="nutube_settings_better_titles">"Őszinte címek"</string>

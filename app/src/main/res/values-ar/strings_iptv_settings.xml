@@ -545,9 +545,9 @@
     <string name="iptv_settings_google_drive_sync_needs_to_be_set_up">"يجب أن يُعدّ مزامنة Google Drive من يبني هذا التطبيق."</string>
     <string name="iptv_settings_your_playlists_guides_favorites_hidden_channels_and_live">"تُحفظ قوائم التشغيل والأدلة والمفضلة والقنوات المخفية وإعدادات Live TV في Google Drive الخاص بك، في مجلد تطبيق خاص لا يراه إلا هذا التطبيق. لا يُخزَّن شيء في مكان آخر."</string>
     <string name="iptv_settings_connect_google_drive">"ربط Google Drive"</string>
-    <string name="iptv_settings_keeps_your_live_tv_setup_the_same_on">"يُبقي إعداد Nuvio متطابقًا على كل تلفاز، باستخدام Google Drive الخاص بك. سجّل الدخول برمز على هاتفك."</string>
+    <string name="iptv_settings_keeps_your_live_tv_setup_the_same_on">"يُبقي إعداد Notflix متطابقًا على كل تلفاز، باستخدام Google Drive الخاص بك. سجّل الدخول برمز على هاتفك."</string>
     <string name="iptv_settings_account_2">"الحساب"</string>
-    <string name="iptv_settings_the_google_account_your_live_tv_setup_is">"حساب Google الذي يُحفظ فيه إعداد Nuvio"</string>
+    <string name="iptv_settings_the_google_account_your_live_tv_setup_is">"حساب Google الذي يُحفظ فيه إعداد Notflix"</string>
     <string name="iptv_settings_connected">"متصل"</string>
     <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"إيقاف المزامنة على هذا الجهاز (تبقى النسخة في Drive)"</string>
     <string name="iptv_settings_sign_in_to_nuvio_to_use_it">"سجّل الدخول إلى Notflix لاستخدامها"</string>
@@ -828,7 +828,7 @@
     <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"محتويات التطبيق وترتيبها في القائمة الجانبية والصفحة التي يفتح عليها. الصفحة المعطّلة تكون معطّلة في كل مكان."</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"OK يشغّل الصفحة أو يوقفها. والأسهم تحركها في القائمة."</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"معطّل: تختفي الإعدادات من القائمة الجانبية. ويبقى الترس أعلى الرئيسية يفتحها."</string>
-    <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"الخط الرفيع بين صفحات Nuvio وصفحات Live TV. معطّل: تتقارب الصفحات قليلًا."</string>
+    <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"الخط الرفيع بين صفحات Notflix وصفحات Live TV. معطّل: تتقارب الصفحات قليلًا."</string>
     <string name="iptv_side_menu_when_your_shows_new_episodes_and_your_movies">"مواعيد الحلقات الجديدة من مسلسلاتك وصدور أفلامك (ما فعّلت جرسه، ومكتبتك، وما تشاهده)"</string>
     <string name="iptv_side_menu_ok_on_an_episode_that_s_in_your">"OK على حلقة موجودة في دليل Live TV يفتح خياراتها (مشاهدة، تسجيل، تذكير) أو صفحة المسلسل"</string>
     <string name="iptv_settings_picture_sound_pausing_and_recording">"الصورة والصوت والإيقاف المؤقت والتسجيل"</string>
@@ -923,7 +923,7 @@
     <string name="iptv_settings_pages">"الصفحات"</string>
     <string name="iptv_settings_pages_subtitle">"زر OK يشغّل صفحة أو يوقفها. الأسهم تنقلها لأعلى أو لأسفل في القائمة. تبقى الإعدادات دائمًا في الأسفل."</string>
     <string name="iptv_settings_line_above_live_tv">"خط فوق Live TV"</string>
-    <string name="iptv_settings_line_above_live_tv_subtitle">"الخط الرفيع بين صفحات Nuvio وصفحات Live TV."</string>
+    <string name="iptv_settings_line_above_live_tv_subtitle">"الخط الرفيع بين صفحات Notflix وصفحات Live TV."</string>
     <string name="iptv_settings_shrink_the_menu_to_fit">"تصغير القائمة لتناسب"</string>
     <string name="iptv_settings_shrink_the_menu_to_fit_subtitle">"عندما تكون الصفحات أكثر مما يتسع على الشاشة، تصغر القائمة قليلًا لتظهر كلها دون تمرير. عند الإيقاف: تتمرر القائمة."</string>
     <string name="iptv_settings_put_back_the_usual_order">"إعادة الترتيب المعتاد"</string>

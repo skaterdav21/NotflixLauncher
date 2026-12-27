@@ -198,9 +198,9 @@
     <string name="usenet_sources_save_error">"Virov Usenet ni bilo mogoče naložiti ali shraniti. Preverite shrambo naprave in poskusite znova."</string>
     <string name="usenet_user_agent">"User-Agent"</string>
     <string name="usenet_search_user_agent">"User-Agent za iskanje/API"</string>
-    <string name="usenet_search_user_agent_description">"Kako se Nuvio predstavi pri iskanju indekserjev, preverjanju zmožnosti in preizkusih povezave. Spremenite le, če indekser zahteva drugega."</string>
+    <string name="usenet_search_user_agent_description">"Kako se Notflix predstavi pri iskanju indekserjev, preverjanju zmožnosti in preizkusih povezave. Spremenite le, če indekser zahteva drugega."</string>
     <string name="usenet_download_user_agent">"User-Agent za prenos NZB"</string>
-    <string name="usenet_download_user_agent_description">"Kako se Nuvio predstavi pri prenosu NZB (grabs). Lasten User-Agent indekserja ali dodatka ima prednost. Spremenite le, če indekser zahteva drugega."</string>
+    <string name="usenet_download_user_agent_description">"Kako se Notflix predstavi pri prenosu NZB (grabs). Lasten User-Agent indekserja ali dodatka ima prednost. Spremenite le, če indekser zahteva drugega."</string>
     <string name="usenet_user_agent_default">"%1$s (privzeto)"</string>
     <string name="usenet_user_agent_invalid">"Uporabite navadno besedilo v eni vrstici, do 256 znakov."</string>
     <string name="usenet_user_agent_global">"Splošna nastavitev (%1$s)"</string>

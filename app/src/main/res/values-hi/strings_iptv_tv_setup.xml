@@ -75,7 +75,7 @@
     <string name="load_before_play_title">चलाने से पहले लोड करें</string>
     <string name="load_before_play_sub">शीर्षक का पेज खुला होने पर चुने गए वीडियो के पहले कुछ सेकंड लोड करता है, ताकि चलाएँ दबाने पर वह जल्दी शुरू हो। न चलाने पर भी थोड़ा डेटा लगता है। मोबाइल डेटा पर कभी नहीं।</string>
     <string name="switch_sources_that_stop_title">"बार-बार रुकने वाले स्रोत बदलें"</string>
-    <string name="switch_sources_that_stop_sub">"देखते समय कोई स्रोत अटक जाए या बार-बार रुके, तो Nuvio दूसरे स्रोत जाँचता है और उसी जगह से किसी तेज़ स्रोत पर जारी रखता है। स्रोत आपने खुद चुना हो, तो पहले पूछता है।"</string>
+    <string name="switch_sources_that_stop_sub">"देखते समय कोई स्रोत अटक जाए या बार-बार रुके, तो Notflix दूसरे स्रोत जाँचता है और उसी जगह से किसी तेज़ स्रोत पर जारी रखता है। स्रोत आपने खुद चुना हो, तो पहले पूछता है।"</string>
     <string name="source_stops_title">"यह स्रोत बार-बार रुक रहा है"</string>
     <string name="source_stops_body">"यह पर्याप्त तेज़ी से लोड नहीं हो रहा। कोई दूसरा स्रोत उसी जगह से बेहतर चल सकता है।"</string>
     <string name="source_stopped_switched">"पिछला स्रोत बार-बार रुक रहा था। दूसरा चल रहा है।"</string>

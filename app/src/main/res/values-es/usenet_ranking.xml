@@ -63,7 +63,7 @@
     <string name="usenet_ranking_unmatched">"Sin nivel de calidad"</string>
     <string name="usenet_ranking_score">"Puntuación"</string>
     <string name="usenet_ranking_import_export">"Importar / exportar perfil"</string>
-    <string name="usenet_ranking_import_hint">"Comparte perfiles nativos de Nuvio sin contraseñas de proveedores ni claves de indexadores. Importar carga un borrador; revísalo y guarda para aplicarlo."</string>
+    <string name="usenet_ranking_import_hint">"Comparte perfiles nativos de Notflix sin contraseñas de proveedores ni claves de indexadores. Importar carga un borrador; revísalo y guarda para aplicarlo."</string>
     <string name="usenet_ranking_imported">"Perfil importado como borrador. Usa la vista previa o guarda para aplicarlo."</string>
     <string name="usenet_ranking_all">"Cumplir todas las condiciones"</string>
     <string name="usenet_ranking_any">"Cumplir alguna condición"</string>

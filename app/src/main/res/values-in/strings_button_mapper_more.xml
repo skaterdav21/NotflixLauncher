@@ -18,7 +18,7 @@
     <string name="button_mapper_x_open_app">"Buka %1$s"</string>
     <string name="button_mapper_x_open_app_missing">"Buka %1$s (Belum terpasang)"</string>
     <string name="button_mapper_x_available_globally">"Tersedia di Mana Saja"</string>
-    <string name="button_mapper_x_available_in_nuvio">"Tersedia di Nuvio"</string>
+    <string name="button_mapper_x_available_in_nuvio">"Tersedia di Notflix"</string>
     <string name="button_mapper_x_unverified_remote">"Belum Diverifikasi di Remote Ini"</string>
     <string name="button_mapper_x_system_reserved">"Dicadangkan Sistem"</string>
     <string name="button_mapper_x_cat_navigation">"Navigasi"</string>
@@ -32,12 +32,12 @@
     <string name="button_mapper_x_configure">"Konfigurasikan %1$s"</string>
     <string name="button_mapper_x_key_code_category">"Kode tombol: %1$s • Kategori: %2$s"</string>
     <string name="button_mapper_x_status">"Status: %1$s"</string>
-    <string name="button_mapper_x_availability">"Tersedia di Nuvio: %1$s • Tersedia di Mana Saja: %2$s"</string>
+    <string name="button_mapper_x_availability">"Tersedia di Notflix: %1$s • Tersedia di Mana Saja: %2$s"</string>
     <string name="button_mapper_x_needs_support">"Memerlukan Aksesibilitas / Dukungan Firmware"</string>
     <string name="button_mapper_x_save_assignments">"Simpan penetapan %1$s ke Pemetaan Tombol"</string>
     <string name="button_mapper_x_key_code">"Kode tombol %1$d"</string>
     <string name="button_mapper_x_reset_to_default">"Atur ulang ke default (%1$s)"</string>
-    <string name="button_mapper_x_sec_nuvio_navigation">"Navigasi Nuvio"</string>
+    <string name="button_mapper_x_sec_nuvio_navigation">"Navigasi Notflix"</string>
     <string name="button_mapper_x_sec_launcher">"Launcher"</string>
     <string name="button_mapper_x_sec_applications">"Aplikasi"</string>
     <string name="button_mapper_x_currently_selected">"Dipilih saat ini: %1$s"</string>
@@ -53,9 +53,9 @@
     <string name="button_mapper_x_mapper_disabled">"Pemetaan Dinonaktifkan"</string>
     <string name="button_mapper_x_factory_default">"Setelan Pabrik"</string>
     <string name="button_mapper_x_single_double_long">"Sekali: %1$s • Dua kali: %2$s • Lama: %3$s"</string>
-    <string name="button_mapper_x_scope_both">"Di Nuvio &amp; di Mana Saja"</string>
-    <string name="button_mapper_x_scope_foreground">"Hanya Saat Nuvio Terbuka"</string>
-    <string name="button_mapper_x_scope_global">"Hanya di Luar Nuvio (Global)"</string>
+    <string name="button_mapper_x_scope_both">"Di Notflix &amp; di Mana Saja"</string>
+    <string name="button_mapper_x_scope_foreground">"Hanya Saat Notflix Terbuka"</string>
+    <string name="button_mapper_x_scope_global">"Hanya di Luar Notflix (Global)"</string>
     <string name="button_mapper_x_edit_title">"Edit %1$s"</string>
     <string name="button_mapper_x_key_code_badge">"Kode tombol %1$d • %2$s"</string>
     <string name="button_mapper_x_cycle">"Bergilir"</string>

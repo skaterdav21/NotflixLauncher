@@ -7,7 +7,7 @@
     <string name="iptv_drive_folder_here">"Pasta: %1$s"</string>
     <string name="iptv_drive_folder_save_here">"✓  Salvar gravações aqui"</string>
     <string name="iptv_drive_folder_make">"＋  Nova pasta \"%1$s\""</string>
-    <string name="iptv_drive_folder_default_name">"Gravações do Nuvio"</string>
+    <string name="iptv_drive_folder_default_name">"Gravações do Notflix"</string>
     <string name="iptv_drive_folder_up">"‹  Voltar"</string>
     <string name="iptv_drive_folder_access_title">"Permitir acesso às unidades"</string>
     <string name="iptv_drive_folder_forget_button">"Deixar de usar"</string>
@@ -40,8 +40,8 @@
     <string name="iptv_drive_folder_pick_drive">"Escolha a unidade e depois a pasta onde as gravações devem ficar."</string>
     <string name="iptv_drive_folder_no_drives">"Nenhuma unidade encontrada. Verifique se ela está conectada e aparece nas configurações de armazenamento do próprio aparelho."</string>
     <string name="iptv_drive_folder_cant_write">"Este aparelho não deixa o app salvar nesta pasta. Tente outra pasta ou outra unidade. Uma unidade NTFS pode precisar ser formatada como exFAT."</string>
-    <string name="iptv_drive_folder_access_message">"Para salvar em qualquer pasta de uma unidade, o Android precisa do \"Acesso a todos os arquivos\" ativado para este app. Na próxima tela, ative \"Permitir acesso para gerenciar todos os arquivos\" para o Nuvio Launcher e pressione Voltar. O app só usa isso nas pastas de gravação que você escolher."</string>
-    <string name="iptv_drive_folder_access_message_legacy">"Para salvar em qualquer pasta de uma unidade, o Android precisa da permissão de Armazenamento ativada para este app. Na próxima tela, abra Permissões, ative Armazenamento para o Nuvio Launcher e pressione Voltar. O app só usa isso nas pastas que você escolher."</string>
+    <string name="iptv_drive_folder_access_message">"Para salvar em qualquer pasta de uma unidade, o Android precisa do \"Acesso a todos os arquivos\" ativado para este app. Na próxima tela, ative \"Permitir acesso para gerenciar todos os arquivos\" para o Notflix Launcher e pressione Voltar. O app só usa isso nas pastas de gravação que você escolher."</string>
+    <string name="iptv_drive_folder_access_message_legacy">"Para salvar em qualquer pasta de uma unidade, o Android precisa da permissão de Armazenamento ativada para este app. Na próxima tela, abra Permissões, ative Armazenamento para o Notflix Launcher e pressione Voltar. O app só usa isso nas pastas que você escolher."</string>
     <string name="iptv_drive_folder_access_missing">"Este aparelho não tem tela para \"Acesso a todos os arquivos\", então não é possível escolher uma pasta de uma unidade aqui."</string>
     <string name="iptv_drive_folder_access_missing_legacy">"Este aparelho não tem tela de configurações para a permissão de Armazenamento, então não é possível escolher uma pasta de uma unidade aqui."</string>
     <string name="iptv_drive_folder_unsupported">"Escolher uma pasta em uma unidade exige Android 11 ou mais recente. Neste aparelho, as gravações podem ir para uma unidade da lista quando o Android der ao app uma pasta nela."</string>
@@ -54,5 +54,5 @@
     <string name="iptv_place_drive_footer">"Pressionar OK em uma opção passa a usá-la. As gravações já salvas não são alteradas."</string>
     <string name="iptv_place_network_change_note">"Escolher outro computador, NAS ou pasta compartilhada"</string>
     <string name="iptv_place_network_remove_message">"Esta TV deixa de usar %1$s. As gravações já salvas lá permanecem e não são apagadas."</string>
-    <string name="iptv_drive_folder_downloads_default_name">Nuvio Downloads</string>
+    <string name="iptv_drive_folder_downloads_default_name">Notflix Downloads</string>
 </resources>

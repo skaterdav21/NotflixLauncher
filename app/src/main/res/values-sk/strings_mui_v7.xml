@@ -23,7 +23,7 @@
     <string name="mui7_delete_group">Odstrániť skupinu</string>
     <string name="mui7_delete_group_q">Odstrániť „%1$s“? Kanály zostanú vo svojich playlistoch.</string>
     <string name="mui7_favorite">Obľúbené</string>
-    <string name="mui7_find_nuvio">Nájsť a prehrať v Nuvio</string>
+    <string name="mui7_find_nuvio">Nájsť a prehrať v Notflix</string>
     <string name="mui7_group_dupes">Zoskupiť duplicitné kanály</string>
     <string name="mui7_hidden">Skryté</string>
     <string name="mui7_hide_group">Skryť skupinu „%1$s“</string>

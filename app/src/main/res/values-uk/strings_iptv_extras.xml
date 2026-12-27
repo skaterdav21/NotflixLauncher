@@ -23,7 +23,7 @@
     <string name="iptv_backup_restored">"Копію відновлено. Змінені плейлисти й телегіди завантажуються."</string>
     <string name="iptv_backup_restore_failed">"Не вдалося відновити копію (у ній немає плейлистів і телегідів)."</string>
     <string name="iptv_backup_restore_confirm_title">"Відновити цю копію?"</string>
-    <string name="iptv_backup_restore_confirm_message">"Збережено %1$s на %2$s. Вона замінить налаштування Nuvio на цьому пристрої. Якщо Setup Sync увімкнено, зміняться й інші пристрої."</string>
+    <string name="iptv_backup_restore_confirm_message">"Збережено %1$s на %2$s. Вона замінить налаштування Notflix на цьому пристрої. Якщо Setup Sync увімкнено, зміняться й інші пристрої."</string>
     <string name="iptv_backup_restore_confirm_button">"Відновити"</string>
     <string name="iptv_backup_not_a_backup">"Це не файл резервної копії Notflix + IPTV (.nptv)."</string>
     <string name="iptv_backup_private_note">"Файл копії містить логіни ваших плейлистів. Зберігайте його в таємниці."</string>
@@ -31,7 +31,7 @@
     <string name="iptv_backup_phone_check_tv">"Надіслано. Виберіть «Відновити» на телевізорі, щоб завершити."</string>
     <string name="iptv_backup_phone_title">"Резервна копія Notflix + IPTV"</string>
     <string name="iptv_backup_phone_save_heading">"Зберегти копію"</string>
-    <string name="iptv_backup_phone_save_text">"Зберігає налаштування Nuvio цього телевізора на телефон як файл .nptv."</string>
+    <string name="iptv_backup_phone_save_text">"Зберігає налаштування Notflix цього телевізора на телефон як файл .nptv."</string>
     <string name="iptv_backup_phone_save_button">"Зберегти файл копії"</string>
     <string name="iptv_backup_phone_restore_heading">"Відновити копію"</string>
     <string name="iptv_backup_phone_restore_text">"Виберіть файл .nptv, щоб надіслати на телевізор. Нічого не зміниться, доки ви не підтвердите на телевізорі."</string>
@@ -492,7 +492,7 @@
     <string name="iptv_sports_how_early">Наскільки завчасно</string>
     <string name="iptv_sports_how_early_hint">Коли надходить нагадування</string>
     <string name="iptv_sports_auto_switch_game">Перемикатися на гру автоматично</string>
-    <string name="iptv_sports_auto_switch_game_hint">Коли спрацьовує нагадування, Nuvio перемикається на гру за хвилину до початку (з 10 секундами на скасування). Лише поки Nuvio відкрито. Власний вибір кожної гри на її сторінці має перевагу</string>
+    <string name="iptv_sports_auto_switch_game_hint">Коли спрацьовує нагадування, Notflix перемикається на гру за хвилину до початку (з 10 секундами на скасування). Лише поки Notflix відкрито. Власний вибір кожної гри на її сторінці має перевагу</string>
     <string name="iptv_sports_scoring_alerts">Сповіщення про голи моїх команд</string>
     <string name="iptv_sports_scoring_alerts_hint">Мала картка в кутку, коли одна з ваших команд забиває, і підсумковий рахунок, коли гра завершується, де б ви не були в застосунку</string>
     <string name="iptv_sports_find_channels_again">Знайти канали знову</string>
@@ -986,9 +986,9 @@
     <string name="iptv_multiview_ok_replace_or_retry">OK, щоб замінити або повторити цю панель</string>
     <string name="iptv_crash_title_freeze_recovered">Зависання під час запуску фільму відновлено</string>
     <string name="iptv_crash_title_slow_start">Повільний запуск фільму</string>
-    <string name="iptv_crash_title_stopped">Nuvio Launcher зупинився</string>
+    <string name="iptv_crash_title_stopped">Notflix Launcher зупинився</string>
     <string name="iptv_crash_hint_send_report">Щоб надіслати цей звіт: підключіть телефон до того самого Wi-Fi, що й цей ТБ, відскануйте код камерою телефону, натисніть «Копіювати короткий звіт» і вставте його у своє повідомлення. Немає Wi-Fi? Натомість сфотографуйте цей екран. Вгору/вниз — прокрутка.</string>
-    <string name="iptv_crash_page_title">Звіт про збій Nuvio Launcher</string>
+    <string name="iptv_crash_page_title">Звіт про збій Notflix Launcher</string>
     <string name="iptv_crash_restart_app">Перезапустити застосунок</string>
     <string name="iptv_sports_win_label">ПЕРЕМОГА</string>
     <string name="iptv_sports_win_chance_short">%1$d%% перемоги</string>
@@ -1452,7 +1452,7 @@
     <string name="iptv_sports_region_uk_short">Велика Британія</string>
     <string name="iptv_sports_region_us_short">США</string>
     <string name="iptv_sports_region_au_short">Австралія</string>
-    <string name="iptv_stalker_external_unavailable">Потоки Stalker зараз відтворюються лише всередині Nuvio. Зовнішнє відтворення недоступне.</string>
+    <string name="iptv_stalker_external_unavailable">Потоки Stalker зараз відтворюються лише всередині Notflix. Зовнішнє відтворення недоступне.</string>
     <string name="iptv_brand_tagline">Live TV  ·  On Demand  ·  Стрімінг</string>
     <string name="iptv_sports_hint_autoplay">Матчі наживо  ·  OK — дивитися на весь екран  ·  Утримуйте OK — інформація про матч</string>
     <string name="iptv_sports_hint_autoplay_rows">Матчі наживо  ·  OK — дивитися на весь екран  ·  Утримуйте OK — інформація про матч  ·  ◀ ▶ по рядку</string>

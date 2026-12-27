@@ -103,6 +103,6 @@
     <string name="music_output_usb">"صوت USB"</string>
     <string name="music_output_wired">"مخرج سلكي"</string>
     <string name="music_output_dock">"قاعدة التوصيل"</string>
-    <string name="music_notification_title">"Nuvio Music"</string>
+    <string name="music_notification_title">"Notflix Music"</string>
     <string name="music_notification_ready">"جاهز للتشغيل"</string>
 </resources>

@@ -71,6 +71,6 @@
     <string name="music_output_usb">"USB-Audio"</string>
     <string name="music_output_wired">"Kabelausgang"</string>
     <string name="music_output_dock">"Dock"</string>
-    <string name="music_notification_title">"Nuvio Music"</string>
+    <string name="music_notification_title">"Notflix Music"</string>
     <string name="music_notification_ready">"Abspielbereit"</string>
 </resources>

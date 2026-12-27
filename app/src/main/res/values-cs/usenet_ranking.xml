@@ -61,7 +61,7 @@
     <string name="usenet_ranking_unmatched">"Bez pojmenované úrovně kvality"</string>
     <string name="usenet_ranking_score">"Skóre"</string>
     <string name="usenet_ranking_import_export">"Import / export profilu"</string>
-    <string name="usenet_ranking_import_hint">"Sdílejte profily Nuvio bez hesel poskytovatelů a klíčů indexerů. Import načte koncept; zkontrolujte ho a uložením použijte."</string>
+    <string name="usenet_ranking_import_hint">"Sdílejte profily Notflix bez hesel poskytovatelů a klíčů indexerů. Import načte koncept; zkontrolujte ho a uložením použijte."</string>
     <string name="usenet_ranking_imported">"Profil importován jako koncept. Použijte Náhled nebo Uložit."</string>
     <string name="usenet_ranking_enabled">"Zapnuto"</string>
     <string name="usenet_ranking_all">"Splnit všechny podmínky"</string>

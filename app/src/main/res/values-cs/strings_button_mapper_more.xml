@@ -20,7 +20,7 @@
     <string name="button_mapper_x_open_app">"Otevřít %1$s"</string>
     <string name="button_mapper_x_open_app_missing">"Otevřít %1$s (nenainstalováno)"</string>
     <string name="button_mapper_x_available_globally">"Dostupné všude"</string>
-    <string name="button_mapper_x_available_in_nuvio">"Dostupné v Nuvio"</string>
+    <string name="button_mapper_x_available_in_nuvio">"Dostupné v Notflix"</string>
     <string name="button_mapper_x_unverified_remote">"Na tomto ovladači neověřeno"</string>
     <string name="button_mapper_x_system_reserved">"Vyhrazeno systémem"</string>
     <string name="button_mapper_x_cat_navigation">"Navigace"</string>
@@ -34,12 +34,12 @@
     <string name="button_mapper_x_configure">"Nastavit %1$s"</string>
     <string name="button_mapper_x_key_code_category">"Kód klávesy: %1$s • Kategorie: %2$s"</string>
     <string name="button_mapper_x_status">"Stav: %1$s"</string>
-    <string name="button_mapper_x_availability">"Dostupné v Nuvio: %1$s • Dostupné všude: %2$s"</string>
+    <string name="button_mapper_x_availability">"Dostupné v Notflix: %1$s • Dostupné všude: %2$s"</string>
     <string name="button_mapper_x_needs_support">"Vyžaduje usnadnění nebo podporu firmwaru"</string>
     <string name="button_mapper_x_save_assignments">"Uložit přiřazení %1$s do mapování tlačítek"</string>
     <string name="button_mapper_x_key_code">"Kód klávesy %1$d"</string>
     <string name="button_mapper_x_reset_to_default">"Obnovit výchozí (%1$s)"</string>
-    <string name="button_mapper_x_sec_nuvio_navigation">"Navigace Nuvio"</string>
+    <string name="button_mapper_x_sec_nuvio_navigation">"Navigace Notflix"</string>
     <string name="button_mapper_x_sec_launcher">"Launcher"</string>
     <string name="button_mapper_x_sec_applications">"Aplikace"</string>
     <string name="button_mapper_x_currently_selected">"Aktuálně vybráno: %1$s"</string>
@@ -55,9 +55,9 @@
     <string name="button_mapper_x_mapper_disabled">"Mapování vypnuto"</string>
     <string name="button_mapper_x_factory_default">"Tovární nastavení"</string>
     <string name="button_mapper_x_single_double_long">"Jednou: %1$s • Dvakrát: %2$s • Dlouze: %3$s"</string>
-    <string name="button_mapper_x_scope_both">"V Nuvio i všude jinde"</string>
-    <string name="button_mapper_x_scope_foreground">"Jen když je Nuvio otevřené"</string>
-    <string name="button_mapper_x_scope_global">"Jen mimo Nuvio (všude)"</string>
+    <string name="button_mapper_x_scope_both">"V Notflix i všude jinde"</string>
+    <string name="button_mapper_x_scope_foreground">"Jen když je Notflix otevřené"</string>
+    <string name="button_mapper_x_scope_global">"Jen mimo Notflix (všude)"</string>
     <string name="button_mapper_x_edit_title">"Upravit %1$s"</string>
     <string name="button_mapper_x_key_code_badge">"Kód klávesy %1$d • %2$s"</string>
     <string name="button_mapper_x_cycle">"Přepínat"</string>

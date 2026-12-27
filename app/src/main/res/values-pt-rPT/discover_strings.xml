@@ -31,7 +31,7 @@
     <string name="discover_send_ratings_sub">Não é para mim, Gosto disto e Adoro isto vão para o Trakt, Simkl e MDBList como 3, 7 e 10 em 10. Uma classificação que tenhas dado tu num tracker nunca é alterada. O Simkl só recebe títulos que viste.</string>
     <string name="discover_send_ratings_none">Nenhum tracker tem sessão iniciada neste perfil, por isso ainda nada é enviado.</string>
     <string name="discover_use_ratings">Usar as classificações dos meus trackers</string>
-    <string name="discover_use_ratings_sub">As classificações que deste nos teus trackers tornam-se polegares aqui: 9 ou 10 é Adoro isto, 6 a 8 Gosto disto, 1 a 4 Não é para mim. Um polegar que carregues no Nuvio tem sempre prioridade.</string>
+    <string name="discover_use_ratings_sub">As classificações que deste nos teus trackers tornam-se polegares aqui: 9 ou 10 é Adoro isto, 6 a 8 Gosto disto, 1 a 4 Não é para mim. Um polegar que carregues no Notflix tem sempre prioridade.</string>
     <string name="discover_thumb_from">De %1$s</string>
     <string name="discover_your_thumbs">Os teus polegares</string>
     <plurals name="discover_your_thumbs_sub">

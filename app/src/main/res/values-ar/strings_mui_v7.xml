@@ -23,7 +23,7 @@
     <string name="mui7_delete_group">حذف المجموعة</string>
     <string name="mui7_delete_group_q">حذف «%1$s»؟ تبقى قنواتها في قوائم التشغيل.</string>
     <string name="mui7_favorite">مفضلة</string>
-    <string name="mui7_find_nuvio">البحث والمشاهدة في Nuvio</string>
+    <string name="mui7_find_nuvio">البحث والمشاهدة في Notflix</string>
     <string name="mui7_group_dupes">تجميع القنوات المكررة</string>
     <string name="mui7_hidden">مخفية</string>
     <string name="mui7_hide_group">إخفاء المجموعة «%1$s»</string>

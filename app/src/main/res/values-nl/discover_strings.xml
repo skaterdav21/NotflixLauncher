@@ -31,7 +31,7 @@
     <string name="discover_send_ratings_sub">Niets voor mij, Vind ik leuk en Geweldig gaan als 3, 7 en 10 van de 10 naar Trakt, Simkl en MDBList. Een beoordeling die je zelf op een tracker gaf, wordt nooit gewijzigd. Simkl krijgt alleen titels die je hebt bekeken.</string>
     <string name="discover_send_ratings_none">Er is geen tracker aangemeld op dit profiel, dus er wordt nog niets verstuurd.</string>
     <string name="discover_use_ratings">Mijn trackerbeoordelingen gebruiken</string>
-    <string name="discover_use_ratings_sub">Beoordelingen die je op je trackers gaf, worden hier duimen: 9 of 10 is Geweldig, 6 tot 8 Vind ik leuk, 1 tot 4 Niets voor mij. Een duim die je in Nuvio geeft, wint altijd.</string>
+    <string name="discover_use_ratings_sub">Beoordelingen die je op je trackers gaf, worden hier duimen: 9 of 10 is Geweldig, 6 tot 8 Vind ik leuk, 1 tot 4 Niets voor mij. Een duim die je in Notflix geeft, wint altijd.</string>
     <string name="discover_thumb_from">Via %1$s</string>
     <string name="discover_your_thumbs">Jouw duimen</string>
     <plurals name="discover_your_thumbs_sub">

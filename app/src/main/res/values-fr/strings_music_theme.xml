@@ -79,6 +79,6 @@
     <string name="music_output_usb">"audio USB"</string>
     <string name="music_output_wired">"sortie filaire"</string>
     <string name="music_output_dock">"station d’accueil"</string>
-    <string name="music_notification_title">"Nuvio Music"</string>
+    <string name="music_notification_title">"Notflix Music"</string>
     <string name="music_notification_ready">"Prêt à lire"</string>
 </resources>

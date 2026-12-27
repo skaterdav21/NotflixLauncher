@@ -161,8 +161,8 @@
     <string name="iptv_guide_epg_unassigned_none">Не призначено: немає гіда (автоматично поверне)</string>
     <string name="iptv_guide_favorites_in_group_one">Обраних у цій групі: %1$d</string>
     <string name="iptv_guide_favorites_in_group_other">Обраних у цій групі: %1$d</string>
-    <string name="iptv_guide_find_stream">Знайти та дивитися в Nuvio</string>
-    <string name="iptv_guide_find_stream_title">Знайти та дивитися «%1$s» в Nuvio</string>
+    <string name="iptv_guide_find_stream">Знайти та дивитися в Notflix</string>
+    <string name="iptv_guide_find_stream_title">Знайти та дивитися «%1$s» в Notflix</string>
     <string name="iptv_guide_from_guides">З ваших телегідів</string>
     <string name="iptv_guide_from_phone">З телефону</string>
     <string name="iptv_guide_from_playlists">З ваших плейлистів</string>
@@ -305,7 +305,7 @@
     <string name="iptv_guide_not_in_favorites">Цього каналу більше немає у вашому списку «Вибране», тож його не можна перемістити.</string>
     <string name="iptv_guide_already_top_favorites">Уже на початку «Вибраного».</string>
     <string name="iptv_guide_already_bottom_favorites">Уже в кінці «Вибраного».</string>
-    <string name="iptv_guide_finding_in_nuvio">Пошук «%1$s» в Nuvio…</string>
+    <string name="iptv_guide_finding_in_nuvio">Пошук «%1$s» в Notflix…</string>
     <string name="iptv_guide_not_in_group">Цього каналу більше немає в цій групі, тож його не можна перемістити.</string>
     <string name="iptv_guide_already_top_group">Уже на початку цієї групи.</string>
     <string name="iptv_guide_already_bottom_group">Уже в кінці цієї групи.</string>

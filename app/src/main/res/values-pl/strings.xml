@@ -2244,7 +2244,7 @@
     <string name="licenses_attributions_tmdb_title">The Movie Database (TMDB)</string>
     <string name="licenses_attributions_trakt_body">Notflix łączy się z Trakt w celu uwierzytelniania konta, historii obejrzanych, synchronizacji postępu, danych biblioteki, ocen, list i komentarzy. Notflix nie jest powiązane z Trakt.</string>
     <string name="licenses_attributions_trakt_title">Trakt</string>
-    <string name="playback_player_internal_desc">Użyj wbudowanego odtwarzacza Nuvio Launcher</string>
+    <string name="playback_player_internal_desc">Użyj wbudowanego odtwarzacza Notflix Launcher</string>
     <string name="player_error_initialize_failed">Nie udało się zainicjalizować odtwarzacza</string>
     <string name="player_error_mpv_playback_failed">Nie udało się zainicjalizować odtwarzania libmpv</string>
     <string name="player_error_mpv_surface_failed">Nie udało się zainicjalizować powierzchni libmpv</string>
@@ -3576,7 +3576,7 @@
     <string name="vod_downloads_title">"Pobrane"</string>
     <string name="youtube_continue_unavailable">"Nie można teraz otworzyć tego filmu z YouTube."</string>
     <string name="youtube_settings_continue_watching_on_home">"Kontynuuj oglądanie na ekranie głównym"</string>
-    <string name="youtube_settings_continue_watching_on_home_desc">"Pokazuj filmy rozpoczęte na stronie YouTube w osobnym rzędzie na ekranie głównym Nuvio."</string>
+    <string name="youtube_settings_continue_watching_on_home_desc">"Pokazuj filmy rozpoczęte na stronie YouTube w osobnym rzędzie na ekranie głównym Notflix."</string>
     <string name="ambient_mode_music_subtitle">"Pozwól włączać wygaszacz ekranu, gdy muzyka gra w tle"</string>
     <string name="ambient_mode_music_title">"Wygaszacz podczas muzyki"</string>
     <string name="youtube_continue_watching">"Kontynuuj oglądanie - nuTube"</string>
@@ -3715,12 +3715,12 @@
     <string name="profile_edit_title_id">Edytuj profil %1$d</string>
     <string name="cd_expand_sidebar">Rozwiń pasek boczny</string>
     <string name="supporters_contributors_title">Wspierający i współtwórcy</string>
-    <string name="supporters_contributors_subtitle">Osoby wspierające Nuvio i współtwórcy budujący je na TV i urządzeniach mobilnych.</string>
+    <string name="supporters_contributors_subtitle">Osoby wspierające Notflix i współtwórcy budujący je na TV i urządzeniach mobilnych.</string>
     <string name="supporters_contributors_supporters_copy">Wspierający i donatorzy pomagają utrzymać projekt, finansują infrastrukturę i umożliwiają realizację ambitnych funkcji.</string>
-    <string name="supporters_contributors_donate_copy">Nuvio pozostanie darmowe i open source. Jeśli chcesz wesprzeć projekt, możesz pomóc pokryć czas i infrastrukturę za nim stojącą.</string>
-    <string name="supporters_contributors_donate_button">Wesprzyj Nuvio</string>
+    <string name="supporters_contributors_donate_copy">Notflix pozostanie darmowe i open source. Jeśli chcesz wesprzeć projekt, możesz pomóc pokryć czas i infrastrukturę za nim stojącą.</string>
+    <string name="supporters_contributors_donate_button">Wesprzyj Notflix</string>
     <string name="supporters_contributors_qr_title">Zeskanuj, aby wesprzeć</string>
-    <string name="supporters_contributors_qr_subtitle">Otwórz link na telefonie, aby wesprzeć Nuvio.</string>
+    <string name="supporters_contributors_qr_subtitle">Otwórz link na telefonie, aby wesprzeć Notflix.</string>
     <string name="supporters_contributors_qr_hint">Skieruj aparat na kod QR lub użyj przycisku poniżej.</string>
     <string name="supporters_no_message">Brak udostępnionej wiadomości.</string>
     <string name="contributors_total_contributions">%1$d łącznych wkładów</string>
@@ -3767,7 +3767,7 @@
     <string name="advanced_memory_only_vertical_scroll_subtitle">Pomijaj żądania obrazów z dysku i sieci podczas pionowego przewijania wierszy strony głównej.</string>
     <string name="detail_trailer_loading">Ładowanie zwiastuna…</string>
     <string name="trakt_library_source_dialog_subtitle">Wybierz, gdzie zapisywać i zarządzać elementami biblioteki</string>
-    <string name="trakt_library_source_nuvio_selected">Wybrano bibliotekę Nuvio</string>
+    <string name="trakt_library_source_nuvio_selected">Wybrano bibliotekę Notflix</string>
     <string name="trakt_library_source_trakt">Trakt</string>
     <string name="trakt_library_source_trakt_selected">Wybrano bibliotekę Trakt</string>
     <string name="advanced_confirm_exit">Pełne zamknięcie aplikacji</string>
@@ -3862,7 +3862,7 @@
     <string name="simkl_library_source_selected">Simkl wybrany dla Biblioteki</string>
     <string name="simkl_watch_progress_selected">Simkl wybrany dla Kontynuuj oglądanie</string>
     <string name="livetv_guide_filter_unknown_help">Włącz „Uwzględniaj nieznane języki” w filtrach kanałów, aby widzieć strumienie bez oznaczenia języka.</string>
-    <string name="settings_integrations_subtitle">Twoje konta śledzenia i usługi, z którymi działa Nuvio</string>
+    <string name="settings_integrations_subtitle">Twoje konta śledzenia i usługi, z którymi działa Notflix</string>
     <string name="profile_subtitle">Zarządzaj profilami użytkowników dla tego konta</string>
     <string name="profile_title">Profile</string>
     <string name="settings_account_section_subtitle">Status konta i synchronizacji</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="setup_vault_about">Keeps your Nuvio setup the same on all your devices. It is encrypted on this device before it is saved, and only your own devices can open it. Nobody else can read it, including us.</string>
+    <string name="setup_vault_about">Keeps your Notflix setup the same on all your devices. It is encrypted on this device before it is saved, and only your own devices can open it. Nobody else can read it, including us.</string>
     <string name="setup_vault_needs_nuvio">Sign in to Nuvio first. Setup Sync finds your saved setup with it.</string>
     <string name="setup_vault_join_title">Approve This Device</string>
     <string name="setup_vault_join_body">On a device that already syncs, open Settings, then “%1$s”, and choose %2$s.</string>

@@ -23,7 +23,7 @@
     <string name="mui7_delete_group">Видалити групу</string>
     <string name="mui7_delete_group_q">Видалити «%1$s»? Канали залишаться у своїх плейлистах.</string>
     <string name="mui7_favorite">В обраному</string>
-    <string name="mui7_find_nuvio">Знайти та дивитися в Nuvio</string>
+    <string name="mui7_find_nuvio">Знайти та дивитися в Notflix</string>
     <string name="mui7_group_dupes">Групувати дублікати каналів</string>
     <string name="mui7_hidden">Приховано</string>
     <string name="mui7_hide_group">Сховати групу «%1$s»</string>

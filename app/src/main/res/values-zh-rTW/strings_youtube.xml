@@ -83,7 +83,7 @@
     <string name="nutube_settings_device_compatibility">"播放相容性"</string>
     <string name="nutube_settings_default_quality">"起始畫質"</string>
     <string name="nutube_settings_volume_offset">"響度"</string>
-    <string name="nutube_settings_makes_nutube_quieter_or_louder_than_the_other">"使 nuTube 的音量與 Nuvio 其他部分保持一致。低於零則較小聲。"</string>
+    <string name="nutube_settings_makes_nutube_quieter_or_louder_than_the_other">"使 nuTube 的音量與 Notflix 其他部分保持一致。低於零則較小聲。"</string>
     <string name="nutube_settings_dearrow">"DeArrow"</string>
     <string name="nutube_settings_community_written_titles_and_thumbnails_in_place_of">"將聳動標題換成其他觀眾撰寫的標題和圖片。下次載入頁面時生效。"</string>
     <string name="nutube_settings_better_titles">"真實標題"</string>

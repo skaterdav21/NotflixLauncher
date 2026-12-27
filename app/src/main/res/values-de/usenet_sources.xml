@@ -55,7 +55,7 @@
     <string name="usenet_addon_name_template">"Beschriftungsvorlage"</string>
     <string name="usenet_addon_name_insert_variable">"Variable einfügen"</string>
     <string name="usenet_addon_name_preview">"Beispielvorschau: %1$s"</string>
-    <string name="usenet_indexer_variable_custom_name">"In Nuvio eingegebener Name"</string>
+    <string name="usenet_indexer_variable_custom_name">"In Notflix eingegebener Name"</string>
     <string name="usenet_indexer_variable_name">"Vom Indexer oder NZBHydra2 gemeldeter Name"</string>
     <string name="usenet_indexer_variable_aggregator">"NZBHydra2, wenn es das Ergebnis lieferte"</string>
     <string name="usenet_indexer_variable_host">"Hostname von Indexer oder Aggregator"</string>
@@ -191,9 +191,9 @@
     <string name="usenet_sources_save_error">"Usenet-Quellen konnten nicht geladen oder gespeichert werden. Prüfe den Gerätespeicher und versuch es erneut."</string>
     <string name="usenet_user_agent">"User-Agent"</string>
     <string name="usenet_search_user_agent">"Such-/API-User-Agent"</string>
-    <string name="usenet_search_user_agent_description">"Wie sich Nuvio bei Indexer-Suchen, Fähigkeitsprüfungen und Verbindungstests nennt. Nur ändern, wenn ein Indexer es verlangt."</string>
+    <string name="usenet_search_user_agent_description">"Wie sich Notflix bei Indexer-Suchen, Fähigkeitsprüfungen und Verbindungstests nennt. Nur ändern, wenn ein Indexer es verlangt."</string>
     <string name="usenet_download_user_agent">"User-Agent für NZB-Download"</string>
-    <string name="usenet_download_user_agent_description">"Wie sich Nuvio beim Laden von NZBs (Grabs) nennt. Ein eigener User-Agent von Indexer oder Addon hat Vorrang. Nur ändern, wenn ein Indexer es verlangt."</string>
+    <string name="usenet_download_user_agent_description">"Wie sich Notflix beim Laden von NZBs (Grabs) nennt. Ein eigener User-Agent von Indexer oder Addon hat Vorrang. Nur ändern, wenn ein Indexer es verlangt."</string>
     <string name="usenet_user_agent_default">"%1$s (Standard)"</string>
     <string name="usenet_user_agent_invalid">"Reiner Text in einer Zeile, bis 256 Zeichen."</string>
     <string name="usenet_user_agent_global">"Globale Option (%1$s)"</string>

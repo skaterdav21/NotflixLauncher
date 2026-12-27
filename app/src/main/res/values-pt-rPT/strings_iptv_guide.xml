@@ -161,8 +161,8 @@
     <string name="iptv_guide_epg_unassigned_none">Sem atribuição: sem guia (Automático repõe)</string>
     <string name="iptv_guide_favorites_in_group_one">%1$d favorito neste grupo</string>
     <string name="iptv_guide_favorites_in_group_other">%1$d favoritos neste grupo</string>
-    <string name="iptv_guide_find_stream">Encontrar e transmitir no Nuvio</string>
-    <string name="iptv_guide_find_stream_title">Encontrar e transmitir \"%1$s\" no Nuvio</string>
+    <string name="iptv_guide_find_stream">Encontrar e transmitir no Notflix</string>
+    <string name="iptv_guide_find_stream_title">Encontrar e transmitir \"%1$s\" no Notflix</string>
     <string name="iptv_guide_from_guides">Dos seus guias</string>
     <string name="iptv_guide_from_phone">Do telemóvel</string>
     <string name="iptv_guide_from_playlists">Das suas listas de reprodução</string>
@@ -305,7 +305,7 @@
     <string name="iptv_guide_not_in_favorites">Esse canal já não está na sua lista de Favoritos, por isso não pode ser movido.</string>
     <string name="iptv_guide_already_top_favorites">Já está no topo dos Favoritos.</string>
     <string name="iptv_guide_already_bottom_favorites">Já está no fundo dos Favoritos.</string>
-    <string name="iptv_guide_finding_in_nuvio">A procurar \"%1$s\" no Nuvio…</string>
+    <string name="iptv_guide_finding_in_nuvio">A procurar \"%1$s\" no Notflix…</string>
     <string name="iptv_guide_not_in_group">Esse canal já não está neste grupo, por isso não pode ser movido.</string>
     <string name="iptv_guide_already_top_group">Já está no topo deste grupo.</string>
     <string name="iptv_guide_already_bottom_group">Já está no fundo deste grupo.</string>

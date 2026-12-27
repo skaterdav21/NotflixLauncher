@@ -78,7 +78,7 @@
     <string name="nutube_settings_device_compatibility">"Afspilningskompatibilitet"</string>
     <string name="nutube_settings_default_quality">"Startkvalitet"</string>
     <string name="nutube_settings_volume_offset">"Lydniveau"</string>
-    <string name="nutube_settings_makes_nutube_quieter_or_louder_than_the_other">"Udjævner nuTubes lydstyrke i forhold til resten af Nuvio. Under nul er lavere."</string>
+    <string name="nutube_settings_makes_nutube_quieter_or_louder_than_the_other">"Udjævner nuTubes lydstyrke i forhold til resten af Notflix. Under nul er lavere."</string>
     <string name="nutube_settings_dearrow">"DeArrow"</string>
     <string name="nutube_settings_community_written_titles_and_thumbnails_in_place_of">"Udskifter clickbait med titler og billeder fra andre seere. Gælder, næste gang en side indlæses."</string>
     <string name="nutube_settings_better_titles">"Ærlige titler"</string>

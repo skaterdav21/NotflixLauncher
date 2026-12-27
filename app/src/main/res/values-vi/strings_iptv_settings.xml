@@ -545,9 +545,9 @@
     <string name="iptv_settings_google_drive_sync_needs_to_be_set_up">"Đồng bộ Google Drive cần được người dựng ứng dụng này thiết lập."</string>
     <string name="iptv_settings_your_playlists_guides_favorites_hidden_channels_and_live">"Danh sách phát, lịch, yêu thích, kênh bị ẩn và cài đặt Live TV được lưu trong Google Drive của bạn, trong thư mục ứng dụng riêng mà chỉ ứng dụng này thấy. Không lưu ở đâu khác."</string>
     <string name="iptv_settings_connect_google_drive">"Kết nối Google Drive"</string>
-    <string name="iptv_settings_keeps_your_live_tv_setup_the_same_on">"Giữ thiết lập Nuvio giống nhau trên mọi TV, dùng Google Drive của bạn. Đăng nhập bằng mã trên điện thoại."</string>
+    <string name="iptv_settings_keeps_your_live_tv_setup_the_same_on">"Giữ thiết lập Notflix giống nhau trên mọi TV, dùng Google Drive của bạn. Đăng nhập bằng mã trên điện thoại."</string>
     <string name="iptv_settings_account_2">"Tài khoản"</string>
-    <string name="iptv_settings_the_google_account_your_live_tv_setup_is">"Tài khoản Google lưu thiết lập Nuvio"</string>
+    <string name="iptv_settings_the_google_account_your_live_tv_setup_is">"Tài khoản Google lưu thiết lập Notflix"</string>
     <string name="iptv_settings_connected">"Đã kết nối"</string>
     <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"Ngừng đồng bộ trên thiết bị này (bản sao lưu vẫn ở Drive)"</string>
     <string name="iptv_settings_sign_in_to_nuvio_to_use_it">"Đăng nhập Notflix để dùng"</string>
@@ -823,7 +823,7 @@
     <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Những gì có trong ứng dụng, thứ tự trong menu bên và trang mở đầu tiên. Trang đã tắt sẽ tắt ở mọi nơi."</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"OK để bật hoặc tắt trang. Các mũi tên di chuyển trang trong menu."</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"Tắt: Cài đặt không còn trong menu bên. Bánh răng ở đầu Trang chủ vẫn mở được."</string>
-    <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Đường mảnh giữa các trang của Nuvio và các trang Live TV. Tắt: các trang nằm gần nhau hơn một chút."</string>
+    <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Đường mảnh giữa các trang của Notflix và các trang Live TV. Tắt: các trang nằm gần nhau hơn một chút."</string>
     <string name="iptv_side_menu_when_your_shows_new_episodes_and_your_movies">"Khi nào có tập mới của phim bộ và phim của bạn (phim bạn đã bật chuông, Thư viện và những gì bạn đang xem)"</string>
     <string name="iptv_side_menu_ok_on_an_episode_that_s_in_your">"OK trên tập có trong lịch phát sóng Live TV sẽ mở tùy chọn (xem, ghi, nhắc) hoặc trang của phim"</string>
     <string name="iptv_settings_picture_sound_pausing_and_recording">"Hình ảnh, âm thanh, tạm dừng và ghi hình"</string>
@@ -918,7 +918,7 @@
     <string name="iptv_settings_pages">"Trang"</string>
     <string name="iptv_settings_pages_subtitle">"OK bật hoặc tắt một trang. Các mũi tên di chuyển trang lên hoặc xuống trong menu. Cài đặt luôn ở cuối."</string>
     <string name="iptv_settings_line_above_live_tv">"Đường kẻ trên Live TV"</string>
-    <string name="iptv_settings_line_above_live_tv_subtitle">"Đường kẻ mỏng giữa các trang của Nuvio và các trang Live TV."</string>
+    <string name="iptv_settings_line_above_live_tv_subtitle">"Đường kẻ mỏng giữa các trang của Notflix và các trang Live TV."</string>
     <string name="iptv_settings_shrink_the_menu_to_fit">"Thu nhỏ menu cho vừa"</string>
     <string name="iptv_settings_shrink_the_menu_to_fit_subtitle">"Khi có nhiều trang hơn vừa màn hình, menu sẽ nhỏ lại một chút để mọi thứ hiển thị mà không cần cuộn. Tắt: menu sẽ cuộn."</string>
     <string name="iptv_settings_put_back_the_usual_order">"Khôi phục thứ tự thường dùng"</string>

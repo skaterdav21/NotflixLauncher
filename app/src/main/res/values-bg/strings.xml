@@ -2262,7 +2262,7 @@
     <string name="cd_emoji_option">Емотикон %1$s</string>
     <string name="cd_trailer_controls">Управление на трейлъра</string>
     <string name="cd_seek_bar">Лента за търсене</string>
-    <string name="cd_nuvio_logo">Nuvio Launcher</string>
+    <string name="cd_nuvio_logo">Notflix Launcher</string>
     <string name="cd_trakt_logo">Лого на Trakt</string>
     <string name="cd_trakt_qr">QR код за активиране на Trakt</string>
     <string name="cd_imdb">IMDb</string>
@@ -2594,7 +2594,7 @@
     <string name="autoplay_regex_preset_no_remux_hdr">Без REMUX/HDR</string>
 
 <!-- Playback settings sections --> 
-    <string name="playback_player_internal_desc">Използване на вградения плейър на Nuvio Launcher</string>
+    <string name="playback_player_internal_desc">Използване на вградения плейър на Notflix Launcher</string>
 
 <!-- Player runtime: torrent overlay + tracks --> 
     <string name="player_torrent_peer_info">%1$d начални точки · %2$d пиъри</string>
@@ -3217,7 +3217,7 @@
     <string name="autoplay_fallback_next_source_blocked_by_engine_switch">"Изключете автоматичната смяна на плейъра при грешка при стартиране, за да използвате това."</string>
     <string name="player_error_source_startup_timeout">"Източникът не тръгна в рамките на %1$d секунди."</string>
     <string name="playback_release_decoder_on_background">"Освобождаване на декодера на заден план"</string>
-    <string name="playback_release_decoder_on_background_sub">"Освобождава видеодекодера, когато Nuvio премине на заден план. Включете, ако възпроизвеждането дава грешка в декодера след връщане в приложението. Плейърът се презарежда при връщане, също и след скрийнсейвъра"</string>
+    <string name="playback_release_decoder_on_background_sub">"Освобождава видеодекодера, когато Notflix премине на заден план. Включете, ако възпроизвеждането дава грешка в декодера след връщане в приложението. Плейърът се презарежда при връщане, също и след скрийнсейвъра"</string>
     <string name="playback_chapter_title_title">"Заглавие на главата"</string>
     <string name="playback_chapter_title_sub">"Показва името на текущата глава над лентата за напредъка."</string>
     <string name="audio_night_mode">"Нощен режим"</string>
@@ -3435,7 +3435,7 @@
     <string name="vod_downloads_title">"Изтегляния"</string>
     <string name="youtube_continue_unavailable">"Това видео от YouTube не можа да се отвори в момента."</string>
     <string name="youtube_settings_continue_watching_on_home">"„Продължи гледането“ в Начало"</string>
-    <string name="youtube_settings_continue_watching_on_home_desc">"Показва видеата, започнати в страницата YouTube, в отделен ред на началния екран на Nuvio."</string>
+    <string name="youtube_settings_continue_watching_on_home_desc">"Показва видеата, започнати в страницата YouTube, в отделен ред на началния екран на Notflix."</string>
     <string name="ambient_mode_music_subtitle">"Позволява скрийнсейвърът да се включва, докато музиката свири на заден план"</string>
     <string name="ambient_mode_music_title">"Скрийнсейвър при музика"</string>
     <string name="youtube_continue_watching">"Продължи гледането - nuTube"</string>
@@ -3475,7 +3475,7 @@
     <string name="profile_pin_unlock_action">Отключване</string>
     <string name="subtitle_on">Вкл.</string>
     <string name="livetv_guide_filter_unknown_help">Включете „Включване на непознати езици“ във филтрите на каналите, за да се виждат потоци без етикет за език.</string>
-    <string name="settings_integrations_subtitle">Вашите акаунти за проследяване и услугите, с които Nuvio работи</string>
+    <string name="settings_integrations_subtitle">Вашите акаунти за проследяване и услугите, с които Notflix работи</string>
     <string name="profile_subtitle">Управление на потребителски профили за този акаунт</string>
     <string name="profile_title">Профили</string>
     <string name="settings_account_section_subtitle">Състояние на акаунта и синхронизацията</string>

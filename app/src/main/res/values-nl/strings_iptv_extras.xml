@@ -23,7 +23,7 @@
     <string name="iptv_backup_restored">"Back-up teruggezet. Gewijzigde playlists en gidsen worden geladen."</string>
     <string name="iptv_backup_restore_failed">"Die back-up kon niet worden teruggezet (er staan geen playlists of gidsen in)."</string>
     <string name="iptv_backup_restore_confirm_title">"Deze back-up terugzetten?"</string>
-    <string name="iptv_backup_restore_confirm_message">"Opgeslagen op %1$s op %2$s. Hij vervangt de Nuvio-instellingen van dit apparaat. Met Setup Sync aan veranderen je andere apparaten ook."</string>
+    <string name="iptv_backup_restore_confirm_message">"Opgeslagen op %1$s op %2$s. Hij vervangt de Notflix-instellingen van dit apparaat. Met Setup Sync aan veranderen je andere apparaten ook."</string>
     <string name="iptv_backup_restore_confirm_button">"Terugzetten"</string>
     <string name="iptv_backup_not_a_backup">"Dat is geen Notflix + IPTV-back-upbestand (.nptv)."</string>
     <string name="iptv_backup_private_note">"Het back-upbestand bevat je playlistlogins. Houd het privé."</string>
@@ -31,7 +31,7 @@
     <string name="iptv_backup_phone_check_tv">"Verstuurd. Kies Terugzetten op je tv om af te ronden."</string>
     <string name="iptv_backup_phone_title">"Notflix + IPTV-back-up"</string>
     <string name="iptv_backup_phone_save_heading">"Back-up opslaan"</string>
-    <string name="iptv_backup_phone_save_text">"Slaat de Nuvio-instellingen van deze tv op je telefoon op als .nptv-bestand."</string>
+    <string name="iptv_backup_phone_save_text">"Slaat de Notflix-instellingen van deze tv op je telefoon op als .nptv-bestand."</string>
     <string name="iptv_backup_phone_save_button">"Back-upbestand opslaan"</string>
     <string name="iptv_backup_phone_restore_heading">"Back-up terugzetten"</string>
     <string name="iptv_backup_phone_restore_text">"Kies een .nptv-bestand om naar de tv te sturen. Er verandert niets tot je het op de tv bevestigt."</string>
@@ -492,7 +492,7 @@
     <string name="iptv_sports_how_early">Hoe vroeg</string>
     <string name="iptv_sports_how_early_hint">Wanneer de herinnering verschijnt</string>
     <string name="iptv_sports_auto_switch_game">Automatisch overschakelen naar de wedstrijd</string>
-    <string name="iptv_sports_auto_switch_game_hint">Als een herinnering afgaat, schakelt Nuvio een minuut voor de start over naar de wedstrijd (met 10 seconden om te annuleren). Alleen als Nuvio open is. De eigen keuze van elke wedstrijd op zijn pagina gaat voor</string>
+    <string name="iptv_sports_auto_switch_game_hint">Als een herinnering afgaat, schakelt Notflix een minuut voor de start over naar de wedstrijd (met 10 seconden om te annuleren). Alleen als Notflix open is. De eigen keuze van elke wedstrijd op zijn pagina gaat voor</string>
     <string name="iptv_sports_scoring_alerts">Scoremeldingen voor mijn teams</string>
     <string name="iptv_sports_scoring_alerts_hint">Een kleine kaart in de hoek als een van je teams scoort, en de eindscore als de wedstrijd afgelopen is, waar je ook bent in de app</string>
     <string name="iptv_sports_find_channels_again">Zenders opnieuw zoeken</string>
@@ -986,9 +986,9 @@
     <string name="iptv_multiview_ok_replace_or_retry">OK om dit paneel te vervangen of opnieuw te proberen</string>
     <string name="iptv_crash_title_freeze_recovered">Vastloper bij het opstarten van de film hersteld</string>
     <string name="iptv_crash_title_slow_start">Traag opstarten van de film</string>
-    <string name="iptv_crash_title_stopped">Nuvio Launcher is gestopt</string>
+    <string name="iptv_crash_title_stopped">Notflix Launcher is gestopt</string>
     <string name="iptv_crash_hint_send_report">Om dit rapport te versturen: zet je telefoon op dezelfde wifi als deze tv, scan de code met de camera van je telefoon, tik op Kort rapport kopiëren en plak het in je bericht. Geen wifi? Maak dan een foto van dit scherm. Gebruik omhoog/omlaag om te scrollen.</string>
-    <string name="iptv_crash_page_title">Nuvio Launcher-crashrapport</string>
+    <string name="iptv_crash_page_title">Notflix Launcher-crashrapport</string>
     <string name="iptv_crash_restart_app">App opnieuw starten</string>
     <string name="iptv_sports_win_label">WINST</string>
     <string name="iptv_sports_win_chance_short">%1$d%% winst</string>
@@ -1452,7 +1452,7 @@
     <string name="iptv_sports_region_uk_short">VK</string>
     <string name="iptv_sports_region_us_short">VS</string>
     <string name="iptv_sports_region_au_short">Australië</string>
-    <string name="iptv_stalker_external_unavailable">Stalker-streams spelen momenteel alleen binnen Nuvio af. Extern afspelen is niet beschikbaar.</string>
+    <string name="iptv_stalker_external_unavailable">Stalker-streams spelen momenteel alleen binnen Notflix af. Extern afspelen is niet beschikbaar.</string>
     <string name="iptv_brand_tagline">Live TV  ·  On Demand  ·  Streaming</string>
     <string name="iptv_sports_hint_autoplay">Live wedstrijden: OK om op volledig scherm te kijken  ·  Houd OK ingedrukt voor wedstrijdinfo</string>
     <string name="iptv_sports_hint_autoplay_rows">Live wedstrijden: OK om op volledig scherm te kijken  ·  Houd OK ingedrukt voor wedstrijdinfo  ·  ◀ ▶ door een rij</string>

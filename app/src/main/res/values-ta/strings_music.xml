@@ -178,7 +178,7 @@
     <string name="music_p2_nothing_downloaded_yet">"இன்னும் எதுவும் பதிவிறக்கவில்லை"</string>
     <string name="music_p2_nothing_to_play">"இயக்க எதுவும் இல்லை"</string>
     <string name="music_p2_now_playing">"இப்போது ஒலிப்பது"</string>
-    <string name="music_p2_nuvio_needs_permission_to_read">"இந்தச் சாதனத்திலும் USB டிரைவ்களிலும் உள்ள இசைக் கோப்புகளைப் படிக்க Nuvio க்கு அனுமதி தேவை."</string>
+    <string name="music_p2_nuvio_needs_permission_to_read">"இந்தச் சாதனத்திலும் USB டிரைவ்களிலும் உள்ள இசைக் கோப்புகளைப் படிக்க Notflix க்கு அனுமதி தேவை."</string>
     <string name="music_p2_offline">"ஆஃப்லைன்"</string>
     <string name="music_p2_on_your_computer_open">"உங்கள் கணினியில் திறக்கவும்:"</string>
     <string name="music_p2_open_album">"ஆல்பத்தைத் திற"</string>
@@ -220,7 +220,7 @@
     <string name="music_p2_transfer_to_a_computer">"கணினிக்கு மாற்று"</string>
     <string name="music_p2_upload">"பதிவேற்று"</string>
     <string name="music_p2_upload_local_music">"உள்ளூர் இசையைப் பதிவேற்று"</string>
-    <string name="music_p2_uploads_local_tracks_to_a">"உள்ளூர் பாடல்களை உங்கள் Drive இல் உள்ள “Nuvio Music” கோப்புறைக்குப் பதிவேற்றுகிறது."</string>
+    <string name="music_p2_uploads_local_tracks_to_a">"உள்ளூர் பாடல்களை உங்கள் Drive இல் உள்ள “Notflix Music” கோப்புறைக்குப் பதிவேற்றுகிறது."</string>
     <string name="music_p2_waiting">"காத்திருக்கிறது…"</string>
     <string name="music_p2_waiting_for_wi_fi_downloads">"Wi-Fi க்குக் காத்திருக்கிறது. அளவிடப்படாத நெட்வொர்க்கில் பதிவிறக்கங்கள் தொடரும்."</string>
     <string name="music_p2_your_history">"உங்கள் வரலாறு"</string>
@@ -262,7 +262,7 @@
     <string name="music_sources_prefer_off_subtitle">"YouTube முதலில் ஒலிக்கும்; ஆடான்கள் தேடல் முடிவுகளில் மட்டும்."</string>
     <string name="music_sources_added_count">"%1$d சேர்க்கப்பட்டது"</string>
     <string name="music_party_added_count">"%1$d சேர்க்கப்பட்டது"</string>
-    <string name="music_sources_prefer_help">"YouTube பாடல் தொடங்கும்போது Nuvio அதே தலைப்பு, கலைஞர், நீளத்தை உங்கள் ஆடான்களில் தேடும். நம்பகமான பொருத்தம் இல்லையெனில் YouTube வழக்கம்போல் ஒலிக்கும்."</string>
+    <string name="music_sources_prefer_help">"YouTube பாடல் தொடங்கும்போது Notflix அதே தலைப்பு, கலைஞர், நீளத்தை உங்கள் ஆடான்களில் தேடும். நம்பகமான பொருத்தம் இல்லையெனில் YouTube வழக்கம்போல் ஒலிக்கும்."</string>
     <string name="music_sources_lossless_only">"இந்த மூலம் lossless திறனுள்ள வெளியீட்டில் மட்டுமே பயன்படும்."</string>
     <string name="music_sources_paste_url_first">"முதலில் ஆடான் URL ஐ ஒட்டவும்."</string>
     <string name="music_sources_substitution_off">"ஆடான் பதிலீடு ஆஃபில் உள்ளது."</string>
@@ -418,7 +418,7 @@
     <string name="music_spotify_cursor_off_hint">"சுட்டி ஆஃப். பின் அல்லது ரத்து அழுத்தவும்."</string>
     <string name="music_spotify_dpad_hint">"D-pad சுட்டியை நகர்த்தும் · OK சொடுக்கும் · பின் மறைக்கும்"</string>
     <string name="music_spotify_waiting">"Spotify உள்நுழைவுக்குக் காத்திருக்கிறது."</string>
-    <string name="music_share_page_title">"Nuvio Music"</string>
+    <string name="music_share_page_title">"Notflix Music"</string>
     <string name="music_share_download_all">"அனைத்தையும் பதிவிறக்கு (.zip)"</string>
     <string name="music_share_footer">"இந்த நெட்வொர்க்கின் சாதனங்கள் மட்டுமே இப்பக்கத்தைத் திறக்கலாம். மூட TV இல் பகிர்வை நிறுத்தவும்."</string>
     <string name="music_share_track_count_on_device">"%2$s இல் %1$s"</string>
@@ -466,7 +466,7 @@
     <string name="music_drive_connect_first">"முதலில் Google Drive ஐ இணைக்கவும்."</string>
     <string name="music_drive_no_local">"பதிவேற்ற உள்ளூர் இசை இல்லை."</string>
     <string name="music_drive_expired">"Google Drive அணுகல் காலாவதியானது. மீண்டும் இணைக்கவும்."</string>
-    <string name="music_drive_folder_failed">"Drive இல் Nuvio Music கோப்புறையை உருவாக்க முடியவில்லை."</string>
+    <string name="music_drive_folder_failed">"Drive இல் Notflix Music கோப்புறையை உருவாக்க முடியவில்லை."</string>
     <string name="music_drive_upload_failed">"%1$d பாடல்கள் பதிவேறின; %2$d தோல்வி."</string>
     <string name="music_drive_already_there">"அனைத்தும் ஏற்கனவே Drive இல் உள்ளன (%1$d ஏற்கனவே உள்ளன)."</string>
     <string name="music_drive_uploaded">"%1$d பாடல்கள் Google Drive க்குப் பதிவேறின."</string>
@@ -482,7 +482,7 @@
     <string name="music_party_notification_title">"விருந்து நடக்கிறது"</string>
     <string name="music_party_notification_text">"விருந்தினர்கள் விருந்துப் பக்கத்தில் இருந்து பாடல்களைச் சேர்க்கலாம்."</string>
     <string name="music_playback_channel_name">"இசை இயக்கம்"</string>
-    <string name="music_playback_channel_description">"Nuvio வில் ஒலிக்கும் இசைக்கான கட்டுப்பாடுகள்"</string>
+    <string name="music_playback_channel_description">"Notflix வில் ஒலிக்கும் இசைக்கான கட்டுப்பாடுகள்"</string>
     <string name="music_search_songs">"பாடல்கள்"</string>
     <string name="music_search_videos">"வீடியோக்கள்"</string>
     <string name="music_search_artists">"கலைஞர்கள்"</string>
@@ -497,8 +497,8 @@
     <string name="music_optional">"விருப்பத்தேர்வு"</string>
     <string name="music_err_addon_manifest">ஆடானின் மேனிஃபெஸ்ட்டைப் படிக்க முடியவில்லை.</string>
     <string name="music_err_addon_url">இது சரியான ஆடான் URL அல்ல.</string>
-    <string name="music_err_addon_bitchord">இந்த ஆடானுக்கு BitChord ஆப் சரிபார்ப்பு தேவை; அதை Nuvio வழங்க முடியாது.</string>
-    <string name="music_err_addon_signin">இந்த ஆடான் Nuvio இன்னும் ஆதரிக்காத உள்நுழைவைக் கேட்கிறது.</string>
+    <string name="music_err_addon_bitchord">இந்த ஆடானுக்கு BitChord ஆப் சரிபார்ப்பு தேவை; அதை Notflix வழங்க முடியாது.</string>
+    <string name="music_err_addon_signin">இந்த ஆடான் Notflix இன்னும் ஆதரிக்காத உள்நுழைவைக் கேட்கிறது.</string>
     <string name="music_err_addon_no_track">அந்த ஆடானில் இந்தப் பாடல் இல்லை.</string>
     <string name="music_err_addon_rate">இந்த ஆடான் கோரிக்கைகளைக் கட்டுப்படுத்துகிறது. சிறிது நேரத்தில் மீண்டும் முயலவும்.</string>
     <string name="music_err_addon_http">ஆடான் HTTP %1$s திருப்பியளித்தது.</string>

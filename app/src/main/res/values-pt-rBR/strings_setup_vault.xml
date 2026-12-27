@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="setup_vault_about">Mantém sua configuração do Nuvio igual em todos os seus dispositivos. Ela é criptografada neste dispositivo antes de ser salva, e só os seus dispositivos podem abri-la. Mais ninguém pode ler, nem nós.</string>
+    <string name="setup_vault_about">Mantém sua configuração do Notflix igual em todos os seus dispositivos. Ela é criptografada neste dispositivo antes de ser salva, e só os seus dispositivos podem abri-la. Mais ninguém pode ler, nem nós.</string>
     <string name="setup_vault_needs_nuvio">Entre no Nuvio primeiro. É assim que sua configuração salva é encontrada.</string>
     <string name="setup_vault_join_title">Aprovar este dispositivo</string>
     <string name="setup_vault_join_body">Em um dispositivo que já sincroniza, abra Ajustes, depois “%1$s”, e escolha %2$s.</string>

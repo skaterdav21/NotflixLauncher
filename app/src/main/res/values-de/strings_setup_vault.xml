@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="setup_vault_about">Hält deine Nuvio-Einrichtung auf allen Geräten gleich. Sie wird auf diesem Gerät verschlüsselt, bevor sie gespeichert wird, und nur deine eigenen Geräte können sie öffnen. Niemand sonst kann sie lesen, auch wir nicht.</string>
+    <string name="setup_vault_about">Hält deine Notflix-Einrichtung auf allen Geräten gleich. Sie wird auf diesem Gerät verschlüsselt, bevor sie gespeichert wird, und nur deine eigenen Geräte können sie öffnen. Niemand sonst kann sie lesen, auch wir nicht.</string>
     <string name="setup_vault_needs_nuvio">Melde dich zuerst bei Nuvio an. Damit wird deine gespeicherte Einrichtung gefunden.</string>
     <string name="setup_vault_join_title">Dieses Gerät bestätigen</string>
     <string name="setup_vault_join_body">Öffne auf einem Gerät, das schon synchronisiert, die Optionen, dann „%1$s“, und wähle %2$s.</string>

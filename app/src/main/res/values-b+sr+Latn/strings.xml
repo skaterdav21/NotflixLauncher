@@ -3409,7 +3409,7 @@
     <string name="vod_downloads_title">"Preuzimanja"</string>
     <string name="youtube_continue_unavailable">"Trenutno nije moguće otvoriti ovaj YouTube video."</string>
     <string name="youtube_settings_continue_watching_on_home">"Nastavi gledanje na Početnoj"</string>
-    <string name="youtube_settings_continue_watching_on_home_desc">"Prikazuje započete videe sa stranice YouTube u posebnom redu na početnom ekranu aplikacije Nuvio."</string>
+    <string name="youtube_settings_continue_watching_on_home_desc">"Prikazuje započete videe sa stranice YouTube u posebnom redu na početnom ekranu aplikacije Notflix."</string>
     <string name="ambient_mode_music_subtitle">"Dozvoli da se čuvar ekrana pokrene dok muzika svira u pozadini"</string>
     <string name="ambient_mode_music_title">"Čuvar ekrana uz muziku"</string>
     <string name="youtube_continue_watching">"Nastavite gledanje - nuTube"</string>
@@ -3473,7 +3473,7 @@
     <string name="profile_pin_unlock_action">Otključaj</string>
     <string name="subtitle_on">Uključeno</string>
     <string name="livetv_guide_filter_unknown_help">Uključi „Uključi nepoznate jezike” u filtrima kanala za prikaz prenosa bez oznake jezika.</string>
-    <string name="settings_integrations_subtitle">Tvoji nalozi za praćenje i usluge sa kojima Nuvio radi</string>
+    <string name="settings_integrations_subtitle">Tvoji nalozi za praćenje i usluge sa kojima Notflix radi</string>
     <string name="profile_subtitle">Upravljajte korisničkim profilima za ovaj nalog</string>
     <string name="profile_title">Profili</string>
     <string name="settings_account_section_subtitle">Status naloga i sinhronizacije</string>

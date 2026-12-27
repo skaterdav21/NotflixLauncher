@@ -2575,7 +2575,7 @@
     <string name="appearance_settings_style">"Стиль налаштувань"</string>
     <string name="appearance_settings_style_subtitle">"Виберіть вигляд екранів налаштувань"</string>
     <string name="appearance_launcher_artwork">"Оформлення в лаунчері"</string>
-    <string name="appearance_launcher_artwork_subtitle">"Виберіть, як Nuvio виглядає на головному екрані телевізора"</string>
+    <string name="appearance_launcher_artwork_subtitle">"Виберіть, як Notflix виглядає на головному екрані телевізора"</string>
     <string name="ambient_mode_title">"Фоновий режим"</string>
     <string name="ambient_mode_subtitle">Показувати обкладинки з ваших каталогів або власні фото, коли телевізор простоює</string>
     <string name="ambient_mode_enabled_subtitle">"Заповнювати екран фонами, коли пультом довго не користуються"</string>
@@ -2600,7 +2600,7 @@
     <string name="appearance_app_icon_launcher_colour_off">"Вимкнено: слово LAUNCHER в анімації запуску біле"</string>
     <string name="appearance_app_icon_picker_subtitle">"Кожен стиль містить відповідний квадратний значок і банер TV"</string>
     <string name="appearance_app_icon_confirmation_title">"Змінити значок застосунку?"</string>
-    <string name="appearance_app_icon_confirmation_message">"Зміна на %1$s закриє Nuvio. Для оновлення банера TV може знадобитися перезапуск пристрою. Виберіть OK, щоб продовжити."</string>
+    <string name="appearance_app_icon_confirmation_message">"Зміна на %1$s закриє Notflix. Для оновлення банера TV може знадобитися перезапуск пристрою. Виберіть OK, щоб продовжити."</string>
     <string name="appearance_app_icon_change_failed">"Не вдалося змінити значок і банер. Спробуйте ще раз."</string>
     <string name="appearance_app_icon_original">"Оригінальний"</string>
     <string name="appearance_app_icon_arctic_blue">"Арктичний блакитний"</string>
@@ -2629,7 +2629,7 @@
     <string name="update_channel_dialog_subtitle">"Виберіть тип оновлень, які хочете отримувати"</string>
     <string name="update_channel_stable_description">"Для щоденного використання."</string>
     <string name="update_channel_beta_description">"Ранні оновлення, які можуть містити помилки, ламати функції або поводитися непередбачувано."</string>
-    <string name="support_nuvio_name">"Підтримати Nuvio"</string>
+    <string name="support_nuvio_name">"Підтримати Notflix"</string>
     <string name="licenses_attributions_section_ui">"БІБЛІОТЕКИ UI"</string>
     <string name="licenses_attributions_haze_title">"Haze 1.7.2"</string>
     <string name="licenses_attributions_haze_body">"Використовується для ефектів розмиття фону. Автор Chris Banes. Ліцензія Apache License, Version 2.0."</string>
@@ -2641,7 +2641,7 @@
     <string name="settings_tracking_description">"Підключіть сервіси відстеження та виберіть, який із них живить Бібліотеку й «Продовжити перегляд»."</string>
     <string name="tracking_accounts_subtitle">"Підключення та керування сервісами відстеження"</string>
     <string name="tracking_sources_title">"Джерела"</string>
-    <string name="tracking_sources_subtitle">"Виберіть, звідки Nuvio читає бібліотеку та прогрес. Відтворення скроблиться в усі підключені сервіси."</string>
+    <string name="tracking_sources_subtitle">"Виберіть, звідки Notflix читає бібліотеку та прогрес. Відтворення скроблиться в усі підключені сервіси."</string>
     <string name="tracking_trakt_features_title">"Функції Trakt"</string>
     <string name="tracking_trakt_features_subtitle">"Історія, рецензії та рекомендації Trakt"</string>
     <string name="tracking_simkl_features_title">"Функції Simkl"</string>
@@ -2679,7 +2679,7 @@
     <string name="tracking_status_connecting">"Підключення"</string>
     <string name="tracking_finish_connection">"Завершіть схвалення підключення"</string>
     <string name="tracking_connecting_provider">"Запуск підключення до %1$s…"</string>
-    <string name="tracking_watch_progress_dialog_subtitle">"Виберіть сервіс, з якого Nuvio бере позицію та «Продовжити перегляд». Скроблінг працює для всіх підключених сервісів."</string>
+    <string name="tracking_watch_progress_dialog_subtitle">"Виберіть сервіс, з якого Notflix бере позицію та «Продовжити перегляд». Скроблінг працює для всіх підключених сервісів."</string>
     <string name="tracking_library_source_dialog_subtitle">"Виберіть сервіс для вашої Бібліотеки. Відтворення скроблиться в усі підключені сервіси."</string>
     <string name="tracking_trakt_progress_required">"Доступно, коли джерелом прогресу є Trakt"</string>
     <string name="trakt_name">"Trakt"</string>
@@ -2710,8 +2710,8 @@
     <string name="confirm_exit_toast">"Натисніть «Назад» ще раз, щоб вийти"</string>
     <string name="settings_usenet_subtitle">"Провайдери, індексатори, відтворення та діагностика"</string>
     <string name="action_back">"Назад"</string>
-    <string name="supporter_membership_title">"Членство прихильника Nuvio"</string>
-    <string name="supporter_membership_description">"Підтримка Nuvio допомагає покривати інфраструктуру та розробку, а основні функції лишаються безкоштовними для всіх."</string>
+    <string name="supporter_membership_title">"Членство прихильника Notflix"</string>
+    <string name="supporter_membership_description">"Підтримка Notflix допомагає покривати інфраструктуру та розробку, а основні функції лишаються безкоштовними для всіх."</string>
     <string name="supporter_membership_view">"Переглянути членство"</string>
     <string name="supporter_membership_manage">"Керувати членством"</string>
     <string name="supporter_membership_refresh">"Оновити"</string>
@@ -2724,7 +2724,7 @@
     <string name="supporter_membership_tier_supporter">"Прихильник"</string>
     <string name="supporter_membership_tier_supporter_plus">"Прихильник Plus"</string>
     <string name="supporter_membership_connected_title">"Patreon підключено"</string>
-    <string name="supporter_membership_connected_description">"У цьому обліковому записі Patreon немає активного рівня Nuvio. Перегляньте варіанти або оновіть після зміни членства."</string>
+    <string name="supporter_membership_connected_description">"У цьому обліковому записі Patreon немає активного рівня Notflix. Перегляньте варіанти або оновіть після зміни членства."</string>
     <string name="supporter_membership_scan_support">"Скануйте, щоб переглянути членство"</string>
     <string name="supporter_membership_scan_support_description">"Відкрийте сторінку членства прихильника на телефоні."</string>
     <string name="supporter_membership_scan_manage">"Скануйте, щоб керувати членством"</string>
@@ -2732,8 +2732,8 @@
     <string name="cd_membership_qr">"QR-код сторінки членства"</string>
     <string name="supporters_level_supporter">"Прихильник"</string>
     <string name="supporters_level_supporter_plus">"Прихильник+"</string>
-    <string name="supporters_since">"Підтримує Nuvio з %1$s"</string>
-    <string name="supporters_since_unknown">"З гордістю підтримує Nuvio"</string>
+    <string name="supporters_since">"Підтримує Notflix з %1$s"</string>
+    <string name="supporters_since_unknown">"З гордістю підтримує Notflix"</string>
     <string name="playback_section_player_title">"Плеєр"</string>
     <string name="playback_section_player_title_desc">"Типовий плеєр, внутрішній рушій і резерв у разі помилки."</string>
     <string name="playback_section_stream_selection">"Вибір потоку"</string>
@@ -2770,7 +2770,7 @@
     <string name="autoplay_fallback_next_source_blocked_by_engine_switch">"Щоб скористатися, вимкніть автозміну рушія при помилці запуску."</string>
     <string name="player_error_source_startup_timeout">"Джерело не запустилося за %1$d секунд."</string>
     <string name="playback_release_decoder_on_background">"Звільняти декодер у фоні"</string>
-    <string name="playback_release_decoder_on_background_sub">"Звільняти відеодекодер, коли Nuvio йде у фон. Увімкніть, якщо після повернення відтворення дає помилку декодера. Плеєр перезавантажиться, також після заставки"</string>
+    <string name="playback_release_decoder_on_background_sub">"Звільняти відеодекодер, коли Notflix йде у фон. Увімкніть, якщо після повернення відтворення дає помилку декодера. Плеєр перезавантажиться, також після заставки"</string>
     <string name="playback_external_send_skip_segments">"Надсилати мітки вступу й фіналу"</string>
     <string name="playback_external_send_skip_segments_sub">"Передавати мітки пропуску вступу й фіналу зовнішньому плеєру. Працює лише в плеєрах із такою підтримкою; інші їх ігнорують."</string>
     <string name="playback_true_black_letterbox">"Справжні чорні смуги"</string>
@@ -3031,7 +3031,7 @@
     <string name="profile_editor_tab_avatar">"Аватар"</string>
     <string name="profile_editor_tab_background">"Фон"</string>
     <string name="profile_choose_background">"Виберіть фон профілю"</string>
-    <string name="profile_background_member_note">"Власні URL фонів налаштовуються у вебпанелі Nuvio."</string>
+    <string name="profile_background_member_note">"Власні URL фонів налаштовуються у вебпанелі Notflix."</string>
     <string name="profile_background_normal">"Звичайні"</string>
     <string name="profile_background_custom">"Власні"</string>
     <string name="profile_avatar_category_supporter">"Прихильник"</string>
@@ -3306,9 +3306,9 @@
     <string name="simkl_visit">"Відвідати Simkl"</string>
     <string name="simkl_sync_info_action">"Як працює синхронізація"</string>
     <string name="simkl_sync_info_title">"Як працює синхронізація Simkl"</string>
-    <string name="simkl_sync_info_description">"Nuvio автоматично перевіряє Simkl не частіше ніж раз на %1$d хвилин. Зміни з інших застосунків чи сайту Simkl можуть з’явитися лише через цей час."</string>
+    <string name="simkl_sync_info_description">"Notflix автоматично перевіряє Simkl не частіше ніж раз на %1$d хвилин. Зміни з інших застосунків чи сайту Simkl можуть з’явитися лише через цей час."</string>
     <string name="simkl_sync_info_activity">"Кожне оновлення спершу перевіряє, чи є зміни в Simkl, і завантажує лише їх. Це відповідає правилам API Simkl, економить трафік і допомагає сервісу працювати стабільно."</string>
-    <string name="simkl_sync_info_manual">"Зміни в Nuvio надсилаються до Simkl одразу. «Синхронізувати» дає змогу перевірити віддалені зміни раніше."</string>
+    <string name="simkl_sync_info_manual">"Зміни в Notflix надсилаються до Simkl одразу. «Синхронізувати» дає змогу перевірити віддалені зміни раніше."</string>
     <string name="simkl_sync_info_library_statuses">"Серіали в списках Simkl On Hold або Dropped сховані з «Продовжити перегляд», доки вони там."</string>
     <string name="simkl_sync_info_docs">"Прочитати посібник із синхронізації Simkl"</string>
     <string name="error_open_browser_failed">"Не вдалося відкрити браузер"</string>
@@ -3432,7 +3432,7 @@
     <string name="vod_downloads_title">"Завантаження"</string>
     <string name="youtube_continue_unavailable">"Зараз не вдалося відкрити це відео YouTube."</string>
     <string name="youtube_settings_continue_watching_on_home">"«Продовжити перегляд» на Головній"</string>
-    <string name="youtube_settings_continue_watching_on_home_desc">"Показувати відео, розпочаті на сторінці YouTube, окремим рядом на головному екрані Nuvio."</string>
+    <string name="youtube_settings_continue_watching_on_home_desc">"Показувати відео, розпочаті на сторінці YouTube, окремим рядом на головному екрані Notflix."</string>
     <string name="ambient_mode_music_subtitle">"Дозволити заставку, поки музика грає у фоні"</string>
     <string name="ambient_mode_music_title">"Заставка під час музики"</string>
     <string name="youtube_continue_watching">"Продовжити перегляд - nuTube"</string>
@@ -3472,7 +3472,7 @@
     <string name="profile_pin_unlock_action">Розблокувати</string>
     <string name="subtitle_on">Увімк.</string>
     <string name="livetv_guide_filter_unknown_help">Увімкніть «Показувати невідомі мови» у фільтрах каналів, щоб бачити потоки без позначки мови.</string>
-    <string name="settings_integrations_subtitle">Ваші облікові записи відстеження та сервіси, з якими працює Nuvio</string>
+    <string name="settings_integrations_subtitle">Ваші облікові записи відстеження та сервіси, з якими працює Notflix</string>
     <string name="profile_subtitle">Керування профілями користувачів для цього акаунту</string>
     <string name="profile_title">Профілі</string>
     <string name="settings_account_section_subtitle">Акаунт та статус синхронізації</string>

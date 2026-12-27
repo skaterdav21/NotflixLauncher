@@ -179,7 +179,7 @@
     <string name="music_p2_nothing_downloaded_yet">"এখনও কিছু ডাউনলোড হয়নি"</string>
     <string name="music_p2_nothing_to_play">"চালানোর কিছু নেই"</string>
     <string name="music_p2_now_playing">"এখন বাজছে"</string>
-    <string name="music_p2_nuvio_needs_permission_to_read">"এই ডিভাইস ও USB ড্রাইভের মিউজিক ফাইল পড়তে Nuvio-র অনুমতি দরকার।"</string>
+    <string name="music_p2_nuvio_needs_permission_to_read">"এই ডিভাইস ও USB ড্রাইভের মিউজিক ফাইল পড়তে Notflix-র অনুমতি দরকার।"</string>
     <string name="music_p2_offline">"অফলাইন"</string>
     <string name="music_p2_on_your_computer_open">"আপনার কম্পিউটারে খুলুন:"</string>
     <string name="music_p2_open_album">"অ্যালবাম খুলুন"</string>
@@ -221,7 +221,7 @@
     <string name="music_p2_transfer_to_a_computer">"কম্পিউটারে স্থানান্তর"</string>
     <string name="music_p2_upload">"আপলোড"</string>
     <string name="music_p2_upload_local_music">"লোকাল মিউজিক আপলোড"</string>
-    <string name="music_p2_uploads_local_tracks_to_a">"আপনার নিজের Drive-এর “Nuvio Music” ফোল্ডারে লোকাল ট্র্যাক আপলোড করে।"</string>
+    <string name="music_p2_uploads_local_tracks_to_a">"আপনার নিজের Drive-এর “Notflix Music” ফোল্ডারে লোকাল ট্র্যাক আপলোড করে।"</string>
     <string name="music_p2_waiting">"অপেক্ষা করছে…"</string>
     <string name="music_p2_waiting_for_wi_fi_downloads">"Wi-Fi-এর অপেক্ষা। আনমিটার্ড নেটওয়ার্কে ডাউনলোড আবার শুরু হবে।"</string>
     <string name="music_p2_working">"কাজ চলছে…"</string>
@@ -263,7 +263,7 @@
     <string name="music_sources_is_off">"%1$s বন্ধ।"</string>
     <string name="music_sources_prefer_off_subtitle">"YouTube আগে বাজে; অ্যাডন শুধু সার্চ ফলাফলে ব্যবহৃত হয়।"</string>
     <string name="music_sources_added_count">"%1$dটি যোগ হয়েছে"</string>
-    <string name="music_sources_prefer_help">"YouTube ট্র্যাক শুরু হলে Nuvio আপনার অ্যাডনে একই শিরোনাম, শিল্পী ও দৈর্ঘ্য খোঁজে। নিশ্চিত মিল না পেলে YouTube স্বাভাবিকভাবে বাজে।"</string>
+    <string name="music_sources_prefer_help">"YouTube ট্র্যাক শুরু হলে Notflix আপনার অ্যাডনে একই শিরোনাম, শিল্পী ও দৈর্ঘ্য খোঁজে। নিশ্চিত মিল না পেলে YouTube স্বাভাবিকভাবে বাজে।"</string>
     <string name="music_sources_lossless_only">"এই সোর্স শুধু লসলেস-সক্ষম আউটপুটে ব্যবহৃত হয়।"</string>
     <string name="music_sources_paste_url_first">"আগে অ্যাডন URL পেস্ট করুন।"</string>
     <string name="music_sources_substitution_off">"অ্যাডন প্রতিস্থাপন বন্ধ।"</string>
@@ -412,7 +412,7 @@
     <string name="music_spotify_cursor_off_hint">"কার্সর বন্ধ। ব্যাক বা বাতিল চাপুন।"</string>
     <string name="music_spotify_dpad_hint">"D-pad কার্সর সরায় · OK ক্লিক করে · ব্যাক লুকায়"</string>
     <string name="music_spotify_waiting">"Spotify সাইন ইনের অপেক্ষা।"</string>
-    <string name="music_share_page_title">"Nuvio Music"</string>
+    <string name="music_share_page_title">"Notflix Music"</string>
     <string name="music_share_download_all">"সব ডাউনলোড (.zip)"</string>
     <string name="music_share_footer">"শুধু এই নেটওয়ার্কের ডিভাইস থেকে পেজটি খোলা যায়। বন্ধ করতে টিভি থেকে শেয়ার থামান।"</string>
     <plurals name="music_share_track_count">
@@ -466,7 +466,7 @@
     <string name="music_drive_connect_first">"আগে Google Drive সংযুক্ত করুন।"</string>
     <string name="music_drive_no_local">"আপলোডের মতো কোনো লোকাল মিউজিক নেই।"</string>
     <string name="music_drive_expired">"Google Drive অ্যাক্সেসের মেয়াদ শেষ। আবার সংযুক্ত করুন।"</string>
-    <string name="music_drive_folder_failed">"Drive-এ Nuvio Music ফোল্ডার তৈরি করা যায়নি।"</string>
+    <string name="music_drive_folder_failed">"Drive-এ Notflix Music ফোল্ডার তৈরি করা যায়নি।"</string>
     <string name="music_drive_upload_failed">"%1$dটি ট্র্যাক আপলোড হয়েছে; %2$dটি ব্যর্থ।"</string>
     <string name="music_drive_already_there">"সবকিছু আগেই Drive-এ আছে (%1$dটি আগে থেকেই আছে)।"</string>
     <string name="music_drive_uploaded">"%1$dটি ট্র্যাক Google Drive-এ আপলোড হয়েছে।"</string>
@@ -482,7 +482,7 @@
     <string name="music_party_notification_title">"পার্টি লাইভ"</string>
     <string name="music_party_notification_text">"অতিথিরা পার্টি পেজ থেকে গান যোগ করতে পারেন।"</string>
     <string name="music_playback_channel_name">"মিউজিক প্লেব্যাক"</string>
-    <string name="music_playback_channel_description">"Nuvio-তে বাজতে থাকা গানের কন্ট্রোল"</string>
+    <string name="music_playback_channel_description">"Notflix-তে বাজতে থাকা গানের কন্ট্রোল"</string>
     <string name="music_search_songs">"গান"</string>
     <string name="music_search_videos">"ভিডিও"</string>
     <string name="music_search_artists">"শিল্পী"</string>
@@ -497,8 +497,8 @@
     <string name="music_optional">"ঐচ্ছিক"</string>
     <string name="music_err_addon_manifest">অ্যাডনের ম্যানিফেস্ট পড়া যায়নি।</string>
     <string name="music_err_addon_url">এটি অ্যাডনের বৈধ URL নয়।</string>
-    <string name="music_err_addon_bitchord">এই অ্যাডনের BitChord অ্যাপ দিয়ে যাচাই দরকার, যা Nuvio দিতে পারে না।</string>
-    <string name="music_err_addon_signin">এই অ্যাডন এমন সাইন-ইন চায় যা Nuvio এখনও সমর্থন করে না।</string>
+    <string name="music_err_addon_bitchord">এই অ্যাডনের BitChord অ্যাপ দিয়ে যাচাই দরকার, যা Notflix দিতে পারে না।</string>
+    <string name="music_err_addon_signin">এই অ্যাডন এমন সাইন-ইন চায় যা Notflix এখনও সমর্থন করে না।</string>
     <string name="music_err_addon_no_track">ওই অ্যাডনে এই ট্র্যাকটি নেই।</string>
     <string name="music_err_addon_rate">এই অ্যাডন অনুরোধ সীমিত করছে। একটু পরে আবার চেষ্টা করুন।</string>
     <string name="music_err_addon_http">অ্যাডন HTTP %1$s ফেরত দিয়েছে।</string>

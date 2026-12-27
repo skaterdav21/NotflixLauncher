@@ -26,7 +26,7 @@
     <string name="touch_thumbs_sub">Πατήστε έναν τίτλο για να αλλάξετε ή να διαγράψετε τη βαθμολογία του</string>
     <string name="touch_spoiler">Πατήστε για να δείτε το σπόιλερ.</string>
     <string name="touch_ambient_sub">Γεμίζει την οθόνη με φόντα όταν δεν την έχετε αγγίξει για λίγο</string>
-    <string name="touch_profile_idle_sub">Επιστρέφει στην επιλογή προφίλ όταν το Nuvio δεν χρησιμοποιείται για λίγο.</string>
+    <string name="touch_profile_idle_sub">Επιστρέφει στην επιλογή προφίλ όταν το Notflix δεν χρησιμοποιείται για λίγο.</string>
     <string name="mui_remove_from_top_bar">Αφαίρεση από την επάνω γραμμή</string>
     <string name="mui_unpin_league">Ξεκαρφίτσωμα %1$s</string>
     <string name="mui_stop_following_league">Διακοπή παρακολούθησης %1$s</string>

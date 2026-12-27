@@ -26,7 +26,7 @@
     <string name="touch_thumbs_sub">Tik op een titel om de beoordeling te wijzigen of te wissen</string>
     <string name="touch_spoiler">Tik om de spoiler te tonen.</string>
     <string name="touch_ambient_sub">Vult het scherm met achtergronden als het een tijdje niet is aangeraakt</string>
-    <string name="touch_profile_idle_sub">Gaat terug naar de profielkeuze als Nuvio een tijdje niet is gebruikt.</string>
+    <string name="touch_profile_idle_sub">Gaat terug naar de profielkeuze als Notflix een tijdje niet is gebruikt.</string>
     <string name="mui_remove_from_top_bar">Uit de bovenbalk halen</string>
     <string name="mui_unpin_league">%1$s losmaken</string>
     <string name="mui_stop_following_league">%1$s niet meer volgen</string>

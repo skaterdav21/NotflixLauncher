@@ -823,7 +823,7 @@
     <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Kas yra programoje, tvarka šoniniame meniu ir puslapis, su kuriuo ji atsidaro. Išjungtas puslapis išjungtas visur."</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"OK įjungia arba išjungia puslapį. Rodyklės perkelia jį meniu aukštyn arba žemyn."</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"Išjungta: Nustatymai dingsta iš šoninio meniu. Krumpliaratis Pagrindinio viršuje vis tiek juos atidaro."</string>
-    <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Plona linija tarp Nuvio puslapių ir Live TV puslapių. Išjungta: puslapiai kiek arčiau vienas kito."</string>
+    <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Plona linija tarp Notflix puslapių ir Live TV puslapių. Išjungta: puslapiai kiek arčiau vienas kito."</string>
     <string name="iptv_side_menu_when_your_shows_new_episodes_and_your_movies">"Kada išeina naujos jūsų serialų serijos ir filmai (serialai su įjungtu varpeliu, jūsų Biblioteka ir tai, ką žiūrite)"</string>
     <string name="iptv_side_menu_ok_on_an_episode_that_s_in_your">"OK ant serijos, kuri yra Live TV gide, atidaro jos Live TV parinktis (žiūrėti, įrašyti, priminti) arba serialo puslapį"</string>
     <string name="iptv_dvr_status_checking">Ieškoma reklamų…</string>
@@ -918,7 +918,7 @@
     <string name="iptv_settings_pages">"Puslapiai"</string>
     <string name="iptv_settings_pages_subtitle">"OK įjungia arba išjungia puslapį. Rodyklės perkelia jį aukštyn arba žemyn meniu. Nustatymai visada lieka apačioje."</string>
     <string name="iptv_settings_line_above_live_tv">"Linija virš Live TV"</string>
-    <string name="iptv_settings_line_above_live_tv_subtitle">"Plona linija tarp Nuvio puslapių ir Live TV puslapių."</string>
+    <string name="iptv_settings_line_above_live_tv_subtitle">"Plona linija tarp Notflix puslapių ir Live TV puslapių."</string>
     <string name="iptv_settings_shrink_the_menu_to_fit">"Sumažinti meniu, kad tilptų"</string>
     <string name="iptv_settings_shrink_the_menu_to_fit_subtitle">"Kai puslapių daugiau, nei telpa ekrane, meniu šiek tiek sumažėja, kad viskas tilptų be slinkimo. Išjungta: meniu slenka."</string>
     <string name="iptv_settings_put_back_the_usual_order">"Grąžinti įprastą tvarką"</string>

@@ -75,7 +75,7 @@
     <string name="load_before_play_title">Indlæs før afspilning</string>
     <string name="load_before_play_sub">Indlæser de første sekunder af den valgte video, mens titlens side er åben, så den starter hurtigere, når du trykker på Afspil. Bruger lidt data, selv om du ikke afspiller den. Aldrig på mobildata.</string>
     <string name="switch_sources_that_stop_title">"Skift kilder, der bliver ved med at stoppe"</string>
-    <string name="switch_sources_that_stop_sub">"Hvis en kilde går i stå eller bliver ved med at stoppe, mens du ser, tester Nuvio andre og fortsætter med en hurtigere fra samme sted. Har du selv valgt kilden, spørger den først."</string>
+    <string name="switch_sources_that_stop_sub">"Hvis en kilde går i stå eller bliver ved med at stoppe, mens du ser, tester Notflix andre og fortsætter med en hurtigere fra samme sted. Har du selv valgt kilden, spørger den først."</string>
     <string name="source_stops_title">"Denne kilde bliver ved med at stoppe"</string>
     <string name="source_stops_body">"Den indlæses ikke hurtigt nok. En anden kilde kan måske afspille mere jævnt fra samme sted."</string>
     <string name="source_stopped_switched">"Den forrige kilde blev ved med at stoppe. Afspiller en anden."</string>

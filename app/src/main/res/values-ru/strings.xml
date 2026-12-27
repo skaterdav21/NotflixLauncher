@@ -3263,7 +3263,7 @@
     <string name="autoplay_fallback_next_source_blocked_by_engine_switch">"Отключите автосмену движка при ошибке запуска, чтобы использовать это."</string>
     <string name="player_error_source_startup_timeout">"Источник не запустился за %1$d секунд."</string>
     <string name="playback_release_decoder_on_background">"Освобождать декодер в фоне"</string>
-    <string name="playback_release_decoder_on_background_sub">"Освобождать видеодекодер, когда Nuvio уходит в фон. Включите, если после возврата возникает ошибка декодера. Плеер перезагрузится при возврате, в том числе после заставки"</string>
+    <string name="playback_release_decoder_on_background_sub">"Освобождать видеодекодер, когда Notflix уходит в фон. Включите, если после возврата возникает ошибка декодера. Плеер перезагрузится при возврате, в том числе после заставки"</string>
     <string name="playback_chapter_title_title">"Название главы"</string>
     <string name="playback_chapter_title_sub">"Показывать название текущей главы над шкалой прогресса."</string>
     <string name="audio_night_mode">"Ночной режим"</string>
@@ -3479,7 +3479,7 @@
     <string name="vod_downloads_title">"Загрузки"</string>
     <string name="youtube_continue_unavailable">"Сейчас не удаётся открыть это видео YouTube."</string>
     <string name="youtube_settings_continue_watching_on_home">"«Продолжить просмотр» на главной"</string>
-    <string name="youtube_settings_continue_watching_on_home_desc">"Показывать начатые на странице YouTube видео отдельным рядом на главном экране Nuvio."</string>
+    <string name="youtube_settings_continue_watching_on_home_desc">"Показывать начатые на странице YouTube видео отдельным рядом на главном экране Notflix."</string>
     <string name="ambient_mode_music_subtitle">"Разрешить заставку, пока музыка играет в фоне"</string>
     <string name="ambient_mode_music_title">"Заставка во время музыки"</string>
     <string name="youtube_continue_watching">"Продолжить просмотр - nuTube"</string>
@@ -3519,7 +3519,7 @@
     <string name="profile_pin_unlock_action">Разблокировать</string>
     <string name="subtitle_on">Вкл.</string>
     <string name="livetv_guide_filter_unknown_help">Включите «Показывать неизвестные языки» в фильтрах каналов, чтобы видеть потоки без метки языка.</string>
-    <string name="settings_integrations_subtitle">Ваши аккаунты отслеживания и сервисы, с которыми работает Nuvio</string>
+    <string name="settings_integrations_subtitle">Ваши аккаунты отслеживания и сервисы, с которыми работает Notflix</string>
     <string name="profile_subtitle">Управление профилями пользователей для этого аккаунта</string>
     <string name="profile_title">Профили</string>
     <string name="settings_account_section_subtitle">Аккаунт и статус синхронизации</string>

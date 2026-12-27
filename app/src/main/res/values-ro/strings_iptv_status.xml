@@ -47,10 +47,10 @@
     <string name="iptv_status_sync_too_big">"Configurarea ta Live TV este prea mare ca să fie salvată în cloud."</string>
     <string name="iptv_status_sync_unreachable">"Nu s-a putut ajunge la sincronizare. Va încerca din nou."</string>
     <string name="iptv_setup_sync_heading">"Sincronizarea configurării"</string>
-    <string name="iptv_setup_sync_keep_question">Păstrezi configurarea Nuvio pe toate dispozitivele tale?</string>
+    <string name="iptv_setup_sync_keep_question">Păstrezi configurarea Notflix pe toate dispozitivele tale?</string>
     <string name="iptv_setup_sync_save">Salvează configurarea mea</string>
     <string name="iptv_setup_sync_not_now">Nu acum</string>
-    <string name="iptv_setup_sync_saved_title">Ai o configurare Nuvio salvată</string>
+    <string name="iptv_setup_sync_saved_title">Ai o configurare Notflix salvată</string>
     <string name="iptv_setup_sync_saved_body">Acest dispozitiv are și propria configurare. Combinarea păstrează listele de redare și ghidurile din ambele. Folosirea configurării salvate înlocuiește ce este pe acest dispozitiv.</string>
     <string name="iptv_setup_sync_combine">Combină ambele</string>
     <string name="iptv_setup_sync_use_saved">Folosește configurarea salvată</string>

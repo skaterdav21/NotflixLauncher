@@ -824,7 +824,7 @@
     <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"O que há no app, a ordem no menu lateral e a página em que ele abre. Uma página desativada fica desativada em tudo."</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"OK ativa ou desativa uma página. As setas movem no menu."</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"Desativado: Configurações sai do menu lateral. A engrenagem no topo do Início ainda abre."</string>
-    <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"A linha fina entre as páginas do Nuvio e as de Live TV. Desativada: as páginas ficam um pouco mais juntas."</string>
+    <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"A linha fina entre as páginas do Notflix e as de Live TV. Desativada: as páginas ficam um pouco mais juntas."</string>
     <string name="iptv_side_menu_when_your_shows_new_episodes_and_your_movies">"Quando saem os novos episódios das suas séries e os seus filmes (séries com o sino ligado, sua Biblioteca e o que você está vendo)"</string>
     <string name="iptv_side_menu_ok_on_an_episode_that_s_in_your">"OK em um episódio que está no guia de Live TV abre as opções (ver, gravar, lembrar) ou a página da série"</string>
     <string name="iptv_guide_gear_layout">"Disposição"</string>
@@ -920,7 +920,7 @@
     <string name="iptv_settings_pages">"Páginas"</string>
     <string name="iptv_settings_pages_subtitle">"OK liga ou desliga uma página. As setas a movem para cima ou para baixo no menu. Configurações fica sempre embaixo."</string>
     <string name="iptv_settings_line_above_live_tv">"Linha acima de Live TV"</string>
-    <string name="iptv_settings_line_above_live_tv_subtitle">"A linha fina entre as páginas do Nuvio e as páginas de Live TV."</string>
+    <string name="iptv_settings_line_above_live_tv_subtitle">"A linha fina entre as páginas do Notflix e as páginas de Live TV."</string>
     <string name="iptv_settings_shrink_the_menu_to_fit">"Encolher o menu para caber"</string>
     <string name="iptv_settings_shrink_the_menu_to_fit_subtitle">"Quando há mais páginas do que cabem na tela, o menu fica um pouco menor para tudo aparecer sem rolar. Desligado: o menu rola."</string>
     <string name="iptv_settings_put_back_the_usual_order">"Voltar à ordem usual"</string>

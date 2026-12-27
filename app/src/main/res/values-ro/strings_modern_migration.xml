@@ -26,7 +26,7 @@
     <string name="touch_thumbs_sub">Atinge un titlu pentru a-i schimba sau șterge evaluarea</string>
     <string name="touch_spoiler">Atinge pentru a afișa spoilerul.</string>
     <string name="touch_ambient_sub">Umple ecranul cu imagini de fundal când nu a fost atins o vreme</string>
-    <string name="touch_profile_idle_sub">Revine la alegerea profilului când Nuvio nu a fost folosit o vreme.</string>
+    <string name="touch_profile_idle_sub">Revine la alegerea profilului când Notflix nu a fost folosit o vreme.</string>
     <string name="mui_remove_from_top_bar">Scoate din bara de sus</string>
     <string name="mui_unpin_league">Anulează fixarea %1$s</string>
     <string name="mui_stop_following_league">Nu mai urmări %1$s</string>

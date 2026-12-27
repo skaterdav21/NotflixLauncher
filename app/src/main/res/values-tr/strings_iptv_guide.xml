@@ -161,8 +161,8 @@
     <string name="iptv_guide_epg_unassigned_none">Atanmamış: rehber yok (Otomatik geri koyar)</string>
     <string name="iptv_guide_favorites_in_group_one">Bu grupta %1$d favori</string>
     <string name="iptv_guide_favorites_in_group_other">Bu grupta %1$d favori</string>
-    <string name="iptv_guide_find_stream">Nuvio\'da bul ve izle</string>
-    <string name="iptv_guide_find_stream_title">\"%1$s\" Nuvio\'da bul ve izle</string>
+    <string name="iptv_guide_find_stream">Notflix\'da bul ve izle</string>
+    <string name="iptv_guide_find_stream_title">\"%1$s\" Notflix\'da bul ve izle</string>
     <string name="iptv_guide_from_guides">Rehberlerinden</string>
     <string name="iptv_guide_from_phone">Telefondan</string>
     <string name="iptv_guide_from_playlists">Oynatma listelerinden</string>
@@ -305,7 +305,7 @@
     <string name="iptv_guide_not_in_favorites">Bu kanal artık Favoriler listende yok, o yüzden taşınamaz.</string>
     <string name="iptv_guide_already_top_favorites">Zaten Favoriler\'in en üstünde.</string>
     <string name="iptv_guide_already_bottom_favorites">Zaten Favoriler\'in en altında.</string>
-    <string name="iptv_guide_finding_in_nuvio">Nuvio\'da \"%1$s\" aranıyor…</string>
+    <string name="iptv_guide_finding_in_nuvio">Notflix\'da \"%1$s\" aranıyor…</string>
     <string name="iptv_guide_not_in_group">Bu kanal artık bu grupta yok, o yüzden taşınamaz.</string>
     <string name="iptv_guide_already_top_group">Zaten bu grubun en üstünde.</string>
     <string name="iptv_guide_already_bottom_group">Zaten bu grubun en altında.</string>

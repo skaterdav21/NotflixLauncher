@@ -36,7 +36,7 @@
     <string name="iptv_setup_sync_saved_title">"Você tem uma configuração de TV ao vivo salva"</string>
     <string name="iptv_setup_sync_combine">"Combinar as duas"</string>
     <string name="iptv_setup_sync_use_saved">"Usar a configuração salva"</string>
-    <string name="iptv_live_notice_finding_in_nuvio">"Procurando \"%1$s\" no Nuvio…"</string>
+    <string name="iptv_live_notice_finding_in_nuvio">"Procurando \"%1$s\" no Notflix…"</string>
     <string name="iptv_status_import_movies_incomplete">"%1$s: %2$,d filmes importados, mas %3$d categorias não terminaram. Nova tentativa em uma hora."</string>
     <string name="iptv_status_import_series_incomplete">"%1$s: %2$,d séries importadas, mas %3$d categorias não terminaram. Nova tentativa em uma hora."</string>
     <string name="iptv_status_import_movies_stopped">"%1$s parou de enviar filmes depois de %2$,d (%3$s). Esses foram salvos; nova tentativa em uma hora."</string>

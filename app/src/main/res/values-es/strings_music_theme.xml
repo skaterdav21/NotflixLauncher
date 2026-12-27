@@ -69,7 +69,7 @@
     <string name="music_output_usb">"audio USB"</string>
     <string name="music_output_wired">"salida por cable"</string>
     <string name="music_output_dock">"base"</string>
-    <string name="music_notification_title">"Nuvio Music"</string>
+    <string name="music_notification_title">"Notflix Music"</string>
     <string name="music_notification_ready">"Listo para reproducir"</string>
     <plurals name="music_song_count">
         <item quantity="one">"%1$d canción"</item>

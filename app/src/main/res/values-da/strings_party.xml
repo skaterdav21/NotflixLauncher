@@ -12,7 +12,7 @@
     <string name="party_start_title">"Se sammen"</string>
     <string name="party_start_description">"Inviter dine venner. Alle afspiller fra deres egne kilder og forbliver synkroniseret."</string>
     <string name="party_start_action">"Start Se sammen"</string>
-    <string name="party_sign_in_required">"Log ind på din Nuvio-konto for at bruge Se sammen."</string>
+    <string name="party_sign_in_required">"Log ind på din Notflix-konto for at bruge Se sammen."</string>
     <string name="party_unavailable">"Se sammen er ikke tilgængelig lige nu."</string>
     <string name="party_experimental">"Se sammen er eksperimentel og virker måske ikke som forventet."</string>
     <string name="party_code_label">"Festkode"</string>
@@ -76,7 +76,7 @@
     <string name="party_share_unavailable">"Denne stream kan ikke deles."</string>
     <string name="party_shared_by">"Delt af %1$s"</string>
     <string name="party_invite_scan">"Scan med en telefon for at være med"</string>
-    <string name="party_invite_share">"Eller del koden. Venner kan indtaste den under Se sammen i enhver Nuvio-app."</string>
+    <string name="party_invite_share">"Eller del koden. Venner kan indtaste den under Se sammen i enhver Notflix-app."</string>
     <string name="party_invite_qr">"QR-kode med invitation til Se sammen"</string>
     <string name="party_phone_chat_note">"Åbn Se sammen på din telefon med denne profil for at chatte."</string>
 </resources>

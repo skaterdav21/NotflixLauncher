@@ -146,7 +146,7 @@
     <string name="preflight_ready_body">"スマホでコードをスキャンすれば、残りはスマホが行います。"</string>
     <string name="preflight_ready_body_fire">"スマホでコードをスキャンしてください。テレビに接続の要求、続いてデバッグの許可が表示されたら、それぞれ下、OKの順に押します。"</string>
     <string name="setup_flow_welcome_heading">"設定を始めましょう"</string>
-    <string name="setup_home_body">"Androidがホームアプリの選択を求めます。Nuvio Launcherを選び、「デフォルトに設定」を選んでください。"</string>
+    <string name="setup_home_body">"Androidがホームアプリの選択を求めます。Notflix Launcherを選び、「デフォルトに設定」を選んでください。"</string>
     <string name="setup_home_title">"Nuvioをホームアプリにする"</string>
     <string name="setup_notifications_body">"テレビの通知を、ホーム画面のベルの下に表示できるようにします。"</string>
     <string name="setup_notifications_hint">"開いたリストでNuvio Launcherをオンにし、戻るを押してください。"</string>
@@ -191,7 +191,7 @@
     <string name="setup_skip_launcher">"ランチャーの設定をスキップ"</string>
     <string name="mobile_welcome_title">"Nuvioにログイン"</string>
     <string name="mobile_welcome_body">"アドオン、ライブラリ、視聴の進み具合をこのデバイスでも使えます。"</string>
-    <string name="mobile_link_private">サインインは Nuvio のページで行います。このアプリがパスワードを見ることはありません。</string>
+    <string name="mobile_link_private">サインインは Notflix のページで行います。このアプリがパスワードを見ることはありません。</string>
     <string name="wizard_status_home">"ホームアプリ"</string>
     <string name="wizard_status_override">"Homeボタンの引き継ぎ"</string>
     <string name="wizard_turn_on_override">"Homeボタンの引き継ぎをオンにする"</string>
@@ -297,7 +297,7 @@
     <string name="launcher_settings_section_troubleshooting">"トラブルシューティング"</string>
     <string name="launcher_settings_troubleshooting">"Homeボタンのツール"</string>
     <string name="launcher_settings_home_choice">"Androidのホームアプリ"</string>
-    <string name="launcher_settings_nuvio">"Nuvio"</string>
+    <string name="launcher_settings_nuvio">"Notflix"</string>
     <string name="launcher_settings_override">"Homeボタンの引き継ぎ"</string>
     <string name="launcher_settings_keep_override">"引き継ぎをオンに保つ"</string>
     <string name="launcher_settings_sync_part">"ランチャー、nuTube、音楽"</string>
@@ -358,7 +358,7 @@
     <string name="button_mapper_open_live_tv">"Live TVを開く"</string>
     <string name="button_mapper_open_nuvio_live_tv_channels">"NuvioのLive TVチャンネルを開きます"</string>
     <string name="button_mapper_open_tv_guide">"番組表を開く"</string>
-    <string name="button_mapper_open_the_nuvio_live_tv_epg_guide">"Nuvio Live TVのEPG番組表を開きます"</string>
+    <string name="button_mapper_open_the_nuvio_live_tv_epg_guide">"Notflix Live TVのEPG番組表を開きます"</string>
     <string name="button_mapper_launch_installed_application">"インストール済みアプリを起動…"</string>
     <string name="button_mapper_play_pause">"再生 / 一時停止"</string>
     <string name="button_mapper_send_play_pause_to_the_active_media_session">"再生中のものに再生/一時停止を送ります"</string>
@@ -404,7 +404,7 @@
     </plurals>
     <string name="button_mapper_previous">"前へ"</string>
     <string name="setup_compile_why">これが表示される理由</string>
-    <string name="setup_compile_why_body">新規インストールや更新の後、Google Playストア以外から入れたアプリには「最適化」が必要です。Nuvio Launcherは、初めてデバイスをスタンバイにするまでこの処理を後回しにするため、インストール直後から使えます。\n\n最適化するとアプリがより効率よく、なめらかで安定して動きます。更新のたびに一度だけ行われます。</string>
+    <string name="setup_compile_why_body">新規インストールや更新の後、Google Playストア以外から入れたアプリには「最適化」が必要です。Notflix Launcherは、初めてデバイスをスタンバイにするまでこの処理を後回しにするため、インストール直後から使えます。\n\n最適化するとアプリがより効率よく、なめらかで安定して動きます。更新のたびに一度だけ行われます。</string>
     <string name="preflight_checking">%1$sを確認中…</string>
     <string name="preflight_is_on">%1$sは有効です</string>
     <string name="preflight_is_off">%1$sはまだ有効ではありません</string>

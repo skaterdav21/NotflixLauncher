@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="setup_vault_about">Păstrează configurarea Nuvio la fel pe toate dispozitivele tale. Este criptată pe acest dispozitiv înainte de a fi salvată și doar dispozitivele tale o pot deschide. Nimeni altcineva nu o poate citi, nici măcar noi.</string>
+    <string name="setup_vault_about">Păstrează configurarea Notflix la fel pe toate dispozitivele tale. Este criptată pe acest dispozitiv înainte de a fi salvată și doar dispozitivele tale o pot deschide. Nimeni altcineva nu o poate citi, nici măcar noi.</string>
     <string name="setup_vault_needs_nuvio">Conectează-te mai întâi la Nuvio. Așa este găsită configurarea ta salvată.</string>
     <string name="setup_vault_join_title">Aprobă acest dispozitiv</string>
     <string name="setup_vault_join_body">Pe un dispozitiv care se sincronizează deja, deschide Setări, apoi „%1$s” și alege %2$s.</string>

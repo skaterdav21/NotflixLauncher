@@ -65,7 +65,7 @@
     <string name="usenet_addon_name_template">"ফলাফল লেবেল টেমপ্লেট"</string>
     <string name="usenet_addon_name_insert_variable">"ভেরিয়েবল বসান"</string>
     <string name="usenet_addon_name_preview">"উদাহরণ প্রিভিউ: %1$s"</string>
-    <string name="usenet_indexer_variable_custom_name">"Nuvio-তে আপনার দেওয়া নাম"</string>
+    <string name="usenet_indexer_variable_custom_name">"Notflix-তে আপনার দেওয়া নাম"</string>
     <string name="usenet_indexer_variable_name">"ইন্ডেক্সার বা NZBHydra2-এর জানানো নাম"</string>
     <string name="usenet_indexer_variable_aggregator">"NZBHydra2, যখন ফলাফলটি সে দিয়েছে"</string>
     <string name="usenet_indexer_variable_host">"ইন্ডেক্সার বা অ্যাগ্রিগেটরের হোস্টনেম"</string>
@@ -193,9 +193,9 @@
     <string name="usenet_sources_save_error">"Usenet সোর্স লোড বা সেভ করা যায়নি। ডিভাইসের স্টোরেজ দেখে আবার চেষ্টা করুন।"</string>
     <string name="usenet_user_agent">"User-Agent"</string>
     <string name="usenet_search_user_agent">"সার্চ/API User-Agent"</string>
-    <string name="usenet_search_user_agent_description">"ইন্ডেক্সার সার্চ, ক্ষমতা যাচাই ও সংযোগ পরীক্ষায় Nuvio নিজেকে যে নামে পরিচয় দেয়। কোনো ইন্ডেক্সার অন্যটি চাইলেই শুধু বদলান।"</string>
+    <string name="usenet_search_user_agent_description">"ইন্ডেক্সার সার্চ, ক্ষমতা যাচাই ও সংযোগ পরীক্ষায় Notflix নিজেকে যে নামে পরিচয় দেয়। কোনো ইন্ডেক্সার অন্যটি চাইলেই শুধু বদলান।"</string>
     <string name="usenet_download_user_agent">"NZB ডাউনলোড User-Agent"</string>
-    <string name="usenet_download_user_agent_description">"NZB ডাউনলোডের (গ্র্যাব) সময় Nuvio নিজেকে যে নামে পরিচয় দেয়। ইন্ডেক্সার বা অ্যাডনের নিজস্ব User-Agent অগ্রাধিকার পায়। কোনো ইন্ডেক্সার অন্যটি চাইলেই শুধু বদলান।"</string>
+    <string name="usenet_download_user_agent_description">"NZB ডাউনলোডের (গ্র্যাব) সময় Notflix নিজেকে যে নামে পরিচয় দেয়। ইন্ডেক্সার বা অ্যাডনের নিজস্ব User-Agent অগ্রাধিকার পায়। কোনো ইন্ডেক্সার অন্যটি চাইলেই শুধু বদলান।"</string>
     <string name="usenet_user_agent_default">"%1$s (ডিফল্ট)"</string>
     <string name="usenet_user_agent_invalid">"এক লাইনে সাধারণ লেখা দিন, সর্বোচ্চ 256 অক্ষর।"</string>
     <string name="usenet_user_agent_global">"গ্লোবাল সেটিং (%1$s)"</string>

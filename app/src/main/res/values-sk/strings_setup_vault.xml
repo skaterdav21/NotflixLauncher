@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="setup_vault_about">Udržiava vaše nastavenie Nuvio rovnaké na všetkých zariadeniach. Pred uložením sa na tomto zariadení zašifruje a otvoriť ho môžu len vaše zariadenia. Nikto iný ho neprečíta, ani my.</string>
+    <string name="setup_vault_about">Udržiava vaše nastavenie Notflix rovnaké na všetkých zariadeniach. Pred uložením sa na tomto zariadení zašifruje a otvoriť ho môžu len vaše zariadenia. Nikto iný ho neprečíta, ani my.</string>
     <string name="setup_vault_needs_nuvio">Najprv sa prihláste do Nuvio. Podľa toho sa nájde vaše uložené nastavenie.</string>
     <string name="setup_vault_join_title">Schváliť toto zariadenie</string>
     <string name="setup_vault_join_body">Na zariadení, ktoré sa už synchronizuje, otvorte Nastavenia, potom „%1$s“ a zvoľte %2$s.</string>

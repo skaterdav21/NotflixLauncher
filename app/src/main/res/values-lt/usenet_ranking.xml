@@ -62,7 +62,7 @@
     <string name="usenet_ranking_unmatched">"Nėra įvardyto kokybės lygio"</string>
     <string name="usenet_ranking_score">"Balai"</string>
     <string name="usenet_ranking_import_export">"Importuoti / eksportuoti profilį"</string>
-    <string name="usenet_ranking_import_hint">"Dalykitės Nuvio profiliais be teikėjų slaptažodžių ir indeksuotojų raktų. Importas įkelia juodraštį; peržiūrėkite ir spauskite „Išsaugoti“, kad pritaikytumėte."</string>
+    <string name="usenet_ranking_import_hint">"Dalykitės Notflix profiliais be teikėjų slaptažodžių ir indeksuotojų raktų. Importas įkelia juodraštį; peržiūrėkite ir spauskite „Išsaugoti“, kad pritaikytumėte."</string>
     <string name="usenet_ranking_imported">"Profilis importuotas kaip juodraštis. Peržiūrėkite arba išsaugokite, kad pritaikytumėte."</string>
     <string name="usenet_ranking_all">"Atitinka visas sąlygas"</string>
     <string name="usenet_ranking_any">"Atitinka bet kurią sąlygą"</string>

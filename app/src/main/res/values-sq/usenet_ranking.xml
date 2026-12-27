@@ -61,7 +61,7 @@
     <string name="usenet_ranking_unmatched">"Pa nivel cilësie me emër"</string>
     <string name="usenet_ranking_score">"Pikët"</string>
     <string name="usenet_ranking_import_export">"Importo / eksporto profilin"</string>
-    <string name="usenet_ranking_import_hint">"Ndaj profile të Nuvio pa fjalëkalime ofruesish apo çelësa indeksuesish. Importimi ngarkon një skicë; shqyrtoje dhe shtyp Ruaj për ta zbatuar."</string>
+    <string name="usenet_ranking_import_hint">"Ndaj profile të Notflix pa fjalëkalime ofruesish apo çelësa indeksuesish. Importimi ngarkon një skicë; shqyrtoje dhe shtyp Ruaj për ta zbatuar."</string>
     <string name="usenet_ranking_imported">"Profili u importua si skicë. Shiko parashikimin ose ruaje për ta zbatuar."</string>
     <string name="usenet_ranking_enabled">"Aktivizuar"</string>
     <string name="usenet_ranking_all">"Të gjitha kushtet"</string>

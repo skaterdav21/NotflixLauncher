@@ -87,6 +87,6 @@
     <string name="music_output_usb">"USB garsas"</string>
     <string name="music_output_wired">"laidinė išvestis"</string>
     <string name="music_output_dock">"dokas"</string>
-    <string name="music_notification_title">"Nuvio Music"</string>
+    <string name="music_notification_title">"Notflix Music"</string>
     <string name="music_notification_ready">"Paruošta groti"</string>
 </resources>

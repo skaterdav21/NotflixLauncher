@@ -826,7 +826,7 @@
     <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Что есть в приложении, порядок в боковом меню и стартовая страница. Выключенная страница выключена везде."</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"OK включает или выключает страницу. Стрелки двигают её по меню."</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"Выкл: Настроек нет в боковом меню. Их по-прежнему открывает шестерёнка вверху главной."</string>
-    <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Тонкая линия между страницами Nuvio и страницами Live TV. Выкл: страницы стоят чуть ближе."</string>
+    <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Тонкая линия между страницами Notflix и страницами Live TV. Выкл: страницы стоят чуть ближе."</string>
     <string name="iptv_side_menu_when_your_shows_new_episodes_and_your_movies">"Когда выходят новые серии ваших сериалов и ваши фильмы (с включённым колокольчиком, из Библиотеки и то, что вы смотрите)"</string>
     <string name="iptv_side_menu_ok_on_an_episode_that_s_in_your">"OK на серии из телегида Live TV открывает её параметры (смотреть, записать, напомнить) или страницу сериала"</string>
     <string name="iptv_settings_picture_sound_pausing_and_recording">"Изображение, звук, пауза и запись"</string>
@@ -921,7 +921,7 @@
     <string name="iptv_settings_pages">"Страницы"</string>
     <string name="iptv_settings_pages_subtitle">"OK включает или выключает страницу. Стрелки перемещают её вверх или вниз по меню. Настройки всегда остаются внизу."</string>
     <string name="iptv_settings_line_above_live_tv">"Линия над Live TV"</string>
-    <string name="iptv_settings_line_above_live_tv_subtitle">"Тонкая линия между страницами Nuvio и страницами Live TV."</string>
+    <string name="iptv_settings_line_above_live_tv_subtitle">"Тонкая линия между страницами Notflix и страницами Live TV."</string>
     <string name="iptv_settings_shrink_the_menu_to_fit">"Сжимать меню по размеру"</string>
     <string name="iptv_settings_shrink_the_menu_to_fit_subtitle">"Когда страниц больше, чем помещается на экране, меню немного уменьшается, чтобы всё показывалось без прокрутки. Выкл.: меню прокручивается."</string>
     <string name="iptv_settings_put_back_the_usual_order">"Вернуть обычный порядок"</string>

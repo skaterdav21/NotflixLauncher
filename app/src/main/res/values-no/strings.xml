@@ -1252,7 +1252,7 @@
     <string name="appearance_settings_style">"Innstillingsstil"</string>
     <string name="appearance_settings_style_subtitle">"Velg hvordan innstillingsskjermene vises"</string>
     <string name="appearance_launcher_artwork">"Startskjermgrafikk"</string>
-    <string name="appearance_launcher_artwork_subtitle">"Velg hvordan Nuvio vises på TV-ens startskjerm"</string>
+    <string name="appearance_launcher_artwork_subtitle">"Velg hvordan Notflix vises på TV-ens startskjerm"</string>
     <string name="ambient_mode_title">"Omgivelsesmodus"</string>
     <string name="ambient_mode_subtitle">Vis grafikk fra katalogene dine eller egne bilder mens TV-en står ubrukt</string>
     <string name="ambient_mode_enabled_subtitle">"Fyll skjermen med bakgrunnsbilder etter en stund uten bruk av fjernkontrollen"</string>
@@ -1276,7 +1276,7 @@
     <string name="appearance_app_icon_launcher_colour_off">"Av: ordet LAUNCHER i oppstartsanimasjonen er hvitt"</string>
     <string name="appearance_app_icon_picker_subtitle">"Hver stil har et matchende kvadratisk ikon og TV-banner"</string>
     <string name="appearance_app_icon_confirmation_title">"Bytte appikon?"</string>
-    <string name="appearance_app_icon_confirmation_message">"Bytte til %1$s lukker Nuvio. Det kan hende TV-en må startes på nytt før banneret oppdateres. Velg OK for å fortsette."</string>
+    <string name="appearance_app_icon_confirmation_message">"Bytte til %1$s lukker Notflix. Det kan hende TV-en må startes på nytt før banneret oppdateres. Velg OK for å fortsette."</string>
     <string name="appearance_app_icon_change_failed">"Kunne ikke bytte ikon og banner. Prøv igjen."</string>
     <string name="appearance_app_icon_original">"Original"</string>
     <string name="collections_editor_sort_original">"Original"</string>
@@ -1307,7 +1307,7 @@
     <string name="update_channel_dialog_subtitle">"Velg hvilken type oppdateringer du vil motta"</string>
     <string name="update_channel_stable_description">"Beregnet for daglig bruk."</string>
     <string name="update_channel_beta_description">"Tidlige oppdateringer som kan inneholde feil, ødelegge funksjoner eller oppføre seg uventet."</string>
-    <string name="support_nuvio_name">"Støtt Nuvio"</string>
+    <string name="support_nuvio_name">"Støtt Notflix"</string>
     <string name="about_licenses_attributions">"Lisenser og kreditering"</string>
     <string name="licenses_attributions_title">"Lisenser og kreditering"</string>
     <string name="about_licenses_attributions_subtitle">"Datakilder, anerkjennelser og Android-lisenser"</string>
@@ -1359,7 +1359,7 @@
     <string name="settings_tracking_description">"Koble til sporingstjenester og velg hvilken som driver Biblioteket og Fortsett å se."</string>
     <string name="debrid_section_account">"Kontoer"</string>
     <string name="tracking_accounts_subtitle">"Koble til og administrer sporingstjenester"</string>
-    <string name="tracking_sources_subtitle">"Velg hvor Nuvio henter bibliotek og seerfremdrift fra. Avspilling scrobbles til alle tilkoblede tjenester."</string>
+    <string name="tracking_sources_subtitle">"Velg hvor Notflix henter bibliotek og seerfremdrift fra. Avspilling scrobbles til alle tilkoblede tjenester."</string>
     <string name="tracking_trakt_features_title">"Trakt-funksjoner"</string>
     <string name="tracking_trakt_features_subtitle">"Historikk, anmeldelser og anbefalinger fra Trakt"</string>
     <string name="tracking_simkl_features_title">"Simkl-funksjoner"</string>
@@ -1408,12 +1408,12 @@
     <string name="tracking_status_connecting">"Kobler til"</string>
     <string name="tracking_finish_connection">"Fullfør godkjenning av tilkoblingen"</string>
     <string name="tracking_connecting_provider">"Starter tilkobling til %1$s…"</string>
-    <string name="tracking_watch_progress_dialog_subtitle">"Velg tjenesten Nuvio henter gjenopptak og Fortsett å se fra. Scrobbling er fortsatt aktiv for alle tilkoblede tjenester."</string>
-    <string name="tracking_library_source_dialog_subtitle">"Velg tjenesten Nuvio henter Biblioteket fra. Avspilling scrobbles til alle tilkoblede tjenester."</string>
+    <string name="tracking_watch_progress_dialog_subtitle">"Velg tjenesten Notflix henter gjenopptak og Fortsett å se fra. Scrobbling er fortsatt aktiv for alle tilkoblede tjenester."</string>
+    <string name="tracking_library_source_dialog_subtitle">"Velg tjenesten Notflix henter Biblioteket fra. Avspilling scrobbles til alle tilkoblede tjenester."</string>
     <string name="tracking_trakt_progress_required">"Tilgjengelig når Trakt er kilden for seerfremdrift"</string>
     <string name="experience_mode_essential">"Enkel"</string>
     <string name="experience_mode_advanced">"Avansert"</string>
-    <string name="experience_mode_choose_title">"Velg din Nuvio-opplevelse"</string>
+    <string name="experience_mode_choose_title">"Velg din Notflix-opplevelse"</string>
     <string name="experience_mode_choose_subtitle">"Start enkelt eller lås opp all tilpasning. Du kan bytte når som helst."</string>
     <string name="experience_mode_essential_card_subtitle">"Enkelt oppsett, tillegg, grunnleggende avspilling, Trakt og kontoinnstillinger."</string>
     <string name="experience_mode_advanced_card_subtitle">"Alle innstillinger, oppsettvalg, katalogrekkefølge, samlinger, programtillegg og diagnostikk."</string>
@@ -1502,7 +1502,7 @@
     <string name="advanced_section_network_tests">"Nettverkstester"</string>
     <string name="advanced_fast_horizontal_navigation">"Rask vannrett navigering"</string>
     <string name="advanced_fast_horizontal_navigation_subtitle">"Øk repetisjonshastigheten for styrekrysset i rader, fortsatt med begrensning av repetisjon."</string>
-    <string name="advanced_nuvio_focus_scroll">"Nuvio-fokusrulling"</string>
+    <string name="advanced_nuvio_focus_scroll">"Notflix-fokusrulling"</string>
     <string name="advanced_nuvio_focus_scroll_subtitle">"Bruk Nuvios egen globale animasjon og plassering ved fokusrulling."</string>
     <string name="advanced_rgb565">"RGB565-bildedekoding"</string>
     <string name="advanced_rgb565_subtitle">"Bruk minnebesparende 16-biters farger på ugjennomsiktige bilder der det går. Endring starter appen på nytt."</string>
@@ -1524,8 +1524,8 @@
     <string name="sub_opacity">"Dekkevne"</string>
     <string name="action_back">"Tilbake"</string>
     <string name="collections_editor_back">"Tilbake"</string>
-    <string name="supporter_membership_title">"Nuvio-støttemedlemskap"</string>
-    <string name="supporter_membership_description">"Å støtte Nuvio bidrar til drift og videre utvikling, samtidig som kjerneopplevelsen forblir gratis for alle."</string>
+    <string name="supporter_membership_title">"Notflix-støttemedlemskap"</string>
+    <string name="supporter_membership_description">"Å støtte Notflix bidrar til drift og videre utvikling, samtidig som kjerneopplevelsen forblir gratis for alle."</string>
     <string name="supporter_membership_view">"Se medlemskap"</string>
     <string name="supporter_membership_manage">"Administrer medlemskap"</string>
     <string name="supporter_membership_refresh">"Oppdater"</string>
@@ -1542,7 +1542,7 @@
     <string name="profile_avatar_category_supporter">"Supporter"</string>
     <string name="supporter_membership_tier_supporter_plus">"Supporter Plus"</string>
     <string name="supporter_membership_connected_title">"Patreon er tilkoblet"</string>
-    <string name="supporter_membership_connected_description">"Fant ikke noe aktivt Nuvio-nivå på denne Patreon-kontoen. Se alternativene, eller oppdater etter at du har endret Patreon-medlemskapet."</string>
+    <string name="supporter_membership_connected_description">"Fant ikke noe aktivt Notflix-nivå på denne Patreon-kontoen. Se alternativene, eller oppdater etter at du har endret Patreon-medlemskapet."</string>
     <string name="supporter_membership_scan_support">"Skann for å se medlemskap"</string>
     <string name="supporter_membership_scan_support_description">"Åpne siden for støttemedlemskap på telefonen."</string>
     <string name="supporter_membership_scan_manage">"Skann for å administrere medlemskap"</string>
@@ -1551,12 +1551,12 @@
     <string name="sponsors_tab">"Sponsorer"</string>
     <string name="supporters_level_supporter_plus">"Supporter+"</string>
     <string name="debug_member_tier_two">"Supporter+"</string>
-    <string name="supporters_since">"Har støttet Nuvio siden %1$s"</string>
-    <string name="supporters_since_unknown">"Støtter Nuvio med stolthet"</string>
+    <string name="supporters_since">"Har støttet Notflix siden %1$s"</string>
+    <string name="supporters_since_unknown">"Støtter Notflix med stolthet"</string>
     <string name="sponsors_loading">"Laster inn sponsorer…"</string>
     <string name="sponsors_empty">"Fant ingen sponsorer ennå."</string>
     <string name="sponsors_error_title">"Kunne ikke laste inn sponsorer"</string>
-    <string name="sponsors_detail_copy">"Sponsorer hjelper Nuvio fremover med støtte til ulike deler av utviklingen."</string>
+    <string name="sponsors_detail_copy">"Sponsorer hjelper Notflix fremover med støtte til ulike deler av utviklingen."</string>
     <string name="sponsors_channel_unavailable">"Sponsorkanalen er utilgjengelig."</string>
     <string name="sponsors_open_channel">"Åpne sponsorkanalen"</string>
     <string name="playback_section_player_title">"Spiller"</string>
@@ -1610,7 +1610,7 @@
     <string name="autoplay_fallback_next_source_blocked_by_engine_switch">"Slå av automatisk motorbytte ved oppstartsfeil for å bruke dette."</string>
     <string name="player_error_source_startup_timeout">"Kilden startet ikke innen %1$d sekunder."</string>
     <string name="playback_release_decoder_on_background">"Frigjør dekoder i bakgrunnen"</string>
-    <string name="playback_release_decoder_on_background_sub">"Frigjør videodekoderen når Nuvio går i bakgrunnen. Slå på hvis avspillingen feiler med dekoderfeil når du går tilbake til appen. Spilleren lastes på nytt når du kommer tilbake, også etter skjermspareren"</string>
+    <string name="playback_release_decoder_on_background_sub">"Frigjør videodekoderen når Notflix går i bakgrunnen. Slå på hvis avspillingen feiler med dekoderfeil når du går tilbake til appen. Spilleren lastes på nytt når du kommer tilbake, også etter skjermspareren"</string>
     <string name="playback_external_forward_subtitles">"Send undertekster til ekstern spiller"</string>
     <string name="playback_external_forward_subtitles_sub">"Hent undertekster på foretrukket språk fra tillegg og send dem til den eksterne spilleren."</string>
     <string name="playback_external_send_skip_segments">"Send tidspunkter for intro og outro"</string>
@@ -1623,7 +1623,7 @@
     <string name="playback_afr_capability_disable_button">"Slå av AFR"</string>
     <string name="playback_afr_capability_disable_resolution_button">"Slå av oppløsningstilpasning"</string>
     <string name="playback_afr_capability_disable_both_button">"Slå av begge"</string>
-    <string name="playback_engine_exoplayer_desc">"Best kompatibilitet med dagens Nuvio-funksjoner."</string>
+    <string name="playback_engine_exoplayer_desc">"Best kompatibilitet med dagens Notflix-funksjoner."</string>
     <string name="playback_engine_mvplayer_desc">"Bruker libmpv med Nuvios skjermkontroller. Eksperimentelt."</string>
     <string name="video_section">"Video"</string>
     <string name="playback_true_black_letterbox">"Helsvarte striper"</string>
@@ -1961,7 +1961,7 @@
     <string name="debrid_disconnect">"Koble fra"</string>
     <string name="debrid_device_auth_connected">"%1$s er tilkoblet på denne enheten."</string>
     <string name="debrid_device_auth_starting">"Starter sikker innlogging..."</string>
-    <string name="debrid_device_auth_instructions">"Skann QR-koden og skriv inn denne koden for å godkjenne Nuvio."</string>
+    <string name="debrid_device_auth_instructions">"Skann QR-koden og skriv inn denne koden for å godkjenne Notflix."</string>
     <string name="debrid_device_auth_waiting">"Venter på godkjenning..."</string>
     <string name="debrid_device_auth_failed">"Kunne ikke starte innloggingen."</string>
     <string name="debrid_device_auth_missing_configuration">"Denne innloggingsmetoden er ikke satt opp i denne versjonen."</string>
@@ -2067,8 +2067,8 @@
     <string name="qr_login_exchange_failed">"Kunne ikke fullføre QR-innloggingen"</string>
     <string name="trakt_library_source_title">"Bibliotekkilde"</string>
     <string name="trakt_library_source_dialog_title">"Bibliotekkilde"</string>
-    <string name="trakt_library_source_subtitle">"Velg hvilken kilde Nuvio henter Biblioteket fra"</string>
-    <string name="trakt_library_source_nuvio">"Nuvio-bibliotek"</string>
+    <string name="trakt_library_source_subtitle">"Velg hvilken kilde Notflix henter Biblioteket fra"</string>
+    <string name="trakt_library_source_nuvio">"Notflix-bibliotek"</string>
     <string name="trakt_more_like_this_source_title">"Kilde for Mer som dette"</string>
     <string name="trakt_more_like_this_source_dialog_title">"Kilde for Mer som dette"</string>
     <string name="trakt_more_like_this_source_subtitle">"Velg hvor anbefalingene på detaljskjermen og etter avspilling kommer fra"</string>
@@ -2148,7 +2148,7 @@
     <string name="youtube_resolution_failed">"Kunne ikke laste inn YouTube-videoen."</string>
     <string name="p2p_consent_title">"P2P-strømming"</string>
     <string name="settings_p2p_title">"P2P-strømming"</string>
-    <string name="p2p_consent_body">"Denne strømmen bruker node-til-node-teknologi (P2P). Ved å slå på P2P bekrefter og godtar du at:\n\n\u2022 IP-adressen din blir synlig for andre noder i nettverket\n\u2022 Du alene er ansvarlig for innholdet du bruker\n\u2022 Du bekrefter at du har lovlig rett til å strømme innholdet der du befinner deg\n\u2022 Nuvio verken lagrer, distribuerer eller styrer noe P2P-innhold\n\u2022 Nuvio har ikke noe ansvar for juridiske følger av din bruk av P2P-strømming\n\nDu bruker funksjonen helt på egen risiko. P2P kan når som helst slås av i Innstillinger."</string>
+    <string name="p2p_consent_body">"Denne strømmen bruker node-til-node-teknologi (P2P). Ved å slå på P2P bekrefter og godtar du at:\n\n\u2022 IP-adressen din blir synlig for andre noder i nettverket\n\u2022 Du alene er ansvarlig for innholdet du bruker\n\u2022 Du bekrefter at du har lovlig rett til å strømme innholdet der du befinner deg\n\u2022 Notflix verken lagrer, distribuerer eller styrer noe P2P-innhold\n\u2022 Notflix har ikke noe ansvar for juridiske følger av din bruk av P2P-strømming\n\nDu bruker funksjonen helt på egen risiko. P2P kan når som helst slås av i Innstillinger."</string>
     <string name="p2p_consent_enable">"Slå på P2P"</string>
     <string name="settings_p2p_subtitle">"Tillat node-til-node-strømmer (torrent)"</string>
     <string name="settings_p2p_hide_stats_title">"Skjul torrentstatistikk"</string>
@@ -2591,7 +2591,7 @@
     <string name="cd_emoji_option">"Emoji %1$s"</string>
     <string name="cd_trailer_controls">"Trailerkontroller"</string>
     <string name="cd_seek_bar">"Søkelinje"</string>
-    <string name="cd_nuvio_logo">"Nuvio Launcher"</string>
+    <string name="cd_nuvio_logo">"Notflix Launcher"</string>
     <string name="cd_trakt_logo">"Trakt-logo"</string>
     <string name="cd_trakt_qr">"QR for Trakt-aktivering"</string>
     <string name="cd_imdb">"IMDb"</string>
@@ -2729,7 +2729,7 @@
     <string name="collections_editor_tmdb_list_helper">"Eksempel: https://www.themoviedb.org/list/8504994 eller 8504994."</string>
     <string name="collections_editor_tmdb_person_id">"Person-ID"</string>
     <string name="collections_editor_tmdb_person_helper">"Eksempel: https://www.themoviedb.org/person/31-tom-hanks eller 31."</string>
-    <string name="collections_editor_tmdb_title_helper">"Vises som navn på raden/fanen. Står det tomt, lager Nuvio et navn fra kilden."</string>
+    <string name="collections_editor_tmdb_title_helper">"Vises som navn på raden/fanen. Står det tomt, lager Notflix et navn fra kilden."</string>
     <string name="collections_editor_tmdb_quick_genres">"Hurtigvalg for sjangre"</string>
     <string name="collections_editor_tmdb_quick_languages">"Hurtigvalg for språk"</string>
     <string name="collections_editor_tmdb_quick_countries">"Hurtigvalg for land"</string>
@@ -2887,7 +2887,7 @@
     <string name="autoplay_regex_preset_dolby_atmos_dts">"Dolby Atmos / DTS"</string>
     <string name="autoplay_regex_preset_no_cam_ts">"Uten CAM/TS"</string>
     <string name="autoplay_regex_preset_no_remux_hdr">"Uten REMUX/HDR"</string>
-    <string name="playback_player_internal_desc">"Bruk Nuvio Launchers innebygde spiller"</string>
+    <string name="playback_player_internal_desc">"Bruk Notflix Launchers innebygde spiller"</string>
     <string name="player_torrent_peer_info">"%1$d delere · %2$d noder"</string>
     <string name="player_torrent_buffered_status">"%1$s bufret · %2$s · %3$s"</string>
     <string name="player_torrent_status">"%1$s · %2$s"</string>
@@ -2963,9 +2963,9 @@
     <string name="simkl_visit">"Besøk Simkl"</string>
     <string name="simkl_sync_info_action">"Slik virker synkronisering"</string>
     <string name="simkl_sync_info_title">"Slik virker Simkl-synkronisering"</string>
-    <string name="simkl_sync_info_description">"Nuvio sjekker Simkl automatisk høyst én gang hvert %1$d. minutt. Endringer gjort i en annen app eller på Simkls nettsted kan bruke så lang tid før de vises."</string>
+    <string name="simkl_sync_info_description">"Notflix sjekker Simkl automatisk høyst én gang hvert %1$d. minutt. Endringer gjort i en annen app eller på Simkls nettsted kan bruke så lang tid før de vises."</string>
     <string name="simkl_sync_info_activity">"Hver oppdatering sjekker først om Simkl melder om endringer, og laster bare ned det som er nytt. Dette følger Simkls API-regler, sparer data og holder tjenesten stabil."</string>
-    <string name="simkl_sync_info_manual">"Endringer gjort i Nuvio sendes til Simkl med en gang. Bruk Synkroniser nå når du vil at Nuvio skal se etter endringer tidligere."</string>
+    <string name="simkl_sync_info_manual">"Endringer gjort i Notflix sendes til Simkl med en gang. Bruk Synkroniser nå når du vil at Notflix skal se etter endringer tidligere."</string>
     <string name="simkl_sync_info_library_statuses">"Serier i Simkls lister På vent eller Droppet skjules fra Fortsett å se. De forblir skjult så lenge de står i en av listene."</string>
     <string name="simkl_sync_info_docs">"Les Simkls synkroniseringsguide"</string>
     <string name="error_open_browser_failed">"Kunne ikke åpne nettleseren"</string>
@@ -3359,7 +3359,7 @@
     <string name="profile_pin_unlock_action">Lås opp</string>
     <string name="subtitle_on">På</string>
     <string name="livetv_guide_filter_unknown_help">Slå på Ta med ukjente språk i kanalfiltrene for å vise strømmer uten språkmerking.</string>
-    <string name="settings_integrations_subtitle">Sporingskontoene dine og tjenestene Nuvio fungerer med</string>
+    <string name="settings_integrations_subtitle">Sporingskontoene dine og tjenestene Notflix fungerer med</string>
     <string name="profile_subtitle">Administrer brukerprofiler for denne kontoen</string>
     <string name="profile_title">Profiler</string>
     <string name="settings_account_section_subtitle">Kontostatus og synkroniseringsstatus</string>

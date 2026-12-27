@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="setup_vault_about">Mban konfigurimin tënd të Nuvio njësoj në të gjitha pajisjet. Enkriptohet në këtë pajisje para se të ruhet dhe vetëm pajisjet e tua mund ta hapin. Askush tjetër nuk mund ta lexojë, as ne.</string>
+    <string name="setup_vault_about">Mban konfigurimin tënd të Notflix njësoj në të gjitha pajisjet. Enkriptohet në këtë pajisje para se të ruhet dhe vetëm pajisjet e tua mund ta hapin. Askush tjetër nuk mund ta lexojë, as ne.</string>
     <string name="setup_vault_needs_nuvio">Hyr së pari në Nuvio. Kështu gjendet konfigurimi yt i ruajtur.</string>
     <string name="setup_vault_join_title">Mirato këtë pajisje</string>
     <string name="setup_vault_join_body">Në një pajisje që sinkronizohet tashmë, hap Cilësimet, pastaj “%1$s” dhe zgjidh %2$s.</string>

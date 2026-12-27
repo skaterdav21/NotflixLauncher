@@ -3135,7 +3135,7 @@
     <string name="autoplay_fallback_next_source_blocked_by_engine_switch">"इसे इस्तेमाल करने के लिए शुरू होने में त्रुटि पर इंजन का अपने-आप बदलना बंद करें।"</string>
     <string name="player_error_source_startup_timeout">"सोर्स %1$d सेकंड में शुरू नहीं हुआ।"</string>
     <string name="playback_release_decoder_on_background">"बैकग्राउंड में डिकोडर छोड़ें"</string>
-    <string name="playback_release_decoder_on_background_sub">"Nuvio के बैकग्राउंड में जाने पर वीडियो डिकोडर खाली करें। अगर ऐप पर लौटने के बाद प्लेबैक डिकोडर त्रुटि से विफल होता है, तो चालू करें। लौटने पर प्लेयर फिर लोड होता है, स्क्रीनसेवर के बाद भी"</string>
+    <string name="playback_release_decoder_on_background_sub">"Notflix के बैकग्राउंड में जाने पर वीडियो डिकोडर खाली करें। अगर ऐप पर लौटने के बाद प्लेबैक डिकोडर त्रुटि से विफल होता है, तो चालू करें। लौटने पर प्लेयर फिर लोड होता है, स्क्रीनसेवर के बाद भी"</string>
     <string name="playback_chapter_title_title">"चैप्टर का नाम दिखाएँ"</string>
     <string name="playback_chapter_title_sub">"प्रोग्रेस बार के ऊपर मौजूदा चैप्टर का नाम दिखाएँ।"</string>
     <string name="audio_night_mode">"नाइट मोड"</string>
@@ -3349,7 +3349,7 @@
     <string name="vod_downloads_title">"डाउनलोड"</string>
     <string name="youtube_continue_unavailable">"अभी यह YouTube वीडियो नहीं खुल सका।"</string>
     <string name="youtube_settings_continue_watching_on_home">"होम पर देखना जारी रखें"</string>
-    <string name="youtube_settings_continue_watching_on_home_desc">"YouTube पेज पर शुरू किए वीडियो Nuvio की होम स्क्रीन पर अलग पंक्ति में दिखाएँ।"</string>
+    <string name="youtube_settings_continue_watching_on_home_desc">"YouTube पेज पर शुरू किए वीडियो Notflix की होम स्क्रीन पर अलग पंक्ति में दिखाएँ।"</string>
     <string name="ambient_mode_music_subtitle">"बैकग्राउंड में संगीत चलते समय स्क्रीनसेवर शुरू होने दें"</string>
     <string name="ambient_mode_music_title">"संगीत के दौरान स्क्रीनसेवर"</string>
     <string name="youtube_continue_watching">"देखना जारी रखें - nuTube"</string>
@@ -3387,7 +3387,7 @@
     <string name="profile_pin_unlock_action">अनलॉक करें</string>
     <string name="subtitle_on">चालू</string>
     <string name="livetv_guide_filter_unknown_help">भाषा लेबल रहित फ़ीड दिखाने के लिए चैनल फ़िल्टर में \'अज्ञात भाषाएँ शामिल करें\' चालू करें।</string>
-    <string name="settings_integrations_subtitle">आपके ट्रैकिंग खाते और वे सेवाएँ जिनके साथ Nuvio काम करता है</string>
+    <string name="settings_integrations_subtitle">आपके ट्रैकिंग खाते और वे सेवाएँ जिनके साथ Notflix काम करता है</string>
     <string name="profile_subtitle">इस अकाउंट के लिए यूज़र प्रोफाइल मैनेज करें</string>
     <string name="profile_title">प्रोफाइल</string>
     <string name="settings_account_section_subtitle">अकाउंट और सिंक स्थिति।</string>

@@ -161,8 +161,8 @@
     <string name="iptv_guide_epg_unassigned_none">未分配：没有节目单（“自动”会恢复它）</string>
     <string name="iptv_guide_favorites_in_group_one">此分组中有 %1$d 个收藏</string>
     <string name="iptv_guide_favorites_in_group_other">此分组中有 %1$d 个收藏</string>
-    <string name="iptv_guide_find_stream">在 Nuvio 中查找并播放</string>
-    <string name="iptv_guide_find_stream_title">在 Nuvio 中查找并播放“%1$s”</string>
+    <string name="iptv_guide_find_stream">在 Notflix 中查找并播放</string>
+    <string name="iptv_guide_find_stream_title">在 Notflix 中查找并播放“%1$s”</string>
     <string name="iptv_guide_from_guides">来自你的节目单</string>
     <string name="iptv_guide_from_phone">来自手机</string>
     <string name="iptv_guide_from_playlists">来自你的播放列表</string>
@@ -305,7 +305,7 @@
     <string name="iptv_guide_not_in_favorites">该频道已不在你的收藏列表中，因此无法移动。</string>
     <string name="iptv_guide_already_top_favorites">已在收藏的最上方。</string>
     <string name="iptv_guide_already_bottom_favorites">已在收藏的最下方。</string>
-    <string name="iptv_guide_finding_in_nuvio">正在 Nuvio 中查找“%1$s”…</string>
+    <string name="iptv_guide_finding_in_nuvio">正在 Notflix 中查找“%1$s”…</string>
     <string name="iptv_guide_not_in_group">该频道已不在此分组中，因此无法移动。</string>
     <string name="iptv_guide_already_top_group">已在此分组的最上方。</string>
     <string name="iptv_guide_already_bottom_group">已在此分组的最下方。</string>

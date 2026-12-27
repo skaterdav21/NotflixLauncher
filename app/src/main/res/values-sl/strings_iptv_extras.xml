@@ -23,7 +23,7 @@
     <string name="iptv_backup_restored">Varnostna kopija obnovljena. Spremenjeni seznami predvajanja in sporedi se nalagajo.</string>
     <string name="iptv_backup_restore_failed">Te varnostne kopije ni bilo mogoče obnoviti (nima seznamov predvajanja ali sporedov).</string>
     <string name="iptv_backup_restore_confirm_title">Obnoviti to varnostno kopijo?</string>
-    <string name="iptv_backup_restore_confirm_message">Shranjeno %1$s na %2$s. Zamenja nastavitev Nuvio te naprave. Ob vklopljeni sinhronizaciji nastavitev se spremenijo tudi vaši druge naprave.</string>
+    <string name="iptv_backup_restore_confirm_message">Shranjeno %1$s na %2$s. Zamenja nastavitev Notflix te naprave. Ob vklopljeni sinhronizaciji nastavitev se spremenijo tudi vaši druge naprave.</string>
     <string name="iptv_backup_restore_confirm_button">Obnovite</string>
     <string name="iptv_backup_not_a_backup">To ni datoteka varnostne kopije Notflix + IPTV (.nptv).</string>
     <string name="iptv_backup_private_note">Datoteka varnostne kopije vsebuje prijave vaših seznamov predvajanja. Hranite jo na varnem.</string>
@@ -31,7 +31,7 @@
     <string name="iptv_backup_phone_check_tv">Poslano. Za zaključek na televizorju izberite »Obnovite«.</string>
     <string name="iptv_backup_phone_title">Varnostna kopija Notflix + IPTV</string>
     <string name="iptv_backup_phone_save_heading">Shranite varnostno kopijo</string>
-    <string name="iptv_backup_phone_save_text">Shrani nastavitev Nuvio tega televizorja na vaš telefon kot datoteko .nptv.</string>
+    <string name="iptv_backup_phone_save_text">Shrani nastavitev Notflix tega televizorja na vaš telefon kot datoteko .nptv.</string>
     <string name="iptv_backup_phone_save_button">Shranite datoteko varnostne kopije</string>
     <string name="iptv_backup_phone_restore_heading">Obnovite varnostno kopijo</string>
     <string name="iptv_backup_phone_restore_text">Izberite datoteko .nptv za pošiljanje na televizor. Nič se ne spremeni, dokler ne potrdite na televizorju.</string>
@@ -492,7 +492,7 @@
     <string name="iptv_sports_how_early">Kako zgodaj</string>
     <string name="iptv_sports_how_early_hint">Kdaj pride opomnik</string>
     <string name="iptv_sports_auto_switch_game">Samodejno preklopi na tekmo</string>
-    <string name="iptv_sports_auto_switch_game_hint">Ko se sproži opomnik, Nuvio minuto pred začetkom preklopi na tekmo (z 10 sekundami za preklic). Samo dokler je Nuvio odprt. Izbira posamezne tekme na njeni strani ima prednost</string>
+    <string name="iptv_sports_auto_switch_game_hint">Ko se sproži opomnik, Notflix minuto pred začetkom preklopi na tekmo (z 10 sekundami za preklic). Samo dokler je Notflix odprt. Izbira posamezne tekme na njeni strani ima prednost</string>
     <string name="iptv_sports_scoring_alerts">Opozorila o zadetkih za moje ekipe</string>
     <string name="iptv_sports_scoring_alerts_hint">Majhna kartica v kotu, ko ena od vaših ekip zadene, in končni rezultat ob koncu tekme, kjer koli že ste v aplikaciji</string>
     <string name="iptv_sports_find_channels_again">Znova poišči kanale</string>
@@ -986,9 +986,9 @@
     <string name="iptv_multiview_ok_replace_or_retry">OK za zamenjavo ali ponovni poskus tega okna</string>
     <string name="iptv_crash_title_freeze_recovered">Zamrznitev ob zagonu filma odpravljena</string>
     <string name="iptv_crash_title_slow_start">Počasen zagon filma</string>
-    <string name="iptv_crash_title_stopped">Nuvio Launcher se je ustavil</string>
+    <string name="iptv_crash_title_stopped">Notflix Launcher se je ustavil</string>
     <string name="iptv_crash_hint_send_report">Za pošiljanje tega poročila: povežite telefon na isto Wi-Fi omrežje kot ta televizor, skenirajte kodo s kamero telefona, tapnite Kopiraj kratko poročilo in ga prilepite v svoje sporočilo. Ni Wi-Fi-ja? Raje fotografirajte ta zaslon. Za pomikanje uporabite gor/dol.</string>
-    <string name="iptv_crash_page_title">Poročilo o zrušitvi Nuvio Launcher</string>
+    <string name="iptv_crash_page_title">Poročilo o zrušitvi Notflix Launcher</string>
     <string name="iptv_crash_restart_app">Znova zaženi aplikacijo</string>
     <string name="iptv_sports_win_label">ZMAGA</string>
     <string name="iptv_sports_win_chance_short">%1$d%% zmaga</string>

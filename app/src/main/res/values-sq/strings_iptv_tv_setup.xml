@@ -75,7 +75,7 @@
     <string name="load_before_play_title">Ngarko para luajtjes</string>
     <string name="load_before_play_sub">Ngarkon sekondat e para të videos së zgjedhur ndërsa faqja e titullit është e hapur, që të nisë më shpejt kur shtypni Luaj. Përdor pak të dhëna edhe nëse nuk e luani. Kurrë me të dhëna celulare.</string>
     <string name="switch_sources_that_stop_title">"Ndërro burimet që ndalojnë vazhdimisht"</string>
-    <string name="switch_sources_that_stop_sub">"Nëse një burim ngec ose ndalon vazhdimisht ndërsa shikon, Nuvio provon të tjera dhe vazhdon me një më të shpejtë nga i njëjti vend. Nëse burimin e ke zgjedhur vetë, pyet më parë."</string>
+    <string name="switch_sources_that_stop_sub">"Nëse një burim ngec ose ndalon vazhdimisht ndërsa shikon, Notflix provon të tjera dhe vazhdon me një më të shpejtë nga i njëjti vend. Nëse burimin e ke zgjedhur vetë, pyet më parë."</string>
     <string name="source_stops_title">"Ky burim ndalon vazhdimisht"</string>
     <string name="source_stops_body">"Nuk ngarkohet mjaft shpejt. Një burim tjetër mund të luajë më rrjedhshëm, nga i njëjti vend."</string>
     <string name="source_stopped_switched">"Burimi i mëparshëm ndalonte vazhdimisht. Po luhet një tjetër."</string>

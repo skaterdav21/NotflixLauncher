@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="alerts_page_sub">За какво ви известява това устройство, докато Nuvio е затворен.</string>
+    <string name="alerts_page_sub">За какво ви известява това устройство, докато Notflix е затворен.</string>
     <string name="alerts_allow">Разрешаване на известия</string>
-    <string name="alerts_allow_sub">Nuvio търси новини на всеки няколко часа. Тези настройки остават на това устройство.</string>
-    <string name="alerts_blocked">Android блокира известията на Nuvio</string>
+    <string name="alerts_allow_sub">Notflix търси новини на всеки няколко часа. Тези настройки остават на това устройство.</string>
+    <string name="alerts_blocked">Android блокира известията на Notflix</string>
     <string name="alerts_blocked_sub">Отворете настройките на Android и ги разрешете там.</string>
     <string name="alerts_about">За какво да ви известява</string>
     <string name="alerts_episodes_sub">Когато излезе нов епизод на сериал, чиято камбанка сте включили в Календар.</string>
@@ -13,7 +13,7 @@
     <string name="alerts_channels_sub">Изберете за кои канали да получавате известия. Ако не изберете, важат всички.</string>
     <string name="alerts_channels_sign_in">Влезте в nuTube, за да изберете канали.</string>
     <string name="alerts_reminders_sub">Предавания със зададено напомняне и мачове, които скоро започват.</string>
-    <string name="alerts_scores_sub">Голове и крайни резултати на вашите отбори. Може да закъснеят с няколко минути, докато Nuvio е затворен. Спортове с много точки, като баскетбола, изпращат само крайния резултат.</string>
+    <string name="alerts_scores_sub">Голове и крайни резултати на вашите отбори. Може да закъснеят с няколко минути, докато Notflix е затворен. Спортове с много точки, като баскетбола, изпращат само крайния резултат.</string>
     <string name="alerts_scores_hidden">Изключено, докато „Скриване на резултатите“ е включено в настройките за спорт.</string>
     <string name="alerts_recordings">Записи и изтегляния</string>
     <string name="alerts_recordings_sub">Когато някой завърши или се провали.</string>

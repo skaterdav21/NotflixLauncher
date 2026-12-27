@@ -21,7 +21,7 @@
     <string name="button_mapper_x_open_app">"فتح %1$s"</string>
     <string name="button_mapper_x_open_app_missing">"فتح %1$s (غير مثبّت)"</string>
     <string name="button_mapper_x_available_globally">"متاح في كل مكان"</string>
-    <string name="button_mapper_x_available_in_nuvio">"متاح في Nuvio"</string>
+    <string name="button_mapper_x_available_in_nuvio">"متاح في Notflix"</string>
     <string name="button_mapper_x_unverified_remote">"غير مؤكد على جهاز التحكم هذا"</string>
     <string name="button_mapper_x_system_reserved">"محجوز للنظام"</string>
     <string name="button_mapper_x_cat_navigation">"التنقل"</string>
@@ -35,12 +35,12 @@
     <string name="button_mapper_x_configure">"إعداد %1$s"</string>
     <string name="button_mapper_x_key_code_category">"رمز الزر: %1$s • الفئة: %2$s"</string>
     <string name="button_mapper_x_status">"الحالة: %1$s"</string>
-    <string name="button_mapper_x_availability">"متاح في Nuvio: %1$s • متاح في كل مكان: %2$s"</string>
+    <string name="button_mapper_x_availability">"متاح في Notflix: %1$s • متاح في كل مكان: %2$s"</string>
     <string name="button_mapper_x_needs_support">"يتطلب إمكانية الوصول أو دعم البرنامج الثابت"</string>
     <string name="button_mapper_x_save_assignments">"حفظ تعيينات %1$s في مخصّص الأزرار"</string>
     <string name="button_mapper_x_key_code">"الزر %1$d"</string>
     <string name="button_mapper_x_reset_to_default">"إعادة إلى الافتراضي (%1$s)"</string>
-    <string name="button_mapper_x_sec_nuvio_navigation">"التنقل في Nuvio"</string>
+    <string name="button_mapper_x_sec_nuvio_navigation">"التنقل في Notflix"</string>
     <string name="button_mapper_x_sec_launcher">"اللانشر"</string>
     <string name="button_mapper_x_sec_applications">"التطبيقات"</string>
     <string name="button_mapper_x_currently_selected">"المحدد حاليًا: %1$s"</string>
@@ -56,9 +56,9 @@
     <string name="button_mapper_x_mapper_disabled">"مخصّص الأزرار معطّل"</string>
     <string name="button_mapper_x_factory_default">"إعداد المصنع"</string>
     <string name="button_mapper_x_single_double_long">"ضغطة: %1$s • ضغطتان: %2$s • مطوّلة: %3$s"</string>
-    <string name="button_mapper_x_scope_both">"في Nuvio وفي كل مكان"</string>
-    <string name="button_mapper_x_scope_foreground">"فقط أثناء فتح Nuvio"</string>
-    <string name="button_mapper_x_scope_global">"فقط خارج Nuvio (عام)"</string>
+    <string name="button_mapper_x_scope_both">"في Notflix وفي كل مكان"</string>
+    <string name="button_mapper_x_scope_foreground">"فقط أثناء فتح Notflix"</string>
+    <string name="button_mapper_x_scope_global">"فقط خارج Notflix (عام)"</string>
     <string name="button_mapper_x_edit_title">"تعديل %1$s"</string>
     <string name="button_mapper_x_key_code_badge">"الزر %1$d • %2$s"</string>
     <string name="button_mapper_x_cycle">"تبديل بالتتابع"</string>

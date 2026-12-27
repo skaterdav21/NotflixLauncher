@@ -61,7 +61,7 @@
     <string name="usenet_ranking_unmatched">"Tidak ada tingkat kualitas bernama"</string>
     <string name="usenet_ranking_score">"Skor"</string>
     <string name="usenet_ranking_import_export">"Impor / ekspor profil"</string>
-    <string name="usenet_ranking_import_hint">"Bagikan profil Nuvio tanpa kata sandi penyedia atau kunci pengindeks. Impor memuat draf; tinjau lalu Simpan untuk menerapkan."</string>
+    <string name="usenet_ranking_import_hint">"Bagikan profil Notflix tanpa kata sandi penyedia atau kunci pengindeks. Impor memuat draf; tinjau lalu Simpan untuk menerapkan."</string>
     <string name="usenet_ranking_imported">"Profil diimpor sebagai draf. Pratinjau atau Simpan untuk menerapkan."</string>
     <string name="usenet_ranking_enabled">"Diaktifkan"</string>
     <string name="usenet_ranking_all">"Cocokkan semua kondisi"</string>

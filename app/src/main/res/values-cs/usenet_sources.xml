@@ -64,7 +64,7 @@
     <string name="usenet_addon_name_template">"Šablona štítku výsledku"</string>
     <string name="usenet_addon_name_insert_variable">"Vložit proměnnou"</string>
     <string name="usenet_addon_name_preview">"Ukázka: %1$s"</string>
-    <string name="usenet_indexer_variable_custom_name">"Název, který jste zadali v Nuvio"</string>
+    <string name="usenet_indexer_variable_custom_name">"Název, který jste zadali v Notflix"</string>
     <string name="usenet_indexer_variable_name">"Název hlášený indexerem nebo NZBHydra2"</string>
     <string name="usenet_indexer_variable_aggregator">"NZBHydra2, když výsledek dodal on"</string>
     <string name="usenet_indexer_variable_host">"Název hostitele indexeru nebo agregátoru"</string>
@@ -197,9 +197,9 @@
     <string name="usenet_sources_save_error">"Zdroje Usenetu se nepodařilo načíst nebo uložit. Zkontrolujte úložiště zařízení a zkuste to znovu."</string>
     <string name="usenet_user_agent">"User-Agent"</string>
     <string name="usenet_search_user_agent">"User-Agent pro hledání/API"</string>
-    <string name="usenet_search_user_agent_description">"Jak se Nuvio představuje při hledání v indexerech, zjišťování možností a testech připojení. Měňte jen tehdy, když indexer vyžaduje jiný."</string>
+    <string name="usenet_search_user_agent_description">"Jak se Notflix představuje při hledání v indexerech, zjišťování možností a testech připojení. Měňte jen tehdy, když indexer vyžaduje jiný."</string>
     <string name="usenet_download_user_agent">"User-Agent pro stahování NZB"</string>
-    <string name="usenet_download_user_agent_description">"Jak se Nuvio představuje při stahování NZB. Vlastní User-Agent indexeru nebo doplňku má přednost. Měňte jen tehdy, když indexer vyžaduje jiný."</string>
+    <string name="usenet_download_user_agent_description">"Jak se Notflix představuje při stahování NZB. Vlastní User-Agent indexeru nebo doplňku má přednost. Měňte jen tehdy, když indexer vyžaduje jiný."</string>
     <string name="usenet_user_agent_default">"%1$s (výchozí)"</string>
     <string name="usenet_user_agent_invalid">"Použijte prostý text na jednom řádku, nejvýše 256 znaků."</string>
     <string name="usenet_user_agent_global">"Globální nastavení (%1$s)"</string>

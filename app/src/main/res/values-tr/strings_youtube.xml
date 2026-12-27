@@ -218,7 +218,7 @@
     <string name="nutube_settings_device_compatibility">"Oynatma Uyumluluğu"</string>
     <string name="nutube_settings_default_quality">"Başlangıç Kalitesi"</string>
     <string name="nutube_settings_volume_offset">"Ses Düzeyi"</string>
-    <string name="nutube_settings_makes_nutube_quieter_or_louder_than_the_other">"nuTube\'un sesini Nuvio\'nun geri kalanıyla eşitler. Sıfırın altı daha kısıktır."</string>
+    <string name="nutube_settings_makes_nutube_quieter_or_louder_than_the_other">"nuTube\'un sesini Notflix\'nun geri kalanıyla eşitler. Sıfırın altı daha kısıktır."</string>
     <string name="nutube_settings_dearrow">"DeArrow"</string>
     <string name="nutube_settings_community_written_titles_and_thumbnails_in_place_of">"Tıklama tuzağı başlıkları, diğer izleyicilerin yazdığı başlık ve resimlerle değiştirir. Sayfa bir sonraki yüklenişte uygulanır."</string>
     <string name="nutube_settings_better_titles">"Dürüst Başlıklar"</string>

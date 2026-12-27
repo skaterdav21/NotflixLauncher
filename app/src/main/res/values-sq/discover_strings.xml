@@ -31,7 +31,7 @@
     <string name="discover_send_ratings_sub">Jo për mua, pëlqim dhe adhurim shkojnë te Trakt, Simkl dhe MDBList si 3, 7 dhe 10 nga 10. Vlerësimi që ke dhënë vetë te një gjurmues nuk ndryshohet kurrë. Simkl merr vetëm titujt që ke parë.</string>
     <string name="discover_send_ratings_none">Asnjë gjurmues nuk është i lidhur në këtë profil, prandaj ende nuk dërgohet asgjë.</string>
     <string name="discover_use_ratings">Përdor vlerësimet e gjurmuesit tim</string>
-    <string name="discover_use_ratings_sub">Vlerësimet te gjurmuesit bëhen gishta këtu: 9 ose 10 adhurim, 6 deri 8 pëlqim, 1 deri 4 jo për mua. Gishti që shtyp në Nuvio fiton gjithmonë.</string>
+    <string name="discover_use_ratings_sub">Vlerësimet te gjurmuesit bëhen gishta këtu: 9 ose 10 adhurim, 6 deri 8 pëlqim, 1 deri 4 jo për mua. Gishti që shtyp në Notflix fiton gjithmonë.</string>
     <string name="discover_thumb_from">Nga %1$s</string>
     <string name="discover_your_thumbs">Gishtat e tu</string>
     <plurals name="discover_your_thumbs_sub">

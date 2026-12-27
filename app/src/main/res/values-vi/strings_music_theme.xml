@@ -63,6 +63,6 @@
     <string name="music_output_usb">"Âm thanh USB"</string>
     <string name="music_output_wired">"đầu ra có dây"</string>
     <string name="music_output_dock">"đế cắm"</string>
-    <string name="music_notification_title">"Nuvio Music"</string>
+    <string name="music_notification_title">"Notflix Music"</string>
     <string name="music_notification_ready">"Sẵn sàng phát"</string>
 </resources>

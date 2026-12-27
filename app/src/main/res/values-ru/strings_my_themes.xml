@@ -30,6 +30,6 @@
     <string name="my_themes_web_rows">Строки</string>
     <string name="my_themes_web_windows">Окна</string>
     <string name="my_themes_web_glow">Свечение вокруг выделения</string>
-    <string name="my_themes_web_add">Добавить в Nuvio</string>
+    <string name="my_themes_web_add">Добавить в Notflix</string>
     <string name="my_themes_web_save">Сохранить, чтобы поделиться</string>
 </resources>

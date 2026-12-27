@@ -26,7 +26,7 @@
     <string name="touch_thumbs_sub">Prek një titull për ta ndryshuar ose hequr vlerësimin</string>
     <string name="touch_spoiler">Prek për të shfaqur spoilerin.</string>
     <string name="touch_ambient_sub">Mbush ekranin me sfonde kur nuk preket për pak kohë</string>
-    <string name="touch_profile_idle_sub">Kthehet te zgjedhja e profilit kur Nuvio nuk përdoret për pak kohë.</string>
+    <string name="touch_profile_idle_sub">Kthehet te zgjedhja e profilit kur Notflix nuk përdoret për pak kohë.</string>
     <string name="mui_remove_from_top_bar">Hiq nga shiriti i sipërm</string>
     <string name="mui_unpin_league">Hiq fiksimin e %1$s</string>
     <string name="mui_stop_following_league">Ndalo ndjekjen e %1$s</string>

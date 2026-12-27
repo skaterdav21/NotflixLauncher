@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="alerts_page_sub">O czym informuje to urządzenie, gdy Nuvio jest zamknięte.</string>
+    <string name="alerts_page_sub">O czym informuje to urządzenie, gdy Notflix jest zamknięte.</string>
     <string name="alerts_allow">Zezwalaj na powiadomienia</string>
-    <string name="alerts_allow_sub">Nuvio szuka nowości co kilka godzin. Te wybory zostają na tym urządzeniu.</string>
-    <string name="alerts_blocked">Android blokuje powiadomienia Nuvio</string>
+    <string name="alerts_allow_sub">Notflix szuka nowości co kilka godzin. Te wybory zostają na tym urządzeniu.</string>
+    <string name="alerts_blocked">Android blokuje powiadomienia Notflix</string>
     <string name="alerts_blocked_sub">Otwórz ustawienia Androida i zezwól na nie.</string>
     <string name="alerts_about">O czym informować</string>
     <string name="alerts_episodes_sub">Gdy wyjdzie nowy odcinek serialu, którego dzwonek włączono w sekcji Kalendarz.</string>
@@ -13,7 +13,7 @@
     <string name="alerts_channels_sub">Wybierz kanały, o których chcesz wiedzieć. Brak wyboru oznacza wszystkie.</string>
     <string name="alerts_channels_sign_in">Zaloguj się do nuTube, aby wybrać kanały.</string>
     <string name="alerts_reminders_sub">Programy z ustawionym przypomnieniem i mecze, które zaraz się zaczną.</string>
-    <string name="alerts_scores_sub">Gole i wyniki końcowe twoich drużyn. Gdy Nuvio jest zamknięte, mogą przyjść kilka minut później. Sporty z wieloma punktami, jak koszykówka, wysyłają tylko wynik końcowy.</string>
+    <string name="alerts_scores_sub">Gole i wyniki końcowe twoich drużyn. Gdy Notflix jest zamknięte, mogą przyjść kilka minut później. Sporty z wieloma punktami, jak koszykówka, wysyłają tylko wynik końcowy.</string>
     <string name="alerts_scores_hidden">Wyłączone, dopóki w ustawieniach sportu włączone jest „Ukryj wyniki”.</string>
     <string name="alerts_recordings">Nagrania i pobrane pliki</string>
     <string name="alerts_recordings_sub">Gdy któreś się zakończy lub nie powiedzie.</string>

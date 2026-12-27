@@ -3518,7 +3518,7 @@
     <string name="vod_downloads_title">"التنزيلات"</string>
     <string name="youtube_continue_unavailable">"تعذر فتح فيديو YouTube هذا الآن."</string>
     <string name="youtube_settings_continue_watching_on_home">"متابعة المشاهدة في الرئيسية"</string>
-    <string name="youtube_settings_continue_watching_on_home_desc">"إظهار الفيديوهات التي بدأتها في صفحة YouTube في صف خاص على الشاشة الرئيسية لـ Nuvio."</string>
+    <string name="youtube_settings_continue_watching_on_home_desc">"إظهار الفيديوهات التي بدأتها في صفحة YouTube في صف خاص على الشاشة الرئيسية لـ Notflix."</string>
     <string name="ambient_mode_music_subtitle">"السماح لشاشة التوقف بالبدء أثناء تشغيل الموسيقى في الخلفية"</string>
     <string name="ambient_mode_music_title">"شاشة التوقف أثناء الموسيقى"</string>
     <string name="youtube_continue_watching">"متابعة المشاهدة - nuTube"</string>
@@ -3558,7 +3558,7 @@
     <string name="profile_pin_unlock_action">إلغاء القفل</string>
     <string name="subtitle_on">تشغيل</string>
     <string name="livetv_guide_filter_unknown_help">فعّل «تضمين اللغات غير المعروفة» في مرشحات القنوات لعرض البث دون تسمية لغة.</string>
-    <string name="settings_integrations_subtitle">حسابات التتبّع الخاصة بك والخدمات التي يعمل معها Nuvio</string>
+    <string name="settings_integrations_subtitle">حسابات التتبّع الخاصة بك والخدمات التي يعمل معها Notflix</string>
     <string name="profile_subtitle">إدارة ملفات المستخدمين لهذا الحساب</string>
     <string name="profile_title">الملفات الشخصية</string>
     <string name="settings_account_section_subtitle">الحساب وحالة المزامنة</string>

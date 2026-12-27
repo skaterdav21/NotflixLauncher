@@ -20,7 +20,7 @@
     <string name="button_mapper_x_open_app">"Άνοιγμα %1$s"</string>
     <string name="button_mapper_x_open_app_missing">"Άνοιγμα %1$s (δεν είναι εγκατεστημένο)"</string>
     <string name="button_mapper_x_available_globally">"Διαθέσιμο παντού"</string>
-    <string name="button_mapper_x_available_in_nuvio">"Διαθέσιμο στο Nuvio"</string>
+    <string name="button_mapper_x_available_in_nuvio">"Διαθέσιμο στο Notflix"</string>
     <string name="button_mapper_x_unverified_remote">"Μη επαληθευμένο σε αυτό το τηλεχειριστήριο"</string>
     <string name="button_mapper_x_system_reserved">"Δεσμευμένο από το σύστημα"</string>
     <string name="button_mapper_x_cat_navigation">"Πλοήγηση"</string>
@@ -34,12 +34,12 @@
     <string name="button_mapper_x_configure">"Ρύθμιση %1$s"</string>
     <string name="button_mapper_x_key_code_category">"Κωδικός πλήκτρου: %1$s • Κατηγορία: %2$s"</string>
     <string name="button_mapper_x_status">"Κατάσταση: %1$s"</string>
-    <string name="button_mapper_x_availability">"Διαθέσιμο στο Nuvio: %1$s • Διαθέσιμο παντού: %2$s"</string>
+    <string name="button_mapper_x_availability">"Διαθέσιμο στο Notflix: %1$s • Διαθέσιμο παντού: %2$s"</string>
     <string name="button_mapper_x_needs_support">"Απαιτεί προσβασιμότητα ή υποστήριξη υλικολογισμικού"</string>
     <string name="button_mapper_x_save_assignments">"Αποθήκευση αναθέσεων του %1$s στην αντιστοίχιση κουμπιών"</string>
     <string name="button_mapper_x_key_code">"Πλήκτρο %1$d"</string>
     <string name="button_mapper_x_reset_to_default">"Επαναφορά στην προεπιλογή (%1$s)"</string>
-    <string name="button_mapper_x_sec_nuvio_navigation">"Πλοήγηση Nuvio"</string>
+    <string name="button_mapper_x_sec_nuvio_navigation">"Πλοήγηση Notflix"</string>
     <string name="button_mapper_x_sec_launcher">"Εκκινητής"</string>
     <string name="button_mapper_x_sec_applications">"Εφαρμογές"</string>
     <string name="button_mapper_x_currently_selected">"Τρέχουσα επιλογή: %1$s"</string>
@@ -55,9 +55,9 @@
     <string name="button_mapper_x_mapper_disabled">"Η αντιστοίχιση είναι ανενεργή"</string>
     <string name="button_mapper_x_factory_default">"Εργοστασιακή προεπιλογή"</string>
     <string name="button_mapper_x_single_double_long">"Απλό: %1$s • Διπλό: %2$s • Παρατεταμένο: %3$s"</string>
-    <string name="button_mapper_x_scope_both">"Στο Nuvio και παντού"</string>
-    <string name="button_mapper_x_scope_foreground">"Μόνο όταν το Nuvio είναι ανοιχτό"</string>
-    <string name="button_mapper_x_scope_global">"Μόνο εκτός Nuvio (καθολικά)"</string>
+    <string name="button_mapper_x_scope_both">"Στο Notflix και παντού"</string>
+    <string name="button_mapper_x_scope_foreground">"Μόνο όταν το Notflix είναι ανοιχτό"</string>
+    <string name="button_mapper_x_scope_global">"Μόνο εκτός Notflix (καθολικά)"</string>
     <string name="button_mapper_x_edit_title">"Επεξεργασία %1$s"</string>
     <string name="button_mapper_x_key_code_badge">"Πλήκτρο %1$d • %2$s"</string>
     <string name="button_mapper_x_cycle">"Εναλλαγή"</string>

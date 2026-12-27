@@ -161,8 +161,8 @@
     <string name="iptv_guide_epg_unassigned_none">Niet toegewezen: geen gids (Automatisch zet het terug)</string>
     <string name="iptv_guide_favorites_in_group_one">%1$d favoriet in deze groep</string>
     <string name="iptv_guide_favorites_in_group_other">%1$d favorieten in deze groep</string>
-    <string name="iptv_guide_find_stream">Zoeken &amp; streamen in Nuvio</string>
-    <string name="iptv_guide_find_stream_title">Zoek &amp; stream \"%1$s\" in Nuvio</string>
+    <string name="iptv_guide_find_stream">Zoeken &amp; streamen in Notflix</string>
+    <string name="iptv_guide_find_stream_title">Zoek &amp; stream \"%1$s\" in Notflix</string>
     <string name="iptv_guide_from_guides">Uit je gidsen</string>
     <string name="iptv_guide_from_phone">Van telefoon</string>
     <string name="iptv_guide_from_playlists">Uit je playlists</string>
@@ -305,7 +305,7 @@
     <string name="iptv_guide_not_in_favorites">Die zender staat niet meer in je favorietenlijst, dus hij kan niet worden verplaatst.</string>
     <string name="iptv_guide_already_top_favorites">Al bovenaan Favorieten.</string>
     <string name="iptv_guide_already_bottom_favorites">Al onderaan Favorieten.</string>
-    <string name="iptv_guide_finding_in_nuvio">\"%1$s\" zoeken in Nuvio…</string>
+    <string name="iptv_guide_finding_in_nuvio">\"%1$s\" zoeken in Notflix…</string>
     <string name="iptv_guide_not_in_group">Die zender staat niet meer in deze groep, dus hij kan niet worden verplaatst.</string>
     <string name="iptv_guide_already_top_group">Al bovenaan deze groep.</string>
     <string name="iptv_guide_already_bottom_group">Al onderaan deze groep.</string>

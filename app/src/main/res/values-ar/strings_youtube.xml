@@ -218,7 +218,7 @@
     <string name="nutube_settings_device_compatibility">"توافق التشغيل"</string>
     <string name="nutube_settings_default_quality">"جودة البداية"</string>
     <string name="nutube_settings_volume_offset">"شدة الصوت"</string>
-    <string name="nutube_settings_makes_nutube_quieter_or_louder_than_the_other">"يوازن صوت nuTube مع بقية Nuvio. ما دون الصفر أخفض."</string>
+    <string name="nutube_settings_makes_nutube_quieter_or_louder_than_the_other">"يوازن صوت nuTube مع بقية Notflix. ما دون الصفر أخفض."</string>
     <string name="nutube_settings_dearrow">"DeArrow"</string>
     <string name="nutube_settings_community_written_titles_and_thumbnails_in_place_of">"يستبدل العناوين والصور المضللة بأخرى كتبها مشاهدون آخرون. يسري عند تحميل الصفحة التالية."</string>
     <string name="nutube_settings_better_titles">"عناوين صادقة"</string>

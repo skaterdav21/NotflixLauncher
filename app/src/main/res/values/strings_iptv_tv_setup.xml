@@ -6,7 +6,7 @@
     <string name="load_before_play_title">Load Before Play</string>
     <string name="load_before_play_sub">Loads the first seconds of the picked video while its title page is open, so it starts sooner when you press Play. Uses some data even if you don\'t play it. Never on mobile data.</string>
     <string name="switch_sources_that_stop_title">Switch Sources That Keep Stopping</string>
-    <string name="switch_sources_that_stop_sub">If a source stands still or keeps stopping while you watch, Nuvio tests other sources and goes on with a faster one from the same place. For a source you picked yourself, it asks first.</string>
+    <string name="switch_sources_that_stop_sub">If a source stands still or keeps stopping while you watch, Notflix tests other sources and goes on with a faster one from the same place. For a source you picked yourself, it asks first.</string>
     <string name="source_stops_title">This Source Keeps Stopping</string>
     <string name="source_stops_body">It isn\'t loading fast enough. Another source may play more smoothly, from the same place.</string>
     <string name="source_stopped_switched">The last source kept stopping. Playing another one.</string>

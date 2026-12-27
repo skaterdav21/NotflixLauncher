@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="setup_vault_about">Utrzymuje tę samą konfigurację Nuvio na wszystkich Twoich urządzeniach. Jest szyfrowana na tym urządzeniu przed zapisaniem i mogą ją otworzyć tylko Twoje urządzenia. Nikt inny jej nie odczyta, nawet my.</string>
+    <string name="setup_vault_about">Utrzymuje tę samą konfigurację Notflix na wszystkich Twoich urządzeniach. Jest szyfrowana na tym urządzeniu przed zapisaniem i mogą ją otworzyć tylko Twoje urządzenia. Nikt inny jej nie odczyta, nawet my.</string>
     <string name="setup_vault_needs_nuvio">Najpierw zaloguj się do Nuvio. Dzięki temu znajdziemy Twoją zapisaną konfigurację.</string>
     <string name="setup_vault_join_title">Zatwierdź to urządzenie</string>
     <string name="setup_vault_join_body">Na urządzeniu, które już się synchronizuje, otwórz Ustawienia, potem „%1$s” i wybierz %2$s.</string>

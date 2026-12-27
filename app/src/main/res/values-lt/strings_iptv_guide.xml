@@ -161,8 +161,8 @@
     <string name="iptv_guide_epg_unassigned_none">Nepriskirta: nėra programos (Automatinis grąžina)</string>
     <string name="iptv_guide_favorites_in_group_one">%1$d mėgstamas šioje grupėje</string>
     <string name="iptv_guide_favorites_in_group_other">%1$d mėgstami šioje grupėje</string>
-    <string name="iptv_guide_find_stream">Rasti ir transliuoti Nuvio</string>
-    <string name="iptv_guide_find_stream_title">Rasti ir transliuoti „%1$s“ Nuvio</string>
+    <string name="iptv_guide_find_stream">Rasti ir transliuoti Notflix</string>
+    <string name="iptv_guide_find_stream_title">Rasti ir transliuoti „%1$s“ Notflix</string>
     <string name="iptv_guide_from_guides">Iš jūsų programų</string>
     <string name="iptv_guide_from_phone">Iš telefono</string>
     <string name="iptv_guide_from_playlists">Iš jūsų grojaraščių</string>
@@ -305,7 +305,7 @@
     <string name="iptv_guide_not_in_favorites">Šio kanalo jūsų mėgstamų sąraše daugiau nėra, todėl jo negalima perkelti.</string>
     <string name="iptv_guide_already_top_favorites">Jau mėgstamų viršuje.</string>
     <string name="iptv_guide_already_bottom_favorites">Jau mėgstamų apačioje.</string>
-    <string name="iptv_guide_finding_in_nuvio">Ieškoma „%1$s“ Nuvio…</string>
+    <string name="iptv_guide_finding_in_nuvio">Ieškoma „%1$s“ Notflix…</string>
     <string name="iptv_guide_not_in_group">Šio kanalo šioje grupėje daugiau nėra, todėl jo negalima perkelti.</string>
     <string name="iptv_guide_already_top_group">Jau šios grupės viršuje.</string>
     <string name="iptv_guide_already_bottom_group">Jau šios grupės apačioje.</string>

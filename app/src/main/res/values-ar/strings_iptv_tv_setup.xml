@@ -83,7 +83,7 @@
     <string name="load_before_play_title">التحميل قبل التشغيل</string>
     <string name="load_before_play_sub">يحمّل الثواني الأولى من الفيديو المختار أثناء فتح صفحة العنوان، ليبدأ أسرع عند الضغط على تشغيل. يستهلك بعض البيانات حتى إن لم تشغّله. لا يعمل أبدًا على بيانات الجوال.</string>
     <string name="switch_sources_that_stop_title">"تبديل المصادر التي تتوقف باستمرار"</string>
-    <string name="switch_sources_that_stop_sub">"إذا توقف مصدر أو تكرر توقفه أثناء المشاهدة، يختبر Nuvio مصادر أخرى ويتابع بمصدر أسرع من الموضع نفسه. وإذا كنت قد اخترت المصدر بنفسك، يسألك أولاً."</string>
+    <string name="switch_sources_that_stop_sub">"إذا توقف مصدر أو تكرر توقفه أثناء المشاهدة، يختبر Notflix مصادر أخرى ويتابع بمصدر أسرع من الموضع نفسه. وإذا كنت قد اخترت المصدر بنفسك، يسألك أولاً."</string>
     <string name="source_stops_title">"هذا المصدر يتوقف باستمرار"</string>
     <string name="source_stops_body">"لا يُحمَّل بالسرعة الكافية. قد يعمل مصدر آخر بسلاسة أكبر، من الموضع نفسه."</string>
     <string name="source_stopped_switched">"كان المصدر السابق يتوقف باستمرار. يجري تشغيل مصدر آخر."</string>

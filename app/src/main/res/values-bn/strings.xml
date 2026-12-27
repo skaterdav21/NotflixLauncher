@@ -3224,7 +3224,7 @@
     <string name="vod_downloads_title">"ডাউনলোড"</string>
     <string name="youtube_continue_unavailable">"এই YouTube ভিডিওটি এখন খোলা যায়নি।"</string>
     <string name="youtube_settings_continue_watching_on_home">"হোমে কন্টিনিউ ওয়াচিং"</string>
-    <string name="youtube_settings_continue_watching_on_home_desc">"YouTube পেজে শুরু করা ভিডিও Nuvio-র হোম স্ক্রিনে আলাদা সারিতে দেখান।"</string>
+    <string name="youtube_settings_continue_watching_on_home_desc">"YouTube পেজে শুরু করা ভিডিও Notflix-র হোম স্ক্রিনে আলাদা সারিতে দেখান।"</string>
     <string name="ambient_mode_music_subtitle">"ব্যাকগ্রাউন্ডে গান বাজার সময় স্ক্রিনসেভার চালু হতে দিন"</string>
     <string name="ambient_mode_music_title">"গান চলাকালে স্ক্রিনসেভার"</string>
     <string name="youtube_continue_watching">"কন্টিনিউ ওয়াচিং - nuTube"</string>
@@ -3264,7 +3264,7 @@
     <string name="profile_pin_unlock_action">আনলক করুন</string>
     <string name="subtitle_on">চালু</string>
     <string name="livetv_guide_filter_unknown_help">ভাষার লেবেল ছাড়া ফিড দেখতে চ্যানেল ফিল্টারে \'অজানা ভাষা অন্তর্ভুক্ত করুন\' চালু করুন।</string>
-    <string name="settings_integrations_subtitle">আপনার ট্র্যাকিং অ্যাকাউন্ট এবং যেসব পরিষেবার সাথে Nuvio কাজ করে</string>
+    <string name="settings_integrations_subtitle">আপনার ট্র্যাকিং অ্যাকাউন্ট এবং যেসব পরিষেবার সাথে Notflix কাজ করে</string>
     <string name="profile_subtitle">এই অ্যাকাউন্টের জন্য ইউজার প্রোফাইলগুলো ম্যানেজ করুন</string>
     <string name="profile_title">প্রোফাইল</string>
     <string name="settings_account_section_subtitle">অ্যাকাউন্ট এবং সিঙ্ক স্থিতি</string>

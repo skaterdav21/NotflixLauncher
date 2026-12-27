@@ -47,10 +47,10 @@
     <string name="iptv_status_sync_too_big">"Vaše Live TV podešavanje je preveliko za čuvanje u oblaku."</string>
     <string name="iptv_status_sync_unreachable">"Nije moguće doći do sinhronizacije. Pokušaće ponovo."</string>
     <string name="iptv_setup_sync_heading">"Sinhronizacija podešavanja"</string>
-    <string name="iptv_setup_sync_keep_question">"Zadržati Nuvio podešavanje na svim vašim uređajima?"</string>
+    <string name="iptv_setup_sync_keep_question">"Zadržati Notflix podešavanje na svim vašim uređajima?"</string>
     <string name="iptv_setup_sync_save">"Sačuvaj moje podešavanje"</string>
     <string name="iptv_setup_sync_not_now">"Ne sada"</string>
-    <string name="iptv_setup_sync_saved_title">"Imate sačuvano Nuvio podešavanje"</string>
+    <string name="iptv_setup_sync_saved_title">"Imate sačuvano Notflix podešavanje"</string>
     <string name="iptv_setup_sync_saved_body">"Ovaj uređaj takođe ima svoje podešavanje. Kombinovanje zadržava plejliste i vodiče iz oba. Korišćenje sačuvanog podešavanja zamenjuje ono što je na ovom uređaju."</string>
     <string name="iptv_setup_sync_combine">"Kombinuj oba"</string>
     <string name="iptv_setup_sync_use_saved">"Koristi sačuvano podešavanje"</string>

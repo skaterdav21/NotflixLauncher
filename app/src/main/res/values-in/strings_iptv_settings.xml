@@ -545,9 +545,9 @@
     <string name="iptv_settings_google_drive_sync_needs_to_be_set_up">"Sinkronisasi Google Drive harus disiapkan oleh pembuat aplikasi ini."</string>
     <string name="iptv_settings_your_playlists_guides_favorites_hidden_channels_and_live">"Playlist, panduan, favorit, saluran tersembunyi, dan pengaturan Live TV disimpan di Google Drive Anda sendiri, di folder aplikasi pribadi yang hanya bisa dilihat aplikasi ini. Tidak ada yang disimpan di tempat lain."</string>
     <string name="iptv_settings_connect_google_drive">"Hubungkan Google Drive"</string>
-    <string name="iptv_settings_keeps_your_live_tv_setup_the_same_on">"Menjaga penyiapan Nuvio sama di setiap TV, memakai Google Drive Anda sendiri. Masuk dengan kode di ponsel."</string>
+    <string name="iptv_settings_keeps_your_live_tv_setup_the_same_on">"Menjaga penyiapan Notflix sama di setiap TV, memakai Google Drive Anda sendiri. Masuk dengan kode di ponsel."</string>
     <string name="iptv_settings_account_2">"Akun"</string>
-    <string name="iptv_settings_the_google_account_your_live_tv_setup_is">"Akun Google tempat penyiapan Nuvio disimpan"</string>
+    <string name="iptv_settings_the_google_account_your_live_tv_setup_is">"Akun Google tempat penyiapan Notflix disimpan"</string>
     <string name="iptv_settings_connected">"Terhubung"</string>
     <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"Hentikan sinkronisasi di perangkat ini (cadangan tetap ada di Drive)"</string>
     <string name="iptv_settings_sign_in_to_nuvio_to_use_it">"Masuk ke Notflix untuk menggunakannya"</string>
@@ -821,7 +821,7 @@
     <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Isi aplikasi, urutannya di menu samping, dan halaman yang terbuka pertama. Halaman yang nonaktif tidak tampil di mana pun."</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"OK menyalakan atau mematikan halaman. Panah memindahkannya ke atas atau bawah di menu."</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"Nonaktif: Pengaturan hilang dari menu samping. Roda gigi di atas Beranda tetap membukanya."</string>
-    <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Garis tipis antara halaman Nuvio dan halaman Live TV. Nonaktif: jarak antarhalaman sedikit lebih rapat."</string>
+    <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Garis tipis antara halaman Notflix dan halaman Live TV. Nonaktif: jarak antarhalaman sedikit lebih rapat."</string>
     <string name="iptv_side_menu_when_your_shows_new_episodes_and_your_movies">"Kapan episode baru serial dan film Anda dirilis (serial dengan lonceng aktif, Pustaka Anda, dan yang sedang Anda tonton)"</string>
     <string name="iptv_side_menu_ok_on_an_episode_that_s_in_your">"OK pada episode yang ada di panduan Live TV membuka opsi Live TV-nya (tonton, rekam, ingatkan) atau halaman acaranya"</string>
     <string name="iptv_guide_gear_poster">"Poster"</string>
@@ -918,7 +918,7 @@
     <string name="iptv_settings_pages">"Halaman"</string>
     <string name="iptv_settings_pages_subtitle">"OK mengaktifkan/menonaktifkan halaman. Panah memindahkannya ke atas atau bawah menu. Pengaturan selalu tetap di bawah."</string>
     <string name="iptv_settings_line_above_live_tv">"Garis di Atas Live TV"</string>
-    <string name="iptv_settings_line_above_live_tv_subtitle">"Garis tipis antara halaman Nuvio dan halaman Live TV."</string>
+    <string name="iptv_settings_line_above_live_tv_subtitle">"Garis tipis antara halaman Notflix dan halaman Live TV."</string>
     <string name="iptv_settings_shrink_the_menu_to_fit">"Kecilkan Menu agar Muat"</string>
     <string name="iptv_settings_shrink_the_menu_to_fit_subtitle">"Saat halaman lebih banyak daripada yang muat di layar, menu jadi sedikit lebih kecil agar semuanya tampil tanpa menggulir. Mati: menu digulir."</string>
     <string name="iptv_settings_put_back_the_usual_order">"Kembalikan Urutan Biasa"</string>

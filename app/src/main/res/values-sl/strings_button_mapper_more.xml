@@ -17,7 +17,7 @@
     <string name="button_mapper_x_open_app">"Odpri %1$s"</string>
     <string name="button_mapper_x_open_app_missing">"Odpri %1$s (ni nameščeno)"</string>
     <string name="button_mapper_x_available_globally">"Na voljo povsod"</string>
-    <string name="button_mapper_x_available_in_nuvio">"Na voljo v Nuvio"</string>
+    <string name="button_mapper_x_available_in_nuvio">"Na voljo v Notflix"</string>
     <string name="button_mapper_x_unverified_remote">"Ni preverjeno na tem daljincu"</string>
     <string name="button_mapper_x_system_reserved">"Rezervirano za sistem"</string>
     <string name="button_mapper_x_cat_navigation">"Krmarjenje"</string>
@@ -31,12 +31,12 @@
     <string name="button_mapper_x_configure">"Nastavi %1$s"</string>
     <string name="button_mapper_x_key_code_category">"Koda tipke: %1$s • Kategorija: %2$s"</string>
     <string name="button_mapper_x_status">"Stanje: %1$s"</string>
-    <string name="button_mapper_x_availability">"Na voljo v Nuvio: %1$s • Na voljo povsod: %2$s"</string>
+    <string name="button_mapper_x_availability">"Na voljo v Notflix: %1$s • Na voljo povsod: %2$s"</string>
     <string name="button_mapper_x_needs_support">"Potrebna je dostopnost / podpora vdelane programske opreme"</string>
     <string name="button_mapper_x_save_assignments">"Shrani dejanja za %1$s v razporeditev gumbov"</string>
     <string name="button_mapper_x_key_code">"Koda tipke %1$d"</string>
     <string name="button_mapper_x_reset_to_default">"Ponastavi na privzeto (%1$s)"</string>
-    <string name="button_mapper_x_sec_nuvio_navigation">"Krmarjenje v Nuvio"</string>
+    <string name="button_mapper_x_sec_nuvio_navigation">"Krmarjenje v Notflix"</string>
     <string name="button_mapper_x_sec_launcher">"Zaganjalnik"</string>
     <string name="button_mapper_x_sec_applications">"Aplikacije"</string>
     <string name="button_mapper_x_currently_selected">"Trenutno izbrano: %1$s"</string>
@@ -52,9 +52,9 @@
     <string name="button_mapper_x_mapper_disabled">"Razporeditev je izklopljena"</string>
     <string name="button_mapper_x_factory_default">"Tovarniško privzeto"</string>
     <string name="button_mapper_x_single_double_long">"Enkrat: %1$s • Dvakrat: %2$s • Dolgo: %3$s"</string>
-    <string name="button_mapper_x_scope_both">"V Nuvio in povsod"</string>
-    <string name="button_mapper_x_scope_foreground">"Samo, ko je Nuvio odprt"</string>
-    <string name="button_mapper_x_scope_global">"Samo zunaj Nuvio (povsod)"</string>
+    <string name="button_mapper_x_scope_both">"V Notflix in povsod"</string>
+    <string name="button_mapper_x_scope_foreground">"Samo, ko je Notflix odprt"</string>
+    <string name="button_mapper_x_scope_global">"Samo zunaj Notflix (povsod)"</string>
     <string name="button_mapper_x_edit_title">"Uredi %1$s"</string>
     <string name="button_mapper_x_key_code_badge">"Koda tipke %1$d • %2$s"</string>
     <string name="button_mapper_x_cycle">"Preklapljaj"</string>

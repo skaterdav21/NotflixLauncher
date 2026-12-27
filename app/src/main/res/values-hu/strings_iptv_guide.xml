@@ -161,8 +161,8 @@
     <string name="iptv_guide_epg_unassigned_none">Nincs hozzárendelve: nincs műsorújság (az Automatikus visszaállítja)</string>
     <string name="iptv_guide_favorites_in_group_one">%1$d kedvenc ebben a csoportban</string>
     <string name="iptv_guide_favorites_in_group_other">%1$d kedvenc ebben a csoportban</string>
-    <string name="iptv_guide_find_stream">Keresés és streamelés a Nuvio-ban</string>
-    <string name="iptv_guide_find_stream_title">„%1$s” keresése és streamelése a Nuvio-ban</string>
+    <string name="iptv_guide_find_stream">Keresés és streamelés a Notflix-ban</string>
+    <string name="iptv_guide_find_stream_title">„%1$s” keresése és streamelése a Notflix-ban</string>
     <string name="iptv_guide_from_guides">A műsoraidból</string>
     <string name="iptv_guide_from_phone">Telefonról</string>
     <string name="iptv_guide_from_playlists">A lejátszási listáidból</string>
@@ -305,7 +305,7 @@
     <string name="iptv_guide_not_in_favorites">Ez a csatorna már nincs a Kedvencek listádban, ezért nem mozgatható.</string>
     <string name="iptv_guide_already_top_favorites">Már a Kedvencek tetején van.</string>
     <string name="iptv_guide_already_bottom_favorites">Már a Kedvencek alján van.</string>
-    <string name="iptv_guide_finding_in_nuvio">„%1$s” keresése a Nuvio-ban…</string>
+    <string name="iptv_guide_finding_in_nuvio">„%1$s” keresése a Notflix-ban…</string>
     <string name="iptv_guide_not_in_group">Ez a csatorna már nincs ebben a csoportban, ezért nem mozgatható.</string>
     <string name="iptv_guide_already_top_group">Már ennek a csoportnak a tetején van.</string>
     <string name="iptv_guide_already_bottom_group">Már ennek a csoportnak az alján van.</string>

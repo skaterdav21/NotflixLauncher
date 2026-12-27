@@ -75,7 +75,7 @@
     <string name="load_before_play_title">Laden vóór afspelen</string>
     <string name="load_before_play_sub">Laadt de eerste seconden van de gekozen video terwijl de titelpagina open is, zodat hij sneller start als je op Afspelen drukt. Gebruikt wat data, ook als je hem niet afspeelt. Nooit via mobiele data.</string>
     <string name="switch_sources_that_stop_title">"Bronnen die steeds stoppen wisselen"</string>
-    <string name="switch_sources_that_stop_sub">"Als een bron tijdens het kijken blijft hangen of steeds stopt, test Nuvio andere bronnen en gaat het verder met een snellere vanaf dezelfde plek. Heb je de bron zelf gekozen, dan vraagt het dat eerst."</string>
+    <string name="switch_sources_that_stop_sub">"Als een bron tijdens het kijken blijft hangen of steeds stopt, test Notflix andere bronnen en gaat het verder met een snellere vanaf dezelfde plek. Heb je de bron zelf gekozen, dan vraagt het dat eerst."</string>
     <string name="source_stops_title">"Deze bron stopt steeds"</string>
     <string name="source_stops_body">"De bron laadt niet snel genoeg. Een andere bron speelt misschien vloeiender af, vanaf dezelfde plek."</string>
     <string name="source_stopped_switched">"De vorige bron stopte steeds. Er wordt een andere afgespeeld."</string>

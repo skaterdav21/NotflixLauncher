@@ -23,7 +23,7 @@
     <string name="iptv_backup_restored">"Yedek geri yüklendi. Değişen listeler ve rehberler yükleniyor."</string>
     <string name="iptv_backup_restore_failed">"Bu yedek geri yüklenemedi (içinde liste veya rehber yok)."</string>
     <string name="iptv_backup_restore_confirm_title">"Bu yedek geri yüklensin mi?"</string>
-    <string name="iptv_backup_restore_confirm_message">"%1$s tarihinde %2$s üzerinde kaydedildi. Bu cihazın Nuvio kurulumunun yerine geçer. Setup Sync açıksa diğer cihazlarınız da değişir."</string>
+    <string name="iptv_backup_restore_confirm_message">"%1$s tarihinde %2$s üzerinde kaydedildi. Bu cihazın Notflix kurulumunun yerine geçer. Setup Sync açıksa diğer cihazlarınız da değişir."</string>
     <string name="iptv_backup_restore_confirm_button">"Geri yükle"</string>
     <string name="iptv_backup_not_a_backup">"Bu bir Notflix + IPTV yedek dosyası (.nptv) değil."</string>
     <string name="iptv_backup_private_note">"Yedek dosyası liste girişlerinizi içerir. Gizli tutun."</string>
@@ -31,7 +31,7 @@
     <string name="iptv_backup_phone_check_tv">"Gönderildi. Bitirmek için TV'de Geri yükle'yi seçin."</string>
     <string name="iptv_backup_phone_title">"Notflix + IPTV yedeği"</string>
     <string name="iptv_backup_phone_save_heading">"Yedek kaydet"</string>
-    <string name="iptv_backup_phone_save_text">"Bu TV'nin Nuvio kurulumunu telefonunuza .nptv dosyası olarak kaydeder."</string>
+    <string name="iptv_backup_phone_save_text">"Bu TV'nin Notflix kurulumunu telefonunuza .nptv dosyası olarak kaydeder."</string>
     <string name="iptv_backup_phone_save_button">"Yedek dosyasını kaydet"</string>
     <string name="iptv_backup_phone_restore_heading">"Yedeği geri yükle"</string>
     <string name="iptv_backup_phone_restore_text">"TV'ye göndermek için bir .nptv dosyası seçin. TV'de onaylayana kadar hiçbir şey değişmez."</string>
@@ -492,7 +492,7 @@
     <string name="iptv_sports_how_early">Ne Kadar Önce</string>
     <string name="iptv_sports_how_early_hint">Hatırlatmanın ne zaman geleceği</string>
     <string name="iptv_sports_auto_switch_game">Maça Otomatik Geç</string>
-    <string name="iptv_sports_auto_switch_game_hint">Hatırlatma çalınca Nuvio maç başlamadan bir dakika önce maça geçer (iptal için 10 saniyen var). Yalnızca Nuvio açıkken. Her maçın kendi sayfasındaki seçimi önce gelir</string>
+    <string name="iptv_sports_auto_switch_game_hint">Hatırlatma çalınca Notflix maç başlamadan bir dakika önce maça geçer (iptal için 10 saniyen var). Yalnızca Notflix açıkken. Her maçın kendi sayfasındaki seçimi önce gelir</string>
     <string name="iptv_sports_scoring_alerts">Takımlarım İçin Skor Uyarıları</string>
     <string name="iptv_sports_scoring_alerts_hint">Takımlarından biri gol atınca köşede küçük bir kart, maç bitince final skoru; uygulamada nerede olursan ol</string>
     <string name="iptv_sports_find_channels_again">Kanalları Yeniden Bul</string>
@@ -986,9 +986,9 @@
     <string name="iptv_multiview_ok_replace_or_retry">Bu bölmeyi değiştirmek veya yeniden denemek için OK</string>
     <string name="iptv_crash_title_freeze_recovered">Film başlangıç donması kurtarıldı</string>
     <string name="iptv_crash_title_slow_start">Yavaş film başlangıcı</string>
-    <string name="iptv_crash_title_stopped">Nuvio Launcher durdu</string>
+    <string name="iptv_crash_title_stopped">Notflix Launcher durdu</string>
     <string name="iptv_crash_hint_send_report">Bu raporu göndermek için: telefonunu bu TV ile aynı Wi-Fi\'a bağla, kodu telefonunun kamerasıyla tara, Kısa raporu kopyala\'ya dokun ve mesajına yapıştır. Wi-Fi yok mu? Bunun yerine bu ekranın fotoğrafını çek. Kaydırmak için yukarı/aşağı kullan.</string>
-    <string name="iptv_crash_page_title">Nuvio Launcher çökme raporu</string>
+    <string name="iptv_crash_page_title">Notflix Launcher çökme raporu</string>
     <string name="iptv_crash_restart_app">Uygulamayı yeniden başlat</string>
     <string name="iptv_sports_win_label">GALİBİYET</string>
     <string name="iptv_sports_win_chance_short">%1$d%% galibiyet</string>
@@ -1452,7 +1452,7 @@
     <string name="iptv_sports_region_uk_short">İngiltere</string>
     <string name="iptv_sports_region_us_short">ABD</string>
     <string name="iptv_sports_region_au_short">Avustralya</string>
-    <string name="iptv_stalker_external_unavailable">Stalker yayınları şu anda yalnızca Nuvio içinde oynatılır. Harici oynatma kullanılamaz.</string>
+    <string name="iptv_stalker_external_unavailable">Stalker yayınları şu anda yalnızca Notflix içinde oynatılır. Harici oynatma kullanılamaz.</string>
     <string name="iptv_brand_tagline">Live TV  ·  On Demand  ·  Yayın</string>
     <string name="iptv_sports_hint_autoplay">Canlı maçlar: Tam ekran izlemek için OK  ·  Maç bilgisi için OK\'u basılı tutun</string>
     <string name="iptv_sports_hint_autoplay_rows">Canlı maçlar: Tam ekran izlemek için OK  ·  Maç bilgisi için OK\'u basılı tutun  ·  ◀ ▶ satırda gezin</string>

@@ -23,7 +23,7 @@
     <string name="iptv_backup_restored">Záloha obnovená. Zmenené playlisty a sprievodcovia sa načítavajú.</string>
     <string name="iptv_backup_restore_failed">Túto zálohu sa nepodarilo obnoviť (neobsahuje žiadne playlisty ani sprievodcov).</string>
     <string name="iptv_backup_restore_confirm_title">Obnoviť túto zálohu?</string>
-    <string name="iptv_backup_restore_confirm_message">Uložené %1$s na %2$s. Nahradí nastavenie Nuvio v tomto zariadení. Pri zapnutom Setup Sync sa zmenia aj vaše ostatné zariadenia.</string>
+    <string name="iptv_backup_restore_confirm_message">Uložené %1$s na %2$s. Nahradí nastavenie Notflix v tomto zariadení. Pri zapnutom Setup Sync sa zmenia aj vaše ostatné zariadenia.</string>
     <string name="iptv_backup_restore_confirm_button">Obnoviť</string>
     <string name="iptv_backup_not_a_backup">Toto nie je súbor zálohy Notflix + IPTV (.nptv).</string>
     <string name="iptv_backup_private_note">Súbor zálohy obsahuje prihlasovacie údaje k vašim playlistom. Uchovajte ho v súkromí.</string>
@@ -31,7 +31,7 @@
     <string name="iptv_backup_phone_check_tv">Odoslané. Na dokončenie vyberte v televízore možnosť Obnoviť.</string>
     <string name="iptv_backup_phone_title">Záloha Notflix + IPTV</string>
     <string name="iptv_backup_phone_save_heading">Uložiť zálohu</string>
-    <string name="iptv_backup_phone_save_text">Uloží nastavenie Nuvio z tohto televízora do vášho telefónu ako súbor .nptv.</string>
+    <string name="iptv_backup_phone_save_text">Uloží nastavenie Notflix z tohto televízora do vášho telefónu ako súbor .nptv.</string>
     <string name="iptv_backup_phone_save_button">Uložiť súbor zálohy</string>
     <string name="iptv_backup_phone_restore_heading">Obnoviť zálohu</string>
     <string name="iptv_backup_phone_restore_text">Vyberte súbor .nptv na odoslanie do televízora. Nič sa nezmení, kým to nepotvrdíte v televízore.</string>
@@ -492,7 +492,7 @@
     <string name="iptv_sports_how_early">Ako skoro</string>
     <string name="iptv_sports_how_early_hint">Kedy sa pripomienka zobrazí</string>
     <string name="iptv_sports_auto_switch_game">Prepnúť na zápas automaticky</string>
-    <string name="iptv_sports_auto_switch_game_hint">Keď sa spustí pripomienka, Nuvio sa prepne na zápas minútu pred jeho začiatkom (s 10 sekundami na zrušenie). Iba kým je Nuvio otvorené. Vlastná voľba každého zápasu na jeho stránke má prednosť</string>
+    <string name="iptv_sports_auto_switch_game_hint">Keď sa spustí pripomienka, Notflix sa prepne na zápas minútu pred jeho začiatkom (s 10 sekundami na zrušenie). Iba kým je Notflix otvorené. Vlastná voľba každého zápasu na jeho stránke má prednosť</string>
     <string name="iptv_sports_scoring_alerts">Upozornenia na skórovanie pre moje tímy</string>
     <string name="iptv_sports_scoring_alerts_hint">Malá karta v rohu, keď jeden z vašich tímov skóruje, a konečné skóre, keď sa zápas skončí, kdekoľvek v aplikácii budete</string>
     <string name="iptv_sports_find_channels_again">Znova nájsť kanály</string>
@@ -986,9 +986,9 @@
     <string name="iptv_multiview_ok_replace_or_retry">OK pre nahradenie alebo opakovanie tohto okna</string>
     <string name="iptv_crash_title_freeze_recovered">Zamrznutie pri spustení filmu bolo obnovené</string>
     <string name="iptv_crash_title_slow_start">Pomalé spustenie filmu</string>
-    <string name="iptv_crash_title_stopped">Nuvio Launcher sa zastavilo</string>
+    <string name="iptv_crash_title_stopped">Notflix Launcher sa zastavilo</string>
     <string name="iptv_crash_hint_send_report">Ak chcete odoslať toto hlásenie: dajte telefón na rovnakú Wi-Fi ako tento televízor, naskenujte kód fotoaparátom telefónu, klepnite na Kopírovať krátke hlásenie a vložte ho do svojej správy. Nemáte Wi-Fi? Namiesto toho odfoťte túto obrazovku. Na posúvanie použite hore/dole.</string>
-    <string name="iptv_crash_page_title">Hlásenie o páde Nuvio Launcher</string>
+    <string name="iptv_crash_page_title">Hlásenie o páde Notflix Launcher</string>
     <string name="iptv_crash_restart_app">Reštartovať aplikáciu</string>
     <string name="iptv_sports_win_label">VÝHRA</string>
     <string name="iptv_sports_win_chance_short">%1$d%% výhra</string>
@@ -1454,7 +1454,7 @@
     <string name="iptv_sports_region_uk_short">UK</string>
     <string name="iptv_sports_region_us_short">USA</string>
     <string name="iptv_sports_region_au_short">Austrália</string>
-    <string name="iptv_stalker_external_unavailable">Streamy Stalker sa zatiaľ prehrávajú iba v Nuvio. Externé prehrávanie nie je k dispozícii.</string>
+    <string name="iptv_stalker_external_unavailable">Streamy Stalker sa zatiaľ prehrávajú iba v Notflix. Externé prehrávanie nie je k dispozícii.</string>
     <string name="iptv_brand_tagline">Live TV  ·  On Demand  ·  Streaming</string>
     <string name="iptv_sports_hint_autoplay">Živé zápasy: OK na sledovanie na celej obrazovke  ·  Podržte OK pre informácie o zápase</string>
     <string name="iptv_sports_hint_autoplay_rows">Živé zápasy: OK na sledovanie na celej obrazovke  ·  Podržte OK pre informácie o zápase  ·  ◀ ▶ po riadku</string>

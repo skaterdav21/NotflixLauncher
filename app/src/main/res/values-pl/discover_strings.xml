@@ -31,7 +31,7 @@
     <string name="discover_send_ratings_sub">Nie dla mnie, Podoba mi się i Uwielbiam trafiają do Trakt, Simkl i MDBList jako 3, 7 i 10 na 10. Ocena wystawiona przez ciebie bezpośrednio w trackerze nigdy nie jest zmieniana. Simkl dostaje tylko obejrzane tytuły.</string>
     <string name="discover_send_ratings_none">Na tym profilu nie zalogowano żadnego trackera, więc nic nie jest jeszcze wysyłane.</string>
     <string name="discover_use_ratings">Używaj moich ocen z trackerów</string>
-    <string name="discover_use_ratings_sub">Oceny z twoich trackerów stają się tu kciukami: 9 lub 10 to Uwielbiam, od 6 do 8 Podoba mi się, od 1 do 4 Nie dla mnie. Kciuk naciśnięty w Nuvio zawsze wygrywa.</string>
+    <string name="discover_use_ratings_sub">Oceny z twoich trackerów stają się tu kciukami: 9 lub 10 to Uwielbiam, od 6 do 8 Podoba mi się, od 1 do 4 Nie dla mnie. Kciuk naciśnięty w Notflix zawsze wygrywa.</string>
     <string name="discover_thumb_from">Z %1$s</string>
     <string name="discover_your_thumbs">Twoje kciuki</string>
     <plurals name="discover_your_thumbs_sub">

@@ -70,7 +70,7 @@
     <string name="nutube_settings_device_compatibility">"प्लेबैक अनुकूलता"</string>
     <string name="nutube_settings_default_quality">"शुरुआती क्वालिटी"</string>
     <string name="nutube_settings_volume_offset">"आवाज़ का स्तर"</string>
-    <string name="nutube_settings_makes_nutube_quieter_or_louder_than_the_other">"nuTube की आवाज़ को बाकी Nuvio के बराबर करता है। शून्य से नीचे धीमी होती है।"</string>
+    <string name="nutube_settings_makes_nutube_quieter_or_louder_than_the_other">"nuTube की आवाज़ को बाकी Notflix के बराबर करता है। शून्य से नीचे धीमी होती है।"</string>
     <string name="nutube_settings_dearrow">"DeArrow"</string>
     <string name="nutube_settings_community_written_titles_and_thumbnails_in_place_of">"क्लिकबेट की जगह दूसरे दर्शकों के लिखे टाइटल और तस्वीरें दिखाता है। अगली बार पेज लोड होने पर लागू होता है।"</string>
     <string name="nutube_settings_better_titles">"सच्चे टाइटल"</string>

@@ -820,7 +820,7 @@
     <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"ஆப்பில் என்ன உள்ளது, பக்க மெனுவில் அதன் வரிசை, ஆப் திறக்கும் பக்கம். முடக்கிய பக்கம் எங்கும் தெரியாது."</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"OK பக்கத்தை இயக்கும் அல்லது முடக்கும். அம்புகள் அதை மெனுவில் மேலே அல்லது கீழே நகர்த்தும்."</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"முடக்கம்: அமைப்புகள் பக்க மெனுவிலிருந்து நீங்கும். முகப்பின் மேலுள்ள கியர் அதைத் திறக்கும்."</string>
-    <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Nuvio பக்கங்களுக்கும் Live TV பக்கங்களுக்கும் இடையிலான மெல்லிய கோடு. முடக்கம்: பக்கங்கள் சற்று நெருக்கமாக இருக்கும்."</string>
+    <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Notflix பக்கங்களுக்கும் Live TV பக்கங்களுக்கும் இடையிலான மெல்லிய கோடு. முடக்கம்: பக்கங்கள் சற்று நெருக்கமாக இருக்கும்."</string>
     <string name="iptv_side_menu_when_your_shows_new_episodes_and_your_movies">"உங்கள் தொடர்களின் புதிய எபிசோடுகளும் திரைப்படங்களும் எப்போது வரும் (மணி இயக்கிய தொடர்கள், உங்கள் நூலகம், நீங்கள் பார்ப்பவை)"</string>
     <string name="iptv_side_menu_ok_on_an_episode_that_s_in_your">"Live TV வழிகாட்டியில் உள்ள எபிசோடில் OK அழுத்தினால் அதன் Live TV விருப்பங்கள் (பார், பதிவு செய், நினைவூட்டு) அல்லது நிகழ்ச்சியின் பக்கம் திறக்கும்"</string>
     <string name="iptv_dvr_status_checking">விளம்பரங்கள் சரிபார்க்கப்படுகின்றன…</string>
@@ -915,7 +915,7 @@
     <string name="iptv_settings_pages">"பக்கங்கள்"</string>
     <string name="iptv_settings_pages_subtitle">"OK ஒரு பக்கத்தை இயக்கும் அல்லது முடக்கும். அம்புகள் அதை மெனுவில் மேலே அல்லது கீழே நகர்த்தும். அமைப்புகள் எப்போதும் கீழே இருக்கும்."</string>
     <string name="iptv_settings_line_above_live_tv">"Live TV-க்கு மேலே கோடு"</string>
-    <string name="iptv_settings_line_above_live_tv_subtitle">"Nuvio-வின் பக்கங்களுக்கும் Live TV பக்கங்களுக்கும் இடையிலான மெல்லிய கோடு."</string>
+    <string name="iptv_settings_line_above_live_tv_subtitle">"Notflix-வின் பக்கங்களுக்கும் Live TV பக்கங்களுக்கும் இடையிலான மெல்லிய கோடு."</string>
     <string name="iptv_settings_shrink_the_menu_to_fit">"பொருந்தும்படி மெனுவைச் சுருக்கவும்"</string>
     <string name="iptv_settings_shrink_the_menu_to_fit_subtitle">"திரையில் பொருந்தாத அளவுக்கு அதிகப் பக்கங்கள் இருக்கும்போது, எல்லாம் உருட்டாமல் தோன்ற மெனு சற்று சிறியதாகும். முடக்கம்: மெனு உருளும்."</string>
     <string name="iptv_settings_put_back_the_usual_order">"வழக்கமான வரிசையை மீண்டும் வைக்கவும்"</string>

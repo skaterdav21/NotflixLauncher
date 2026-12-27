@@ -545,9 +545,9 @@
     <string name="iptv_settings_google_drive_sync_needs_to_be_set_up">"Synchronizaci s Diskem Google musí nastavit ten, kdo tuto aplikaci sestavuje."</string>
     <string name="iptv_settings_your_playlists_guides_favorites_hidden_channels_and_live">"Vaše playlisty, průvodci, oblíbené, skryté kanály a nastavení Live TV se ukládají na váš vlastní Disk Google, do soukromé složky aplikace, kterou vidí jen tato aplikace. Nic se neukládá nikde jinde."</string>
     <string name="iptv_settings_connect_google_drive">"Připojit Disk Google"</string>
-    <string name="iptv_settings_keeps_your_live_tv_setup_the_same_on">"Udržuje nastavení Nuvio stejné na každé TV pomocí vašeho vlastního Disku Google. Přihlaste se kódem v telefonu."</string>
+    <string name="iptv_settings_keeps_your_live_tv_setup_the_same_on">"Udržuje nastavení Notflix stejné na každé TV pomocí vašeho vlastního Disku Google. Přihlaste se kódem v telefonu."</string>
     <string name="iptv_settings_account_2">"Účet"</string>
-    <string name="iptv_settings_the_google_account_your_live_tv_setup_is">"Účet Google, kam se ukládá nastavení Nuvio"</string>
+    <string name="iptv_settings_the_google_account_your_live_tv_setup_is">"Účet Google, kam se ukládá nastavení Notflix"</string>
     <string name="iptv_settings_connected">"Připojeno"</string>
     <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"Přestat synchronizovat na tomto zařízení (záloha zůstane na Disku)"</string>
     <string name="iptv_settings_sign_in_to_nuvio_to_use_it">"Pro použití se přihlaste do Notflix"</string>
@@ -825,7 +825,7 @@
     <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Co v aplikaci je, pořadí v boční nabídce a stránka, na které se otevře. Vypnutá stránka je vypnutá všude."</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"OK stránku zapne nebo vypne. Šipky ji posunou v nabídce nahoru nebo dolů."</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"Vypnuto: Nastavení zmizí z boční nabídky. Ozubené kolo nahoře na domovské stránce ho dál otevírá."</string>
-    <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Tenká čára mezi stránkami Nuvio a stránkami Live TV. Vypnuto: stránky jsou o něco blíž u sebe."</string>
+    <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Tenká čára mezi stránkami Notflix a stránkami Live TV. Vypnuto: stránky jsou o něco blíž u sebe."</string>
     <string name="iptv_side_menu_when_your_shows_new_episodes_and_your_movies">"Kdy vyjdou nové díly vašich seriálů a vaše filmy (seriály se zapnutým zvonkem, vaše Knihovna a to, co sledujete)"</string>
     <string name="iptv_side_menu_ok_on_an_episode_that_s_in_your">"OK na dílu, který je v průvodci Live TV, otevře jeho možnosti Live TV (sledovat, nahrát, připomenout) nebo stránku pořadu"</string>
     <string name="iptv_guide_gear_cd_multiview">"Multiview"</string>
@@ -921,7 +921,7 @@
     <string name="iptv_settings_pages">"Stránky"</string>
     <string name="iptv_settings_pages_subtitle">"OK stránku zapne nebo vypne. Šipky ji posunou nahoru nebo dolů v nabídce. Nastavení zůstává vždy dole."</string>
     <string name="iptv_settings_line_above_live_tv">"Čára nad Live TV"</string>
-    <string name="iptv_settings_line_above_live_tv_subtitle">"Tenká čára mezi stránkami Nuvio a stránkami Live TV."</string>
+    <string name="iptv_settings_line_above_live_tv_subtitle">"Tenká čára mezi stránkami Notflix a stránkami Live TV."</string>
     <string name="iptv_settings_shrink_the_menu_to_fit">"Zmenšit nabídku, aby se vešla"</string>
     <string name="iptv_settings_shrink_the_menu_to_fit_subtitle">"Když je stránek víc, než se vejde na obrazovku, nabídka se trochu zmenší, aby se vše zobrazilo bez posouvání. Vypnuto: nabídka se posouvá."</string>
     <string name="iptv_settings_put_back_the_usual_order">"Vrátit obvyklé pořadí"</string>

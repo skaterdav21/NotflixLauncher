@@ -20,7 +20,7 @@
     <string name="button_mapper_x_open_app">"Atidaryti %1$s"</string>
     <string name="button_mapper_x_open_app_missing">"Atidaryti %1$s (neįdiegta)"</string>
     <string name="button_mapper_x_available_globally">"Veikia visur"</string>
-    <string name="button_mapper_x_available_in_nuvio">"Veikia Nuvio"</string>
+    <string name="button_mapper_x_available_in_nuvio">"Veikia Notflix"</string>
     <string name="button_mapper_x_unverified_remote">"Nepatikrinta su šiuo pulteliu"</string>
     <string name="button_mapper_x_system_reserved">"Rezervuota sistemai"</string>
     <string name="button_mapper_x_cat_navigation">"Naršymas"</string>
@@ -34,12 +34,12 @@
     <string name="button_mapper_x_configure">"Konfigūruoti %1$s"</string>
     <string name="button_mapper_x_key_code_category">"Mygtuko kodas: %1$s • Kategorija: %2$s"</string>
     <string name="button_mapper_x_status">"Būsena: %1$s"</string>
-    <string name="button_mapper_x_availability">"Veikia Nuvio: %1$s • Veikia visur: %2$s"</string>
+    <string name="button_mapper_x_availability">"Veikia Notflix: %1$s • Veikia visur: %2$s"</string>
     <string name="button_mapper_x_needs_support">"Reikia pritaikymo neįgaliesiems / programinės įrangos palaikymo"</string>
     <string name="button_mapper_x_save_assignments">"Įrašyti %1$s veiksmus į Mygtukų priskyrimą"</string>
     <string name="button_mapper_x_key_code">"Mygtuko kodas %1$d"</string>
     <string name="button_mapper_x_reset_to_default">"Atkurti numatytąjį (%1$s)"</string>
-    <string name="button_mapper_x_sec_nuvio_navigation">"Nuvio naršymas"</string>
+    <string name="button_mapper_x_sec_nuvio_navigation">"Notflix naršymas"</string>
     <string name="button_mapper_x_sec_launcher">"Paleidiklis"</string>
     <string name="button_mapper_x_sec_applications">"Programos"</string>
     <string name="button_mapper_x_currently_selected">"Dabar pasirinkta: %1$s"</string>
@@ -55,9 +55,9 @@
     <string name="button_mapper_x_mapper_disabled">"Priskyrimas išjungtas"</string>
     <string name="button_mapper_x_factory_default">"Gamyklinis numatytasis"</string>
     <string name="button_mapper_x_single_double_long">"Kartą: %1$s • Dukart: %2$s • Ilgai: %3$s"</string>
-    <string name="button_mapper_x_scope_both">"Nuvio ir visur"</string>
-    <string name="button_mapper_x_scope_foreground">"Tik kai atidarytas Nuvio"</string>
-    <string name="button_mapper_x_scope_global">"Tik ne Nuvio (visur)"</string>
+    <string name="button_mapper_x_scope_both">"Notflix ir visur"</string>
+    <string name="button_mapper_x_scope_foreground">"Tik kai atidarytas Notflix"</string>
+    <string name="button_mapper_x_scope_global">"Tik ne Notflix (visur)"</string>
     <string name="button_mapper_x_edit_title">"Redaguoti %1$s"</string>
     <string name="button_mapper_x_key_code_badge">"Mygtuko kodas %1$d • %2$s"</string>
     <string name="button_mapper_x_cycle">"Perjungti iš eilės"</string>

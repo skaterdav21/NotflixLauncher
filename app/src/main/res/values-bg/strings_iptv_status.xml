@@ -47,10 +47,10 @@
     <string name="iptv_status_sync_too_big">"Настройките ви за Live TV са твърде големи, за да се запазят в облака."</string>
     <string name="iptv_status_sync_unreachable">"Не можа да се достигне синхронизирането. Ще опита отново."</string>
     <string name="iptv_setup_sync_heading">"Синхронизация на настройката"</string>
-    <string name="iptv_setup_sync_keep_question">Да пазите ли настройката си за Nuvio на всичките си устройства?</string>
+    <string name="iptv_setup_sync_keep_question">Да пазите ли настройката си за Notflix на всичките си устройства?</string>
     <string name="iptv_setup_sync_save">Запази настройката ми</string>
     <string name="iptv_setup_sync_not_now">Не сега</string>
-    <string name="iptv_setup_sync_saved_title">Имате запазена настройка за Nuvio</string>
+    <string name="iptv_setup_sync_saved_title">Имате запазена настройка за Notflix</string>
     <string name="iptv_setup_sync_saved_body">Това устройство също има своя настройка. Комбинирането пази плейлистите и програмите и от двете. Използването на запазената настройка заменя това, което е на това устройство.</string>
     <string name="iptv_setup_sync_combine">Комбинирай двете</string>
     <string name="iptv_setup_sync_use_saved">Използвай запазената настройка</string>

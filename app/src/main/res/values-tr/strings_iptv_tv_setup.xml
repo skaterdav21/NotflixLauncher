@@ -75,7 +75,7 @@
     <string name="load_before_play_title">Oynatmadan Önce Yükle</string>
     <string name="load_before_play_sub">Başlığın sayfası açıkken seçilen videonun ilk saniyelerini yükler, böylece Oynat’a bastığınızda daha çabuk başlar. Oynatmasanız bile biraz veri kullanır. Mobil veride asla çalışmaz.</string>
     <string name="switch_sources_that_stop_title">"Sürekli Duran Kaynakları Değiştir"</string>
-    <string name="switch_sources_that_stop_sub">"İzlerken bir kaynak takılır ya da sürekli durursa Nuvio başka kaynakları dener ve daha hızlı olanla aynı yerden devam eder. Kaynağı kendiniz seçtiyseniz önce sorar."</string>
+    <string name="switch_sources_that_stop_sub">"İzlerken bir kaynak takılır ya da sürekli durursa Notflix başka kaynakları dener ve daha hızlı olanla aynı yerden devam eder. Kaynağı kendiniz seçtiyseniz önce sorar."</string>
     <string name="source_stops_title">"Bu Kaynak Sürekli Duruyor"</string>
     <string name="source_stops_body">"Yeterince hızlı yüklenmiyor. Başka bir kaynak aynı yerden daha akıcı oynayabilir."</string>
     <string name="source_stopped_switched">"Önceki kaynak sürekli duruyordu. Başka bir kaynak oynatılıyor."</string>

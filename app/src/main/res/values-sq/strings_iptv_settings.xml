@@ -821,7 +821,7 @@
     <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Çfarë ka në aplikacion, renditja në menunë anësore dhe faqja me të cilën hapet. Një faqe e çaktivizuar është e çaktivizuar kudo."</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"OK aktivizon ose çaktivizon një faqe. Shigjetat e lëvizin lart ose poshtë në menu."</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"Joaktiv: Cilësimet largohen nga menuja anësore. Ingranazhi në krye të Faqes kryesore i hap gjithsesi."</string>
-    <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Vija e hollë midis faqeve të Nuvio dhe faqeve të Live TV. Joaktiv: faqet qëndrojnë pak më afër."</string>
+    <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Vija e hollë midis faqeve të Notflix dhe faqeve të Live TV. Joaktiv: faqet qëndrojnë pak më afër."</string>
     <string name="iptv_side_menu_when_your_shows_new_episodes_and_your_movies">"Kur dalin episodet e reja të serialeve dhe filmat e tu (serialet me zile aktive, Biblioteka jote dhe ato që po shikon)"</string>
     <string name="iptv_side_menu_ok_on_an_episode_that_s_in_your">"OK mbi një episod që është në udhëzuesin e Live TV hap opsionet e tij të Live TV (shiko, regjistro, kujto) ose faqen e serialit"</string>
     <string name="iptv_dvr_status_checking">Po kontrollohen reklamat…</string>
@@ -916,7 +916,7 @@
     <string name="iptv_settings_pages">"Faqet"</string>
     <string name="iptv_settings_pages_subtitle">"OK ndez ose fik një faqe. Shigjetat e lëvizin lart ose poshtë në menu. Cilësimet qëndrojnë gjithmonë në fund."</string>
     <string name="iptv_settings_line_above_live_tv">"Vija mbi Live TV"</string>
-    <string name="iptv_settings_line_above_live_tv_subtitle">"Vija e hollë midis faqeve të Nuvio dhe faqeve të Live TV."</string>
+    <string name="iptv_settings_line_above_live_tv_subtitle">"Vija e hollë midis faqeve të Notflix dhe faqeve të Live TV."</string>
     <string name="iptv_settings_shrink_the_menu_to_fit">"Zvogëlo menynë që të futet"</string>
     <string name="iptv_settings_shrink_the_menu_to_fit_subtitle">"Kur ka më shumë faqe sesa futen në ekran, menuja bëhet pak më e vogël që gjithçka të shfaqet pa lëvizur. Fikur: menuja lëviz."</string>
     <string name="iptv_settings_put_back_the_usual_order">"Kthe rendin e zakonshëm"</string>

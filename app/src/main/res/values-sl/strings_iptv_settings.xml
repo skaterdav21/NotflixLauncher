@@ -823,7 +823,7 @@
     <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Kaj je v aplikaciji, vrstni red v stranskem meniju in stran, s katero se odpre. Izklopljena stran je izklopljena povsod."</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"OK vklopi ali izklopi stran. Puščice jo premaknejo gor ali dol v meniju."</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"Izklopljeno: Nastavitve izginejo iz stranskega menija. Zobnik na vrhu strani Domov jih še vedno odpre."</string>
-    <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Tanka črta med stranmi Nuvio in stranmi Live TV. Izklopljeno: strani so malo bližje skupaj."</string>
+    <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Tanka črta med stranmi Notflix in stranmi Live TV. Izklopljeno: strani so malo bližje skupaj."</string>
     <string name="iptv_side_menu_when_your_shows_new_episodes_and_your_movies">"Kdaj izidejo nove epizode vaših serij in filmi (serije z vklopljenim zvoncem, vaša Knjižnica in kar gledate)"</string>
     <string name="iptv_side_menu_ok_on_an_episode_that_s_in_your">"OK na epizodi, ki je v sporedu Live TV, odpre njene možnosti Live TV (gledaj, snemaj, opomni) ali stran serije"</string>
     <string name="iptv_dvr_status_checking">Iskanje oglasov…</string>
@@ -918,7 +918,7 @@
     <string name="iptv_settings_pages">"Strani"</string>
     <string name="iptv_settings_pages_subtitle">"OK stran vklopi ali izklopi. Puščice jo premaknejo gor ali dol po meniju. Nastavitve vedno ostanejo na dnu."</string>
     <string name="iptv_settings_line_above_live_tv">"Črta nad Live TV"</string>
-    <string name="iptv_settings_line_above_live_tv_subtitle">"Tanka črta med Nuvio stranmi in Live TV stranmi."</string>
+    <string name="iptv_settings_line_above_live_tv_subtitle">"Tanka črta med Notflix stranmi in Live TV stranmi."</string>
     <string name="iptv_settings_shrink_the_menu_to_fit">"Skrči meni, da se prilega"</string>
     <string name="iptv_settings_shrink_the_menu_to_fit_subtitle">"Ko je strani več, kot jih gre na zaslon, se meni nekoliko skrči, da se vse pokaže brez pomikanja. Izklopljeno: meni se pomika."</string>
     <string name="iptv_settings_put_back_the_usual_order">"Vrni običajen vrstni red"</string>

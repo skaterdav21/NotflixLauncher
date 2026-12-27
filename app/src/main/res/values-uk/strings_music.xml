@@ -178,7 +178,7 @@
     <string name="music_p2_nothing_downloaded_yet">"Ще нічого не завантажено"</string>
     <string name="music_p2_nothing_to_play">"Нема що відтворити"</string>
     <string name="music_p2_now_playing">"ЗАРАЗ ГРАЄ"</string>
-    <string name="music_p2_nuvio_needs_permission_to_read">"Nuvio потрібен дозвіл читати музичні файли на пристрої та USB-накопичувачах."</string>
+    <string name="music_p2_nuvio_needs_permission_to_read">"Notflix потрібен дозвіл читати музичні файли на пристрої та USB-накопичувачах."</string>
     <string name="music_p2_offline">"ОФЛАЙН"</string>
     <string name="music_p2_on_your_computer_open">"На комп’ютері відкрийте:"</string>
     <string name="music_p2_open_album">"Відкрити альбом"</string>
@@ -220,7 +220,7 @@
     <string name="music_p2_transfer_to_a_computer">"Передати на комп’ютер"</string>
     <string name="music_p2_upload">"Вивантажити"</string>
     <string name="music_p2_upload_local_music">"Вивантажити локальну музику"</string>
-    <string name="music_p2_uploads_local_tracks_to_a">"Вивантажує локальні треки в папку «Nuvio Music» на вашому Диску."</string>
+    <string name="music_p2_uploads_local_tracks_to_a">"Вивантажує локальні треки в папку «Notflix Music» на вашому Диску."</string>
     <string name="music_p2_waiting">"Очікування…"</string>
     <string name="music_p2_waiting_for_wi_fi_downloads">"Очікування Wi-Fi. Завантаження відновляться в безлімітній мережі."</string>
     <string name="music_p2_working">"Виконується…"</string>
@@ -262,7 +262,7 @@
     <string name="music_sources_is_off">"%1$s вимкнено."</string>
     <string name="music_sources_prefer_off_subtitle">"Спершу грає YouTube; адони лише в результатах пошуку."</string>
     <string name="music_sources_added_count">"Додано: %1$d"</string>
-    <string name="music_sources_prefer_help">"Коли запускається трек YouTube, Nuvio шукає в адонах таку саму назву, виконавця й тривалість. Без надійного збігу грає YouTube."</string>
+    <string name="music_sources_prefer_help">"Коли запускається трек YouTube, Notflix шукає в адонах таку саму назву, виконавця й тривалість. Без надійного збігу грає YouTube."</string>
     <string name="music_sources_lossless_only">"Це джерело використовується лише на виході з підтримкою lossless."</string>
     <string name="music_sources_paste_url_first">"Спершу вставте URL адона."</string>
     <string name="music_sources_substitution_off">"Заміну адоном вимкнено."</string>
@@ -415,7 +415,7 @@
     <string name="music_spotify_cursor_off_hint">"Курсор вимкнено. Натисніть «Назад» або «Скасувати»."</string>
     <string name="music_spotify_dpad_hint">"Хрестовина рухає курсор · OK натискає · «Назад» ховає"</string>
     <string name="music_spotify_waiting">"Очікування входу в Spotify."</string>
-    <string name="music_share_page_title">"Nuvio Music"</string>
+    <string name="music_share_page_title">"Notflix Music"</string>
     <string name="music_share_download_all">"Завантажити все (.zip)"</string>
     <string name="music_share_footer">"Цю сторінку можуть відкрити лише пристрої в цій мережі. Щоб закрити, зупиніть доступ на TV."</string>
     <plurals name="music_share_track_count">
@@ -470,7 +470,7 @@
     <string name="music_drive_connect_first">"Спершу підключіть Google Диск."</string>
     <string name="music_drive_no_local">"Немає локальної музики для вивантаження."</string>
     <string name="music_drive_expired">"Доступ до Google Диска прострочений. Підключіться знову."</string>
-    <string name="music_drive_folder_failed">"Не вдалося створити папку Nuvio Music на Диску."</string>
+    <string name="music_drive_folder_failed">"Не вдалося створити папку Notflix Music на Диску."</string>
     <string name="music_drive_upload_failed">"Вивантажено треків: %1$d; помилок: %2$d."</string>
     <string name="music_drive_already_there">"Усе вже є на Диску (%1$d уже там)."</string>
     <string name="music_drive_uploaded">"Вивантажено на Google Диск треків: %1$d."</string>
@@ -486,7 +486,7 @@
     <string name="music_party_notification_title">"Вечірка триває"</string>
     <string name="music_party_notification_text">"Гості можуть додавати пісні зі сторінки вечірки."</string>
     <string name="music_playback_channel_name">"Відтворення музики"</string>
-    <string name="music_playback_channel_description">"Керування музикою, що грає в Nuvio"</string>
+    <string name="music_playback_channel_description">"Керування музикою, що грає в Notflix"</string>
     <string name="music_search_songs">"Пісні"</string>
     <string name="music_search_videos">"Відео"</string>
     <string name="music_search_artists">"Виконавці"</string>
@@ -501,8 +501,8 @@
     <string name="music_optional">"необов’язково"</string>
     <string name="music_err_addon_manifest">Не вдалося прочитати маніфест адона.</string>
     <string name="music_err_addon_url">Це недійсна URL-адреса адона.</string>
-    <string name="music_err_addon_bitchord">Цьому адону потрібна перевірка в застосунку BitChord, чого Nuvio не може забезпечити.</string>
-    <string name="music_err_addon_signin">Цей адон вимагає входу, який Nuvio поки не підтримує.</string>
+    <string name="music_err_addon_bitchord">Цьому адону потрібна перевірка в застосунку BitChord, чого Notflix не може забезпечити.</string>
+    <string name="music_err_addon_signin">Цей адон вимагає входу, який Notflix поки не підтримує.</string>
     <string name="music_err_addon_no_track">У цьому адоні немає такого треку.</string>
     <string name="music_err_addon_rate">Цей адон обмежує кількість запитів. Спробуйте трохи згодом.</string>
     <string name="music_err_addon_http">Адон повернув HTTP %1$s.</string>

@@ -821,7 +821,7 @@
     <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Какво има в приложението, редът в страничното меню и страницата, с която се отваря. Изключена страница е изключена навсякъде."</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"OK включва или изключва страница. Стрелките я местят нагоре или надолу в менюто."</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"Изкл.: „Настройки“ изчезва от страничното меню. Зъбното колело горе в Начало пак ги отваря."</string>
-    <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Тънката линия между страниците на Nuvio и страниците на Live TV. Изкл.: страниците са малко по-близо една до друга."</string>
+    <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Тънката линия между страниците на Notflix и страниците на Live TV. Изкл.: страниците са малко по-близо една до друга."</string>
     <string name="iptv_side_menu_when_your_shows_new_episodes_and_your_movies">"Кога излизат новите епизоди на сериалите и филмите ви (сериали с включен звънец, Библиотеката ви и това, което гледате)"</string>
     <string name="iptv_side_menu_ok_on_an_episode_that_s_in_your">"OK върху епизод, който е във водача на Live TV, отваря опциите му за Live TV (гледане, запис, напомняне) или страницата на сериала"</string>
     <string name="iptv_dvr_status_checking">Проверка за реклами…</string>
@@ -916,7 +916,7 @@
     <string name="iptv_settings_pages">Страници</string>
     <string name="iptv_settings_pages_subtitle">OK включва или изключва страница. Стрелките я местят нагоре или надолу в менюто. Настройки винаги остават най-отдолу.</string>
     <string name="iptv_settings_line_above_live_tv">Линия над Live TV</string>
-    <string name="iptv_settings_line_above_live_tv_subtitle">"Тънката линия между страниците на Nuvio и страниците на Live TV."</string>
+    <string name="iptv_settings_line_above_live_tv_subtitle">"Тънката линия между страниците на Notflix и страниците на Live TV."</string>
     <string name="iptv_settings_shrink_the_menu_to_fit">Свивай менюто, за да се побере</string>
     <string name="iptv_settings_shrink_the_menu_to_fit_subtitle">Когато има повече страници, отколкото се побират на екрана, менюто става малко по-малко, за да се вижда всичко без превъртане. Изкл.: менюто се превърта.</string>
     <string name="iptv_settings_put_back_the_usual_order">Върни обичайния ред</string>

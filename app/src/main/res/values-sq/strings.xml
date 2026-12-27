@@ -2709,7 +2709,7 @@
     <string name="appearance_startup_splash">"Ekrani i nisjes"</string>
     <string name="appearance_startup_splash_subtitle">"Shfaq logon dhe treguesin e ngarkimit pas zgjedhjes së profilit"</string>
     <string name="appearance_launcher_artwork">"Figura e nisësit"</string>
-    <string name="appearance_launcher_artwork_subtitle">"Zgjidh si shfaqet Nuvio në ekranin kryesor të televizorit"</string>
+    <string name="appearance_launcher_artwork_subtitle">"Zgjidh si shfaqet Notflix në ekranin kryesor të televizorit"</string>
     <string name="ambient_mode_title">"Mënyra Ambient"</string>
     <string name="ambient_mode_subtitle">Shfaq figura nga katalogët ose fotot e tua kur televizori rri pa punë</string>
     <string name="ambient_mode_enabled_subtitle">"Mbush ekranin me sfonde pas njëfarë kohe pa prekur telekomandën"</string>
@@ -2732,7 +2732,7 @@
     <string name="appearance_app_icon_launcher_colour_off">"Joaktiv: fjala LAUNCHER në animacionin e nisjes është e bardhë"</string>
     <string name="appearance_app_icon_picker_subtitle">"Çdo stil ka një ikonë katrore dhe një banderolë TV që përputhen"</string>
     <string name="appearance_app_icon_confirmation_title">"Të ndryshohet ikona?"</string>
-    <string name="appearance_app_icon_confirmation_message">"Kalimi te %1$s do ta mbyllë Nuvio-n. Banderola TV mund të kërkojë rinisje të pajisjes para se të përditësohet. Zgjidh OK për të vazhduar."</string>
+    <string name="appearance_app_icon_confirmation_message">"Kalimi te %1$s do ta mbyllë Notflix-n. Banderola TV mund të kërkojë rinisje të pajisjes para se të përditësohet. Zgjidh OK për të vazhduar."</string>
     <string name="appearance_app_icon_change_failed">"Ikona dhe banderola nuk u ndryshuan dot. Provo përsëri."</string>
     <string name="appearance_app_icon_original">"Origjinale"</string>
     <string name="appearance_app_icon_arctic_blue">"Blu arktike"</string>
@@ -2790,8 +2790,8 @@
     <string name="advanced_hardware_bitmaps_subtitle">"Figurat e dekoduara mbahen vetëm në memorien grafike. Përdor më pak RAM, por ngarkimi i figurave të reja mund të ngecë në GPU më të dobëta."</string>
     <string name="confirm_exit_toast">"Shtyp përsëri Kthehu për të dalë"</string>
     <string name="settings_usenet_subtitle">"Ofruesit, indeksuesit, luajtja dhe diagnostika"</string>
-    <string name="supporter_membership_title">"Anëtarësia mbështetëse e Nuvio"</string>
-    <string name="supporter_membership_description">"Mbështetja për Nuvio ndihmon të mbulohen infrastruktura dhe zhvillimi i vazhdueshëm, duke e mbajtur përvojën bazë falas për të gjithë."</string>
+    <string name="supporter_membership_title">"Anëtarësia mbështetëse e Notflix"</string>
+    <string name="supporter_membership_description">"Mbështetja për Notflix ndihmon të mbulohen infrastruktura dhe zhvillimi i vazhdueshëm, duke e mbajtur përvojën bazë falas për të gjithë."</string>
     <string name="supporter_membership_view">"Shiko anëtarësinë"</string>
     <string name="supporter_membership_manage">"Menaxho anëtarësinë"</string>
     <string name="supporter_membership_refresh">"Rifresko"</string>
@@ -2804,7 +2804,7 @@
     <string name="supporter_membership_tier_supporter">"Mbështetës"</string>
     <string name="supporter_membership_tier_supporter_plus">"Mbështetës Plus"</string>
     <string name="supporter_membership_connected_title">"Patreon është lidhur"</string>
-    <string name="supporter_membership_connected_description">"Në këtë llogari Patreon nuk u gjet asnjë nivel aktiv i Nuvio. Shiko mundësitë ose rifresko pasi të ndryshosh anëtarësinë në Patreon."</string>
+    <string name="supporter_membership_connected_description">"Në këtë llogari Patreon nuk u gjet asnjë nivel aktiv i Notflix. Shiko mundësitë ose rifresko pasi të ndryshosh anëtarësinë në Patreon."</string>
     <string name="supporter_membership_scan_support">"Skano për të parë anëtarësinë"</string>
     <string name="supporter_membership_scan_support_description">"Hap faqen e anëtarësisë mbështetëse në telefon."</string>
     <string name="supporter_membership_scan_manage">"Skano për të menaxhuar anëtarësinë"</string>
@@ -2846,7 +2846,7 @@
     <string name="autoplay_fallback_next_source_blocked_by_engine_switch">"Çaktivizo ndërrimin automatik të motorit në gabim nisjeje për ta përdorur këtë."</string>
     <string name="player_error_source_startup_timeout">"Burimi nuk nisi brenda %1$d sekondash."</string>
     <string name="playback_release_decoder_on_background">"Lëshoje dekoduesin në sfond"</string>
-    <string name="playback_release_decoder_on_background_sub">"Liron dekoduesin e videos kur Nuvio kalon në sfond. Aktivizoje nëse luajtja dështon me gabim dekoduesi pas kthimit te aplikacioni. Luajtësi ringarkohet kur kthehesh, edhe pas mbrojtësit të ekranit"</string>
+    <string name="playback_release_decoder_on_background_sub">"Liron dekoduesin e videos kur Notflix kalon në sfond. Aktivizoje nëse luajtja dështon me gabim dekoduesi pas kthimit te aplikacioni. Luajtësi ringarkohet kur kthehesh, edhe pas mbrojtësit të ekranit"</string>
     <string name="playback_true_black_letterbox">"Shirita të zinj të vërtetë"</string>
     <string name="playback_true_black_letterbox_sub">"Shiritat rreth figurës lihen të pangjyrosur që HDR të mbetet i zi i vërtetë. Mbaje joaktive nëse në shirita del një vijë e ndritshme."</string>
     <string name="playback_exo_chapters_title">"Shfaq kapitujt"</string>
@@ -3295,7 +3295,7 @@
     <string name="vod_downloads_title">"Shkarkimet"</string>
     <string name="youtube_continue_unavailable">"Kjo video e YouTube nuk u hap dot tani."</string>
     <string name="youtube_settings_continue_watching_on_home">"Vazhdo shikimin te kryefaqja"</string>
-    <string name="youtube_settings_continue_watching_on_home_desc">"Shfaq videot e nisura te faqja YouTube në një rresht të vetin në ekranin kryesor të Nuvio."</string>
+    <string name="youtube_settings_continue_watching_on_home_desc">"Shfaq videot e nisura te faqja YouTube në një rresht të vetin në ekranin kryesor të Notflix."</string>
     <string name="ambient_mode_music_subtitle">"Lejon mbrojtësin e ekranit të nisë ndërsa muzika luhet në sfond"</string>
     <string name="ambient_mode_music_title">"Mbrojtësi i ekranit gjatë muzikës"</string>
     <string name="youtube_continue_watching">"Vazhdo shikimin - nuTube"</string>
@@ -3335,7 +3335,7 @@
     <string name="profile_pin_unlock_action">Shkyç</string>
     <string name="subtitle_on">Aktiv</string>
     <string name="livetv_guide_filter_unknown_help">Aktivizo “Përfshi gjuhët e panjohura” te filtrat e kanaleve për të parë transmetimet pa etiketë gjuhe.</string>
-    <string name="settings_integrations_subtitle">Llogaritë e tua të ndjekjes dhe shërbimet me të cilat punon Nuvio</string>
+    <string name="settings_integrations_subtitle">Llogaritë e tua të ndjekjes dhe shërbimet me të cilat punon Notflix</string>
     <string name="profile_subtitle">Menaxho profilet e përdoruesve për këtë llogari</string>
     <string name="profile_title">Profilet</string>
     <string name="settings_account_section_subtitle">Llogaria dhe statusi i sinkronizimit</string>

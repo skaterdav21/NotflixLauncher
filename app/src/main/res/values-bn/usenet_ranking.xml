@@ -62,7 +62,7 @@
     <string name="usenet_ranking_unmatched">"কোনো নাম দেওয়া কোয়ালিটি স্তর নেই"</string>
     <string name="usenet_ranking_score">"স্কোর"</string>
     <string name="usenet_ranking_import_export">"প্রোফাইল ইম্পোর্ট / এক্সপোর্ট"</string>
-    <string name="usenet_ranking_import_hint">"প্রোভাইডার পাসওয়ার্ড বা ইন্ডেক্সার কী ছাড়া নেটিভ Nuvio প্রোফাইল শেয়ার করুন। ইম্পোর্ট খসড়া লোড করে; দেখে সেভ করলে প্রযোজ্য হয়।"</string>
+    <string name="usenet_ranking_import_hint">"প্রোভাইডার পাসওয়ার্ড বা ইন্ডেক্সার কী ছাড়া নেটিভ Notflix প্রোফাইল শেয়ার করুন। ইম্পোর্ট খসড়া লোড করে; দেখে সেভ করলে প্রযোজ্য হয়।"</string>
     <string name="usenet_ranking_imported">"প্রোফাইল খসড়া হিসেবে ইম্পোর্ট হয়েছে। প্রিভিউ বা সেভ করুন।"</string>
     <string name="usenet_ranking_all">"সব শর্ত মিলতে হবে"</string>
     <string name="usenet_ranking_any">"যেকোনো শর্ত মিললেই হবে"</string>

@@ -3,7 +3,7 @@
     <string name="iptv_phone_server_label">Servidor</string>
     <string name="iptv_phone_username_label">Nome de usuário</string>
     <string name="iptv_phone_password_label">Senha</string>
-    <string name="iptv_phone_title">"Adicionar ao Nuvio Launcher"</string>
+    <string name="iptv_phone_title">"Adicionar ao Notflix Launcher"</string>
     <string name="iptv_phone_connected_to">"Conectado a %1$s"</string>
     <string name="iptv_phone_heading">"Adicionar à sua TV"</string>
     <string name="iptv_phone_what_to_add">"O que adicionar"</string>

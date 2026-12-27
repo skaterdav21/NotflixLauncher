@@ -824,7 +824,7 @@
     <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Ce que contient l\'appli, son ordre dans le menu latéral et la page d\'ouverture. Une page désactivée l\'est partout."</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"OK active ou désactive une page. Les flèches la déplacent dans le menu."</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"Désactivé : Paramètres quitte le menu latéral. L\'engrenage en haut de l\'accueil l\'ouvre toujours."</string>
-    <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"La fine ligne entre les pages de Nuvio et celles de la TV en direct. Désactivée : les pages sont un peu plus rapprochées."</string>
+    <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"La fine ligne entre les pages de Notflix et celles de la TV en direct. Désactivée : les pages sont un peu plus rapprochées."</string>
     <string name="iptv_side_menu_when_your_shows_new_episodes_and_your_movies">"Quand sortent les nouveaux épisodes de vos séries et vos films (séries dont vous avez activé la cloche, votre Bibliothèque et ce que vous regardez)"</string>
     <string name="iptv_side_menu_ok_on_an_episode_that_s_in_your">"OK sur un épisode présent dans votre guide ouvre ses options TV en direct (regarder, enregistrer, rappeler) ou la page de la série"</string>
     <string name="iptv_guide_gear_description">"Description"</string>
@@ -920,7 +920,7 @@
     <string name="iptv_settings_pages">"Pages"</string>
     <string name="iptv_settings_pages_subtitle">"OK active ou désactive une page. Les flèches la déplacent vers le haut ou le bas du menu. Réglages reste toujours en bas."</string>
     <string name="iptv_settings_line_above_live_tv">"Ligne au-dessus de Live TV"</string>
-    <string name="iptv_settings_line_above_live_tv_subtitle">"La fine ligne entre les pages de Nuvio et les pages Live TV."</string>
+    <string name="iptv_settings_line_above_live_tv_subtitle">"La fine ligne entre les pages de Notflix et les pages Live TV."</string>
     <string name="iptv_settings_shrink_the_menu_to_fit">"Réduire le menu pour qu\'il tienne"</string>
     <string name="iptv_settings_shrink_the_menu_to_fit_subtitle">"Quand il y a plus de pages que l\'écran ne peut en contenir, le menu devient un peu plus petit pour que tout s\'affiche sans défiler. Désactivé : le menu défile."</string>
     <string name="iptv_settings_put_back_the_usual_order">"Remettre l\'ordre habituel"</string>

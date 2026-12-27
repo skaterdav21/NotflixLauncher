@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="setup_vault_about">Išlaiko vienodus „Nuvio“ nustatymus visuose jūsų įrenginiuose. Prieš išsaugant jie užšifruojami šiame įrenginyje, ir atidaryti juos gali tik jūsų įrenginiai. Niekas kitas negali jų perskaityti, net mes.</string>
+    <string name="setup_vault_about">Išlaiko vienodus „Notflix“ nustatymus visuose jūsų įrenginiuose. Prieš išsaugant jie užšifruojami šiame įrenginyje, ir atidaryti juos gali tik jūsų įrenginiai. Niekas kitas negali jų perskaityti, net mes.</string>
     <string name="setup_vault_needs_nuvio">Pirmiausia prisijunkite prie „Nuvio“. Taip randami jūsų išsaugoti nustatymai.</string>
     <string name="setup_vault_join_title">Patvirtinti šį įrenginį</string>
     <string name="setup_vault_join_body">Jau sinchronizuojamame įrenginyje atidarykite Nustatymai, tada „%1$s“ ir pasirinkite %2$s.</string>

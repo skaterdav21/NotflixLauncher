@@ -3316,7 +3316,7 @@
     <string name="autoplay_fallback_next_source_blocked_by_engine_switch">"Schalte den Engine-Wechsel bei Startfehlern aus, um dies zu nutzen."</string>
     <string name="player_error_source_startup_timeout">"Die Quelle ist nicht innerhalb von %1$d Sekunden gestartet."</string>
     <string name="playback_release_decoder_on_background">"Decoder im Hintergrund freigeben"</string>
-    <string name="playback_release_decoder_on_background_sub">"Gibt den Videodecoder frei, wenn Nuvio in den Hintergrund geht. Einschalten, falls die Wiedergabe nach der Rückkehr mit einem Decoderfehler scheitert. Der Player lädt bei der Rückkehr neu, auch nach dem Bildschirmschoner"</string>
+    <string name="playback_release_decoder_on_background_sub">"Gibt den Videodecoder frei, wenn Notflix in den Hintergrund geht. Einschalten, falls die Wiedergabe nach der Rückkehr mit einem Decoderfehler scheitert. Der Player lädt bei der Rückkehr neu, auch nach dem Bildschirmschoner"</string>
     <string name="playback_chapter_title_title">"Kapiteltitel anzeigen"</string>
     <string name="playback_chapter_title_sub">"Den Namen des aktuellen Kapitels über der Zeitleiste anzeigen."</string>
     <string name="audio_night_mode">"Nachtmodus"</string>
@@ -3540,7 +3540,7 @@
     <string name="profile_pin_unlock_action">Entsperren</string>
     <string name="subtitle_on">An</string>
     <string name="livetv_guide_filter_unknown_help">Aktiviere in den Senderfiltern „Unbekannte Sprachen einschließen“, um Feeds ohne Sprachangabe anzuzeigen.</string>
-    <string name="settings_integrations_subtitle">Deine Tracking-Konten und die Dienste, mit denen Nuvio arbeitet</string>
+    <string name="settings_integrations_subtitle">Deine Tracking-Konten und die Dienste, mit denen Notflix arbeitet</string>
     <string name="profile_subtitle">Benutzerprofile für dieses Konto verwalten</string>
     <string name="profile_title">Profile</string>
     <string name="settings_account_section_subtitle">Konto und Synchronisierungsstatus</string>

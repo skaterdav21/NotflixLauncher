@@ -26,7 +26,7 @@
     <string name="touch_thumbs_sub">Dodirnite naslov da promijenite ili obrišete ocjenu</string>
     <string name="touch_spoiler">Dodirnite za prikaz spojlera.</string>
     <string name="touch_ambient_sub">Ispunjava zaslon pozadinama kad ga neko vrijeme nitko ne dodirne</string>
-    <string name="touch_profile_idle_sub">Vraća na odabir profila kad se Nuvio neko vrijeme ne koristi.</string>
+    <string name="touch_profile_idle_sub">Vraća na odabir profila kad se Notflix neko vrijeme ne koristi.</string>
     <string name="mui_remove_from_top_bar">Ukloni iz gornje trake</string>
     <string name="mui_unpin_league">Otkvači %1$s</string>
     <string name="mui_stop_following_league">Prestani pratiti %1$s</string>

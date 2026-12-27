@@ -161,8 +161,8 @@
     <string name="iptv_guide_epg_unassigned_none">Ikke tildelt: ingen guide (Automatisk sætter den tilbage)</string>
     <string name="iptv_guide_favorites_in_group_one">%1$d favorit i denne gruppe</string>
     <string name="iptv_guide_favorites_in_group_other">%1$d favoritter i denne gruppe</string>
-    <string name="iptv_guide_find_stream">Find og stream i Nuvio</string>
-    <string name="iptv_guide_find_stream_title">Find og stream \"%1$s\" i Nuvio</string>
+    <string name="iptv_guide_find_stream">Find og stream i Notflix</string>
+    <string name="iptv_guide_find_stream_title">Find og stream \"%1$s\" i Notflix</string>
     <string name="iptv_guide_from_guides">Fra dine guides</string>
     <string name="iptv_guide_from_phone">Fra telefon</string>
     <string name="iptv_guide_from_playlists">Fra dine playlister</string>
@@ -305,7 +305,7 @@
     <string name="iptv_guide_not_in_favorites">Den kanal er ikke længere på din Favoritter-liste, så den kan ikke flyttes.</string>
     <string name="iptv_guide_already_top_favorites">Allerede øverst i Favoritter.</string>
     <string name="iptv_guide_already_bottom_favorites">Allerede nederst i Favoritter.</string>
-    <string name="iptv_guide_finding_in_nuvio">Finder \"%1$s\" i Nuvio…</string>
+    <string name="iptv_guide_finding_in_nuvio">Finder \"%1$s\" i Notflix…</string>
     <string name="iptv_guide_not_in_group">Den kanal er ikke længere i denne gruppe, så den kan ikke flyttes.</string>
     <string name="iptv_guide_already_top_group">Allerede øverst i denne gruppe.</string>
     <string name="iptv_guide_already_bottom_group">Allerede nederst i denne gruppe.</string>

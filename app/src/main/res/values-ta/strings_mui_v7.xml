@@ -23,7 +23,7 @@
     <string name="mui7_delete_group">குழுவை நீக்கு</string>
     <string name="mui7_delete_group_q">\'%1$s\' ஐ நீக்கவா? அதன் சேனல்கள் அவற்றின் பிளேலிஸ்ட்களில் இருக்கும்.</string>
     <string name="mui7_favorite">பிடித்தது</string>
-    <string name="mui7_find_nuvio">Nuvio-இல் கண்டு இயக்கு</string>
+    <string name="mui7_find_nuvio">Notflix-இல் கண்டு இயக்கு</string>
     <string name="mui7_group_dupes">நகல் சேனல்களைக் குழுவாக்கு</string>
     <string name="mui7_hidden">மறைக்கப்பட்டது</string>
     <string name="mui7_hide_group">\'%1$s\' குழுவை மறை</string>

@@ -2279,7 +2279,7 @@
     <string name="cd_emoji_option">Jaustukas %1$s</string>
     <string name="cd_trailer_controls">Anonso valdikliai</string>
     <string name="cd_seek_bar">Persukimo juosta</string>
-    <string name="cd_nuvio_logo">Nuvio Launcher</string>
+    <string name="cd_nuvio_logo">Notflix Launcher</string>
     <string name="cd_trakt_logo">„Trakt“ logotipas</string>
     <string name="cd_trakt_qr">„Trakt“ aktyvavimo QR kodas</string>
     <string name="cd_imdb">IMDb</string>
@@ -2598,7 +2598,7 @@
     <string name="autoplay_regex_preset_english">Anglų</string>
     <string name="autoplay_regex_preset_no_cam_ts">Be CAM/TS</string>
     <string name="autoplay_regex_preset_no_remux_hdr">Be REMUX/HDR</string>
-    <string name="playback_player_internal_desc">Naudoti integruotą „Nuvio Launcher“ grotuvą</string>
+    <string name="playback_player_internal_desc">Naudoti integruotą „Notflix Launcher“ grotuvą</string>
     <string name="player_torrent_peer_info">Siuntėjų: %1$d · dalyvių: %2$d</string>
     <string name="player_torrent_buffered_status">Buferyje: %1$s · %2$s · %3$s</string>
     <string name="player_torrent_status">%1$s · %2$s</string>
@@ -3354,7 +3354,7 @@
     <string name="vod_downloads_title">"Atsisiuntimai"</string>
     <string name="youtube_continue_unavailable">"Šiuo metu nepavyko atidaryti šio „YouTube“ vaizdo įrašo."</string>
     <string name="youtube_settings_continue_watching_on_home">"Tęsti žiūrėjimą pradžioje"</string>
-    <string name="youtube_settings_continue_watching_on_home_desc">"Nuvio pradžios ekrane atskiroje eilutėje rodyti „YouTube“ puslapyje pradėtus vaizdo įrašus."</string>
+    <string name="youtube_settings_continue_watching_on_home_desc">"Notflix pradžios ekrane atskiroje eilutėje rodyti „YouTube“ puslapyje pradėtus vaizdo įrašus."</string>
     <string name="ambient_mode_music_subtitle">"Leisti ekrano užsklandai įsijungti, kai fone groja muzika"</string>
     <string name="ambient_mode_music_title">"Ekrano užsklanda grojant muziką"</string>
     <string name="youtube_continue_watching">"Tęsti žiūrėjimą – nuTube"</string>
@@ -3394,7 +3394,7 @@
     <string name="profile_pin_unlock_action">Atrakinti</string>
     <string name="subtitle_on">Įjungta</string>
     <string name="livetv_guide_filter_unknown_help">Kanalų filtruose įjunkite „Įtraukti nežinomas kalbas“, kad matytumėte srautus be kalbos žymės.</string>
-    <string name="settings_integrations_subtitle">Jūsų sekimo paskyros ir paslaugos, su kuriomis veikia Nuvio</string>
+    <string name="settings_integrations_subtitle">Jūsų sekimo paskyros ir paslaugos, su kuriomis veikia Notflix</string>
     <string name="profile_subtitle">Valdyti šios paskyros naudotojų profilius</string>
     <string name="profile_title">Profiliai</string>
     <string name="settings_account_section_subtitle">Paskyros ir sinchronizavimo būsena</string>

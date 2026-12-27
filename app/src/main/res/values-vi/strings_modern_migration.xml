@@ -26,7 +26,7 @@
     <string name="touch_thumbs_sub">Chạm vào một tựa để đổi hoặc xóa đánh giá</string>
     <string name="touch_spoiler">Chạm để hiện nội dung tiết lộ.</string>
     <string name="touch_ambient_sub">Phủ ảnh nền lên màn hình khi không chạm vào một lúc</string>
-    <string name="touch_profile_idle_sub">Quay lại chọn hồ sơ khi Nuvio không được dùng một lúc.</string>
+    <string name="touch_profile_idle_sub">Quay lại chọn hồ sơ khi Notflix không được dùng một lúc.</string>
     <string name="mui_remove_from_top_bar">Bỏ khỏi thanh trên cùng</string>
     <string name="mui_unpin_league">Bỏ ghim %1$s</string>
     <string name="mui_stop_following_league">Bỏ theo dõi %1$s</string>

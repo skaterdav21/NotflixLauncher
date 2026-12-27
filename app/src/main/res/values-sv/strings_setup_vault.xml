@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="setup_vault_about">Håller din Nuvio-konfiguration likadan på alla dina enheter. Den krypteras på den här enheten innan den sparas, och bara dina egna enheter kan öppna den. Ingen annan kan läsa den, inte ens vi.</string>
+    <string name="setup_vault_about">Håller din Notflix-konfiguration likadan på alla dina enheter. Den krypteras på den här enheten innan den sparas, och bara dina egna enheter kan öppna den. Ingen annan kan läsa den, inte ens vi.</string>
     <string name="setup_vault_needs_nuvio">Logga in på Nuvio först. Det är så din sparade konfiguration hittas.</string>
     <string name="setup_vault_join_title">Godkänn den här enheten</string>
     <string name="setup_vault_join_body">Öppna Inställningar på en enhet som redan synkroniserar, sedan ”%1$s”, och välj %2$s.</string>

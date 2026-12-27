@@ -26,7 +26,7 @@
     <string name="touch_thumbs_sub">タイトルをタップして評価を変更または消去</string>
     <string name="touch_spoiler">タップしてネタバレを表示します。</string>
     <string name="touch_ambient_sub">しばらく触れないと画面全体に背景画像を表示します</string>
-    <string name="touch_profile_idle_sub">Nuvio をしばらく使わないとプロフィール選択に戻ります。</string>
+    <string name="touch_profile_idle_sub">Notflix をしばらく使わないとプロフィール選択に戻ります。</string>
     <string name="mui_remove_from_top_bar">上部バーから削除</string>
     <string name="mui_unpin_league">%1$sの固定を解除</string>
     <string name="mui_stop_following_league">%1$sのフォローをやめる</string>

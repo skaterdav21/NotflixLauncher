@@ -56,7 +56,7 @@
     <string name="iptv_guide_search_guide_channels">"Buscar canales de la guía"</string>
     <string name="iptv_guide_channel_name_or_id">"Nombre o ID del canal"</string>
     <string name="iptv_guide_show_channels_from">"Mostrar canales de"</string>
-    <string name="iptv_guide_find_stream_in_nuvio">"Buscar y ver en Nuvio"</string>
+    <string name="iptv_guide_find_stream_in_nuvio">"Buscar y ver en Notflix"</string>
     <string name="iptv_guide_watch">"Ver"</string>
     <string name="iptv_guide_play_from_archive">"Ver desde el archivo"</string>
     <string name="iptv_guide_watch_channel_now">"Ver canal ahora"</string>
@@ -88,7 +88,7 @@
     <string name="iptv_channel_edit_new_group">"Grupo nuevo"</string>
     <string name="iptv_channel_edit_group_name">"Nombre del grupo"</string>
     <string name="iptv_menu_play_from_archive">"Ver desde el archivo: %1$s"</string>
-    <string name="iptv_menu_find_and_stream_title_in_nuvio">"Buscar y ver \"%1$s\" en Nuvio"</string>
+    <string name="iptv_menu_find_and_stream_title_in_nuvio">"Buscar y ver \"%1$s\" en Notflix"</string>
     <string name="iptv_menu_hide_group_name">"Ocultar grupo \"%1$s\""</string>
     <string name="iptv_menu_watch_full_screen">"Ver a pantalla completa"</string>
     <string name="iptv_menu_add_to_multiview">"Agregar a Multiview"</string>
@@ -115,7 +115,7 @@
     <string name="iptv_menu_guide_display_info_panel_preview">"Visualización de la guía (panel de info, vista previa)…"</string>
     <string name="iptv_menu_live_tv_settings">"Ajustes de Live TV…"</string>
     <string name="iptv_menu_new_group">"+ Grupo nuevo"</string>
-    <string name="iptv_menu_find_and_stream_in_nuvio">"Buscar y ver en Nuvio"</string>
+    <string name="iptv_menu_find_and_stream_in_nuvio">"Buscar y ver en Notflix"</string>
     <string name="iptv_menu_watch_this_channel_now">"Ver este canal ahora"</string>
     <string name="iptv_menu_switch_to_this_copy">"Cambiar a esta copia"</string>
     <string name="iptv_menu_watch">"Ver"</string>

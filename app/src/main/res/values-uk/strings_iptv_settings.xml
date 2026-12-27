@@ -545,9 +545,9 @@
     <string name="iptv_settings_google_drive_sync_needs_to_be_set_up">"Синхронізацію Google Drive має налаштувати той, хто збирає цей застосунок."</string>
     <string name="iptv_settings_your_playlists_guides_favorites_hidden_channels_and_live">"Ваші плейлисти, телегіди, обране, приховані канали й налаштування Live TV зберігаються у вашому Google Drive, у приватній папці, яку бачить лише цей застосунок. Більше ніде нічого не зберігається."</string>
     <string name="iptv_settings_connect_google_drive">"Під’єднати Google Drive"</string>
-    <string name="iptv_settings_keeps_your_live_tv_setup_the_same_on">"Тримає налаштування Nuvio однаковими на кожному телевізорі через ваш Google Drive. Вхід за кодом на телефоні."</string>
+    <string name="iptv_settings_keeps_your_live_tv_setup_the_same_on">"Тримає налаштування Notflix однаковими на кожному телевізорі через ваш Google Drive. Вхід за кодом на телефоні."</string>
     <string name="iptv_settings_account_2">"Обліковий запис"</string>
-    <string name="iptv_settings_the_google_account_your_live_tv_setup_is">"Обліковий запис Google, куди зберігаються налаштування Nuvio"</string>
+    <string name="iptv_settings_the_google_account_your_live_tv_setup_is">"Обліковий запис Google, куди зберігаються налаштування Notflix"</string>
     <string name="iptv_settings_connected">"Під’єднано"</string>
     <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"Зупинити синхронізацію на цьому пристрої (копія лишається в Drive)"</string>
     <string name="iptv_settings_sign_in_to_nuvio_to_use_it">"Увійдіть у Notflix, щоб користуватися"</string>
@@ -826,7 +826,7 @@
     <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Що є в застосунку, порядок у бічному меню та сторінка, з якої він відкривається. Вимкнена сторінка вимкнена всюди."</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"OK вмикає або вимикає сторінку. Стрілки рухають її вгору чи вниз у меню."</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"Вимкнено: Налаштування зникають із бічного меню. Шестерня вгорі Головної все одно їх відкриває."</string>
-    <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Тонка лінія між сторінками Nuvio та сторінками Live TV. Вимкнено: сторінки трохи ближче одна до одної."</string>
+    <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Тонка лінія між сторінками Notflix та сторінками Live TV. Вимкнено: сторінки трохи ближче одна до одної."</string>
     <string name="iptv_side_menu_when_your_shows_new_episodes_and_your_movies">"Коли виходять нові серії ваших серіалів і ваші фільми (серіали з дзвіночком, ваша Бібліотека та те, що ви дивитеся)"</string>
     <string name="iptv_side_menu_ok_on_an_episode_that_s_in_your">"OK на серії, яка є в телегіді, відкриває її параметри Live TV (дивитися, записати, нагадати) або сторінку серіалу"</string>
     <string name="iptv_settings_picture_sound_pausing_and_recording">"Зображення, звук, пауза й запис"</string>
@@ -921,7 +921,7 @@
     <string name="iptv_settings_pages">"Сторінки"</string>
     <string name="iptv_settings_pages_subtitle">"OK вмикає або вимикає сторінку. Стрілки переміщують її вгору або вниз по меню. Налаштування завжди лишаються внизу."</string>
     <string name="iptv_settings_line_above_live_tv">"Лінія над Live TV"</string>
-    <string name="iptv_settings_line_above_live_tv_subtitle">"Тонка лінія між сторінками Nuvio та сторінками Live TV."</string>
+    <string name="iptv_settings_line_above_live_tv_subtitle">"Тонка лінія між сторінками Notflix та сторінками Live TV."</string>
     <string name="iptv_settings_shrink_the_menu_to_fit">"Стиснути меню, щоб умістити"</string>
     <string name="iptv_settings_shrink_the_menu_to_fit_subtitle">"Коли сторінок більше, ніж уміщується на екрані, меню трохи зменшується, щоб усе показалося без прокрутки. Вимкнено: меню прокручується."</string>
     <string name="iptv_settings_put_back_the_usual_order">"Повернути звичайний порядок"</string>

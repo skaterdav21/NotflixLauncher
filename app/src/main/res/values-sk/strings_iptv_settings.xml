@@ -916,7 +916,7 @@
     <string name="iptv_settings_pages">"Stránky"</string>
     <string name="iptv_settings_pages_subtitle">"OK stránku zapne alebo vypne. Šípky ju posunú hore alebo dole v ponuke. Nastavenia zostávajú vždy na konci."</string>
     <string name="iptv_settings_line_above_live_tv">"Čiara nad Live TV"</string>
-    <string name="iptv_settings_line_above_live_tv_subtitle">"Tenká čiara medzi stránkami Nuvio a stránkami Live TV."</string>
+    <string name="iptv_settings_line_above_live_tv_subtitle">"Tenká čiara medzi stránkami Notflix a stránkami Live TV."</string>
     <string name="iptv_settings_shrink_the_menu_to_fit">"Zmenšiť ponuku, aby sa zmestila"</string>
     <string name="iptv_settings_shrink_the_menu_to_fit_subtitle">"Keď je viac stránok, ako sa zmestí na obrazovku, ponuka sa trochu zmenší, aby sa všetko zobrazilo bez posúvania. Vypnutá: ponuka sa posúva."</string>
     <string name="iptv_settings_put_back_the_usual_order">"Vrátiť obvyklé poradie"</string>

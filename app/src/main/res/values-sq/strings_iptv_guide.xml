@@ -161,8 +161,8 @@
     <string name="iptv_guide_epg_unassigned_none">E pacaktuar: nuk ka udhëzues (Automatike e kthen)</string>
     <string name="iptv_guide_favorites_in_group_one">%1$d i preferuar në këtë grup</string>
     <string name="iptv_guide_favorites_in_group_other">%1$d të preferuar në këtë grup</string>
-    <string name="iptv_guide_find_stream">Gjej dhe transmeto në Nuvio</string>
-    <string name="iptv_guide_find_stream_title">Gjej dhe transmeto \"%1$s\" në Nuvio</string>
+    <string name="iptv_guide_find_stream">Gjej dhe transmeto në Notflix</string>
+    <string name="iptv_guide_find_stream_title">Gjej dhe transmeto \"%1$s\" në Notflix</string>
     <string name="iptv_guide_from_guides">Nga udhëzuesit tuaj</string>
     <string name="iptv_guide_from_phone">Nga telefoni</string>
     <string name="iptv_guide_from_playlists">Nga listat tuaja të luajtjes</string>
@@ -305,7 +305,7 @@
     <string name="iptv_guide_not_in_favorites">Ai kanal nuk është më në listën tuaj të të Preferuarave, ndaj nuk mund të zhvendoset.</string>
     <string name="iptv_guide_already_top_favorites">Është tashmë në krye të të Preferuarave.</string>
     <string name="iptv_guide_already_bottom_favorites">Është tashmë në fund të të Preferuarave.</string>
-    <string name="iptv_guide_finding_in_nuvio">Po kërkohet \"%1$s\" në Nuvio…</string>
+    <string name="iptv_guide_finding_in_nuvio">Po kërkohet \"%1$s\" në Notflix…</string>
     <string name="iptv_guide_not_in_group">Ai kanal nuk është më në këtë grup, ndaj nuk mund të zhvendoset.</string>
     <string name="iptv_guide_already_top_group">Është tashmë në krye të këtij grupi.</string>
     <string name="iptv_guide_already_bottom_group">Është tashmë në fund të këtij grupi.</string>

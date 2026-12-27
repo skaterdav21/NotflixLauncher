@@ -26,7 +26,7 @@
     <string name="touch_thumbs_sub">Bakstelėkite pavadinimą, kad pakeistumėte ar išvalytumėte įvertinimą</string>
     <string name="touch_spoiler">Bakstelėkite, kad pamatytumėte atskleidžiamą siužetą.</string>
     <string name="touch_ambient_sub">Užpildo ekraną fonais, kai jis kurį laiką neliečiamas</string>
-    <string name="touch_profile_idle_sub">Grįžta į profilio pasirinkimą, kai „Nuvio“ kurį laiką nenaudojama.</string>
+    <string name="touch_profile_idle_sub">Grįžta į profilio pasirinkimą, kai „Notflix“ kurį laiką nenaudojama.</string>
     <string name="mui_remove_from_top_bar">Pašalinti iš viršutinės juostos</string>
     <string name="mui_unpin_league">Atsegti %1$s</string>
     <string name="mui_stop_following_league">Nebesekti %1$s</string>

@@ -23,7 +23,7 @@
     <string name="mui7_delete_group">Διαγραφή ομάδας</string>
     <string name="mui7_delete_group_q">Διαγραφή του «%1$s»; Τα κανάλια μένουν στις λίστες τους.</string>
     <string name="mui7_favorite">Αγαπημένο</string>
-    <string name="mui7_find_nuvio">Εύρεση και αναπαραγωγή στο Nuvio</string>
+    <string name="mui7_find_nuvio">Εύρεση και αναπαραγωγή στο Notflix</string>
     <string name="mui7_group_dupes">Ομαδοποίηση διπλότυπων καναλιών</string>
     <string name="mui7_hidden">Κρυφό</string>
     <string name="mui7_hide_group">Απόκρυψη ομάδας «%1$s»</string>

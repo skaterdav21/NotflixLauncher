@@ -2672,7 +2672,7 @@
     <string name="appearance_startup_splash">"Úvodní obrazovka"</string>
     <string name="appearance_startup_splash_subtitle">"Po výběru profilu zobrazit logo a ukazatel načítání"</string>
     <string name="appearance_launcher_artwork">"Grafika spouštěče"</string>
-    <string name="appearance_launcher_artwork_subtitle">"Zvolte, jak se Nuvio zobrazuje na domovské obrazovce televize"</string>
+    <string name="appearance_launcher_artwork_subtitle">"Zvolte, jak se Notflix zobrazuje na domovské obrazovce televize"</string>
     <string name="ambient_mode_title">"Ambientní režim"</string>
     <string name="ambient_mode_subtitle">Zobrazovat grafiku z vašich katalogů nebo vaše fotky, když je televize nečinná</string>
     <string name="ambient_mode_enabled_subtitle">"Po chvíli bez ovládání vyplnit obrazovku pozadími"</string>
@@ -2697,7 +2697,7 @@
     <string name="appearance_app_icon_launcher_colour_off">"Vypnuto: slovo LAUNCHER v úvodní animaci je bílé"</string>
     <string name="appearance_app_icon_picker_subtitle">"Každý styl obsahuje odpovídající čtvercovou ikonu a TV banner"</string>
     <string name="appearance_app_icon_confirmation_title">"Změnit ikonu aplikace?"</string>
-    <string name="appearance_app_icon_confirmation_message">"Změnou na %1$s se Nuvio zavře. TV banner se může aktualizovat až po restartu zařízení. Pokračujte výběrem OK."</string>
+    <string name="appearance_app_icon_confirmation_message">"Změnou na %1$s se Notflix zavře. TV banner se může aktualizovat až po restartu zařízení. Pokračujte výběrem OK."</string>
     <string name="appearance_app_icon_change_failed">"Ikonu a banner se nepodařilo změnit. Zkuste to prosím znovu."</string>
     <string name="appearance_app_icon_original">"Původní"</string>
     <string name="appearance_app_icon_arctic_blue">"Arktická modrá"</string>
@@ -2720,7 +2720,7 @@
     <string name="update_channel_dialog_subtitle">"Vyberte typ aktualizací, které chcete dostávat"</string>
     <string name="update_channel_stable_description">"Určeno pro každodenní použití."</string>
     <string name="update_channel_beta_description">"Brzké aktualizace, které mohou obsahovat chyby, rozbít funkce nebo se chovat nečekaně."</string>
-    <string name="support_nuvio_name">"Podpořte Nuvio"</string>
+    <string name="support_nuvio_name">"Podpořte Notflix"</string>
     <string name="licenses_attributions_section_ui">"KNIHOVNY UI"</string>
     <string name="licenses_attributions_haze_title">"Haze 1.7.2"</string>
     <string name="licenses_attributions_haze_body">"Používá se pro efekty rozostření pozadí. Vytvořil Chris Banes. Licencováno pod Apache License, verze 2.0."</string>
@@ -2732,7 +2732,7 @@
     <string name="settings_tracking_description">"Připojte sledovací služby a zvolte, která pohání Knihovnu a Pokračovat ve sledování."</string>
     <string name="tracking_accounts_subtitle">"Připojte a spravujte sledovací služby"</string>
     <string name="tracking_sources_title">"Zdroje"</string>
-    <string name="tracking_sources_subtitle">"Zvolte, odkud Nuvio čte vaši knihovnu a postup sledování. Přehrávání se scrobbluje do každé připojené služby."</string>
+    <string name="tracking_sources_subtitle">"Zvolte, odkud Notflix čte vaši knihovnu a postup sledování. Přehrávání se scrobbluje do každé připojené služby."</string>
     <string name="tracking_trakt_features_title">"Funkce Trakt"</string>
     <string name="tracking_trakt_features_subtitle">"Historie, recenze a doporučení z Traktu"</string>
     <string name="tracking_simkl_features_title">"Funkce Simkl"</string>
@@ -2770,8 +2770,8 @@
     <string name="tracking_status_connecting">"Připojování"</string>
     <string name="tracking_finish_connection">"Dokončete schválení připojení"</string>
     <string name="tracking_connecting_provider">"Zahajuje se připojení k %1$s…"</string>
-    <string name="tracking_watch_progress_dialog_subtitle">"Vyberte službu, ze které Nuvio čte pokračování a Pokračovat ve sledování. Scrobblování zůstává aktivní pro každou připojenou službu."</string>
-    <string name="tracking_library_source_dialog_subtitle">"Vyberte službu, ze které Nuvio čte vaši Knihovnu. Přehrávání se scrobbluje do každé připojené služby."</string>
+    <string name="tracking_watch_progress_dialog_subtitle">"Vyberte službu, ze které Notflix čte pokračování a Pokračovat ve sledování. Scrobblování zůstává aktivní pro každou připojenou službu."</string>
+    <string name="tracking_library_source_dialog_subtitle">"Vyberte službu, ze které Notflix čte vaši Knihovnu. Přehrávání se scrobbluje do každé připojené služby."</string>
     <string name="tracking_trakt_progress_required">"Dostupné, když je zdrojem postupu sledování Trakt"</string>
     <string name="trakt_name">"Trakt"</string>
     <string name="simkl_name">"Simkl"</string>
@@ -2786,8 +2786,8 @@
     <string name="confirm_exit_toast">"Dalším stiskem Zpět aplikaci ukončíte"</string>
     <string name="settings_usenet_subtitle">"Poskytovatelé, indexery, přehrávání a diagnostika"</string>
     <string name="action_back">"Zpět"</string>
-    <string name="supporter_membership_title">"Podporovatelské členství Nuvio"</string>
-    <string name="supporter_membership_description">"Podpora Nuvio pomáhá hradit infrastrukturu a další vývoj a základní funkce zůstávají zdarma pro všechny."</string>
+    <string name="supporter_membership_title">"Podporovatelské členství Notflix"</string>
+    <string name="supporter_membership_description">"Podpora Notflix pomáhá hradit infrastrukturu a další vývoj a základní funkce zůstávají zdarma pro všechny."</string>
     <string name="supporter_membership_view">"Zobrazit členství"</string>
     <string name="supporter_membership_manage">"Spravovat členství"</string>
     <string name="supporter_membership_refresh">"Obnovit"</string>
@@ -2800,7 +2800,7 @@
     <string name="supporter_membership_tier_supporter">"Podporovatel"</string>
     <string name="supporter_membership_tier_supporter_plus">"Podporovatel Plus"</string>
     <string name="supporter_membership_connected_title">"Patreon je připojen"</string>
-    <string name="supporter_membership_connected_description">"U tohoto účtu Patreon nebyla nalezena žádná aktivní úroveň Nuvio. Zobrazte dostupné možnosti nebo po změně členství na Patreonu obnovte."</string>
+    <string name="supporter_membership_connected_description">"U tohoto účtu Patreon nebyla nalezena žádná aktivní úroveň Notflix. Zobrazte dostupné možnosti nebo po změně členství na Patreonu obnovte."</string>
     <string name="supporter_membership_scan_support">"Naskenujte pro zobrazení členství"</string>
     <string name="supporter_membership_scan_support_description">"Otevřete v telefonu stránku podporovatelského členství."</string>
     <string name="supporter_membership_scan_manage">"Naskenujte pro správu členství"</string>
@@ -2808,8 +2808,8 @@
     <string name="cd_membership_qr">"QR kód stránky členství"</string>
     <string name="supporters_level_supporter">"Podporovatel"</string>
     <string name="supporters_level_supporter_plus">"Podporovatel+"</string>
-    <string name="supporters_since">"Podporuje Nuvio od %1$s"</string>
-    <string name="supporters_since_unknown">"Hrdě podporuje Nuvio"</string>
+    <string name="supporters_since">"Podporuje Notflix od %1$s"</string>
+    <string name="supporters_since_unknown">"Hrdě podporuje Notflix"</string>
     <string name="playback_section_player_title">"Přehrávač"</string>
     <string name="playback_section_player_title_desc">"Výchozí přehrávač, interní jádro a záložní řešení při chybě."</string>
     <string name="playback_section_stream_selection">"Výběr streamu"</string>
@@ -2846,7 +2846,7 @@
     <string name="autoplay_fallback_next_source_blocked_by_engine_switch">"Chcete-li toto použít, vypněte automatické přepnutí jádra při chybě spuštění."</string>
     <string name="player_error_source_startup_timeout">"Zdroj se nespustil do %1$d sekund."</string>
     <string name="playback_release_decoder_on_background">"Uvolnit dekodér na pozadí"</string>
-    <string name="playback_release_decoder_on_background_sub">"Uvolnit video dekodér, když Nuvio přejde na pozadí. Zapněte, pokud po návratu do aplikace přehrávání selhává s chybou dekodéru. Přehrávač se po návratu znovu načte, i po spořiči obrazovky"</string>
+    <string name="playback_release_decoder_on_background_sub">"Uvolnit video dekodér, když Notflix přejde na pozadí. Zapněte, pokud po návratu do aplikace přehrávání selhává s chybou dekodéru. Přehrávač se po návratu znovu načte, i po spořiči obrazovky"</string>
     <string name="playback_true_black_letterbox">"Skutečně černé pruhy"</string>
     <string name="playback_true_black_letterbox_sub">"Nevykreslovat pruhy kolem obrazu, aby v HDR zůstala čistá černá. Pokud se na pruzích objeví světlá linka, nechte vypnuté."</string>
     <string name="playback_exo_chapters_title">"Zobrazit kapitoly"</string>
@@ -3072,7 +3072,7 @@
     <string name="profile_editor_tab_avatar">"Avatar"</string>
     <string name="profile_editor_tab_background">"Pozadí"</string>
     <string name="profile_choose_background">"Vyberte pozadí profilu"</string>
-    <string name="profile_background_member_note">"Vlastní URL pozadí lze nastavit ve webovém panelu Nuvio."</string>
+    <string name="profile_background_member_note">"Vlastní URL pozadí lze nastavit ve webovém panelu Notflix."</string>
     <string name="profile_background_normal">"Běžné"</string>
     <string name="profile_background_custom">"Vlastní"</string>
     <string name="profile_avatar_category_supporter">"Podporovatel"</string>
@@ -3333,9 +3333,9 @@
     <string name="simkl_visit">"Navštívit Simkl"</string>
     <string name="simkl_sync_info_action">"Jak funguje synchronizace"</string>
     <string name="simkl_sync_info_title">"Jak funguje synchronizace se Simkl"</string>
-    <string name="simkl_sync_info_description">"Nuvio kontroluje Simkl automaticky nejvýše jednou za %1$d minut. Změny provedené v jiné aplikaci nebo na webu Simkl se mohou zobrazit až po této době."</string>
+    <string name="simkl_sync_info_description">"Notflix kontroluje Simkl automaticky nejvýše jednou za %1$d minut. Změny provedené v jiné aplikaci nebo na webu Simkl se mohou zobrazit až po této době."</string>
     <string name="simkl_sync_info_activity">"Každá aktualizace nejdřív zjistí, zda Simkl hlásí změny, a stáhne jen ty. Dodržuje to pravidla API Simkl, šetří data a pomáhá udržet službu stabilní."</string>
-    <string name="simkl_sync_info_manual">"Změny provedené v Nuvio se do Simkl odesílají hned. Když chcete zkontrolovat vzdálené změny dřív, použijte Synchronizovat teď."</string>
+    <string name="simkl_sync_info_manual">"Změny provedené v Notflix se do Simkl odesílají hned. Když chcete zkontrolovat vzdálené změny dřív, použijte Synchronizovat teď."</string>
     <string name="simkl_sync_info_library_statuses">"Seriály v seznamech Simkl On Hold nebo Dropped jsou v Pokračovat ve sledování skryté, dokud v některém z nich zůstávají."</string>
     <string name="simkl_sync_info_docs">"Přečíst návod k synchronizaci Simkl"</string>
     <string name="error_open_browser_failed">"Prohlížeč se nepodařilo otevřít"</string>
@@ -3441,7 +3441,7 @@
     <string name="vod_downloads_title">"Stahování"</string>
     <string name="youtube_continue_unavailable">"Toto video z YouTube se teď nepodařilo otevřít."</string>
     <string name="youtube_settings_continue_watching_on_home">"Pokračovat ve sledování na Domů"</string>
-    <string name="youtube_settings_continue_watching_on_home_desc">"Zobrazovat videa rozkoukaná na stránce YouTube ve vlastním řádku na domovské obrazovce Nuvio."</string>
+    <string name="youtube_settings_continue_watching_on_home_desc">"Zobrazovat videa rozkoukaná na stránce YouTube ve vlastním řádku na domovské obrazovce Notflix."</string>
     <string name="ambient_mode_music_subtitle">"Spouštět spořič i při přehrávání hudby na pozadí"</string>
     <string name="ambient_mode_music_title">"Spořič během hudby"</string>
     <string name="youtube_continue_watching">"Pokračovat ve sledování - nuTube"</string>
@@ -3481,7 +3481,7 @@
     <string name="profile_pin_unlock_action">Odemknout</string>
     <string name="subtitle_on">Zapnuto</string>
     <string name="livetv_guide_filter_unknown_help">Zapněte ve filtrech kanálů Zahrnout neznámé jazyky, aby se zobrazily streamy bez označení jazyka.</string>
-    <string name="settings_integrations_subtitle">Vaše sledovací účty a služby, se kterými Nuvio spolupracuje</string>
+    <string name="settings_integrations_subtitle">Vaše sledovací účty a služby, se kterými Notflix spolupracuje</string>
     <string name="profile_subtitle">Spravovat uživatelské profily pro tento účet</string>
     <string name="profile_title">Profily</string>
     <string name="settings_account_section_subtitle">Stav účtu a synchronizace</string>

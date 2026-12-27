@@ -820,7 +820,7 @@
     <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"অ্যাপে কী আছে, সাইড মেনুতে তার ক্রম এবং যে পেজে অ্যাপ খোলে। বন্ধ করা পেজ সবখানেই বন্ধ থাকে।"</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"OK পেজ চালু বা বন্ধ করে। তীরচিহ্ন এটিকে মেনুতে উপরে বা নিচে সরায়।"</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"বন্ধ: সেটিংস সাইড মেনু থেকে সরে যায়। হোমের উপরের গিয়ার দিয়ে তবু খোলা যায়।"</string>
-    <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Nuvio-র পেজ ও Live TV পেজের মাঝের সরু রেখা। বন্ধ: পেজগুলো একটু কাছাকাছি থাকে।"</string>
+    <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Notflix-র পেজ ও Live TV পেজের মাঝের সরু রেখা। বন্ধ: পেজগুলো একটু কাছাকাছি থাকে।"</string>
     <string name="iptv_side_menu_when_your_shows_new_episodes_and_your_movies">"আপনার শোয়ের নতুন পর্ব ও মুভি কবে আসে (যে শোয়ের বেল চালু, আপনার লাইব্রেরি এবং যা দেখছেন)"</string>
     <string name="iptv_side_menu_ok_on_an_episode_that_s_in_your">"Live TV গাইডে থাকা পর্বে OK চাপলে তার Live TV অপশন (দেখুন, রেকর্ড, মনে করান) বা শোয়ের পেজ খোলে"</string>
     <string name="iptv_dvr_status_checking">বিজ্ঞাপন পরীক্ষা করা হচ্ছে…</string>
@@ -915,7 +915,7 @@
     <string name="iptv_settings_pages">"পাতা"</string>
     <string name="iptv_settings_pages_subtitle">"OK একটি পাতা চালু বা বন্ধ করে। তীরচিহ্ন এটিকে মেনুতে উপরে বা নিচে সরায়। সেটিংস সবসময় নিচে থাকে।"</string>
     <string name="iptv_settings_line_above_live_tv">"Live TV-র উপরে লাইন"</string>
-    <string name="iptv_settings_line_above_live_tv_subtitle">"Nuvio-র পাতা ও Live TV পাতার মধ্যে সরু লাইন।"</string>
+    <string name="iptv_settings_line_above_live_tv_subtitle">"Notflix-র পাতা ও Live TV পাতার মধ্যে সরু লাইন।"</string>
     <string name="iptv_settings_shrink_the_menu_to_fit">"ধরাতে মেনু ছোট করুন"</string>
     <string name="iptv_settings_shrink_the_menu_to_fit_subtitle">"স্ক্রিনে ধরার চেয়ে বেশি পাতা থাকলে, মেনু একটু ছোট হয় যাতে সবকিছু স্ক্রল ছাড়াই দেখা যায়। বন্ধ থাকলে: মেনু স্ক্রল হয়।"</string>
     <string name="iptv_settings_put_back_the_usual_order">"সাধারণ ক্রম ফিরিয়ে দিন"</string>

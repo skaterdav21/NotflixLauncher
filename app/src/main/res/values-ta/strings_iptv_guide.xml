@@ -161,8 +161,8 @@
     <string name="iptv_guide_epg_unassigned_none">ஒதுக்கப்படவில்லை: வழிகாட்டி இல்லை (தானியங்கி அதைத் திரும்ப வைக்கும்)</string>
     <string name="iptv_guide_favorites_in_group_one">இந்தக் குழுவில் %1$d பிடித்தது</string>
     <string name="iptv_guide_favorites_in_group_other">இந்தக் குழுவில் %1$d பிடித்தவை</string>
-    <string name="iptv_guide_find_stream">Nuvio-வில் கண்டறிந்து ஸ்ட்ரீம் செய்யவும்</string>
-    <string name="iptv_guide_find_stream_title">Nuvio-வில் \"%1$s\"-ஐக் கண்டறிந்து ஸ்ட்ரீம் செய்யவும்</string>
+    <string name="iptv_guide_find_stream">Notflix-வில் கண்டறிந்து ஸ்ட்ரீம் செய்யவும்</string>
+    <string name="iptv_guide_find_stream_title">Notflix-வில் \"%1$s\"-ஐக் கண்டறிந்து ஸ்ட்ரீம் செய்யவும்</string>
     <string name="iptv_guide_from_guides">உங்கள் வழிகாட்டிகளிலிருந்து</string>
     <string name="iptv_guide_from_phone">தொலைபேசியிலிருந்து</string>
     <string name="iptv_guide_from_playlists">உங்கள் பிளேலிஸ்ட்களிலிருந்து</string>
@@ -305,7 +305,7 @@
     <string name="iptv_guide_not_in_favorites">அந்தச் சேனல் இனி உங்கள் பிடித்தவைப் பட்டியலில் இல்லை, எனவே அதை நகர்த்த முடியாது.</string>
     <string name="iptv_guide_already_top_favorites">பிடித்தவைகளின் மேலே ஏற்கனவே உள்ளது.</string>
     <string name="iptv_guide_already_bottom_favorites">பிடித்தவைகளின் கீழே ஏற்கனவே உள்ளது.</string>
-    <string name="iptv_guide_finding_in_nuvio">Nuvio-வில் \"%1$s\"-ஐக் கண்டறிகிறது…</string>
+    <string name="iptv_guide_finding_in_nuvio">Notflix-வில் \"%1$s\"-ஐக் கண்டறிகிறது…</string>
     <string name="iptv_guide_not_in_group">அந்தச் சேனல் இனி இந்தக் குழுவில் இல்லை, எனவே அதை நகர்த்த முடியாது.</string>
     <string name="iptv_guide_already_top_group">இந்தக் குழுவின் மேலே ஏற்கனவே உள்ளது.</string>
     <string name="iptv_guide_already_bottom_group">இந்தக் குழுவின் கீழே ஏற்கனவே உள்ளது.</string>

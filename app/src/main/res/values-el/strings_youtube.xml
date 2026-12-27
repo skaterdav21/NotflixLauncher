@@ -82,7 +82,7 @@
     <string name="nutube_settings_device_compatibility">"Συμβατότητα αναπαραγωγής"</string>
     <string name="nutube_settings_default_quality">"Αρχική ποιότητα"</string>
     <string name="nutube_settings_volume_offset">"Στάθμη ήχου"</string>
-    <string name="nutube_settings_makes_nutube_quieter_or_louder_than_the_other">"Εξισορροπεί την ένταση του nuTube με το υπόλοιπο Nuvio. Κάτω από το μηδέν είναι πιο χαμηλά."</string>
+    <string name="nutube_settings_makes_nutube_quieter_or_louder_than_the_other">"Εξισορροπεί την ένταση του nuTube με το υπόλοιπο Notflix. Κάτω από το μηδέν είναι πιο χαμηλά."</string>
     <string name="nutube_settings_dearrow">"DeArrow"</string>
     <string name="nutube_settings_community_written_titles_and_thumbnails_in_place_of">"Αντικαθιστά το clickbait με τίτλους και εικόνες από άλλους θεατές. Ισχύει στην επόμενη φόρτωση σελίδας."</string>
     <string name="nutube_settings_better_titles">"Ειλικρινείς τίτλοι"</string>

@@ -175,7 +175,7 @@
     <string name="music_p2_nothing_downloaded_yet">"S\'ka ende shkarkime"</string>
     <string name="music_p2_nothing_to_play">"S\'ka asgjë për të luajtur"</string>
     <string name="music_p2_now_playing">"PO LUHET"</string>
-    <string name="music_p2_nuvio_needs_permission_to_read">"Nuvio ka nevojë për leje për të lexuar skedarët muzikorë në këtë pajisje dhe në USB."</string>
+    <string name="music_p2_nuvio_needs_permission_to_read">"Notflix ka nevojë për leje për të lexuar skedarët muzikorë në këtë pajisje dhe në USB."</string>
     <string name="music_p2_offline">"JASHTË LINJE"</string>
     <string name="music_p2_on_your_computer_open">"Në kompjuter, hap:"</string>
     <string name="music_p2_open_album">"Hap albumin"</string>
@@ -218,7 +218,7 @@
     <string name="music_p2_transfer_to_a_computer">"Transfero në kompjuter"</string>
     <string name="music_p2_upload">"Ngarko"</string>
     <string name="music_p2_upload_local_music">"Ngarko muzikë lokale"</string>
-    <string name="music_p2_uploads_local_tracks_to_a">"Ngarkon këngët lokale te dosja \"Nuvio Music\" në Drive-in tënd."</string>
+    <string name="music_p2_uploads_local_tracks_to_a">"Ngarkon këngët lokale te dosja \"Notflix Music\" në Drive-in tënd."</string>
     <string name="music_p2_waiting">"Po pritet…"</string>
     <string name="music_p2_waiting_for_wi_fi_downloads">"Po pritet Wi-Fi. Shkarkimet vazhdojnë në një rrjet pa kufi të dhënash."</string>
     <string name="music_p2_working">"Po punon…"</string>
@@ -260,7 +260,7 @@
     <string name="music_sources_is_off">"%1$s është joaktiv."</string>
     <string name="music_sources_prefer_off_subtitle">"YouTube luhet i pari; shtesat përdoren vetëm te rezultatet e kërkimit."</string>
     <string name="music_sources_added_count">"%1$d të shtuara"</string>
-    <string name="music_sources_prefer_help">"Kur nis një këngë e YouTube, Nuvio kërkon te shtesat të njëjtin titull, artist dhe kohëzgjatje. Nëse s\'ka përputhje të sigurt, YouTube luhet normalisht."</string>
+    <string name="music_sources_prefer_help">"Kur nis një këngë e YouTube, Notflix kërkon te shtesat të njëjtin titull, artist dhe kohëzgjatje. Nëse s\'ka përputhje të sigurt, YouTube luhet normalisht."</string>
     <string name="music_sources_lossless_only">"Ky burim përdoret vetëm me dalje që mbështet lossless."</string>
     <string name="music_sources_paste_url_first">"Ngjit më parë URL-në e shtesës."</string>
     <string name="music_sources_substitution_off">"Zëvendësimi me shtesa është joaktiv."</string>
@@ -412,7 +412,7 @@
     <string name="music_spotify_cursor_off_hint">"Kursori joaktiv. Shtyp Kthehu ose Anulo."</string>
     <string name="music_spotify_dpad_hint">"Shigjetat lëvizin kursorin · OK klikon · Kthehu e fsheh"</string>
     <string name="music_spotify_waiting">"Po pritet hyrja në Spotify."</string>
-    <string name="music_share_page_title">"Nuvio Music"</string>
+    <string name="music_share_page_title">"Notflix Music"</string>
     <string name="music_share_download_all">"Shkarko të gjitha (.zip)"</string>
     <string name="music_share_footer">"Vetëm pajisjet në këtë rrjet mund ta hapin këtë faqe. Ndalo ndarjen nga televizori për ta mbyllur."</string>
     <plurals name="music_share_track_count">
@@ -466,7 +466,7 @@
     <string name="music_drive_connect_first">"Lidh më parë Google Drive."</string>
     <string name="music_drive_no_local">"S\'ka muzikë lokale për t\'u ngarkuar."</string>
     <string name="music_drive_expired">"Qasja në Google Drive skadoi. Lidhu përsëri."</string>
-    <string name="music_drive_folder_failed">"Dosja Nuvio Music nuk u krijua dot në Drive."</string>
+    <string name="music_drive_folder_failed">"Dosja Notflix Music nuk u krijua dot në Drive."</string>
     <string name="music_drive_upload_failed">"U ngarkuan %1$d këngë; %2$d dështuan."</string>
     <string name="music_drive_already_there">"Gjithçka është tashmë në Drive (%1$d janë aty)."</string>
     <string name="music_drive_uploaded">"U ngarkuan %1$d këngë në Google Drive."</string>
@@ -482,7 +482,7 @@
     <string name="music_party_notification_title">"Festa është në zhvillim"</string>
     <string name="music_party_notification_text">"Mysafirët mund të shtojnë këngë nga faqja e festës."</string>
     <string name="music_playback_channel_name">"Luajtja e muzikës"</string>
-    <string name="music_playback_channel_description">"Komandat për muzikën që luhet në Nuvio"</string>
+    <string name="music_playback_channel_description">"Komandat për muzikën që luhet në Notflix"</string>
     <string name="music_search_songs">"Këngë"</string>
     <string name="music_search_videos">"Video"</string>
     <string name="music_search_artists">"Artistë"</string>
@@ -497,8 +497,8 @@
     <string name="music_optional">"opsionale"</string>
     <string name="music_err_addon_manifest">Manifesti i shtesës nuk u lexua dot.</string>
     <string name="music_err_addon_url">Kjo nuk është një URL shtese e vlefshme.</string>
-    <string name="music_err_addon_bitchord">Kjo shtesë kërkon verifikim me aplikacionin BitChord, të cilin Nuvio nuk e ofron dot.</string>
-    <string name="music_err_addon_signin">Kjo shtesë kërkon një hyrje që Nuvio nuk e mbështet ende.</string>
+    <string name="music_err_addon_bitchord">Kjo shtesë kërkon verifikim me aplikacionin BitChord, të cilin Notflix nuk e ofron dot.</string>
+    <string name="music_err_addon_signin">Kjo shtesë kërkon një hyrje që Notflix nuk e mbështet ende.</string>
     <string name="music_err_addon_no_track">Ajo shtesë nuk e ka këtë këngë.</string>
     <string name="music_err_addon_rate">Kjo shtesë po kufizon kërkesat. Provo përsëri pas pak.</string>
     <string name="music_err_addon_http">Shtesa ktheu HTTP %1$s.</string>

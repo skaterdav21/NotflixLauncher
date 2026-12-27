@@ -108,6 +108,6 @@
     <string name="music_output_bluetooth" translatable="false">Bluetooth</string>
 
     <!-- The playing notification -->
-    <string name="music_notification_title">Nuvio Music</string>
+    <string name="music_notification_title">Notflix Music</string>
     <string name="music_notification_ready">Ready to play</string>
 </resources>

@@ -545,9 +545,9 @@
     <string name="iptv_settings_google_drive_sync_needs_to_be_set_up">"Google ドライブ同期は、このアプリをビルドする人が設定する必要があります。"</string>
     <string name="iptv_settings_your_playlists_guides_favorites_hidden_channels_and_live">"プレイリスト、番組表、お気に入り、非表示のチャンネル、Live TV の設定は、あなたの Google ドライブ内の、このアプリだけが見られる専用フォルダに保存されます。他の場所には保存されません。"</string>
     <string name="iptv_settings_connect_google_drive">"Google ドライブに接続"</string>
-    <string name="iptv_settings_keeps_your_live_tv_setup_the_same_on">"あなたの Google ドライブを使って、どのテレビでも Nuvio の設定を同じに保ちます。スマホでコードを使ってログインします。"</string>
+    <string name="iptv_settings_keeps_your_live_tv_setup_the_same_on">"あなたの Google ドライブを使って、どのテレビでも Notflix の設定を同じに保ちます。スマホでコードを使ってログインします。"</string>
     <string name="iptv_settings_account_2">"アカウント"</string>
-    <string name="iptv_settings_the_google_account_your_live_tv_setup_is">"Nuvio の設定を保存する Google アカウント"</string>
+    <string name="iptv_settings_the_google_account_your_live_tv_setup_is">"Notflix の設定を保存する Google アカウント"</string>
     <string name="iptv_settings_connected">"接続済み"</string>
     <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"このデバイスで同期を停止します（バックアップはドライブに残ります）"</string>
     <string name="iptv_settings_sign_in_to_nuvio_to_use_it">"Notflix にログインすると使えます"</string>

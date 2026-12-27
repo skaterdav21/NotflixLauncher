@@ -79,7 +79,7 @@
     <string name="load_before_play_title">Įkelti prieš paleidžiant</string>
     <string name="load_before_play_sub">Įkelia pirmąsias parinkto vaizdo įrašo sekundes, kol atidarytas kūrinio puslapis, kad paspaudus Leisti jis prasidėtų greičiau. Naudoja šiek tiek duomenų, net jei nepaleidžiate. Niekada per mobiliuosius duomenis.</string>
     <string name="switch_sources_that_stop_title">"Keisti vis stringančius šaltinius"</string>
-    <string name="switch_sources_that_stop_sub">"Jei žiūrint šaltinis sustoja ar vis stringa, „Nuvio“ išbando kitus ir tęsia greitesniu nuo tos pačios vietos. Jei šaltinį pasirinkote patys, pirmiausia paklausia."</string>
+    <string name="switch_sources_that_stop_sub">"Jei žiūrint šaltinis sustoja ar vis stringa, „Notflix“ išbando kitus ir tęsia greitesniu nuo tos pačios vietos. Jei šaltinį pasirinkote patys, pirmiausia paklausia."</string>
     <string name="source_stops_title">"Šis šaltinis vis stringa"</string>
     <string name="source_stops_body">"Jis kraunasi per lėtai. Kitas šaltinis gali veikti sklandžiau, nuo tos pačios vietos."</string>
     <string name="source_stopped_switched">"Ankstesnis šaltinis vis strigo. Leidžiamas kitas."</string>

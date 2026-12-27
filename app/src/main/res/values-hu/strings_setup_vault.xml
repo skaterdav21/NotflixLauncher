@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="setup_vault_about">Minden eszközödön ugyanolyannak tartja a Nuvio beállításait. Mentés előtt ezen az eszközön titkosítja őket, és csak a saját eszközeid tudják megnyitni. Senki más nem olvashatja el, még mi sem.</string>
+    <string name="setup_vault_about">Minden eszközödön ugyanolyannak tartja a Notflix beállításait. Mentés előtt ezen az eszközön titkosítja őket, és csak a saját eszközeid tudják megnyitni. Senki más nem olvashatja el, még mi sem.</string>
     <string name="setup_vault_needs_nuvio">Először jelentkezz be a Nuvióba. Ez alapján találjuk meg a mentett beállításaidat.</string>
     <string name="setup_vault_join_title">Eszköz jóváhagyása</string>
     <string name="setup_vault_join_body">Egy már szinkronizáló eszközön nyisd meg a következőt: Beállítások, majd „%1$s”, és válaszd ezt: %2$s.</string>

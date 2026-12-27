@@ -87,6 +87,6 @@
     <string name="music_output_usb">"USB-аудио"</string>
     <string name="music_output_wired">"проводной выход"</string>
     <string name="music_output_dock">"док-станция"</string>
-    <string name="music_notification_title">"Nuvio Music"</string>
+    <string name="music_notification_title">"Notflix Music"</string>
     <string name="music_notification_ready">"Готово к воспроизведению"</string>
 </resources>

@@ -55,7 +55,7 @@
     <string name="iptv_guide_search_guide_channels">"Pesquisar canais do guia"</string>
     <string name="iptv_guide_channel_name_or_id">"Nome ou ID do canal"</string>
     <string name="iptv_guide_show_channels_from">"Mostrar canais de"</string>
-    <string name="iptv_guide_find_stream_in_nuvio">"Encontrar e assistir no Nuvio"</string>
+    <string name="iptv_guide_find_stream_in_nuvio">"Encontrar e assistir no Notflix"</string>
     <string name="iptv_guide_watch">"Assistir"</string>
     <string name="iptv_guide_play_from_archive">"Reproduzir do arquivo"</string>
     <string name="iptv_guide_watch_channel_now">"Assistir ao canal agora"</string>
@@ -87,7 +87,7 @@
     <string name="iptv_channel_edit_new_group">"Novo grupo"</string>
     <string name="iptv_channel_edit_group_name">"Nome do grupo"</string>
     <string name="iptv_menu_play_from_archive">"Reproduzir do arquivo: %1$s"</string>
-    <string name="iptv_menu_find_and_stream_title_in_nuvio">"Encontrar e assistir \"%1$s\" no Nuvio"</string>
+    <string name="iptv_menu_find_and_stream_title_in_nuvio">"Encontrar e assistir \"%1$s\" no Notflix"</string>
     <string name="iptv_menu_hide_group_name">"Ocultar grupo \"%1$s\""</string>
     <string name="iptv_menu_watch_full_screen">"Assistir em tela cheia"</string>
     <string name="iptv_menu_add_to_multiview">"Adicionar ao Multiview"</string>
@@ -114,7 +114,7 @@
     <string name="iptv_menu_guide_display_info_panel_preview">"Exibição do guia (painel de informações, prévia)…"</string>
     <string name="iptv_menu_live_tv_settings">"Configurações de TV ao vivo…"</string>
     <string name="iptv_menu_new_group">"+ Novo grupo"</string>
-    <string name="iptv_menu_find_and_stream_in_nuvio">"Encontrar e assistir no Nuvio"</string>
+    <string name="iptv_menu_find_and_stream_in_nuvio">"Encontrar e assistir no Notflix"</string>
     <string name="iptv_menu_watch_this_channel_now">"Assistir a este canal agora"</string>
     <string name="iptv_menu_switch_to_this_copy">"Mudar para esta cópia"</string>
     <string name="iptv_menu_watch">"Assistir"</string>
@@ -147,7 +147,7 @@
     <string name="iptv_guide_epg_automatic_none">Automático: nenhum guia encontrado</string>
     <string name="iptv_guide_epg_automatic_source">Automático: %1$s · %2$s</string>
     <string name="iptv_guide_epg_unassigned_none">Não atribuído: sem guia (Automático o coloca de volta)</string>
-    <string name="iptv_guide_find_stream">Encontrar e assistir no Nuvio</string>
+    <string name="iptv_guide_find_stream">Encontrar e assistir no Notflix</string>
     <string name="iptv_guide_from_guides">Dos seus guias</string>
     <string name="iptv_guide_from_phone">Do celular</string>
     <string name="iptv_guide_from_playlists">Das suas playlists</string>

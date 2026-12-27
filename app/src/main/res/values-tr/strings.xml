@@ -3502,7 +3502,7 @@
     <string name="vod_downloads_title">"İndirilenler"</string>
     <string name="youtube_continue_unavailable">"Bu YouTube videosu şu anda açılamadı."</string>
     <string name="youtube_settings_continue_watching_on_home">"Ana Ekranda İzlemeye Devam Et"</string>
-    <string name="youtube_settings_continue_watching_on_home_desc">"YouTube sayfasında başlattığınız videoları Nuvio ana ekranında ayrı bir satırda gösterin."</string>
+    <string name="youtube_settings_continue_watching_on_home_desc">"YouTube sayfasında başlattığınız videoları Notflix ana ekranında ayrı bir satırda gösterin."</string>
     <string name="ambient_mode_music_subtitle">"Arka planda müzik çalarken ekran koruyucunun başlamasına izin verin"</string>
     <string name="ambient_mode_music_title">"Müzik Sırasında Ekran Koruyucu"</string>
     <string name="youtube_continue_watching">"İzlemeye Devam Et - nuTube"</string>
@@ -3542,7 +3542,7 @@
     <string name="profile_pin_unlock_action">Kilidi aç</string>
     <string name="subtitle_on">Açık</string>
     <string name="livetv_guide_filter_unknown_help">Dil etiketi olmayan yayınları görmek için kanal filtrelerinde Bilinmeyen dilleri dahil et\'i açın.</string>
-    <string name="settings_integrations_subtitle">Takip hesaplarınız ve Nuvio\'nun birlikte çalıştığı hizmetler</string>
+    <string name="settings_integrations_subtitle">Takip hesaplarınız ve Notflix\'nun birlikte çalıştığı hizmetler</string>
     <string name="profile_subtitle">Bu hesaptaki kullanıcı profillerini yönetin</string>
     <string name="profile_title">Profiller</string>
     <string name="settings_account_section_subtitle">Hesap ve senkronizasyon durumu</string>

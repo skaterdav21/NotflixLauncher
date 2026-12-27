@@ -26,7 +26,7 @@
     <string name="touch_thumbs_sub">রেটিং বদলাতে বা মুছতে একটি শিরোনামে ট্যাপ করুন</string>
     <string name="touch_spoiler">স্পয়লার দেখতে ট্যাপ করুন।</string>
     <string name="touch_ambient_sub">কিছুক্ষণ স্পর্শ না করলে ব্যাকড্রপ দিয়ে স্ক্রিন ভরে দেয়</string>
-    <string name="touch_profile_idle_sub">কিছুক্ষণ Nuvio ব্যবহার না হলে প্রোফাইল বাছাইয়ে ফিরে যায়।</string>
+    <string name="touch_profile_idle_sub">কিছুক্ষণ Notflix ব্যবহার না হলে প্রোফাইল বাছাইয়ে ফিরে যায়।</string>
     <string name="mui_remove_from_top_bar">উপরের বার থেকে সরান</string>
     <string name="mui_unpin_league">%1$s আনপিন করুন</string>
     <string name="mui_stop_following_league">%1$s অনুসরণ বন্ধ করুন</string>

@@ -345,7 +345,7 @@
     <string name="music_spotify_loading">"Carregando Spotify."</string>
     <string name="music_spotify_cursor_off_hint">"Cursor desligado. Pressione Voltar ou Cancelar."</string>
     <string name="music_spotify_waiting">"Aguardando login no Spotify."</string>
-    <string name="music_share_page_title">"Nuvio Music"</string>
+    <string name="music_share_page_title">"Notflix Music"</string>
     <string name="music_share_download_all">"Baixar tudo (.zip)"</string>
     <string name="music_share_track_count_on_device">"%1$s em %2$s"</string>
     <string name="music_share_search_hint">"Pesquisar título, artista ou álbum"</string>
@@ -401,7 +401,7 @@
     <string name="music_party_notification_title">"Festa ao vivo"</string>
     <string name="music_party_notification_text">"Os convidados podem adicionar músicas da página da festa."</string>
     <string name="music_playback_channel_name">"Reprodução de música"</string>
-    <string name="music_playback_channel_description">"Controles para a música tocando no Nuvio"</string>
+    <string name="music_playback_channel_description">"Controles para a música tocando no Notflix"</string>
     <string name="music_search_songs">"Músicas"</string>
     <string name="music_search_videos">"Vídeos"</string>
     <string name="music_search_artists">"Artistas"</string>
@@ -419,7 +419,7 @@
     <string name="music_p2_create_a_playlist_then_add">"Crie uma playlist e depois adicione músicas em Tocando agora."</string>
     <string name="music_p2_manage_downloads_retry_failures_and">"Gerencie downloads, repita os que falharam e libere espaço na tela Downloads."</string>
     <string name="music_p2_music_on_this_tv_usb">"Músicas nesta TV, em unidades USB e no compartilhamento de rede."</string>
-    <string name="music_p2_nuvio_needs_permission_to_read">"O Nuvio precisa de permissão para ler arquivos de música neste aparelho e em unidades USB."</string>
+    <string name="music_p2_nuvio_needs_permission_to_read">"O Notflix precisa de permissão para ler arquivos de música neste aparelho e em unidades USB."</string>
     <string name="music_p2_open_the_address_in_a">"Abra o endereço em um navegador na mesma rede Wi-Fi ou Ethernet."</string>
     <string name="music_p2_playlists_from_your_youtube_music">"As playlists da sua conta do YouTube Music aparecerão aqui."</string>
     <string name="music_p2_plug_in_a_usb_drive">"Conecte uma unidade USB com arquivos de áudio e pressione Escanear."</string>
@@ -428,7 +428,7 @@
     <string name="music_p2_songs_you_like_on_youtube">"As músicas que você curtir no YouTube Music aparecerão aqui."</string>
     <string name="music_p2_the_music_service_didn_t">"O serviço de música não retornou nada. Verifique a conexão e tente de novo."</string>
     <string name="music_p2_the_page_lists_every_local">"A página lista todas as faixas locais com links individuais de download e um botão Baixar tudo (.zip). Mantenha a TV nesta tela durante a transferência."</string>
-    <string name="music_p2_uploads_local_tracks_to_a">"Envia as faixas locais para uma pasta “Nuvio Music” no seu próprio Drive."</string>
+    <string name="music_p2_uploads_local_tracks_to_a">"Envia as faixas locais para uma pasta “Notflix Music” no seu próprio Drive."</string>
     <string name="music_p2_waiting_for_wi_fi_downloads">"Aguardando Wi-Fi. Os downloads continuam em uma rede não limitada."</string>
     <string name="music_p2_songs_you_like_heart">"As músicas que você curtir aparecerão aqui. Use o coração em Tocando agora."</string>
     <string name="music_p2_sign_in_to_see_liked">"Entre no YouTube Music para ver suas músicas curtidas e playlists."</string>
@@ -439,7 +439,7 @@
     <string name="music_sources_add_subtitle">"Cole o endereço fornecido pela própria página do addon."</string>
     <string name="music_sources_subtitle">"Adicione addons no estilo BitChord para buscar nos catálogos deles aqui."</string>
     <string name="music_sources_prefer_off_subtitle">"O YouTube toca primeiro; os addons são usados só nos resultados de busca."</string>
-    <string name="music_sources_prefer_help">"Quando uma faixa do YouTube começa, o Nuvio procura o mesmo título, artista e duração nos seus addons. Sem correspondência segura, o YouTube toca normalmente."</string>
+    <string name="music_sources_prefer_help">"Quando uma faixa do YouTube começa, o Notflix procura o mesmo título, artista e duração nos seus addons. Sem correspondência segura, o YouTube toca normalmente."</string>
     <string name="music_sources_lossless_only">"Esta fonte só é usada em uma saída compatível com áudio sem perdas."</string>
     <string name="music_sources_skipped">"Esta fonte é ignorada na busca e na reprodução."</string>
     <string name="music_integrations_addons_help">"Adicione addons no estilo BitChord para buscar nos catálogos deles."</string>
@@ -491,7 +491,7 @@
     <string name="music_link_expired">"O link do celular expirou. Mostre um novo QR code."</string>
     <string name="music_no_network">"Nenhum endereço de rede encontrado. Conecte a TV ao Wi-Fi ou à Ethernet."</string>
     <string name="music_drive_expired">"O acesso ao Google Drive expirou. Conecte de novo."</string>
-    <string name="music_drive_folder_failed">"Não foi possível criar a pasta Nuvio Music no Drive."</string>
+    <string name="music_drive_folder_failed">"Não foi possível criar a pasta Notflix Music no Drive."</string>
     <string name="music_drive_already_there">"Tudo já está no Drive (%1$d já estavam lá)."</string>
     <string name="music_drive_no_refresh">"O Google não retornou um token de atualização. Tente conectar de novo."</string>
     <string name="music_drive_removed">"O acesso ao Google Drive foi removido. Conecte de novo."</string>
@@ -499,8 +499,8 @@
     <string name="music_youtube_music_limited">"O YouTube Music está limitando as solicitações temporariamente. Espere alguns minutos e sincronize de novo. As faixas já adicionadas estão salvas."</string>
     <string name="music_err_addon_manifest">Não foi possível ler o manifesto do addon.</string>
     <string name="music_err_addon_url">Essa não é uma URL de addon válida.</string>
-    <string name="music_err_addon_bitchord">Este addon exige a verificação do app BitChord, que o Nuvio não consegue fornecer.</string>
-    <string name="music_err_addon_signin">Este addon pede um login que o Nuvio ainda não aceita.</string>
+    <string name="music_err_addon_bitchord">Este addon exige a verificação do app BitChord, que o Notflix não consegue fornecer.</string>
+    <string name="music_err_addon_signin">Este addon pede um login que o Notflix ainda não aceita.</string>
     <string name="music_err_addon_no_track">Esse addon não tem esta faixa.</string>
     <string name="music_err_addon_rate">Este addon está limitando as solicitações. Tente de novo daqui a pouco.</string>
     <string name="music_err_addon_http">O addon retornou HTTP %1$s.</string>

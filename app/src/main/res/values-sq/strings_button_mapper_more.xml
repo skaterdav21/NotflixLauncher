@@ -19,7 +19,7 @@
     <string name="button_mapper_x_open_app">"Hap %1$s"</string>
     <string name="button_mapper_x_open_app_missing">"Hap %1$s (jo i instaluar)"</string>
     <string name="button_mapper_x_available_globally">"I disponueshëm kudo"</string>
-    <string name="button_mapper_x_available_in_nuvio">"I disponueshëm në Nuvio"</string>
+    <string name="button_mapper_x_available_in_nuvio">"I disponueshëm në Notflix"</string>
     <string name="button_mapper_x_unverified_remote">"I paverifikuar në këtë telekomandë"</string>
     <string name="button_mapper_x_system_reserved">"I rezervuar për sistemin"</string>
     <string name="button_mapper_x_cat_navigation">"Navigimi"</string>
@@ -33,12 +33,12 @@
     <string name="button_mapper_x_configure">"Konfiguro %1$s"</string>
     <string name="button_mapper_x_key_code_category">"Kodi i butonit: %1$s • Kategoria: %2$s"</string>
     <string name="button_mapper_x_status">"Gjendja: %1$s"</string>
-    <string name="button_mapper_x_availability">"I disponueshëm në Nuvio: %1$s • I disponueshëm kudo: %2$s"</string>
+    <string name="button_mapper_x_availability">"I disponueshëm në Notflix: %1$s • I disponueshëm kudo: %2$s"</string>
     <string name="button_mapper_x_needs_support">"Kërkon qasshmëri / mbështetje nga firmware"</string>
     <string name="button_mapper_x_save_assignments">"Ruaj veprimet për %1$s te Caktimi i butonave"</string>
     <string name="button_mapper_x_key_code">"Kodi i butonit %1$d"</string>
     <string name="button_mapper_x_reset_to_default">"Rikthe parazgjedhjen (%1$s)"</string>
-    <string name="button_mapper_x_sec_nuvio_navigation">"Navigimi në Nuvio"</string>
+    <string name="button_mapper_x_sec_nuvio_navigation">"Navigimi në Notflix"</string>
     <string name="button_mapper_x_sec_launcher">"Launcher-i"</string>
     <string name="button_mapper_x_sec_applications">"Aplikacionet"</string>
     <string name="button_mapper_x_currently_selected">"Zgjedhur tani: %1$s"</string>
@@ -54,9 +54,9 @@
     <string name="button_mapper_x_mapper_disabled">"Caktimi është çaktivizuar"</string>
     <string name="button_mapper_x_factory_default">"Parazgjedhja e fabrikës"</string>
     <string name="button_mapper_x_single_double_long">"Një herë: %1$s • Dy herë: %2$s • Gjatë: %3$s"</string>
-    <string name="button_mapper_x_scope_both">"Në Nuvio dhe kudo"</string>
-    <string name="button_mapper_x_scope_foreground">"Vetëm kur Nuvio është i hapur"</string>
-    <string name="button_mapper_x_scope_global">"Vetëm jashtë Nuvio (kudo)"</string>
+    <string name="button_mapper_x_scope_both">"Në Notflix dhe kudo"</string>
+    <string name="button_mapper_x_scope_foreground">"Vetëm kur Notflix është i hapur"</string>
+    <string name="button_mapper_x_scope_global">"Vetëm jashtë Notflix (kudo)"</string>
     <string name="button_mapper_x_edit_title">"Ndrysho %1$s"</string>
     <string name="button_mapper_x_key_code_badge">"Kodi i butonit %1$d • %2$s"</string>
     <string name="button_mapper_x_cycle">"Me radhë"</string>

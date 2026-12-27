@@ -77,7 +77,7 @@
         <item quantity="other">"%d alteradas"</item>
     </plurals>
     <string name="switch_sources_that_stop_title">"Trocar fontes que ficam parando"</string>
-    <string name="switch_sources_that_stop_sub">"Se uma fonte travar ou ficar parando enquanto você assiste, o Nuvio testa outras e continua com uma mais rápida do mesmo ponto. Se você escolheu a fonte, ele pergunta antes."</string>
+    <string name="switch_sources_that_stop_sub">"Se uma fonte travar ou ficar parando enquanto você assiste, o Notflix testa outras e continua com uma mais rápida do mesmo ponto. Se você escolheu a fonte, ele pergunta antes."</string>
     <string name="source_stops_title">"Esta fonte fica parando"</string>
     <string name="source_stops_body">"Ela não carrega rápido o bastante. Outra fonte pode rodar melhor, do mesmo ponto."</string>
     <string name="source_stopped_switched">"A fonte anterior ficava parando. Reproduzindo outra."</string>

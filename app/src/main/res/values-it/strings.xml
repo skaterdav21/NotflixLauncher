@@ -2078,7 +2078,7 @@
 <string name="cd_remove">Rimuovi</string>
 <string name="cd_preview">Anteprima</string>
 <string name="cd_test">Test</string>
-<string name="cd_nuvio_logo">Nuvio Launcher</string>
+<string name="cd_nuvio_logo">Notflix Launcher</string>
 <string name="cd_trakt_logo">Logo Trakt</string>
 <string name="cd_trakt_qr">QR attivazione Trakt</string>
 <string name="cd_imdb">IMDb</string>
@@ -3479,7 +3479,7 @@
     <string name="vod_downloads_title">"Download"</string>
     <string name="youtube_continue_unavailable">"Impossibile aprire ora questo video di YouTube."</string>
     <string name="youtube_settings_continue_watching_on_home">"Continua a guardare in Home"</string>
-    <string name="youtube_settings_continue_watching_on_home_desc">"Mostra i video avviati nella pagina YouTube in una riga a parte nella schermata Home di Nuvio."</string>
+    <string name="youtube_settings_continue_watching_on_home_desc">"Mostra i video avviati nella pagina YouTube in una riga a parte nella schermata Home di Notflix."</string>
     <string name="ambient_mode_music_subtitle">"Consenti l’avvio del salvaschermo mentre la musica suona in sottofondo"</string>
     <string name="ambient_mode_music_title">"Salvaschermo con musica"</string>
     <string name="youtube_continue_watching">"Continua a guardare - nuTube"</string>
@@ -3519,7 +3519,7 @@
     <string name="profile_pin_unlock_action">Sblocca</string>
     <string name="subtitle_on">Attivo</string>
     <string name="livetv_guide_filter_unknown_help">Attiva Includi lingue sconosciute nei filtri dei canali per vedere i flussi senza lingua indicata.</string>
-    <string name="settings_integrations_subtitle">I tuoi account di tracciamento e i servizi con cui funziona Nuvio</string>
+    <string name="settings_integrations_subtitle">I tuoi account di tracciamento e i servizi con cui funziona Notflix</string>
 <string name="profile_subtitle">Gestisci i profili utente per questo account</string>
 <string name="profile_title">Profili</string>
 <string name="settings_account_section_subtitle">Stato dell\'account e della sincronizzazione</string>

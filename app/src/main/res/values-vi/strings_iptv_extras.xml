@@ -23,7 +23,7 @@
     <string name="iptv_backup_restored">"Đã khôi phục. Danh sách phát và lịch phát sóng thay đổi đang được tải."</string>
     <string name="iptv_backup_restore_failed">"Không thể khôi phục bản sao lưu đó (không có danh sách phát hay lịch phát sóng)."</string>
     <string name="iptv_backup_restore_confirm_title">"Khôi phục bản sao lưu này?"</string>
-    <string name="iptv_backup_restore_confirm_message">"Lưu lúc %1$s trên %2$s. Bản này sẽ thay thế thiết lập Nuvio của thiết bị này. Khi bật Setup Sync, các thiết bị khác cũng thay đổi."</string>
+    <string name="iptv_backup_restore_confirm_message">"Lưu lúc %1$s trên %2$s. Bản này sẽ thay thế thiết lập Notflix của thiết bị này. Khi bật Setup Sync, các thiết bị khác cũng thay đổi."</string>
     <string name="iptv_backup_restore_confirm_button">"Khôi phục"</string>
     <string name="iptv_backup_not_a_backup">"Đây không phải tệp sao lưu Notflix + IPTV (.nptv)."</string>
     <string name="iptv_backup_private_note">"Tệp sao lưu chứa thông tin đăng nhập danh sách phát. Hãy giữ kín."</string>
@@ -31,7 +31,7 @@
     <string name="iptv_backup_phone_check_tv">"Đã gửi. Chọn Khôi phục trên TV để hoàn tất."</string>
     <string name="iptv_backup_phone_title">"Sao lưu Notflix + IPTV"</string>
     <string name="iptv_backup_phone_save_heading">"Lưu bản sao lưu"</string>
-    <string name="iptv_backup_phone_save_text">"Lưu thiết lập Nuvio của TV này vào điện thoại dưới dạng tệp .nptv."</string>
+    <string name="iptv_backup_phone_save_text">"Lưu thiết lập Notflix của TV này vào điện thoại dưới dạng tệp .nptv."</string>
     <string name="iptv_backup_phone_save_button">"Lưu tệp sao lưu"</string>
     <string name="iptv_backup_phone_restore_heading">"Khôi phục bản sao lưu"</string>
     <string name="iptv_backup_phone_restore_text">"Chọn tệp .nptv để gửi tới TV. Không có gì thay đổi cho đến khi bạn xác nhận trên TV."</string>
@@ -492,7 +492,7 @@
     <string name="iptv_sports_how_early">Sớm bao lâu</string>
     <string name="iptv_sports_how_early_hint">Thời điểm nhắc nhở xuất hiện</string>
     <string name="iptv_sports_auto_switch_game">Tự chuyển sang trận đấu</string>
-    <string name="iptv_sports_auto_switch_game_hint">Khi nhắc nhở vang lên, Nuvio chuyển sang trận đấu một phút trước khi bắt đầu (có 10 giây để hủy). Chỉ khi Nuvio đang mở. Lựa chọn riêng của từng trận trên trang của trận đó được ưu tiên</string>
+    <string name="iptv_sports_auto_switch_game_hint">Khi nhắc nhở vang lên, Notflix chuyển sang trận đấu một phút trước khi bắt đầu (có 10 giây để hủy). Chỉ khi Notflix đang mở. Lựa chọn riêng của từng trận trên trang của trận đó được ưu tiên</string>
     <string name="iptv_sports_scoring_alerts">Thông báo ghi bàn cho đội của tôi</string>
     <string name="iptv_sports_scoring_alerts_hint">Một thẻ nhỏ ở góc khi một đội của bạn ghi bàn, và tỉ số cuối cùng khi trận đấu kết thúc, dù bạn đang ở đâu trong ứng dụng</string>
     <string name="iptv_sports_find_channels_again">Tìm kênh lại</string>
@@ -986,9 +986,9 @@
     <string name="iptv_multiview_ok_replace_or_retry">OK để thay thế hoặc thử lại ô này</string>
     <string name="iptv_crash_title_freeze_recovered">Đã khôi phục sau khi phim bị treo lúc khởi động</string>
     <string name="iptv_crash_title_slow_start">Phim khởi động chậm</string>
-    <string name="iptv_crash_title_stopped">Nuvio Launcher đã dừng</string>
+    <string name="iptv_crash_title_stopped">Notflix Launcher đã dừng</string>
     <string name="iptv_crash_hint_send_report">Để gửi báo cáo này: đặt điện thoại của bạn cùng Wi-Fi với TV này, quét mã bằng camera điện thoại, chạm Sao chép báo cáo ngắn rồi dán vào tin nhắn của bạn. Không có Wi-Fi? Hãy chụp ảnh màn hình này. Dùng lên/xuống để cuộn.</string>
-    <string name="iptv_crash_page_title">Báo cáo sự cố Nuvio Launcher</string>
+    <string name="iptv_crash_page_title">Báo cáo sự cố Notflix Launcher</string>
     <string name="iptv_crash_restart_app">Khởi động lại ứng dụng</string>
     <string name="iptv_sports_win_label">THẮNG</string>
     <string name="iptv_sports_win_chance_short">thắng %1$d%%</string>
@@ -1451,7 +1451,7 @@
     <string name="iptv_sports_region_uk_short">Anh</string>
     <string name="iptv_sports_region_us_short">Mỹ</string>
     <string name="iptv_sports_region_au_short">Úc</string>
-    <string name="iptv_stalker_external_unavailable">Luồng Stalker hiện chỉ phát trong Nuvio. Không phát được bên ngoài.</string>
+    <string name="iptv_stalker_external_unavailable">Luồng Stalker hiện chỉ phát trong Notflix. Không phát được bên ngoài.</string>
     <string name="iptv_brand_tagline">Live TV  ·  On Demand  ·  Streaming</string>
     <string name="iptv_sports_hint_autoplay">Trận đấu trực tiếp: OK để xem toàn màn hình  ·  Giữ OK để xem thông tin trận</string>
     <string name="iptv_sports_hint_autoplay_rows">Trận đấu trực tiếp: OK để xem toàn màn hình  ·  Giữ OK để xem thông tin trận  ·  ◀ ▶ di chuyển trong hàng</string>

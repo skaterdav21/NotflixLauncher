@@ -5,6 +5,6 @@
     <string name="iptv_crash_no_details">"No se guardaron detalles de la falla."</string>
     <string name="iptv_crash_freeze_recovered">"Se recuperó de un bloqueo al iniciar una película"</string>
     <string name="iptv_crash_slow_start">"Inicio lento de película"</string>
-    <string name="iptv_crash_stopped">"Nuvio Launcher se detuvo"</string>
+    <string name="iptv_crash_stopped">"Notflix Launcher se detuvo"</string>
     <string name="iptv_crash_restart">"Reiniciar app"</string>
 </resources>

@@ -140,9 +140,9 @@
     <string name="usenet_sources_save_error">"No se pudieron cargar o guardar las fuentes Usenet. Revisa el almacenamiento del dispositivo e inténtalo de nuevo."</string>
     <string name="usenet_user_agent">"User-Agent"</string>
     <string name="usenet_search_user_agent">"User-Agent de búsqueda/API"</string>
-    <string name="usenet_search_user_agent_description">"Cómo se identifica Nuvio en búsquedas, comprobaciones de funciones y pruebas de conexión con indexadores. Cámbialo solo si un indexador pide otro."</string>
+    <string name="usenet_search_user_agent_description">"Cómo se identifica Notflix en búsquedas, comprobaciones de funciones y pruebas de conexión con indexadores. Cámbialo solo si un indexador pide otro."</string>
     <string name="usenet_download_user_agent">"User-Agent de descarga NZB"</string>
-    <string name="usenet_download_user_agent_description">"Cómo se identifica Nuvio al descargar NZB (grabs). El User-Agent propio de un indexador o complemento tiene prioridad. Cámbialo solo si un indexador pide otro."</string>
+    <string name="usenet_download_user_agent_description">"Cómo se identifica Notflix al descargar NZB (grabs). El User-Agent propio de un indexador o complemento tiene prioridad. Cámbialo solo si un indexador pide otro."</string>
     <string name="usenet_user_agent_default">"%1$s (predeterminado)"</string>
     <string name="usenet_user_agent_invalid">"Usa texto sin formato en una línea, de hasta 256 caracteres."</string>
     <string name="usenet_user_agent_global">"Ajuste global (%1$s)"</string>
@@ -265,7 +265,7 @@
     <string name="usenet_addon_name_template">"Plantilla de etiqueta"</string>
     <string name="usenet_addon_name_insert_variable">"Insertar variable"</string>
     <string name="usenet_addon_name_preview">"Vista previa de ejemplo: %1$s"</string>
-    <string name="usenet_indexer_variable_custom_name">"Nombre que pusiste en Nuvio"</string>
+    <string name="usenet_indexer_variable_custom_name">"Nombre que pusiste en Notflix"</string>
     <string name="usenet_indexer_variable_name">"Nombre que indica el indexador o NZBHydra2"</string>
     <string name="usenet_indexer_variable_aggregator">"NZBHydra2 cuando aportó el resultado"</string>
     <string name="usenet_indexer_variable_host">"Host del indexador o agregador"</string>

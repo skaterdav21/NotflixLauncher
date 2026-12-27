@@ -71,6 +71,6 @@
     <string name="music_output_usb">"USB-hang"</string>
     <string name="music_output_wired">"vezetékes kimenet"</string>
     <string name="music_output_dock">"dokkoló"</string>
-    <string name="music_notification_title">"Nuvio Music"</string>
+    <string name="music_notification_title">"Notflix Music"</string>
     <string name="music_notification_ready">"Lejátszásra kész"</string>
 </resources>

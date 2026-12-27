@@ -20,7 +20,7 @@
     <string name="button_mapper_x_open_app">"%1$s Aç"</string>
     <string name="button_mapper_x_open_app_missing">"%1$s Aç (Yüklü değil)"</string>
     <string name="button_mapper_x_available_globally">"Her Yerde Kullanılabilir"</string>
-    <string name="button_mapper_x_available_in_nuvio">"Nuvio\'da Kullanılabilir"</string>
+    <string name="button_mapper_x_available_in_nuvio">"Notflix\'da Kullanılabilir"</string>
     <string name="button_mapper_x_unverified_remote">"Bu Kumandada Doğrulanmadı"</string>
     <string name="button_mapper_x_system_reserved">"Sistem Tarafından Ayrılmış"</string>
     <string name="button_mapper_x_cat_navigation">"Gezinme"</string>
@@ -34,12 +34,12 @@
     <string name="button_mapper_x_configure">"Yapılandır: %1$s"</string>
     <string name="button_mapper_x_key_code_category">"Tuş kodu: %1$s • Kategori: %2$s"</string>
     <string name="button_mapper_x_status">"Durum: %1$s"</string>
-    <string name="button_mapper_x_availability">"Nuvio\'da kullanılabilir: %1$s • Her yerde kullanılabilir: %2$s"</string>
+    <string name="button_mapper_x_availability">"Notflix\'da kullanılabilir: %1$s • Her yerde kullanılabilir: %2$s"</string>
     <string name="button_mapper_x_needs_support">"Erişilebilirlik / Üretici Yazılımı Desteği Gerekir"</string>
     <string name="button_mapper_x_save_assignments">"%1$s atamalarını Tuş Eşleyici\'ye kaydet"</string>
     <string name="button_mapper_x_key_code">"Tuş Kodu %1$d"</string>
     <string name="button_mapper_x_reset_to_default">"Varsayılana sıfırla (%1$s)"</string>
-    <string name="button_mapper_x_sec_nuvio_navigation">"Nuvio\'da Gezinme"</string>
+    <string name="button_mapper_x_sec_nuvio_navigation">"Notflix\'da Gezinme"</string>
     <string name="button_mapper_x_sec_launcher">"Launcher"</string>
     <string name="button_mapper_x_sec_applications">"Uygulamalar"</string>
     <string name="button_mapper_x_currently_selected">"Şu an seçili: %1$s"</string>
@@ -55,9 +55,9 @@
     <string name="button_mapper_x_mapper_disabled">"Eşleyici Kapalı"</string>
     <string name="button_mapper_x_factory_default">"Fabrika Ayarı"</string>
     <string name="button_mapper_x_single_double_long">"Tek: %1$s • Çift: %2$s • Uzun: %3$s"</string>
-    <string name="button_mapper_x_scope_both">"Nuvio\'da ve Her Yerde"</string>
-    <string name="button_mapper_x_scope_foreground">"Yalnızca Nuvio Açıkken"</string>
-    <string name="button_mapper_x_scope_global">"Yalnızca Nuvio Dışında (Her Yerde)"</string>
+    <string name="button_mapper_x_scope_both">"Notflix\'da ve Her Yerde"</string>
+    <string name="button_mapper_x_scope_foreground">"Yalnızca Notflix Açıkken"</string>
+    <string name="button_mapper_x_scope_global">"Yalnızca Notflix Dışında (Her Yerde)"</string>
     <string name="button_mapper_x_edit_title">"Düzenle: %1$s"</string>
     <string name="button_mapper_x_key_code_badge">"Tuş Kodu %1$d • %2$s"</string>
     <string name="button_mapper_x_cycle">"Değiştir"</string>

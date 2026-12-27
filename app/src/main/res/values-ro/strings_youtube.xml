@@ -80,7 +80,7 @@
     <string name="nutube_settings_device_compatibility">"Compatibilitatea redării"</string>
     <string name="nutube_settings_default_quality">"Calitatea de pornire"</string>
     <string name="nutube_settings_volume_offset">"Intensitatea sunetului"</string>
-    <string name="nutube_settings_makes_nutube_quieter_or_louder_than_the_other">"Echilibrează volumul nuTube cu restul Nuvio. Sub zero este mai încet."</string>
+    <string name="nutube_settings_makes_nutube_quieter_or_louder_than_the_other">"Echilibrează volumul nuTube cu restul Notflix. Sub zero este mai încet."</string>
     <string name="nutube_settings_dearrow">"DeArrow"</string>
     <string name="nutube_settings_community_written_titles_and_thumbnails_in_place_of">"Înlocuiește clickbaitul cu titluri și imagini de la alți spectatori. Se aplică la următoarea încărcare a paginii."</string>
     <string name="nutube_settings_better_titles">"Titluri sincere"</string>

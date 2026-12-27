@@ -64,7 +64,7 @@
     <string name="usenet_addon_name_template">"Шаблон мітки результату"</string>
     <string name="usenet_addon_name_insert_variable">"Вставити змінну"</string>
     <string name="usenet_addon_name_preview">"Приклад: %1$s"</string>
-    <string name="usenet_indexer_variable_custom_name">"Назва, яку ви ввели в Nuvio"</string>
+    <string name="usenet_indexer_variable_custom_name">"Назва, яку ви ввели в Notflix"</string>
     <string name="usenet_indexer_variable_name">"Назва від індексатора чи NZBHydra2"</string>
     <string name="usenet_indexer_variable_aggregator">"NZBHydra2, якщо результат від нього"</string>
     <string name="usenet_indexer_variable_host">"Хост індексатора чи агрегатора"</string>
@@ -197,9 +197,9 @@
     <string name="usenet_sources_save_error">"Не вдалося завантажити чи зберегти джерела Usenet. Перевірте сховище пристрою."</string>
     <string name="usenet_user_agent">"User-Agent"</string>
     <string name="usenet_search_user_agent">"User-Agent пошуку/API"</string>
-    <string name="usenet_search_user_agent_description">"Як Nuvio називає себе під час пошуку, перевірок і тестів. Змінюйте, лише якщо індексатор вимагає іншого."</string>
+    <string name="usenet_search_user_agent_description">"Як Notflix називає себе під час пошуку, перевірок і тестів. Змінюйте, лише якщо індексатор вимагає іншого."</string>
     <string name="usenet_download_user_agent">"User-Agent завантаження NZB"</string>
-    <string name="usenet_download_user_agent_description">"Як Nuvio називає себе під час завантаження NZB. Власний User-Agent індексатора чи адона має пріоритет. Змінюйте, лише якщо індексатор вимагає."</string>
+    <string name="usenet_download_user_agent_description">"Як Notflix називає себе під час завантаження NZB. Власний User-Agent індексатора чи адона має пріоритет. Змінюйте, лише якщо індексатор вимагає."</string>
     <string name="usenet_user_agent_default">"%1$s (типовий)"</string>
     <string name="usenet_user_agent_invalid">"Звичайний текст в один рядок, до 256 символів."</string>
     <string name="usenet_user_agent_global">"Загальне налаштування (%1$s)"</string>

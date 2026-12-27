@@ -176,7 +176,7 @@
     <string name="music_p2_nothing_downloaded_yet">"还没有下载内容"</string>
     <string name="music_p2_nothing_to_play">"没有可播放的内容"</string>
     <string name="music_p2_now_playing">"正在播放"</string>
-    <string name="music_p2_nuvio_needs_permission_to_read">"Nuvio 需要权限才能读取此设备和 U 盘上的音乐文件。"</string>
+    <string name="music_p2_nuvio_needs_permission_to_read">"Notflix 需要权限才能读取此设备和 U 盘上的音乐文件。"</string>
     <string name="music_p2_offline">"离线"</string>
     <string name="music_p2_on_your_computer_open">"在电脑上打开："</string>
     <string name="music_p2_open_album">"打开专辑"</string>
@@ -219,7 +219,7 @@
     <string name="music_p2_transfer_to_a_computer">"传输到电脑"</string>
     <string name="music_p2_upload">"上传"</string>
     <string name="music_p2_upload_local_music">"上传本地音乐"</string>
-    <string name="music_p2_uploads_local_tracks_to_a">"将本地曲目上传到你云端硬盘中的“Nuvio Music”文件夹。"</string>
+    <string name="music_p2_uploads_local_tracks_to_a">"将本地曲目上传到你云端硬盘中的“Notflix Music”文件夹。"</string>
     <string name="music_p2_waiting">"等待中…"</string>
     <string name="music_p2_waiting_for_wi_fi_downloads">"正在等待 Wi-Fi。连接到不按流量计费的网络后继续下载。"</string>
     <string name="music_p2_working">"处理中…"</string>
@@ -261,7 +261,7 @@
     <string name="music_sources_is_off">"%1$s 已关闭。"</string>
     <string name="music_sources_prefer_off_subtitle">"优先播放 YouTube；扩展仅用于搜索结果。"</string>
     <string name="music_sources_added_count">"已添加 %1$d 个"</string>
-    <string name="music_sources_prefer_help">"YouTube 曲目开始时，Nuvio 会在你的扩展中查找标题、歌手和时长相同的曲目。如果没有可靠匹配，则照常播放 YouTube。"</string>
+    <string name="music_sources_prefer_help">"YouTube 曲目开始时，Notflix 会在你的扩展中查找标题、歌手和时长相同的曲目。如果没有可靠匹配，则照常播放 YouTube。"</string>
     <string name="music_sources_lossless_only">"此来源仅在支持无损的输出上使用。"</string>
     <string name="music_sources_paste_url_first">"请先粘贴扩展网址。"</string>
     <string name="music_sources_substitution_off">"扩展替换已关闭。"</string>
@@ -411,7 +411,7 @@
     <string name="music_spotify_cursor_off_hint">"光标已关闭。按返回键或“取消”。"</string>
     <string name="music_spotify_dpad_hint">"方向键移动光标 · OK 点击 · 返回键隐藏"</string>
     <string name="music_spotify_waiting">"正在等待 Spotify 登录。"</string>
-    <string name="music_share_page_title">"Nuvio 音乐"</string>
+    <string name="music_share_page_title">"Notflix 音乐"</string>
     <string name="music_share_download_all">"全部下载（.zip）"</string>
     <string name="music_share_footer">"只有此网络中的设备能打开此页面。在电视上停止共享即可关闭。"</string>
     <plurals name="music_share_track_count">
@@ -464,7 +464,7 @@
     <string name="music_drive_connect_first">"请先连接 Google 云端硬盘。"</string>
     <string name="music_drive_no_local">"没有可上传的本地音乐。"</string>
     <string name="music_drive_expired">"Google 云端硬盘访问权限已过期。请重新连接。"</string>
-    <string name="music_drive_folder_failed">"无法在云端硬盘中创建 Nuvio Music 文件夹。"</string>
+    <string name="music_drive_folder_failed">"无法在云端硬盘中创建 Notflix Music 文件夹。"</string>
     <string name="music_drive_upload_failed">"已上传 %1$d 首；%2$d 首失败。"</string>
     <string name="music_drive_already_there">"所有内容都已在云端硬盘中（已有 %1$d 首）。"</string>
     <string name="music_drive_uploaded">"已将 %1$d 首曲目上传到 Google 云端硬盘。"</string>
@@ -480,7 +480,7 @@
     <string name="music_party_notification_title">"派对进行中"</string>
     <string name="music_party_notification_text">"客人可从派对页面添加歌曲。"</string>
     <string name="music_playback_channel_name">"音乐播放"</string>
-    <string name="music_playback_channel_description">"控制 Nuvio 中播放的音乐"</string>
+    <string name="music_playback_channel_description">"控制 Notflix 中播放的音乐"</string>
     <string name="music_search_songs">"歌曲"</string>
     <string name="music_search_videos">"视频"</string>
     <string name="music_search_artists">"歌手"</string>
@@ -495,8 +495,8 @@
     <string name="music_optional">"可选"</string>
     <string name="music_err_addon_manifest">无法读取扩展的清单文件。</string>
     <string name="music_err_addon_url">这不是有效的扩展网址。</string>
-    <string name="music_err_addon_bitchord">此扩展需要通过 BitChord 应用验证，Nuvio 无法提供。</string>
-    <string name="music_err_addon_signin">此扩展要求一种 Nuvio 尚不支持的登录方式。</string>
+    <string name="music_err_addon_bitchord">此扩展需要通过 BitChord 应用验证，Notflix 无法提供。</string>
+    <string name="music_err_addon_signin">此扩展要求一种 Notflix 尚不支持的登录方式。</string>
     <string name="music_err_addon_no_track">该扩展没有这首曲目。</string>
     <string name="music_err_addon_rate">此扩展正在限制请求。请稍后再试。</string>
     <string name="music_err_addon_http">扩展返回了 HTTP %1$s。</string>

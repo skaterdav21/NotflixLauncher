@@ -23,7 +23,7 @@
     <string name="mui7_delete_group">Xóa nhóm</string>
     <string name="mui7_delete_group_q">Xóa “%1$s”? Các kênh vẫn ở trong danh sách phát của chúng.</string>
     <string name="mui7_favorite">Yêu thích</string>
-    <string name="mui7_find_nuvio">Tìm và phát trong Nuvio</string>
+    <string name="mui7_find_nuvio">Tìm và phát trong Notflix</string>
     <string name="mui7_group_dupes">Gộp kênh trùng</string>
     <string name="mui7_hidden">Đã ẩn</string>
     <string name="mui7_hide_group">Ẩn nhóm “%1$s”</string>

@@ -77,7 +77,7 @@
     <string name="nutube_settings_device_compatibility">"Združljivost predvajanja"</string>
     <string name="nutube_settings_default_quality">"Začetna kakovost"</string>
     <string name="nutube_settings_volume_offset">"Glasnost"</string>
-    <string name="nutube_settings_makes_nutube_quieter_or_louder_than_the_other">"Uskladi glasnost nuTube z drugimi deli Nuvio. Pod ničlo je tišje."</string>
+    <string name="nutube_settings_makes_nutube_quieter_or_louder_than_the_other">"Uskladi glasnost nuTube z drugimi deli Notflix. Pod ničlo je tišje."</string>
     <string name="nutube_settings_dearrow">"DeArrow"</string>
     <string name="nutube_settings_community_written_titles_and_thumbnails_in_place_of">"Zamenja zavajajoče vabe z naslovi in slikami drugih gledalcev. Velja ob naslednjem nalaganju strani."</string>
     <string name="nutube_settings_better_titles">"Pošteni naslovi"</string>

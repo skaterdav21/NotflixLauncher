@@ -179,7 +179,7 @@
     <string name="music_p2_nothing_downloaded_yet">"Zatiaľ nič stiahnuté"</string>
     <string name="music_p2_nothing_to_play">"Nie je čo prehrať"</string>
     <string name="music_p2_now_playing">"PRÁVE HRÁ"</string>
-    <string name="music_p2_nuvio_needs_permission_to_read">"Nuvio potrebuje povolenie čítať hudobné súbory v tomto zariadení a na USB diskoch."</string>
+    <string name="music_p2_nuvio_needs_permission_to_read">"Notflix potrebuje povolenie čítať hudobné súbory v tomto zariadení a na USB diskoch."</string>
     <string name="music_p2_offline">"OFFLINE"</string>
     <string name="music_p2_on_your_computer_open">"V počítači otvorte:"</string>
     <string name="music_p2_open_album">"Otvoriť album"</string>
@@ -221,7 +221,7 @@
     <string name="music_p2_transfer_to_a_computer">"Prenos do počítača"</string>
     <string name="music_p2_upload">"Nahrať"</string>
     <string name="music_p2_upload_local_music">"Nahrať miestnu hudbu"</string>
-    <string name="music_p2_uploads_local_tracks_to_a">"Nahrá miestne skladby do priečinka „Nuvio Music“ na vašom Disku."</string>
+    <string name="music_p2_uploads_local_tracks_to_a">"Nahrá miestne skladby do priečinka „Notflix Music“ na vašom Disku."</string>
     <string name="music_p2_waiting">"Čaká sa…"</string>
     <string name="music_p2_waiting_for_wi_fi_downloads">"Čaká sa na Wi-Fi. Sťahovanie bude pokračovať v nemeranej sieti."</string>
     <string name="music_p2_working">"Pracuje sa…"</string>
@@ -263,7 +263,7 @@
     <string name="music_sources_is_off">"%1$s je vypnutý."</string>
     <string name="music_sources_prefer_off_subtitle">"Najprv hrá YouTube; doplnky sa používajú iba vo výsledkoch vyhľadávania."</string>
     <string name="music_sources_added_count">"Pridané: %1$d"</string>
-    <string name="music_sources_prefer_help">"Keď sa spustí skladba z YouTube, Nuvio hľadá v doplnkoch rovnaký názov, interpreta a dĺžku. Ak nenájde istú zhodu, hrá normálne YouTube."</string>
+    <string name="music_sources_prefer_help">"Keď sa spustí skladba z YouTube, Notflix hľadá v doplnkoch rovnaký názov, interpreta a dĺžku. Ak nenájde istú zhodu, hrá normálne YouTube."</string>
     <string name="music_sources_lossless_only">"Tento zdroj sa používa iba pri bezstratovom výstupe."</string>
     <string name="music_sources_paste_url_first">"Najprv vložte URL doplnku."</string>
     <string name="music_sources_substitution_off">"Nahrádzanie doplnkami je vypnuté."</string>
@@ -414,7 +414,7 @@
     <string name="music_spotify_cursor_off_hint">"Kurzor vypnutý. Stlačte Späť alebo Zrušiť."</string>
     <string name="music_spotify_dpad_hint">"Šípky posúvajú kurzor · OK klikne · Späť ho skryje"</string>
     <string name="music_spotify_waiting">"Čaká sa na prihlásenie do Spotify."</string>
-    <string name="music_share_page_title">"Nuvio Music"</string>
+    <string name="music_share_page_title">"Notflix Music"</string>
     <string name="music_share_download_all">"Stiahnuť všetko (.zip)"</string>
     <string name="music_share_footer">"Túto stránku môžu otvoriť iba zariadenia v tejto sieti. Zavriete ju ukončením zdieľania na TV."</string>
     <plurals name="music_share_track_count">
@@ -470,7 +470,7 @@
     <string name="music_drive_connect_first">"Najprv pripojte Google Drive."</string>
     <string name="music_drive_no_local">"Žiadna miestna hudba na nahratie."</string>
     <string name="music_drive_expired">"Prístup k Google Drive vypršal. Pripojte znova."</string>
-    <string name="music_drive_folder_failed">"Na Disku sa nepodarilo vytvoriť priečinok Nuvio Music."</string>
+    <string name="music_drive_folder_failed">"Na Disku sa nepodarilo vytvoriť priečinok Notflix Music."</string>
     <string name="music_drive_upload_failed">"Nahraté skladby: %1$d; zlyhané: %2$d."</string>
     <string name="music_drive_already_there">"Všetko už na Disku je (už tam: %1$d)."</string>
     <string name="music_drive_uploaded">"Skladby nahraté na Google Drive: %1$d."</string>
@@ -486,7 +486,7 @@
     <string name="music_party_notification_title">"Párty beží"</string>
     <string name="music_party_notification_text">"Hostia môžu pridávať skladby zo stránky párty."</string>
     <string name="music_playback_channel_name">"Prehrávanie hudby"</string>
-    <string name="music_playback_channel_description">"Ovládanie hudby hrajúcej v Nuvio"</string>
+    <string name="music_playback_channel_description">"Ovládanie hudby hrajúcej v Notflix"</string>
     <string name="music_search_songs">"Skladby"</string>
     <string name="music_search_videos">"Videá"</string>
     <string name="music_search_artists">"Interpreti"</string>
@@ -501,8 +501,8 @@
     <string name="music_optional">"voliteľné"</string>
     <string name="music_err_addon_manifest">Manifest doplnku sa nepodarilo prečítať.</string>
     <string name="music_err_addon_url">To nie je platná adresa URL doplnku.</string>
-    <string name="music_err_addon_bitchord">Tento doplnok vyžaduje overenie v aplikácii BitChord, ktoré Nuvio nedokáže poskytnúť.</string>
-    <string name="music_err_addon_signin">Tento doplnok vyžaduje prihlásenie, ktoré Nuvio zatiaľ nepodporuje.</string>
+    <string name="music_err_addon_bitchord">Tento doplnok vyžaduje overenie v aplikácii BitChord, ktoré Notflix nedokáže poskytnúť.</string>
+    <string name="music_err_addon_signin">Tento doplnok vyžaduje prihlásenie, ktoré Notflix zatiaľ nepodporuje.</string>
     <string name="music_err_addon_no_track">Tento doplnok túto skladbu nemá.</string>
     <string name="music_err_addon_rate">Tento doplnok obmedzuje počet požiadaviek. Skúste to o chvíľu znova.</string>
     <string name="music_err_addon_http">Doplnok vrátil HTTP %1$s.</string>

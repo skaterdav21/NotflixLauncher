@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="setup_vault_about">שומר על הגדרת Nuvio זהה בכל המכשירים שלך. היא מוצפנת במכשיר הזה לפני השמירה, ורק המכשירים שלך יכולים לפתוח אותה. אף אחד אחר לא יכול לקרוא אותה, גם לא אנחנו.</string>
+    <string name="setup_vault_about">שומר על הגדרת Notflix זהה בכל המכשירים שלך. היא מוצפנת במכשיר הזה לפני השמירה, ורק המכשירים שלך יכולים לפתוח אותה. אף אחד אחר לא יכול לקרוא אותה, גם לא אנחנו.</string>
     <string name="setup_vault_needs_nuvio">קודם יש להתחבר ל-Nuvio. כך נמצאת ההגדרה השמורה שלך.</string>
     <string name="setup_vault_join_title">אישור המכשיר הזה</string>
     <string name="setup_vault_join_body">במכשיר שכבר מסתנכרן, יש לפתוח את הגדרות, אחר כך \"%1$s\", ולבחור \"%2$s\".</string>

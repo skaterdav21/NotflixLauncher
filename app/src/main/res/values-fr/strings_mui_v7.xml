@@ -24,7 +24,7 @@
     <string name="mui7_delete_group">Supprimer le groupe</string>
     <string name="mui7_delete_group_q">Supprimer « %1$s » ? Ses chaînes restent dans leurs playlists.</string>
     <string name="mui7_favorite">Favori</string>
-    <string name="mui7_find_nuvio">Trouver et lire dans Nuvio</string>
+    <string name="mui7_find_nuvio">Trouver et lire dans Notflix</string>
     <string name="mui7_group_dupes">Regrouper les chaînes en double</string>
     <string name="mui7_hidden">Masquée</string>
     <string name="mui7_hide_group">Masquer le groupe « %1$s »</string>

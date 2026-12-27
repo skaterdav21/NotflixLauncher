@@ -53,7 +53,7 @@
     <string name="button_mapper_x_factory_default">"Fabrički zadano"</string>
     <string name="button_mapper_x_single_double_long">"Jednom: %1$s • Dvaput: %2$s • Dugo: %3$s"</string>
     <string name="button_mapper_x_scope_both">"U Nuviu i svuda"</string>
-    <string name="button_mapper_x_scope_foreground">"Samo dok je Nuvio otvoren"</string>
+    <string name="button_mapper_x_scope_foreground">"Samo dok je Notflix otvoren"</string>
     <string name="button_mapper_x_scope_global">"Samo izvan Nuvia (svuda)"</string>
     <string name="button_mapper_x_edit_title">"Uredi %1$s"</string>
     <string name="button_mapper_x_key_code_badge">"Kod tipke %1$d • %2$s"</string>

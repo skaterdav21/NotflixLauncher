@@ -34,24 +34,24 @@ internal object LauncherSetupPage {
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>%%TITLE%% setup</title>
 <style>
 *{box-sizing:border-box}html{background:#080707}
-body{margin:0;font-family:-apple-system,Roboto,Inter,sans-serif;color:#f2eefa;background:radial-gradient(130% 60% at 50% -10%,#3d0a0f 0%,#160809 50%,#080707 100%) fixed;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,Roboto,Inter,sans-serif;color:#f5f5f1;background:radial-gradient(130% 60% at 50% -10%,#3d0a0f 0%,#160809 50%,#080707 100%) fixed;-webkit-tap-highlight-color:transparent}
 .wrap{max-width:440px;min-height:100vh;min-height:100dvh;margin:0 auto;padding:28px 24px 24px;display:flex;flex-direction:column}
 .brand{display:block;width:150px;height:auto;font-weight:800;font-size:17px}
 .dots{display:flex;gap:6px;margin:22px 0 0}
-.dots i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.14)}.dots i.on{background:#f2eefa}
+.dots i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.14)}.dots i.on{background:#f5f5f1}
 .page{padding:36px 0 28px}
 .ico{margin:0 0 16px}
-.ico svg{display:block;width:34px;height:34px;fill:none;stroke:#f2eefa;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ico svg{display:block;width:34px;height:34px;fill:none;stroke:#f5f5f1;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 h1{font-size:28px;line-height:1.2;margin:0 0 12px;font-weight:700;text-wrap:balance}
-p{color:#c4bcd6;font-size:16px;line-height:1.5;margin:0 0 20px}
+p{color:#c8c8c8;font-size:16px;line-height:1.5;margin:0 0 20px}
 #doneMsg{white-space:pre-line}#debugTitle{text-transform:capitalize}
-.small{font-size:13.5px;color:#a99fc0}.warn{color:#f3c579;font-size:13px}
+.small{font-size:13.5px;color:#a8a8a8}.warn{color:#f3c579;font-size:13px}
 button,a{font:inherit;border:0;cursor:pointer;text-decoration:none}
 .primary{display:block;width:100%;padding:16px;border-radius:30px;font-size:17px;font-weight:700;color:#fff;background:#e50914;margin:0;text-align:center}
 .primary.off{opacity:.45;pointer-events:none}
 .quiet{width:100%;padding:16px;background:none;color:#b9b0cd;font-size:16px;font-weight:600;margin:4px 0 0}
-.wait{display:flex;gap:12px;align-items:center;color:#c4bcd6;font-size:15px}
-.spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.2);border-top-color:#f2eefa;border-radius:50%;animation:s 1s linear infinite;flex:none}@keyframes s{to{transform:rotate(360deg)}}
+.wait{display:flex;gap:12px;align-items:center;color:#c8c8c8;font-size:15px}
+.spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.2);border-top-color:#f5f5f1;border-radius:50%;animation:s 1s linear infinite;flex:none}@keyframes s{to{transform:rotate(360deg)}}
 .steps{display:flex;flex-direction:column;gap:20px;margin:4px 0 24px}
 .step{display:flex;gap:14px;align-items:flex-start;opacity:.5}
 .step .ic{width:24px;height:24px;border-radius:50%;border:2px solid rgba(255,255,255,.25);flex:none;display:flex;align-items:center;justify-content:center}
@@ -66,8 +66,8 @@ button,a{font:inherit;border:0;cursor:pointer;text-decoration:none}
 .err{color:#ff9a90;font-size:14px;line-height:1.4;min-height:20px;margin:10px 0}.err:empty.fold{display:none}
 details{margin-top:auto;border-top:1px solid rgba(255,255,255,.08);padding-top:16px}summary{font-size:15px;color:#b9b0cd;cursor:pointer;font-weight:600}
 details details{margin-top:14px}
-.tips{margin:0 0 24px;padding-left:20px;color:#c4bcd6;font-size:15px;line-height:1.5}.tips li{margin:0 0 10px}
-h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#a99fc0;margin:22px 0 8px;font-weight:700}
+.tips{margin:0 0 24px;padding-left:20px;color:#c8c8c8;font-size:15px;line-height:1.5}.tips li{margin:0 0 10px}
+h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#a8a8a8;margin:22px 0 8px;font-weight:700}
 .cmd{background:rgba(0,0,0,.3);border-radius:12px;padding:12px;margin:8px 0}.cmd b{font-size:13px}
 pre{background:rgba(0,0,0,.4);border-radius:8px;padding:8px;margin:6px 0;font-size:12px;white-space:pre-wrap;word-break:break-all;color:#d6d6d6}
 .copy{font-size:13px;padding:6px 14px;border-radius:8px;background:#fff;color:#111}
@@ -83,7 +83,7 @@ pre{background:rgba(0,0,0,.4);border-radius:8px;padding:8px;margin:6px 0;font-si
 </div>
 
 <div id="signin" class="page hide">
-<div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1-4 4-5.5 7.5-5.5s6.5 1.5 7.5 5.5"/></svg></div><h1>Sign In to Nuvio</h1>
+<div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1-4 4-5.5 7.5-5.5s6.5 1.5 7.5 5.5"/></svg></div><h1>Sign In to Notflix</h1>
 <p>Brings your add-ons, library and watch progress to this TV, and gets them loading while you finish the setup. You can also do it later in the TV's Settings.</p>
 <a class="primary off" id="signBtn">Sign In</a>
 <button class="quiet" id="signSkip">Skip Sign-In</button>
@@ -225,7 +225,7 @@ function poll(){clearTimeout(timer);var stop=window.AbortController?new AbortCon
  .then(function(){clearTimeout(limit);clearTimeout(timer);timer=setTimeout(poll,1000)})}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)poll()});
 // Opened from here, the sign-in tab can be closed from here too, which brings this page back.
-// Not Nuvio's: its site cuts a tab off from the page that opened it (Cross-Origin-Opener-Policy) and takes no return
+// Not Notflix's: its site cuts a tab off from the page that opened it (Cross-Origin-Opener-Policy) and takes no return
 // address, so that step says to come back.
 function openTab(e,a,what){var t=window.open(a.href,'nuvioSignIn');if(t){e.preventDefault();signTab=t;tabFor=what}}
 el('signBtn').onclick=function(e){openTab(e,this,'nuvio')};

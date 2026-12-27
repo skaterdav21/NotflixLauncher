@@ -47,10 +47,10 @@
     <string name="iptv_status_sync_too_big">"Live TV-oppsettet ditt er for stort til å lagres i skyen."</string>
     <string name="iptv_status_sync_unreachable">"Kunne ikke nå synkroniseringen. Prøver igjen."</string>
     <string name="iptv_setup_sync_heading">"Synkronisering av oppsett"</string>
-    <string name="iptv_setup_sync_keep_question">"Beholde Nuvio-oppsettet ditt på alle enhetene dine?"</string>
+    <string name="iptv_setup_sync_keep_question">"Beholde Notflix-oppsettet ditt på alle enhetene dine?"</string>
     <string name="iptv_setup_sync_save">"Lagre oppsettet mitt"</string>
     <string name="iptv_setup_sync_not_now">"Ikke nå"</string>
-    <string name="iptv_setup_sync_saved_title">"Du har et lagret Nuvio-oppsett"</string>
+    <string name="iptv_setup_sync_saved_title">"Du har et lagret Notflix-oppsett"</string>
     <string name="iptv_setup_sync_saved_body">"Denne enheten har sitt eget oppsett også. Kombiner beholder spillelistene og guidene fra begge. Bruk det lagrede oppsettet erstatter det som er på denne enheten."</string>
     <string name="iptv_setup_sync_combine">"Kombiner begge"</string>
     <string name="iptv_setup_sync_use_saved">"Bruk det lagrede oppsettet"</string>

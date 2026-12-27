@@ -23,7 +23,7 @@
     <string name="mui7_delete_group">গ্রুপ মুছুন</string>
     <string name="mui7_delete_group_q">\'%1$s\' মুছবেন? এর চ্যানেলগুলো নিজ নিজ প্লেলিস্টে থাকবে।</string>
     <string name="mui7_favorite">প্রিয়</string>
-    <string name="mui7_find_nuvio">Nuvio-তে খুঁজে চালান</string>
+    <string name="mui7_find_nuvio">Notflix-তে খুঁজে চালান</string>
     <string name="mui7_group_dupes">ডুপ্লিকেট চ্যানেল একত্র করুন</string>
     <string name="mui7_hidden">লুকানো</string>
     <string name="mui7_hide_group">\'%1$s\' গ্রুপ হাইড করুন</string>

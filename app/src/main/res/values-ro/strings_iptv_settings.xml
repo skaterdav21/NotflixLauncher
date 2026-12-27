@@ -820,7 +820,7 @@
     <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Ce conține aplicația, ordinea din meniul lateral și pagina cu care se deschide. O pagină oprită este oprită peste tot."</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"OK pornește sau oprește o pagină. Săgețile o mută în meniu."</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"Oprit: Setări dispare din meniul lateral. Rotița din partea de sus a paginii Acasă le deschide în continuare."</string>
-    <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Linia subțire dintre paginile Nuvio și paginile Live TV. Oprit: paginile stau puțin mai aproape."</string>
+    <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Linia subțire dintre paginile Notflix și paginile Live TV. Oprit: paginile stau puțin mai aproape."</string>
     <string name="iptv_side_menu_when_your_shows_new_episodes_and_your_movies">"Când apar episoadele noi ale serialelor tale și filmele tale (cele cu clopoțel activat, Biblioteca și ce urmărești)"</string>
     <string name="iptv_side_menu_ok_on_an_episode_that_s_in_your">"OK pe un episod din ghidul Live TV deschide opțiunile lui (vezi, înregistrează, amintește) sau pagina serialului"</string>
     <string name="iptv_guide_gear_poster">"Poster"</string>
@@ -917,7 +917,7 @@
     <string name="iptv_settings_pages">"Pagini"</string>
     <string name="iptv_settings_pages_subtitle">"OK activează sau dezactivează o pagină. Săgețile o mută în sus sau în jos în meniu. Setările rămân mereu jos."</string>
     <string name="iptv_settings_line_above_live_tv">"Linie deasupra Live TV"</string>
-    <string name="iptv_settings_line_above_live_tv_subtitle">"Linia subțire dintre paginile Nuvio și paginile Live TV."</string>
+    <string name="iptv_settings_line_above_live_tv_subtitle">"Linia subțire dintre paginile Notflix și paginile Live TV."</string>
     <string name="iptv_settings_shrink_the_menu_to_fit">"Micșorează meniul pentru a încăpea"</string>
     <string name="iptv_settings_shrink_the_menu_to_fit_subtitle">"Când sunt mai multe pagini decât încap pe ecran, meniul se micșorează puțin ca totul să se vadă fără derulare. Dezactivat: meniul derulează."</string>
     <string name="iptv_settings_put_back_the_usual_order">"Pune înapoi ordinea obișnuită"</string>

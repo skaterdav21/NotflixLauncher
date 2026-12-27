@@ -71,6 +71,6 @@
     <string name="music_output_usb">"USB অডিও"</string>
     <string name="music_output_wired">"তারযুক্ত আউটপুট"</string>
     <string name="music_output_dock">"ডক"</string>
-    <string name="music_notification_title">"Nuvio Music"</string>
+    <string name="music_notification_title">"Notflix Music"</string>
     <string name="music_notification_ready">"চালানোর জন্য প্রস্তুত"</string>
 </resources>

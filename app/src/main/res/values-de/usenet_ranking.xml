@@ -60,7 +60,7 @@
     <string name="usenet_ranking_unmatched">"Keine Qualitätsstufe"</string>
     <string name="usenet_ranking_score">"Punkte"</string>
     <string name="usenet_ranking_import_export">"Profil importieren / exportieren"</string>
-    <string name="usenet_ranking_import_hint">"Teile Nuvio-Profile ohne Anbieter-Passwörter oder Indexer-Schlüssel. Import lädt einen Entwurf; prüfen und speichern, um ihn anzuwenden."</string>
+    <string name="usenet_ranking_import_hint">"Teile Notflix-Profile ohne Anbieter-Passwörter oder Indexer-Schlüssel. Import lädt einen Entwurf; prüfen und speichern, um ihn anzuwenden."</string>
     <string name="usenet_ranking_export">"Exportieren"</string>
     <string name="usenet_ranking_imported">"Profil als Entwurf importiert. Teste oder speichere es."</string>
     <string name="usenet_ranking_enabled">"Aktiviert"</string>

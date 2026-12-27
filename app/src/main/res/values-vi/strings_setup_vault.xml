@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="setup_vault_about">Giữ thiết lập Nuvio giống nhau trên mọi thiết bị của bạn. Thiết lập được mã hóa trên thiết bị này trước khi lưu và chỉ thiết bị của bạn mới mở được. Không ai khác đọc được, kể cả chúng tôi.</string>
+    <string name="setup_vault_about">Giữ thiết lập Notflix giống nhau trên mọi thiết bị của bạn. Thiết lập được mã hóa trên thiết bị này trước khi lưu và chỉ thiết bị của bạn mới mở được. Không ai khác đọc được, kể cả chúng tôi.</string>
     <string name="setup_vault_needs_nuvio">Hãy đăng nhập Nuvio trước. Nhờ đó thiết lập đã lưu của bạn được tìm thấy.</string>
     <string name="setup_vault_join_title">Phê duyệt thiết bị này</string>
     <string name="setup_vault_join_body">Trên thiết bị đã đồng bộ, mở Cài đặt, rồi “%1$s”, và chọn %2$s.</string>

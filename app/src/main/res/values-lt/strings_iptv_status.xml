@@ -47,10 +47,10 @@
     <string name="iptv_status_sync_too_big">"Jūsų Live TV sąranka per didelė, kad būtų išsaugota debesyje."</string>
     <string name="iptv_status_sync_unreachable">"Nepavyko pasiekti sinchronizavimo. Bus bandoma vėl."</string>
     <string name="iptv_setup_sync_heading">"Nustatymų sinchronizavimas"</string>
-    <string name="iptv_setup_sync_keep_question">"Išsaugoti Nuvio sąranką visuose įrenginiuose?"</string>
+    <string name="iptv_setup_sync_keep_question">"Išsaugoti Notflix sąranką visuose įrenginiuose?"</string>
     <string name="iptv_setup_sync_save">"Išsaugoti mano sąranką"</string>
     <string name="iptv_setup_sync_not_now">"Ne dabar"</string>
-    <string name="iptv_setup_sync_saved_title">"Turite išsaugotą Nuvio sąranką"</string>
+    <string name="iptv_setup_sync_saved_title">"Turite išsaugotą Notflix sąranką"</string>
     <string name="iptv_setup_sync_saved_body">"Šis įrenginys taip pat turi savo sąranką. „Sujungti“ išlaiko grojaraščius ir programas iš abiejų. „Naudoti išsaugotą sąranką“ pakeičia tai, kas yra šiame įrenginyje."</string>
     <string name="iptv_setup_sync_combine">"Sujungti abi"</string>
     <string name="iptv_setup_sync_use_saved">"Naudoti išsaugotą sąranką"</string>

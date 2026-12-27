@@ -3162,7 +3162,7 @@
     <string name="autoplay_regex_preset_no_cam_ts">Utan CAM/TS</string>
     <string name="autoplay_regex_preset_no_remux_hdr">Utan REMUX/HDR</string>
     <!-- Playback settings sections -->
-    <string name="playback_player_internal_desc">Använd Nuvio Launchers inbyggda spelare</string>
+    <string name="playback_player_internal_desc">Använd Notflix Launchers inbyggda spelare</string>
     <!-- Player runtime: torrent overlay + tracks -->
     <string name="player_torrent_peer_info">Fullständiga källor: %1$d · Noder: %2$d</string>
     <string name="player_torrent_buffered_status">%1$s buffrat · %2$s · %3$s</string>
@@ -4183,7 +4183,7 @@
     <string name="profile_pin_unlock_action">Lås upp</string>
     <string name="subtitle_on">På</string>
     <string name="livetv_guide_filter_unknown_help">Slå på Ta med okända språk i kanalfiltren för att visa strömmar utan språkmärkning.</string>
-    <string name="settings_integrations_subtitle">Dina spårningskonton och tjänsterna som Nuvio fungerar med</string>
+    <string name="settings_integrations_subtitle">Dina spårningskonton och tjänsterna som Notflix fungerar med</string>
     <string name="profile_subtitle">Hantera användarprofiler för detta konto</string>
     <string name="profile_title">Profiler</string>
     <string name="settings_account_section_subtitle">Konto och synkroniseringsstatus</string>

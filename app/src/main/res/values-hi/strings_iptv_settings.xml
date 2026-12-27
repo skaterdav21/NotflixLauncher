@@ -821,7 +821,7 @@
     <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"ऐप में क्या है, साइड मेनू में उसका क्रम और वह पेज जिस पर ऐप खुलता है। बंद किया गया पेज हर जगह बंद रहता है।"</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"OK पेज को चालू या बंद करता है। तीर उसे मेनू में ऊपर या नीचे ले जाते हैं।"</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"बंद: सेटिंग्स साइड मेनू से हट जाती है। होम के ऊपर का गियर इसे फिर भी खोलता है।"</string>
-    <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Nuvio के पेजों और Live TV पेजों के बीच की पतली रेखा। बंद: पेज थोड़े पास-पास रहते हैं।"</string>
+    <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Notflix के पेजों और Live TV पेजों के बीच की पतली रेखा। बंद: पेज थोड़े पास-पास रहते हैं।"</string>
     <string name="iptv_side_menu_when_your_shows_new_episodes_and_your_movies">"आपकी सीरीज़ के नए एपिसोड और फ़िल्में कब आती हैं (जिन शो की घंटी चालू है, आपकी लाइब्रेरी और जो आप देख रहे हैं)"</string>
     <string name="iptv_side_menu_ok_on_an_episode_that_s_in_your">"Live TV गाइड में मौजूद एपिसोड पर OK उसके Live TV विकल्प (देखें, रिकॉर्ड करें, याद दिलाएँ) या शो का पेज खोलता है"</string>
     <string name="iptv_dvr_status_checking">विज्ञापन जाँचे जा रहे हैं…</string>
@@ -916,7 +916,7 @@
     <string name="iptv_settings_pages">"पेज"</string>
     <string name="iptv_settings_pages_subtitle">"OK से पेज चालू या बंद होता है। तीर उसे मेनू में ऊपर या नीचे ले जाते हैं। सेटिंग्स हमेशा सबसे नीचे रहती है।"</string>
     <string name="iptv_settings_line_above_live_tv">"Live TV के ऊपर लाइन"</string>
-    <string name="iptv_settings_line_above_live_tv_subtitle">"Nuvio के पेजों और Live TV पेजों के बीच पतली लाइन।"</string>
+    <string name="iptv_settings_line_above_live_tv_subtitle">"Notflix के पेजों और Live TV पेजों के बीच पतली लाइन।"</string>
     <string name="iptv_settings_shrink_the_menu_to_fit">"मेनू को फिट करने के लिए छोटा करें"</string>
     <string name="iptv_settings_shrink_the_menu_to_fit_subtitle">"जब स्क्रीन पर फिट होने से ज़्यादा पेज हों, तो मेनू थोड़ा छोटा हो जाता है ताकि सब कुछ बिना स्क्रॉल किए दिखे। बंद: मेनू स्क्रॉल करता है।"</string>
     <string name="iptv_settings_put_back_the_usual_order">"सामान्य क्रम वापस लाएँ"</string>

@@ -23,7 +23,7 @@
     <string name="mui7_delete_group">Ta bort grupp</string>
     <string name="mui7_delete_group_q">Ta bort ”%1$s”? Kanalerna finns kvar i sina spellistor.</string>
     <string name="mui7_favorite">Favorit</string>
-    <string name="mui7_find_nuvio">Sök och spela i Nuvio</string>
+    <string name="mui7_find_nuvio">Sök och spela i Notflix</string>
     <string name="mui7_group_dupes">Gruppera dubbla kanaler</string>
     <string name="mui7_hidden">Dold</string>
     <string name="mui7_hide_group">Dölj gruppen ”%1$s”</string>

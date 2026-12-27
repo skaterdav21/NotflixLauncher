@@ -20,7 +20,7 @@
     <string name="button_mapper_x_open_app">"%1$s öffnen"</string>
     <string name="button_mapper_x_open_app_missing">"%1$s öffnen (nicht installiert)"</string>
     <string name="button_mapper_x_available_globally">"Überall verfügbar"</string>
-    <string name="button_mapper_x_available_in_nuvio">"In Nuvio verfügbar"</string>
+    <string name="button_mapper_x_available_in_nuvio">"In Notflix verfügbar"</string>
     <string name="button_mapper_x_unverified_remote">"Auf dieser Fernbedienung ungeprüft"</string>
     <string name="button_mapper_x_system_reserved">"Vom System reserviert"</string>
     <string name="button_mapper_x_cat_navigation">"Navigation"</string>
@@ -34,12 +34,12 @@
     <string name="button_mapper_x_configure">"%1$s einrichten"</string>
     <string name="button_mapper_x_key_code_category">"Tastencode: %1$s • Kategorie: %2$s"</string>
     <string name="button_mapper_x_status">"Status: %1$s"</string>
-    <string name="button_mapper_x_availability">"In Nuvio verfügbar: %1$s • Überall verfügbar: %2$s"</string>
+    <string name="button_mapper_x_availability">"In Notflix verfügbar: %1$s • Überall verfügbar: %2$s"</string>
     <string name="button_mapper_x_needs_support">"Benötigt Bedienungshilfen / Firmware-Unterstützung"</string>
     <string name="button_mapper_x_save_assignments">"Belegungen von %1$s in der Tastenbelegung speichern"</string>
     <string name="button_mapper_x_key_code">"Tastencode %1$d"</string>
     <string name="button_mapper_x_reset_to_default">"Zurücksetzen (%1$s)"</string>
-    <string name="button_mapper_x_sec_nuvio_navigation">"Nuvio-Navigation"</string>
+    <string name="button_mapper_x_sec_nuvio_navigation">"Notflix-Navigation"</string>
     <string name="button_mapper_x_sec_launcher">"Launcher"</string>
     <string name="button_mapper_x_sec_applications">"Anwendungen"</string>
     <string name="button_mapper_x_currently_selected">"Derzeit ausgewählt: %1$s"</string>
@@ -55,9 +55,9 @@
     <string name="button_mapper_x_mapper_disabled">"Tastenbelegung aus"</string>
     <string name="button_mapper_x_factory_default">"Werkseinstellung"</string>
     <string name="button_mapper_x_single_double_long">"Einfach: %1$s • Doppelt: %2$s • Lang: %3$s"</string>
-    <string name="button_mapper_x_scope_both">"In Nuvio und überall"</string>
-    <string name="button_mapper_x_scope_foreground">"Nur wenn Nuvio geöffnet ist"</string>
-    <string name="button_mapper_x_scope_global">"Nur außerhalb von Nuvio (überall)"</string>
+    <string name="button_mapper_x_scope_both">"In Notflix und überall"</string>
+    <string name="button_mapper_x_scope_foreground">"Nur wenn Notflix geöffnet ist"</string>
+    <string name="button_mapper_x_scope_global">"Nur außerhalb von Notflix (überall)"</string>
     <string name="button_mapper_x_edit_title">"%1$s bearbeiten"</string>
     <string name="button_mapper_x_key_code_badge">"Tastencode %1$d • %2$s"</string>
     <string name="button_mapper_x_cycle">"Wechseln"</string>

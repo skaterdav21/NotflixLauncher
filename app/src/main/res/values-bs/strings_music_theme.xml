@@ -80,5 +80,5 @@
     <string name="music_output_usb">"USB audio"</string>
     <string name="music_output_wired">"žičani izlaz"</string>
     <string name="music_output_dock">"dok"</string>
-    <string name="music_notification_title">"Nuvio Music"</string>
+    <string name="music_notification_title">"Notflix Music"</string>
 </resources>

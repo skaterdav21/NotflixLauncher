@@ -23,7 +23,7 @@
     <string name="iptv_backup_restored">Rezerva u rikthye. Listat e kanaleve dhe udhëzuesit që ndryshuan po ngarkohen.</string>
     <string name="iptv_backup_restore_failed">Ajo rezervë nuk mundi të rikthehej (nuk ka lista kanalesh ose udhëzues).</string>
     <string name="iptv_backup_restore_confirm_title">Të rikthehet kjo rezervë?</string>
-    <string name="iptv_backup_restore_confirm_message">Ruajtur %1$s në %2$s. Zëvendëson konfigurimin Nuvio të kësaj pajisjeje. Me Setup Sync aktiv, ndryshojnë edhe pajisjet e tua të tjera.</string>
+    <string name="iptv_backup_restore_confirm_message">Ruajtur %1$s në %2$s. Zëvendëson konfigurimin Notflix të kësaj pajisjeje. Me Setup Sync aktiv, ndryshojnë edhe pajisjet e tua të tjera.</string>
     <string name="iptv_backup_restore_confirm_button">Rikthe</string>
     <string name="iptv_backup_not_a_backup">Ai nuk është një skedar rezerve i Notflix + IPTV (.nptv).</string>
     <string name="iptv_backup_private_note">Skedari i rezervës përmban hyrjet e listave të tua të kanaleve. Mbaje privat.</string>
@@ -31,7 +31,7 @@
     <string name="iptv_backup_phone_check_tv">U dërgua. Zgjidh Rikthe në televizorin tënd për të përfunduar.</string>
     <string name="iptv_backup_phone_title">Rezerva e Notflix + IPTV</string>
     <string name="iptv_backup_phone_save_heading">Ruaj një rezervë</string>
-    <string name="iptv_backup_phone_save_text">Ruan konfigurimin Nuvio të këtij televizori në telefonin tënd si skedar .nptv.</string>
+    <string name="iptv_backup_phone_save_text">Ruan konfigurimin Notflix të këtij televizori në telefonin tënd si skedar .nptv.</string>
     <string name="iptv_backup_phone_save_button">Ruaj skedarin e rezervës</string>
     <string name="iptv_backup_phone_restore_heading">Rikthe një rezervë</string>
     <string name="iptv_backup_phone_restore_text">Zgjidh një skedar .nptv për ta dërguar në televizor. Asgjë nuk ndryshon derisa ta konfirmosh në televizor.</string>
@@ -492,7 +492,7 @@
     <string name="iptv_sports_how_early">Sa herët</string>
     <string name="iptv_sports_how_early_hint">Kur shfaqet kujtesa</string>
     <string name="iptv_sports_auto_switch_game">Kalo te ndeshja automatikisht</string>
-    <string name="iptv_sports_auto_switch_game_hint">Kur bie një kujtesë, Nuvio kalon te ndeshja një minutë para se të fillojë (me 10 sekonda për ta anuluar). Vetëm ndërsa Nuvio është hapur. Zgjedhja e vetë çdo ndeshjeje në faqen e saj vjen e para</string>
+    <string name="iptv_sports_auto_switch_game_hint">Kur bie një kujtesë, Notflix kalon te ndeshja një minutë para se të fillojë (me 10 sekonda për ta anuluar). Vetëm ndërsa Notflix është hapur. Zgjedhja e vetë çdo ndeshjeje në faqen e saj vjen e para</string>
     <string name="iptv_sports_scoring_alerts">Njoftimet e golave për skuadrat e mia</string>
     <string name="iptv_sports_scoring_alerts_hint">Një kartë e vogël në cep kur një nga skuadrat tuaja shënon gol, dhe rezultati përfundimtar kur mbaron ndeshja, kudo që të jeni në aplikacion</string>
     <string name="iptv_sports_find_channels_again">Gjej kanalet sërish</string>
@@ -986,9 +986,9 @@
     <string name="iptv_multiview_ok_replace_or_retry">OK për të zëvendësuar ose provuar sërish këtë panel</string>
     <string name="iptv_crash_title_freeze_recovered">Ngrirja e nisjes së filmit u rikuperua</string>
     <string name="iptv_crash_title_slow_start">Nisje e ngadaltë e filmit</string>
-    <string name="iptv_crash_title_stopped">Nuvio Launcher u ndal</string>
+    <string name="iptv_crash_title_stopped">Notflix Launcher u ndal</string>
     <string name="iptv_crash_hint_send_report">Për të dërguar këtë raport: vendosni telefonin në të njëjtin Wi-Fi si ky TV, skanoni kodin me kamerën e telefonit, prekni Kopjo raportin e shkurtër dhe ngjiteni në mesazhin tuaj. Nuk ka Wi-Fi? Bëni një foto të këtij ekrani. Përdorni lart/poshtë për të lëvizur.</string>
-    <string name="iptv_crash_page_title">Raporti i rrëzimit të Nuvio Launcher</string>
+    <string name="iptv_crash_page_title">Raporti i rrëzimit të Notflix Launcher</string>
     <string name="iptv_crash_restart_app">Rinis aplikacionin</string>
     <string name="iptv_sports_win_label">FITORE</string>
     <string name="iptv_sports_win_chance_short">%1$d%% fitore</string>
@@ -1452,7 +1452,7 @@
     <string name="iptv_sports_region_uk_short">MB</string>
     <string name="iptv_sports_region_us_short">SHBA</string>
     <string name="iptv_sports_region_au_short">Australia</string>
-    <string name="iptv_stalker_external_unavailable">Transmetimet Stalker luhen tani vetëm brenda Nuvio. Luajtja e jashtme nuk është e disponueshme.</string>
+    <string name="iptv_stalker_external_unavailable">Transmetimet Stalker luhen tani vetëm brenda Notflix. Luajtja e jashtme nuk është e disponueshme.</string>
     <string name="iptv_brand_tagline">Live TV  ·  On Demand  ·  Streaming</string>
     <string name="iptv_sports_hint_autoplay">Ndeshje live: OK për ta parë në ekran të plotë  ·  Mbani OK për info të ndeshjes</string>
     <string name="iptv_sports_hint_autoplay_rows">Ndeshje live: OK për ta parë në ekran të plotë  ·  Mbani OK për info të ndeshjes  ·  ◀ ▶ nëpër rresht</string>

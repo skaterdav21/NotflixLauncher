@@ -2728,7 +2728,7 @@
     <string name="autoplay_regex_preset_no_remux_hdr">Sem REMUX/HDR</string>
 
     <!-- Playback settings sections -->
-    <string name="playback_player_internal_desc">Usar o leitor incorporado do Nuvio Launcher</string>
+    <string name="playback_player_internal_desc">Usar o leitor incorporado do Notflix Launcher</string>
 
     <!-- Player runtime: torrent overlay + tracks -->
     <string name="player_torrent_peer_info">%1$d seeds · %2$d peers</string>
@@ -3488,7 +3488,7 @@
     <string name="vod_downloads_title">"Downloads"</string>
     <string name="youtube_continue_unavailable">"Não foi possível abrir este vídeo do YouTube neste momento."</string>
     <string name="youtube_settings_continue_watching_on_home">"Continuar a ver no Início"</string>
-    <string name="youtube_settings_continue_watching_on_home_desc">"Mostrar os vídeos que começou na página do YouTube numa linha própria no ecrã inicial do Nuvio."</string>
+    <string name="youtube_settings_continue_watching_on_home_desc">"Mostrar os vídeos que começou na página do YouTube numa linha própria no ecrã inicial do Notflix."</string>
     <string name="ambient_mode_music_subtitle">"Permitir que a proteção de ecrã arranque enquanto a música toca em segundo plano"</string>
     <string name="ambient_mode_music_title">"Proteção de ecrã durante a música"</string>
     <string name="youtube_continue_watching">"Continuar a ver - nuTube"</string>
@@ -3528,7 +3528,7 @@
     <string name="profile_pin_unlock_action">Desbloquear</string>
     <string name="subtitle_on">Ligado</string>
     <string name="livetv_guide_filter_unknown_help">Ative Incluir idiomas desconhecidos nos filtros de canais para ver emissões sem idioma indicado.</string>
-    <string name="settings_integrations_subtitle">As suas contas de acompanhamento e os serviços com que o Nuvio funciona</string>
+    <string name="settings_integrations_subtitle">As suas contas de acompanhamento e os serviços com que o Notflix funciona</string>
     <string name="profile_subtitle">Gere os perfis de utilizador desta conta</string>
     <string name="profile_title">Perfis</string>
     <string name="settings_account_section_subtitle">Estado da conta e da sincronização</string>

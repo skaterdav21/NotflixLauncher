@@ -67,7 +67,7 @@
     <string name="usenet_addon_name_template">"முடிவு லேபிள் வார்ப்புரு"</string>
     <string name="usenet_addon_name_insert_variable">"மாறியைச் செருகு"</string>
     <string name="usenet_addon_name_preview">"எடுத்துக்காட்டு: %1$s"</string>
-    <string name="usenet_indexer_variable_custom_name">"Nuvio வில் நீங்கள் உள்ளிட்ட பெயர்"</string>
+    <string name="usenet_indexer_variable_custom_name">"Notflix வில் நீங்கள் உள்ளிட்ட பெயர்"</string>
     <string name="usenet_indexer_variable_name">"இண்டெக்சர் அல்லது NZBHydra2 அறிவிக்கும் பெயர்"</string>
     <string name="usenet_indexer_variable_aggregator">"முடிவைத் தந்தது NZBHydra2 எனில் அது"</string>
     <string name="usenet_indexer_variable_host">"இண்டெக்சர் அல்லது திரட்டியின் ஹோஸ்ட்பெயர்"</string>
@@ -194,9 +194,9 @@
     <string name="usenet_sources_save_error">"Usenet மூலங்களை ஏற்றவோ சேமிக்கவோ முடியவில்லை. சாதனச் சேமிப்பகத்தைச் சரிபார்த்து மீண்டும் முயலவும்."</string>
     <string name="usenet_user_agent">"User-Agent"</string>
     <string name="usenet_search_user_agent">"தேடல்/API User-Agent"</string>
-    <string name="usenet_search_user_agent_description">"இண்டெக்சர் தேடல்கள், திறன் சோதனைகள், இணைப்புச் சோதனைகளில் Nuvio தன்னை எப்படிப் பெயரிடுகிறது. ஒரு இண்டெக்சர் வேறொன்றைக் கேட்டால் மட்டும் மாற்றவும்."</string>
+    <string name="usenet_search_user_agent_description">"இண்டெக்சர் தேடல்கள், திறன் சோதனைகள், இணைப்புச் சோதனைகளில் Notflix தன்னை எப்படிப் பெயரிடுகிறது. ஒரு இண்டெக்சர் வேறொன்றைக் கேட்டால் மட்டும் மாற்றவும்."</string>
     <string name="usenet_download_user_agent">"NZB பதிவிறக்க User-Agent"</string>
-    <string name="usenet_download_user_agent_description">"NZB களைப் பதிவிறக்கும்போது (grab) Nuvio தன்னை எப்படிப் பெயரிடுகிறது. இண்டெக்சர் அல்லது ஆடானின் சொந்த User-Agent க்கு முன்னுரிமை. ஒரு இண்டெக்சர் வேறொன்றைக் கேட்டால் மட்டும் மாற்றவும்."</string>
+    <string name="usenet_download_user_agent_description">"NZB களைப் பதிவிறக்கும்போது (grab) Notflix தன்னை எப்படிப் பெயரிடுகிறது. இண்டெக்சர் அல்லது ஆடானின் சொந்த User-Agent க்கு முன்னுரிமை. ஒரு இண்டெக்சர் வேறொன்றைக் கேட்டால் மட்டும் மாற்றவும்."</string>
     <string name="usenet_user_agent_default">"%1$s (இயல்பு)"</string>
     <string name="usenet_user_agent_invalid">"ஒரே வரியில் எளிய உரை, 256 எழுத்துகள் வரை."</string>
     <string name="usenet_user_agent_global">"பொது அமைப்பு (%1$s)"</string>

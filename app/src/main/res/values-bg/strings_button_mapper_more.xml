@@ -19,7 +19,7 @@
     <string name="button_mapper_x_open_app">"Отваряне на %1$s"</string>
     <string name="button_mapper_x_open_app_missing">"Отваряне на %1$s (не е инсталирано)"</string>
     <string name="button_mapper_x_available_globally">"Достъпно навсякъде"</string>
-    <string name="button_mapper_x_available_in_nuvio">"Достъпно в Nuvio"</string>
+    <string name="button_mapper_x_available_in_nuvio">"Достъпно в Notflix"</string>
     <string name="button_mapper_x_unverified_remote">"Непроверено на това дистанционно"</string>
     <string name="button_mapper_x_system_reserved">"Запазено от системата"</string>
     <string name="button_mapper_x_cat_navigation">"Навигация"</string>
@@ -33,12 +33,12 @@
     <string name="button_mapper_x_configure">"Настройване на %1$s"</string>
     <string name="button_mapper_x_key_code_category">"Код на клавиша: %1$s • Категория: %2$s"</string>
     <string name="button_mapper_x_status">"Състояние: %1$s"</string>
-    <string name="button_mapper_x_availability">"Достъпно в Nuvio: %1$s • Достъпно навсякъде: %2$s"</string>
+    <string name="button_mapper_x_availability">"Достъпно в Notflix: %1$s • Достъпно навсякъде: %2$s"</string>
     <string name="button_mapper_x_needs_support">"Изисква достъпност или поддръжка от фърмуера"</string>
     <string name="button_mapper_x_save_assignments">"Запазване на действията за %1$s в Задаване на бутони"</string>
     <string name="button_mapper_x_key_code">"Код на клавиша %1$d"</string>
     <string name="button_mapper_x_reset_to_default">"Връщане по подразбиране (%1$s)"</string>
-    <string name="button_mapper_x_sec_nuvio_navigation">"Навигация в Nuvio"</string>
+    <string name="button_mapper_x_sec_nuvio_navigation">"Навигация в Notflix"</string>
     <string name="button_mapper_x_sec_launcher">"Стартер"</string>
     <string name="button_mapper_x_sec_applications">"Приложения"</string>
     <string name="button_mapper_x_currently_selected">"Избрано в момента: %1$s"</string>
@@ -54,9 +54,9 @@
     <string name="button_mapper_x_mapper_disabled">"Задаването е изключено"</string>
     <string name="button_mapper_x_factory_default">"Фабрична настройка"</string>
     <string name="button_mapper_x_single_double_long">"Веднъж: %1$s • Два пъти: %2$s • Задържане: %3$s"</string>
-    <string name="button_mapper_x_scope_both">"В Nuvio и навсякъде"</string>
-    <string name="button_mapper_x_scope_foreground">"Само докато Nuvio е отворено"</string>
-    <string name="button_mapper_x_scope_global">"Само извън Nuvio (навсякъде)"</string>
+    <string name="button_mapper_x_scope_both">"В Notflix и навсякъде"</string>
+    <string name="button_mapper_x_scope_foreground">"Само докато Notflix е отворено"</string>
+    <string name="button_mapper_x_scope_global">"Само извън Notflix (навсякъде)"</string>
     <string name="button_mapper_x_edit_title">"Редактиране на %1$s"</string>
     <string name="button_mapper_x_key_code_badge">"Код на клавиша %1$d • %2$s"</string>
     <string name="button_mapper_x_cycle">"Превключване"</string>

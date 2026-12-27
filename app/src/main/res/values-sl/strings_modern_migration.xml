@@ -26,7 +26,7 @@
     <string name="touch_thumbs_sub">Tapnite naslov, da spremenite ali izbrišete njegovo oceno</string>
     <string name="touch_spoiler">Tapnite za prikaz kvarnika.</string>
     <string name="touch_ambient_sub">Zapolni zaslon z ozadji, ko se ga nekaj časa nihče ne dotakne</string>
-    <string name="touch_profile_idle_sub">Vrne se na izbiro profila, ko se Nuvio nekaj časa ne uporablja.</string>
+    <string name="touch_profile_idle_sub">Vrne se na izbiro profila, ko se Notflix nekaj časa ne uporablja.</string>
     <string name="mui_remove_from_top_bar">Odstrani iz zgornje vrstice</string>
     <string name="mui_unpin_league">Odpni %1$s</string>
     <string name="mui_stop_following_league">Prenehaj slediti %1$s</string>

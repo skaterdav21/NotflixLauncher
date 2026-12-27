@@ -77,7 +77,7 @@
     <string name="load_before_play_title">Carica prima della riproduzione</string>
     <string name="load_before_play_sub">Carica i primi secondi del video scelto mentre la pagina del titolo è aperta, così parte prima quando premi Riproduci. Usa un po’ di dati anche se non lo riproduci. Mai con i dati mobili.</string>
     <string name="switch_sources_that_stop_title">"Cambia le fonti che si fermano di continuo"</string>
-    <string name="switch_sources_that_stop_sub">"Se una fonte si blocca o si ferma di continuo mentre guardi, Nuvio ne prova altre e prosegue con una più veloce dallo stesso punto. Se hai scelto tu la fonte, prima chiede."</string>
+    <string name="switch_sources_that_stop_sub">"Se una fonte si blocca o si ferma di continuo mentre guardi, Notflix ne prova altre e prosegue con una più veloce dallo stesso punto. Se hai scelto tu la fonte, prima chiede."</string>
     <string name="source_stops_title">"Questa fonte si ferma di continuo"</string>
     <string name="source_stops_body">"Non si carica abbastanza in fretta. Un'altra fonte potrebbe essere più fluida, dallo stesso punto."</string>
     <string name="source_stopped_switched">"La fonte precedente si fermava di continuo. Ne viene riprodotta un'altra."</string>

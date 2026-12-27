@@ -544,9 +544,9 @@
     <string name="iptv_settings_google_drive_sync_needs_to_be_set_up">"Google Drive sync needs to be set up by whoever builds this app."</string>
     <string name="iptv_settings_your_playlists_guides_favorites_hidden_channels_and_live">"Your playlists, guides, favorites, hidden channels and Live TV settings are saved in your own Google Drive, in a private app folder only this app can see. Nothing is stored anywhere else."</string>
     <string name="iptv_settings_connect_google_drive">"Connect Google Drive"</string>
-    <string name="iptv_settings_keeps_your_live_tv_setup_the_same_on">"Keeps your Nuvio setup the same on every TV, using your own Google Drive. Sign in with a code on your phone."</string>
+    <string name="iptv_settings_keeps_your_live_tv_setup_the_same_on">"Keeps your Notflix setup the same on every TV, using your own Google Drive. Sign in with a code on your phone."</string>
     <string name="iptv_settings_account_2">"Account"</string>
-    <string name="iptv_settings_the_google_account_your_live_tv_setup_is">"The Google account your Nuvio setup is saved to"</string>
+    <string name="iptv_settings_the_google_account_your_live_tv_setup_is">"The Google account your Notflix setup is saved to"</string>
     <string name="iptv_settings_connected">"Connected"</string>
     <string name="iptv_settings_stop_syncing_on_this_tv_your_backup_stays">"Stop syncing on this device (your backup stays in Drive)"</string>
     <string name="iptv_settings_setup_sync">"Setup Sync"</string>
@@ -939,7 +939,7 @@
     <string name="iptv_settings_pages">"Pages"</string>
     <string name="iptv_settings_pages_subtitle">"OK turns a page on or off. The arrows move it up or down the menu. Settings always stays at the bottom."</string>
     <string name="iptv_settings_line_above_live_tv">"Line Above Live TV"</string>
-    <string name="iptv_settings_line_above_live_tv_subtitle">"The thin line between Nuvio\'s pages and the Live TV pages."</string>
+    <string name="iptv_settings_line_above_live_tv_subtitle">"The thin line between Notflix\'s pages and the Live TV pages."</string>
     <string name="iptv_settings_shrink_the_menu_to_fit">"Shrink the Menu to Fit"</string>
     <string name="iptv_settings_shrink_the_menu_to_fit_subtitle">"When there are more pages than fit on screen, the menu gets a little smaller so everything shows without scrolling. Off: the menu scrolls."</string>
     <string name="iptv_settings_put_back_the_usual_order">"Put Back the Usual Order"</string>

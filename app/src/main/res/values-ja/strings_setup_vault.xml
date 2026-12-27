@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="setup_vault_about">すべてのデバイスで Nuvio の設定を同じに保ちます。保存前にこのデバイスで暗号化され、開けるのはあなたのデバイスだけです。私たちを含め、ほかの誰も読めません。</string>
+    <string name="setup_vault_about">すべてのデバイスで Notflix の設定を同じに保ちます。保存前にこのデバイスで暗号化され、開けるのはあなたのデバイスだけです。私たちを含め、ほかの誰も読めません。</string>
     <string name="setup_vault_needs_nuvio">先に Nuvio にログインしてください。保存した設定を見つけるために使います。</string>
     <string name="setup_vault_join_title">このデバイスを承認</string>
     <string name="setup_vault_join_body">すでに同期しているデバイスで「設定」を開き、「%1$s」から「%2$s」を選んでください。</string>

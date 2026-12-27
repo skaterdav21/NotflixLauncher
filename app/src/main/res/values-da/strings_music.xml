@@ -177,7 +177,7 @@
     <string name="music_p2_nothing_downloaded_yet">"Intet downloadet endnu"</string>
     <string name="music_p2_nothing_to_play">"Intet at afspille"</string>
     <string name="music_p2_now_playing">"AFSPILLES NU"</string>
-    <string name="music_p2_nuvio_needs_permission_to_read">"Nuvio skal have tilladelse til at læse musikfiler på denne enhed og på USB-drev."</string>
+    <string name="music_p2_nuvio_needs_permission_to_read">"Notflix skal have tilladelse til at læse musikfiler på denne enhed og på USB-drev."</string>
     <string name="music_p2_offline">"OFFLINE"</string>
     <string name="music_p2_on_your_computer_open">"Åbn på din computer:"</string>
     <string name="music_p2_open_album">"Åbn album"</string>
@@ -220,7 +220,7 @@
     <string name="music_p2_transfer_to_a_computer">"Overfør til en computer"</string>
     <string name="music_p2_upload">"Upload"</string>
     <string name="music_p2_upload_local_music">"Upload lokal musik"</string>
-    <string name="music_p2_uploads_local_tracks_to_a">"Uploader lokale numre til mappen “Nuvio Music” på dit eget Drive."</string>
+    <string name="music_p2_uploads_local_tracks_to_a">"Uploader lokale numre til mappen “Notflix Music” på dit eget Drive."</string>
     <string name="music_p2_waiting">"Venter…"</string>
     <string name="music_p2_waiting_for_wi_fi_downloads">"Venter på wi-fi. Downloads genoptages på et netværk uden forbrugsafregning."</string>
     <string name="music_p2_your_history">"DIN HISTORIK"</string>
@@ -262,7 +262,7 @@
     <string name="music_sources_prefer_off_subtitle">"YouTube afspilles først; addons bruges kun i søgeresultater."</string>
     <string name="music_sources_added_count">"%1$d tilføjet"</string>
     <string name="music_party_added_count">"%1$d tilføjet"</string>
-    <string name="music_sources_prefer_help">"Når et YouTube-nummer starter, leder Nuvio efter samme titel, kunstner og længde i dine addons. Findes der intet sikkert match, afspiller YouTube som normalt."</string>
+    <string name="music_sources_prefer_help">"Når et YouTube-nummer starter, leder Notflix efter samme titel, kunstner og længde i dine addons. Findes der intet sikkert match, afspiller YouTube som normalt."</string>
     <string name="music_sources_lossless_only">"Kilden bruges kun på en udgang, der kan afspille lossless."</string>
     <string name="music_sources_paste_url_first">"Indsæt først addon-URL\'en."</string>
     <string name="music_sources_substitution_off">"Addon-erstatning er slået fra."</string>
@@ -416,7 +416,7 @@
     <string name="music_spotify_cursor_off_hint">"Markør fra. Tryk på Tilbage eller Annuller."</string>
     <string name="music_spotify_dpad_hint">"Piletasterne flytter markøren · OK klikker · Tilbage skjuler den"</string>
     <string name="music_spotify_waiting">"Venter på Spotify-login."</string>
-    <string name="music_share_page_title">"Nuvio Music"</string>
+    <string name="music_share_page_title">"Notflix Music"</string>
     <string name="music_share_download_all">"Download alle (.zip)"</string>
     <string name="music_share_footer">"Kun enheder på dette netværk kan åbne siden. Stop delingen fra tv\'et for at lukke den."</string>
     <string name="music_share_track_count_on_device">"%1$s på %2$s"</string>
@@ -466,7 +466,7 @@
     <string name="music_drive_connect_first">"Tilknyt først Google Drive."</string>
     <string name="music_drive_no_local">"Ingen lokal musik at uploade."</string>
     <string name="music_drive_expired">"Adgangen til Google Drive er udløbet. Tilknyt igen."</string>
-    <string name="music_drive_folder_failed">"Mappen Nuvio Music kunne ikke oprettes i Drive."</string>
+    <string name="music_drive_folder_failed">"Mappen Notflix Music kunne ikke oprettes i Drive."</string>
     <string name="music_drive_upload_failed">"%1$d numre uploadet; %2$d mislykkedes."</string>
     <string name="music_drive_already_there">"Alt er allerede i Drive (%1$d var der i forvejen)."</string>
     <string name="music_drive_uploaded">"%1$d numre uploadet til Google Drive."</string>
@@ -482,7 +482,7 @@
     <string name="music_party_notification_title">"Festen er i gang"</string>
     <string name="music_party_notification_text">"Gæster kan tilføje sange fra festsiden."</string>
     <string name="music_playback_channel_name">"Musikafspilning"</string>
-    <string name="music_playback_channel_description">"Knapper til musik, der afspilles i Nuvio"</string>
+    <string name="music_playback_channel_description">"Knapper til musik, der afspilles i Notflix"</string>
     <string name="music_search_songs">"Sange"</string>
     <string name="music_search_videos">"Videoer"</string>
     <string name="music_search_artists">"Kunstnere"</string>
@@ -497,8 +497,8 @@
     <string name="music_optional">"valgfrit"</string>
     <string name="music_err_addon_manifest">Addon\'ets manifest kunne ikke læses.</string>
     <string name="music_err_addon_url">Det er ikke en gyldig addon-URL.</string>
-    <string name="music_err_addon_bitchord">Dette addon kræver verificering i BitChord-appen, som Nuvio ikke kan levere.</string>
-    <string name="music_err_addon_signin">Dette addon kræver et login, som Nuvio ikke understøtter endnu.</string>
+    <string name="music_err_addon_bitchord">Dette addon kræver verificering i BitChord-appen, som Notflix ikke kan levere.</string>
+    <string name="music_err_addon_signin">Dette addon kræver et login, som Notflix ikke understøtter endnu.</string>
     <string name="music_err_addon_no_track">Det addon har ikke dette nummer.</string>
     <string name="music_err_addon_rate">Dette addon begrænser antallet af forespørgsler. Prøv igen om lidt.</string>
     <string name="music_err_addon_http">Addon\'et svarede med HTTP %1$s.</string>

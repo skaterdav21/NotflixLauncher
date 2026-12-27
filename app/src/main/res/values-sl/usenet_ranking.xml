@@ -63,7 +63,7 @@
     <string name="usenet_ranking_unmatched">"Ni poimenovane ravni kakovosti"</string>
     <string name="usenet_ranking_score">"Točke"</string>
     <string name="usenet_ranking_import_export">"Uvoz / izvoz profila"</string>
-    <string name="usenet_ranking_import_hint">"Delite profile Nuvio brez gesel ponudnikov in ključev indekserjev. Uvoz naloži osnutek; preglejte ga in izberite Shrani."</string>
+    <string name="usenet_ranking_import_hint">"Delite profile Notflix brez gesel ponudnikov in ključev indekserjev. Uvoz naloži osnutek; preglejte ga in izberite Shrani."</string>
     <string name="usenet_ranking_imported">"Profil je uvožen kot osnutek. Za uporabo izberite Predogled ali Shrani."</string>
     <string name="usenet_ranking_all">"Ustrezajo naj vsi pogoji"</string>
     <string name="usenet_ranking_any">"Ustreza naj kateri koli pogoj"</string>

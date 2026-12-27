@@ -63,6 +63,6 @@
     <string name="music_output_usb">"Audio USB"</string>
     <string name="music_output_wired">"keluaran kabel"</string>
     <string name="music_output_dock">"dok"</string>
-    <string name="music_notification_title">"Nuvio Music"</string>
+    <string name="music_notification_title">"Notflix Music"</string>
     <string name="music_notification_ready">"Siap diputar"</string>
 </resources>

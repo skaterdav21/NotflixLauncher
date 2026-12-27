@@ -66,7 +66,7 @@
     <string name="usenet_addon_name_template">"结果标签模板"</string>
     <string name="usenet_addon_name_insert_variable">"插入变量"</string>
     <string name="usenet_addon_name_preview">"示例预览：%1$s"</string>
-    <string name="usenet_indexer_variable_custom_name">"你在 Nuvio 中输入的名称"</string>
+    <string name="usenet_indexer_variable_custom_name">"你在 Notflix 中输入的名称"</string>
     <string name="usenet_indexer_variable_name">"索引器或 NZBHydra2 报告的名称"</string>
     <string name="usenet_indexer_variable_aggregator">"结果由 NZBHydra2 提供时显示 NZBHydra2"</string>
     <string name="usenet_indexer_variable_host">"索引器或聚合器主机名"</string>
@@ -191,9 +191,9 @@
     <string name="usenet_sources_save_error">"无法加载或保存 Usenet 来源。请检查设备存储后重试。"</string>
     <string name="usenet_user_agent">"User-Agent"</string>
     <string name="usenet_search_user_agent">"搜索/API User-Agent"</string>
-    <string name="usenet_search_user_agent_description">"Nuvio 在索引器搜索、功能检查和连接测试中使用的标识。仅当索引器要求时才更改。"</string>
+    <string name="usenet_search_user_agent_description">"Notflix 在索引器搜索、功能检查和连接测试中使用的标识。仅当索引器要求时才更改。"</string>
     <string name="usenet_download_user_agent">"NZB 下载 User-Agent"</string>
-    <string name="usenet_download_user_agent_description">"Nuvio 下载 NZB 时使用的标识。索引器或扩展自身的 User-Agent 优先。仅当索引器要求时才更改。"</string>
+    <string name="usenet_download_user_agent_description">"Notflix 下载 NZB 时使用的标识。索引器或扩展自身的 User-Agent 优先。仅当索引器要求时才更改。"</string>
     <string name="usenet_user_agent_default">"%1$s（默认）"</string>
     <string name="usenet_user_agent_invalid">"请使用单行纯文本，最多 256 个字符。"</string>
     <string name="usenet_user_agent_global">"全局设置（%1$s）"</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="setup_vault_about">Menjaga penyiapan Nuvio tetap sama di semua perangkat Anda. Penyiapan dienkripsi di perangkat ini sebelum disimpan, dan hanya perangkat Anda yang dapat membukanya. Tidak ada orang lain yang dapat membacanya, termasuk kami.</string>
+    <string name="setup_vault_about">Menjaga penyiapan Notflix tetap sama di semua perangkat Anda. Penyiapan dienkripsi di perangkat ini sebelum disimpan, dan hanya perangkat Anda yang dapat membukanya. Tidak ada orang lain yang dapat membacanya, termasuk kami.</string>
     <string name="setup_vault_needs_nuvio">Masuk ke Nuvio dulu. Dengan itu penyiapan tersimpan Anda ditemukan.</string>
     <string name="setup_vault_join_title">Setujui Perangkat Ini</string>
     <string name="setup_vault_join_body">Di perangkat yang sudah disinkronkan, buka Pengaturan, lalu “%1$s”, dan pilih %2$s.</string>

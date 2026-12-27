@@ -2819,7 +2819,7 @@
     <string name="autoplay_regex_preset_no_remux_hdr">Sans REMUX/HDR</string>
 
     <!-- Playback settings sections -->
-    <string name="playback_player_internal_desc">Utiliser le lecteur intégré de Nuvio Launcher.</string>
+    <string name="playback_player_internal_desc">Utiliser le lecteur intégré de Notflix Launcher.</string>
 
     <!-- Player runtime: torrent overlay + tracks -->
     <string name="player_torrent_peer_info">%1$d seeders · %2$d pairs</string>
@@ -3488,7 +3488,7 @@
     <string name="vod_downloads_title">"Téléchargements"</string>
     <string name="youtube_continue_unavailable">"Impossible d’ouvrir cette vidéo YouTube pour le moment."</string>
     <string name="youtube_settings_continue_watching_on_home">"Reprendre la lecture sur l’accueil"</string>
-    <string name="youtube_settings_continue_watching_on_home_desc">"Afficher les vidéos commencées sur la page YouTube dans leur propre rangée sur l’écran d’accueil de Nuvio."</string>
+    <string name="youtube_settings_continue_watching_on_home_desc">"Afficher les vidéos commencées sur la page YouTube dans leur propre rangée sur l’écran d’accueil de Notflix."</string>
     <string name="ambient_mode_music_subtitle">"Laisser l’économiseur d’écran démarrer pendant que la musique joue en arrière-plan"</string>
     <string name="ambient_mode_music_title">"Économiseur pendant la musique"</string>
     <string name="youtube_continue_watching">"Reprendre la lecture - nuTube"</string>
@@ -3527,7 +3527,7 @@
     <string name="profile_pin_unlock_action">Déverrouiller</string>
     <string name="subtitle_on">Activé</string>
     <string name="livetv_guide_filter_unknown_help">Activez « Inclure les langues inconnues » dans les filtres de chaînes pour afficher les flux sans langue indiquée.</string>
-    <string name="settings_integrations_subtitle">Vos comptes de suivi et les services avec lesquels Nuvio fonctionne</string>
+    <string name="settings_integrations_subtitle">Vos comptes de suivi et les services avec lesquels Notflix fonctionne</string>
     <string name="profile_subtitle">Gérer les profils utilisateur de ce compte.</string>
     <string name="profile_title">Profils</string>
     <string name="settings_account_section_subtitle">Compte et état de la synchronisation</string>

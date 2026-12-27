@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="alerts_page_sub">Nuvio बंद होने पर यह डिवाइस आपको क्या बताता है।</string>
+    <string name="alerts_page_sub">Notflix बंद होने पर यह डिवाइस आपको क्या बताता है।</string>
     <string name="alerts_allow">सूचनाओं की अनुमति दें</string>
-    <string name="alerts_allow_sub">Nuvio हर कुछ घंटों में नई चीज़ें खोजता है। ये विकल्प इसी डिवाइस पर रहते हैं।</string>
-    <string name="alerts_blocked">Android, Nuvio की सूचनाएँ रोक रहा है</string>
+    <string name="alerts_allow_sub">Notflix हर कुछ घंटों में नई चीज़ें खोजता है। ये विकल्प इसी डिवाइस पर रहते हैं।</string>
+    <string name="alerts_blocked">Android, Notflix की सूचनाएँ रोक रहा है</string>
     <string name="alerts_blocked_sub">Android की सेटिंग खोलें और वहाँ अनुमति दें।</string>
     <string name="alerts_about">किस बारे में बताएँ</string>
     <string name="alerts_episodes_sub">जब कैलेंडर में घंटी चालू किए गए शो का नया एपिसोड आए।</string>
@@ -13,7 +13,7 @@
     <string name="alerts_channels_sub">वे चैनल चुनें जिनकी सूचना चाहिए। कोई न चुनें तो सभी।</string>
     <string name="alerts_channels_sign_in">चैनल चुनने के लिए nuTube में साइन इन करें।</string>
     <string name="alerts_reminders_sub">जिन शो के लिए रिमाइंडर लगाया है और जो मैच शुरू होने वाले हैं।</string>
-    <string name="alerts_scores_sub">आपकी टीमों के गोल और अंतिम स्कोर। Nuvio बंद होने पर ये कुछ मिनट देर से आ सकते हैं। बास्केटबॉल जैसे लगातार स्कोर वाले खेल केवल अंतिम स्कोर भेजते हैं।</string>
+    <string name="alerts_scores_sub">आपकी टीमों के गोल और अंतिम स्कोर। Notflix बंद होने पर ये कुछ मिनट देर से आ सकते हैं। बास्केटबॉल जैसे लगातार स्कोर वाले खेल केवल अंतिम स्कोर भेजते हैं।</string>
     <string name="alerts_scores_hidden">खेल सेटिंग में “स्कोर छिपाएँ” चालू रहने तक बंद।</string>
     <string name="alerts_recordings">रिकॉर्डिंग और डाउनलोड</string>
     <string name="alerts_recordings_sub">जब कोई पूरा हो या विफल हो जाए।</string>

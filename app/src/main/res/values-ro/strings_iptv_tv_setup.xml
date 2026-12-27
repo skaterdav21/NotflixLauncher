@@ -77,7 +77,7 @@
     <string name="load_before_play_title">Încarcă înainte de redare</string>
     <string name="load_before_play_sub">Încarcă primele secunde din videoclipul ales cât timp pagina titlului este deschisă, ca să pornească mai repede când apeși Redare. Folosește puține date chiar dacă nu îl redai. Niciodată pe date mobile.</string>
     <string name="switch_sources_that_stop_title">"Schimbă sursele care se opresc mereu"</string>
-    <string name="switch_sources_that_stop_sub">"Dacă o sursă se blochează sau se oprește mereu în timp ce te uiți, Nuvio testează altele și continuă cu una mai rapidă din același loc. Dacă ai ales tu sursa, întreabă mai întâi."</string>
+    <string name="switch_sources_that_stop_sub">"Dacă o sursă se blochează sau se oprește mereu în timp ce te uiți, Notflix testează altele și continuă cu una mai rapidă din același loc. Dacă ai ales tu sursa, întreabă mai întâi."</string>
     <string name="source_stops_title">"Această sursă se oprește mereu"</string>
     <string name="source_stops_body">"Nu se încarcă destul de repede. O altă sursă ar putea merge mai fluent, din același loc."</string>
     <string name="source_stopped_switched">"Sursa anterioară se oprea mereu. Se redă alta."</string>

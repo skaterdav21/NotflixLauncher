@@ -64,7 +64,7 @@
     <string name="usenet_addon_name_template">"Shablloni i etiketës"</string>
     <string name="usenet_addon_name_insert_variable">"Fut variabël"</string>
     <string name="usenet_addon_name_preview">"Shembull: %1$s"</string>
-    <string name="usenet_indexer_variable_custom_name">"Emri që ke futur në Nuvio"</string>
+    <string name="usenet_indexer_variable_custom_name">"Emri që ke futur në Notflix"</string>
     <string name="usenet_indexer_variable_name">"Emri i raportuar nga indeksuesi ose NZBHydra2"</string>
     <string name="usenet_indexer_variable_aggregator">"NZBHydra2 kur e ka dhënë ai rezultatin"</string>
     <string name="usenet_indexer_variable_host">"Emri i hostit të indeksuesit ose agregatorit"</string>
@@ -193,9 +193,9 @@
     <string name="usenet_sources_save_error">"Burimet Usenet nuk u ngarkuan ose nuk u ruajtën dot. Kontrollo memorien e pajisjes dhe provo përsëri."</string>
     <string name="usenet_user_agent">"User-Agent"</string>
     <string name="usenet_search_user_agent">"User-Agent për kërkim/API"</string>
-    <string name="usenet_search_user_agent_description">"Si prezantohet Nuvio për kërkime te indeksuesit, kontrolle aftësish dhe teste lidhjeje. Ndryshoje vetëm nëse një indeksues kërkon tjetër."</string>
+    <string name="usenet_search_user_agent_description">"Si prezantohet Notflix për kërkime te indeksuesit, kontrolle aftësish dhe teste lidhjeje. Ndryshoje vetëm nëse një indeksues kërkon tjetër."</string>
     <string name="usenet_download_user_agent">"User-Agent për shkarkim NZB"</string>
-    <string name="usenet_download_user_agent_description">"Si prezantohet Nuvio kur shkarkon NZB. User-Agent i vetë indeksuesit ose shtesës ka përparësi. Ndryshoje vetëm nëse një indeksues kërkon tjetër."</string>
+    <string name="usenet_download_user_agent_description">"Si prezantohet Notflix kur shkarkon NZB. User-Agent i vetë indeksuesit ose shtesës ka përparësi. Ndryshoje vetëm nëse një indeksues kërkon tjetër."</string>
     <string name="usenet_user_agent_default">"%1$s (parazgjedhur)"</string>
     <string name="usenet_user_agent_invalid">"Përdor tekst të thjeshtë në një rresht, deri në 256 shenja."</string>
     <string name="usenet_user_agent_global">"Cilësimi global (%1$s)"</string>

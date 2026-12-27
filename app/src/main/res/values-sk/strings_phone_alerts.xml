@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="alerts_page_sub">Na čo vás toto zariadenie upozorní, keď je Nuvio zatvorené.</string>
+    <string name="alerts_page_sub">Na čo vás toto zariadenie upozorní, keď je Notflix zatvorené.</string>
     <string name="alerts_allow">Povoliť upozornenia</string>
-    <string name="alerts_allow_sub">Nuvio hľadá novinky každých niekoľko hodín. Tieto voľby zostávajú v tomto zariadení.</string>
-    <string name="alerts_blocked">Android blokuje upozornenia aplikácie Nuvio</string>
+    <string name="alerts_allow_sub">Notflix hľadá novinky každých niekoľko hodín. Tieto voľby zostávajú v tomto zariadení.</string>
+    <string name="alerts_blocked">Android blokuje upozornenia aplikácie Notflix</string>
     <string name="alerts_blocked_sub">Otvorte nastavenia Androidu a povoľte ich tam.</string>
     <string name="alerts_about">Na čo vás upozorniť</string>
     <string name="alerts_episodes_sub">Keď vyjde nová epizóda seriálu, pri ktorom ste v sekcii Kalendár zapli zvonček.</string>
@@ -13,7 +13,7 @@
     <string name="alerts_channels_sub">Vyberte kanály, o ktorých chcete vedieť. Ak nevyberiete žiadny, platia všetky.</string>
     <string name="alerts_channels_sign_in">Ak chcete vybrať kanály, prihláste sa do nuTube.</string>
     <string name="alerts_reminders_sub">Relácie s nastavenou pripomienkou a zápasy, ktoré čoskoro začnú.</string>
-    <string name="alerts_scores_sub">Góly a konečné výsledky vašich tímov. Keď je Nuvio zatvorené, môžu prísť o niekoľko minút neskôr. Športy s mnohými bodmi, napríklad basketbal, posielajú len konečný výsledok.</string>
+    <string name="alerts_scores_sub">Góly a konečné výsledky vašich tímov. Keď je Notflix zatvorené, môžu prísť o niekoľko minút neskôr. Športy s mnohými bodmi, napríklad basketbal, posielajú len konečný výsledok.</string>
     <string name="alerts_scores_hidden">Vypnuté, kým je v nastaveniach športu zapnuté „Skryť skóre“.</string>
     <string name="alerts_recordings">Nahrávky a sťahovania</string>
     <string name="alerts_recordings_sub">Keď sa niektoré dokončí alebo zlyhá.</string>

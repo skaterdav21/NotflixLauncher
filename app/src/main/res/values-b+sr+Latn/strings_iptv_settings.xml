@@ -820,7 +820,7 @@
     <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Šta je u aplikaciji, redosled u bočnom meniju i stranica na kojoj se otvara. Isključena stranica je isključena svuda."</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"OK uključuje ili isključuje stranicu. Strelice je pomeraju gore ili dole u meniju."</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"Isključeno: Podešavanja nestaju iz bočnog menija. Zupčanik na vrhu Početne ih i dalje otvara."</string>
-    <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Tanka linija između Nuvio stranica i Live TV stranica. Isključeno: stranice su malo bliže jedna drugoj."</string>
+    <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Tanka linija između Notflix stranica i Live TV stranica. Isključeno: stranice su malo bliže jedna drugoj."</string>
     <string name="iptv_side_menu_when_your_shows_new_episodes_and_your_movies">"Kad izlaze nove epizode tvojih serija i filmovi (serije sa uključenim zvonom, tvoja Biblioteka i ono što gledaš)"</string>
     <string name="iptv_side_menu_ok_on_an_episode_that_s_in_your">"OK na epizodi koja je u Live TV vodiču otvara njene Live TV opcije (gledaj, snimi, podseti) ili stranicu serije"</string>
     <string name="iptv_guide_gear_info_panel">"Info panel"</string>
@@ -917,7 +917,7 @@
     <string name="iptv_settings_pages">"Stranice"</string>
     <string name="iptv_settings_pages_subtitle">"OK uključuje ili isključuje stranicu. Strelice je pomeraju gore ili dole u meniju. Podešavanja uvek ostaju na dnu."</string>
     <string name="iptv_settings_line_above_live_tv">"Linija iznad Live TV-a"</string>
-    <string name="iptv_settings_line_above_live_tv_subtitle">"Tanka linija između Nuvio stranica i Live TV stranica."</string>
+    <string name="iptv_settings_line_above_live_tv_subtitle">"Tanka linija između Notflix stranica i Live TV stranica."</string>
     <string name="iptv_settings_shrink_the_menu_to_fit">"Smanji meni da stane"</string>
     <string name="iptv_settings_shrink_the_menu_to_fit_subtitle">"Kada ima više stranica nego što stane na ekran, meni postaje malo manji da se sve prikaže bez skrolovanja. Isključeno: meni se skroluje."</string>
     <string name="iptv_settings_put_back_the_usual_order">"Vrati uobičajeni redosled"</string>

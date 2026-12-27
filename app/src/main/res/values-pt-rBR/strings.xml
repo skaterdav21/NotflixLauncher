@@ -3302,7 +3302,7 @@
     <string name="autoplay_fallback_next_source_blocked_by_engine_switch">Desative a troca automática de mecanismo em erro de inicialização para usar isto.</string>
     <string name="player_error_source_startup_timeout">A fonte não iniciou em %1$d segundos.</string>
     <string name="playback_release_decoder_on_background">Liberar o decodificador em segundo plano</string>
-    <string name="playback_release_decoder_on_background_sub">Libera o decodificador de vídeo quando o Nuvio vai para segundo plano. Ative se a reprodução falhar com um erro de decodificador ao voltar para o app. O player é recarregado ao voltar, também depois do protetor de tela</string>
+    <string name="playback_release_decoder_on_background_sub">Libera o decodificador de vídeo quando o Notflix vai para segundo plano. Ative se a reprodução falhar com um erro de decodificador ao voltar para o app. O player é recarregado ao voltar, também depois do protetor de tela</string>
     <string name="playback_chapter_title_title">Mostrar título do capítulo</string>
     <string name="playback_chapter_title_sub">Mostra o nome do capítulo atual acima da barra de progresso.</string>
     <string name="audio_zero_dovi_l5_title">Ignorar metadados de letterbox do Dolby Vision (L5)</string>
@@ -3522,7 +3522,7 @@
     <string name="vod_downloads_title">"Downloads"</string>
     <string name="youtube_continue_unavailable">"Não foi possível abrir este vídeo do YouTube agora."</string>
     <string name="youtube_settings_continue_watching_on_home">"Continuar assistindo na Tela inicial"</string>
-    <string name="youtube_settings_continue_watching_on_home_desc">"Mostra os vídeos que você começou na página do YouTube em uma fileira própria na Tela inicial do Nuvio."</string>
+    <string name="youtube_settings_continue_watching_on_home_desc">"Mostra os vídeos que você começou na página do YouTube em uma fileira própria na Tela inicial do Notflix."</string>
     <string name="ambient_mode_music_subtitle">"Permitir a proteção de tela enquanto a música toca em segundo plano"</string>
     <string name="ambient_mode_music_title">"Proteção de tela durante a música"</string>
     <string name="youtube_continue_watching">"Continuar assistindo - nuTube"</string>
@@ -3562,7 +3562,7 @@
     <string name="profile_pin_unlock_action">Desbloquear</string>
     <string name="subtitle_on">Ligado</string>
     <string name="livetv_guide_filter_unknown_help">Ative Incluir idiomas desconhecidos nos filtros de canais para ver sinais sem idioma indicado.</string>
-    <string name="settings_integrations_subtitle">Suas contas de rastreamento e os serviços com que o Nuvio funciona</string>
+    <string name="settings_integrations_subtitle">Suas contas de rastreamento e os serviços com que o Notflix funciona</string>
     <string name="profile_subtitle">Gerencie os perfis desta conta</string>
     <string name="profile_title">Perfis</string>
     <string name="settings_account_section_subtitle">Conta e Status de Sincronização</string>

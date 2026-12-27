@@ -178,7 +178,7 @@
     <string name="music_p2_nothing_downloaded_yet">"עדיין לא הורד דבר"</string>
     <string name="music_p2_nothing_to_play">"אין מה לנגן"</string>
     <string name="music_p2_now_playing">"מתנגן עכשיו"</string>
-    <string name="music_p2_nuvio_needs_permission_to_read">"Nuvio זקוק להרשאה לקריאת קובצי מוזיקה במכשיר הזה ובכונני USB."</string>
+    <string name="music_p2_nuvio_needs_permission_to_read">"Notflix זקוק להרשאה לקריאת קובצי מוזיקה במכשיר הזה ובכונני USB."</string>
     <string name="music_p2_offline">"לא מקוון"</string>
     <string name="music_p2_on_your_computer_open">"במחשב, פתחו:"</string>
     <string name="music_p2_open_album">"פתיחת אלבום"</string>
@@ -221,7 +221,7 @@
     <string name="music_p2_transfer_to_a_computer">"העברה למחשב"</string>
     <string name="music_p2_upload">"העלאה"</string>
     <string name="music_p2_upload_local_music">"העלאת מוזיקה מקומית"</string>
-    <string name="music_p2_uploads_local_tracks_to_a">"מעלה רצועות מקומיות לתיקייה “Nuvio Music” ב-Drive שלך."</string>
+    <string name="music_p2_uploads_local_tracks_to_a">"מעלה רצועות מקומיות לתיקייה “Notflix Music” ב-Drive שלך."</string>
     <string name="music_p2_waiting">"ממתין…"</string>
     <string name="music_p2_waiting_for_wi_fi_downloads">"ממתין ל-Wi-Fi. ההורדות יתחדשו ברשת ללא הגבלת נתונים."</string>
     <string name="music_p2_working">"עובד…"</string>
@@ -263,7 +263,7 @@
     <string name="music_sources_is_off">"%1$s כבוי."</string>
     <string name="music_sources_prefer_off_subtitle">"YouTube מתנגן ראשון; התוספים משמשים רק בתוצאות החיפוש."</string>
     <string name="music_sources_added_count">"נוספו %1$d"</string>
-    <string name="music_sources_prefer_help">"כשרצועה מ-YouTube מתחילה, Nuvio מחפש בתוספים את אותו שם, אמן ואורך. אם אין התאמה ודאית, YouTube מתנגן כרגיל."</string>
+    <string name="music_sources_prefer_help">"כשרצועה מ-YouTube מתחילה, Notflix מחפש בתוספים את אותו שם, אמן ואורך. אם אין התאמה ודאית, YouTube מתנגן כרגיל."</string>
     <string name="music_sources_lossless_only">"המקור הזה משמש רק ביציאה שתומכת בשמע ללא אובדן."</string>
     <string name="music_sources_paste_url_first">"הדביקו תחילה את כתובת התוסף."</string>
     <string name="music_sources_substitution_off">"החלפה בתוסף כבויה."</string>
@@ -414,7 +414,7 @@
     <string name="music_spotify_cursor_off_hint">"הסמן כבוי. לחצו חזרה או ביטול."</string>
     <string name="music_spotify_dpad_hint">"החצים מזיזים את הסמן · OK לוחץ · חזרה מסתיר"</string>
     <string name="music_spotify_waiting">"ממתין להתחברות ל-Spotify."</string>
-    <string name="music_share_page_title">"Nuvio Music"</string>
+    <string name="music_share_page_title">"Notflix Music"</string>
     <string name="music_share_download_all">"הורדת הכול (.zip)"</string>
     <string name="music_share_footer">"רק מכשירים ברשת הזו יכולים לפתוח את העמוד. הפסיקו את השיתוף מהטלוויזיה כדי לסגור אותו."</string>
     <plurals name="music_share_track_count">
@@ -470,7 +470,7 @@
     <string name="music_drive_connect_first">"חברו תחילה את Google Drive."</string>
     <string name="music_drive_no_local">"אין מוזיקה מקומית להעלאה."</string>
     <string name="music_drive_expired">"הגישה ל-Google Drive פגה. התחברו שוב."</string>
-    <string name="music_drive_folder_failed">"לא ניתן היה ליצור את התיקייה Nuvio Music ב-Drive."</string>
+    <string name="music_drive_folder_failed">"לא ניתן היה ליצור את התיקייה Notflix Music ב-Drive."</string>
     <string name="music_drive_upload_failed">"הועלו %1$d רצועות; %2$d נכשלו."</string>
     <string name="music_drive_already_there">"הכול כבר נמצא ב-Drive (%1$d כבר שם)."</string>
     <string name="music_drive_uploaded">"הועלו %1$d רצועות ל-Google Drive."</string>
@@ -486,7 +486,7 @@
     <string name="music_party_notification_title">"המסיבה פעילה"</string>
     <string name="music_party_notification_text">"אורחים יכולים להוסיף שירים מעמוד המסיבה."</string>
     <string name="music_playback_channel_name">"ניגון מוזיקה"</string>
-    <string name="music_playback_channel_description">"פקדים למוזיקה שמתנגנת ב-Nuvio"</string>
+    <string name="music_playback_channel_description">"פקדים למוזיקה שמתנגנת ב-Notflix"</string>
     <string name="music_search_songs">"שירים"</string>
     <string name="music_search_videos">"סרטונים"</string>
     <string name="music_search_artists">"אמנים"</string>
@@ -501,8 +501,8 @@
     <string name="music_optional">"לא חובה"</string>
     <string name="music_err_addon_manifest">לא ניתן היה לקרוא את המניפסט של התוסף.</string>
     <string name="music_err_addon_url">זו אינה כתובת URL תקינה של תוסף.</string>
-    <string name="music_err_addon_bitchord">התוסף הזה דורש אימות באפליקציית BitChord, ו-Nuvio לא יכול לספק אותו.</string>
-    <string name="music_err_addon_signin">התוסף הזה דורש התחברות ש-Nuvio עדיין לא תומך בה.</string>
+    <string name="music_err_addon_bitchord">התוסף הזה דורש אימות באפליקציית BitChord, ו-Notflix לא יכול לספק אותו.</string>
+    <string name="music_err_addon_signin">התוסף הזה דורש התחברות ש-Notflix עדיין לא תומך בה.</string>
     <string name="music_err_addon_no_track">לתוסף הזה אין את הרצועה הזו.</string>
     <string name="music_err_addon_rate">התוסף הזה מגביל בקשות. נסו שוב בקרוב.</string>
     <string name="music_err_addon_http">התוסף החזיר HTTP %1$s.</string>

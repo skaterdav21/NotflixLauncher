@@ -3275,7 +3275,7 @@
     <string name="autoplay_fallback_next_source_blocked_by_engine_switch">"要使用此项，请关闭“启动出错时自动切换引擎”。"</string>
     <string name="player_error_source_startup_timeout">"来源未在 %1$d 秒内开始播放。"</string>
     <string name="playback_release_decoder_on_background">"后台时释放解码器"</string>
-    <string name="playback_release_decoder_on_background_sub">"Nuvio 转入后台时释放视频解码器。如果返回应用后播放出现解码器错误，请开启此项。返回时播放器会重新加载，屏保结束后也一样"</string>
+    <string name="playback_release_decoder_on_background_sub">"Notflix 转入后台时释放视频解码器。如果返回应用后播放出现解码器错误，请开启此项。返回时播放器会重新加载，屏保结束后也一样"</string>
     <string name="playback_chapter_title_title">"显示章节标题"</string>
     <string name="playback_chapter_title_sub">"在进度条上方显示当前章节名称。"</string>
     <string name="audio_night_mode">"夜间模式"</string>
@@ -3494,7 +3494,7 @@
     <string name="vod_downloads_title">"下载"</string>
     <string name="youtube_continue_unavailable">"暂时无法打开此 YouTube 视频。"</string>
     <string name="youtube_settings_continue_watching_on_home">"首页显示继续观看"</string>
-    <string name="youtube_settings_continue_watching_on_home_desc">"将你在 YouTube 页面开始观看的视频单独排成一行显示在 Nuvio 首页。"</string>
+    <string name="youtube_settings_continue_watching_on_home_desc">"将你在 YouTube 页面开始观看的视频单独排成一行显示在 Notflix 首页。"</string>
     <string name="ambient_mode_music_subtitle">"允许后台播放音乐时启动屏保"</string>
     <string name="ambient_mode_music_title">"播放音乐时启用屏保"</string>
     <string name="youtube_continue_watching">"继续观看 - nuTube"</string>
@@ -3534,7 +3534,7 @@
     <string name="profile_pin_unlock_action">解锁</string>
     <string name="subtitle_on">开</string>
     <string name="livetv_guide_filter_unknown_help">在频道筛选中开启“包含未知语言”，即可显示没有语言标记的信号源。</string>
-    <string name="settings_integrations_subtitle">您的追踪账户，以及与 Nuvio 配合使用的服务</string>
+    <string name="settings_integrations_subtitle">您的追踪账户，以及与 Notflix 配合使用的服务</string>
     <string name="profile_subtitle">管理此账户的用户个人资料</string>
     <string name="profile_title">个人资料</string>
     <string name="settings_account_section_subtitle">账户与同步状态</string>

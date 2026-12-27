@@ -31,7 +31,7 @@
     <string name="discover_send_ratings_sub">\'আমার জন্য নয়\', পছন্দ ও দারুণ Trakt, Simkl ও MDBList-এ ১০-এ ৩, ৭ ও ১০ হিসেবে যায়। ট্র্যাকারে আপনার নিজে দেওয়া রেটিং কখনো বদলায় না। Simkl শুধু আপনার দেখা শিরোনাম পায়।</string>
     <string name="discover_send_ratings_none">এই প্রোফাইলে কোনো ট্র্যাকারে সাইন ইন নেই, তাই এখনো কিছু পাঠানো হয় না।</string>
     <string name="discover_use_ratings">আমার ট্র্যাকার রেটিং ব্যবহার করুন</string>
-    <string name="discover_use_ratings_sub">ট্র্যাকারে দেওয়া রেটিং এখানে থাম্ব হয়: ৯ বা ১০ দারুণ, ৬ থেকে ৮ পছন্দ, ১ থেকে ৪ আমার জন্য নয়। Nuvio-তে আপনার চাপা থাম্ব সবসময় প্রাধান্য পায়।</string>
+    <string name="discover_use_ratings_sub">ট্র্যাকারে দেওয়া রেটিং এখানে থাম্ব হয়: ৯ বা ১০ দারুণ, ৬ থেকে ৮ পছন্দ, ১ থেকে ৪ আমার জন্য নয়। Notflix-তে আপনার চাপা থাম্ব সবসময় প্রাধান্য পায়।</string>
     <string name="discover_thumb_from">%1$s থেকে</string>
     <string name="discover_your_thumbs">আপনার থাম্ব</string>
     <plurals name="discover_your_thumbs_sub">

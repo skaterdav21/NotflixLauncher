@@ -87,6 +87,6 @@
     <string name="music_output_usb">"zvuk přes USB"</string>
     <string name="music_output_wired">"drátový výstup"</string>
     <string name="music_output_dock">"dok"</string>
-    <string name="music_notification_title">"Nuvio Music"</string>
+    <string name="music_notification_title">"Notflix Music"</string>
     <string name="music_notification_ready">"Připraveno k přehrání"</string>
 </resources>

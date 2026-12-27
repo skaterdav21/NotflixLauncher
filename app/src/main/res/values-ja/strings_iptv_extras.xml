@@ -986,9 +986,9 @@
     <string name="iptv_multiview_ok_replace_or_retry">OKでこのペインを置き換えるか再試行</string>
     <string name="iptv_crash_title_freeze_recovered">映画の起動フリーズから回復しました</string>
     <string name="iptv_crash_title_slow_start">映画の起動が遅い</string>
-    <string name="iptv_crash_title_stopped">Nuvio Launcherが停止しました</string>
+    <string name="iptv_crash_title_stopped">Notflix Launcherが停止しました</string>
     <string name="iptv_crash_hint_send_report">このレポートを送信するには：スマートフォンをこのテレビと同じWi-Fiに接続し、スマートフォンのカメラでコードをスキャンし、「短いレポートをコピー」をタップしてメッセージに貼り付けてください。Wi-Fiがない場合は、この画面の写真を撮ってください。上下でスクロールします。</string>
-    <string name="iptv_crash_page_title">Nuvio Launcher クラッシュレポート</string>
+    <string name="iptv_crash_page_title">Notflix Launcher クラッシュレポート</string>
     <string name="iptv_crash_restart_app">アプリを再起動</string>
     <string name="iptv_sports_win_label">勝利</string>
     <string name="iptv_sports_win_chance_short">%1$d%%の勝率</string>

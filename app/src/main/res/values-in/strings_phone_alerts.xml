@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="alerts_page_sub">Hal yang diberitahukan perangkat ini saat Nuvio ditutup.</string>
+    <string name="alerts_page_sub">Hal yang diberitahukan perangkat ini saat Notflix ditutup.</string>
     <string name="alerts_allow">Izinkan Notifikasi</string>
-    <string name="alerts_allow_sub">Nuvio mencari hal baru setiap beberapa jam. Pilihan ini tetap di perangkat ini.</string>
-    <string name="alerts_blocked">Android memblokir notifikasi Nuvio</string>
+    <string name="alerts_allow_sub">Notflix mencari hal baru setiap beberapa jam. Pilihan ini tetap di perangkat ini.</string>
+    <string name="alerts_blocked">Android memblokir notifikasi Notflix</string>
     <string name="alerts_blocked_sub">Buka setelan Android dan izinkan di sana.</string>
     <string name="alerts_about">Yang perlu diberitahukan</string>
     <string name="alerts_episodes_sub">Saat ada episode baru dari acara yang loncengnya Anda nyalakan di Kalender.</string>
@@ -13,7 +13,7 @@
     <string name="alerts_channels_sub">Pilih channel yang ingin Anda ketahui. Jika tidak ada yang dipilih, berarti semuanya.</string>
     <string name="alerts_channels_sign_in">Masuk ke nuTube untuk memilih channel.</string>
     <string name="alerts_reminders_sub">Acara yang Anda beri pengingat dan pertandingan yang segera dimulai.</string>
-    <string name="alerts_scores_sub">Gol dan skor akhir tim Anda. Bisa terlambat beberapa menit saat Nuvio ditutup. Olahraga yang terus mencetak angka, seperti basket, hanya mengirim skor akhir.</string>
+    <string name="alerts_scores_sub">Gol dan skor akhir tim Anda. Bisa terlambat beberapa menit saat Notflix ditutup. Olahraga yang terus mencetak angka, seperti basket, hanya mengirim skor akhir.</string>
     <string name="alerts_scores_hidden">Mati selama Sembunyikan Skor aktif di setelan Olahraga.</string>
     <string name="alerts_recordings">Rekaman dan Unduhan</string>
     <string name="alerts_recordings_sub">Saat ada yang selesai atau gagal.</string>

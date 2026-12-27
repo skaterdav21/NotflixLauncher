@@ -24,7 +24,7 @@
     <string name="mui7_delete_group">Delete group</string>
     <string name="mui7_delete_group_q">Delete “%1$s”? Its channels stay in their playlists.</string>
     <string name="mui7_favorite">Favorite</string>
-    <string name="mui7_find_nuvio">Find and stream in Nuvio</string>
+    <string name="mui7_find_nuvio">Find and stream in Notflix</string>
     <string name="mui7_group_dupes">Group duplicate channels</string>
     <string name="mui7_hidden">Hidden</string>
     <string name="mui7_hide_group">Hide group “%1$s”</string>

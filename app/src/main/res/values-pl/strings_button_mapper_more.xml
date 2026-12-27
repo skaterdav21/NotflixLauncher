@@ -21,7 +21,7 @@
     <string name="button_mapper_x_open_app">"Otwórz %1$s"</string>
     <string name="button_mapper_x_open_app_missing">"Otwórz %1$s (niezainstalowana)"</string>
     <string name="button_mapper_x_available_globally">"Dostępne wszędzie"</string>
-    <string name="button_mapper_x_available_in_nuvio">"Dostępne w Nuvio"</string>
+    <string name="button_mapper_x_available_in_nuvio">"Dostępne w Notflix"</string>
     <string name="button_mapper_x_unverified_remote">"Niesprawdzone na tym pilocie"</string>
     <string name="button_mapper_x_system_reserved">"Zarezerwowane przez system"</string>
     <string name="button_mapper_x_cat_navigation">"Nawigacja"</string>
@@ -35,12 +35,12 @@
     <string name="button_mapper_x_configure">"Skonfiguruj: %1$s"</string>
     <string name="button_mapper_x_key_code_category">"Kod klawisza: %1$s • Kategoria: %2$s"</string>
     <string name="button_mapper_x_status">"Stan: %1$s"</string>
-    <string name="button_mapper_x_availability">"Dostępne w Nuvio: %1$s • Dostępne wszędzie: %2$s"</string>
+    <string name="button_mapper_x_availability">"Dostępne w Notflix: %1$s • Dostępne wszędzie: %2$s"</string>
     <string name="button_mapper_x_needs_support">"Wymaga ułatwień dostępu / obsługi w oprogramowaniu"</string>
     <string name="button_mapper_x_save_assignments">"Zapisz przypisania przycisku %1$s"</string>
     <string name="button_mapper_x_key_code">"Klawisz %1$d"</string>
     <string name="button_mapper_x_reset_to_default">"Przywróć domyślne (%1$s)"</string>
-    <string name="button_mapper_x_sec_nuvio_navigation">"Nawigacja Nuvio"</string>
+    <string name="button_mapper_x_sec_nuvio_navigation">"Nawigacja Notflix"</string>
     <string name="button_mapper_x_sec_launcher">"Launcher"</string>
     <string name="button_mapper_x_sec_applications">"Aplikacje"</string>
     <string name="button_mapper_x_currently_selected">"Wybrano: %1$s"</string>
@@ -56,9 +56,9 @@
     <string name="button_mapper_x_mapper_disabled">"Przypisanie wyłączone"</string>
     <string name="button_mapper_x_factory_default">"Ustawienie fabryczne"</string>
     <string name="button_mapper_x_single_double_long">"Raz: %1$s • Dwa razy: %2$s • Długo: %3$s"</string>
-    <string name="button_mapper_x_scope_both">"W Nuvio i wszędzie"</string>
-    <string name="button_mapper_x_scope_foreground">"Tylko gdy Nuvio jest otwarte"</string>
-    <string name="button_mapper_x_scope_global">"Tylko poza Nuvio (wszędzie)"</string>
+    <string name="button_mapper_x_scope_both">"W Notflix i wszędzie"</string>
+    <string name="button_mapper_x_scope_foreground">"Tylko gdy Notflix jest otwarte"</string>
+    <string name="button_mapper_x_scope_global">"Tylko poza Notflix (wszędzie)"</string>
     <string name="button_mapper_x_edit_title">"Edytuj: %1$s"</string>
     <string name="button_mapper_x_key_code_badge">"Klawisz %1$d • %2$s"</string>
     <string name="button_mapper_x_cycle">"Przełącz"</string>

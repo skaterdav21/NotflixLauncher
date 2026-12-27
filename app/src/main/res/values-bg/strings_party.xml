@@ -13,7 +13,7 @@
     <string name="party_start_title">"Гледайте заедно"</string>
     <string name="party_start_description">"Поканете приятелите си. Всеки пуска от своите източници и остава в синхрон."</string>
     <string name="party_start_action">"Начало на гледане заедно"</string>
-    <string name="party_sign_in_required">"Влезте в профила си в Nuvio, за да ползвате гледане заедно."</string>
+    <string name="party_sign_in_required">"Влезте в профила си в Notflix, за да ползвате гледане заедно."</string>
     <string name="party_unavailable">"Гледането заедно не е достъпно в момента."</string>
     <string name="party_experimental">"Гледането заедно е експериментално и може да не работи според очакванията."</string>
     <string name="party_code_label">"Код на партито"</string>
@@ -76,7 +76,7 @@
     <string name="party_share_unavailable">"Този поток не може да се сподели."</string>
     <string name="party_shared_by">"Споделен от %1$s"</string>
     <string name="party_invite_scan">"Сканирайте с телефон, за да се включите"</string>
-    <string name="party_invite_share">"Или споделете кода. Приятелите могат да го въведат в „Гледане заедно“ във всяко приложение Nuvio."</string>
+    <string name="party_invite_share">"Или споделете кода. Приятелите могат да го въведат в „Гледане заедно“ във всяко приложение Notflix."</string>
     <string name="party_invite_qr">"QR код с покана за гледане заедно"</string>
     <string name="party_phone_chat_note">"Отворете „Гледане заедно“ на телефона с този профил, за да пишете в чата."</string>
 </resources>

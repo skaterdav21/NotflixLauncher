@@ -23,7 +23,7 @@
     <string name="iptv_backup_restored">Backup restored. Playlists and guides that changed are loading.</string>
     <string name="iptv_backup_restore_failed">That backup couldn\'t be restored (it has no playlists or guides).</string>
     <string name="iptv_backup_restore_confirm_title">Restore This Backup?</string>
-    <string name="iptv_backup_restore_confirm_message">Saved %1$s on %2$s. It replaces this device\'s Nuvio setup. With Setup Sync on, your other devices change too.</string>
+    <string name="iptv_backup_restore_confirm_message">Saved %1$s on %2$s. It replaces this device\'s Notflix setup. With Setup Sync on, your other devices change too.</string>
     <string name="iptv_backup_restore_confirm_button">Restore</string>
     <string name="iptv_backup_not_a_backup">That isn\'t a Notflix + IPTV backup file (.nptv).</string>
     <string name="iptv_backup_private_note">The backup file holds your playlist logins. Keep it private.</string>
@@ -31,7 +31,7 @@
     <string name="iptv_backup_phone_check_tv">Sent. Choose Restore on your TV to finish.</string>
     <string name="iptv_backup_phone_title">Notflix + IPTV backup</string>
     <string name="iptv_backup_phone_save_heading">Save a backup</string>
-    <string name="iptv_backup_phone_save_text">Saves this TV\'s Nuvio setup on your phone as a .nptv file.</string>
+    <string name="iptv_backup_phone_save_text">Saves this TV\'s Notflix setup on your phone as a .nptv file.</string>
     <string name="iptv_backup_phone_save_button">Save backup file</string>
     <string name="iptv_backup_phone_restore_heading">Restore a backup</string>
     <string name="iptv_backup_phone_restore_text">Choose a .nptv file to send to the TV. Nothing changes until you confirm on the TV.</string>
@@ -493,7 +493,7 @@
     <string name="iptv_sports_how_early">How Early</string>
     <string name="iptv_sports_how_early_hint">When the reminder comes up</string>
     <string name="iptv_sports_auto_switch_game">Switch to the Game Automatically</string>
-    <string name="iptv_sports_auto_switch_game_hint">When a reminder goes off, Nuvio switches to the game a minute before it starts (with 10 seconds to cancel). Only while Nuvio is open. Each game\'s own choice on its page comes first</string>
+    <string name="iptv_sports_auto_switch_game_hint">When a reminder goes off, Notflix switches to the game a minute before it starts (with 10 seconds to cancel). Only while Notflix is open. Each game\'s own choice on its page comes first</string>
     <string name="iptv_sports_scoring_alerts">Scoring Alerts for My Teams</string>
     <string name="iptv_sports_scoring_alerts_hint">A small card in the corner when one of your teams scores, and the final score when the game ends, wherever you are in the app</string>
     <string name="iptv_sports_find_channels_again">Find Channels Again</string>
@@ -987,9 +987,9 @@
 <string name="iptv_multiview_ok_replace_or_retry">OK to replace or retry this pane</string>
 <string name="iptv_crash_title_freeze_recovered">Movie startup freeze recovered</string>
 <string name="iptv_crash_title_slow_start">Slow movie startup</string>
-<string name="iptv_crash_title_stopped">Nuvio Launcher stopped</string>
+<string name="iptv_crash_title_stopped">Notflix Launcher stopped</string>
 <string name="iptv_crash_hint_send_report">To send this report: put your phone on the same Wi-Fi as this TV, scan the code with your phone\'s camera, tap Copy short report and paste it in your message. No Wi-Fi? Take a photo of this screen instead. Use up/down to scroll.</string>
-<string name="iptv_crash_page_title">Nuvio Launcher crash report</string>
+<string name="iptv_crash_page_title">Notflix Launcher crash report</string>
 <string name="iptv_crash_restart_app">Restart app</string>
 <string name="iptv_sports_win_label">WIN</string>
 <string name="iptv_sports_win_chance_short">%1$d%% win</string>
@@ -1462,7 +1462,7 @@
 <string name="iptv_sports_region_uk_short">UK</string>
 <string name="iptv_sports_region_us_short">USA</string>
 <string name="iptv_sports_region_au_short">Australia</string>
-<string name="iptv_stalker_external_unavailable">Stalker streams currently play only inside Nuvio. External playback is unavailable.</string>
+<string name="iptv_stalker_external_unavailable">Stalker streams currently play only inside Notflix. External playback is unavailable.</string>
 <string name="iptv_brand_tagline">Live TV  ·  On Demand  ·  Streaming</string>
     <string name="iptv_sports_hint_autoplay">Live games: OK to watch full screen  ·  Hold OK for game info</string>
     <string name="iptv_sports_hint_autoplay_rows">Live games: OK to watch full screen  ·  Hold OK for game info  ·  ◀ ▶ through a row</string>

@@ -26,7 +26,7 @@
     <string name="touch_thumbs_sub">Puanını değiştirmek veya silmek için bir başlığa dokunun</string>
     <string name="touch_spoiler">Spoiler\'ı göstermek için dokunun.</string>
     <string name="touch_ambient_sub">Bir süre dokunulmadığında ekranı arka plan görselleriyle doldurur</string>
-    <string name="touch_profile_idle_sub">Nuvio bir süre kullanılmadığında profil seçimine döner.</string>
+    <string name="touch_profile_idle_sub">Notflix bir süre kullanılmadığında profil seçimine döner.</string>
     <string name="mui_remove_from_top_bar">Üst çubuktan kaldır</string>
     <string name="mui_unpin_league">%1$s sabitlemesini kaldır</string>
     <string name="mui_stop_following_league">%1$s takibini bırak</string>

@@ -23,7 +23,7 @@
     <string name="iptv_backup_restored">"Backup ripristinato. Le playlist e le guide cambiate si stanno caricando."</string>
     <string name="iptv_backup_restore_failed">"Non è stato possibile ripristinare il backup (non contiene playlist né guide)."</string>
     <string name="iptv_backup_restore_confirm_title">"Ripristinare questo backup?"</string>
-    <string name="iptv_backup_restore_confirm_message">"Salvato il %1$s su %2$s. Sostituisce la configurazione Nuvio di questo dispositivo. Con Setup Sync attivo cambiano anche gli altri dispositivi."</string>
+    <string name="iptv_backup_restore_confirm_message">"Salvato il %1$s su %2$s. Sostituisce la configurazione Notflix di questo dispositivo. Con Setup Sync attivo cambiano anche gli altri dispositivi."</string>
     <string name="iptv_backup_restore_confirm_button">"Ripristina"</string>
     <string name="iptv_backup_not_a_backup">"Questo non è un file di backup di Notflix + IPTV (.nptv)."</string>
     <string name="iptv_backup_private_note">"Il file di backup contiene gli accessi delle tue playlist. Tienilo privato."</string>
@@ -31,7 +31,7 @@
     <string name="iptv_backup_phone_check_tv">"Inviato. Scegli Ripristina sulla TV per finire."</string>
     <string name="iptv_backup_phone_title">"Backup di Notflix + IPTV"</string>
     <string name="iptv_backup_phone_save_heading">"Salva un backup"</string>
-    <string name="iptv_backup_phone_save_text">"Salva sul telefono la configurazione Nuvio di questa TV come file .nptv."</string>
+    <string name="iptv_backup_phone_save_text">"Salva sul telefono la configurazione Notflix di questa TV come file .nptv."</string>
     <string name="iptv_backup_phone_save_button">"Salva file di backup"</string>
     <string name="iptv_backup_phone_restore_heading">"Ripristina un backup"</string>
     <string name="iptv_backup_phone_restore_text">"Scegli un file .nptv da inviare alla TV. Non cambia nulla finché non confermi sulla TV."</string>
@@ -492,7 +492,7 @@
     <string name="iptv_sports_how_early">Quanto prima</string>
     <string name="iptv_sports_how_early_hint">Quando arriva il promemoria</string>
     <string name="iptv_sports_auto_switch_game">Passa alla partita automaticamente</string>
-    <string name="iptv_sports_auto_switch_game_hint">Quando scatta un promemoria, Nuvio passa alla partita un minuto prima che inizi (con 10 secondi per annullare). Solo mentre Nuvio è aperto. La scelta propria di ogni partita sulla sua pagina viene prima</string>
+    <string name="iptv_sports_auto_switch_game_hint">Quando scatta un promemoria, Notflix passa alla partita un minuto prima che inizi (con 10 secondi per annullare). Solo mentre Notflix è aperto. La scelta propria di ogni partita sulla sua pagina viene prima</string>
     <string name="iptv_sports_scoring_alerts">Avvisi di punteggio per le mie squadre</string>
     <string name="iptv_sports_scoring_alerts_hint">Una piccola scheda nell\'angolo quando una delle tue squadre segna, e il punteggio finale quando la partita finisce, ovunque tu sia nell\'app</string>
     <string name="iptv_sports_find_channels_again">Trova di nuovo i canali</string>
@@ -986,9 +986,9 @@
     <string name="iptv_multiview_ok_replace_or_retry">OK per sostituire o riprovare questo riquadro</string>
     <string name="iptv_crash_title_freeze_recovered">Blocco all\'avvio del film recuperato</string>
     <string name="iptv_crash_title_slow_start">Avvio lento del film</string>
-    <string name="iptv_crash_title_stopped">Nuvio Launcher si è fermato</string>
+    <string name="iptv_crash_title_stopped">Notflix Launcher si è fermato</string>
     <string name="iptv_crash_hint_send_report">Per inviare questa segnalazione: metti il telefono sullo stesso Wi-Fi di questa TV, inquadra il codice con la fotocamera del telefono, tocca Copia breve segnalazione e incollala nel tuo messaggio. Niente Wi-Fi? Fotografa invece questa schermata. Usa su/giù per scorrere.</string>
-    <string name="iptv_crash_page_title">Segnalazione di crash di Nuvio Launcher</string>
+    <string name="iptv_crash_page_title">Segnalazione di crash di Notflix Launcher</string>
     <string name="iptv_crash_restart_app">Riavvia app</string>
     <string name="iptv_sports_win_label">VITTORIA</string>
     <string name="iptv_sports_win_chance_short">%1$d%% di vittoria</string>
@@ -1453,7 +1453,7 @@
     <string name="iptv_sports_region_uk_short">Regno Unito</string>
     <string name="iptv_sports_region_us_short">USA</string>
     <string name="iptv_sports_region_au_short">Australia</string>
-    <string name="iptv_stalker_external_unavailable">Gli stream Stalker al momento si riproducono solo dentro Nuvio. La riproduzione esterna non è disponibile.</string>
+    <string name="iptv_stalker_external_unavailable">Gli stream Stalker al momento si riproducono solo dentro Notflix. La riproduzione esterna non è disponibile.</string>
     <string name="iptv_brand_tagline">Live TV  ·  On Demand  ·  Streaming</string>
     <string name="iptv_sports_hint_autoplay">Partite in diretta: OK per guardare a schermo intero  ·  Tieni premuto OK per le info della partita</string>
     <string name="iptv_sports_hint_autoplay_rows">Partite in diretta: OK per guardare a schermo intero  ·  Tieni premuto OK per le info della partita  ·  ◀ ▶ nella riga</string>

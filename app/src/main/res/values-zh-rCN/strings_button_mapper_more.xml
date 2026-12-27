@@ -20,7 +20,7 @@
     <string name="button_mapper_x_open_app">"打开 %1$s"</string>
     <string name="button_mapper_x_open_app_missing">"打开 %1$s（未安装）"</string>
     <string name="button_mapper_x_available_globally">"全局可用"</string>
-    <string name="button_mapper_x_available_in_nuvio">"在 Nuvio 中可用"</string>
+    <string name="button_mapper_x_available_in_nuvio">"在 Notflix 中可用"</string>
     <string name="button_mapper_x_unverified_remote">"未在此遥控器上验证"</string>
     <string name="button_mapper_x_system_reserved">"系统保留"</string>
     <string name="button_mapper_x_cat_navigation">"导航"</string>
@@ -34,12 +34,12 @@
     <string name="button_mapper_x_configure">"配置 %1$s"</string>
     <string name="button_mapper_x_key_code_category">"键码：%1$s • 类别：%2$s"</string>
     <string name="button_mapper_x_status">"状态：%1$s"</string>
-    <string name="button_mapper_x_availability">"在 Nuvio 中可用：%1$s • 全局可用：%2$s"</string>
+    <string name="button_mapper_x_availability">"在 Notflix 中可用：%1$s • 全局可用：%2$s"</string>
     <string name="button_mapper_x_needs_support">"需要无障碍服务或固件支持"</string>
     <string name="button_mapper_x_save_assignments">"将 %1$s 的分配保存到按键映射"</string>
     <string name="button_mapper_x_key_code">"键码 %1$d"</string>
     <string name="button_mapper_x_reset_to_default">"恢复默认（%1$s）"</string>
-    <string name="button_mapper_x_sec_nuvio_navigation">"Nuvio 导航"</string>
+    <string name="button_mapper_x_sec_nuvio_navigation">"Notflix 导航"</string>
     <string name="button_mapper_x_sec_launcher">"启动器"</string>
     <string name="button_mapper_x_sec_applications">"应用程序"</string>
     <string name="button_mapper_x_currently_selected">"当前选择：%1$s"</string>
@@ -55,9 +55,9 @@
     <string name="button_mapper_x_mapper_disabled">"映射已停用"</string>
     <string name="button_mapper_x_factory_default">"出厂默认"</string>
     <string name="button_mapper_x_single_double_long">"单击：%1$s • 双击：%2$s • 长按：%3$s"</string>
-    <string name="button_mapper_x_scope_both">"Nuvio 内及全局"</string>
-    <string name="button_mapper_x_scope_foreground">"仅在 Nuvio 打开时"</string>
-    <string name="button_mapper_x_scope_global">"仅在 Nuvio 之外（全局）"</string>
+    <string name="button_mapper_x_scope_both">"Notflix 内及全局"</string>
+    <string name="button_mapper_x_scope_foreground">"仅在 Notflix 打开时"</string>
+    <string name="button_mapper_x_scope_global">"仅在 Notflix 之外（全局）"</string>
     <string name="button_mapper_x_edit_title">"编辑 %1$s"</string>
     <string name="button_mapper_x_key_code_badge">"键码 %1$d • %2$s"</string>
     <string name="button_mapper_x_cycle">"切换"</string>

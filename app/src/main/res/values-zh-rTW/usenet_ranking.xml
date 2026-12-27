@@ -61,7 +61,7 @@
     <string name="usenet_ranking_unmatched">"無命名畫質層級"</string>
     <string name="usenet_ranking_score">"分數"</string>
     <string name="usenet_ranking_import_export">"匯入/匯出設定檔"</string>
-    <string name="usenet_ranking_import_hint">"分享原生 Nuvio 設定檔，不含供應商密碼或索引器金鑰。匯入會載入草稿；檢查後按「儲存」套用。"</string>
+    <string name="usenet_ranking_import_hint">"分享原生 Notflix 設定檔，不含供應商密碼或索引器金鑰。匯入會載入草稿；檢查後按「儲存」套用。"</string>
     <string name="usenet_ranking_imported">"設定檔已匯入為草稿。按「預覽」或「儲存」套用。"</string>
     <string name="usenet_ranking_enabled">"已啟用"</string>
     <string name="usenet_ranking_all">"符合所有條件"</string>

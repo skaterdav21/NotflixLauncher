@@ -13,7 +13,7 @@
     <string name="party_start_title">"சேர்ந்து பாருங்கள்"</string>
     <string name="party_start_description">"நண்பர்களை அழைக்கவும். ஒவ்வொருவரும் தம் சொந்த மூலங்களில் இயக்கி, ஒத்திசைவில் இருப்பார்கள்."</string>
     <string name="party_start_action">"சேர்ந்து பார்க்கத் தொடங்கு"</string>
-    <string name="party_sign_in_required">"சேர்ந்து பார்ப்பதைப் பயன்படுத்த Nuvio கணக்கில் உள்நுழையவும்."</string>
+    <string name="party_sign_in_required">"சேர்ந்து பார்ப்பதைப் பயன்படுத்த Notflix கணக்கில் உள்நுழையவும்."</string>
     <string name="party_unavailable">"சேர்ந்து பார்த்தல் தற்போது கிடைக்கவில்லை."</string>
     <string name="party_experimental">"சேர்ந்து பார்த்தல் சோதனைநிலையில் உள்ளது; எதிர்பார்த்தபடி செயல்படாமல் போகலாம்."</string>
     <string name="party_code_label">"விருந்துக் குறியீடு"</string>
@@ -76,7 +76,7 @@
     <string name="party_share_unavailable">"இந்த ஸ்ட்ரீமைப் பகிர முடியாது."</string>
     <string name="party_shared_by">"பகிர்ந்தவர் %1$s"</string>
     <string name="party_invite_scan">"சேர ஃபோனால் ஸ்கேன் செய்யவும்"</string>
-    <string name="party_invite_share">"அல்லது குறியீட்டைப் பகிரவும். நண்பர்கள் எந்த Nuvio செயலியிலும் சேர்ந்து பார் பகுதியில் உள்ளிடலாம்."</string>
+    <string name="party_invite_share">"அல்லது குறியீட்டைப் பகிரவும். நண்பர்கள் எந்த Notflix செயலியிலும் சேர்ந்து பார் பகுதியில் உள்ளிடலாம்."</string>
     <string name="party_invite_qr">"சேர்ந்து பார்த்தல் அழைப்பு QR குறியீடு"</string>
     <string name="party_phone_chat_note">"அரட்டையடிக்க, ஃபோனில் இந்தச் சுயவிவரத்துடன் சேர்ந்து பார் பகுதியைத் திறக்கவும்."</string>
 </resources>

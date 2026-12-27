@@ -171,7 +171,7 @@
     <string name="music_p2_nothing_downloaded_yet">"Още няма изтеглени"</string>
     <string name="music_p2_nothing_to_play">"Няма какво да се пусне"</string>
     <string name="music_p2_now_playing">"СЕГА ЗВУЧИ"</string>
-    <string name="music_p2_nuvio_needs_permission_to_read">"Nuvio се нуждае от разрешение да чете музикални файлове на това устройство и на USB памети."</string>
+    <string name="music_p2_nuvio_needs_permission_to_read">"Notflix се нуждае от разрешение да чете музикални файлове на това устройство и на USB памети."</string>
     <string name="music_p2_offline">"ОФЛАЙН"</string>
     <string name="music_p2_on_your_computer_open">"На компютъра отворете:"</string>
     <string name="music_p2_open_album">"Към албума"</string>
@@ -214,7 +214,7 @@
     <string name="music_p2_transfer_to_a_computer">"Прехвърляне на компютър"</string>
     <string name="music_p2_upload">"Качване"</string>
     <string name="music_p2_upload_local_music">"Качване на локална музика"</string>
-    <string name="music_p2_uploads_local_tracks_to_a">"Качва локални песни в папка „Nuvio Music“ във вашия Drive."</string>
+    <string name="music_p2_uploads_local_tracks_to_a">"Качва локални песни в папка „Notflix Music“ във вашия Drive."</string>
     <string name="music_p2_waiting">"Изчакване…"</string>
     <string name="music_p2_waiting_for_wi_fi_downloads">"Чака се Wi-Fi. Изтеглянията продължават в мрежа без ограничен трафик."</string>
     <string name="music_p2_working">"Изпълнява се…"</string>
@@ -256,7 +256,7 @@
     <string name="music_sources_is_off">"%1$s е изключена."</string>
     <string name="music_sources_prefer_off_subtitle">"Първо се пуска YouTube; добавките се ползват само в резултатите от търсенето."</string>
     <string name="music_sources_added_count">"%1$d добавени"</string>
-    <string name="music_sources_prefer_help">"Когато тръгне песен от YouTube, Nuvio търси същото заглавие, изпълнител и времетраене в добавките. Ако няма сигурно съвпадение, YouTube свири както обикновено."</string>
+    <string name="music_sources_prefer_help">"Когато тръгне песен от YouTube, Notflix търси същото заглавие, изпълнител и времетраене в добавките. Ако няма сигурно съвпадение, YouTube свири както обикновено."</string>
     <string name="music_sources_lossless_only">"Този източник се използва само при изход с поддръжка на lossless."</string>
     <string name="music_sources_paste_url_first">"Първо поставете URL на добавката."</string>
     <string name="music_sources_substitution_off">"Замяната с добавки е изключена."</string>
@@ -410,7 +410,7 @@
     <string name="music_spotify_cursor_off_hint">"Курсорът е изключен. Натиснете „Назад“ или „Отказ“."</string>
     <string name="music_spotify_dpad_hint">"Стрелките движат курсора · OK щраква · „Назад“ го скрива"</string>
     <string name="music_spotify_waiting">"Чака се вход в Spotify."</string>
-    <string name="music_share_page_title">"Nuvio Music"</string>
+    <string name="music_share_page_title">"Notflix Music"</string>
     <string name="music_share_download_all">"Изтегляне на всички (.zip)"</string>
     <string name="music_share_footer">"Само устройства в тази мрежа могат да отворят страницата. Спрете споделянето от телевизора, за да я затворите."</string>
     <plurals name="music_share_track_count">
@@ -466,7 +466,7 @@
     <string name="music_drive_connect_first">"Първо свържете Google Drive."</string>
     <string name="music_drive_no_local">"Няма локална музика за качване."</string>
     <string name="music_drive_expired">"Достъпът до Google Drive изтече. Свържете отново."</string>
-    <string name="music_drive_folder_failed">"Папката Nuvio Music не можа да се създаде в Drive."</string>
+    <string name="music_drive_folder_failed">"Папката Notflix Music не можа да се създаде в Drive."</string>
     <string name="music_drive_upload_failed">"Качени %1$d песни; %2$d неуспешни."</string>
     <string name="music_drive_already_there">"Всичко вече е в Drive (%1$d вече са там)."</string>
     <string name="music_drive_uploaded">"Качени %1$d песни в Google Drive."</string>
@@ -482,7 +482,7 @@
     <string name="music_party_notification_title">"Партито е в ход"</string>
     <string name="music_party_notification_text">"Гостите могат да добавят песни от страницата на партито."</string>
     <string name="music_playback_channel_name">"Възпроизвеждане на музика"</string>
-    <string name="music_playback_channel_description">"Контроли за музиката в Nuvio"</string>
+    <string name="music_playback_channel_description">"Контроли за музиката в Notflix"</string>
     <string name="music_search_songs">"Песни"</string>
     <string name="music_search_videos">"Видеа"</string>
     <string name="music_search_artists">"Изпълнители"</string>
@@ -497,8 +497,8 @@
     <string name="music_optional">"по избор"</string>
     <string name="music_err_addon_manifest">Манифестът на добавката не можа да бъде прочетен.</string>
     <string name="music_err_addon_url">Това не е валиден URL адрес на добавка.</string>
-    <string name="music_err_addon_bitchord">Тази добавка изисква проверка с приложението BitChord, което Nuvio не може да осигури.</string>
-    <string name="music_err_addon_signin">Тази добавка иска вход, който Nuvio още не поддържа.</string>
+    <string name="music_err_addon_bitchord">Тази добавка изисква проверка с приложението BitChord, което Notflix не може да осигури.</string>
+    <string name="music_err_addon_signin">Тази добавка иска вход, който Notflix още не поддържа.</string>
     <string name="music_err_addon_no_track">В тази добавка няма тази песен.</string>
     <string name="music_err_addon_rate">Тази добавка ограничава заявките. Опитайте отново след малко.</string>
     <string name="music_err_addon_http">Добавката върна HTTP %1$s.</string>

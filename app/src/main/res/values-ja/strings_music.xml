@@ -220,7 +220,7 @@
     <string name="music_p2_transfer_to_a_computer">"パソコンに転送"</string>
     <string name="music_p2_upload">"アップロード"</string>
     <string name="music_p2_upload_local_music">"ローカルの音楽をアップロード"</string>
-    <string name="music_p2_uploads_local_tracks_to_a">"ローカルの曲を、ご自分のドライブの「Nuvio Music」フォルダにアップロードします。"</string>
+    <string name="music_p2_uploads_local_tracks_to_a">"ローカルの曲を、ご自分のドライブの「Notflix Music」フォルダにアップロードします。"</string>
     <string name="music_p2_waiting">"待機中…"</string>
     <string name="music_p2_waiting_for_approval">"承認を待っています…"</string>
     <string name="music_p2_waiting_for_wi_fi_downloads">"Wi-Fiを待っています。従量制でないネットワークでダウンロードを再開します。"</string>
@@ -411,7 +411,7 @@
     <string name="music_spotify_cursor_off_hint">"カーソルはオフです。戻るかキャンセルを押してください。"</string>
     <string name="music_spotify_dpad_hint">"十字キーでカーソル移動 · OKでクリック · 戻るで非表示"</string>
     <string name="music_spotify_waiting">"Spotify のサインインを待っています。"</string>
-    <string name="music_share_page_title">"Nuvio Music"</string>
+    <string name="music_share_page_title">"Notflix Music"</string>
     <string name="music_share_download_all">"すべてダウンロード（.zip）"</string>
     <string name="music_share_footer">"このネットワーク上のデバイスだけがこのページを開けます。閉じるにはTVで共有を停止してください。"</string>
     <plurals name="music_share_track_count">
@@ -464,7 +464,7 @@
     <string name="music_drive_connect_first">"先に Google ドライブに接続してください。"</string>
     <string name="music_drive_no_local">"アップロードするローカルの音楽がありません。"</string>
     <string name="music_drive_expired">"Google ドライブのアクセス権が期限切れです。再接続してください。"</string>
-    <string name="music_drive_folder_failed">"ドライブに Nuvio Music フォルダを作成できませんでした。"</string>
+    <string name="music_drive_folder_failed">"ドライブに Notflix Music フォルダを作成できませんでした。"</string>
     <string name="music_drive_upload_failed">"%1$d曲をアップロードしました。%2$d曲は失敗しました。"</string>
     <string name="music_drive_already_there">"すべてドライブにあります（%1$d件は登録済み）。"</string>
     <string name="music_drive_uploaded">"%1$d曲を Google ドライブにアップロードしました。"</string>

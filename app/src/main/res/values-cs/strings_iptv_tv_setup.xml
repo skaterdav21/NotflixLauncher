@@ -79,7 +79,7 @@
     <string name="load_before_play_title">Načíst před přehráním</string>
     <string name="load_before_play_sub">Načte první sekundy vybraného videa, když je otevřená stránka titulu, takže po stisknutí Přehrát začne dřív. Spotřebuje trochu dat, i když ho nepřehrajete. Nikdy přes mobilní data.</string>
     <string name="switch_sources_that_stop_title">"Měnit zdroje, které se zastavují"</string>
-    <string name="switch_sources_that_stop_sub">"Když se zdroj při sledování zasekne nebo se opakovaně zastavuje, Nuvio vyzkouší jiné a pokračuje rychlejším od stejného místa. U zdroje, který jste vybrali sami, se nejdřív zeptá."</string>
+    <string name="switch_sources_that_stop_sub">"Když se zdroj při sledování zasekne nebo se opakovaně zastavuje, Notflix vyzkouší jiné a pokračuje rychlejším od stejného místa. U zdroje, který jste vybrali sami, se nejdřív zeptá."</string>
     <string name="source_stops_title">"Tento zdroj se stále zastavuje"</string>
     <string name="source_stops_body">"Nenačítá se dost rychle. Jiný zdroj může hrát plynuleji, od stejného místa."</string>
     <string name="source_stopped_switched">"Předchozí zdroj se stále zastavoval. Přehrává se jiný."</string>

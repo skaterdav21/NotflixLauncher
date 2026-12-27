@@ -3510,7 +3510,7 @@
     <string name="vod_downloads_title">"Descargas"</string>
     <string name="youtube_continue_unavailable">"No se puede abrir este video de YouTube ahora mismo."</string>
     <string name="youtube_settings_continue_watching_on_home">"Seguir viendo en Inicio"</string>
-    <string name="youtube_settings_continue_watching_on_home_desc">"Muestra los videos que empezaste en la página de YouTube en su propia fila de la pantalla de inicio de Nuvio."</string>
+    <string name="youtube_settings_continue_watching_on_home_desc">"Muestra los videos que empezaste en la página de YouTube en su propia fila de la pantalla de inicio de Notflix."</string>
     <string name="ambient_mode_music_subtitle">"Permite que se active el protector de pantalla mientras suena música de fondo"</string>
     <string name="ambient_mode_music_title">"Protector de pantalla con música"</string>
     <string name="youtube_continue_watching">"Seguir viendo - nuTube"</string>
@@ -3550,7 +3550,7 @@
     <string name="setup_adb_wireless">Depuración inalámbrica (Android 11 y posteriores)</string>
     <string name="setup_adb_network">Depuración por red (televisores antiguos, muchos Fire TV)</string>
     <string name="live_tv_list_channels_desc">Canales creados con las filas de Inicio, las carpetas de colecciones y las listas de la biblioteca: reproducen un título tras otro, como la TV en vivo</string>
-    <string name="settings_integrations_subtitle">Tus cuentas de seguimiento y los servicios con los que funciona Nuvio</string>
+    <string name="settings_integrations_subtitle">Tus cuentas de seguimiento y los servicios con los que funciona Notflix</string>
     <string name="profile_subtitle">Administra los perfiles de usuario para esta cuenta</string>
     <string name="profile_title">Perfiles</string>
     <string name="settings_account_section_subtitle">Estado de cuenta y sincronización</string>

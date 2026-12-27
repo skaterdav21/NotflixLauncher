@@ -79,7 +79,7 @@
     <string name="load_before_play_title">Naloži pred predvajanjem</string>
     <string name="load_before_play_sub">Naloži prve sekunde izbranega videa, ko je stran naslova odprta, da se po pritisku na Predvajaj začne hitreje. Porabi nekaj podatkov, tudi če ga ne predvajate. Nikoli prek mobilnih podatkov.</string>
     <string name="switch_sources_that_stop_title">"Zamenjaj vire, ki se ustavljajo"</string>
-    <string name="switch_sources_that_stop_sub">"Če vir med gledanjem obstane ali se nenehno ustavlja, Nuvio preizkusi druge in nadaljuje s hitrejšim z istega mesta. Če ste vir izbrali sami, prej vpraša."</string>
+    <string name="switch_sources_that_stop_sub">"Če vir med gledanjem obstane ali se nenehno ustavlja, Notflix preizkusi druge in nadaljuje s hitrejšim z istega mesta. Če ste vir izbrali sami, prej vpraša."</string>
     <string name="source_stops_title">"Ta vir se nenehno ustavlja"</string>
     <string name="source_stops_body">"Ne nalaga se dovolj hitro. Drug vir morda deluje bolj tekoče, z istega mesta."</string>
     <string name="source_stopped_switched">"Prejšnji vir se je nenehno ustavljal. Predvaja se drug."</string>

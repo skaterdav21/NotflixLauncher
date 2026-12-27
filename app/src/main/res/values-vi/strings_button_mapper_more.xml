@@ -21,7 +21,7 @@
     <string name="button_mapper_x_open_app">"Mở %1$s"</string>
     <string name="button_mapper_x_open_app_missing">"Mở %1$s (chưa cài đặt)"</string>
     <string name="button_mapper_x_available_globally">"Dùng được ở mọi nơi"</string>
-    <string name="button_mapper_x_available_in_nuvio">"Dùng được trong Nuvio"</string>
+    <string name="button_mapper_x_available_in_nuvio">"Dùng được trong Notflix"</string>
     <string name="button_mapper_x_unverified_remote">"Chưa xác minh trên điều khiển này"</string>
     <string name="button_mapper_x_system_reserved">"Hệ thống giữ riêng"</string>
     <string name="button_mapper_x_cat_navigation">"Điều hướng"</string>
@@ -35,12 +35,12 @@
     <string name="button_mapper_x_configure">"Cấu hình %1$s"</string>
     <string name="button_mapper_x_key_code_category">"Mã phím: %1$s • Loại: %2$s"</string>
     <string name="button_mapper_x_status">"Trạng thái: %1$s"</string>
-    <string name="button_mapper_x_availability">"Dùng được trong Nuvio: %1$s • Ở mọi nơi: %2$s"</string>
+    <string name="button_mapper_x_availability">"Dùng được trong Notflix: %1$s • Ở mọi nơi: %2$s"</string>
     <string name="button_mapper_x_needs_support">"Cần Trợ năng / firmware hỗ trợ"</string>
     <string name="button_mapper_x_save_assignments">"Lưu các gán cho %1$s vào Trình gán nút"</string>
     <string name="button_mapper_x_key_code">"Phím %1$d"</string>
     <string name="button_mapper_x_reset_to_default">"Đặt lại mặc định (%1$s)"</string>
-    <string name="button_mapper_x_sec_nuvio_navigation">"Điều hướng Nuvio"</string>
+    <string name="button_mapper_x_sec_nuvio_navigation">"Điều hướng Notflix"</string>
     <string name="button_mapper_x_sec_launcher">"Trình khởi chạy"</string>
     <string name="button_mapper_x_sec_applications">"Ứng dụng"</string>
     <string name="button_mapper_x_currently_selected">"Đang chọn: %1$s"</string>
@@ -56,9 +56,9 @@
     <string name="button_mapper_x_mapper_disabled">"Đã tắt gán nút"</string>
     <string name="button_mapper_x_factory_default">"Mặc định gốc"</string>
     <string name="button_mapper_x_single_double_long">"Nhấn một lần: %1$s • Hai lần: %2$s • Giữ: %3$s"</string>
-    <string name="button_mapper_x_scope_both">"Trong Nuvio &amp; mọi nơi"</string>
-    <string name="button_mapper_x_scope_foreground">"Chỉ khi đang mở Nuvio"</string>
-    <string name="button_mapper_x_scope_global">"Chỉ ngoài Nuvio (toàn hệ thống)"</string>
+    <string name="button_mapper_x_scope_both">"Trong Notflix &amp; mọi nơi"</string>
+    <string name="button_mapper_x_scope_foreground">"Chỉ khi đang mở Notflix"</string>
+    <string name="button_mapper_x_scope_global">"Chỉ ngoài Notflix (toàn hệ thống)"</string>
     <string name="button_mapper_x_edit_title">"Sửa %1$s"</string>
     <string name="button_mapper_x_key_code_badge">"Phím %1$d • %2$s"</string>
     <string name="button_mapper_x_cycle">"Luân chuyển"</string>

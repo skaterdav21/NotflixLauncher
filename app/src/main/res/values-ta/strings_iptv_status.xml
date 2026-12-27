@@ -46,10 +46,10 @@
     <string name="iptv_status_sync_too_big">"உங்கள் Live TV அமைப்பு கிளவுடில் சேமிக்க மிகப் பெரியது."</string>
     <string name="iptv_status_sync_unreachable">"ஒத்திசைவை அடைய முடியவில்லை. மீண்டும் முயற்சிக்கும்."</string>
     <string name="iptv_setup_sync_heading">"அமைப்பு ஒத்திசைவு"</string>
-    <string name="iptv_setup_sync_keep_question">உங்கள் Nuvio அமைப்பை உங்கள் எல்லா சாதனங்களிலும் வைத்திருக்கவா?</string>
+    <string name="iptv_setup_sync_keep_question">உங்கள் Notflix அமைப்பை உங்கள் எல்லா சாதனங்களிலும் வைத்திருக்கவா?</string>
     <string name="iptv_setup_sync_save">என் அமைப்பைச் சேமிக்கவும்</string>
     <string name="iptv_setup_sync_not_now">இப்போது இல்லை</string>
-    <string name="iptv_setup_sync_saved_title">உங்களிடம் சேமிக்கப்பட்ட Nuvio அமைப்பு உள்ளது</string>
+    <string name="iptv_setup_sync_saved_title">உங்களிடம் சேமிக்கப்பட்ட Notflix அமைப்பு உள்ளது</string>
     <string name="iptv_setup_sync_saved_body">இந்தச் சாதனத்திற்கும் அதன் சொந்த அமைப்பு உள்ளது. இணைப்பது இரண்டிலிருந்தும் பிளேலிஸ்ட்கள் மற்றும் வழிகாட்டிகளை வைத்திருக்கும். சேமிக்கப்பட்ட அமைப்பைப் பயன்படுத்துவது இந்தச் சாதனத்தில் உள்ளதை மாற்றும்.</string>
     <string name="iptv_setup_sync_combine">இரண்டையும் இணைக்கவும்</string>
     <string name="iptv_setup_sync_use_saved">சேமிக்கப்பட்ட அமைப்பைப் பயன்படுத்தவும்</string>

@@ -161,8 +161,8 @@
     <string name="iptv_guide_epg_unassigned_none">असाइन नहीं है: कोई गाइड नहीं है (ऑटोमैटिक इसे वापस लाता है)</string>
     <string name="iptv_guide_favorites_in_group_one">इस ग्रुप में %1$d पसंदीदा</string>
     <string name="iptv_guide_favorites_in_group_other">इस ग्रुप में %1$d पसंदीदा</string>
-    <string name="iptv_guide_find_stream">Nuvio में खोजें और स्ट्रीम करें</string>
-    <string name="iptv_guide_find_stream_title">Nuvio में \"%1$s\" खोजें और स्ट्रीम करें</string>
+    <string name="iptv_guide_find_stream">Notflix में खोजें और स्ट्रीम करें</string>
+    <string name="iptv_guide_find_stream_title">Notflix में \"%1$s\" खोजें और स्ट्रीम करें</string>
     <string name="iptv_guide_from_guides">आपके गाइड से</string>
     <string name="iptv_guide_from_phone">फ़ोन से</string>
     <string name="iptv_guide_from_playlists">आपकी प्लेलिस्ट से</string>
@@ -305,7 +305,7 @@
     <string name="iptv_guide_not_in_favorites">वह चैनल अब आपकी पसंदीदा सूची में नहीं है, इसलिए उसे ले जाया नहीं जा सकता।</string>
     <string name="iptv_guide_already_top_favorites">पसंदीदा में पहले से सबसे ऊपर है।</string>
     <string name="iptv_guide_already_bottom_favorites">पसंदीदा में पहले से सबसे नीचे है।</string>
-    <string name="iptv_guide_finding_in_nuvio">Nuvio में \"%1$s\" ढूँढ रहे हैं…</string>
+    <string name="iptv_guide_finding_in_nuvio">Notflix में \"%1$s\" ढूँढ रहे हैं…</string>
     <string name="iptv_guide_not_in_group">वह चैनल अब इस ग्रुप में नहीं है, इसलिए उसे ले जाया नहीं जा सकता।</string>
     <string name="iptv_guide_already_top_group">इस ग्रुप में पहले से सबसे ऊपर है।</string>
     <string name="iptv_guide_already_bottom_group">इस ग्रुप में पहले से सबसे नीचे है।</string>

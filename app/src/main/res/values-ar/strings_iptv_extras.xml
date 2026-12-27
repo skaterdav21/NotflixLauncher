@@ -23,7 +23,7 @@
     <string name="iptv_backup_restored">"تمت استعادة النسخة. يجري تحميل القوائم والأدلة التي تغيّرت."</string>
     <string name="iptv_backup_restore_failed">"تعذّرت استعادة هذه النسخة (لا تحتوي على قوائم تشغيل أو أدلة)."</string>
     <string name="iptv_backup_restore_confirm_title">"استعادة هذه النسخة؟"</string>
-    <string name="iptv_backup_restore_confirm_message">"حُفظت في %1$s على %2$s. ستحل محل إعداد Nuvio على هذا الجهاز. مع تشغيل Setup Sync تتغيّر أجهزتك الأخرى أيضًا."</string>
+    <string name="iptv_backup_restore_confirm_message">"حُفظت في %1$s على %2$s. ستحل محل إعداد Notflix على هذا الجهاز. مع تشغيل Setup Sync تتغيّر أجهزتك الأخرى أيضًا."</string>
     <string name="iptv_backup_restore_confirm_button">"استعادة"</string>
     <string name="iptv_backup_not_a_backup">"هذا ليس ملف نسخة احتياطية لـ Notflix + IPTV (.nptv)."</string>
     <string name="iptv_backup_private_note">"يحتوي ملف النسخة على بيانات دخول قوائم التشغيل. احتفظ به خاصًا."</string>
@@ -31,7 +31,7 @@
     <string name="iptv_backup_phone_check_tv">"تم الإرسال. اختر «استعادة» على التلفاز للإنهاء."</string>
     <string name="iptv_backup_phone_title">"نسخة Notflix + IPTV الاحتياطية"</string>
     <string name="iptv_backup_phone_save_heading">"حفظ نسخة احتياطية"</string>
-    <string name="iptv_backup_phone_save_text">"يحفظ إعداد Nuvio لهذا التلفاز على هاتفك كملف .nptv."</string>
+    <string name="iptv_backup_phone_save_text">"يحفظ إعداد Notflix لهذا التلفاز على هاتفك كملف .nptv."</string>
     <string name="iptv_backup_phone_save_button">"حفظ ملف النسخة"</string>
     <string name="iptv_backup_phone_restore_heading">"استعادة نسخة"</string>
     <string name="iptv_backup_phone_restore_text">"اختر ملف .nptv لإرساله إلى التلفاز. لن يتغيّر شيء حتى تؤكد على التلفاز."</string>
@@ -492,7 +492,7 @@
     <string name="iptv_sports_how_early">قبل كم من الوقت</string>
     <string name="iptv_sports_how_early_hint">متى يظهر التذكير</string>
     <string name="iptv_sports_auto_switch_game">التبديل إلى المباراة تلقائيًا</string>
-    <string name="iptv_sports_auto_switch_game_hint">عند انطلاق تذكير، يبدّل Nuvio إلى المباراة قبل بدئها بدقيقة (مع 10 ثوانٍ للإلغاء). فقط أثناء فتح Nuvio. ويُقدَّم خيار كل مباراة الخاص في صفحتها</string>
+    <string name="iptv_sports_auto_switch_game_hint">عند انطلاق تذكير، يبدّل Notflix إلى المباراة قبل بدئها بدقيقة (مع 10 ثوانٍ للإلغاء). فقط أثناء فتح Notflix. ويُقدَّم خيار كل مباراة الخاص في صفحتها</string>
     <string name="iptv_sports_scoring_alerts">تنبيهات الأهداف لفرقي</string>
     <string name="iptv_sports_scoring_alerts_hint">بطاقة صغيرة في الزاوية عندما يسجّل أحد فرقك هدفًا، والنتيجة النهائية عند انتهاء المباراة، أينما كنت في التطبيق</string>
     <string name="iptv_sports_find_channels_again">البحث عن القنوات مجددًا</string>
@@ -986,9 +986,9 @@
     <string name="iptv_multiview_ok_replace_or_retry">OK لاستبدال هذا الجزء أو إعادة المحاولة</string>
     <string name="iptv_crash_title_freeze_recovered">تمت استعادة تجمّد بدء الفيلم</string>
     <string name="iptv_crash_title_slow_start">بدء الفيلم بطيء</string>
-    <string name="iptv_crash_title_stopped">توقف Nuvio Launcher</string>
+    <string name="iptv_crash_title_stopped">توقف Notflix Launcher</string>
     <string name="iptv_crash_hint_send_report">لإرسال هذا التقرير: ضع هاتفك على شبكة Wi-Fi نفسها التي يستخدمها هذا التلفاز، وامسح الرمز بكاميرا هاتفك، واضغط على «نسخ التقرير المختصر» والصقه في رسالتك. لا توجد Wi-Fi؟ التقط صورة لهذه الشاشة بدلًا من ذلك. استخدم أعلى/أسفل للتمرير.</string>
-    <string name="iptv_crash_page_title">تقرير تعطل Nuvio Launcher</string>
+    <string name="iptv_crash_page_title">تقرير تعطل Notflix Launcher</string>
     <string name="iptv_crash_restart_app">إعادة تشغيل التطبيق</string>
     <string name="iptv_sports_win_label">فوز</string>
     <string name="iptv_sports_win_chance_short">نسبة الفوز %1$d%%</string>
@@ -1456,7 +1456,7 @@
     <string name="iptv_sports_region_uk_short">المملكة المتحدة</string>
     <string name="iptv_sports_region_us_short">الولايات المتحدة</string>
     <string name="iptv_sports_region_au_short">أستراليا</string>
-    <string name="iptv_stalker_external_unavailable">تُشغَّل بثوث Stalker حاليًا داخل Nuvio فقط. التشغيل الخارجي غير متاح.</string>
+    <string name="iptv_stalker_external_unavailable">تُشغَّل بثوث Stalker حاليًا داخل Notflix فقط. التشغيل الخارجي غير متاح.</string>
     <string name="iptv_brand_tagline">Live TV  ·  On Demand  ·  بث</string>
     <string name="iptv_sports_hint_autoplay">المباريات المباشرة: OK للمشاهدة بملء الشاشة  ·  اضغط مطولًا على OK لمعلومات المباراة</string>
     <string name="iptv_sports_hint_autoplay_rows">المباريات المباشرة: OK للمشاهدة بملء الشاشة  ·  اضغط مطولًا على OK لمعلومات المباراة  ·  ◀ ▶ للتنقل في الصف</string>

@@ -196,9 +196,9 @@
     <string name="usenet_sources_save_error">"Nije moguće učitati ili sačuvati Usenet izvore. Provjeri memoriju uređaja i pokušaj ponovo."</string>
     <string name="usenet_user_agent">"User-Agent"</string>
     <string name="usenet_search_user_agent">"User-Agent za pretragu/API"</string>
-    <string name="usenet_search_user_agent_description">"Kako se Nuvio predstavlja pri pretragama indeksera, provjerama mogućnosti i testovima veze. Promijeni ga samo ako indekser traži drugačiji."</string>
+    <string name="usenet_search_user_agent_description">"Kako se Notflix predstavlja pri pretragama indeksera, provjerama mogućnosti i testovima veze. Promijeni ga samo ako indekser traži drugačiji."</string>
     <string name="usenet_download_user_agent">"User-Agent za preuzimanje NZB-a"</string>
-    <string name="usenet_download_user_agent_description">"Kako se Nuvio predstavlja pri preuzimanju NZB-ova (grabs). Vlastiti User-Agent indeksera ili addona ima prednost. Promijeni ga samo ako indekser traži drugačiji."</string>
+    <string name="usenet_download_user_agent_description">"Kako se Notflix predstavlja pri preuzimanju NZB-ova (grabs). Vlastiti User-Agent indeksera ili addona ima prednost. Promijeni ga samo ako indekser traži drugačiji."</string>
     <string name="usenet_user_agent_default">"%1$s (zadano)"</string>
     <string name="usenet_user_agent_invalid">"Koristi običan tekst u jednom redu, do 256 znakova."</string>
     <string name="usenet_user_agent_global">"Globalna postavka (%1$s)"</string>

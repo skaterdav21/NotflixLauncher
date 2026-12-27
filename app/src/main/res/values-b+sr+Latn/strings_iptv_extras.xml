@@ -23,7 +23,7 @@
     <string name="iptv_backup_restored">Rezervna kopija je vraćena. Plejliste i vodiči koji su se promenili se učitavaju.</string>
     <string name="iptv_backup_restore_failed">Ta rezervna kopija nije mogla da se vrati (nema plejlista ni vodiča).</string>
     <string name="iptv_backup_restore_confirm_title">Vratiti ovu rezervnu kopiju?</string>
-    <string name="iptv_backup_restore_confirm_message">Sačuvano %1$s na %2$s. Zamenjuje Nuvio podešavanje ovog uređaja. Sa uključenom sinhronizacijom podešavanja, i Vaši drugi uređaji će se promeniti.</string>
+    <string name="iptv_backup_restore_confirm_message">Sačuvano %1$s na %2$s. Zamenjuje Notflix podešavanje ovog uređaja. Sa uključenom sinhronizacijom podešavanja, i Vaši drugi uređaji će se promeniti.</string>
     <string name="iptv_backup_restore_confirm_button">Vratite</string>
     <string name="iptv_backup_not_a_backup">To nije datoteka rezervne kopije Notflix + IPTV (.nptv).</string>
     <string name="iptv_backup_private_note">Datoteka rezervne kopije sadrži Vaše prijave za plejliste. Čuvajte je privatno.</string>
@@ -31,7 +31,7 @@
     <string name="iptv_backup_phone_check_tv">Poslato. Izaberite Vratite na TV-u da završite.</string>
     <string name="iptv_backup_phone_title">Notflix + IPTV rezervna kopija</string>
     <string name="iptv_backup_phone_save_heading">Sačuvajte rezervnu kopiju</string>
-    <string name="iptv_backup_phone_save_text">Čuva Nuvio podešavanje ovog TV-a na Vašem telefonu kao .nptv datoteku.</string>
+    <string name="iptv_backup_phone_save_text">Čuva Notflix podešavanje ovog TV-a na Vašem telefonu kao .nptv datoteku.</string>
     <string name="iptv_backup_phone_save_button">Sačuvajte datoteku rezervne kopije</string>
     <string name="iptv_backup_phone_restore_heading">Vratite rezervnu kopiju</string>
     <string name="iptv_backup_phone_restore_text">Izaberite .nptv datoteku za slanje na TV. Ništa se ne menja dok ne potvrdite na TV-u.</string>
@@ -492,7 +492,7 @@
     <string name="iptv_sports_how_early">Koliko rano</string>
     <string name="iptv_sports_how_early_hint">Kada se pojavi podsetnik</string>
     <string name="iptv_sports_auto_switch_game">Automatski prebaci na utakmicu</string>
-    <string name="iptv_sports_auto_switch_game_hint">Kada se podsetnik oglasi, Nuvio se prebacuje na utakmicu minut pre početka (sa 10 sekundi za otkazivanje). Samo dok je Nuvio otvoren. Izbor svake utakmice na njenoj stranici ima prednost</string>
+    <string name="iptv_sports_auto_switch_game_hint">Kada se podsetnik oglasi, Notflix se prebacuje na utakmicu minut pre početka (sa 10 sekundi za otkazivanje). Samo dok je Notflix otvoren. Izbor svake utakmice na njenoj stranici ima prednost</string>
     <string name="iptv_sports_scoring_alerts">Upozorenja o poenima za moje timove</string>
     <string name="iptv_sports_scoring_alerts_hint">Mala kartica u uglu kada jedan od vaših timova postigne poen, i konačan rezultat kada se utakmica završi, gde god da ste u aplikaciji</string>
     <string name="iptv_sports_find_channels_again">Pronađi kanale ponovo</string>
@@ -986,9 +986,9 @@
     <string name="iptv_multiview_ok_replace_or_retry">OK za zamenu ili ponovni pokušaj ovog okna</string>
     <string name="iptv_crash_title_freeze_recovered">Zamrzavanje pri pokretanju filma oporavljeno</string>
     <string name="iptv_crash_title_slow_start">Sporo pokretanje filma</string>
-    <string name="iptv_crash_title_stopped">Nuvio Launcher je stao</string>
+    <string name="iptv_crash_title_stopped">Notflix Launcher je stao</string>
     <string name="iptv_crash_hint_send_report">Da biste poslali ovaj izveštaj: povežite telefon na isti Wi-Fi kao ovaj TV, skenirajte kod kamerom telefona, dodirnite Kopiraj kratak izveštaj i nalepite ga u poruku. Nemate Wi-Fi? Umesto toga fotografišite ovaj ekran. Koristite gore/dole za skrolovanje.</string>
-    <string name="iptv_crash_page_title">Izveštaj o padu Nuvio Launcher</string>
+    <string name="iptv_crash_page_title">Izveštaj o padu Notflix Launcher</string>
     <string name="iptv_crash_restart_app">Ponovo pokreni aplikaciju</string>
     <string name="iptv_sports_win_label">POBEDA</string>
     <string name="iptv_sports_win_chance_short">%1$d%% pobede</string>
@@ -1453,7 +1453,7 @@
     <string name="iptv_sports_region_uk_short">UK</string>
     <string name="iptv_sports_region_us_short">SAD</string>
     <string name="iptv_sports_region_au_short">Australija</string>
-    <string name="iptv_stalker_external_unavailable">Stalker strimovi se trenutno puštaju samo unutar Nuvio-a. Spoljna reprodukcija nije dostupna.</string>
+    <string name="iptv_stalker_external_unavailable">Stalker strimovi se trenutno puštaju samo unutar Notflix-a. Spoljna reprodukcija nije dostupna.</string>
     <string name="iptv_brand_tagline">Live TV  ·  On Demand  ·  Streaming</string>
     <string name="iptv_sports_hint_autoplay">Utakmice uživo: OK za gledanje preko celog ekrana  ·  Držite OK za informacije o utakmici</string>
     <string name="iptv_sports_hint_autoplay_rows">Utakmice uživo: OK za gledanje preko celog ekrana  ·  Držite OK za informacije o utakmici  ·  ◀ ▶ kroz red</string>

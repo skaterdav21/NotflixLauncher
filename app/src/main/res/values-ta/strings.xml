@@ -1516,7 +1516,7 @@
     <string name="cd_remove">அகற்று</string>
     <string name="cd_preview">முன்னோட்டம்</string>
     <string name="cd_test">சோதனை</string>
-    <string name="cd_nuvio_logo">Nuvio Launcher</string>
+    <string name="cd_nuvio_logo">Notflix Launcher</string>
     <string name="cd_trakt_logo">ட்ராக்ட் லோகோ</string>
     <string name="cd_trakt_qr">ட்ராக்ட் செயல்படுத்தும் க்யூஆர்</string>
     <string name="cd_imdb">ஐஎம்டிபி</string>
@@ -1837,7 +1837,7 @@
     <string name="autoplay_regex_preset_no_remux_hdr">REMUX/HDR இல்லை</string>
 
     <!-- Playback settings sections -->
-    <string name="playback_player_internal_desc">Nuvio Launcher-இன் உள்ளமைந்த பிளேயரை பயன்படுத்து</string>
+    <string name="playback_player_internal_desc">Notflix Launcher-இன் உள்ளமைந்த பிளேயரை பயன்படுத்து</string>
 
     <!-- Player runtime: torrent overlay + tracks -->
     <string name="player_torrent_peer_info">%1$d விதைகள் · %2$d இணைகள்</string>
@@ -2183,7 +2183,7 @@
     <string name="appearance_settings_style">"அமைப்புகள் பாணி"</string>
     <string name="appearance_settings_style_subtitle">"அமைப்புத் திரைகள் எப்படிக் காட்டப்பட வேண்டும் எனத் தேர்ந்தெடுக்கவும்"</string>
     <string name="appearance_launcher_artwork">"லாஞ்சர் படக்கலை"</string>
-    <string name="appearance_launcher_artwork_subtitle">"உங்கள் TV முகப்புத் திரையில் Nuvio எப்படித் தோன்ற வேண்டும் எனத் தேர்ந்தெடுக்கவும்"</string>
+    <string name="appearance_launcher_artwork_subtitle">"உங்கள் TV முகப்புத் திரையில் Notflix எப்படித் தோன்ற வேண்டும் எனத் தேர்ந்தெடுக்கவும்"</string>
     <string name="ambient_mode_title">"சூழல் பயன்முறை"</string>
     <string name="ambient_mode_subtitle">TV சும்மா இருக்கும்போது உங்கள் பட்டியல்களின் படங்கள் அல்லது உங்கள் சொந்தப் புகைப்படங்களைக் காட்டு</string>
     <string name="ambient_mode_enabled_subtitle">"சிறிது நேரம் ரிமோட் உள்ளீடு இல்லையெனில் திரையைப் பின்னணிப் படங்களால் நிரப்பு"</string>
@@ -2206,7 +2206,7 @@
     <string name="appearance_app_icon_launcher_colour_off">"ஆஃப்: தொடக்க அனிமேஷனில் LAUNCHER என்ற சொல் வெள்ளையாக இருக்கும்"</string>
     <string name="appearance_app_icon_picker_subtitle">"ஒவ்வொரு பாணியிலும் பொருந்தும் சதுர ஐகானும் TV பேனரும் உண்டு"</string>
     <string name="appearance_app_icon_confirmation_title">"செயலி ஐகானை மாற்றவா?"</string>
-    <string name="appearance_app_icon_confirmation_message">"%1$s க்கு மாற்றினால் Nuvio மூடப்படும். TV பேனர் புதுப்பிக்கச் சாதனத்தை மறுதொடக்கம் செய்ய வேண்டியிருக்கலாம். தொடர OK தேர்ந்தெடுக்கவும்."</string>
+    <string name="appearance_app_icon_confirmation_message">"%1$s க்கு மாற்றினால் Notflix மூடப்படும். TV பேனர் புதுப்பிக்கச் சாதனத்தை மறுதொடக்கம் செய்ய வேண்டியிருக்கலாம். தொடர OK தேர்ந்தெடுக்கவும்."</string>
     <string name="appearance_app_icon_change_failed">"ஐகானையும் பேனரையும் மாற்ற முடியவில்லை. மீண்டும் முயலவும்."</string>
     <string name="appearance_app_icon_original">"அசல்"</string>
     <string name="appearance_app_icon_emerald">"மரகதம்"</string>
@@ -2234,7 +2234,7 @@
     <string name="update_channel_dialog_subtitle">"எந்த வகைப் புதுப்பிப்புகள் வேண்டும் எனத் தேர்ந்தெடுக்கவும்"</string>
     <string name="update_channel_stable_description">"அன்றாடப் பயன்பாட்டிற்கானது."</string>
     <string name="update_channel_beta_description">"பிழைகள் இருக்கக்கூடிய, அம்சங்கள் உடையக்கூடிய அல்லது எதிர்பாராமல் நடக்கக்கூடிய ஆரம்பகாலப் புதுப்பிப்புகள்."</string>
-    <string name="support_nuvio_name">"Nuvio ஐ ஆதரிக்கவும்"</string>
+    <string name="support_nuvio_name">"Notflix ஐ ஆதரிக்கவும்"</string>
     <string name="licenses_attributions_section_ui">"UI நூலகங்கள்"</string>
     <string name="licenses_attributions_haze_title">"Haze 1.7.2"</string>
     <string name="licenses_attributions_haze_body">"பின்னணி மங்கல் விளைவுகளுக்குப் பயன்படுகிறது. உருவாக்கியவர் Chris Banes. Apache License, Version 2.0 இன் கீழ் உரிமம் பெற்றது."</string>
@@ -2257,7 +2257,7 @@
     <string name="settings_tracking_description">"கண்காணிப்புச் சேவைகளை இணைத்து, உங்கள் நூலகத்தையும் தொடர்ந்து பார்ப்பதையும் எது இயக்க வேண்டும் எனத் தேர்ந்தெடுக்கவும்."</string>
     <string name="debrid_section_account">"கணக்குகள்"</string>
     <string name="tracking_accounts_subtitle">"கண்காணிப்புச் சேவைகளை இணைத்து நிர்வகி"</string>
-    <string name="tracking_sources_subtitle">"Nuvio உங்கள் நூலகத்தையும் பார்வை முன்னேற்றத்தையும் எங்கிருந்து படிக்க வேண்டும் எனத் தேர்ந்தெடுக்கவும். இயக்கம் இணைக்கப்பட்ட எல்லாச் சேவைகளுக்கும் scrobble செய்யப்படும்."</string>
+    <string name="tracking_sources_subtitle">"Notflix உங்கள் நூலகத்தையும் பார்வை முன்னேற்றத்தையும் எங்கிருந்து படிக்க வேண்டும் எனத் தேர்ந்தெடுக்கவும். இயக்கம் இணைக்கப்பட்ட எல்லாச் சேவைகளுக்கும் scrobble செய்யப்படும்."</string>
     <string name="tracking_trakt_features_title">"Trakt அம்சங்கள்"</string>
     <string name="tracking_trakt_features_subtitle">"Trakt க்கு உரிய வரலாறு, விமர்சனங்கள், பரிந்துரைகள்"</string>
     <string name="tracking_simkl_features_title">"Simkl அம்சங்கள்"</string>
@@ -2305,8 +2305,8 @@
     <string name="tracking_status_connecting">"இணைக்கிறது"</string>
     <string name="tracking_finish_connection">"இணைப்பு ஒப்புதலை முடி"</string>
     <string name="tracking_connecting_provider">"%1$s இணைப்பைத் தொடங்குகிறது…"</string>
-    <string name="tracking_watch_progress_dialog_subtitle">"தொடரவும் தொடர்ந்து பார்க்கவும் Nuvio படிக்கும் சேவையைத் தேர்ந்தெடுக்கவும். இணைக்கப்பட்ட எல்லாச் சேவைகளுக்கும் scrobbling தொடரும்."</string>
-    <string name="tracking_library_source_dialog_subtitle">"உங்கள் நூலகத்திற்கு Nuvio படிக்கும் சேவையைத் தேர்ந்தெடுக்கவும். இயக்கம் இணைக்கப்பட்ட எல்லாச் சேவைகளுக்கும் scrobble செய்யப்படும்."</string>
+    <string name="tracking_watch_progress_dialog_subtitle">"தொடரவும் தொடர்ந்து பார்க்கவும் Notflix படிக்கும் சேவையைத் தேர்ந்தெடுக்கவும். இணைக்கப்பட்ட எல்லாச் சேவைகளுக்கும் scrobbling தொடரும்."</string>
+    <string name="tracking_library_source_dialog_subtitle">"உங்கள் நூலகத்திற்கு Notflix படிக்கும் சேவையைத் தேர்ந்தெடுக்கவும். இயக்கம் இணைக்கப்பட்ட எல்லாச் சேவைகளுக்கும் scrobble செய்யப்படும்."</string>
     <string name="tracking_trakt_progress_required">"பார்வை முன்னேற்ற மூலம் Trakt ஆக இருக்கும்போது கிடைக்கும்"</string>
     <string name="trakt_name">"Trakt"</string>
     <string name="external_auto_next_loading">"அடுத்த எபிசோடை ஏற்றுகிறது…"</string>
@@ -2340,8 +2340,8 @@
     <string name="settings_usenet_subtitle">"வழங்குநர்கள், இண்டெக்சர்கள், இயக்கம், கண்டறிதல்"</string>
     <string name="action_switch">"மாற்று"</string>
     <string name="action_back">"பின்செல்"</string>
-    <string name="supporter_membership_title">"Nuvio ஆதரவாளர் உறுப்பினர்நிலை"</string>
-    <string name="supporter_membership_description">"Nuvio ஐ ஆதரிப்பது, அடிப்படை அனுபவத்தை அனைவருக்கும் இலவசமாக வைத்தபடி உள்கட்டமைப்புச் செலவையும் தொடர் மேம்பாட்டையும் ஈடுசெய்ய உதவுகிறது."</string>
+    <string name="supporter_membership_title">"Notflix ஆதரவாளர் உறுப்பினர்நிலை"</string>
+    <string name="supporter_membership_description">"Notflix ஐ ஆதரிப்பது, அடிப்படை அனுபவத்தை அனைவருக்கும் இலவசமாக வைத்தபடி உள்கட்டமைப்புச் செலவையும் தொடர் மேம்பாட்டையும் ஈடுசெய்ய உதவுகிறது."</string>
     <string name="supporter_membership_view">"உறுப்பினர்நிலையைக் காண்"</string>
     <string name="supporter_membership_manage">"உறுப்பினர்நிலையை நிர்வகி"</string>
     <string name="supporter_membership_refresh">"புதுப்பி"</string>
@@ -2357,7 +2357,7 @@
     <string name="profile_avatar_category_supporter">"ஆதரவாளர்"</string>
     <string name="supporter_membership_tier_supporter_plus">"Supporter Plus"</string>
     <string name="supporter_membership_connected_title">"Patreon இணைக்கப்பட்டது"</string>
-    <string name="supporter_membership_connected_description">"இந்த Patreon கணக்கில் செயலில் உள்ள Nuvio நிலை எதுவும் இல்லை. கிடைக்கும் விருப்பங்களைப் பார்க்கவும் அல்லது Patreon உறுப்பினர்நிலையை மாற்றிய பின் புதுப்பிக்கவும்."</string>
+    <string name="supporter_membership_connected_description">"இந்த Patreon கணக்கில் செயலில் உள்ள Notflix நிலை எதுவும் இல்லை. கிடைக்கும் விருப்பங்களைப் பார்க்கவும் அல்லது Patreon உறுப்பினர்நிலையை மாற்றிய பின் புதுப்பிக்கவும்."</string>
     <string name="supporter_membership_scan_support">"உறுப்பினர்நிலையைக் காண ஸ்கேன் செய்"</string>
     <string name="supporter_membership_scan_support_description">"உங்கள் ஃபோனில் ஆதரவாளர் உறுப்பினர் பக்கத்தைத் திறக்கவும்."</string>
     <string name="supporter_membership_scan_manage">"உறுப்பினர்நிலையை நிர்வகிக்க ஸ்கேன் செய்"</string>
@@ -2365,8 +2365,8 @@
     <string name="cd_membership_qr">"உறுப்பினர் பக்க QR குறியீடு"</string>
     <string name="supporters_level_supporter_plus">"Supporter+"</string>
     <string name="debug_member_tier_two">"Supporter+"</string>
-    <string name="supporters_since">"%1$s முதல் Nuvio ஐ ஆதரிக்கிறார்"</string>
-    <string name="supporters_since_unknown">"Nuvio ஐப் பெருமையுடன் ஆதரிக்கிறார்"</string>
+    <string name="supporters_since">"%1$s முதல் Notflix ஐ ஆதரிக்கிறார்"</string>
+    <string name="supporters_since_unknown">"Notflix ஐப் பெருமையுடன் ஆதரிக்கிறார்"</string>
     <string name="playback_section_player_title">"பிளேயர்"</string>
     <string name="playback_section_player_title_desc">"இயல்புநிலை பிளேயர், உள் இன்ஜின், பிழை மாற்றுவழி."</string>
     <string name="playback_section_stream_selection">"ஸ்ட்ரீம் தேர்வு"</string>
@@ -2403,7 +2403,7 @@
     <string name="autoplay_fallback_next_source_blocked_by_engine_switch">"இதைப் பயன்படுத்த, தொடக்கப் பிழையில் இன்ஜினைத் தானாக மாற்றுவதை அணைக்கவும்."</string>
     <string name="player_error_source_startup_timeout">"%1$d வினாடிக்குள் மூலம் தொடங்கவில்லை."</string>
     <string name="playback_release_decoder_on_background">"பின்னணியில் டிகோடரை விடுவி"</string>
-    <string name="playback_release_decoder_on_background_sub">"Nuvio பின்னணிக்குச் செல்லும்போது வீடியோ டிகோடரை விடுவி. செயலிக்குத் திரும்பியபின் டிகோடர் பிழையுடன் இயக்கம் தோல்வியடைந்தால் இதை இயக்கவும். திரும்பும்போது, ஸ்கிரீன்சேவருக்குப் பிறகும், பிளேயர் மீண்டும் ஏற்றப்படும்"</string>
+    <string name="playback_release_decoder_on_background_sub">"Notflix பின்னணிக்குச் செல்லும்போது வீடியோ டிகோடரை விடுவி. செயலிக்குத் திரும்பியபின் டிகோடர் பிழையுடன் இயக்கம் தோல்வியடைந்தால் இதை இயக்கவும். திரும்பும்போது, ஸ்கிரீன்சேவருக்குப் பிறகும், பிளேயர் மீண்டும் ஏற்றப்படும்"</string>
     <string name="playback_external_forward_subtitles">"வசனங்களை வெளி பிளேயருக்கு அனுப்பு"</string>
     <string name="playback_external_forward_subtitles_sub">"உங்கள் விருப்ப மொழி வசனங்களை ஆடான்களில் இருந்து பெற்று வெளி பிளேயருக்கு அனுப்பு."</string>
     <string name="playback_external_send_skip_segments">"அறிமுக, இறுதி நேரக்குறிகளை அனுப்பு"</string>
@@ -2698,7 +2698,7 @@
     <string name="debrid_disconnect">"துண்டி"</string>
     <string name="debrid_device_auth_connected">"%1$s இந்தச் சாதனத்தில் இணைக்கப்பட்டுள்ளது."</string>
     <string name="debrid_device_auth_starting">"பாதுகாப்பான உள்நுழைவைத் தொடங்குகிறது..."</string>
-    <string name="debrid_device_auth_instructions">"Nuvio ஐ ஒப்புதல் செய்ய QR ஐ ஸ்கேன் செய்து இந்தக் குறியீட்டை உள்ளிடவும்."</string>
+    <string name="debrid_device_auth_instructions">"Notflix ஐ ஒப்புதல் செய்ய QR ஐ ஸ்கேன் செய்து இந்தக் குறியீட்டை உள்ளிடவும்."</string>
     <string name="debrid_device_auth_waiting">"ஒப்புதலுக்குக் காத்திருக்கிறது..."</string>
     <string name="debrid_device_auth_failed">"உள்நுழைவைத் தொடங்க முடியவில்லை."</string>
     <string name="debrid_device_auth_missing_configuration">"இந்த உள்நுழைவு முறை இந்தப் பதிப்பில் அமைக்கப்படவில்லை."</string>
@@ -2806,7 +2806,7 @@
     <string name="debug_buffer_logs_subtitle">"பிளேயர் பஃபர் கண்டறிதல்களை அவ்வப்போது logcat க்கு அனுப்பு (இயல்பாக ஆஃப்)"</string>
     <string name="profile_editor_tab_avatar">"அவதார்"</string>
     <string name="profile_choose_background">"சுயவிவரப் பின்னணியைத் தேர்ந்தெடு"</string>
-    <string name="profile_background_member_note">"தனிப்பயன் பின்னணி URL களை Nuvio வலைப் பலகையில் அமைக்கலாம்."</string>
+    <string name="profile_background_member_note">"தனிப்பயன் பின்னணி URL களை Notflix வலைப் பலகையில் அமைக்கலாம்."</string>
     <string name="profile_background_normal">"வழக்கம்"</string>
     <string name="profile_copy_settings_label">"அமைப்புகளை நகலெடு"</string>
     <string name="profile_copy_settings_action">"அமைப்புகளை நகலெடு"</string>
@@ -3117,9 +3117,9 @@
     <string name="simkl_visit">"Simkl க்குச் செல்"</string>
     <string name="simkl_sync_info_action">"ஒத்திசைவு எப்படி"</string>
     <string name="simkl_sync_info_title">"Simkl ஒத்திசைவு எப்படிச் செயல்படுகிறது"</string>
-    <string name="simkl_sync_info_description">"Nuvio Simkl ஐ அதிகபட்சம் %1$d நிமிடங்களுக்கு ஒருமுறை தானாகச் சோதிக்கிறது. வேறு செயலி அல்லது Simkl இணையதளத்தில் செய்த மாற்றங்கள் தோன்ற அவ்வளவு நேரம் ஆகலாம்."</string>
+    <string name="simkl_sync_info_description">"Notflix Simkl ஐ அதிகபட்சம் %1$d நிமிடங்களுக்கு ஒருமுறை தானாகச் சோதிக்கிறது. வேறு செயலி அல்லது Simkl இணையதளத்தில் செய்த மாற்றங்கள் தோன்ற அவ்வளவு நேரம் ஆகலாம்."</string>
     <string name="simkl_sync_info_activity">"ஒவ்வொரு புதுப்பிப்பும் முதலில் Simkl இல் மாற்றங்கள் உள்ளனவா எனச் சோதித்து, புதியவற்றை மட்டும் பதிவிறக்குகிறது. இது Simkl இன் API விதிகளைப் பின்பற்றுகிறது, தேவையற்ற தரவுப் பயன்பாட்டைக் குறைக்கிறது, சேவையை நிலையாக வைக்க உதவுகிறது."</string>
-    <string name="simkl_sync_info_manual">"Nuvio வில் செய்யும் மாற்றங்கள் உடனே Simkl க்கு அனுப்பப்படும். தொலைநிலை மாற்றங்களை Nuvio முன்னதாகச் சோதிக்க, இப்போது ஒத்திசை என்பதைப் பயன்படுத்தவும்."</string>
+    <string name="simkl_sync_info_manual">"Notflix வில் செய்யும் மாற்றங்கள் உடனே Simkl க்கு அனுப்பப்படும். தொலைநிலை மாற்றங்களை Notflix முன்னதாகச் சோதிக்க, இப்போது ஒத்திசை என்பதைப் பயன்படுத்தவும்."</string>
     <string name="simkl_sync_info_library_statuses">"Simkl இன் நிறுத்தி வைத்தது அல்லது கைவிட்டது பட்டியல்களில் உள்ள நிகழ்ச்சிகள் தொடர்ந்து பார்ப்பதில் மறைக்கப்படும். அவை அப்பட்டியல்களில் இருக்கும் வரை மறைந்தே இருக்கும்."</string>
     <string name="simkl_sync_info_docs">"Simkl ஒத்திசைவு வழிகாட்டியைப் படி"</string>
     <string name="error_open_browser_failed">"உலாவியைத் திறக்க முடியவில்லை"</string>
@@ -3424,7 +3424,7 @@
     <string name="vod_downloads_title">"பதிவிறக்கங்கள்"</string>
     <string name="youtube_continue_unavailable">"இந்த YouTube வீடியோவை இப்போது திறக்க முடியவில்லை."</string>
     <string name="youtube_settings_continue_watching_on_home">"முகப்பில் தொடர்ந்து பார்"</string>
-    <string name="youtube_settings_continue_watching_on_home_desc">"YouTube பக்கத்தில் நீங்கள் தொடங்கிய வீடியோக்களை Nuvio முகப்புத் திரையில் தனி வரிசையில் காட்டு."</string>
+    <string name="youtube_settings_continue_watching_on_home_desc">"YouTube பக்கத்தில் நீங்கள் தொடங்கிய வீடியோக்களை Notflix முகப்புத் திரையில் தனி வரிசையில் காட்டு."</string>
     <string name="ambient_mode_music_subtitle">"பின்னணியில் இசை ஒலிக்கும்போதும் ஸ்கிரீன்சேவர் தொடங்கட்டும்"</string>
     <string name="ambient_mode_music_title">"இசையின்போது ஸ்கிரீன்சேவர்"</string>
     <string name="youtube_continue_watching">"தொடர்ந்து பார் - nuTube"</string>
@@ -3464,7 +3464,7 @@
     <string name="profile_pin_unlock_action">திற</string>
     <string name="subtitle_on">இயக்கத்தில்</string>
     <string name="livetv_guide_filter_unknown_help">மொழிக் குறி இல்லாத ஊட்டங்களைக் காட்ட சேனல் வடிகட்டிகளில் \'தெரியாத மொழிகளையும் சேர்\' என்பதை இயக்கவும்.</string>
-    <string name="settings_integrations_subtitle">உங்கள் கண்காணிப்புக் கணக்குகள் மற்றும் Nuvio இணைந்து செயல்படும் சேவைகள்</string>
+    <string name="settings_integrations_subtitle">உங்கள் கண்காணிப்புக் கணக்குகள் மற்றும் Notflix இணைந்து செயல்படும் சேவைகள்</string>
     <string name="profile_subtitle">இந்தக் கணக்கிற்கான பயனர் சுயவிவரங்களை நிர்வகிக்கவும்</string>
     <string name="profile_title">சுயவிவரங்கள்</string>
     <string name="settings_account_section_subtitle">அக்கவுண்ட் மற்றும் ஒத்திசைவு நிலை</string>

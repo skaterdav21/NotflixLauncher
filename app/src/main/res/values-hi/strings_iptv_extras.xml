@@ -23,7 +23,7 @@
     <string name="iptv_backup_restored">बैकअप बहाल किया गया। बदली हुई प्लेलिस्ट और गाइड लोड हो रही हैं।</string>
     <string name="iptv_backup_restore_failed">वह बैकअप बहाल नहीं किया जा सका (इसमें कोई प्लेलिस्ट या गाइड नहीं है)।</string>
     <string name="iptv_backup_restore_confirm_title">यह बैकअप पुनर्स्थापित करें?</string>
-    <string name="iptv_backup_restore_confirm_message">%2$s पर %1$s सहेजा गया। यह इस डिवाइस के Nuvio सेटअप को बदल देता है। Setup Sync चालू होने पर, आपके अन्य डिवाइस भी बदल जाते हैं।</string>
+    <string name="iptv_backup_restore_confirm_message">%2$s पर %1$s सहेजा गया। यह इस डिवाइस के Notflix सेटअप को बदल देता है। Setup Sync चालू होने पर, आपके अन्य डिवाइस भी बदल जाते हैं।</string>
     <string name="iptv_backup_restore_confirm_button">बहाल करें</string>
     <string name="iptv_backup_not_a_backup">वह Notflix + IPTV बैकअप फ़ाइल (.nptv) नहीं है।</string>
     <string name="iptv_backup_private_note">बैकअप फ़ाइल में आपके प्लेलिस्ट लॉगिन हैं। इसे निजी रखें।</string>
@@ -31,7 +31,7 @@
     <string name="iptv_backup_phone_check_tv">भेज दिया गया। पूरा करने के लिए अपने टीवी पर Restore चुनें।</string>
     <string name="iptv_backup_phone_title">Notflix + IPTV बैकअप</string>
     <string name="iptv_backup_phone_save_heading">बैकअप सहेजें</string>
-    <string name="iptv_backup_phone_save_text">इस टीवी का Nuvio सेटअप आपके फ़ोन पर .nptv फ़ाइल के रूप में सहेजता है।</string>
+    <string name="iptv_backup_phone_save_text">इस टीवी का Notflix सेटअप आपके फ़ोन पर .nptv फ़ाइल के रूप में सहेजता है।</string>
     <string name="iptv_backup_phone_save_button">बैकअप फ़ाइल सहेजें</string>
     <string name="iptv_backup_phone_restore_heading">बैकअप रीस्टोर करें</string>
     <string name="iptv_backup_phone_restore_text">टीवी पर भेजने के लिए .nptv फ़ाइल चुनें। जब तक आप टीवी पर पुष्टि नहीं करते, कुछ नहीं बदलता।</string>
@@ -492,7 +492,7 @@
     <string name="iptv_sports_how_early">कितनी जल्दी</string>
     <string name="iptv_sports_how_early_hint">रिमाइंडर कब आता है</string>
     <string name="iptv_sports_auto_switch_game">गेम पर अपने आप जाएँ</string>
-    <string name="iptv_sports_auto_switch_game_hint">जब रिमाइंडर बजता है, तो Nuvio शुरू होने से एक मिनट पहले गेम पर चला जाता है (रद्द करने के लिए 10 सेकंड के साथ)। सिर्फ़ जब Nuvio खुला हो। हर गेम की अपने पेज पर अपनी पसंद पहले आती है</string>
+    <string name="iptv_sports_auto_switch_game_hint">जब रिमाइंडर बजता है, तो Notflix शुरू होने से एक मिनट पहले गेम पर चला जाता है (रद्द करने के लिए 10 सेकंड के साथ)। सिर्फ़ जब Notflix खुला हो। हर गेम की अपने पेज पर अपनी पसंद पहले आती है</string>
     <string name="iptv_sports_scoring_alerts">मेरी टीमों के लिए स्कोरिंग अलर्ट</string>
     <string name="iptv_sports_scoring_alerts_hint">जब आपकी कोई टीम स्कोर करती है तो कोने में एक छोटा कार्ड, और गेम खत्म होने पर अंतिम स्कोर, ऐप में आप जहाँ भी हों</string>
     <string name="iptv_sports_find_channels_again">चैनल फिर से खोजें</string>
@@ -986,9 +986,9 @@
     <string name="iptv_multiview_ok_replace_or_retry">इस पैन को बदलने या फिर कोशिश करने के लिए OK दबाएँ</string>
     <string name="iptv_crash_title_freeze_recovered">फ़िल्म शुरू होने पर फ़्रीज़ ठीक हो गया</string>
     <string name="iptv_crash_title_slow_start">फ़िल्म धीरे शुरू हुई</string>
-    <string name="iptv_crash_title_stopped">Nuvio Launcher बंद हो गया</string>
+    <string name="iptv_crash_title_stopped">Notflix Launcher बंद हो गया</string>
     <string name="iptv_crash_hint_send_report">यह रिपोर्ट भेजने के लिए: अपने फ़ोन को इस टीवी वाले Wi-Fi पर रखें, अपने फ़ोन के कैमरे से कोड स्कैन करें, छोटी रिपोर्ट कॉपी करें पर टैप करें और उसे अपने संदेश में पेस्ट करें। Wi-Fi नहीं है? इसके बजाय इस स्क्रीन की फ़ोटो लें। स्क्रॉल करने के लिए ऊपर/नीचे इस्तेमाल करें।</string>
-    <string name="iptv_crash_page_title">Nuvio Launcher क्रैश रिपोर्ट</string>
+    <string name="iptv_crash_page_title">Notflix Launcher क्रैश रिपोर्ट</string>
     <string name="iptv_crash_restart_app">ऐप फिर से शुरू करें</string>
     <string name="iptv_sports_win_label">जीत</string>
     <string name="iptv_sports_win_chance_short">%1$d%% जीत</string>
@@ -1452,7 +1452,7 @@
     <string name="iptv_sports_region_uk_short">UK</string>
     <string name="iptv_sports_region_us_short">USA</string>
     <string name="iptv_sports_region_au_short">ऑस्ट्रेलिया</string>
-    <string name="iptv_stalker_external_unavailable">Stalker स्ट्रीम अभी सिर्फ़ Nuvio के अंदर चलती हैं। बाहरी प्लेबैक उपलब्ध नहीं है।</string>
+    <string name="iptv_stalker_external_unavailable">Stalker स्ट्रीम अभी सिर्फ़ Notflix के अंदर चलती हैं। बाहरी प्लेबैक उपलब्ध नहीं है।</string>
     <string name="iptv_brand_tagline">Live TV  ·  On Demand  ·  स्ट्रीमिंग</string>
     <string name="iptv_sports_hint_autoplay">लाइव मैच: फ़ुल स्क्रीन में देखने के लिए OK  ·  मैच की जानकारी के लिए OK दबाए रखें</string>
     <string name="iptv_sports_hint_autoplay_rows">लाइव मैच: फ़ुल स्क्रीन में देखने के लिए OK  ·  मैच की जानकारी के लिए OK दबाए रखें  ·  ◀ ▶ पंक्ति में घूमें</string>

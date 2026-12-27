@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="alerts_page_sub">Despre ce vă anunță acest dispozitiv cât timp Nuvio este închis.</string>
+    <string name="alerts_page_sub">Despre ce vă anunță acest dispozitiv cât timp Notflix este închis.</string>
     <string name="alerts_allow">Permiteți notificările</string>
-    <string name="alerts_allow_sub">Nuvio caută noutăți la câteva ore. Aceste alegeri rămân pe acest dispozitiv.</string>
-    <string name="alerts_blocked">Android blochează notificările Nuvio</string>
+    <string name="alerts_allow_sub">Notflix caută noutăți la câteva ore. Aceste alegeri rămân pe acest dispozitiv.</string>
+    <string name="alerts_blocked">Android blochează notificările Notflix</string>
     <string name="alerts_blocked_sub">Deschideți setările Android și permiteți-le acolo.</string>
     <string name="alerts_about">Despre ce să vă anunțe</string>
     <string name="alerts_episodes_sub">Când apare un episod nou al unui serial al cărui clopoțel l-ați activat în Calendar.</string>
@@ -13,7 +13,7 @@
     <string name="alerts_channels_sub">Alegeți despre ce canale doriți să aflați. Fără nicio alegere, sunt toate.</string>
     <string name="alerts_channels_sign_in">Conectați-vă la nuTube pentru a alege canale.</string>
     <string name="alerts_reminders_sub">Emisiuni cu memento și meciuri care urmează să înceapă.</string>
-    <string name="alerts_scores_sub">Goluri și scoruri finale ale echipelor dvs. Pot ajunge cu câteva minute întârziere cât timp Nuvio este închis. Sporturile cu multe puncte, precum baschetul, trimit doar scorul final.</string>
+    <string name="alerts_scores_sub">Goluri și scoruri finale ale echipelor dvs. Pot ajunge cu câteva minute întârziere cât timp Notflix este închis. Sporturile cu multe puncte, precum baschetul, trimit doar scorul final.</string>
     <string name="alerts_scores_hidden">Dezactivat cât timp „Ascunde scorurile” este activ în setările Sport.</string>
     <string name="alerts_recordings">Înregistrări și descărcări</string>
     <string name="alerts_recordings_sub">Când una s-a terminat sau a eșuat.</string>

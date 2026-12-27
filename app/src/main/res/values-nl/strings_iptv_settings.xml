@@ -820,7 +820,7 @@
     <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Wat er in de app zit, de volgorde in het zijmenu en de pagina waarmee de app opent. Een pagina die uit staat, is overal uit."</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"OK zet een pagina aan of uit. De pijlen verplaatsen hem in het menu."</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"Uit: Instellingen verdwijnt uit het zijmenu. Het tandwiel bovenaan Home opent het nog steeds."</string>
-    <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"De dunne lijn tussen de pagina\'s van Nuvio en die van live-tv. Uit: de pagina\'s staan iets dichter bij elkaar."</string>
+    <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"De dunne lijn tussen de pagina\'s van Notflix en die van live-tv. Uit: de pagina\'s staan iets dichter bij elkaar."</string>
     <string name="iptv_side_menu_when_your_shows_new_episodes_and_your_movies">"Wanneer nieuwe afleveringen van je series en je films uitkomen (series waarvan je de bel hebt aangezet, je Bibliotheek en wat je kijkt)"</string>
     <string name="iptv_side_menu_ok_on_an_episode_that_s_in_your">"OK op een aflevering in je gids opent de live-tv-opties (kijken, opnemen, herinneren) of de pagina van de serie"</string>
     <string name="iptv_guide_gear_poster">"Poster"</string>
@@ -917,7 +917,7 @@
     <string name="iptv_settings_pages">"Pagina\'s"</string>
     <string name="iptv_settings_pages_subtitle">"OK zet een pagina aan of uit. De pijltjes verplaatsen hem omhoog of omlaag in het menu. Instellingen blijft altijd onderaan."</string>
     <string name="iptv_settings_line_above_live_tv">"Lijn boven Live TV"</string>
-    <string name="iptv_settings_line_above_live_tv_subtitle">"De dunne lijn tussen de pagina\'s van Nuvio en de Live TV-pagina\'s."</string>
+    <string name="iptv_settings_line_above_live_tv_subtitle">"De dunne lijn tussen de pagina\'s van Notflix en de Live TV-pagina\'s."</string>
     <string name="iptv_settings_shrink_the_menu_to_fit">"Menu laten krimpen om te passen"</string>
     <string name="iptv_settings_shrink_the_menu_to_fit_subtitle">"Als er meer pagina\'s zijn dan op het scherm passen, wordt het menu iets kleiner zodat alles zonder scrollen te zien is. Uit: het menu scrolt."</string>
     <string name="iptv_settings_put_back_the_usual_order">"Zet de gebruikelijke volgorde terug"</string>

@@ -821,7 +821,7 @@
     <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"Τι έχει η εφαρμογή, η σειρά στο πλευρικό μενού και η σελίδα με την οποία ανοίγει. Μια ανενεργή σελίδα είναι ανενεργή παντού."</string>
     <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"Το OK ενεργοποιεί ή απενεργοποιεί μια σελίδα. Τα βέλη τη μετακινούν στο μενού."</string>
     <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"Ανενεργό: οι Ρυθμίσεις φεύγουν από το πλευρικό μενού. Το γρανάζι στην κορυφή της Αρχικής τις ανοίγει ακόμα."</string>
-    <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Η λεπτή γραμμή ανάμεσα στις σελίδες του Nuvio και του Live TV. Ανενεργό: οι σελίδες είναι λίγο πιο κοντά."</string>
+    <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Η λεπτή γραμμή ανάμεσα στις σελίδες του Notflix και του Live TV. Ανενεργό: οι σελίδες είναι λίγο πιο κοντά."</string>
     <string name="iptv_side_menu_when_your_shows_new_episodes_and_your_movies">"Πότε βγαίνουν τα νέα επεισόδια των σειρών σας και οι ταινίες σας (όσα έχουν ενεργό καμπανάκι, η Βιβλιοθήκη σας και ό,τι παρακολουθείτε)"</string>
     <string name="iptv_side_menu_ok_on_an_episode_that_s_in_your">"Το OK σε επεισόδιο που υπάρχει στον οδηγό Live TV ανοίγει τις επιλογές του (προβολή, εγγραφή, υπενθύμιση) ή τη σελίδα της σειράς"</string>
     <string name="iptv_dvr_status_checking">Έλεγχος για διαφημίσεις…</string>
@@ -916,7 +916,7 @@
     <string name="iptv_settings_pages">"Σελίδες"</string>
     <string name="iptv_settings_pages_subtitle">"Το OK ενεργοποιεί ή απενεργοποιεί μια σελίδα. Τα βέλη τη μετακινούν πάνω ή κάτω στο μενού. Οι Ρυθμίσεις μένουν πάντα στο τέλος."</string>
     <string name="iptv_settings_line_above_live_tv">"Γραμμή πάνω από το Live TV"</string>
-    <string name="iptv_settings_line_above_live_tv_subtitle">"Η λεπτή γραμμή ανάμεσα στις σελίδες του Nuvio και στις σελίδες Live TV."</string>
+    <string name="iptv_settings_line_above_live_tv_subtitle">"Η λεπτή γραμμή ανάμεσα στις σελίδες του Notflix και στις σελίδες Live TV."</string>
     <string name="iptv_settings_shrink_the_menu_to_fit">"Σμίκρυνση του μενού για να χωρέσει"</string>
     <string name="iptv_settings_shrink_the_menu_to_fit_subtitle">"Όταν υπάρχουν περισσότερες σελίδες από όσες χωρούν στην οθόνη, το μενού μικραίνει λίγο ώστε να φαίνονται όλα χωρίς κύλιση. Απενεργοποιημένο: το μενού κυλάει."</string>
     <string name="iptv_settings_put_back_the_usual_order">"Επαναφορά της συνηθισμένης σειράς"</string>

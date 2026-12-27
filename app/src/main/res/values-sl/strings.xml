@@ -1756,7 +1756,7 @@
     <string name="autoplay_regex_preset_no_remux_hdr">Brez REMUX/HDR</string>
 
     <!-- Playback settings sections -->
-    <string name="playback_player_internal_desc">Uporabi vgrajeni predvajalnik Nuvio Launcher</string>
+    <string name="playback_player_internal_desc">Uporabi vgrajeni predvajalnik Notflix Launcher</string>
 
     <!-- Player runtime: torrent overlay + tracks -->
     <string name="player_torrent_peer_info">%1$d sejalcev · %2$d vrstnikov</string>
@@ -2108,7 +2108,7 @@
     <string name="appearance_settings_style">"Slog nastavitev"</string>
     <string name="appearance_settings_style_subtitle">"Izberite, kako so prikazani zasloni nastavitev"</string>
     <string name="appearance_launcher_artwork">"Grafika zaganjalnika"</string>
-    <string name="appearance_launcher_artwork_subtitle">"Izberite, kako je Nuvio prikazan na začetnem zaslonu televizorja"</string>
+    <string name="appearance_launcher_artwork_subtitle">"Izberite, kako je Notflix prikazan na začetnem zaslonu televizorja"</string>
     <string name="ambient_mode_title">"Ambientni način"</string>
     <string name="ambient_mode_subtitle">Med mirovanjem televizorja prikazuje grafike iz vaših katalogov ali vaše fotografije</string>
     <string name="ambient_mode_enabled_subtitle">"Po obdobju brez vnosa z daljinca zapolni zaslon z ozadji"</string>
@@ -2133,7 +2133,7 @@
     <string name="appearance_app_icon_launcher_colour_off">"Izklopljeno: beseda LAUNCHER v zagonski animaciji je bela"</string>
     <string name="appearance_app_icon_picker_subtitle">"Vsak slog vsebuje ujemajočo se kvadratno ikono in TV-pasico"</string>
     <string name="appearance_app_icon_confirmation_title">"Spremenim ikono aplikacije?"</string>
-    <string name="appearance_app_icon_confirmation_message">"Sprememba na %1$s bo zaprla Nuvio. Za posodobitev TV-pasice bo morda potreben ponovni zagon naprave. Za nadaljevanje izberite OK."</string>
+    <string name="appearance_app_icon_confirmation_message">"Sprememba na %1$s bo zaprla Notflix. Za posodobitev TV-pasice bo morda potreben ponovni zagon naprave. Za nadaljevanje izberite OK."</string>
     <string name="appearance_app_icon_change_failed">"Ikone in pasice ni bilo mogoče spremeniti. Poskusite znova."</string>
     <string name="appearance_app_icon_original">"Izvirna"</string>
     <string name="appearance_app_icon_emerald">"Smaragdna"</string>
@@ -2161,7 +2161,7 @@
     <string name="update_channel_dialog_subtitle">"Izberite vrsto posodobitev, ki jih želite prejemati"</string>
     <string name="update_channel_stable_description">"Namenjeno vsakodnevni uporabi."</string>
     <string name="update_channel_beta_description">"Zgodnje posodobitve, ki lahko vsebujejo napake, pokvarijo funkcije ali se obnašajo nepričakovano."</string>
-    <string name="support_nuvio_name">"Podprite Nuvio"</string>
+    <string name="support_nuvio_name">"Podprite Notflix"</string>
     <string name="licenses_attributions_section_ui">"KNJIŽNICE UI"</string>
     <string name="licenses_attributions_haze_title">"Haze 1.7.2"</string>
     <string name="licenses_attributions_haze_body">"Uporablja se za učinke zameglitve ozadja. Avtor Chris Banes. Licencirano pod licenco Apache, različica 2.0."</string>
@@ -2184,7 +2184,7 @@
     <string name="settings_tracking_description">"Povežite ponudnike sledenja in izberite, kateri poganja vašo knjižnico in Nadaljuj z ogledom."</string>
     <string name="debrid_section_account">"Računi"</string>
     <string name="tracking_accounts_subtitle">"Povežite in upravljajte storitve sledenja"</string>
-    <string name="tracking_sources_subtitle">"Izberite, od kod Nuvio bere vašo knjižnico in napredek ogleda. Ogledi se beležijo v vse povezane storitve."</string>
+    <string name="tracking_sources_subtitle">"Izberite, od kod Notflix bere vašo knjižnico in napredek ogleda. Ogledi se beležijo v vse povezane storitve."</string>
     <string name="tracking_trakt_features_title">"Funkcije Trakt"</string>
     <string name="tracking_trakt_features_subtitle">"Zgodovina, ocene in priporočila, značilni za Trakt"</string>
     <string name="tracking_simkl_features_title">"Funkcije Simkl"</string>
@@ -2233,8 +2233,8 @@
     <string name="tracking_status_connecting">"Povezovanje"</string>
     <string name="tracking_finish_connection">"Dokončajte odobritev povezave"</string>
     <string name="tracking_connecting_provider">"Vzpostavljanje povezave s storitvijo %1$s …"</string>
-    <string name="tracking_watch_progress_dialog_subtitle">"Izberite storitev, iz katere Nuvio bere nadaljevanje in Nadaljuj z ogledom. Beleženje ostane aktivno za vse povezane storitve."</string>
-    <string name="tracking_library_source_dialog_subtitle">"Izberite storitev, iz katere Nuvio bere vašo knjižnico. Ogledi se beležijo v vse povezane storitve."</string>
+    <string name="tracking_watch_progress_dialog_subtitle">"Izberite storitev, iz katere Notflix bere nadaljevanje in Nadaljuj z ogledom. Beleženje ostane aktivno za vse povezane storitve."</string>
+    <string name="tracking_library_source_dialog_subtitle">"Izberite storitev, iz katere Notflix bere vašo knjižnico. Ogledi se beležijo v vse povezane storitve."</string>
     <string name="tracking_trakt_progress_required">"Na voljo, ko je Trakt vir napredka ogleda"</string>
     <string name="trakt_name">"Trakt"</string>
     <string name="external_auto_next_loading">"Nalaganje naslednje epizode …"</string>
@@ -2268,8 +2268,8 @@
     <string name="settings_usenet_subtitle">"Ponudniki, indekserji, predvajanje in diagnostika"</string>
     <string name="action_switch">"Preklopi"</string>
     <string name="action_back">"Nazaj"</string>
-    <string name="supporter_membership_title">"Podporno članstvo Nuvio"</string>
-    <string name="supporter_membership_description">"Podpora za Nuvio pomaga kriti infrastrukturo in razvoj, osnovna izkušnja pa ostaja brezplačna za vse."</string>
+    <string name="supporter_membership_title">"Podporno članstvo Notflix"</string>
+    <string name="supporter_membership_description">"Podpora za Notflix pomaga kriti infrastrukturo in razvoj, osnovna izkušnja pa ostaja brezplačna za vse."</string>
     <string name="supporter_membership_view">"Prikaži članstvo"</string>
     <string name="supporter_membership_manage">"Upravljaj članstvo"</string>
     <string name="supporter_membership_refresh">"Osveži"</string>
@@ -2285,7 +2285,7 @@
     <string name="profile_avatar_category_supporter">"Podpornik"</string>
     <string name="supporter_membership_tier_supporter_plus">"Podpornik Plus"</string>
     <string name="supporter_membership_connected_title">"Patreon je povezan"</string>
-    <string name="supporter_membership_connected_description">"V tem računu Patreon ni aktivne ravni Nuvio. Oglejte si možnosti ali osvežite po spremembi članstva na Patreonu."</string>
+    <string name="supporter_membership_connected_description">"V tem računu Patreon ni aktivne ravni Notflix. Oglejte si možnosti ali osvežite po spremembi članstva na Patreonu."</string>
     <string name="supporter_membership_scan_support">"Skenirajte za ogled članstva"</string>
     <string name="supporter_membership_scan_support_description">"Odprite stran podpornega članstva v telefonu."</string>
     <string name="supporter_membership_scan_manage">"Skenirajte za upravljanje članstva"</string>
@@ -2293,8 +2293,8 @@
     <string name="cd_membership_qr">"Koda QR strani o članstvu"</string>
     <string name="supporters_level_supporter_plus">"Podpornik+"</string>
     <string name="debug_member_tier_two">"Podpornik+"</string>
-    <string name="supporters_since">"Podpira Nuvio od %1$s"</string>
-    <string name="supporters_since_unknown">"S ponosom podpira Nuvio"</string>
+    <string name="supporters_since">"Podpira Notflix od %1$s"</string>
+    <string name="supporters_since_unknown">"S ponosom podpira Notflix"</string>
     <string name="playback_section_player_title">"Predvajalnik"</string>
     <string name="playback_section_player_title_desc">"Privzeti predvajalnik, notranji pogon in rezerva ob napaki."</string>
     <string name="playback_section_stream_selection">"Izbira vira"</string>
@@ -2333,7 +2333,7 @@
     <string name="autoplay_fallback_next_source_blocked_by_engine_switch">"Za uporabo izklopite samodejno preklapljanje pogona ob napaki pri zagonu."</string>
     <string name="player_error_source_startup_timeout">"Vir se ni zagnal v %1$d sekundah."</string>
     <string name="playback_release_decoder_on_background">"Sprosti dekodirnik v ozadju"</string>
-    <string name="playback_release_decoder_on_background_sub">"Sprosti video dekodirnik, ko gre Nuvio v ozadje. Vklopite, če predvajanje po vrnitvi v aplikacijo odpove zaradi napake dekodirnika. Predvajalnik se ob vrnitvi znova naloži, tudi po ohranjevalniku zaslona"</string>
+    <string name="playback_release_decoder_on_background_sub">"Sprosti video dekodirnik, ko gre Notflix v ozadje. Vklopite, če predvajanje po vrnitvi v aplikacijo odpove zaradi napake dekodirnika. Predvajalnik se ob vrnitvi znova naloži, tudi po ohranjevalniku zaslona"</string>
     <string name="playback_external_forward_subtitles">"Posreduj podnapise zunanjemu predvajalniku"</string>
     <string name="playback_external_forward_subtitles_sub">"Iz dodatkov pridobi podnapise v želenem jeziku in jih posreduje zunanjemu predvajalniku."</string>
     <string name="playback_external_send_skip_segments">"Pošlji časovne oznake uvoda in zaključka"</string>
@@ -2736,7 +2736,7 @@
     <string name="debug_buffer_logs_subtitle">"Občasno zapiše diagnostiko medpomnilnika predvajalnika v logcat (privzeto izklopljeno)"</string>
     <string name="profile_editor_tab_avatar">"Avatar"</string>
     <string name="profile_choose_background">"Izberite ozadje profila"</string>
-    <string name="profile_background_member_note">"URL-je ozadij po meri nastavite v spletni plošči Nuvio."</string>
+    <string name="profile_background_member_note">"URL-je ozadij po meri nastavite v spletni plošči Notflix."</string>
     <string name="profile_background_normal">"Običajno"</string>
     <string name="profile_copy_settings_label">"Kopiraj nastavitve"</string>
     <string name="profile_copy_settings_action">"Kopiraj nastavitve"</string>
@@ -3057,7 +3057,7 @@
     <string name="simkl_visit">"Obiščite Simkl"</string>
     <string name="simkl_sync_info_action">"Kako deluje sinhronizacija"</string>
     <string name="simkl_sync_info_title">"Kako deluje sinhronizacija Simkl"</string>
-    <string name="simkl_sync_info_description">"Nuvio samodejno preveri Simkl največ enkrat na %1$d minut. Spremembe iz drugih aplikacij ali s spletnega mesta Simkl se lahko prikažejo šele po tem času."</string>
+    <string name="simkl_sync_info_description">"Notflix samodejno preveri Simkl največ enkrat na %1$d minut. Spremembe iz drugih aplikacij ali s spletnega mesta Simkl se lahko prikažejo šele po tem času."</string>
     <string name="simkl_sync_info_activity">"Vsaka osvežitev najprej preveri, ali Simkl poroča o spremembah, in prenese le posodobitve. To sledi pravilom API Simkl, zmanjša porabo podatkov in ohranja storitev stabilno."</string>
     <string name="simkl_sync_info_manual">"Spremembe v Nuviu se v Simkl pošljejo takoj. Uporabite Sinhroniziraj zdaj, kadar želite prej preveriti oddaljene spremembe."</string>
     <string name="simkl_sync_info_library_statuses">"Serije na seznamih Zadržano ali Opuščeno v Simklu so skrite iz Nadaljuj z ogledom, dokler so na katerem od njiju."</string>
@@ -3408,7 +3408,7 @@
     <string name="profile_pin_unlock_action">Odkleni</string>
     <string name="subtitle_on">Vklopljeno</string>
     <string name="livetv_guide_filter_unknown_help">V filtrih kanalov vklopite »Vključi neznane jezike«, da se prikažejo prenosi brez oznake jezika.</string>
-    <string name="settings_integrations_subtitle">Vaši računi za sledenje in storitve, s katerimi deluje Nuvio</string>
+    <string name="settings_integrations_subtitle">Vaši računi za sledenje in storitve, s katerimi deluje Notflix</string>
     <string name="profile_subtitle">Upravljajte uporabniške profile za ta račun.</string>
     <string name="profile_title">Profili</string>
     <string name="settings_account_section_subtitle">Stanje računa in sinhronizacije.</string>

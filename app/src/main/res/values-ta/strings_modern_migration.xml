@@ -26,7 +26,7 @@
     <string name="touch_thumbs_sub">மதிப்பீட்டை மாற்ற அல்லது அழிக்க ஒரு தலைப்பைத் தட்டவும்</string>
     <string name="touch_spoiler">ஸ்பாய்லரைக் காட்டத் தட்டவும்.</string>
     <string name="touch_ambient_sub">சிறிது நேரம் தொடாதபோது திரையைப் பின்னணிப் படங்களால் நிரப்பும்</string>
-    <string name="touch_profile_idle_sub">சிறிது நேரம் Nuvio பயன்படுத்தப்படாதபோது சுயவிவரத் தேர்வுக்குத் திரும்பும்.</string>
+    <string name="touch_profile_idle_sub">சிறிது நேரம் Notflix பயன்படுத்தப்படாதபோது சுயவிவரத் தேர்வுக்குத் திரும்பும்.</string>
     <string name="mui_remove_from_top_bar">மேல் பட்டியிலிருந்து நீக்கு</string>
     <string name="mui_unpin_league">%1$s-ஐ பின் நீக்கு</string>
     <string name="mui_stop_following_league">%1$s-ஐப் பின்தொடர்வதை நிறுத்து</string>

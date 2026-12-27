@@ -63,7 +63,7 @@
     <string name="usenet_ranking_unmatched">"Intet navngivet kvalitetsniveau"</string>
     <string name="usenet_ranking_score">"Point"</string>
     <string name="usenet_ranking_import_export">"Importer / eksporter profil"</string>
-    <string name="usenet_ranking_import_hint">"Del indbyggede Nuvio-profiler uden adgangskoder til udbydere eller nøgler til indeksører. Import indlæser en kladde; gennemse og tryk på Gem for at anvende den."</string>
+    <string name="usenet_ranking_import_hint">"Del indbyggede Notflix-profiler uden adgangskoder til udbydere eller nøgler til indeksører. Import indlæser en kladde; gennemse og tryk på Gem for at anvende den."</string>
     <string name="usenet_ranking_imported">"Profilen er importeret som kladde. Brug Eksempel eller Gem for at anvende den."</string>
     <string name="usenet_ranking_all">"Alle betingelser skal matche"</string>
     <string name="usenet_ranking_any">"Mindst én betingelse skal matche"</string>

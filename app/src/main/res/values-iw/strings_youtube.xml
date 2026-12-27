@@ -84,7 +84,7 @@
     <string name="nutube_settings_device_compatibility">"תאימות ניגון"</string>
     <string name="nutube_settings_default_quality">"איכות התחלתית"</string>
     <string name="nutube_settings_volume_offset">"עוצמת הקול"</string>
-    <string name="nutube_settings_makes_nutube_quieter_or_louder_than_the_other">"מאזן את העוצמה של nuTube מול שאר Nuvio. מתחת לאפס חלש יותר."</string>
+    <string name="nutube_settings_makes_nutube_quieter_or_louder_than_the_other">"מאזן את העוצמה של nuTube מול שאר Notflix. מתחת לאפס חלש יותר."</string>
     <string name="nutube_settings_dearrow">"DeArrow"</string>
     <string name="nutube_settings_community_written_titles_and_thumbnails_in_place_of">"מחליף כותרות ותמונות קליקבייט באלה שכתבו צופים אחרים. חל בטעינת העמוד הבאה."</string>
     <string name="nutube_settings_better_titles">"כותרות כנות"</string>

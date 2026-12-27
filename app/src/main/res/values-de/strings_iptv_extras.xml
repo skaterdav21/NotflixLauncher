@@ -492,7 +492,7 @@
     <string name="iptv_sports_how_early">Wie früh</string>
     <string name="iptv_sports_how_early_hint">Wann die Erinnerung erscheint</string>
     <string name="iptv_sports_auto_switch_game">Automatisch zum Spiel wechseln</string>
-    <string name="iptv_sports_auto_switch_game_hint">Wenn eine Erinnerung auslöst, wechselt Nuvio eine Minute vor Beginn zum Spiel (mit 10 Sekunden zum Abbrechen). Nur solange Nuvio geöffnet ist. Die eigene Wahl jedes Spiels auf seiner Seite gilt zuerst</string>
+    <string name="iptv_sports_auto_switch_game_hint">Wenn eine Erinnerung auslöst, wechselt Notflix eine Minute vor Beginn zum Spiel (mit 10 Sekunden zum Abbrechen). Nur solange Notflix geöffnet ist. Die eigene Wahl jedes Spiels auf seiner Seite gilt zuerst</string>
     <string name="iptv_sports_scoring_alerts">Tor-Alarme für meine Teams</string>
     <string name="iptv_sports_scoring_alerts_hint">Eine kleine Karte in der Ecke, wenn eines deiner Teams trifft, und der Endstand, wenn das Spiel endet, wo du auch in der App bist</string>
     <string name="iptv_sports_find_channels_again">Sender erneut suchen</string>
@@ -986,9 +986,9 @@
     <string name="iptv_multiview_ok_replace_or_retry">OK zum Ersetzen oder erneuten Versuchen dieses Bereichs</string>
     <string name="iptv_crash_title_freeze_recovered">Eingefrorener Filmstart wiederhergestellt</string>
     <string name="iptv_crash_title_slow_start">Langsamer Filmstart</string>
-    <string name="iptv_crash_title_stopped">Nuvio Launcher beendet</string>
+    <string name="iptv_crash_title_stopped">Notflix Launcher beendet</string>
     <string name="iptv_crash_hint_send_report">So sendest du diesen Bericht: Verbinde dein Handy mit demselben WLAN wie diesen TV, scanne den Code mit der Kamera deines Handys, tippe auf „Kurzen Bericht kopieren“ und füge ihn in deine Nachricht ein. Kein WLAN? Mach stattdessen ein Foto von diesem Bildschirm. Mit Hoch/Runter scrollen.</string>
-    <string name="iptv_crash_page_title">Nuvio Launcher-Absturzbericht</string>
+    <string name="iptv_crash_page_title">Notflix Launcher-Absturzbericht</string>
     <string name="iptv_crash_restart_app">App neu starten</string>
     <string name="iptv_sports_win_label">SIEG</string>
     <string name="iptv_sports_win_chance_short">%1$d%% Sieg</string>
@@ -1452,7 +1452,7 @@
     <string name="iptv_sports_region_uk_short">UK</string>
     <string name="iptv_sports_region_us_short">USA</string>
     <string name="iptv_sports_region_au_short">Australien</string>
-    <string name="iptv_stalker_external_unavailable">Stalker-Streams spielen derzeit nur in Nuvio. Externe Wiedergabe ist nicht verfügbar.</string>
+    <string name="iptv_stalker_external_unavailable">Stalker-Streams spielen derzeit nur in Notflix. Externe Wiedergabe ist nicht verfügbar.</string>
     <string name="iptv_brand_tagline">Live TV  ·  On Demand  ·  Streaming</string>
     <string name="iptv_sports_hint_autoplay">Live-Spiele  ·  OK: im Vollbild ansehen  ·  OK halten: Spielinfo</string>
     <string name="iptv_sports_hint_autoplay_rows">Live-Spiele  ·  OK: im Vollbild ansehen  ·  OK halten: Spielinfo  ·  ◀ ▶ durch eine Zeile</string>

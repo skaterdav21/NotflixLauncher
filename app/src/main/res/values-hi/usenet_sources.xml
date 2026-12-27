@@ -68,7 +68,7 @@
     <string name="usenet_addon_name_template">"नतीजा लेबल टेम्पलेट"</string>
     <string name="usenet_addon_name_insert_variable">"वेरिएबल डालें"</string>
     <string name="usenet_addon_name_preview">"उदाहरण प्रीव्यू: %1$s"</string>
-    <string name="usenet_indexer_variable_custom_name">"Nuvio में आपका डाला नाम"</string>
+    <string name="usenet_indexer_variable_custom_name">"Notflix में आपका डाला नाम"</string>
     <string name="usenet_indexer_variable_name">"इंडेक्सर या NZBHydra2 का बताया नाम"</string>
     <string name="usenet_indexer_variable_aggregator">"जब नतीजा NZBHydra2 ने दिया हो तो NZBHydra2"</string>
     <string name="usenet_indexer_variable_host">"इंडेक्सर या एग्रीगेटर का होस्टनेम"</string>
@@ -194,9 +194,9 @@
     <string name="usenet_sources_save_error">"Usenet सोर्स लोड या सेव नहीं हो सके। डिवाइस स्टोरेज जाँचें और फिर कोशिश करें।"</string>
     <string name="usenet_user_agent">"User-Agent"</string>
     <string name="usenet_search_user_agent">"खोज/API User-Agent"</string>
-    <string name="usenet_search_user_agent_description">"इंडेक्सर खोज, क्षमता जाँच और कनेक्शन टेस्ट में Nuvio अपना क्या नाम बताता है। इसे तभी बदलें जब कोई इंडेक्सर अलग माँगे।"</string>
+    <string name="usenet_search_user_agent_description">"इंडेक्सर खोज, क्षमता जाँच और कनेक्शन टेस्ट में Notflix अपना क्या नाम बताता है। इसे तभी बदलें जब कोई इंडेक्सर अलग माँगे।"</string>
     <string name="usenet_download_user_agent">"NZB डाउनलोड User-Agent"</string>
-    <string name="usenet_download_user_agent_description">"NZB डाउनलोड (ग्रैब) करते समय Nuvio अपना क्या नाम बताता है। इंडेक्सर या ऐड-ऑन का अपना User-Agent प्राथमिक होता है। इसे तभी बदलें जब कोई इंडेक्सर अलग माँगे।"</string>
+    <string name="usenet_download_user_agent_description">"NZB डाउनलोड (ग्रैब) करते समय Notflix अपना क्या नाम बताता है। इंडेक्सर या ऐड-ऑन का अपना User-Agent प्राथमिक होता है। इसे तभी बदलें जब कोई इंडेक्सर अलग माँगे।"</string>
     <string name="usenet_user_agent_default">"%1$s (डिफ़ॉल्ट)"</string>
     <string name="usenet_user_agent_invalid">"एक पंक्ति में सादा टेक्स्ट, 256 अक्षरों तक।"</string>
     <string name="usenet_user_agent_global">"वैश्विक सेटिंग (%1$s)"</string>

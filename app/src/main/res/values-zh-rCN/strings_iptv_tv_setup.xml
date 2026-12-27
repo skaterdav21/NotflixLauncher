@@ -73,7 +73,7 @@
     <string name="load_before_play_title">播放前加载</string>
     <string name="load_before_play_sub">打开影片页面时先加载所选视频的前几秒，按下播放后能更快开始。即使不播放也会用掉一些流量。从不使用移动数据。</string>
     <string name="switch_sources_that_stop_title">"切换频繁停顿的片源"</string>
-    <string name="switch_sources_that_stop_sub">"观看时如果片源卡住或频繁停顿，Nuvio 会测试其他片源，并用更快的片源从同一位置继续播放。如果片源是你自己选的，会先询问。"</string>
+    <string name="switch_sources_that_stop_sub">"观看时如果片源卡住或频繁停顿，Notflix 会测试其他片源，并用更快的片源从同一位置继续播放。如果片源是你自己选的，会先询问。"</string>
     <string name="source_stops_title">"此片源频繁停顿"</string>
     <string name="source_stops_body">"加载速度不够快。换一个片源也许能从同一位置更流畅地播放。"</string>
     <string name="source_stopped_switched">"上一个片源频繁停顿，正在播放另一个。"</string>

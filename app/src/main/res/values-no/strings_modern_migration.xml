@@ -26,7 +26,7 @@
     <string name="touch_thumbs_sub">Trykk på en tittel for å endre eller fjerne vurderingen</string>
     <string name="touch_spoiler">Trykk for å vise spoileren.</string>
     <string name="touch_ambient_sub">Fyller skjermen med bakgrunner når den ikke er rørt på en stund</string>
-    <string name="touch_profile_idle_sub">Går tilbake til profilvalget når Nuvio ikke er brukt på en stund.</string>
+    <string name="touch_profile_idle_sub">Går tilbake til profilvalget når Notflix ikke er brukt på en stund.</string>
     <string name="mui_remove_from_top_bar">Fjern fra øverste linje</string>
     <string name="mui_unpin_league">Løsne %1$s</string>
     <string name="mui_stop_following_league">Slutt å følge %1$s</string>

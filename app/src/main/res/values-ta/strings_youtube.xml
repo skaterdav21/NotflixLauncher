@@ -78,7 +78,7 @@
     <string name="nutube_settings_device_compatibility">"இயக்க இணக்கத்தன்மை"</string>
     <string name="nutube_settings_default_quality">"தொடக்கத் தரம்"</string>
     <string name="nutube_settings_volume_offset">"ஒலிச் சீரமைப்பு"</string>
-    <string name="nutube_settings_makes_nutube_quieter_or_louder_than_the_other">"nuTube-இன் ஒலியளவை Nuvio-இன் மற்ற பகுதிகளுடன் சமப்படுத்தும். பூஜ்ஜியத்திற்குக் கீழே மென்மையாகும்."</string>
+    <string name="nutube_settings_makes_nutube_quieter_or_louder_than_the_other">"nuTube-இன் ஒலியளவை Notflix-இன் மற்ற பகுதிகளுடன் சமப்படுத்தும். பூஜ்ஜியத்திற்குக் கீழே மென்மையாகும்."</string>
     <string name="nutube_settings_dearrow">"DeArrow"</string>
     <string name="nutube_settings_community_written_titles_and_thumbnails_in_place_of">"கிளிக்பைட்டுக்குப் பதில் மற்ற பார்வையாளர்கள் எழுதிய தலைப்புகளையும் படங்களையும் காட்டும். பக்கம் அடுத்த முறை ஏற்றும்போது பொருந்தும்."</string>
     <string name="nutube_settings_better_titles">"நேர்மையான தலைப்புகள்"</string>

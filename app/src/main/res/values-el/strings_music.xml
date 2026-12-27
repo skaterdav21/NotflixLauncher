@@ -178,7 +178,7 @@
     <string name="music_p2_nothing_downloaded_yet">"Καμία λήψη ακόμη"</string>
     <string name="music_p2_nothing_to_play">"Τίποτα προς αναπαραγωγή"</string>
     <string name="music_p2_now_playing">"ΠΑΙΖΕΙ ΤΩΡΑ"</string>
-    <string name="music_p2_nuvio_needs_permission_to_read">"Το Nuvio χρειάζεται άδεια για να διαβάζει αρχεία μουσικής σε αυτή τη συσκευή και σε μονάδες USB."</string>
+    <string name="music_p2_nuvio_needs_permission_to_read">"Το Notflix χρειάζεται άδεια για να διαβάζει αρχεία μουσικής σε αυτή τη συσκευή και σε μονάδες USB."</string>
     <string name="music_p2_offline">"ΕΚΤΟΣ ΣΥΝΔΕΣΗΣ"</string>
     <string name="music_p2_on_your_computer_open">"Στον υπολογιστή σας, ανοίξτε:"</string>
     <string name="music_p2_open_album">"Άνοιγμα άλμπουμ"</string>
@@ -221,7 +221,7 @@
     <string name="music_p2_transfer_to_a_computer">"Μεταφορά σε υπολογιστή"</string>
     <string name="music_p2_upload">"Μεταφόρτωση"</string>
     <string name="music_p2_upload_local_music">"Μεταφόρτωση τοπικής μουσικής"</string>
-    <string name="music_p2_uploads_local_tracks_to_a">"Ανεβάζει τα τοπικά κομμάτια σε φάκελο «Nuvio Music» στο δικό σας Drive."</string>
+    <string name="music_p2_uploads_local_tracks_to_a">"Ανεβάζει τα τοπικά κομμάτια σε φάκελο «Notflix Music» στο δικό σας Drive."</string>
     <string name="music_p2_waiting">"Αναμονή…"</string>
     <string name="music_p2_waiting_for_wi_fi_downloads">"Αναμονή Wi-Fi. Οι λήψεις συνεχίζονται σε δίκτυο χωρίς ογκοχρέωση."</string>
     <string name="music_p2_working">"Σε εξέλιξη…"</string>
@@ -263,7 +263,7 @@
     <string name="music_sources_is_off">"Το %1$s είναι ανενεργό."</string>
     <string name="music_sources_prefer_off_subtitle">"Παίζει πρώτα το YouTube· τα πρόσθετα χρησιμοποιούνται μόνο στα αποτελέσματα αναζήτησης."</string>
     <string name="music_sources_added_count">"Προστέθηκαν %1$d"</string>
-    <string name="music_sources_prefer_help">"Όταν ξεκινά ένα κομμάτι YouTube, το Nuvio ψάχνει ίδιο τίτλο, καλλιτέχνη και διάρκεια στα πρόσθετά σας. Χωρίς σίγουρη αντιστοιχία, παίζει κανονικά το YouTube."</string>
+    <string name="music_sources_prefer_help">"Όταν ξεκινά ένα κομμάτι YouTube, το Notflix ψάχνει ίδιο τίτλο, καλλιτέχνη και διάρκεια στα πρόσθετά σας. Χωρίς σίγουρη αντιστοιχία, παίζει κανονικά το YouTube."</string>
     <string name="music_sources_lossless_only">"Η πηγή χρησιμοποιείται μόνο σε έξοδο με υποστήριξη lossless."</string>
     <string name="music_sources_paste_url_first">"Επικολλήστε πρώτα το URL του πρόσθετου."</string>
     <string name="music_sources_substitution_off">"Η υποκατάσταση από πρόσθετα είναι ανενεργή."</string>
@@ -412,7 +412,7 @@
     <string name="music_spotify_cursor_off_hint">"Ο δείκτης είναι ανενεργός. Πατήστε Πίσω ή Ακύρωση."</string>
     <string name="music_spotify_dpad_hint">"Τα βέλη κινούν τον δείκτη · OK για κλικ · Πίσω για απόκρυψη"</string>
     <string name="music_spotify_waiting">"Αναμονή σύνδεσης στο Spotify."</string>
-    <string name="music_share_page_title">"Nuvio Music"</string>
+    <string name="music_share_page_title">"Notflix Music"</string>
     <string name="music_share_download_all">"Λήψη όλων (.zip)"</string>
     <string name="music_share_footer">"Μόνο συσκευές σε αυτό το δίκτυο μπορούν να ανοίξουν τη σελίδα. Διακόψτε την κοινή χρήση από την TV για να κλείσει."</string>
     <plurals name="music_share_track_count">
@@ -466,7 +466,7 @@
     <string name="music_drive_connect_first">"Συνδέστε πρώτα το Google Drive."</string>
     <string name="music_drive_no_local">"Δεν υπάρχει τοπική μουσική για μεταφόρτωση."</string>
     <string name="music_drive_expired">"Η πρόσβαση στο Google Drive έληξε. Συνδεθείτε ξανά."</string>
-    <string name="music_drive_folder_failed">"Δεν ήταν δυνατή η δημιουργία του φακέλου Nuvio Music στο Drive."</string>
+    <string name="music_drive_folder_failed">"Δεν ήταν δυνατή η δημιουργία του φακέλου Notflix Music στο Drive."</string>
     <string name="music_drive_upload_failed">"Μεταφορτώθηκαν %1$d κομμάτια· %2$d απέτυχαν."</string>
     <string name="music_drive_already_there">"Όλα υπάρχουν ήδη στο Drive (%1$d ήδη εκεί)."</string>
     <string name="music_drive_uploaded">"Μεταφορτώθηκαν %1$d κομμάτια στο Google Drive."</string>
@@ -482,7 +482,7 @@
     <string name="music_party_notification_title">"Το πάρτι ξεκίνησε"</string>
     <string name="music_party_notification_text">"Οι καλεσμένοι μπορούν να προσθέτουν τραγούδια από τη σελίδα του πάρτι."</string>
     <string name="music_playback_channel_name">"Αναπαραγωγή μουσικής"</string>
-    <string name="music_playback_channel_description">"Στοιχεία ελέγχου για τη μουσική που παίζει στο Nuvio"</string>
+    <string name="music_playback_channel_description">"Στοιχεία ελέγχου για τη μουσική που παίζει στο Notflix"</string>
     <string name="music_search_songs">"Τραγούδια"</string>
     <string name="music_search_videos">"Βίντεο"</string>
     <string name="music_search_artists">"Καλλιτέχνες"</string>
@@ -497,8 +497,8 @@
     <string name="music_optional">"προαιρετικό"</string>
     <string name="music_err_addon_manifest">Δεν ήταν δυνατή η ανάγνωση του manifest του πρόσθετου.</string>
     <string name="music_err_addon_url">Αυτό δεν είναι έγκυρο URL πρόσθετου.</string>
-    <string name="music_err_addon_bitchord">Αυτό το πρόσθετο απαιτεί επαλήθευση με την εφαρμογή BitChord, κάτι που το Nuvio δεν μπορεί να παρέχει.</string>
-    <string name="music_err_addon_signin">Αυτό το πρόσθετο ζητά σύνδεση που το Nuvio δεν υποστηρίζει ακόμη.</string>
+    <string name="music_err_addon_bitchord">Αυτό το πρόσθετο απαιτεί επαλήθευση με την εφαρμογή BitChord, κάτι που το Notflix δεν μπορεί να παρέχει.</string>
+    <string name="music_err_addon_signin">Αυτό το πρόσθετο ζητά σύνδεση που το Notflix δεν υποστηρίζει ακόμη.</string>
     <string name="music_err_addon_no_track">Αυτό το πρόσθετο δεν έχει το κομμάτι.</string>
     <string name="music_err_addon_rate">Αυτό το πρόσθετο περιορίζει τα αιτήματα. Δοκιμάστε ξανά σε λίγο.</string>
     <string name="music_err_addon_http">Το πρόσθετο επέστρεψε HTTP %1$s.</string>

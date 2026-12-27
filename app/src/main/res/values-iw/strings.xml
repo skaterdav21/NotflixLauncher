@@ -3436,7 +3436,7 @@
     <string name="vod_downloads_title">"הורדות"</string>
     <string name="youtube_continue_unavailable">"לא ניתן לפתוח כעת את סרטון ה-YouTube הזה."</string>
     <string name="youtube_settings_continue_watching_on_home">"המשך צפייה במסך הבית"</string>
-    <string name="youtube_settings_continue_watching_on_home_desc">"הצגת סרטונים שהתחלתם בעמוד YouTube בשורה משלהם במסך הבית של Nuvio."</string>
+    <string name="youtube_settings_continue_watching_on_home_desc">"הצגת סרטונים שהתחלתם בעמוד YouTube בשורה משלהם במסך הבית של Notflix."</string>
     <string name="ambient_mode_music_subtitle">"אפשור שומר המסך בזמן שמוזיקה מתנגנת ברקע"</string>
     <string name="ambient_mode_music_title">"שומר מסך בזמן מוזיקה"</string>
     <string name="youtube_continue_watching">"המשך צפייה - nuTube"</string>
@@ -3476,7 +3476,7 @@
     <string name="profile_pin_unlock_action">ביטול נעילה</string>
     <string name="subtitle_on">פועל</string>
     <string name="livetv_guide_filter_unknown_help">הפעילו את ״כלילת שפות לא ידועות״ במסנני הערוצים כדי להציג שידורים בלי תווית שפה.</string>
-    <string name="settings_integrations_subtitle">חשבונות המעקב שלכם והשירותים ש-Nuvio עובד איתם</string>
+    <string name="settings_integrations_subtitle">חשבונות המעקב שלכם והשירותים ש-Notflix עובד איתם</string>
     <string name="profile_subtitle">ניהול פרופילי המשתמש שבחשבון זה</string>
     <string name="profile_title">פרופילים</string>
     <string name="settings_account_section_subtitle">חשבון וסטטוס סנכרון</string>

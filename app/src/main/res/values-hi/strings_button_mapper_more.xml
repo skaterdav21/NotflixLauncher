@@ -18,7 +18,7 @@
     <string name="button_mapper_x_open_app">"%1$s खोलें"</string>
     <string name="button_mapper_x_open_app_missing">"%1$s खोलें (इंस्टॉल नहीं है)"</string>
     <string name="button_mapper_x_available_globally">"हर जगह उपलब्ध"</string>
-    <string name="button_mapper_x_available_in_nuvio">"Nuvio में उपलब्ध"</string>
+    <string name="button_mapper_x_available_in_nuvio">"Notflix में उपलब्ध"</string>
     <string name="button_mapper_x_unverified_remote">"इस रिमोट पर जाँचा नहीं गया"</string>
     <string name="button_mapper_x_system_reserved">"सिस्टम के लिए आरक्षित"</string>
     <string name="button_mapper_x_cat_navigation">"नेविगेशन"</string>
@@ -32,12 +32,12 @@
     <string name="button_mapper_x_configure">"%1$s कॉन्फ़िगर करें"</string>
     <string name="button_mapper_x_key_code_category">"की कोड: %1$s • श्रेणी: %2$s"</string>
     <string name="button_mapper_x_status">"स्थिति: %1$s"</string>
-    <string name="button_mapper_x_availability">"Nuvio में उपलब्ध: %1$s • हर जगह उपलब्ध: %2$s"</string>
+    <string name="button_mapper_x_availability">"Notflix में उपलब्ध: %1$s • हर जगह उपलब्ध: %2$s"</string>
     <string name="button_mapper_x_needs_support">"सुलभता / फ़र्मवेयर सपोर्ट ज़रूरी है"</string>
     <string name="button_mapper_x_save_assignments">"%1$s के असाइनमेंट बटन मैपर में सहेजें"</string>
     <string name="button_mapper_x_key_code">"की कोड %1$d"</string>
     <string name="button_mapper_x_reset_to_default">"डिफ़ॉल्ट पर रीसेट करें (%1$s)"</string>
-    <string name="button_mapper_x_sec_nuvio_navigation">"Nuvio नेविगेशन"</string>
+    <string name="button_mapper_x_sec_nuvio_navigation">"Notflix नेविगेशन"</string>
     <string name="button_mapper_x_sec_launcher">"लॉन्चर"</string>
     <string name="button_mapper_x_sec_applications">"ऐप्लिकेशन"</string>
     <string name="button_mapper_x_currently_selected">"अभी चुना गया: %1$s"</string>
@@ -53,9 +53,9 @@
     <string name="button_mapper_x_mapper_disabled">"मैपर बंद है"</string>
     <string name="button_mapper_x_factory_default">"फ़ैक्टरी डिफ़ॉल्ट"</string>
     <string name="button_mapper_x_single_double_long">"एक बार: %1$s • दो बार: %2$s • देर तक: %3$s"</string>
-    <string name="button_mapper_x_scope_both">"Nuvio में और हर जगह"</string>
-    <string name="button_mapper_x_scope_foreground">"सिर्फ़ जब Nuvio खुला हो"</string>
-    <string name="button_mapper_x_scope_global">"सिर्फ़ Nuvio के बाहर (हर जगह)"</string>
+    <string name="button_mapper_x_scope_both">"Notflix में और हर जगह"</string>
+    <string name="button_mapper_x_scope_foreground">"सिर्फ़ जब Notflix खुला हो"</string>
+    <string name="button_mapper_x_scope_global">"सिर्फ़ Notflix के बाहर (हर जगह)"</string>
     <string name="button_mapper_x_edit_title">"%1$s संपादित करें"</string>
     <string name="button_mapper_x_key_code_badge">"की कोड %1$d • %2$s"</string>
     <string name="button_mapper_x_cycle">"बारी-बारी से बदलें"</string>

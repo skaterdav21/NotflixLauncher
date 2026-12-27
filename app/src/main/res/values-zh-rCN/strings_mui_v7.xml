@@ -23,7 +23,7 @@
     <string name="mui7_delete_group">删除分组</string>
     <string name="mui7_delete_group_q">删除“%1$s”？其中的频道仍保留在各自的播放列表中。</string>
     <string name="mui7_favorite">收藏</string>
-    <string name="mui7_find_nuvio">在 Nuvio 中查找并播放</string>
+    <string name="mui7_find_nuvio">在 Notflix 中查找并播放</string>
     <string name="mui7_group_dupes">合并重复频道</string>
     <string name="mui7_hidden">已隐藏</string>
     <string name="mui7_hide_group">隐藏分组“%1$s”</string>

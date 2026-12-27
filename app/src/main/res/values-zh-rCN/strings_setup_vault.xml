@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="setup_vault_about">让您所有设备上的 Nuvio 设置保持一致。设置在保存前会在此设备上加密，只有您自己的设备能打开。其他任何人都无法读取，包括我们。</string>
+    <string name="setup_vault_about">让您所有设备上的 Notflix 设置保持一致。设置在保存前会在此设备上加密，只有您自己的设备能打开。其他任何人都无法读取，包括我们。</string>
     <string name="setup_vault_needs_nuvio">请先登录 Nuvio，以便找到您保存的设置。</string>
     <string name="setup_vault_join_title">批准此设备</string>
     <string name="setup_vault_join_body">在已同步的设备上打开“设置”，再打开“%1$s”，然后选择“%2$s”。</string>

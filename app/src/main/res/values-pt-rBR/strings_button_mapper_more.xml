@@ -17,7 +17,7 @@
     <string name="button_mapper_x_open_app">"Abrir %1$s"</string>
     <string name="button_mapper_x_open_app_missing">"Abrir %1$s (não instalado)"</string>
     <string name="button_mapper_x_available_globally">"Disponível em todo o sistema"</string>
-    <string name="button_mapper_x_available_in_nuvio">"Disponível no Nuvio"</string>
+    <string name="button_mapper_x_available_in_nuvio">"Disponível no Notflix"</string>
     <string name="button_mapper_x_unverified_remote">"Não verificado neste controle"</string>
     <string name="button_mapper_x_system_reserved">"Reservado pelo sistema"</string>
     <string name="button_mapper_x_cat_navigation">"Navegação"</string>
@@ -31,12 +31,12 @@
     <string name="button_mapper_x_configure">"Configurar %1$s"</string>
     <string name="button_mapper_x_key_code_category">"Código da tecla: %1$s • Categoria: %2$s"</string>
     <string name="button_mapper_x_status">"Status: %1$s"</string>
-    <string name="button_mapper_x_availability">"Disponível no Nuvio: %1$s • Em todo o sistema: %2$s"</string>
+    <string name="button_mapper_x_availability">"Disponível no Notflix: %1$s • Em todo o sistema: %2$s"</string>
     <string name="button_mapper_x_needs_support">"Requer acessibilidade ou suporte do firmware"</string>
     <string name="button_mapper_x_save_assignments">"Salvar as atribuições de %1$s no mapeador de botões"</string>
     <string name="button_mapper_x_key_code">"Tecla %1$d"</string>
     <string name="button_mapper_x_reset_to_default">"Restaurar o padrão (%1$s)"</string>
-    <string name="button_mapper_x_sec_nuvio_navigation">"Navegação do Nuvio"</string>
+    <string name="button_mapper_x_sec_nuvio_navigation">"Navegação do Notflix"</string>
     <string name="button_mapper_x_sec_launcher">"Launcher"</string>
     <string name="button_mapper_x_sec_applications">"Aplicativos"</string>
     <string name="button_mapper_x_currently_selected">"Selecionado agora: %1$s"</string>
@@ -52,9 +52,9 @@
     <string name="button_mapper_x_mapper_disabled">"Mapeador desativado"</string>
     <string name="button_mapper_x_factory_default">"Padrão de fábrica"</string>
     <string name="button_mapper_x_single_double_long">"Um toque: %1$s • Dois toques: %2$s • Segurar: %3$s"</string>
-    <string name="button_mapper_x_scope_both">"No Nuvio e em todo o sistema"</string>
-    <string name="button_mapper_x_scope_foreground">"Só com o Nuvio aberto"</string>
-    <string name="button_mapper_x_scope_global">"Só fora do Nuvio (global)"</string>
+    <string name="button_mapper_x_scope_both">"No Notflix e em todo o sistema"</string>
+    <string name="button_mapper_x_scope_foreground">"Só com o Notflix aberto"</string>
+    <string name="button_mapper_x_scope_global">"Só fora do Notflix (global)"</string>
     <string name="button_mapper_x_edit_title">"Editar %1$s"</string>
     <string name="button_mapper_x_key_code_badge">"Tecla %1$d • %2$s"</string>
     <string name="button_mapper_x_cycle">"Alternar"</string>

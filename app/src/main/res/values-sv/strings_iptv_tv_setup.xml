@@ -75,7 +75,7 @@
     <string name="load_before_play_title">Ladda före uppspelning</string>
     <string name="load_before_play_sub">Laddar de första sekunderna av den valda videon medan titelsidan är öppen, så att den startar snabbare när du trycker på Spela upp. Använder lite data även om du inte spelar upp den. Aldrig via mobildata.</string>
     <string name="switch_sources_that_stop_title">"Byt källor som hela tiden stannar"</string>
-    <string name="switch_sources_that_stop_sub">"Om en källa hänger sig eller hela tiden stannar medan du tittar testar Nuvio andra och fortsätter med en snabbare från samma ställe. Har du valt källan själv frågar den först."</string>
+    <string name="switch_sources_that_stop_sub">"Om en källa hänger sig eller hela tiden stannar medan du tittar testar Notflix andra och fortsätter med en snabbare från samma ställe. Har du valt källan själv frågar den först."</string>
     <string name="source_stops_title">"Den här källan stannar hela tiden"</string>
     <string name="source_stops_body">"Den laddas inte tillräckligt snabbt. En annan källa kan spela jämnare, från samma ställe."</string>
     <string name="source_stopped_switched">"Den förra källan stannade hela tiden. Spelar en annan."</string>

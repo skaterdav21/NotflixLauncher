@@ -21,7 +21,7 @@
     <string name="button_mapper_x_open_app">"%1$s openen"</string>
     <string name="button_mapper_x_open_app_missing">"%1$s openen (niet geïnstalleerd)"</string>
     <string name="button_mapper_x_available_globally">"Overal beschikbaar"</string>
-    <string name="button_mapper_x_available_in_nuvio">"Beschikbaar in Nuvio"</string>
+    <string name="button_mapper_x_available_in_nuvio">"Beschikbaar in Notflix"</string>
     <string name="button_mapper_x_unverified_remote">"Niet gecontroleerd op deze afstandsbediening"</string>
     <string name="button_mapper_x_system_reserved">"Gereserveerd door het systeem"</string>
     <string name="button_mapper_x_cat_navigation">"Navigatie"</string>
@@ -35,12 +35,12 @@
     <string name="button_mapper_x_configure">"%1$s instellen"</string>
     <string name="button_mapper_x_key_code_category">"Toetscode: %1$s • Categorie: %2$s"</string>
     <string name="button_mapper_x_status">"Status: %1$s"</string>
-    <string name="button_mapper_x_availability">"Beschikbaar in Nuvio: %1$s • Overal beschikbaar: %2$s"</string>
+    <string name="button_mapper_x_availability">"Beschikbaar in Notflix: %1$s • Overal beschikbaar: %2$s"</string>
     <string name="button_mapper_x_needs_support">"Vereist toegankelijkheid / ondersteuning in de firmware"</string>
     <string name="button_mapper_x_save_assignments">"Toewijzingen van %1$s opslaan in Knoppen toewijzen"</string>
     <string name="button_mapper_x_key_code">"Toetscode %1$d"</string>
     <string name="button_mapper_x_reset_to_default">"Standaard herstellen (%1$s)"</string>
-    <string name="button_mapper_x_sec_nuvio_navigation">"Nuvio-navigatie"</string>
+    <string name="button_mapper_x_sec_nuvio_navigation">"Notflix-navigatie"</string>
     <string name="button_mapper_x_sec_launcher">"Launcher"</string>
     <string name="button_mapper_x_sec_applications">"Apps"</string>
     <string name="button_mapper_x_currently_selected">"Nu geselecteerd: %1$s"</string>
@@ -56,9 +56,9 @@
     <string name="button_mapper_x_mapper_disabled">"Toewijzing uitgeschakeld"</string>
     <string name="button_mapper_x_factory_default">"Fabrieksinstelling"</string>
     <string name="button_mapper_x_single_double_long">"Eén keer: %1$s • Dubbel: %2$s • Lang: %3$s"</string>
-    <string name="button_mapper_x_scope_both">"In Nuvio en overal"</string>
-    <string name="button_mapper_x_scope_foreground">"Alleen als Nuvio open is"</string>
-    <string name="button_mapper_x_scope_global">"Alleen buiten Nuvio (overal)"</string>
+    <string name="button_mapper_x_scope_both">"In Notflix en overal"</string>
+    <string name="button_mapper_x_scope_foreground">"Alleen als Notflix open is"</string>
+    <string name="button_mapper_x_scope_global">"Alleen buiten Notflix (overal)"</string>
     <string name="button_mapper_x_edit_title">"%1$s bewerken"</string>
     <string name="button_mapper_x_key_code_badge">"Toetscode %1$d • %2$s"</string>
     <string name="button_mapper_x_cycle">"Wisselen"</string>

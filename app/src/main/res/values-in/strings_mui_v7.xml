@@ -23,7 +23,7 @@
     <string name="mui7_delete_group">Hapus grup</string>
     <string name="mui7_delete_group_q">Hapus “%1$s”? Channelnya tetap ada di playlist masing-masing.</string>
     <string name="mui7_favorite">Favorit</string>
-    <string name="mui7_find_nuvio">Cari dan putar di Nuvio</string>
+    <string name="mui7_find_nuvio">Cari dan putar di Notflix</string>
     <string name="mui7_group_dupes">Kelompokkan channel duplikat</string>
     <string name="mui7_hidden">Tersembunyi</string>
     <string name="mui7_hide_group">Sembunyikan grup “%1$s”</string>

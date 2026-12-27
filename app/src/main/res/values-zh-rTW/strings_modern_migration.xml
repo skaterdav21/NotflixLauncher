@@ -26,7 +26,7 @@
     <string name="touch_thumbs_sub">點一下標題即可變更或清除評分</string>
     <string name="touch_spoiler">點一下以顯示劇透。</string>
     <string name="touch_ambient_sub">一段時間未觸碰時，用背景圖填滿螢幕</string>
-    <string name="touch_profile_idle_sub">一段時間未使用 Nuvio 時，返回個人檔案選擇畫面。</string>
+    <string name="touch_profile_idle_sub">一段時間未使用 Notflix 時，返回個人檔案選擇畫面。</string>
     <string name="mui_remove_from_top_bar">從頂部列移除</string>
     <string name="mui_unpin_league">取消釘選 %1$s</string>
     <string name="mui_stop_following_league">取消關注 %1$s</string>

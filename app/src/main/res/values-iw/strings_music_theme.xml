@@ -87,6 +87,6 @@
     <string name="music_output_usb">"שמע USB"</string>
     <string name="music_output_wired">"יציאה חוטית"</string>
     <string name="music_output_dock">"תחנת עגינה"</string>
-    <string name="music_notification_title">"Nuvio Music"</string>
+    <string name="music_notification_title">"Notflix Music"</string>
     <string name="music_notification_ready">"מוכן לניגון"</string>
 </resources>

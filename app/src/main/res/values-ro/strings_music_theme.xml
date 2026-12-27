@@ -79,6 +79,6 @@
     <string name="music_output_usb">"Audio USB"</string>
     <string name="music_output_wired">"ieșire cu fir"</string>
     <string name="music_output_dock">"dock"</string>
-    <string name="music_notification_title">"Nuvio Music"</string>
+    <string name="music_notification_title">"Notflix Music"</string>
     <string name="music_notification_ready">"Gata de redare"</string>
 </resources>

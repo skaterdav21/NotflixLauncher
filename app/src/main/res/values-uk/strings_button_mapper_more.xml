@@ -20,7 +20,7 @@
     <string name="button_mapper_x_open_app">"Відкрити %1$s"</string>
     <string name="button_mapper_x_open_app_missing">"Відкрити %1$s (не встановлено)"</string>
     <string name="button_mapper_x_available_globally">"Доступно всюди"</string>
-    <string name="button_mapper_x_available_in_nuvio">"Доступно в Nuvio"</string>
+    <string name="button_mapper_x_available_in_nuvio">"Доступно в Notflix"</string>
     <string name="button_mapper_x_unverified_remote">"Не перевірено на цьому пульті"</string>
     <string name="button_mapper_x_system_reserved">"Зарезервовано системою"</string>
     <string name="button_mapper_x_cat_navigation">"Навігація"</string>
@@ -34,12 +34,12 @@
     <string name="button_mapper_x_configure">"Налаштувати %1$s"</string>
     <string name="button_mapper_x_key_code_category">"Код клавіші: %1$s • Категорія: %2$s"</string>
     <string name="button_mapper_x_status">"Стан: %1$s"</string>
-    <string name="button_mapper_x_availability">"Доступно в Nuvio: %1$s • Доступно всюди: %2$s"</string>
+    <string name="button_mapper_x_availability">"Доступно в Notflix: %1$s • Доступно всюди: %2$s"</string>
     <string name="button_mapper_x_needs_support">"Потрібні спеціальні можливості або підтримка прошивки"</string>
     <string name="button_mapper_x_save_assignments">"Зберегти призначення %1$s у Призначенні кнопок"</string>
     <string name="button_mapper_x_key_code">"Код клавіші %1$d"</string>
     <string name="button_mapper_x_reset_to_default">"Скинути до стандартного (%1$s)"</string>
-    <string name="button_mapper_x_sec_nuvio_navigation">"Навігація Nuvio"</string>
+    <string name="button_mapper_x_sec_nuvio_navigation">"Навігація Notflix"</string>
     <string name="button_mapper_x_sec_launcher">"Лаунчер"</string>
     <string name="button_mapper_x_sec_applications">"Застосунки"</string>
     <string name="button_mapper_x_currently_selected">"Зараз вибрано: %1$s"</string>
@@ -55,9 +55,9 @@
     <string name="button_mapper_x_mapper_disabled">"Призначення вимкнено"</string>
     <string name="button_mapper_x_factory_default">"Заводське налаштування"</string>
     <string name="button_mapper_x_single_double_long">"Один раз: %1$s • Двічі: %2$s • Довго: %3$s"</string>
-    <string name="button_mapper_x_scope_both">"У Nuvio та всюди"</string>
-    <string name="button_mapper_x_scope_foreground">"Лише коли Nuvio відкрито"</string>
-    <string name="button_mapper_x_scope_global">"Лише поза Nuvio (всюди)"</string>
+    <string name="button_mapper_x_scope_both">"У Notflix та всюди"</string>
+    <string name="button_mapper_x_scope_foreground">"Лише коли Notflix відкрито"</string>
+    <string name="button_mapper_x_scope_global">"Лише поза Notflix (всюди)"</string>
     <string name="button_mapper_x_edit_title">"Редагувати %1$s"</string>
     <string name="button_mapper_x_key_code_badge">"Код клавіші %1$d • %2$s"</string>
     <string name="button_mapper_x_cycle">"Перемикати"</string>
