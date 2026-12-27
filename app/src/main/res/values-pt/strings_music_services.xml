@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Music services beside YouTube Music: Spotify and Gemini. -->
+    <string name="music_integrations_spotify">Playlists do Spotify</string>
+    <string name="music_spotify_about">"Suas playlists e músicas curtidas do Spotify, direto em Música."</string>
+    <string name="music_integrations_spotify_account">a sua conta Spotify</string>
+    <string name="music_integrations_or_import">"Ou importe uma playlist pública"</string>
+    <string name="music_integrations_playlist_link">"Link da playlist"</string>
+    <string name="music_integrations_spotify_sign_in_help">"A TV abre a página de início de sessão real do Spotify. O cookie de sessão fica encriptado nesta TV."</string>
+    <string name="music_integrations_relink">"Voltar a ligar"</string>
+    <string name="music_integrations_import_playlist">"Importar playlist"</string>
+    <string name="music_integrations_paste_spotify_link">"Cole primeiro um link de playlist do Spotify."</string>
+    <string name="music_integrations_importing">"A importar…"</string>
+    <string name="music_spotify_cursor_off">"Cursor: desligado"</string>
+</resources>

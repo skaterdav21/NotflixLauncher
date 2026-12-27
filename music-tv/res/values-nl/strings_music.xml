@@ -30,7 +30,6 @@
     <string name="music_integrations_navidrome">Navidrome</string>
     <string name="music_integrations_lastfm">Last.fm</string>
     <string name="music_integrations_sources">Muziekbronnen</string>
-    <string name="music_integrations_spotify">Spotify-afspeellijsten</string>
     <string name="music_integrations_webdav">WebDAV</string>
     <string name="music_account_sign_in">Inloggen</string>
     <string name="music_account_sign_out">Uitloggen</string>
@@ -196,7 +195,6 @@
     <string name="music_p2_service_no_moods">De muziekservice heeft geen stemmingen of genres verzonden.</string>
     <string name="music_p2_connected_as">Verbonden als %1$s</string>
     <string name="music_tab_discover">Ontdekken</string>
-    <string name="music_integrations_spotify_account">je Spotify-account</string>
     <string name="music_integrations_spotify_subtitle">Log in op deze tv of importeer een openbare afspeellijst.</string>
     <string name="music_p2_playing_from_source">SPELEN VANAF %1$s</string>
     <string name="music_sources_lossless_needed">"Overgeslagen: deze bron vereist HDMI-, USB- of bekabelde uitvoer."</string>
@@ -238,21 +236,14 @@
     <string name="music_integrations_spotify_sign_in_tv">"Inloggen op Spotify op deze tv"</string>
     <string name="music_integrations_lastfm_username">"Last.fm-gebruikersnaam"</string>
     <string name="music_integrations_connected_to">"Verbonden met %1$s"</string>
-    <string name="music_integrations_or_import">"Of importeer een openbare afspeellijst"</string>
-    <string name="music_integrations_playlist_link">"Afspeellijstlink"</string>
     <string name="music_integrations_close">"Integraties sluiten"</string>
     <string name="music_integrations_addons_help">"Voeg BitChord-achtige addons toe om in hun catalogi te zoeken."</string>
-    <string name="music_integrations_spotify_sign_in_help">"De tv opent de echte inlogpagina van Spotify. Het sessiecookie blijft versleuteld op deze tv."</string>
     <string name="music_integrations_link_navidrome">"Navidrome koppelen"</string>
     <string name="music_integrations_lastfm_help">"Log in met je Last.fm-account om te scrobbelen."</string>
-    <string name="music_integrations_relink">"Opnieuw koppelen"</string>
-    <string name="music_integrations_import_playlist">"Afspeellijst importeren"</string>
     <string name="music_integrations_username">"Gebruikersnaam"</string>
-    <string name="music_integrations_paste_spotify_link">"Plak eerst een Spotify-afspeellijstlink."</string>
     <string name="music_integrations_lastfm_password">"Last.fm-wachtwoord"</string>
     <string name="music_integrations_webdav_help">"Stream een muziekmap vanaf je eigen server."</string>
     <string name="music_integrations_password">"Wachtwoord"</string>
-    <string name="music_integrations_importing">"Importeren…"</string>
     <string name="music_integrations_import_failed">"De afspeellijst kon niet worden geïmporteerd."</string>
     <string name="music_integrations_syncing">"Synchroniseren…"</string>
     <string name="music_integrations_navidrome_help">"Koppel een Navidrome-/Subsonic-muziekserver."</string>
@@ -407,12 +398,6 @@
     <string name="music_share_read_failed">"Kan dat bestand niet lezen."</string>
     <string name="music_share_no_local">"Geen lokale muziek gevonden. Scan opnieuw op de tv nadat u een schijf hebt aangesloten."</string>
     <string name="music_share_this_device">"dit apparaat"</string>
-    <string name="music_spotify_timeout">"Er is een time-out opgetreden bij het aanmelden bij Spotify. Druk op Annuleren en probeer het opnieuw."</string>
-    <string name="music_spotify_sign_in">"Meld u aan bij Spotify"</string>
-    <string name="music_spotify_cursor_on">"Cursor: aan"</string>
-    <string name="music_spotify_cursor_off">"Cursor: uit"</string>
-    <string name="music_spotify_loading">"Spotify laden."</string>
-    <string name="music_spotify_cursor_off_hint">"Cursor uit. Druk op Terug of Annuleren."</string>
     <string name="music_spotify_checking">"De Spotify-sessie controleren."</string>
     <string name="music_share_track_count_on_device">"%1$s op %2$s"</string>
     <string name="music_share_search_hint">"Zoek titel, artiest of album"</string>
@@ -447,9 +432,6 @@
     <string name="music_integrations_lastfm_rejected">"Last.fm heeft de aanmelding afgewezen."</string>
     <string name="music_integrations_addons_connected">"Add-ons aangesloten: %1$d"</string>
     <string name="music_integrations_addons_off">"Add-ons uitgeschakeld: %1$d"</string>
-    <string name="music_integrations_reading_playlist">"Speellijst lezen…"</string>
-    <string name="music_integrations_matched_tracks">"Overeenkomende %1$d van %2$d nummers…"</string>
-    <string name="music_integrations_imported_tracks">"%1$d van %2$d nummers geïmporteerd in “%3$s”."</string>
     <string name="music_search_no_match">"Niets komt overeen met &quot;%1$s&quot;. Probeer een andere spelling."</string>
     <string name="music_search_top_result">"TOP RESULTAAT"</string>
     <string name="music_search_show_all">"Toon alles"</string>
@@ -466,7 +448,6 @@
     <string name="music_player_no_radio">"Er zijn geen radiotracks gevonden."</string>
     <string name="music_player_playback_failed">"Afspelen mislukt: %1$s"</string>
     <string name="music_settings_content_description">"Muziek instellingen"</string>
-    <string name="music_spotify_reading_library">"Je Spotify-bibliotheek lezen…"</string>
     <string name="music_player_radio_failed">"Kan de radio niet starten."</string>
     <string name="music_spotify_link_first">"Koppel eerst Spotify."</string>
     <string name="music_drive_cant_reach_google">"Kan Google niet bereiken. Probeer het opnieuw."</string>
@@ -492,8 +473,6 @@
     <string name="music_party_notification_text">"Gasten kunnen nummers toevoegen vanaf de feestpagina."</string>
     <string name="music_playback_channel_name">"Muziek afspelen"</string>
     <string name="music_playback_channel_description">"Bediening voor het afspelen van muziek in Notflix"</string>
-    <string name="music_spotify_dpad_hint">"D-pad verplaatst de cursor · OK klikt · Terug verbergt het"</string>
-    <string name="music_spotify_waiting">"Wachten op aanmelding bij Spotify."</string>
     <string name="music_spotify_check_failed">"Spotify-controle mislukt: %1$s"</string>
     <string name="music_share_page_title">"Notflix Music"</string>
     <string name="music_share_download_all">"Alles downloaden (.zip)"</string>
@@ -509,8 +488,6 @@
     <string name="music_navidrome_playlist_failed">"Kan die afspeellijst niet laden."</string>
     <string name="music_navidrome_connect_failed">"Kon geen verbinding maken."</string>
     <string name="music_spotify_library_sync_failed">"De Spotify-bibliotheek kan niet worden gesynchroniseerd."</string>
-    <string name="music_youtube_music_busy">"YouTube Music is bezet; wacht 20 seconden."</string>
-    <string name="music_youtube_music_limited">"YouTube Music beperkt tijdelijk de verzoeken. Wacht een paar minuten en synchroniseer opnieuw. De reeds toegevoegde nummers zijn veilig."</string>
     <string name="music_account_fallback">"Rekening"</string>
     <string name="music_spotify_syncing">"Spotify synchroniseren..."</string>
     <string name="music_library_playlist_label">"AFSPEELLIJST"</string>

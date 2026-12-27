@@ -74,7 +74,7 @@ internal fun MobileFilmControls(state: PlayerUiState, player: PlayerViewModel, p
                 MobilePlayerButton(Icons.Default.Fullscreen, stringResource(R.string.nutube_full_screen), { NuTubeUpright.toggleFullScreen(true) }, Modifier)
             }
             if (!state.isLive) PlayerControlsProgressBarHost(
-                viewModel = player, chapters = state.chapters, showChapterTitle = false, focusRequester = barFocus,
+                viewModel = player, chapters = state.chapters, focusRequester = barFocus,
                 downFocusRequester = playFocus, onFocused = onStay, onClick = { send(PlayerEvent.OnPlayPause) }
             )
         }

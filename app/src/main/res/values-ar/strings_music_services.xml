@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Music services beside YouTube Music: Spotify and Gemini. -->
+    <string name="music_integrations_spotify">قوائم تشغيل Spotify</string>
+    <string name="music_spotify_about">"قوائم تشغيل Spotify والأغاني التي أعجبتك، مباشرةً في الموسيقى."</string>
+    <string name="music_integrations_spotify_account">حساب Spotify الخاص بك</string>
+    <string name="music_integrations_or_import">"أو استورد قائمة تشغيل عامة"</string>
+    <string name="music_integrations_playlist_link">"رابط قائمة التشغيل"</string>
+    <string name="music_integrations_spotify_sign_in_help">"يفتح التلفاز صفحة تسجيل الدخول الحقيقية لـ Spotify. تبقى ملفات تعريف الارتباط للجلسة مشفرة على هذا التلفاز."</string>
+    <string name="music_integrations_relink">"إعادة الربط"</string>
+    <string name="music_integrations_import_playlist">"استيراد قائمة التشغيل"</string>
+    <string name="music_integrations_paste_spotify_link">"الصق رابط قائمة تشغيل Spotify أولاً."</string>
+    <string name="music_integrations_importing">"جارٍ الاستيراد…"</string>
+    <string name="music_spotify_timeout">"انتهت مهلة تسجيل الدخول إلى Spotify. اضغط على إلغاء وحاول مرة أخرى."</string>
+    <string name="music_spotify_sign_in">"تسجيل الدخول إلى سبوتيفي"</string>
+    <string name="music_spotify_cursor_on">"المؤشر: على"</string>
+    <string name="music_spotify_cursor_off">"المؤشر: إيقاف"</string>
+    <string name="music_spotify_loading">"تحميل سبوتيفي."</string>
+    <string name="music_spotify_cursor_off_hint">"المؤشر معطل. اضغط على &quot;رجوع&quot; أو &quot;إلغاء الأمر&quot;."</string>
+    <string name="music_spotify_dpad_hint">"D-pad يحرك المؤشر · نقرات موافق · يخفيه الخلف"</string>
+    <string name="music_spotify_waiting">"في انتظار تسجيل الدخول إلى Spotify."</string>
+    <string name="music_integrations_reading_playlist">"قراءة قائمة التشغيل..."</string>
+    <string name="music_integrations_matched_tracks">"تمت مطابقة %1$d من %2$d المسارات..."</string>
+    <string name="music_integrations_imported_tracks">"تم استيراد %1$d من %2$d إلى &quot;%3$s&quot;."</string>
+    <string name="music_spotify_reading_library">"قراءة مكتبة Spotify الخاصة بك..."</string>
+    <string name="music_youtube_music_busy">"YouTube Music مشغول؛ انتظر 20 ثانية."</string>
+    <string name="music_youtube_music_limited">"يقوم YouTube Music بتقييد الطلبات مؤقتًا. انتظر بضع دقائق، ثم قم بالمزامنة مرة أخرى. المقاطع الصوتية التي تمت إضافتها بالفعل آمنة."</string>
+</resources>

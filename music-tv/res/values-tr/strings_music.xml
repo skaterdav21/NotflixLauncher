@@ -30,7 +30,6 @@
     <string name="music_integrations_navidrome">Navidrome</string>
     <string name="music_integrations_lastfm">Last.fm</string>
     <string name="music_integrations_sources">Müzik kaynakları</string>
-    <string name="music_integrations_spotify">Spotify oynatma listeleri</string>
     <string name="music_integrations_webdav">WebDAV</string>
     <string name="music_account_sign_in">Oturum aç</string>
     <string name="music_account_sign_out">Oturumu kapat</string>
@@ -196,7 +195,6 @@
     <string name="music_p2_service_no_moods">Müzik hizmeti herhangi bir ruh hali veya tür göndermedi.</string>
     <string name="music_p2_connected_as">%1$s olarak bağlandı</string>
     <string name="music_tab_discover">Keşfet</string>
-    <string name="music_integrations_spotify_account">Spotify hesabınız</string>
     <string name="music_integrations_spotify_subtitle">Bu televizyonda oturum açın veya herkese açık bir oynatma listesi içe aktarın.</string>
     <string name="music_p2_playing_from_source">%1$s KAYNAĞINDAN OYNATMA</string>
     <string name="music_sources_lossless_needed">"Atlandı: bu kaynak HDMI, USB veya kablolu çıkış gerektirir."</string>
@@ -238,21 +236,14 @@
     <string name="music_integrations_spotify_sign_in_tv">"Bu televizyonda Spotify’a giriş yap"</string>
     <string name="music_integrations_lastfm_username">"Last.fm kullanıcı adı"</string>
     <string name="music_integrations_connected_to">"%1$s ile bağlı"</string>
-    <string name="music_integrations_or_import">"Veya herkese açık bir oynatma listesi içe aktar"</string>
-    <string name="music_integrations_playlist_link">"Oynatma listesi bağlantısı"</string>
     <string name="music_integrations_close">"Entegrasyonları kapat"</string>
     <string name="music_integrations_addons_help">"Kataloglarında arama yapmak için BitChord tarzı eklentiler ekleyin."</string>
-    <string name="music_integrations_spotify_sign_in_help">"Televizyon Spotify’ın gerçek giriş sayfasını açar. Oturum çerezi bu televizyonda şifreli kalır."</string>
     <string name="music_integrations_link_navidrome">"Navidrome bağla"</string>
     <string name="music_integrations_lastfm_help">"Scrobble yapmak için Last.fm hesabınızla giriş yapın."</string>
-    <string name="music_integrations_relink">"Yeniden bağla"</string>
-    <string name="music_integrations_import_playlist">"Oynatma listesini içe aktar"</string>
     <string name="music_integrations_username">"Kullanıcı adı"</string>
-    <string name="music_integrations_paste_spotify_link">"Önce bir Spotify oynatma listesi bağlantısı yapıştırın."</string>
     <string name="music_integrations_lastfm_password">"Last.fm parolası"</string>
     <string name="music_integrations_webdav_help">"Kendi sunucunuzdan bir müzik klasörü yayınlayın."</string>
     <string name="music_integrations_password">"Parola"</string>
-    <string name="music_integrations_importing">"İçe aktarılıyor…"</string>
     <string name="music_integrations_import_failed">"Oynatma listesi içe aktarılamadı."</string>
     <string name="music_integrations_syncing">"Eşitleniyor…"</string>
     <string name="music_integrations_navidrome_help">"Navidrome / Subsonic müzik sunucusu bağlayın."</string>
@@ -407,12 +398,6 @@
     <string name="music_share_read_failed">"Bu dosya okunamadı."</string>
     <string name="music_share_no_local">"Yerel müzik bulunamadı. Bir sürücüyü taktıktan sonra TV'de tekrar tarayın."</string>
     <string name="music_share_this_device">"bu cihaz"</string>
-    <string name="music_spotify_timeout">"Spotify oturum açma işlemi zaman aşımına uğradı. İptal'e basın ve tekrar deneyin."</string>
-    <string name="music_spotify_sign_in">"Spotify'da oturum aç"</string>
-    <string name="music_spotify_cursor_on">"İmleç: açık"</string>
-    <string name="music_spotify_cursor_off">"İmleç: kapalı"</string>
-    <string name="music_spotify_loading">"Spotify yükleniyor."</string>
-    <string name="music_spotify_cursor_off_hint">"İmleç kapalı. Geri veya İptal'e basın."</string>
     <string name="music_spotify_checking">"Spotify oturumu kontrol ediliyor."</string>
     <string name="music_share_track_count_on_device">"%1$s, %2$s üzerinde"</string>
     <string name="music_share_search_hint">"Başlık, sanatçı veya albüm ara"</string>
@@ -447,9 +432,6 @@
     <string name="music_integrations_lastfm_rejected">"Last.fm oturum açmayı reddetti."</string>
     <string name="music_integrations_addons_connected">"Bağlanan eklentiler: %1$d"</string>
     <string name="music_integrations_addons_off">"Eklentiler kapatıldı: %1$d"</string>
-    <string name="music_integrations_reading_playlist">"Çalma listesi okunuyor…"</string>
-    <string name="music_integrations_matched_tracks">"%2$d parçadan %1$d tanesi eşleşti…"</string>
-    <string name="music_integrations_imported_tracks">"%2$d parçalarından %1$d tanesi “%3$s” içine aktarıldı."</string>
     <string name="music_search_no_match">"&quot;%1$s&quot; ile eşleşen hiçbir şey yok. Başka bir yazım deneyin."</string>
     <string name="music_search_top_result">"EN İYİ SONUÇ"</string>
     <string name="music_search_show_all">"Tümünü göster"</string>
@@ -466,7 +448,6 @@
     <string name="music_player_no_radio">"Hiçbir radyo parçası bulunamadı."</string>
     <string name="music_player_playback_failed">"Oynatma başarısız oldu: %1$s"</string>
     <string name="music_settings_content_description">"Müzik ayarları"</string>
-    <string name="music_spotify_reading_library">"Spotify kitaplığınız okunuyor…"</string>
     <string name="music_player_radio_failed">"Radyo başlatılamadı."</string>
     <string name="music_spotify_link_first">"Önce Spotify'ı bağlayın."</string>
     <string name="music_drive_cant_reach_google">"Google'a ulaşılamadı. Tekrar deneyin."</string>
@@ -492,8 +473,6 @@
     <string name="music_party_notification_text">"Konuklar parti sayfasından şarkı ekleyebilirler."</string>
     <string name="music_playback_channel_name">"Müzik çalma"</string>
     <string name="music_playback_channel_description">"Notflix'da müzik çalmaya yönelik kontroller"</string>
-    <string name="music_spotify_dpad_hint">"D-pad imleci hareket ettirir · Tamam'a tıklar · Geri onu gizler"</string>
-    <string name="music_spotify_waiting">"Spotify'da oturum açılması bekleniyor."</string>
     <string name="music_spotify_check_failed">"Spotify kontrolü başarısız oldu: %1$s"</string>
     <string name="music_share_page_title">"Notflix Music"</string>
     <string name="music_share_download_all">"Tümünü indir (.zip)"</string>
@@ -509,8 +488,6 @@
     <string name="music_navidrome_playlist_failed">"Bu çalma listesi yüklenemedi."</string>
     <string name="music_navidrome_connect_failed">"Bağlantı kurulamadı."</string>
     <string name="music_spotify_library_sync_failed">"Spotify kitaplığı senkronize edilemedi."</string>
-    <string name="music_youtube_music_busy">"YouTube Music meşgul; 20 saniye bekliyor."</string>
-    <string name="music_youtube_music_limited">"YouTube Music istekleri geçici olarak sınırlıyor. Birkaç dakika bekleyin, ardından tekrar senkronize edin. Halihazırda eklenmiş olan parçalar güvenlidir."</string>
     <string name="music_account_fallback">"Hesap"</string>
     <string name="music_spotify_syncing">"Spotify senkronize ediliyor..."</string>
     <string name="music_library_playlist_label">"OYNATMA LİSTESİ"</string>

@@ -30,7 +30,6 @@
     <string name="music_integrations_navidrome">Navidrome</string>
     <string name="music_integrations_lastfm">Last.fm</string>
     <string name="music_integrations_sources">Fuentes de música</string>
-    <string name="music_integrations_spotify">Listas de Spotify</string>
     <string name="music_integrations_webdav">WebDAV</string>
     <string name="music_account_sign_in">Iniciar sesión</string>
     <string name="music_account_sign_out">Cerrar sesión</string>
@@ -196,7 +195,6 @@
     <string name="music_p2_service_no_moods">El servicio de música no envió ningún estado de ánimo ni género.</string>
     <string name="music_p2_connected_as">Conectado como %1$s</string>
     <string name="music_tab_discover">Descubrir</string>
-    <string name="music_integrations_spotify_account">tu cuenta de Spotify</string>
     <string name="music_integrations_spotify_subtitle">Inicia sesión en este televisor o importa una lista de reproducción pública.</string>
     <string name="music_p2_playing_from_source">REPRODUCIENDO DESDE %1$s</string>
     <string name="music_sources_lossless_needed">"Omitida: esta fuente necesita salida HDMI, USB o por cable."</string>
@@ -238,21 +236,14 @@
     <string name="music_integrations_spotify_sign_in_tv">"Iniciar sesión en Spotify en este televisor"</string>
     <string name="music_integrations_lastfm_username">"Usuario de Last.fm"</string>
     <string name="music_integrations_connected_to">"Conectado a %1$s"</string>
-    <string name="music_integrations_or_import">"O importa una lista pública"</string>
-    <string name="music_integrations_playlist_link">"Enlace de la lista"</string>
     <string name="music_integrations_close">"Cerrar integraciones"</string>
     <string name="music_integrations_addons_help">"Añade addons de estilo BitChord para buscar en sus catálogos."</string>
-    <string name="music_integrations_spotify_sign_in_help">"El televisor abre la página de inicio de sesión real de Spotify. La cookie de sesión permanece cifrada en este televisor."</string>
     <string name="music_integrations_link_navidrome">"Conectar Navidrome"</string>
     <string name="music_integrations_lastfm_help">"Inicia sesión con tu cuenta de Last.fm para hacer scrobbling."</string>
-    <string name="music_integrations_relink">"Volver a vincular"</string>
-    <string name="music_integrations_import_playlist">"Importar lista"</string>
     <string name="music_integrations_username">"Nombre de usuario"</string>
-    <string name="music_integrations_paste_spotify_link">"Pega primero un enlace de lista de Spotify."</string>
     <string name="music_integrations_lastfm_password">"Contraseña de Last.fm"</string>
     <string name="music_integrations_webdav_help">"Reproduce una carpeta de música desde tu propio servidor."</string>
     <string name="music_integrations_password">"Contraseña"</string>
-    <string name="music_integrations_importing">"Importando…"</string>
     <string name="music_integrations_import_failed">"No se pudo importar la lista."</string>
     <string name="music_integrations_syncing">"Sincronizando…"</string>
     <string name="music_integrations_navidrome_help">"Conecta un servidor de música Navidrome / Subsonic."</string>
@@ -407,12 +398,6 @@
     <string name="music_share_read_failed">"No se pudo leer ese archivo."</string>
     <string name="music_share_no_local">"No se encontró música local. Escanee nuevamente en el televisor después de conectar una unidad."</string>
     <string name="music_share_this_device">"este dispositivo"</string>
-    <string name="music_spotify_timeout">"Se agotó el tiempo de inicio de sesión en Spotify. Presione Cancelar e inténtelo nuevamente."</string>
-    <string name="music_spotify_sign_in">"Iniciar sesión en Spotify"</string>
-    <string name="music_spotify_cursor_on">"Cursor: encendido"</string>
-    <string name="music_spotify_cursor_off">"Cursor: apagado"</string>
-    <string name="music_spotify_loading">"Cargando Spotify."</string>
-    <string name="music_spotify_cursor_off_hint">"Cursor apagado. Presione Atrás o Cancelar."</string>
     <string name="music_spotify_checking">"Comprobando la sesión de Spotify."</string>
     <string name="music_share_track_count_on_device">"%1$s en %2$s"</string>
     <string name="music_share_search_hint">"Buscar título, artista o álbum"</string>
@@ -447,9 +432,7 @@
     <string name="music_integrations_lastfm_rejected">"Last.fm rechazó el inicio de sesión."</string>
     <string name="music_integrations_addons_connected">"Complementos conectados: %1$d"</string>
     <string name="music_integrations_addons_off">"Complementos desactivados: %1$d"</string>
-    <string name="music_integrations_reading_playlist">"Leyendo lista de reproducción…"</string>
     <string name="music_integrations_matched_tracks">"%1$d coincidente de %2$d pistas..."</string>
-    <string name="music_integrations_imported_tracks">"Se importaron %1$d de %2$d pistas a “%3$s”."</string>
     <string name="music_search_no_match">"Nada coincide con &quot;%1$s&quot;. Pruebe con otra ortografía."</string>
     <string name="music_search_top_result">"RESULTADO SUPERIOR"</string>
     <string name="music_search_show_all">"Mostrar todo"</string>
@@ -466,7 +449,6 @@
     <string name="music_player_no_radio">"No se encontraron pistas de radio."</string>
     <string name="music_player_playback_failed">"Error de reproducción: %1$s"</string>
     <string name="music_settings_content_description">"Configuraciones de música"</string>
-    <string name="music_spotify_reading_library">"Leyendo tu biblioteca de Spotify…"</string>
     <string name="music_player_radio_failed">"No se pudo encender la radio."</string>
     <string name="music_spotify_link_first">"Vincula Spotify primero."</string>
     <string name="music_drive_cant_reach_google">"No se pudo comunicar con Google. Intentar otra vez."</string>
@@ -492,7 +474,6 @@
     <string name="music_party_notification_text">"Los invitados pueden agregar canciones desde la página de la fiesta."</string>
     <string name="music_playback_channel_name">"Reproducción de música"</string>
     <string name="music_playback_channel_description">"Controles para reproducir música en Notflix"</string>
-    <string name="music_spotify_dpad_hint">"El D-pad mueve el cursor · Aceptar hace clic · Atrás lo oculta"</string>
     <string name="music_spotify_waiting">"Esperando el inicio de sesión en Spotify&quot;."</string>
     <string name="music_spotify_check_failed">"Error en la comprobación de Spotify: %1$s"</string>
     <string name="music_share_page_title">"Notflix Music"</string>

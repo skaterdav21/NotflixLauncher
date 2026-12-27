@@ -30,7 +30,6 @@
     <string name="music_integrations_navidrome">Navidrome</string>
     <string name="music_integrations_lastfm">Last.fm</string>
     <string name="music_integrations_sources">Fontes de música</string>
-    <string name="music_integrations_spotify">Playlists do Spotify</string>
     <string name="music_integrations_webdav">WebDAV</string>
     <string name="music_account_sign_in">Iniciar sessão</string>
     <string name="music_account_sign_out">Terminar sessão</string>
@@ -196,7 +195,6 @@
     <string name="music_p2_service_no_moods">O serviço de música não enviou nenhum clima ou gênero.</string>
     <string name="music_p2_connected_as">Ligado como %1$s</string>
     <string name="music_tab_discover">Descobrir</string>
-    <string name="music_integrations_spotify_account">a sua conta Spotify</string>
     <string name="music_integrations_spotify_subtitle">Inicie sessão nesta TV ou importe uma playlist pública.</string>
     <string name="music_p2_playing_from_source">REPRODUZINDO DE %1$s</string>
     <string name="music_sources_lossless_needed">"Ignorada: esta fonte precisa de saída HDMI, USB ou por cabo."</string>
@@ -238,21 +236,14 @@
     <string name="music_integrations_spotify_sign_in_tv">"Iniciar sessão no Spotify nesta TV"</string>
     <string name="music_integrations_lastfm_username">"Nome de utilizador Last.fm"</string>
     <string name="music_integrations_connected_to">"Ligado a %1$s"</string>
-    <string name="music_integrations_or_import">"Ou importe uma playlist pública"</string>
-    <string name="music_integrations_playlist_link">"Link da playlist"</string>
     <string name="music_integrations_close">"Fechar integrações"</string>
     <string name="music_integrations_addons_help">"Adicione addons ao estilo BitChord para pesquisar os seus catálogos."</string>
-    <string name="music_integrations_spotify_sign_in_help">"A TV abre a página de início de sessão real do Spotify. O cookie de sessão fica encriptado nesta TV."</string>
     <string name="music_integrations_link_navidrome">"Ligar Navidrome"</string>
     <string name="music_integrations_lastfm_help">"Inicie sessão com a sua conta Last.fm para fazer scrobbling."</string>
-    <string name="music_integrations_relink">"Voltar a ligar"</string>
-    <string name="music_integrations_import_playlist">"Importar playlist"</string>
     <string name="music_integrations_username">"Nome de utilizador"</string>
-    <string name="music_integrations_paste_spotify_link">"Cole primeiro um link de playlist do Spotify."</string>
     <string name="music_integrations_lastfm_password">"Palavra-passe Last.fm"</string>
     <string name="music_integrations_webdav_help">"Transmita uma pasta de música do seu próprio servidor."</string>
     <string name="music_integrations_password">"Palavra-passe"</string>
-    <string name="music_integrations_importing">"A importar…"</string>
     <string name="music_integrations_import_failed">"Não foi possível importar a playlist."</string>
     <string name="music_integrations_syncing">"A sincronizar…"</string>
     <string name="music_integrations_navidrome_help">"Ligue um servidor de música Navidrome / Subsonic."</string>
@@ -410,7 +401,6 @@
     <string name="music_spotify_timeout">"O tempo de login do Spotify expirou. Pressione Cancelar e tente novamente."</string>
     <string name="music_spotify_sign_in">"Faça login no Spotify"</string>
     <string name="music_spotify_cursor_on">"Cursor: ativado"</string>
-    <string name="music_spotify_cursor_off">"Cursor: desligado"</string>
     <string name="music_spotify_loading">"Carregando Spotify."</string>
     <string name="music_spotify_cursor_off_hint">"Cursor desligado. Pressione Voltar ou Cancelar."</string>
     <string name="music_spotify_checking">"Verificando a sessão do Spotify."</string>

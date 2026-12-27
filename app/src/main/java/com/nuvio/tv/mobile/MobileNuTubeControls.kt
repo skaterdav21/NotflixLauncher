@@ -185,7 +185,7 @@ internal fun MobileNuTubeControls(
                 )
             }
             if (!live) PlayerControlsProgressBarHost(
-                viewModel = viewModel, chapters = state.chapters, showChapterTitle = false, focusRequester = barFocus,
+                viewModel = viewModel, chapters = state.chapters, focusRequester = barFocus,
                 downFocusRequester = playFocus, onFocused = actions.onStay, onClick = actions.onPlayPause
             )
             if (!upright) Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {

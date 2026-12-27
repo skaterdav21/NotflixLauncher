@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Music services beside YouTube Music: Spotify and Gemini. -->
+    <string name="music_integrations_spotify">Spotify Playlists</string>
+    <string name="music_spotify_about">"Your Spotify playlists and Liked Songs, right in Music."</string>
+    <string name="music_integrations_spotify_account">your Spotify account</string>
+    <string name="music_integrations_or_import">"Or import a public playlist"</string>
+    <string name="music_integrations_playlist_link">"Playlist link"</string>
+    <string name="music_integrations_spotify_sign_in_help">"The TV opens Spotify's real sign-in page. The session cookie stays encrypted on this TV."</string>
+    <string name="music_integrations_relink">"Re-link"</string>
+    <string name="music_integrations_import_playlist">"Import Playlist"</string>
+    <string name="music_integrations_paste_spotify_link">"Paste a Spotify playlist link first."</string>
+    <string name="music_integrations_importing">"Importing…"</string>
+    <string name="music_spotify_timeout">"Spotify sign-in timed out. Press Cancel and try again."</string>
+    <string name="music_spotify_sign_in">"Sign In to Spotify"</string>
+    <string name="music_spotify_cursor_on">"Cursor: on"</string>
+    <string name="music_spotify_cursor_off">"Cursor: off"</string>
+    <string name="music_spotify_loading">"Loading Spotify."</string>
+    <string name="music_spotify_cursor_off_hint">"Cursor off. Press Back or Cancel."</string>
+    <string name="music_spotify_dpad_hint">"D-pad moves the cursor · OK clicks · Back hides it"</string>
+    <string name="music_spotify_waiting">"Waiting for Spotify sign-in."</string>
+    <string name="music_integrations_reading_playlist">"Reading playlist…"</string>
+    <string name="music_integrations_matched_tracks">"Matched %1$d of %2$d tracks…"</string>
+    <string name="music_integrations_imported_tracks">"Imported %1$d of %2$d tracks into “%3$s”."</string>
+    <string name="music_spotify_reading_library">"Reading your Spotify library…"</string>
+    <string name="music_youtube_music_busy">"YouTube Music is busy; waiting 20 seconds."</string>
+    <string name="music_youtube_music_limited">"YouTube Music is temporarily limiting requests. Wait a few minutes, then sync again. The tracks already added are safe."</string>
+    <string name="music_gemini_title">"Gemini suggestions"</string>
+    <string name="music_gemini_subtitle">"Use your own Gemini key for album and track suggestions. Gemini never chooses the playback source."</string>
+    <string name="music_gemini_key">"Gemini API key"</string>
+    <string name="music_gemini_key_placeholder">"Paste your Gemini API key"</string>
+    <string name="music_gemini_save">"Save key"</string>
+    <string name="music_gemini_replace">"Replace key"</string>
+    <string name="music_gemini_remove">"Remove key"</string>
+    <string name="music_gemini_cancel">"Cancel"</string>
+    <string name="music_gemini_generate">"Generate suggestions"</string>
+    <string name="music_gemini_generating">"Asking Gemini…"</string>
+    <string name="music_gemini_clear">"Clear suggestions"</string>
+    <string name="music_gemini_model">"Model"</string>
+    <string name="music_gemini_share_title">"Taste sent to Gemini"</string>
+    <string name="music_gemini_top_artists">"Top artists"</string>
+    <string name="music_gemini_liked">"Liked songs"</string>
+    <string name="music_gemini_recents">"Recently played"</string>
+    <string name="music_gemini_playlists">"Playlists"</string>
+    <string name="music_gemini_note">"Suggestions are verified against YouTube Music. Playback still uses your add-ons first, then YouTube."</string>
+    <string name="music_gemini_no_key">"Add a Gemini key to enable suggestions for this profile."</string>
+    <string name="music_gemini_picks_title">"Picked by Gemini"</string>
+    <string name="music_gemini_picks_subtitle">"Suggestions shaped by this profile's listening"</string>
+    <string name="music_gemini_albums_title">"Gemini album picks"</string>
+</resources>

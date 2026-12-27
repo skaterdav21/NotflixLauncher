@@ -105,12 +105,10 @@ internal fun SettingsCategory.notflixLauncherPage(): NotflixSettingsPage? = when
     SettingsCategory.LAYOUT -> NotflixSettingsPage.LAUNCHER_LAYOUT
     SettingsCategory.INTEGRATION -> NotflixSettingsPage.ACCOUNTS
     SettingsCategory.PLAYBACK -> NotflixSettingsPage.PLAYBACK
-    SettingsCategory.ACCOUNT -> NotflixSettingsPage.ACCOUNT
-    SettingsCategory.PROFILES -> NotflixSettingsPage.PROFILES
+    SettingsCategory.SHARING -> NotflixSettingsPage.ACCOUNT
     SettingsCategory.WATCH_PARTY -> NotflixSettingsPage.PARTY
     SettingsCategory.ABOUT -> NotflixSettingsPage.ABOUT
     SettingsCategory.ADVANCED -> NotflixSettingsPage.SYSTEM_ADVANCED
-    SettingsCategory.TRACKING -> NotflixSettingsPage.LIBRARY_PROGRESS
     SettingsCategory.CONTENT_DISCOVERY -> NotflixSettingsPage.ADDON_SERVICES
     else -> null
 }

@@ -129,7 +129,7 @@ fun FolderDetailScreen(
         true
     }) {
         Box(Modifier.fillMaxSize().padding(top = if (preview != null && classic) PreviewHeight else 0.dp)) {
-            FolderDetailContent(viewModel, uiState, onNavigateToDetail, onBack)
+            FolderDetailContent(viewModel, uiState, onNavigateToDetail, onNavigateToPlay, onBack)
         }
         if (preview != null && !modernHero) {
             HomePreviewSurface(
@@ -154,6 +154,7 @@ private fun FolderDetailContent(
     viewModel: FolderDetailViewModel,
     uiState: FolderDetailUiState,
     onNavigateToDetail: (String, String, String) -> Unit,
+    onNavigateToPlay: ((String, String, String, Boolean) -> Unit)?,
     onBack: () -> Unit
 ) {
     val rowsFocusState by viewModel.rowsFocusState.collectAsStateWithLifecycle()

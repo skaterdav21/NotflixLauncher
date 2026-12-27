@@ -30,7 +30,6 @@
     <string name="music_integrations_navidrome">Navidrome</string>
     <string name="music_integrations_lastfm">Last.fm</string>
     <string name="music_integrations_sources">Sorgenti musicali</string>
-    <string name="music_integrations_spotify">Playlist Spotify</string>
     <string name="music_integrations_webdav">WebDAV</string>
     <string name="music_account_sign_in">Accedi</string>
     <string name="music_account_sign_out">Esci</string>
@@ -196,7 +195,6 @@
     <string name="music_p2_service_no_moods">Il servizio musicale non ha inviato stati d\'animo o generi.</string>
     <string name="music_p2_connected_as">Connesso come %1$s</string>
     <string name="music_tab_discover">Scopri</string>
-    <string name="music_integrations_spotify_account">il tuo account Spotify</string>
     <string name="music_integrations_spotify_subtitle">Accedi su questo televisore o importa una playlist pubblica.</string>
     <string name="music_p2_playing_from_source">RIPRODUZIONE DA %1$s</string>
     <string name="music_sources_lossless_needed">"Saltata: questa fonte richiede un’uscita HDMI, USB o via cavo."</string>
@@ -238,21 +236,14 @@
     <string name="music_integrations_spotify_sign_in_tv">"Accedi a Spotify su questo televisore"</string>
     <string name="music_integrations_lastfm_username">"Nome utente Last.fm"</string>
     <string name="music_integrations_connected_to">"Connesso a %1$s"</string>
-    <string name="music_integrations_or_import">"Oppure importa una playlist pubblica"</string>
-    <string name="music_integrations_playlist_link">"Link della playlist"</string>
     <string name="music_integrations_close">"Chiudi integrazioni"</string>
     <string name="music_integrations_addons_help">"Aggiungi addon in stile BitChord per cercare nei loro cataloghi."</string>
-    <string name="music_integrations_spotify_sign_in_help">"Il televisore apre la vera pagina di accesso di Spotify. Il cookie di sessione resta crittografato su questo televisore."</string>
     <string name="music_integrations_link_navidrome">"Collega Navidrome"</string>
     <string name="music_integrations_lastfm_help">"Accedi con il tuo account Last.fm per fare scrobbling."</string>
-    <string name="music_integrations_relink">"Ricollega"</string>
-    <string name="music_integrations_import_playlist">"Importa playlist"</string>
     <string name="music_integrations_username">"Nome utente"</string>
-    <string name="music_integrations_paste_spotify_link">"Incolla prima un link di una playlist Spotify."</string>
     <string name="music_integrations_lastfm_password">"Password Last.fm"</string>
     <string name="music_integrations_webdav_help">"Riproduci una cartella musicale dal tuo server."</string>
     <string name="music_integrations_password">"Password"</string>
-    <string name="music_integrations_importing">"Importazione…"</string>
     <string name="music_integrations_import_failed">"Impossibile importare la playlist."</string>
     <string name="music_integrations_syncing">"Sincronizzazione…"</string>
     <string name="music_integrations_navidrome_help">"Collega un server musicale Navidrome / Subsonic."</string>
@@ -407,12 +398,6 @@
     <string name="music_share_read_failed">"Impossibile leggere quel file."</string>
     <string name="music_share_no_local">"Nessuna musica locale trovata. Eseguire nuovamente la scansione sul televisore dopo aver collegato un'unità."</string>
     <string name="music_share_this_device">"questo dispositivo"</string>
-    <string name="music_spotify_timeout">"L'accesso a Spotify è scaduto. Premi Annulla e riprova."</string>
-    <string name="music_spotify_sign_in">"Accedi a Spotify"</string>
-    <string name="music_spotify_cursor_on">"Cursore: attivo"</string>
-    <string name="music_spotify_cursor_off">"Cursore: spento"</string>
-    <string name="music_spotify_loading">"Caricamento Spotify."</string>
-    <string name="music_spotify_cursor_off_hint">"Cursore disattivato. Premere Indietro o Annulla."</string>
     <string name="music_spotify_checking">"Controllo della sessione di Spotify."</string>
     <string name="music_share_track_count_on_device">"%1$s su %2$s"</string>
     <string name="music_share_search_hint">"Cerca titolo, artista o album"</string>
@@ -447,9 +432,6 @@
     <string name="music_integrations_lastfm_rejected">"Last.fm ha rifiutato l'accesso."</string>
     <string name="music_integrations_addons_connected">"Componenti aggiuntivi collegati: %1$d"</string>
     <string name="music_integrations_addons_off">"Componenti aggiuntivi disattivati: %1$d"</string>
-    <string name="music_integrations_reading_playlist">"Lettura della playlist…"</string>
-    <string name="music_integrations_matched_tracks">"Corrispondenza %1$d di %2$d tracce…"</string>
-    <string name="music_integrations_imported_tracks">"Importate le tracce %1$d di %2$d in “%3$s”."</string>
     <string name="music_search_no_match">"Niente corrisponde a &quot;%1$s&quot;. Prova un'altra ortografia."</string>
     <string name="music_search_top_result">"RISULTATO TOP"</string>
     <string name="music_search_show_all">"Mostra tutto"</string>
@@ -466,7 +448,6 @@
     <string name="music_player_no_radio">"Non è stata trovata alcuna traccia radiofonica."</string>
     <string name="music_player_playback_failed">"Riproduzione non riuscita: %1$s"</string>
     <string name="music_settings_content_description">"Impostazioni musicali"</string>
-    <string name="music_spotify_reading_library">"Leggendo la tua libreria Spotify…"</string>
     <string name="music_player_radio_failed">"Impossibile avviare la radio."</string>
     <string name="music_spotify_link_first">"Collega prima Spotify."</string>
     <string name="music_drive_cant_reach_google">"Impossibile raggiungere Google. Riprova."</string>
@@ -492,8 +473,6 @@
     <string name="music_party_notification_text">"Gli ospiti possono aggiungere brani dalla pagina della festa."</string>
     <string name="music_playback_channel_name">"Riproduzione musicale"</string>
     <string name="music_playback_channel_description">"Controlli per la riproduzione della musica in Notflix"</string>
-    <string name="music_spotify_dpad_hint">"La croce direzionale sposta il cursore · OK fa clic · Indietro lo nasconde"</string>
-    <string name="music_spotify_waiting">"In attesa dell'accesso a Spotify."</string>
     <string name="music_spotify_check_failed">"Controllo Spotify fallito: %1$s"</string>
     <string name="music_share_page_title">"Notflix Music"</string>
     <string name="music_share_download_all">"Scarica tutto (.zip)"</string>
@@ -509,8 +488,6 @@
     <string name="music_navidrome_playlist_failed">"Impossibile caricare la playlist."</string>
     <string name="music_navidrome_connect_failed">"Impossibile connettersi."</string>
     <string name="music_spotify_library_sync_failed">"Impossibile sincronizzare la libreria Spotify."</string>
-    <string name="music_youtube_music_busy">"YouTube Music è occupato; in attesa di 20 secondi."</string>
-    <string name="music_youtube_music_limited">"YouTube Music sta limitando temporaneamente le richieste. Attendi qualche minuto, quindi sincronizza nuovamente. I brani già aggiunti sono sicuri."</string>
     <string name="music_account_fallback">"Account"</string>
     <string name="music_spotify_syncing">"Sincronizzazione Spotify..."</string>
     <string name="music_library_playlist_label">"ELENCO PLAY"</string>

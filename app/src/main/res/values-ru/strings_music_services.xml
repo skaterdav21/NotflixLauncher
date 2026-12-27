@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Music services beside YouTube Music: Spotify and Gemini. -->
+    <string name="music_integrations_spotify">Плейлисты Spotify</string>
+    <string name="music_spotify_about">"Ваши плейлисты и любимые треки Spotify прямо в «Музыке»."</string>
+    <string name="music_integrations_spotify_account">ваш аккаунт Spotify</string>
+    <string name="music_integrations_or_import">"Или импортируйте общедоступный плейлист"</string>
+    <string name="music_integrations_playlist_link">"Ссылка на плейлист"</string>
+    <string name="music_integrations_spotify_sign_in_help">"Телевизор открывает настоящую страницу входа Spotify. Файл cookie сеанса остаётся зашифрованным на этом телевизоре."</string>
+    <string name="music_integrations_relink">"Подключить заново"</string>
+    <string name="music_integrations_import_playlist">"Импортировать плейлист"</string>
+    <string name="music_integrations_paste_spotify_link">"Сначала вставьте ссылку на плейлист Spotify."</string>
+    <string name="music_integrations_importing">"Импорт…"</string>
+    <string name="music_spotify_timeout">"Время входа в Spotify истекло. Нажмите «Отмена» и повторите попытку."</string>
+    <string name="music_spotify_sign_in">"Войдите в Spotify"</string>
+    <string name="music_spotify_cursor_on">"Курсор: вкл."</string>
+    <string name="music_spotify_cursor_off">"Курсор: выключен"</string>
+    <string name="music_spotify_loading">"Загрузка Спотифай."</string>
+    <string name="music_spotify_cursor_off_hint">"Курсор выключен. Нажмите «Назад» или «Отмена»."</string>
+    <string name="music_spotify_dpad_hint">"D-pad перемещает курсор · ОК нажимает · Назад скрывает"</string>
+    <string name="music_spotify_waiting">"«Ожидание входа в Spotify»."</string>
+    <string name="music_integrations_reading_playlist">"Чтение плейлиста…"</string>
+    <string name="music_integrations_matched_tracks">"Совпало %1$d из %2$d треков…"</string>
+    <string name="music_integrations_imported_tracks">"Импортированы %1$d из %2$d треков в «%3$s»."</string>
+    <string name="music_spotify_reading_library">"Чтение вашей библиотеки Spotify…"</string>
+    <string name="music_youtube_music_busy">"«YouTube Music занят; ожидание 20 секунд»."</string>
+    <string name="music_youtube_music_limited">"«YouTube Music временно ограничивает запросы. Подождите несколько минут, затем повторите синхронизацию. Уже добавленные треки безопасны»."</string>
+</resources>
