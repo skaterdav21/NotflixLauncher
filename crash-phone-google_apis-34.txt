@@ -1,4 +1,4 @@
-Crash check google_apis API 34 x86_64 run 52070100994
+Crash check google_apis API 34 x86_64 run 52074316973
 Performing Streamed Install
 Success
 x86_64,arm64-v8a
@@ -7,69 +7,44 @@ Starting: Intent { cmp=com.nuvio.tv.notflixlauncher/com.nuvio.tv.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.nuvio.tv.notflixlauncher/com.nuvio.tv.MainActivity
-TotalTime: 4002
-WaitTime: 4005
+TotalTime: 2434
+WaitTime: 2440
 Complete
 == screen 1-start:
-text="Watch your library, anywhere"
-text="Sign in directly with the account on your self-hosted server."
-text="Enter your email and password to continue."
-text="Password"
+content-desc="Notflix"
+text="Everything Notflix."
+text="Right at Home."
+text="Sign In to Notflix"
+text="Bring your add-ons, library and watch progress to this device."
 text="Sign In"
-text="By signing up / logging in, I agree to the"
-text="Terms"
-text="Email address"
-text="or"
-text="Sign In with Link"
-text="Continue without account"
-content-desc="Server options"
-tap 'Continue without account' at 160 622
+text="Not Now, Just Use the App"
+no 'Continue without account' on screen
 == screen 2-after-signin:
-text="Choose your Notflix experience"
-text="Start simple or unlock every customization. You can switch anytime."
-text="Advanced"
-text="Full settings, layout controls, catalog order, collections, plug-ins, and diagnostics."
-text="Essential"
-text="Focused setup, add-ons, playback basics, Trakt, and account settings."
+content-desc="Notflix"
+text="Everything Notflix."
+text="Right at Home."
+text="Sign In to Notflix"
+text="Bring your add-ons, library and watch progress to this device."
+text="Sign In"
+text="Not Now, Just Use the App"
 no 'Profile|Who.s watching|Main|Default|Guest|Kids' on screen
 == screen 3-after-profile:
-text="Popular - Movie"
-text="›"
-content-desc="Ray Gunn"
-content-desc="Dune"
-content-desc="En nombre de otro"
-text="View Details"
-content-desc="Home"
-content-desc="Search"
-content-desc="Library"
-content-desc="Live TV"
-content-desc="More"
-text="P"
+content-desc="Notflix"
+text="Everything Notflix."
+text="Right at Home."
+text="Sign In to Notflix"
+text="Bring your add-ons, library and watch progress to this device."
+text="Sign In"
+text="Not Now, Just Use the App"
 == screen 4-after-ok:
-content-desc="Ray Gunn"
-text="Animation • Action • Adventure"
-content-desc="Download movie"
-content-desc="Add to Library"
-content-desc="Ring the bell: new episodes on Home and in your Calendar"
-content-desc="Mark as Watched"
-text="Playback unavailable"
-text="December 18, 2026"
-text="•"
-content-desc="IMDb"
-text="7.5"
-text="2h"
-text="•"
-text="United States, Canada, Spain"
-text="Director: Brad Bird"
-text="In Metropia, a gigantic city in an alternate future, private eye Raymond Gunn is drawn into a case involving aliens, murder and a multimedia star named Venus Nova."
-text="Creator and Cast"
-text="Trailer"
-content-desc="Back"
-== app process: 4038
+text="Welcome to Chrome"
+text="Add account to device"
+text="Use without an account"
+text="By continuing, you agree to the Terms of Service. To help improve the app, Chrome sends usage and crash data to Google. Manage"
+== app process: 4207
 == intro log
+12-27 07:22:46.091  4207  4207 D NotflixIntro: waiting
+12-27 07:23:59.885  4207  4207 D NotflixIntro: finished reason=BACKGROUND
+12-27 07:24:10.937  4207  4207 D NotflixIntro: finished reason=BACKGROUND
 == App crashes
 == App errors
-12-27 06:41:51.455   519   548 E AppHibernationService: Package com.nuvio.tv.notflixlauncher is not installed for user 0
-12-27 06:41:51.455   519   548 E AppHibernationService: Package com.nuvio.tv.notflixlauncher is not installed for any user
-12-27 06:41:51.455   519   548 E AppHibernationService: Package com.nuvio.tv.notflixlauncher is not installed for user 0
-12-27 06:41:51.455   519   548 E AppHibernationService: Package com.nuvio.tv.notflixlauncher is not installed for any user
