@@ -33,8 +33,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v5
-        with:
-          submodules: recursive
 
       # Playback, sync, debrid, Live TV and the rest must stay byte-identical to the stable launcher.
       - name: Only the skin differs from the stable launcher
